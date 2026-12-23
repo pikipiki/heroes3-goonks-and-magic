@@ -120,6 +120,9 @@ async function selectSplitAndMove(garrison, hero) {
       initialCount: expected.count,
     },
   )
+  await panel
+    .getByText(/^(?:Choisis une troupe|Choose a unit), /u)
+    .waitFor({ timeout: 120000 })
   return panel
 }
 

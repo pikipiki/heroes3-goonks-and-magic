@@ -1,26 +1,24 @@
-import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { screen } from 'storybook/test'
+import { afterEach, expect, it } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
+import { signalQueuedClick } from './browser-signal-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
+const CONFIRM = '✓ Confirm'
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('confirms the battle result once and returns to the map after the native receipt', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const { env, root, navigation, player } = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = env
   const command = environment.runtime._vcmiMobileCommand
-  const result = () => root.querySelector('.battle-result')
-  const confirm = () => result().querySelector('[data-result-confirm]')
+  const result = () => screen.queryByRole('heading', { name: 'Victory' })
+  const confirm = () => player.button(/Confirm|Sending|Waiting/u)
   const snapshot = {
     mode: 'dialog',
     dialogKind: 'battle-result',
@@ -29,12 +27,12 @@ it('confirms the battle result once and returns to the map after the native rece
 
   expect(result()).toBeNull()
   sendState(snapshot, environment)
-  expect(result().querySelector('h2').textContent).toBe('Victory')
-  expect(root.querySelector('.mobile-nav [data-ui="accept"]')).toBeNull()
-  confirm().click()
+  expect(result()).not.toBeNull()
+  expect(playerControls(navigation).findButton(/OK|Accept/u)).toBeNull()
+  await player.press(CONFIRM)
   expect(confirm().getAttribute('aria-busy')).toBe('true')
   sendState(snapshot, environment)
-  confirm().click()
+  await player.press(CONFIRM)
   expect(confirm().disabled).toBe(true)
   expect(command).toHaveBeenCalledExactlyOnceWith(1, 0, 0, 0, 0, 0)
 
@@ -43,7 +41,7 @@ it('confirms the battle result once and returns to the map after the native rece
   expect(result()).toBeNull()
   expect(formerButton.isConnected).toBe(false)
   expect(root.dataset.mode).toBe('map')
-  formerButton.click()
+  signalQueuedClick(formerButton)
   sendState(snapshot, environment)
   expect(confirm()).not.toBe(formerButton)
   expect(confirm().disabled).toBe(false)

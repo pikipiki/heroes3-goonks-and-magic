@@ -36,6 +36,23 @@ jobs:
       - name: Install browser tool dependencies
         if: matrix.suite == 'quality'
         run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - name: Install the shared browser packages
+        id: browser_packages
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/browser-packages.sh prepare
+      - name: Share the browser packages with the next runs
+        if: matrix.suite == 'quality' && steps.browser_packages.outputs.collected == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ steps.browser_packages.outputs.name }}
+          path: ${{ runner.temp }}/browser-packages
+          compression-level: 0
+          retention-days: 8
+          if-no-files-found: error
       - name: Build the shared UI and install game test browsers
         run: |
           pnpm run build:ui
@@ -66,17 +83,11 @@ jobs:
           baseline_dir="$RUNNER_TEMP/goonk-visual-baseline"
           baseline_ready=0
           git fetch --no-tags --depth=1 origin "$reference_sha"
-          browser_versions() {
-            { git show "$1:pnpm-lock.yaml"; git show "$1:tests/quality/pnpm-lock.yaml"; } | grep -oE 'playwright-core@[0-9.]+' | sort -u
-          }
-          if [ "$(browser_versions "$reference_sha")" != "$(browser_versions HEAD)" ]; then
-            echo 'The test browsers changed since the last green run.'
-            GOONK_VISUAL_BASELINE_DISABLED=1
-          fi
           if [ "${GOONK_VISUAL_BASELINE_DISABLED:-}" != 1 ] &&
             gh run download "$reference_run_id" --repo "$GITHUB_REPOSITORY" -n "visual-baseline-$GOONK_SUITE" -D "$baseline_dir"; then
-            baseline_ready=1
             printf 'GOONK_VISUAL_BASELINE=%s\n' "$baseline_dir" >> "$GITHUB_ENV"
+            outdated="$(bash tests/quality/drop-outdated-references.sh "$baseline_dir" "visual-baseline-$GOONK_SUITE")"
+            if [ "$outdated" = 0 ]; then baseline_ready=1; fi
           else
             echo 'No reusable screenshots from the last green run; the reference will be captured.'
           fi
@@ -618,9 +629,11 @@ jobs:
             local check_name="$1"
             shift
             printf 'Checking %s\n' "$check_name"
+            local started="$SECONDS"
             if ! "$@"; then
               failed_checks+=("$check_name")
             fi
+            printf '%s\t%s\n' "$((SECONDS - started))" "$check_name" >> "$RUNNER_TEMP/packaged-check-durations.tsv"
           }
           run_check "startup images" node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
           run_check "main menu launch in both browsers" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/menu-launch-e2e.mjs
@@ -652,6 +665,13 @@ jobs:
             printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
             exit 1
           fi
+      - name: Upload the packaged check durations
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packaged-check-durations
+          path: ${{ runner.temp }}/packaged-check-durations.tsv
+          if-no-files-found: ignore
       - name: Verify classic WoG and ERA gameplay in English and French
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' && steps.native_package.outcome == 'success' }}
         timeout-minutes: 18
@@ -751,6 +771,32 @@ jobs:
             !${{ runner.temp }}/goonk-visual-reference/**
           retention-days: 30
           if-no-files-found: ignore
+  durations:
+    name: Report the durations
+    needs: build
+    if: ${{ !cancelled() }}
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/quality/step-durations.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        continue-on-error: true
+        with:
+          name: packaged-check-durations
+          path: ${{ runner.temp }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/step-durations.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: step-durations
+          path: ${{ runner.temp }}/step-durations.json
+          if-no-files-found: error
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build

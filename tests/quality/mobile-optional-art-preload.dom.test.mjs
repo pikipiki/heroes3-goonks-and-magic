@@ -1,22 +1,14 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  vi.restoreAllMocks()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('keeps the mobile menu and hero sheet usable when their optional art cannot be decoded', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
   const failedPaths = []
   const magicIcon = new URL(
     '../../web/h3-theme/commander/magic.svg',
@@ -26,18 +18,24 @@ it('keeps the mobile menu and hero sheet usable when their optional art cannot b
     '../../web/h3-theme/hero-silhouette.svg',
     import.meta.url,
   ).href
-  vi.spyOn(HTMLImageElement.prototype, 'decode').mockImplementation(
-    function () {
-      if ([magicIcon, silhouette].includes(this.src)) {
-        failedPaths.push(this.src)
-        return Promise.reject(new Error('Optional art unavailable'))
-      }
-      return Promise.resolve()
+  const failOptionalArt = () =>
+    vi
+      .spyOn(HTMLImageElement.prototype, 'decode')
+      .mockImplementation(function () {
+        if ([magicIcon, silhouette].includes(this.src)) {
+          failedPaths.push(this.src)
+          return Promise.reject(new Error('Optional art unavailable'))
+        }
+        return Promise.resolve()
+      })
+  const { env, root, player } = await openGame({
+    prepare() {
+      localeSession.language = 'en'
+      failOptionalArt()
     },
-  )
-  await import('../../web/mobile.mjs')
+  })
+  environment = env
   await vi.advanceTimersByTimeAsync(250)
-  const root = document.querySelector('#mobile-app')
   expect(failedPaths.sort()).toEqual([magicIcon, silhouette].sort())
   expect(environment.runtime._vcmiMobileEnable).toHaveBeenCalledWith(1)
 
@@ -45,14 +43,14 @@ it('keeps the mobile menu and hero sheet usable when their optional art cannot b
     { mode: 'hero', turn: true, heroWindow: { id: 7, name: 'Catherine' } },
     environment,
   )
-  expect(root.querySelector('.hero-equipment-page h2').textContent).toBe(
-    'Catherine',
-  )
+  expect(screen.getByRole('heading', { name: 'Catherine' })).not.toBeNull()
 
   sendState({ mode: 'menu' }, environment)
   expect(root.dataset.mode).toBe('menu')
-  expect(root.querySelector('.mobile-menu h1').textContent).toContain('Goonk')
-  root.querySelector('[data-action="20"]').click()
+  expect(
+    screen.getByRole('heading', { level: 1, name: /Goonk/u }),
+  ).not.toBeNull()
+  await player.press('Nouvelle aventure')
   expect(
     environment.runtime._vcmiMobileCommand,
   ).toHaveBeenCalledExactlyOnceWith(20, 0, 0, 0, 0, 0)

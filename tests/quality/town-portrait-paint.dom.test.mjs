@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -16,6 +17,8 @@ vi.mock('../../web/image-outline.mjs', () => ({
 
 const { createTownPortrait } = await import('../../web/town-portrait.mjs')
 
+const user = userEvent.setup()
+const building = (name) => screen.queryByRole('button', { name })
 let context
 beforeEach(() => {
   FakeImage.all = []
@@ -78,26 +81,26 @@ it('creates labelled touch targets that open built buildings', async () => {
   view.portrait.paint(context, 390, 700, goonkTown(buildings), true)
   await loadAll()
   view.portrait.paint(context, 390, 700, goonkTown(buildings), true)
-  const fort = view.overlay.querySelector('[data-town-building="1"]')
-  const grail = view.overlay.querySelector('[data-town-building="2"]')
-  expect(fort.getAttribute('aria-label')).toBe('Fort')
+  const fort = building('Fort')
+  const grail = building('Grail')
+  expect(view.overlay.contains(fort)).toBe(true)
   expect(grail.hasAttribute('data-town-grail')).toBe(true)
-  fort.click()
+  await user.click(fort)
   expect(view.command).toHaveBeenLastCalledWith(39, 1)
   view.setState({ mode: 'map' })
-  fort.click()
+  await user.click(fort)
   view.setState(goonkTown([{ ...buildings[0], built: false }]))
-  fort.click()
+  await user.click(fort)
   expect(view.command).toHaveBeenCalledOnce()
   view.portrait.paint(context, 390, 700, goonkTown(buildings), true)
-  fort.dispatchEvent(new Event('pointerenter'))
+  await user.hover(fort)
   view.portrait.paint(context, 390, 700, goonkTown(buildings), true)
-  fort.dispatchEvent(new Event('pointerleave'))
-  grail.dispatchEvent(new Event('focus'))
-  grail.dispatchEvent(new Event('blur'))
-  grail.dispatchEvent(new Event('focus'))
+  await user.unhover(fort)
+  grail.focus()
+  grail.blur()
+  grail.focus()
   view.portrait.paint(context, 390, 700, goonkTown([buildings[0]]), true)
-  expect(view.overlay.querySelector('[data-town-building="2"]')).toBeNull()
+  expect(building('Grail')).toBeNull()
   view.portrait.highlight(1)
   view.portrait.paint(context, 390, 700, goonkTown([buildings[0]]), true)
   expect(outline.paint).toHaveBeenCalled()
@@ -112,9 +115,7 @@ it('falls back to a glow when the hover outline is missing and skips unloaded ar
   await loadAll(FakeImage.all.filter((image) => !outlines.includes(image)))
   outlines[0].fail()
   view.portrait.paint(context, 390, 700, goonkTown(buildings), true)
-  view.overlay
-    .querySelector('[data-town-building="1"]')
-    .dispatchEvent(new Event('pointerenter'))
+  await user.hover(building('Fort'))
   context.save.mockClear()
   view.portrait.paint(context, 390, 700, goonkTown(buildings), true)
   expect(context.save).toHaveBeenCalled()
@@ -146,7 +147,7 @@ it('switches factions, recomputes layouts and opens the eighth dwelling', async 
   await loadAll()
   view.portrait.paint(context, 390, 700, state, true)
   view.portrait.paint(context, 390, 700, state, true)
-  view.overlay.querySelector('[data-town-building="150"]').click()
+  await user.click(building('Cathedral'))
   expect(view.command).toHaveBeenLastCalledWith(30, 7)
   localeSession.language = 'fr'
   view.portrait.paint(context, 390, 700, state, true)
@@ -221,10 +222,10 @@ it('skips missing art, failed backdrops and keyless labels', async () => {
   expect(empty.portrait.paint(context, 390, 700, goonkTown(odd), true)).toBe(
     true,
   )
-  const fort = empty.overlay.querySelector('[data-town-building="4"]')
-  fort.dispatchEvent(new Event('pointerenter'))
+  const [fort] = within(empty.overlay).getAllByRole('button')
+  await user.hover(fort)
   empty.portrait.paint(context, 390, 700, goonkTown([odd[0]]), true)
-  expect(empty.overlay.querySelector('[data-town-building="5"]')).toBeNull()
+  expect(within(empty.overlay).getAllByRole('button')).toEqual([fort])
 })
 
 it('ignores buildings without art and keeps fallback captions in a cramped view', async () => {
@@ -239,7 +240,5 @@ it('ignores buildings without art and keeps fallback captions in a cramped view'
     { id: 2, key: 'goonk:mystery', name: '', built: true },
   ]
   view.portrait.paint(context, 40, 40, goonkTown(named), true)
-  expect(
-    view.overlay.querySelector('[data-town-building="1"] span').textContent,
-  ).not.toBe('')
+  expect(building('Fort').textContent).not.toBe('')
 })

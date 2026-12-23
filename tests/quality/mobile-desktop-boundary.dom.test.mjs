@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installMobileEnv } from './mobile-fixtures.mjs'
 
@@ -19,11 +20,14 @@ it('leaves the native canvas in place when the desktop layout is selected', asyn
   const mobileMounted = vi.fn()
   window.addEventListener('goonk-mobile-mounted', mobileMounted)
   try {
+    const shell = [...document.body.children]
     await import('../../web/mobile.mjs')
     vi.advanceTimersByTime(600)
-    expect(document.querySelector('#mobile-app')).toBeNull()
-    expect(document.querySelector('#mobile-viewport')).toBeNull()
-    expect(document.querySelector('#canvas')).toBe(canvas)
+    expect(
+      screen.queryByRole('region', { name: 'Heroes Goonk tactile' }),
+    ).toBeNull()
+    expect([...document.body.children]).toEqual(shell)
+    expect(canvas.isConnected).toBe(true)
     expect(document.documentElement.classList.contains('goonk-mobile')).toBe(
       false,
     )

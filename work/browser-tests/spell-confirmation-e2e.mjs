@@ -1,27 +1,176 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-for(const kind of ['chromium','webkit']){const browser=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));try{
- const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[],iconRequests=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});
- await p.route('**/opfs-worker.js',r=>r.fulfill({path:path.resolve('work/vcmi-wasm/lib/html5/opfs-worker.js'),contentType:'text/javascript'}));
- await p.route('**/h3-theme/spells/*.png',r=>{iconRequests.push(r.request().url());return r.abort();});
- await p.route('**/spells-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8782/spells-test?mobile=1');await p.waitForSelector('#game-menu-toggle');
- await p.evaluate(()=>{window.spells=Array.from({length:6},(_,i)=>({id:15+i,name:['Magic Arrow','Ice Bolt','Lightning Bolt','Implosion','Chain Lightning','Frost Ring'][i],cost:5,level:1,enabled:true,description:'A magical attack against the selected target.',target:'enemy'}));window.book={mana:30,page:0,pages:2,school:-1,spells};window.send=(mode='spellbook',extra={})=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode,heroId:1,heroName:'Xarfax',turn:true,day:16,heroMana:30,spellbook:mode==='spellbook'?structuredClone(book):undefined,...extra}}));send();});
- // Combat defaults to browsing. Both targeted and untargeted spells require confirmation.
- const reopen=async(readOnly=false)=>{await p.evaluate(()=>send('map'));await p.locator('.mobile-spellbook').waitFor({state:'hidden'});await p.evaluate(readOnly=>{book={mana:30,page:0,pages:1,school:-1,inCombat:true,readOnly,spells:[spells[0],{...spells[1],enabled:false},{...spells[2],target:'none'}]};calls=[];send();},readOnly);await p.locator('.mobile-spellbook').waitFor({state:'visible'});};
- for(const size of [{width:390,height:844},{width:844,height:390},{width:568,height:320}]){
-  await p.setViewportSize(size);await reopen();
-  await p.locator('[data-spell="15"]').tap();assert.equal(await p.evaluate(()=>calls.filter(c=>c[0]===49).length),0,'Default spell tap only selects details');
-  await p.locator('[data-cast-spell]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[49,15]);
-  await reopen();await p.locator('[data-spell="17"]').tap();assert.equal(await p.evaluate(()=>calls.filter(c=>c[0]===49).length),0,'Untargeted spells also require confirmation');
-  await p.locator('[data-cast-spell]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[49,17]);
- }
- await p.locator('#game-menu-toggle').tap();await p.locator('[data-menu=settings]').tap();
- const fast=p.locator('[data-spell-one-click]');assert.equal(await fast.isChecked(),false);await fast.check();await p.locator('[data-menu=close]').tap();
- await reopen();await p.locator('[data-spell="15"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[49,15],'Opt-in spell tap immediately starts target choice');
- await reopen();await p.locator('[data-spell="16"]').tap();assert.equal(await p.evaluate(()=>calls.filter(c=>c[0]===49).length),0,'Unavailable spells cannot be chosen with one click');
- await reopen(true);await p.locator('[data-spell="15"]').tap();assert.equal(await p.evaluate(()=>calls.filter(c=>c[0]===49).length),0,'Read-only books stay read-only');
- await p.locator('#game-menu-toggle').tap();await p.locator('[data-menu=settings]').tap();assert(await fast.isChecked(),'Preference survives reopening settings');await fast.uncheck();await p.locator('[data-menu=close]').tap();
- await reopen();await p.locator('[data-spell="15"]').tap();assert.equal(await p.evaluate(()=>calls.filter(c=>c[0]===49).length),0,'Turning off one click restores confirmation immediately');
- await p.screenshot({path:'/tmp/goonk-spell-confirmation-'+kind+'.png'});assert.deepEqual(errors,[]);assert.deepEqual(iconRequests,[]);console.log('PASS',kind,'default confirmation, opt-in immediate selection, unavailable and read-only spells, portrait and landscape');
- }finally{await browser.close();}}
+import assert from 'node:assert/strict'
+import {
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const castCommand = 49
+const sizes = [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 568, height: 320 },
+]
+const spell = (identifier, name, change = {}) => ({
+  id: identifier,
+  name,
+  cost: 5,
+  level: 1,
+  enabled: true,
+  description: 'A magical attack against the selected target.',
+  target: 'enemy',
+  ...change,
+})
+const spells = [
+  spell(15, 'Magic Arrow'),
+  spell(16, 'Ice Bolt', { enabled: false }),
+  spell(17, 'Lightning Bolt', { target: 'none' }),
+]
+const hero = {
+  heroId: 1,
+  heroName: 'Xarfax',
+  turn: true,
+  day: 16,
+  heroMana: 30,
+}
+
+function createJourney(page, bridge) {
+  const book = page.getByRole('dialog', { name: 'Spellbook' })
+  const settings = page.getByRole('dialog', { name: 'Settings' })
+  const showMap = async () => {
+    await bridge.replace({ ...hero, mode: 'map' })
+    await book.waitFor({ state: 'hidden' })
+  }
+  const choose = async (name) => {
+    await book.getByRole('button', { name: new RegExp('^' + name) }).tap()
+    await bridge.settle()
+  }
+  return {
+    book,
+    reopen: async (readOnly = false) => {
+      await showMap()
+      await bridge.replace({
+        ...hero,
+        mode: 'spellbook',
+        spellbook: {
+          mana: 30,
+          page: 0,
+          pages: 1,
+          school: -1,
+          inCombat: true,
+          readOnly,
+          spells,
+        },
+      })
+      await book.waitFor()
+      await bridge.clear()
+    },
+    expectSelectionOnly: async (name, message) => {
+      await choose(name)
+      assert.deepEqual(bridge.commands(castCommand), [], message)
+    },
+    expectImmediateCast: async (name, expected, message) => {
+      await choose(name)
+      assert.deepEqual(
+        bridge.commands(castCommand).map((command) => command[1]),
+        [expected],
+        message,
+      )
+    },
+    confirm: async (label, expected) => {
+      await book.getByRole('button', { name: label }).tap()
+      await bridge.lastCommand([castCommand, expected])
+      assert.equal(
+        bridge.commands(castCommand).length,
+        1,
+        'One command per confirmation',
+      )
+    },
+    setOneClick: async (before, after) => {
+      await showMap()
+      await page.getByRole('button', { name: 'Game menu' }).tap()
+      await page.getByRole('button', { name: 'Settings', exact: true }).tap()
+      const preference = settings.getByRole('checkbox', {
+        name: 'One-click spell selection',
+      })
+      assert.equal(
+        await preference.isChecked(),
+        before,
+        'The saved preference is shown',
+      )
+      await preference.setChecked(after)
+      await settings.getByRole('button', { name: 'Close' }).tap()
+      await settings.waitFor({ state: 'hidden' })
+    },
+  }
+}
+
+async function checkDefaultConfirmation(journey) {
+  await journey.reopen()
+  await journey.expectSelectionOnly(
+    'Magic Arrow',
+    'Default spell tap only selects details',
+  )
+  await journey.confirm(/^Choose target/, 15)
+  await journey.reopen()
+  await journey.expectSelectionOnly(
+    'Lightning Bolt',
+    'Untargeted spells also require confirmation',
+  )
+  await journey.book.getByRole('heading', { name: 'Lightning Bolt' }).waitFor()
+  await journey.confirm(/^Cast spell/, 17)
+}
+
+async function checkOneClick(journey) {
+  await journey.setOneClick(false, true)
+  await journey.reopen()
+  await journey.expectImmediateCast(
+    'Magic Arrow',
+    15,
+    'Opt-in spell tap immediately starts target choice',
+  )
+  await journey.reopen()
+  await journey.expectSelectionOnly(
+    'Ice Bolt',
+    'Unavailable spells cannot be chosen with one click',
+  )
+  await journey.reopen(true)
+  await journey.expectSelectionOnly(
+    'Magic Arrow',
+    'Read-only books stay read-only',
+  )
+  await journey.setOneClick(true, false)
+  await journey.reopen()
+  await journey.expectSelectionOnly(
+    'Magic Arrow',
+    'Turning off one click restores confirmation immediately',
+  )
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    viewport: sizes[0],
+    hasTouch: true,
+    storageState: savedLanguage('en'),
+  })
+  const spellImages = []
+  page.on('request', (request) => {
+    if (/h3-theme\/spells\/[^/]+\.png/.test(request.url()))
+      spellImages.push(request.url())
+  })
+  const bridge = await openEngineBridge(page)
+  const journey = createJourney(page, bridge)
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    await checkDefaultConfirmation(journey)
+  }
+  await checkOneClick(journey)
+  await page.screenshot({ path: `/tmp/goonk-spell-confirmation-${name}.png` })
+  assert.deepEqual(bridge.errors, [])
+  assert.deepEqual(spellImages, [])
+  console.log(
+    'PASS',
+    name,
+    'default confirmation, opt-in immediate selection, unavailable and read-only spells, portrait and landscape',
+  )
+})

@@ -1,3 +1,4 @@
+import { userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -45,6 +46,12 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const choice = (view, name) => within(view.panel).getByRole('button', { name })
+const title = (view) =>
+  within(view.panel).getByRole('heading', { level: 2 }).textContent
+const described = (view, text) =>
+  within(view.panel).queryAllByText(text).length === 1
+
 const rewards = [
   {
     label: 'Sword',
@@ -61,7 +68,7 @@ const rewards = [
   { label: 'Gem', selectable: true, rect: { x: 50, y: 60, w: 30, h: 30 } },
 ]
 
-it('lists choices, inspects received artifacts and restores the focused choice', () => {
+it('lists choices, inspects received artifacts and restores the focused choice', async () => {
   const view = mountDialog(createDialogPresentation)
   const summary = messageState({
     title: 'Loot',
@@ -70,32 +77,21 @@ it('lists choices, inspects received artifacts and restores the focused choice',
     queryId: 1,
   })
   view.dialog.update(summary)
-  expect(view.panel.querySelector('h2').textContent).toBe('Artifacts received')
+  expect(title(view)).toBe('Artifacts received')
   expect(view.panel.dataset.nativeRewards).toBe('true')
   expect(view.panel.dataset.detailed).toBe('false')
-  expect(view.panel.querySelector('[data-dialog-info="0"]').title).toBe(
-    'Read this artifact’s effects',
-  )
-  expect(
-    view.panel.querySelectorAll('.dialog-choice strong')[1].textContent,
-  ).toBe('Reward')
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('Sharp')
-  view.click('[data-dialog-info="1"]')
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('Gold')
-  view.click('[data-dialog-choice="2"]')
+  expect(choice(view, /Sword/u).title).toBe('Read this artifact’s effects')
+  expect(described(view, 'Sharp')).toBe(true)
+  await userEvent.click(choice(view, /Reward/u))
+  expect(described(view, 'Gold')).toBe(true)
+  await userEvent.click(choice(view, /Gem/u))
   expect(view.pointer).toHaveBeenLastCalledWith({ x: 65, y: 75 }, 1)
-  view.panel.querySelector('[data-dialog-choice="2"]').focus()
+  choice(view, /Gem/u).focus()
   view.dialog.update({
     ...summary,
     dialogPresentation: { ...summary.dialogPresentation, title: 'Loot 2' },
   })
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('Gold')
+  expect(described(view, 'Gold')).toBe(true)
   localeSession.language = 'fr'
   view.dialog.update(
     messageState({
@@ -111,7 +107,7 @@ it('lists choices, inspects received artifacts and restores the focused choice',
     }),
   )
   expect(view.panel.dataset.detailed).toBe('true')
-  expect(view.panel.querySelector('[data-dialog-info]').title).toBe(
+  expect(choice(view, /x{40}/u).title).toBe(
     'Lire la description de cette compétence',
   )
   view.dialog.update(
@@ -121,10 +117,8 @@ it('lists choices, inspects received artifacts and restores the focused choice',
       queryId: 3,
     }),
   )
-  expect(view.panel.querySelector('h2').textContent).toBe('Artefacts reçus')
-  expect(view.panel.querySelector('[data-dialog-info]').title).toBe(
-    'Lire les effets de cet artefact',
-  )
+  expect(title(view)).toBe('Artefacts reçus')
+  expect(choice(view, /Sword/u).title).toBe('Lire les effets de cet artefact')
   localeSession.language = 'en'
   view.dialog.update(
     messageState({
@@ -132,12 +126,10 @@ it('lists choices, inspects received artifacts and restores the focused choice',
       queryId: 4,
     }),
   )
-  expect(view.panel.querySelector('[data-dialog-info]').title).toBe(
-    'Read this skill description',
-  )
+  expect(choice(view, /Skill/u).title).toBe('Read this skill description')
 })
 
-it('paints only when visible and not waiting', () => {
+it('paints only when visible and not waiting', async () => {
   const view = mountDialog(createDialogPresentation)
   const source = { width: 800, height: 600 }
   expect(view.dialog.paint(source)).toBe(false)
@@ -149,7 +141,7 @@ it('paints only when visible and not waiting', () => {
       { dialogKind: 'henchman-offer' },
     ),
   )
-  view.click('[data-dialog-confirm]')
+  await userEvent.click(choice(view, 'Choose a henchman'))
   expect(view.dialog.paint(source)).toBe(true)
   expect(context.drawImage).not.toHaveBeenCalled()
 })

@@ -1,7 +1,9 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { firstPanel } from './first-panel.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup
@@ -39,8 +41,12 @@ function mountView(language = 'en', options = {}) {
     mode: 'hero',
     heroWindow: {},
   })
-  return { root, command, equipment, panel }
+  return { root, command, equipment, panel, player: playerControls(root) }
 }
+
+const openArmy = (view) => view.player.press(/^(?:Army|Armée) · /u)
+const openWorn = (view) => view.player.press(/^Equipment/u)
+const deploymentPage = () => screen.queryByRole('dialog')
 
 function sampleState(overrides = {}) {
   return {
@@ -80,7 +86,7 @@ function sampleState(overrides = {}) {
   }
 }
 
-it('renders armySlotMarkup variants and exercises default createHeroEquipment callbacks', () => {
+it('renders armySlotMarkup variants and exercises default createHeroEquipment callbacks', async () => {
   const emptyEn = armySlotMarkup(0, null, {
     target: true,
     disabled: true,
@@ -108,28 +114,27 @@ it('renders armySlotMarkup variants and exercises default createHeroEquipment ca
   const view = mountView('fr')
   const state = sampleState()
   view.equipment.update(state)
-  view.panel.click()
-  view.panel.querySelector('[data-hero-source-rebalance]').click()
-  view.panel.querySelector('[data-hero-tab="army"]').click()
-  view.panel.querySelector('[data-army-slot="0"]').click()
-  view.panel.querySelector('[data-hero-manage-troops]').click()
-  view.panel.querySelector('[data-hero-upgrade-all]').click()
-  view.panel.querySelector('[data-hero-classic]').click()
+  await view.player.user.click(view.panel)
+  await view.player.press('Rééquilibrer')
+  expect(view.command).toHaveBeenLastCalledWith(102, 7)
+  await openArmy(view)
+  await view.player.press('Archer × 5')
+  await view.player.press('Gérer la troupe')
+  await view.player.press('Tout améliorer')
+  await view.player.pressKey(view.player.button('Classic'))
   expect(view.root.dataset.heroView).toBe('classic')
 })
 
-it('handles army slot switching when off-turn, empty armies, incremental swaps and focus retention', () => {
+it('handles army slot switching when off-turn, empty armies, incremental swaps and focus retention', async () => {
   const view = mountView('en')
   const offTurn = sampleState({ turn: false })
   view.equipment.update(offTurn)
-  view.panel.querySelector('[data-hero-tab="army"]').click()
-  view.panel.querySelector('[data-army-slot="0"]').click()
-  view.panel.querySelector('[data-army-slot="1"]').click()
-  expect(
-    view.panel
-      .querySelector('[data-army-slot="1"]')
-      .getAttribute('aria-pressed'),
-  ).toBe('true')
+  await openArmy(view)
+  await view.player.press('Archer × 5')
+  await view.player.press('Pikeman × 10')
+  expect(view.player.button('Pikeman × 10').getAttribute('aria-pressed')).toBe(
+    'true',
+  )
 
   const updated = sampleState({
     turn: true,
@@ -146,8 +151,8 @@ it('handles army slot switching when off-turn, empty armies, incremental swaps a
     ],
   })
   view.equipment.update(updated)
-  view.panel.querySelector('[data-army-slot="2"]').click()
-  view.panel.querySelector('[data-army-slot="2"]').focus()
+  await view.player.press('Griffin × 1')
+  expect(document.activeElement.dataset.armySlot).toBe('2')
 
   const switchedHero = sampleState({
     heroWindow: { ...sampleState().heroWindow, id: 8, name: 'Christian' },
@@ -157,18 +162,17 @@ it('handles army slot switching when off-turn, empty armies, incremental swaps a
 
   view.command.mockClear()
   view.equipment.update(sampleState({ armies: [] }))
-  view.panel.querySelector('[data-army-slot="0"]').click()
+  await view.player.press('Empty slot #1')
   expect(view.command).not.toHaveBeenCalled()
 })
 
-it('handles deployment modes, hidden document painting, cached hero icon atlas and guarded clicks', () => {
+it('handles deployment modes, hidden document painting, cached hero icon atlas and guarded clicks', async () => {
   const view = mountView('en')
   view.equipment.update(sampleState({ mode: 'other' }))
   view.equipment.showDeployment(1)
   expect(view.command).not.toHaveBeenCalled()
 
-  const mapState = sampleState({ mode: 'map' })
-  view.equipment.update(mapState)
+  view.equipment.update(sampleState({ mode: 'map' }))
   view.equipment.showDeployment(2)
   expect(view.command).toHaveBeenCalledWith(55)
 
@@ -193,26 +197,26 @@ it('handles deployment modes, hidden document painting, cached hero icon atlas a
   const disabledButton = document.createElement('button')
   disabledButton.disabled = true
   view.panel.append(disabledButton)
-  disabledButton.click()
+  await view.player.user.click(disabledButton)
 })
 
-it('clamps a pending split when the native stack shrinks and ignores out-of-range input', () => {
+it('clamps a pending split when the native stack shrinks and ignores out-of-range input', async () => {
   const view = mountView('en')
   const state = sampleState()
   view.equipment.update(state)
-  view.panel.querySelector('[data-hero-tab="army"]').click()
-  const source = view.panel.querySelector('[data-army-slot="1"]')
-  source.click()
-  source.focus()
-  view.panel.querySelector('#hero-army-split').click()
-  const countInput = view.panel.querySelector('#hero-army-split-num')
+  await openArmy(view)
+  const source = view.player.button('Pikeman × 10')
+  await view.player.user.click(source)
+  await view.player.user.click(screen.getByRole('checkbox', { name: /Split/u }))
+  const countInput = screen.getByRole('spinbutton')
   expect(countInput.max).toBe('9')
   expect(countInput.value).toBe('5')
 
-  countInput.value = '9'
-  countInput.dispatchEvent(new Event('input', { bubbles: true }))
-  countInput.value = '0'
-  countInput.dispatchEvent(new Event('input', { bubbles: true }))
+  await view.player.user.clear(countInput)
+  await view.player.user.type(countInput, '9')
+  await view.player.user.clear(countInput)
+  await view.player.user.type(countInput, '0')
+  source.focus()
   const [army] = state.armies
   const [archers, pikemen] = army.slots
   view.equipment.update({
@@ -224,7 +228,7 @@ it('clamps a pending split when the native stack shrinks and ignores out-of-rang
   expect(countInput.max).toBe('3')
   expect(countInput.value).toBe('3')
   expect(view.command).not.toHaveBeenCalled()
-  view.panel.querySelector('[data-army-slot="2"]').click()
+  await view.player.press('Empty slot #3')
   expect(view.command).toHaveBeenCalledExactlyOnceWith(11, 7, 1, 7, 2, 3)
 })
 
@@ -247,52 +251,53 @@ it.each([
     turn: true,
     opens: true,
   },
-])('uses the native spellbook command for $name', ({ owned, turn, opens }) => {
-  const view = mountView('en')
-  const state = sampleState({ turn })
-  state.heroWindow.owned = owned
-  state.heroWindow.slots.push({ slot: 17, name: 'Spellbook', icon: 12 })
-  view.equipment.update(state)
-  view.panel.querySelector('[data-hero-tab="worn"]').click()
-  view.panel.querySelector('[data-hero-slot="17"]').click()
-  if (opens) {
-    expect(view.command).toHaveBeenCalledExactlyOnceWith(62, 17)
-  } else {
-    expect(view.command).not.toHaveBeenCalled()
-    expect(view.panel.querySelector('[data-hero-move]').disabled).toBe(true)
-  }
-})
+])(
+  'uses the native spellbook command for $name',
+  async ({ owned, turn, opens }) => {
+    const view = mountView('en')
+    const state = sampleState({ turn })
+    state.heroWindow.owned = owned
+    state.heroWindow.slots.push({ slot: 17, name: 'Spellbook', icon: 12 })
+    view.equipment.update(state)
+    await openWorn(view)
+    await view.player.press(/Spellbook$/u)
+    if (opens) {
+      expect(view.command).toHaveBeenCalledExactlyOnceWith(62, 17)
+    } else {
+      expect(view.command).not.toHaveBeenCalled()
+      expect(view.player.button('Move').disabled).toBe(true)
+    }
+  },
+)
 
 it.each([
-  { field: 'canAssemble', commandValue: '0' },
-  { field: 'canDisassemble', commandValue: '1' },
+  { field: 'canAssemble', action: 'Assemble' },
+  { field: 'canDisassemble', action: 'Disassemble' },
 ])(
   'locks artifact action $field when the turn ends',
-  ({ field, commandValue }) => {
+  async ({ field, action }) => {
     const view = mountView('en')
     const state = sampleState()
     state.heroWindow.slots[0][field] = true
     view.equipment.update(state)
-    view.panel.querySelector('[data-hero-slot="14"]').click()
-    const selector = `[data-hero-combine="${commandValue}"]`
-    expect(view.panel.querySelector(selector).disabled).toBe(false)
+    await view.player.press(/Ammo Cart$/u)
+    expect(view.player.button(action).disabled).toBe(false)
 
     view.equipment.update({ ...state, turn: false })
-    const action = view.panel.querySelector(selector)
-    expect(action.disabled).toBe(true)
-    action.click()
+    expect(view.player.button(action).disabled).toBe(true)
+    await view.player.press(action)
     expect(view.command).not.toHaveBeenCalled()
   },
 )
 
-it('keeps the requested troop selected until the native engine confirms deployment', () => {
+it('keeps the requested troop selected until the native engine confirms deployment', async () => {
   const view = mountView('en')
   view.equipment.update({ mode: 'map', turn: true })
   view.equipment.showDeployment(1)
   expect(view.command.mock.calls).toEqual([[55]])
-  expect(view.root.querySelector('.troop-deployment-page')).toBeNull()
+  expect(deploymentPage()).toBeNull()
   view.equipment.update({ mode: 'dialog', turn: true })
-  expect(view.root.querySelector('.troop-deployment-page')).toBeNull()
+  expect(deploymentPage()).toBeNull()
 
   const troopDeployment = {
     heroId: 7,
@@ -304,13 +309,13 @@ it('keeps the requested troop selected until the native engine confirms deployme
     targets: [{ direction: 0, x: 4, y: 5, available: true }],
   }
   view.equipment.update(sampleState({ troopDeployment }))
-  const deployment = view.root.querySelector('.troop-deployment-page')
-  expect(deployment.querySelector('[data-deploy-troop]').value).toBe('1')
+  const deployment = deploymentPage()
+  expect(within(deployment).getByRole('combobox').value).toBe('1')
   expect(view.equipment.paint(document.createElement('canvas'))).toBe(true)
 
-  deployment.querySelector('[data-deploy-direction="0"]').click()
-  const confirm = deployment.querySelector('[data-deploy-confirm]')
-  confirm.click()
+  await view.player.press('N · 4, 5')
+  const confirm = view.player.button('Leave troops here')
+  await view.player.user.click(confirm)
   expect(view.command).toHaveBeenLastCalledWith(110, 7, 1, 1, 0, 0)
   view.equipment.update(sampleState({ troopDeployment }))
   expect(deployment.isConnected).toBe(true)

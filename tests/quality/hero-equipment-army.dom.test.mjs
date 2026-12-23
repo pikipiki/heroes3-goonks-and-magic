@@ -1,15 +1,33 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import {
+  armySlots,
+  pasteQuantity,
+  quantity,
+  setupArmyEquipment,
+  splitToggle,
+} from './hero-equipment-army-fixtures.mjs'
 import { armyState } from './hero-equipment-variant-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
-it('keeps the classic view active across native updates and restores the current army in mobile view', () => {
+const button = (name) => screen.getByRole('button', { name })
+const press = (name) => userEvent.click(button(name))
+const heroSheet = () => screen.getByRole('region', { name: 'Hero equipment' })
+const chooseManagement = () =>
+  playerControls(heroSheet()).choose(
+    heroSheet(),
+    /^(?:Manage troop|Gérer la troupe)$/u,
+  )
+const openArmy = () => press(/^(?:Army|Armée) · /u)
+
+it('keeps the classic view active across native updates and restores the current army in mobile view', async () => {
   const { panel, equipment, command } = setupArmyEquipment()
   const troop = { id: 2, name: 'Archer', count: 10 }
   const state = armyState([troop], { owned: true })
   equipment.update(state)
   const { dataset } = panel.closest('main')
-  panel.querySelector('[data-hero-tab="army"]').click()
-  panel.querySelector('[data-hero-classic]').click()
+  await openArmy()
+  await press('Classic')
   expect(panel.isConnected).toBe(false)
   expect(dataset.heroView).toBe('classic')
 
@@ -23,13 +41,11 @@ it('keeps the classic view active across native updates and restores the current
   equipment.showMobile()
   expect(panel.isConnected).toBe(true)
   expect(dataset.heroView).toBe('mobile')
-  expect(
-    panel.querySelector('[data-army-slot="0"]').getAttribute('aria-label'),
-  ).toBe('Archer × 7')
+  expect(armySlots()[0].getAttribute('aria-label')).toBe('Archer × 7')
   expect(command).not.toHaveBeenCalled()
 })
 
-it('manages hero army tab, incremental updates, swaps, splits, details and upgrade-all', () => {
+it('manages hero army tab, incremental updates, swaps, splits, details and upgrade-all', async () => {
   const { panel, equipment, command, notify, onManage, onUpgradeAll } =
     setupArmyEquipment('fr')
   const makeState = (slots) => ({
@@ -51,35 +67,31 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
   equipment.update(makeState([pikemen, archers, null, null, null, null, null]))
   equipment.showArmy()
 
-  panel.querySelector('[data-hero-upgrade-all]').click()
+  await press(/^(?:Upgrade all|Tout améliorer)$/u)
   expect(onUpgradeAll).toHaveBeenCalledWith(5)
 
-  const firstSlot = panel.querySelector('[data-army-slot="0"]')
-  firstSlot.focus()
-  firstSlot.click()
-  panel.querySelector('[data-hero-manage-troops]').click()
+  await press('Pikeman × 10')
+  await chooseManagement()
   expect(onManage).toHaveBeenCalledWith(5, 0)
-  panel.querySelector('[data-hero-army-details]').click()
+  await press(/Details|Fiche/u)
   expect(command).toHaveBeenCalledWith(41, 5, 0)
 
-  const splitCheck = panel.querySelector('#hero-army-split')
-  splitCheck.checked = true
-  splitCheck.dispatchEvent(new Event('change', { bubbles: true }))
-  panel.querySelector('[data-hero-split-delta="1"]').click()
-  panel.querySelector('[data-hero-split-delta="-1"]').click()
-  const splitInput = panel.querySelector('#hero-army-split-num')
-  splitInput.value = '3'
-  splitInput.dispatchEvent(new Event('input', { bubbles: true }))
+  await userEvent.click(splitToggle())
+  await press('+')
+  expect(quantity().value).toBe('6')
+  await press('−')
+  expect(quantity().value).toBe('5')
+  await pasteQuantity('3')
 
-  panel.querySelector('[data-army-slot="1"]').click()
+  await userEvent.click(armySlots()[1])
   expect(notify).toHaveBeenCalledWith(
     'Choisis un emplacement libre pour scinder.',
   )
-  panel.querySelector('[data-army-slot="2"]').click()
+  await userEvent.click(armySlots()[2])
   expect(command).toHaveBeenCalledWith(11, 5, 0, 5, 2, 3)
 
-  panel.querySelector('[data-army-slot="0"]').click()
-  panel.querySelector('[data-army-slot="1"]').click()
+  await userEvent.click(armySlots()[0])
+  await userEvent.click(armySlots()[1])
   expect(command).toHaveBeenCalledWith(10, 5, 0, 5, 1, 0)
 
   equipment.update(
@@ -93,18 +105,18 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
       null,
     ]),
   )
-  const portrait = () =>
-    panel.querySelector('[data-army-slot="0"] .hero-army-slot-art')
+  const portrait = () => armySlots()[0].firstElementChild
   const commandsBeforeSelection = command.mock.calls.length
-  portrait().click()
+  await userEvent.click(portrait())
   expect(panel.dataset.armySelected).toBe('true')
-  portrait().click()
+  await userEvent.click(portrait())
   expect(panel.dataset.armySelected).toBe('false')
   expect(command.mock.calls).toHaveLength(commandsBeforeSelection)
-  portrait().click()
-  panel.querySelector('[data-hero-army-details]').click()
+  await userEvent.click(portrait())
+  await press(/Details|Fiche/u)
   expect(command).toHaveBeenCalledWith(41, 5, 0)
-  panel.querySelector('[data-hero-troop-equipment]').click()
+  const player = playerControls(panel)
+  await player.choose(panel, 'Objets de troupe')
 })
 
 it.each([
@@ -112,8 +124,8 @@ it.each([
   ['fr', 'Choisis un emplacement libre pour scinder.'],
 ])(
   'waits for native counts when merging and splitting stacks in %s',
-  (language, invalidTargetMessage) => {
-    const { panel, equipment, command, notify } = setupArmyEquipment(language)
+  async (language, invalidTargetMessage) => {
+    const { equipment, command, notify } = setupArmyEquipment(language)
     const archer = { id: 2, name: 'Archer', count: 10 }
     const makeState = (firstCount, secondCount) => ({
       mode: 'hero',
@@ -131,22 +143,22 @@ it.each([
         },
       ],
     })
-    const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
+    const slot = (number) => armySlots()[number]
     equipment.showArmy()
     equipment.update(makeState(10, 4))
-    slot(0).click()
-    slot(1).click()
+    await userEvent.click(slot(0))
+    await userEvent.click(slot(1))
     expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
     expect(slot(1).getAttribute('aria-label')).toBe('Archer × 4')
 
     command.mockClear()
     equipment.update(makeState(6, 8))
-    slot(0).click()
-    panel.querySelector('#hero-army-split').click()
-    slot(2).click()
+    await userEvent.click(slot(0))
+    await userEvent.click(splitToggle())
+    await userEvent.click(slot(2))
     expect(notify).toHaveBeenCalledExactlyOnceWith(invalidTargetMessage)
     expect(command).not.toHaveBeenCalled()
-    slot(1).click()
+    await userEvent.click(slot(1))
     expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 1, 3)
     expect(slot(1).getAttribute('aria-label')).toBe('Archer × 8')
     equipment.update(makeState(3, 11))
@@ -154,7 +166,7 @@ it.each([
   },
 )
 
-it('opens unowned hero-for-hire on skills tab and queues showDeployment from map mode', () => {
+it('opens unowned hero-for-hire on skills tab and queues showDeployment from map mode', async () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
 
   equipment.update({ mode: 'map' })
@@ -192,15 +204,15 @@ it('opens unowned hero-for-hire on skills tab and queues showDeployment from map
   })
   expect(panel.dataset.inventory).toBe('skills')
   expect(panel.textContent).toContain('TUM bonus during combat only')
-  panel.querySelector('[data-hero-tab="army"]').click()
-  panel.querySelector('[data-army-slot="0"]').click()
-  panel.querySelector('[data-army-slot="0"]').click()
+  await openArmy()
+  await userEvent.click(armySlots()[0])
+  await userEvent.click(armySlots()[0])
   expect(command).toHaveBeenCalledWith(41, 9, 0)
   equipment.showDeployment(0)
 })
 
-it('inspects the candidate’s own troops when the native hero record has no ID', () => {
-  const { panel, equipment, command, onManage, onUpgradeAll } =
+it('inspects the candidate’s own troops when the native hero record has no ID', async () => {
+  const { equipment, command, onManage, onUpgradeAll } =
     setupArmyEquipment('fr')
   const candidateArmy = {
     id: 12,
@@ -221,26 +233,25 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
     ],
   }
   equipment.update(state)
-  panel.querySelector('[data-hero-tab="army"]').click()
+  await openArmy()
 
-  const firstSlot = panel.querySelector('[data-army-slot="0"]')
+  const firstSlot = armySlots()[0]
   expect(firstSlot.getAttribute('aria-label')).toBe('Archer × 4')
-  firstSlot.click()
-  expect(panel.querySelector('#hero-army-split').disabled).toBe(true)
-  expect(panel.querySelector('[data-hero-manage-troops]')).toBeNull()
-  panel.querySelector('[data-army-slot="1"]').click()
+  await userEvent.click(firstSlot)
+  expect(splitToggle().disabled).toBe(true)
+  expect(screen.queryByText('Gérer la troupe')).toBeNull()
+  await userEvent.click(armySlots()[1])
   expect(firstSlot.getAttribute('aria-pressed')).toBe('true')
   expect(command).not.toHaveBeenCalled()
   expect(onManage).not.toHaveBeenCalled()
   expect(onUpgradeAll).not.toHaveBeenCalled()
 
-  firstSlot.querySelector('.hero-army-slot-art').click()
+  await userEvent.click(within(firstSlot).getByText('× 4'))
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 
-it('splits the named hero’s army when an older native snapshot omits the hero ID', () => {
-  const { panel, equipment, command, onManage, onUpgradeAll } =
-    setupArmyEquipment()
+it('splits the named hero’s army when an older native snapshot omits the hero ID', async () => {
+  const { equipment, command, onManage, onUpgradeAll } = setupArmyEquipment()
   equipment.showArmy()
   equipment.update({
     mode: 'hero',
@@ -256,24 +267,22 @@ it('splits the named hero’s army when an older native snapshot omits the hero 
     ],
   })
 
-  panel.querySelector('[data-hero-upgrade-all]').click()
+  await press(/^(?:Upgrade all|Tout améliorer)$/u)
   expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(12)
-  panel.querySelector('[data-army-slot="0"]').click()
-  panel.querySelector('[data-hero-manage-troops]').click()
+  await userEvent.click(armySlots()[0])
+  await chooseManagement()
   expect(onManage).toHaveBeenCalledExactlyOnceWith(12, 0)
-  panel.querySelector('#hero-army-split').click()
-  panel.querySelector('[data-hero-split-delta="1"]').click()
-  const quantity = panel.querySelector('#hero-army-split-num')
-  expect(quantity.value).toBe('6')
-  quantity.value = '7'
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  panel.querySelector('[data-army-slot="1"]').click()
+  await userEvent.click(splitToggle())
+  await press('+')
+  expect(quantity().value).toBe('6')
+  await pasteQuantity('7')
+  await userEvent.click(armySlots()[1])
 
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 12, 0, 12, 1, 7)
 })
 
-it('preserves the valid split quantity across invalid edits and stops splitting when the turn ends', () => {
-  const { panel, equipment, command, onManage } = setupArmyEquipment()
+it('preserves the valid split quantity across invalid edits and stops splitting when the turn ends', async () => {
+  const { equipment, command, onManage } = setupArmyEquipment()
   const state = {
     mode: 'hero',
     turn: true,
@@ -290,29 +299,26 @@ it('preserves the valid split quantity across invalid edits and stops splitting 
       },
     ],
   }
-  const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
-  const split = () => panel.querySelector('#hero-army-split')
+  const slot = (number) => armySlots()[number]
   equipment.showArmy()
   equipment.update(state)
-  slot(0).click()
-  split().click()
-  const amount = panel.querySelector('#hero-army-split-num')
-  for (const value of ['3', '0', '2.5', '10', '']) {
-    amount.value = value
-    amount.dispatchEvent(new Event('input', { bubbles: true }))
-  }
-  slot(2).click()
+  await userEvent.click(slot(0))
+  await userEvent.click(splitToggle())
+  for (const amount of ['3', '0', '2.5', '10']) await pasteQuantity(amount)
+  expect(quantity().value).toBe('10')
+  await userEvent.clear(quantity())
+  await userEvent.click(slot(2))
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 21, 0, 21, 2, 3)
 
   command.mockClear()
   equipment.update({ ...state, turn: false })
-  slot(0).click()
-  slot(1).click()
+  await userEvent.click(slot(0))
+  await userEvent.click(slot(1))
   expect(slot(1).getAttribute('aria-pressed')).toBe('true')
-  expect(split().disabled).toBe(true)
-  expect(panel.querySelector('[data-hero-manage-troops]').disabled).toBe(true)
+  expect(splitToggle().disabled).toBe(true)
+  expect(button('Gérer la troupe').disabled).toBe(true)
   expect(onManage).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
-  panel.querySelector('[data-hero-army-details]').click()
+  await press(/Details|Fiche/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 1)
 })

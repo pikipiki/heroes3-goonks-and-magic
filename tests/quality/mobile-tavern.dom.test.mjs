@@ -1,6 +1,8 @@
+import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const portraits = vi.hoisted(() => ({
   hdCreaturePortrait: vi.fn(({ key }) =>
@@ -68,64 +70,70 @@ function mountTavern() {
     pointer,
     tavern,
     get panel() {
-      return root.querySelector('.mobile-tavern')
+      return screen.queryByRole('region', { name: /^(?:Tavern|Taverne)$/u })
+    },
+    player: playerControls(root),
+    get status() {
+      return within(this.panel).queryByRole('status')
+    },
+    get heroes() {
+      return within(this.panel).queryAllByRole('article')
     },
   }
 }
 
-it('renders heroes, cost, extras and sends tavern commands', () => {
+const portraitCanvas = (hero) =>
+  within(hero).getByRole('heading').parentElement.previousElementSibling
+const perHero = /gold per hero|or par héros/u
+
+it('renders heroes, cost, extras and sends tavern commands', async () => {
   const view = mountTavern()
   view.tavern.update({ mode: 'map' })
   expect(view.panel).toBeNull()
   view.tavern.update(tavernState())
   expect(view.root.hasAttribute('data-mobile-tavern')).toBe(true)
-  expect(view.panel.querySelector('.tavern-cost').textContent).toMatch(
+  expect(within(view.panel).getByText(perHero).textContent).toMatch(
     /2,500 gold per hero/,
   )
-  expect(view.panel.querySelectorAll('.tavern-hero')).toHaveLength(3)
-  expect(view.panel.querySelector('.tavern-hero p').textContent).toBe(
+  expect(view.heroes).toHaveLength(3)
+  expect(within(view.heroes[0]).getByRole('paragraph').textContent).toBe(
     'Knight · Lv. 3',
   )
-  expect(view.panel.querySelector('[data-tavern-recruit="1"]').disabled).toBe(
-    true,
-  )
-  expect(view.panel.querySelector('.tavern-status')).toBeNull()
-  view.panel.querySelector('[data-tavern-close]').click()
+  expect(view.player.button('Recruit Orrin <&>').disabled).toBe(true)
+  expect(view.status).toBeNull()
+  await view.player.press('Close')
   expect(view.command).toHaveBeenLastCalledWith(40)
-  view.panel.querySelector('[data-tavern-equipment="2"]').click()
+  await view.player.press('Equipment of Mystery')
   expect(view.command).toHaveBeenLastCalledWith(72, 2)
-  view.panel.querySelector('[data-tavern-recruit="0"]').click()
+  await view.player.press('Recruit Goonk Guardian')
   expect(view.command).toHaveBeenLastCalledWith(86, 0, 12)
-  view.panel.querySelector('[data-tavern-extra="thievesGuild"]').click()
+  await view.player.press('Thieves’ Guild')
   expect(view.pointer).toHaveBeenLastCalledWith({ x: 25, y: 25 }, 1)
-  view.panel.querySelector('[data-tavern-extra="invite"]').click()
+  await view.player.press('Invite a hero')
   expect(view.pointer).toHaveBeenLastCalledWith({ x: 120, y: 210 }, 1)
-  view.panel.querySelector('[data-ui-accordion]').open = true
+  const rumor = () => view.player.button('Rumor').getAttribute('aria-expanded')
+  expect(rumor()).toBe('false')
+  await view.player.press('Rumor')
   view.tavern.update(tavernState({ turn: false }))
-  expect(view.panel.querySelector('[data-ui-accordion]').open).toBe(true)
-  expect(view.panel.querySelector('.tavern-status').textContent).toBe(
-    'You can recruit on your turn.',
-  )
+  expect(rumor()).toBe('true')
+  expect(within(view.panel).getByText('Gold "near" the lake')).toBeTruthy()
+  expect(view.status.textContent).toBe('You can recruit on your turn.')
   view.tavern.update(tavernState({ turn: false }))
   expect(view.command).toHaveBeenCalledTimes(3)
 })
 
-it('guards stale buttons and explains unavailable recruitment in French', () => {
+it('guards stale buttons and explains unavailable recruitment in French', async () => {
   localeSession.language = 'fr'
   const view = mountTavern()
   view.tavern.update(
     tavernState({}, { canRecruit: false, recruitReason: 'Pas de place' }),
   )
-  expect(view.panel.querySelector('.tavern-cost').textContent).toMatch(
+  expect(within(view.panel).getByText(perHero).textContent).toMatch(
     /2 500 or par héros/,
   )
-  expect(view.panel.querySelector('.tavern-status').textContent).toBe(
-    'Pas de place',
-  )
+  expect(view.status.textContent).toBe('Pas de place')
   view.tavern.update(tavernState({}, { canRecruit: false }))
-  expect(view.panel.querySelector('.tavern-status').textContent).toBe(
-    'Recrutement indisponible.',
-  )
+  expect(view.status.textContent).toBe('Recrutement indisponible.')
   const stale = (attributes) => {
     const button = document.createElement('button')
     for (const [name, value] of Object.entries(attributes))
@@ -142,28 +150,29 @@ it('guards stale buttons and explains unavailable recruitment in French', () => 
   view.tavern.update(
     tavernState({}, { thievesGuild: undefined, invite: undefined, rumor: '' }),
   )
-  expect(view.panel.querySelector('.tavern-extras')).toBeNull()
+  expect(within(view.panel).queryByRole('contentinfo')).toBeNull()
+  expect(view.player.findButton('Inviter un héros')).toBeNull()
   stale({ 'data-tavern-extra': 'invite' })
-  view.panel.querySelector('h2').click()
+  await view.player.user.click(
+    within(view.panel).getByRole('heading', { name: 'Taverne' }),
+  )
   view.tavern.update(
     tavernState({ tavernHeroes: {} }, { cost: undefined, canRecruit: false }),
   )
-  expect(view.panel.querySelector('.tavern-heroes').textContent).toMatch(
-    /Aucun héros à recruter/,
-  )
-  expect(view.panel.querySelector('.tavern-status')).toBeNull()
-  expect(view.panel.querySelector('.tavern-cost')).toBeNull()
+  expect(
+    within(view.panel).getByLabelText('Héros à recruter').textContent,
+  ).toMatch(/Aucun héros à recruter/)
+  expect(view.status).toBeNull()
+  expect(within(view.panel).queryByText(perHero)).toBeNull()
   view.tavern.update({ ...tavernState(), tavern: undefined })
-  expect(view.panel.querySelector('[data-tavern-recruit="0"]').disabled).toBe(
-    true,
-  )
+  expect(view.player.button('Recruter Goonk Guardian').disabled).toBe(true)
   const closedPanel = view.panel
-  const previousClose = closedPanel.querySelector('[data-tavern-close]')
+  const previousClose = view.player.button('Fermer')
   view.tavern.update({ mode: 'map', tavern: {} })
   expect(view.panel).toBeNull()
   view.tavern.update(tavernState())
   expect(view.panel).not.toBe(closedPanel)
-  previousClose.click()
+  await view.player.user.click(previousClose)
   expect(view.command).not.toHaveBeenCalled()
   expect(view.pointer).not.toHaveBeenCalled()
 })
@@ -176,7 +185,7 @@ it('paints HD portraits or native crops at the display density', () => {
   const context = { clearRect: vi.fn(), drawImage: vi.fn() }
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
   view.tavern.update(tavernState({ turn: false }))
-  const canvases = [...view.panel.querySelectorAll('canvas')]
+  const canvases = view.heroes.map(portraitCanvas)
   for (const canvas of canvases) {
     Object.defineProperty(canvas, 'clientWidth', {
       configurable: true,

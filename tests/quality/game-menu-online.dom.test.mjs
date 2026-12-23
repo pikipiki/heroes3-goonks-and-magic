@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
-import { menuPlayer } from './game-menu-player-fixtures.mjs'
+import { menuPlayer } from './game-menu-pages-fixtures.mjs'
 
 const hostedConfig = {
   endpoint: 'https://hosted.example.test',

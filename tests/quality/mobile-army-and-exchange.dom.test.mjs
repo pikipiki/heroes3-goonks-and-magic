@@ -1,32 +1,26 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { failImage } from './browser-signal-fixtures.mjs'
+import { armySlot, statusMatching } from './mobile-user-fixtures.mjs'
 import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+  closeGame,
+  receiveGameState,
+  openGame,
+} from './mobile-game-fixtures.mjs'
 
 let env
 let root
+let navigation
+let scene
+let player
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  env = installMobileEnv()
-  vi.stubGlobal('CSS', { escape: String })
-  await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
-  setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  ;({ env, root, navigation, scene, player } = await openGame({
+    prepare: () => vi.stubGlobal('CSS', { escape: String }),
+  }))
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  env.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(env))
 
 const towns = [
   { index: 4, name: 'Sainte-Croix' },
@@ -40,47 +34,46 @@ const armies = [
 ]
 const town = { mode: 'town', turn: true, armyTownId: 7, armies }
 
-function closePanel() {
-  root.querySelector('[data-ui="close-sheet"]').click()
-}
+const sheet = () => screen.getByRole('dialog')
+const closePanel = () =>
+  player.user.click(within(sheet()).getByRole('button', { name: 'Fermer' }))
 
-function receiveState(state) {
-  sendState(state, env)
-  vi.advanceTimersByTime(450)
-  env.runFrame(500)
-  env.runFrame(520)
-}
+const receiveState = (state) => receiveGameState(env, state)
 
-function chooseTown(action, name) {
-  root.querySelector(`[data-ui="${action}"]`).click()
-  const options = [...root.querySelectorAll('.sheet-body .mobile-card')]
+async function chooseTown(name) {
+  const options = within(sheet()).getAllByRole('button', {
+    name: /^(?:Sainte-Croix|Steadwick)$/u,
+  })
   expect(options.map((option) => option.textContent)).toEqual(
     towns.map((entry) => entry.name),
   )
-  options.find((option) => option.textContent === name).click()
+  await player.pressKey(within(sheet()).getByRole('button', { name }))
 }
 
-function armySlot(army, slot) {
-  return root.querySelector(`[data-army="${army}"][data-slot="${slot}"]`)
-}
+const notice = (message) => statusMatching(root, message)
+const enterTowns = () => player.choose(navigation, 'Villes')
+const openArmies = () => player.choose(navigation, 'Armées')
+const startExchange = () => player.choose(navigation, 'Échanger')
 
-it('distinguishes entering a selected castle from centering the map on it', () => {
+it('distinguishes entering a selected castle from centering the map on it', async () => {
   receiveState(map)
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
-  chooseTown('towns', 'Steadwick')
+  await enterTowns()
+  await chooseTown('Steadwick')
   expect(command).toHaveBeenCalledExactlyOnceWith(5, 7, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 
   command.mockClear()
-  chooseTown('center-town', 'Sainte-Croix')
+  await player.press('Recentrer sur le château')
+  await chooseTown('Sainte-Croix')
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 4, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 
   vi.advanceTimersByTime(2000)
   receiveState({ ...map, towns: [towns[1]] })
   command.mockClear()
-  root.querySelector('[data-ui="towns"]').click()
+  await enterTowns()
   expect(command).toHaveBeenCalledExactlyOnceWith(5, 7, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 
@@ -88,61 +81,63 @@ it('distinguishes entering a selected castle from centering the map on it', () =
     receiveState(town)
     receiveState({ ...map, towns: emptyTowns })
     command.mockClear()
-    root.querySelector('[data-ui="towns"]').click()
-    expect(root.querySelector('.sheet-body').textContent).toContain(
-      'Aucun élément disponible',
-    )
+    await enterTowns()
+    expect(within(sheet()).getByText(/Aucun élément disponible/u)).toBeTruthy()
     expect(command).not.toHaveBeenCalled()
-    closePanel()
+    await closePanel()
   }
 })
 
-it('rechecks the chosen exchange partner against the current engine state', () => {
+it('rechecks the chosen exchange partner against the current engine state', async () => {
   const partners = [
     { id: 9, name: 'Orrin' },
     { id: 13, name: 'Cuthbert' },
   ]
   const command = env.runtime._vcmiMobileCommand
   receiveState({ ...map, exchangePartners: partners })
-  root.querySelector('[data-ui="hero-exchange"]').click()
-  const obsolete = root.querySelector('.sheet-body .mobile-card')
+  await startExchange()
+  const obsolete = within(sheet()).getByRole('button', { name: 'Orrin' })
   receiveState({ ...map, exchangePartners: partners.slice(1) })
   command.mockClear()
-  obsolete.click()
+  await player.pressKey(obsolete)
   expect(command).not.toHaveBeenCalled()
   expect(root.dataset.sheet).toBeUndefined()
 
   receiveState({ ...map, exchangePartners: partners })
-  root.querySelector('[data-ui="hero-exchange"]').click()
-  root.querySelectorAll('.sheet-body .mobile-card')[1].click()
+  await startExchange()
+  await player.pressKey(
+    within(sheet()).getByRole('button', { name: 'Cuthbert' }),
+  )
   expect(command).toHaveBeenCalledExactlyOnceWith(91, 13, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 })
 
-it('drops an exchange choice when the turn ends before the player selects it', () => {
+it('drops an exchange choice when the turn ends before the player selects it', async () => {
   const partners = [
     { id: 9, name: 'Orrin' },
     { id: 13, name: 'Cuthbert' },
   ]
   receiveState({ ...map, exchangePartners: partners })
-  root.querySelector('[data-ui="hero-exchange"]').click()
-  const option = root.querySelector('.sheet-body .mobile-card')
+  await startExchange()
+  const [option] = within(sheet()).getAllByRole('button', {
+    name: /^(?:Orrin|Cuthbert)$/u,
+  })
   expect(option.textContent).toBe('Orrin')
 
   receiveState({ ...map, turn: false, exchangePartners: partners })
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
-  option.click()
+  await player.pressKey(option)
   expect(command).not.toHaveBeenCalled()
   expect(root.dataset.sheet).toBeUndefined()
 
   receiveState({ ...map, exchangePartners: [partners[0]] })
-  root.querySelector('[data-ui="hero-exchange"]').click()
+  await startExchange()
   expect(command).toHaveBeenCalledExactlyOnceWith(91, 9, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 })
 
-it('routes the hero army’s management action to native deployment on confirmation', () => {
+it('routes the hero army’s management action to native deployment on confirmation', async () => {
   receiveState(map)
   const command = env.runtime._vcmiMobileCommand
   const heroId = 7
@@ -163,27 +158,31 @@ it('routes the hero army’s management action to native deployment on confirmat
     },
   }
   receiveState(initial)
-  const hero = root.querySelector('.hero-equipment-page')
-  hero.querySelector('[data-hero-tab=army]').click()
-  hero.querySelector('[data-army-slot="0"]').click()
+  const hero = within(root).getByRole('region', { name: 'Hero equipment' })
+  await player.press(/^Armée · /u)
+  await player.press('Piquier × 8')
   command.mockClear()
-  hero.querySelector('[data-hero-manage-troops]').click()
+  await player.press('Gérer la troupe')
 
-  const actions = root.querySelector('.troop-actions-page')
-  const leave = actions.querySelector('[data-troop-action=leave]')
+  const actions = screen.getByRole('dialog')
+  const leave = within(actions).getByRole('button', {
+    name: /Laisser sur la carte/u,
+  })
   expect(leave.disabled).toBe(false)
-  leave.click()
+  await player.user.click(leave)
   expect(actions.isConnected).toBe(false)
   expect(command).not.toHaveBeenCalled()
 
-  const deployment = root.querySelector('.troop-deployment-page')
-  const confirm = deployment.querySelector('[data-deploy-confirm]')
+  const deployment = screen.getByRole('dialog')
+  const tile = (position) =>
+    within(deployment).getByRole('button', { name: position })
+  const confirm = within(deployment).getByRole('button', {
+    name: 'Laisser la troupe ici',
+  })
   expect(confirm.disabled).toBe(true)
-  expect(deployment.querySelector('[data-deploy-direction="1"]').disabled).toBe(
-    true,
-  )
-  deployment.querySelector('[data-deploy-direction="0"]').click()
-  confirm.click()
+  expect(tile(/6, 4$/u).disabled).toBe(true)
+  await player.user.click(tile(/5, 4$/u))
+  await player.user.click(confirm)
   expect(command).toHaveBeenCalledExactlyOnceWith(110, heroId, 0, 1, 0, 0)
 
   const confirmed = structuredClone(initial)
@@ -191,12 +190,13 @@ it('routes the hero army’s management action to native deployment on confirmat
   confirmed.armies[0].slots[0].count = 7
   receiveState(confirmed)
   expect(deployment.isConnected).toBe(false)
-  expect(hero.querySelector('[data-army-slot="0"]').textContent).toContain('7')
+  expect(
+    within(hero).getByRole('button', { name: 'Piquier × 7' }).textContent,
+  ).toContain('7')
 })
 
-it('waits for the native window token before painting the new map frame', () => {
+it('waits for the native window token before painting the new map frame', async () => {
   vi.stubGlobal('goonkNativeWindowToken', 21)
-  const scene = root.querySelector('#mobile-scene')
   const context = scene.getContext('2d')
   try {
     context.drawImage.mockClear()
@@ -221,7 +221,7 @@ it('waits for the native window token before painting the new map frame', () => 
   }
 })
 
-it('uses the HD canvas for Adibou and falls back when a native portrait fails', () => {
+it('uses the HD canvas for Adibou and falls back when a native portrait fails', async () => {
   receiveState(map)
   const adibou = { ...pikeman, id: 190, key: 'goonk:adibou', name: 'Adibou' }
   const nativeUnit = { ...pikeman, key: 'custom:guard', name: 'Guard' }
@@ -232,32 +232,28 @@ it('uses the HD canvas for Adibou and falls back when a native portrait fails', 
     heroWindow: hero,
     armies: [{ id: hero.id, slots: [adibou, nativeUnit] }],
   })
-  root.querySelector('[data-hero-tab="army"]').click()
-  const selectedArmy = root.querySelector('.hero-equipment-page')
-  const adibouCard = selectedArmy.querySelector('[data-army-slot="0"]')
-  const guardCard = selectedArmy.querySelector('[data-army-slot="1"]')
-  expect(adibouCard.querySelector('canvas').getAttribute('aria-label')).toBe(
-    'Adibou',
-  )
-  expect(adibouCard.querySelector('img')).toBeNull()
-  const picture = guardCard.querySelector('img[data-native-portrait]')
+  await player.press(/^Armée · /u)
+  const adibouCard = player.button('Adibou × 8')
+  const guardCard = player.button('Guard × 8')
+  expect(within(adibouCard).getByLabelText('Adibou').tagName).toBe('CANVAS')
+  expect(within(adibouCard).queryByAltText(/./u)).toBeNull()
+  const picture = within(guardCard).getByAltText('Guard')
   expect(picture.getAttribute('src')).toBe('/assets/sprites2x/pikeman.png')
-  picture.dispatchEvent(new Event('error'))
+  failImage(picture)
   expect(picture.isConnected).toBe(false)
-  expect(guardCard.querySelector('canvas').getAttribute('aria-label')).toBe(
-    'Guard',
-  )
+  expect(within(guardCard).getByLabelText('Guard').tagName).toBe('CANVAS')
 })
 
-it('keeps the army panel and restores focus after the engine confirms a move', () => {
+it('keeps the army panel and restores focus after the engine confirms a move', async () => {
   receiveState(town)
-  root.querySelector('[data-ui="army"]').click()
+  await openArmies()
   const command = env.runtime._vcmiMobileCommand
-  const panel = root.querySelector('.sheet-body').firstElementChild
-  const dialog = root.querySelector('.mobile-sheet')
+  const dialog = sheet()
+  const garrison = within(dialog).getByRole('region', { name: 'Garnison' })
   command.mockClear()
-  armySlot(0, 0).click()
-  armySlot(1, 2).click()
+  await player.user.click(armySlot('Garnison', 1))
+  const destination = armySlot('Catherine', 3)
+  await player.user.click(destination)
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 0, 0, 1, 2, 0)
   expect(dialog.getAttribute('aria-busy')).toBe('true')
 
@@ -268,67 +264,69 @@ it('keeps the army panel and restores focus after the engine confirms a move', (
       { ...armies[1], slots: [null, null, pikeman] },
     ],
   })
-  expect(root.querySelector('.sheet-body').firstElementChild).toBe(panel)
+  expect(within(dialog).getByRole('region', { name: 'Garnison' })).toBe(
+    garrison,
+  )
   expect(dialog.hasAttribute('aria-busy')).toBe(false)
-  expect(document.activeElement).toBe(armySlot(1, 2))
-  expect(armySlot(1, 2).textContent).toContain('Piquier')
-  closePanel()
+  expect(armySlot('Catherine', 3)).toBe(destination)
+  expect(document.activeElement).toBe(destination)
+  expect(destination.textContent).toContain('Piquier')
+  await closePanel()
 })
 
-it('reports when the engine fails to acknowledge a bulk transfer or a move', () => {
+it('reports when the engine fails to acknowledge a bulk transfer or a move', async () => {
   receiveState(town)
-  root.querySelector('[data-ui="army"]').click()
-  const dialog = root.querySelector('.mobile-sheet')
+  await openArmies()
+  const dialog = sheet()
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
-  root.querySelectorAll('.army-transfer-all')[1].click()
+  await player.press('Tout transférer : Garnison → Catherine')
   expect(command).toHaveBeenCalledExactlyOnceWith(58, 0, 1, 0, 0, 0)
   expect(dialog.getAttribute('aria-busy')).toBe('true')
   vi.advanceTimersByTime(8000)
   expect(dialog.hasAttribute('aria-busy')).toBe(false)
-  expect(root.querySelector('.toast-mobile').textContent).toContain(
-    'Vérifie les emplacements disponibles',
-  )
+  expect(notice(/Vérifie les emplacements disponibles/u)).toBeTruthy()
 
-  armySlot(0, 0).click()
-  armySlot(1, 3).click()
+  await player.user.click(armySlot('Garnison', 1))
+  await player.user.click(armySlot('Catherine', 4))
   expect(command).toHaveBeenLastCalledWith(10, 0, 0, 1, 3, 0)
   vi.advanceTimersByTime(8000)
   expect(dialog.hasAttribute('aria-busy')).toBe(false)
-  expect(root.querySelector('.toast-mobile').textContent).toContain(
-    'Vérifie la destination',
-  )
-  closePanel()
+  expect(notice(/Vérifie la destination/u)).toBeTruthy()
+  await closePanel()
 })
 
-it('replaces the town army when the visiting hero leaves or returns', () => {
+it('replaces the town army when the visiting hero leaves or returns', async () => {
   receiveState(town)
-  root.querySelector('[data-ui="army"]').click()
+  await openArmies()
   const command = env.runtime._vcmiMobileCommand
-  const body = root.querySelector('.sheet-body')
-  const previous = body.querySelector('.army-panel')
-  armySlot(0, 0).click()
-  armySlot(0, 0).focus()
-  expect(armySlot(0, 0).getAttribute('aria-pressed')).toBe('true')
+  const garrison = () => within(sheet()).queryAllByRole('region')
+  const [previous] = garrison()
+  const troop = armySlot('Garnison', 1)
+  await player.user.click(troop)
+  troop.focus()
+  expect(troop.getAttribute('aria-pressed')).toBe('true')
   command.mockClear()
 
   receiveState({ ...town, armies: [armies[0]] })
 
   expect(previous.isConnected).toBe(false)
-  expect(body.querySelectorAll('.army-panel')).toHaveLength(1)
-  expect(body.querySelector('.army-absent')).not.toBeNull()
-  expect(armySlot(1, 0)).toBeNull()
-  expect(body.querySelector('.army-transfer-all').disabled).toBe(true)
-  expect(armySlot(0, 0).getAttribute('aria-pressed')).toBe('false')
-  expect(document.activeElement).toBe(armySlot(0, 0))
+  expect(garrison()).toHaveLength(1)
+  expect(within(sheet()).getByText('Héros en visite')).toBeTruthy()
+  expect(armySlot('Catherine', 1)).toBeNull()
+  expect(player.button('Aucun héros en visite').disabled).toBe(true)
+  expect(armySlot('Garnison', 1).getAttribute('aria-pressed')).toBe('false')
+  expect(document.activeElement).toBe(armySlot('Garnison', 1))
 
   receiveState(town)
 
-  expect(body.querySelectorAll('.army-panel')).toHaveLength(1)
-  expect(body.querySelector('.army-absent')).toBeNull()
-  expect(armySlot(1, 0)).not.toBeNull()
-  expect(body.querySelectorAll('.army-transfer-all')[1].disabled).toBe(false)
-  expect(document.activeElement).toBe(armySlot(0, 0))
+  expect(garrison()).toHaveLength(2)
+  expect(within(sheet()).queryByText('Héros en visite')).toBeNull()
+  expect(armySlot('Catherine', 1)).not.toBeNull()
+  expect(player.button('Tout transférer : Garnison → Catherine').disabled).toBe(
+    false,
+  )
+  expect(document.activeElement).toBe(armySlot('Garnison', 1))
   expect(command).not.toHaveBeenCalled()
-  closePanel()
+  await closePanel()
 })

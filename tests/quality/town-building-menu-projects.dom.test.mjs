@@ -1,12 +1,14 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
-  mountTownMenu,
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
+import { editUnrelatedField, materialField } from './mobile-user-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -65,24 +67,18 @@ it('selects project steps directly, sorts tied prerequisites and clears project 
       },
     ],
   })
-  const view = await mountTownMenu({ initialState: state })
+  const view = await openTownMenu({ initialState: state })
   await view.menu.open()
 
-  view.body.querySelector('[data-building-id="3"]').click()
-  const stepBtn = view.body.querySelector('[data-building-project-step="10"]')
-  stepBtn.focus()
-  stepBtn.click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Fort',
-  )
+  await view.openBuilding('Château')
+  await view.openStep('Fort')
+  expect(view.title('Fort')).toBeTruthy()
 
-  view.body.querySelector('[data-building-project-step="3"]').click()
-  view.sheet.querySelector('[data-building-prerequisite="10"]').click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Fort',
-  )
+  await view.openStep('Château')
+  await view.player.press('Aller à Fort ›')
+  expect(view.title('Fort')).toBeTruthy()
 
-  view.body.querySelector('[data-building-project-step="3"]').click()
+  await view.openStep('Château')
   const readyGoal = {
     ...state,
     buildings: state.buildings.map((item) =>
@@ -93,7 +89,7 @@ it('selects project steps directly, sorts tied prerequisites and clears project 
   }
   view.setState(readyGoal)
   view.menu.update(readyGoal)
-  view.sheet.querySelector('[data-building-action]').click()
+  await view.player.press('Construire')
   const doneGoal = {
     ...readyGoal,
     buildings: readyGoal.buildings.map((item) =>
@@ -153,45 +149,42 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
       },
     ],
   })
-  const view = await mountTownMenu({ initialState: state })
+  const view = await openTownMenu({ initialState: state })
   expect(view.menu.warm({ mode: 'town' })).toHaveLength(8)
   await view.menu.open()
-  expect(
-    view.body.querySelector('.building-card-image').getAttribute('src'),
-  ).toContain('town-hall.png')
+  const [artwork] = within(view.tile('Mystère')).getAllByRole('presentation')
+  expect(artwork.getAttribute('src')).toContain('town-hall.png')
 
-  const locked = view.body.querySelector('.building-locked')
-  locked.open = true
-  locked.dispatchEvent(new Event('toggle'))
+  await view.player.user.click(view.lockedGroup())
   view.setState({ ...state, turn: false })
   view.menu.update({ ...state, turn: false })
   view.setState({ ...state, turn: true })
   view.menu.update({ ...state, turn: true })
-  expect(view.body.querySelector('.building-locked').open).toBe(true)
+  expect(view.lockedGroupOpen()).toBe(true)
 
-  const panel = view.body.querySelector('.building-menu')
-  panel.dispatchEvent(new Event('change', { bubbles: true }))
-  const select = view.body.querySelector('[data-building-category]')
-  select.value = 'Spéciaux'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
+  const panel = view.body.firstElementChild
+  await editUnrelatedField(view.player.user, panel)
+  const category = await materialField(/^Catégorie de bâtiment/u)
+  category.focus()
+  await view.player.user.keyboard('{Enter}')
+  screen.getByRole('option', { name: 'Spéciaux' }).click()
   panel.remove()
   await Promise.resolve()
-  expect(view.body.querySelector('.building-menu')).toBeNull()
+  expect(view.body.childElementCount).toBe(0)
 })
 
 it('handles back focus with visible tile rects, hidden ResizeObserver, detached body and inert buttons', async () => {
-  const view = await mountTownMenu({
+  const view = await openTownMenu({
     initialState: sampleTownState({ armyTownId: null }),
   })
   await view.menu.open()
 
-  const tile = view.body.querySelector('[data-building-id="3"]')
-  tile.click()
-  view.sheet.querySelector('[data-building-prerequisite="10"]').click()
+  await view.openBuilding('Château')
+  await view.player.press('Aller à Fort ›')
   const extraButton = document.createElement('button')
   extraButton.type = 'button'
-  view.body.querySelector('.building-menu').append(extraButton)
-  extraButton.click()
+  view.body.firstElementChild.append(extraButton)
+  await view.player.user.click(extraButton)
 
   view.menu.back()
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([
@@ -200,7 +193,7 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   expect(view.menu.back()).toBe(true)
   expect(document.activeElement.dataset.buildingId).toBe('3')
 
-  const app = view.body.closest('#mobile-app')
+  const { app } = view
   app.dataset.sheet = 'other'
   MockResizeObserver.callbacks.forEach((callback) => callback())
   app.dataset.sheet = 'build'
@@ -236,20 +229,18 @@ it('handles stale clicks after state drift, missing buildings list and locked de
     ),
   ).toBeUndefined()
 
-  const view = await mountTownMenu()
+  const view = await openTownMenu()
   await view.menu.open()
-  const locked = view.body.querySelector('.building-locked')
-  locked.open = true
-  view.body.querySelector('[data-building-tab="unbuilt"]').click()
-  expect(view.body.querySelector('.building-locked').open).toBe(false)
+  await view.player.user.click(view.lockedGroup())
+  expect(view.lockedGroupOpen()).toBe(true)
+  await view.openStep(/^À construire/u)
+  expect(view.lockedGroupOpen()).toBe(false)
   view.body.replaceChildren()
   view.menu.update(sampleTownState({ turn: false }))
   view.menu.update(sampleTownState({ turn: true }))
 
-  view.body.querySelector('[data-building-id="3"]').click()
-  const stepButton = view.body.querySelector(
-    '[data-building-project-step="10"]',
-  )
+  await view.openBuilding('Château')
+  const stepButton = view.step('Fort')
   view.setState(
     sampleTownState({
       buildings: sampleTownState().buildings.map((item) =>
@@ -257,16 +248,14 @@ it('handles stale clicks after state drift, missing buildings list and locked de
       ),
     }),
   )
-  stepButton.click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Château',
-  )
+  await view.player.user.click(stepButton)
+  expect(view.title('Château')).toBeTruthy()
 
   view.menu.cancel()
   await view.menu.open()
-  view.body.querySelector('[data-building-id="10"]').click()
+  await view.openBuilding('Fort')
   view.setState(sampleTownState({ turn: false }))
-  view.sheet.querySelector('[data-building-action]').click()
+  await view.player.press('Construire')
   expect(view.command).not.toHaveBeenCalled()
 
   view.menu.cancel()
@@ -278,5 +267,9 @@ it('handles stale clicks after state drift, missing buildings list and locked de
   })
   view.setState(builtState)
   await view.menu.open({ id: 7 })
-  expect(view.body.querySelector('.building-completed')).not.toBeNull()
+  expect(
+    within(view.sheet)
+      .getByText('Créature débloquée')
+      .parentElement.getAttribute('role'),
+  ).toBe('status')
 })

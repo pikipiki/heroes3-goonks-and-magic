@@ -8,6 +8,11 @@ import {
   mountJoinWithAlerts,
   shortCode,
 } from './hosted-turn-notifications-fixtures.mjs'
+import {
+  enterCode,
+  invitationCode,
+  personalCode,
+} from './hosted-player-fixtures.mjs'
 
 const wording = {
   fr: {
@@ -94,31 +99,25 @@ it.each(Object.entries(wording))(
     vi.stubGlobal('fetch', fetchMock)
 
     const view = await mountJoinWithAlerts({ language })
-    const input = view.container.querySelector('[data-hosted-seat-code]')
     const { alerts } = view
-    const enterCode = (code) => {
-      input.value = code
-      input.dispatchEvent(new Event('input'))
+    const submitCode = async (code) => {
+      await enterCode(view.container, code)
       view.controller.activate(alerts)
     }
 
-    enterCode('#abcdef')
+    await submitCode('#abcdef')
     expect(view.container.textContent).toContain(messages.number)
-    enterCode('12')
+    await submitCode('12')
     expect(view.container.textContent).toContain(messages.format)
-    view.controller.activate(
-      view.container.querySelector('[data-code-kind="personal"]'),
-    )
-    enterCode('12')
+    view.controller.activate(personalCode(view.container))
+    await submitCode('12')
     expect(view.container.textContent).toContain(messages.personal)
     expect(fetchMock).not.toHaveBeenCalled()
 
-    view.controller.activate(
-      view.container.querySelector('[data-code-kind="invite"]'),
-    )
+    view.controller.activate(invitationCode(view.container))
     const invitations = ['ABCD', 'EFGH', 'IJKL', 'MNOP', 'QRST', 'UVWX', 'XYZT']
     for (const [index, code] of invitations.entries()) {
-      enterCode(code)
+      await submitCode(code)
       expect(view.container.textContent).toContain(messages.pending)
       await flushAsync()
       expect(view.container.textContent).toContain(messages.results[index])
@@ -162,10 +161,8 @@ it('retains the invitation claim identity when the same code is retried', async 
   )
 
   const view = await mountJoinWithAlerts({ language: 'en' })
-  const input = view.container.querySelector('[data-hosted-seat-code]')
   const { alerts } = view
-  input.value = 'ABCD'
-  input.dispatchEvent(new Event('input'))
+  await enterCode(view.container, 'ABCD')
   view.controller.activate(alerts)
   await flushAsync()
   expect(view.container.textContent).toContain(wording.en.results[0])

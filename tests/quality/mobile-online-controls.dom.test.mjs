@@ -1,37 +1,36 @@
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
-let app
+let actions
+
+const names = {
+  'online-create': /^(?:Create game|Créer)/u,
+  'online-invitation': /^Invitation/u,
+  'online-scenario': /^(?:Choose a scenario|Choisir)/u,
+  'online-timer': /^(?:Turn timer|Minuteur|Temps)/u,
+  'online-save': /^(?:Last online save|Dernière)/u,
+  begin: /^(?:Start game|Resume game|Commencer|Reprendre)/u,
+  back: /(?:Back|Retour|Leave|Quitter)/u,
+}
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
-  setElementSize(app, 390, 844)
-  setElementSize(app.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  const game = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = game.env
+  actions = playerControls(game.navigation)
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
 
-const control = (action) =>
-  app.querySelector(`.mobile-nav [data-ui="${action}"]`)
+const control = (action) => actions.findButton(names[action])
+const press = (action) => actions.press(names[action])
 
-it('offers only the available creation or invitation action in English', () => {
+it('offers only the available creation or invitation action in English', async () => {
   const lobby = { mode: 'online-lobby' }
   const command = environment.runtime._vcmiMobileCommand
 
@@ -39,7 +38,7 @@ it('offers only the available creation or invitation action in English', () => {
   expect(control('online-create').textContent).toBe('Create game')
   expect(control('online-invitation')).toBeNull()
   command.mockClear()
-  control('online-create').click()
+  await press('online-create')
   expect(command).toHaveBeenCalledExactlyOnceWith(81, 0, 0, 0, 0, 0)
 
   sendState({ ...lobby, onlineInvitation: 'Bob & Alice' }, environment)
@@ -48,11 +47,11 @@ it('offers only the available creation or invitation action in English', () => {
     'Invitation from Bob & Alice',
   )
   command.mockClear()
-  control('online-invitation').click()
+  await press('online-invitation')
   expect(command).toHaveBeenCalledExactlyOnceWith(78, 0, 0, 0, 0, 0)
 })
 
-it('lets the host choose a timer and switches to saved-match controls only when available', () => {
+it('lets the host choose a timer and switches to saved-match controls only when available', async () => {
   const room = {
     mode: 'online-lobby',
     onlineHost: true,
@@ -66,7 +65,7 @@ it('lets the host choose a timer and switches to saved-match controls only when 
   expect(control('begin').textContent).toBe('Start game')
   expect(control('online-timer').textContent).toBe('Turn timer · off')
   command.mockClear()
-  control('online-timer').click()
+  await press('online-timer')
   expect(command).toHaveBeenCalledExactlyOnceWith(79, 1, 0, 0, 0, 0)
   sendState({ ...room, onlineTurnMinutes: 1 }, environment)
   expect(control('online-timer').textContent).toBe('Turn timer · 1 min')
@@ -81,9 +80,9 @@ it('lets the host choose a timer and switches to saved-match controls only when 
   expect(control('begin').disabled).toBe(true)
   expect(control('online-save').textContent).toBe('Last online save')
   command.mockClear()
-  control('begin').click()
+  await press('begin')
   expect(command).not.toHaveBeenCalled()
-  control('online-save').click()
+  await press('online-save')
   expect(command).toHaveBeenCalledExactlyOnceWith(80, 0, 0, 0, 0, 0)
 })
 
@@ -92,7 +91,7 @@ it.each([
   ['en', 'Resume game'],
 ])(
   'waits for native readiness before a host can resume an online match in %s',
-  (language, resumeLabel) => {
+  async (language, resumeLabel) => {
     localeSession.language = language
     const command = environment.runtime._vcmiMobileCommand
     const onlineRoom = {
@@ -113,7 +112,7 @@ it.each([
     expect(control('online-save')).toBeNull()
     expect(control('online-timer')).toBeNull()
     command.mockClear()
-    control('begin').click()
+    await press('begin')
     expect(command).not.toHaveBeenCalled()
 
     sendState({
@@ -124,7 +123,7 @@ it.each([
     })
     expect(control('begin').disabled).toBe(false)
     expect(control('online-save')).not.toBeNull()
-    control('begin').click()
+    await press('begin')
     expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
   },
 )

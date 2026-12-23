@@ -2,6 +2,7 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { screen, within } from 'storybook/test'
 import { createCaveBuilder } from '../../web/cave-builder.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   installScreenComponents().dispose()
@@ -53,48 +54,63 @@ const sampleTownState = {
   },
 }
 
-it('renders demolition choices, confirms action and handles timeout', () => {
+const launcher = () => screen.queryByRole('button', { name: 'Bâtisseur' })
+const builderPanel = () => screen.queryByRole('dialog', { name: 'Bâtisseur' })
+const control = (name) => screen.getByRole('button', { name })
+const evacuateHall = () => control('Évacuer (300 or en plus) et démolir')
+const closeName = /^(?:Fermer|Close)$/u
+const builderStatus = () => screen.getByRole('status').textContent
+
+function mountBuilder(root, command) {
+  document.body.append(root)
+  const builder = createCaveBuilder({ root, command })
+  const player = playerControls(root)
+  return {
+    builder,
+    player,
+    open: () => player.pressKey(launcher()),
+    close: () => player.pressKey(control(closeName)),
+  }
+}
+
+it('renders demolition choices, confirms action and handles timeout', async () => {
   vi.useFakeTimers()
   const root = document.createElement('div')
-  document.body.append(root)
   const commands = []
-  const builder = createCaveBuilder({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { builder, player, open, close } = mountBuilder(root, (...args) =>
+    commands.push(args),
+  )
 
   builder.update({ mode: 'map' })
-  expect(root.querySelector('.cave-builder')).toBeNull()
+  expect(root.childElementCount).toBe(0)
 
   builder.update(sampleTownState)
-  const host = root.querySelector('.cave-builder')
-  expect(host.querySelector('section')).toBeNull()
-  const launcher = host.querySelector('[data-builder-open]')
+  expect(builderPanel()).toBeNull()
+  const firstLauncher = launcher()
   builder.update(structuredClone(sampleTownState))
-  expect(host.querySelector('[data-builder-open]')).toBe(launcher)
-  launcher.click()
-  const panel = host.querySelector('section')
-  expect(host.querySelector('[data-builder-open]')).toBeNull()
-  expect(document.activeElement).toBe(
-    panel.querySelector('[data-builder-close]'),
-  )
+  expect(launcher()).toBe(firstLauncher)
+  await open()
+  const panel = builderPanel()
+  expect(launcher()).toBeNull()
+  expect(document.activeElement).toBe(control(closeName))
   expect(panel.textContent).toContain('Cette démolition met la ville en ruine.')
 
   const extraBtn = document.createElement('button')
   panel.append(extraBtn)
-  extraBtn.click()
-  const evacuate = panel.querySelector('[data-builder-op="0"][data-option="1"]')
-  evacuate.click()
-  expect(evacuate.getAttribute('aria-pressed')).toBe('true')
-  const confirmBtn = panel.querySelector('[data-builder-confirm]')
-  confirmBtn.click()
+  await player.user.click(extraBtn)
+  extraBtn.remove()
+  await player.user.click(evacuateHall())
+  expect(evacuateHall().getAttribute('aria-pressed')).toBe('true')
+  await player.press('Confirmer')
   expect(commands).toEqual([[103, 7, 3, 0, 10, 1]])
 
-  panel.querySelector('[data-builder-op="1"]').click()
-  vi.advanceTimersByTime(5000)
-  expect(panel.querySelector('[role=status]').textContent).toContain(
-    'Aucun changement reçu',
+  await player.user.click(
+    screen.getAllByRole('button', {
+      name: 'Combattre les occupants puis démolir',
+    })[0],
   )
+  vi.advanceTimersByTime(5000)
+  expect(builderStatus()).toContain('Aucun changement reçu')
 
   builder.update({
     mode: 'town',
@@ -105,54 +121,46 @@ it('renders demolition choices, confirms action and handles timeout', () => {
       ruined: false,
     },
   })
-  panel.querySelector('h2').click()
-  host.querySelector('[data-builder-close]').click()
-  expect(host.querySelector('section')).toBeNull()
-  expect(document.activeElement).toBe(host.querySelector('[data-builder-open]'))
+  await player.user.click(screen.getByRole('heading', { name: 'Bâtisseur' }))
+  await close()
+  expect(builderPanel()).toBeNull()
+  expect(document.activeElement).toBe(launcher())
 })
 
-it('keeps one pending command through reopening and removes the builder on leaving town', () => {
+it('keeps one pending command through reopening and removes the builder on leaving town', async () => {
   vi.useFakeTimers()
   const root = document.createElement('main')
-  document.body.append(root)
   const command = vi.fn()
-  const builder = createCaveBuilder({ root, command })
+  const { builder, player, open, close } = mountBuilder(root, command)
   builder.update(sampleTownState)
-  const click = (selector) => root.querySelector(selector).click()
 
-  click('[data-builder-open]')
-  click('[data-builder-op="0"]')
-  click('[data-builder-confirm]')
-  click('[data-builder-close]')
-  expect(root.querySelector('section')).toBeNull()
-  click('[data-builder-open]')
-  click('[data-builder-op="0"]')
-  expect(root.querySelector('[data-builder-confirm]').disabled).toBe(true)
-  expect(root.querySelector('[role=status]').textContent).toBe(
-    'En attente du jeu…',
-  )
+  await open()
+  await player.user.click(evacuateHall())
+  await player.press('Confirmer')
+  await close()
+  expect(builderPanel()).toBeNull()
+  await open()
+  await player.user.click(evacuateHall())
+  expect(control('Confirmer').disabled).toBe(true)
+  expect(builderStatus()).toBe('En attente du jeu…')
   expect(command).toHaveBeenCalledOnce()
 
   builder.update({ mode: 'map' })
-  expect(root.querySelector('.cave-builder')).toBeNull()
+  expect(root.childElementCount).toBe(0)
   vi.advanceTimersByTime(5000)
   builder.update(sampleTownState)
-  click('[data-builder-open]')
-  expect(root.querySelector('[role=status]').textContent).toBe(
-    'Choisis une action.',
-  )
-  expect(root.querySelector('[data-builder-confirm]').disabled).toBe(true)
+  await open()
+  expect(builderStatus()).toBe('Choisis une action.')
+  expect(control('Confirmer').disabled).toBe(true)
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('renders ruined town ghost recruitment and faction rebuild options', () => {
+it('renders ruined town ghost recruitment and faction rebuild options', async () => {
   const root = document.createElement('div')
-  document.body.append(root)
   const commands = []
-  const builder = createCaveBuilder({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { builder, player, open } = mountBuilder(root, (...args) =>
+    commands.push(args),
+  )
 
   builder.update({
     mode: 'town',
@@ -178,18 +186,14 @@ it('renders ruined town ghost recruitment and faction rebuild options', () => {
       ],
     },
   })
-  const host = root.querySelector('.cave-builder')
-  host.querySelector('[data-builder-open]').click()
-  const panel = host.querySelector('section')
+  await open()
+  const panel = builderPanel()
   expect(panel.textContent).toContain('Goonks')
   expect(panel.textContent).toContain('gratuit')
   expect(panel.textContent).toContain('3 ressources')
 
-  const recruitBtn = panel.querySelector(
-    '[data-builder-op="4"][data-selection="1"]',
-  )
-  recruitBtn.click()
-  panel.querySelector('[data-builder-confirm]').click()
+  await player.press('Recruter 1 fantôme (gratuit)')
+  await player.press('Confirmer')
   expect(commands).toEqual([[103, 1, 2, 4, 1, 0]])
 
   builder.update({
@@ -226,38 +230,34 @@ it('renders ruined town ghost recruitment and faction rebuild options', () => {
   expect(panel.textContent).toContain('Wait longer')
 })
 
-it('keeps native acknowledgement and cleanup working inside the Material dialog', () => {
+it('keeps native acknowledgement and cleanup working inside the Material dialog', async () => {
   vi.useFakeTimers()
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([
     new DOMRect(0, 0, 320, 400),
   ])
   const root = document.createElement('main')
   root.id = 'mobile-app'
-  document.body.append(root)
 
   const receipt = structuredClone(sampleTownState)
   receipt.caveBuilder.remaining = 1
   const command = vi.fn(() => builder.update(receipt))
-  const builder = createCaveBuilder({ root, command })
+  const { builder, player, open, close } = mountBuilder(root, command)
   builder.update(sampleTownState)
-  root.querySelector('[data-builder-open]').click()
+  await open()
 
-  const dialog = root.querySelector('.MuiDialog-root [role=dialog]')
-  expect(dialog).not.toBeNull()
-  dialog.querySelector('[data-builder-op="0"]').click()
-  dialog.querySelector('[data-builder-confirm]').click()
+  expect(builderPanel().closest('.MuiDialog-root')).not.toBeNull()
+  await player.user.click(evacuateHall())
+  await player.press('Confirmer')
   expect(command).toHaveBeenCalledExactlyOnceWith(103, 7, 3, 0, 10, 1)
   vi.advanceTimersByTime(5000)
-  expect(dialog.querySelector('[role=status]').textContent).toBe(
-    'Choisis une action.',
-  )
+  expect(builderStatus()).toBe('Choisis une action.')
 
-  dialog.querySelector('[data-builder-close]').click()
-  expect(root.querySelector('.builder-scroll')).toBeNull()
-  expect(document.activeElement).toBe(root.querySelector('[data-builder-open]'))
+  await close()
+  expect(screen.queryByText(/démolitions? restantes? aujourd’hui/u)).toBeNull()
+  expect(document.activeElement).toBe(launcher())
 })
 
-it('keeps the launcher in the town scene, away from the action dock', () => {
+it('keeps the launcher in the town scene, away from the action dock', async () => {
   const root = document.createElement('main')
   root.id = 'mobile-app'
   const scene = document.createElement('div')
@@ -268,11 +268,12 @@ it('keeps the launcher in the town scene, away from the action dock', () => {
   document.body.append(root)
   createCaveBuilder({ root, command: vi.fn() }).update(sampleTownState)
 
-  const launcher = () =>
+  const sceneLauncher = () =>
     within(screen.getByRole('region', { name: 'Ville' })).getByRole('button', {
       name: 'Bâtisseur',
     })
-  launcher().click()
-  screen.getByRole('button', { name: /^(Fermer|Close)/ }).click()
-  expect(launcher()).toBeTruthy()
+  const player = playerControls(root)
+  await player.pressKey(sceneLauncher())
+  await player.pressKey(control(closeName))
+  expect(sceneLauncher()).toBeTruthy()
 })

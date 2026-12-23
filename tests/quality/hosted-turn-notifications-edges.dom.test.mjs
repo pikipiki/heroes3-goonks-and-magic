@@ -14,6 +14,8 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { deletionDialog, enterCode } from './hosted-player-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -115,6 +117,7 @@ it('keeps the previous occupancy when a refreshed summary does not match the sav
 
 it('handles connectHostedMatch socket-close, engine-ended, load-timeout and report rejection', async () => {
   localStorage.setItem(storageKey, '{corrupt')
+  const limits = controlNetworkLimits()
   let attemptCount = 0
   const { runtime } = createMockRuntime((listeners) => {
     attemptCount++
@@ -146,19 +149,20 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
 
   const { container, controller } = mountHosted({ language: 'en' })
   controller.activate(buttonByText(container, 'Join with a code'))
-  const input = container.querySelector('[data-hosted-seat-code]')
   const joinBtn = buttonByText(container, 'Join game')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input', { bubbles: true }))
+  await enterCode(container, shortCode)
   controller.activate(joinBtn)
   await flushAsync(400)
   expect(container.textContent).toContain('The game connection was interrupted')
 
-  input.value = shortCode
-  input.dispatchEvent(new Event('input', { bubbles: true }))
+  await enterCode(container, shortCode)
   controller.activate(joinBtn)
-  await flushAsync(35000)
-  await flushAsync(95000)
+  await flushAsync()
+  limits.find((limit) => limit.duration === 90000).expire()
+  await flushAsync(6500)
+  expect(attemptCount).toBe(4)
+  limits.findLast((limit) => limit.duration === 30000).expire()
+  await flushAsync()
   expect(container.textContent).toContain('The game connection was interrupted')
 })
 
@@ -185,10 +189,8 @@ it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and
 
   const { container, controller } = mountHosted({ language: 'en' })
   controller.activate(buttonByText(container, 'Join with a code'))
-  const input = container.querySelector('[data-hosted-seat-code]')
   const joinBtn = buttonByText(container, 'Join game')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input', { bubbles: true }))
+  await enterCode(container, shortCode)
   controller.activate(joinBtn)
   await flushAsync(100)
   expect(container.textContent).toContain('Match unavailable')
@@ -249,34 +251,25 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
   })
   await flushAsync(100)
 
-  const copyBtn = [
-    ...container.querySelectorAll('#hosted-saved-panel button'),
-  ].find((btn) => btn.textContent.toLowerCase().includes('copy'))
-  if (copyBtn) controller.activate(copyBtn)
+  controller.activate(buttonByText(container, 'Copy my personal code'))
+  expect(navigator.clipboard.writeText).toHaveBeenCalledExactlyOnceWith(
+    shortCode,
+  )
 
-  const removeBtn = [
-    ...container.querySelectorAll('#hosted-saved-panel button'),
-  ].find((btn) => btn.textContent.toLowerCase().includes('delete'))
-  if (removeBtn && !removeBtn.disabled) {
-    controller.activate(removeBtn)
-    const dialog = container.querySelector('.hosted-delete-dialog')
-    const confirmBtn = [...dialog.querySelectorAll('button')].find((btn) =>
-      btn.textContent.includes('Delete'),
-    )
-    controller.activate(confirmBtn)
-    await flushAsync(100)
-    expect(container.textContent).toContain('could not be deleted')
-  }
+  const removeBtn = buttonByText(container, 'Delete game from server')
+  expect(removeBtn.disabled).toBe(false)
+  controller.activate(removeBtn)
+  controller.activate(deletionDialog(container).confirm)
+  await flushAsync(100)
+  expect(container.textContent).toContain('could not be deleted')
 
   controller.back()
   controller.back()
   controller.activate(buttonByText(container, 'Create new game'))
   controller.back()
   controller.activate(buttonByText(container, 'Join with a code'))
-  const input = container.querySelector('[data-hosted-seat-code]')
   const joinBtn = buttonByText(container, 'Join game')
-  input.value = 'WXYZ'
-  input.dispatchEvent(new Event('input', { bubbles: true }))
+  await enterCode(container, 'WXYZ')
   controller.activate(joinBtn)
   await flushAsync(100)
   expect(container.textContent).toContain('Could not verify the code')

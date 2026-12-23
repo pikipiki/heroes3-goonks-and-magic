@@ -1,53 +1,49 @@
+import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import {
   emptyStack,
   heroExchangeState,
-  mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
 
 function joiningExchange() {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
   state.heroExchange.heroes[0].army.needsLastStack = false
-  return { state, menu: mountExchange(state, 'en') }
+  return { state, menu: playExchange(state, 'en') }
 }
 
-async function cancelConfirmation() {
-  const prompt = document.querySelector('.MuiDialog-root [role="dialog"]')
-  const response = [...prompt.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Cancel',
-  )
-  expect(response).toBeDefined()
-  response.click()
+async function cancelConfirmation({ user, panel }) {
+  expect(otherDialogs(panel)).toHaveLength(1)
+  await user.click(screen.getByRole('button', { name: 'Cancel' }))
   await vi.advanceTimersByTimeAsync(500)
 }
 
 it('requires explicit confirmation to leave waiting troops behind when the transfer was never received', async () => {
   const { menu } = joiningExchange()
-  menu.slot(0, 0).click()
-  menu.slot(1, 0).click()
-  menu.click('[data-exchange-confirm]')
+  await menu.pick(0, 0)
+  await menu.pick(1, 0)
+  await menu.press('confirm')
 
   await vi.advanceTimersByTimeAsync(8000)
-  expect(menu.select('.exchange-summary').textContent).toContain(
-    'Transfer not confirmed.',
-  )
-  menu.click('[data-exchange-reset]')
-  expect(menu.select('[data-exchange-commit-joined]')).toBeNull()
-  expect(menu.select('[data-exchange-skip]').disabled).toBe(false)
+  expect(menu.panel.textContent).toContain('Transfer not confirmed.')
+  await menu.press('reset')
+  expect(menu.button('joined')).toBeNull()
+  expect(menu.button('skip').disabled).toBe(false)
   expect(menu.slot(0, 0).textContent).toContain('Piquiers')
   expect(menu.command).toHaveBeenCalledTimes(1)
 
-  menu.click('[data-exchange-skip]')
-  await cancelConfirmation()
+  await menu.press('skip')
+  await cancelConfirmation(menu)
+  expect(otherDialogs(menu.panel)).toEqual([])
   expect(menu.command).toHaveBeenCalledTimes(1)
 })
 
-it('keeps waiting troops unconfirmed after rearranging the receiving army', () => {
+it('keeps waiting troops unconfirmed after rearranging the receiving army', async () => {
   const { state, menu } = joiningExchange()
-  menu.slot(1, 0).click()
-  menu.slot(1, 1).click()
-  menu.click('[data-exchange-confirm]')
+  await menu.pick(1, 0)
+  await menu.pick(1, 1)
+  await menu.press('confirm')
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(
     94,
     3,
@@ -62,6 +58,6 @@ it('keeps waiting troops unconfirmed after rearranging the receiving army', () =
   menu.exchange.update(next)
   expect(menu.slot(0, 0).textContent).toContain('Piquiers')
   expect(menu.slot(1, 1).textContent).toContain('Piquiers')
-  expect(menu.select('[data-exchange-commit-joined]')).toBeNull()
-  expect(menu.select('[data-exchange-skip]').disabled).toBe(false)
+  expect(menu.button('joined')).toBeNull()
+  expect(menu.button('skip').disabled).toBe(false)
 })

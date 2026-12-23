@@ -1,8 +1,8 @@
 import { it, expect, vi, afterEach } from 'vitest'
 import { fetchEnginePackage } from '../../web/engine-startup.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 afterEach(() => {
-  vi.useRealTimers()
   vi.restoreAllMocks()
   delete globalThis.Module
   delete globalThis.goonkEngineProgress
@@ -60,7 +60,6 @@ it('streams chunks, tracks progress and retries transient HTTP errors', async ()
 })
 
 it('reports incomplete downloads, timeouts and default globals on failure', async () => {
-  vi.useFakeTimers()
   const failSpy = vi.fn()
   globalThis.goonkTemporaryBoot = { fail: failSpy }
   globalThis.fetch = vi.fn(async () =>
@@ -84,14 +83,46 @@ it('reports incomplete downloads, timeouts and default globals on failure', asyn
         })
       }),
   )
+  const limits = controlNetworkLimits()
   const pending = fetchEnginePackage('slow.data', 2, {
     fetcher: stalledFetcher,
     timeoutMs: 25,
     retries: 0,
   })
   const caught = pending.catch((error) => error)
-  await vi.advanceTimersByTimeAsync(30)
+  expect(limits.map((limit) => limit.duration)).toEqual([25])
+  expect(aborted).toBe(false)
+  limits[0].expire()
   const error = await caught
   expect(aborted).toBe(true)
   expect(error.message).toBe('aborted')
+})
+
+it('gives every attempt its own limit and ignores an expiry after completion', async () => {
+  const limits = controlNetworkLimits()
+  const signals = []
+  const fetcher = vi.fn((name, { signal }) => {
+    signals.push(signal)
+    if (signals.length > 1)
+      return Promise.resolve(makeStreamResponse([new Uint8Array([5, 6])]))
+    return new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason))
+    })
+  })
+  const fail = vi.fn()
+  globalThis.goonkTemporaryBoot = { fail }
+  const pending = fetchEnginePackage('slow.data', 2, { fetcher })
+  expect(fetcher).toHaveBeenCalledOnce()
+  limits[0].expire()
+  const bytes = await pending
+  expect([...new Uint8Array(bytes)]).toEqual([5, 6])
+  expect(limits.map((limit) => limit.duration)).toEqual([90000, 90000])
+  expect(signals).toEqual(limits.map((limit) => limit.signal))
+
+  limits[0].expire()
+  limits[1].expire()
+  await Promise.resolve()
+  expect(fetcher).toHaveBeenCalledTimes(2)
+  expect(fail).not.toHaveBeenCalled()
+  expect(globalThis.goonkEngineStartupError).toBeUndefined()
 })

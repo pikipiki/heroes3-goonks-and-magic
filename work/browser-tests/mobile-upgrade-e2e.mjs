@@ -1,25 +1,254 @@
-import {chromium,webkit} from 'playwright-core';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
-const output=process.env.GOONK_REPORT_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'goonk-mobile-upgrade-'));fs.mkdirSync(output,{recursive:true});
-const origin=process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8782',results=[];
-for(const kind of ['chromium','webkit']){
- const b=await(kind==='chromium'?chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox']}):webkit.launch({headless:true,...(process.env.WEBKIT_PATH?{executablePath:process.env.WEBKIT_PATH}:{})}));const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/ux-check?mobile=1',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><link rel=stylesheet href=/web/game-menu.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)},_vcmiMobilePointer(...a){calls.push(a)}};const ctx=document.querySelector('canvas').getContext('2d');ctx.fillStyle='#574a2a';ctx.fillRect(0,0,800,600);window.goonkPortraitAtlas=document.createElement('canvas');goonkPortraitAtlas.width=768;goonkPortraitAtlas.height=96;const a=goonkPortraitAtlas.getContext('2d');a.fillStyle='red';a.fillRect(0,0,96,96);goonkPortraitIds=new Map([[98,0]]);goonkPortraitVersion=1;</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>`}));
- try{
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto(origin+'/ux-check?mobile=1');await p.waitForSelector('#mobile-app');await p.waitForTimeout(350);assert.equal(await p.locator('html').getAttribute('lang'),'en');assert((await p.locator('.mobile-menu').innerText()).includes('New adventure'));
- const update=async patch=>{await p.evaluate(patch=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...(window.goonkMobileState||{}),...patch}})),patch);await p.waitForTimeout(100);};
- const unit={id:98,name:'Gnoll',count:12,shooter:false,cost:[0,0,0,0,0,0,50,1]},army={id:0,name:'Hero',slots:[unit,null,null,null,null,null,null]};
- await update({mode:'map',day:8,resources:Array(9).fill(20),turn:true,heroName:'Hero',heroId:0,heroes:[{index:0,name:'Hero',movement:0}],towns:[{index:0,name:'Town'}],armies:[army],equipment:[{slot:0,name:'Helmet',description:'Protection'}],movement:0,anyHeroCanMove:false});assert(await p.locator('.mobile-calendar').isVisible());
- await p.locator('[data-ui=army]').tap();await p.waitForTimeout(180);assert(await p.locator('.army-slot-art canvas').count());const pixel=await p.locator('.army-slot-art canvas').first().evaluate(c=>[...c.getContext('2d').getImageData(30,30,1,1).data]);assert(pixel[0]>200);await p.locator('[data-ui=close-sheet]').tap();await p.locator('[data-ui=endturn]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],3);
- await p.locator('[data-ui=towns]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],5);await update({mode:'town',townName:'Town',buildings:[{id:10,built:true,key:'core:villageHall',name:'Village hall'},{id:0,built:true,key:'core:mageGuild1',name:'Mage guild'}]});assert.equal(await p.locator('.town-recruit-strip button').count(),3);assert.equal(await p.locator('.town-recruit-strip [data-recruit-level]').count(),0);
- await p.setViewportSize({width:844,height:390});await p.waitForTimeout(220);const strip=await p.locator('#town-overview').boundingBox(),play=await p.locator('.mobile-play').boundingBox();assert(Math.abs(strip.width-844)<2);
- await update({mode:'battle',round:1,canAct:true,canUseMagic:true,heroHasSpellbook:true,heroCanCast:true,canRetreat:true,canAutoCombat:true,activeStack:1,activeUnit:unit,battleUnits:[{...unit,stackId:1,x:102,y:112,occupied:[18],enemy:false}],battleCells:[{hex:19,x:146,y:112,reachable:true}]});await p.locator('[data-ui=battle-view]').tap();await p.waitForTimeout(250);assert.equal(await p.locator('#mobile-app').getAttribute('data-battle-layout'),'dual');const main=await p.locator('#mobile-scene').boundingBox(),overview=await p.locator('#battle-strategic-scene').boundingBox();assert(overview.x+overview.width<=main.x+2);assert.equal(await p.locator('[data-ui=battle-move]').count(),0);
- assert((await p.locator('[data-ui=battle-view]').boundingBox()).width>=110);const calendarBox=await p.locator('.mobile-calendar').boundingBox();for(const span of await p.locator('.mobile-calendar span').all()){const box=await span.boundingBox();assert(box.x>=calendarBox.x&&box.x+box.width<=844);}await p.locator('[data-ui=battle-magic]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],14);assert.equal(await p.locator('.mobile-sheet:not([hidden])').count(),0);
- await update({mode:'spellbook',spellbook:{page:0,pages:2,mana:20,school:-1,spells:[{id:0,name:'Magic arrow',level:1,cost:5,enabled:true,description:'Deals damage.'}]}});assert(await p.locator('.mobile-spellbook').isVisible());assert.equal(await p.locator('.spell-schools button').count(),5);for(const button of await p.locator('.spell-schools button').all()){const box=await button.boundingBox();assert(box.y>=0&&box.y+box.height<=390);}assert(!(await p.locator('.scene-tools').isVisible()));await p.locator('[data-spell="0"]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],49);
- await update({mode:'fort',resourceTypes:[{},{},{},{},{},{},{},{id:7,key:'mithril',name:'Mithril'}],fortRows:[{...unit,level:0,built:true}],previewUnits:[{...unit,preview:{x:0,y:0,w:100,h:100}}]});await p.locator('[data-recruit-all]').tap();assert(await p.locator('[data-ui=confirm-recruit-all]').isVisible());await p.locator('[data-ui=confirm-recruit-all]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],53);
- for(let i=0;i<12;i++){await update({mode:'recruit',recruitUnit:unit,recruitAmount:2,recruitMaximum:12,recruits:[{...unit,level:0}],previewUnits:[{...unit,preview:{x:0,y:0,w:100,h:100}}]});await update({mode:'town'});}
- assert.equal(await p.locator('.mobile-recruit-amount').count(),1);assert.equal(await p.locator('.recruit-choices').count(),1);assert.equal(await p.locator('.creature-presentation canvas').count(),0);
- await p.locator('#game-menu-toggle').tap();await p.locator('[data-language]').selectOption('fr');await p.waitForTimeout(200);assert.equal(await p.locator('html').getAttribute('lang'),'fr');await p.locator('[data-language]').selectOption('en');await p.locator('[data-menu=close]').tap();await p.locator('#game-menu-toggle').tap();await p.locator('[data-menu=storage]').tap();await p.locator('[data-menu=new-game]').tap();await update({mode:'town'});assert(await p.locator('[data-menu=confirm-new-game]').isVisible());await p.locator('.game-menu-body [data-menu=settings]').tap();await p.locator('[data-menu=close]').tap();
- await p.screenshot({path:path.join(output,kind+'.png')});assert.deepEqual(errors,[]);results.push({kind,portrait:true,landscape:true,armyPortrait:true,calendar:true,directMagic:true,buyAllConfirmation:true,cycles:12,languageSwitch:true});
- }catch(error){await p.screenshot({path:path.join(output,'failure-'+kind+'.png')});throw error;}finally{await c.close();await b.close();}
+import assert from 'node:assert/strict'
+import {
+  portrait,
+  landscape,
+  painted,
+  gnoll,
+  previewUnits,
+  map,
+  town,
+  battle,
+  spellbook,
+} from './mobile-upgrade-states.mjs'
+import {
+  bottom,
+  openSimulatedEngine,
+  pixels,
+  right,
+  steady,
+} from './simulated-engine.mjs'
+
+const command = (number, ...values) => [
+  'command',
+  number,
+  ...[...values, 0, 0, 0, 0, 0].slice(0, 5),
+]
+const actionsOf = (page) =>
+  page.getByRole('navigation', { name: 'Game actions' })
+const action = (page, name) => actionsOf(page).getByRole('button', { name })
+const dialogOf = (page, name) => page.getByRole('dialog', { name, exact: true })
+
+async function checkMap(engine) {
+  const { page } = engine
+  await page.getByRole('button', { name: 'New adventure' }).waitFor()
+  await engine.send(map)
+  await page.getByRole('button', { name: /Recruits in 7 days/u }).waitFor()
+  await engine.expectCall(command(55), () => action(page, 'Troops').tap())
+  const heroWindow = { id: 0, name: 'Hero', slots: [], backpack: [] }
+  await engine.send({ mode: 'hero', heroWindow })
+  const sheet = dialogOf(page, 'Hero equipment')
+  const troop = sheet
+    .getByRole('region', { name: 'Army' })
+    .getByRole('button', { name: 'Gnoll × 12', exact: true })
+  const picture = troop.getByRole('img', { name: 'Gnoll', exact: true })
+  await picture.waitFor()
+  const colours = await steady(engine, async () => {
+    const { width, height, colourAt } = await pixels(picture)
+    const seen = new Set()
+    for (let row = 0; row < height; row += 1)
+      for (let column = 0; column < width; column += 1)
+        seen.add(colourAt(column, row).join())
+    return seen.size
+  })
+  assert(colours > 200, `Troop portrait drawn, ${colours} colours`)
+  await engine.expectCall(command(63), () =>
+    sheet.getByRole('button', { name: 'Close', exact: true }).tap(),
+  )
+  await engine.send({ mode: 'map', heroWindow: null })
+  await sheet.waitFor({ state: 'hidden' })
+  await engine.expectCall(command(3), () => action(page, 'End turn').tap())
 }
-console.log(JSON.stringify(results));fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(results,null,2));
+
+async function checkTown(engine) {
+  const { page } = engine
+  await engine.send(map)
+  await engine.expectCall(command(5), () => action(page, 'Towns').tap())
+  await engine.send(town)
+  await action(page, 'Build').waitFor()
+  assert.equal(await actionsOf(page).getByRole('button').count(), 3)
+  await action(page, /More/u).tap()
+  const menu = page.getByRole('menu', { name: 'More actions' })
+  await menu.getByRole('menuitem', { name: 'Recruitment hall' }).waitFor()
+  assert.equal(
+    await menu.getByRole('menuitem', { name: /tier|level|gnoll/iu }).count(),
+    0,
+    'Recruitment opens the hall instead of one shortcut per level',
+  )
+  await page.keyboard.press('Escape')
+  await menu.waitFor({ state: 'hidden' })
+  await page.setViewportSize(landscape)
+  const calendar = page.getByRole('button', { name: /Recruits in 7 days/u })
+  const { play, rail, date, texts } = await steady(engine, async () => ({
+    play: await page.getByRole('main').boundingBox(),
+    rail: await actionsOf(page).boundingBox(),
+    date: await calendar.boundingBox(),
+    texts: [
+      await calendar.getByText('Recruits', { exact: true }).boundingBox(),
+      await calendar.getByText('1D 2W 1M').boundingBox(),
+    ],
+  }))
+  const details = JSON.stringify({ play, rail, date, texts })
+  assert(play.x <= 1 && play.height >= landscape.height - 2, details)
+  assert(right(play) >= rail.x - 2, `No gap beside the town ${details}`)
+  assert(Math.abs(right(rail) - landscape.width) <= 2, details)
+  for (const text of texts)
+    assert(
+      text.x >= date.x && right(text) <= right(date),
+      `Whole calendar ${details}`,
+    )
+}
+
+async function checkBattle(engine) {
+  const { page } = engine
+  await page.setViewportSize(portrait)
+  await engine.expectCall(command(15), () => engine.send(battle))
+  const view = page.getByRole('button', { name: 'Change battle view' })
+  const overview = page.getByRole('region', { name: 'Strategic battle view' })
+  await overview.waitFor()
+  const whole = await steady(engine, () => overview.boundingBox())
+  const play = await page.getByRole('main').boundingBox()
+  assert(
+    Math.abs(whole.width - portrait.width) <= 2 &&
+      bottom(whole) <= bottom(play) - 140,
+    `Overview above the camera ${JSON.stringify({ whole, play })}`,
+  )
+  await engine.expectCall(['command', 95, 1, 0], () => view.tap())
+  await overview.waitFor({ state: 'hidden' })
+  await engine.expectCall(['command', 95, 0, 0], () => view.tap())
+  await overview.waitFor()
+  await page.setViewportSize(landscape)
+  await overview.waitFor({ state: 'hidden' })
+  await view.and(page.getByText('Zoom in')).tap()
+  await view.and(page.getByText('Full view')).waitFor()
+  const { width } = await view.boundingBox()
+  assert(width >= 110, `Readable view button, ${width} px`)
+  assert(await action(page, 'Move').isDisabled(), 'No move without a target')
+  await action(page, /More/u).tap()
+  await engine.expectCall(command(14), () =>
+    page.getByRole('menuitem', { name: 'Magic', exact: true }).tap(),
+  )
+  await page.getByRole('menu').waitFor({ state: 'hidden' })
+  assert.equal(await page.getByRole('dialog').count(), 0, 'Magic opens at once')
+}
+
+async function checkSpellbook(engine) {
+  const { page } = engine
+  await engine.send({ mode: 'spellbook', spellbook })
+  const book = dialogOf(page, 'Spellbook')
+  await book.waitFor()
+  assert.equal(
+    await page.getByRole('button', { name: 'Change battle view' }).count(),
+    0,
+  )
+  const schools = book.getByRole('combobox', { name: 'Magic school' })
+  await schools.tap()
+  const options = page.getByRole('option')
+  for (const name of ['All', 'Air', 'Earth', 'Fire', 'Water']) {
+    const option = page.getByRole('option', { name, exact: true })
+    await option.waitFor()
+    const box = await steady(engine, () => option.boundingBox())
+    assert(
+      box.y >= 0 && bottom(box) <= landscape.height,
+      `${name} on screen ${JSON.stringify(box)}`,
+    )
+  }
+  assert.equal(await options.count(), 5)
+  await page.keyboard.press('Escape')
+  await options.first().waitFor({ state: 'hidden' })
+  await book.getByRole('button', { name: /^Magic arrow/u }).tap()
+  await engine.expectSilence('A tap shows the spell before casting')
+  await engine.expectCall(command(49), () =>
+    book.getByRole('button', { name: /Choose target/u }).tap(),
+  )
+}
+
+async function checkRecruitAll(engine) {
+  const { page } = engine
+  const fortRows = [{ ...gnoll, level: 0, rank: 0, built: true }]
+  await engine.expectCall(command(60, 0, 98), () =>
+    engine.send({ mode: 'fort', spellbook: null, fortRows, previewUnits }),
+  )
+  await dialogOf(page, 'Creature overview')
+    .getByRole('button', { name: 'Recruit all' })
+    .tap()
+  const confirmation = dialogOf(page, 'Recruit all creatures')
+  await confirmation.waitFor()
+  await engine.expectSilence('Nothing is bought before the confirmation')
+  await engine.expectCall(command(53), () =>
+    confirmation.getByRole('button', { name: 'Recruit all' }).tap(),
+  )
+}
+
+async function checkCycles(engine) {
+  const { page } = engine
+  const recruit = {
+    mode: 'recruit',
+    recruitUnit: gnoll,
+    recruitAmount: 2,
+    recruitMaximum: 12,
+    recruits: [{ ...gnoll, level: 0 }],
+    previewUnits,
+  }
+  const amount = page.getByRole('spinbutton', { includeHidden: true })
+  const animation = page.getByLabel(/^Animated /u)
+  for (let cycle = 1; cycle <= 12; cycle += 1) {
+    await engine.send(recruit)
+    await animation.waitFor()
+    assert.equal(await amount.count(), 1, `One quantity, cycle ${cycle}`)
+    assert.equal(await animation.count(), 1, `One animation, cycle ${cycle}`)
+    await engine.send(town)
+    await action(page, 'Build').waitFor()
+    assert.equal(await amount.count(), 0, `Quantity removed, cycle ${cycle}`)
+    assert.equal(await animation.count(), 0, `Animation removed, ${cycle}`)
+  }
+}
+
+async function checkMenu(engine) {
+  const { page } = engine
+  const open = (name) => page.getByRole('button', { name, exact: true }).tap()
+  await open('Game menu')
+  await open('Settings')
+  await page.getByRole('combobox', { name: 'Language' }).tap()
+  await page.getByRole('option', { name: 'French' }).tap()
+  await dialogOf(page, 'Réglages').waitFor()
+  await page.getByRole('combobox', { name: 'Langue' }).tap()
+  await page.getByRole('option', { name: 'English' }).tap()
+  await dialogOf(page, 'Settings').waitFor()
+  await open('Close')
+  await open('Game menu')
+  await open('Game storage')
+  await dialogOf(page, 'Game storage')
+    .getByRole('button', { name: 'Back', exact: true })
+    .tap()
+  await open('New game')
+  const confirm = dialogOf(page, 'New game').getByRole('button', {
+    name: 'Return to main menu',
+  })
+  await confirm.waitFor()
+  await engine.send(town)
+  await confirm.tap({ trial: true })
+  await open('Close')
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
+}
+
+for (const kind of ['chromium', 'webkit']) {
+  const engine = await openSimulatedEngine(kind, {
+    viewport: portrait,
+    scene: painted,
+  })
+  try {
+    await checkMap(engine)
+    await checkTown(engine)
+    await checkBattle(engine)
+    await checkSpellbook(engine)
+    await checkRecruitAll(engine)
+    await checkCycles(engine)
+    await checkMenu(engine)
+    await engine.finish()
+    console.log(
+      `PASS ${kind}: map, army, town, battle, spells, hall, 12 cycles and menu, ${engine.total()} ordered calls`,
+    )
+  } finally {
+    await engine.close()
+  }
+}

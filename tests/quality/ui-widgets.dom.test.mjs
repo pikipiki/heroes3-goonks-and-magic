@@ -1,4 +1,4 @@
-import { within } from 'storybook/test'
+import { userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createAccordion } from '../../web/ui/accordion.mjs'
 import { createActionTile } from '../../web/ui/action-tile.mjs'
@@ -7,6 +7,7 @@ import { useHeroSummary } from '../../web/ui/hero-summary.mjs'
 import { useHeroNavigation } from '../../web/ui/hero-navigation.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -47,8 +48,11 @@ it('creates accordion and action tiles with and without cells or document', asyn
     withCell: true,
     onClick: clicked,
   })
+  document.body.append(wrapped.root)
+  await userEvent.click(wrapped.button)
+  expect(clicked).not.toHaveBeenCalled()
   wrapped.button.disabled = false
-  wrapped.button.click()
+  await userEvent.click(wrapped.button)
   expect(clicked).toHaveBeenCalledTimes(1)
   expect(wrapped.root.classList.contains('ui-action-tile-cell')).toBe(true)
 
@@ -132,7 +136,7 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
   vi.doUnmock('../../web/ui/render.mjs')
 })
 
-it('positions hero summary by orientation and synchronizes hero navigation select', () => {
+it('positions hero summary by orientation and synchronizes hero navigation select', async () => {
   const viewport = document.createElement('div')
   viewport.id = 'mobile-viewport'
   const root = document.createElement('section')
@@ -198,16 +202,13 @@ it('positions hero summary by orientation and synchronizes hero navigation selec
 
   useHeroNavigation(nav)
   useHeroNavigation(nav)
-  const select = nav.querySelector('select[data-ui-hero-section]')
-  expect(select.value).toBe('worn')
-  select.value = 'classic'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
+  const section = () => materialField(/section|hero/iu)
+  expect((await section()).textContent).toContain('Equipment')
+  await chooseOption(await section(), 'Classic')
   rebalanceBtn.disabled = false
   useHeroNavigation(nav)
-  select.value = 'rebalance'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
-  select.value = 'worn'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
+  await chooseOption(await section(), 'Rebalance')
+  await chooseOption(await section(), 'Equipment')
   expect(clicks).toEqual(['classic', 'rebalance', 'worn'])
 
   tabBtn.setAttribute('aria-pressed', 'false')

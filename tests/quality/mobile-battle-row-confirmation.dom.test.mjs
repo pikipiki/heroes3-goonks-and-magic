@@ -1,30 +1,25 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { setBattleOneClick } from '../../web/battle-preferences.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('requires a second tap on the same row before moving a troop', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  setBattleOneClick(false)
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const { env, root } = await openGame({
+    prepare() {
+      localeSession.language = 'en'
+      setBattleOneClick(false)
+    },
+  })
+  environment = env
   const near = { hex: 56, x: 256, y: 238, reachable: true, actionLabel: 'Move' }
   const far = { ...near, hex: 90, y: 322 }
   const battle = buildRichBattleState({ battleCells: [near, far] })

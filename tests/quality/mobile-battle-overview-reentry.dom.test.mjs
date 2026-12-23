@@ -1,35 +1,24 @@
 import { within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { fitNativeBattle } from '../../web/battle-scene.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
-import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { touchGestures } from './mobile-user-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 const strategicLabel = /^(?:Action view|Écran d’action)/
 
 it('returns from the portrait battle overview when the final order ends the battle immediately', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
-  setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('.mobile-play'), 390, 730)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 460)
+  const { env, root, scene, player } = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = env
+  setElementSize(scene, 390, 460)
 
   const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 160, y: 260 }
   const enemy = {
@@ -68,11 +57,9 @@ it('returns from the portrait battle overview when the final order ends the batt
   const geometry = fitNativeBattle(390, 270, null, 'whole')
   const clientX = geometry.dx + (enemy.x - geometry.x) * geometry.scale
   const clientY = geometry.dy + (enemy.y - 30 - geometry.y) * geometry.scale
-  for (const type of ['pointerdown', 'pointerup']) {
-    const pointer = new MouseEvent(type, { clientX, clientY, bubbles: true })
-    Object.defineProperty(pointer, 'pointerId', { value: 1 })
-    overview.dispatchEvent(pointer)
-  }
+  const finger = touchGestures(player.user, overview)
+  await finger.press(clientX, clientY)
+  await finger.release(clientX, clientY)
 
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([
     [14, 4, 25, 0, 0, 0],

@@ -1,24 +1,32 @@
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { screen, within } from 'storybook/test'
+import { afterAll, beforeAll, expect, it } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import {
+  chooseOption,
+  materialField,
+  playerControls,
+} from './mobile-user-fixtures.mjs'
 
 let env
+let player
+let navigation
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  env = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
+  const game = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  env = game.env
+  player = game.player
+  navigation = playerControls(game.navigation)
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  env.restore()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(env))
 
-it('routes commander choices and closing to the native engine across view changes', () => {
+const commander = () => screen.queryByRole('heading', { name: 'Commander' })
+
+it('routes commander choices and closing to the native engine across view changes', async () => {
   const command = env.runtime._vcmiMobileCommand
   const pointer = env.runtime._vcmiMobilePointer
   const state = {
@@ -38,27 +46,23 @@ it('routes commander choices and closing to the native engine across view change
     },
   }
   sendState(state, env)
-  const root = document.querySelector('#mobile-app')
-  const panel = root.querySelector('.dialog-presentation')
-  expect(panel.isConnected).toBe(true)
+  expect(commander()).not.toBeNull()
   command.mockClear()
   pointer.mockClear()
 
-  const choices = panel.querySelector('[data-commander-choice]')
-  choices.value = '1'
-  choices.dispatchEvent(new Event('change', { bubbles: true }))
+  await chooseOption(await materialField(/skill|Commander/iu), 'Speed')
   expect(pointer).toHaveBeenCalledExactlyOnceWith(26, 26, 1)
   expect(command).not.toHaveBeenCalled()
 
-  panel.querySelector('[data-dialog-classic]').click()
-  expect(panel.isConnected).toBe(false)
-  root.querySelector('[data-ui="commander-mobile"]').click()
-  expect(panel.isConnected).toBe(true)
-  panel.querySelector('[data-dialog-confirm]').click()
+  await player.press(/Classic/u)
+  expect(commander()).toBeNull()
+  await navigation.press('Mobile view')
+  expect(commander()).not.toBeNull()
+  await player.press(/^(?:OK|Close|Confirm)/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 })
 
-it('closes the classic commander with the mobile back command only once', () => {
+it('closes the classic commander with the mobile back command only once', async () => {
   const command = env.runtime._vcmiMobileCommand
   sendState({ mode: 'map', turn: true }, env)
   sendState(
@@ -69,14 +73,13 @@ it('closes the classic commander with the mobile back command only once', () => 
     },
     env,
   )
-  const root = document.querySelector('#mobile-app')
-  root.querySelector('[data-dialog-classic]').click()
-  const classicBack = root.querySelector('[data-ui="presentation-back"]')
+  await player.press(/Classic/u)
+  const classicBack = navigation.button(/Back/u)
   expect(classicBack.disabled).toBe(false)
   command.mockClear()
-  classicBack.click()
+  await navigation.user.click(classicBack)
   expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 
   sendState({ mode: 'hero', turn: true, heroWindow: { id: 8 } }, env)
-  expect(root.querySelector('[data-ui="presentation-back"]')).toBeNull()
+  expect(classicBack.isConnected).toBe(false)
 })

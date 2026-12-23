@@ -1,39 +1,50 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+  closeGame,
+  finishTransition,
+  openGame,
+} from './mobile-game-fixtures.mjs'
+import {
+  controlPointerCapture,
+  playerControls,
+  statusMatching,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 
 let environment
 let app
 let scene
+let player
+let navigation
+let navigationArea
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv()
-  await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
-  scene = app.querySelector('#mobile-scene')
-  setElementSize(app, 844, 390)
+  const game = await openGame({
+    wide: true,
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = game.env
+  app = game.root
+  scene = game.scene
+  player = game.player
+  navigationArea = game.navigation
+  navigation = playerControls(navigationArea)
   setElementSize(scene, 640, 320, 48, 0)
-  scene.setPointerCapture = vi.fn()
-  scene.hasPointerCapture = vi.fn(() => true)
-  scene.releasePointerCapture = vi.fn()
+  controlPointerCapture(scene, true)
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
 
-function tapNativePosition(surface, position, source) {
+const confirmName = /^Cast/u
+const confirm = () => player.findButton(confirmName)
+const openTargets = () => navigation.choose(navigationArea, /Target/u)
+const defend = () => navigation.button(/Defend$/u)
+
+async function tapNativePosition(surface, point, source) {
   const [
     canvas,
     left,
@@ -49,22 +60,30 @@ function tapNativePosition(surface, position, source) {
     .drawImage.mock.calls.findLast(([canvas]) => canvas === source)
   expect(canvas).toBe(source)
   const viewport = surface.getBoundingClientRect()
-  for (const type of ['pointerdown', 'pointerup']) {
-    const pointer = new MouseEvent(type, {
-      bubbles: true,
-      clientX:
-        viewport.left + paintX + ((position.x - left) * paintWidth) / width,
-      clientY:
-        viewport.top + paintY + ((position.y - top) * paintHeight) / height,
-    })
-    Object.defineProperty(pointer, 'pointerId', { value: 1 })
-    surface.dispatchEvent(pointer)
-  }
+  const position = [
+    viewport.left + paintX + ((point.x - left) * paintWidth) / width,
+    viewport.top + paintY + ((point.y - top) * paintHeight) / height,
+  ]
+  const finger = touchGestures(player.user, surface)
+  await finger.press(...position)
+  await finger.release(...position)
+}
+
+async function chooseTarget(name, refused) {
+  const toggle = player.button('Choose target')
+  setElementSize(toggle.parentElement, 240, 56, 240)
+  await player.user.click(toggle)
+  const options = within(await screen.findByRole('menu'))
+  const invalid = options.getByRole('menuitem', { name: new RegExp(refused) })
+  expect(invalid.getAttribute('aria-disabled')).toBe('true')
+  await player.user.click(
+    options.getByRole('menuitem', { name: new RegExp(name) }),
+  )
 }
 
 it.each(['scene', 'picker'])(
   'rejects illegal spell targets and commits the legal hex once via the %s',
-  (inputMethod) => {
+  async (inputMethod) => {
     sendState({ mode: 'map', turn: true }, environment)
     vi.advanceTimersByTime(1000)
     const illegal = { hex: 12, x: 220, y: 240, spellTarget: false }
@@ -103,32 +122,30 @@ it.each(['scene', 'picker'])(
       },
       environment,
     )
-    vi.advanceTimersByTime(450)
-    environment.runFrame(500)
-    environment.runFrame(520)
+    finishTransition(environment)
 
     const command = environment.runtime._vcmiMobileCommand
     command.mockClear()
-    tapNativePosition(scene, illegal, environment.canvas)
+    await tapNativePosition(scene, illegal, environment.canvas)
     expect(command).not.toHaveBeenCalled()
-    expect(app.querySelector('.toast-mobile').textContent).toContain(
-      'This spell cannot target that unit or hex.',
-    )
+    expect(
+      statusMatching(app, /This spell cannot target that unit or hex\./u),
+    ).toBeTruthy()
 
     if (inputMethod === 'picker') {
-      app.querySelector('[data-ui="targets"]').click()
-      expect(app.querySelector('[data-target-select]').value).toBe('440,240')
-      app.querySelector('[data-ui="target-picker-confirm"]').click()
-      expect(app.querySelector('[data-ui="target-picker-confirm"]')).toBeNull()
+      await openTargets()
+      expect(confirm().textContent).toContain('Goblin × 4')
+      await player.user.click(confirm())
+      expect(confirm()).toBeNull()
     } else {
-      tapNativePosition(scene, legal, environment.canvas)
+      await tapNativePosition(scene, legal, environment.canvas)
     }
-    tapNativePosition(scene, legal, environment.canvas)
+    await tapNativePosition(scene, legal, environment.canvas)
     expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, legal.hex, 0, 0, 0)
   },
 )
 
-it('drops a queued defence on spell cancellation timeout and lets the player retry', () => {
+it('drops a queued defence on spell cancellation timeout and lets the player retry', async () => {
   sendState({ mode: 'map', turn: true }, environment)
   const activeUnit = {
     stackId: 7,
@@ -149,26 +166,25 @@ it('drops a queued defence on spell cancellation timeout and lets the player ret
     spellTargeting: true,
   }
   const acknowledged = { ...targeting, spellTargeting: false }
-  const defend = () => app.querySelector('[data-ui=defend]')
   sendState(targeting, environment)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
 
-  defend().click()
+  await player.user.click(defend())
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
   expect(defend().disabled).toBe(true)
   vi.advanceTimersByTime(4_999)
   expect(defend().disabled).toBe(true)
   vi.advanceTimersByTime(251)
   expect(defend().disabled).toBe(false)
-  expect(app.querySelector('.toast-mobile').textContent).toContain(
-    'Spell cancellation was not confirmed.',
-  )
+  expect(
+    statusMatching(app, /Spell cancellation was not confirmed\./u),
+  ).toBeTruthy()
 
   sendState(acknowledged, environment)
   expect(command).toHaveBeenCalledTimes(1)
   sendState(targeting, environment)
-  defend().click()
+  await player.user.click(defend())
   expect(command).toHaveBeenCalledTimes(2)
   expect(command).toHaveBeenLastCalledWith(14, 2, 0, 0, 0, 0)
 
@@ -178,26 +194,32 @@ it('drops a queued defence on spell cancellation timeout and lets the player ret
   expect(command).toHaveBeenLastCalledWith(13, 7, 2, 0, 0, 0)
 })
 
-it('drops queued waiting when the native spell receipt says the stack already waited', () => {
+it('drops queued waiting when the native spell receipt says the stack already waited', async () => {
   sendState({ mode: 'map', turn: true }, environment)
   const targeting = buildRichBattleState({ spellTargeting: true })
   sendState(targeting, environment)
   const command = environment.runtime._vcmiMobileCommand
-  const wait = () => app.querySelector('[data-ui="wait"]')
+  const pressWait = () => navigation.choose(navigationArea, /Wait$/u)
+  const waitDisabled = async (name) => {
+    await navigation.openMore(navigationArea)
+    const { disabled } = screen.getByRole('menuitem', { name })
+    await player.user.keyboard('{Escape}')
+    return disabled
+  }
   command.mockClear()
 
-  wait().click()
+  await pressWait()
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
   const receipt = { ...targeting, spellTargeting: false, canWait: false }
   sendState(receipt, environment)
   expect(command).toHaveBeenCalledTimes(1)
-  expect(wait().disabled).toBe(true)
+  expect(await waitDisabled(/waited|Wait/u)).toBe(true)
 
   const round = receipt.round + 1
   sendState({ ...receipt, round, canWait: true }, environment)
-  expect(wait().disabled).toBe(false)
+  expect(await waitDisabled(/Wait$/u)).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
-  wait().click()
+  await pressWait()
   expect(command).toHaveBeenNthCalledWith(
     2,
     12,
@@ -239,13 +261,23 @@ it('blocks a stale spell target and accepts a new legal target from the picker',
     battleCells: [allyHex, enemyHex],
   }
   sendState(battle, environment)
-  const panel = app.querySelector('.battle-panel')
-  const confirm = () => app.querySelector('[data-ui="target-picker-confirm"]')
+  const battlePanel = () =>
+    screen
+      .queryByRole('heading', { name: /^(?:Archer|Goblin)$/u })
+      ?.closest('section')
+  const panel = battlePanel()
+  expect(panel.isConnected).toBe(true)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
-  app.querySelector('[data-ui="targets"]').click()
+  await openTargets()
+  expect(battlePanel()).toBeUndefined()
   expect(panel.isConnected).toBe(false)
   expect(confirm().disabled).toBe(false)
+  expect(confirm().textContent).toContain('+ Spell · Ally')
+  localeSession.language = 'fr'
+  sendState({ ...battle, round: 2 }, environment)
+  expect(player.findButton(/^Lancer.*Archer.*\+ Sort · Allié/u)).not.toBeNull()
+  localeSession.language = 'en'
 
   sendState(
     {
@@ -258,29 +290,13 @@ it('blocks a stale spell target and accepts a new legal target from the picker',
     environment,
   )
   expect(confirm().disabled).toBe(true)
-  confirm().click()
+  await player.user.click(confirm())
   expect(command).not.toHaveBeenCalled()
 
-  const toggle = app.querySelector(
-    '.target-picker-split .ui-split-button__toggle',
-  )
-  setElementSize(toggle.parentElement, 240, 56, 240)
-  toggle.click()
-  const options = await vi.waitFor(() => {
-    expect(toggle.getAttribute('aria-expanded')).toBe('true')
-    return [...document.querySelectorAll('.MuiMenu-root [role="menuitem"]')]
-  })
-  const invalid = options.find((option) =>
-    option.textContent.includes(ally.name),
-  )
-  const valid = options.find((option) =>
-    option.textContent.includes(enemy.name),
-  )
-  expect(invalid.getAttribute('aria-disabled')).toBe('true')
-  valid.click()
+  await chooseTarget(enemy.name, ally.name)
   await vi.waitFor(() => expect(confirm().disabled).toBe(false))
-  confirm().click()
+  await player.user.click(confirm())
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, enemyHex.hex, 0, 0, 0)
   expect(confirm()).toBeNull()
-  expect(app.querySelector('.battle-panel')).toBe(panel)
+  expect(battlePanel()).toBe(panel)
 })

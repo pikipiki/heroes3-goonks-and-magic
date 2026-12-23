@@ -27,7 +27,12 @@ describe('G2 variant coverage', () => {
     ]
     const result = coverVariants({ catalogue, registry, runs, ...context })
     expect(result.ok).toBe(true)
-    expect(result.counts).toEqual({ proven: 2, stale: 0, missing: 0 })
+    expect(result.counts).toEqual({
+      proven: 2,
+      review: 0,
+      stale: 0,
+      missing: 0,
+    })
   })
   it('separates stale proofs, absent proofs and variants without a control', () => {
     const extra = [...catalogue, { entry: 'menu', variant: 'New' }]
@@ -106,7 +111,7 @@ describe('G2 coverage command', () => {
       readJson,
     )
     expect(passed).toBe(false)
-    expect(text).toContain('1 proven, 1 stale, 0 without proof')
+    expect(text).toContain('1 proven, 0 to review, 1 stale, 0 without proof')
     expect(text).toContain(
       'stale: menu / Alerts: Replay alerts (older sources, run 3, bbbbbbbb)',
     )
@@ -128,7 +133,9 @@ describe('G2 coverage command', () => {
       fakeCommands([pagesRun(2, published, 'failure')]),
       catalogueReader,
     )
-    expect(failed.text).toContain('Compare menus (failure, run 2, aaaaaaaa)')
+    expect(failed.text).toContain(
+      'Compare menus [menus] (failure, run 2, aaaaaaaa)',
+    )
     expect(failed.text).toContain('missing: menu / New: no declared control')
     expect(failed.text).toContain('not in catalogue: menu / Alerts')
     const none = runCoverage(
@@ -147,7 +154,7 @@ describe('G2 coverage command', () => {
     expect(JSON.parse(text)).toMatchObject({
       revision: published,
       ok: false,
-      counts: { proven: 0, stale: 1, missing: 1 },
+      counts: { proven: 0, review: 0, stale: 1, missing: 1 },
     })
   })
   it('refuses unknown or incomplete options', () => {
@@ -173,6 +180,7 @@ describe('G2 coverage entry point', () => {
   ])('exits according to a %s conclusion', async (conclusion, exitCode) => {
     const runs = [
       {
+        ...pagesRun(2, published, conclusion),
         ...replayRun(2, published, conclusion),
         jobs: [
           ...pagesRun(2, published, 'success').jobs,

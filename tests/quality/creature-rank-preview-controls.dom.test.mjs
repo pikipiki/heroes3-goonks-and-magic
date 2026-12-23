@@ -1,5 +1,8 @@
+import { userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { signalKey } from './browser-signal-fixtures.mjs'
+import { rankCells, slideTo } from './rank-slider-fixtures.mjs'
 
 const radar = vi.hoisted(() => ({ models: [], dispose: null }))
 vi.mock('../../web/ui/material-components.mjs', async (importOriginal) => ({
@@ -43,53 +46,49 @@ function mountLadder(currentRank) {
     currentRank,
     language: 'en',
   })
-  const block = host.querySelector('.creature-rank')
-  const slide = (value) => {
-    const slider = block.querySelector('input[data-rank-preview]')
-    slider.value = String(value)
-    slider.dispatchEvent(new Event('input', { bubbles: true }))
-  }
-  const cells = () =>
-    [...block.querySelectorAll('.ui-stat-compare dd')].map(
-      (cell) => cell.textContent,
-    )
-  return { block, dispose, slide, cells }
+  const block = within(host)
+  const user = userEvent.setup()
+  const slider = () => block.getByRole('slider', { name: 'Rank to preview' })
+  const slide = (rank) => slideTo(slider(), rank)
+  const cells = () => rankCells(host)
+  const showTab = (name) => user.click(block.getByRole('tab', { name }))
+  return { host, block, user, dispose, slider, slide, cells, showTab }
 }
 
-it('lists lost abilities, damage losses and unchanged attributes in English', () => {
+it('lists lost abilities, damage losses and unchanged attributes in English', async () => {
   const view = mountLadder(1)
-  expect(view.block.textContent).toContain('Preview at rank 2 · 2,000 XP')
+  expect(view.host.textContent).toContain('Preview at rank 2 · 2,000 XP')
   expect(view.cells()).toEqual(['12▲ 1', '10', '4–8▼ 1/1', '50', '0'])
-  expect(view.block.querySelector('.creature-rank__bonuses').textContent).toBe(
+  expect(view.block.getByLabelText('Changed abilities').textContent).toBe(
     '▼ Fearless',
   )
-  view.slide(3)
+  await view.slide(3)
   expect(view.cells()[2]).toBe('5–9')
-  view.slide(0)
-  expect(view.block.textContent).toContain('Rank 0 · already passed')
-  view.slide(1)
-  expect(view.block.textContent).toContain('Current values')
+  await view.slide(0)
+  expect(view.host.textContent).toContain('Rank 0 · already passed')
+  await view.slide(1)
+  expect(view.host.textContent).toContain('Current values')
 })
 
-it('ignores foreign inputs, unknown ranks and repeated tab clicks', () => {
+it('ignores foreign inputs, unknown ranks and repeated tab clicks', async () => {
   const view = mountLadder(1)
-  const caption = () =>
-    view.block.querySelector('[data-rank-caption]').textContent
+  const caption = () => view.block.getByText(/^Preview at rank/u)
   const field = document.createElement('input')
-  view.block.append(field)
-  field.dispatchEvent(new Event('input', { bubbles: true }))
-  view.slide(2)
-  view.slide(9)
-  expect(caption()).toBe('Preview at rank 2 · 2,000 XP')
-  view.block.querySelector('[data-rank-caption]').click()
-  view.block.querySelector('[data-rank-view="detail"]').click()
+  caption().parentElement.append(field)
+  await view.user.type(field, '3')
+  expect(caption().textContent).toContain('rank 2')
+  await view.slide(2)
+  signalKey(view.slider(), 'End')
+  expect(caption().textContent).toBe('Preview at rank 2 · 2,000 XP')
+  await view.user.click(caption())
+  await view.showTab('Details')
   expect(radar.models).toHaveLength(0)
 })
 
-it('describes the radar series and releases the chart', () => {
+it('describes the radar series and releases the chart', async () => {
   radar.dispose = vi.fn()
   const view = mountLadder(2)
-  view.block.querySelector('[data-rank-view="radar"]').click()
+  await view.showTab('5 attributes')
   const [first] = radar.models
   expect(first.label).toBe('Five attributes radar: rank 2 compared with rank 3')
   expect(first.metrics.map((metric) => metric.name)).toEqual([
@@ -105,9 +104,9 @@ it('describes the radar series and releases the chart', () => {
   expect(preview.valueFormatter(0, { dataIndex: 2 })).toBe('5–9')
   expect(preview.valueFormatter(0, { dataIndex: 0 })).toBe('13')
   expect(current.data[4]).toBe(0)
-  view.slide(0)
+  await view.slide(0)
   expect(radar.models.at(-1).series[1].color).toBe('#ffb4ab')
-  view.slide(2)
+  await view.slide(2)
   expect(radar.models.at(-1).series).toHaveLength(1)
   view.dispose()
   expect(radar.dispose).toHaveBeenCalled()

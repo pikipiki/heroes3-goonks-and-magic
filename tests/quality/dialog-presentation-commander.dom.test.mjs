@@ -1,18 +1,20 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { screen } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
   mountDialog,
   stubCanvasContext,
 } from './dialog-presentation-fixtures.mjs'
+import { editUnrelatedField } from './mobile-user-fixtures.mjs'
 
 const mocks = vi.hoisted(() => ({
   tree: vi.fn((tree, choices, options) => {
     const element = document.createElement('section')
     element.className = 'commander-tree'
+    element.setAttribute('aria-label', 'Tree')
     element.innerHTML =
-      '<div class="tree-toolbar"></div><div data-tree-ability="3" data-expanded="true"></div><details class="tree-mastery"></details>'
+      '<div class="tree-toolbar" role="toolbar"></div><div data-tree-ability="3" data-expanded="true"></div><details class="tree-mastery"></details>'
     element.options = options
     return element
   }),
@@ -30,6 +32,13 @@ vi.mock('../../web/commander-tree.mjs', () => ({
 const { createDialogPresentation } =
   await import('../../web/dialog-presentation.mjs')
 const mount = () => mountDialog(createDialogPresentation)
+
+const button = (view, name) =>
+  within(view.panel).queryByRole('button', { name })
+const press = (view, name) =>
+  userEvent.click(within(view.panel).getByRole('button', { name }))
+const title = (view) =>
+  within(view.panel).getByRole('heading', { level: 2 }).textContent
 
 beforeEach(() => stubCanvasContext())
 afterEach(() => {
@@ -78,45 +87,52 @@ const commander = (extra = {}, presentation = {}) => ({
   },
   ...extra,
 })
-const select = (view) => view.panel.querySelector('[data-commander-choice]')
-const choose = (view, value) => {
-  select(view).value = String(value)
-  select(view).dispatchEvent(new Event('change', { bubbles: true }))
+const specializationTree = (view) =>
+  within(view.panel).getByRole('region', { name: 'Tree' })
+const toolbar = (view) => within(view.panel).queryByRole('toolbar')
+const description = (view) => {
+  const area = within(view.panel)
+  return area.getByText(
+    (_text, element) => element.id === 'dialog-choice-description',
+  ).textContent
 }
+const select = (view) =>
+  within(view.panel).getByLabelText(
+    /^(?:Commander skill|Compétence du commandant)/u,
+    { selector: 'select' },
+  )
+const choose = (view, value) =>
+  userEvent.selectOptions(select(view), String(value))
 
 it('shows the commander summary, inspects skills and selects a skill by pointer', async () => {
   const view = mount()
   view.dialog.update(commander())
-  expect(view.panel.querySelector('h2').textContent).toBe('Commander')
+  expect(title(view)).toBe('Commander')
   expect(view.panel.dataset.commanderPicker).toBe('true')
-  expect(view.panel.querySelector('.commander-summary h3').textContent).toMatch(
-    /Paladin/,
-  )
-  expect(
-    view.panel.querySelector('.commander-speed').getAttribute('aria-label'),
-  ).toBe('Speed: 6')
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('More attack')
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '← Back',
-  )
-  expect(view.panel.querySelector('[data-dialog-cancel]')).toBeNull()
-  choose(view, 2)
-  choose(view, 0)
+  const area = within(view.panel)
+  expect(area.getByRole('heading', { level: 3, name: /Paladin/u })).toBeTruthy()
+  expect(area.getByLabelText('Speed: 6')).toBeTruthy()
+  expect(description(view)).toBe('More attack')
+  expect(button(view, '← Back')).toBeTruthy()
+  expect(button(view, /^(?:Close|← No|Cancel)/u)).toBeNull()
+  const locked = select(view).options[2]
+  expect(locked.disabled).toBe(true)
+  locked.disabled = false
+  await choose(view, 2)
+  expect(select(view).value).toBe('2')
+  expect(view.pointer).not.toHaveBeenCalled()
+  await choose(view, 0)
   await Promise.resolve()
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('More attack')
-  choose(view, 1)
+  expect(description(view)).toBe('More attack')
+  await choose(view, 1)
   expect(view.pointer).toHaveBeenCalledWith({ x: 26, y: 26 }, 1)
-  choose(view, 9)
-  view.panel
-    .querySelector('h2')
-    .dispatchEvent(new Event('change', { bubbles: true }))
-  view.click('[data-dialog-confirm]')
+  select(view).append(new Option('Withdrawn skill', '9'))
+  await choose(view, 9)
+  await editUnrelatedField(userEvent, view.panel)
+  await Promise.resolve()
+  await press(view, 'Close')
   expect(view.command).toHaveBeenLastCalledWith(43)
-  view.click('[data-dialog-classic]')
+  await press(view, 'Classic view')
   expect(view.dialog.classic).toBe(true)
   expect(view.panel.isConnected).toBe(false)
   expect(view.refresh).toHaveBeenCalledOnce()
@@ -126,29 +142,22 @@ it('shows the commander summary, inspects skills and selects a skill by pointer'
   view.dialog.update(commander({ windowToken: 5 }))
   expect(view.dialog.classic).toBe(false)
   view.dialog.update(commander({ windowToken: 6 }, { choices: [choices[2]] }))
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('Choose a skill to read its effects.')
+  expect(description(view)).toBe('Choose a skill to read its effects.')
 })
 
-it('opens the specialization tree, keeps its state and selects abilities', () => {
+it('opens the specialization tree, keeps its state and selects abilities', async () => {
   const view = mount()
   view.dialog.update(commander())
-  expect(
-    view.panel
-      .querySelector('[data-commander-tree]')
-      .classList.contains('primary'),
-  ).toBe(true)
-  view.click('[data-commander-tree]')
+  const openTree = button(view, 'Specialization tree')
+  expect(openTree.classList.contains('primary')).toBe(true)
+  await userEvent.click(openTree)
   expect(view.panel.dataset.tree).toBe('true')
-  const tree = view.panel.querySelector('.commander-tree')
-  expect(view.panel.querySelector('[data-commander-tree]').textContent).toBe(
-    'Back',
-  )
-  expect(view.panel.querySelector('.tree-toolbar')).not.toBeNull()
-  expect(view.panel.querySelector('[data-dialog-classic]')).toBeNull()
+  const tree = specializationTree(view)
+  expect(button(view, 'Back')).toBeTruthy()
+  expect(toolbar(view)).toBeTruthy()
+  expect(button(view, 'Classic view')).toBeNull()
   tree.scrollTop = 40
-  tree.querySelector('.tree-mastery').open = true
+  within(tree).getByRole('group').open = true
   tree.options.onFilter(2)
   const options = mocks.tree.mock.lastCall[2]
   expect(options).toMatchObject({ filter: 2, expanded: [3], masteryOpen: true })
@@ -156,7 +165,7 @@ it('opens the specialization tree, keeps its state and selects abilities', () =>
   expect(view.command).toHaveBeenLastCalledWith(96, 9)
   view.dialog.update(commander({}, { unit: undefined }))
   expect(screen.queryByLabelText(unit.name)).toBeNull()
-  view.click('[data-commander-tree]')
+  await press(view, 'Back')
   expect(view.panel.dataset.tree).toBe('false')
   view.dialog.update(
     commander(
@@ -168,40 +177,29 @@ it('opens the specialization tree, keeps its state and selects abilities', () =>
   expect(view.panel.dataset.tree).toBe('false')
 })
 
-it('labels the commander level up in French and confirms the pending skill from the tree', () => {
+it('labels the commander level up in French and confirms the pending skill from the tree', async () => {
   localeSession.language = 'fr'
   const view = mount()
   const levelChoices = [choices[0], { ...choices[1], selected: true }]
   view.dialog.update(
     commander({ dialogKind: 'commander-level-up' }, { choices: levelChoices }),
   )
-  expect(view.panel.querySelector('h2').textContent).toBe(
-    'Progression du commandant',
-  )
+  expect(title(view)).toBe('Progression du commandant')
   expect(
-    view.panel.querySelector('.dialog-copy p:not(.dialog-choice-description)')
-      .textContent,
-  ).toBe('Choisis une compétence à améliorer.')
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    'Valider la compétence',
-  )
-  expect(view.panel.querySelector('[data-commander-tree]').textContent).toBe(
-    'Arbre de spécialisation',
-  )
-  view.click('[data-commander-tree]')
-  expect(view.panel.querySelector('[data-commander-tree]').textContent).toBe(
-    'Retour',
-  )
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Speed',
-  )
-  view.click('[data-dialog-confirm]')
+    within(view.panel).getByText('Choisis une compétence à améliorer.'),
+  ).toBeTruthy()
+  expect(button(view, 'Valider la compétence')).toBeTruthy()
+  expect(button(view, 'Arbre de spécialisation')).toBeTruthy()
+  button(view, 'Arbre de spécialisation').click()
+  expect(button(view, 'Retour')).toBeTruthy()
+  expect(button(view, '✓ Speed')).toBeTruthy()
+  await press(view, '✓ Speed')
   expect(view.command).toHaveBeenLastCalledWith(1)
   view.dialog.update(
     commander({ dialogKind: 'commander-level-up' }, { choices: [choices[0]] }),
   )
   view.dialog.update(commander({}, { choices: [] }))
-  expect(view.panel.querySelector('h2').textContent).toBe('Commandant')
+  expect(title(view)).toBe('Commandant')
   localeSession.language = 'en'
   view.dialog.update(
     commander(
@@ -209,26 +207,24 @@ it('labels the commander level up in French and confirms the pending skill from 
       { choices: [choices[0]], commanderTree: undefined },
     ),
   )
-  expect(view.panel.querySelector('h2').textContent).toBe('Commander level up')
-  expect(view.panel.querySelector('.dialog-copy p').textContent).toBe(
-    'Choose a skill to upgrade.',
-  )
+  expect(title(view)).toBe('Commander level up')
+  expect(
+    within(view.panel).getByText('Choose a skill to upgrade.'),
+  ).toBeTruthy()
 })
 
-it('covers default refresh, stale choices, French fallback and a tree without choices', () => {
+it('covers default refresh, stale choices, French fallback and a tree without choices', async () => {
   localeSession.language = 'fr'
   const view = mountDialog(createDialogPresentation, { refresh: undefined })
   view.dialog.update(commander({}, { choices: [choices[2]] }))
-  expect(
-    view.panel.querySelector('.dialog-choice-description').textContent,
-  ).toBe('Choisis une compétence pour lire ses effets.')
+  expect(description(view)).toBe('Choisis une compétence pour lire ses effets.')
   const stale = document.createElement('input')
   stale.setAttribute('data-commander-choice', '')
-  stale.value = '9'
   view.panel.append(stale)
-  stale.dispatchEvent(new Event('change', { bubbles: true }))
+  await userEvent.type(stale, '9')
+  await userEvent.tab()
   expect(view.pointer).not.toHaveBeenCalled()
-  view.click('[data-dialog-classic]')
+  await press(view, 'Classic view')
   expect(view.dialog.classic).toBe(true)
   view.dialog.show()
   mocks.tree.mockImplementationOnce(() => {
@@ -237,7 +233,7 @@ it('covers default refresh, stale choices, French fallback and a tree without ch
     return element
   })
   view.dialog.update(commander({ windowToken: 8 }, { choices: undefined }))
-  view.click('[data-commander-tree]')
+  await press(view, 'Arbre de spécialisation')
   expect(mocks.tree.mock.lastCall[1]).toEqual([])
-  expect(view.panel.querySelector('.tree-toolbar')).toBeNull()
+  expect(toolbar(view)).toBeNull()
 })

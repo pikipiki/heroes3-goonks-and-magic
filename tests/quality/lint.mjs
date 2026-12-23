@@ -8,6 +8,7 @@ import {
   fixedWaitRule, initialFixedWaitDebt, isFixedWaitRuleNew,
   isRatchetedRule, isInteractionRule, isInteractionPolicyNew, initialRuleDebt,
 } from './git-quality.mjs';
+import {reportBrowserSignals} from './browser-signals.mjs';
 
 const baselinePath = 'tests/quality/eslint-suppressions.json';
 const configPath = fileURLToPath(new URL('./eslint.config.mjs', import.meta.url));
@@ -52,6 +53,8 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
     }
   }
 }
+
+process.exitCode ||= reportBrowserSignals(process.argv, baseCommit);
 
 const sourceFiles = git(['ls-files', '-z', '--', ...sourceScopes]).split('\0')
   .filter(filename => lintable.test(filename));

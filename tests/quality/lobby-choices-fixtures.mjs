@@ -27,6 +27,15 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+export function holdArtwork() {
+  let release
+  const decoded = new Promise((resolve) => {
+    release = resolve
+  })
+  HTMLImageElement.prototype.decode = vi.fn(() => decoded)
+  return { release }
+}
+
 export function mountLobby(
   markup,
   initialState = initialChoice,

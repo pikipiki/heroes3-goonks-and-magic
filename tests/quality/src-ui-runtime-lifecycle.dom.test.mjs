@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { act } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
@@ -23,7 +24,7 @@ it('preserves original ownership when moving buttons across roots and observes d
   document.body.append(first, second)
 
   renderMarkup(first, '<button type="button" id="moved">Move</button>')
-  const button = first.querySelector('button')
+  const button = screen.getByRole('button', { name: 'Move' })
   button.removeAttribute('class')
   expect(button.className).toBe('')
 
@@ -56,8 +57,7 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
     ].join(''),
   )
 
-  const bareRange = host.querySelector('.bare-range input')
-  const anyRange = host.querySelector('.any-range input')
+  const [bareRange, anyRange] = screen.getAllByRole('slider')
   act(() => {
     bareRange.removeAttribute('min')
     bareRange.removeAttribute('max')
@@ -67,18 +67,21 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
     anyRange.value = '4'
     syncMaterialFields(host)
   })
-  expect(host.querySelector('[role="progressbar"]')).not.toBeNull()
-  expect(host.querySelector('[data-exchange-slot]').textContent).toBe(
-    'Swap troop',
-  )
-  expect(host.querySelector('#empty-select').options).toHaveLength(0)
+  expect(screen.getByRole('progressbar')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Swap troop' })).toBeTruthy()
+  const [emptySelect] = screen
+    .getAllByRole('combobox', { hidden: true })
+    .filter((field) => field.id === 'empty-select')
+  expect(emptySelect.options).toHaveLength(0)
 })
 
-it('forwards Escape on dialog boundaries, ignores nested modals and supports fallback body container', () => {
+it('forwards Escape on dialog boundaries, ignores nested modals and supports fallback body container', async () => {
   const fragment = document.createDocumentFragment()
   const detachedRoot = document.createElement('section')
   detachedRoot.setAttribute('aria-label', 'Fallback label')
   fragment.append(detachedRoot)
+  const ownButton = document.createElement('button')
+  detachedRoot.append(ownButton)
   const onClose = vi.fn()
 
   const boundary = createMaterialDialogBoundary(detachedRoot, {
@@ -103,34 +106,30 @@ it('forwards Escape on dialog boundaries, ignores nested modals and supports fal
     boundary.setOpen(true)
     expect(document.body.contains(boundary.dialogRoot)).toBe(true)
 
-    detachedRoot.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
-    )
+    const user = userEvent.setup()
+    ownButton.focus()
+    await user.keyboard('a')
     expect(onClose).not.toHaveBeenCalled()
 
     const nestedModal = document.createElement('div')
     nestedModal.className = 'MuiModal-root'
-    nestedModal.addEventListener('keydown', (event) => event.stopPropagation())
+    const nestedKeys = []
+    nestedModal.addEventListener('keydown', (event) => {
+      nestedKeys.push(event)
+      event.stopPropagation()
+    })
     const nestedChild = document.createElement('button')
     nestedModal.append(nestedChild)
     detachedRoot.append(nestedModal)
-    const nestedEscape = new KeyboardEvent('keydown', {
-      key: 'Escape',
-      bubbles: true,
-      cancelable: true,
-    })
-    nestedChild.dispatchEvent(nestedEscape)
-    expect(nestedEscape.defaultPrevented).toBe(false)
+    nestedChild.focus()
+    await user.keyboard('{Escape}')
+    expect(nestedKeys).toHaveLength(1)
+    expect(nestedKeys[0].defaultPrevented).toBe(false)
     expect(onClose).not.toHaveBeenCalled()
 
     nestedModal.remove()
-    detachedRoot.dispatchEvent(
-      new KeyboardEvent('keydown', {
-        key: 'Escape',
-        bubbles: true,
-        cancelable: true,
-      }),
-    )
+    ownButton.focus()
+    await user.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledTimes(1)
   } finally {
     boundary.dispose()
@@ -144,14 +143,10 @@ it('ignores backdrop clicks and duplicate confirmations in prompts and cleans up
     confirmLabel: 'Yes',
     cancelLabel: 'No',
   })
-  const backdrop = document.querySelector('.MuiBackdrop-root')
-  act(() => backdrop.click())
-
-  const buttons = [...document.querySelectorAll('[role="dialog"] button')]
-  act(() => {
-    buttons[1].click()
-    buttons[1].click()
-  })
+  const user = userEvent.setup()
+  await user.click(screen.getAllByRole('presentation')[0].firstElementChild)
+  const accept = screen.getByRole('button', { name: 'Yes' })
+  await user.dblClick(accept)
   expect(await promise).toBe(true)
 
   const detachedButton = createMaterialElement('button')
@@ -173,6 +168,7 @@ it('releases each confirmation portal and restores focus before opening another'
   scene.append(opener)
   document.body.append(scene)
   opener.focus()
+  const user = userEvent.setup()
 
   for (const response of ['Cancel', 'Confirm', 'Cancel']) {
     const result = requestMaterialConfirmation({
@@ -182,18 +178,14 @@ it('releases each confirmation portal and restores focus before opening another'
       confirmLabel: 'Confirm',
       cancelLabel: 'Cancel',
     })
-    const dialog = scene.querySelector('[role="dialog"]')
+    const dialog = screen.getByRole('dialog', { name: 'Manage army' })
     expect(dialog.contains(document.activeElement)).toBe(true)
-    expect(scene.querySelectorAll('[data-ui-material-prompt]')).toHaveLength(1)
+    expect(screen.getAllByRole('dialog', { hidden: true })).toEqual([dialog])
 
-    const action = [...dialog.querySelectorAll('button')].find(
-      (button) => button.textContent === response,
-    )
-    action.click()
+    await user.click(within(dialog).getByRole('button', { name: response }))
     expect(await result).toBe(response === 'Confirm')
-    expect(scene.querySelector('[data-ui-material-prompt]')).toBeNull()
-    expect(scene.querySelector('[role="dialog"]')).toBeNull()
-    expect(scene.querySelector('.MuiBackdrop-root')).toBeNull()
+    expect(screen.queryByRole('dialog', { hidden: true })).toBeNull()
+    expect([...scene.children]).toEqual([opener])
     expect(document.activeElement).toBe(opener)
   }
 })

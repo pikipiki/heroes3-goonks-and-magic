@@ -1,6 +1,8 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { mountScenarioFilters } from '../../web/scenario-filters.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { chooseOption, readOptions } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -8,32 +10,45 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const filterToggle = () =>
+  screen.queryByRole('button', { name: /^(?:Filters|Filtres)/u })
+const resetButton = () =>
+  screen.queryByRole('button', { name: /^(?:Reset|Réinitialiser)$/u })
+const searchField = () => screen.getByRole('searchbox')
+const mapCount = () => screen.getByRole('status').textContent
+const field = (name) => screen.getByRole('combobox', { name })
+const visibleNames = () =>
+  screen.queryAllByRole('listitem').map((row) => row.textContent)
+
+async function openFilters() {
+  if (filterToggle().getAttribute('aria-expanded') !== 'true')
+    await userEvent.click(filterToggle())
+}
+
+async function filterOptions(name) {
+  await openFilters()
+  return readOptions(field(name))
+}
+
+async function choose(name, option) {
+  await openFilters()
+  await chooseOption(field(name), option)
+}
+
 function mountPicker() {
   const root = document.createElement('section')
   root.innerHTML =
     '<label><input type="search"></label><ul class="lobby-picker-grid"></ul>'
   document.body.append(root)
-  const filters = mountScenarioFilters(root)
-  const field = (name) => root.querySelector(`[data-filter=${name}]`)
-  const choose = (name, value) => {
-    field(name).value = String(value)
-    field(name).dispatchEvent(new Event('change', { bubbles: true }))
-  }
-  return { root, filters, field, choose }
+  return { root, filters: mountScenarioFilters(root) }
 }
 
 function entry(root, name, map, showComposition) {
   const row = document.createElement('li')
   row.innerHTML = `<span class="lobby-choice-name">${name}</span>`
-  root.querySelector('ul').append(row)
+  within(root).getByRole('list').append(row)
   return { row, name, map, showComposition }
 }
-
-const values = (select) => [...select.options].map((option) => option.value)
-const visibleNames = (root) =>
-  [...root.querySelectorAll('li')]
-    .filter((row) => !row.hidden)
-    .map((row) => row.textContent)
 
 function mountCatalog() {
   const picker = mountPicker()
@@ -73,99 +88,95 @@ function mountCatalog() {
   return { ...picker, compositions }
 }
 
-it('builds sorted filter options for the scenario catalogue', () => {
-  const { root, filters, field, compositions } = mountCatalog()
-  expect(values(field('size'))).toEqual(['', 'S', 'M', 'G', '40 × 50'])
-  expect(values(field('players'))).toEqual(['', '2', '3', '4', '8'])
-  expect(values(field('humans'))).toEqual(['', '1', '2'])
-  expect(values(field('computers'))).toEqual(['', '1', '2', '3'])
-  expect(values(field('faction'))).toEqual(['', 'choice', 'fixed'])
-  expect(field('size').previousElementSibling.textContent).toBe('Size')
-  expect(root.querySelector('[role=status]').textContent).toBe('5 maps')
-  expect(root.querySelector('[data-ui-accordion-label]').textContent).toBe(
-    'Filters',
-  )
-  expect(root.querySelector('[data-filter-reset]')).toBeNull()
-  expect(root.querySelector('.lobby-picker-empty')).toBeNull()
+it('builds sorted filter options for the scenario catalogue', async () => {
+  const { filters, compositions } = mountCatalog()
+  expect(mapCount()).toBe('5 maps')
+  expect(filterToggle().textContent).toBe('Filters')
+  expect(resetButton()).toBeNull()
+  expect(screen.queryByText('No maps match your filters.')).toBeNull()
   expect(compositions).toEqual([1])
   expect(filters.compositionFiltered).toBe(false)
+  expect(await filterOptions('Size')).toEqual(['Any', 'S', 'M', 'G', '40 × 50'])
+  expect(await filterOptions('Players')).toEqual(['Any', '2', '3', '4', '8'])
+  expect(await filterOptions('Humans')).toEqual(['Any', '1', '2'])
+  expect(await filterOptions('Computers')).toEqual(['Any', '1', '2', '3'])
+  expect(await filterOptions('Faction')).toEqual(['Any', 'Choice', 'Fixed'])
+  expect(compositions).toEqual([1])
 })
 
-it('filters maps by search text and resets every filter', () => {
-  const { root, filters, field, choose } = mountCatalog()
-  const search = root.querySelector('input[type=search]')
-  search.value = '  ile '
-  search.dispatchEvent(new Event('input'))
-  expect(visibleNames(root)).toEqual(['Île Étoilée'])
-  expect(root.querySelector('[role=status]').textContent).toBe('1 map')
-  const reset = root.querySelector('[data-filter-reset]')
+it('filters maps by search text and resets every filter', async () => {
+  const { filters } = mountCatalog()
+  await userEvent.type(searchField(), '  ile ')
+  expect(visibleNames()).toEqual(['Île Étoilée'])
+  expect(mapCount()).toBe('1 map')
+  const reset = resetButton()
   expect(reset).not.toBeNull()
-  search.value = ''
 
-  choose('faction', 'fixed')
-  expect(root.querySelector('[data-filter-reset]')).toBe(reset)
-  expect(visibleNames(root)).toEqual(['Grand Désert'])
-  const summary = root.querySelector('[data-ui-accordion-summary]')
-  const focus = vi.spyOn(summary, 'focus')
-  root.querySelector('[data-filter-reset]').click()
+  await choose('Faction', 'Fixed')
+  expect(visibleNames()).toEqual([])
+  await userEvent.clear(searchField())
+  expect(resetButton()).toBe(reset)
+  expect(visibleNames()).toEqual(['Grand Désert'])
+  const focus = vi.spyOn(filterToggle(), 'focus')
+  await userEvent.click(reset)
   expect(focus).toHaveBeenCalledWith({ preventScroll: true })
-  expect(visibleNames(root)).toHaveLength(5)
-  expect(root.querySelector('[data-filter-reset]')).toBeNull()
-  choose('faction', 'fixed')
-  expect(root.querySelector('[data-filter-reset]')).not.toBe(reset)
+  expect(visibleNames()).toHaveLength(5)
+  expect(resetButton()).toBeNull()
+  await choose('Faction', 'Fixed')
+  expect(resetButton()).not.toBeNull()
+  expect(resetButton()).not.toBe(reset)
   filters.reset()
-  expect(field('faction').value).toBe('')
+  expect(field('Faction').textContent).toBe('Any')
 })
 
-it('filters maps by size, players, humans, computers and faction', () => {
-  const { root, filters, choose, compositions } = mountCatalog()
-  choose('size', 'S')
-  expect(visibleNames(root)).toEqual(['Grand Désert'])
-  expect(root.querySelector('[data-ui-accordion-label]').textContent).toBe(
-    'Filters (1)',
-  )
-  choose('size', '')
-  choose('players', 3)
-  expect(visibleNames(root)).toEqual(['Oddity'])
-  choose('players', '')
-  choose('humans', 2)
+it('filters maps by size, players, humans, computers and faction', async () => {
+  const { filters, compositions } = mountCatalog()
+  await choose('Size', 'S')
+  expect(visibleNames()).toEqual(['Grand Désert'])
+  expect(filterToggle().textContent).toBe('Filters (1)')
+  await choose('Size', 'Any')
+  await choose('Players', '3')
+  expect(visibleNames()).toEqual(['Oddity'])
+  await choose('Players', 'Any')
+  await choose('Humans', '2')
   expect(filters.compositionFiltered).toBe(true)
-  expect(visibleNames(root)).toEqual(['Île Étoilée'])
+  expect(visibleNames()).toEqual(['Île Étoilée'])
   expect(compositions.at(-1)).toBe(2)
   expect(filters.matchingHumans({ players: 4, humanCounts: [1, 2] })).toBe(2)
-  choose('humans', '')
-  choose('computers', 1)
-  expect(visibleNames(root)).toEqual(['Grand Désert'])
-  choose('computers', 2)
-  expect(visibleNames(root)).toEqual(['Île Étoilée'])
+  await choose('Humans', 'Any')
+  await choose('Computers', '1')
+  expect(visibleNames()).toEqual(['Grand Désert'])
+  await choose('Computers', '2')
+  expect(visibleNames()).toEqual(['Île Étoilée'])
   expect(compositions.at(-1)).toBe(2)
-  choose('computers', '')
-  choose('faction', 'fixed')
-  expect(visibleNames(root)).toEqual(['Grand Désert'])
-  choose('faction', 'choice')
-  expect(visibleNames(root)).toEqual(['Île Étoilée'])
-  choose('players', 2)
-  expect(visibleNames(root)).toEqual([])
-  const notice = root.querySelector('.lobby-picker-empty')
-  expect(notice.textContent).toBe('No maps match your filters.')
-  expect(root.querySelector('[role=status]').textContent).toBe('0 maps')
-  choose('players', '')
-  expect(root.querySelector('.lobby-picker-empty')).toBeNull()
+  await choose('Computers', 'Any')
+  await choose('Faction', 'Fixed')
+  expect(visibleNames()).toEqual(['Grand Désert'])
+  await choose('Faction', 'Choice')
+  expect(visibleNames()).toEqual(['Île Étoilée'])
+  await choose('Players', '2')
+  expect(visibleNames()).toEqual([])
+  const notice = screen.getByText('No maps match your filters.')
+  expect(mapCount()).toBe('0 maps')
+  await choose('Players', 'Any')
+  expect(screen.queryByText('No maps match your filters.')).toBeNull()
   expect(notice.isConnected).toBe(false)
 })
 
-it('keeps a still valid selection, translates labels and disables the panel', () => {
-  const { root, filters, field, choose } = mountPicker()
+it('keeps a still valid selection, translates labels and disables the panel', async () => {
+  const { root, filters } = mountPicker()
   const maps = [
     entry(root, 'One', { width: 36, height: 36, players: 2, humans: 1 }),
     entry(root, 'Two', { width: 72, height: 72, players: 4, humans: 2 }),
   ]
   filters.update(maps)
-  choose('players', 4)
-  const options = field('players').dataset.options
+  await choose('Players', '4')
+  const [nativePlayers] = screen.getAllByDisplayValue('4')
+  expect(nativePlayers).toBeInstanceOf(HTMLSelectElement)
+  const { options } = nativePlayers.dataset
   filters.update(maps)
-  expect(field('players').dataset.options).toBe(options)
-  expect(field('players').value).toBe('4')
+  expect(nativePlayers.dataset.options).toBe(options)
+  expect(field('Players').textContent).toBe('4')
   const extra = entry(root, 'Three', {
     width: 36,
     height: 36,
@@ -173,63 +184,55 @@ it('keeps a still valid selection, translates labels and disables the panel', ()
     humans: 1,
   })
   filters.update([...maps, extra])
-  expect(values(field('players'))).toEqual(['', '2', '4', '6'])
-  expect(field('players').value).toBe('4')
+  expect(await filterOptions('Players')).toEqual(['Any', '2', '4', '6'])
+  expect(field('Players').textContent).toBe('4')
   extra.row.remove()
   filters.update(maps.slice(0, 1), { french: true })
-  expect(field('players').value).toBe('')
-  expect(field('size').previousElementSibling.textContent).toBe('Taille')
-  expect(field('faction').options[1].textContent).toBe('Au choix')
-  expect(root.querySelector('[role=status]').textContent).toBe('1 carte')
-  const search = root.querySelector('input[type=search]')
-  search.value = 'Introuvable'
-  search.dispatchEvent(new Event('input'))
-  expect(root.querySelector('.lobby-picker-empty').textContent).toBe(
-    'Aucune carte ne correspond à ces filtres.',
-  )
+  expect(field('Joueurs').textContent).toBe('Indifférent')
+  expect(field('Taille')).toBeTruthy()
+  expect((await filterOptions('Faction'))[1]).toBe('Au choix')
+  expect(mapCount()).toBe('1 carte')
+  await userEvent.type(searchField(), 'Introuvable')
+  expect(
+    screen.getByText('Aucune carte ne correspond à ces filtres.'),
+  ).toBeTruthy()
   filters.clear()
-  expect(root.querySelector('[data-filter-reset]')).toBeNull()
+  expect(resetButton()).toBeNull()
   filters.update(maps, { french: true })
-  expect(root.querySelector('[role=status]').textContent).toBe('2 cartes')
-  choose('size', 'M')
-  expect(root.querySelector('[data-filter-reset]').textContent).toBe(
-    'Réinitialiser',
-  )
-  expect(root.querySelector('[data-ui-accordion-label]').textContent).toBe(
-    'Filtres (1)',
-  )
+  expect(mapCount()).toBe('2 cartes')
+  await choose('Taille', 'M')
+  expect(resetButton().textContent).toBe('Réinitialiser')
+  expect(filterToggle().textContent).toBe('Filtres (1)')
 
-  const panel = root.querySelector('.scenario-filters')
-  const disclosure = panel.querySelector('[data-ui-accordion]')
-  const reset = root.querySelector('[data-filter-reset]')
-  disclosure.open = true
-  root.querySelector('input[type=search]').value = 'two'
+  const toggle = filterToggle()
+  const reset = resetButton()
+  expect(toggle.getAttribute('aria-expanded')).toBe('true')
+  await userEvent.type(searchField(), 'two')
   filters.update(maps, { enabled: false })
-  expect(root.querySelector('.scenario-filters')).toBeNull()
-  expect(root.querySelector('input[type=search]').value).toBe('')
-  expect(root.querySelector('[data-filter-reset]')).toBeNull()
+  expect(filterToggle()).toBeNull()
+  expect(screen.queryByRole('status')).toBeNull()
+  expect(searchField().value).toBe('')
+  expect(resetButton()).toBeNull()
   filters.clear()
-  expect(visibleNames(root)).toEqual(['One', 'Two'])
+  expect(visibleNames()).toEqual(['One', 'Two'])
   filters.update(maps)
-  expect(root.querySelector('.scenario-filters')).not.toBe(panel)
-  expect(root.querySelector('[data-ui-accordion]').open).toBe(false)
-  expect(field('size').value).toBe('')
-  choose('size', 'M')
-  reset.click()
-  expect(visibleNames(root)).toEqual(['Two'])
+  expect(filterToggle()).not.toBe(toggle)
+  expect(filterToggle().getAttribute('aria-expanded')).toBe('false')
+  await openFilters()
+  expect(field('Size').textContent).toBe('Any')
+  await choose('Size', 'M')
+  await userEvent.click(reset)
+  expect(visibleNames()).toEqual(['Two'])
 })
 
-it('keeps the scenario panel detached while opening a non-map picker first', () => {
+it('keeps the scenario panel detached while opening a non-map picker first', async () => {
   const { root, filters } = mountPicker()
   const choices = [entry(root, 'Castle')]
-  expect(root.querySelector('.scenario-filters')).toBeNull()
+  expect(filterToggle()).toBeNull()
   filters.update(choices, { enabled: false })
-  expect(root.querySelector('.scenario-filters')).toBeNull()
-  expect(visibleNames(root)).toEqual(['Castle'])
-  const search = root.querySelector('input[type=search]')
-  search.value = 'Missing'
-  search.dispatchEvent(new Event('input'))
-  expect(root.querySelector('.lobby-picker-empty').textContent).toBe(
-    'No matching choices.',
-  )
+  expect(filterToggle()).toBeNull()
+  expect(screen.queryByRole('status')).toBeNull()
+  expect(visibleNames()).toEqual(['Castle'])
+  await userEvent.type(searchField(), 'Missing')
+  expect(screen.getByText('No matching choices.')).toBeTruthy()
 })

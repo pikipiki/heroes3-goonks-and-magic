@@ -1,21 +1,32 @@
+import { screen, userEvent } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import {
+  armySlots,
+  quantity,
+  setupArmyEquipment,
+  splitToggle,
+} from './hero-equipment-army-fixtures.mjs'
 
-it('restores each tab’s scroll position after refreshing a hero’s army', () => {
-  const { panel, equipment, command } = setupArmyEquipment('en')
+const user = userEvent.setup()
+const openTab = (name) => user.click(screen.getByRole('button', { name }))
+const armyTab = /^Army · /u
+const backpackTab = /^Backpack · /u
+
+it('restores each tab’s scroll position after refreshing a hero’s army', async () => {
+  const { equipment, command } = setupArmyEquipment('en')
   const state = {
     mode: 'hero',
     turn: true,
     heroWindow: { id: 21, name: 'Orrin', owned: true },
     armies: [{ id: 21, slots: [{ id: 2, name: 'Archer', count: 4 }] }],
   }
-  const grid = () => panel.querySelector('.hero-equipment-grid')
-  const tab = (name) => panel.querySelector(`[data-hero-tab="${name}"]`).click()
+  const grid = () =>
+    screen.queryByRole('region', { name: /^(?:Army|Backpack artefacts)$/u })
 
   equipment.update(state)
-  tab('backpack')
+  await openTab(backpackTab)
   grid().scrollTop = 42
-  tab('army')
+  await openTab(armyTab)
   const originalArmyGrid = grid()
   originalArmyGrid.scrollTop = 73
   const receipt = structuredClone(state)
@@ -23,18 +34,16 @@ it('restores each tab’s scroll position after refreshing a hero’s army', () 
   equipment.update(receipt)
   expect(grid()).toBe(originalArmyGrid)
   expect(grid().scrollTop).toBe(73)
-  expect(grid().querySelector('[data-army-slot="0"]').ariaLabel).toBe(
-    'Archer × 3',
-  )
+  expect(armySlots()[0].ariaLabel).toBe('Archer × 3')
 
-  tab('backpack')
+  await openTab(backpackTab)
   expect(grid().scrollTop).toBe(42)
-  tab('army')
+  await openTab(armyTab)
   expect(grid().scrollTop).toBe(73)
   expect(command).not.toHaveBeenCalled()
 })
 
-it('releases troop controls while another native screen owns the view', () => {
+it('releases troop controls while another native screen owns the view', async () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
   const archer = { id: 2, name: 'Archer', count: 8 }
   const state = {
@@ -43,25 +52,25 @@ it('releases troop controls while another native screen owns the view', () => {
     heroWindow: { id: 21, name: 'Orrin', owned: true },
     armies: [{ id: 21, slots: [archer] }],
   }
-  const grid = () => panel.querySelector('.hero-equipment-grid')
-  const slot = () => panel.querySelector('[data-army-slot="0"]')
-  const inspect = () => panel.querySelector('[data-hero-army-details]')
-  const split = () => panel.querySelector('#hero-army-split')
+  const grid = () =>
+    screen.queryByRole('region', { name: /^(?:Army|Backpack artefacts)$/u })
+  const slot = () => armySlots()[0]
+  const inspect = () => screen.getByRole('button', { name: /Details$/u })
 
   equipment.update(state)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  slot().click()
-  split().click()
+  await openTab(armyTab)
+  await user.click(slot())
+  await user.click(splitToggle())
   grid().scrollTop = 42
   const oldInspect = inspect()
-  const oldSplit = split()
+  const oldSplit = splitToggle()
 
   equipment.update({
     mode: 'creature',
     turn: true,
     armies: [{ id: 21, slots: [archer] }],
   })
-  oldInspect.click()
+  await user.click(oldInspect)
   expect(command).not.toHaveBeenCalled()
   expect(oldInspect.isConnected).toBe(false)
   expect(oldSplit.isConnected).toBe(false)
@@ -70,18 +79,18 @@ it('releases troop controls while another native screen owns the view', () => {
   equipment.update(state)
   expect(grid().scrollTop).toBe(42)
   expect(slot().ariaPressed).toBe('true')
-  expect(split().checked).toBe(true)
-  expect(panel.querySelector('#hero-army-split-num').value).toBe('4')
-  inspect().click()
+  expect(splitToggle().checked).toBe(true)
+  expect(quantity().value).toBe('4')
+  await user.click(inspect())
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
 })
 
 it.each([
-  { operation: 'move', intent: 10, quantity: 0 },
-  { operation: 'split', intent: 11, quantity: 4 },
+  { operation: 'move', intent: 10, amount: 0 },
+  { operation: 'split', intent: 11, amount: 4 },
 ])(
   'keeps the hero controls detached when a troop $operation closes the native screen',
-  ({ intent, quantity }) => {
+  async ({ intent, amount }) => {
     const { panel, equipment, command } = setupArmyEquipment('en')
     const archer = { id: 2, name: 'Archer', count: 8 }
     const hero = {
@@ -90,27 +99,26 @@ it.each([
       heroWindow: { id: 21, name: 'Orrin', owned: true },
       armies: [{ id: 21, slots: [archer] }],
     }
-    const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
-    const split = () => panel.querySelector('#hero-army-split')
+    const slot = (number) => armySlots()[number]
 
     equipment.update(hero)
-    panel.querySelector('[data-hero-tab="army"]').click()
-    slot(0).click()
-    if (quantity > 0) split().click()
+    await openTab(armyTab)
+    await user.click(slot(0))
+    if (amount > 0) await user.click(splitToggle())
     command.mockImplementationOnce(() => {
       equipment.update({ mode: 'map', turn: true })
     })
 
-    slot(1).click()
+    await user.click(slot(1))
     expect(command).toHaveBeenCalledExactlyOnceWith(
       intent,
       21,
       0,
       21,
       1,
-      quantity,
+      amount,
     )
-    expect(panel.querySelector('.hero-equipment-grid')).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Army' })).toBeNull()
     expect(panel.isConnected).toBe(false)
 
     equipment.update({
@@ -118,6 +126,6 @@ it.each([
       armies: [{ id: 21, slots: [archer] }],
     })
     expect(slot(0).ariaPressed).toBe('false')
-    expect(split().checked).toBe(false)
+    expect(splitToggle().checked).toBe(false)
   },
 )

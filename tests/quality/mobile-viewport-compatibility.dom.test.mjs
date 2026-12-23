@@ -1,35 +1,34 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import {
-  installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 let app
 let scene
+let player
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  vi.stubGlobal('devicePixelRatio', undefined)
-  await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
-  scene = app.querySelector('#mobile-scene')
+  const game = await openGame({
+    prepare() {
+      localeSession.language = 'en'
+      vi.stubGlobal('devicePixelRatio', undefined)
+    },
+  })
+  environment = game.env
+  app = game.root
+  scene = game.scene
+  player = game.player
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
 
 it('paints at CSS size and follows a window resize without a reported pixel ratio', () => {
   setElementSize(app, 390, 844)
@@ -41,7 +40,7 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
 
   setElementSize(app, 844, 390)
   setElementSize(scene, 620, 300, 48, 0)
-  window.dispatchEvent(new Event('resize'))
+  signalWindow('resize')
   environment.runFrame(300)
   vi.advanceTimersByTime(200)
   environment.runFrame(500)
@@ -57,13 +56,12 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
   )
 })
 
-it('keeps painting at CSS size when switching to the portrait battle projection', () => {
+it('keeps painting at CSS size when switching to the portrait battle projection', async () => {
   sendState({ mode: 'map', turn: true }, environment)
   openBattleSurface(environment, app, 'portrait', buildRichBattleState())
   const width = scene.clientWidth
   const height = scene.clientHeight
-  const view = app.querySelector('[data-ui="battle-view"]')
-  view.click()
+  await player.press('Changer la vue du combat')
   environment.runFrame(560)
   vi.advanceTimersByTime(200)
   environment.runFrame(760)
