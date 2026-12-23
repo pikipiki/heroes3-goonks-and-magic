@@ -17,15 +17,35 @@ jobs:
         revision: [candidate, previous]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Reuse the measure of the accepted revision
+        id: accepted
+        if: matrix.revision == 'previous'
+        run: |
+          set -euo pipefail
+          run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" .github/workflows/pages.yml)"
+          previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg revision "$previous" '.head_sha == $revision and .conclusion == "success"'
+          if gh run download "$run" -R "$GITHUB_REPOSITORY" -n measure-candidate -D "$RUNNER_TEMP/measure" &&
+            test "$(cat "$RUNNER_TEMP/measure/measured-sha.txt")" = "$previous" &&
+            test -s "$RUNNER_TEMP/measure/coverage-final.json"; then
+            echo 'reused=true' >> "$GITHUB_OUTPUT"
+          else
+            rm -rf "$RUNNER_TEMP/measure"
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.accepted.outputs.reused != 'true'
         with:
           node-version: '22'
-      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - if: steps.accepted.outputs.reused != 'true'
+        run: npm install --global pnpm@12.3.4 --ignore-scripts
       - name: Select the measured revision
+        if: steps.accepted.outputs.reused != 'true'
         run: |
           set -euo pipefail
           if [ '${{ matrix.revision }}' = previous ]; then
@@ -34,10 +54,14 @@ jobs:
             git checkout --quiet "$previous"
           fi
           git rev-parse HEAD
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - run: pnpm run build:ui
+      - if: steps.accepted.outputs.reused != 'true'
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - if: steps.accepted.outputs.reused != 'true'
+        run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - if: steps.accepted.outputs.reused != 'true'
+        run: pnpm run build:ui
       - name: Run the full Vitest suite with detailed coverage
+        if: steps.accepted.outputs.reused != 'true'
         run: |
           cd tests/quality
           node_modules/.bin/vitest run --coverage --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/measure" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0

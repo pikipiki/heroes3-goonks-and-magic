@@ -85,7 +85,6 @@ export default defineConfig({
         test: {
           name: 'dom',
           environment: 'jsdom',
-          setupFiles: ['tests/quality/vitest-touch-surface.mjs'],
           include: [
             'tests/quality/loading-runtime.test.mjs',
             'tests/quality/*.dom.test.mjs',

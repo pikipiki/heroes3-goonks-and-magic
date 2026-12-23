@@ -53,7 +53,7 @@ function purchaseAction(detail,canUnlock,french,activate){
    control.prepend(french?'Comment débloquer':'How to unlock',arrow);
   }else control.prepend('');
   dock.prepend(control);
-  bindPress(control,()=>{if(control.isConnected)activate(canUnlock);});
+  bindPress(control,()=>activate(canUnlock));
   return control;
  }
 export function createRecruitmentHall({panel,command,prices,stats,openBuildings}){

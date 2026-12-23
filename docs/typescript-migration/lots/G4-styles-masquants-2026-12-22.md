@@ -753,3 +753,9 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Delta :** moteur 0.4.331 pour le second combat après un retour en ligne, appuis conservés quand le bouton bouge de 6 px au plus, journal des appuis dans les rapports d’échec, lecture de sauvegarde au moment où elle est complète.
 - **Validations locales :** 102 tests de liaison et 983 tests Node réussis.
 - **Reste :** qualifier ce lot, le publier, puis ouvrir P02. `menu-press.mjs` et `battle-controls.mjs` ont encore la tolérance d’un pixel.
+
+## 24 décembre 2026 : couverture après la règle d’appui, contrôle plus court
+
+La qualification `51458973095` a refusé trois modules sans mesure complète. La règle d’appui rend deux gardes inaccessibles (`creature-presentation.mjs`, `recruitment-families.mjs`) ; elles sont retirées. L’aide de test `vitest-touch-surface.mjs` est chargée par la préparation commune, donc `vitest.config.mjs` garde sa mesure native. Vitest local : 2 325 tests passés, 7 échecs, dont cinq parcours d’échange réussis une fois relancés sur le Mac chargé et deux échecs connus de ce Mac.
+
+`qualify-lot.yml` reprend la mesure de l’ancien code depuis la qualification déjà acceptée, après contrôle de la révision. Sans cette mesure, il la refait. L’assistant actif, Claude ou Codex, relit les lots délégués.

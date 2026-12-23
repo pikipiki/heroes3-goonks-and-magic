@@ -95,7 +95,7 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
   const html=adviceTriggerMarkup({unit:advice.candidate,advice:advice.advice,attrs:'data-creature-advice'});
   if(anchor._adviceMarkup!==html){anchor._adviceMarkup=html;renderMarkup(anchor,html);}
   const trigger=anchor.querySelector('[data-creature-advice]');
-  if(trigger&&trigger.dataset.directPress!=='true')bindPress(trigger,()=>{if(advice)openCreatureAdviceDialog({container:root,unit:advice.candidate,advice:advice.advice,fr:getLanguage()==='fr',belowTop:true});});
+  if(trigger&&trigger.dataset.directPress!=='true')bindPress(trigger,()=>openCreatureAdviceDialog({container:root,unit:advice.candidate,advice:advice.advice,fr:getLanguage()==='fr',belowTop:true}));
  };
  panel.addEventListener('scroll',()=>{iconsDirty=true;},{capture:true,passive:true});
  window.addEventListener('resize',()=>{iconsDirty=true;},{passive:true});
