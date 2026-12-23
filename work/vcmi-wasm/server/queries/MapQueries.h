@@ -96,6 +96,7 @@ class CHeroLevelUpDialogQuery : public CDialogQuery
 {
 public:
 	bool completesHeroLevelUp() const override { return true; }
+	bool acceptsReply(std::optional<int32_t> reply) const override;
 	CHeroLevelUpDialogQuery(CGameHandler * owner, const HeroLevelUp &Hlu, const CGHeroInstance * Hero);
 
 	void onRemoval(PlayerColor color) override;
@@ -112,6 +113,7 @@ class CCommanderLevelUpDialogQuery : public CDialogQuery
 {
 public:
 	bool completesHeroLevelUp() const override { return true; }
+	bool acceptsReply(std::optional<int32_t> reply) const override;
 	CCommanderLevelUpDialogQuery(CGameHandler * owner, const CommanderLevelUp &Clu, const CGHeroInstance * Hero);
 
 	void onRemoval(PlayerColor color) override;

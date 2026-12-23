@@ -81,7 +81,7 @@ CArtifactSet * CNonConstInfoCallback::getArtSet(const ArtifactLocation & loc)
 			return hero;
 		}
 	}
-	else if(auto market = getMarket(loc.artHolder))
+	else if(auto market = getMarket(loc.artHolder); market && !loc.creature)
 	{
 		if(auto artSet = market->getArtifactsStorage())
 			return artSet;

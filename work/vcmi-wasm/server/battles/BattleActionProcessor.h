@@ -99,5 +99,5 @@ public:
 	explicit BattleActionProcessor(BattleProcessor * owner, CGameHandler * newGameHandler);
 
 	bool makeAutomaticBattleAction(const CBattleInfoCallback & battle, const BattleAction & ba);
-	bool makePlayerBattleAction(const CBattleInfoCallback & battle, PlayerColor player, const BattleAction & ba);
+	bool playerMayAct(const CBattleInfoCallback & battle, PlayerColor player, const BattleAction & ba);
 };

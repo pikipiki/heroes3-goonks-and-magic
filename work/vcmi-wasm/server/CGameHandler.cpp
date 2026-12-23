@@ -2121,6 +2121,12 @@ bool CGameHandler::arrangeStacks(ObjectInstanceID id1, ObjectInstanceID id2, ui8
 		return false;
 	}
 
+	if(s1 == s2 && p1 == p2)
+	{
+		complain("Cannot arrange a stack with itself!");
+		return false;
+	}
+
 	if (!isAllowedExchange(id1,id2))
 	{
 		complain("Cannot exchange stacks between these two objects!\n");
@@ -2701,7 +2707,7 @@ bool CGameHandler::upgradeCreature(ObjectInstanceID objid, SlotID pos, CreatureI
 	int crQuantity = obj->stacks.at(pos)->getCount();
 
 	//check if upgrade is possible
-	if (!upgradeInfo.hasUpgrades() && complain("That upgrade is not possible!"))
+	if(!vstd::contains(upgradeInfo.getAvailableUpgrades(), upgID) && complain("That upgrade is not possible!"))
 	{
 		return false;
 	}
@@ -3624,12 +3630,14 @@ bool CGameHandler::queryReply(QueryID qid, std::optional<int32_t> answer, Player
 	{
 		auto currentQuery = queries->getQuery(qid);
 
-		if(currentQuery != nullptr && currentQuery->endsByPlayerAnswer())
+		if(currentQuery != nullptr && currentQuery->endsByPlayerAnswer() && vstd::contains(currentQuery->players, player)
+			&& currentQuery->acceptsReply(answer))
 			currentQuery->setReply(answer);
 
 		COMPLAIN_RET("This player top query has different ID!"); //topQuery->queryID != qid
 	}
 	COMPLAIN_RET_FALSE_IF(!topQuery->endsByPlayerAnswer(), "This query cannot be ended by player's answer!");
+	COMPLAIN_RET_FALSE_IF(!topQuery->acceptsReply(answer), "This answer is not among the choices!");
 
 	topQuery->setReply(answer);
 	queries->popQuery(topQuery);
@@ -4102,7 +4110,7 @@ bool CGameHandler::sacrificeCreatures(const IMarket * market, const CGHeroInstan
 	{
 		int oldCount = hero->getStackCount(slot[i]);
 
-		if(oldCount < static_cast<int>(count[i]))
+		if(!hero->hasStackAtSlot(slot[i]) || oldCount < static_cast<int>(count[i]))
 		{
 			finish();
 			COMPLAIN_RET("Not enough creatures to sacrifice!")
@@ -4149,7 +4157,8 @@ bool CGameHandler::sacrificeArtifact(const IMarket * market, const CGHeroInstanc
 
 	for(const auto & artInstId : arts)
 	{
-		if(const auto * art = artSet->getArtByInstanceId(artInstId))
+		const auto * art = artSet->getArtByInstanceId(artInstId);
+		if(art && !vstd::contains(artPack, artSet->getArtPos(art)))
 		{
 			if(art->getType()->isTradable())
 			{

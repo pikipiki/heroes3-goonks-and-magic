@@ -203,6 +203,19 @@ battle::Target BattleAction::getTarget(const CBattleInfoCallback * cb) const
 	return ret;
 }
 
+bool BattleAction::targetsExist(const CBattleInfoCallback & battle) const
+{
+	return std::ranges::all_of(
+		target,
+		[&battle](const DestinationInfo & destination)
+		{
+			const int hex = destination.hexValue.toInt();
+			return hex >= BattleHex::CASTLE_UPPER_TOWER && hex < GameConstants::BFIELD_SIZE
+				&& (destination.unitValue == INVALID_UNIT_ID || battle.battleGetUnitByID(destination.unitValue));
+		}
+	);
+}
+
 void BattleAction::setTarget(const battle::Target & target_)
 {
 	target.clear();

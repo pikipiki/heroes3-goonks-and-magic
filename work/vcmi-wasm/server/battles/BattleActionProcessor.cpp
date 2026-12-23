@@ -2350,10 +2350,16 @@ bool BattleActionProcessor::makeAutomaticBattleAction(const CBattleInfoCallback 
 	return makeBattleActionImpl(battle, ba);
 }
 
-bool BattleActionProcessor::makePlayerBattleAction(const CBattleInfoCallback & battle, PlayerColor player, const BattleAction &ba)
+bool BattleActionProcessor::playerMayAct(const CBattleInfoCallback & battle, PlayerColor player, const BattleAction & ba)
 {
 	if (ba.side != BattleSide::ATTACKER && ba.side != BattleSide::DEFENDER && gameHandler->complain("Can not make action - invalid battle side!"))
 		return false;
+
+	if(!ba.targetsExist(battle))
+	{
+		gameHandler->complain("Can not make action - no such target!");
+		return false;
+	}
 
 	if(battle.battleGetTacticDist() != 0)
 	{
@@ -2393,7 +2399,7 @@ bool BattleActionProcessor::makePlayerBattleAction(const CBattleInfoCallback & b
 		}
 	}
 
-	return makeBattleActionImpl(battle, ba);
+	return true;
 }
 
 void BattleActionProcessor::processBattleEventTriggers(const CBattleInfoCallback & battle, CombatEventType event, const CStack * target, const CStack * secondary)

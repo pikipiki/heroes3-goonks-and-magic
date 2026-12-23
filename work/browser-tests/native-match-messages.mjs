@@ -31,9 +31,9 @@ const slotAlternative = 1
 const listAlternative = 4
 const loadGame = 1
 
-const flag = (value) => Buffer.from([value ? 1 : 0])
+export const flag = (value) => Buffer.from([value ? 1 : 0])
 
-function integer(value) {
+export function integer(value) {
   const bytes = []
   let rest = Math.abs(value)
   while (rest > encoded.last) {
@@ -44,13 +44,13 @@ function integer(value) {
   return Buffer.from(bytes)
 }
 
-const text = (value) =>
+export const text = (value) =>
   Buffer.concat([integer(Buffer.byteLength(value)), Buffer.from(value)])
 
 const message = (type, ...fields) =>
   Buffer.concat([flag(false), integer(0), integer(type), ...fields])
 
-const request =
+export const request =
   (type, ...fields) =>
   ({ player, number }) =>
     message(type, integer(player), integer(number), ...fields)

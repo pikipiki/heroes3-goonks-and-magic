@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { changeTypes, requests } from './native-match-messages.mjs'
+import { markets, offers, orders } from './native-match-orders.mjs'
 import { sitDown } from './native-match-seat.mjs'
 import { openNativeMatchServer } from './native-match-server.mjs'
 
 const objects = Array.from({ length: 1200 }, (empty, index) => index)
 const altars = [60, 211]
 const [wood, gold] = [0, 6]
+const guestColor = 1
 const villageHall = 10
 const castles = [
   'castle',
@@ -33,10 +35,20 @@ const artifactMaps = [
 function lendFromTheHall(game) {
   const file = path.join(game, 'Mods/goonk/Content/config/faction.json')
   const factions = JSON.parse(readFileSync(file, 'utf8'))
-  const lender = { town: { buildings: { villageHall: { type: 'bank' } } } }
+  const villageHall = { type: 'bank', marketModes: ['resource-player'] }
+  const lender = { town: { buildings: { villageHall } } }
   for (const castle of castles) factions[`core:${castle}`] = lender
   writeFileSync(file, JSON.stringify(factions))
 }
+const unknownResources = [99, -5]
+const giveAway = (market, resource) =>
+  orders.trade({
+    market,
+    mode: markets.players,
+    sold: [offers.resource, [resource]],
+    bought: [offers.second, [guestColor]],
+    amounts: [1],
+  })
 
 async function startMatch(engine, scenario) {
   await engine.stop()
@@ -78,7 +90,13 @@ async function checkExchanges(host, heroes, towns) {
   )
   assert.deepEqual(altarsReached, [], 'The hero is not at the altar')
   const sale = requests.tradeResource(towns[0], -1, [wood, gold], 1)
-  assert.equal(await host.ask(sale), false, 'No marketplace yet')
+  assert.equal(await host.ask(sale), false, 'Not offered by this market')
+  const allowed = giveAway(towns[0], wood)
+  assert.equal(await host.ask(allowed), true, 'A gift to the other player')
+  for (const resource of unknownResources) {
+    const gift = giveAway(towns[0], resource)
+    assert.equal(await host.ask(gift), false, 'No such resource')
+  }
 }
 
 async function checkVote(host, guest) {

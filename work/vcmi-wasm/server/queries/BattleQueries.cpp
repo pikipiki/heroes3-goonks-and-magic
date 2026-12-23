@@ -92,8 +92,7 @@ void CBattleDialogQuery::onRemoval(PlayerColor color)
 	if (resultProcessed)
 		return;
 
-	assert(answer);
-	if(*answer == 1)
+	if(answer == 1U)
 	{
 		gh->battles->restartBattle(
 			bi->getBattleID(),

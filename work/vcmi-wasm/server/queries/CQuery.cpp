@@ -105,6 +105,11 @@ void CQuery::onAdded(PlayerColor color)
 
 }
 
+bool CQuery::acceptsReply(std::optional<int32_t> reply) const
+{
+	return true;
+}
+
 void CQuery::setReply(std::optional<int32_t> reply)
 {
 

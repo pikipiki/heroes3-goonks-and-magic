@@ -181,6 +181,12 @@ bool HeroPoolProcessor::hireHero(const ObjectInstanceID & objectID, const HeroTy
 			return false;
 	}
 
+	if(!town && mapObject->ID != Obj::TAVERN)
+	{
+		gameHandler->complain("Heroes are only hired in a tavern!");
+		return false;
+	}
+
 	if(town) //tavern in town
 	{
 		if(gameHandler->gameInfo().getPlayerRelations(mapObject->tempOwner, player) == PlayerRelations::ENEMIES && gameHandler->complain("Can't buy hero in enemy town!"))

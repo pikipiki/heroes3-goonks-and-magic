@@ -139,8 +139,7 @@ bool CGarrisonDialogQuery::blocksPack(const CPackForServer * pack) const
 
 void CBlockingDialogQuery::notifyObjectAboutRemoval(const CGObjectInstance * visitedObject, const CGHeroInstance * visitingHero) const
 {
-	assert(answer);
-	caller->blockingDialogAnswered(*gh, visitingHero, *answer);
+	caller->blockingDialogAnswered(*gh, visitingHero, answer.value_or(0));
 }
 
 CBlockingDialogQuery::CBlockingDialogQuery(CGameHandler * owner, const IObjectInterface * caller, const BlockingDialog & bd):
@@ -220,7 +219,7 @@ void CTeleportDialogQuery::notifyObjectAboutRemoval(const CGObjectInstance * vis
 {
 	auto obj = dynamic_cast<const CGTeleport*>(visitedObject);
 	if(obj)
-		obj->teleportDialogAnswered(*gh, visitingHero, *answer, td.exits);
+		obj->teleportDialogAnswered(*gh, visitingHero, answer.value_or(td.exits.size()), td.exits);
 	else
 		logGlobal->error("Invalid instance in teleport query");
 }
@@ -238,11 +237,16 @@ CHeroLevelUpDialogQuery::CHeroLevelUpDialogQuery(CGameHandler * owner, const Her
 	addPlayer(hero->tempOwner);
 }
 
+bool CHeroLevelUpDialogQuery::acceptsReply(std::optional<int32_t> reply) const
+{
+	return reply && vstd::isValidIndex(hlu.skills, *reply);
+}
+
 void CHeroLevelUpDialogQuery::onRemoval(PlayerColor color)
 {
-	assert(answer);
-	logGlobal->trace("Completing hero level-up query. %s gains skill %d", hero->getObjectName(), answer.value());
-	gh->levelUpHero(hero, hlu.skills[*answer]);
+	const auto choice = answer.value_or(0);
+	logGlobal->trace("Completing hero level-up query. %s gains skill %d", hero->getObjectName(), choice);
+	gh->levelUpHero(hero, hlu.skills.at(choice));
 }
 
 void CHeroLevelUpDialogQuery::onAdded(PlayerColor color)
@@ -299,11 +303,16 @@ CCommanderLevelUpDialogQuery::CCommanderLevelUpDialogQuery(CGameHandler * owner,
 	addPlayer(hero->tempOwner);
 }
 
+bool CCommanderLevelUpDialogQuery::acceptsReply(std::optional<int32_t> reply) const
+{
+	return reply && vstd::isValidIndex(clu.skills, *reply);
+}
+
 void CCommanderLevelUpDialogQuery::onRemoval(PlayerColor color)
 {
-	assert(answer);
-	logGlobal->trace("Completing commander level-up query. Commander of hero %s gains skill %s", hero->getObjectName(), answer.value());
-	gh->levelUpCommander(hero->getCommander(), clu.skills[*answer]);
+	const auto choice = answer.value_or(0);
+	logGlobal->trace("Completing commander level-up query. Commander of hero %s gains skill %s", hero->getObjectName(), choice);
+	gh->levelUpCommander(hero->getCommander(), clu.skills.at(choice));
 }
 
 void CCommanderLevelUpDialogQuery::onExposure(QueryPtr topQuery)

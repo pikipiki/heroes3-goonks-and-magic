@@ -62,6 +62,43 @@ era_bridge::player_requests::TradeNeeds tradeNeeds(EMarketMode mode)
 		return {};
 	}
 }
+
+template<typename Offers>
+bool resourcesExist(const Offers & offers)
+{
+	return std::ranges::all_of(
+		offers,
+		[](const auto & offer)
+		{
+			return vstd::contains(LIBRARY->resourceTypeHandler->getAllObjects(), offer.template as<GameResID>());
+		}
+	);
+}
+
+bool tradeNamesExist(const TradeOnMarketplace & trade)
+{
+	switch(trade.mode)
+	{
+	case EMarketMode::RESOURCE_RESOURCE:
+		return resourcesExist(trade.r1) && resourcesExist(trade.r2);
+	case EMarketMode::RESOURCE_PLAYER:
+		return resourcesExist(trade.r1)
+			&& std::ranges::all_of(
+				   trade.r2,
+				   [](const auto & receiver)
+				   {
+					   return receiver.template as<PlayerColor>().isValidPlayer();
+				   }
+			);
+	case EMarketMode::RESOURCE_ARTIFACT:
+		return resourcesExist(trade.r1);
+	case EMarketMode::CREATURE_RESOURCE:
+	case EMarketMode::ARTIFACT_RESOURCE:
+		return resourcesExist(trade.r2);
+	default:
+		return true;
+	}
+}
 }
 
 void ApplyGhNetPackVisitor::visitSaveGame(SaveGame & pack)
@@ -384,7 +421,7 @@ void ApplyGhNetPackVisitor::visitTradeOnMarketplace(TradeOnMarketplace & pack)
 		return;
 	}
 
-	if(!era_bridge::player_requests::tradeIsComplete(tradeNeeds(pack.mode), pack.r1.size(), pack.r2.size(), pack.val))
+	if(!era_bridge::player_requests::tradeIsComplete(tradeNeeds(pack.mode), pack.r1.size(), pack.r2.size(), pack.val) || !tradeNamesExist(pack))
 		gh.throwNotAllowedAction(connection);
 
 	const CGObjectInstance * object = gh.gameInfo().getObj(pack.marketId);
