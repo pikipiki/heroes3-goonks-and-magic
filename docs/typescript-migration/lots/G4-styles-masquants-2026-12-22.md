@@ -613,3 +613,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Couverture de `verify-web-inputs.mjs` :** aucun test ne mesurait ce script. `verify-web-inputs.test.mjs` le couvre à 100 % avec quatre cas.
 - **Option WoG perdue (`town-purchases`) :** le bouton est touché et reste décoché. Cause non établie. Le message d’échec liste maintenant les événements reçus par la page.
 - **Prochaine action :** qualifier de nouveau, puis publier et rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 18 h 55
+
+- **Option WoG perdue, cause établie :** dans l’[essai 51396452591](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51396452591), l’appui commence sur l’option 45 et le clic arrive sur l’option 44. La liste a bougé entre les deux. Le joueur active donc la règle voisine sans le voir.
+- **Correction :** `protectTouchClicks` garde le choix sur l’étiquette touchée au début de l’appui, comme il le fait déjà pour les boutons. Un défilement ou une touche du clavier annule ce suivi. Cinq tests, dont trois échouent sans la correction.
+- **Limite :** la raison du mouvement de la liste n’est pas établie.
+- **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.

@@ -45,11 +45,36 @@ export function bindPress(button,activate,{clock=()=>Date.now()}={}){
  button.addEventListener('click',event=>{event.stopPropagation();if(button.disabled)return;if(!clicks.matches(event))activate();});
 }
 
+function keepChoiceOnPress(root, clicks) {
+  let pressed = null
+  const listen = (type, listener) => root.addEventListener(type, listener, true)
+  const release = () => {
+    const choice = pressed
+    pressed = null
+    return choice
+  }
+  listen('pointerdown', (event) => {
+    pressed = event.target.closest?.('label')
+  })
+  listen('pointercancel', release)
+  listen('keydown', release)
+  listen('click', (event) => {
+    if (!clicks.matches(event)) return
+    const reached = event.target.closest?.('label')
+    const choice = release()
+    if (!choice || !reached || reached === choice) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    if (choice.isConnected) choice.control?.click()
+  })
+}
+
 // Keep the original target for the entire gesture, including across an
 // autosave/state update. A delayed compatibility click cannot hit a new button.
 export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}){
  let held=null,activating=false,pressed=null,tapped=null;const clicks=compatibilityClickGuard(clock);
  clickGuards.set(root,clicks);
+ keepChoiceOnPress(root,clicks);
  root.addEventListener('keydown',event=>clicks.keydown(event),true);
  root.addEventListener('pointerdown',event=>{
   tapped=null;pressed=event.target.closest?.('button');
