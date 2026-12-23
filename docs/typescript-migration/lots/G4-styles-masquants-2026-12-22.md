@@ -478,3 +478,5 @@ Exceptions bornées : les huit règles de masquage restantes ont un parcours ave
 - **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
 
 Sur `quality/agent-moteur-ville-20261223`, trois parcours jouent avec le vrai moteur douze fonctions du héros, de la ville et de la carte (`tests/quality/engine-journeys/ville-1.txt`), sans changement du jeu ; le bâtisseur reste sans preuve, et « Annuler » équipe un artefact pris dans le sac au lieu de l’y remettre.
+
+Le parcours du héros échange aussi des troupes avec la garnison, dans les deux sens. Défaut à corriger, « Annuler » un artefact : fiche du héros, « Sac », choisir une arme alors que la main droite est libre, « Déplacer », puis « Annuler ». L’arme se retrouve équipée au lieu de revenir dans le sac. Cause probable : `putBackPickedArtifact` (`CArtifactsOfHeroBase.cpp`) prend le premier emplacement autorisé, pas celui d’origine.

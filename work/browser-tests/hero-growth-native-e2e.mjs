@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { isDeepStrictEqual } from 'node:util'
 import {
   openHeroSheet,
   selectHeroSection,
@@ -182,9 +183,42 @@ async function readMageGuild(journey) {
     await page.getByRole('heading', { name }).waitFor()
   }
   await closePanel(journey, 'town')
+}
+
+const holds = (state, garrison, hero) =>
+  isDeepStrictEqual(armyOf(state, 'Garnison'), garrison) &&
+  isDeepStrictEqual(armyOf(state, 'Christian'), hero)
+
+async function useGarrison(journey) {
+  const { page, engine } = journey
+  const pikemen = ['Pikeman', 20]
+  const griffins = ['Griffin', 3]
+  await readyForOrders(journey, 'Back')
+  await chooseAction(journey, 'Armies')
+  await page
+    .getByRole('button', {
+      name: /^Christian, slot \d : Griffin, 3 creatures$/u,
+    })
+    .tap()
+  await page.getByRole('button', { name: /^Garrison, slot 1 : empty$/u }).tap()
+  await engine.until(
+    (state) => holds(state, [griffins], [pikemen]),
+    'The griffins leave the hero for the garrison',
+  )
+  await page
+    .getByRole('button', { name: 'Transfer all: Garrison → Christian' })
+    .tap()
+  await engine.until(
+    (state) => holds(state, [], [pikemen, griffins]),
+    'The griffins return to the hero',
+  )
+  await closePanel(journey, 'town')
+}
+
+async function leaveTown(journey) {
   await readyForOrders(journey, 'Back')
   await chooseAction(journey, 'Back')
-  await engine.until(
+  await journey.engine.until(
     ({ mode, heroes }) => mode === 'map' && heroes?.[0].hasSpellbook,
     'The hero carries the paid spell book',
   )
@@ -232,8 +266,10 @@ await playServices(
     await learnSkill(journey)
     await closePanel(journey, 'map')
     await readMageGuild(journey)
+    await useGarrison(journey)
+    await leaveTown(journey)
     console.log(
-      'PASS hero growth: worn artefact, companion, hero exchange, level skill and mage guild',
+      'PASS hero growth: worn artefact, companion, hero exchange, level skill, mage guild and garrison',
     )
   },
 )
