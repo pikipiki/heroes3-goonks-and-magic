@@ -4136,7 +4136,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 13
+      "count": 1
     }
   },
   "work/browser-tests/army-replacement-native-e2e.mjs": {

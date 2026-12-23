@@ -73,7 +73,7 @@ async function inspectForm(journey, position) {
     .getByRole('button', { name: words.slot(position + 1, name) })
     .tap()
   await armies.getByRole('button', { name: words.more, exact: true }).tap()
-  await page.getByRole('button', { name: words.details }).tap()
+  await page.getByRole('menuitem', { name: words.details }).tap()
   const { creatureUnit } = await engine.untilMode('creature')
   assert.equal(creatureUnit.name, name)
   const preview = page.getByLabel(`${words.animated} ${name}`, { exact: true })
