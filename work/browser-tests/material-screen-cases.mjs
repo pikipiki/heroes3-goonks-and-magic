@@ -242,7 +242,7 @@ const adibouHallFamilies=[{level:7,count:0,variants:[
 const spells=[{id:15,name:'Magic Arrow',cost:5,level:1,enabled:true,target:'enemy',description:unit.description},{id:16,name:'Fire Shield',cost:12,level:4,enabled:true,target:'ally',description:unit.description}];
 const commanderState={mode:'dialog',dialogKind:'commander',dialogPresentation:{title:'Commander',unit:{...unit,name:'Hierophant'},choices:['Attack','Defense','Health','Damage','Speed','Magic'].map(label=>({label,inspectable:true,description:label+' — '+unit.description})),commanderTree:{masterRank:4,maxRank:5,skills:Array.from({length:6},(_,id)=>({id,rank:1})),abilities:[{id:6,requires:[0,1],name:'Flying',description:unit.description}]}}};
 export const screenCases=[
- ['home',{mode:'menu'}],['connecting',{mode:'connecting'}],
+ ['home',{mode:'menu'}],['connecting',{mode:'connecting',launchAction:20}],
  ['setup',{mode:'lobby',lobbyReady:true,lobbyHumanCount:1,selectedMap:'The King and Queen',difficulty:1,selectedFaction:0,factions:[{id:0,key:'core:castle',name:'Castle'}],maps:[{index:0,name:'The King and Queen',width:144,height:144,players:2,castleChoice:true}],players:[],wogOptionsEditable:true,wogOptions:Array(17).fill(-1)}],
  ['load',{mode:'load',lobbyReady:true,selectedMap:'Saved adventure',maps:[{index:0,name:'Saved adventure',width:144,height:144,players:2}]}],
  ['campaigns',{mode:'campaign',campaigns:Array.from({length:8},(_,index)=>({index,name:'A campaign with a complete title '+index}))}],

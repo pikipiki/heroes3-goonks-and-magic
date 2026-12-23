@@ -5,6 +5,15 @@ export const menuLaunchScreenCases = [
   ['menu-launch-retry', { mode: 'menu' }],
 ]
 
+export function finishLaunch(previous, next) {
+  if (previous?.mode !== 'connecting') return []
+  const mode = { 20: 'lobby', 23: 'load', 47: 'campaign' }[
+    previous.launchAction
+  ]
+  if (!mode) throw new Error('The engine always names the screen it is opening')
+  return next.mode === mode ? [] : [{ mode, lobbyReady: true }]
+}
+
 export async function assertMenuLaunchScreen(page, screen) {
   const menu = page.locator('#mobile-app .mobile-menu')
   const start = menu.locator('[data-action="20"]')

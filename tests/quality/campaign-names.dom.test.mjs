@@ -1,0 +1,74 @@
+import { readFile } from 'node:fs/promises'
+import { screen } from 'storybook/test'
+import { afterEach, expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { materialField, readOptions } from './mobile-user-fixtures.mjs'
+
+const campaignScenario = {
+  name: 'Castle',
+  selected: 0,
+  scenarioName: 'Dragon Pass',
+  scenarioDescription: '',
+  difficulty: 1,
+  canStart: true,
+  scenarios: [
+    { id: 0, name: 'Dragon Pass', available: true, completed: true },
+    { id: 1, name: 'Tower', available: false },
+    { id: 2, name: 'map.third', available: false },
+  ],
+}
+const literal = [['BDI', 'no']]
+const protection = (text) =>
+  screen
+    .getAllByText(text, { ignore: 'option' })
+    .map((node) => [node.tagName, node.getAttribute('translate')])
+
+afterEach(() => {
+  localeSession.observer?.disconnect()
+  localeSession.observer = null
+  installScreenComponents().dispose()
+  vi.unstubAllGlobals()
+  document.body.replaceChildren()
+})
+
+const listChoices = async (name) => readOptions(await materialField(name))
+
+it('keeps campaign and scenario names while the game words follow the language', async () => {
+  const environment = installMobileEnv({ language: 'fr' })
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (address) => {
+      const file = new URL(address).pathname.split('/').at(-1)
+      return new Response(await readFile(`web/${file}`))
+    }),
+  )
+  await import('../../web/mobile.mjs')
+  const { setLanguage } = await import('../../web/i18n.mjs')
+
+  const title = 'A campaign with a complete title'
+  const campaigns = [{ index: 0, name: title }]
+  sendState({ mode: 'campaign', campaigns }, environment)
+  expect(protection(title)).toEqual(literal)
+
+  const chosen = { mode: 'campaign-scenario', campaignScenario }
+  sendState(chosen, environment)
+  expect(await screen.findByText('Prêt à jouer')).toBeTruthy()
+  expect(protection('Castle')).toEqual(literal)
+  expect(protection('Dragon Pass')).toEqual(literal)
+  expect(await listChoices('Scénario')).toEqual([
+    'Dragon Pass · Terminé',
+    'Tower · Verrouillé',
+    'Scénario 3 · Verrouillé',
+  ])
+
+  setLanguage('en')
+  sendState(chosen, environment)
+  expect(await listChoices('Scenario')).toEqual([
+    'Dragon Pass · Completed',
+    'Tower · Locked',
+    'Scenario 3 · Locked',
+  ])
+  environment.restore()
+})
