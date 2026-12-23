@@ -73,5 +73,6 @@
   "tests/quality/concealment-review.mjs",
   "tests/quality/dom-concealment.mjs",
   "tests/quality/script-concealment.mjs",
-  "tests/quality/check-browser-signals.mjs"
+  "tests/quality/check-browser-signals.mjs",
+  "tests/quality/page-scripts.mjs"
 ]

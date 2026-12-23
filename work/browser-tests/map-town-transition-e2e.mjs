@@ -1,46 +1,144 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import {silenceTestAudio} from './silent-audio.mjs';
+import assert from 'node:assert/strict'
+import {
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
 
-const output=process.env.REVIEW_OUTPUT||'/tmp/goonk-map-town-transition';
-fs.mkdirSync(output,{recursive:true});
-for(const [name,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});
- try{
-  for(const language of ['fr','en'])for(const viewport of [{width:360,height:659},{width:320,height:568},{width:716,height:279},{width:844,height:390}]){
-   const page=await browser.newPage({viewport,hasTouch:true,serviceWorkers:'block'}),errors=[];
-   page.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(page);
-   await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
-   await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
-   await page.route('**/transition-fixture?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script>'}));
-   await page.goto('http://localhost/transition-fixture?mobile=1');await page.waitForSelector('#mobile-app');
-   await page.evaluate(async language=>{(await import('/web/i18n.mjs')).setLanguage(language);window.send=model=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)}));},language);
-   const map={mode:'map',turn:true,day:57,heroName:'Zydar',heroId:1,movement:1500,heroMana:0,heroManaLimit:10,hasPath:true,heroes:[{id:1,index:0,name:'Zydar',movement:1500,mana:0,manaLimit:10}],towns:[{id:1,index:0,name:'Goonkbourg'}],resources:[100,103,100,100,100,100,78830,100],mapOverview:{width:144,height:144,level:0,rect:{x:630,y:26,w:144,h:144},view:{x:7,y:7,w:594,h:546},viewport:{x:45,y:4,w:20,h:19}}};
-   await page.evaluate(model=>send(model),map);await page.waitForTimeout(250);
-   const measure=()=>{const nav=document.querySelector('.mobile-nav');return{mode:document.querySelector('#mobile-app').dataset.mode,nav:nav.getBoundingClientRect().toJSON(),buttons:[...nav.children].filter(n=>n.tagName==='BUTTON'&&!n.hidden).map(n=>({action:n.dataset.ui,r:n.getBoundingClientRect().toJSON(),overflow:n.scrollHeight>n.clientHeight||n.scrollWidth>n.clientWidth}))}};
-   // Sample every rendered frame, starting with the first paint after the native state event.
-   for(const model of [{...map,mode:'town',townName:'Goonkbourg',townId:1,buildings:[]},map]){
-    const frames=await page.evaluate(async ({model,source})=>{const measure=(0,eval)(`(${source})`);send(model);const frames=[];for(let i=0;i<8;i++){await new Promise(requestAnimationFrame);frames.push(measure());}return frames;},{model,source:measure.toString()});
-    const settled=frames.at(-1),painted=frames.filter(frame=>frame.mode===model.mode);
-    assert(painted.length>0);
-    for(const [index,frame]of painted.entries())assert.deepEqual(frame,settled,`${name} ${language} ${viewport.width} ${model.mode}: controls move on frame ${index}`);
-    for(const button of settled.buttons){assert(button.r.height>=48,JSON.stringify(settled));assert(!button.overflow,JSON.stringify(settled));}
-   }
-   const landscape=viewport.width>viewport.height;
-   for(const [action,label]of [['move',language==='fr'?'Marcher':'Move'],['endturn',language==='fr'?'Fin tour':'End turn']]){
-    const button=page.locator(`.mobile-nav>[data-ui=${action}]`);assert.match(await button.innerText(),new RegExp(label));
-    const parts=await button.evaluate(n=>[...n.children].filter(c=>!c.classList.contains('MuiTouchRipple-root')).map(c=>({text:c.textContent,r:c.getBoundingClientRect().toJSON()})));
-    if(landscape)assert(parts[0].r.bottom<=parts[1].r.y+1,JSON.stringify(parts));
-   }
-   if(landscape){await page.locator('.mobile-nav>.ui-overflow-trigger').tap();await page.locator('.MuiMenu-paper:visible').waitFor();}
-   const icons=await page.evaluate(()=>['heroes','towns'].map(action=>{const button=document.querySelector(`[data-ui=${action}]`),slot=button.querySelector('.ui-button-art'),img=slot.querySelector('img');return{slot:slot.getBoundingClientRect().toJSON(),img:img.getBoundingClientRect().toJSON()};}));
-   for(const icon of icons){assert.equal(icon.slot.width,24);assert.equal(icon.slot.height,24);assert.equal(icon.img.width,24);assert.equal(icon.img.height,24);}
-   assert(Math.abs(icons[0].slot.y-icons[1].slot.y)<1||landscape,'Map artwork shares vertical alignment');
-   await page.screenshot({path:path.join(output,`${name}-${language}-${viewport.width}.png`)});
-   assert.deepEqual(errors,[]);await page.close();
-  }
-  console.log('PASS',name,'town→map first-frame geometry, visible stacked labels and equal artwork slots in FR/EN portrait/landscape');
- }finally{await browser.close();}
+const wording = {
+  fr: { move: 'Marcher', end: 'Fin tour', more: 'Autres actions' },
+  en: { move: 'Move', end: 'End turn', more: 'More actions' },
 }
+const frameSampler = `<script>
+const boxOf=node=>{const {x,y,width,height}=node.getBoundingClientRect();return[x,y,width,height];};
+const sample=()=>{const navigation=document.querySelector("#mobile-app nav");return{
+ mode:document.querySelector("#mobile-app").dataset.mode,navigation:boxOf(navigation),
+ buttons:[...navigation.children].filter(node=>node.tagName==="BUTTON"&&!node.hidden).map(node=>({label:node.textContent,box:boxOf(node),overflow:node.scrollHeight>node.clientHeight||node.scrollWidth>node.clientWidth})),
+};};
+addEventListener("transition",async({detail})=>{
+ dispatchEvent(new CustomEvent("goonk-state",{detail}));
+ const frames=[];
+ for(let index=0;index<8;index++){await new Promise(requestAnimationFrame);frames.push(sample());}
+ reportEngineCall("frames",frames);
+});
+addEventListener("stack",()=>{reportEngineCall("stack",["move","endturn"].map(action=>[...document.querySelector("#mobile-app nav>[data-ui="+action+"]").children].filter(node=>!node.classList.contains("MuiTouchRipple-root")).map(boxOf)));});
+addEventListener("artwork",()=>{reportEngineCall("artwork",["heroes","towns"].map(action=>{const slot=document.querySelector("[data-ui="+action+"] .ui-button-art");return{slot:boxOf(slot),image:boxOf(slot.querySelector("img"))};}));});
+</script>`
+const mapState = {
+  mode: 'map',
+  turn: true,
+  day: 57,
+  heroName: 'Zydar',
+  heroId: 1,
+  movement: 1500,
+  heroMana: 0,
+  heroManaLimit: 10,
+  hasPath: true,
+  heroes: [
+    { id: 1, index: 0, name: 'Zydar', movement: 1500, mana: 0, manaLimit: 10 },
+  ],
+  towns: [{ id: 1, index: 0, name: 'Goonkbourg' }],
+  resources: [100, 103, 100, 100, 100, 100, 78830, 100],
+  mapOverview: {
+    width: 144,
+    height: 144,
+    level: 0,
+    rect: { x: 630, y: 26, w: 144, h: 144 },
+    view: { x: 7, y: 7, w: 594, h: 546 },
+    viewport: { x: 45, y: 4, w: 20, h: 19 },
+  },
+}
+const townState = {
+  ...mapState,
+  mode: 'town',
+  townName: 'Goonkbourg',
+  townId: 1,
+  buildings: [],
+}
+
+async function checkFrames(bridge) {
+  for (const state of [townState, mapState]) {
+    const count = bridge.recorded('frames').length
+    await bridge.emit('transition', state)
+    while (bridge.recorded('frames').length === count) await bridge.settle()
+    const frames = bridge.recorded('frames').at(-1)
+    const settled = frames.at(-1)
+    const painted = frames.filter(({ mode }) => mode === state.mode)
+    assert(painted.length > 0)
+    for (const [index, frame] of painted.entries())
+      assert.deepEqual(
+        frame,
+        settled,
+        `${state.mode}: controls move on frame ${index}`,
+      )
+    assert(settled.buttons.length > 0)
+    for (const { box, overflow } of settled.buttons) {
+      assert(box[3] >= 48, JSON.stringify(settled))
+      assert(!overflow, JSON.stringify(settled))
+    }
+  }
+}
+
+async function checkLabels({ page, bridge, text, landscape }) {
+  const navigation = page.getByRole('navigation', {
+    name: /^(Game actions|Actions du jeu)$/,
+  })
+  for (const name of [text.move, text.end]) {
+    const button = navigation.getByRole('button', { name })
+    const label = button.getByText(name, { exact: true })
+    assert(await label.isVisible())
+  }
+  if (!landscape) return
+  await bridge.emit('stack')
+  for (const [artwork, label] of bridge.recorded('stack').at(-1))
+    assert(
+      artwork[1] + artwork[3] <= label[1] + 1,
+      `Artwork stays above its label ${JSON.stringify({ artwork, label })}`,
+    )
+  await navigation.getByRole('button', { name: text.more }).tap()
+  await page.getByRole('menu').waitFor()
+}
+
+async function checkArtwork(bridge, landscape) {
+  await bridge.emit('artwork')
+  const icons = bridge.recorded('artwork').at(-1)
+  assert.equal(icons.length, 2)
+  for (const { slot, image } of icons) {
+    assert.deepEqual(slot.slice(2), [24, 24])
+    assert.deepEqual(image.slice(2), [24, 24])
+  }
+  assert(
+    landscape || Math.abs(icons[0].slot[1] - icons[1].slot[1]) < 1,
+    'Map artwork shares vertical alignment',
+  )
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const [language, text] of Object.entries(wording))
+    for (const viewport of [
+      { width: 360, height: 659 },
+      { width: 320, height: 568 },
+      { width: 716, height: 279 },
+      { width: 844, height: 390 },
+    ]) {
+      const page = await browser.newPage({
+        viewport,
+        hasTouch: true,
+        serviceWorkers: 'block',
+        storageState: savedLanguage(language),
+      })
+      const bridge = await openEngineBridge(page, { markup: frameSampler })
+      const landscape = viewport.width > viewport.height
+      await bridge.replace(mapState)
+      await checkFrames(bridge)
+      await checkLabels({ page, bridge, text, landscape })
+      await checkArtwork(bridge, landscape)
+      assert.deepEqual(bridge.errors, [])
+      await page.close()
+    }
+  console.log(
+    'PASS',
+    name,
+    'town→map first-frame geometry, visible stacked labels and equal artwork slots in FR/EN portrait/landscape',
+  )
+})

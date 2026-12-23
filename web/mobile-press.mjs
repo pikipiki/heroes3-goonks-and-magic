@@ -25,10 +25,11 @@ export function bindPress(button,activate,{clock=()=>Date.now()}={}){
 // Keep the original target for the entire gesture, including across an
 // autosave/state update. A delayed compatibility click cannot hit a new button.
 export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}){
- let held=null,activating=false;const clicks=compatibilityClickGuard(clock);
+ let held=null,activating=false,pressed=null,tapped=null;const clicks=compatibilityClickGuard(clock);
  clickGuards.set(root,clicks);
  root.addEventListener('keydown',event=>clicks.keydown(event),true);
  root.addEventListener('pointerdown',event=>{
+  tapped=null;pressed=event.target.closest?.('button');
   if(event.isPrimary!==false&&!(event.button>0))clicks.start();
   const button=event.target.closest?.('button');if(!button||!root.contains(button)||button.disabled||button.dataset.directPress==='true'||event.isPrimary===false||event.button>0)return;
   held={button,id:event.pointerId,x:event.clientX,y:event.clientY,context:context(),geometry:touchGeometry(button),rect:button.getBoundingClientRect()};
@@ -36,11 +37,13 @@ export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}
  },true);
  root.addEventListener('pointercancel',()=>{held=null;},true);
  root.addEventListener('pointerup',event=>{
+  tapped=pressed;
   if(!held||held.id!==event.pointerId)return;const press=held;held=null;event.preventDefault();event.stopPropagation();
   try{press.button.releasePointerCapture(event.pointerId);}catch{}
   const button=press.button,r=button.getBoundingClientRect();if(!button.isConnected||button.disabled||!sameTouchGeometry(button,press.geometry)||press.context!==context()||Math.abs(r.left-press.rect.left)>2||Math.abs(r.top-press.rect.top)>2||Math.hypot(event.clientX-press.x,event.clientY-press.y)>14||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;
   activating=true;try{button.click();}finally{activating=false;}
  },true);
+ root.addEventListener('mousedown',event=>{if(tapped&&!tapped.contains(event.target))event.preventDefault();},true);
  root.addEventListener('click',event=>{if(!activating&&event.target.closest?.('button')&&clicks.matches(event)){event.preventDefault();event.stopImmediatePropagation();}},true);
  const cancel=()=>{held=null;};window.addEventListener('blur',cancel);window.addEventListener('orientationchange',cancel);document.addEventListener('visibilitychange',cancel);return{cancel};
 }

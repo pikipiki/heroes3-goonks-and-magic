@@ -251,6 +251,14 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 5
         run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs
+      - name: Verify tight phone layouts
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tight-phone-layouts-e2e.mjs
+      - name: Verify the cave builder opens at the top
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/cave-builder-opening-e2e.mjs
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25

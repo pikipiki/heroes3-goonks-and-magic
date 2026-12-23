@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { routeSupplementalScreenAssets } from './material-screen-cases.mjs'
+import { finishLaunch } from './menu-launch-screen-cases.mjs'
 
 const styles = [
   'mobile',
@@ -16,14 +17,28 @@ const styles = [
   'online-lobby',
 ]
 
+const launchDriver = `
+${finishLaunch}
+let previousState;
+window.addEventListener('goonk-state',({detail})=>{
+ const arrivals=finishLaunch(previousState,detail);
+ previousState=undefined;
+ for(const state of arrivals)window.dispatchEvent(new CustomEvent('goonk-state',{detail:state}));
+ previousState=detail;
+},true);
+`
+
 export function fixtureMarkup(desktop) {
   const sheets = styles
     .map((name) => `<link rel=stylesheet href=/web/${name}.css>`)
     .join('')
   const setup = desktop
-    ? '<script>window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};</script>'
-    : '<script type=module src=/web/mobile.mjs></script>'
-  return `<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${sheets}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script>${setup}<script type=module src=/web/game-menu.mjs></script>`
+    ? 'window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};'
+    : ''
+  const interfaceModules = (desktop ? ['game-menu'] : ['mobile', 'game-menu'])
+    .map((name) => `<script type=module src=/web/${name}.mjs></script>`)
+    .join('')
+  return `<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${sheets}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};${setup}${launchDriver}</script>${interfaceModules}`
 }
 
 export async function installMatrixRoutes(

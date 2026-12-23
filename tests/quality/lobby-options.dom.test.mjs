@@ -304,3 +304,21 @@ it('handles direct configure, dialog failures, non-lobby abort, timeouts and dis
   await user.click(generateButton(menu))
   expect(lobby.pending).toBe(false)
 })
+
+it('frees the map generator when the launch is abandoned', async () => {
+  vi.useFakeTimers()
+  const user = player()
+  const initial = { mode: 'lobby', lobbyReady: true, lobbyHumanCount: 1 }
+  const { menu, lobby } = setupLobby(initial)
+  lobby.update(initial)
+  await triggerStarting(user, menu, lobby)
+  expect(lobby.starting).toBe(true)
+  const timers = vi.getTimerCount()
+  lobby.abandon()
+  expect([lobby.starting, lobby.pending, lobby.error]).toEqual([
+    false,
+    false,
+    '',
+  ])
+  expect(vi.getTimerCount()).toBe(timers - 1)
+})

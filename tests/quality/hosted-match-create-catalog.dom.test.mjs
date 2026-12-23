@@ -158,7 +158,7 @@ it('handles loading, timers, retries and error states', async () => {
   )
   await flushAsync()
   expect(loader.isConnected).toBe(false)
-  expect(chosenMap('Beta 2')).toBeTruthy()
+  expect(chosenMap('Beta 2').getAttribute('translate')).toBe('no')
   const timer = screen.getByRole('combobox', { name: /^Adventure turn/u })
   expect(
     within(timer)

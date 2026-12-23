@@ -3332,11 +3332,8 @@
     }
   },
   "web/army-panel.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
-      "count": 5
+      "count": 4
     },
     "max-lines-per-function": {
       "count": 1
@@ -3442,7 +3439,7 @@
   },
   "web/campaign-setup.mjs": {
     "id-length": {
-      "count": 5
+      "count": 4
     }
   },
   "web/cave-builder.mjs": {
@@ -3775,7 +3772,7 @@
   },
   "web/mobile.mjs": {
     "goonk/no-set-timeout": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 92
@@ -4072,20 +4069,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 5
-    }
-  },
-  "work/browser-tests/all-towns-portrait-webkit-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 5
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/army-accessible-e2e.mjs": {
@@ -4953,23 +4936,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/compact-battle-controls-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 17
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 17
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/compact-mobile-review-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 18
@@ -5026,14 +4992,8 @@
     }
   },
   "work/browser-tests/construction-flow-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 16
-    },
     "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 40
+      "count": 1
     }
   },
   "work/browser-tests/construction-purchase-header-e2e.mjs": {
@@ -5054,20 +5014,8 @@
     }
   },
   "work/browser-tests/construction-scroll-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 15
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 8
-    },
     "id-length": {
-      "count": 29
-    },
-    "no-restricted-syntax": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
+      "count": 2
     }
   },
   "work/browser-tests/creature-catalog-focus-audit.mjs": {
@@ -5093,23 +5041,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 8
-    }
-  },
-  "work/browser-tests/creature-detail-actions-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 11
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 13
-    },
-    "playwright/no-raw-locators": {
-      "count": 8
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
     }
   },
   "work/browser-tests/creature-family-e2e.mjs": {
@@ -5161,20 +5092,8 @@
     }
   },
   "work/browser-tests/creature-power-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
     "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
+      "count": 2
     }
   },
   "work/browser-tests/creature-purchase-composition-e2e.mjs": {
@@ -6416,17 +6335,8 @@
     }
   },
   "work/browser-tests/guild-eight-players-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 15
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
     "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 18
+      "count": 1
     }
   },
   "work/browser-tests/henchman-screen-cases.mjs": {
@@ -6468,20 +6378,8 @@
     }
   },
   "work/browser-tests/hero-map-composition-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 12
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 6
-    },
     "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
+      "count": 3
     }
   },
   "work/browser-tests/hero-paths-withdrawal-compatibility-e2e.mjs": {
@@ -6588,14 +6486,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/i18n-singleton-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 5
-    }
-  },
   "work/browser-tests/imp42-cases.mjs": {
     "goonk/no-fixed-test-wait": {
       "count": 5
@@ -6610,20 +6500,6 @@
   "work/browser-tests/imp42-overlay.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "work/browser-tests/ios-standalone-body-clip-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 8
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
     }
   },
   "work/browser-tests/joining-inspection-native-e2e.mjs": {
@@ -6641,40 +6517,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 31
-    }
-  },
-  "work/browser-tests/landscape-controls-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 14
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
-  "work/browser-tests/language-matrix-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 3
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
     }
   },
   "work/browser-tests/language-review-native-e2e.mjs": {
@@ -6907,46 +6749,12 @@
       "count": 3
     }
   },
-  "work/browser-tests/map-town-transition-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/market-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     },
     "playwright/no-raw-locators": {
       "count": 5
-    }
-  },
-  "work/browser-tests/marketplace-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 17
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 2
     }
   },
   "work/browser-tests/material-audit-runner.mjs": {
@@ -6969,48 +6777,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 3
-    }
-  },
-  "work/browser-tests/material-dialog-adoption-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 28
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 10
-    },
-    "id-length": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 25
-    }
-  },
-  "work/browser-tests/material-dialog-select-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 5
-    }
-  },
-  "work/browser-tests/material-real-gallery-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 6
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    },
-    "playwright/prefer-locator": {
-      "count": 2
     }
   },
   "work/browser-tests/material-real-prototypes-e2e.mjs": {
@@ -7057,31 +6823,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/material-surfaces-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "goonk/no-unawaited-browser-action": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 3
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
-    }
-  },
-  "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
-    }
-  },
   "work/browser-tests/menu-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 4
@@ -7091,17 +6832,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 4
-    }
-  },
-  "work/browser-tests/menu-launch-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
     }
   },
   "work/browser-tests/menu-launch-native-e2e.mjs": {
@@ -7127,14 +6857,8 @@
     }
   },
   "work/browser-tests/mithril-information-components-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
     "id-length": {
-      "count": 8
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
+      "count": 1
     }
   },
   "work/browser-tests/mithril-price-screen-cases.mjs": {
@@ -7284,20 +7008,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 2
-    }
-  },
-  "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 20
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 15
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
     }
   },
   "work/browser-tests/mobile-refinement-native-e2e.mjs": {
@@ -7458,20 +7168,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 49
-    }
-  },
-  "work/browser-tests/mobile-wake-review-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 14
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
     }
   },
   "work/browser-tests/modal-inventory-e2e.mjs": {
@@ -7662,28 +7358,6 @@
   },
   "work/browser-tests/oblivion-overlay.mjs": {
     "id-length": {
-      "count": 1
-    }
-  },
-  "work/browser-tests/offline-install-retry-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 9
-    }
-  },
-  "work/browser-tests/offline-release-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
-    },
-    "playwright/no-wait-for-selector": {
       "count": 1
     }
   },
@@ -8007,17 +7681,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 20
-    }
-  },
-  "work/browser-tests/progression-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 11
-    },
-    "id-length": {
-      "count": 30
-    },
-    "playwright/no-raw-locators": {
-      "count": 7
     }
   },
   "work/browser-tests/progression-screen-cases.mjs": {
@@ -8543,14 +8206,6 @@
       "count": 6
     }
   },
-  "work/browser-tests/storage-progress-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/storage-worker-bootstrap.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
@@ -8641,17 +8296,6 @@
     },
     "playwright/no-wait-for-selector": {
       "count": 2
-    }
-  },
-  "work/browser-tests/town-army-transfer-packaged-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
     }
   },
   "work/browser-tests/town-buildings-readable-e2e.mjs": {
@@ -9102,14 +8746,6 @@
   "work/browser-tests/wayfarer260-overlay.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "work/browser-tests/weekly-context-rail-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 13
-    },
-    "playwright/no-raw-locators": {
-      "count": 19
     }
   },
   "work/browser-tests/wog-admitted-campaigns-native-e2e.mjs": {
@@ -11876,17 +11512,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 1
-    }
-  },
-  "work/browser-tests/wog-options-components-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 11
-    },
-    "id-length": {
-      "count": 5
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
     }
   },
   "work/browser-tests/wog-options-slow-repro.mjs": {

@@ -134,7 +134,7 @@ function mount(){
  const lobbyChoices=createLobbyChoices({menu,getState:()=>state,isScenarioPending:()=>!!requestedMapName});
  const battleControls=protectBattleControls(root);
  let pendingAuto=null,deletingSoloAutosave=false;
- let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,region,lastFrame=0,selectedPoint=null,gesture=null,initialDistance=0,sheetKind='',armySelection=null,armySignature='',armyTimer=null,armyFocus=null,splitAmount=0,pointers=new Map(),previousFocus,pendingRecruit=null,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,pendingFaction=null,pendingDifficulty=null,townWhole=false,townPortraitEnabled=true,detailReturn='';
+ let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,region,lastFrame=0,selectedPoint=null,gesture=null,initialDistance=0,sheetKind='',armySelection=null,armySignature='',armyReceipt=null,armyFocus=null,splitAmount=0,pointers=new Map(),previousFocus,pendingRecruit=null,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,pendingFaction=null,pendingDifficulty=null,townWhole=false,townPortraitEnabled=true,detailReturn='';
  const effectiveBattle=()=>pendingAuto===true?{...state,autoCombat:true}:state;
  const feedback=createActionFeedback(root);
  const loadingState=createLoadingState(root);
@@ -287,7 +287,11 @@ function mount(){
  function update(next,refresh=false){
   wogOptions.observe(next);
   const lobbyHeld=!refresh&&lobbyOptions.observe(next);
-  loadingState.update(next,{starting:feedback.starting||lobbyOptions.starting});
+  if(loadingState.update(next,{starting:feedback.starting||lobbyOptions.starting})){
+   feedback.clear();
+   lobbyOptions.abandon();
+   notify(getLanguage()==='fr'?'La partie n’a pas pu démarrer. Te voilà de retour au menu. Vérifie ta connexion, puis réessaie.':'The game could not start. You are back at the menu. Check your connection, then try again.',10000);
+  }
   if(root.dataset.uiLoading==='true')syncScene();
   if(lobbyHeld)return;
   if(feedback.starting&&next.mode==='menu')return;feedback.observe(next);launch.observe(next);
@@ -365,7 +369,7 @@ function mount(){
     if(preferred||!state.mapsLoading){lobbyDefaultRequested=true;const map=(!state.selectedMap||hiddenSelection)&&(preferred||maps[0]);if(map&&map.name!==state.selectedMap){requestedMapName=map.name;command(24,map.index);}}
    }
    if(requestedMapName===state.selectedMap)requestedMapName=null;if(state.mode==='lobby')factionSelect.disabled ||= !!requestedMapName;select.disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!!requestedMapName||pendingFaction!==null||!state.lobbyReady;select.dataset.updating=String(!!requestedMapName||!state.lobbyReady||(!state.selectedMap&&state.mapsLoading));menu.querySelector('[data-ui=begin]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!state.lobbyReady||!state.selectedMap||hiddenSelection||!!requestedMapName||pendingFaction!==null||pendingDifficulty!==null;const start=menu.querySelector('[data-ui=begin]');start.textContent=state.mode==='load'?'Load game':'Start adventure';const status=menu.querySelector('.lobby-status'),readySuffix=' · Ready to play',statusText=(lobbyOptions.pending||wogOptions.pending)?'Preparing custom map…':lobbyOptions.error||(!state.lobbyReady||state.mapsLoading&&!state.selectedMap?'Loading scenarios…':requestedMapName?'Selecting your scenario…':!state.selectedMap?(state.mode==='load'?'Choose save':'Choose a scenario above to start.'):start.disabled?'Applying game settings…':mapLabel+readySuffix);if(status._sourceText!==statusText){status._sourceText=statusText;if(statusText===mapLabel+readySuffix)writeSelectionTitle(status,selection,readySuffix);else status.textContent=statusText;}menu.querySelector('[data-ui=back]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending);const adventureTitle=translate(state.mode==='load'?'Saved game':'Adventure settings');if(menu.querySelector('.lobby-adventure h2').textContent!==adventureTitle)menu.querySelector('.lobby-adventure h2').textContent=adventureTitle;}
-  if(state.mode==='campaign'){if(menu.dataset.kind!=='campaign'){menu.dataset.kind='campaign';renderMarkup(menu,'<header class=campaign-catalogue-controls><h1>Campagnes</h1><p>Choisis une campagne.</p><button data-action="0" aria-label="Retour au menu">← Retour</button></header><div class=campaign-list aria-label="Campagnes disponibles"></div>');}const list=menu.querySelector('.campaign-list'),key=JSON.stringify(state.campaigns||[]);if(list._key!==key){list._key=key;renderMarkup(list,(state.campaigns||[]).map(c=>`<button data-campaign="${c.index}">${escape(c.name)}</button>`).join('')||'<p>No compatible campaigns are installed.</p>');}}
+  if(state.mode==='campaign'){if(menu.dataset.kind!=='campaign'){menu.dataset.kind='campaign';renderMarkup(menu,'<header class=campaign-catalogue-controls><h1>Campagnes</h1><p>Choisis une campagne.</p><button data-action="0" aria-label="Retour au menu">← Retour</button></header><div class=campaign-list aria-label="Campagnes disponibles"></div>');}const list=menu.querySelector('.campaign-list'),key=JSON.stringify(state.campaigns||[]);if(list._key!==key){list._key=key;renderMarkup(list,(state.campaigns||[]).map(c=>`<button data-campaign="${c.index}"><bdi translate="no">${escape(c.name)}</bdi></button>`).join('')||'<p>No compatible campaigns are installed.</p>');}}
   wogOptions.update(state,!!requestedMapName||pendingFaction!==null||lobbyOptions.pending);lobbyOptions.update(state,!!requestedMapName||pendingFaction!==null);lobbyChoices.update(state);renderLaunch(launch.pending);
   if(state.mode==='menu'&&!['menu','multiplayer'].includes(menu.dataset.kind))showHomeMenu();
   if(state.mode==='menu'&&menu.dataset.kind==='menu'&&multiplayerAvailable()!==!!menu.querySelector('[data-open-multiplayer]'))showHomeMenu();
@@ -393,7 +397,7 @@ function mount(){
   const countdown=state.mode==='map'&&state.turnRemainingMs!==undefined
    ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' · ' : '';
   recruitmentBatch.update(state);
-  sceneHint.textContent=countdown+hint;controls();if(sheetKind==='army'&&(changedTurn||armySignature!==JSON.stringify(state.armies||[])))refreshArmy(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
+  sceneHint.textContent=countdown+hint;controls();if(sheetKind==='army')followArmyReceipt(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
   if(pendingTownConstruction&&Date.now()>pendingTownConstruction.until)pendingTownConstruction=null;
   if(newTownBuilding&&state.mode==='town'&&newTownBuilding.town!==state.armyTownId)clearNewBuilding();
   if(pendingTownConstruction&&state.mode==='town'&&pendingTownConstruction.town===state.armyTownId){const built=state.buildings?.find(b=>b.id===pendingTownConstruction.id&&b.built);if(built){newTownBuilding={town:state.armyTownId,...built};pendingTownConstruction=null;portraitTown.highlight(built.id);townWhole=true;townPortraitEnabled=true;focus=null;if(sheetKind==='build')closeSheet();notify('New building: '+built.name);}}
@@ -456,7 +460,7 @@ function mount(){
   recruitmentBatch.close();
   const weekly=sheetKind==='weekly-recruits';
   const route=sheetKind==='build'?townBuildings.cancel():null;
-  clearTimeout(armyTimer);armyFocus=null;sheet.removeAttribute('aria-busy');sheetMount.hide();sheetKind='';delete root.dataset.sheet;armySelection=null;
+  armyReceipt=null;armyFocus=null;sheet.removeAttribute('aria-busy');sheetMount.hide();sheetKind='';delete root.dataset.sheet;armySelection=null;
   resetGestures();
   // The shared modal boundary owns background isolation and restores the
   // original inert state before focus returns to the revealed game panel.
@@ -479,13 +483,16 @@ function mount(){
  function openSheet(kind,title){previousFocus=document.activeElement;resetGestures();sheetKind=kind;root.dataset.sheet=kind;sheetMount.show();if(sheetsWithOwnReturn.has(kind))detachUIPanel(sheetBack.closest('.ui-action-dock')??sheetBack,sheet);else if(!sheet.contains(sheetBack))sheet.querySelector('.sheet-head').prepend(sheetBack);root.querySelector('#sheet-title').textContent=title;renderMarkup(body,'');normalizeReturnControls(document.body);sheet.querySelector('[data-ui=close-sheet]').focus({preventScroll:true});}
  function waitForArmyReceipt(message){
   sheet.setAttribute('aria-busy','true');
-  clearTimeout(armyTimer);
-  armyTimer=setTimeout(()=>{
-   refreshArmy();notify(message);
-  },8000);
+  armyReceipt={message,deadline:Date.now()+8000};
+ }
+ function followArmyReceipt(changedTurn){
+  if(changedTurn||armySignature!==JSON.stringify(state.armies||[])){refreshArmy(changedTurn);return;}
+  if(!armyReceipt||Date.now()<armyReceipt.deadline)return;
+  const {message}=armyReceipt;
+  refreshArmy();notify(message);
  }
  function refreshArmy(forceRecreate=false){
-  clearTimeout(armyTimer);sheet.removeAttribute('aria-busy');
+  armyReceipt=null;sheet.removeAttribute('aria-busy');
   const scroll=body.scrollTop,focused=document.activeElement,army=armyFocus?.army??focused?.dataset.army,slot=armyFocus?.slot??focused?.dataset.slot,target=armyFocus;armyFocus=null;
   const armies=state.armies||[];
   if(!forceRecreate&&body.firstElementChild?.refreshArmies?.(armies,target)){

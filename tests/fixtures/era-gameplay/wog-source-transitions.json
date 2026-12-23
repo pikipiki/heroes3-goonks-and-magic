@@ -296,10 +296,13 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "612d86e3bc310644647d2218688d246bd8e6f268fc1788805b8d5b9cee3fdec9",
+    "current": "7475cc684f6bfc388c814f13427817c91a05143e96aa087dd5ebef2781623a78",
     "previous": [
-      "7724c32afb55f74a864b3e6fcc6c8241cd97b82b18038ae74a01a57ed6421bc2",
+      "b7687a037f79c2fe587ffce4f7d661f1ef24b0b232a366598cfdccec55e65535",
+      "ff33448a5b9b603d5ee499cdaecb4284a044c4db06b89939df34f08ab8a7ff36",
+      "612d86e3bc310644647d2218688d246bd8e6f268fc1788805b8d5b9cee3fdec9",
       "7d2befcef30bc63fbe5d1a0f87f2c382f554d86cd60b57eaae7e8039fb773cf1",
+      "7724c32afb55f74a864b3e6fcc6c8241cd97b82b18038ae74a01a57ed6421bc2",
       "25f134c71cb510d390d6e48bb62b235df997dca39773c87e2490da1da6a7d57e",
       "58ac25e2510cff39c22a3e1420dc682c888b131032dedb3b437a6a172956ee4f",
       "b742134753255ce6de41379f70abb8ce92f283e5a88b8314b788b044124a71df",
@@ -1047,8 +1050,8 @@
   "web/online-lobby.mjs": {
     "current": "024b45fef48f44081b336b697e0e08c3ba74cbdeefefc4c5faa28f96315f5c88",
     "previous": [
-      "5d4249c26fc95dea3b5e3b1a988111a7600b5c83f093861075e89f26a69f60ca",
       "2463172fdc0a1fab7288cf4efc31be40fd52fb59fbd363a5054371271f3104ac",
+      "5d4249c26fc95dea3b5e3b1a988111a7600b5c83f093861075e89f26a69f60ca",
       "ea8f2af19023eeb78476eab9f903b678d5d4fcf026d399241a815cfb2a8222f1"
     ]
   },
@@ -1116,8 +1119,10 @@
     ]
   },
   "web/ui/phone-composition.css": {
-    "current": "73e500bcbe18c06664ae96ac815e9248f0470f0de8e10aaf1b9e8b118815ee20",
+    "current": "60e5176447bcf192b7ca01f940a96ff90b09eded1bcda5d2cb637f889e148dcc",
     "previous": [
+      "efc89af006b2fbb51b78bf44a1cb909cc9fd027dd3b39fe13a655b8deb05d56a",
+      "73e500bcbe18c06664ae96ac815e9248f0470f0de8e10aaf1b9e8b118815ee20",
       "04a6d47f130a7228a978cf423f20810f1af844634fff11e02e4537a01d51413d",
       "5fef9cddc425c5b358e7cdde474066416d4898b2ba6dbe82833cd651edaaf7f9",
       "5518e8b19858b6cf2ed4234a52e37206cb4caefdd5662d713838f7cea125194d"
@@ -1155,8 +1160,9 @@
     ]
   },
   "web/army-panel.mjs": {
-    "current": "17fa94985674361fee2e386a2e6c736b1c4717b9524993aed71aca37a2c45f9e",
+    "current": "946e014a30659ad77711c2b4e042335cc3c9f0f8e737c5dd718de6e69e7c7ffc",
     "previous": [
+      "17fa94985674361fee2e386a2e6c736b1c4717b9524993aed71aca37a2c45f9e",
       "c0f1830b23ebce57b77740dc45a3e2b5c87714b91e97b342332fec10c4065fa5",
       "b2564b08a325b5bb7a3aaff6c640eec307103490af029c7a1362956e6ed75231"
     ]
@@ -1239,8 +1245,9 @@
     ]
   },
   "web/ui/screen-layouts.css": {
-    "current": "02a16ed462e88ea0f8281a55b411d1427cd27d36c8fcd8e64804db573dbd2c8e",
+    "current": "270c046c5bcbb7601f2ab3d72af416f66f107a411455bd3e5d450a70680fb200",
     "previous": [
+      "02a16ed462e88ea0f8281a55b411d1427cd27d36c8fcd8e64804db573dbd2c8e",
       "79b95a900388630e18d881c91a8cbd3107c4aa9274f35c812d56b20608038e45",
       "7dba2561d3526ca54b60a749fbccb040cc5c606114446282523a611c1f15a6ef",
       "a629576d1c643fe41dda41e80dd122f70309ac9c85be87ad2851e14459355f34",
@@ -1274,18 +1281,6 @@
       "a695fbb7bfd9e9090e6125036e2e62e6ad05da25f545c3716141f93a3141285f"
     ]
   },
-  "work/browser-tests/setup-accordions-e2e.mjs": {
-    "current": "b650adb9f3ad62b7f68a415f32967aef7774df80b0d5e11bf42b7b2a2ef4f8a1",
-    "previous": [
-      "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a"
-    ]
-  },
-  "web/ui/menu.mjs": {
-    "current": "59909f8932a3b700650f909ad38d74adcef6d51ebe027fa7dd39f4ac118b2800",
-    "previous": [
-      "02415998c778006b4b483d620ad0792feba85ee8aebd0171b3dd38305d197dea"
-    ]
-  },
   "web/battle-controls.css": {
     "current": "311e7f610c4df078dc24db11c56d81fcf1b7b765e553e1b703aee78c3446744a",
     "previous": [
@@ -1317,14 +1312,22 @@
     ]
   },
   "web/ui/reference-layout.css": {
-    "current": "dafa6c585d5de00e7cff8488883764aa73900c10398bbd628eda86a8e77eaaf0",
+    "current": "383fa5eaeeaea257ddad49d4853c36e4fd327ddde6205b9707bd476e695e9e56",
     "previous": [
+      "dafa6c585d5de00e7cff8488883764aa73900c10398bbd628eda86a8e77eaaf0",
       "f23ec31eecf7e076ad63517f93e8ed6022c43eee758ba9f90d877011c5378219"
     ]
   },
-  "web/campaign-setup.mjs": {
-    "current": "520727db4d8cf7e1ef845b22ba82f611aa64a54d10887186cec656d69ca41e77",
+  "work/browser-tests/setup-accordions-e2e.mjs": {
+    "current": "b650adb9f3ad62b7f68a415f32967aef7774df80b0d5e11bf42b7b2a2ef4f8a1",
     "previous": [
+      "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a"
+    ]
+  },
+  "web/campaign-setup.mjs": {
+    "current": "12ba41100cfe1bfe89d038bd5f522b3e19017de8f8f62d17703d39f3a088f952",
+    "previous": [
+      "520727db4d8cf7e1ef845b22ba82f611aa64a54d10887186cec656d69ca41e77",
       "6a9fb19290581a6b007101b77dc65a394054ec01b2b1812822e9ba28ab1d4714"
     ]
   },
@@ -1338,6 +1341,36 @@
     "current": "18533f24a7836cbba4912907dcf210f6f8c886f81540fe39af9326b400f7d38a",
     "previous": [
       "ac1b9623a38b9d7eb85efa72dff610d90f90282a7cbff6767b8ca6109a33ce7b"
+    ]
+  },
+  "web/ui/menu.mjs": {
+    "current": "59909f8932a3b700650f909ad38d74adcef6d51ebe027fa7dd39f4ac118b2800",
+    "previous": [
+      "02415998c778006b4b483d620ad0792feba85ee8aebd0171b3dd38305d197dea"
+    ]
+  },
+  "web/lobby-options.mjs": {
+    "current": "5471027a4352bd3791d87909af701d940b3310324889813f152cd02c46367faa",
+    "previous": [
+      "e2d449c2a8f72a009d5a545aa33d5c3a9bd7545838094f30137efe6bc6d2696f"
+    ]
+  },
+  "work/browser-tests/wog-options-components-e2e.mjs": {
+    "current": "4e3e938549b44f51254dcb66ed13eec67423cc4c2bac00f99a19a3052b6748d8",
+    "previous": [
+      "8af6981da9d84397eead91fcb6b78c21b205e6c96bfd605ecdcfc80a4547e816"
+    ]
+  },
+  "work/browser-tests/mithril-information-components-e2e.mjs": {
+    "current": "ef0e1dd3995d1e3a2795e4c095640bccc7d6a2f34470d72f8f7e5f64fb26470a",
+    "previous": [
+      "9847cfa54d321e61b29127c4e9feab879842a3acec4e6a03765f23bf22b47569"
+    ]
+  },
+  "web/mobile-press.mjs": {
+    "current": "c4988d18e02805d2055b4bca02cbd8fda3f6696c9ea61a8cad6436ef5bc76e98",
+    "previous": [
+      "c314b452ff3d609a00d9fb1789153172300d77c3d3b5f22ef4a2b0e16b8c6c28"
     ]
   }
 }

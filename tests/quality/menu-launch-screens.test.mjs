@@ -1,0 +1,52 @@
+import { runInNewContext } from 'node:vm'
+import { afterEach, expect, it, vi } from 'vitest'
+import { createMenuLaunch } from '../../web/menu-launch.mjs'
+import { fixtureMarkup } from '../../work/browser-tests/material-matrix-routes.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { finishLaunch } from '../../work/browser-tests/menu-launch-screen-cases.mjs'
+
+const connecting = (launchAction) => ({ mode: 'connecting', launchAction })
+
+it.each([
+  [20, 'load'],
+  [23, 'campaign'],
+  [47, 'map'],
+])(
+  'ends launch %i as the engine does before showing %s',
+  (launchAction, mode) => {
+    const launch = createMenuLaunch()
+    const previous = connecting(launchAction)
+    launch.observe(previous)
+    const arrivals = finishLaunch(previous, { mode })
+    expect(arrivals).toHaveLength(1)
+    for (const state of arrivals) launch.observe(state)
+    expect(launch.pending).toBeNull()
+  },
+)
+
+afterEach(() => vi.unstubAllGlobals())
+
+it('adds nothing when the next screen must end the launch itself', () => {
+  expect(finishLaunch(connecting(20), { mode: 'lobby' })).toEqual([])
+  expect(finishLaunch({ mode: 'menu' }, { mode: 'load' })).toEqual([])
+  expect(finishLaunch(undefined, { mode: 'load' })).toEqual([])
+})
+
+it('refuses a connection whose destination the engine never publishes', () => {
+  expect(() => finishLaunch({ mode: 'connecting' }, { mode: 'load' })).toThrow(
+    'The engine always names the screen it is opening',
+  )
+})
+
+it('lets the matrix page publish the missing screen before the requested one', () => {
+  vi.stubGlobal('window', new EventTarget())
+  const shown = []
+  const [, script] = /<script>(.*?)<\/script>/su.exec(fixtureMarkup(false))
+  runInNewContext(script, { window, CustomEvent })
+  window.addEventListener('goonk-state', ({ detail }) =>
+    shown.push(detail.mode),
+  )
+  for (const detail of [connecting(20), { mode: 'load' }, { mode: 'campaign' }])
+    sendState(detail)
+  expect(shown).toEqual(['connecting', 'lobby', 'load', 'campaign'])
+})

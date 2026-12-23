@@ -67,12 +67,46 @@ async function followLoading(page, context, share) {
   await followLaunch(page, show, context, share)
 }
 
+async function followFailedLaunch(page, context) {
+  const show = await openShell(page, screenCases)
+  const menu = { mode: 'menu', windowToken: 1 }
+  for (const failure of [
+    { sessionState: 7 },
+    { sessionState: 0 },
+    { sessionState: 3 },
+  ]) {
+    const message = `${context} ${JSON.stringify(failure)}`
+    await show({ ...menu, sessionState: 0 })
+    await show({ ...readyLobby, sessionState: 3, windowToken: 2 })
+    await page
+      .getByRole('button', { name: 'Commencer l’aventure', exact: true })
+      .tap()
+    await show({ ...menu, sessionState: 3, windowToken: 3 })
+    await expect(page.getByRole('progressbar'), message).toBeVisible()
+
+    await show({ ...menu, ...failure })
+    await expect(page.getByRole('progressbar'), message).toHaveCount(0)
+    await expect(
+      page.getByText(/La partie n’a pas pu démarrer/),
+      message,
+    ).toBeInViewport({ ratio: 1 })
+    await page
+      .getByRole('button', { name: 'Nouvelle aventure', exact: true })
+      .click({ trial: true })
+    if (process.env.UI_CAPTURE_DIR)
+      await page.screenshot({
+        path: `${process.env.UI_CAPTURE_DIR}/failed-${context.replace(' ', '-')}.png`,
+      })
+  }
+}
+
 async function verifyOrientation(browser, context, { size, share }) {
   const page = await browser.newPage({ viewport: size, hasTouch: true })
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   await followLoading(page, context, share)
+  await followFailedLaunch(page, context)
   expect(errors).toEqual([])
   await page.close()
 }

@@ -353,6 +353,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/campaign-names.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/campaign-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1205,6 +1210,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/menu-launch-screens.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/menu-launch.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1797,6 +1807,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/page-scripts.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/lint.mjs:12 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/page-scripts.test.mjs": {
+    "evidence": "Vitest checks the page script counter in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/pages-lifecycle-contract.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1945,6 +1966,11 @@
     "role": "active_test"
   },
   "tests/quality/scenario-filters.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scenario-literal-titles.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -2400,6 +2426,11 @@
   },
   "tests/quality/touch-geometry.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/touch-ghost-focus.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3164,6 +3195,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/battle-controls-fixture.mjs": {
+    "evidence": "work/browser-tests/compact-battle-controls-e2e.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/battle-inspection-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:38 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3225,6 +3261,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/cave-builder-opening-e2e.mjs": {
+    "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md (manual journey); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/cave-builder-qualification-states.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3237,6 +3278,11 @@
   },
   "work/browser-tests/commander-level-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/construction-menu-fixture.mjs": {
+    "evidence": "work/browser-tests/construction-flow-e2e.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -3332,6 +3378,11 @@
   },
   "work/browser-tests/initial-download-fixture.mjs": {
     "evidence": "work/browser-tests/initial-download-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/landscape-screens.mjs": {
+    "evidence": "work/browser-tests/landscape-controls-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -3538,6 +3589,11 @@
   "work/browser-tests/native-showcase-fixture.mjs": {
     "evidence": "work/browser-tests/hero-army-details-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/offline-server-fixture.mjs": {
+    "evidence": "work/browser-tests/offline-release-e2e.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/online-login-screen-cases.mjs": {
@@ -3859,6 +3915,11 @@
   "work/browser-tests/tavern-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/tight-phone-layouts-e2e.mjs": {
+    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/touch-gestures.mjs": {

@@ -1,46 +1,255 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import {constructionCatalogue,factions} from './construction-catalogue.mjs';
-for(const [name,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
- const page=await browser.newPage({hasTouch:true});const errors=[];page.on('pageerror',error=>errors.push(error.message));
- await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
- await page.route('**/construction-test',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><style>html,body{margin:0;width:100%;height:100%;overflow:hidden}#mobile-app{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;container:goonk-viewport / size!important;display:block!important}#mobile-app .mobile-sheet{position:absolute!important}</style><div id=mobile-app data-active=true data-sheet=build><section class=mobile-sheet><header class=sheet-head><h2>Bâtiments</h2><button data-ui=close-sheet>×</button></header><div class=sheet-body></div></section></div><script type=module>import{createTownBuildingMenu}from'/web/town-building-menu.mjs';import{renderMarkup}from'/web/ui/material-components.mjs';window.calls=[];window.model={mode:'town',buildings:[]};const body=document.querySelector('.sheet-body'),backButton=document.createElement('button');window.controller=createTownBuildingMenu({body,getState:()=>model,asset:()=>'',backButton,canOpen:()=>true,openSheet:()=>{},closeSheet:()=>calls.push(['close']),command:(...args)=>calls.push(args),notify:()=>{}});window.ready=true;</script>`}));
- await page.goto('http://127.0.0.1:8782/construction-test');await page.waitForFunction(()=>window.ready);
- async function load(faction,language='fr'){
-  const catalogue=constructionCatalogue(faction,language),target=catalogue.routes.sort((a,b)=>b.steps.length-a.steps.length)[0];
-  await page.evaluate(async({catalogue,target,language})=>{controller.cancel(true);(await import('/web/i18n.mjs')).setLanguage(language);window.model={mode:'fort',turn:true,townFaction:catalogue.faction,townName:'Test',armyTownId:1,resources:[999,999,999,999,999,999,999999],buildings:catalogue.buildings};window.targetId=model.buildings.find(b=>b.key.endsWith(':'+target.key)).id;window.calls=[];await controller.open({id:targetId,name:target.name});}, {catalogue,target,language});
-  return target;
- }
- const sizes=[{width:320,height:568},{width:360,height:659},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
- for(const language of ['fr','en'])for(const size of sizes){
-  await page.setViewportSize(size);const target=await load('fortress',language);
-  const summary=page.locator('.building-project [data-ui-accordion-summary]');if(await summary.getAttribute('aria-expanded')!=='true')await summary.click();await page.locator('.building-project .MuiCollapse-entered').waitFor();
-  assert.equal(await page.locator('.MuiStepper-root .MuiStep-root').count(),target.steps.length,'All 26 real dependency steps retained');
-  assert.equal(await page.locator('.building-project details').count(),0);
-  const result=await page.evaluate(()=>{const sheet=document.querySelector('.mobile-sheet'),rect=sheet.getBoundingClientRect(),dock=sheet.querySelector(':scope>.building-actions');return{scrollers:[...sheet.querySelectorAll('*')].filter(n=>{const s=getComputedStyle(n);return n.clientHeight>0&&n.scrollHeight>n.clientHeight+2&&/auto|scroll/.test(s.overflowY)}).map(n=>n.className),dock:!!dock,plain:dock.dataset.uiSurface,bg:getComputedStyle(dock).backgroundImage,bounds:[...sheet.querySelectorAll('.sheet-head,.building-detail,.building-project,.building-side-info,.building-actions')].filter(n=>n.offsetWidth).map(n=>{const b=n.getBoundingClientRect();return{class:n.className,x:b.x,y:b.y,right:b.right,bottom:b.bottom}}),rect:{x:rect.x,y:rect.y,right:rect.right,bottom:rect.bottom},outer:document.documentElement.scrollHeight>innerHeight+2};});
-  assert(result.dock&&result.plain==='plain'&&result.bg==='none');assert.equal(result.outer,false);
-  if(size.height>size.width){assert.deepEqual(result.scrollers,['sheet-body'],'Only one portrait content scroller');}
-  else {for(let i=0;i<result.bounds.length;i++)for(let j=i+1;j<result.bounds.length;j++){const a=result.bounds[i],b=result.bounds[j];assert(!(a.x<b.right-1&&b.x<a.right-1&&a.y<b.bottom-1&&b.y<a.bottom-1),JSON.stringify({size,a,b}));}for(const bounds of result.bounds)assert(bounds.x>=result.rect.x-1&&bounds.y>=result.rect.y-1&&bounds.right<=result.rect.right+1&&bounds.bottom<=result.rect.bottom+1,JSON.stringify({name,size,bounds,result}));}
-  if(language==='fr'&&[360,716].includes(size.width))await page.screenshot({path:'/tmp/construction-'+name+'-'+size.width+'.png'});
-  // Steps inspect the prerequisite without building or spending resources.
-  await page.locator('[data-building-project-step]').first().click();assert.equal(await page.locator('[data-building-action]').count(),1);assert.equal(await page.locator('[data-building-return]').count(),0);
-  assert.deepEqual(await page.evaluate(()=>calls),[]);
- }
- for(const faction of factions)for(const size of [{width:360,height:659},{width:716,height:279}]){await page.setViewportSize(size);await load(faction);assert(await page.locator('.building-detail h3').textContent());}
- // Start from the list: real MUI navigation and selection retain native commands.
- await page.evaluate(async()=>{controller.cancel(true);model.mode='town';await controller.open();});assert.equal(await page.locator('.MuiTabs-root').count(),1);assert.equal(await page.locator('.MuiTab-root').count(),2);await page.locator('[data-building-tab=built]').click();await page.locator('[data-building-tab=unbuilt]').click();assert(await page.locator('[data-building-category]').count());await page.evaluate(()=>{model.buildings.find(b=>b.id===7).allowed=true;model.buildings.find(b=>b.id===7).state=7;controller.update(model);});assert.equal(await page.locator('.building-locked.MuiAccordion-root').count(),1,'Locked buildings use real MUI Accordion');assert.equal(await page.locator('.building-menu details').count(),0,'No visible native disclosure remains');await page.locator('.building-locked [data-ui-accordion-summary]').click();await page.locator('.building-locked .MuiCollapse-entered').waitFor();
- for(const size of sizes){await page.setViewportSize(size);if(size.width>size.height)await page.waitForFunction(()=>document.querySelector('[role=tablist]')?.getAttribute('aria-orientation')==='vertical');assert.equal(await page.locator('.building-controls [role=combobox]').count(),1,'Exactly one MUI category selector');const state=await page.evaluate(()=>{const sheet=document.querySelector('.mobile-sheet'),list=sheet.querySelector('.building-list'),body=sheet.querySelector('.sheet-body'),scroll=list;scroll.scrollTop=100;return {scroll:scroll.scrollTop,classes:[...sheet.querySelectorAll('*')].filter(n=>n.clientHeight&&n.scrollHeight>n.clientHeight+2&&/auto|scroll/.test(getComputedStyle(n).overflowY)).map(n=>n.className),summaries:[...sheet.querySelectorAll('.building-summary')].map(n=>n.textContent.trim().split(/\s+/).length)};});assert(state.scroll>0,'Building list remains scrollable in both orientations');assert(state.summaries.every(count=>count>=3&&count<=4));assert.equal(state.classes.length,1,'One list scroller');const geometry=await page.evaluate(()=>{const root=document.querySelector('.building-tabs'),controls=root.closest('.building-controls'),list=document.querySelector('.building-cards');return {tabs:root.getBoundingClientRect().toJSON(),controls:controls.getBoundingClientRect().toJSON(),cols:getComputedStyle(list).gridTemplateColumns.split(' ').length,sw:controls.scrollWidth,cw:controls.clientWidth}});assert(geometry.tabs.right<=geometry.controls.right+.5&&geometry.sw<=geometry.cw+1,'Tab borders fit inside their controls '+JSON.stringify(geometry));assert.equal(geometry.cols,size.width<360?2:size.width>size.height&&size.width>=640?4:3,'Responsive complete-word cards: two under360px, four landscape at640px+, otherwise three');if(size.width>size.height){assert(geometry.tabs.right<=geometry.controls.right-3.5,'Right border clears the control scrollbar');}if(size.width===716)await page.screenshot({path:'/tmp/construction-filters-'+name+'.png'});}
- await page.evaluate(()=>{window.stableBuild={tabs:[...document.querySelectorAll('.MuiTab-root')],select:document.querySelector('[data-building-category]'),combo:document.querySelector('.building-category-filter [role=combobox]'),box:document.querySelector('.building-controls').getBoundingClientRect().toJSON()};});
- await page.locator('.building-category-filter [role=combobox]').click();await page.getByRole('option',{name:'Magie',exact:true}).click();assert(await page.evaluate(()=>stableBuild.select===document.querySelector('[data-building-category]')&&stableBuild.combo===document.querySelector('.building-category-filter [role=combobox]')&&stableBuild.tabs.every((tab,index)=>tab===document.querySelectorAll('.MuiTab-root')[index])),'Filter controls stay mounted');await page.locator('[data-building-tab=built]').click();assert.equal(await page.locator('[data-building-category]').inputValue(),'Magie','Category retained when changing status');assert(await page.evaluate(()=>{const now=document.querySelector('.building-controls').getBoundingClientRect();return ['x','y','width','height'].every(key=>Math.abs(now[key]-stableBuild.box[key])<1)&&stableBuild.combo===document.querySelector('.building-category-filter [role=combobox]')&&stableBuild.tabs.every((tab,index)=>tab===document.querySelectorAll('.MuiTab-root')[index]);}),'Tabs and filters keep their dimensions, position and input nodes');assert.equal(await page.locator('.building-list').getAttribute('role'),'tabpanel');await page.locator('[data-building-tab=unbuilt]').click();await page.locator('.building-category-filter [role=combobox]').click();await page.getByRole('option',{name:'Toutes',exact:true}).click();
+import assert from 'node:assert/strict'
+import { factions } from './construction-catalogue.mjs'
+import { openConstruction, projectOf } from './construction-menu-fixture.mjs'
+import {
+  boxesOverlap,
+  forEachBrowser,
+  eventually,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
 
- if(await page.locator('.building-locked [data-ui-accordion-summary]').getAttribute('aria-expanded')!=='true'){await page.locator('.building-locked [data-ui-accordion-summary]').click();await page.locator('.building-locked .MuiCollapse-entered').waitFor();}await page.locator('[data-building-id]').filter({hasText:'Creuset solaire'}).click();await page.locator('.building-project [data-ui-accordion-summary]').click();await page.locator('[data-building-project-step]').first().click();assert.equal(await page.locator('[data-building-action]').count(),1,'List selection initializes a clickable project');await page.locator('button[data-building-back]').click();assert.equal(await page.locator('[data-building-project-step][aria-current=step]').getAttribute('data-building-project-step'),String(await page.evaluate(()=>targetId)),'Back returns to the goal');await page.locator('button[data-building-back]').click();assert.equal(await page.locator('.MuiTabs-root').count(),1,'Back returns to building list without closing');
- await load('fortress');await page.locator('.building-project [data-ui-accordion-summary]').click();await page.locator('[data-building-project-step]').first().click();
- await page.evaluate(()=>{const first=model.buildings.find(b=>b.id===Number(document.querySelector('[data-building-project-step][aria-current=step]').dataset.buildingProjectStep));window.firstId=first.id;first.allowed=true;first.state=7;controller.update(model);});
- const action=page.locator('[data-building-action]');await action.click();assert.deepEqual(await page.evaluate(()=>calls),[[8,await page.evaluate(()=>firstId)]],'One build command, no duplicate event bridge');assert(await action.isDisabled());
- await page.evaluate(()=>{model.buildings.find(b=>b.id===firstId).built=true;model.buildings.find(b=>b.id===firstId).allowed=false;for(const b of model.buildings)b.missingPrerequisites=b.missingPrerequisites.filter(id=>id!==firstId);controller.update(model);});assert(await page.locator('[data-building-prerequisite]').count(),'After acknowledgement return to goal and next prerequisite');await page.locator('button[data-building-back]').click();assert.deepEqual((await page.evaluate(()=>calls)).at(-1),['close'],'Back returns to recruitment from an unlock route');
- assert.deepEqual(errors,[]);console.log('PASS',name,'26-step real construction chain, ten factions, FR/EN, single portrait scroll, landscape bounds, MUI navigation and command acknowledgement');
- }finally{await browser.close();}
+const sizes = [
+  { width: 320, height: 568 },
+  { width: 360, height: 659 },
+  { width: 430, height: 932 },
+  { width: 568, height: 280 },
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+]
+async function checkRoute(
+  { page, bridge, steps, layout, openProject, sheet },
+  size,
+  language,
+) {
+  await page.setViewportSize(size)
+  const project = projectOf('fortress', language)
+  const before = bridge.commands().length
+  await openProject(project)
+  await steps.last().waitFor()
+  assert.equal(await steps.count(), 26, 'All 26 real dependency steps retained')
+  assert.equal(project.target26.steps.length, 26)
+  const portrait = size.height > size.width
+  const settled = await eventually(
+    layout,
+    ({ scrollers }) => !portrait || scrollers.join() === 'sheet-body',
+    'Only one portrait content scroller',
+  )
+  assert.equal(settled.surface, 'plain')
+  assert.equal(settled.background, 'none')
+  assert.equal(settled.outer, false)
+  if (!portrait) checkParts(settled, size)
+  await steps.first().click()
+  assert.equal(await steps.first().getAttribute('aria-selected'), 'true')
+  const actions = sheet.getByRole('contentinfo').getByRole('button')
+  assert.equal(await actions.count(), 2, 'One build action beside the return')
+  await bridge.settle()
+  assert.equal(bridge.commands().length, before, 'Inspection spends nothing')
 }
+
+function checkParts({ parts, sheet }, size) {
+  const message = JSON.stringify({ size, parts, sheet })
+  for (const [index, part] of parts.entries()) {
+    assert(
+      parts.slice(index + 1).every((other) => !boxesOverlap(part, other)),
+      message,
+    )
+    assert(
+      part.x >= sheet.x - 1 &&
+        part.y >= sheet.y - 1 &&
+        part.right <= sheet.right + 1 &&
+        part.bottom <= sheet.bottom + 1,
+      message,
+    )
+  }
+}
+
+async function checkFactions({ page, sheet, openProject }) {
+  for (const faction of factions)
+    for (const size of [sizes[1], sizes[4]]) {
+      await page.setViewportSize(size)
+      const project = projectOf(faction, 'fr')
+      await openProject(project)
+      const title = sheet
+        .getByRole('article')
+        .getByRole('heading', { level: 3 })
+      assert((await title.innerText()).trim())
+    }
+}
+
+function listOf(sheet) {
+  const status = sheet.getByRole('tablist', { name: 'État des bâtiments' })
+  return {
+    status,
+    unbuilt: status.getByRole('tab', { name: /^À construire/ }),
+    built: status.getByRole('tab', { name: /^Construits/ }),
+    category: sheet.getByRole('combobox', { name: 'Catégorie de bâtiment' }),
+    panel: sheet.getByRole('tabpanel'),
+    locked: sheet.getByRole('button', { name: /^À débloquer/ }),
+  }
+}
+
+async function chooseCategory(page, category, name) {
+  await category.click()
+  await page.getByRole('option', { name, exact: true }).click()
+  await category.getByText(name, { exact: true }).waitFor()
+}
+
+async function checkListLayout({ page, layout }, { status }) {
+  for (const size of sizes) {
+    const landscape = size.width > size.height
+    const wide = landscape && size.width >= 640
+    await page.setViewportSize(size)
+    if (landscape)
+      await eventually(
+        () => status.getAttribute('aria-orientation'),
+        (value) => value === 'vertical',
+        'Vertical tabs in landscape',
+      )
+    const columns = size.width < 360 ? 2 : wide ? 4 : 3
+    const settled = await eventually(
+      layout,
+      (current) =>
+        current.scrollers.length === 1 && current.columns === columns,
+      `One list scroller and ${columns} columns at ${size.width}`,
+    )
+    assert(settled.summaries.every((count) => count >= 3 && count <= 4))
+    assert(settled.spare <= 1, JSON.stringify(settled))
+    const tabs = await visibleBox(status, 'Status tabs')
+    const margin = landscape ? -3.5 : 0.5
+    assert(
+      tabs.right <= settled.controls.right + margin,
+      `Tabs fit inside their controls ${JSON.stringify({ size, tabs })}`,
+    )
+  }
+}
+
+async function checkFilters(
+  { page, sheet },
+  { status, built, unbuilt, category, panel },
+) {
+  const references = async () => [
+    await status.ariaSnapshot({ mode: 'ai' }),
+    (await category.ariaSnapshot({ mode: 'ai' })).match(/ref=\w+/)[0],
+  ]
+  const controls = sheet.getByRole('navigation')
+  const [tabsBefore, comboBefore] = await references()
+  const boxBefore = await visibleBox(controls, 'Building filters')
+  await chooseCategory(page, category, 'Magie')
+  assert.equal((await references())[1], comboBefore, 'Filter stays mounted')
+  await built.click()
+  assert.equal((await category.innerText()).trim(), 'Magie')
+  assert.equal((await references())[1], comboBefore, 'Filter stays mounted')
+  const boxAfter = await visibleBox(controls, 'Building filters')
+  for (const key of ['x', 'y', 'width', 'height'])
+    assert(Math.abs(boxAfter[key] - boxBefore[key]) < 1, `${key} is stable`)
+  assert(await panel.isVisible())
+  await unbuilt.click()
+  await chooseCategory(page, category, 'Toutes')
+  const identities = (tree) => tree.match(/ref=\w+/g).slice(0, 3)
+  assert.deepEqual(
+    identities((await references())[0]),
+    identities(tabsBefore),
+    'Status tabs stay mounted',
+  )
+}
+
+async function checkList(scene) {
+  const { page, bridge, sheet, goal, steps, back } = scene
+  const { state } = projectOf(factions.at(-1), 'fr')
+  const town = { ...state, mode: 'town' }
+  await bridge.emit('open', { state: town })
+  const list = listOf(sheet)
+  await list.status.waitFor()
+  assert.equal(await list.status.getByRole('tab').count(), 2)
+  await list.built.click()
+  await list.unbuilt.click()
+  await bridge.emit('model', {
+    ...town,
+    buildings: town.buildings.map((building) =>
+      building.id === 7 ? { ...building, allowed: true, state: 7 } : building,
+    ),
+  })
+  await list.locked.waitFor()
+  assert.equal(await list.locked.count(), 1, 'One locked group')
+  await list.locked.click()
+  await checkListLayout(scene, list)
+  await checkFilters(scene, list)
+  if ((await list.locked.getAttribute('aria-expanded')) !== 'true')
+    await list.locked.click()
+  await sheet.getByRole('button', { name: /Creuset solaire/ }).click()
+  await goal.waitFor()
+  if ((await goal.getAttribute('aria-expanded')) !== 'true') await goal.click()
+  await steps.last().waitFor()
+  const goalStep = sheet.getByRole('tab', { selected: true })
+  const goalName = await goalStep.innerText()
+  await steps.first().click()
+  assert.notEqual(await goalStep.innerText(), goalName)
+  await back.click()
+  await eventually(
+    () => goalStep.innerText(),
+    (current) => current === goalName,
+    'Back returns to the goal',
+  )
+  await back.click()
+  await list.status.waitFor()
+}
+
+async function checkBuild({ bridge, sheet, steps, back, openProject }) {
+  const project = projectOf('fortress', 'fr')
+  await openProject(project)
+  const label = await steps.first().innerText()
+  const name = label.split('\n').at(-1).trim()
+  await steps.first().click()
+  const { buildings } = project.state
+  const first = buildings.find((building) => building.name === name)
+  assert(first, name)
+  const change = (patch) => ({
+    ...project.state,
+    buildings: buildings.map((building) => ({
+      ...building,
+      ...(building.id === first.id ? patch : {}),
+      missingPrerequisites: building.missingPrerequisites.filter(
+        (id) => !patch.built || id !== first.id,
+      ),
+    })),
+  })
+  await bridge.emit('model', change({ allowed: true, state: 7 }))
+  const action = sheet.getByRole('contentinfo').getByRole('button').first()
+  const before = bridge.commands().length
+  await action.click()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.commands().slice(before),
+    [[8, first.id]],
+    'One build command, no duplicate event bridge',
+  )
+  assert(await action.isDisabled())
+  await bridge.emit('model', change({ built: true, allowed: false }))
+  await sheet.getByRole('button', { name: /^Aller à / }).waitFor()
+  await back.click()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.commands().at(-1),
+    ['close'],
+    'Back returns to recruitment from an unlock route',
+  )
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const language of ['en', 'fr']) {
+    const scene = await openConstruction(browser, language)
+    for (const size of sizes) await checkRoute(scene, size, language)
+    if (language === 'fr') {
+      await checkFactions(scene)
+      await checkList(scene)
+      await checkBuild(scene)
+    }
+    assert.deepEqual(scene.bridge.errors, [])
+    await scene.page.close()
+  }
+  console.log(
+    'PASS',
+    name,
+    '26-step real construction chain, ten factions, FR/EN, single portrait scroll, landscape bounds, MUI navigation and command acknowledgement',
+  )
+})

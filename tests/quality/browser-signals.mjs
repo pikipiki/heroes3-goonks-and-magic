@@ -62,7 +62,12 @@ export function countSignals(source, filePath) {
   return messages.filter(({ ruleId }) => ruleId).length
 }
 
-export function signalProblems(current, reference, previous) {
+export function signalProblems(
+  current,
+  reference,
+  previous,
+  label = 'browser signals',
+) {
   const problems = []
   for (const file of new Set([
     ...Object.keys(current),
@@ -71,7 +76,7 @@ export function signalProblems(current, reference, previous) {
     const count = current[file] ?? 0
     const allowed = reference[file] ?? 0
     if (count > allowed)
-      problems.push(`${file}: ${count} browser signals, ${allowed} allowed`)
+      problems.push(`${file}: ${count} ${label}, ${allowed} allowed`)
     if (count < allowed)
       problems.push(`${file}: lower the reference from ${allowed} to ${count}`)
     if (previous && allowed > (previous[file] ?? 0))
@@ -80,45 +85,54 @@ export function signalProblems(current, reference, previous) {
   return problems
 }
 
-export function currentSignals() {
-  const files = git(['ls-files', '-z', '--', 'tests/quality'])
+export function countedFiles(directory, count) {
+  const files = git(['ls-files', '-z', '--', directory])
     .split('\0')
     .filter((file) => /\.m?js$/u.test(file))
   const counts = files.map((file) => [
     file,
-    countSignals(readFileSync(repository + file, 'utf8'), file),
+    count(readFileSync(repository + file, 'utf8'), file),
   ])
-  return Object.fromEntries(counts.filter(([, count]) => count))
+  return Object.fromEntries(counts.filter(([, total]) => total))
 }
 
-const readReference = () =>
-  JSON.parse(readFileSync(repository + signalBaseline, 'utf8'))
+export const currentSignals = () => countedFiles('tests/quality', countSignals)
 
-function previousSignals(base) {
+const readReference = (baseline) =>
+  JSON.parse(readFileSync(repository + baseline, 'utf8'))
+
+function previousReference(baseline, base) {
   if (!base || /^0+$/u.test(base)) return undefined
-  if (!git(['ls-tree', '--name-only', base, '--', signalBaseline]))
-    return undefined
-  return JSON.parse(git(['show', `${base}:${signalBaseline}`]))
+  if (!git(['ls-tree', '--name-only', base, '--', baseline])) return undefined
+  return JSON.parse(git(['show', `${base}:${baseline}`]))
 }
 
-function lowerReference(current) {
-  const lowered = Object.entries(readReference())
+function lowerReference(baseline, current) {
+  const lowered = Object.entries(readReference(baseline))
     .map(([file, count]) => [file, Math.min(count, current[file] ?? 0)])
     .filter(([, count]) => count)
   writeFileSync(
-    repository + signalBaseline,
+    repository + baseline,
     JSON.stringify(Object.fromEntries(lowered), null, 2) + '\n',
   )
 }
 
-export function reportBrowserSignals(options, base) {
-  const current = currentSignals()
-  if (options.includes('--prune-suppressions')) lowerReference(current)
+export function reportCounts({ baseline, label, current }, options, base) {
+  if (options.includes('--prune-suppressions'))
+    lowerReference(baseline, current)
   const problems = signalProblems(
     current,
-    readReference(),
-    previousSignals(base),
+    readReference(baseline),
+    previousReference(baseline, base),
+    label,
   )
   for (const problem of problems) console.error(problem)
   return Number(problems.length > 0)
 }
+
+export const reportBrowserSignals = (options, base) =>
+  reportCounts(
+    { baseline: signalBaseline, current: currentSignals() },
+    options,
+    base,
+  )

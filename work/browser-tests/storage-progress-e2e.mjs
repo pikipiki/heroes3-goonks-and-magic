@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { EventEmitter, once } from 'node:events'
 import { writeFile } from 'node:fs/promises'
+import { setImmediate as nextTurn } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
@@ -10,54 +12,74 @@ const dialogSource = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/dialogs.js', import.meta.url),
 )
 
-async function exerciseProgress(page) {
+const driver = `<!doctype html><body><script src="/dialogs.js"></script><script type="module">
+for(;;){
+ const {target,values}=await nextProgressStep();
+ reportProgressStep(target==='name'?getFileNameOnly(...values):fsSyncProgress[target](...values));
+}
+</script>`
+
+async function connectProgress(page) {
+  const steps = new EventEmitter()
+  page.on('pageerror', (error) => steps.emit('error', error))
+  await page.exposeFunction('nextProgressStep', async () => {
+    const [step] = await once(steps, 'step')
+    return step
+  })
+  await page.exposeFunction('reportProgressStep', (result) =>
+    steps.emit('done', result),
+  )
+  return async (target, ...values) => {
+    while (!steps.listenerCount('step')) await nextTurn()
+    const done = once(steps, 'done')
+    steps.emit('step', { target, values })
+    const [result] = await done
+    return result
+  }
+}
+
+async function exerciseProgress(page, call) {
   assert.deepEqual(
-    await page.evaluate(() => [
-      getFileNameOnly(undefined),
-      getFileNameOnly('/home/web_user/Saves/checkpoint.dat'),
-      getFileNameOnly('checkpoint.dat'),
-    ]),
+    [
+      await call('name', undefined),
+      await call('name', '/home/web_user/Saves/checkpoint.dat'),
+      await call('name', 'checkpoint.dat'),
+    ],
     ['', 'checkpoint.dat', 'checkpoint.dat'],
   )
-  const overlay = page.locator('.fs-sync-overlay')
-  const status = overlay.locator('.fs-sync-message')
-  const filename = overlay.locator('.fs-sync-file')
-  const percentage = overlay.locator('.fs-sync-percent')
-  assert.equal(await overlay.isVisible(), false)
-  await page.evaluate(() => fsSyncProgress.begin())
+  const overlay = page.getByRole('dialog')
+  const shown = (text) => overlay.getByText(text, { exact: true }).isVisible()
+  assert.equal(await overlay.count(), 0)
+  await call('begin')
   await page.clock.runFor(500)
-  assert.equal(await overlay.isVisible(), false)
-  await page.evaluate(() => fsSyncProgress.finish())
+  assert.equal(await overlay.count(), 0)
+  await call('finish')
   await page.clock.runFor(700)
-  assert.equal(await overlay.isVisible(), false)
+  assert.equal(await overlay.count(), 0)
 
-  await page.evaluate(() => fsSyncProgress.begin())
+  await call('begin')
   await page.clock.runFor(500)
-  await page.evaluate(() => fsSyncProgress.begin())
+  await call('begin')
   await page.clock.runFor(600)
-  assert.equal(await overlay.isVisible(), false)
+  assert.equal(await overlay.count(), 0)
   await page.clock.runFor(500)
-  assert.equal(await overlay.isVisible(), true)
-  assert.equal(await status.textContent(), 'Collecting changes')
-  assert.equal(await percentage.textContent(), '0%')
-  await page.evaluate(() =>
-    fsSyncProgress.update(35, 'local', '/home/web_user/Saves/save.dat'),
-  )
-  assert.equal(await status.textContent(), 'Mounting file system')
-  assert.equal(await filename.textContent(), 'save.dat')
-  assert.equal(await percentage.textContent(), '35%')
-  await page.evaluate(() =>
-    fsSyncProgress.update(110, 'remote', 'checkpoint.dat'),
-  )
-  assert.equal(await status.textContent(), 'Flushing data to disk')
-  assert.equal(await filename.textContent(), 'checkpoint.dat')
-  assert.equal(await percentage.textContent(), '100%')
-  await page.evaluate(() => fsSyncProgress.update('unknown', 'remote', ''))
-  assert.equal(await filename.textContent(), ' ')
-  assert.equal(await percentage.textContent(), '0%')
-  await page.evaluate(() => fsSyncProgress.finish())
-  assert.equal(await overlay.isVisible(), false)
-  assert.equal(await percentage.textContent(), '100%')
+  assert.equal(await overlay.count(), 1)
+  assert(await shown('Collecting changes'))
+  assert(await shown('0%'))
+  await call('update', 35, 'local', '/home/web_user/Saves/save.dat')
+  assert(await shown('Mounting file system'))
+  assert(await shown('save.dat'))
+  assert(await shown('35%'))
+  await call('update', 110, 'remote', 'checkpoint.dat')
+  assert(await shown('Flushing data to disk'))
+  assert(await shown('checkpoint.dat'))
+  assert(await shown('100%'))
+  await call('update', 'unknown', 'remote', '')
+  assert.equal(await overlay.getByText(/\.dat$/).count(), 0)
+  assert(await shown('0%'))
+  await call('finish')
+  assert.equal(await overlay.count(), 0)
+  assert.equal(await page.getByText('100%', { exact: true }).count(), 1)
 }
 
 for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
@@ -66,7 +88,7 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
     const page = await browser.newPage()
     await silenceTestAudio(page)
     await page.route(origin + '/', (route) =>
-      route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }),
+      route.fulfill({ contentType: 'text/html', body: driver }),
     )
     await page.route(origin + '/dialogs.js', (route) =>
       route.fulfill({
@@ -74,13 +96,13 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
         contentType: 'text/javascript',
       }),
     )
+    const call = await connectProgress(page)
     await page.clock.install()
     const output =
       browserName === 'chromium' && process.env.STORAGE_PROGRESS_COVERAGE
     if (output) await page.coverage.startJSCoverage()
     await page.goto(origin)
-    await page.addScriptTag({ url: '/dialogs.js' })
-    await exerciseProgress(page)
+    await exerciseProgress(page, call)
     if (output) {
       const coverage = await page.coverage.stopJSCoverage()
       const result = coverage.find(({ url }) => url === origin + '/dialogs.js')

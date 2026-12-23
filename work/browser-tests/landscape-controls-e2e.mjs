@@ -1,58 +1,120 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-const unit={id:1,name:'Pixie',count:12,attack:2,defense:2,health:4,speed:8,damageMin:1,damageMax:2,cost:[0,0,0,0,0,0,40]};
-const base={turn:true,day:1,resources:[10,10,10,10,10,10,10000],heroId:1,heroName:'Hero',heroes:[{id:1,name:'Hero'}],towns:[{index:0,name:'Castle'}]};
-const cases=[
- ['map',{mode:'map',mapOverview:{rect:{x:635,y:27,w:144,h:144}}},'.scene-tools button,.mobile-nav>button'],
- ['town',{mode:'town',townName:'Castle',buildings:[]},'.mobile-nav>button'],
- ['battle',{mode:'battle',round:1,canAct:true,canAutoCombat:true,canRetreat:true,activeStack:1,activeUnit:unit,battleUnits:[{...unit,stackId:1,x:102,y:196,enemy:false}],battleCells:[]},'.mobile-top button,.mobile-nav>button'],
- ['hero',{mode:'hero',heroWindow:{id:1,name:'Hero',owned:true,primarySkills:[1,2,3,4],commanderIcon:0,slots:Array.from({length:19},(_,slot)=>({slot}))}},'[data-hero-close],.hero-bag-tabs button,.hero-artifact-actions button'],
- ['fort',{mode:'fort',fortFamilies:[{level:0,count:12,variants:[{...unit,built:true,rank:0}]}],previewUnits:[]},'.creature-view-head button,.hall-actions button,.hall-quantity button'],
- ['creature',{mode:'creature',creatureUnit:unit,previewUnits:[unit]},'.creature-view-head button'],
- ['spellbook',{mode:'spellbook',spellbook:{mana:10,page:0,pages:1,school:-1,inCombat:false,combatSpells:false,spells:[{id:15,name:'Magic Arrow',cost:5,level:1,enabled:true}]}},'.mobile-spellbook>header button,.spell-schools button,.spell-contexts button,.mobile-spellbook>footer button'],
- ['guild',{mode:'mage-guild',mageGuild:{town:1,levels:5,built:1,spells:[]}},'[data-guild-view],[data-guild-close],[data-guild-level]'],
- ['market',{mode:'market',marketQuotes:[[0,1,1,1]]},'.market-header button,.market-deal button'],
- ['tavern',{mode:'dialog',dialogKind:'tavern',tavern:{cost:2500,canRecruit:true,rumor:'Rumor'},tavernHeroes:{0:{id:31,name:'Melodia',className:'Druid',level:1},1:{id:32,name:'Ryland',className:'Ranger',level:1}}},'.tavern-header button,.tavern-actions button'],
- ['exchange',{mode:'hero-exchange',heroExchange:{heroes:[0,1].map(id=>({id,name:'Hero '+id,owned:true,slots:[],army:{slots:[],needsLastStack:true}}))}},'.exchange-toolbar button,.exchange-tabs button'],
- ['menu',{mode:'menu'},'.mobile-menu>button'],
- ['lobby',{mode:'lobby',maps:[],lobbyReady:true,selectedMap:'Goonks'},'.lobby-footer button']
-];
-for(const kind of ['chromium','webkit']){
- const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true,...(kind==='chromium'?{args:['--no-sandbox']}: {})});
- try{
-  const page=await browser.newPage({viewport:{width:1024,height:768},hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
-  await page.route('**/rail?mobile=1',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><link rel=stylesheet href=/web/marketplace.css><canvas id=canvas width=800 height=600></canvas><script>Module={_vcmiMobileEnable(){},_vcmiMobileCommand(){}};</script><script type=module src=/web/mobile.mjs></script>`}));
-  await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto('http://localhost/rail?mobile=1');await page.waitForSelector('#mobile-app');
-  await page.evaluate(()=>{const button=document.createElement('button');button.id='game-menu-toggle';button.textContent='☰';document.querySelector('.mobile-brand').replaceWith(button);});
-  for(const [width,height] of [[716,279],[844,390],[568,320],[1024,768],[1180,820]]){
-   await page.setViewportSize({width,height});
-   for(const [name,state,selector] of cases){
-    await page.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),{...base,...state});await page.waitForTimeout(100);
-    // Clamp resolves through grid geometry rather than parsing the CSS expression.
-    const left=await page.locator('#mobile-app').evaluate(e=>parseFloat(getComputedStyle(e).gridTemplateColumns.split(' ')[0]));
-    const headings=await page.locator('.mobile-menu>h1,header>h1,header>h2').evaluateAll(nodes=>nodes.filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height).map(e=>({text:e.textContent,x:e.getBoundingClientRect().x})));
-    assert(headings.every(e=>e.x>=width/2),name+' title stays in the right pane '+JSON.stringify(headings));
-    let count=0;
-    for(const b of await page.locator(selector).all())if(await b.isVisible()){
-     count++;const r=await b.boundingBox();const onRight=!(name==='map'&&await b.evaluate(e=>!!e.closest('.scene-tools')))&&name!=='creature'&&!(name==='tavern'&&await b.evaluate(e=>!!e.closest('.tavern-actions')));assert((!onRight||r.x>=left-1)&&r.y>=-1&&r.x+r.width<=width+1&&r.y+r.height<=height+1,name+' right controls '+JSON.stringify({width,height,left,r}));assert(r.width>=43&&r.height>=43,name+' touch target '+JSON.stringify(r));
-    }
-    assert(count>0,name+' exercised visible controls');
-    if(['map','town','battle'].includes(name)){
-     const canvas=await page.locator('#mobile-scene').boundingBox();assert(canvas.y<=1&&canvas.height>=height-1,name+' full-height game area '+JSON.stringify(canvas));
-    }
-    if(width===1024)await page.screenshot({path:'/tmp/landscape-'+kind+'-'+name+'.png'});
-   }
-  }
-  for(const [width,height] of [[360,659],[430,932]]){
-   await page.setViewportSize({width,height});
-   for(const [name,state] of cases){
-    await page.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),{...base,...state});await page.waitForTimeout(70);
-    const header=await page.locator('.mobile-top').boundingBox();if(header&&header.height)assert(header.y<=1&&header.x>=-1&&header.x+header.width<=width+1,name+' portrait header stays at the top '+JSON.stringify(header));
-   }
-  }
-  assert.deepEqual(errors,[]);console.log('PASS',kind,cases.length,'screens, phone and iPad landscape, right controls and full-height scenes');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
+import { landscapeScreens, sharedState } from './landscape-screens.mjs'
+
+const landscapes = [
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+  { width: 568, height: 320 },
+  { width: 1024, height: 768 },
+  { width: 1180, height: 820 },
+]
+const portraits = [
+  { width: 360, height: 659 },
+  { width: 430, height: 932 },
+]
+const usualRailStart = 0.55
+
+async function checkControl(control, size, message, scrolls) {
+  if (scrolls) await control.scrollIntoViewIfNeeded()
+  const box = await visibleBox(control, message)
+  assertInside(box, { x: 0, y: 0, ...size }, message)
+  assert(box.width >= 43 && box.height >= 43, 'Touch target ' + message)
+  if (await control.isEnabled()) await control.tap({ trial: true })
+  return box
 }
+
+async function checkLandscape(page, screen, size) {
+  const message = `${screen.name} ${size.width}x${size.height}`
+  const find = ([role, name]) => page.getByRole(role, { name, exact: true })
+  for (const target of screen.right) {
+    const box = await checkControl(
+      find(target),
+      size,
+      message + target[1],
+      screen.scrolling?.includes(target[1]),
+    )
+    assert(
+      box.x >= size.width * (screen.railStart ?? usualRailStart),
+      `${target[1]} stays in the right pane ${message} ${box.x}`,
+    )
+  }
+  for (const target of screen.left ?? [])
+    await checkControl(
+      find(target),
+      size,
+      message + target[1],
+      screen.scrolling?.includes(target[1]),
+    )
+  if (screen.title) {
+    const box = await visibleBox(find(['heading', screen.title]), message)
+    assert(box.x >= size.width / 2, 'The title stays on the right ' + message)
+  }
+}
+
+async function checkScene(page, bridge, screen, size) {
+  const heights = screen.scene.map((edge) => edge * size.height)
+  for (const height of heights) {
+    await bridge.clear()
+    const row = Math.min(Math.max(height, 6), size.height - 6)
+    await page.touchscreen.tap(size.width * 0.3, row)
+    await eventually(
+      () => bridge.pointers().length,
+      (count) => count === 1,
+      `The game answers at ${row} on ${screen.name} ${JSON.stringify(size)}`,
+    )
+  }
+}
+
+async function checkPortrait(page, screen, size) {
+  const message = `${screen.name} ${size.width}x${size.height}`
+  if (!screen.kingdom) return
+  const list = page.getByRole('list', { name: 'Ressources du royaume' })
+  const box = await visibleBox(list, message)
+  assertInside(box, { x: 0, y: 0, width: size.width, height: 56 }, message)
+}
+
+async function openScreen(bridge, page, screen) {
+  await bridge.replace({ ...sharedState, ...screen.state })
+  const [role, name] = screen.right[0]
+  await page.getByRole(role, { name, exact: true }).waitFor()
+  await bridge.settle()
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    viewport: landscapes[0],
+    hasTouch: true,
+    storageState: savedLanguage('fr'),
+  })
+  const bridge = await openEngineBridge(page)
+  for (const size of landscapes) {
+    await page.setViewportSize(size)
+    for (const screen of landscapeScreens) {
+      await openScreen(bridge, page, screen)
+      await checkLandscape(page, screen, size)
+      if (screen.scene) await checkScene(page, bridge, screen, size)
+    }
+  }
+  for (const size of portraits) {
+    await page.setViewportSize(size)
+    for (const screen of landscapeScreens) {
+      await openScreen(bridge, page, screen)
+      await checkPortrait(page, screen, size)
+    }
+  }
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    landscapeScreens.length,
+    'screens keep their commands reachable on phones and tablets',
+  )
+})

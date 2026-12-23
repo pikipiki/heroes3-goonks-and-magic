@@ -312,7 +312,44 @@ Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sau
 
 La publication 51194735568 a cinq contrôles verts sur six. Le transfert de troupes sous WebKit y échoue encore, alors qu’il passe sur le serveur. L’outil de test fait défiler le panneau de 134 px puis appuie aussitôt, et le jeu rejette un appui dont la cible bouge. L’essai fait maintenant défiler avant d’appuyer, et affiche le panneau en cas d’échec. La cause sur GitHub reste une déduction jusqu’au prochain passage.
 
+Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : cinq minuteries de moins, 32 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec quatre défauts corrigés : troupe choisie perdue après un transfert sans réponse, « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
 
-Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois minuteries de moins, 34 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec trois défauts corrigés : « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
+En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite ; les captures en portrait sont identiques. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
+
+Corrections de la relecture sur `quality/agent-relecture-20261223` :
+
+- Un lancement raté ramène au menu avec un message en français ou en anglais. Le cas réel est une connexion perdue avant le début de la partie : le moteur ferme le salon et l’écran de chargement sans rien annoncer. L’image de chargement reste affichée pendant un lancement normal. Le générateur de carte aléatoire est aussi libéré.
+- Des tests échouent de nouveau si une carte coupée continue d’être peinte, si un geste survit au retrait de la scène ou si le nom d’une partie redevient traduisible.
+- Le parcours du recrutement vérifie de nouveau la barre de ressources du hall.
+- Une capture encore survolée au dernier essai échoue. Aucun survol inévitable n’a été trouvé dans la matrice téléphone et tablette.
+
+Reste à faire : couper une vraie connexion en ligne pendant un lancement, car les tests simulent les états du moteur. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
+
+Quatre défauts sur petits écrans sont corrigés sans masquage : ressources à 320 px, barre d’actions sans héros, libellés des réglages, prix d’évolution. Sept suites visuelles changent. Voir [la fiche](DEFAUTS-petits-ecrans-2026-12-23.md).
+
+## Second lot de parcours, 22 décembre
+
+Quatre parcours navigateur appelés par la publication passent par des actions visibles et un auxiliaire de page commun.
+
+Le transfert d’armées dans le vrai jeu et 26 parcours de composants passent à leur tour par des actions visibles. Détail dans la [fiche du lot](DETTE-parcours-b-2026-12-22.md).
+
+Les 31 parcours du lot `parcours-b` ont chacun trois passages verts de suite dans les deux navigateurs.
+
+Les deux lots de parcours sont réunis avec un seul auxiliaire, `engine-bridge-fixture.mjs`. `tests/quality/page-scripts.mjs` compte les scripts de page que le lint ne lit pas ; sa référence ne peut que baisser.
+
+Les 117 parcours orphelins en échec sont triés avec leur preuve, sans suppression. Le tri relève trois défauts d’affichage réels : ressources serrées à 320 px, barre d’actions coupée sur une carte sans héros et libellés de réglages étroits.
+
+Six de ces parcours, encore utiles au joueur, sont réécrits par des actions visibles : marché, fiche créature, commandes en paysage, langues, villes et progression.
+
+Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.
+
+Les ressources restent sur trois rangées jusqu’à 374 px de large, et les parcours des petits écrans et du bâtisseur sont lancés par la CI. Mesures dans `DEFAUTS-petits-ecrans-2026-12-23.md`.
+
+Boutons recouverts et noms de campagnes, sur la même branche :
+
+- Les boutons signalés sur les campagnes et le chargement d’une partie ne gênent pas le joueur. Le montage de la matrice annonçait une connexion sans destination, puis un écran que le moteur n’ouvre pas à ce moment-là. Le bandeau « Ouverture des options de partie » restait donc affiché. La matrice termine maintenant le lancement comme le moteur. Un bandeau réellement bloqué est toujours signalé.
+- Les noms de campagnes et de scénarios restent ceux de l’auteur, dans la liste, le titre et le sélecteur. « Terminé » et « Verrouillé » suivent la langue.
+
+Changement visible : l’écran `campaigns` en français, suite `gameplay`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
 
 Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.

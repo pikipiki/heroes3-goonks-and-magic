@@ -26,8 +26,7 @@ const upgradeButtons = (panel) =>
 const slotTexts = (slot) => [...slot.children].map((child) => child.textContent)
 const { user } = playerControls(document.body)
 
-it('transfers whole armies and unlocks after a refresh or a timeout', async () => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+it('transfers whole armies and stays locked until the armies are refreshed', async () => {
   const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
   const toHero = transferButton(view, 'Hero "Orrin"')
   expect(toHero.textContent).toBe('All to Hero "Orrin"')
@@ -44,7 +43,7 @@ it('transfers whole armies and unlocks after a refresh or a timeout', async () =
   await user.click(upgradeButtons(view.panel)[0])
   expect(view.onTransferAll).toHaveBeenCalledOnce()
   expect(view.onUpgradeAll).not.toHaveBeenCalled()
-  vi.advanceTimersByTime(4000)
+  expect(view.panel.refreshArmies(armies())).toBe(true)
   expect(toHero.hasAttribute('aria-busy')).toBe(false)
   await user.click(upgradeButtons(view.panel)[0])
   expect(view.onUpgradeAll).toHaveBeenCalledWith(1)
@@ -209,7 +208,6 @@ it('covers French refresh labels, id-less units and guarded actions', async () =
   upgrade.disabled = false
   await user.click(upgrade)
   expect(french.onUpgradeAll).not.toHaveBeenCalled()
-  vi.advanceTimersByTime(4000)
   localeSession.language = 'en'
   const lonely = mountArmy(renderArmyPanel, {
     armies: [{ id: 1, name: 'Alone', slots: [{ name: 'Ghost', count: 1 }] }],
@@ -233,4 +231,41 @@ it('covers French refresh labels, id-less units and guarded actions', async () =
   await user.click(readOnly.slot(1, 0))
   expect(readOnly.panel.refreshArmies(armies())).toBe(true)
   expect(readOnly.status()).toBe('Available on your turn')
+})
+
+it('keeps the chosen troop while it stays in place and forgets it once it changes', async () => {
+  localeSession.language = 'en'
+  const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
+  const archers = view.slot(1, 2)
+  const pikemen = view.slot(1, 0)
+  const split = within(view.panel).getByRole('checkbox')
+  const amount = within(view.panel).getByRole('spinbutton')
+  const next = armies()
+  next[1].slots = [unit(10, 'Pikemen', 5)]
+
+  await user.click(pikemen)
+  await user.click(split)
+  await user.clear(amount)
+  await user.type(amount, '4')
+  expect(view.panel.refreshArmies(next)).toBe(true)
+  expect(pikemen.getAttribute('aria-pressed')).toBe('true')
+  expect(split.checked).toBe(true)
+  expect(amount.value).toBe('4')
+  await user.click(view.slot(2, 3))
+  expect(view.onMove).toHaveBeenCalledExactlyOnceWith({
+    fromArmy: 1,
+    fromSlot: 0,
+    toArmy: 2,
+    toSlot: 3,
+    amount: 4,
+  })
+  expect(view.panel.refreshArmies(next)).toBe(true)
+  expect(pikemen.getAttribute('aria-pressed')).toBe('false')
+
+  await user.click(archers)
+  const fewer = armies()
+  fewer[0].slots[2] = unit(11, 'Archers', 3)
+  expect(view.panel.refreshArmies(fewer)).toBe(true)
+  expect(archers.getAttribute('aria-pressed')).toBe('false')
+  expect(split.disabled).toBe(true)
 })

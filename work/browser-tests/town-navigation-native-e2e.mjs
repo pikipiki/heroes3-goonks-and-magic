@@ -13,9 +13,14 @@ const kind = process.env.TEST_BROWSER || 'chromium'
 const out =
   process.env.REVIEW_OUTPUT || `/tmp/goonk-town-navigation-${language}-${kind}`
 const words = {
-  en: { towns: 'Towns', actions: ['Build', 'Back', 'More actions'] },
+  en: {
+    towns: 'Towns',
+    list: 'Your towns',
+    actions: ['Build', 'Back', 'More actions'],
+  },
   fr: {
     towns: 'Villes',
+    list: 'Tes villes',
     actions: ['Construire', 'Retour', 'Autres actions'],
   },
 }[language]
@@ -46,14 +51,38 @@ async function measureActions(bar, viewport) {
   }
 }
 
+const apart = (first, second) =>
+  first.x + first.width <= second.x + 1 ||
+  second.x + second.width <= first.x + 1 ||
+  first.y + first.height <= second.y + 1 ||
+  second.y + second.height <= first.y + 1
+
+async function chooseTown({ page }, town, viewport) {
+  const list = page.getByRole('dialog', { name: words.list })
+  const row = list.getByRole('button', { name: new RegExp(`\\.${town}$`) })
+  const back = list.getByRole('button', { name: words.actions[1] })
+  await expect(async () => {
+    await row.scrollIntoViewIfNeeded()
+    const boxes = await Promise.all([row.boundingBox(), back.boundingBox()])
+    assert(
+      boxes.every((box) => fits(box, viewport)),
+      `${town} and Back fit the screen`,
+    )
+    assert(apart(...boxes), `Back leaves ${town} uncovered`)
+  }).toPass({ timeout: 10000 })
+  await page.screenshot({
+    path: `${out}/list-${town}-${viewport.width}x${viewport.height}.png`,
+  })
+  await row.tap()
+}
+
 async function verifyTown(journey, [town, width, height]) {
   const { page, engine } = journey
   const viewport = { width, height }
-  await page.setViewportSize(upright)
-  await chooseAction(journey, words.towns)
-  await page.getByRole('button', { name: new RegExp(`\\.${town}$`) }).tap()
-  await engine.untilMode('town')
   await page.setViewportSize(viewport)
+  await chooseAction(journey, words.towns)
+  await chooseTown(journey, town, viewport)
+  await engine.untilMode('town')
   const bar = page.getByRole('navigation', { name: journey.words.actions })
   await expect(bar.getByRole('button')).toHaveCount(words.actions.length)
   for (const [position, name] of words.actions.entries())

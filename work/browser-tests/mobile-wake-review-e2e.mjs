@@ -1,34 +1,160 @@
-import{chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';
-const out=process.env.REVIEW_OUTPUT||'/tmp/review132-wake';fs.mkdirSync(out,{recursive:true});
-for(const kind of['chromium','webkit']){
- const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true,...(kind==='chromium'?{args:['--no-sandbox']}: {})});
- try{
- const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/opfs-worker.js',r=>r.fulfill({contentType:'text/javascript',body:'export async function opfsList(){return {}}'}));
- await p.route('**/web/**',r=>{const f=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(f)?r.fulfill({path:f}):r.abort();});
- await p.route('**/wake-review?mobile=1',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)},_vcmiMobilePointer(...a){calls.push(['pointer',...a])}};let c=document.querySelector('canvas').getContext('2d');c.fillStyle='#557644';c.fillRect(0,0,800,600);</script><script type=module src=/web/i18n.mjs></script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>`}));
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://localhost/wake-review?mobile=1');await p.waitForSelector('#game-menu-toggle');
- const base={turn:true,day:1,resources:[20,20,20,20,20,20,10000,0],heroName:'Christian',heroId:1};
- const send=async s=>{await p.evaluate(detail=>dispatchEvent(new CustomEvent('goonk-state',{detail})),{...base,...s});await p.waitForTimeout(170);};
- const accessible=async selector=>{for(const b of await p.locator(selector).all())if(await b.isVisible()){const r=await b.boundingBox(),frame=await p.locator('#mobile-app').boundingBox();assert(r.x>=frame.x-1&&r.y>=frame.y-1&&r.x+r.width<=frame.x+frame.width+1&&r.y+r.height<=frame.y+frame.height+1,'Safe control '+selector+JSON.stringify(r));assert(r.width>=43&&r.height>=43,'Touch control '+selector+JSON.stringify(r));assert(await b.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e===hit||e.contains(hit)}),'Unobscured control '+selector);}};
- for(const [width,height,safe]of[[844,390,44],[568,320,20],[1024,768,0],[1180,820,0],[390,740,0]]){
-  await p.setViewportSize({width,height});await p.addStyleTag({content:`#mobile-viewport{padding-left:${safe}px!important;padding-right:${safe}px!important}`});
-  const variants=Array.from({length:3},(_,i)=>({id:i+1,name:['Pikeman','Halberdier','Royal Halberdier'][i],built:true,level:0,rank:i,count:15,attack:6,defense:6,health:10,speed:6,damageMin:2,damageMax:3,cost:[0,0,0,0,0,0,60+i*10]}));
-  await send({mode:'fort',fortFamilies:[{level:0,count:15,variants}],fortRows:[variants[0]],previewUnits:[]});await accessible('#game-menu-toggle,[data-recruit-all],[data-presentation-close],[data-hall-max],[data-hall-buy],[data-type-info]');await p.screenshot({path:path.join(out,`${kind}-hall-${width}.png`)});
-  await send({mode:'dialog',dialogKind:'tavern',tavern:{cost:2500,canRecruit:false,recruitReason:'You already have a hero in this town.',thievesGuild:{x:20,y:20,w:40,h:30},rumor:'A dragon guards the mountains.'},tavernHeroes:{0:{id:1,name:'Sorsha',className:'Knight',level:1,rect:{x:1,y:1,w:58,h:64}},1:{id:2,name:'Labetha',className:'Elementalist',level:1,rect:{x:100,y:1,w:58,h:64}}}});
-  await accessible('#game-menu-toggle,.mobile-tavern button');await p.screenshot({path:path.join(out,`${kind}-tavern-${width}.png`)});
-  await p.locator('[data-tavern-equipment="1"]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],72);
-  await send({mode:'hero',heroWindow:{id:1,name:'Christian',level:1,className:'Knight',owned:true,primarySkills:[2,2,1,1],slots:Array.from({length:19},(_,slot)=>({slot})),commanderIcon:0}});await accessible('#game-menu-toggle,[data-hero-close],[data-hero-tab]');await p.screenshot({path:path.join(out,`${kind}-hero-${width}.png`)});
-  await p.locator('#game-menu-toggle').tap();await p.locator('[data-menu=cheats]').tap();await p.waitForTimeout(80);const menu=await p.locator('#game-menu').boundingBox();assert(menu.width>=width-1&&menu.height>=height-1,'Menu fills landscape viewport');await p.screenshot({path:path.join(out,`${kind}-cheats-${width}.png`)});await p.locator('[data-menu=close]').tap();
-  const dialogPresentation={title:'Treasure chest',lines:['After scouring the area, you find a hidden treasure. Take the gold or distribute it for experience.'],choices:[{label:'2,000 gold',description:'Add gold to your treasury.',selectable:true,selected:true,rect:{x:50,y:50,w:80,h:80}},{label:'1,500 experience',description:'Gain experience for this hero.',selectable:true,selected:false,rect:{x:150,y:50,w:80,h:80}}]};
-  await send({mode:'dialog',dialogPresentation});await accessible('[data-dialog-choice],[data-dialog-confirm]');assert.equal(await p.locator('[data-ui=accept]:visible').count(),0,'No duplicate native confirm toolbar');await p.locator('[data-dialog-choice="1"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,4),['pointer',190,90,1]);await p.locator('[data-dialog-confirm]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],1);await p.screenshot({path:path.join(out,`${kind}-reward-${width}.png`)});
-  await send({mode:'dialog',dialogKind:'commander-level-up',dialogPresentation:{title:'Commander level up',lines:[],choices:Array.from({length:6},(_,i)=>({label:['Attack','Defense','Health','Damage','Speed','Magic'][i],description:'Increase this skill for your commander.',selectable:true,selected:i===0,rect:{x:50+i*50,y:200,w:40,h:40}}))}});await accessible('[data-dialog-choice],[data-dialog-confirm]');const iconSizes=await p.locator('.dialog-choice canvas').evaluateAll(es=>es.map(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height})));
-  await p.evaluate(()=>{const s=structuredClone(goonkMobileState);s.dialogPresentation.choices.forEach((c,i)=>{c.selected=i===5;c.description=i===5?'Long skill description. '.repeat(150):c.description});dispatchEvent(new CustomEvent('goonk-state',{detail:s}));});await p.waitForTimeout(100);
-  assert.deepEqual(await p.locator('.dialog-choice canvas').evaluateAll(es=>es.map(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height}))),iconSizes,'Description length never resizes skill icons');
-  await p.screenshot({path:path.join(out,`${kind}-commander-${width}.png`)});
-  await p.evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new Event('orientationchange'));document.dispatchEvent(new Event('visibilitychange'));});await p.waitForTimeout(850);await accessible('[data-dialog-confirm]');
-  assert(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'No page scroll');
- }
- assert.deepEqual(errors,[]);console.log('PASS',kind,'safe-area frame, tavern, hero menu, full-screen cheats, reward choice and confirm, commander, wake, portrait');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
+
+const viewports = [
+  { width: 844, height: 390 },
+  { width: 568, height: 320 },
+  { width: 1024, height: 768 },
+  { width: 1180, height: 820 },
+  { width: 390, height: 740 },
+]
+const [accept, inspectTavernHero] = [1, 72]
+const base = {
+  turn: true,
+  day: 1,
+  resources: [20, 20, 20, 20, 20, 20, 10000, 0],
+  heroName: 'Christian',
+  heroId: 1,
 }
+const tavern = {
+  ...base,
+  mode: 'dialog',
+  dialogKind: 'tavern',
+  tavern: {
+    cost: 2500,
+    canRecruit: false,
+    recruitReason: 'Tu as déjà un héros dans cette ville.',
+    rumor: 'Un dragon garde les montagnes.',
+  },
+  tavernHeroes: {
+    0: { id: 1, name: 'Sorsha', className: 'Knight', level: 1 },
+    1: { id: 2, name: 'Labetha', className: 'Elementalist', level: 1 },
+  },
+}
+const chest = {
+  title: 'Coffre au trésor',
+  lines: ['Prends l’or ou donne-le contre de l’expérience.'],
+  choices: ['2 000 or', '1 500 expérience'].map((label, index) => ({
+    label,
+    description: 'Récompense du coffre.',
+    selectable: true,
+    selected: index === 0,
+    rect: { x: 50 + index * 100, y: 50, w: 80, h: 80 },
+  })),
+}
+const skills = ['Attaque', 'Défense', 'Santé', 'Dégâts', 'Vitesse', 'Magie']
+const commanderLevel = (selected, description) => ({
+  ...base,
+  mode: 'dialog',
+  dialogKind: 'commander-level-up',
+  dialogPresentation: {
+    title: 'Commandant',
+    lines: [],
+    choices: skills.map((label, index) => ({
+      label,
+      description: index === selected ? description : 'Renforce le commandant.',
+      selectable: true,
+      selected: index === selected,
+      rect: { x: 50 + index * 50, y: 200, w: 40, h: 40 },
+    })),
+  },
+})
+
+async function checkReachable(control, size, message) {
+  const box = await visibleBox(control, message)
+  assertInside(box, { x: 0, y: 0, ...size }, message)
+  assert(box.width >= 43 && box.height >= 43, 'Touch target ' + message)
+  if (await control.isEnabled()) await control.tap({ trial: true })
+}
+
+async function checkTavern(page, bridge, size) {
+  await bridge.replace(tavern)
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  for (const name of ['Sorsha', 'Labetha']) {
+    await checkReachable(button('Équipement de ' + name), size, name)
+    await checkReachable(button('Recruter ' + name), size, name)
+    assert(await button('Recruter ' + name).isDisabled(), 'Refused: ' + name)
+  }
+  await checkReachable(button('Fermer'), size, 'tavern close')
+  await button('Équipement de Labetha').tap()
+  await bridge.lastCommand([inspectTavernHero])
+  await bridge.replace({ ...base, mode: 'map' })
+}
+
+async function checkChest(page, bridge, size) {
+  await bridge.replace({ ...base, mode: 'dialog', dialogPresentation: chest })
+  const dialog = page.getByRole('dialog', { name: 'Coffre au trésor' })
+  const choices = dialog.getByRole('button', { name: /or$|expérience$/ })
+  const confirm = page.getByRole('button', { name: /Confirmer/ })
+  await confirm.first().waitFor()
+  assert.equal(await confirm.count(), 1, 'A single confirmation is offered')
+  for (const control of [choices.first(), choices.last(), confirm])
+    await checkReachable(control, size, 'chest ' + JSON.stringify(size))
+  await bridge.clear()
+  await choices.last().tap()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.pointers(),
+    [[190, 90, 1]],
+    'The choice reaches the engine at its own place',
+  )
+  await confirm.tap()
+  await bridge.lastCommand([accept])
+}
+
+async function checkCommander(page, bridge, size) {
+  await bridge.replace(commanderLevel(0, 'Renforce le commandant.'))
+  const field = page.getByRole('combobox', { name: 'Compétence du commandant' })
+  const confirm = page.getByRole('button', { name: 'Valider la compétence' })
+  await checkReachable(field, size, 'commander skill')
+  await checkReachable(confirm, size, 'commander confirmation')
+  await bridge.replace(commanderLevel(5, 'Longue description. '.repeat(150)))
+  await checkReachable(confirm, size, 'confirmation after a long text')
+  for (const name of ['focus', 'orientationchange', 'resize'])
+    await bridge.emit(name, null)
+  await checkReachable(confirm, size, 'confirmation after waking up')
+}
+
+async function checkCheats(page, bridge, size) {
+  await bridge.replace({ ...base, mode: 'map' })
+  await page.getByRole('button', { name: 'Menu du jeu', exact: true }).tap()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Codes de triche' }).tap()
+  await dialog.getByRole('heading', { name: 'Codes de triche' }).waitFor()
+  const box = await visibleBox(dialog, 'The cheats page is shown')
+  assert(
+    box.width >= size.width - 1 && box.height >= size.height - 1,
+    'The menu fills the screen ' + JSON.stringify(size),
+  )
+  const close = dialog.getByRole('button', { name: 'Fermer', exact: true })
+  await checkReachable(close, size, 'cheats close')
+  await close.tap()
+  await dialog.waitFor({ state: 'detached' })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    storageState: savedLanguage('fr'),
+  })
+  const bridge = await openEngineBridge(page)
+  for (const size of viewports) {
+    await page.setViewportSize(size)
+    await checkTavern(page, bridge, size)
+    await checkChest(page, bridge, size)
+    await checkCommander(page, bridge, size)
+    await checkCheats(page, bridge, size)
+  }
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'tavern refusal, chest reward, commander skill after waking and cheats',
+  )
+})

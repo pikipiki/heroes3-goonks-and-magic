@@ -277,3 +277,23 @@ it('opens the native map context action from the overview without panning', asyn
     window.removeEventListener('contextmenu', browserMenu)
   }
 })
+
+it('forgets a contact when a menu removes the scene under the finger', async () => {
+  sendState({ mode: 'menu' }, environment)
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState({ ...sampleMapState, hasPath: false }, environment)
+  environment.runFrame(500)
+  await fingers.press(200, height)
+  sendState({ mode: 'menu' }, environment)
+
+  sendState({ ...sampleMapState, hasPath: false }, environment)
+  environment.runFrame(520)
+  const pointer = environment.runtime._vcmiMobilePointer
+  pointer.mockClear()
+  await tapMap()
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(
+    expect.any(Number),
+    expect.any(Number),
+    4,
+  )
+})
