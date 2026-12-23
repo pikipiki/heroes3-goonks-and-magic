@@ -147,6 +147,12 @@ Dix écrans à 844 × 340, 568 × 320, 1024 × 768 et 390 × 740 : carte, menu d
 
 Anciennes vérifications reprises ailleurs, sans doublon : menu, salon, marché, fiche créature et guilde en paysage par `landscape-controls` ; ressources par `hero-movement` ; ordre du marché par `marketplace-layout` ; classement des voleurs par `guild-rankings-layout`. La vue classique du héros n’existe plus. Les onglets 3 + 2 de la guilde sont devenus une liste.
 
+### `creature-overlay-bounds`
+
+Seul parcours à contrôler les zones sûres des iPhone. Les navigateurs d’essai n’ont ni encoche ni indicateur : le parcours sert les vraies feuilles de style en remplaçant `env(safe-area-inset-*)` par les marges d’un téléphone. Quatre tailles, deux langues, rotation aller et retour. Il contrôle la fiche créature, la fermeture, l’évolution et les actions de la carte.
+
+L’ancien parcours attendait la marge basse à l’intérieur du panneau. La règle actuelle, dans `web/ui/reference-layout.css`, réserve 45 % de cette marge autour du jeu entier : le parcours vérifie donc que le panneau s’arrête exactement là. Contre-épreuves : marge basse absente, marge basse trop grande, marge haute absente. Ce n’est pas un essai sur un iPhone.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -179,7 +185,7 @@ Anciennes vérifications reprises ailleurs, sans doublon : menu, salon, marché,
 | `creature-detail-actions` | encore utile, réécrit | la zone d’animation change quand les actions apparaissent ; aucun contrôle exécuté ne mesure cette zone |
 | `creature-family` | périmé, remplacé par `recruitment-families` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `a272cab2` |
 | `creature-inspection-landscape` | périmé, remplacé par `creature-presentation-details` (DOM), `material-screen-matrix` | un repère de la fiche n’existe plus (`null.getBoundingClientRect`) ; commit non isolé |
-| `creature-overlay-bounds` | encore utile, à réécrire | le panneau s’arrête 34 px au-dessus de la zone sûre ; mesure à refaire avec la règle actuelle |
+| `creature-overlay-bounds` | réécrit | voir « Encore utiles réécrits » |
 | `creature-purchase-composition` | périmé, remplacé par `creature-presentation-recruit` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `1f10c799` |
 | `creature-upgrade-layout` | périmé, remplacé par `army-upgrades-ui` (hors CI), `army-upgrades` (DOM) | même refonte `80f0105b`, `a272cab2` |
 | `eighth-town-widget` | périmé, remplacé par `town-portrait-paint` (DOM), `town-portrait-layout` (DOM) | serveur fixe ; huitième demeure couverte en DOM |

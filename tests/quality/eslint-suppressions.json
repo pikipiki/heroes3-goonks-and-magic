@@ -5074,23 +5074,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/creature-overlay-bounds-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/creature-power-e2e.mjs": {
     "id-length": {
       "count": 2

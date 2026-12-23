@@ -26,7 +26,6 @@
   "work/browser-tests/construction-purchase-header-e2e.mjs": 1,
   "work/browser-tests/creature-family-e2e.mjs": 1,
   "work/browser-tests/creature-inspection-landscape-e2e.mjs": 1,
-  "work/browser-tests/creature-overlay-bounds-e2e.mjs": 1,
   "work/browser-tests/creature-power-e2e.mjs": 6,
   "work/browser-tests/creature-purchase-composition-e2e.mjs": 1,
   "work/browser-tests/creature-upgrade-layout-e2e.mjs": 1,

@@ -363,3 +363,5 @@ Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les
 Le test des noms de campagnes lit le dictionnaire depuis son propre dossier : il passe quel que soit le dossier de lancement.
 
 `mobile-visual-refinement` est réécrit par des actions visibles : dix écrans, trois passages verts dans Chromium et WebKit.
+
+`creature-overlay-bounds` contrôle maintenant les marges de l’encoche et de l’indicateur d’accueil sur quatre tailles de téléphone.
