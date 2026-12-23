@@ -3242,6 +3242,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/adventure-spell-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/artifact-transfer-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3689,7 +3694,7 @@
     "role": "active_test"
   },
   "work/browser-tests/native-scenario.mjs": {
-    "evidence": "work/browser-tests/retreat-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/siege-victory-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3984,6 +3989,11 @@
   "work/browser-tests/shell-fixture.mjs": {
     "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/siege-victory-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/simulated-engine.mjs": {

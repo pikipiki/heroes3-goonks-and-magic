@@ -1,18 +1,22 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { openSpellbook } from './native-hero-sheet.mjs'
 import { countDistinctFrames, openNativeJourney } from './native-journey.mjs'
 
 const browserName = process.env.TEST_BROWSER || 'chromium'
-const campaign = 'Long Live the Queen'
+const storyCampaign = 'Long Live the Queen'
 const bonus = 'Start with 14 Pikemen'
 const reinforcement = 14
+const scriptedCampaign = 'The Samaritan'
+const chosenName = 'Aria'
+const chosenSpell = 'Slow'
 
 const pikemen = ({ armies }) =>
   armies[0].slots
     .filter((slot) => slot?.key === 'core:pikeman')
     .reduce((total, { count }) => total + count, 0)
 
-async function chooseCampaign({ page, engine }) {
+async function chooseCampaign({ page, engine }, campaign) {
   await page.getByRole('button', { name: 'Campaign mode' }).tap()
   await page.getByRole('button', { name: campaign, exact: true }).tap()
   const { campaignScenario } = await engine.untilMode('campaign-scenario')
@@ -43,8 +47,9 @@ async function followIntroduction({ page }) {
   await film.waitFor({ state: 'detached' })
 }
 
-async function readMessages({ page, engine }) {
-  const read = []
+const opening = (line) => line.replace(/[{}]/g, '').split('\n')[0].slice(0, 40)
+
+async function readMessages({ page, engine }, read = []) {
   const next = ({ mode, turn, dialogPresentation }) =>
     (mode === 'map' && turn) ||
     (mode === 'dialog' &&
@@ -53,7 +58,7 @@ async function readMessages({ page, engine }) {
   let state = await engine.until(next, 'The adventure starts')
   while (state.mode === 'dialog') {
     const [line] = state.dialogPresentation.lines
-    await page.getByText(line.slice(0, 40)).waitFor()
+    await page.getByText(opening(line)).first().waitFor()
     await page.getByRole('button', { name: /Confirm$/ }).tap()
     read.push(line)
     state = await engine.until(next, 'The story goes on')
@@ -61,18 +66,65 @@ async function readMessages({ page, engine }) {
   return { read, state }
 }
 
+async function returnHome({ page, engine }) {
+  await page.getByRole('button', { name: 'Game menu' }).tap()
+  await page.getByRole('button', { name: 'New game' }).tap()
+  await page.getByRole('button', { name: 'Return to main menu' }).tap()
+  await engine.untilMode('menu')
+}
+
+async function answerScript(journey) {
+  const { page, engine } = journey
+  await chooseCampaign(journey, scriptedCampaign)
+  const start = page.getByRole('button', { name: 'Start scenario' })
+  const { campaignScenario } = engine.current()
+  if (!campaignScenario.canStart)
+    await page
+      .getByRole('button', { name: campaignScenario.bonuses[0].description })
+      .tap()
+  await start.tap()
+  await engine.untilMode('campaign-intro')
+  await page.getByRole('button', { name: /^Continue/ }).tap()
+  const { dialogPresentation } = await engine.until(
+    ({ dialogKind }) => dialogKind === 'source-campaign',
+    'The campaign asks its question',
+  )
+  const { choices, selection } = dialogPresentation.scriptDialog
+  const wanted = choices.find(({ label }) => label === chosenSpell)
+  assert.notEqual(selection, wanted.value, 'The answer is not the default one')
+  await page.getByRole('textbox', { name: 'Name yourself' }).fill(chosenName)
+  await page.getByRole('radio', { name: new RegExp(`^${chosenSpell}`) }).check()
+  await page.getByRole('button', { name: /Confirm$/ }).tap()
+  await readMessages(journey, dialogPresentation.lines)
+  const refused = choices.filter(({ label }) => label !== chosenSpell)
+  await openSpellbook(journey, 'en')
+  await page.getByRole('tab', { name: 'Combat spells' }).tap()
+  const { spellbook } = await engine.until(
+    (state) => state.spellbook?.combatSpells && state.spellbook.spells,
+    'The combat spells are listed',
+  )
+  const known = spellbook.spells.map(({ name }) => name)
+  assert(known.includes(chosenSpell), `${chosenSpell} is learnt: ${known}`)
+  assert(refused.every(({ label }) => !known.includes(label)))
+  await page.getByText(chosenSpell, { exact: true }).first().waitFor()
+  return engine.current().heroName
+}
+
 const journey = await openNativeJourney({ browserName, language: 'en' })
 try {
-  const name = await chooseCampaign(journey)
+  const name = await chooseCampaign(journey, storyCampaign)
   await startScenario(journey)
   await followIntroduction(journey)
   const { read, state } = await readMessages(journey)
   assert.equal(read.length, 4, 'Queen Catherine gives her whole briefing')
   assert.equal(state.day, 1)
   assert(pikemen(state) >= reinforcement, 'The chosen bonus joins the army')
+  await returnHome(journey)
+  const heroName = await answerScript(journey)
+  assert.equal(heroName, chosenName)
   assert.deepEqual(journey.errors, [])
   console.log(
-    `PASS campaign on ${browserName}: ${name}, introduction, ${read.length} messages, ${pikemen(state)} pikemen`,
+    `PASS campaign on ${browserName}: ${name}, introduction, ${read.length} messages, ${pikemen(state)} pikemen, then ${heroName} learns ${chosenSpell}`,
   )
 } catch (error) {
   await journey.page.screenshot({
