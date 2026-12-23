@@ -671,3 +671,22 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Relecture :** C++ relu et accepté. Les 286 sauvegardes se relisent et les 286 cartes démarrent, avec les deux échecs déjà connus.
 - **Prochaine action :** qualifier ce lot après la validation commune de G0 à G5.
 - **Sources reliées :** les preuves historiques suivent les fichiers natifs modifiés par ce lot. 102 contrôles sur 102 passent.
+
+- **Ordres de combat :** chaque ordre vient du joueur qui commande à ce moment.
+  - Pendant la tactique, seul le camp qui la détient place ses troupes et la termine, une seule fois.
+  - Ensuite, seul le joueur qui commande la troupe active agit. Le sort du héros, la retraite et la reddition concernent son propre camp.
+  - Une troupe hypnotisée obéit à l’adversaire, aussi quand deux joueurs partagent l’appareil et quand le chronomètre joue à sa place.
+  - Machines de guerre et commandants suivent la règle des troupes. Le combat automatique aussi. Les monstres d’une partie hébergée restent joués par le serveur.
+- **Moteur :** archive `0.4.329-battle-orders`, compilée en natif sans Docker. Format 964 et protocole inchangés.
+- **Preuves du 0.4.329 :** `hosted-battle-orders-e2e` (`hosted-1`) et `shared-battle-native-e2e` (`combat-2`) échouent avec le 0.4.328 et passent avec le 0.4.329, le second dans Chromium et WebKit. `hosted-battle-native-e2e` (`hosted-1`) fait combattre deux navigateurs jusqu’à la retraite de l’un. Combat contre des monstres, siège, retraite et partie hébergée passent dans Chromium. Les 286 cartes démarrent. Vitest : 2 290 tests réussis, les cinq mêmes échecs propres à ce Mac.
+- **Limites du 0.4.329 :** la page ne propose pas la reddition ; elle est vérifiée avec le serveur natif seulement. Le chronomètre d’une troupe hypnotisée est relu, sans test dédié. `retreat-native-e2e` ne trouve pas sa carte dans WebKit sur ce Mac, avec le 0.4.328 comme avec le 0.4.329.
+- **Test rendu stable :** `hosted-rules-e2e` échouait parfois selon le château ou l’artefact tiré au sort, y compris avec le 0.4.328. Le prêt existe maintenant dans tous les châteaux et le test reprend le dernier artefact retiré.
+- **Prochaine action :** intégrer `quality/agent-ordres-combat-20261223`, qui contient `quality/agent-protections-20261223` et `quality/agents-20261222`, puis qualifier.
+
+## Relais du 23 décembre, 20 h 55
+
+- **Version publiée `7b80c751` :** G1, G3, G4 et G5 sont vertes. G3 et un parcours de G4 ont demandé une seconde tentative.
+- **G2 :** `storage-route` échoue. Le menu du jeu montrait le cadre de sélection du navigateur, noir et blanc, sur tous les formats. Il est apparu aussi en 1180 × 820 avec la protection des gestes. La fenêtre elle-même ne le montre plus ; ses boutons gardent le leur.
+- **Conséquence pour G2 :** ce témoin compare deux versions publiées. La première publication avec cette correction diffère donc de la précédente. La suivante doit être identique.
+- **Moteur 0.4.329 :** chaque ordre de combat est contrôlé selon le joueur qui commande la troupe active. Une troupe hypnotisée ne bloque plus un combat à deux joueurs.
+- **Arrêt du moteur à deux joueurs :** reproduit. Sur certaines cartes aléatoires, un joueur commence sans héros ni château, et `onPlayerTurnStarted` demande un premier héros absent. La cause dans le générateur reste à trouver.

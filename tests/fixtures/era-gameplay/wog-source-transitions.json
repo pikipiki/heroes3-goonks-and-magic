@@ -816,8 +816,9 @@
     ]
   },
   "work/vcmi-wasm/server/battles/BattleActionProcessor.cpp": {
-    "current": "c9dbfc8ff8e706e8e7111e02e001abe0906e870acc0bf5ac93ef315223aed45c",
+    "current": "461576de19512d85cfff9a04ca32dd231ceb5ff7e491f04e89e40cf36550a29c",
     "previous": [
+      "c9dbfc8ff8e706e8e7111e02e001abe0906e870acc0bf5ac93ef315223aed45c",
       "0a533f8031488bfc6511e9eaca08ea06815c115ab268c3f3170d8b747ae03c9d",
       "e150fbca28d602fa429288bdbce80fa64310a43e88c735724b051e611842c305",
       "8191c9a30d52ebf98d16f90b5a45a9e25e0347ffdff181833ff4c84d0152acf6",
@@ -1456,6 +1457,12 @@
     "current": "b0cb2343579be876317496ac6b276c2e0d32800bbdcb5a051210ef69dd1b9f33",
     "previous": [
       "26b725709e2fbb362a48536bea25224160a1f7d677732746e9f021093c2d9443"
+    ]
+  },
+  "work/vcmi-wasm/client/battle/BattleStacksController.cpp": {
+    "current": "0369a47333bfaf385dcf5d8d5005dc123ed9ba2302d6186e7b6667d0d9fa34ce",
+    "previous": [
+      "9a9c310ebb142e50b3a96d60d69de97f114ac15378925c53ab11fb480b7c70cb"
     ]
   }
 }

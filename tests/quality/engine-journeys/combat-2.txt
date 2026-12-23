@@ -2,3 +2,5 @@ castle siege with the catapult, victory and recorded score|siege-victory-native-
 the same siege in WebKit|siege-victory-native-e2e|TEST_BROWSER=webkit
 waiting, defending and a retreat carried through to the tavern|retreat-native-e2e|TEST_BROWSER=chromium
 the same retreat in WebKit|retreat-native-e2e|TEST_BROWSER=webkit
+two local players share a battle with a hypnotized troop|shared-battle-native-e2e|TEST_BROWSER=chromium
+the same shared battle in WebKit|shared-battle-native-e2e|TEST_BROWSER=webkit

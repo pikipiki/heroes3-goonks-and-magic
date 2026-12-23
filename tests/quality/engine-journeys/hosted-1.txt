@@ -3,3 +3,5 @@ every hosted map starts|hosted-map-starts-e2e|
 requests stay with their seat|hosted-requests-e2e|
 rules hold in a hosted match|hosted-rules-e2e|
 unknown names are refused in a hosted match|hosted-identifiers-e2e|
+every battle order comes from the player of that side|hosted-battle-orders-e2e|
+two browsers fight in a hosted match and one retreats|hosted-battle-native-e2e|TEST_BROWSER=chromium

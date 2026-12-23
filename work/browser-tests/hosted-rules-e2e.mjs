@@ -38,6 +38,7 @@ function lendFromTheHall(game) {
   const villageHall = { type: 'bank', marketModes: ['resource-player'] }
   const lender = { town: { buildings: { villageHall } } }
   for (const castle of castles) factions[`core:${castle}`] = lender
+  Object.assign(factions.goonk.town.buildings.villageHall, villageHall)
   writeFileSync(file, JSON.stringify(factions))
 }
 const unknownResources = [99, -5]
@@ -113,9 +114,10 @@ async function findWornArtifact(engine) {
     const [host] = await startMatch(engine, scenario)
     const [hero] = await heroesOf(host)
     await host.ask(requests.giveBackpack(hero, hero))
-    const [slot] = await accepted(host, wornSlots, (worn) =>
+    const taken = await accepted(host, wornSlots, (worn) =>
       requests.moveArtifact(hero, worn, backpack),
     )
+    const slot = taken.at(-1)
     if (slot !== undefined) return { host, hero, slot }
     host.leave()
   }

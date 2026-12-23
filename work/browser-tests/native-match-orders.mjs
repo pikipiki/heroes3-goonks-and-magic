@@ -79,11 +79,11 @@ export const orders = {
       integer(amounts.length),
       ...amounts.map(integer),
     ),
-  battle: ({ battle, side, unit, action, targets }) =>
+  battle: ({ battle, side, unit, action, spell = '', targets = [] }) =>
     request(
       orderTypes.battle,
       ...[side, unit, action].map(integer),
-      text(''),
+      text(spell),
       integer(targets.length),
       ...targets.flatMap(([aimed = noTarget, hex]) => [
         integer(aimed),

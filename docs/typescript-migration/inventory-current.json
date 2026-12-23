@@ -3483,6 +3483,16 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-battle-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-battle-orders-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-castles-proof-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3521,6 +3531,11 @@
   "work/browser-tests/hosted-match-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-match-steps.mjs": {
+    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/hosted-requests-e2e.mjs": {
@@ -4129,6 +4144,11 @@
   "work/browser-tests/settled-capture.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/shared-battle-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/combat-2.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/shared-device-native-e2e.mjs": {

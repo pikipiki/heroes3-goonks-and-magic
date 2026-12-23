@@ -2369,7 +2369,7 @@ bool BattleActionProcessor::playerMayAct(const CBattleInfoCallback & battle, Pla
 			return false;
 		}
 
-		if(player != battle.sideToPlayer(ba.side))
+		if(ba.side != battle.battleGetTacticsSide() || player != battle.sideToPlayer(ba.side))
 		{
 			gameHandler->complain("Can not make actions in battles you are not part of!");
 			return false;
@@ -2390,9 +2390,16 @@ bool BattleActionProcessor::playerMayAct(const CBattleInfoCallback & battle, Pla
 			return false;
 		}
 
-		auto unitOwner = battle.battleGetOwner(active);
+		if(ba.actionType == EActionType::END_TACTIC_PHASE)
+		{
+			gameHandler->complain("The tactics phase is over!");
+			return false;
+		}
 
-		if(player != unitOwner)
+		const bool ownSide = player == battle.sideToPlayer(ba.side);
+		const bool sideOfUnit = ba.isUnitAction() && ba.side == active->unitSide();
+
+		if(player != battle.battleGetOwner(active) || (!ownSide && !sideOfUnit))
 		{
 			gameHandler->complain("Can not make actions in battles you are not part of!");
 			return false;

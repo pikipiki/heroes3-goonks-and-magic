@@ -263,8 +263,8 @@ void TurnTimerHandler::onBattleNextStack(const BattleID & battleID, const CStack
 	
 	if(isPvpBattle(battleID))
 	{
-		auto player = stack.getOwner();
-		
+		auto player = gs.getBattle(battleID)->battleGetOwner(&stack);
+
 		auto & timer = timers[player];
 		if(timer.accumulatingUnitTimer)
 			timer.battleTimer += timer.unitTimer;
@@ -296,12 +296,12 @@ void TurnTimerHandler::onBattleLoop(const BattleID & battleID, int waitTime)
 	else
 	{
 		stack = gs.getBattle(battleID)->battleGetStackByID(gs.getBattle(battleID)->getActiveStackID());
-		if(!stack || !stack->getOwner().isValidPlayer())
+		if(!stack)
 			return;
 		side = stack->unitSide();
 	}
-	
-	auto player = gs.getBattle(battleID)->getSidePlayer(side);
+
+	const auto player = stack ? gs.getBattle(battleID)->battleGetOwner(stack) : gs.getBattle(battleID)->getSidePlayer(side);
 	if(!player.isValidPlayer())
 		return;
 	
