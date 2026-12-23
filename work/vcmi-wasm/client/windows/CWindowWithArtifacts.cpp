@@ -316,6 +316,12 @@ void CWindowWithArtifacts::onClickPressedCommonArtifact(const CGHeroInstance & c
 	{
 		close();
 	}
+	if(dstLoc.slot == ArtifactPosition::TRANSITION_POS)
+	{
+		for(const auto & artSet : artSets)
+			if(artSet->getHero() == &curHero)
+				artSet->rememberPickedArtifact(slot);
+	}
 	if(dstLoc.slot != ArtifactPosition::PRE_FIRST)
 		GAME->interface()->cb->swapArtifacts(srcLoc, dstLoc);
 }

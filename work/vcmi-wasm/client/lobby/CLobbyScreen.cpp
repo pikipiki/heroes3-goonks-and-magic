@@ -278,8 +278,9 @@ void CLobbyScreen::updateAfterStateChange()
 			toggleTab(tabBattleOnlyMode);
 	}
 
-	if(GAME->server().isHost() && screenType == ESelectionScreen::newGame)
+	if(!storedExtraOptionsApplied && GAME->server().isHost() && screenType == ESelectionScreen::newGame)
 	{
+		storedExtraOptionsApplied = true;
 		bool isMultiplayer = GAME->server().loadMode == ELoadMode::MULTI;
 		ExtraOptionsInfo info = SEL->getStartInfo()->extraOptionsInfo;
 		info.cheatsAllowed = isMultiplayer ? persistentStorage["startExtraOptions"]["multiPlayer"]["cheatsAllowed"].Bool() : !persistentStorage["startExtraOptions"]["singlePlayer"]["cheatsNotAllowed"].Bool();

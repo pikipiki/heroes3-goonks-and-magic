@@ -82,6 +82,18 @@ async function joinRoom(host, guest) {
     )
 }
 
+async function allowCheats(host, guest) {
+  const choice = host.page.getByRole('checkbox', { name: 'Allow cheats' })
+  for (const allowed of [true, false, true]) {
+    await choice.setChecked(allowed)
+    for (const game of [host, guest])
+      await game.reach(
+        'The cheat setting of the host',
+        ({ onlineCheatsAllowed }) => onlineCheatsAllowed === allowed,
+      )
+  }
+}
+
 async function changeSettings(host, guest) {
   assert.equal(host.state().onlineTurnMinutes, 0, 'No timer at first')
   await host.page.getByRole('button', { name: /^Turn timer/ }).tap()
@@ -105,6 +117,7 @@ async function startMatch(host, guest, lobby) {
       ),
     ),
   )
+  assert(first.cheatsAllowed && second.cheatsAllowed, 'Cheats stay allowed')
   assert.notEqual(first.currentPlayer, second.currentPlayer, 'Two seats')
   for (const { page } of [host, guest]) await actionsOf(page).waitFor()
   assert(lobby.relayedPackets() > 0, 'The match crosses the local lobby')
@@ -126,6 +139,7 @@ try {
   await checkSignIn(host, guest)
   await createRoom(host)
   await joinRoom(host, guest)
+  await allowCheats(host, guest)
   await changeSettings(host, guest)
   await startMatch(host, guest, lobby)
   assert.deepEqual(lobby.unknown, [], 'The lobby understands every message')
