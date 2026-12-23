@@ -384,3 +384,7 @@ La [publication 51246907926](https://github.com/pikipiki/heroes3-goonks-and-magi
 - Le moteur a signalé une fois « No free channels available » pour le son des boutons. Le parcours classique affiche ce message sans échouer.
 
 La qualification sur branche ne rejoue pas les contrôles `packaged-game` et `quality` de `pages.yml` : les lancer avec le jeu assemblé avant de publier.
+
+### Seconde publication du 23 décembre, 7 h 55
+
+La [qualification 51264131410](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51264131410) est verte sur `80e807ef`. Les en-têtes des campagnes ont été relus sur les captures. Les contrôles rouges ou non joués de la première tentative ont été rejoués sur le Mac avec le jeu assemblé : tous verts. Prochaine action : vérifier la publication, puis rejouer G2.
