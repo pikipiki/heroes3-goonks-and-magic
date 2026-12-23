@@ -34,7 +34,7 @@ it('rechecks the army and selected stack for deferred commands', async () => {
     manage: player.button('Manage troop'),
     details: player.button('🔍 Details'),
     split: screen.getByRole('checkbox', { name: 'Split' }),
-    increment: player.button('+'),
+    increment: player.button('Increase quantity'),
   }
   equipment.update({ ...snapshot, armies: [] })
 

@@ -5,8 +5,7 @@ Règle visée : `goonk/no-dom-test-bypass` dans les 74 fichiers `tests/quality/*
 ## État
 
 - Fait : les 72 fichiers du tableau, puis la suite ci-dessous (réunion avec les lots A et B, aides communes, entrées de menu, infobulle du radar, 13 derniers fichiers).
-- En cours : contre-épreuve et mesure de couverture de la suite.
-- Prochaine commande : `node tests/quality/lint.mjs`, puis intégrer `quality/agent-dom-c-20261222`.
+- Prochaine commande : `pnpm --dir tests/quality run lint`, puis intégrer `quality/agent-dom-c-20261222`.
 
 ## Fichiers réécrits
 
@@ -229,3 +228,4 @@ Assertions modifiées :
 - La mesure de couverture a révélé quatre gardes perdues dans `game-menu`, `hero-exchange`, `mobile` et `online-login`. Chacune a un contrôle, vérifié en retirant la garde.
 - `campaign-dialog-and-guild` dépassait 20 s sous charge. Ses contrôles de la guilde sont dans `thieves-guild-comparisons`, en trois parcours, avec la même couverture du module.
 - Réunion avec `quality/agents-20261222` (`54bf34fd`). La feuille de construction se ferme par « Fermer » et n’a plus qu’un « Retour ». Le second envoi du formulaire de connexion passe par `requestSubmit`, donc le signal `repeatPendingSubmit` est retiré. Tests de liaison après réunion : 102 verts, 4 ignorés.
+- Dans `mobile-town-command-guards`, « Retour » est pressé au clavier. À la souris, `userEvent` envoie encore un clic au bouton déjà retiré, et la feuille se ferme. Chromium et WebKit n’envoient pas ce clic (essai séparé, souris et toucher).

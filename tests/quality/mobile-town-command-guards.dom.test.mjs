@@ -93,7 +93,7 @@ it('returns from a building detail to the list before closing the construction s
   expect(list.queryByRole('button', { name: /^Taverne/u })).toBeNull()
   expect(list.getByText('Taverne')).toBeTruthy()
 
-  await player.user.click(list.getByRole('button', { name: 'Retour' }))
+  await player.pressKey(list.getByRole('button', { name: 'Retour' }))
   expect(root.dataset.sheet).toBe('build')
   expect(list.getByRole('button', { name: /^Taverne/u })).toBeTruthy()
   expect(list.queryByRole('button', { name: 'Retour' })).toBeNull()
