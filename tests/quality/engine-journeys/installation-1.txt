@@ -1,2 +1,1 @@
 installation and second launch|loading-e2e|
-real game without a network|offline-game-native-e2e|

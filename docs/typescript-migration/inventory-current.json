@@ -3714,7 +3714,7 @@
     "role": "active_test"
   },
   "work/browser-tests/offline-game-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/installation-1.txt (explicit path); classification evidence, execution proof separate",
+    "evidence": "tests/quality/engine-journeys/installation-2.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
