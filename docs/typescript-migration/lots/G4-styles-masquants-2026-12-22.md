@@ -354,6 +354,10 @@ Boutons recouverts et noms de campagnes, sur la même branche :
 
 Changement visible : l’écran `campaigns` en français, suite `gameplay`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
 
+
+
+Construire n’ouvre plus la liste des catégories sous le doigt, et le nom du mithril sans icône tient dans sa rangée jusqu’à 374 px.
+
 Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois minuteries de moins, 34 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec trois défauts corrigés : « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
 
 Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
@@ -388,3 +392,13 @@ La qualification sur branche ne rejoue pas les contrôles `packaged-game` et `qu
 ### Seconde publication du 23 décembre, 7 h 55
 
 La [qualification 51264131410](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51264131410) est verte sur `80e807ef`. Les en-têtes des campagnes ont été relus sur les captures. Les contrôles rouges ou non joués de la première tentative ont été rejoués sur le Mac avec le jeu assemblé : tous verts. Prochaine action : vérifier la publication, puis rejouer G2.
+
+`mobile-visual-refinement` est réécrit par des actions visibles : dix écrans, trois passages verts dans Chromium et WebKit.
+
+`creature-overlay-bounds` contrôle maintenant les marges de l’encoche et de l’indicateur d’accueil sur quatre tailles de téléphone.
+
+Parcours `battle-guidance` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
+
+Parcours `ui-screen-adapters` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
+
+Parcours `new-game-in-session` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).

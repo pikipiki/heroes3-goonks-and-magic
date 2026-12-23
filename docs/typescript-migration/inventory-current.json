@@ -3821,6 +3821,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/refinement-states.mjs": {
+    "evidence": "work/browser-tests/mobile-visual-refinement-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/remaining-g2-actions.mjs": {
     "evidence": "work/browser-tests/remaining-g2-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

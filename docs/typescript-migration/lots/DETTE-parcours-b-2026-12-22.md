@@ -7,7 +7,7 @@
 - Fait : 31 parcours réécrits, réunis avec `quality/agents-20261222`, deux auxiliaires fondus en un, assertion et défauts manquants rétablis, compteur de scripts de page.
 - Huit parcours étaient aussi réécrits par le premier lot. La version du premier lot est gardée : `army-upgrades-ui`, `commander-selector`, `hero-spellbook`, `lobby-income`, `map-rail-fit`, `mithril-minimap-overflow`, `scenario-previews`, `ui-hosting-fallback`. Ce lot apporte donc 23 parcours en propre, soit 236 contournements et 45 attentes fixes.
 - Reste : voir « Reste à faire ».
-- Prochaine commande : réécrire `mobile-visual-refinement` avec `engine-bridge-fixture.mjs`, puis les autres « encore utiles » du tri.
+- Prochaine commande : poursuivre les « encore utiles, à réécrire » du tri. Les parcours du vrai moteur utilisent `native-game.mjs` sur le jeu construit.
 
 ## Fichiers réécrits
 
@@ -137,6 +137,44 @@ Deux défauts trouvés, corrigés ensuite sur cette branche après la fusion de 
 
 Aucun écart visuel : 26 suites de la matrice comparées avant et après en portrait à 320 et 360 px, en français et en anglais, dans Chromium et WebKit. Le texte ne bouge pas, seule la hauteur de sa case change. Aucune ligne `Visual-change:` n’est donc nécessaire. `web/mobile-press.mjs` reste couvert à 100 %.
 
+## Encore utiles réécrits
+
+Chaque parcours passe trois fois de suite dans Chromium et WebKit, sur le Mac. Chaque contre-épreuve introduit un défaut dans une copie d’un fichier de `web/` et doit faire échouer le parcours.
+
+### `mobile-visual-refinement`
+
+Dix écrans à 844 × 340, 568 × 320, 1024 × 768 et 390 × 740 : carte, menu de la ville, armées, bâtiments, recrutement, forgeron, guilde, recrues de la semaine, placement tactique et choix de cible. Les données sont dans `refinement-states.mjs`. Contre-épreuves : guilde toujours à cinq étages, même image pour taverne et salle de recrutement, actions hautes de 30 px, choix de ville sans effet.
+
+Anciennes vérifications reprises ailleurs, sans doublon : menu, salon, marché, fiche créature et guilde en paysage par `landscape-controls` ; ressources par `hero-movement` ; ordre du marché par `marketplace-layout` ; classement des voleurs par `guild-rankings-layout`. La vue classique du héros n’existe plus. Les onglets 3 + 2 de la guilde sont devenus une liste.
+
+### `creature-overlay-bounds`
+
+Seul parcours à contrôler les zones sûres des iPhone. Les navigateurs d’essai n’ont ni encoche ni indicateur : le parcours sert les vraies feuilles de style en remplaçant `env(safe-area-inset-*)` par les marges d’un téléphone. Quatre tailles, deux langues, rotation aller et retour. Il contrôle la fiche créature, la fermeture, l’évolution et les actions de la carte.
+
+L’ancien parcours attendait la marge basse à l’intérieur du panneau. La règle actuelle, dans `web/ui/reference-layout.css`, réserve 45 % de cette marge autour du jeu entier : le parcours vérifie donc que le panneau s’arrête exactement là. Contre-épreuves : marge basse absente, marge basse trop grande, marge haute absente. Ce n’est pas un essai sur un iPhone.
+
+### `battle-guidance`
+
+Vrai moteur, jeu construit. Le parcours contrôle le placement tactique, la troupe suivante, le premier tour, le combat automatique et l’attente. Il lit le nombre de cases annoncé, le bouton de déplacement inactif, l’anneau cyan de la troupe active et les cases dorées. Les commandes gardent 44 px sans couvrir le champ à 320 × 568, 844 × 390 et 390 × 844. Annuler la retraite garde le tour. Deux départs automatiques ne l’arrêtent pas.
+
+L’ancien parcours attendait un repère doré sous la troupe active. La règle actuelle, dans `tests/battle-guidance.test.mjs`, est un anneau cyan. Contre-épreuves : anneau blanc, cases grises.
+
+Défaut du jeu signalé, non corrigé : en anglais, le commandant « Paladin » s’affiche « Crusader ». Le dictionnaire `web/i18n-dictionary.json` traduit le mot français « Paladin » par « Crusader », et le nom anglais du moteur passe par cette même table. Le parcours vérifie donc le nom des troupes, pas encore celui du commandant.
+
+### `ui-screen-adapters`
+
+Six écrans à 320 × 568, 360 × 659, 568 × 280 et 716 × 279, en français et en anglais : héros, guilde des mages, taverne, victoire, connexion et campagne. Le parcours garde ce qui n’a pas d’autre contrôle : coins droits, aucun « Retour », taille du titre, onglet Armée et commandant bloqués pendant le déplacement d’un artefact. Il vérifie aussi 48 px et la place des commandes. Contre-épreuves : boutons arrondis, bouton « Retour », onglet Armée libre, commandant libre.
+
+En paysage, l’ancien parcours attendait 16 px pour tous les titres. Les feuilles actuelles donnent 16 px à la guilde et à la taverne, 14 px au héros (`hero-layout.css`), 18 px aux autres (`components.css`). Le parcours fixe ces valeurs. Les écrans cachés et les captures restent couverts par `material-screen-matrix`.
+
+### `new-game-in-session`
+
+Vrai moteur, jeu construit, 390 × 844. Le joueur quitte sa partie par le menu et retrouve le menu principal. La sauvegarde automatique reste proposée. Il choisit ensuite chacun des dix châteaux et « Random », la difficulté, puis cherche une carte. Il lance enfin une carte aléatoire de taille moyenne, à trois joueurs et avec un souterrain, et joue son premier jour. La page ne se recharge jamais. Le moteur confirme chaque choix.
+
+Défaut du jeu signalé, non corrigé : en paysage, le choix du château, de la carte ou de la sauvegarde est cassé. La bande de titre prend jusqu’à 70 % de la largeur, les noms sont coupés et « Back » sort de l’écran. La règle paysage de `.MuiDialog-paper`, dans `web/ui/reference-layout.css`, crée une bande droite mais ne place que les éléments `MuiDialogTitle`, `MuiDialogContent` et `MuiDialogActions`. Ce choix utilise `header`, `div` et `footer`. De plus, `inset:8px` avec une largeur de 100 % décale la fenêtre de 8 px dans les deux orientations. L’ancien parcours jouait la moitié des châteaux en paysage : cette partie attend la correction.
+
+Contre-épreuves : rechargement au retour au menu, châteaux non transmis au moteur, taille de carte ignorée.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -151,11 +189,11 @@ Aucun écart visuel : 26 suites de la matrice comparées avant et après en port
 | `audio-menu-layout` | périmé, remplacé par `game-menu-settings` (DOM) | serveur fixe ; réglage du son couvert par le test DOM |
 | `audio-webkit-repair` | encore utile, à réécrire | serveur fixe ; réparation du son après coupure dans le vrai WebKit |
 | `autocombat-magic` | périmé, remplacé par `mobile-battle-autocombat-timeout` (DOM), `autocombat-magic-native` (hors CI) | `goonkMobileState` n’est plus défini dans sa page réduite ; le parcours natif existe mais reste orphelin |
-| `background-resume` | encore utile, à réécrire | 120 s d’attente sans l’état voulu ; retour d’arrière-plan avec moteur réel. Partiel : `mobile-visibility-recovery` (DOM) |
+| `background-resume` | encore utile, en attente d’une décision | les navigateurs d’essai ne mettent jamais une page en arrière-plan. Il faut un script de page, que `check-browser-signals.mjs` refuse. Partiel : `mobile-visibility-recovery` (DOM) |
 | `badge-game` | périmé, remplacé par la règle du dépôt | même motif que `netlify-badge` |
 | `battle-accessibility` | périmé, remplacé par `mobile-and-battle-controls` (DOM) | caméra de départ passée en vue entière ; un toucher automatique ne la change plus |
 | `battle-commander-layout` | périmé, remplacé par `mobile-commander-dialog` (DOM), `compact-battle-controls` (hors CI) | panneau de combat refait `d1fca984`, `e8034fb5` |
-| `battle-guidance` | encore utile, à réécrire | 120 s sans l’état voulu ; aide de combat avec moteur réel |
+| `battle-guidance` | réécrit | voir « Encore utiles réécrits » |
 | `battle-last-spell` | périmé, remplacé par `spellbook-reuse` (DOM), `ui-widgets` (DOM) | rappel débranché de `mobile.mjs` par `1b7413be`, remplacé par le bouton « ↻ sort » ; `createBattleLastSpell` n’a plus d’appelant dans le jeu |
 | `battle-loss-settings` | périmé, remplacé par `game-menu-settings` (DOM), `battle-losses` (hors CI) | libellé devenu « Estimation des pertes et des soins » `bb60ad61` |
 | `boot-screen` | périmé, remplacé par `boot-screen` (DOM), `boot-screen-native` (hors CI) | couleur de fond attendue `rgb(18, 14, 28)`, aujourd’hui `rgb(36, 26, 16)` ; commit non isolé |
@@ -169,7 +207,7 @@ Aucun écart visuel : 26 suites de la matrice comparées avant et après en port
 | `creature-detail-actions` | encore utile, réécrit | la zone d’animation change quand les actions apparaissent ; aucun contrôle exécuté ne mesure cette zone |
 | `creature-family` | périmé, remplacé par `recruitment-families` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `a272cab2` |
 | `creature-inspection-landscape` | périmé, remplacé par `creature-presentation-details` (DOM), `material-screen-matrix` | un repère de la fiche n’existe plus (`null.getBoundingClientRect`) ; commit non isolé |
-| `creature-overlay-bounds` | encore utile, à réécrire | le panneau s’arrête 34 px au-dessus de la zone sûre ; mesure à refaire avec la règle actuelle |
+| `creature-overlay-bounds` | réécrit | voir « Encore utiles réécrits » |
 | `creature-purchase-composition` | périmé, remplacé par `creature-presentation-recruit` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `1f10c799` |
 | `creature-upgrade-layout` | périmé, remplacé par `army-upgrades-ui` (hors CI), `army-upgrades` (DOM) | même refonte `80f0105b`, `a272cab2` |
 | `eighth-town-widget` | périmé, remplacé par `town-portrait-paint` (DOM), `town-portrait-layout` (DOM) | serveur fixe ; huitième demeure couverte en DOM |
@@ -208,14 +246,14 @@ Aucun écart visuel : 26 suites de la matrice comparées avant et après en port
 | `mobile-review-regression` | périmé, remplacé par `hero-equipment` (hors CI), `material-screen-matrix` | onglets du héros `f195a366`, `71e91b21` |
 | `mobile-rotation` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `mobile-viewport` (DOM) | serveur fixe |
 | `mobile-settings-icons` | périmé, remplacé par `game-menu-settings` (DOM), `material-screen-matrix` | réglage de déplacement remplacé `9e79c4ba` |
-| `mobile-visual-refinement` | encore utile, à réécrire | une carte de choix du salon sort du cadre d’accessibilité mesuré ; cause non établie |
+| `mobile-visual-refinement` | réécrit | voir « Encore utiles réécrits » |
 | `mobile-wake-review` | encore utile, réécrit | encoche simulée par une règle `!important` ; le recouvrement signalé ne se reproduit pas dans la vraie page |
 | `modal-inventory` | périmé, remplacé par `modal-boundary` (hors CI), `ui-modal-boundary-paths` (DOM) | fermeture propre à l’inventaire remplacée par la fenêtre commune `70b6f8bf` |
 | `modal-landscape` | périmé, remplacé par `modal-boundary` (hors CI), `material-screen-matrix` | menu plus long et défilant depuis `bb60ad61` |
 | `modal-rail-chrome` | périmé, remplacé par `ui-rail-chrome` (DOM), `header-close-control` (hors CI) | bandeau refait `475abd4e`, `51663d7c`, `b3e5af32` |
 | `mouse-hover` | encore utile, à réécrire | serveur 8768 fixe ; survol à la souris sans autre contrôle exécuté trouvé |
 | `netlify-badge` | périmé, remplacé par la règle du dépôt | Netlify suspendu par le propriétaire ; lit `../../dist/game.html`, absent |
-| `new-game-in-session` | encore utile, à réécrire | seconde partie sans recharger la page, moteur réel ; `session-recovery` ne couvre pas l’enchaînement complet |
+| `new-game-in-session` | réécrit | voir « Encore utiles réécrits » |
 | `one-on-one` | encore utile, à réécrire | partie à deux joueurs sur serveur 8767 ; aucun contrôle exécuté ne joue ce duel |
 | `online-cheats-layout` | périmé, remplacé par `game-menu-session` (DOM), `online-lobby-match` (DOM) | cherche un texte absent dans la page (`null[1]`) ; codes de triche couverts en DOM |
 | `phone-shared-chrome` | périmé, remplacé par `material-screen-matrix`, `mage-guild` (DOM) | cherche un sélecteur de niveau, absent |
@@ -255,7 +293,7 @@ Aucun écart visuel : 26 suites de la matrice comparées avant et après en port
 | `tum-objects` | encore utile, à réécrire | fixtures et serveur absents ; objets de carte |
 | `tum-sorrow` | encore utile, à réécrire | fixtures et serveur absents ; sort Chagrin |
 | `ui-components` | périmé, remplacé par `header-close-control` (hors CI), `ui-screen-composition` (DOM) | exige un retour masqué ; les éléments inutiles sont maintenant démontés (`c57218cc`) |
-| `ui-screen-adapters` | encore utile, à réécrire | section de réglage visible dans une page réduite sans les feuilles du jeu ; cité par les contrôles qualité, à remettre au vert |
+| `ui-screen-adapters` | réécrit | voir « Encore utiles réécrits » |
 | `vertical-grid-cache` | périmé, remplacé par `battle-vertical-paint` (DOM) | compare à un module `baseline.mjs` non fourni ; cache couvert (« caches the grid layer… ») |
 | `wog-artifact-rebalance-layout` | périmé, remplacé par `hero-equipment-variants` (DOM) | commande hors de l’onglet ouvert depuis `f195a366` (cause supposée) ; rééquilibrage couvert en DOM |
 | `wog-campaign-army-layout` | périmé, remplacé par `hero-exchange-joining` (DOM) | fermeture envoie la commande 1 au lieu de 93, voulu par `23e0482b` |

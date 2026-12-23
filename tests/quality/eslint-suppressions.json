@@ -4431,20 +4431,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/battle-guidance-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 17
-    },
-    "playwright/no-raw-locators": {
-      "count": 8
-    }
-  },
   "work/browser-tests/battle-inspection-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 5
@@ -5052,23 +5038,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 12
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
-  "work/browser-tests/creature-overlay-bounds-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
     },
     "playwright/no-wait-for-selector": {
       "count": 1
@@ -7089,20 +7058,6 @@
       "count": 24
     }
   },
-  "work/browser-tests/mobile-visual-refinement-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 35
-    },
-    "playwright/no-raw-locators": {
-      "count": 49
-    }
-  },
   "work/browser-tests/modal-inventory-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 5
@@ -7276,17 +7231,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 3
-    }
-  },
-  "work/browser-tests/new-game-in-session-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 23
     }
   },
   "work/browser-tests/oblivion-overlay.mjs": {
@@ -8518,14 +8462,8 @@
     }
   },
   "work/browser-tests/ui-screen-adapters-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
     "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
+      "count": 1
     }
   },
   "work/browser-tests/vertical-battle-native-e2e.mjs": {

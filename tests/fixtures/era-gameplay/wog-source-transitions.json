@@ -1382,5 +1382,11 @@
       "c4988d18e02805d2055b4bca02cbd8fda3f6696c9ea61a8cad6436ef5bc76e98",
       "c314b452ff3d609a00d9fb1789153172300d77c3d3b5f22ef4a2b0e16b8c6c28"
     ]
+  },
+  "work/browser-tests/ui-screen-adapters-e2e.mjs": {
+    "current": "bf5ea81563b130ded0562961003278f552228c7e516907edcea39fbba7eec467",
+    "previous": [
+      "d276f8be2fb2023764595173b7124375c2f92fdf62573822ab2fbf1e4d4af2b7"
+    ]
   }
 }
