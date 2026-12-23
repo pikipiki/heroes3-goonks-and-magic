@@ -422,3 +422,10 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la carte et de la sauvegarde sont remises en ordre en paysage, et les noms du moteur ne sont plus retraduits. Aucun style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
 
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
+
+## Relais du 23 décembre, 11 h 15
+
+- **Delta :** fenêtres de choix lisibles en paysage, noms du moteur non retraduits, statistiques de troupes sans chevauchement. Preuve de couverture épinglée sur la qualification 51301109102.
+- **Validations :** qualification verte sur `5623e855`. Captures changées relues : recrutement, échange, armée du héros, campagnes vides, amélioration de créature.
+- **Reste :** matrice des parcours du joueur pour G1, réunion du lot G4, puis une version sans changement du jeu.
+- **Prochaine action :** suivre `pages.yml` sur ce commit.
