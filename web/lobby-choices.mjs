@@ -162,7 +162,7 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
      const node=c.querySelector(selector);
      if(node._sourceText===text)continue;
      node._sourceText=text;
-     if(label&&text===label)writeSelectionTitle(node,selection);else node.textContent=text;
+     if(selector==='strong'&&label&&text===label)writeSelectionTitle(node,selection);else node.textContent=text;
     }
     c.querySelector('button').disabled=s.disabled||!s.options.length;
     continue;

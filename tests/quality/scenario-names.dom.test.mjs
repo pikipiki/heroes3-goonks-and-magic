@@ -65,6 +65,15 @@ it('keeps the map name of the adventure card outside the translation', () => {
   expect(name.getAttribute('translate')).toBe('no')
 })
 
+it('keeps its own label translatable when a save has the same name', () => {
+  const { update } = mountLobby(mapField)
+  update({ mode: 'load', maps: [{ index: 0, name: 'Saved adventure' }] })
+  const names = card(/Saved adventure/u)
+    .getAllByText('Saved adventure')
+    .map((node) => node.getAttribute('translate'))
+  expect(names).toEqual([null, 'no'])
+})
+
 it('names the loaded save even when the list does not contain it', () => {
   const { update } = mountLobby(
     '<label>Map<select id="mobile-map-select"></select></label>',

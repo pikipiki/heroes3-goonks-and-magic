@@ -160,6 +160,8 @@ Le moteur n’envoie aucun pourcentage pour le chargement d’une aventure : auc
 
 Listes relues : navigation du jeu et de la carte, fort de la colline, bâtiments, choix du salon, cartes en ligne, accueil. Les autres listes du jeu remplacent tous leurs éléments à la fois et ne peuvent pas en doubler. Preuves : `src-ui-runtime-live-lists.dom.test.mjs` (neuf cas échouent sans la correction) et `save-names.dom.test.mjs`.
 
+Comparaison d’images avec la version précédente, Chromium et WebKit, français et anglais : 456 écrans de jeu, 224 de campagnes et 128 de chargement de campagne. Seuls changent le chargement d’une campagne et l’écran de reprise, où le nom de la sauvegarde n’est plus traduit. Cette comparaison a aussi montré un libellé resté en anglais quand la sauvegarde porte le même texte ; `web/lobby-choices.mjs` ne marque plus que le nom.
+
 Reste à faire dans un fichier réservé : `web/online-lobby.mjs`, ligne 201, affiche le nom de la carte ou de la sauvegarde sans `translate="no"`.
 
 ## Assertions renforcées le 23 décembre

@@ -1017,8 +1017,9 @@
     ]
   },
   "web/lobby-choices.mjs": {
-    "current": "1d70356f837c432e8cd7224c6596806befb76c72684ecb10422b831569b66f2e",
+    "current": "3220088d07657a2fd1a93ec606bf68b1cce77490f4dcd2b879111b4ee84ad196",
     "previous": [
+      "1d70356f837c432e8cd7224c6596806befb76c72684ecb10422b831569b66f2e",
       "cf41e4c674b04f7966e1ace751b7f41ad08e1bc1aab879e34774aca68e72acb8",
       "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d"
     ]
