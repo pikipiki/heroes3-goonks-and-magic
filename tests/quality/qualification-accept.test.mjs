@@ -29,6 +29,11 @@ import { readEvidencePin } from './qualification/reuse-rules.mjs'
 import { expectedImages, pagesComparisons } from './visual/matrix-plan.mjs'
 
 const workspace = fileURLToPath(new URL('../..', import.meta.url))
+const inherited = Object.fromEntries(
+  Object.entries(process.env).filter(
+    ([name]) => !/^(?:GITHUB|GOONK)_/u.test(name),
+  ),
+)
 const source = (path) => readFileSync(join(workspace, path), 'utf8')
 const pagesPath = '.github/workflows/pages.yml'
 const jobs = qualifiedParts(source('.github/workflows/qualify-lot.yml'))
@@ -114,7 +119,7 @@ function accept(suite, change = {}) {
   acceptQualifiedResults(
     root,
     {
-      ...process.env,
+      ...inherited,
       PATH: `${join(sandbox, 'bin')}:${process.env.PATH}`,
       FIXTURE_API: api,
       GITHUB_ACTIONS: 'true',
@@ -283,7 +288,7 @@ it('skips an accepted check only for the same packaged game', () => {
       {
         cwd: workspace,
         encoding: 'utf8',
-        env: { ...process.env, RUNNER_TEMP: runner },
+        env: { ...inherited, RUNNER_TEMP: runner },
       },
     )
   expect(check('packaged-game')).toMatchObject({

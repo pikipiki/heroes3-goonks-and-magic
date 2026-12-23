@@ -429,3 +429,11 @@ Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs no
 - **Validations :** qualification verte sur `5623e855`. Captures changées relues : recrutement, échange, armée du héros, campagnes vides, amélioration de créature.
 - **Reste :** matrice des parcours du joueur pour G1, réunion du lot G4, puis une version sans changement du jeu.
 - **Prochaine action :** suivre `pages.yml` sur ce commit.
+
+Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
+
+## Relais du 23 décembre, 11 h 35
+
+- **Constat :** la publication 51306201849 s’est arrêtée. `qualification-accept.test.mjs` héritait des variables `GOONK_*` et `GITHUB_*` du job, dont les changements visuels déclarés. Le jeu n’est pas en cause et le site n’a pas changé.
+- **Delta :** le test n’hérite plus de ces variables. Les huit règles de masquage bornées sont réunies, avec leur parcours.
+- **Prochaine action :** qualifier, puis publier avec la reprise des contrôles.
