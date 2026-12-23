@@ -753,3 +753,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Delta :** moteur 0.4.331 pour le second combat après un retour en ligne, appuis conservés quand le bouton bouge de 6 px au plus, journal des appuis dans les rapports d’échec, lecture de sauvegarde au moment où elle est complète.
 - **Validations locales :** 102 tests de liaison et 983 tests Node réussis.
 - **Reste :** qualifier ce lot, le publier, puis ouvrir P02. `menu-press.mjs` et `battle-controls.mjs` ont encore la tolérance d’un pixel.
+
+### 24 décembre 2026, 0 h 45 : la même tolérance pour les menus et la barre de combat
+
+- **Delta :** `web/menu-press.mjs` et `web/battle-controls.mjs` appellent `releasedOnSameButton`, exportée par `web/mobile-press.mjs`. Leurs boutons gardent l’appui s’ils bougent de 6 px au plus et sont refusés s’ils sont recouverts ou remplacés.
+- **Règle inchangée :** la carte, la vue double et les cases de combat gardent `sameTouchGeometry`.
+- **Tests :** `touch-drift.dom.test.mjs` applique les mêmes cas aux quatre protections, 75 au total ; 14 échouaient avant ce lot. Les trois modules sont à 100 %.
+- **Prochaine action :** reprendre les neuf parcours signalés dans `DEFAUTS-cartes-2026-12-23.md`.

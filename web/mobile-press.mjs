@@ -14,7 +14,7 @@ const largestDrift = 6
 function edgesOf({ left, top, width, height }) {
   return [left, top, left + width, top + height]
 }
-function releasedOnSameButton(button, before, { clientX, clientY }) {
+export function releasedOnSameButton(button, before, { clientX, clientY }) {
   if (!button.isConnected || button.disabled) return false
   const now = touchGeometry(button)
   if (now.revision !== before.revision) return false

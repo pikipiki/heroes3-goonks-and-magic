@@ -3372,7 +3372,7 @@
   },
   "web/battle-controls.mjs": {
     "id-length": {
-      "count": 3
+      "count": 2
     }
   },
   "web/battle-director.mjs": {
@@ -3728,7 +3728,7 @@
   },
   "web/menu-press.mjs": {
     "id-length": {
-      "count": 9
+      "count": 8
     }
   },
   "web/mithril-enhancements.mjs": {
