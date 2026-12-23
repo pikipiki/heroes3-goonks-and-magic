@@ -844,7 +844,13 @@
         ]
       },
       "failure": {
-        "missing": "Un échec pendant le chargement d’un scénario de campagne n’est vérifié par aucun test nommé."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-failures.dom.test.mjs",
+            "test": "lets the player start again when a scenario fails %s"
+          }
+        ]
       },
       "cancellation": {
         "proof": [
@@ -892,7 +898,13 @@
         ]
       },
       "failure": {
-        "missing": "Une vidéo d’introduction illisible n’est vérifiée par aucun test nommé."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-failures.dom.test.mjs",
+            "test": "continues past an introduction whose picture never comes"
+          }
+        ]
       },
       "cancellation": {
         "proof": [
@@ -1124,7 +1136,13 @@
         ]
       },
       "failure": {
-        "missing": "Une sauvegarde manuelle illisible n’est vérifiée que pour la reprise automatique."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-load-failure.dom.test.mjs",
+            "test": "gives the saved games back when the chosen one cannot be loaded"
+          }
+        ]
       },
       "cancellation": {
         "proof": [
@@ -1758,7 +1776,13 @@
         ]
       },
       "cancellation": {
-        "missing": "Fermer le chantier sans acheter n’est vérifié par aucun contrôle appelé."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-refusals.dom.test.mjs",
+            "test": "closes the shipyard without building a boat"
+          }
+        ]
       },
       "resume": {
         "notApplicable": "Le chantier se rouvre sans état conservé."
@@ -1778,27 +1802,39 @@
         "web/hill-fort-bridge.mjs"
       ],
       "success": {
-        "missing": "Aucun test appelé n’ouvre cet écran ; sa couverture vient d’une ancienne mesure reportée.",
-        "candidates": [
-          "work/browser-tests/hill-fort-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "test": "upgrades the chosen troops once the player confirms the quote"
+          }
         ]
       },
       "failure": {
-        "missing": "Le refus faute d’or n’est vérifié par aucun contrôle appelé.",
-        "candidates": [
-          "work/browser-tests/hill-fort-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "test": "refuses an upgrade that costs more than the player owns"
+          }
         ]
       },
       "cancellation": {
-        "missing": "Le départ sans achat n’est vérifié par aucun contrôle appelé.",
-        "candidates": [
-          "work/browser-tests/hill-fort-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "test": "leaves the fort without buying anything"
+          }
         ]
       },
       "resume": {
-        "missing": "La réponse tardive du moteur n’est vérifiée par aucun contrôle appelé.",
-        "candidates": [
-          "work/browser-tests/hill-fort-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "test": "waits for a late answer and gives the choice back after an interruption"
+          }
         ]
       },
       "engine": {
@@ -2308,7 +2344,13 @@
         ]
       },
       "cancellation": {
-        "missing": "Refuser une proposition ou une résurrection n’est vérifié que par la présence du bouton."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-refusals.dom.test.mjs",
+            "test": "lets the player decline the %s question"
+          }
+        ]
       },
       "resume": {
         "proof": [
@@ -3127,7 +3169,13 @@
         ]
       },
       "cancellation": {
-        "missing": "Renoncer à un placement préparé n’est vérifié par aucun contrôle appelé."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-renounced.dom.test.mjs",
+            "test": "starts the fight without playing a prepared placement"
+          }
+        ]
       },
       "resume": {
         "proof": [
@@ -3335,7 +3383,13 @@
         ]
       },
       "cancellation": {
-        "missing": "Renoncer à une cible de siège n’est vérifié par aucun contrôle appelé."
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-renounced.dom.test.mjs",
+            "test": "leaves a chosen wall section without firing at it"
+          }
+        ]
       },
       "resume": {
         "notApplicable": "La reprise est celle du combat, voir « Déplacer une troupe et attaquer »."
@@ -3827,14 +3881,11 @@
     "Créer une carte aléatoire / engine",
     "Jouer à plusieurs sur le même appareil / resume",
     "Jouer à plusieurs sur le même appareil / engine",
-    "Choisir et lancer une campagne / failure",
     "Choisir et lancer une campagne / engine",
-    "Suivre l’introduction d’une campagne / failure",
     "Suivre l’introduction d’une campagne / engine",
     "Répondre aux dialogues d’une campagne / engine",
     "Terminer une partie et enregistrer son score / engine",
     "Enregistrer la partie à la demande / engine",
-    "Charger une partie enregistrée / failure",
     "Supprimer la sauvegarde automatique / engine",
     "Ouvrir et fermer le menu du jeu / engine",
     "Couper et rétablir le son / engine",
@@ -3842,17 +3893,11 @@
     "Utiliser les codes de triche / engine",
     "Explorer la carte et la vue d’ensemble / engine",
     "Choisir un héros ou une ville / engine",
-    "Construire un bateau / cancellation",
     "Construire un bateau / engine",
-    "Améliorer ses troupes au fort de la colline / success",
-    "Améliorer ses troupes au fort de la colline / failure",
-    "Améliorer ses troupes au fort de la colline / cancellation",
-    "Améliorer ses troupes au fort de la colline / resume",
     "Améliorer ses troupes au fort de la colline / engine",
     "Équiper et ranger les artefacts / engine",
     "Échanger entre deux héros ou avec une garnison / engine",
     "Choisir une compétence au passage de niveau / engine",
-    "Gérer le compagnon / cancellation",
     "Gérer le compagnon / engine",
     "Recruter des créatures / engine",
     "Recruter toutes les créatures d’un coup / engine",
@@ -3865,11 +3910,9 @@
     "Utiliser le bâtisseur / engine",
     "Acheter des améliorations avec le mithril / engine",
     "Lancer un sort d’aventure / engine",
-    "Placer ses troupes avant le combat / cancellation",
     "Placer ses troupes avant le combat / engine",
     "Attendre, défendre ou battre en retraite / cancellation",
     "Attendre, défendre ou battre en retraite / engine",
-    "Attaquer ou défendre un château / cancellation",
     "Attaquer ou défendre un château / engine",
     "Se connecter au salon en ligne / engine",
     "Créer, rejoindre et régler une partie du salon / engine",

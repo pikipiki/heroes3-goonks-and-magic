@@ -439,3 +439,10 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 - **Validations :** tests de la matrice et de la reprise verts en local. Le job n’a encore tourné sur aucun runner.
 - **Prochaine action :** brancher les autres parcours déjà réécrits, avec leur durée mesurée.
 - **Commit :** les listes et leurs tests sont dans `ff3c8590`, les deux workflows dans le commit suivant. Partir du second.
+
+## États manquants des parcours, 23 décembre
+
+- **Delta :** onze manques comblés par cinq fichiers de tests DOM. Fort de la colline (réussite, refus faute d’or, départ, réponse tardive), chantier naval et compagnon refusés, campagne et introduction en échec, sauvegarde refusée, placement et cible de siège abandonnés. 44 manques restent. Aucun changement du jeu.
+- **Limite :** ces tests simulent les réponses du moteur. La preuve avec le vrai moteur reste une ligne à part. Pour le fort de la colline, ils visent l’écran, pas `hill-fort-bridge.mjs` qui le relie au moteur.
+- **Validations :** les cinq fichiers et la matrice sont verts en local. Couverture complète non remesurée.
+- **Prochaine action :** brancher les parcours du vrai moteur avec leur durée mesurée.
