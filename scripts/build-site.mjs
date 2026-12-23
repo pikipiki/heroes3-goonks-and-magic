@@ -36,7 +36,8 @@ if(fs.existsSync('game-data/manifest.json')){
  const base=visitBaseGame('game-data',(file,chunk,bytes)=>{if(isPackedMap(file))return;const target=path.join(dist,'assets/base',chunk.hash+'.bin');if(!fs.existsSync(target)){fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);}});
  for(const file of base.files)for(const chunk of file.chunks)chunk.url='./assets/base/'+chunk.hash+'.bin';
  packSmallAssets(base.files,file=>fs.readFileSync('game-data/chunks/'+file.chunks[0].hash+'.bin'),writePack,{limit:mapLimit,include:isPackedMap});
- manifest.files.unshift(...base.files);
+ const publicPaths=new Set(manifest.files.map(file=>file.path));
+ manifest.files.unshift(...base.files.filter(file=>!publicPaths.has(file.path)));
  manifest.requiresImport=false;manifest.bundledBase=true;
 }
 packSmallAssets(manifest.files,file=>fs.readFileSync(path.join(publicData,file.path)),writePack);

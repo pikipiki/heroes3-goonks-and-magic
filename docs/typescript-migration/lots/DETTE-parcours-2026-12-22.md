@@ -213,16 +213,18 @@ Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `m
 | `material-menu-lifecycle` | périmé | déjà réécrit dans la branche réunie, vérifié sous les deux moteurs |
 | `menu` | périmé : Chrome externe et anciens écrans | réécrit sur le vrai moteur |
 | `game-menu-dialog-native` | périmé : jeu servi à part et commandes internes | réécrit sur le vrai moteur |
-| `loading` | périmé : Chrome externe, attentes fixes et ancienne liste de cartes | réécrit sur le vrai jeu ; l’installation complète est longue, contrôle en cours |
+| `loading` | périmé : Chrome externe, attentes fixes et ancienne liste de cartes | **défaut du jeu** trouvé en le réécrivant, voir ci-dessous ; réécrit sur le vrai jeu |
 
 Autre défaut corrigé : la liste d’un sélecteur désactivé pendant qu’elle est ouverte restait affichée (`web/material-select.mjs`). Le nom automatique « Autosave » s’affiche « Sauvegarde automatique » en français ; un nom saisi par le joueur reste tel quel. Le nom de carte du salon en ligne n’est plus traduit par le navigateur.
 
-Contrôles : `town-buildings-readable`, `heroes-design-system`, `menu`, `game-menu-dialog-native`, `material-menu-lifecycle`, `recruit-variants-stretch`, `town-actions-menu` et `lobby-visual` passent trois fois de suite sous Chromium et WebKit. Contre-épreuves en échec comme prévu : ancien style des commandes de ville, règle d’animation retirée du catalogue, bâtiments sans image, une forme de recrue plus basse que les autres, code de construction retiré, sauvegarde manuelle coupée. Avec moins d’animations demandées, « Construire » passe de 0,12 s à 0 s. Les écrans `town-construction-list` en 320 et 430 px sont identiques avant et après : la fenêtre recouvre les commandes de la ville.
+Défaut du site publié : le catalogue des fichiers contenait deux versions des quatre cartes Goonk (`001` à `004`), celle de `maps/` et une plus ancienne venue de `game-data`. À chaque lancement, l’une remplaçait l’autre : environ 118 Ko retéléchargés et une version de carte différente d’un lancement à l’autre. `scripts/build-site.mjs` garde la version de `maps/`, et `scripts/verify-site.mjs` refuse maintenant un fichier en double. `game-data` n’est pas modifié.
+
+Contrôles : `town-buildings-readable`, `heroes-design-system`, `menu`, `game-menu-dialog-native`, `material-menu-lifecycle`, `recruit-variants-stretch`, `town-actions-menu`, `lobby-visual` et `loading` passent trois fois de suite sous Chromium et WebKit. Contre-épreuves en échec comme prévu : ancien style des commandes de ville, règle d’animation retirée du catalogue, bâtiments sans image, une forme de recrue plus basse que les autres, code de construction retiré, sauvegarde manuelle coupée, ancien catalogue avec les cartes en double. WebKit n’offre pas de stockage dans ces essais : `loading` y vérifie le mode temporaire. Avec moins d’animations demandées, « Construire » passe de 0,12 s à 0 s. Les écrans `town-construction-list` en 320 et 430 px sont identiques avant et après : la fenêtre recouvre les commandes de la ville.
 
 Soupçon non corrigé : ouvrir « Plus » en ville juste après une mise à jour laisse parfois le focus hors du menu. La cause supposée est le nouveau rendu des commandes dans `web/ui/action-dock.mjs`.
 
 ## Reprise
 
 - Fait : les parcours des trois premiers lots, puis les huit derniers parcours rouges.
-- En cours : trois passages de `loading`, installation complète de 758 Mo sous Chromium et mode temporaire sous WebKit.
-- Prochaine commande : `GOONK_TEST_ORIGIN=<site construit> node work/browser-tests/loading-e2e.mjs`.
+- En cours : rien.
+- Prochaine commande : `node tests/quality/lint.mjs`, puis choisir un parcours encore en dette dans la référence ESLint.

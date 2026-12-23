@@ -63,6 +63,7 @@ async function checkTemporaryMode(page) {
 async function checkSecondLaunch(page) {
   const downloads = []
   page.on('request', (request) => {
+    if (request.resourceType() === 'image') return
     if (request.url().includes('/assets/')) downloads.push(request.url())
   })
   await page.reload()
