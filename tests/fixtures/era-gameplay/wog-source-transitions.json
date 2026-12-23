@@ -631,8 +631,9 @@
     ]
   },
   "work/vcmi-wasm/lib/gameState/GameStatePackVisitor.cpp": {
-    "current": "611ecd6970272efccd99864bcfdfdeaecf79d64b2b8286efb7be1ba37b885f34",
+    "current": "1484466cb1233e1bbf51db782dedc3aec32d6470bb52f552c5c3059bb5ba3aaf",
     "previous": [
+      "611ecd6970272efccd99864bcfdfdeaecf79d64b2b8286efb7be1ba37b885f34",
       "9a9c53d3c3df37efbd7d7cbd859e62dbfcdd12f7626398dd08c93bd5a2d8b57a",
       "9764f3398786497e5b584005c29a157f1f43a59394024d1e1f71ead5bae57e58",
       "a8cbd4ca839f7a69008f887cd7b4a9e16ca32cb45ea1b5b6d6dd0a1c84e006f1",

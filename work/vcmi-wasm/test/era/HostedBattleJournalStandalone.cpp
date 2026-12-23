@@ -7,7 +7,7 @@ using namespace hosted_battle;
 
 static Journal journal()
 {
-	return {{1, 42, 7, 8, 1, 0}, "3:12:900", {{1, {std::byte{0}, std::byte{255}}}, {9, {std::byte{10}}}}};
+	return {{1, 42, 7, 8, 1, 0, 3}, "3:12:900", {{1, {std::byte{0}, std::byte{255}}}, {9, {std::byte{10}}}}};
 }
 
 static const std::string turn = "\nGOONK-TURN/1 1 6\n";

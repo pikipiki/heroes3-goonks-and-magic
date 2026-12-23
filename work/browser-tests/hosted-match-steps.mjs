@@ -36,7 +36,8 @@ export const seatOf = ({ currentPlayer, day, resources, heroName }) => ({
   heroName,
 })
 
-export async function createMatch(game, host) {
+const invitation = 'Share this code with your guests'
+export async function createMatch(game, host, message = invitation) {
   const { page } = game
   await openHostedMatches(game)
   await button(page, 'Create new game').tap()
@@ -44,7 +45,7 @@ export async function createMatch(game, host) {
     timeout: catalogueLimit,
   })
   await button(page, 'Create match and get code').tap()
-  await page.getByText('Share this code with your guests').waitFor()
+  await page.getByText(message).waitFor()
   assert.equal(
     await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
     host.roomCode,

@@ -25,6 +25,7 @@ struct HeroStep
 	int y = 0;
 	int z = 0;
 	int transit = 0;
+	int battle = 0;
 
 	bool operator==(const HeroStep &) const = default;
 };
@@ -61,7 +62,7 @@ struct Journal
 	{
 		std::ostringstream text;
 		text << prefix << step.seat << ' ' << step.hero << ' ' << step.x << ' ' << step.y << ' ' << step.z << ' '
-			<< step.transit << ' ' << situation << ' ' << orders.size();
+			<< step.transit << ' ' << step.battle << ' ' << situation << ' ' << orders.size();
 		for(const auto & order : orders)
 			text << ' ' << order.client << ' ' << toHex(order.message);
 		return text.str();
@@ -88,7 +89,7 @@ private:
 		Journal journal;
 		auto & step = journal.step;
 		std::size_t count = 0;
-		if(!(fields >> step.seat >> step.hero >> step.x >> step.y >> step.z >> step.transit >> journal.situation >> count)
+		if(!(fields >> step.seat >> step.hero >> step.x >> step.y >> step.z >> step.transit >> step.battle >> journal.situation >> count)
 			|| count > largest)
 			return std::nullopt;
 		for(std::size_t index = 0; index < count; ++index)

@@ -20,6 +20,7 @@ import { unpackBaseGame } from '../../scripts/base-game.mjs'
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const catalogueStart = 'GOONK_SCENARIOS '
 const listening = 'Hosted match listening'
+const computerReady = 'GOONK_AI_READY'
 const gatewayKeyBytes = 32
 const journalLength = 20
 const longestStart = 120_000
@@ -97,7 +98,7 @@ function packet(text) {
   return Buffer.concat([header, Buffer.from(text)])
 }
 
-async function untilListening(child, journal) {
+async function untilAnnounced(child, journal, announcement) {
   const lines = createInterface({ input: child.stdout })
   createInterface({ input: child.stderr }).on('line', (line) =>
     journal.push(line),
@@ -105,12 +106,12 @@ async function untilListening(child, journal) {
   const ready = new Promise((resolve, reject) => {
     lines.on('line', (line) => {
       journal.push(line)
-      if (line.includes(listening)) resolve()
+      if (line.includes(announcement)) resolve()
     })
     child.once('exit', (code) =>
       reject(
         new Error(
-          `The match server left with ${code}\n${journal.slice(-journalLength).join('\n')}`,
+          `${child.spawnfile} left with ${code}\n${journal.slice(-journalLength).join('\n')}`,
         ),
       ),
     )
@@ -119,12 +120,22 @@ async function untilListening(child, journal) {
   await Promise.race([
     ready,
     once(signal, 'abort').then(() => {
-      throw new Error('The match server never listened')
+      throw new Error(`${child.spawnfile} never said ${announcement}`)
     }),
   ])
 }
 
-export function openNativeMatchServer(program, { scenario } = {}) {
+async function stopChild(child) {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return
+  child.kill('SIGCONT')
+  child.kill()
+  await once(child, 'exit')
+}
+
+export function openNativeMatchServer(
+  program,
+  { scenario, computerClient } = {},
+) {
   const folder = mkdtempSync(path.join(tmpdir(), 'goonk-match-server-'))
   const key = randomBytes(gatewayKeyBytes).toString('base64url')
   const checkpoint = path.join(folder, folders.data, 'Saves/Hosted-Turn.vsgm1')
@@ -171,8 +182,17 @@ export function openNativeMatchServer(program, { scenario } = {}) {
         { env, stdio: ['ignore', 'pipe', 'pipe'] },
       )
       running = { child, port }
-      await untilListening(child, journal)
+      await untilAnnounced(child, journal, listening)
+      if (!computerClient) return
+      running.computer = spawn(
+        computerClient,
+        ['--hosted-ai-port', String(port)],
+        { env, stdio: ['ignore', 'pipe', 'pipe'] },
+      )
+      await untilAnnounced(running.computer, journal, computerReady)
     },
+    pauseComputer: () => running.computer.kill('SIGSTOP'),
+    wakeComputer: () => running.computer.kill('SIGCONT'),
     join(seat) {
       const stream = connect(running.port, '127.0.0.1')
       stream.setNoDelay(true)
@@ -181,11 +201,10 @@ export function openNativeMatchServer(program, { scenario } = {}) {
     },
     async stop() {
       if (!running) return
-      const { child } = running
+      const { child, computer } = running
       running = undefined
-      if (child.exitCode !== null) return
-      child.kill()
-      await once(child, 'exit')
+      await stopChild(computer)
+      await stopChild(child)
     },
     remove: () => rmSync(folder, { recursive: true, force: true }),
   }

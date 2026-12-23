@@ -1,5 +1,7 @@
 import { mapName } from './native-game.mjs'
 
+const tile = 32
+
 export const castle = {
   subtype: 'core:castle',
   template: { animation: 'AVCCAST0.DEF' },
@@ -53,11 +55,25 @@ export async function startAdventure(game) {
   await actionsOf(page).waitFor()
 }
 
-export async function reachPlacement(game) {
+export function pointTo(column, row) {
+  return ({ mapOverview: { view, viewport } }) => {
+    const middle = {
+      column: viewport.x + Math.ceil((view.w / 2 - tile / 2) / tile),
+      row: viewport.y + Math.ceil((view.h / 2 - tile / 2) / tile),
+    }
+    return [
+      view.x + view.w / 2 + (column - middle.column) * tile,
+      view.y + view.h / 2 + (row - middle.row) * tile,
+      4,
+    ]
+  }
+}
+
+export async function reachPlacement(game, target = () => [433, 281, 4]) {
   await game.command(29, 3)
   await game.command(6)
   await game.settle()
-  await game.prepare({ pointer: [433, 281, 4] })
+  await game.prepare({ pointer: target(game.state()) })
   await game.reach('The path', ({ hasPath }) => hasPath)
   await game.command(2)
   await game.reach('The battle', ({ mode }) => mode === 'battle')

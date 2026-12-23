@@ -172,6 +172,7 @@ protected:
 			throw std::runtime_error("Invalid hosted battle marker");
 
 		resuming = true;
+		gh->gs->nextBattleID = BattleID(saved.step.battle);
 		gh->moveHero(heroId, destination, EMovementMode::STANDARD, saved.step.transit != 0, seat);
 		for(const auto & order : saved.orders)
 			obey(order);
@@ -205,7 +206,8 @@ public:
 		try
 		{
 			saveState(savePath("Hosted-Battle.tmp"));
-			journal = hosted_battle::Journal{{seat.getNum(), hero.getNum(), destination.x, destination.y, destination.z, transit}, {}, {}};
+			const auto battle = gh->gameState().nextBattleID.getNum();
+			journal = hosted_battle::Journal{{seat.getNum(), hero.getNum(), destination.x, destination.y, destination.z, transit, battle}, {}, {}};
 			logGlobal->info("Saved the state before a possible battle in %d ms", elapsed(began));
 		}
 		catch(const std::exception & error)

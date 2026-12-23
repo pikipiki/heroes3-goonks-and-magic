@@ -3554,6 +3554,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-battle-steps.mjs": {
+    "evidence": "work/browser-tests/hosted-battle-return-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-castles-proof-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3571,6 +3576,11 @@
   },
   "work/browser-tests/hosted-code-copy-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-computer-battle-native-e2e.mjs": {
+    "evidence": "docs/typescript-migration/lots/SESSION-2026-12-23-multijoueur.md (manual run); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
