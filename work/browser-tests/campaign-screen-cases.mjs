@@ -167,9 +167,10 @@ async function assertCampaignSetup(page, screen) {
   }
   if (screen === 'campaign-setup-loading') {
     const published = process.env.UI_MATRIX_CAPTURE_SOURCE === 'reference'
-    const bar = (name) => page.getByRole('progressbar', { name }).waitFor()
-    await bar(/^(Loading adventure…|Chargement de l’aventure…)$/)
-    if (!published) await bar(/^(Starting scenario|Démarrage du scénario)$/)
+    const bars = page.getByRole('progressbar')
+    const name = /^(Loading adventure…|Chargement de l’aventure…)$/
+    await page.getByRole('progressbar', { name }).waitFor()
+    if (!published) assert.equal(await bars.count(), 1)
     assert.equal(await panel.locator('[data-campaign-start]').count(), 0)
     return
   }

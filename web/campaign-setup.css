@@ -25,7 +25,6 @@
 #mobile-app .campaign-bonuses [aria-pressed=true]{border:3px ridge #e7c47a}
 #mobile-app .campaign-interlude{min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:12px}
 #mobile-app .campaign-video{display:block;width:100%;height:65%;min-height:120px}
-#mobile-app .campaign-interlude [role=progressbar]{width:min(100%,420px);flex:none}
 #mobile-app .campaign-interlude p{font-size:var(--ui-type-body1);line-height:1.4}
 @container goonk-viewport (orientation:landscape){#mobile-app .campaign-body{grid-template-columns:minmax(0,1fr) minmax(260px,1.4fr);grid-template-rows:minmax(0,1fr)}#mobile-app .campaign-regions{border-bottom:0;border-right:2px ridge #ad8e50}#mobile-app .campaign-setup>header{padding:5px 10px}#mobile-app .campaign-setup h1{font-size:var(--ui-type-titleSmall)}#mobile-app .campaign-setup>footer{flex-direction:row;align-items:center;justify-content:space-between}#mobile-app .campaign-setup>footer .primary{width:45%}#mobile-app .campaign-setup>footer p{max-width:50%}}
 
