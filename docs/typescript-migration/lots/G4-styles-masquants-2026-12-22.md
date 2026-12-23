@@ -511,3 +511,10 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Version du serveur hébergé, à mettre à jour :** le serveur de partie déployé séparément suit une révision du moteur de novembre, antérieure aux changements du format d’enregistrement de décembre. `HostedRestoreServer.h` refuse une page de version différente. Déduit des sources, non essayé en production.
 - **Appui traversant, non corrigé :** sur le menu multijoueur, un seul appui sur « Serveur dédié » active aussi ce qui apparaît sous le doigt. À 844 × 390, la fenêtre se referme aussitôt dans Chromium et WebKit ; à 390 × 844 dans WebKit, la création s’ouvre. L’ouverture se fait au relâchement et le clic qui suit tombe dans la fenêtre. Constaté avec des appuis simulés sur la version précédente du jeu, pas sur un vrai téléphone. Le parcours joue donc à 768 × 1024.
 - **Prochaine action :** qualifier la branche et relever la durée des huit parties, dont `hosted-1` sans cache.
+
+## Marche instable dans les parcours de services, 23 décembre
+
+- **Cause, dans le parcours :** avec le réglage d’origine, toucher la carte suffit et le jeu part aussitôt. Le parcours touchait ensuite « Move ». Sur un trajet d’un pas, le héros arrivait parfois avant, et le bouton était déjà grisé. Les traces montrent un ordre de marche automatique et une arrivée normale dans les dix échecs relevés.
+- **Correction :** `playServices` décoche « One-click movement » dans les réglages, comme un joueur. Le trajet reste affiché jusqu’à « Move ». Aucun délai, aucune relance, aucun changement du jeu.
+- **Preuves, moteur 0.4.323 en ligne :** dix-huit parcours simultanés donnaient dix échecs ; 54 essais sur 54 passent maintenant sous cette charge dans Chromium. WebKit passe trois fois, `hero-growth` et `town-purchases` une fois par navigateur.
+- **Reste :** six autres parcours touchent aussi « Move » après la carte : `builder`, `battle-performance`, `battle-target-picker`, `retreat`, `siege-victory` et `town-war-machine-residency`. Leur risque est déduit du code, sans échec observé dans ce lot.

@@ -17,6 +17,17 @@ async function enableOption({ page }, option) {
   await choice.getByRole('radio', { name: 'On', exact: true }).tap()
 }
 
+async function separateRouteAndMove({ page }) {
+  const button = (scope, name) =>
+    scope.getByRole('button', { name, exact: true })
+  await button(page, 'Game menu').tap()
+  await button(page.getByRole('dialog'), 'Settings').tap()
+  const settings = page.getByRole('dialog', { name: 'Settings' })
+  await settings.getByLabel('One-click movement', { exact: true }).uncheck()
+  await button(settings, 'Close').tap()
+  await settings.waitFor({ state: 'hidden' })
+}
+
 export async function playServices(
   { name, objects, water, option, viewport },
   play,
@@ -37,6 +48,7 @@ export async function playServices(
     await journey.page.getByRole('button', { name: 'Options WoG' }).tap()
     await enableOption(journey, option)
     await beginAdventure(journey)
+    await separateRouteAndMove(journey)
     await play(journey)
     assert.deepEqual(journey.errors, [], 'No error in the game')
   } catch (error) {
