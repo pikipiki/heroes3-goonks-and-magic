@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { expectedImages, isMatrixSuite } from './visual/matrix-plan.mjs'
 
 export const repository = 'example/fixture'
@@ -84,3 +86,14 @@ export const qualificationJobs = [
   { name: 'reconcile', conclusion: 'success' },
   { name: 'Every screen was compared once', conclusion: 'success' },
 ]
+
+export const inherited = Object.fromEntries(
+  Object.entries(process.env).filter(
+    ([name]) => !/^(?:GITHUB|GOONK)_/u.test(name),
+  ),
+)
+
+export const write = (path, text) => {
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, text)
+}

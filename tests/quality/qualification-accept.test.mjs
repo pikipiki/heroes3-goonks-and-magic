@@ -18,11 +18,13 @@ import {
   checkRecords,
   comparisonRecords,
   fingerprint,
+  inherited,
   qualificationJobs,
   qualificationRun,
   qualifiedParts,
   reference,
   repository,
+  write,
 } from './qualification-fixtures.mjs'
 import { acceptQualifiedResults } from './qualification/accept-results.mjs'
 import { readEvidencePin } from './qualification/reuse-rules.mjs'
@@ -53,10 +55,6 @@ let artifacts
 
 const git = (...args) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
-const write = (path, text) => {
-  mkdirSync(dirname(path), { recursive: true })
-  writeFileSync(path, text)
-}
 const commit = (message) => {
   git('add', '.')
   git('commit', '-qm', message)
@@ -119,7 +117,7 @@ function accept(suite, change = {}) {
   acceptQualifiedResults(
     root,
     {
-      ...process.env,
+      ...inherited,
       PATH: `${join(sandbox, 'bin')}:${process.env.PATH}`,
       FIXTURE_API: api,
       GITHUB_ACTIONS: 'true',
@@ -294,7 +292,7 @@ it('skips an accepted check only for the same packaged game', () => {
       {
         cwd: workspace,
         encoding: 'utf8',
-        env: { ...process.env, RUNNER_TEMP: runner },
+        env: { ...inherited, RUNNER_TEMP: runner },
       },
     )
   expect(check('packaged-game')).toMatchObject({
