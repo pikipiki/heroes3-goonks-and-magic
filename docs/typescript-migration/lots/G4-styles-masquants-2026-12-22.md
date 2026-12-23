@@ -241,7 +241,7 @@ Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et ag
 
 ## Parcours navigateur réécrits, 22 décembre
 
-Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md). Le 23 décembre, les six anciens parcours rouges sont réécrits et sept défauts d’écran corrigés, dont un héros affiché deux fois et une erreur React à chaque achat, ces deux derniers maintenant corrigés à la source pour toutes les listes et tous les boutons créés par le jeu ; les modules modifiés gardent une couverture de 100 %.
+Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md). Le 23 décembre, les six anciens parcours rouges sont réécrits et sept défauts d’écran corrigés, dont un héros affiché deux fois et une erreur React à chaque achat, ces deux derniers maintenant corrigés à la source pour toutes les listes et tous les boutons créés par le jeu ; les modules modifiés gardent une couverture de 100 %. Les huit derniers parcours rouges sont ensuite traités et trois défauts d’écran corrigés : largeur des commandes de la ville, animations réduites, liste ouverte d’un sélecteur désactivé. Un quatrième touchait le site publié : quatre cartes en double, retéléchargées à chaque lancement.
 
 La publication 51169647291 a cinq contrôles verts sur six. L’essai de la taverne cherchait le bouton « Plus », alors que « Fiche » s’affiche maintenant seule. L’essai de transfert appuyait sur « Tout vers » avant que le panneau affiche la fin du déplacement, et l’appui était ignoré. Les deux essais suivent l’écran affiché. Reste : suivre la nouvelle publication, puis qualifier les lots réunis.
 
@@ -355,3 +355,9 @@ Boutons recouverts et noms de campagnes, sur la même branche :
 Changement visible : l’écran `campaigns` en français, suite `gameplay`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
 
 Construire n’ouvre plus la liste des catégories sous le doigt, et le nom du mithril sans icône tient dans sa rangée jusqu’à 374 px.
+
+Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois minuteries de moins, 34 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec trois défauts corrigés : « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
+
+Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
+
+Le test des noms de campagnes lit le dictionnaire depuis son propre dossier : il passe quel que soit le dossier de lancement.

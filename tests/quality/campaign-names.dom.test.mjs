@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -41,7 +42,9 @@ it('keeps campaign and scenario names while the game words follow the language',
     'fetch',
     vi.fn(async (address) => {
       const file = new URL(address).pathname.split('/').at(-1)
-      return new Response(await readFile(`web/${file}`))
+      return new Response(
+        await readFile(resolve(import.meta.dirname, '../../web', file)),
+      )
     }),
   )
   await import('../../web/mobile.mjs')

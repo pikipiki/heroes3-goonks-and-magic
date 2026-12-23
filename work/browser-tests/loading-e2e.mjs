@@ -1,4 +1,103 @@
-import {chromium} from 'playwright-core';import fs from 'node:fs';import assert from 'node:assert/strict';
-const b=await chromium.connectOverCDP('http://127.0.0.1:9224'),c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));const dir='../../outputs',report={};
-await c.route('**/assets/**',async route=>{await new Promise(r=>setTimeout(r,40));await route.continue();});
-try{const started=Date.now();await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8767/game.html?mobile=1');await p.waitForFunction(()=>document.querySelectorAll('#asset-loading li').length===8);await p.waitForTimeout(500);report.loading=await p.locator('#asset-loading').innerText();assert(report.loading.includes('fichiers restants'));assert(report.loading.includes('/s'));assert.equal(await p.locator('#asset-loading li').count(),8);await p.screenshot({path:dir+'/loading-portrait.png'});await p.setViewportSize({width:844,height:390});await p.waitForTimeout(300);await p.screenshot({path:dir+'/loading-landscape.png'});assert(await p.locator('#asset-loading progress').isVisible());await p.waitForFunction(()=>window.goonkMobileState?.mode==='menu',null,{timeout:180000});report.coldMs=Date.now()-started;report.cold=await p.evaluate(()=>goonkCacheStats);assert(report.cold.downloaded>500000000);await p.getByRole('button',{name:'Nouvelle aventure',exact:true}).click();await p.waitForFunction(()=>goonkMobileState.maps?.length);const map=(await p.evaluate(()=>goonkMobileState.maps)).find(m=>m.name.includes('Château Goonk'));await p.locator('#mobile-map-select').selectOption(String(map.index));await p.getByRole('button',{name:'Commencer',exact:true}).click();await p.waitForFunction(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName,null,{timeout:60000});assert.deepEqual(errors,[]);await p.reload();await p.waitForFunction(()=>window.goonkCacheStats,null,{timeout:60000});report.warm=await p.evaluate(()=>goonkCacheStats);assert.equal(report.warm.downloaded,0);assert.equal(report.warm.reused,report.warm.files);console.log(JSON.stringify(report));}catch(e){report.failure=e.stack;report.errors=errors;console.error(e.stack);await p.screenshot({path:dir+'/loading-failure.png'});process.exitCode=1;}finally{fs.writeFileSync(dir+'/loading-e2e.json',JSON.stringify(report,null,2));await c.close();await b.close();}
+import assert from 'node:assert/strict'
+import { chromium, webkit } from 'playwright-core'
+import { assertInside } from './engine-bridge-fixture.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const longestInstall = 900_000
+const assets = '**/assets/**'
+const menuButton = (page) =>
+  page.getByRole('button', { name: 'New adventure', exact: true })
+
+async function holdDownloads(page) {
+  const { promise, resolve } = Promise.withResolvers()
+  await page.route(assets, async (route) => {
+    await promise
+    await route.continue()
+  })
+  return async () => {
+    resolve()
+    await page.unroute(assets, { behavior: 'wait' })
+  }
+}
+
+async function assertVisible(page, size, parts) {
+  await page.setViewportSize(size)
+  for (const part of parts) {
+    await part.scrollIntoViewIfNeeded()
+    const screen = { x: 0, y: 0, ...size }
+    assertInside(await part.boundingBox(), screen, 'The progress is visible')
+  }
+}
+
+async function checkInstallation(page) {
+  const progress = page.getByRole('region', { name: 'Loading game' })
+  const rows = progress.getByRole('listitem')
+  await rows.nth(7).waitFor()
+  assert.equal(await rows.count(), 8, 'Eight files download together')
+  for (const row of await rows.allInnerTexts())
+    assert.match(row, /\S+\s+\d+ % · .+ \/ .+ · .+\/s/u)
+  const parts = [
+    progress.getByRole('heading', { name: 'Downloading game' }),
+    progress.getByRole('progressbar', { name: 'Overall progress' }),
+    progress.getByText(/\/s · .+ files remaining out of .+ · 8 in progress/u),
+  ]
+  await assertVisible(page, portrait, parts)
+  await assertVisible(page, landscape, parts)
+}
+
+async function checkTemporaryMode(page) {
+  const name = 'Loading game data in temporary mode…'
+  const parts = [
+    page.getByText('Step 2 of 2', { exact: true }),
+    page.getByRole('progressbar', { name }),
+    page.getByText(/% · .+ downloaded$/u),
+  ]
+  for (const part of parts) await part.waitFor()
+  await assertVisible(page, portrait, parts)
+  await assertVisible(page, landscape, parts)
+}
+
+async function checkSecondLaunch(page) {
+  const downloads = []
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image') return
+    if (request.url().includes('/assets/')) downloads.push(request.url())
+  })
+  await page.reload()
+  await menuButton(page).waitFor()
+  assert.deepEqual(downloads, [], 'The second launch downloads nothing')
+}
+
+async function checkLoading(engine, { installs }) {
+  const browser = await engine.launch()
+  const context = await browser.newContext({
+    viewport: portrait,
+    hasTouch: true,
+    bypassCSP: true,
+    serviceWorkers: 'block',
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(longestInstall)
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  try {
+    await silenceTestAudio(page)
+    const release = await holdDownloads(page)
+    await page.goto(`${origin}/game.html?mobile=1`)
+    await (installs ? checkInstallation(page) : checkTemporaryMode(page))
+    await release()
+    await menuButton(page).waitFor()
+    if (installs) await checkSecondLaunch(page)
+    assert.deepEqual(errors, [])
+  } finally {
+    await browser.close()
+  }
+}
+
+await checkLoading(chromium, { installs: true })
+console.log('PASS chromium installation, menu, second launch without download')
+await checkLoading(webkit, { installs: false })
+console.log('PASS webkit temporary mode without storage, menu')

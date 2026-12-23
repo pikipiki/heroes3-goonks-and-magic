@@ -16,5 +16,5 @@ export function createMaterialSelects(root){
    }
    records.set(select,record);record.sync();
   }
- },close(){for(const record of records.values())record.host.querySelector('[role=combobox]')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));}};
+ },close(){for(const record of records.values())document.getElementById(record.host.querySelector('[role=combobox]')?.getAttribute('aria-controls'))?.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));}};
 }

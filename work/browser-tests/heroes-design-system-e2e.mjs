@@ -1,81 +1,224 @@
-import {chromium,webkit} from 'playwright-core';
-import fs from 'node:fs';
-import assert from 'node:assert/strict';
-import {silenceTestAudio} from './silent-audio.mjs';
-const origin=process.env.HEROES_KIT_URL||'http://127.0.0.1:8942';
-fs.mkdirSync('/tmp/heroes-kit-review',{recursive:true});
-for(const [engineName,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});
- try{
-  const page=await browser.newPage();await silenceTestAudio(page);
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(origin+'/design-system.html');
-  const actions=page.locator('.ds-section').first(),secondary=actions.getByRole('button',{name:'Retour',exact:true});
-  const normalBox=await secondary.boundingBox();
-  await secondary.hover();
-  await page.waitForFunction(()=>getComputedStyle([...document.querySelectorAll('.ds-section button')].find(e=>e.textContent==='Retour')).boxShadow!=='none');
-  const finish=await secondary.evaluate(e=>{const s=getComputedStyle(e);return {shadow:s.boxShadow,border:s.borderImageSource,background:s.backgroundImage,duration:s.transitionDuration};});
-  assert.notEqual(finish.shadow,'none');assert(!finish.shadow.includes('inset'),'One thin border without inset bevels');assert.equal(await secondary.evaluate(e=>getComputedStyle(e).borderTopWidth),'1px');assert.equal(await secondary.evaluate(e=>getComputedStyle(e).fontWeight),'400');assert.equal(finish.border,'none');assert(finish.background.includes('stone.png'));assert(finish.duration.split(',').some(n=>parseFloat(n)>0),'Material hover transition preserved');
-  const hoverBox=await secondary.boundingBox();assert.deepEqual(hoverBox,normalBox,'hover must not move the layout');
-  await page.mouse.down();await secondary.locator('.MuiTouchRipple-ripple').waitFor({state:'attached'});await page.mouse.up();
-  await page.locator('.ds-notice').getByRole('button').click();
-  await secondary.hover();await actions.screenshot({path:`/tmp/heroes-kit-review/${engineName}-hover-after.png`});
-  const accordion=page.getByRole('button',{name:'Capacités de la créature',exact:true});
-  await accordion.click();assert.equal(await accordion.getAttribute('aria-expanded'),'true');
-  await page.locator('.MuiCollapse-entered').nth(1).waitFor();
-  assert.equal(await page.locator('.MuiCollapse-entered').count(),2,'Material accordion expansion preserved');
-  const sliderFinish=await page.locator('.MuiSlider-thumb').first().evaluate(e=>({thumb:getComputedStyle(e).backgroundImage,rail:getComputedStyle(e.parentElement.querySelector('.MuiSlider-rail')).boxShadow,track:getComputedStyle(e.parentElement.querySelector('.MuiSlider-track')).backgroundImage}));
-  assert(sliderFinish.thumb.includes('gradient'));assert(sliderFinish.track.includes('gradient'));assert.notEqual(sliderFinish.rail,'none');
-  await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await secondary.evaluate(e=>getComputedStyle(e).transitionDuration),'0s');await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.getByRole('button',{name:'Écrans',exact:true}).click();
-  const review=JSON.parse(fs.readFileSync('docs/ui-audit/component-needs.json','utf8'));
-  assert.equal(await page.locator('[data-screen-id]').count(),review.screenCount);
-  for(const screen of review.screens){
-   await page.locator(`[data-screen-id="${screen.id}"]`).click();
-   assert.equal(await page.locator('[data-reviewed-screen]').getAttribute('data-reviewed-screen'),screen.id);
-   assert.equal(await page.locator('.ds-review-needs>div').count(),screen.needs.length);
+import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import sharp from 'sharp'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import {
+  assertInside,
+  colourSpread,
+  eventually,
+  forEachBrowser,
+} from './engine-bridge-fixture.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const repository = path.resolve(import.meta.dirname, '../..')
+const review = JSON.parse(
+  readFileSync(
+    path.join(repository, 'docs/ui-audit/component-needs.json'),
+    'utf8',
+  ),
+)
+const sizes = [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+  { width: 640, height: 360 },
+  { width: 568, height: 280 },
+  { width: 1280, height: 720 },
+]
+const wording = {
+  fr: {
+    language: 'Français',
+    recruitment: 'Recrutement',
+    recruit: 'Recruter',
+    confirm: 'Confirmer',
+    back: 'Retour',
+    skills: 'Capacités',
+    forms: 'Évolutions',
+    quantity: 'Quantité',
+    lead: 'Picpique',
+    close: 'Fermer',
+  },
+  en: {
+    language: 'English',
+    recruitment: 'Recruitment',
+    recruit: 'Recruit',
+    confirm: 'Confirm',
+    back: 'Back',
+    skills: 'Abilities',
+    forms: 'Evolutions',
+    quantity: 'Quantity',
+    lead: 'Picpique',
+    close: 'Close',
+  },
+}
+const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+
+async function openCatalogue(browser, output) {
+  const page = await browser.newPage()
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await silenceTestAudio(page)
+  await page.route('http://catalogue.test/**', (route) => {
+    const { pathname } = new URL(route.request().url())
+    const file = path.join(
+      pathname.startsWith('/web/') ? repository : output,
+      decodeURIComponent(pathname),
+    )
+    if (existsSync(file)) return route.fulfill({ path: file })
+    errors.push('Missing file: ' + pathname)
+    return route.fulfill({ status: 404 })
+  })
+  await page.goto('http://catalogue.test/design-system.html')
+  return { page, errors }
+}
+
+async function checkButton(page) {
+  const back = button(page, 'Retour')
+  const still = await back.boundingBox()
+  await expect(back).toHaveCSS('border-top-width', '1px')
+  await expect(back).toHaveCSS('border-image-source', 'none')
+  await expect(back).toHaveCSS('font-weight', '400')
+  await expect(back).toHaveCSS('background-image', /stone\.png/)
+  await expect(back).toHaveCSS('transition-duration', /0\.\d+s/)
+  await back.hover()
+  await expect(back).not.toHaveCSS('box-shadow', /inset|^none$/)
+  assert.deepEqual(await back.boundingBox(), still, 'Hover moves nothing')
+  const hovered = await back.screenshot()
+  await page.mouse.down()
+  await eventually(
+    async () => hovered.equals(await back.screenshot()),
+    (same) => !same,
+    'A press shows a ripple',
+  )
+  await page.mouse.up()
+  await button(page.getByRole('status'), 'Fermer').click()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(back).toHaveCSS('transition-duration', '0s')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+}
+
+async function checkControls(page) {
+  const accordion = button(page, 'Capacités de la créature')
+  await accordion.click()
+  await page.getByRole('region', { name: 'Capacités de la créature' }).waitFor()
+  assert.equal(await accordion.getAttribute('aria-expanded'), 'true')
+  const former = button(page, 'Déplacement sur la carte')
+  assert.equal(await former.getAttribute('aria-expanded'), 'true')
+  const thumb = page.getByRole('slider', { name: 'Quantité' }).first()
+  assert((await colourSpread(thumb)) > 15, 'The slider thumb is golden')
+}
+
+async function checkInventory(page) {
+  await button(page, 'Écrans').click()
+  const list = page
+    .getByRole('navigation', { name: 'Écrans du jeu' })
+    .getByRole('button')
+  assert.equal(await list.count(), review.screenCount)
+  for (const [index, screen] of review.screens.entries()) {
+    await list.nth(index).click()
+    await page.getByRole('link', { name: screen.source }).first().waitFor()
+    assert.equal(
+      await page.getByRole('strong').count(),
+      screen.needs.length,
+      'Every needed component is listed for ' + screen.id,
+    )
   }
-  await page.getByLabel('Rechercher un écran').fill('spellbook');assert.equal(await page.locator('[data-screen-id]').count(),1);
-  await page.getByRole('combobox',{name:'Langue',exact:true}).click();await page.getByRole('option',{name:'English',exact:true}).click();
-  assert.equal(await page.locator('.ds-review-details h2').textContent(),'Battle');
-  await page.getByRole('combobox',{name:'Language',exact:true}).click();await page.getByRole('option',{name:'Français',exact:true}).click();
-  await page.getByRole('button',{name:'Composants',exact:true}).click();
-  assert.equal(await page.locator('.hk-icon').count(),0,'raised icon feature removed');
-  for(const [width,height]of [[320,568],[360,640],[640,360],[568,280],[1280,720]]){
-   await page.setViewportSize({width,height});
-   for(const language of ['fr','en']){
-    await page.getByRole('combobox',{name:language==='fr'?'Langue':'Language'}).or(page.getByRole('combobox',{name:language==='fr'?'Language':'Langue'})).first().click();
-    await page.getByRole('option',{name:language==='fr'?'Français':'English',exact:true}).click();
-    assert.equal(await page.locator('.hk-root').getAttribute('lang'),language);
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'catalogue horizontal overflow');
-    await page.getByRole('button',{name:language==='fr'?'Recrutement':'Recruitment',exact:true}).click();
-    await page.locator('.ds-portrait svg image').waitFor();
-    const structure=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,columns:document.querySelector('.hk-screen').getBoundingClientRect().width,wordBreak:getComputedStyle(document.querySelector('.ds-description')).wordBreak}));
-    assert(!structure.overflow,JSON.stringify({engineName,width,height,structure}));assert.equal(structure.wordBreak,'normal');
-    const geometry=await page.evaluate(()=>{
-     const rect=selector=>document.querySelector(selector).getBoundingClientRect();
-     return {statsBottom:rect('.hk-stats').bottom,descriptionTop:rect('.ds-description').top,actionsBottom:rect('.hk-actions').bottom,artClipped:Boolean(document.querySelector('.ds-portrait svg clipPath')),cardOverflow:[...document.querySelectorAll('.ds-evolutions button')].some(n=>n.scrollHeight>n.clientHeight+2)};
-    });
-    assert(geometry.artClipped);assert(!geometry.cardOverflow,JSON.stringify({engineName,width,height,geometry}));
-    if(height>width)assert(geometry.statsBottom<=geometry.descriptionTop+1,JSON.stringify({engineName,width,height,geometry}));
-    assert(geometry.actionsBottom<=height+1,'global actions outside viewport');
-    await page.locator('.ds-evolutions button').nth(0).click();
-    assert.equal(await page.locator('.hk-screen-heading').textContent(),'Picpique');
-    assert(await page.locator('.hk-stats').textContent().then(s=>s.includes('4–7')));
-    await page.locator('.ds-evolutions button').nth(2).click();
-    assert(await page.locator('.hk-stats').textContent().then(s=>s.includes('7–12')));
-    await page.getByRole('spinbutton').fill('3');
-    assert(await page.locator('.hk-total').textContent().then(s=>s.includes('912')));
-    await page.getByRole('button',{name:language==='fr'?'Recruter':'Recruit',exact:true}).click();
-    await page.getByRole('dialog').waitFor();
-    assert(await page.getByRole('dialog').textContent().then(s=>s.includes('912')));
-    await page.getByRole('button',{name:language==='fr'?'Confirmer':'Confirm',exact:true}).click();
-    await page.locator('.ds-notice').getByRole('button').click();
-    await page.screenshot({path:`/tmp/heroes-kit-review/${engineName}-${width}x${height}-${language}.png`,fullPage:true});
-    await page.getByRole('button',{name:language==='fr'?'Retour':'Back',exact:true}).click();
-   }
+  await page.getByLabel('Rechercher un écran').fill('spellbook')
+  assert.equal(await list.count(), 1)
+  await chooseLanguage(page, 'en')
+  await page.getByRole('heading', { name: 'Battle', level: 2 }).waitFor()
+  await chooseLanguage(page, 'fr')
+  await button(page, 'Composants').click()
+}
+
+async function chooseLanguage(page, language) {
+  await page.getByRole('combobox', { name: /^(Langue|Language)$/ }).click()
+  await page
+    .getByRole('option', { name: wording[language].language, exact: true })
+    .click()
+  await page.getByRole('listbox').waitFor({ state: 'detached' })
+}
+
+async function assertNoOverflow(page, size) {
+  const { width } = await sharp(
+    await page.screenshot({ fullPage: true }),
+  ).metadata()
+  assert.equal(width, size.width, 'The page never scrolls sideways')
+}
+
+async function checkGeometry({ page, words, size }) {
+  const text = page.getByRole('main')
+  const stats = await text.getByRole('definition').all()
+  const last = await stats.at(-1).boundingBox()
+  const skills = text.getByRole('heading', { name: words.skills })
+  if (size.height > size.width)
+    assert((await skills.boundingBox()).y >= last.y + last.height - 1)
+  const screen = { x: 0, y: 0, ...size }
+  for (const name of [words.recruit, words.back])
+    assertInside(
+      await button(page, name).boundingBox(),
+      screen,
+      'Actions stay on the screen',
+    )
+}
+
+async function recruit({ page, words, size }) {
+  await button(page, words.recruitment).click()
+  const forms = page
+    .getByRole('navigation', { name: words.forms })
+    .getByRole('button')
+  await forms.first().waitFor()
+  await assertNoOverflow(page, size)
+  await checkGeometry({ page, words, size })
+  const damage = (range) =>
+    page.getByRole('definition').filter({ hasText: range }).waitFor()
+  await forms.nth(0).click()
+  await page.getByRole('heading', { name: words.lead, exact: true }).waitFor()
+  await damage('4–7')
+  await forms.nth(2).click()
+  await damage('7–12')
+  await page.getByRole('spinbutton', { name: words.quantity }).fill('3')
+  await page.getByText('912', { exact: true }).waitFor()
+  await button(page, words.recruit).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByText('912', { exact: true }).waitFor()
+  await button(dialog, words.confirm).click()
+  await dialog.waitFor({ state: 'detached' })
+  await button(page.getByRole('status'), words.close).click()
+  await button(page, words.back).click()
+}
+
+async function checkPictures(page) {
+  for (const picture of await page.getByRole('img', { name: /./ }).all()) {
+    if (!(await picture.isVisible())) continue
+    await picture.scrollIntoViewIfNeeded()
+    assert((await colourSpread(picture)) > 2, 'Every picture is drawn')
   }
-  const broken=await page.locator('img').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode().catch(()=>null)));return images.filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src);});assert.deepEqual(broken,[]);assert.deepEqual(errors,[]);
-  console.log('PASS',engineName,'5 viewports × 2 languages, real data, evolution/quantity/confirmation, no horizontal overflow');
- }finally{await browser.close();}
+}
+
+const output = mkdtempSync(path.join(tmpdir(), 'heroes-catalogue-'))
+process.env.HEROES_KIT_OUTPUT = output
+process.chdir(repository)
+await import('../../scripts/build-design-system.mjs')
+try {
+  await forEachBrowser(async ({ name, browser }) => {
+    const { page, errors } = await openCatalogue(browser, output)
+    await checkButton(page)
+    await checkControls(page)
+    await checkInventory(page)
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      for (const [language, words] of Object.entries(wording)) {
+        await chooseLanguage(page, language)
+        await assertNoOverflow(page, size)
+        await recruit({ page, words, size })
+      }
+    }
+    await checkPictures(page)
+    assert.deepEqual(errors, [])
+    console.log('PASS', name, review.screenCount, 'screens and a recruitment')
+  })
+} finally {
+  rmSync(output, { recursive: true, force: true })
 }

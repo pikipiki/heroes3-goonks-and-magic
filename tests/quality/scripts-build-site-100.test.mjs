@@ -95,6 +95,7 @@ async function runBuildSite(envPatch = {}) {
     visitBaseGame: (_dir, onChunk) => {
       const files = [
         { path: 'Maps/small.h3m', size: 15, chunks: [{ hash: 'mapchunk' }] },
+        { path: 'Maps/arena.vmap', size: 15, chunks: [{ hash: 'mapchunk' }] },
         { path: 'Data/base.lod', size: 10, chunks: [{ hash: 'basechunk' }] },
         { path: 'Data/dup.lod', size: 10, chunks: [{ hash: 'basechunk' }] },
       ]
@@ -154,5 +155,10 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
     GOONK_AUDIT_OUTPUT: auditOut,
   })
   expect(nodeFs.existsSync(path.join(auditOut, '.nojekyll'))).toBe(true)
+  const catalogue = path.join(auditOut, 'asset-manifest.json')
+  const { files } = JSON.parse(nodeFs.readFileSync(catalogue, 'utf8'))
+  const arenas = files.filter((file) => file.path === 'Maps/arena.vmap')
+  expect(arenas.map(({ size }) => size)).toEqual(['map-bytes'.length])
+  expect(files.map((file) => file.path)).toContain('Maps/small.h3m')
   expect(logSpy).toHaveBeenCalled()
 })

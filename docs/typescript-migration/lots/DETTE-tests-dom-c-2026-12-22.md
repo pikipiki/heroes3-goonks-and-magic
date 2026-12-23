@@ -181,7 +181,7 @@ Dans les tests repris, les autres signaux sont la fenêtre (taille, orientation,
 
 `web/ui/menu.mjs` donne le rôle `menuitem` aux entrées sans rôle de tout menu. Deux menus étaient concernés : l’échange entre héros et la page d’armée. `ui-menu-entries.dom.test.mjs` vérifie les deux, et la liste des sources liées est à jour.
 
-`work/browser-tests/army-management-native-e2e.mjs` cherche un bouton « Gérer » sans ouvrir « Plus ». Il doit ouvrir « Plus » puis chercher un `menuitem`. Ce parcours n’a pas été lancé ni modifié.
+Suite sur `quality/agent-menuitem-20261223` : `adibou-native-e2e` et `army-management-native-e2e` cherchent maintenant un `menuitem`. `army-accessible-e2e` et quatre anciens parcours (`hero-paths-withdrawal-*`, `tum-earned-xp-upgrade`, `tum-nine-town-stabilization`) visent encore `.army-transfer-tools button` et ne suivent plus le menu « Plus ». Aucun workflow ne les lance.
 
 ### Infobulle du radar
 
