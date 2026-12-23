@@ -3,6 +3,7 @@ import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {compactResource, resourceDescriptors, resourceIconURL} from './resources.mjs';
 import {marketBankTitle, renderLoanBank} from './market-loan-bank.mjs';
+import {createScrollAnchor} from './ui/scroll-anchor.mjs';
 
 const englishNames = {wood:'Wood', mercury:'Mercury', ore:'Ore', sulfur:'Sulfur', crystal:'Crystal', gems:'Gems', gold:'Gold'};
 const words = {
@@ -23,7 +24,7 @@ export function createMarketplace({root, command, refresh}) {
  </div></div><footer class="market-view-actions"><button type="button" data-market="classic"></button><button class="primary" type="button" data-market="trade"></button><button class="primary" type="button" data-market="close">← Back</button></footer></section>`;
  const active = () => panel.isConnected;
  const find = s => panel.querySelector(s);
- let amount, total, controls;
+ let amount, total, controls, scrollAnchors;
  const warmedIcons=new Map();
  const warmIcon=url=>{if(!url||warmedIcons.has(url))return;const image=new Image();warmedIcons.set(url,image);image.src=url;image.decode?.().catch(()=>{});};
  for(const resource of resourceDescriptors(Array(7).fill(0)))warmIcon(resourceIconURL(resource));
@@ -37,6 +38,7 @@ export function createMarketplace({root, command, refresh}) {
   useScreenComponents(panel);
   amount = find('input');
   total = find('.market-total');
+  scrollAnchors = new Map([...panel.querySelectorAll('[data-side]')].map(side=>[side.dataset.side,createScrollAnchor(side.parentElement)]));
   controls = Object.fromEntries([...panel.querySelectorAll('[data-market]')].map(button=>[button.dataset.market,button]));
   amount.addEventListener('input', updateLots);
   amount.addEventListener('change', restoreLots);
@@ -47,7 +49,7 @@ export function createMarketplace({root, command, refresh}) {
   amount.removeEventListener('change', restoreLots);
   renderMarkup(panel,'');
   panel.remove();
-  amount = total = controls = undefined;
+  amount = total = controls = scrollAnchors = undefined;
   bankOpen = false;
   bankKey = '';
  }
@@ -173,7 +175,7 @@ export function createMarketplace({root, command, refresh}) {
    const side=button.closest('[data-side]').dataset.side, id=Number(button.dataset.resourceId);
    if(side==='give')give=id;
    else receive=id;
-   lots=1;status='';render();return;
+   lots=1;status='';render();scrollAnchors.get(side).restore();return;
   }
   const {quote,max}=terms();
   switch(button.dataset.market){

@@ -28,8 +28,21 @@ async function enableOption({ page, engine }, option) {
   return wogOptions
 }
 
+async function enableWithJournal(journey, option) {
+  const received = []
+  const listen = (message) => received.push(message.text())
+  journey.page.on('console', listen)
+  try {
+    return await enableOption(journey, option)
+  } catch (cause) {
+    throw new Error(`${option} is lost after ${received.join(', ')}`, { cause })
+  } finally {
+    journey.page.off('console', listen)
+  }
+}
+
 async function beginWithOption(journey, option) {
-  const chosen = await enableOption(journey, option)
+  const chosen = await enableWithJournal(journey, option)
   await expect(
     journey.page.getByRole('button', { name: journey.words.start }),
   ).toBeEnabled()
@@ -51,9 +64,15 @@ export async function playServices(
     viewport,
     scenario: buildServicesMap(name, objects, water),
     prepare: (page) =>
-      page.addInitScript(() =>
-        sessionStorage.setItem('heroes-goonk.storage-failed', 'true'),
-      ),
+      page.addInitScript(() => {
+        sessionStorage.setItem('heroes-goonk.storage-failed', 'true')
+        for (const type of ['pointerdown', 'pointercancel', 'click', 'change'])
+          addEventListener(
+            type,
+            ({ target }) => console.info(type, target.nodeName, target.name),
+            true,
+          )
+      }),
   })
   try {
     await openLobby(journey)

@@ -2737,6 +2737,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/verify-web-inputs.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/visual-changes-extra.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",

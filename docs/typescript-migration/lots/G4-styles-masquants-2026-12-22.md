@@ -604,3 +604,12 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
   - `spell-confirmation` s’est arrêté pendant l’installation des paquets du système, avant l’essai. Il est relancé.
   - Les 64 captures du niveau du commandant, déclarées modifiées dans `19558465`, sont identiques au pixel près. La revue est enregistrée.
 - **Prochaine action :** qualifier et publier ce lot, puis rejouer G2, G3 et G4 dessus.
+
+## Relais du 23 décembre, 18 h 40
+
+La première vérification du lot ([51388007060](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51388007060)) a trouvé trois problèmes. `hosted-1` y passe en 9 min 52, toutes les cartes comprises.
+
+- **Marché dans WebKit, 320 et 360 px :** la liste revenait en haut après le choix d’une ressource. Le saut existait déjà selon le moment du rendu et les nouveaux écouteurs de l’appui le rendaient systématique. Les deux grilles utilisent maintenant `createScrollAnchor`. Les captures Linux redeviennent identiques à la référence.
+- **Couverture de `verify-web-inputs.mjs` :** aucun test ne mesurait ce script. `verify-web-inputs.test.mjs` le couvre à 100 % avec quatre cas.
+- **Option WoG perdue (`town-purchases`) :** le bouton est touché et reste décoché. Cause non établie. Le message d’échec liste maintenant les événements reçus par la page.
+- **Prochaine action :** qualifier de nouveau, puis publier et rejouer G2, G3 et G4.
