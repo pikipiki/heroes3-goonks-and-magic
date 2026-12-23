@@ -369,3 +369,5 @@ La [qualification 51240788279](https://github.com/pikipiki/heroes3-goonks-and-ma
 Reste : vérifier la publication, rejouer G2, puis valider les portes sur une révision commune. À 360 px, le titre « Campagnes » touche la phrase voisine ; ce défaut existait avant ce lot.
 
 Sur `quality/agent-titres-20261223`, le titre et la phrase de la liste des campagnes occupent deux lignes, et les en-têtes de campagne passent sous la barre du haut en paysage. Les autres en-têtes de la matrice ont été mesurés. Détail dans `DEFAUTS-titres-2026-12-23.md`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
+
+Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.

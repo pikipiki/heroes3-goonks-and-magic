@@ -219,7 +219,7 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
   #mobile-app .recruitment-view .mobile-recruit-amount input[type=number]{min-height:var(--ui-touch);height:var(--ui-touch)}
   #mobile-app .recruitment-view .mobile-recruit-amount input[type=range]{min-height:36px}
   #mobile-app .recruitment-view .mobile-recruit-amount .MuiSlider-root{padding:6px 0}
-  #mobile-app .recruitment-view .mobile-recruit-amount .recruit-economy{grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(72px,.7fr) minmax(0,1.8fr);gap:6px;padding-bottom:3px;border-bottom:1px solid rgba(165,138,76,.45);box-sizing:border-box}
+  #mobile-app .recruitment-view .mobile-recruit-amount .recruit-economy{grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(max-content,.7fr) minmax(0,1.8fr);gap:6px;padding-bottom:3px;border-bottom:1px solid rgba(165,138,76,.45);box-sizing:border-box}
   #mobile-app .recruitment-view .mobile-recruit-amount .recruit-economy :is(.recruit-stock,.featured-price){border:0;background:transparent;box-shadow:none;padding:1px 4px;min-width:0}
   #mobile-app .recruitment-view .recruit-stock{flex-direction:row;gap:6px}
   #mobile-app .recruitment-view .featured-price{gap:4px 6px}
@@ -247,14 +247,14 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
    --recruit-stat-column:clamp(92px,14cqw,130px);
    --recruit-reference-rail:clamp(244px,29cqw,340px);
    --recruit-stage-width:calc((100cqw - var(--recruit-stat-column) - var(--recruit-reference-rail) - 23px) / 2.4);
-   grid-template-columns:max(0px,var(--recruit-stage-width)) var(--recruit-stat-column) minmax(0,1fr) var(--control-rail);
+   grid-template-columns:max(0px,var(--recruit-stage-width)) minmax(var(--recruit-stat-column),max-content) minmax(0,1fr) var(--control-rail);
    grid-template-rows:minmax(0,1fr)
   }
   #mobile-app .recruitment-view>.ui-recruit-actions{left:auto;width:var(--control-rail)}
   #mobile-app .recruitment-view .creature-facts{min-height:0;overflow:auto;touch-action:pan-y}
   #mobile-app .recruitment-view .recruitment-sidebar{padding-top:max(72px,calc(var(--mobile-top-height,72px) + 4px));padding-bottom:60px;gap:2px}
   #mobile-app .recruitment-view .mobile-recruit-amount{grid-template-columns:72px minmax(0,1fr);gap:1px 6px;padding:2px 6px}
-  #mobile-app .recruitment-view .mobile-recruit-amount .recruit-economy{grid-column:1/-1;width:100%;padding-bottom:2px;border-bottom:1px solid rgba(165,138,76,.45)}
+  #mobile-app .recruitment-view .mobile-recruit-amount .recruit-economy{grid-column:1/-1;grid-template-columns:minmax(max-content,.8fr) minmax(0,1.6fr);width:100%;padding-bottom:2px;border-bottom:1px solid rgba(165,138,76,.45)}
   #mobile-app .recruitment-view .mobile-recruit-amount .recruit-economy :is(.recruit-stock,.featured-price){border:0;background:transparent;box-shadow:none;padding:1px 2px}
   #mobile-app .recruitment-view .mobile-recruit-amount .recruit-stock{flex-direction:row;gap:4px}
   #mobile-app .recruitment-view .mobile-recruit-amount .featured-price{gap:2px 4px}
@@ -349,5 +349,46 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
   #mobile-app .recruitment-view .mobile-recruit-amount label{grid-row:2/span 2}
   #mobile-app .recruitment-view .mobile-recruit-amount .recruit-summary{grid-column:2}
   #mobile-app .recruitment-view .mobile-recruit-amount .MuiSlider-root.Mui-disabled{height:28px;min-height:28px}
+ }
+}
+
+@layer ui-composition {
+ @container goonk-viewport (orientation:portrait) {
+  #mobile-app .recruitment-view .creature-stats {
+   display: flex;
+   flex-wrap: wrap;
+  }
+  #mobile-app .recruitment-view .creature-stats > div {
+   flex: 1 0 calc((100% - 16px) / 5);
+   min-width: min-content;
+  }
+  #mobile-app .recruitment-view .creature-stats dd {
+   white-space: nowrap;
+  }
+  #mobile-app .recruitment-view .creature-stats > div:nth-child(3) dd {
+   padding-inline-end: 8px;
+  }
+  #mobile-app .recruitment-view[data-variant-count='1'] .creature-stats {
+   align-content: flex-start;
+  }
+  #mobile-app .recruitment-view[data-variant-count='1'] .creature-stats > div {
+   flex-basis: calc((100% - 4px) / 2);
+   height: calc((100% - 8px) / 3);
+   box-sizing: border-box;
+  }
+ }
+ @container goonk-viewport (orientation:portrait) and (max-height:640px) {
+  #mobile-app .recruitment-view .mobile-recruit-amount label {
+   grid-row: 2 / span 2;
+  }
+  #mobile-app .recruitment-view .mobile-recruit-amount .recruit-summary {
+   grid-column: 2;
+  }
+ }
+ @container goonk-viewport (orientation:landscape) and (min-width:680px) {
+  #mobile-app .recruitment-view:not([data-variant-count='1']) .creature-stats > div > dd {
+   align-self: flex-end;
+   margin-inline-start: -4px;
+  }
  }
 }

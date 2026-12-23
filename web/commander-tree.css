@@ -77,11 +77,11 @@
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])[data-commander-picker=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 48px auto;gap:8px}
  #mobile-app .dialog-presentation[data-commander-picker=true]>.ui-screen-header{grid-area:1/1;margin:0;min-height:48px;padding:4px 8px}
  #mobile-app .dialog-presentation[data-commander-picker=true]>.dialog-copy{grid-area:2/1;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:4px;gap:8px}
- #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{display:grid;flex:none;height:clamp(144px,24cqh,184px);grid-template-columns:minmax(96px,.85fr) minmax(0,1.15fr);grid-template-rows:24px minmax(0,1fr);gap:4px 8px}
- #mobile-app .dialog-presentation[data-commander-picker=true] .commander-preview{grid-area:1/1/3/2;height:100%;width:100%;min-height:0;object-fit:contain}
+ #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{display:grid;flex:none;height:max-content;grid-template-columns:minmax(96px,.85fr) minmax(0,1.15fr);grid-template-rows:24px minmax(calc(clamp(144px,24cqh,184px) - 28px),1fr);gap:4px 8px}
+ #mobile-app .dialog-presentation[data-commander-picker=true] .commander-preview{grid-area:1/1/3/2;height:0;width:100%;min-height:100%;object-fit:contain}
  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary>h3{grid-area:1/2;margin:0;font:var(--ui-font-label)}
- #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts{grid-area:2/2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:100%;min-height:0;gap:4px;margin:0}
- #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts>div{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:4px 8px;box-sizing:border-box}
+ #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts{grid-area:2/2;display:flex;flex-wrap:wrap;align-self:stretch;align-content:stretch;height:auto;min-height:0;gap:4px;margin:0}
+ #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts>div{flex:1 0 calc((100% - 4px)/2);min-width:max-content;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:0 8px;box-sizing:border-box}
  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts dt{font:var(--ui-font-body-small);margin:0;white-space:nowrap}
  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts dd{font:var(--ui-font-title-compact);text-align:right;margin:0;white-space:nowrap}
  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts dt abbr{font:inherit;color:inherit}
@@ -99,20 +99,21 @@
   #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])[data-commander-picker=true]{--control-rail:clamp(244px,35cqw,288px);grid-template-columns:clamp(120px,18cqw,152px) minmax(0,1fr) var(--control-rail);grid-template-rows:56px minmax(48px,1fr) auto}
   #mobile-app .dialog-presentation[data-commander-picker=true]>.ui-screen-header{grid-area:1/3}
   #mobile-app .dialog-presentation[data-commander-picker=true]>.dialog-copy{display:contents}
-  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{grid-area:1/1/-1/2;height:100%;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:24px minmax(0,1fr) 84px;gap:8px}
+  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{grid-area:1/1/-1/2;height:100%;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:24px minmax(0,1fr) minmax(84px,max-content);gap:8px}
   #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary>h3{grid-area:1/1}
   #mobile-app .dialog-presentation[data-commander-picker=true] .commander-preview{grid-area:2/1}
   #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts{grid-area:3/1}
+  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-facts>div{height:40px}
   #mobile-app .dialog-presentation[data-commander-picker=true] .dialog-choice-description{grid-area:1/2/-1/3;height:100%;box-sizing:border-box}
   #mobile-app .dialog-presentation[data-commander-picker=true]>.dialog-copy>p:not(.dialog-choice-description){display:none}
   #mobile-app .dialog-presentation[data-commander-picker=true]>.dialog-choices{grid-area:2/3;align-self:start}
   #mobile-app .dialog-presentation[data-commander-picker=true]>.ui-action-dock{grid-area:3/3;grid-template-columns:minmax(0,1fr)}
  }
  @container goonk-viewport (min-width:800px) and (min-height:760px) and (orientation:portrait){
-  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{height:150px}
+  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{grid-template-rows:24px minmax(122px,1fr)}
  }
  @container goonk-viewport (min-width:800px) and (min-height:760px) and (orientation:landscape){
-  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{grid-template-rows:24px 130px 84px;align-content:start}
+  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{grid-template-rows:24px 130px minmax(84px,max-content);align-content:start}
  }
 }
 

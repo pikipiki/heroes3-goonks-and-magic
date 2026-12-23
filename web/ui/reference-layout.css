@@ -136,7 +136,7 @@
   #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav>button{flex-direction:row;gap:4px}
  }
  #mobile-app .exchange-summary{min-height:44px}
- #mobile-app .exchange-troop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mobile-app .exchange-troop-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(88px,calc(50% - 4px))),1fr))}
  #mobile-app .exchange-troop-grid .exchange-slot{padding:20px 4px 4px}
  #mobile-app .exchange-troop-grid .exchange-slot[aria-pressed=true]{border:1px solid #edca84;background:linear-gradient(180deg,#741c17,#410d0b);box-shadow:inset 0 0 0 1px #edca84,0 0 10px rgba(237,202,132,0.65);outline:none}
  #mobile-app .exchange-troop-grid .exchange-slot[aria-pressed=true]>span[aria-hidden]{background:transparent}
@@ -608,4 +608,29 @@
 @layer screen-layouts {
  :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .ui-button{padding:8px 12px}
  #mobile-app .lobby-setting[data-setting=mobile-difficulty] .lobby-choice-radios{grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:4px}
+}
+
+@layer ui-composition {
+ @container goonk-viewport (orientation:landscape) {
+  #mobile-viewport #mobile-app[data-mode=creature] .ui-creature-overview .creature-stats:not(.ui-stat-compare) {
+   display: flex;
+   flex-wrap: wrap;
+  }
+  #mobile-viewport #mobile-app[data-mode=creature] .ui-creature-overview .creature-stats:not(.ui-stat-compare) > div {
+   flex: 0 0 calc((100% - 8px) / 3);
+   min-width: max-content;
+   min-height: 40px;
+  }
+ }
+ @container goonk-viewport (orientation:portrait) {
+  #mobile-viewport #mobile-app[data-mode=creature] .ui-creature-overview .creature-stats:not(.ui-stat-compare) > div {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   gap: 0 4px;
+  }
+  #mobile-viewport #mobile-app[data-mode=creature] .ui-creature-overview .creature-stats:not(.ui-stat-compare) dd {
+   margin-inline-start: auto;
+  }
+ }
 }

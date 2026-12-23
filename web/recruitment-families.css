@@ -213,3 +213,9 @@
   #mobile-app[data-creature-view=fort] .creature-view-head.ui-rail-title h2{width:100%;max-width:none;white-space:normal}
  }
 }
+
+@layer ui-composition {
+ #mobile-app[data-creature-view=fort] .hall-feature .creature-stats {
+  grid-template-columns: repeat(5, minmax(max-content, 1fr));
+ }
+}
