@@ -92,7 +92,7 @@ it('keeps an empty split amount invalid after the destination army updates', asy
   expect(player.confirmation().disabled).toBe(true)
 })
 
-it('allows a donation when an allied army makes room without swapping its units', async () => {
+function fullAlliedArmyState() {
   const state = heroExchangeState()
   state.heroExchange.heroes[0].army.slots[1] = {
     id: 8,
@@ -106,6 +106,13 @@ it('allows a donation when an allied army makes room without swapping its units'
     name: `Allied unit ${index + 1}`,
     count: 3,
   }))
+  const vacancy = structuredClone(state)
+  vacancy.heroExchange.heroes[1].army.slots[6] = emptyStack()
+  return { state, vacancy }
+}
+
+it('allows a donation once a full allied army makes room', async () => {
+  const { state, vacancy } = fullAlliedArmyState()
   const { command, exchange, panel } = mountExchange(state, 'fr')
   const player = exchangePlayer(panel)
   await player.army()
@@ -116,8 +123,6 @@ it('allows a donation when an allied army makes room without swapping its units'
   )
   expect(command).not.toHaveBeenCalled()
 
-  const vacancy = structuredClone(state)
-  vacancy.heroExchange.heroes[1].army.slots[6] = emptyStack()
   exchange.update(vacancy)
   expect(player.stack(1, 0).disabled).toBe(true)
   expect(player.stack(1, 6).disabled).toBe(false)
@@ -125,6 +130,16 @@ it('allows a donation when an allied army makes room without swapping its units'
   expect(player.summary()).toContain(
     'Les créatures vont rejoindre l’autre héros.',
   )
+  expect(command).not.toHaveBeenCalled()
+})
+
+it('donates to an allied army without swapping its units', async () => {
+  const { vacancy } = fullAlliedArmyState()
+  const { command, exchange, panel } = mountExchange(vacancy, 'fr')
+  const player = exchangePlayer(panel)
+  await player.army()
+  await player.tap(0, 0)
+  await player.tap(1, 6)
   await player.confirm()
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 6, 6, 1)
 

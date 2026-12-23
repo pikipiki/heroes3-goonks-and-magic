@@ -96,7 +96,7 @@ it('covers English equipment swaps, missing target id fallback, and duplicate up
   expect(command).toHaveBeenCalledWith(93)
 })
 
-it('covers English split controls, quantity steppers without destination, and troop swap summary', async () => {
+it('covers English split controls and quantity steppers without destination', async () => {
   const state = buildEquipmentAndTroopState()
   const { panel, command } = mountExchange(state, 'en')
   const player = exchangePlayer(panel)
@@ -120,7 +120,14 @@ it('covers English split controls, quantity steppers without destination, and tr
   await player.press('Increase quantity')
   expect(player.amount().value).toBe('5')
   expect(player.button('Increase quantity').disabled).toBe(true)
+})
 
+it('summarizes a troop swap after an abandoned split', async () => {
+  const { panel } = mountExchange(buildEquipmentAndTroopState(), 'en')
+  const player = exchangePlayer(panel)
+  await player.army()
+  await player.pick('Lys', 'Piquiers, 6')
+  await player.choose('Split')
   await player.press('No split')
   await player.pick('Orrin', 'Archers, 3')
   expect(player.summary()).toContain('Both units will swap heroes.')

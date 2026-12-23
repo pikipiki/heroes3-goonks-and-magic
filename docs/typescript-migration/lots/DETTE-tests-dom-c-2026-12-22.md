@@ -125,7 +125,7 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 - `hero-exchange-edges` : le message de fin nomme les troupes laissées. La quantité scindée s’arrête à 5.
 - `hero-exchange` : l’assertion sur le nom du héros disparaît, car le test trouve déjà l’objet par « Lys <Rouge>, Hache ».
 - `mobile-battle-resurrection-preview` : le nom et les points de vie de la troupe sont lus à l’écran, dans le panneau, au lieu de deux classes CSS.
-- `mobile-map-gesture-owner` : le doigt étranger touche d’abord la page hors de la carte. Sans aperçu fourni par le jeu, ou dans un dialogue, le test vérifie que l’aperçu quitte la page, au lieu d’envoyer un clic droit à un élément démonté.
+- `mobile-map-gesture-owner` : le doigt étranger touche d’abord la page hors de la carte. Le clic droit sur l’aperçu est aussi refusé en ville et avant le dessin suivant quand le jeu ne fournit plus d’aperçu. Dans un dialogue, le test vérifie que l’aperçu quitte la page, au lieu d’envoyer un clic droit à un élément démonté.
 - `mobile-battle-retreat` et `mobile-sheet-close` : la retraite et les villes passent par le menu « Autres actions ». Après fermeture de la liste des villes, le focus revient sur ce menu.
 - `native-army-keyboard-activation` : l’appui et le relâchement sont vérifiés pour chaque touche. L’ouverture reste prouvée par `click()`, car `userEvent` donne au clic du clavier un type de pointeur que le jeu prend pour un toucher.
 - `src-ui-runtime-overlays` : Échap dans une fenêtre imbriquée appelle la fermeture une seule fois.
@@ -145,16 +145,18 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 | 2 (héros, marché, carte, réglages, ville) | 194 | 68 | 67 |
 | 3 (combat, rail, dock, choix du héros) | 195 | 65 | 65 |
 | 4 (échange entre héros, armée, mithril, taverne, guilde) | 260 | 103 | 103 |
-| 5 (carte aléatoire, gestes, reprise, machines de guerre) | 262 | 82 | 78 |
-| 6 (derniers fichiers) | en cours | | |
+| 5 (carte aléatoire, gestes, reprise, machines de guerre) | 247 | 82 | 78 |
+| 6 (derniers fichiers, `battle-controls` rejoué) | 256 | 91 | 91 |
 
 Le groupe 2 avait perdu un défaut dans `web/material-select.mjs`. `town-views` vérifie de nouveau que le champ remplacé quitte la page, et 15 autres défauts donnent le même résultat avant et après.
 
 Le groupe 5 avait perdu quatre défauts dans `web/battle-controls.mjs`. Le clic de compatibilité et le second doigt sont de nouveau vérifiés ; ce module est rejoué dans le groupe 6.
 
-Couverture des 42 premiers fichiers, suite complète : 1 922 tests verts. Tous les modules de `web/` et `src/` sont à 100 %, sauf `web/hill-fort.mjs` et `web/hill-fort-bridge.mjs`, dans le même état avec les anciens tests. La première mesure avait révélé trois branches perdues (`hero-equipment`, `market-loan-bank`, `services.jsx`), couvertes de nouveau.
+Couverture de la suite complète, 72 fichiers réécrits : 1 924 tests verts. Tous les modules de `web/` et `src/` sont à 100 %, sauf `web/hill-fort.mjs` et `web/hill-fort-bridge.mjs`, dans le même état avec les anciens tests. Les mesures intermédiaires avaient révélé quatre branches perdues (`hero-equipment`, `market-loan-bank`, `services.jsx`, `mobile`), couvertes de nouveau.
 
-Sous forte charge, `hero-exchange-viewport` a échoué deux fois avec le test d’origine et une fois avec le nouveau. Il est vert ensuite, trois passages de suite et dans la suite complète. La lenteur de la machine est la cause supposée.
+Deux cas longs de `hero-exchange-edges` et `hero-exchange-viewport` ont échoué dans deux mesures complètes, serveur très chargé. Le délai de 20 s est la cause supposée : ils prenaient déjà 7 à 8 s seuls. Chacun est coupé en deux, sans perdre d’assertion. Les 19 fichiers `hero-exchange` sont ensuite verts trois fois de suite, et la suite complète aussi.
+
+`origin/main` a avancé d’un commit (`45b1ef05`) après la création de la branche. Le lint se compare donc à `1ca38085`. À l’intégration, réunir `MIGRATION_TYPESCRIPT.md`, la fiche G4 et `eslint-suppressions.json`.
 
 ## Défauts du jeu
 

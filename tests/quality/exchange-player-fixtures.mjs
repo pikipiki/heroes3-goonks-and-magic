@@ -8,7 +8,8 @@ const closeLabel =
   /^(?:Close(?: exchange)?|Fermer(?: l’échange)?|Finish arranging army|Terminer la répartition)$/u
 
 function exchangeSlots(panel) {
-  const inventory = (side) => within(panel).getAllByRole('region')[side]
+  const inventory = (side) =>
+    within(panel).getAllByRole('region', { hidden: true })[side]
   const stacks = (side) => {
     const area = inventory(side)
     return within(area)

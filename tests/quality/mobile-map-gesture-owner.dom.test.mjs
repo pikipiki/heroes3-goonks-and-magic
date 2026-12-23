@@ -241,7 +241,7 @@ it('cancels the map contact when the canvas collapses before release', () => {
 it('opens the native map context action from the overview without panning', async () => {
   const pointer = environment.runtime._vcmiMobilePointer
   const mapOverview = { rect: { x: 610, y: 26, w: 144, h: 144 } }
-  const overviewName = /^(?:Vue d’ensemble|Map overview)/u
+  const overviewName = /^(?:Vue d’ensemble|Map overview|Town overview)/u
   const browserMenu = vi.fn((event) => event.defaultPrevented)
   window.addEventListener('contextmenu', browserMenu)
   const openContext = async () => {
@@ -257,7 +257,11 @@ it('opens the native map context action from the overview without panning', asyn
 
     sendState({ mode: 'map', turn: false, mapOverview }, environment)
     expect(await openContext()).toBe(false)
-    expect(browserMenu).toHaveBeenCalledTimes(2)
+    sendState({ mode: 'map', turn: true })
+    expect(await openContext()).toBe(false)
+    sendState({ mode: 'town', townId: 1 }, environment)
+    expect(await openContext()).toBe(false)
+    expect(browserMenu).toHaveBeenCalledTimes(4)
     for (const screenState of [
       { mode: 'map', turn: true },
       { mode: 'dialog', dialogKind: 'other' },
