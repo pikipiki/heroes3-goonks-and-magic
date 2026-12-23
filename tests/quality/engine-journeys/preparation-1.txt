@@ -1,1 +1,2 @@
 second adventure without a reload in both browsers|new-game-in-session-e2e|
+sound, cheat codes and desktop menu in both browsers|menu-e2e|

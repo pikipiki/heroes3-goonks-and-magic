@@ -104,6 +104,12 @@ async function checkReleases(context) {
   Object.assign(network, { version: 'third', available: false })
   await page.goto(url.replace('?mobile=1', '?mobile=1&offline=1'))
   await ready(page, 'slow')
+  await checkSaved(context)
+
+  network.available = true
+  await page.goto(url)
+  await ready(page, 'third')
+  await checkSaved(context)
 }
 
 try {
@@ -116,7 +122,7 @@ try {
     console.log(
       'PASS',
       name,
-      'update on launch, other game protected, offline launch',
+      'update on launch, other game protected, offline launch, network return',
     )
   })
 } finally {

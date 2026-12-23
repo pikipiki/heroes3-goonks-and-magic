@@ -265,6 +265,10 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: bash tests/quality/qualified.sh journey-bounded-concealment bash tests/quality/quality-journeys.sh bounded-concealment
+      - name: Launch without a network and recover an interrupted installation
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-offline-play bash tests/quality/quality-journeys.sh offline-play
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25

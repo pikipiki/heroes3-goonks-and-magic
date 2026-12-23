@@ -450,3 +450,13 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
 
 Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
+
+## Parcours du vrai moteur branchés, 23 décembre
+
+- **Delta :** douze parcours déjà réécrits et quatre nouveaux sont dans le job `engine`, en six parties. Nouveaux : salon en ligne, deux joueurs sur le même appareil, réglages de déplacement et de combat, vrai jeu sans réseau. Un treizième, `offline-play`, joue les pages d’essai de l’installation hors ligne dans `quality`. Aucun changement du jeu. 23 manques restent.
+- **Salon :** `local-lobby.mjs` remplace le salon dans le processus du test. L’adresse publiée est réécrite vers un nom qui n’existe pas, donc aucun salon extérieur n’est contacté. L’hôte joue dans Chromium et l’invité dans WebKit.
+- **Mise à l’écart :** `shared-device-native-e2e.mjs` remplace l’ancien `one-on-one-e2e.mjs`, qu’aucun contrôle n’appelait.
+- **Défaut constaté, non corrigé :** dans un salon en ligne, la case « Autoriser la triche » se coche sans effet. Le réglage du moteur ne change ni chez l’hôte ni chez l’invité. Cause probable, lue dans le code : `CLobbyScreen::updateAfterStateChange` remet aussitôt la valeur enregistrée. La correction touche le C++.
+- **Validations :** les seize parcours sont passés au moins une fois sur le vrai moteur, sur un serveur Linux, avec 28 processeurs partagés. `battle-guidance` a échoué une fois sur deux dans WebKit : la carte n’était pas arrivée en 120 secondes. Cause non établie, essais répétés en cours. Le job n’a encore tourné sur aucun runner.
+- **Reste :** les parties hébergées à créer ou à rejoindre avec le moteur. Elles demandent un `vcmiserver` compilé en natif et le relais privé.
+- **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
