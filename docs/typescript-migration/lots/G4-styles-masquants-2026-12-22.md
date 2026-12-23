@@ -424,3 +424,5 @@ Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la ca
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
 
 Sur `quality/agent-salon-20261223`, les commandes du salon en ligne restent entières en paysage, « Retour » d’une fenêtre de choix ne passe plus la page en plein écran, et six noms de sorts ne mélangent plus les deux langues. Aucun style de masquage ajouté. Prochaine action : réunir la branche, puis la qualifier.
+
+Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
