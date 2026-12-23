@@ -1,60 +1,16 @@
 import assert from 'node:assert/strict'
-import { once } from 'node:events'
 import { existsSync, readFileSync } from 'node:fs'
 import {
-  frame,
-  greeting,
   prepareMatch,
-  readAnswers,
   requests,
   restartMatch,
 } from './native-match-messages.mjs'
+import { sitDown, twoPlayerMatch } from './native-match-seat.mjs'
 import { openNativeMatchServer } from './native-match-server.mjs'
 
-const versionPosition = 4
 const refusedDepth = 1000
 const acceptedDepth = 100
-const answerLimit = 30_000
 const [first, second] = [0, 1]
-
-const within = (promise, label) => {
-  const signal = AbortSignal.timeout(answerLimit)
-  return Promise.race([
-    promise,
-    once(signal, 'abort').then(() => {
-      throw new Error(`${label} never came`)
-    }),
-  ])
-}
-
-function sitDown(engine, version, seat) {
-  const stream = engine.join(seat)
-  const answers = readAnswers(stream)
-  const left = once(stream, 'close')
-  let number = 0
-  stream.write(frame(greeting(version)))
-  return {
-    left: () => within(left, 'The end of the connection'),
-    leave: () => stream.destroy(),
-    send: (content) => stream.write(frame(content)),
-    async ask(content, player = seat) {
-      number += 1
-      stream.write(frame(content({ player, number })))
-      const { value } = await within(answers.next(), 'The answer')
-      assert.equal(value?.number, number, 'The connection answers in order')
-      return value.accepted
-    },
-  }
-}
-
-async function chooseMatch(engine) {
-  const scenario = (await engine.scenarios(2)).find(({ seats }) =>
-    seats.every(({ human }) => human),
-  )
-  const seats = scenario.seats.map(({ color }) => color)
-  assert.deepEqual(seats, [first, second])
-  return { scenario: scenario.id, seats, factions: seats.map(() => null) }
-}
 
 async function checkRequestedSave(host, checkpoint) {
   const saved = readFileSync(checkpoint)
@@ -96,10 +52,9 @@ async function checkUnreadableMessages(join, host) {
 
 const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
 try {
-  const match = await chooseMatch(engine)
+  const match = await twoPlayerMatch(engine)
   await engine.start(match)
-  const version = readFileSync(engine.checkpoint).readInt32LE(versionPosition)
-  const join = (seat) => sitDown(engine, version, seat)
+  const join = (seat) => sitDown(engine, seat)
   const host = join(first)
   const guest = join(second)
   await checkRequestedSave(host, engine.checkpoint)

@@ -2127,6 +2127,12 @@ bool CGameHandler::arrangeStacks(ObjectInstanceID id1, ObjectInstanceID id2, ui8
 		return false;
 	}
 
+	if(!canArrange(*s1, player) || !canArrange(*s2, player))
+	{
+		complain("Cannot arrange an army without its garrison window!");
+		return false;
+	}
+
 	// We can always put stacks into locked garrison, but not take them out of it
 	auto notRemovable = [&](const CArmedInstance * army)
 	{
@@ -2459,6 +2465,8 @@ bool CGameHandler::visitTownBuilding(ObjectInstanceID tid, BuildingID bid)
 
 	if(subID == BuildingSubID::EBuildingSubID::BANK)
 	{
+		COMPLAIN_RET_FALSE_IF(t->bonusValue.second > 0, "The bank loan is not repaid!");
+
 		TResources res;
 		res[EGameResID::GOLD] = 2500;
 		giveResources(t->getOwner(), res);
@@ -3676,6 +3684,14 @@ void CGameHandler::showObjectWindow(const CGObjectInstance * object, EOpenWindow
 	sendAndApply(pack);
 }
 
+bool CGameHandler::canArrange(const CArmedInstance & army, const PlayerColor & player) const
+{
+	if(army.tempOwner != PlayerColor::UNFLAGGABLE)
+		return true;
+	const auto dialog = std::dynamic_pointer_cast<CGarrisonDialogQuery>(queries->topQuery(player));
+	return dialog && vstd::contains(dialog->exchangingArmies, &army);
+}
+
 bool CGameHandler::isAllowedExchange(ObjectInstanceID id1, ObjectInstanceID id2)
 {
 	if (id1 == id2)
@@ -3705,7 +3721,11 @@ bool CGameHandler::isAllowedExchange(ObjectInstanceID id1, ObjectInstanceID id2)
 		if(market == nullptr)
 			market = gameState().getMarket(id2);
 		if(market)
-			return market->allowsTrade(EMarketMode::ARTIFACT_EXP);
+		{
+			const auto * altar = gameState().getMarket(id1) ? o1 : o2;
+			const auto * visitor = dynamic_cast<const CGHeroInstance *>(altar == o1 ? o2 : o1);
+			return visitor && altar->visitableAt(visitor->visitablePos()) && market->allowsTrade(EMarketMode::ARTIFACT_EXP);
+		}
 
 		if (o1->ID == Obj::HERO && o2->ID == Obj::HERO)
 		{

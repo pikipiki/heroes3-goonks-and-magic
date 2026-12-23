@@ -223,6 +223,8 @@ public:
 
 	bool acceptsSpectators() const override { return false; }
 
+	bool acceptsRuleVotes() const override { return false; }
+
 	bool isEncounterPendingFor(const PlayerColor & color) const override
 	{
 		return waitingEncounter && waitingEncounter->attacker == color;

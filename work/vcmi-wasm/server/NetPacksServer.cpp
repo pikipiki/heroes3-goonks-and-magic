@@ -344,6 +344,8 @@ void ApplyGhNetPackVisitor::visitManageBackpackArtifacts(ManageBackpackArtifacts
 void ApplyGhNetPackVisitor::visitManageEquippedArtifacts(ManageEquippedArtifacts & pack)
 {
 	gh.throwIfWrongOwner(connection, &pack, pack.artHolder);
+	if(!pack.saveCostume)
+		gh.throwIfPlayerNotActive(connection, &pack);
 	if(pack.saveCostume)
 		result = gh.saveArtifactsCostume(pack.player, pack.artHolder, pack.costumeIdx);
 	else
@@ -397,6 +399,9 @@ void ApplyGhNetPackVisitor::visitTradeOnMarketplace(TradeOnMarketplace & pack)
 
 	if(!market)
 		gh.throwAndComplain(connection, "market is not-a-market! :/");
+
+	if(!market->allowsTrade(pack.mode))
+		gh.throwAndComplain(connection, "Can not trade - exchange not offered here!");
 
 	bool heroCanBeInvalid = false;
 

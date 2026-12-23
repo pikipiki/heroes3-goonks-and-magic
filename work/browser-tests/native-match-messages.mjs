@@ -3,19 +3,30 @@ const encoded = { group: 7, part: 0x7f, more: 0x80, last: 0x3f, minus: 0x40 }
 const messageTypes = {
   applied: 84,
   notice: 85,
+  arrangeStacks: 183,
+  endTurn: 180,
+  visitBuilding: 186,
+  moveArtifact: 190,
   trade: 193,
+  formation: 194,
   save: 202,
+  chat: 203,
   splitStack: 204,
+  exchangeArtifacts: 208,
   sortBackpack: 209,
+  costume: 210,
   pause: 212,
   greeting: 216,
   restart: 222,
   prepare: 223,
   localState: 243,
   received: 251,
+  townName: 253,
   statistics: 256,
 }
+const resourceTrade = 0
 const creatureSale = 2
+const resourceAlternative = 0
 const slotAlternative = 1
 const listAlternative = 4
 const loadGame = 1
@@ -59,7 +70,61 @@ export function greeting(version) {
   )
 }
 
+export const changeTypes = {
+  resources: 91,
+  artifacts: 173,
+}
+
 export const requests = {
+  chat: (words) => request(messageTypes.chat, text(words), integer(0)),
+  endTurn: () => request(messageTypes.endTurn),
+  visitBuilding: (town, building) =>
+    request(messageTypes.visitBuilding, integer(town), integer(building)),
+  swapStacks: (army, other = army) =>
+    request(
+      messageTypes.arrangeStacks,
+      ...[1, 0, 1, army, other, 0].map(integer),
+    ),
+  looseFormation: (hero) =>
+    request(messageTypes.formation, integer(hero), integer(0)),
+  townName: (town, name) =>
+    request(messageTypes.townName, integer(town), text(name)),
+  wearCostume: (hero, costume) =>
+    request(messageTypes.costume, integer(hero), integer(costume), flag(false)),
+  saveCostume: (hero, costume) =>
+    request(messageTypes.costume, integer(hero), integer(costume), flag(true)),
+  moveArtifact: (hero, source, target) =>
+    request(
+      messageTypes.moveArtifact,
+      ...[source, target].flatMap((slot) => [
+        integer(hero),
+        integer(slot),
+        flag(false),
+      ]),
+    ),
+  giveBackpack: (hero, holder) =>
+    request(
+      messageTypes.exchangeArtifacts,
+      integer(hero),
+      integer(holder),
+      flag(false),
+      flag(false),
+      flag(true),
+    ),
+  tradeResource: (market, hero, [sold, bought], amount) =>
+    request(
+      messageTypes.trade,
+      integer(market),
+      integer(hero),
+      integer(resourceTrade),
+      ...[sold, bought].flatMap((resource) => [
+        integer(1),
+        integer(resourceAlternative),
+        integer(resource),
+      ]),
+      integer(1),
+      integer(amount),
+    ),
   save: (name) => request(messageTypes.save, flag(true), text(name)),
   pause: () => request(messageTypes.pause),
   statistics: () => request(messageTypes.statistics),
@@ -130,11 +195,18 @@ function readHeader(content) {
 
 function answerCollector() {
   let accepted = true
+  let changes = []
   return (content) => {
     const { type, number } = readHeader(content)
-    if (type === messageTypes.received) accepted = true
+    if (type === messageTypes.received) {
+      accepted = true
+      changes = []
+    }
+    changes.push(type)
     if (type === messageTypes.notice) accepted = false
-    return type === messageTypes.applied ? { number, accepted } : undefined
+    return type === messageTypes.applied
+      ? { number, accepted, changes }
+      : undefined
   }
 }
 

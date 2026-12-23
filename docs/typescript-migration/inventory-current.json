@@ -3523,6 +3523,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-rules-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-saved-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:30 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3766,6 +3771,11 @@
   "work/browser-tests/native-match-messages.mjs": {
     "evidence": "work/browser-tests/hosted-requests-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-match-seat.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/native-match-server.mjs": {

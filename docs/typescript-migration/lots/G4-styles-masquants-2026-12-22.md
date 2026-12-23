@@ -627,8 +627,14 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Lecture des messages :** `lib/era/EraReceivedData.h` borne longueurs, références de texte, variantes, entiers et imbrication. La limite de longueur et celle d’imbrication ne s’appliquent qu’aux messages reçus, pas aux fichiers de sauvegarde. Le type d’un objet est vérifié avant sa lecture.
 - **Noms de fichiers :** `createResource` garde les fichiers dans leur dossier (`lib/era/EraPlayerRequests.h`).
 - **Sans changement :** format d’enregistrement 964 et protocole.
-- **Moteur :** archive `0.4.326-hosted-requests`, compilée en natif sans Docker.
-- **Preuves :** `hosted-requests-e2e`, ajouté à `hosted-1`, joue deux places avec le serveur natif et passe avec le 0.4.326. Deux tests C++ autonomes couvrent les bornes. Les 286 sauvegardes de premier tour écrites par le 0.4.325 se relisent toutes avec le nouveau serveur, en un temps moyen équivalent (1,17 et 1,31 s contre 1,13 et 1,31 s). Une compilation d’essai a appliqué les bornes des messages à ces 286 sauvegardes : aucune n’est refusée. Les 286 cartes démarrent.
+- **Règles gardées par le serveur :**
+  - Un prêt de la banque d’une ville ne se renouvelle qu’après remboursement, comme dans la fenêtre du jeu. Aucune ville livrée n’a ce bâtiment aujourd’hui. Les autres bâtiments visitables vérifiaient déjà la présence du héros et la fréquence.
+  - Une armée sans propriétaire ne se réorganise que dans sa fenêtre de garnison ouverte, par exemple des créatures qui se joignent au héros.
+  - Un marché n’accepte que les échanges qu’il propose. Confier un artefact à un autel demande que le héros y soit.
+  - Enfiler une tenue enregistrée demande que ce soit le tour du joueur, comme tout autre échange d’artefacts.
+  - Une partie hébergée garde ses règles de tour : `!vote` n’y change ni les tours simultanés ni le chronomètre. Le vote reste disponible ailleurs.
+- **Moteur :** archive `0.4.327-hosted-rules`, compilée en natif sans Docker.
+- **Preuves :** `hosted-requests-e2e`, ajouté à `hosted-1`, joue deux places avec le serveur natif et `hosted-rules-e2e`, aussi dans `hosted-1`, y vérifie les règles ci-dessus. Les deux passent. Deux tests C++ autonomes couvrent les bornes. Avec le 0.4.326, les 286 sauvegardes de premier tour écrites par le 0.4.325 se relisent toutes avec le nouveau serveur, en un temps moyen équivalent (1,17 et 1,31 s contre 1,13 et 1,31 s). Une compilation d’essai a appliqué les bornes des messages à ces 286 sauvegardes : aucune n’est refusée. Les 286 cartes démarrent.
 - **Messages de la page :** en rejoignant une partie, la page envoie aussi un message de salon sans effet. Le serveur continue de l’ignorer. Un premier essai le refusait et coupait la connexion ; `hosted-match-native-e2e` l’a montré.
-- **Parcours rejoués avec le 0.4.326 :** partie hébergée, campagne, siège et services de la carte dans Chromium et WebKit ; sort d’aventure avec rechargement d’une sauvegarde dans Chromium. Tous verts.
-- **Prochaine action :** intégrer `quality/agent-protections-20261223` après `quality/agent-serveur-heberge-20261223`, puis qualifier.
+- **Parcours rejoués avec le 0.4.327 sur Mac :** achats en ville, services de la carte, progression du héros (dont échange avec une garnison) et siège dans Chromium ; partie hébergée dans Chromium et WebKit. Tous verts.
+- **Prochaine action :** intégrer `quality/agent-protections-20261223` qui contient déjà `quality/agents-20261222`, puis qualifier.
