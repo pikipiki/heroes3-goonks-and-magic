@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment)
+journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment online-rail choice-return)
 
 browser() {
   node work/browser-tests/retry-browser-crash.mjs "work/browser-tests/$1.mjs"
@@ -45,6 +45,8 @@ case "$1" in
   picker-layout) browser lobby-picker-layout-e2e ;;
   stat-cards) browser stat-cards-e2e ;;
   bounded-concealment) browser bounded-concealment-e2e ;;
+  online-rail) browser online-room-rail-e2e ;;
+  choice-return) browser choice-return-e2e ;;
   *)
     echo "Unknown journey: $1" >&2
     exit 1

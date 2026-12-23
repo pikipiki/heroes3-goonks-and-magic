@@ -265,6 +265,14 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: bash tests/quality/qualified.sh journey-bounded-concealment bash tests/quality/quality-journeys.sh bounded-concealment
+      - name: Check that online room actions stay whole
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-online-rail bash tests/quality/quality-journeys.sh online-rail
+      - name: Check that leaving a choice never starts the game
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-choice-return bash tests/quality/quality-journeys.sh choice-return
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25

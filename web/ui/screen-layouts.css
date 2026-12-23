@@ -49,6 +49,9 @@
   #mobile-app[data-mode=map]>.mobile-top{grid-column:2/-1}
   #mobile-app .ui-screen-layout>.ui-screen-header{--ui-header-padding:calc(var(--mobile-top-height,0px) + 8px) 8px 8px}
   #mobile-app .online-lobby[data-online-view=create]>.online-lobby-body{display:flex;flex-direction:column;gap:16px}
+  #mobile-app .online-lobby-actions.ui-action-dock{justify-content:flex-start}
+  #mobile-app .online-lobby-actions>.ui-action-group{flex:none}
+  #mobile-app .online-lobby-actions .ui-overflow-trigger{flex:0 0 auto}
   #mobile-app[data-battle-result] .ui-screen-header{--ui-header-padding:8px}
   #mobile-app[data-dialog-presentation] .ui-screen-header{--ui-header-padding:8px}
   #mobile-app .town-service>header{--ui-header-padding:calc(var(--mobile-top-height,0px) + 8px) 8px 8px}
@@ -111,6 +114,7 @@
 }
 #mobile-app .MuiDialog-root,body>.MuiDialog-root{inset:0}
 @media (orientation:portrait){
+ #mobile-app[data-progression-choice]>.MuiDialog-root{grid-row:2/-1}
  body:has(#mobile-app:not([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=battle])>.mobile-top:not([hidden])) #mobile-app>[data-ui-dialog-boundary]:not(:has(#game-menu,.battle-result,.lobby-picker,.session-recovery,.campaign-media-viewer)){grid-row:2/-1}
  body:has(#mobile-app:not([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=battle])>.mobile-top:not([hidden])) .MuiDialog-root:not(:has(#game-menu,.battle-result,.lobby-picker,.session-recovery,.campaign-media-viewer)){top:0}
  body:has(#mobile-app:not([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=battle])>.mobile-top:not([hidden])) .MuiDialog-root:not(:has(#game-menu,.battle-result,.lobby-picker,.session-recovery,.campaign-media-viewer)) .MuiDialog-paper{top:0}

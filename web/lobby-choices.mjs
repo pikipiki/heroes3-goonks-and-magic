@@ -15,6 +15,11 @@ function soloMapMetadata(map, state) {
  return {...map,humans,humanSeats:humans,castleChoices};
 }
 
+function counterAction(select,less,name){
+ if(getLanguage()!=='fr')return `${less?'Decrease':'Increase'} ${name}`;
+ return `${less?'Diminuer':'Augmenter'} le nombre de joueurs${select.hasAttribute('data-custom-humans')?' humains':''}`;
+}
+
 export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
  const controls=new Map(),artwork=new Map();void warmSetupChoiceIcons();
  const missingArt=new Set();
@@ -183,7 +188,7 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
      if(!c._choiceChange){c._choiceChange=event=>{const input=event.target.closest('[data-setup-choice]');if(input?.checked)change(s,input.value);};c.addEventListener('change',c._choiceChange);}
     }else{
      c.dataset.control='counter';
-     renderMarkup(c,heading+`<div class="lobby-counter"><button type="button" data-counter="-1" aria-label="Decrease ${esc(title(s))}">−</button><output aria-live="polite"><strong></strong><span>${s.hasAttribute('data-custom-humans')?'Human players':'New map players'}</span></output><button type="button" data-counter="1" aria-label="Increase ${esc(title(s))}">+</button></div>`);
+     renderMarkup(c,heading+`<div class="lobby-counter"><button type="button" data-counter="-1">−</button><output aria-live="polite"><strong></strong><span>${s.hasAttribute('data-custom-humans')?'Human players':'New map players'}</span></output><button type="button" data-counter="1">+</button></div>`);
      c.querySelectorAll('[data-counter]').forEach(b=>setClickHandler(b,()=>{const current=options(s),i=current.findIndex(o=>o.value===s.value),next=current[i+Number(b.dataset.counter)];if(next)change(s,next.value);}));
     }
    }
@@ -198,7 +203,11 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
    const help=c.querySelector('.lobby-choice-help'),helpText=difficulty[getLanguage()==='fr'?'fr':'en'][Number(s.value)]||'';
    if(help&&help._sourceText!==helpText){help._sourceText=helpText;help.textContent=helpText;}
    const index=list.findIndex(o=>o.value===s.value);
-   for(const button of c.querySelectorAll('[data-counter]'))button.disabled=s.disabled||(Number(button.dataset.counter)<0?index<=0:index>=list.length-1);
+   for(const button of c.querySelectorAll('[data-counter]')){
+    const less=Number(button.dataset.counter)<0;
+    button.disabled=s.disabled||(less?index<=0:index>=list.length-1);
+    button.setAttribute('aria-label',counterAction(s,less,headingText));
+   }
    const counterLabel=c.querySelector('output span');if(counterLabel)counterLabel.textContent=s.hasAttribute('data-custom-humans')?(getLanguage()==='fr'?'Joueurs humains':'Human players'):(getLanguage()==='fr'?'Joueurs sur la nouvelle carte':'New map players');
    const count=c.querySelector('output strong');
    if(count&&count.textContent!==s.value)count.textContent=s.value;

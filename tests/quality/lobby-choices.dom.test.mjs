@@ -59,6 +59,14 @@ it('keeps player counts inside the choices accepted by the source control', asyn
   expect(
     within(players).getByText('Joueurs sur la nouvelle carte'),
   ).toBeTruthy()
+  expect(
+    screen.getAllByRole('button').map((button) => button.ariaLabel),
+  ).toEqual([
+    'Diminuer le nombre de joueurs',
+    'Augmenter le nombre de joueurs',
+    'Diminuer le nombre de joueurs humains',
+    'Augmenter le nombre de joueurs humains',
+  ])
 })
 
 it('opens the map picker, applies a selected map and switches to saved games', async () => {
