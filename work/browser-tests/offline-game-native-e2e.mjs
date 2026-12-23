@@ -8,6 +8,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const longestInstall = 240_000
+const journalLength = 20
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const menu = (page) => button(page, 'New adventure')
 
@@ -37,6 +38,7 @@ async function playWithoutNetwork(page, engine) {
   return day
 }
 
+const journal = []
 const network = await openLocalSite({ origin })
 const browser = await chromium.launch()
 try {
@@ -49,13 +51,19 @@ try {
   page.setDefaultTimeout(120_000)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => journal.push(message.text()))
+  page.on('requestfailed', (request) => journal.push(request.url()))
   await silenceTestAudio(page)
   const engine = await followPublishedState(page)
   await page.goto(`${network.origin}/game.html?mobile=1`)
   await install(page)
 
   network.cut()
-  const day = await playWithoutNetwork(page, engine)
+  const day = await playWithoutNetwork(page, engine).catch(async (cause) => {
+    const shown = await page.ariaSnapshot()
+    const latest = journal.slice(-journalLength).join('\n')
+    throw new Error(`${shown}\n${latest}`, { cause })
+  })
   assert(network.refused() > 0, 'The game looked for the missing network')
   network.restore()
   await action(page, 'End turn').tap()

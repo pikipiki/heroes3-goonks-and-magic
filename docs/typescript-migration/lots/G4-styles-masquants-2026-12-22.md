@@ -496,7 +496,7 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 ## Relais du 23 décembre, 14 h 15
 
 - **Publication :** [51331916023](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51331916023) verte sur `7ea581c3`.
-- **Vérification :** [51334118920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51334118920) rouge sur deux points. La liste des villes n’a plus de bouton « Retour » depuis cette publication ; `town-navigation-native-e2e` contrôle maintenant la croix. WebKit s’est fermé pendant `stat-cards-e2e`, qui comptait la fermeture comme un écart et empêchait la relance prévue ; l’erreur remonte désormais.
+- **Vérification :** [51334118920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51334118920) rouge sur deux points. La liste des villes n’a plus de bouton « Retour » depuis cette publication ; `town-navigation-native-e2e` contrôle maintenant la croix. `stat-cards-e2e` a atteint sa limite de 8 minutes ; cet arrêt a fermé WebKit.
 - **Reste :** trois preuves avec le vrai moteur, le bâtisseur et les deux parcours de partie hébergée.
 - **Prochaine action :** lire la qualification de cette branche, puis réunir les dernières preuves.
 
@@ -511,3 +511,11 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Version du serveur hébergé, à mettre à jour :** le serveur de partie déployé séparément suit une révision du moteur de novembre, antérieure aux changements du format d’enregistrement de décembre. `HostedRestoreServer.h` refuse une page de version différente. Déduit des sources, non essayé en production.
 - **Appui traversant, non corrigé :** sur le menu multijoueur, un seul appui sur « Serveur dédié » active aussi ce qui apparaît sous le doigt. À 844 × 390, la fenêtre se referme aussitôt dans Chromium et WebKit ; à 390 × 844 dans WebKit, la création s’ouvre. L’ouverture se fait au relâchement et le clic qui suit tombe dans la fenêtre. Constaté avec des appuis simulés sur la version précédente du jeu, pas sur un vrai téléphone. Le parcours joue donc à 768 × 1024.
 - **Prochaine action :** qualifier la branche et relever la durée des huit parties, dont `hosted-1` sans cache.
+
+## Relais du 23 décembre, 15 h 20
+
+- **Vérification :** [51343599698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51343599698) joue les parties hébergées, les campagnes, les sièges et la démolition avec succès. Trois contrôles restent rouges.
+- **Cartes de statistiques :** limite de 8 minutes atteinte. Le contrôle capture maintenant la seule bande mesurée au lieu de l’écran entier, et les deux navigateurs tournent en parallèle : 86 s sur le serveur de test au lieu de 465 s. Sur la même page, les deux mesures diffèrent d’au plus 3 pour un seuil de 185.
+- **Mairie sous WebKit :** l’aperçu animé (commande 60) part 320 ms après l’ouverture et précède la fermeture sur un runner lent. Le contrôle ne compte plus cet aperçu parmi les ordres du joueur.
+- **Jeu sans réseau :** le menu n’est pas revenu après 120 s dans cette vérification, mais dans la précédente oui. Douze essais sur douze passent sur le serveur chargé. Cause non établie ; un nouvel échec donnera l’écran affiché et les requêtes refusées.
+- **Prochaine action :** lire la nouvelle qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4 sur cette publication.

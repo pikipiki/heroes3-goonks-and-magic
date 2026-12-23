@@ -20,6 +20,16 @@ offline_play() {
   REVIEW_OUTPUT="$RUNNER_TEMP/offline-install-retry" browser offline-install-retry-e2e
 }
 
+stat_cards() {
+  local checks=() check failed=0 engine
+  for engine in chromium webkit; do
+    ENGINES="$engine" browser stat-cards-e2e &
+    checks+=("$!")
+  done
+  for check in "${checks[@]}"; do wait "$check" || failed=1; done
+  return "$failed"
+}
+
 run_all() {
   local failed=() name
   for name in "${journeys[@]}"; do
@@ -48,7 +58,7 @@ case "$1" in
   cave-builder) browser cave-builder-opening-e2e ;;
   header-titles) browser header-titles-e2e ;;
   picker-layout) browser lobby-picker-layout-e2e ;;
-  stat-cards) browser stat-cards-e2e ;;
+  stat-cards) stat_cards ;;
   bounded-concealment) browser bounded-concealment-e2e ;;
   online-rail) browser online-room-rail-e2e ;;
   choice-return) browser choice-return-e2e ;;

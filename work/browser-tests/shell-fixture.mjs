@@ -3,6 +3,7 @@ import {
   installMatrixRoutes,
 } from './material-matrix-routes.mjs'
 
+const creaturePreview = 60
 const fixtureUrl = 'http://localhost/shell?mobile=1'
 
 const host = (
@@ -94,3 +95,8 @@ export async function readEntries(page, label) {
   const output = page.getByLabel(label, { exact: true })
   return JSON.parse((await output.textContent()) || '[]')
 }
+
+export const readOrders = async (page) =>
+  (await readEntries(page, 'Sent commands')).filter(
+    ([command]) => command !== creaturePreview,
+  )
