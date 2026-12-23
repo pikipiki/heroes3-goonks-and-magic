@@ -278,3 +278,5 @@ Le contrôle des masquages lit aussi les scripts et les variables CSS. Douze rè
 La branche du lot G4 est réunie avec `quality/agents-20261222`. Deux parcours réécrits sans être rattachés à leur preuve native, `setup-accordions` et `wog-options-layout`, faisaient échouer un test de liaison. Ils passent dans les deux navigateurs et leurs empreintes sont enregistrées. Les décors des deux parcours de construction ne contiennent plus le pied « Retour » que le jeu ne monte plus.
 
 Un test vérifie que la feuille d’échange retrouve son « Retour » après la feuille de construction.
+
+Le second passage des masquages ne change aucune des 904 images comparées sur le serveur. Les dix scripts natifs de G4 sont verts sur `ac769753`.
