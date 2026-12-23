@@ -8,32 +8,13 @@
     "engine": "Preuve avec le vrai moteur"
   },
   "jobs": {
-    "vitest": [
-      "qualify-lot.yml/measure",
-      "pages.yml/build"
-    ],
-    "node": [
-      "qualify-lot.yml/suites"
-    ],
-    "journeys": [
-      "qualify-lot.yml/journeys",
-      "pages.yml/build"
-    ],
-    "lifecycle": [
-      "qualify-lot.yml/journeys",
-      "g3-lifecycle.yml/lifecycle"
-    ],
-    "packaged": [
-      "qualify-lot.yml/packaged",
-      "pages.yml/build"
-    ],
-    "henchmen": [
-      "qualify-lot.yml/source127"
-    ],
-    "engine": [
-      "qualify-lot.yml/engine",
-      "pages.yml/build"
-    ]
+    "vitest": ["qualify-lot.yml/measure", "pages.yml/build"],
+    "node": ["qualify-lot.yml/suites"],
+    "journeys": ["qualify-lot.yml/journeys", "pages.yml/build"],
+    "lifecycle": ["qualify-lot.yml/journeys", "g3-lifecycle.yml/lifecycle"],
+    "packaged": ["qualify-lot.yml/packaged", "pages.yml/build"],
+    "henchmen": ["qualify-lot.yml/source127"],
+    "engine": ["qualify-lot.yml/engine", "pages.yml/build"]
   },
   "sharedModules": {
     "web/castle-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
@@ -121,10 +102,7 @@
     {
       "name": "Jouer sans stockage disponible",
       "area": "Démarrage et stockage",
-      "code": [
-        "web/temporary-assets.mjs",
-        "web/temporary-startup.mjs"
-      ],
+      "code": ["web/temporary-assets.mjs", "web/temporary-startup.mjs"],
       "success": {
         "proof": [
           {
@@ -165,9 +143,7 @@
     {
       "name": "Rejouer sans réseau",
       "area": "Démarrage et stockage",
-      "code": [
-        "web/offline-release.mjs"
-      ],
+      "code": ["web/offline-release.mjs"],
       "success": {
         "proof": [
           {
@@ -216,9 +192,7 @@
     {
       "name": "Recevoir une nouvelle version",
       "area": "Démarrage et stockage",
-      "code": [
-        "web/offline-release.mjs"
-      ],
+      "code": ["web/offline-release.mjs"],
       "success": {
         "proof": [
           {
@@ -267,10 +241,7 @@
     {
       "name": "Gérer le stockage du jeu",
       "area": "Démarrage et stockage",
-      "code": [
-        "web/storage-page.mjs",
-        "web/game-storage.mjs"
-      ],
+      "code": ["web/storage-page.mjs", "web/game-storage.mjs"],
       "success": {
         "proof": [
           {
@@ -319,9 +290,7 @@
     {
       "name": "Reprendre automatiquement la dernière partie",
       "area": "Démarrage et stockage",
-      "code": [
-        "web/session-recovery.mjs"
-      ],
+      "code": ["web/session-recovery.mjs"],
       "success": {
         "proof": [
           {
@@ -379,10 +348,7 @@
     {
       "name": "Revenir au jeu après une mise en veille",
       "area": "Démarrage et stockage",
-      "code": [
-        "web/mobile-viewport.mjs",
-        "web/audio-recovery.mjs"
-      ],
+      "code": ["web/mobile-viewport.mjs", "web/audio-recovery.mjs"],
       "success": {
         "proof": [
           {
@@ -498,9 +464,7 @@
     {
       "name": "Lancer une action du menu principal",
       "area": "Menu principal et préparation",
-      "code": [
-        "web/menu-launch.mjs"
-      ],
+      "code": ["web/menu-launch.mjs"],
       "success": {
         "proof": [
           {
@@ -627,9 +591,7 @@
     {
       "name": "Créer une carte aléatoire",
       "area": "Menu principal et préparation",
-      "code": [
-        "web/lobby-options.mjs"
-      ],
+      "code": ["web/lobby-options.mjs"],
       "success": {
         "proof": [
           {
@@ -683,9 +645,7 @@
     {
       "name": "Régler les options WoG de la partie",
       "area": "Menu principal et préparation",
-      "code": [
-        "web/wog-options.mjs"
-      ],
+      "code": ["web/wog-options.mjs"],
       "success": {
         "proof": [
           {
@@ -742,10 +702,7 @@
     {
       "name": "Jouer à plusieurs sur le même appareil",
       "area": "Menu principal et préparation",
-      "code": [
-        "web/lobby-options.mjs",
-        "web/lobby-choices.mjs"
-      ],
+      "code": ["web/lobby-options.mjs", "web/lobby-choices.mjs"],
       "success": {
         "proof": [
           {
@@ -792,9 +749,7 @@
     {
       "name": "Commencer une autre partie sans recharger",
       "area": "Menu principal et préparation",
-      "code": [
-        "web/game-menu.mjs"
-      ],
+      "code": ["web/game-menu.mjs"],
       "success": {
         "proof": [
           {
@@ -907,9 +862,7 @@
     {
       "name": "Suivre l’introduction d’une campagne",
       "area": "Campagnes",
-      "code": [
-        "web/mobile.mjs"
-      ],
+      "code": ["web/mobile.mjs"],
       "success": {
         "proof": [
           {
@@ -958,10 +911,7 @@
     {
       "name": "Répondre aux dialogues d’une campagne",
       "area": "Campagnes",
-      "code": [
-        "web/campaign-dialog-form.mjs",
-        "web/dialog-presentation.mjs"
-      ],
+      "code": ["web/campaign-dialog-form.mjs", "web/dialog-presentation.mjs"],
       "success": {
         "proof": [
           {
@@ -1015,9 +965,7 @@
     {
       "name": "Terminer une partie et enregistrer son score",
       "area": "Campagnes",
-      "code": [
-        "web/high-score-presentation.mjs"
-      ],
+      "code": ["web/high-score-presentation.mjs"],
       "success": {
         "proof": [
           {
@@ -1054,10 +1002,7 @@
     {
       "name": "Enregistrer la partie à la demande",
       "area": "Sauvegardes",
-      "code": [
-        "web/game-menu.mjs",
-        "web/runtime-scheduling.mjs"
-      ],
+      "code": ["web/game-menu.mjs", "web/runtime-scheduling.mjs"],
       "success": {
         "proof": [
           {
@@ -1100,10 +1045,7 @@
     {
       "name": "Garder une sauvegarde automatique",
       "area": "Sauvegardes",
-      "code": [
-        "web/autosave.mjs",
-        "web/runtime-scheduling.mjs"
-      ],
+      "code": ["web/autosave.mjs", "web/runtime-scheduling.mjs"],
       "success": {
         "proof": [
           {
@@ -1150,10 +1092,7 @@
     {
       "name": "Charger une partie enregistrée",
       "area": "Sauvegardes",
-      "code": [
-        "web/lobby-choices.mjs",
-        "web/scenario-title.mjs"
-      ],
+      "code": ["web/lobby-choices.mjs", "web/scenario-title.mjs"],
       "success": {
         "proof": [
           {
@@ -1207,10 +1146,7 @@
     {
       "name": "Supprimer la sauvegarde automatique",
       "area": "Sauvegardes",
-      "code": [
-        "web/mobile.mjs",
-        "web/runtime-scheduling.mjs"
-      ],
+      "code": ["web/mobile.mjs", "web/runtime-scheduling.mjs"],
       "success": {
         "proof": [
           {
@@ -1258,9 +1194,7 @@
     {
       "name": "Ouvrir et fermer le menu du jeu",
       "area": "Menu du jeu et réglages",
-      "code": [
-        "web/game-menu.mjs"
-      ],
+      "code": ["web/game-menu.mjs"],
       "success": {
         "proof": [
           {
@@ -1309,10 +1243,7 @@
     {
       "name": "Changer la langue",
       "area": "Menu du jeu et réglages",
-      "code": [
-        "web/i18n.mjs",
-        "web/locale-state.mjs"
-      ],
+      "code": ["web/i18n.mjs", "web/locale-state.mjs"],
       "success": {
         "proof": [
           {
@@ -1359,10 +1290,7 @@
     {
       "name": "Couper et rétablir le son",
       "area": "Menu du jeu et réglages",
-      "code": [
-        "web/game-menu.mjs",
-        "web/audio-recovery.mjs"
-      ],
+      "code": ["web/game-menu.mjs", "web/audio-recovery.mjs"],
       "success": {
         "proof": [
           {
@@ -1468,9 +1396,7 @@
     {
       "name": "Utiliser les codes de triche",
       "area": "Menu du jeu et réglages",
-      "code": [
-        "web/cheat-codes.mjs"
-      ],
+      "code": ["web/cheat-codes.mjs"],
       "success": {
         "proof": [
           {
@@ -1512,10 +1438,7 @@
     {
       "name": "Déplacer un héros",
       "area": "Carte d’aventure",
-      "code": [
-        "web/hero-movement.mjs",
-        "web/mobile.mjs"
-      ],
+      "code": ["web/hero-movement.mjs", "web/mobile.mjs"],
       "success": {
         "proof": [
           {
@@ -1569,10 +1492,7 @@
     {
       "name": "Explorer la carte et la vue d’ensemble",
       "area": "Carte d’aventure",
-      "code": [
-        "web/map-overview.mjs",
-        "web/scene-controls.mjs"
-      ],
+      "code": ["web/map-overview.mjs", "web/scene-controls.mjs"],
       "success": {
         "proof": [
           {
@@ -1630,10 +1550,7 @@
     {
       "name": "Choisir un héros ou une ville",
       "area": "Carte d’aventure",
-      "code": [
-        "web/hero-movement.mjs",
-        "web/mobile.mjs"
-      ],
+      "code": ["web/hero-movement.mjs", "web/mobile.mjs"],
       "success": {
         "proof": [
           {
@@ -1805,9 +1722,7 @@
     {
       "name": "Construire un bateau",
       "area": "Carte d’aventure",
-      "code": [
-        "web/dialog-presentation.mjs"
-      ],
+      "code": ["web/dialog-presentation.mjs"],
       "success": {
         "proof": [
           {
@@ -1850,10 +1765,7 @@
     {
       "name": "Améliorer ses troupes au fort de la colline",
       "area": "Carte d’aventure",
-      "code": [
-        "web/hill-fort.mjs",
-        "web/hill-fort-bridge.mjs"
-      ],
+      "code": ["web/hill-fort.mjs", "web/hill-fort-bridge.mjs"],
       "success": {
         "proof": [
           {
@@ -2029,10 +1941,7 @@
     {
       "name": "Échanger entre deux héros ou avec une garnison",
       "area": "Héros et armées",
-      "code": [
-        "web/hero-exchange.mjs",
-        "web/creature-exchange-advisor.mjs"
-      ],
+      "code": ["web/hero-exchange.mjs", "web/creature-exchange-advisor.mjs"],
       "success": {
         "proof": [
           {
@@ -2085,9 +1994,7 @@
     {
       "name": "Déposer une troupe sur la carte",
       "area": "Héros et armées",
-      "code": [
-        "web/troop-deployment.mjs"
-      ],
+      "code": ["web/troop-deployment.mjs"],
       "success": {
         "proof": [
           {
@@ -2139,9 +2046,7 @@
     {
       "name": "Équiper une troupe",
       "area": "Héros et armées",
-      "code": [
-        "web/troop-equipment.mjs"
-      ],
+      "code": ["web/troop-equipment.mjs"],
       "success": {
         "proof": [
           {
@@ -2193,9 +2098,7 @@
     {
       "name": "Faire évoluer ses troupes en ville",
       "area": "Héros et armées",
-      "code": [
-        "web/army-upgrades.mjs"
-      ],
+      "code": ["web/army-upgrades.mjs"],
       "success": {
         "proof": [
           {
@@ -2320,10 +2223,7 @@
     {
       "name": "Choisir une compétence au passage de niveau",
       "area": "Héros et armées",
-      "code": [
-        "web/progression-choices.mjs",
-        "web/commander-tree.mjs"
-      ],
+      "code": ["web/progression-choices.mjs", "web/commander-tree.mjs"],
       "success": {
         "proof": [
           {
@@ -2377,9 +2277,7 @@
     {
       "name": "Gérer le compagnon",
       "area": "Héros et armées",
-      "code": [
-        "web/henchman-sheet.mjs"
-      ],
+      "code": ["web/henchman-sheet.mjs"],
       "success": {
         "proof": [
           {
@@ -2619,9 +2517,7 @@
     {
       "name": "Recruter toutes les créatures d’un coup",
       "area": "Ville",
-      "code": [
-        "web/recruitment-batch.mjs"
-      ],
+      "code": ["web/recruitment-batch.mjs"],
       "success": {
         "proof": [
           {
@@ -2670,9 +2566,7 @@
     {
       "name": "Consulter les recrues de la semaine",
       "area": "Ville",
-      "code": [
-        "web/weekly-recruits.mjs"
-      ],
+      "code": ["web/weekly-recruits.mjs"],
       "success": {
         "proof": [
           {
@@ -2725,9 +2619,7 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": [
-        "web/mobile-tavern.mjs"
-      ],
+      "code": ["web/mobile-tavern.mjs"],
       "success": {
         "proof": [
           {
@@ -2776,10 +2668,7 @@
     {
       "name": "Acheter et gérer les machines de guerre",
       "area": "Ville",
-      "code": [
-        "web/town-services.mjs",
-        "web/war-machine-stats.mjs"
-      ],
+      "code": ["web/town-services.mjs", "web/war-machine-stats.mjs"],
       "success": {
         "proof": [
           {
@@ -2833,10 +2722,7 @@
     {
       "name": "Commercer au marché et emprunter",
       "area": "Ville",
-      "code": [
-        "web/marketplace.mjs",
-        "web/market-loan-bank.mjs"
-      ],
+      "code": ["web/marketplace.mjs", "web/market-loan-bank.mjs"],
       "success": {
         "proof": [
           {
@@ -2890,9 +2776,7 @@
     {
       "name": "Consulter la guilde des mages",
       "area": "Ville",
-      "code": [
-        "web/mage-guild.mjs"
-      ],
+      "code": ["web/mage-guild.mjs"],
       "success": {
         "proof": [
           {
@@ -2946,9 +2830,7 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": [
-        "web/thieves-guild-view.mjs"
-      ],
+      "code": ["web/thieves-guild-view.mjs"],
       "success": {
         "proof": [
           {
@@ -2997,9 +2879,7 @@
     {
       "name": "Utiliser le bâtisseur",
       "area": "Ville",
-      "code": [
-        "web/cave-builder.mjs"
-      ],
+      "code": ["web/cave-builder.mjs"],
       "success": {
         "proof": [
           {
@@ -3041,18 +2921,18 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne démolit un bâtiment avec le moteur : la spécialité « Bâtisseur » vient d’un tirage hebdomadaire de la grotte mystérieuse.",
-        "candidates": [
-          "work/browser-tests/wog-cave185-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/builder-native-e2e.mjs"
+          }
         ]
       }
     },
     {
       "name": "Acheter des améliorations avec le mithril",
       "area": "Ville",
-      "code": [
-        "web/mithril-enhancements.mjs"
-      ],
+      "code": ["web/mithril-enhancements.mjs"],
       "success": {
         "proof": [
           {
@@ -3161,10 +3041,7 @@
     {
       "name": "Lancer un sort en combat",
       "area": "Sorts",
-      "code": [
-        "web/spellbook.mjs",
-        "web/spell-targeting.mjs"
-      ],
+      "code": ["web/spellbook.mjs", "web/spell-targeting.mjs"],
       "success": {
         "proof": [
           {
@@ -3231,10 +3108,7 @@
     {
       "name": "Placer ses troupes avant le combat",
       "area": "Combat",
-      "code": [
-        "web/battle-phase.mjs",
-        "web/battle-guidance.mjs"
-      ],
+      "code": ["web/battle-phase.mjs", "web/battle-guidance.mjs"],
       "success": {
         "proof": [
           {
@@ -3340,10 +3214,7 @@
     {
       "name": "Attendre, défendre ou battre en retraite",
       "area": "Combat",
-      "code": [
-        "web/battle-phase.mjs",
-        "web/battle-controls.mjs"
-      ],
+      "code": ["web/battle-phase.mjs", "web/battle-controls.mjs"],
       "success": {
         "proof": [
           {
@@ -3391,9 +3262,7 @@
     {
       "name": "Laisser jouer le combat automatique",
       "area": "Combat",
-      "code": [
-        "web/battle-autocombat.mjs"
-      ],
+      "code": ["web/battle-autocombat.mjs"],
       "success": {
         "proof": [
           {
@@ -3446,9 +3315,7 @@
     {
       "name": "Attaquer ou défendre un château",
       "area": "Combat",
-      "code": [
-        "web/battle-siege.mjs"
-      ],
+      "code": ["web/battle-siege.mjs"],
       "success": {
         "proof": [
           {
@@ -3555,10 +3422,7 @@
     {
       "name": "Inspecter une troupe et prévoir les pertes",
       "area": "Combat",
-      "code": [
-        "web/battle-inspection.mjs",
-        "web/battle-preferences.mjs"
-      ],
+      "code": ["web/battle-inspection.mjs", "web/battle-preferences.mjs"],
       "success": {
         "proof": [
           {
@@ -3611,9 +3475,7 @@
     {
       "name": "Lire le résultat du combat et revenir",
       "area": "Combat",
-      "code": [
-        "web/battle-result.mjs"
-      ],
+      "code": ["web/battle-result.mjs"],
       "success": {
         "proof": [
           {
@@ -3660,9 +3522,7 @@
     {
       "name": "Se connecter au salon en ligne",
       "area": "Multijoueur en ligne",
-      "code": [
-        "web/online-login.mjs"
-      ],
+      "code": ["web/online-login.mjs"],
       "success": {
         "proof": [
           {
@@ -3711,10 +3571,7 @@
     {
       "name": "Créer, rejoindre et régler une partie du salon",
       "area": "Multijoueur en ligne",
-      "code": [
-        "web/online-lobby.mjs",
-        "web/online-room-entry.mjs"
-      ],
+      "code": ["web/online-lobby.mjs", "web/online-room-entry.mjs"],
       "success": {
         "proof": [
           {
@@ -3816,15 +3673,18 @@
         ]
       },
       "engine": {
-        "missing": "Le serveur est simulé : aucun contrôle appelé ne crée une partie hébergée de bout en bout."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
       "name": "Rejoindre ou reprendre une partie hébergée",
       "area": "Multijoueur en ligne",
-      "code": [
-        "web/hosted-turn-notifications.mjs"
-      ],
+      "code": ["web/hosted-turn-notifications.mjs"],
       "success": {
         "proof": [
           {
@@ -3867,15 +3727,18 @@
         ]
       },
       "engine": {
-        "missing": "Le serveur est simulé : aucun contrôle appelé ne rejoint une partie hébergée avec le moteur."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
       "name": "Quitter ou supprimer une partie hébergée",
       "area": "Multijoueur en ligne",
-      "code": [
-        "web/hosted-turn-notifications.mjs"
-      ],
+      "code": ["web/hosted-turn-notifications.mjs"],
       "success": {
         "proof": [
           {
@@ -3969,9 +3832,5 @@
       }
     }
   ],
-  "acceptedGaps": [
-    "Utiliser le bâtisseur / engine",
-    "Créer une partie hébergée / engine",
-    "Rejoindre ou reprendre une partie hébergée / engine"
-  ]
+  "acceptedGaps": []
 }

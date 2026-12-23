@@ -1,0 +1,1 @@
+dedicated match between both browsers|hosted-match-native-e2e|

@@ -35,7 +35,7 @@ it('proves every player function with controls that the CI calls', () => {
 })
 
 it('never opens more gaps than the reviewed ones', () => {
-  expect(openGaps(matrix).length).toBeLessThanOrEqual(3)
+  expect(openGaps(matrix)).toEqual([])
 })
 
 it('refuses a missing file, an unknown test and a journey outside the CI', () => {
@@ -58,9 +58,11 @@ it('refuses a missing file, an unknown test and a journey outside the CI', () =>
 })
 
 it('refuses a hidden, an undeclared and an already closed gap', () => {
-  const [gap] = matrix.acceptedGaps
-  const undeclared = altered((copy) => copy.acceptedGaps.shift())
-  expect(undeclared).toEqual([`${gap}: this gap is not declared`])
+  const [{ name }] = matrix.journeys
+  const undeclared = altered(({ journeys: [journey] }) => {
+    journey.engine = { missing: 'Aucun contrôle ne joue cette fonction.' }
+  })
+  expect(undeclared).toEqual([`${name} / engine: this gap is not declared`])
   const silent = altered(({ journeys: [journey] }) => delete journey.failure)
   expect(silent.join('\n')).toContain('needs one proof, reason or gap')
   const vague = altered(({ journeys: [journey] }) => {

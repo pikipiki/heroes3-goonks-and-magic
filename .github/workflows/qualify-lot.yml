@@ -417,6 +417,18 @@ jobs:
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
         run: bash tests/quality/stage-package.sh
+      - name: Restore the native match server
+        if: ${{ startsWith(matrix.part, 'hosted-') }}
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/goonk-match-server/install
+          key: match-server-${{ hashFiles('tests/quality/match-server.sh', 'work/vcmi-wasm/CMakeLists.txt', 'work/vcmi-wasm/cmake_modules/**', 'work/vcmi-wasm/config/**', 'work/vcmi-wasm/Mods/**', 'work/vcmi-wasm/lib/**', 'work/vcmi-wasm/server/**', 'work/vcmi-wasm/serverapp/**') }}
+      - name: Build the native match server
+        if: ${{ startsWith(matrix.part, 'hosted-') }}
+        timeout-minutes: 20
+        env:
+          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
+        run: bash tests/quality/match-server.sh
       - name: Play the journeys with the real engine
         timeout-minutes: 12
         env:

@@ -3338,6 +3338,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/builder-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-dialog-fixture.mjs": {
     "evidence": "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3488,6 +3493,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-match-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-saved-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:30 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3608,6 +3618,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/local-match-host.mjs": {
+    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/local-site.mjs": {
     "evidence": "work/browser-tests/online-room-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3716,6 +3731,11 @@
   "work/browser-tests/native-map-overlay.mjs": {
     "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-match-server.mjs": {
+    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/native-published-state.mjs": {

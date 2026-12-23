@@ -16,13 +16,13 @@ const words = {
   en: {
     towns: 'Towns',
     list: 'Your towns',
-    close: 'Close panel',
+    close: 'Close',
     actions: ['Build', 'Back', 'More actions'],
   },
   fr: {
     towns: 'Villes',
     list: 'Tes villes',
-    close: 'Fermer le panneau',
+    close: 'Fermer',
     actions: ['Construire', 'Retour', 'Autres actions'],
   },
 }[language]
