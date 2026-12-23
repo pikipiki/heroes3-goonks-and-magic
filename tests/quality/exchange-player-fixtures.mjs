@@ -32,7 +32,7 @@ export function exchangePlayer(panel) {
     const menu = screen.getByRole('menu', {
       name: /^(?:Unit actions|Actions sur la troupe)$/u,
     })
-    return within(menu).getByRole('button', { name: action })
+    return within(menu).getByRole('menuitem', { name: action })
   }
   return {
     ...player,

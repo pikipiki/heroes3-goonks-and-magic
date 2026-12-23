@@ -2467,6 +2467,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/ui-menu-entries.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/ui-menus-and-docks.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

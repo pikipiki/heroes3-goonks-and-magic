@@ -1230,5 +1230,11 @@
     "previous": [
       "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a"
     ]
+  },
+  "web/ui/menu.mjs": {
+    "current": "59909f8932a3b700650f909ad38d74adcef6d51ebe027fa7dd39f4ac118b2800",
+    "previous": [
+      "02415998c778006b4b483d620ad0792feba85ee8aebd0171b3dd38305d197dea"
+    ]
   }
 }
