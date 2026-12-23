@@ -11,8 +11,8 @@ const mapField =
   '<label>Map<select id="mobile-map-select"><option value="0" translate="no">Old Map Game</option></select></label>'
 const card = (name) => within(screen.getByRole('button', { name }))
 
-it('separates the scenario name from the words that may be translated', () => {
-  const save = { scenario: 'Old Map Game', name: 'goonk-auto' }
+it('separates the names chosen by a player from the words of the game', () => {
+  const save = { scenario: 'Old Map Game', name: 'Castle' }
   expect(selectionTitle({ mode: 'lobby' }, undefined, 'Old Map Game')).toEqual({
     scenario: 'Old Map Game',
     detail: '',
@@ -22,16 +22,16 @@ it('separates the scenario name from the words that may be translated', () => {
     detail: '',
   })
   expect(selectionTitle({ mode: 'load' }, save)).toEqual({
-    scenario: 'Old Map Game',
-    detail: ' · goonk-auto',
+    scenario: 'Old Map Game · Castle',
+    detail: '',
   })
   expect(selectionTitle({ mode: 'load' }, { name: 'Autosave' })).toEqual({
-    scenario: '',
-    detail: 'Autosave',
+    scenario: 'Autosave',
+    detail: '',
   })
   expect(selectionTitle({ mode: 'load' }, undefined, 'Autosave')).toEqual({
-    scenario: '',
-    detail: 'Autosave',
+    scenario: 'Autosave',
+    detail: '',
   })
   expect(selectionTitle({ mode: 'load' }, undefined)).toEqual({
     scenario: '',
@@ -53,8 +53,8 @@ it('protects only the scenario name inside a sentence', () => {
   expect(line.textContent).toBe('Old Map Game · Ready to play')
   expect(screen.getByText('Old Map Game').getAttribute('translate')).toBe('no')
   expect(line.getAttribute('translate')).toBeNull()
-  writeSelectionTitle(line, { scenario: '', detail: 'Autosave' })
-  expect(line.textContent).toBe('Autosave')
+  writeSelectionTitle(line, { scenario: '', detail: 'Random map' })
+  expect(line.textContent).toBe('Random map')
   expect(screen.queryByText('Old Map Game')).toBeNull()
 })
 
@@ -63,6 +63,15 @@ it('keeps the map name of the adventure card outside the translation', () => {
   update({ mode: 'lobby', maps: [{ index: 0, name: 'Old Map Game' }] })
   const name = card(/Old Map Game/u).getByText('Old Map Game')
   expect(name.getAttribute('translate')).toBe('no')
+})
+
+it('keeps its own label translatable when a save has the same name', () => {
+  const { update } = mountLobby(mapField)
+  update({ mode: 'load', maps: [{ index: 0, name: 'Saved adventure' }] })
+  const names = card(/Saved adventure/u)
+    .getAllByText('Saved adventure')
+    .map((node) => node.getAttribute('translate'))
+  expect(names).toEqual([null, 'no'])
 })
 
 it('names the loaded save even when the list does not contain it', () => {

@@ -144,18 +144,32 @@ Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `
 | Un héros apparaît deux fois dans la barre de la carte | deux héros au même niveau de déplacement partageaient la même clé d’affichage | `web/hero-movement.mjs` : une clé par héros |
 | Erreur React `removeChild` à chaque achat dans la salle de recrutement | remplacer le texte du bouton « Recruter » supprimait un nœud géré par React | `web/recruitment-families.mjs` : le libellé a son propre nœud de texte |
 
-Aucune traduction officielle de nom de carte n’existe dans les données du dépôt. Les noms déjà traduits par le moteur restent tels qu’il les envoie. Le nom d’une sauvegarde passe encore par le dictionnaire, pour « Autosave ».
+Aucune traduction officielle de nom de carte n’existe dans les données du dépôt. Les noms déjà traduits par le moteur restent tels qu’il les envoie.
 
-L’écran de chargement d’une campagne montre maintenant deux barres : celle du panneau et celle du bas, déjà visible. Retirer l’une des deux reste à décider.
+## Listes mises à jour sur place, 23 décembre
 
-La clé d’affichage vient du premier attribut `data-*` de chaque élément (`src/ui/runtime.mjs`). D’autres listes mises à jour sur place peuvent avoir le même défaut : elles ne sont pas vérifiées ici.
+| Défaut | Cause commune | Correction à la source |
+| --- | --- | --- |
+| Ligne doublée, perdue ou mal classée | la clé d’affichage vient du premier attribut `data-*` ; deux voisins pouvaient partager la même | `src/ui/rendered-nodes.mjs` : les clés d’une même liste sont rendues uniques. L’élément garde son identité si son attribut lui est propre |
+| Erreur `removeChild` en désactivant un bouton déjà touché | le texte remplacé par le jeu effaçait l’animation de pression, que React voulait ensuite retirer | `src/ui/runtime.mjs` : le jeu reste seul à désactiver ses boutons, React ne retire plus rien |
+| Texte remplacé par le jeu, puis liste redessinée | React modifiait un texte détaché de l’écran | `src/ui/rendered-nodes.mjs` : le texte d’origine est remis avant la mise à jour |
+| Nom de sauvegarde ou de carte traduit | le nom était écrit comme un libellé du jeu, aussi dans le sélecteur commun | `web/scenario-title.mjs`, `web/material-select.mjs` et `src/ui/runtime.mjs` : nom marqué `translate="no"` |
+| Deux barres pendant le chargement d’une campagne | le panneau ajoutait la sienne à celle du bas | `web/campaign-setup.mjs` : seule la barre du bas reste. Elle suit l’état du moteur jusqu’à la carte |
+
+Le moteur n’envoie aucun pourcentage pour le chargement d’une aventure : aucune des deux barres n’était chiffrée.
+
+Listes relues : navigation du jeu et de la carte, fort de la colline, bâtiments, choix du salon, cartes en ligne, accueil. Les autres listes du jeu remplacent tous leurs éléments à la fois et ne peuvent pas en doubler. Preuves : `src-ui-runtime-live-lists.dom.test.mjs` (neuf cas échouent sans la correction) et `save-names.dom.test.mjs`.
+
+Comparaison d’images avec la version précédente, Chromium et WebKit, français et anglais : 456 écrans de jeu, 224 de campagnes et 128 de chargement de campagne. Seuls changent le chargement d’une campagne et l’écran de reprise, où le nom de la sauvegarde n’est plus traduit. Cette comparaison a aussi montré un libellé resté en anglais quand la sauvegarde porte le même texte ; `web/lobby-choices.mjs` ne marque plus que le nom.
+
+Reste à faire dans un fichier réservé : `web/online-lobby.mjs`, ligne 201, affiche le nom de la carte ou de la sauvegarde sans `translate="no"`.
 
 ## Assertions renforcées le 23 décembre
 
 - Cartes de l’armée : le bloc de statistiques mesure de nouveau exactement 76 px.
 - Préparation de partie : l’en-tête et la zone d’actions sont mesurés comme conteneurs, dans la colonne de droite, avec toutes les feuilles livrées.
 - Salon : en français, une carte nommée « Saved game » garde son nom.
-- Matrice `campaigns` : les deux barres de chargement sont attendues par leur nom.
+- Matrice `campaigns` et parcours `campaign-setup` : une seule barre de chargement, attendue par son nom.
 
 ## Parcours déjà rouges
 

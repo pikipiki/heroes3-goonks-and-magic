@@ -143,7 +143,11 @@ async function launch({ page, bridge, setup, start, expectOnlySetup }) {
   await bridge.lastCommand([68])
   await bridge.replace(campaign(0, 'campaign-loading'))
   await expectOnlySetup()
-  await setup.getByRole('progressbar', { name: 'Starting scenario' }).waitFor()
+  await setup
+    .getByRole('heading', { name: 'Starting scenario…', level: 2 })
+    .waitFor()
+  await page.getByRole('progressbar', { name: 'Loading adventure…' }).waitFor()
+  assert.equal(await page.getByRole('progressbar').count(), 1)
   await bridge.replace(adventure)
   await setup.waitFor({ state: 'hidden' })
   assert(await page.getByLabel('Touch game scene').isVisible())
