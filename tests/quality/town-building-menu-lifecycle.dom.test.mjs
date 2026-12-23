@@ -82,7 +82,7 @@ it('discards an old preload after cancelling and opening a different town', asyn
 
 it('opens once when the artwork is ready and ignores its later loading limit', async () => {
   ControllableImage.mode = 'never'
-  const view = await mountTownMenu()
+  const view = await openTownMenu()
   const opening = view.menu.open()
   for (const image of ControllableImage.instances) image.onload?.()
   await opening

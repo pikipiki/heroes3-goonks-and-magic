@@ -1,10 +1,11 @@
 import { screen, within } from 'storybook/test'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import {
   selectionTitle,
   writeSelectionTitle,
 } from '../../web/scenario-title.mjs'
 import { mountLobby } from './lobby-choices-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 const mapField =
   '<label>Map<select id="mobile-map-select"><option value="0" translate="no">Old Map Game</option></select></label>'
@@ -74,4 +75,19 @@ it('names the loaded save even when the list does not contain it', () => {
   expect(card(/Saved adventure/u).getByText('Choose save')).toBeTruthy()
   update({ mode: 'lobby', maps: [] })
   expect(card(/Selected scenario/u).getByText('Choose a scenario')).toBeTruthy()
+})
+
+it('asks for a save or a scenario when nothing is selected', async () => {
+  vi.useFakeTimers()
+  const environment = installMobileEnv({ language: 'en' })
+  await import('../../web/mobile.mjs')
+  sendState({ mode: 'load', lobbyReady: true, maps: [] }, environment)
+  expect(screen.getAllByText('Choose save').length).toBeGreaterThan(0)
+  sendState({ mode: 'lobby', lobbyReady: true, maps: [] }, environment)
+  expect(screen.getByText('Choose a scenario above to start.')).toBeTruthy()
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  environment.restore()
+  vi.unstubAllGlobals()
+  document.body.replaceChildren()
 })

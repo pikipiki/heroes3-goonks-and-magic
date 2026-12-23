@@ -180,6 +180,14 @@ Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `m
 - `weekly-context-rail` : il clique sur un bouton déjà détaché, ce qu’un utilisateur ne peut pas faire.
 - `wog-options-components` : il compare deux versions Git de l’écran.
 
+## Contrôles du 23 décembre
+
+- Les six parcours réécrits : trois passages verts de suite sous Chromium et WebKit.
+- Tests unitaires complets : 1 968 réussis sur 1 969. `hero-exchange-viewport` dépasse 20 secondes sous charge et passe seul en 5 secondes.
+- Les sept modules `web/` modifiés gardent leurs quatre mesures à 100 %.
+- Comparaison allégée sur le serveur : différences seulement sur la préparation en paysage, le chargement d’une sauvegarde et le chargement d’une campagne. La salle de recrutement et la carte sont identiques sur 104 images.
+- `town-building-menu-lifecycle` appelait une fonction renommée pendant la réunion des branches ; le nom est corrigé.
+
 ## Reprise
 
 - Fait : 33 parcours du premier lot, puis les six parcours déjà rouges.
