@@ -656,4 +656,13 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Messages de la page :** en rejoignant une partie, la page envoie aussi un message de salon sans effet. Le serveur continue de l’ignorer. Un premier essai le refusait et coupait la connexion ; `hosted-match-native-e2e` l’a montré.
 - **Parcours rejoués avec le 0.4.328 sur Mac :** achats en ville, services de la carte, progression du héros, partie hébergée, campagne et parcours WoG classique, dans Chromium. Le parcours WoG passe aussi dans WebKit. Tous verts.
 - **Parcours rejoués avec le 0.4.327 sur Mac :** achats en ville, services de la carte, progression du héros (dont échange avec une garnison) et siège dans Chromium ; partie hébergée dans Chromium et WebKit. Tous verts.
-- **Prochaine action :** intégrer `quality/agent-protections-20261223` qui contient déjà `quality/agents-20261222`, puis qualifier.
+- **Ordres de combat :** chaque ordre vient du joueur qui commande à ce moment.
+  - Pendant la tactique, seul le camp qui la détient place ses troupes et la termine, une seule fois.
+  - Ensuite, seul le joueur qui commande la troupe active agit. Le sort du héros, la retraite et la reddition concernent son propre camp.
+  - Une troupe hypnotisée obéit à l’adversaire, aussi quand deux joueurs partagent l’appareil et quand le chronomètre joue à sa place.
+  - Machines de guerre et commandants suivent la règle des troupes. Le combat automatique aussi. Les monstres d’une partie hébergée restent joués par le serveur.
+- **Moteur :** archive `0.4.329-battle-orders`, compilée en natif sans Docker. Format 964 et protocole inchangés.
+- **Preuves du 0.4.329 :** `hosted-battle-orders-e2e` (`hosted-1`) et `shared-battle-native-e2e` (`combat-2`) échouent avec le 0.4.328 et passent avec le 0.4.329, le second dans Chromium et WebKit. `hosted-battle-native-e2e` (`hosted-1`) fait combattre deux navigateurs jusqu’à la retraite de l’un. Combat contre des monstres, siège, retraite et partie hébergée passent dans Chromium. Les 286 cartes démarrent. Vitest : 2 290 tests réussis, les cinq mêmes échecs propres à ce Mac.
+- **Limites du 0.4.329 :** la page ne propose pas la reddition ; elle est vérifiée avec le serveur natif seulement. Le chronomètre d’une troupe hypnotisée est relu, sans test dédié. `retreat-native-e2e` ne trouve pas sa carte dans WebKit sur ce Mac, avec le 0.4.328 comme avec le 0.4.329.
+- **Test rendu stable :** `hosted-rules-e2e` échouait parfois selon le château ou l’artefact tiré au sort, y compris avec le 0.4.328. Le prêt existe maintenant dans tous les châteaux et le test reprend le dernier artefact retiré.
+- **Prochaine action :** intégrer `quality/agent-ordres-combat-20261223`, qui contient `quality/agent-protections-20261223` et `quality/agents-20261222`, puis qualifier.

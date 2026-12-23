@@ -68,10 +68,14 @@ export async function reachPlacement(game) {
   )
 }
 
-export async function meetGuard(game) {
+export async function reachFight(game) {
   const { canEndTactics } = await reachPlacement(game)
   if (canEndTactics) await game.command(35)
-  await myTurn(game)
+  return myTurn(game)
+}
+
+export async function meetGuard(game) {
+  await reachFight(game)
 }
 
 export const myTurn = (game, accepted = () => true) =>
