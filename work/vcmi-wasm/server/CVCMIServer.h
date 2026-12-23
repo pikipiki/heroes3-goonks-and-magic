@@ -19,6 +19,7 @@ VCMI_LIB_NAMESPACE_BEGIN
 class CMapInfo;
 
 struct CPackForLobby;
+struct CPackForServer;
 
 class GameConnection;
 struct StartInfo;
@@ -124,6 +125,7 @@ public:
 	void announceMessage(const std::string & txt);
 
 	virtual void handleReceivedPack(std::shared_ptr<GameConnection> connection, CPackForLobby & pack);
+	virtual void handlePlayerRequest(GameConnectionID connectionID, CPackForServer & pack);
 
 	void updateAndPropagateLobbyState();
 

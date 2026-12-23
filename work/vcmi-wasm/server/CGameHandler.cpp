@@ -944,6 +944,13 @@ bool CGameHandler::moveSourceCampaignHero(ObjectInstanceID hid, int3 dst)
  return moveHeroImpl(hid,dst,EMovementMode::MONOLITH,false,PlayerColor::NEUTRAL,true);
 }
 
+static bool mayDefendItself(const CGObjectInstance * visited, const CGHeroInstance & visitor)
+{
+	const auto * army = dynamic_cast<const CArmedInstance *>(visited);
+	return army && army->id != visitor.id && army->getOwner() != visitor.getOwner()
+		&& (army->stacksCount() > 0 || army->ID == Obj::TOWN);
+}
+
 bool CGameHandler::moveHeroImpl(ObjectInstanceID hid, int3 dst, EMovementMode movementMode, bool transit, PlayerColor asker, bool scriptedWaterLanding)
 {
 	const CGHeroInstance *h = gameInfo().getHero(hid);
@@ -1100,6 +1107,9 @@ bool CGameHandler::moveHeroImpl(ObjectInstanceID hid, int3 dst, EMovementMode mo
 			return true;
 		}
 	}
+
+	if(movementMode == EMovementMode::STANDARD)
+		gameServer().beforeHeroStep(h->getOwner(), hid, dst, transit, guardian || mayDefendItself(objectToVisit, *h));
 
 	//several generic blocks of code
 

@@ -6,23 +6,17 @@
 
 #pragma once
 
-#include "TurnCheckpointServer.h"
+#include "HostedBattleServer.h"
 
 #include "../lib/mapping/CMapHeader.h"
 #include "../lib/mapping/GoonkScenario.h"
-#include "../lib/mapObjects/CGHeroInstance.h"
-#include "../server/queries/QueriesProcessor.h"
-#include "../lib/networkPacks/PacksForLobby.h"
-#include "../lib/serializer/GameConnection.h"
 
-class HostedRestoreServer final : public TurnCheckpointServer
+class HostedRestoreServer final : public HostedBattleServer
 {
 	using Clock = std::chrono::steady_clock;
 	const std::string gatewayKey;
 	std::map<NetworkConnectionPtr, Clock::time_point> pending;
 	std::map<NetworkConnectionPtr, PlayerColor> authorized;
-	bool ready = false;
-	std::set<PlayerColor> humanSeats;
 	static constexpr auto aiConnection = static_cast<GameConnectionID>(9);
 
 	struct Encounter
@@ -42,14 +36,9 @@ class HostedRestoreServer final : public TurnCheckpointServer
 		});
 	}
 
-	static GameConnectionID connectionFor(PlayerColor color)
-	{
-		return vstd::next(GameConnectionID::FIRST_CONNECTION, color.getNum());
-	}
-
 public:
 	HostedRestoreServer(uint16_t port, std::string key)
-		: TurnCheckpointServer(port, false, true, false)
+		: HostedBattleServer(port, false, true, false)
 		, gatewayKey(std::move(key))
 	{
 		if(gatewayKey.size() != 43 || gatewayKey.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-") != std::string::npos)
@@ -186,11 +175,14 @@ public:
 				throw std::runtime_error("The hosted map could not be started");
 			ready = true;
 		}
-		if(mapName.empty())
+		const auto battle = mapName.empty() ? savedJournal() : std::nullopt;
+		if(mapName.empty() && !battle)
 			restoreEncounter(humanSeats);
 		startGameImmediately();
 		ready = true;
 		prepare(false, false);
+		if(battle)
+			resumeBattle(*battle);
 		const auto port = getNetworkServer().start(getPort(), true);
 		logGlobal->info("Hosted match listening on loopback port %d", port);
 	}
@@ -199,7 +191,9 @@ public:
 	{
 		if(ready)
 		{
+			recordBattle(pack);
 			TurnCheckpointServer::applyPack(pack);
+			forgetEndedBattle();
 			if(dynamic_cast<const PlayerStartsTurn *>(&pack))
 				completedEncounter.reset();
 		}
@@ -226,7 +220,7 @@ public:
 	bool deferAttackWhenAbsent(const PlayerColor & attacker, const PlayerColor & defender,
 		const ObjectInstanceID & hero, const int3 & destination) override
 	{
-		if(!humanSeats.contains(defender) || connected(defender))
+		if(!humanSeats.contains(defender) || connected(defender) || isResumingBattle())
 			return false;
 
 		// An AI can continue its turn without starting a battle an absent human cannot join.
@@ -284,6 +278,8 @@ public:
 			&& gh->turnOrder->isPlayerMakingTurn(*completedEncounter) && writeCheckpoint(*completedEncounter))
 			completedEncounter.reset();
 
+		settleJournal();
+
 		if(matchFinished() && getState() == EServerState::GAMEPLAY)
 			setState(EServerState::SHUTDOWN);
 
@@ -296,7 +292,10 @@ public:
 		if(const auto seat = authorized.find(connection); seat != authorized.end())
 		{
 			if(!wasPending && seat->second != PlayerColor::NEUTRAL)
+			{
 				gh->uiReadyForDialogs.erase(seat->second);
+				publishJournal();
+			}
 			authorized.erase(seat);
 		}
 		std::erase_if(activeConnections, [&](const auto & client) { return client->isMyConnection(connection); });
@@ -379,11 +378,27 @@ private:
 		waitingEncounter = Encounter{PlayerColor(attacker), PlayerColor(defender), ObjectInstanceID(hero), destination};
 	}
 
+	void sendAdventure(GameConnection & client)
+	{
+		LobbyStartGame start;
+		start.initializedStartInfo = si;
+		start.initializedGameState = gh->gs;
+		client.sendPack(start);
+		for(const auto & [seat, player] : si->playerInfos)
+		{
+			if(!gh->turnOrder->isPlayerMakingTurn(seat))
+				continue;
+			PlayerStartsTurn turn;
+			turn.player = seat;
+			client.sendPack(turn);
+		}
+	}
+
 	void admit(const NetworkConnectionPtr & connection, PlayerColor color, const std::vector<std::byte> & message)
 	{
-		if(message.size() > 4096 || !gh->gameState().currentBattles.empty())
+		if(message.size() > 4096 || !canJoin())
 		{
-			if(!gh->gameState().currentBattles.empty())
+			if(!canJoin())
 				logNetwork->info("Hosted join rejected during active battle for seat %d", color.getNum());
 			connection->close();
 			return;
@@ -425,21 +440,10 @@ private:
 		statePack.state.si->mode = EStartMode::LOAD_GAME;
 		client->sendPack(statePack);
 
-		LobbyStartGame start;
-		start.initializedStartInfo = si;
-		start.initializedGameState = gh->gs;
-		client->sendPack(start);
-
+		if(!sendBattleSoFar(*client, color))
+			sendAdventure(*client);
 		pending.erase(connection);
 		activeConnections.push_back(client);
-		for(const auto & [seat, player] : si->playerInfos)
-		{
-			if(!gh->turnOrder->isPlayerMakingTurn(seat))
-				continue;
-			PlayerStartsTurn turn;
-			turn.player = seat;
-			client->sendPack(turn);
-		}
 		logNetwork->info("Hosted player reconnected to seat %d", color.getNum());
 	}
 };

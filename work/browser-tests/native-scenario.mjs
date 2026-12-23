@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url'
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const rewriteMap = `
 import io, json, sys, zipfile
-name, changes, header = json.load(sys.stdin)
+name, changes, header, original = json.load(sys.stdin)
 out = io.BytesIO()
-with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as target:
+with zipfile.ZipFile(original) as source, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as target:
     for entry in source.namelist():
         data = source.read(entry)
         if entry == 'header.json':
@@ -28,10 +28,15 @@ export const troops = (army) =>
     amount,
   }))
 
-export function buildScenario(name, changes, header = {}) {
+export function buildScenario(
+  name,
+  changes,
+  header = {},
+  original = 'maps/000-Goonk.vmap',
+) {
   return execFileSync('python3', ['-c', rewriteMap], {
     cwd: repository,
-    input: JSON.stringify([name, changes, header]),
+    input: JSON.stringify([name, changes, header, original]),
     maxBuffer: 1 << 26,
   })
 }

@@ -1010,6 +1010,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosted-battle-return.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hosted-castles.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3542,6 +3547,11 @@
   "work/browser-tests/hosted-alert-ack-fixture.mjs": {
     "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-battle-return-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/hosted-castles-proof-compare.mjs": {

@@ -53,21 +53,31 @@ const modSettings = {
   },
 }
 
-function installGame(folder) {
-  const game = path.join(folder, 'game/vcmi')
+const macFolder = 'Library/Application Support/vcmi'
+const folders =
+  process.platform === 'darwin'
+    ? { game: macFolder, data: macFolder, config: `${macFolder}/config` }
+    : { game: 'game/vcmi', data: 'data/vcmi', config: 'config/vcmi' }
+
+function installGame(folder, scenario) {
+  const game = path.join(folder, folders.game)
   const maps = path.join(game, 'Maps')
   unpackBaseGame(path.join(repository, 'game-data'), game)
   cpSync(path.join(repository, 'mod'), path.join(game, 'Mods'), {
     recursive: true,
   })
-  cpSync(path.join(repository, 'maps'), maps, { recursive: true })
+  if (scenario) {
+    rmSync(maps, { recursive: true, force: true })
+    mkdirSync(maps)
+    writeFileSync(path.join(maps, 'Hosted-Journey.vmap'), scenario)
+  } else cpSync(path.join(repository, 'maps'), maps, { recursive: true })
   execFileSync('python3', [
     path.join(repository, 'scripts/normalize-map-instances.py'),
     maps,
   ])
-  mkdirSync(path.join(folder, 'config/vcmi'), { recursive: true })
+  mkdirSync(path.join(folder, folders.config), { recursive: true })
   writeFileSync(
-    path.join(folder, 'config/vcmi/modSettings.json'),
+    path.join(folder, folders.config, 'modSettings.json'),
     JSON.stringify(modSettings),
   )
 }
@@ -114,10 +124,10 @@ async function untilListening(child, journal) {
   ])
 }
 
-export function openNativeMatchServer(program) {
+export function openNativeMatchServer(program, { scenario } = {}) {
   const folder = mkdtempSync(path.join(tmpdir(), 'goonk-match-server-'))
   const key = randomBytes(gatewayKeyBytes).toString('base64url')
-  const checkpoint = path.join(folder, 'data/vcmi/Saves/Hosted-Turn.vsgm1')
+  const checkpoint = path.join(folder, folders.data, 'Saves/Hosted-Turn.vsgm1')
   const journal = []
   const env = {
     PATH: process.env.PATH,
@@ -129,7 +139,7 @@ export function openNativeMatchServer(program) {
     GOONK_HOSTED_GATEWAY_KEY: key,
   }
   let running
-  installGame(folder)
+  installGame(folder, scenario)
   return {
     journal,
     saved: () => existsSync(checkpoint),

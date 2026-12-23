@@ -5,6 +5,9 @@ set(serverapp_SRCS
 
 set(serverapp_HEADERS
 		StdInc.h
+		BattleJournal.h
+		BattleRecording.h
+		HostedBattleServer.h
 		TurnCheckpointServer.h
 		HostedRestoreServer.h
 )

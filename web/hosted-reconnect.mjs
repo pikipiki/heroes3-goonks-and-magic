@@ -10,6 +10,7 @@ const longestRecovery = 600_000
 const steadyLink = 30_000
 const answerLimit = 55_000
 const refusedAccess = 401
+const battleLimit = 5000
 
 export const explainsReplacement = ({ replacedCode }) =>
   replacedCode === seatReplacedCode
@@ -74,6 +75,7 @@ class HostedRecovery {
     this.work = new AbortController()
     this.notice = createReconnectNotice(language, {
       resume: () => void this.recover(),
+      close: () => this.dismiss(),
       stop: () => this.stop(),
     })
   }
@@ -87,11 +89,12 @@ class HostedRecovery {
   stop() {
     this.work.abort()
     this.link?.stop()
-    this.notice.close()
+    this.dismiss()
   }
 
   async lose({ code, local, unconfirmed }) {
     window.dispatchEvent(new Event('goonk-hosted-link-lost'))
+    this.dismiss()
     this.unconfirmed ||= unconfirmed
     if (Date.now() - this.connectedAt >= steadyLink) this.attempts = 0
     if (code === seatReplacedCode) await this.ask('replaced')
@@ -124,8 +127,32 @@ class HostedRecovery {
 
   finish() {
     if (this.unconfirmed) this.notice.show('check')
-    else this.notice.close()
+    else {
+      this.notice.close()
+      this.explainBattle()
+    }
     this.unconfirmed = false
+  }
+
+  dismiss() {
+    this.watching?.abort()
+    this.notice.close()
+  }
+
+  explainBattle() {
+    this.watching = new AbortController()
+    const { notice, watching } = this
+    const limit = AbortSignal.timeout(battleLimit)
+    let explained = false
+    const update = ({ detail: { mode, canAct } }) => {
+      const catchingUp = mode === 'battle' && !canAct
+      if (catchingUp && !explained) notice.show('battle')
+      explained ||= catchingUp
+      if (catchingUp || (!explained && mode !== 'battle' && !limit.aborted))
+        return
+      this.dismiss()
+    }
+    window.addEventListener('goonk-state', update, { signal: watching.signal })
   }
 
   async attempt(signal) {
@@ -160,5 +187,6 @@ export function followHostedMatch(session, socket) {
   followed?.stop()
   followed = new HostedRecovery(session)
   followed.follow(socket)
+  followed.explainBattle()
   return followed
 }

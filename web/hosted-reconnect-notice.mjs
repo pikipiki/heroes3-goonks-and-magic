@@ -24,6 +24,10 @@ const texts = {
     checkTitle: 'Connexion rétablie',
     check:
       'Ta dernière action n’a peut-être pas été enregistrée. Vérifie avant de la refaire.',
+    watch: 'Voir le combat',
+    battleTitle: 'Retour au combat',
+    battle:
+      'Le jeu rejoue les coups déjà joués, avec les mêmes résultats. Le combat continue ensuite là où il en était.',
   },
   en: {
     stop: 'Return to menu',
@@ -48,15 +52,23 @@ const texts = {
     checkTitle: 'Connection restored',
     check:
       'Your last action may not have been recorded. Check before repeating it.',
+    watch: 'Watch the battle',
+    battleTitle: 'Back to the battle',
+    battle:
+      'The game replays the moves already made, with the same results. The battle then continues where it was.',
   },
 }
 const questions = {
   lost: { title: 'lostTitle', confirm: 'resume' },
   replaced: { title: 'replacedTitle', confirm: 'here' },
 }
-const answers = { expired: 'expiredTitle', check: 'checkTitle' }
+const answers = {
+  expired: { title: 'expiredTitle', confirm: 'close' },
+  check: { title: 'checkTitle', confirm: 'close' },
+  battle: { title: 'battleTitle', confirm: 'watch' },
+}
 
-function describe(kind, text, { resume, stop }) {
+function describe(kind, text, { resume, stop, close }) {
   const leave = { label: text.stop, onClick: stop }
   if (questions[kind]) {
     const { title, confirm } = questions[kind]
@@ -69,12 +81,14 @@ function describe(kind, text, { resume, stop }) {
       ],
     }
   }
-  if (answers[kind])
+  if (answers[kind]) {
+    const { title, confirm } = answers[kind]
     return {
-      title: text[answers[kind]],
+      title: text[title],
       message: text[kind],
-      actions: [{ label: text.close, primary: true, onClick: stop }],
+      actions: [{ label: text[confirm], primary: true, onClick: close }],
     }
+  }
   return {
     title: text.reconnecting,
     message: `${text[kind]} ${text.kept}`,

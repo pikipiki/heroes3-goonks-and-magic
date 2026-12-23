@@ -13,6 +13,7 @@
 #include "QueriesProcessor.h"
 
 #include "../CGameHandler.h"
+#include "../IGameServer.h"
 #include "../battles/BattleProcessor.h"
 
 #include "../../lib/battle/IBattleState.h"
@@ -85,6 +86,10 @@ CBattleDialogQuery::CBattleDialogQuery(CGameHandler * owner, const IBattleInfo *
 	addPlayer(bi->getSidePlayer(BattleSide::DEFENDER));
 }
 
+void CBattleDialogQuery::onExposure(QueryPtr topQuery)
+{
+}
+
 void CBattleDialogQuery::onRemoval(PlayerColor color)
 {
 	// answer to this query was already processed when handling 1st player
@@ -93,7 +98,7 @@ void CBattleDialogQuery::onRemoval(PlayerColor color)
 		return;
 
 	assert(answer);
-	if(*answer == 1)
+	if(*answer == 1 && gh->gameServer().allowsBattleReplay())
 	{
 		gh->battles->restartBattle(
 			bi->getBattleID(),

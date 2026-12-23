@@ -123,6 +123,10 @@ it('asks the player to check an order that was never confirmed', async () => {
   await setupUser().click(button('Close'))
   await vi.runOnlyPendingTimersAsync()
   await waitFor(() => expect(dialog()).toBeNull())
+  idle()
+  scene.sockets[1].drop(1006)
+  await settle()
+  expect(fetch).toHaveBeenCalledTimes(2)
 })
 
 it('starts again from short pauses after a steady link', async () => {

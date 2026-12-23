@@ -63,7 +63,7 @@ public:
 	void visitForServer(CPackForServer & serverPack) override
 	{
 		if (gh)
-			gh->handleReceivedPack(connection->connectionID, serverPack);
+			handler.handlePlayerRequest(connection->connectionID, serverPack);
 		else
 			logNetwork->error("Received pack for game server while in lobby!");
 	}
@@ -149,6 +149,11 @@ void CVCMIServer::onPacketReceived(const std::shared_ptr<INetworkConnection> & c
 	auto pack = c->retrievePack(message);
 	CVCMIServerPackVisitor visitor(*this, this->gh, c);
 	pack->visit(visitor);
+}
+
+void CVCMIServer::handlePlayerRequest(GameConnectionID connectionID, CPackForServer & pack)
+{
+	gh->handleReceivedPack(connectionID, pack);
 }
 
 void CVCMIServer::setState(EServerState value)

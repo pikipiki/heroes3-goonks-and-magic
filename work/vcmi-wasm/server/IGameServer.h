@@ -42,6 +42,8 @@ public:
 	virtual bool controlsNeutralBattles() const { return false; }
 	virtual bool isEncounterPendingFor(const PlayerColor &) const { return false; }
 	virtual bool deferAttackWhenAbsent(const PlayerColor &, const PlayerColor &, const ObjectInstanceID &, const int3 &) { return false; }
+	virtual bool allowsBattleReplay() const { return true; }
+	virtual void beforeHeroStep(const PlayerColor &, const ObjectInstanceID &, const int3 &, bool, bool) {}
 	virtual void applyPack(CPackForClient & pack) = 0;
 	virtual void sendPack(CPackForClient & pack, GameConnectionID connectionID) = 0;
 };

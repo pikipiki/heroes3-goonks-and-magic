@@ -791,8 +791,9 @@
     ]
   },
   "work/vcmi-wasm/server/CGameHandler.cpp": {
-    "current": "b01ebb5a845f60e10306dd9e604b0cba03c97423982d66ff4fb86113d2e15c0c",
+    "current": "c83de33bb490df8bce982132b22e48608552d999d9fcb2273b5b1a4dc63721f5",
     "previous": [
+      "b01ebb5a845f60e10306dd9e604b0cba03c97423982d66ff4fb86113d2e15c0c",
       "0bb74a7a6d81d9f0321f0501e33c035af0721da51465fec0c3aa95f6b79d4476",
       "34dc87d41edef67e92b6ae181359d3f3a7c2e44ff2db71cf4d763cf98bdbdc51",
       "4a4a975503f69c9428a9373744f083c8a374ee78dd3afdbc9ff464eb690dbc47",

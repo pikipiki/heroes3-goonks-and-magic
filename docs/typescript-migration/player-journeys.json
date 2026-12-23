@@ -3803,6 +3803,55 @@
       }
     },
     {
+      "name": "Revenir dans un combat d’une partie hébergée",
+      "area": "Multijoueur en ligne",
+      "code": ["web/hosted-reconnect.mjs", "web/hosted-reconnect-notice.mjs"],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-battle-return.dom.test.mjs",
+            "test": "explains the battle that starts again until the player can act"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-reconnect.dom.test.mjs",
+            "test": "explains a seat that the server cannot give back yet"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-battle-return.dom.test.mjs",
+            "test": "lets the player watch the battle instead"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-battle-return.dom.test.mjs",
+            "test": "explains the battle after a return from the menu"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hosted-battle-return-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
       "name": "Quitter ou supprimer une partie hébergée",
       "area": "Multijoueur en ligne",
       "code": ["web/hosted-turn-notifications.mjs"],

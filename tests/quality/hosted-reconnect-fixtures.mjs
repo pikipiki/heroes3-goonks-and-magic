@@ -18,7 +18,8 @@ export const playable = { matchId, playable: true, replacedCode: 4001 }
 export const scene = {}
 
 export const idle = () => dispatchEngineState({ sessionState: 0, mode: 'menu' })
-const inGame = () => dispatchEngineState({ sessionState: 6, onlineGame: true })
+export const inGame = (state = {}) =>
+  dispatchEngineState({ sessionState: 6, onlineGame: true, ...state })
 export const settle = () => vi.advanceTimersByTimeAsync(20)
 export async function endPause(duration) {
   scene.limits.findLast((limit) => limit.duration === duration).expire()

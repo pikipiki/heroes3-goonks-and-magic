@@ -100,25 +100,38 @@ public:
 	}
 
 protected:
+	static boost::filesystem::path savePath(const std::string & name)
+	{
+		return VCMIDirs::get().userSavePath() / name;
+	}
+
+	void saveState(const boost::filesystem::path & file)
+	{
+		CSaveFile save;
+		gh->gameState().saveGame(save);
+		save.save(*gh);
+		save.write(file);
+	}
+
+	void publishCheckpoint(const boost::filesystem::path & staging, PlayerColor active, const std::string & extra)
+	{
+		// Keep the turn marker and save in one atomic replacement. The VCMI
+		// reader consumes the serialized state and ignores the trailing marker.
+		std::ofstream marker(staging.c_str(), std::ios::binary | std::ios::app);
+		marker.exceptions(std::ios::failbit | std::ios::badbit);
+		marker << extra << "\nGOONK-TURN/1 " << static_cast<int>(active.getNum())
+			<< ' ' << gh->gameState().getDate() << '\n';
+		marker.close();
+		boost::filesystem::rename(staging, savePath("Hosted-Turn.vsgm1"));
+	}
+
 	bool writeCheckpoint(PlayerColor active, const std::string & extra = {})
 	{
-		const auto directory = VCMIDirs::get().userSavePath();
-		const auto checkpoint = directory / "Hosted-Turn.vsgm1";
-		const auto staging = directory / "Hosted-Turn.tmp";
+		const auto staging = savePath("Hosted-Turn.tmp");
 		try
 		{
-			CSaveFile save;
-			gh->gameState().saveGame(save);
-			save.save(*gh);
-			save.write(staging);
-			// Keep the turn marker and save in one atomic replacement. The VCMI
-			// reader consumes the serialized state and ignores the trailing marker.
-			std::ofstream marker(staging.c_str(), std::ios::binary | std::ios::app);
-			marker.exceptions(std::ios::failbit | std::ios::badbit);
-			marker << extra << "\nGOONK-TURN/1 " << static_cast<int>(active.getNum())
-				<< ' ' << gh->gameState().getDate() << '\n';
-			marker.close();
-			boost::filesystem::rename(staging, checkpoint);
+			saveState(staging);
+			publishCheckpoint(staging, active, extra);
 			return true;
 		}
 		catch(const std::exception & error)
