@@ -519,3 +519,9 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Mairie sous WebKit :** l’aperçu animé (commande 60) part 320 ms après l’ouverture et précède la fermeture sur un runner lent. Le contrôle ne compte plus cet aperçu parmi les ordres du joueur.
 - **Jeu sans réseau :** le menu n’est pas revenu après 120 s dans cette vérification, mais dans la précédente oui. Douze essais sur douze passent sur le serveur chargé. Cause non établie ; un nouvel échec donnera l’écran affiché et les requêtes refusées.
 - **Prochaine action :** lire la nouvelle qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4 sur cette publication.
+
+## Relais du 23 décembre, 16 h 10
+
+- **Qualification :** [51356644388](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51356644388) verte sur `3d3230c8` au second essai. Au premier, tout passait sauf `hero-growth` : le menu de la fiche du héros n’a pas montré « Henchman » en 30 s. Seul ce groupe a été rejoué. Trente-six essais simultanés passent sur le serveur de test ; cause non établie, recherche en cours.
+- **Delta publié :** preuves et tests seulement, aucun changement du jeu depuis `7ea581c3`.
+- **Prochaine action :** suivre la publication, puis rejouer G2, G3 et G4 sur cette révision.
