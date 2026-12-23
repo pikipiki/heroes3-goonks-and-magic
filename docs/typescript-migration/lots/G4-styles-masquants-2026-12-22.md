@@ -620,3 +620,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Correction :** `protectTouchClicks` garde le choix sur l’étiquette touchée au début de l’appui, comme il le fait déjà pour les boutons. Un défilement ou une touche du clavier annule ce suivi. Cinq tests, dont trois échouent sans la correction.
 - **Limite :** la raison du mouvement de la liste n’est pas établie.
 - **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 19 h
+
+- **Même défaut, second visage :** dans l’[essai 51398150396](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51398150396), la liste s’éloigne assez pour que le clic tombe à côté de toute option. `town-purchases` passe avec la première correction et `hero-growth` perd son choix.
+- **Correction complétée :** si le doigt a bougé de 12 px au plus, l’option touchée est choisie, où que le clic arrive. Au-delà, rien ne change. Sept tests couvrent ces cas.
+- **Limite :** la raison du mouvement de la liste n’est toujours pas établie.
+- **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.

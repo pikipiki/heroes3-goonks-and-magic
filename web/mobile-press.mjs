@@ -53,19 +53,24 @@ function keepChoiceOnPress(root, clicks) {
     pressed = null
     return choice
   }
-  listen('pointerdown', (event) => {
-    pressed = event.target.closest?.('label')
+  listen('pointerdown', ({ target, clientX, clientY }) => {
+    const label = target.closest?.('label')
+    pressed = label && { label, clientX, clientY }
   })
   listen('pointercancel', release)
   listen('keydown', release)
   listen('click', (event) => {
     if (!clicks.matches(event)) return
-    const reached = event.target.closest?.('label')
     const choice = release()
-    if (!choice || !reached || reached === choice) return
+    if (!choice || choice.label.contains(event.target)) return
+    const travel = Math.hypot(
+      event.clientX - choice.clientX,
+      event.clientY - choice.clientY,
+    )
+    if (travel > 12) return
     event.preventDefault()
     event.stopImmediatePropagation()
-    if (choice.isConnected) choice.control?.click()
+    if (choice.label.isConnected) choice.label.control?.click()
   })
 }
 

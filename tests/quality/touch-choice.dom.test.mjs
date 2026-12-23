@@ -27,6 +27,23 @@ it('chooses the pressed option when the list moves under the finger', async () =
   expect(choice('Sanctuary')).not.toBeChecked()
 })
 
+it('chooses the pressed option when the list leaves the finger', async () => {
+  await press(choice('Loan bank'), words('Rules'))
+  expect(choice('Loan bank')).toBeChecked()
+})
+
+it('changes nothing when the finger travels away from the option', async () => {
+  await user.pointer([
+    { keys: '[TouchA>]', target: choice('Loan bank') },
+    {
+      keys: '[/TouchA]',
+      target: words('Rules'),
+      coords: { clientX: 40, clientY: 90 },
+    },
+  ])
+  expect(choice('Loan bank')).not.toBeChecked()
+})
+
 it('chooses an option once when the list stays in place', async () => {
   await press(choice('Loan bank'), choice('Loan bank'))
   expect(choice('Loan bank')).toBeChecked()
