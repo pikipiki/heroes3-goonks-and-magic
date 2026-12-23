@@ -1,4 +1,8 @@
-import { uninstrumentedUserEvent as userEvent, within } from 'storybook/test'
+import {
+  uninstrumentedUserEvent as userEvent,
+  waitFor,
+  within,
+} from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -60,4 +64,8 @@ it('keeps the active creature description when clicking its tab or its text', as
   expect(scoped.getByRole('tab', { name: 'Description', selected: true })).toBe(
     tab,
   )
+
+  view.presentation.update({ mode: 'map' })
+  view.root.remove()
+  await waitFor(() => expect(tab.isConnected).toBe(false))
 })
