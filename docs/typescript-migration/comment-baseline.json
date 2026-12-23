@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "975f7ad4b862d48e2229e93e7868bd17ebf141c3",
+  "sourceCommit": "0baeea77ea6d62764f62ab2c7b148685bf570d6e",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2290,
-    "comments": 1419,
-    "commentLines": 1633,
-    "fullCommentOnlyLines": 1610,
+    "files": 2373,
+    "comments": 1414,
+    "commentLines": 1628,
+    "fullCommentOnlyLines": 1605,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1610
+    "narrativeCandidateLines": 1605
   },
   "areas": {
     "docs": {
-      "files": 7,
+      "files": 12,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,25 +35,25 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 18,
+      "files": 24,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 866,
+      "files": 892,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 177,
-      "comments": 393,
-      "fullCommentOnlyLines": 398,
-      "narrativeCandidateLines": 398
+      "comments": 388,
+      "fullCommentOnlyLines": 393,
+      "narrativeCandidateLines": 393
     },
     "work/browser-tests": {
-      "files": 885,
+      "files": 931,
       "comments": 448,
       "fullCommentOnlyLines": 477,
       "narrativeCandidateLines": 477
@@ -1272,10 +1272,6 @@
     "web/army-panel.mjs": {
       "88c4ebb48419299618bb604825cb0eed4e95f784debcdd03b3566e75635879e7": 1
     },
-    "web/army-transfer.mjs": {
-      "4942efd1a18b36bc00bc2d89ed4d86431326fd27b850e8f8be0448eb67a5e9d5": 1,
-      "65e08921b5b1a917713817a087d94a88bef0398dea57d23824cd2ca39f52d69b": 1
-    },
     "web/asset-cache.mjs": {
       "892646d3a006e4c09aee3f61629d121e7a7deb79d6dd41375d898848e75bd1f8": 1,
       "62a1b75ca60c5828f110a7738d13d6825718927fe2814008708c85a093ebc1db": 1
@@ -1638,10 +1634,6 @@
       "004fc1fe03f3003e044dd17c5293b99f7d0446fb779598421cb2e601cc8e1b2d": 1,
       "db74b3bcebc07cc845a0e94e4121041574c2b64b2f85d8d477452d16ea4dadfc": 1
     },
-    "web/native-dialog.mjs": {
-      "783e5f9f4234dad44d5585fe2883819c234b24b4a02a7b52de0db38b04b7431d": 1,
-      "8a5c8bd567763caa59e4d3064945dfcdd25a8f5cf0fa76fa46c0bee1e8a166d3": 1
-    },
     "web/online-lobby.mjs": {
       "65cea692becbcbafc801660decc7925135b55f2ab16252721d4932a7d53856ae": 1
     },
@@ -1665,9 +1657,6 @@
     "web/resources.mjs": {
       "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
       "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
-    },
-    "web/runtime-manifest.mjs": {
-      "d003984565f08dd8611769c78715203d017082a3b09c8459609223bf7a2f5fe4": 1
     },
     "web/runtime-scheduling.mjs": {
       "439bd3a08508396193c2b1f2ef53c186649a4e09812f976a2f579828b78b2bb9": 1,

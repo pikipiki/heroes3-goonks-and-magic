@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isBrowserSource, servedModule } from './browser-module-paths.mjs'
 import { coveredModules } from './covered-modules.mjs'
 
 const roles = new Set([
@@ -14,11 +15,11 @@ const roles = new Set([
   'third_party',
   'removed',
 ])
-const controls = new Set(['vitest', 'facade', 'native'])
+const controls = new Set(['vitest', 'facade', 'native', 'emitted'])
 const metrics = ['lines', 'statements', 'functions', 'branches']
 const active = (role) => role === 'active_source' || role === 'active_tool'
 const unique = (values) => [...new Set(values)].sort()
-const trackedExtension = /\.(?:mjs|jsx|js|cjs)$/u
+const trackedExtension = /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d)\.mts)$/u
 
 export function baselineEntries(csv) {
   const [header, ...lines] = csv.trimEnd().split(/\r?\n/u)
@@ -70,6 +71,7 @@ function mergeRegistry(historical, current, trackedSet) {
       (active(entry.role)
         ? !controls.has(entry.control)
         : entry.control !== undefined) ||
+      isBrowserSource(path) !== (entry.control === 'emitted') ||
       (entry.role === 'removed'
         ? trackedSet.has(path) || !Object.hasOwn(historical, path)
         : !trackedSet.has(path))
@@ -81,6 +83,28 @@ function mergeRegistry(historical, current, trackedSet) {
   }
   return { entries, invalidCurrent }
 }
+
+const otherProofs = (entries, trackedSet) =>
+  [...entries]
+    .filter(
+      ([path, entry]) =>
+        trackedSet.has(path) &&
+        active(entry.role) &&
+        entry.control !== 'vitest',
+    )
+    .map(([path, entry]) => ({ path, control: entry.control }))
+
+const unservedSources = (entries, selectedSet) =>
+  [...entries]
+    .filter(([path, { control }]) => {
+      const target = servedModule(path)
+      return (
+        control === 'emitted' &&
+        (entries.get(target)?.role !== 'generated_reproducible' ||
+          !selectedSet.has(target))
+      )
+    })
+    .map(([path]) => path)
 
 function checkMeasurements(report, root, paths) {
   const missingMeasurement = []
@@ -170,14 +194,6 @@ export function reconcileScope({
   const supplementalSelection = [...selectedSet]
     .filter((path) => entries.get(path)?.role === 'generated_reproducible')
     .sort()
-  const otherProof = [...entries]
-    .filter(
-      ([path, entry]) =>
-        trackedSet.has(path) &&
-        active(entry.role) &&
-        entry.control !== 'vitest',
-    )
-    .map(([path, entry]) => ({ path, control: entry.control }))
   const measurements = checkMeasurements(report, root, [
     ...selectedSet,
     ...missingSelection,
@@ -189,12 +205,13 @@ export function reconcileScope({
     staleSelection: unique(staleSelection),
     missingSelection: unique(missingSelection),
     selectedForReview: unique(selectedForReview),
+    unservedSources: unique(unservedSources(entries, selectedSet)),
     ...measurements,
   }
   return {
     ...results,
     supplementalSelection,
-    otherProof,
+    otherProof: otherProofs(entries, trackedSet),
     coverageReportChecked: report !== undefined,
     ok: Object.values(results).every((items) => items.length === 0),
   }
@@ -215,7 +232,7 @@ if (
     )
   const tracked = execFileSync(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs'],
+    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts'],
     { cwd: root, encoding: 'utf8' },
   )
     .split('\0')
