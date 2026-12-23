@@ -13,6 +13,7 @@ import {
 import {
   changeRefusals,
   comparisonRefusals,
+  engineRefusals,
   findArtifact,
   journeyRefusals,
   packagedRefusals,
@@ -199,6 +200,33 @@ it('accepts a journey only when it passed on the qualified revision', () => {
   expect(
     journeyRefusals('journey-wog-setup', checks, { sha: 'c'.repeat(40) }),
   ).toHaveLength(1)
+})
+
+it('accepts the real engine journeys only with every check on one package', () => {
+  const [record] = checkRecords([], pin.sha, names).slice(-1)
+  const halves = [names.slice(0, 4), names.slice(4)].map((checks, index) => ({
+    ...record,
+    name: `engine-part-${index}`,
+    checks,
+  }))
+  const [first, second] = halves
+  const refusals = (records) => engineRefusals(records, names, context)
+  const packaged = { ...record, name: 'packaged-0', checks: ['other'] }
+  expect(refusals([...halves, packaged])).toEqual([])
+  expect(refusals([first])).toEqual([
+    'engine journeys: other checks were qualified',
+  ])
+  expect(refusals([first, { ...second, revision: 'other' }])).toEqual([
+    'engine-part-1: another revision',
+  ])
+  for (const other of ['e'.repeat(64), ''])
+    expect(refusals([first, { ...second, fingerprint: other }])).toEqual([
+      'engine journeys: no single fingerprint',
+    ])
+  expect(refusals([])).toEqual([
+    'engine journeys: other checks were qualified',
+    'engine journeys: no single fingerprint',
+  ])
 })
 
 it('accepts the packaged game only with every check on one package', () => {

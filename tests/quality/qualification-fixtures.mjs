@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { expectedImages, isMatrixSuite } from './visual/matrix-plan.mjs'
 
 export const repository = 'example/fixture'
@@ -35,7 +37,7 @@ export function comparisonRecords(jobs, sha, changes = {}) {
   )
 }
 
-export function checkRecords(names, sha) {
+export function checkRecords(names, sha, engine = []) {
   const common = { revision: sha, reference, declared: [], fingerprint }
   return [
     {
@@ -56,6 +58,12 @@ export function checkRecords(names, sha) {
       fingerprint: '',
       temporaryBootDifferences: null,
       checks: ['journey-wog-setup'],
+    },
+    {
+      ...common,
+      name: 'engine-preparation-1',
+      temporaryBootDifferences: null,
+      checks: engine,
     },
   ]
 }
@@ -78,3 +86,14 @@ export const qualificationJobs = [
   { name: 'reconcile', conclusion: 'success' },
   { name: 'Every screen was compared once', conclusion: 'success' },
 ]
+
+export const inherited = Object.fromEntries(
+  Object.entries(process.env).filter(
+    ([name]) => !/^(?:GITHUB|GOONK)_/u.test(name),
+  ),
+)
+
+export const write = (path, text) => {
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, text)
+}

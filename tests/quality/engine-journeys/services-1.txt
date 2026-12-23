@@ -1,0 +1,3 @@
+weekly recruits, forge and thieves guild in both browsers|mobile-services-native-e2e|
+rotations and war machine purchase|general-review-native-e2e|
+troop placement and declined retreat in both browsers|battle-guidance-e2e|

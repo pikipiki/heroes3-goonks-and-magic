@@ -34,7 +34,7 @@ jobs:
       - name: Install migration test dependencies
         run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Install browser tool dependencies
-        if: matrix.suite == 'quality'
+        if: matrix.suite == 'quality' || matrix.suite == 'packaged-game'
         run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
       - name: Install the shared browser packages
         id: browser_packages
@@ -273,6 +273,10 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: bash tests/quality/qualified.sh journey-choice-return bash tests/quality/quality-journeys.sh choice-return
+      - name: Launch without a network and recover an interrupted installation
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-offline-play bash tests/quality/quality-journeys.sh offline-play
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25
@@ -651,6 +655,14 @@ jobs:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           ISOLATION_HEADERS: '0'
         run: bash tests/quality/qualified.sh classic-gameplay bash tests/quality/packaged-checks.sh classic
+      - name: Play the journeys with the real engine
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' && steps.native_package.outcome == 'success' }}
+        timeout-minutes: 120
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '1'
+        run: bash tests/quality/qualified.sh engine-journeys bash tests/quality/engine-journeys.sh all
       - name: Upload temporary boot visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

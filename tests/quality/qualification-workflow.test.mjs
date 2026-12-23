@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
+import { workflowJob } from './player-journeys-fixtures.mjs'
 import { pagesComparisons } from './visual/matrix-plan.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -28,6 +29,41 @@ it('plays each packaged check once, in the publication and in the qualification'
   expect(qualified.toSorted()).toEqual(everything.toSorted())
   expect(stepWith('packaged-checks.sh 1 2 3\n')).toHaveLength(1)
   expect(stepWith('packaged-checks.sh classic\n')).toHaveLength(1)
+})
+
+it('plays every listed journey with the real engine in both workflows', () => {
+  const folder = 'tests/quality/engine-journeys'
+  const lines = readdirSync(`${root}/${folder}`).flatMap((file) =>
+    read(`${folder}/${file}`).trimEnd().split('\n'),
+  )
+  for (const line of lines) {
+    expect(line).toMatch(/^[\w ,-]+\|[\w-]+-e2e\|(?:[A-Z_]+=\S+ ?)*$/u)
+    const [, script] = line.split('|')
+    expect(existsSync(`${root}/work/browser-tests/${script}.mjs`)).toBe(true)
+  }
+  const names = list('engine-journeys.sh')
+  expect(names).toEqual(lines.map((line) => line.split('|')[0]))
+  expect(new Set(names).size).toBe(names.length)
+  const parts = execFileSync(
+    'bash',
+    ['tests/quality/engine-journeys.sh', '--parts'],
+    { cwd: root, encoding: 'utf8' },
+  )
+  expect(JSON.parse(parts).map((part) => `${part}.txt`)).toEqual(
+    readdirSync(`${root}/${folder}`),
+  )
+  const job = workflowJob(qualification, 'engine')
+  expect(job).toContain('fromJSON(needs.packages.outputs.engine_parts)')
+  expect(job).toContain('        timeout-minutes: 12\n')
+  expect(job).toContain('engine-journeys.sh ${{ matrix.part }}\n')
+  expect(workflowJob(qualification, 'compared')).toContain(' engine,')
+  expect(stepWith('engine-journeys.sh all\n')).toHaveLength(1)
+  expect(() =>
+    execFileSync('bash', ['tests/quality/engine-journeys.sh', 'absent'], {
+      cwd: root,
+      stdio: 'ignore',
+    }),
+  ).toThrow('Command failed')
 })
 
 it('plays each journey of the publication during the qualification', () => {

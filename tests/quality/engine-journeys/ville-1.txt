@@ -1,0 +1,3 @@
+paid recruits, tavern, market and loan|town-purchases-native-e2e|
+artefacts, companion, hero exchange, level skill and mage guild|hero-growth-native-e2e|
+mithril, hill fort and boat purchase|map-services-native-e2e|

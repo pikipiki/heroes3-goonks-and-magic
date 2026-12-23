@@ -15,6 +15,7 @@ import { expectedImages, pagesComparisons } from '../visual/matrix-plan.mjs'
 import {
   changeRefusals,
   comparisonRefusals,
+  engineRefusals,
   findArtifact,
   journeyRefusals,
   packagedRefusals,
@@ -165,14 +166,22 @@ function acceptChecks({
         accept(journey)
       })
     }
-  if (environment.GOONK_SUITE === 'packaged-game')
-    attempt('packaged game', () => {
-      const parts = ['1', '2', '3', 'classic']
-      const expected = tools.names('packaged-checks.sh', ...parts)
-      requireNone(packagedRefusals(checks, expected, context))
-      accept('packaged-game', checks)
-      accept('classic-gameplay', checks)
-    })
+  if (environment.GOONK_SUITE !== 'packaged-game') return
+  attempt('engine journeys', () => {
+    const expected = tools.names('engine-journeys.sh')
+    requireNone(engineRefusals(checks, expected, context))
+    accept(
+      'engine-journeys',
+      checks.filter(({ name }) => name.startsWith('engine-')),
+    )
+  })
+  attempt('packaged game', () => {
+    const parts = ['1', '2', '3', 'classic']
+    const expected = tools.names('packaged-checks.sh', ...parts)
+    requireNone(packagedRefusals(checks, expected, context))
+    accept('packaged-game', checks)
+    accept('classic-gameplay', checks)
+  })
 }
 
 export function acceptQualifiedResults(root, environment, log) {

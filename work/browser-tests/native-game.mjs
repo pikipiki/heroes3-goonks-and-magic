@@ -11,6 +11,7 @@ const linkAddress = 'ws://native-game.test/link'
 const mapFile = '/home/web_user/.local/share/vcmi/Maps/000-Browser-Journey.vmap'
 const longestWait = 120_000
 const backgroundSave = 34
+const journalLength = 15
 export const mapName = '000 - Browser Journey'
 
 const linkScript = `
@@ -81,7 +82,7 @@ function buildMap(changes) {
 function connect(page) {
   const arrivals = new EventEmitter()
   arrivals.setMaxListeners(0)
-  const record = { state: {}, calls: [], done: 0, turns: 0 }
+  const record = { state: {}, calls: [], journal: [], done: 0, turns: 0 }
   let link
   const ready = page.routeWebSocket(linkAddress, (socket) => {
     link = socket
@@ -123,7 +124,8 @@ function gameControls({ record, until, post }) {
   const reach = async (label, accepted) => {
     await until(
       () => accepted(record.state),
-      () => `${label} never came: ${summary(record.state)}`,
+      () =>
+        `${label} never came: ${summary(record.state)}\n${record.journal.slice(-journalLength).join('\n')}`,
     )
     return record.state
   }
@@ -152,7 +154,10 @@ function gameControls({ record, until, post }) {
   }
 }
 
-export async function openNativeGame(kind, { viewport, changes }) {
+export async function openNativeGame(
+  kind,
+  { viewport, changes, site = origin, prepare = async () => {} },
+) {
   const browser = await { chromium, webkit }[kind].launch({ headless: true })
   const context = await browser.newContext({
     viewport,
@@ -165,6 +170,7 @@ export async function openNativeGame(kind, { viewport, changes }) {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
+    link.record.journal.push(message.text().slice(0, 300))
     if (/Server encountered a problem|Assertion failed/u.test(message.text()))
       errors.push(message.text())
   })
@@ -172,13 +178,14 @@ export async function openNativeGame(kind, { viewport, changes }) {
   const link = connect(page)
   await link.ready
   await page.addInitScript(linkScript)
+  await prepare(page)
   const game = gameControls(link)
   const file = buildMap(changes)
   const addMap = async () => {
     await page.getByRole('button', { name: 'New adventure' }).waitFor()
     await game.prepare({ file })
   }
-  await page.goto(`${origin}/game.html?mobile=1`)
+  await page.goto(`${site}/game.html?mobile=1`)
   await addMap()
   return {
     ...game,

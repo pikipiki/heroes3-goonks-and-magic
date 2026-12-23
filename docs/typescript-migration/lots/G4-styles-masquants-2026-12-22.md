@@ -419,7 +419,33 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 - **Reste :** vérifier que la publication reprend bien ces contrôles, puis rejouer G2.
 - **Prochaine action :** suivre `pages.yml` sur ce commit.
 
+## Matrice des parcours de G1, 23 décembre
+
+- **Delta :** [player-journeys.json](../player-journeys.json) décrit 71 fonctions du joueur, tirées des 144 modules de `web/`. Chacune indique sa réussite, son échec, son annulation, sa reprise et sa preuve avec le vrai moteur. Aucun changement du jeu ni des workflows.
+- **Contrôle :** `tests/quality/player-journeys.test.mjs` refuse un fichier ou un titre de test absent, un test désactivé, un contrôle que la CI n’appelle pas, un module sans fonction et un manque non déclaré. Le nombre de manques ne peut pas monter sans modifier ce test. Il suit les scripts des workflows, sans lire les conditions des étapes ni les noms composés par une matrice, comme dans `g4-native-scripts.yml`.
+- **Reste :** 56 manques, dont 41 preuves avec le vrai moteur. Le fort de la colline n’a aucun test appelé : ses deux modules comptent à 100 % grâce à une ancienne mesure reportée.
+- **Limite :** les tests ont été choisis d’après leur titre, et les cas douteux d’après leur code. Le contrôle ne juge pas la valeur d’une assertion.
+- **Prochaine action :** brancher dans la CI les parcours natifs déjà réécrits, puis écrire ceux qui manquent.
+
 Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la carte et de la sauvegarde sont remises en ordre en paysage, et les noms du moteur ne sont plus retraduits. Aucun style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
+
+Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` le 23 décembre : les seuls changements du jeu de cette branche viennent de ce lot déjà relu.
+
+## Job du vrai moteur, 23 décembre
+
+- **Delta :** job parallèle `engine` dans `qualify-lot.yml`, une partie de 12 minutes au plus par fichier de `tests/quality/engine-journeys/`. `pages.yml` reprend ces résultats ou rejoue les parcours. Premier parcours branché : `new-game-in-session`. Aucun changement du jeu.
+- **Serveur :** ces parcours bloquent le service worker, donc le job sert le jeu avec les en-têtes d’isolation. Sans eux, le menu n’apparaît pas.
+- **Ajouter un lot :** créer son propre fichier de liste, puis remplacer le manque par la preuve dans `player-journeys.json`, avec le job `engine`, et retirer sa ligne de `acceptedGaps`. Ne pas modifier les workflows.
+- **Validations :** tests de la matrice et de la reprise verts en local. Le job n’a encore tourné sur aucun runner.
+- **Prochaine action :** brancher les autres parcours déjà réécrits, avec leur durée mesurée.
+- **Commit :** les listes et leurs tests sont dans `ff3c8590`, les deux workflows dans le commit suivant. Partir du second.
+
+## États manquants des parcours, 23 décembre
+
+- **Delta :** onze manques comblés par cinq fichiers de tests DOM. Fort de la colline (réussite, refus faute d’or, départ, réponse tardive), chantier naval et compagnon refusés, campagne et introduction en échec, sauvegarde refusée, placement et cible de siège abandonnés. 44 manques restent. Aucun changement du jeu.
+- **Limite :** ces tests simulent les réponses du moteur. La preuve avec le vrai moteur reste une ligne à part. Pour le fort de la colline, ils visent l’écran, pas `hill-fort-bridge.mjs` qui le relie au moteur.
+- **Validations :** les cinq fichiers et la matrice sont verts en local. Couverture complète non remesurée.
+- **Prochaine action :** brancher les parcours du vrai moteur avec leur durée mesurée.
 
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
 
@@ -429,8 +455,6 @@ Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs no
 - **Validations :** qualification verte sur `5623e855`. Captures changées relues : recrutement, échange, armée du héros, campagnes vides, amélioration de créature.
 - **Reste :** matrice des parcours du joueur pour G1, réunion du lot G4, puis une version sans changement du jeu.
 - **Prochaine action :** suivre `pages.yml` sur ce commit.
-
-Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
 
 ## Relais du 23 décembre, 11 h 35
 
@@ -449,3 +473,19 @@ Suite de `quality/agent-salon-20261223` : la barre du royaume reste visible en p
 - **Validations :** [qualification verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51326903167). Avec le vrai jeu, `army-management-native-e2e` réussit. `mobile-garrison-native-e2e` échoue de la même façon sur la version en ligne. `town-navigation-native-e2e` et `troop-deployment-native-e2e` n’atteignent pas le menu sur le serveur Linux de test ; leur résultat reste inconnu.
 - **Reste :** 23 preuves avec le vrai moteur dans la matrice G1, puis la validation commune de G0 à G5.
 - **Prochaine action :** suivre `pages.yml` sur ce commit.
+
+Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
+
+## Parcours du vrai moteur branchés, 23 décembre
+
+- **Delta :** douze parcours déjà réécrits et quatre nouveaux sont dans le job `engine`, en sept parties. Nouveaux : salon en ligne, deux joueurs sur le même appareil, réglages de déplacement et de combat, vrai jeu sans réseau. Un treizième, `offline-play`, joue les pages d’essai de l’installation hors ligne dans `quality`. Aucun changement du jeu. 23 manques restent.
+- **Salon :** `local-lobby.mjs` remplace le salon dans le processus du test. L’adresse publiée est réécrite vers un nom qui n’existe pas, donc aucun salon extérieur n’est contacté. L’hôte joue dans Chromium et l’invité dans WebKit.
+- **Mise à l’écart :** `shared-device-native-e2e.mjs` remplace l’ancien `one-on-one-e2e.mjs`, qu’aucun contrôle n’appelait.
+- **Défaut constaté, non corrigé :** dans un salon en ligne, la case « Autoriser la triche » se coche sans effet. Le réglage du moteur ne change ni chez l’hôte ni chez l’invité. Cause probable, lue dans le code : `CLobbyScreen::updateAfterStateChange` remet aussitôt la valeur enregistrée. La correction touche le C++.
+- **Validations :** toutes les listes ont été jouées par `engine-journeys.sh` sur un serveur Linux partagé, avec le jeu publié : tout est vert. Durées additionnées par partie : exploration 412 s, installation 251 s et 253 s, salon 190 s, préparation 377 s, services 290 s et 293 s. La répartition finale en sept parties n’a pas été rejouée telle quelle. Suite Vitest complète : 2 266 tests verts sur ce serveur ; les quatre autres demandent la commande `zip`, qui y manque, et passent sur le Mac. Le job n’a encore tourné sur aucun runner.
+- **À surveiller :** `battle-guidance` a échoué une fois dans WebKit, carte absente après 120 secondes. Dix autres essais complets et 110 chargements de carte dans WebKit sont passés. Cause non établie. Un échec affiche désormais les derniers messages du moteur.
+- **Limites :** le plein écran, distinct de la rotation, n’est pas joué avec le moteur. La partie du salon s’arrête à l’arrivée des deux joueurs sur la carte. Le jeu sans réseau n’est joué que dans Chromium.
+- **Reste :** les parties hébergées à créer ou à rejoindre avec le moteur. Elles demandent un `vcmiserver` compilé en natif et le relais privé.
+- **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
+
+Sur `quality/agent-moteur-ville-20261223`, trois parcours jouent avec le vrai moteur douze fonctions du héros, de la ville et de la carte (`tests/quality/engine-journeys/ville-1.txt`), sans changement du jeu ; le bâtisseur reste sans preuve, et « Annuler » équipe un artefact pris dans le sac au lieu de l’y remettre.

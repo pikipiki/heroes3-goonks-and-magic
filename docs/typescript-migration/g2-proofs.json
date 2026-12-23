@@ -178,6 +178,119 @@
         "matrix-after-chromium-hero-troop-items-equip-fr-568.png"
       ],
       "decision": "accepted"
+    },
+    {
+      "suite": "gameplay",
+      "revision": "19558465c3e3b4b290a76023fa53ec463fa45be7",
+      "images": [
+        "matrix-after-chromium-creature-upgrades-en-1180.png",
+        "matrix-after-chromium-creature-upgrades-fr-1180.png",
+        "matrix-after-chromium-exchange-en-568.png",
+        "matrix-after-chromium-exchange-en-820.png",
+        "matrix-after-chromium-exchange-fr-360.png",
+        "matrix-after-chromium-exchange-fr-568.png",
+        "matrix-after-chromium-exchange-fr-716.png",
+        "matrix-after-chromium-hero-army-en-430.png",
+        "matrix-after-chromium-hero-army-selected-en-430.png",
+        "matrix-after-chromium-hero-army-split-en-430.png",
+        "matrix-after-chromium-recruit-en-320.png",
+        "matrix-after-chromium-recruit-en-360.png",
+        "matrix-after-chromium-recruit-en-568.png",
+        "matrix-after-chromium-recruit-fr-320.png",
+        "matrix-after-chromium-recruit-fr-360.png",
+        "matrix-after-chromium-recruit-single-en-320.png",
+        "matrix-after-chromium-recruit-single-en-360.png",
+        "matrix-after-chromium-recruit-single-en-568.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "campaigns",
+      "revision": "19558465c3e3b4b290a76023fa53ec463fa45be7",
+      "images": [
+        "matrix-after-chromium-campaign-empty-fr-430.png",
+        "matrix-after-webkit-campaign-empty-fr-820.png",
+        "matrix-after-chromium-campaign-empty-fr-1180.png",
+        "matrix-after-webkit-campaign-empty-fr-844.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "hero-exchange-split",
+      "revision": "19558465c3e3b4b290a76023fa53ec463fa45be7",
+      "images": [
+        "matrix-after-chromium-hero-exchange-finish-with-waiting-troops-fr-430.png",
+        "matrix-after-webkit-hero-exchange-finish-with-waiting-troops-fr-820.png",
+        "matrix-after-chromium-hero-exchange-finish-with-waiting-troops-en-1180.png",
+        "matrix-after-webkit-hero-exchange-finish-with-waiting-troops-fr-716.png",
+        "matrix-after-chromium-hero-exchange-split-editing-fr-360.png",
+        "matrix-after-webkit-hero-exchange-split-editing-fr-360.png",
+        "matrix-after-chromium-hero-exchange-split-editing-en-568.png",
+        "matrix-after-webkit-hero-exchange-split-editing-fr-716.png",
+        "matrix-after-chromium-hero-exchange-split-pending-fr-360.png",
+        "matrix-after-webkit-hero-exchange-split-pending-fr-360.png",
+        "matrix-after-chromium-hero-exchange-split-pending-en-568.png",
+        "matrix-after-webkit-hero-exchange-split-pending-fr-716.png",
+        "matrix-after-chromium-hero-exchange-split-troop-tabs-fr-360.png",
+        "matrix-after-webkit-hero-exchange-split-troop-tabs-fr-360.png",
+        "matrix-after-chromium-hero-exchange-split-troop-tabs-en-568.png",
+        "matrix-after-webkit-hero-exchange-split-troop-tabs-fr-716.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "gameplay",
+      "revision": "7ea581c382dee22cfb2872514face80f38c088ba",
+      "images": [
+        "matrix-after-chromium-online-create-fr-568.png",
+        "matrix-after-webkit-online-browser-fr-667.png",
+        "matrix-after-webkit-online-create-fr-844.png",
+        "matrix-after-chromium-online-match-en-1180.png",
+        "matrix-after-webkit-online-match-fr-844.png",
+        "matrix-after-chromium-online-preview-en-1180.png",
+        "matrix-after-webkit-online-preview-fr-844.png",
+        "matrix-after-chromium-town-army-garrison-fr-360.png",
+        "matrix-after-webkit-town-army-garrison-fr-820.png",
+        "matrix-after-chromium-town-army-garrison-en-1180.png",
+        "matrix-after-webkit-town-army-garrison-fr-844.png",
+        "matrix-after-chromium-town-army-split-fr-360.png",
+        "matrix-after-webkit-town-army-split-fr-820.png",
+        "matrix-after-chromium-town-army-split-en-1180.png",
+        "matrix-after-webkit-town-army-split-fr-844.png",
+        "matrix-after-chromium-town-army-visitor-fr-360.png",
+        "matrix-after-webkit-town-army-visitor-fr-820.png",
+        "matrix-after-chromium-town-army-visitor-en-1180.png",
+        "matrix-after-webkit-town-army-visitor-fr-844.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "progression",
+      "revision": "7ea581c382dee22cfb2872514face80f38c088ba",
+      "images": [
+        "matrix-after-chromium-progression-banners-fr-320.png",
+        "matrix-after-webkit-progression-banners-fr-820.png",
+        "matrix-after-chromium-progression-family-fr-320.png",
+        "matrix-after-webkit-progression-family-fr-820.png",
+        "matrix-after-chromium-progression-tower-fr-320.png",
+        "matrix-after-webkit-progression-tower-fr-820.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "battle-inspection",
+      "revision": "7ea581c382dee22cfb2872514face80f38c088ba",
+      "images": [
+        "matrix-after-chromium-battle-inspection-ready-fr-320.png",
+        "matrix-after-webkit-battle-inspection-ready-fr-820.png",
+        "matrix-after-chromium-battle-inspection-ready-en-1180.png",
+        "matrix-after-webkit-battle-inspection-ready-fr-844.png",
+        "matrix-after-chromium-battle-inspection-waiting-fr-320.png",
+        "matrix-after-webkit-battle-inspection-waiting-fr-820.png",
+        "matrix-after-chromium-battle-inspection-waiting-en-1180.png",
+        "matrix-after-webkit-battle-inspection-waiting-fr-844.png"
+      ],
+      "decision": "accepted"
     }
   ],
   "pages": {
