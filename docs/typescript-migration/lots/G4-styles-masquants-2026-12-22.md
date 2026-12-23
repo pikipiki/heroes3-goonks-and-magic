@@ -371,3 +371,5 @@ Reste : vérifier la publication, rejouer G2, puis valider les portes sur une r�
 Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
 
 `wog-campaign-army-layout` et `army-accessible` étaient dépassés, sans régression du jeu. Ils sont réécrits avec de vrais gestes ; détail dans `DETTE-tests-dom-c-2026-12-22.md`.
+
+Sur `quality/agent-titres-20261223`, le titre et la phrase de la liste des campagnes occupent deux lignes, et les en-têtes de campagne passent sous la barre du haut en paysage. Les autres en-têtes de la matrice ont été mesurés. Détail dans `DEFAUTS-titres-2026-12-23.md`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.

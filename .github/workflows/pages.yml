@@ -259,6 +259,10 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/cave-builder-opening-e2e.mjs
+      - name: Verify screen titles stay readable on phones
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/header-titles-e2e.mjs
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25
