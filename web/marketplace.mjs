@@ -191,9 +191,12 @@ export function createMarketplace({root, command, refresh}) {
     const rows=resources();
     pending={give,receive,source:rows.find(r=>r.id===give).value-lots*quote[2],target:rows.find(r=>r.id===receive).value+lots*quote[3]};
     status='waiting';
+    scrollAnchors.get('give').begin();
     command(73,give,receive,lots,quote[2],quote[3]);
     timer=setTimeout(()=>{clearPending();status='timeout';render();},4000);
-    break;
+    render();
+    scrollAnchors.get('give').restore();
+    return;
    }
   }
   render();
