@@ -217,3 +217,7 @@ Assertions modifiées :
 - `online-lobby-match` : la recherche annonce « 1 map ». Le faux avis d’invitation, étranger à cet écran, n’est plus lu.
 - `ui-screen-composition` : les flèches, Début et Fin déplacent vraiment le focus entre les onglets. L’ancien test ne vérifiait rien.
 - `lobby-choices` et `mobile-battle-and-gestures` : l’événement `change` vient d’un champ sans rapport, saisi au clavier. L’ancien visait une option non cochée ou un choix vide désactivé, inaccessibles au joueur.
+
+### Preuves de la suite
+
+- Tests de liaison : 106 tests, 102 verts, 4 ignorés, aucun échec.
