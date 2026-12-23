@@ -8,6 +8,8 @@ const translate=createTranslator(catalogue,aliases);
 
 test('English battle labels cover title-case and uppercase screen tags',()=>{
  assert.equal(translate('⚔️ Écran d’action'),'⚔️ Action screen');
+ assert.equal(translate('🎥 Follow camera','fr'),'🎥 Caméra de suivi');
+ assert.equal(translate('🎥 Caméra de suivi'),'🎥 Follow camera');
  assert.equal(translate('ÉCRAN D’ACTION'),'ACTION SCREEN');
  assert.equal(translate('CAMÉRA DE SUIVI'),'TRACKING CAMERA');
  assert.equal(translate('Écran d’action. Touchez une case ou une cible pour préparer une action.'),'Action screen. Tap a tile or target to prepare an action.');

@@ -181,7 +181,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
           { html: count(tr('Built', 'Construits'), builtCount), selected: tab === 'built', attributes: 'id="building-tab-built" aria-controls="construction-building-list" data-building-tab="built"' }
         ]
       })}
-      <label class="building-category-filter"><span class="building-control-label">${tr('Category','Catégorie')}</span><select data-building-category aria-label="${tr('Building category','Catégorie de bâtiment')}">${filters.map(value=>`<option value="${value}" ${value===filter?'selected':''}>${value?(getLanguage()==='fr'?value:categoryLabels[value]):tr('All','Toutes')}</option>`).join('')}</select></label>
+      <label class="building-category-filter"><select data-building-category aria-label="${tr('Building category','Catégorie de bâtiment')}">${filters.map(value=>`<option value="${value}" ${value===filter?'selected':''}>${value?(getLanguage()==='fr'?value:categoryLabels[value]):tr('All','Toutes')}</option>`).join('')}</select></label>
       ${grail?'<button type="button" data-building-grail>Graal</button>':''}
      </div><div class="building-list" id="construction-building-list" role="tabpanel" aria-labelledby="building-tab-${tab}" tabindex="0">
       ${tab==='unbuilt'&&!state.turn?`<p>${tr('Available on your turn','Disponible à ton tour')}</p>`:''}

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "src/ui/theme.mjs",
+    "scope": "heroesTheme › components › MuiCheckbox › styleOverrides › root › @layer mui › & input",
+    "declaration": "opacity: 0",
+    "reason": "Case à cocher native, transparente sur le dessin de MUI. Reçoit réellement le toucher et le focus. MUI pose déjà la même valeur, mais le thème est lié à une preuve native."
+  },
+  {
+    "file": "src/ui/theme.mjs",
+    "scope": "heroesTheme › components › MuiRadio › styleOverrides › root › @layer mui › & input",
+    "declaration": "opacity: 0",
+    "reason": "Bouton radio natif, transparent sur le dessin de MUI. Reçoit réellement le toucher et le focus. MUI pose déjà la même valeur, mais le thème est lié à une preuve native."
+  },
+  {
+    "file": "web/battle-dual-view.css",
+    "scope": "@layer legacy-screen › .battle-detail-description",
+    "declaration": "clip-path: inset(50%)",
+    "reason": "Texte de lecteur d’écran qui décrit la scène de combat par aria-describedby. L’image montre déjà la même information."
+  },
+  {
+    "file": "web/h3-theme.css",
+    "scope": "@layer legacy-theme › .town-building-name",
+    "declaration": "transform: translatey(100%)",
+    "reason": "Étiquette posée juste sous le bâtiment, visible au survol et au focus. Elle reste dans l’écran."
+  },
+  {
+    "file": "web/mobile.css",
+    "scope": "@layer legacy-base › .goonk-mobile #canvas",
+    "declaration": "opacity: 0",
+    "reason": "Surface du moteur recopiée dans la scène tactile. Elle n’est ni nommée ni focalisable, et le moteur doit pouvoir y dessiner."
+  },
+  {
+    "file": "web/thieves-guild.css",
+    "scope": "@layer ui-composition › #mobile-viewport #mobile-app .guild-radar-summary",
+    "declaration": "clip-path: inset(50%)",
+    "reason": "Équivalent en texte du radar, réservé aux lecteurs d’écran."
+  },
+  {
+    "file": "web/thieves-guild.css",
+    "scope": "@layer ui-composition › @container goonk-viewport (orientation:landscape) › #mobile-viewport #mobile-app .guild-help",
+    "declaration": "clip-path: inset(50%)",
+    "reason": "Légende gardée pour les lecteurs d’écran quand la hauteur manque en paysage."
+  },
+  {
+    "file": "web/ui/material-components.css",
+    "scope": "@layer components › .ui-native-slider input[type=range]",
+    "declaration": "opacity: 0",
+    "reason": "Curseur natif posé sur le curseur dessiné par MUI. Il reçoit réellement le toucher et le focus."
+  }
+]

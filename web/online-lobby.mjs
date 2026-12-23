@@ -22,7 +22,7 @@ function sendRoomAction(action, id) {
   }
 }
 
-export function createOnlineLobby(root, command) {
+export function createOnlineLobby(root, command, refresh) {
   const panel = document.createElement('section');
   panel.className = 'online-lobby';
   // This panel renders both languages itself; player and scenario names are literal.
@@ -236,7 +236,7 @@ export function createOnlineLobby(root, command) {
     if (panel.parentElement !== play || !target || target.disabled) return;
     const {roomAction: action, roomId: id} = target.dataset;
     switch (action) {
-      case 'classic': classicMode = true; render(); break;
+      case 'classic': classicMode = true; render(); refresh(); break;
       case 'back': command(0); break;
       case 'create': command(81); break;
       case 'limit': limit = Number(id); render(); break;

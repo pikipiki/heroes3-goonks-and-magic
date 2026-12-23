@@ -4,7 +4,6 @@
 @container goonk-viewport (orientation:landscape) and (max-height:600px){
  .goonk-mobile #mobile-app[data-has-calendar=true]{grid-template-rows:auto minmax(0,1fr)}
  #mobile-app .mobile-calendar{font-size:var(--ui-type-micro);line-height:14px}
- #mobile-app[data-mode=map] .mobile-calendar>span:first-child{display:none}
 }
 
 #mobile-app button.mobile-calendar{min-height:26px;border:0;border-top:1px solid #b5975060;background:none;box-shadow:none}

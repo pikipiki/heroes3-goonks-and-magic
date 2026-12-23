@@ -3388,7 +3388,7 @@
   },
   "tests/quality/mobile-town-command-guards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 18
+      "count": 17
     }
   },
   "tests/quality/mobile-town-portrait-receipt.dom.test.mjs": {
@@ -7578,20 +7578,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 5
-    }
-  },
-  "work/browser-tests/material-menu-lifecycle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/material-real-gallery-e2e.mjs": {

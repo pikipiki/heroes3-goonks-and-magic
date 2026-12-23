@@ -256,10 +256,8 @@
   #mobile-app[data-mode=hero]>.mobile-top{height:56px;min-height:56px;padding:4px 8px;box-sizing:border-box}
   #mobile-app .hero-equipment-page{grid-template-rows:104px 38px 56px minmax(0,1fr) 64px;row-gap:4px}
   #mobile-app .hero-equipment-page>.hero-card-head{box-sizing:border-box;min-height:0;height:100%;padding:56px 8px 0;gap:8px;flex-wrap:nowrap}
-  #mobile-app .hero-card-head>.hero-face{display:none}
   #mobile-app .hero-card-head>div{min-width:0;flex:1}
   #mobile-app .hero-card-head h2{font:var(--ui-font-title-compact);margin:0}
-  #mobile-app .hero-card-head p{display:none}
   #mobile-app .hero-card-head .hero-vitals{font:var(--ui-font-body-small);gap:4px;flex-wrap:nowrap}
   #mobile-app .hero-card-head>button{flex:0 0 48px;width:48px;height:48px;min-height:48px;padding:0}
   #mobile-app .hero-primary dt{font:var(--ui-font-body-small);white-space:nowrap}
