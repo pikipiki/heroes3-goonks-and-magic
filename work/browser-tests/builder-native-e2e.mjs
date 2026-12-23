@@ -3,7 +3,11 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { openLocalSite } from './local-site.mjs'
 import { action, castle, startAdventure } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
-import { tapBesideHero } from './native-journey.mjs'
+import {
+  phrases,
+  separateRouteAndMove,
+  tapBesideHero,
+} from './native-journey.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const landscape = { width: 844, height: 390 }
@@ -11,7 +15,7 @@ const seedOfBuilderWeek = 35
 const gold = 6
 const demolished = 'Blacksmith'
 const settingsStart = 'settings.gameTweaks={'
-const words = { centre: 'Center on hero', scene: 'Touch game scene' }
+const words = phrases.en
 const changes = {
   goonkTown: {
     ...castle,
@@ -123,6 +127,7 @@ try {
     })
     try {
       await startAdventure(game)
+      await separateRouteAndMove({ page: game.page, words })
       await becomeBuilder(game)
       await demolish(game, await enterTown(game))
       game.finish()

@@ -71,17 +71,24 @@ const overlaps = (first, second) =>
 const sameRow = (first, second) => Math.abs(first.y - second.y) < 4
 
 async function expectNoInk(page, strip, place) {
-  const image = PNG.sync.read(await page.screenshot())
-  const edge = Math.ceil(right(strip) * density) - 1
-  const end = Math.min(bottom(strip) * density, image.height)
+  const [left, top] = [Math.floor(strip.x), Math.floor(strip.y)]
+  const clip = {
+    x: left,
+    y: top,
+    width: Math.ceil(right(strip)) - left,
+    height: Math.ceil(bottom(strip)) - top,
+  }
+  const image = PNG.sync.read(await page.screenshot({ clip }))
+  const edge = Math.ceil((right(strip) - left) * density) - 1
+  const end = Math.min((bottom(strip) - top) * density, image.height)
+  const start = Math.ceil((strip.x - left) * density) + 1
   let brightest = 0
-  for (let row = Math.ceil(strip.y * density); row < end;)
-    for (
-      let index = row++ * image.width + Math.ceil(strip.x * density) + 1;
-      index % image.width < edge;
-      index += 1
-    )
-      brightest = Math.max(brightest, brightness(image.data, index * 4))
+  for (let row = Math.ceil((strip.y - top) * density); row < end; row += 1)
+    for (let column = start; column < edge; column += 1)
+      brightest = Math.max(
+        brightest,
+        brightness(image.data, (row * image.width + column) * 4),
+      )
   expect(brightest, `${place}: a value leaves its cell`).toBeLessThan(185)
 }
 
@@ -201,7 +208,6 @@ async function exerciseCards(browser, language, context) {
       try {
         await measure(name, viewport)
       } catch (error) {
-        if (page.isClosed() || !browser.isConnected()) throw error
         problems.push(
           `${viewport.width}: ${error.message.replaceAll('\n', ' ').slice(0, 260)}`,
         )

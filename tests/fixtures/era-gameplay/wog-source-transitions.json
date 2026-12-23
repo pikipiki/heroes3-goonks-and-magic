@@ -1392,8 +1392,9 @@
     ]
   },
   "web/mobile-press.mjs": {
-    "current": "3ca1f2e5f3d1584bd9fc5d22cf8e36fb3fdd4b21c974ef2c0fdb9769d064f40e",
+    "current": "485ba1a13b523a238e198362cb685e8130afed3c5000d9e925cfd447526c7ce1",
     "previous": [
+      "3ca1f2e5f3d1584bd9fc5d22cf8e36fb3fdd4b21c974ef2c0fdb9769d064f40e",
       "c4988d18e02805d2055b4bca02cbd8fda3f6696c9ea61a8cad6436ef5bc76e98",
       "c314b452ff3d609a00d9fb1789153172300d77c3d3b5f22ef4a2b0e16b8c6c28"
     ]
@@ -1426,6 +1427,12 @@
     "current": "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
     "previous": [
       "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
+    ]
+  },
+  "work/vcmi-wasm/client/NetPacksClient.cpp": {
+    "current": "c8eba8da9cc08dc500a40c08af6ece8ea353bc183ee44f0852e0e51aee48bc9a",
+    "previous": [
+      "7ffbc375a5607b7d6a8dd92929eac85f64e5deabc0857460786276e5e0c88f50"
     ]
   }
 }

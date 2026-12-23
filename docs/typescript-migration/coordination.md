@@ -57,6 +57,28 @@ Utiliser le [diagnostic G0](g0-scope-registry.md#diagnostic-court-depuis-la-raci
 
 > Revue en lecture seule du diff confié. Cherche un cas oublié, une assertion qui passerait après une régression ou une rupture du contrat natif. Donne fichier, ligne, scénario et résultat attendu pour chaque problème confirmé. Distingue les hypothèses. Ne répète pas le plan.
 
+## Serveur Hyperstack pour accélérer
+
+Le propriétaire autorise l’assistant à créer un serveur Hyperstack dès qu’il fait gagner du temps, sans redemander.
+
+**Quand l’utiliser**
+
+- Répéter un parcours navigateur pour trouver un échec rare.
+- Lancer plusieurs parcours ou agents en parallèle quand le Mac est chargé.
+- Compiler le serveur natif ou mesurer une charge.
+
+Un contrôle court, une lecture de code ou une vérification déjà lancée sur GitHub ne justifient pas un serveur. Un résultat obtenu sur ce serveur aide au diagnostic. La qualification reste celle de GitHub Actions.
+
+**Règles**
+
+1. Choisir une machine d’environ 1 $ de l’heure, avec 8 $ au maximum par serveur.
+2. Programmer la suppression automatique dès la création. Supprimer plus tôt quand les essais sont finis, puis vérifier que la machine n’existe plus.
+3. Annoncer au propriétaire le prix et l’heure de suppression, puis le coût final.
+4. Ne jamais toucher aux autres machines du compte. Elles servent à d’autres projets.
+5. Ne copier ni clé, ni jeton, ni sauvegarde ou donnée de joueur. Ne jamais afficher la clé d’accès au service.
+6. Ne pas en faire un exécuteur GitHub.
+7. Donner à chaque agent son dossier et ses ports. Garder environ quatre cœurs par parcours : une machine saturée crée de faux échecs.
+
 ## Mesurer trois lots avant de changer de forfait
 
 Comparer un petit test de branche, un contrat DOM et un parcours avec le vrai moteur. Les durées de CI et les attentes de quota se comptent séparément. Noter les valeurs absentes comme inconnues. Garder les dépenses privées hors du dépôt partagé.

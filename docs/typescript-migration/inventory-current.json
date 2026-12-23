@@ -2516,6 +2516,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/touch-choice.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-geometry.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2736,6 +2741,11 @@
     "evidence": "tests/quality/package.json:12 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/verify-web-inputs.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/visual-changes-extra.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
@@ -4069,6 +4079,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/saved-profile.mjs": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/scenario-filter-state-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -4163,6 +4178,11 @@
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:17 (import); work/browser-tests/opfs-bridge-e2e.mjs:16 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "work/browser-tests/tap-through-e2e.mjs": {
+    "evidence": "tests/quality/quality-journeys.sh (tap-through journey); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "work/browser-tests/tavern-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate",

@@ -8,7 +8,7 @@ import { openNativeMatchServer } from './native-match-server.mjs'
 
 const program = process.env.GOONK_MATCH_SERVER
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
-const tablet = { width: 768, height: 1024 }
+const landscape = { width: 844, height: 390 }
 const alertsKeyLength = 87
 const catalogueLimit = 60_000
 const restoredTurn = 'Restored hosted checkpoint for seat 1 on day 1'
@@ -87,7 +87,7 @@ const engine = openNativeMatchServer(program)
 const host = openLocalMatchHost(engine)
 const site = await openLocalSite({ origin, service: host.service })
 const options = {
-  viewport: tablet,
+  viewport: landscape,
   changes: {},
   site: site.origin,
   prepare: useLocalHost(host),

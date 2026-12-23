@@ -496,7 +496,7 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 ## Relais du 23 décembre, 14 h 15
 
 - **Publication :** [51331916023](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51331916023) verte sur `7ea581c3`.
-- **Vérification :** [51334118920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51334118920) rouge sur deux points. La liste des villes n’a plus de bouton « Retour » depuis cette publication ; `town-navigation-native-e2e` contrôle maintenant la croix. WebKit s’est fermé pendant `stat-cards-e2e`, qui comptait la fermeture comme un écart et empêchait la relance prévue ; l’erreur remonte désormais.
+- **Vérification :** [51334118920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51334118920) rouge sur deux points. La liste des villes n’a plus de bouton « Retour » depuis cette publication ; `town-navigation-native-e2e` contrôle maintenant la croix. `stat-cards-e2e` a atteint sa limite de 8 minutes ; cet arrêt a fermé WebKit.
 - **Reste :** trois preuves avec le vrai moteur, le bâtisseur et les deux parcours de partie hébergée.
 - **Prochaine action :** lire la qualification de cette branche, puis réunir les dernières preuves.
 
@@ -509,8 +509,64 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Validations :** sur le serveur Linux partagé, avec le jeu de `7ea581c3`, quatre essais des parties hébergées et deux du bâtisseur sont verts. Avec le jeu précédent, `engine-journeys.sh hosted-1` est vert sur quatre cœurs : 9 min 26 s avec la compilation, 1 min 05 s ensuite. Le bâtisseur ajoute environ 48 s à `services-2`. Aucun des deux n’a encore tourné sur GitHub.
 - **Compilation du serveur, non corrigé :** avec des bibliothèques partagées, l’édition de liens échoue, car `ResourceInstanceConstructor` n’est pas exportée. Le script utilise `ENABLE_STATIC_LIBS=ON`.
 - **Version du serveur hébergé, à mettre à jour :** le serveur de partie déployé séparément suit une révision du moteur de novembre, antérieure aux changements du format d’enregistrement de décembre. `HostedRestoreServer.h` refuse une page de version différente. Déduit des sources, non essayé en production.
-- **Appui traversant, non corrigé :** sur le menu multijoueur, un seul appui sur « Serveur dédié » active aussi ce qui apparaît sous le doigt. À 844 × 390, la fenêtre se referme aussitôt dans Chromium et WebKit ; à 390 × 844 dans WebKit, la création s’ouvre. L’ouverture se fait au relâchement et le clic qui suit tombe dans la fenêtre. Constaté avec des appuis simulés sur la version précédente du jeu, pas sur un vrai téléphone. Le parcours joue donc à 768 × 1024.
+- **Appui traversant, corrigé dans la section suivante :** sur le menu multijoueur, un seul appui sur « Serveur dédié » active aussi ce qui apparaît sous le doigt. À 844 × 390, la fenêtre se referme aussitôt dans Chromium et WebKit ; à 390 × 844 dans WebKit, la création s’ouvre. L’ouverture se fait au relâchement et le clic qui suit tombe dans la fenêtre. Constaté avec des appuis simulés sur la version précédente du jeu, pas sur un vrai téléphone. Le parcours joue donc à 768 × 1024.
 - **Prochaine action :** qualifier la branche et relever la durée des huit parties, dont `hosted-1` sans cache.
+
+## Relais du 23 décembre, 15 h 20
+
+- **Vérification :** [51343599698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51343599698) joue les parties hébergées, les campagnes, les sièges et la démolition avec succès. Trois contrôles restent rouges.
+- **Cartes de statistiques :** limite de 8 minutes atteinte. Le contrôle capture maintenant la seule bande mesurée au lieu de l’écran entier, et les deux navigateurs tournent en parallèle : 86 s sur le serveur de test au lieu de 465 s. Sur la même page, les deux mesures diffèrent d’au plus 3 pour un seuil de 185.
+- **Mairie sous WebKit :** l’aperçu animé (commande 60) part 320 ms après l’ouverture et précède la fermeture sur un runner lent. Le contrôle ne compte plus cet aperçu parmi les ordres du joueur.
+- **Jeu sans réseau :** le menu n’est pas revenu après 120 s dans cette vérification, mais dans la précédente oui. Douze essais sur douze passent sur le serveur chargé. Cause non établie ; un nouvel échec donnera l’écran affiché et les requêtes refusées.
+- **Prochaine action :** lire la nouvelle qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4 sur cette publication.
+
+## Relais du 23 décembre, 16 h 10
+
+- **Qualification :** [51356644388](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51356644388) verte sur `3d3230c8` au second essai. Au premier, tout passait sauf `hero-growth` : le menu de la fiche du héros n’a pas montré « Henchman » en 30 s. Seul ce groupe a été rejoué. Trente-six essais simultanés passent sur le serveur de test ; cause non établie, recherche en cours.
+- **Delta publié :** preuves et tests seulement, aucun changement du jeu depuis `7ea581c3`.
+- **Prochaine action :** suivre la publication, puis rejouer G2, G3 et G4 sur cette révision.
+
+## Marche instable dans les parcours de services, 23 décembre
+
+- **Cause, dans le parcours :** avec le réglage d’origine, toucher la carte suffit et le jeu part aussitôt. Le parcours touchait ensuite « Move ». Sur un trajet d’un pas, le héros arrivait parfois avant, et le bouton était déjà grisé. Les traces montrent un ordre de marche automatique et une arrivée normale dans les dix échecs relevés.
+- **Correction :** `playServices` décoche « One-click movement » dans les réglages, comme un joueur. Le trajet reste affiché jusqu’à « Move ». Aucun délai, aucune relance, aucun changement du jeu.
+- **Preuves, moteur 0.4.323 en ligne :** dix-huit parcours simultanés donnaient dix échecs ; 54 essais sur 54 passent maintenant sous cette charge dans Chromium. WebKit passe trois fois, `hero-growth` et `town-purchases` une fois par navigateur.
+- **Reste :** six autres parcours touchent aussi « Move » après la carte : `builder`, `battle-performance`, `battle-target-picker`, `retreat`, `siege-victory` et `town-war-machine-residency`. Leur risque est déduit du code, sans échec observé dans ce lot.
+
+## Relais du 23 décembre, 16 h 20
+
+- **Publication :** [51364597005](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51364597005) arrêtée. Un essai rejoué laisse deux artefacts `qualified-results` et la reprise les refusait, donc tout recommençait. `findArtifact` retient maintenant le dernier essai et refuse encore deux artefacts de même date. Le site reste sur `7ea581c3`.
+- **Parcours de marche :** six autres parcours décochent « One-click movement » avant de toucher « Move », comme `map-services`. Épreuve sous charge en cours sur `quality/agent-marche-20261223`.
+- **Prochaine action :** lire la qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 17 h
+
+- **Qualification [51366051996](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51366051996) :** un seul échec, `town-purchases` ne trouve jamais « Loan bank ». Avec l’échec précédent sur « Henchman », les deux boutons absents dépendent d’une option WoG choisie avant le départ.
+- **Recherche :** 36 choix sur 36 confirmés sur le serveur d’essai, cause non reproduite. Le parcours vérifie maintenant que l’option est cochée, enregistrée par le moteur et conservée jusqu’au départ. Un prochain échec dira à quelle étape elle se perd.
+- **Prochaine action :** lire la nouvelle qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 17 h 35
+
+- **Qualification [51376183104](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51376183104) :** verte au second essai. Au premier, `installation-2` et `combat-1` ont échoué au démarrage du jeu ; seuls ces deux groupes ont été rejoués.
+- **Lancement hors ligne :** la trace montre un démarrage en mode temporaire. Le navigateur n’avait pas gardé les données, et l’essai ne le vérifiait pas avant de couper le réseau. La raison du refus de stockage n’est pas connue. L’échec de la campagne, un menu absent après quatre minutes, reste sans cause établie.
+- **Prochaine action :** publier sans changer le jeu, rejouer G2, G3 et G4 sur `main`, puis faire tourner l’essai hors ligne dans un profil enregistré sur le disque.
+
+## Relais du 23 décembre, 17 h 55
+
+- **Publication [51383286373](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51383286373) :** verte sur `77a7f632`, jeu inchangé. Les contrôles G2, G3 et G4 tournent sur cette version.
+- **Démarrages ratés :** une fenêtre privée de Chromium garde les 758 Mo du jeu en mémoire. Avec 14 Go et quatre cœurs, l’ancien essai hors ligne échoue deux fois sur quatre, menu absent. Avec un profil enregistré sur le disque, il réussit sept fois sur sept et la campagne trois fois sur trois. Les parcours Chromium de `native-journey.mjs` utilisent maintenant ce profil. L’essai hors ligne vérifie aussi que le jeu est bien gardé avant de couper le réseau.
+- **Consignes :** l’usage d’un serveur Hyperstack est autorisé et décrit dans `coordination.md`.
+- **Prochaine action :** noter la validation commune, puis qualifier les corrections du jeu.
+
+## Un appui n’ouvre qu’une fenêtre, 23 décembre
+
+- **Cause :** `bindPress` et `protectTouchClicks` agissent au relâchement (`pointerup`). Le navigateur envoie ensuite `mousedown` et `click` à l’élément alors placé sous le doigt. Quand l’action vient d’ouvrir une fenêtre, ce clic tombe sur un de ses boutons. La garde existante ne protégeait que le bouton touché ou l’écran principal, pas une fenêtre ouverte en dehors.
+- **Delta :** dans `web/mobile-press.mjs`, la fin de l’appui reste attachée au bouton touché. Un `mousedown` ou un `click` du même appui qui vise un autre élément est arrêté. La garde se retire à ce clic, à l’appui suivant ou à la première touche du clavier. Aucun délai ajouté, aucun style changé. Toutes les commandes qui passent par ces deux fonctions en profitent.
+- **Essais :** `tap-through-e2e` appuie à cinq endroits de « Serveur dédié », en 844 × 390 et 390 × 844, en français et en anglais, dans Chromium et WebKit. `tests/mobile-press.test.mjs` vérifie que le clic de fin est arrêté et que l’appui suivant ou le clavier passent. Les deux échouaient avant la correction. Le parcours hébergé revient à 844 × 390.
+- **Validations :** `web/mobile-press.mjs` reste couvert à 100 %. Dix autres parcours d’interface sont verts dans les deux navigateurs. Avec le vrai moteur : parties hébergées deux fois sur deux, menu, services de ville, salon et placement avant combat verts. Le bâtisseur réussit quatre fois sur cinq ; l’échec date d’un moment où le serveur était saturé, sur le bouton « Déplacer », et sa cause n’est pas établie.
+- **Commits :** les essais sont dans `ccea20e5`, la correction dans le commit suivant. Partir du second.
+- **Limite :** appuis simulés par Playwright, pas de vrai téléphone.
+- **Prochaine action :** réunir la branche, puis qualifier.
 
 ## Deux défauts du moteur, 23 décembre
 
@@ -532,6 +588,38 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Durée :** le contrôle des cartes prend 1 min 58 s sur quatre cœurs d’un serveur Linux partagé et la partie hébergée 1 min 04 s. La compilation du serveur, faite seulement sans cache, ajoute environ 8 min : 11 min 15 s par addition. Deux parcours complets sans cache, ralentis par d’autres travaux, ont pris 12 min 55 s (avant l’allègement du journal du moteur) et 16 min 26 s. Rien n’a encore tourné sur GitHub, où l’étape de compilation a sa propre limite de 20 min.
 - **Compilation dans un clone neuf, non corrigé :** `build-engine.sh` sans argument s’arrête faute de Boost, car Ninja compile le moteur avant ses bibliothèques. Lancer d’abord `build-engine.sh boost-lib tbb-lib minizip-ng-lib squish-lib`.
 - **Prochaine action :** intégrer `quality/agent-serveur-heberge-20261223`, qualifier, puis relever la durée de `hosted-1` sur GitHub.
+
+## Relais du 23 décembre, 18 h
+
+- **Réunis :** le menu multijoueur qui se refermait au premier appui, l’artefact équipé par « Annuler », la case de triche sans effet et le moteur 0.4.325.
+- **Moteur :** relecture faite. 286 cartes sur 288 démarrent sur le serveur hébergé. `S_thelandofmagic_a` et `XL_warzone_a` restent en échec connu.
+- **Empreinte :** `NetPacksClient.cpp` a changé seulement pour l’embarquement sans interface. La transition est enregistrée, l’embuscade des voleurs n’est pas touchée.
+- **Prochaine action :** qualifier ce lot, relever la durée de `hosted-1`, puis publier.
+
+## Relais du 23 décembre, 18 h 15
+
+- **G3 et G4 :** verts sur la version publiée `77a7f632`.
+- **G2 :** 182 preuves sur 185 dans le [premier essai](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51385631350).
+  - `lobby-options` cherchait l’ancien libellé français du bouton « + ». Le témoin suit maintenant « Augmenter le nombre de joueurs ». Ses 48 comparaisons passent sur le Mac dans Chromium et WebKit.
+  - `spell-confirmation` s’est arrêté pendant l’installation des paquets du système, avant l’essai. Il est relancé.
+  - Les 64 captures du niveau du commandant, déclarées modifiées dans `19558465`, sont identiques au pixel près. La revue est enregistrée.
+- **Prochaine action :** qualifier et publier ce lot, puis rejouer G2, G3 et G4 dessus.
+
+## Relais du 23 décembre, 18 h 40
+
+La première vérification du lot ([51388007060](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51388007060)) a trouvé trois problèmes. `hosted-1` y passe en 9 min 52, toutes les cartes comprises.
+
+- **Marché dans WebKit, 320 et 360 px :** la liste revenait en haut après le choix d’une ressource. Le saut existait déjà selon le moment du rendu et les nouveaux écouteurs de l’appui le rendaient systématique. Les deux grilles utilisent maintenant `createScrollAnchor`. Les captures Linux redeviennent identiques à la référence.
+- **Couverture de `verify-web-inputs.mjs` :** aucun test ne mesurait ce script. `verify-web-inputs.test.mjs` le couvre à 100 % avec quatre cas.
+- **Option WoG perdue (`town-purchases`) :** le bouton est touché et reste décoché. Cause non établie. Le message d’échec liste maintenant les événements reçus par la page.
+- **Prochaine action :** qualifier de nouveau, puis publier et rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 18 h 55
+
+- **Option WoG perdue, cause établie :** dans l’[essai 51396452591](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51396452591), l’appui commence sur l’option 45 et le clic arrive sur l’option 44. La liste a bougé entre les deux. Le joueur active donc la règle voisine sans le voir.
+- **Correction :** `protectTouchClicks` garde le choix sur l’étiquette touchée au début de l’appui, comme il le fait déjà pour les boutons. Un défilement ou une touche du clavier annule ce suivi. Cinq tests, dont trois échouent sans la correction.
+- **Limite :** la raison du mouvement de la liste n’est pas établie.
+- **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.
 
 ## Validation des demandes d’une partie hébergée, 23 décembre
 

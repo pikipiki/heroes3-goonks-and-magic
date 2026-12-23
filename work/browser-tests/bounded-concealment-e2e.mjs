@@ -14,7 +14,7 @@ import {
   towns,
   wording,
 } from './bounded-concealment-cases.mjs'
-import { openShell, readEntries } from './shell-fixture.mjs'
+import { openShell, readOrders } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 async function expectOutOfReach(control, place) {
@@ -25,7 +25,7 @@ async function expectOutOfReach(control, place) {
 }
 const expectCommands = (page, expected, place) =>
   expect
-    .poll(() => readEntries(page, 'Sent commands'), { message: place })
+    .poll(() => readOrders(page), { message: place })
     .toEqual(expected.map((command) => [...command, 0, 0, 0, 0, 0].slice(0, 6)))
 
 async function expectRailExits({ page, show, app, words }) {

@@ -4,15 +4,29 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { openLocalSite } from './local-site.mjs'
 import { action, actionsOf } from './native-battle-steps.mjs'
 import { followPublishedState } from './native-published-state.mjs'
+import { openSavedProfile } from './saved-profile.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const longestInstall = 240_000
+const journalLength = 20
+const storageFailure = 'heroes-goonk.storage-failed'
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const menu = (page) => button(page, 'New adventure')
 
+async function savedOnDevice(context) {
+  const { origins } = await context.storageState()
+  const saved = origins.flatMap(({ localStorage }) => localStorage)
+  const refused = saved.find(({ name }) => name === storageFailure)
+  return refused?.value !== 'true'
+}
+
 async function install(page) {
   await menu(page).waitFor({ timeout: longestInstall })
+  assert(
+    await savedOnDevice(page.context()),
+    `The browser keeps the game on the device\n${journal.join('\n')}`,
+  )
   await expect(async () => {
     const response = await page.reload()
     await menu(page).waitFor()
@@ -37,25 +51,31 @@ async function playWithoutNetwork(page, engine) {
   return day
 }
 
+const journal = []
 const network = await openLocalSite({ origin })
-const browser = await chromium.launch()
+const { context, close } = await openSavedProfile(chromium, {
+  viewport: { width: 390, height: 844 },
+  hasTouch: true,
+  bypassCSP: true,
+})
 try {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    bypassCSP: true,
-  })
   const page = await context.newPage()
   page.setDefaultTimeout(120_000)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => journal.push(message.text()))
+  page.on('requestfailed', (request) => journal.push(request.url()))
   await silenceTestAudio(page)
   const engine = await followPublishedState(page)
   await page.goto(`${network.origin}/game.html?mobile=1`)
   await install(page)
 
   network.cut()
-  const day = await playWithoutNetwork(page, engine)
+  const day = await playWithoutNetwork(page, engine).catch(async (cause) => {
+    const shown = await page.ariaSnapshot()
+    const latest = journal.slice(-journalLength).join('\n')
+    throw new Error(`${shown}\n${latest}`, { cause })
+  })
   assert(network.refused() > 0, 'The game looked for the missing network')
   network.restore()
   await action(page, 'End turn').tap()
@@ -66,6 +86,6 @@ try {
   assert.deepEqual(errors, [])
   console.log('PASS chromium real game launched and played without a network')
 } finally {
-  await browser.close()
+  await close()
   network.close()
 }

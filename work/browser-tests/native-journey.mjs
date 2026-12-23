@@ -3,6 +3,7 @@ import { chromium, webkit } from 'playwright-core'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { serveWithMaps } from './native-map-overlay.mjs'
 import { followPublishedState } from './native-published-state.mjs'
+import { openSavedProfile } from './saved-profile.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const engines = { chromium, webkit }
@@ -10,7 +11,7 @@ const installationLimit = Number(process.env.GOONK_INSTALLATION_LIMIT || 240000)
 const answerLimit = 30000
 const scenarioPath = 'Maps/003-Goonks-WoG.vmap'
 
-const phrases = {
+export const phrases = {
   en: {
     adventure: 'New adventure',
     browse: /Browse maps/,
@@ -21,6 +22,9 @@ const phrases = {
     centre: 'Center on hero',
     actions: 'Game actions',
     close: 'Close',
+    menu: 'Game menu',
+    settings: 'Settings',
+    oneClickMovement: 'One-click movement',
   },
   fr: {
     adventure: 'Nouvelle aventure',
@@ -32,6 +36,9 @@ const phrases = {
     centre: 'Recentrer sur le héros',
     actions: 'Actions du jeu',
     close: 'Fermer',
+    menu: 'Menu du jeu',
+    settings: 'Réglages',
+    oneClickMovement: 'Déplacement en un clic',
   },
 }
 
@@ -41,8 +48,18 @@ function followErrors(page) {
   return errors
 }
 
-async function preparePage(browser, site, { language, viewport }) {
-  const page = await browser.newPage({
+async function openPage(engine, options) {
+  if (engine === chromium) {
+    const { context, close } = await openSavedProfile(engine, options)
+    return { page: await context.newPage(), close }
+  }
+  const browser = await engine.launch()
+  const page = await browser.newPage(options)
+  return { page, close: () => browser.close() }
+}
+
+async function preparePage(engine, site, { language, viewport }) {
+  const { page, close } = await openPage(engine, {
     viewport,
     hasTouch: true,
     proxy: { server: site.origin },
@@ -53,7 +70,7 @@ async function preparePage(browser, site, { language, viewport }) {
     (locale) => localStorage.setItem('heroes-goonk.language', locale),
     language,
   )
-  return page
+  return { page, close }
 }
 
 export async function openNativeJourney({
@@ -70,13 +87,16 @@ export async function openNativeJourney({
     origin,
     scenario ? { [scenarioPath]: scenario } : {},
   )
-  const browser = await engines[browserName].launch()
-  const page = await preparePage(browser, site, { language, viewport })
+  const { page, close: closePage } = await preparePage(
+    engines[browserName],
+    site,
+    { language, viewport },
+  )
   const errors = followErrors(page)
   const engine = await followPublishedState(page)
   await prepare(page)
   const close = async () => {
-    await browser.close()
+    await closePage()
     site.close()
   }
   const journey = { page, engine, errors, close, words: phrases[language] }
@@ -147,6 +167,17 @@ export async function startScenario(journey, name) {
 export async function openTown(journey, name) {
   await chooseAction(journey, name)
   return journey.engine.untilMode('town')
+}
+
+export async function separateRouteAndMove({ page, words }) {
+  const button = (scope, name) =>
+    scope.getByRole('button', { name, exact: true })
+  await button(page, words.menu).tap()
+  await button(page.getByRole('dialog'), words.settings).tap()
+  const settings = page.getByRole('dialog', { name: words.settings })
+  await settings.getByLabel(words.oneClickMovement, { exact: true }).uncheck()
+  await button(settings, words.close).tap()
+  await settings.waitFor({ state: 'hidden' })
 }
 
 export async function tapBesideHero({ page, engine, words }, { right, down }) {

@@ -3,6 +3,7 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import {
   chooseAction,
   openNativeJourney,
+  separateRouteAndMove,
   startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
@@ -48,6 +49,7 @@ const troopStrength = ({ battleUnits }) =>
 async function reachWalls(journey) {
   const { engine } = journey
   await startScenario(journey, scenario)
+  await separateRouteAndMove(journey)
   await tapBesideHero(journey, { right: 0, down: -2 })
   await engine.until(({ hasPath }) => hasPath, 'The road to the castle')
   await chooseAction(journey, 'Move')
