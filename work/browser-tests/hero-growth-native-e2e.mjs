@@ -32,10 +32,8 @@ async function openSheet(journey) {
   return openHeroSheet(journey, 'en')
 }
 
-async function equipSword(journey) {
+async function liftSword(journey) {
   const { page, engine } = journey
-  await stowWornArtifacts(journey, 'en')
-  const { heroWindow: before } = await openSheet(journey)
   await selectHeroSection(journey, 'en', 'backpack')
   await page.getByRole('button', { name: `: ${sword}` }).tap()
   await page.getByRole('button', { name: 'Move', exact: true }).tap()
@@ -43,6 +41,30 @@ async function equipSword(journey) {
     ({ heroWindow }) => heroWindow?.picked,
     'The engine lifts the sword',
   )
+}
+
+const carriedItems = ({ slots, backpack, primarySkills }) => ({
+  primarySkills,
+  items: [...slots, ...backpack].map(({ name }) => name).filter(Boolean),
+})
+
+async function cancelMove(journey, before) {
+  const { page, engine } = journey
+  await liftSword(journey)
+  await page.getByRole('button', { name: 'Cancel', exact: true }).tap()
+  const { heroWindow } = await engine.until(
+    (state) => state.heroWindow && !state.heroWindow.picked,
+    'The engine drops the sword',
+  )
+  assert.deepEqual(carriedItems(heroWindow), carriedItems(before))
+}
+
+async function equipSword(journey) {
+  const { page, engine } = journey
+  await stowWornArtifacts(journey, 'en')
+  const { heroWindow: before } = await openSheet(journey)
+  await cancelMove(journey, before)
+  await liftSword(journey)
   await selectHeroSection(journey, 'en', 'equipment')
   await page.getByRole('button', { name: /^Right hand: /u }).tap()
   await page.getByRole('button', { name: 'Confirm', exact: true }).tap()

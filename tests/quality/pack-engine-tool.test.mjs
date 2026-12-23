@@ -60,6 +60,21 @@ it('fails before invoking tar if any required output is absent', async () => {
   }
 })
 
+it('refuses to pack an output that names a folder of the build computer', async () => {
+  const source = fixture()
+  for (const folder of [system.homedir(), process.cwd()]) {
+    const exec = mockTar()
+    filesystem.writeFileSync(
+      path.join(source, 'vcmiclient.wasm'),
+      `fixture ${folder}/source.cpp`,
+    )
+    await expect(
+      import('../../scripts/wasm-native/pack-engine.mjs'),
+    ).rejects.toThrow('Local path in engine output: html5/vcmiclient.wasm')
+    expect(exec).not.toHaveBeenCalled()
+  }
+})
+
 it('requests deterministic ownership and metadata, then hashes the produced archive', async () => {
   fixture()
   const archive = 'outputs/generic-fixture.tar.gz'

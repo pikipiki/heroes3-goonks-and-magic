@@ -14,6 +14,7 @@
 #include "CArtifact.h"
 #include "ArtifactUtils.h"
 #include "../../era/EraEye278Native.h"
+#include "../../era/EraLoadedMap.h"
 
 #include "../../constants/StringConstants.h"
 #include "../../mapObjects/CGHeroInstance.h"
@@ -313,7 +314,7 @@ void CArtifactSet::lockSlot(const ArtifactPosition & pos)
 std::set<ArtifactPosition> CArtifactSet::getSourceSlotLocks() const
 {
 	const auto * hero=dynamic_cast<const CGHeroInstance *>(this);
-	if(!hero||!getCallback()||hero->getHeroTypeID().getNum()<0)return sourceSlotLocks;
+	if(!hero||!era_bridge::loaded_map::available(getCallback())||hero->getHeroTypeID().getNum()<0)return sourceSlotLocks;
 	std::set<ArtifactPosition> result;
 	const auto & map=getCallback()->gameState().getMap();
 	const auto & locks=map.sourceCampaignState["artifactSlotLocks"][std::to_string(hero->getHeroTypeID().getNum())];

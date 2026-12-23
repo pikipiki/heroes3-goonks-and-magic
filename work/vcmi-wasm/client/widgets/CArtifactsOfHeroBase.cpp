@@ -39,7 +39,7 @@ void CArtifactsOfHeroBase::putBackPickedArtifact()
 	// Artifact located in artifactsTransitionPos should be returned
 	if(const auto art = getPickedArtifact())
 	{
-		auto slot = ArtifactUtils::getArtAnyPosition(curHero, art->getTypeId());
+		const auto slot = pickedArtifactReturnSlot(*art);
 		if(slot == ArtifactPosition::PRE_FIRST)
 		{
 			GAME->interface()->cb->eraseArtifactByClient(ArtifactLocation(curHero->id, ArtifactPosition::TRANSITION_POS));
@@ -49,6 +49,25 @@ void CArtifactsOfHeroBase::putBackPickedArtifact()
 			GAME->interface()->cb->swapArtifacts(ArtifactLocation(curHero->id, ArtifactPosition::TRANSITION_POS), ArtifactLocation(curHero->id, slot));
 		}
 	}
+}
+
+void CArtifactsOfHeroBase::rememberPickedArtifact(const ArtifactPosition & slot)
+{
+	if(const auto * artifact = getArt(slot))
+		pickedOrigin = {artifact->getId(), slot};
+}
+
+ArtifactPosition CArtifactsOfHeroBase::pickedArtifactReturnSlot(const CArtifactInstance & artifact) const
+{
+	if(pickedOrigin.artifact == artifact.getId())
+	{
+		if(ArtifactUtils::isSlotEquipment(pickedOrigin.slot) && artifact.canBePutAt(curHero, pickedOrigin.slot))
+			return pickedOrigin.slot;
+		const auto backpackEnd = ArtifactUtils::getArtBackpackPosition(curHero, artifact.getTypeId());
+		if(ArtifactUtils::isSlotBackpack(pickedOrigin.slot) && backpackEnd != ArtifactPosition::PRE_FIRST)
+			return std::min(pickedOrigin.slot, backpackEnd);
+	}
+	return ArtifactUtils::getArtAnyPosition(curHero, artifact.getTypeId());
 }
 
 void CArtifactsOfHeroBase::init(

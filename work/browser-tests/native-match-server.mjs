@@ -53,7 +53,7 @@ const modSettings = {
   },
 }
 
-function installGame(folder) {
+export function installGame(folder) {
   const game = path.join(folder, 'game/vcmi')
   const maps = path.join(game, 'Maps')
   unpackBaseGame(path.join(repository, 'game-data'), game)
@@ -72,7 +72,7 @@ function installGame(folder) {
   )
 }
 
-async function freePort() {
+export async function freePort() {
   const probe = createServer().listen(0, '127.0.0.1')
   await once(probe, 'listening')
   const { port } = probe.address()
@@ -87,7 +87,7 @@ function packet(text) {
   return Buffer.concat([header, Buffer.from(text)])
 }
 
-async function untilListening(child, journal) {
+export async function untilListening(child, journal) {
   const lines = createInterface({ input: child.stdout })
   createInterface({ input: child.stderr }).on('line', (line) =>
     journal.push(line),
@@ -97,10 +97,10 @@ async function untilListening(child, journal) {
       journal.push(line)
       if (line.includes(listening)) resolve()
     })
-    child.once('exit', (code) =>
+    child.once('exit', (code, cause) =>
       reject(
         new Error(
-          `The match server left with ${code}\n${journal.slice(-journalLength).join('\n')}`,
+          `The match server left with ${cause ?? code}\n${journal.slice(-journalLength).join('\n')}`,
         ),
       ),
     )
@@ -114,37 +114,44 @@ async function untilListening(child, journal) {
   ])
 }
 
+export const serverEnvironment = (folder, key, game = folder) => ({
+  PATH: process.env.PATH,
+  HOME: folder,
+  XDG_DATA_HOME: path.join(folder, 'data'),
+  XDG_CONFIG_HOME: path.join(folder, 'config'),
+  XDG_CACHE_HOME: path.join(folder, 'cache'),
+  XDG_DATA_DIRS: path.join(game, 'game'),
+  GOONK_HOSTED_GATEWAY_KEY: key,
+})
+
+export async function listScenarios(program, env, players) {
+  const { stdout } = await promisify(execFile)(
+    program,
+    ['--hosted-scenarios-size', String(players)],
+    { env, maxBuffer: 1 << 26 },
+  )
+  const line = stdout
+    .split('\n')
+    .find((text) => text.startsWith(catalogueStart))
+  return JSON.parse(line.slice(catalogueStart.length))
+}
+
+export const createGatewayKey = () =>
+  randomBytes(gatewayKeyBytes).toString('base64url')
+
 export function openNativeMatchServer(program) {
   const folder = mkdtempSync(path.join(tmpdir(), 'goonk-match-server-'))
-  const key = randomBytes(gatewayKeyBytes).toString('base64url')
+  const key = createGatewayKey()
   const checkpoint = path.join(folder, 'data/vcmi/Saves/Hosted-Turn.vsgm1')
   const journal = []
-  const env = {
-    PATH: process.env.PATH,
-    HOME: folder,
-    XDG_DATA_HOME: path.join(folder, 'data'),
-    XDG_CONFIG_HOME: path.join(folder, 'config'),
-    XDG_CACHE_HOME: path.join(folder, 'cache'),
-    XDG_DATA_DIRS: path.join(folder, 'game'),
-    GOONK_HOSTED_GATEWAY_KEY: key,
-  }
+  const env = serverEnvironment(folder, key)
   let running
   installGame(folder)
   return {
     journal,
     saved: () => existsSync(checkpoint),
     running: () => Boolean(running),
-    async scenarios(players) {
-      const { stdout } = await promisify(execFile)(
-        program,
-        ['--hosted-scenarios-size', String(players)],
-        { env, maxBuffer: 1 << 26 },
-      )
-      const line = stdout
-        .split('\n')
-        .find((text) => text.startsWith(catalogueStart))
-      return JSON.parse(line.slice(catalogueStart.length))
-    },
+    scenarios: (players) => listScenarios(program, env, players),
     async start({ scenario, factions, seats }) {
       const port = await freePort()
       const source = existsSync(checkpoint)

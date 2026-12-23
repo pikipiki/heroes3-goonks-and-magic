@@ -19,6 +19,7 @@ class CLobbyScreen final : public CSelectionBase
 public:
 	std::shared_ptr<CButton> buttonChat;
 	std::shared_ptr<GraphicalPrimitiveCanvas> blackScreen;
+	bool storedExtraOptionsApplied = false;
 
 	CLobbyScreen(ESelectionScreen type, bool hideScreen = false);
 	~CLobbyScreen();

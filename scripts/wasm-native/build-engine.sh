@@ -15,6 +15,7 @@ fi
 ports=(zlib freetype harfbuzz sdl2 sdl2_ttf sdl2_image sdl2_image:formats=bmp sdl2_mixer)
 embuilder build "${ports[@]}"
 embuilder build sdl2-mt harfbuzz-mt sdl2_ttf-mt
+export EMCC_CFLAGS="${EMCC_CFLAGS:+$EMCC_CFLAGS }-ffile-prefix-map=$repo=."
 free_percent() { memory_pressure | awk -F': ' '/free percentage/{gsub("%","",$2);print $2}'; }
 run_ninja() {
   ninja -j"$1" "${targets[@]}" &

@@ -33,6 +33,7 @@ public:
 	
 	CArtifactsOfHeroBase();
 	virtual void putBackPickedArtifact();
+	void rememberPickedArtifact(const ArtifactPosition & slot);
 	virtual void clickPressedArtPlace(CComponentHolder & artPlace, const Point & cursorPosition);
 	virtual void showPopupArtPlace(CComponentHolder & artPlace, const Point & cursorPosition);
 	virtual void gestureArtPlace(CComponentHolder & artPlace, const Point & cursorPosition);
@@ -70,6 +71,17 @@ public:
 		Point(610,76),  Point(610,122), Point(610,310), //15-17
 		Point(381,295) //18
 	};
+
+private:
+	struct PickedArtifactOrigin
+	{
+		ArtifactInstanceID artifact;
+		ArtifactPosition slot;
+	};
+
+	PickedArtifactOrigin pickedOrigin;
+
+	ArtifactPosition pickedArtifactReturnSlot(const CArtifactInstance & artifact) const;
 
 protected:
 	virtual void init(const Point & position, const BpackScrollFunctor & scrollCallback);

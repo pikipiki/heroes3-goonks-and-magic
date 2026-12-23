@@ -481,15 +481,15 @@ Exceptions bornées : les huit règles de masquage restantes ont un parcours ave
 - **Delta :** douze parcours déjà réécrits et quatre nouveaux sont dans le job `engine`, en sept parties. Nouveaux : salon en ligne, deux joueurs sur le même appareil, réglages de déplacement et de combat, vrai jeu sans réseau. Un treizième, `offline-play`, joue les pages d’essai de l’installation hors ligne dans `quality`. Aucun changement du jeu. 23 manques restent.
 - **Salon :** `local-lobby.mjs` remplace le salon dans le processus du test. L’adresse publiée est réécrite vers un nom qui n’existe pas, donc aucun salon extérieur n’est contacté. L’hôte joue dans Chromium et l’invité dans WebKit.
 - **Mise à l’écart :** `shared-device-native-e2e.mjs` remplace l’ancien `one-on-one-e2e.mjs`, qu’aucun contrôle n’appelait.
-- **Défaut constaté, non corrigé :** dans un salon en ligne, la case « Autoriser la triche » se coche sans effet. Le réglage du moteur ne change ni chez l’hôte ni chez l’invité. Cause probable, lue dans le code : `CLobbyScreen::updateAfterStateChange` remet aussitôt la valeur enregistrée. La correction touche le C++.
+- **Défaut du salon en ligne, corrigé le 23 décembre :** la case « Autoriser la triche » se cochait sans effet. Voir « Deux défauts du moteur ».
 - **Validations :** toutes les listes ont été jouées par `engine-journeys.sh` sur un serveur Linux partagé, avec le jeu publié : tout est vert. Durées additionnées par partie : exploration 412 s, installation 251 s et 253 s, salon 190 s, préparation 377 s, services 290 s et 293 s. La répartition finale en sept parties n’a pas été rejouée telle quelle. Suite Vitest complète : 2 266 tests verts sur ce serveur ; les quatre autres demandent la commande `zip`, qui y manque, et passent sur le Mac. Le job n’a encore tourné sur aucun runner.
 - **À surveiller :** `battle-guidance` a échoué une fois dans WebKit, carte absente après 120 secondes. Dix autres essais complets et 110 chargements de carte dans WebKit sont passés. Cause non établie. Un échec affiche désormais les derniers messages du moteur.
 - **Limites :** le plein écran, distinct de la rotation, n’est pas joué avec le moteur. La partie du salon s’arrête à l’arrivée des deux joueurs sur la carte. Le jeu sans réseau n’est joué que dans Chromium.
 - **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
 
-Sur `quality/agent-moteur-ville-20261223`, trois parcours jouent avec le vrai moteur douze fonctions du héros, de la ville et de la carte (`tests/quality/engine-journeys/ville-1.txt`), sans changement du jeu ; le bâtisseur reste sans preuve, et « Annuler » équipe un artefact pris dans le sac au lieu de l’y remettre.
+Sur `quality/agent-moteur-ville-20261223`, trois parcours jouent avec le vrai moteur douze fonctions du héros, de la ville et de la carte (`tests/quality/engine-journeys/ville-1.txt`), sans changement du jeu ; le bâtisseur reste sans preuve, et le défaut trouvé sur « Annuler » est corrigé plus bas.
 
-Le parcours du héros échange aussi des troupes avec la garnison, dans les deux sens. Défaut à corriger, « Annuler » un artefact : fiche du héros, « Sac », choisir une arme alors que la main droite est libre, « Déplacer », puis « Annuler ». L’arme se retrouve équipée au lieu de revenir dans le sac. Cause probable : `putBackPickedArtifact` (`CArtifactsOfHeroBase.cpp`) prend le premier emplacement autorisé, pas celui d’origine.
+Le parcours du héros échange aussi des troupes avec la garnison, dans les deux sens.
 
 Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introduction, quatre messages) et un combat (attendre, défendre, fuite refusée puis menée jusqu’à la taverne) se jouent avec le vrai moteur sous Chromium et WebKit. S’y ajoutent une réponse à un dialogue scripté, un siège avec score, et un portail de ville suivi d’un rechargement puis de la suppression de la sauvegarde. Ce dernier parcours est réservé à Chromium, car WebKit sans profil garde les sauvegardes en mémoire. Contre-épreuves : quatre sabotages du jeu font échouer le parcours concerné. Durées sur le serveur Linux partagé : 7 min 23 et 7 min 53. Prochaine action : faire jouer `combat-1.txt` et `combat-2.txt` par le job du vrai moteur et relever sa durée.
 
@@ -567,3 +567,24 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Commits :** les essais sont dans `ccea20e5`, la correction dans le commit suivant. Partir du second.
 - **Limite :** appuis simulés par Playwright, pas de vrai téléphone.
 - **Prochaine action :** réunir la branche, puis qualifier.
+
+## Deux défauts du moteur, 23 décembre
+
+- **« Annuler » un artefact :** `putBackPickedArtifact` choisissait le premier emplacement permis, donc équipait une arme prise dans le sac. La fenêtre retient maintenant l’artefact pris et son emplacement, et « Annuler » l’y remet. Un artefact délogé par un autre garde l’ancienne règle.
+- **« Autoriser la triche » :** à chaque changement du salon, `CLobbyScreen::updateAfterStateChange` remettait la préférence enregistrée et annulait le choix de l’hôte. Elle n’est plus appliquée qu’à l’ouverture du salon.
+- **Moteur :** archive `0.4.324-artifact-return-lobby-cheats`, compilée en natif sans Docker. Aucun changement du format d’enregistrement ni de `MobileBridge.cpp`.
+- **Preuves :** `hero-growth-native-e2e` et `online-room-native-e2e` échouent avec le moteur 0.4.323 et passent avec le 0.4.324, dans Chromium et WebKit.
+- **Marche instable de `map-services-native-e2e` :** elle vient du parcours, pas du moteur. Elle est corrigée sur `quality/agent-map-services-20261223`.
+- **Chemins du Mac :** le wasm contenait les dossiers de compilation, avec le nom d’utilisateur dans le 0.4.323. `build-engine.sh` les remplace par des chemins relatifs et `pack-engine.mjs` refuse une archive qui en contient.
+
+## Démarrage des cartes par le serveur de partie, 23 décembre
+
+- **Cartes qui ne démarraient pas :** avec les sources de `7ea581c3`, le `vcmiserver` natif s’arrêtait par une erreur de segmentation sur 98 cartes du catalogue. `CArtifactSet::getSourceSlotLocks` lisait la carte pendant son chargement, avant qu’elle soit attachée à l’état du jeu. La fonction rend maintenant les verrous locaux tant que la carte manque. En WebAssembly, la même lecture ne provoque pas d’arrêt : le défaut n’y était pas visible.
+- **Embarquement d’un héros :** `visitTryMoveHero` attendait les animations de la carte sans vérifier qu’une interface existe. Le client natif sans écran, qui joue les ordinateurs, s’arrêtait au premier embarquement. Les autres accès à la carte de ce fichier sont déjà protégés.
+- **Moteur :** archive `0.4.325-hosted-map-starts`, compilée en natif sans Docker. Le format d’enregistrement reste à 964, lu dans une sauvegarde du nouveau serveur. Seuls le wasm et ses symboles diffèrent du 0.4.324.
+- **Contrôle ajouté à `hosted-1` :** `hosted-map-starts-e2e` démarre chaque carte du catalogue. Deux cartes échouaient déjà avec le moteur de novembre : `S_thelandofmagic_a` et `XL_warzone_a`. Leur liste ne peut que décroître : une carte réparée ou retirée doit en sortir, et un test refuse tout ajout.
+- **Preuves :** sans la correction, le contrôle échoue sur 98 cartes ; avec elle, 286 démarrent et les deux connues échouent. `EraLoadedMapStandalone.cpp` couvre la garde de carte. La garde d’embarquement n’a pas de test autonome, car elle dépend de l’interface : elle a été vérifiée par une partie jouée par des ordinateurs sur `XL_Illusionswelt`.
+- **Parcours rejoués avec le 0.4.325 :** partie hébergée, campagne, siège et services de la carte (embarquement compris) dans Chromium et WebKit ; sort d’aventure dans Chromium. Tous verts.
+- **Durée :** le contrôle des cartes prend 1 min 58 s sur quatre cœurs d’un serveur Linux partagé et la partie hébergée 1 min 04 s. La compilation du serveur, faite seulement sans cache, ajoute environ 8 min : 11 min 15 s par addition. Deux parcours complets sans cache, ralentis par d’autres travaux, ont pris 12 min 55 s (avant l’allègement du journal du moteur) et 16 min 26 s. Rien n’a encore tourné sur GitHub, où l’étape de compilation a sa propre limite de 20 min.
+- **Compilation dans un clone neuf, non corrigé :** `build-engine.sh` sans argument s’arrête faute de Boost, car Ninja compile le moteur avant ses bibliothèques. Lancer d’abord `build-engine.sh boost-lib tbb-lib minizip-ng-lib squish-lib`.
+- **Prochaine action :** intégrer `quality/agent-serveur-heberge-20261223`, qualifier, puis relever la durée de `hosted-1` sur GitHub.
