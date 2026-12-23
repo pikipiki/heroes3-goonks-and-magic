@@ -103,6 +103,8 @@ Sur 267 fichiers de la liste, 12 sont appelés par un workflow. Les 255 autres n
 - En anglais, l’état du moteur nomme la garnison « Garnison » alors que l’écran affiche « Garrison ». Pour le reproduire : ouvrir une ville en anglais et lire `armies[0].name`.
 - Dans la liste « Tes villes » en paysage (716 × 320), la barre « Retour » recouvre la dixième ville. Celle-ci occupe les pixels 259 à 307 et la barre commence à 276, même en bas de la liste. Un appui au centre de la ligne touche « Retour ». Pour le reproduire : carte `creature-town-fixture.mjs`, téléphone en paysage, « Plus », « Villes », défiler jusqu’en bas.
 
+Suite : [trois défauts d’affichage](DEFAUTS-listes-titres-2026-12-23.md), 23 décembre.
+
 ## Prochaine commande
 
 Vérifier `battle-performance` dans la qualification de la branche d’intégration. Réécrire ensuite `wog-four-lots-classic` avec ses modules, puis décider du sort des orphelins avant de les réécrire un par un.

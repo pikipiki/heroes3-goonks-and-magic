@@ -15,6 +15,14 @@ test('English battle labels cover title-case and uppercase screen tags',()=>{
  assert.equal(translate('Écran d’action. Touchez une case ou une cible pour préparer une action.'),'Action screen. Tap a tile or target to prepare an action.');
 });
 
+test('The garrison named by the engine follows the language in every army label',()=>{
+ assert.equal(translate('Garnison'),'Garrison');
+ assert.equal(translate('Garnison, slot 1 : empty'),'Garrison, slot 1 : empty');
+ assert.equal(translate('All to Garnison'),'All to Garrison');
+ assert.equal(translate('Transfer all: Christian → Garnison'),'Transfer all: Christian → Garrison');
+ assert.equal(translate('Garnison','fr'),'Garnison');
+});
+
 test('Live health stats translate short PV labels without rewriting words or identifiers',()=>{
  assert.equal(translate('Wolf Rider × 6 · 10/10 PV'),'Wolf Rider × 6 · 10/10 HP');
  assert.equal(translate('40/40 HP','fr'),'40/40 PV');
