@@ -161,6 +161,12 @@ L’ancien parcours attendait un repère doré sous la troupe active. La règle 
 
 Défaut du jeu signalé, non corrigé : en anglais, le commandant « Paladin » s’affiche « Crusader ». Le dictionnaire `web/i18n-dictionary.json` traduit le mot français « Paladin » par « Crusader », et le nom anglais du moteur passe par cette même table. Le parcours vérifie donc le nom des troupes, pas encore celui du commandant.
 
+### `ui-screen-adapters`
+
+Six écrans à 320 × 568, 360 × 659, 568 × 280 et 716 × 279, en français et en anglais : héros, guilde des mages, taverne, victoire, connexion et campagne. Le parcours garde ce qui n’a pas d’autre contrôle : coins droits, aucun « Retour », taille du titre, onglet Armée et commandant bloqués pendant le déplacement d’un artefact. Il vérifie aussi 48 px et la place des commandes. Contre-épreuves : boutons arrondis, bouton « Retour », onglet Armée libre, commandant libre.
+
+En paysage, l’ancien parcours attendait 16 px pour tous les titres. Les feuilles actuelles donnent 16 px à la guilde et à la taverne, 14 px au héros (`hero-layout.css`), 18 px aux autres (`components.css`). Le parcours fixe ces valeurs. Les écrans cachés et les captures restent couverts par `material-screen-matrix`.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -279,7 +285,7 @@ Défaut du jeu signalé, non corrigé : en anglais, le commandant « Paladin » 
 | `tum-objects` | encore utile, à réécrire | fixtures et serveur absents ; objets de carte |
 | `tum-sorrow` | encore utile, à réécrire | fixtures et serveur absents ; sort Chagrin |
 | `ui-components` | périmé, remplacé par `header-close-control` (hors CI), `ui-screen-composition` (DOM) | exige un retour masqué ; les éléments inutiles sont maintenant démontés (`c57218cc`) |
-| `ui-screen-adapters` | encore utile, à réécrire | section de réglage visible dans une page réduite sans les feuilles du jeu ; cité par les contrôles qualité, à remettre au vert |
+| `ui-screen-adapters` | réécrit | voir « Encore utiles réécrits » |
 | `vertical-grid-cache` | périmé, remplacé par `battle-vertical-paint` (DOM) | compare à un module `baseline.mjs` non fourni ; cache couvert (« caches the grid layer… ») |
 | `wog-artifact-rebalance-layout` | périmé, remplacé par `hero-equipment-variants` (DOM) | commande hors de l’onglet ouvert depuis `f195a366` (cause supposée) ; rééquilibrage couvert en DOM |
 | `wog-campaign-army-layout` | périmé, remplacé par `hero-exchange-joining` (DOM) | fermeture envoie la commande 1 au lieu de 93, voulu par `23e0482b` |

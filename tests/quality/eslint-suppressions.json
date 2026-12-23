@@ -8490,14 +8490,8 @@
     }
   },
   "work/browser-tests/ui-screen-adapters-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
     "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
+      "count": 1
     }
   },
   "work/browser-tests/vertical-battle-native-e2e.mjs": {

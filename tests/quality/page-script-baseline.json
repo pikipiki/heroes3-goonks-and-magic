@@ -129,7 +129,6 @@
   "work/browser-tests/troops-entry-e2e.mjs": 1,
   "work/browser-tests/ui-components-e2e.mjs": 1,
   "work/browser-tests/ui-native-controls-e2e.mjs": 11,
-  "work/browser-tests/ui-screen-adapters-e2e.mjs": 3,
   "work/browser-tests/weekly-context-rail-e2e.mjs": 4,
   "work/browser-tests/weekly-roster-state-compare.mjs": 3,
   "work/browser-tests/wog-artifact-rebalance-layout-e2e.mjs": 2,
