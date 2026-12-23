@@ -2297,6 +2297,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/thieves-guild-comparisons.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-geometry.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

@@ -224,3 +224,7 @@ Assertions modifiées :
 ### Preuves de la suite
 
 - Tests de liaison : 106 tests, 102 verts, 4 ignorés, aucun échec.
+- Trois passages verts de suite sur les 57 fichiers de la suite, 217 tests.
+- 422 modifications volontaires dans 13 modules : les nouveaux tests refusent toutes celles que les anciens refusaient, sauf une. `town-building-menu-list` vérifie de nouveau que le menu garde son panneau. Rôle de menu et infobulle du radar : contre-épreuve séparée, refusée.
+- La mesure de couverture a révélé quatre gardes perdues dans `game-menu`, `hero-exchange`, `mobile` et `online-login`. Chacune a un contrôle, vérifié en retirant la garde.
+- `campaign-dialog-and-guild` dépassait 20 s sous charge. Ses contrôles de la guilde sont dans `thieves-guild-comparisons`, en trois parcours, avec la même couverture du module.
