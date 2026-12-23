@@ -273,6 +273,10 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: bash tests/quality/qualified.sh journey-choice-return bash tests/quality/quality-journeys.sh choice-return
+      - name: Check that one tap opens one panel
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-tap-through bash tests/quality/quality-journeys.sh tap-through
       - name: Launch without a network and recover an interrupted installation
         if: matrix.suite == 'quality'
         timeout-minutes: 8

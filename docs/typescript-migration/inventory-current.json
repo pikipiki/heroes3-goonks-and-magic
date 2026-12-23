@@ -4144,6 +4144,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/tap-through-e2e.mjs": {
+    "evidence": "tests/quality/quality-journeys.sh (tap-through journey); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/tavern-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

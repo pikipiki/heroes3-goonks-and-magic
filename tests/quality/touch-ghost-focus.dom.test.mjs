@@ -6,10 +6,10 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-function mountButtons() {
+function mountButtons(options) {
   document.body.innerHTML =
     '<main><button>Open</button><button>Demolish</button></main>'
-  protectTouchClicks(screen.getByRole('main'))
+  protectTouchClicks(screen.getByRole('main'), options)
   return ['Open', 'Demolish'].map((name) =>
     screen.getByRole('button', { name }),
   )
@@ -52,4 +52,20 @@ it('still focuses the control that receives the whole tap', async () => {
 
   await user.pointer({ keys: '[TouchA]', target: revealed })
   expect(revealed).toHaveFocus()
+})
+
+it('hides the mouse press of a tap refused after a screen change', async () => {
+  const user = userEvent.setup()
+  let context = 'map'
+  const [opener, revealed] = mountButtons({ context: () => context })
+  const [opened, pressed] = [fn(), fn()]
+  opener.addEventListener('click', opened)
+  revealed.addEventListener('mousedown', pressed)
+
+  await user.pointer({ keys: '[TouchA>]', target: opener })
+  context = 'town'
+  await user.pointer({ keys: '[/TouchA]', target: revealed })
+
+  expect(opened).not.toHaveBeenCalled()
+  expect(pressed).not.toHaveBeenCalled()
 })

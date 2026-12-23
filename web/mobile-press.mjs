@@ -10,6 +10,29 @@ function compatibilityClickGuard(clock){
  let until=0;
  return{start(){until=clock()+1000;},keydown(event){if(event.key==='Enter'||event.key===' ')until=0;},matches(event){return isPointerClick(event)||(event.isTrusted===true&&clock()<until);}};
 }
+const pressStarts = ['pointerdown', 'keydown']
+const releaseEffects = ['mousedown', 'click']
+function keepReleaseOn(button, clicks) {
+  const doc = button.ownerDocument
+  const gesture = new AbortController()
+  const listen = (types, listener) => {
+    for (const type of types)
+      doc.addEventListener(type, listener, {
+        capture: true,
+        signal: gesture.signal,
+      })
+  }
+  listen(pressStarts, () => gesture.abort())
+  listen(releaseEffects, (event) => {
+    if (event.type === 'click') {
+      if (!clicks.matches(event)) return
+      gesture.abort()
+    }
+    if (button.contains(event.target)) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  })
+}
 // Act on release, with a click fallback for keyboards and assistive technology.
 // Suppress the compatibility click so one tap can never toggle twice.
 export function bindPress(button,activate,{clock=()=>Date.now()}={}){
@@ -18,7 +41,7 @@ export function bindPress(button,activate,{clock=()=>Date.now()}={}){
  clickGuards.set(button,clicks);
  button.addEventListener('pointerdown',event=>{if(button.disabled||event.isPrimary===false||event.button>0)return;clicks.start();press={id:event.pointerId,x:event.clientX,y:event.clientY,geometry:touchGeometry(button)};try{button.setPointerCapture(event.pointerId);}catch{}});
  button.addEventListener('pointercancel',()=>{press=null;});
- button.addEventListener('pointerup',event=>{if(!press||press.id!==event.pointerId)return;const start=press;press=null;try{if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);}catch{}const r=button.getBoundingClientRect();if(button.disabled||!sameTouchGeometry(button,start.geometry)||Math.hypot(event.clientX-start.x,event.clientY-start.y)>12||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;event.preventDefault();event.stopPropagation();activate();});
+ button.addEventListener('pointerup',event=>{if(!press||press.id!==event.pointerId)return;const start=press;press=null;try{if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);}catch{}const r=button.getBoundingClientRect();if(button.disabled||!sameTouchGeometry(button,start.geometry)||Math.hypot(event.clientX-start.x,event.clientY-start.y)>12||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;event.preventDefault();event.stopPropagation();keepReleaseOn(button,clicks);activate();});
  button.addEventListener('click',event=>{event.stopPropagation();if(button.disabled)return;if(!clicks.matches(event))activate();});
 }
 
@@ -41,7 +64,7 @@ export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}
   if(!held||held.id!==event.pointerId)return;const press=held;held=null;event.preventDefault();event.stopPropagation();
   try{press.button.releasePointerCapture(event.pointerId);}catch{}
   const button=press.button,r=button.getBoundingClientRect();if(!button.isConnected||button.disabled||!sameTouchGeometry(button,press.geometry)||press.context!==context()||Math.abs(r.left-press.rect.left)>2||Math.abs(r.top-press.rect.top)>2||Math.hypot(event.clientX-press.x,event.clientY-press.y)>14||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;
-  activating=true;try{button.click();}finally{activating=false;}
+  keepReleaseOn(button,clicks);activating=true;try{button.click();}finally{activating=false;}
  },true);
  root.addEventListener('mousedown',event=>{if(tapped&&!tapped.contains(event.target)){event.preventDefault();event.stopPropagation();}},true);
  root.addEventListener('click',event=>{if(!activating&&event.target.closest?.('button')&&clicks.matches(event)){event.preventDefault();event.stopImmediatePropagation();}},true);
