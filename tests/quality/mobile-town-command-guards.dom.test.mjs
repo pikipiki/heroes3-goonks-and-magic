@@ -93,11 +93,33 @@ it('returns from a building detail to the list before closing the construction s
   expect(list.queryByRole('button', { name: /^Taverne/u })).toBeNull()
   expect(list.getByText('Taverne')).toBeTruthy()
 
-  const [back] = list.getAllByRole('button', { name: 'Retour' })
-  await player.user.click(back)
+  await player.user.click(list.getByRole('button', { name: 'Retour' }))
   expect(root.dataset.sheet).toBe('build')
   expect(list.getByRole('button', { name: /^Taverne/u })).toBeTruthy()
-  await player.user.click(back)
+  expect(list.queryByRole('button', { name: 'Retour' })).toBeNull()
+  await player.user.click(list.getByRole('button', { name: 'Fermer' }))
+  expect(root.dataset.sheet).toBeUndefined()
+})
+
+it('gives the exchange sheet its single return after the construction sheet', async () => {
+  sendState(
+    {
+      mode: 'map',
+      turn: true,
+      heroName: 'Catherine',
+      heroes: [{ index: 0, name: 'Catherine' }],
+      exchangePartners: [
+        { id: 9, name: 'Orrin' },
+        { id: 10, name: 'Gem' },
+      ],
+    },
+    env,
+  )
+  await player.choose(gameNavigation(root), 'Échanger')
+  expect(root.dataset.sheet).toBe('exchange-partner')
+  await player.user.click(
+    within(sheet()).getByRole('button', { name: 'Retour' }),
+  )
   expect(root.dataset.sheet).toBeUndefined()
 })
 

@@ -55,7 +55,9 @@ it('closes sheets on Escape through their enabled close button only', async () =
   await pressEscape(sheet)
   expect(clicks).toHaveBeenCalledTimes(1)
   close.remove()
+  const setOpen = vi.spyOn(boundary, 'setOpen')
   await pressEscape(sheet)
+  expect(setOpen).not.toHaveBeenCalled()
   expect(boundary.open).toBe(true)
 })
 
@@ -78,7 +80,9 @@ it('ignores Escape for modals without a close control and backdrop clicks', asyn
   const [backdrop] = screen
     .getAllByRole('presentation', { hidden: true })
     .slice(-1)
+  const setOpen = vi.spyOn(looseBoundary, 'setOpen')
   await userEvent.click(backdrop)
+  expect(setOpen).not.toHaveBeenCalled()
   expect(looseBoundary.open).toBe(true)
 })
 
@@ -107,6 +111,22 @@ it('closes a modal hidden by a logical ancestor or its portal container', async 
   play.hidden = true
   await settle()
   expect(sheetBoundary.open).toBe(false)
+})
+
+it('closes a modal moved to the game shell when its original section is hidden', async () => {
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  const holder = document.createElement('div')
+  const section = modalSection()
+  holder.append(section)
+  app.append(holder)
+  document.body.append(app)
+  const boundary = attachModal(section)
+  expect(boundary.open).toBe(true)
+  expect(holder.contains(section)).toBe(false)
+  holder.hidden = true
+  await settle()
+  expect(boundary.open).toBe(false)
 })
 
 it('closes a modal whose parent dialog closes', async () => {

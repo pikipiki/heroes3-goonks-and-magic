@@ -7,7 +7,7 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 ## Reprise
 
 - Fait : groupes 1 à 7 ci-dessous.
-- En cours : trois défauts du jeu à corriger, deux points d’accessibilité et de toucher à vérifier, puis les tests dont une mutation a survécu.
+- Terminé : signaux simulés, cinq défauts du jeu et mutations survivantes. Reste la qualification sur GitHub après réunion.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
@@ -64,7 +64,7 @@ Assertions modifiées :
 
 - `mobile-spell-targeting` : le bouton « Cast » doit nommer le gobelin, au lieu de comparer la valeur interne `440,240`.
 - `src-ui-runtime-interactions` : le curseur avance d’un cran au clavier, de 4 à 5, au lieu de recevoir 7. Les deux événements attendus sont inchangés.
-- `rank-slider-fixtures.mjs` envoie les flèches par `signalKey`, car les touches de userEvent font échouer MUI dans jsdom (`member view is not of type Window`).
+- `rank-slider-fixtures.mjs` envoie les flèches par `pressSliderKey`, car les touches de userEvent font échouer MUI dans jsdom (`member view is not of type Window`).
 
 Couverture : `battle-dual-view.mjs` et `town-portrait.mjs` étaient parcourus par hasard par ces fichiers. Avec leurs propres tests dans la mesure, aucune perte.
 
@@ -115,7 +115,7 @@ Les signaux du moteur (`goonk-state`) passent par `announceGameEvent` dans `brow
 | `hero-exchange-held-receipt` | 1 | Transfert et fermeture demandés par les boutons nommés ; tous les contrôles sont vérifiés inactifs pendant l’attente. |
 | `hero-exchange-lifecycle` | 1 | Sélection, partage et renvoi par les boutons et le menu. Le conseil périmé reçoit un clic tardif. |
 
-Défauts volontaires : 9 sur 12 détectés, au moins un par fichier. Survivent : la remise à zéro du conseil lors d’une fermeture périmée, et deux mutations du verrouillage pendant l’attente d’un reçu.
+Défauts volontaires : 9 sur 12 détectés, au moins un par fichier. Les trois survivants sont maintenant détectés : `hero-exchange-advice` ferme tard un ancien conseil avant une campagne, et `hero-exchange-held-receipt` revient à la vue mobile pendant l’attente et vérifie que l’inventaire n’est pas reconstruit.
 
 L’auxiliaire `hero-exchange-player-fixtures.mjs` ouvre l’échange et nomme ses contrôles.
 
@@ -161,15 +161,19 @@ Défauts volontaires : 13 sur 13 détectés, au moins un par fichier.
 | `town-machine-fleets` | 1 | Achat et état lus par leur rôle. |
 | `wog-options-classic` | 3 | Chaque réglage est retrouvé par sa légende, et son numéro d’option est vérifié. |
 
-Défauts volontaires : 24 sur 32 détectés, au moins un par fichier. Les huit survivants :
+Défauts volontaires : 24 sur 32 détectés, au moins un par fichier. Les huit survivants ont été repris :
 
-- `ui-modal-boundary-paths`, trois : fond, parent masqué et bouton de fermeture absent. La réécriture garde les vérifications de l’original.
-- `mobile-viewport-compatibility`, deux : écoute du redimensionnement et densité d’écran de la vue verticale.
-- `ui-battle-losses`, `mobile-battle-vertical-plane` et `mobile-battle-row-confirmation`, un chacun : la mutation visait une ligne que le test n’emprunte pas. D’autres mutations y sont détectées.
+- `ui-modal-boundary-paths`, trois, maintenant détectés. La fenêtre se rouvrait d’elle-même après une fermeture indue ; le test vérifie donc qu’aucune fermeture n’est demandée. Un nouveau cas masque la section d’origine d’une fenêtre déplacée.
+- `mobile-viewport-compatibility`, deux, maintenant détectés : un appui tenu pendant un redimensionnement est abandonné, et la vue verticale suit une nouvelle taille sans densité d’écran connue.
+- `ui-battle-losses`, `mobile-battle-vertical-plane` et `mobile-battle-row-confirmation`, un chacun : la mutation visait une ligne que ce test n’emprunte pas. Ces trois mutations sont détectées par `game-menu-settings`, `mobile-battle-confirmation` et `ui-battle-losses`.
 
 Dans `mobile-battle-vertical-plane`, une souris appuie en même temps que le doigt. En combat, `web/battle-controls.mjs` arrête un second doigt, que le navigateur annonce comme non principal. Une souris reste principale et atteint la scène, comme dans l’ancien test.
 
 ## Couverture de la suite entière
+
+Après les corrections du jeu et la réunion avec `quality/agents-20261222` (`666e79c3`) : 246 fichiers et 1 022 tests DOM réussis, sans mesure de couverture. La dernière mesure date d’avant cette réunion, sur `e11fd5fd` : les modules corrigés sont à 100 %, sauf deux branches de démarrage de `hero-equipment.mjs` que la suite DOM ne couvrait déjà pas avant. Six tests y avaient dépassé leur délai sur un serveur chargé ; ils passent relancés seuls.
+
+Premier lot :
 
 Comparaison des 241 fichiers DOM avec la base `1ca38085` : aucune perte sur 333 modules, 996 tests réussis.
 
@@ -187,15 +191,27 @@ Les signaux qu’un joueur peut produire sont devenus de vraies actions : flèch
 | `moveTouches` | `userEvent` émet des événements `pointer`, jamais `touchmove`. |
 | `losePointerCapture` | Émis par le navigateur quand il reprend le doigt. |
 | `pressSliderKey` | Le curseur MUI recopie l’événement de `userEvent`, et jsdom refuse cette copie (« member view is not of type Window »). |
+| `repeatPendingSubmit` | Second envoi pendant l’attente. Le navigateur le refuse, car le bouton est inactif ; la garde du module reste vérifiée. |
 | `sendLateEvent` | Clic, choix ou envoi reçu par un contrôle déjà retiré. Un joueur ne peut plus l’atteindre ; l’auxiliaire refuse un contrôle encore affiché. |
 
-## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
+## Défauts du jeu corrigés
 
-1. **Réglages, vitesse des héros.** Le menu ne doit pas changer la valeur affichée pendant que le joueur a la liste sous le focus. La garde compare le focus à l’ancien champ natif, masqué par MUI. Reproduire : régler 150, placer le focus sur la liste, recevoir un état à 50. L’affichage passe de « Normale » à « Très rapide ». Source : `web/game-menu.mjs`, `document.activeElement!==speed`.
-2. **Préparation de campagne.** Après le choix d’un scénario, le focus du clavier retombe sur la page au lieu de rester sur la liste. La même confusion entre champ natif et liste MUI l’explique. Source : `web/campaign-setup.mjs`, `selectFocused`.
-3. **Combat sans créature active.** Le bouton de la fiche, inactif, s’annonce « Voir la fiche de » sans nom. Source : `web/mobile.mjs`, commande `battle-inspect-current`.
+Reproduits dans Chromium et WebKit réels sur le serveur, avec le moteur simulé des parcours, puis vérifiés après correction. Chaque test échoue quand la correction est retirée.
 
-Les deux premiers tests gardent la vérification sur le champ natif, sans s’adapter au défaut.
+| Défaut | Correction | Test |
+| --- | --- | --- |
+| La vitesse des héros changeait sous le focus : la garde lisait l’ancien champ natif, masqué par MUI. | `game-menu.mjs` : la garde lit le focus de la liste MUI. La valeur du moteur s’affiche au premier état reçu après la sortie du champ. | `game-menu-settings` |
+| Le focus clavier retombait sur la page après le choix d’un scénario. Même perte pour la difficulté, quand le moteur répondait. | `campaign-setup.mjs` : le focus revient sur la liste reconstruite. | `campaign-views` |
+| Sans créature active, le bouton de la fiche s’annonçait « Voir la fiche de ». | `mobile.mjs` : « Voir la fiche ». | `mobile-battle-spell-effects` |
+| La quantité à scinder et ses boutons − et + n’avaient pas de nom utile. | `hero-equipment.mjs` : « Quantité à scinder », « Diminuer la quantité », « Augmenter la quantité », avec les mots déjà employés dans l’échange. | `hero-equipment-army-selection` |
+| En combat, un premier doigt immobile comptait comme un appui après un geste à deux doigts. | `battle-controls.mjs` annonce le second doigt (`goonk-second-touch`) ; `mobile.mjs` et `battle-dual-view.mjs` abandonnent alors l’appui en cours. | `mobile-battle-second-finger` |
+
+Limites de la vérification en navigateur :
+
+- Quantité à scinder : les noms sont vérifiés en français et en anglais après correction ; leur absence avant l’a été en jsdom.
+- Deux doigts : vrais contacts dans Chromium. WebKit reçoit des événements simulés, car Playwright n’y envoie pas deux doigts.
+- Deux doigts, vue de combat : seul l’écran d’action de la vue classique a été essayé. La scène native est couverte en jsdom. La vue verticale n’a pas pu être essayée, car le moteur simulé ne fournit pas ses plans.
+- Le script d’essai n’est pas versionné.
 
 Le dictionnaire `web/i18n-dictionary.json` n’est pas chargé dans les tests mobiles. Des libellés français y restent donc visibles en anglais, comme « Changer la vue du combat ». Le jeu les traduit : ce n’est pas un défaut.
 

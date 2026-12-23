@@ -5,16 +5,25 @@ import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
 it('keeps the original exchange locked while a campaign receipt is still pending', async () => {
   const state = heroExchangeState({ troopsOnly: true })
-  const { button, press, command, exchange, panel } = playExchange(state, 'en')
+  const { button, inventory, press, command, exchange, panel } = playExchange(
+    state,
+    'en',
+  )
   await press('close')
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
+  exchange.showMobile()
+  expect(button('close').disabled).toBe(true)
 
   const heldMap = { mode: 'map', campaignPending: true }
   expect(exchange.hold(heldMap)).toBe(true)
   const previous = button('close')
   expect(previous.disabled).toBe(true)
+  exchange.showMobile()
+  expect(button('close').disabled).toBe(true)
+  const original = inventory(0)
   vi.advanceTimersByTime(4_001)
 
+  expect(inventory(0)).toBe(original)
   expect(panel.isConnected).toBe(true)
   const controls = [
     ...within(panel).queryAllByRole('button'),

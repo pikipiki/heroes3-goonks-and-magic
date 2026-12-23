@@ -31,7 +31,7 @@ function setupMatchLobby(language = 'en') {
     _free: vi.fn(),
     _vcmiOnlineRoomAction: vi.fn(),
   }
-  const lobby = createOnlineLobby(root, command)
+  const lobby = createOnlineLobby(root, command, vi.fn(), vi.fn())
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
   const panel = screen.getByRole('region')
   return { panel, player: playerControls(root), lobby, command }

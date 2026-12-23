@@ -24,6 +24,20 @@ function mountedStorage() {
   return {mount, entry, filesystem, worker, module: {FS: filesystem, OPFS: worker}};
 }
 
+async function engineSavingTwice(hooks) {
+  const bytes = Uint8Array.of(
+    0, 97, 115, 109, 1, 0, 0, 0,
+    1, 4, 1, 96, 0, 0,
+    2, 25, 2, 3, 101, 110, 118, 4, 115, 97, 118, 101, 0, 0,
+    3, 101, 110, 118, 6, 102, 105, 110, 105, 115, 104, 0, 0,
+    3, 2, 1, 0,
+    7, 7, 1, 3, 114, 117, 110, 0, 2,
+    10, 10, 1, 8, 0, 16, 0, 16, 0, 16, 1, 11,
+  );
+  const {instance} = await WebAssembly.instantiate(bytes, {env: hooks});
+  return instance.exports;
+}
+
 beforeEach(() => {
   vi.useFakeTimers();
 });
@@ -49,6 +63,25 @@ it('coalesces repeated paths and runs a single follow-up after the in-flight wri
   await vi.runAllTimersAsync();
   await manual;
   expect(sync.mock.calls).toEqual([[[soloSavePath]], [[saveDirectory + '/Manual.vsgm1']]]);
+});
+
+it('waits for the engine call to return, then writes its saves once without a timer', async () => {
+  const steps = [];
+  const pending = [];
+  const sync = vi.fn(async () => { steps.push('write'); });
+  const save = createSaveScheduler({sync});
+  const engine = await engineSavingTwice({
+    save: () => {
+      steps.push('save');
+      pending.push(save(soloSavePath));
+    },
+    finish: () => steps.push('engine returns'),
+  });
+  engine.run();
+  expect(steps).toEqual(['save', 'save', 'engine returns']);
+  expect(vi.getTimerCount()).toBe(0);
+  await Promise.all(pending);
+  expect(steps).toEqual(['save', 'save', 'engine returns', 'write']);
 });
 
 it('rejects every caller affected by a failed flush and can retry the same path', async () => {

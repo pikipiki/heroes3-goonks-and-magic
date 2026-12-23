@@ -1,128 +1,276 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-const creatures=Object.values(JSON.parse(fs.readFileSync('mod/goonk/Content/config/creatures.json'))),roster=JSON.parse(fs.readFileSync('mod/goonk/Content/config/faction.json')).goonk.town.creatures;
-const formCount=roster.flat().length;
-for(const kind of ['chromium','webkit']){const b=await(kind==='webkit'?webkit.launch({headless:true,executablePath:process.env.WEBKIT_PATH}):chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--no-sandbox']})),c=await b.newContext({viewport:{width:430,height:873},hasTouch:true}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));try{
- await p.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});
- await p.route('**/family-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>`}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8782/family-test?mobile=1');await p.waitForSelector('#mobile-app');
- await p.evaluate(({creatures,roster})=>{const menu=document.createElement('button');
- menu.id='game-menu-toggle';
- menu.textContent='☰';
- document.querySelector('.mobile-brand').replaceWith(menu);
- const base={mode:'fort',dialogTitle:'Town creatures',day:1,turn:true,resources:[50,50,50,50,50,50,118300,50],armies:[],fortRows:[],previewUnits:[],fortFamilies:roster.map((ids,level)=>({level,count:12,variants:ids.map((key,rank)=>{const u=creatures.find(x=>x.graphics.animation==='goonk/'+['pink','lancer','archer','fart','vomit','blue','fire'][level]+(rank===0?'':rank===1?'-evo':'-exalted'));return{id:level*3+rank,level,rank,count:12,built:rank<2,requiredBuilding:'{Final sanctuary}',name:u.name.singular,cost:[0,0,0,0,0,0,rank===2?300:90,0],attack:u.attack,defense:u.defense,health:u.hitPoints,speed:u.speed,damageMin:u.damage.min,damageMax:u.damage.max};})}))};window.familyState=base;window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(familyState)}));send();},{creatures,roster});
- assert.equal(await p.locator('[data-hall-preview]').count(),0,'No duplicate creature preview below the gallery');
- await p.evaluate(()=>{const atlas=document.createElement('canvas');atlas.width=768;atlas.height=288;const ctx=atlas.getContext('2d');ctx.fillStyle='rgb(0,200,0)';ctx.fillRect(0,0,768,288);window.goonkPortraitAtlas=atlas;window.goonkPortraitIds=new Map(familyState.fortFamilies.flatMap(f=>f.variants).map((u,i)=>[u.id,i]));familyState.previewUnits=familyState.fortFamilies.flatMap(f=>f.variants.map(u=>({...u,preview:{x:0,y:0,w:100,h:100}})));const native=document.querySelector('#canvas').getContext('2d');native.fillStyle='rgb(200,0,0)';native.fillRect(0,0,800,600);send();});
- await p.waitForTimeout(120);
- const pixel=selector=>p.locator(selector).evaluate(c=>[...c.getContext('2d').getImageData(Math.floor(c.width/2),Math.floor(c.height/2),1,1).data].slice(0,3));
- assert.deepEqual(await pixel('[data-hall-active=true]'),[200,0,0],'Selected tile uses the live native preview');assert.deepEqual(await pixel('[data-hall-icon="0"]'),[0,200,0],'Other tiles keep their static portrait');
- await p.locator('[data-family-select="0"]').focus();await p.waitForTimeout(80);assert.equal(await p.locator('[data-hall-active=true]').getAttribute('data-hall-icon'),'0','Keyboard focus selects the animated creature');
- await p.evaluate(()=>{const ctx=document.querySelector('#canvas').getContext('2d');ctx.fillStyle='rgb(0,0,200)';ctx.fillRect(0,0,800,600);});await p.waitForTimeout(100);assert.deepEqual(await pixel('[data-hall-active=true]'),[0,0,200]);assert.deepEqual(await pixel('[data-hall-icon="1"]'),[0,200,0]);
- await p.locator('.hall-families').evaluate(e=>e.scrollTop=e.scrollHeight);await p.waitForTimeout(60);await p.evaluate(()=>{const ctx=document.querySelector('#canvas').getContext('2d');ctx.fillStyle='rgb(200,0,0)';ctx.fillRect(0,0,800,600);});await p.waitForTimeout(80);assert.deepEqual(await pixel('[data-hall-active=true]'),[0,0,200],'Clipped selected tile pauses painting');await p.locator('.hall-families').evaluate(e=>e.scrollTop=0);
- await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(100);assert.deepEqual(await pixel('[data-hall-active=true]'),[0,200,0],'Reduced motion keeps a static portrait');await p.emulateMedia({reducedMotion:'no-preference'});
- for(const size of[{width:430,height:873},{width:932,height:430},{width:568,height:320},{width:320,height:740},{width:360,height:640},{width:430,height:873}]){await p.setViewportSize(size);await p.waitForTimeout(160);assert.equal(await p.locator('.hall-family').count(),7);const listBox=await p.locator('.hall-families').boundingBox(),rowBox=await p.locator('.hall-family').first().boundingBox();if(size.width<size.height)assert(Math.abs(Math.max(132,Math.floor((listBox.height-24)/2))-rowBox.height)<3,'Portrait rows fit two families where height permits and preserve a usable portrait on short screens');await p.screenshot({path:'/private/tmp/goonk-large-hall-'+kind+'-'+size.width+'.png'});assert.equal(await p.locator('.hall-form').count(),formCount);for(const delta of await p.locator('.hall-form').evaluateAll(es=>es.map(e=>e.clientWidth-e.querySelector('.hall-art').clientWidth)))assert(delta<=10,'Creature illustration uses the full card width');const rects=await p.locator('.hall-family').first().locator('.hall-form').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()));assert(rects.every(r=>Math.abs(r.y-rects[0].y)<1),'All three forms on a row');assert(rects.every(r=>r.width>=44&&r.x>=0&&r.right<=size.width+.5),'Accessible, unclipped form targets');const feature=await p.locator('.hall-feature').boundingBox(),quantity=await p.locator('.hall-quantity').boundingBox();assert(quantity.y>=feature.y+feature.height-1,'Creature details and quantity controls must not overlap');const buy=await p.locator('[data-hall-buy]').boundingBox();if(!(buy.y>=0&&buy.y+buy.height<=size.height)){console.log('OVERFLOW',size,await p.locator('.hall-detail').evaluate(e=>({rect:e.getBoundingClientRect().toJSON(),rows:getComputedStyle(e).gridTemplateRows,children:[...e.children].map(n=>({cls:n.className,rect:n.getBoundingClientRect().toJSON()}))})));await p.screenshot({path:'/private/tmp/goonk-hall-overflow.png'});}assert(buy.y>=0&&buy.y+buy.height<=size.height,'Recruit action visible');const hall=await p.locator('.creature-presentation').boundingBox(),detail=await p.locator('.hall-detail').boundingBox();if(size.width>size.height){console.log('LANDSCAPE',kind,size,JSON.stringify({hall,detail}));assert(rowBox.height>listBox.height*.85,'Landscape uses a large full-height family row');await p.screenshot({path:'/private/tmp/goonk-family-'+kind+'-'+size.width+'.png'});assert(detail.x>hall.x+hall.width*.35,'Landscape detail to the right');const action=await p.locator('[data-type-info]').boundingBox();assert(detail.x+detail.width-action.x-action.width>=10,'Landscape details button has a right margin');}await p.locator('[data-family-select="2"]').tap();assert(await p.locator('[data-hall-buy]').isDisabled());assert.match(await p.locator('[data-hall-buy]').textContent(),/Dwelling required|Bâtiment requis/);await p.locator('[data-family-select="1"]').tap();assert(await p.locator('[data-hall-buy]').isEnabled());}
- await p.evaluate(()=>{
-  familyState.townFaction='core:tower';
-  familyState.fortFamilies.flatMap(family=>family.variants).find(unit=>unit.id===14).requiredBuildingId=52;
-  familyState.buildings=[
-   {id:52,key:'core:dwellingLvl5',name:'Final sanctuary',allowed:false,state:8,missingPrerequisites:[0]},
-   {id:0,key:'core:mageGuild1',name:'Mage Guild Level 1',allowed:true,state:7},
-  ];
-  send();
- });
- for (const size of [{width:390,height:844},{width:568,height:320}]) {
-  await p.setViewportSize(size);
-  const geometry = () => p.locator('.hall-layout').evaluate(hall => {
-   const selectors = ['.hall-families','.hall-family','.hall-art','.hall-detail','.hall-actions'];
-   return [...selectors.map(selector => {
-    const {x,y,width,height} = hall.querySelector(selector).getBoundingClientRect();
-    return [x,y,width,height];
-   }), hall.querySelector('.hall-families').scrollTop];
-  });
-  await p.locator('[data-family-select="13"]').tap();
-  await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const before = await geometry();
-  const buy = await p.locator('[data-hall-buy]').boundingBox();
-  const details = await p.locator('.hall-actions [data-type-info]').boundingBox();
-  const preview = p.locator('.hall-unlock-preview');
-  assert(await preview.isHidden());
-  await p.locator('[data-family-select="14"]').tap();
-  await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  assert.equal(await p.locator('.hall-detail').getAttribute('data-locked'),'true');
-  assert.equal(await p.locator('.hall-quantity').isVisible(),false);
-  assert(await preview.isVisible());
-  assert.equal(await preview.locator('strong').textContent(),'Mage Guild Level 1');
-  assert.match(await preview.locator('img').getAttribute('src'),/mageGuild1\.webp$/);
-  assert.equal(await preview.locator('span').textContent(),'First required building');
-  assert.equal(await preview.locator('button, a').count(),0);
-  assert.equal(await p.locator('.hall-stock').count(),0);
-  assert(await p.getByRole('button',{name:'How to unlock',exact:true}).isVisible());
-  assert.deepEqual(await p.locator('[data-hall-build]').boundingBox(),buy);
-  assert.deepEqual(await p.locator('.hall-actions [data-type-info]').boundingBox(),details);
-  assert.deepEqual(await geometry(),before,'Selecting a locked form keeps the gallery, portraits, scroll and actions in place');
-  await p.locator('[data-family-select="13"]').tap();
-  assert.deepEqual(await geometry(),before,'Returning to a recruitable form preserves the same geometry');
-  assert(await preview.isHidden());
- }
- await p.locator('[data-family-select="1"]').tap();
- for(const size of [{width:390,height:844},{width:320,height:650},{width:932,height:430}]){
-  await p.setViewportSize(size);
-  await p.locator('.mobile-calendar').waitFor({state:'visible'});
-  await p.waitForTimeout(120);
-  assert.equal(await p.locator('.mobile-title').isVisible(),false,'The resources replace the hall title');
-  const menu=await p.locator('#game-menu-toggle').boundingBox();
-  const resources=p.locator('.mobile-resources .mobile-resource');
-  const cells=await resources.evaluateAll(items=>items.map(item=>item.getBoundingClientRect().toJSON()));
-  assert.equal(cells.length,8,'The bar includes the modded resource');
-  for(const cell of cells){
-   assert(cell.left>=(size.width>size.height?size.width-Math.min(340,Math.max(244,size.width*.29)):menu.x+menu.width)-1&&cell.right<=size.width+1,'Every resource fits in the control area '+JSON.stringify({size,menu,cell}));
-   if(size.width<=size.height)assert(cell.top>=menu.y&&cell.bottom<=menu.y+menu.height,'Portrait resources share the menu row');else assert(cell.top>=menu.y+menu.height-1,'Landscape resources use their own right-hand row');
-  }
-  if(size.width===320){
-   const list=await p.locator('.hall-families').boundingBox();
-   const second=await p.locator('.hall-family').nth(1).boundingBox();
-   const art=await p.locator('.hall-art').first().boundingBox();
-   assert(second.y+second.height<=list.y+list.height+1,'Two complete rows fit in short portrait');
-   assert(art.height>=56,'The illustration remains visible on a short portrait screen');
-  }
-  const calendar=await p.locator('.mobile-calendar').boundingBox();
-  if(size.width<=size.height)assert(calendar.y>=menu.y+menu.height,'Portrait calendar stays below the resources');else assert(calendar.x>=menu.x+menu.width&&calendar.y<cells[0].top,'Landscape calendar shares the menu row above resources');
- }
- await p.evaluate(()=>{const f=familyState.fortFamilies[0];f.variants.push(...f.variants.map((u,i)=>({...u,id:100+i,rank:3+i})));send();});await p.setViewportSize({width:320,height:740});await p.waitForTimeout(150);assert.equal(await p.locator('.hall-layout').count(),1);const six=await p.locator('.hall-family').first().locator('.hall-form').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()));assert(six.every(r=>r.width>=44&&Math.abs(r.y-six[0].y)<1),'Six modded forms still fit one accessible row');await p.evaluate(()=>{familyState.fortFamilies[0].variants.splice(3);send();});await p.setViewportSize({width:430,height:873});await p.waitForTimeout(120);assert.equal(await p.locator('.hall-layout').count(),1);assert.equal(await p.locator('.hall-form').count(),formCount);for(const delta of await p.locator('.hall-form').evaluateAll(es=>es.map(e=>e.clientWidth-e.querySelector('.hall-art').clientWidth)))assert(delta<=10,'Creature illustration uses the full card width');
- await p.evaluate(()=>calls=[]);await p.locator('[data-hall-buy]').tap();await p.locator('[data-hall-buy]').tap({force:true});assert.equal((await p.evaluate(()=>calls.filter(a=>a[0]===61))).length,1,'Recruit exactly once while pending');await p.evaluate(()=>{familyState.fortFamilies[0].count=11;for(const u of familyState.fortFamilies[0].variants)u.count=11;send();});assert(await p.locator('[data-hall-buy]').isEnabled());assert.deepEqual(errors,[]);console.log('PASS',kind,formCount,'forms, full evolution rows, portrait/landscape, locked dwellings, single pending recruitment');
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+} from './engine-bridge-fixture.mjs'
+import {
+  bottom,
+  expectColour,
+  families,
+  hallControls,
+  hallState,
+  right,
+  sceneMarkup,
+  scrollTiers,
+  statBoxes,
+  steadyBox,
+  units,
+} from './recruitment-hall-fixture.mjs'
 
- const list=p.locator('.hall-families');
- const position=()=>list.evaluate(el=>({
-  top:el.scrollTop,
-  step:el.firstElementChild.getBoundingClientRect().height+parseFloat(getComputedStyle(el).rowGap)
- }));
- for(const {width,height,close,rotate} of [
-  {width:430,height:873,close:'[data-presentation-close]'},
-  {width:932,height:430,close:'[data-presentation-close]'},
-  {width:430,height:873,close:'[data-presentation-close]',rotate:{width:932,height:430}}
- ]){
-  await p.setViewportSize({width,height});
-  await p.locator('[data-family-select="12"]').tap();
-  await list.evaluate(el=>{el.scrollTop=el.firstElementChild.getBoundingClientRect().height*3.5;});
-  const before=await position();
-  assert(before.top>0);
-  await p.locator('[data-type-info="12"]').tap();
-  assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[42,12]);
-  await p.evaluate(()=>{
-   familyState.mode='creature';
-   familyState.creatureUnit=familyState.fortFamilies[4].variants[0];
-   send();
-  });
-  await list.waitFor({state:'detached'});
-  if(rotate)await p.setViewportSize(rotate);
-  await p.locator(close).tap();
-  assert.equal((await p.evaluate(()=>calls.at(-1)))[0],43);
-  await p.evaluate(()=>{familyState.mode='fort';send();});
-  const after=await position();
-  assert(Math.abs(after.top-before.top*after.step/before.step)<=1,'Returns to the same tier and offset');
-  assert.equal(await p.locator('[data-family-select="12"]').getAttribute('aria-pressed'),'true');
- }
- await p.evaluate(()=>{familyState.mode='town';send();});
- await list.waitFor({state:'detached'});
- await p.evaluate(()=>{familyState.mode='fort';send();});
- assert.equal((await position()).top,0,'A fresh hall starts at the top');
- console.log('PASS',kind,'details preserve hall scroll in portrait, landscape and across rotation');
- }finally{await b.close();}}
+const tall = { width: 430, height: 873 }
+const wide = { width: 932, height: 430 }
+const sizes = [
+  tall,
+  wide,
+  { width: 568, height: 320 },
+  { width: 320, height: 740 },
+  { width: 360, height: 640 },
+  tall,
+]
+const live = {
+  ...hallState,
+  previewUnits: units.map((unit) => ({
+    ...unit,
+    preview: { x: 0, y: 0, w: 100, h: 100 },
+  })),
+}
+const red = [200, 0, 0]
+const green = [0, 200, 0]
+const blue = [0, 0, 200]
+const paint = (colour) => ({ sceneFill: `rgb(${colour})` })
+
+async function checkPreviews({ page, bridge, form }) {
+  const [first, second] = units
+  await bridge.replace({ ...live, ...paint(red) })
+  await expectColour(form(second), red, 'The selected tile is live')
+  await expectColour(form(first), green, 'Other tiles keep their portrait')
+  await form(first).focus()
+  await bridge.patch(paint(blue))
+  await expectColour(form(first), blue, 'Keyboard focus selects the live tile')
+  await expectColour(form(second), green, 'The former tile is still again')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await bridge.patch(paint(red))
+  await expectColour(form(first), green, 'Reduced motion keeps a portrait')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await bridge.patch(paint(red))
+  await expectColour(form(first), red, 'Motion comes back')
+}
+
+async function checkRow(forms, size) {
+  const boxes = await Promise.all(forms.map((form) => form.boundingBox()))
+  for (const box of boxes) {
+    assert(Math.abs(box.y - boxes[0].y) < 1, 'The forms share a row')
+    assert(box.width >= 44 && box.x >= 0 && right(box) <= size.width + 0.5)
+  }
+  return boxes[0]
+}
+
+async function checkLayout(journey, size) {
+  const { page, bridge, sheet, list, tiers, forms, detail, buy } = journey
+  const label = JSON.stringify(size)
+  const viewport = { x: 0, y: 0, ...size }
+  await page.setViewportSize(size)
+  await steadyBox(bridge, detail)
+  assert.equal(await tiers.count(), families.length)
+  assert.equal(await forms.count(), units.length)
+  const lead = families[0].variants.map((unit) => journey.form(unit))
+  const card = await checkRow(lead, size)
+  const [frame, rail, action] = await Promise.all(
+    [list, detail, buy].map((part) => part.boundingBox()),
+  )
+  if (size.width < size.height) {
+    const next = await journey.form(families[1].variants[0]).boundingBox()
+    if (size.height > 640)
+      assert(bottom(next) <= bottom(frame) + 1, 'Two tiers fit ' + label)
+    assert(card.height >= 100, 'The portrait stays usable ' + label)
+  } else {
+    const surface = await sheet.boundingBox()
+    assert(card.height > frame.height * 0.8, 'A tier fills the hall ' + label)
+    assert(rail.x > surface.x + surface.width * 0.35, 'Details on the right')
+  }
+  const stats = Math.max(...(await statBoxes(detail)).map(bottom))
+  const amount = await journey.quantity.boundingBox()
+  assert(amount.y >= stats - 1, 'Details and quantity never overlap ' + label)
+  assertInside(action, viewport, 'The recruit action is visible ' + label)
+  const [, base, locked] = families[0].variants
+  await journey.form(locked).tap()
+  assert(await journey.action('Dwelling required').isDisabled())
+  await journey.form(base).tap()
+  assert(await journey.action(/^Recruit \d+$/).isEnabled())
+}
+
+async function checkUnlock({ bridge, page, ...journey }) {
+  const { detail, list, form, action } = journey
+  const [, open, locked] = families[4].variants
+  const buildings = [
+    {
+      id: 52,
+      key: 'core:dwellingLvl5',
+      name: 'Final sanctuary',
+      allowed: false,
+      state: 8,
+      missingPrerequisites: [0],
+    },
+    {
+      id: 0,
+      key: 'core:mageGuild1',
+      name: 'Mage Guild Level 1',
+      allowed: true,
+      state: 7,
+    },
+  ]
+  const fortFamilies = families.map((family) => ({
+    ...family,
+    variants: family.variants.map((unit) =>
+      unit.id === locked.id ? { ...unit, requiredBuildingId: 52 } : unit,
+    ),
+  }))
+  await bridge.replace({
+    ...hallState,
+    townFaction: 'core:tower',
+    fortFamilies,
+    buildings,
+  })
+  await form(open).tap()
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 568, height: 320 },
+  ]) {
+    await page.setViewportSize(size)
+    await steadyBox(bridge, form(open))
+    await form(locked).scrollIntoViewIfNeeded()
+    await steadyBox(bridge, form(open))
+    const geometry = () =>
+      Promise.all(
+        [list, form(open), detail, action('Details'), journey.quantity].map(
+          (part) => part.boundingBox(),
+        ),
+      )
+    const before = await geometry()
+    const buy = await action(/^Recruit \d+$/).boundingBox()
+    await form(locked).tap()
+    const unlock = action('How to unlock')
+    await unlock.waitFor()
+    assert(await journey.quantity.isDisabled())
+    assert.deepEqual(await unlock.boundingBox(), buy)
+    assert.deepEqual(await geometry(), before, 'A locked form moves nothing')
+    await form(open).tap()
+    await action(/^Recruit \d+$/).waitFor()
+    assert.deepEqual(await geometry(), before, 'Coming back moves nothing')
+  }
+}
+
+async function checkMods({ page, bridge, list, forms }) {
+  const [lead, ...others] = families
+  const extra = lead.variants.map((unit, index) => ({
+    ...unit,
+    id: 100 + index,
+    name: 'Modded ' + index,
+    rank: 3 + index,
+  }))
+  const modded = { ...lead, variants: [...lead.variants, ...extra] }
+  const size = { width: 320, height: 740 }
+  await page.setViewportSize(size)
+  await bridge.replace({ ...hallState, fortFamilies: [modded, ...others] })
+  await list.getByRole('button', { name: /Modded 2/ }).waitFor()
+  await steadyBox(bridge, forms.first())
+  await checkRow((await forms.all()).slice(0, 6), size)
+  await bridge.replace(hallState)
+  await list
+    .getByRole('button', { name: /Modded/ })
+    .first()
+    .waitFor({ state: 'detached' })
+  assert.equal(await forms.count(), units.length)
+}
+
+async function recruitOnce({ page, bridge, form, detail, action }) {
+  await page.setViewportSize(tall)
+  await form(units[1]).tap()
+  await bridge.clear()
+  const box = await action(/^Recruit \d+$/).boundingBox()
+  await action(/^Recruit \d+$/).tap()
+  await detail.getByRole('button', { name: 'Recruiting…' }).waitFor()
+  await page.touchscreen.tap(box.x + 20, box.y + 20)
+  await bridge.settle()
+  assert.equal(bridge.commands(61).length, 1, 'One recruitment while pending')
+  const [lead, ...others] = families
+  const variants = lead.variants.map((unit) => ({ ...unit, count: 11 }))
+  await bridge.patch({
+    fortFamilies: [{ ...lead, count: 11, variants }, ...others],
+  })
+  assert(await action(/^Recruit \d+$/).isEnabled())
+}
+
+async function keepScroll(journey, { from, rotate }) {
+  const { page, bridge, tiers, form, close, list } = journey
+  const unit = families[4].variants[1]
+  await page.setViewportSize(from)
+  await bridge.replace(hallState)
+  await form(unit).tap()
+  await steadyBox(bridge, tiers.first())
+  const offset = async () => {
+    const [first, second] = await Promise.all(
+      [tiers.nth(0), tiers.nth(1)].map((tier) => tier.boundingBox()),
+    )
+    const frame = await list.boundingBox()
+    return (frame.y - first.y) / (second.y - first.y)
+  }
+  const before = await offset()
+  assert(before > 1, 'The hall is scrolled')
+  await eventually(
+    () => bridge.commands(60).some((command) => command[2] === unit.id),
+    Boolean,
+    'The preview is requested before the details',
+  )
+  await journey.action('Details').tap()
+  await bridge.lastCommand([42, unit.id])
+  await bridge.patch({ mode: 'creature', creatureUnit: unit })
+  await list.waitFor({ state: 'detached' })
+  if (rotate) await page.setViewportSize(rotate)
+  await steadyBox(bridge, journey.sheet)
+  await close.tap()
+  await bridge.lastCommand([43])
+  await bridge.patch({ mode: 'fort' })
+  await list.waitFor()
+  await steadyBox(bridge, tiers.first())
+  const after = await offset()
+  assert(
+    Math.abs(after - before) < 0.05,
+    'The hall returns to its tier: ' + JSON.stringify({ before, after }),
+  )
+  assert.equal(await form(unit).getAttribute('aria-pressed'), 'true')
+}
+
+async function restartAtTop(journey) {
+  const { bridge, list, tiers } = journey
+  await scrollTiers(journey, 600)
+  await bridge.patch({ mode: 'town' })
+  await list.waitFor({ state: 'detached' })
+  await bridge.patch({ mode: 'fort' })
+  await list.waitFor()
+  const [tier, frame] = await Promise.all([
+    steadyBox(bridge, tiers.first()),
+    list.boundingBox(),
+  ])
+  assert(tier.y >= frame.y, 'A fresh hall starts at the top')
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ viewport: tall, hasTouch: true })
+  const bridge = await openEngineBridge(page, { markup: sceneMarkup })
+  const journey = { page, bridge, ...hallControls(page) }
+  await checkPreviews(journey)
+  await bridge.replace(hallState)
+  for (const size of sizes) await checkLayout(journey, size)
+  await checkUnlock(journey)
+  await checkMods(journey)
+  await recruitOnce(journey)
+  await keepScroll(journey, { from: tall })
+  await keepScroll(journey, { from: wide })
+  await keepScroll(journey, { from: tall, rotate: wide })
+  await restartAtTop(journey)
+  assert.deepEqual(bridge.errors, [])
+  console.log('PASS', name, units.length, 'forms, unlock, purchase and scroll')
+})

@@ -40,5 +40,23 @@ it('opens and releases the native battle inspection without issuing an attack', 
     [enemy.x, enemy.y, 2],
     [enemy.x, enemy.y, 3],
   ])
+
+  pointer.mockClear()
+  const ally = battle.battleUnits[0]
+  tapBattleCell(environment, surface, enemy, 600)
+  vi.advanceTimersByTime(400)
+  tapBattleCell(environment, surface, ally, 600)
+  const replaced = [
+    [enemy.x, enemy.y, 2],
+    [enemy.x, enemy.y, 3],
+    [ally.x, ally.y, 2],
+  ]
+  expect(pointer.mock.calls).toEqual(replaced)
+  vi.advanceTimersByTime(1699)
+  expect(pointer.mock.calls).toEqual(replaced)
+  vi.advanceTimersByTime(1)
+  expect(pointer.mock.calls).toEqual([...replaced, [ally.x, ally.y, 3]])
+  vi.advanceTimersByTime(3400)
+  expect(pointer).toHaveBeenCalledTimes(4)
   expect(command).not.toHaveBeenCalled()
 })

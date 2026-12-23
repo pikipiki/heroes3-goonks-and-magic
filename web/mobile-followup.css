@@ -37,7 +37,6 @@
 #mobile-app .guild-intelligence h4{margin:0 0 6px;color:#f7d688}
 #mobile-app .guild-intelligence dl{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:var(--ui-type-caption);margin:0}
 #mobile-app .guild-intelligence dt{color:#cdb68b}#mobile-app .guild-intelligence dd{margin:0}
-#mobile-app[data-town-service]>.mobile-nav{display:none}
 #mobile-app .battle-target-map{display:block;min-width:0;width:100%;height:100%;object-fit:contain;background:#192013;border:3px ridge #b59850;box-sizing:border-box;touch-action:manipulation}
 #mobile-app .battle-target-layout{display:grid;grid-template-rows:minmax(140px,1fr) auto minmax(90px,.8fr);gap:8px;height:100%;min-height:0;min-width:0}
 #mobile-app .battle-target-tabs{display:flex;gap:6px}
@@ -212,7 +211,6 @@ html.goonk-mobile #mobile-app[data-mode=battle] #battle-creature-detail{grid-col
 html.goonk-mobile #mobile-app[data-mode=battle] .battle-unit-info{grid-column:2;grid-row:1;min-width:0;align-self:center}
 html.goonk-mobile #mobile-app[data-mode=battle] .battle-unit-stats{grid-column:2;grid-row:2;min-width:0}
 html.goonk-mobile #mobile-app .mobile-calendar{border:0;border-top:1px solid #b5975060;box-shadow:none;border-image:none;background:none}
-@container goonk-viewport (orientation:portrait){html.goonk-mobile #mobile-app[data-mode=town] .town-zoom-control{display:none}}
 @container goonk-viewport (orientation:landscape){
  #mobile-app .army-roster+.army-roster{border-left:3px ridge #c3a55e;padding-left:10px}
  html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail{display:flex;flex-direction:column;overflow-y:auto;touch-action:pan-y;padding:6px;gap:6px}
@@ -225,7 +223,6 @@ html.goonk-mobile #mobile-app .mobile-calendar{border:0;border-top:1px solid #b5
 }
 @container goonk-viewport (orientation:landscape){
  html.goonk-mobile #mobile-app[data-creature-view=fort] .creature-view-head{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:4px}
- html.goonk-mobile #mobile-app[data-creature-view=fort] .creature-view-head h2{display:none}
 }
 #mobile-app .siege-target-icon{display:grid;place-items:center;width:44px;height:44px;border:2px ridge #d9ac65;background:#4d1b12;color:#ff8b78;font-size:var(--ui-type-quantity)}
 .online-cheats-option{display:flex;align-items:center;gap:.65rem;padding:.65rem;border-top:1px solid #b99b5c;color:#ffe5a2}.online-cheats-option input{flex:0 0 auto;width:1.35rem;height:1.35rem;accent-color:#a67b29}

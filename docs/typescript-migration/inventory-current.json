@@ -333,7 +333,7 @@
   },
   "tests/quality/browser-signals.mjs": {
     "control": "vitest",
-    "evidence": "tests/quality/lint.mjs:11 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/check-browser-signals.mjs:1 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
@@ -356,6 +356,23 @@
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/check-browser-signals.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json:17 (script lint); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/check-browser-signals.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/check-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "tests/quality/check-dom-css.mjs": {
     "control": "vitest",
@@ -426,6 +443,17 @@
     "evidence": ".github/workflows/pages.yml:561 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/concealment-review.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-concealment.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/concealment-review.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/coverage-inventory.mjs": {
     "control": "vitest",
@@ -546,6 +574,17 @@
   },
   "tests/quality/dialog-presentation-paint.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/dom-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/concealment-review.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/dom-concealment.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -1300,6 +1339,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/mobile-battle-second-finger.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/mobile-battle-spell-effects.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1356,6 +1400,11 @@
     "role": "active_test"
   },
   "tests/quality/mobile-construction.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-covered-navigation.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -1717,6 +1766,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/online-lobby-unconfirmed.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/online-lobby-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1734,6 +1788,11 @@
   },
   "tests/quality/pack-engine-tool.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/pages-lifecycle-contract.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -1879,6 +1938,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/scenario-names.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scenario-title.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1906,6 +1970,17 @@
     "role": "active_test"
   },
   "tests/quality/screen-capture-process.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/script-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/concealment-review.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/script-concealment.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -2242,6 +2317,11 @@
   },
   "tests/quality/src-ui-runtime-rank-widgets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/stable-capture.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3028,6 +3108,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/adibou-native-fixture.mjs": {
+    "evidence": "work/browser-tests/adibou-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/adventure-loading-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:50 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3091,6 +3176,11 @@
   },
   "work/browser-tests/battle-target-picker-native-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:574 (explicit path); .github/workflows/pages.yml:575 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/battle-view-labels-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3289,6 +3379,16 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/lifecycle-suite.mjs": {
+    "evidence": "tests/quality/package.json#test:lifecycle; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/loading-artwork-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/lobby-choice-proof-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3394,8 +3494,33 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/native-hero-sheet.mjs": {
+    "evidence": "work/browser-tests/hero-spellbook-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-journey.mjs": {
+    "evidence": "work/browser-tests/adibou-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-map-overlay.mjs": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-published-state.mjs": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/native-resource-amounts-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-showcase-fixture.mjs": {
+    "evidence": "work/browser-tests/hero-army-details-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3599,6 +3724,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/recruitment-hall-fixture.mjs": {
+    "evidence": "work/browser-tests/recruitment-families-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/recruitment-states-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3654,6 +3784,16 @@
   },
   "work/browser-tests/settled-capture.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-accessibility-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-fixture.mjs": {
+    "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

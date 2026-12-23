@@ -228,3 +228,4 @@ Assertions modifiées :
 - 422 modifications volontaires dans 13 modules : les nouveaux tests refusent toutes celles que les anciens refusaient, sauf une. `town-building-menu-list` vérifie de nouveau que le menu garde son panneau. Rôle de menu et infobulle du radar : contre-épreuve séparée, refusée.
 - La mesure de couverture a révélé quatre gardes perdues dans `game-menu`, `hero-exchange`, `mobile` et `online-login`. Chacune a un contrôle, vérifié en retirant la garde.
 - `campaign-dialog-and-guild` dépassait 20 s sous charge. Ses contrôles de la guilde sont dans `thieves-guild-comparisons`, en trois parcours, avec la même couverture du module.
+- Réunion avec `quality/agents-20261222` (`54bf34fd`). La feuille de construction se ferme par « Fermer » et n’a plus qu’un « Retour ». Le second envoi du formulaire de connexion passe par `requestSubmit`, donc le signal `repeatPendingSubmit` est retiré. Tests de liaison après réunion : 102 verts, 4 ignorés.

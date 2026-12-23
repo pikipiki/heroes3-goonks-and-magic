@@ -20,7 +20,7 @@ import {createTownServices} from './town-services.mjs';
 import {createDialogPresentation} from './dialog-presentation.mjs';
 import {plainGameText} from './game-text.mjs';
 import {deleteSoloAutosave} from './runtime-scheduling.mjs';
-import {isVisibleScenario,savedGameTitle,scenarioTitle} from './scenario-title.mjs';
+import {isVisibleScenario,savedGameTitle,scenarioTitle,selectionTitle,writeSelectionTitle} from './scenario-title.mjs';
 import {createOnlineLogin} from './online-login.mjs';
 import {createOnlineLobby} from './online-lobby.mjs';
 import {createMarketplace} from './marketplace.mjs';
@@ -59,7 +59,7 @@ import {battleGuidance,paintActiveCreature,paintShotTargets,paintMeleeTargets,pa
 import {createBattleDualView,fitBattleDetail} from './battle-dual-view.mjs';
 import {createCreaturePresentation} from './creature-presentation.mjs';
 import {paintMapOverview,mapOverviewTarget,mapOverviewViewport} from './map-overview.mjs';
-import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay} from './mobile-viewport.mjs';
+import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay,editingViewport} from './mobile-viewport.mjs';
 import {canCloseTavern} from './native-dialog.mjs';
 import {createMobileTavern} from './mobile-tavern.mjs';
 import {renderResources} from './resources.mjs';
@@ -170,7 +170,15 @@ function mount(){
  let noticeEnd=Infinity;
  setInterval(()=>{spellRecovery.update(state);autocombat.update(state);if(Date.now()>=noticeEnd)toastMount.hide();},250);
  const cancelSpell=(action=null,value=0)=>{selectedPoint=null;battleMove=false;if(sheetKind)closeSheet();return spellRecovery.request(state,action,value);};
- const pointer=(p,action=0)=>window.Module?._vcmiMobilePointer?.(p.x,p.y,action);
+ const sendPointer=(point,action)=>window.Module?._vcmiMobilePointer?.(point.x,point.y,action);
+ let openPopup=null;
+ const pointer=(point,action=0)=>{
+  if(action===3&&point!==openPopup)return;
+  if(action===2&&openPopup)sendPointer(openPopup,3);
+  if(action===2)openPopup=point;
+  if(action===3)openPopup=null;
+  sendPointer(point,action);
+ };
  const touches=protectTouchClicks(root,{context:()=>state.mode+':'+sheetKind+':'+state.heroId+':'+state.activeStack});
  const mapPan=createMapPan(d=>window.Module?._vcmiMobilePan?.(d.x,d.y));
  const notify=(text,duration=2800)=>{toastMount.show();toast.textContent=text;noticeEnd=Date.now()+duration;};
@@ -210,7 +218,7 @@ function mount(){
  const btn=(text,ui,primary=false,disabled=false)=>`<button data-ui="${ui}" ${disabled?'disabled':''} class="${primary?'primary':''}">${text}</button>`;
  const paintHeroMovement=watchHeroMovement(nav);
  const onlineLogin=createOnlineLogin(root,command);
- const onlineLobby=createOnlineLobby(root,command);
+ const onlineLobby=createOnlineLobby(root,command,()=>controls(),message=>notify(message));
  // Keep late-loaded styles on the same release as this module.
  for(const name of ['mobile-review','mobile-refinement','mobile-followup','mobile-compact','recruitment-view']){
   const link=document.createElement('link'),url=new URL('./'+name+'.css',import.meta.url);url.search=new URL(import.meta.url).search;
@@ -223,6 +231,7 @@ function mount(){
   const fr=getLanguage()==='fr';
   if(state.dialogKind==='battle-result'&&state.battleResult)items=[];
   else if(m==='map')items=[heroMovementSummary(state,getLanguage()),btn(buttonContentMarkup({label:fr?'Marcher':'Move',icon:'➤'}),'move',true,!state.hasPath||!state.turn),btn(buttonContentMarkup({label:fr?'Troupes':'Troops',iconSrc:'./web/h3-theme/troops.svg'}),'heroes',false,!state.heroName&&!state.heroes?.length),btn(buttonContentMarkup({label:fr?'Villes':'Towns',iconSrc:townActionIcon('hall')}),'towns'),...(state.turn&&state.exchangePartners?.length?[btn(fr?'<span aria-hidden="true">⇄ </span>Échanger':'<span aria-hidden="true">⇄ </span>Exchange','hero-exchange',true)]:[]),btn(buttonContentMarkup({label:fr?'Fin tour':'End turn',icon:'☀'}),'endturn',false,!state.turn)];
+  else if(onlineLobby.active||m==='market'&&!marketplace.classic)items=[];
   else if(m==='online-lobby'&&(state.onlineCanCreate||state.onlineInvitation)){
    items=[...(state.onlineCanCreate?[btn(fr?'Créer une partie':'Create game','online-create',!state.onlineInvitation)]:[]),
     ...(state.onlineInvitation?[btn((fr?'Invitation de ':'Invitation from ')+escape(state.onlineInvitation),'online-invitation',true)]:[]),
@@ -279,6 +288,7 @@ function mount(){
   wogOptions.observe(next);
   const lobbyHeld=!refresh&&lobbyOptions.observe(next);
   loadingState.update(next,{starting:feedback.starting||lobbyOptions.starting});
+  if(root.dataset.uiLoading==='true')syncScene();
   if(lobbyHeld)return;
   if(feedback.starting&&next.mode==='menu')return;feedback.observe(next);launch.observe(next);
   if(heroExchange.hold(next))return;
@@ -313,7 +323,7 @@ function mount(){
   };if(!saved){difficultySelect=menu.querySelector('#mobile-difficulty');factionSelect=menu.querySelector('#mobile-faction-select');factionMount=createPanelMount(factionSelect.parentElement,menu);difficultySelect.onchange=e=>{pendingDifficulty=Number(e.target.value);e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(25,pendingDifficulty);};factionSelect.onchange=e=>{pendingFaction=Number(e.target.value);e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(37,pendingFaction);update(state,true);};}}
   if(['lobby','load'].includes(state.mode)){if(state.mode==='lobby'){factionMount.toggle(!!state.factions?.length);const factionsHTML=(state.allowRandomFaction?'<option value="-1">Aléatoire</option>':'')+(state.factions||[]).map(f=>`<option value="${f.id}">${escape(f.name)}</option>`).join('');if(factionSelect._sourceMarkup!==factionsHTML){factionSelect._sourceMarkup=factionsHTML;renderMarkup(factionSelect,factionsHTML);}factionSelect.value=String(pendingFaction??state.selectedFaction);factionSelect.disabled=(lobbyOptions.pending||wogOptions.pending)||pendingFaction!==null||!state.lobbyReady;factionSelect.dataset.updating=String(pendingFaction!==null);if(state.difficulty!==undefined)difficultySelect.value=String(pendingDifficulty??state.difficulty);difficultySelect.disabled=(lobbyOptions.pending||wogOptions.pending)||pendingDifficulty!==null||!state.lobbyReady;difficultySelect.dataset.updating=String(pendingDifficulty!==null);}const lobbyTitle=translate(state.mode==='load'?'Reprendre la partie':'Ton aventure');if(menu.querySelector('h1').textContent!==lobbyTitle)menu.querySelector('h1').textContent=lobbyTitle;const select=menu.querySelector('#mobile-map-select');
    const maps=state.mode==='load'?(state.maps||[]):(state.maps||[]).filter(isVisibleScenario);
-   const mapOptions=maps.map(m=>`<option value="${m.index}">${escape(state.mode==='load'?savedGameTitle(m):scenarioTitle(m.name))}</option>`).join('');
+   const mapOptions=maps.map(m=>`<option value="${m.index}" translate="no">${escape(state.mode==='load'?savedGameTitle(m):scenarioTitle(m.name))}</option>`).join('');
    if(select._sourceMarkup!==mapOptions){select._sourceMarkup=mapOptions;renderMarkup(select,mapOptions);}
    const selected=state.mode==='load'?maps.find(m=>m.index===state.selectedIndex):maps.find(m=>m.name===state.selectedMap);
    const pending=maps.find(m=>m.name===requestedMapName);
@@ -347,14 +357,14 @@ function mount(){
      }
     });
    }else deleteSave?.remove();
-   const choice=menu.querySelector('#lobby-choice'),mapLabel=state.mode==='load'?(savedGameTitle(selected)||state.selectedMap):scenarioTitle(state.selectedMap),choiceText=mapLabel||'Choisis la carte et la difficulté.';
-   if(choice._sourceText!==choiceText){choice._sourceText=choiceText;choice.textContent=choiceText;}
+   const choice=menu.querySelector('#lobby-choice'),selection=selectionTitle(state,state.mode==='load'?selected:undefined,state.selectedMap),mapLabel=selection.scenario+selection.detail,choiceText=mapLabel||(state.mode==='load'?'Choisir une sauvegarde':'Choisis la carte et la difficulté.');
+   if(choice._sourceText!==choiceText){choice._sourceText=choiceText;if(mapLabel)writeSelectionTitle(choice,selection);else choice.textContent=choiceText;}
    const hiddenSelection=state.mode==='lobby'&&!isVisibleScenario({name:state.selectedMap});
    if(!(lobbyOptions.pending||wogOptions.pending)&&state.mode==='lobby'&&state.lobbyReady&&!state.customMap&&!lobbyDefaultRequested){
     const preferred=maps.find(map=>map.width===144&&map.castleChoice);
     if(preferred||!state.mapsLoading){lobbyDefaultRequested=true;const map=(!state.selectedMap||hiddenSelection)&&(preferred||maps[0]);if(map&&map.name!==state.selectedMap){requestedMapName=map.name;command(24,map.index);}}
    }
-   if(requestedMapName===state.selectedMap)requestedMapName=null;if(state.mode==='lobby')factionSelect.disabled ||= !!requestedMapName;select.disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!!requestedMapName||pendingFaction!==null||!state.lobbyReady;select.dataset.updating=String(!!requestedMapName||!state.lobbyReady||(!state.selectedMap&&state.mapsLoading));menu.querySelector('[data-ui=begin]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!state.lobbyReady||!state.selectedMap||hiddenSelection||!!requestedMapName||pendingFaction!==null||pendingDifficulty!==null;const start=menu.querySelector('[data-ui=begin]');start.textContent=state.mode==='load'?'Load game':'Start adventure';const status=menu.querySelector('.lobby-status'),statusText=(lobbyOptions.pending||wogOptions.pending)?'Preparing custom map…':lobbyOptions.error||(!state.lobbyReady||state.mapsLoading&&!state.selectedMap?'Loading scenarios…':requestedMapName?'Selecting your scenario…':!state.selectedMap?'Choose a scenario above to start.':start.disabled?'Applying game settings…':mapLabel+' · Ready to play');if(status._sourceText!==statusText){status._sourceText=statusText;status.textContent=statusText;}menu.querySelector('[data-ui=back]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending);const adventureTitle=translate(state.mode==='load'?'Saved game':'Adventure settings');if(menu.querySelector('.lobby-adventure h2').textContent!==adventureTitle)menu.querySelector('.lobby-adventure h2').textContent=adventureTitle;}
+   if(requestedMapName===state.selectedMap)requestedMapName=null;if(state.mode==='lobby')factionSelect.disabled ||= !!requestedMapName;select.disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!!requestedMapName||pendingFaction!==null||!state.lobbyReady;select.dataset.updating=String(!!requestedMapName||!state.lobbyReady||(!state.selectedMap&&state.mapsLoading));menu.querySelector('[data-ui=begin]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!state.lobbyReady||!state.selectedMap||hiddenSelection||!!requestedMapName||pendingFaction!==null||pendingDifficulty!==null;const start=menu.querySelector('[data-ui=begin]');start.textContent=state.mode==='load'?'Load game':'Start adventure';const status=menu.querySelector('.lobby-status'),readySuffix=' · Ready to play',statusText=(lobbyOptions.pending||wogOptions.pending)?'Preparing custom map…':lobbyOptions.error||(!state.lobbyReady||state.mapsLoading&&!state.selectedMap?'Loading scenarios…':requestedMapName?'Selecting your scenario…':!state.selectedMap?(state.mode==='load'?'Choose save':'Choose a scenario above to start.'):start.disabled?'Applying game settings…':mapLabel+readySuffix);if(status._sourceText!==statusText){status._sourceText=statusText;if(statusText===mapLabel+readySuffix)writeSelectionTitle(status,selection,readySuffix);else status.textContent=statusText;}menu.querySelector('[data-ui=back]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending);const adventureTitle=translate(state.mode==='load'?'Saved game':'Adventure settings');if(menu.querySelector('.lobby-adventure h2').textContent!==adventureTitle)menu.querySelector('.lobby-adventure h2').textContent=adventureTitle;}
   if(state.mode==='campaign'){if(menu.dataset.kind!=='campaign'){menu.dataset.kind='campaign';renderMarkup(menu,'<header class=campaign-catalogue-controls><h1>Campagnes</h1><p>Choisis une campagne.</p><button data-action="0" aria-label="Retour au menu">← Retour</button></header><div class=campaign-list aria-label="Campagnes disponibles"></div>');}const list=menu.querySelector('.campaign-list'),key=JSON.stringify(state.campaigns||[]);if(list._key!==key){list._key=key;renderMarkup(list,(state.campaigns||[]).map(c=>`<button data-campaign="${c.index}">${escape(c.name)}</button>`).join('')||'<p>No compatible campaigns are installed.</p>');}}
   wogOptions.update(state,!!requestedMapName||pendingFaction!==null||lobbyOptions.pending);lobbyOptions.update(state,!!requestedMapName||pendingFaction!==null);lobbyChoices.update(state);renderLaunch(launch.pending);
   if(state.mode==='menu'&&!['menu','multiplayer'].includes(menu.dataset.kind))showHomeMenu();
@@ -363,6 +373,7 @@ function mount(){
   if(change&&state.mode==='creature'&&sheetKind==='army')detailReturn='army';
   if(change){battleTargetPicker=false;delete root.dataset.targetPicker;if(!['lobby','load'].includes(state.mode))requestedMapName=null;mode=state.mode;if(mode==='battle'){if(!battleSession){resetVerticalBattle();portraitVertical=defaultBattleView()==='vertical';window.goonkBattleSpriteBounds=[];window.goonkBattlePlanes=null;command(15);battleCamera=null;battleView='whole';}battleSession=true;}if(mode==='town')townWhole=true;selectedPoint=null;zoom=1;focus=null;if(sheetKind)closeSheet();}
   if(state.mode==='battle'&&(change||changedActor||changedPhase)){selectedPoint=null;battleMove=false;const actor=battleGuidance(state).actor;if(actor){focus=state.focus||actor;battleCamera={...focus};}}
+  syncScene();
   battleResult.update(state);dialogPresentation.update(state);
   tavern.update(state);townServices.update(state);caveBuilder.update(state);
   if(sheetKind==='battle-inspection'&&state.mode==='battle')showBattleInspection(true);
@@ -399,6 +410,11 @@ function mount(){
  });
  const enable=()=>{if(window.Module?._vcmiMobileEnable){window.Module._vcmiMobileEnable(1);return true;}return false;};
  const ready=setInterval(()=>{enable();if(window.goonkMobileState)clearInterval(ready);},250);
+ function syncScene(){
+  const needed=root.dataset.uiLoading==='true'||!['menu','lobby','load','campaign'].includes(state.mode);
+  if(!needed&&sceneMount.mounted){resetGestures();sceneSize.release(scene);layout=null;}
+  sceneMount.toggle(needed);
+ }
  function resetGestures(){touches.cancel();battleControls.cancel();mapPan.cancel();for(const id of pointers.keys()){try{if(scene.hasPointerCapture(id))scene.releasePointerCapture(id);}catch{}}pointers.clear();gesture=null;initialDistance=0;selectedPoint=null;layout=null;paintedGeometry=null;}
  function paintPortraitBattle(tracking){
   const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return false;
@@ -457,9 +473,10 @@ function mount(){
  }
  bindPress(sheet.querySelector('[data-ui="close-sheet"]'),closeSheet);
  const sheetBack=sheet.querySelector('[data-ui="sheet-back"]');
- bindPress(sheetBack,()=>{if(sheetKind!=='build'||!townBuildings.back())closeSheet();});
+ bindPress(sheetBack,closeSheet);
+ const sheetsWithOwnReturn=new Set(['build','recruit-all','recruitment-summary','weekly-recruits']);
 
- function openSheet(kind,title){previousFocus=document.activeElement;resetGestures();sheetKind=kind;root.dataset.sheet=kind;sheetMount.show();if(kind==='weekly-recruits')detachUIPanel(sheetBack,sheet);else if(!sheet.contains(sheetBack))sheet.querySelector('.sheet-head').prepend(sheetBack);root.querySelector('#sheet-title').textContent=title;renderMarkup(body,'');normalizeReturnControls(document.body);sheet.querySelector(kind==='build'?'[data-ui=sheet-back]':'[data-ui=close-sheet]').focus({preventScroll:true});}
+ function openSheet(kind,title){previousFocus=document.activeElement;resetGestures();sheetKind=kind;root.dataset.sheet=kind;sheetMount.show();if(sheetsWithOwnReturn.has(kind))detachUIPanel(sheetBack.closest('.ui-action-dock')??sheetBack,sheet);else if(!sheet.contains(sheetBack))sheet.querySelector('.sheet-head').prepend(sheetBack);root.querySelector('#sheet-title').textContent=title;renderMarkup(body,'');normalizeReturnControls(document.body);sheet.querySelector('[data-ui=close-sheet]').focus({preventScroll:true});}
  function waitForArmyReceipt(message){
   sheet.setAttribute('aria-busy','true');
   clearTimeout(armyTimer);
@@ -508,7 +525,7 @@ function mount(){
   const cardKey=[shown?.stackId,shown?.id,shown?.name,state.autoCombat,cap.tactics].join(':');if(panel._cardKey!==cardKey){panel._cardKey=cardKey;panel.scrollTop=0;panel.scrollLeft=0;}
   const unitData=(state.battleUnits||[]).find(u=>shown?.stackId!==undefined?u.stackId===shown.stackId:shown?.id!==undefined&&u.id===shown.id&&!u.enemy)||shown?.creature||shown;
   const inspect=panel.querySelector('[data-ui=battle-inspect-current]');
-  inspect.disabled=!canInspectBattle(state)||!Number.isInteger(unitData?.stackId);inspect.dataset.inspectStack=String(unitData?.stackId??-1);inspect.setAttribute('aria-label',(fr?'Voir la fiche de ':'View details: ')+(unitData?.name||''));
+  inspect.disabled=!canInspectBattle(state)||!Number.isInteger(unitData?.stackId);inspect.dataset.inspectStack=String(unitData?.stackId??-1);inspect.setAttribute('aria-label',unitData?.name?(fr?'Voir la fiche de ':'View details: ')+unitData.name:fr?'Voir la fiche':'View details');
   const atk=unitData?.attack??shown?.attack;
   const def=unitData?.defense??shown?.defense;
   const minDmg=unitData?.damageMin??unitData?.minDamage;
@@ -717,6 +734,7 @@ function mount(){
    selectedPoint=point;pendingMapMove=null;
    if(confirm&&state.hasPath){selectedPoint=null;command(2);}
    else{if(!mapTwoClicks()||confirm)pendingMapMove={heroId:state.heroId,time:Date.now()};if(!confirm)pointer(point,4);}}else{if(state.mode==='town'&&newTownBuilding?.rect){const r=newTownBuilding.rect;if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h)clearNewBuilding();}pointer(point,1);}});
+ window.addEventListener('goonk-second-touch',()=>{if(gesture)gesture.moved=true;});
  scene.addEventListener('pointercancel',event=>{if(pointers.delete(event.pointerId)){gesture=null;initialDistance=0;}});
  function centerMapOverview(point){
   if(!point)return;
@@ -731,7 +749,7 @@ function mount(){
  });
  overview.addEventListener('keydown',event=>{if(state.mode!=='map')return;const steps={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]},step=steps[event.key];if(!step)return;event.preventDefault();event.stopPropagation();const area=mapOverviewViewport(state.mapOverview,layout,240,240);if(!area)return;const point=mapOverviewTarget(state.mapOverview,Math.max(0,Math.min(239,area.x+area.w/2+step[0])),Math.max(0,Math.min(239,area.y+area.h/2+step[1])),240,240);centerMapOverview(point);});
 
- function frame(time){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(state.windowToken!==undefined&&window.goonkNativeWindowToken!==undefined&&state.windowToken!==window.goonkNativeWindowToken)return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}lastFrame=time;const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
+ function frame(time){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(root.dataset.uiLoading!=='true'&&state.windowToken!==undefined&&window.goonkNativeWindowToken!==undefined&&state.windowToken!==window.goonkNativeWindowToken)return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}lastFrame=time;const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
 
   ctx.setTransform(pixels.x,0,0,pixels.y,0,0);if(portraitTown.paint(ctx,w,h,state,townPortraitEnabled)){layout=null;overviewMount.hide();return;}
   syncCenterButton();
@@ -753,26 +771,28 @@ function mount(){
    }
   }catch(_){}
  };
+ let settlingAfterWake=false;
+ const finishWake=()=>{settlingAfterWake=false;};
+ const finishWakeWhileTyping=()=>{if(editingViewport(window))finishWake();};
+ const undoWakeScroll=()=>{finishWakeWhileTyping();if(settlingAfterWake)resetDocumentScroll();};
+ document.addEventListener('scroll',undoWakeScroll,{capture:true,passive:true});
+ for(const action of ['pointerdown','keydown'])document.addEventListener(action,finishWake,{capture:true,passive:true});
+ document.addEventListener('focusin',finishWakeWhileTyping);
  const onWake=()=>{
-  if(document.hidden){resetGestures();return;}
+  settlingAfterWake=!document.hidden;
   resetGestures();
+  if(document.hidden)return;
   viewportAnchor.update();
   sceneSize.release(scene);
   resetDocumentScroll();
   resize();
-  for(const delay of [60,150,300,500]){
-   setTimeout(()=>{
-    if(document.hidden)return;
-    resetDocumentScroll();
-    resize();
-   },delay);
-  }
  };
  let lastRootLandscape=rootSize.width>rootSize.height;
  const syncOrientationControls=()=>{const land=rootSize.width>rootSize.height;if(land!==lastRootLandscape){lastRootLandscape=land;controls();}};
  window.addEventListener('resize',()=>{touches.cancel();resize();controls();});window.addEventListener('orientationchange',()=>{resetGestures();resize();controls();});window.visualViewport?.addEventListener('resize',()=>{resize();syncOrientationControls();});window.visualViewport?.addEventListener('scroll',resize);window.addEventListener('blur',resetGestures);window.addEventListener('focus',onWake);window.addEventListener('pageshow',onWake);document.addEventListener('visibilitychange',onWake);const viewportObserver=new ResizeObserver(()=>{syncOrientationControls();resize();});viewportObserver.observe(root);const topEl=root.querySelector('.mobile-top');if(topEl)viewportObserver.observe(topEl);resize();
 
  window.goonkAssetsReady?.then(()=>{const image=(window.goonkAssetURLs||[]).find(x=>x.path.endsWith('/goonk/town.png'));if(image)menu.style.setProperty('--welcome-image',`url("${image.url}")`);});
+ const sceneMount=mountPanel('#mobile-scene');sceneMount.show();
  controls();window.dispatchEvent(new Event('goonk-mobile-mounted'));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();

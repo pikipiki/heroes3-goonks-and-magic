@@ -1,188 +1,137 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
 import { creatureTownFixture } from './creature-town-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import {
+  chooseAction,
+  closePanel,
+  openNativeJourney,
+  startScenario,
+} from './native-journey.mjs'
+import {
+  openTroopDetails,
+  selectHeroSection,
+  troopSlot,
+} from './native-hero-sheet.mjs'
 
-const requireQualityPackage = createRequire(
-  new URL('../../tests/quality/package.json', import.meta.url),
-)
-const { chromium, webkit } = requireQualityPackage('playwright')
-const engine = process.env.TEST_BROWSER === 'webkit' ? webkit : chromium
-const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8996'
+const browserName =
+  process.env.TEST_BROWSER === 'webkit' ? 'webkit' : 'chromium'
 const language = process.env.UI_LANGUAGE === 'en' ? 'en' : 'fr'
 const portrait = { width: 430, height: 873 }
 const landscape = { width: 716, height: 335 }
-const scenario = '000 - Creature abilities'
-const browser = await engine.launch({ headless: true })
-const page = await browser.newPage({ viewport: portrait, hasTouch: true })
-const errors = []
-page.on('pageerror', (error) => errors.push(error.message))
-const wait = (predicate, argument) =>
-  page.waitForFunction(predicate, argument, { timeout: 120000 })
-const command = (...argumentsList) =>
-  page.evaluate(
-    (values) => Module._vcmiMobileCommand(...values),
-    [...argumentsList, ...Array(6 - argumentsList.length).fill(0)],
-  )
+const words = {
+  en: {
+    towns: 'Towns',
+    tavern: 'Recruit heroes',
+    equipment: (name) => `Equipment of ${name}`,
+    split: 'Split',
+    army: 'Army',
+    upgrade: /^Upgrade to/,
+  },
+  fr: {
+    towns: 'Villes',
+    tavern: 'Recruter des héros',
+    equipment: (name) => `Équipement de ${name}`,
+    split: 'Scinder',
+    army: 'Armée',
+    upgrade: /^Améliorer en/,
+  },
+}[language]
 
-async function openTavern() {
-  await silenceTestAudio(page)
-  await page.addInitScript((language) => {
-    localStorage.setItem('heroes-goonk.language', language)
-    addEventListener('goonk-state', (event) => {
-      window.tavernTestNativeState = event.detail
-    })
-  }, language)
-  await page.goto(`${origin}/?mobile=1`)
-  await wait(
-    () =>
-      window.goonkMobileState?.mode === 'menu' &&
-      window.goonkSessionRecovery?.phase === 'done',
+const composition = ({ slots }) =>
+  slots.map((unit) => unit && [unit.id, unit.count])
+
+async function openTavern(journey) {
+  const { page, engine } = journey
+  await startScenario(journey, '000 - Creature abilities')
+  await chooseAction(journey, words.towns)
+  await page.getByRole('button', { name: /\.castle$/ }).tap()
+  await engine.untilMode('town')
+  await chooseAction(journey, words.tavern)
+  return engine.until(
+    ({ dialogKind, tavernHeroes }) =>
+      dialogKind === 'tavern' && Object.keys(tavernHeroes ?? {}).length === 2,
+    'The engine opens the tavern',
   )
-  await page.evaluate(
-    (bytes) => {
-      Module.FS.writeFile(
-        '/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',
-        Uint8Array.from(bytes),
-      )
-    },
-    [...creatureTownFixture],
-  )
-  await command(20, 1)
-  await wait(
-    (name) =>
-      goonkMobileState.lobbyReady &&
-      goonkMobileState.maps?.some((map) => map.name === name),
-    scenario,
-  )
-  const index = await page.evaluate(
-    (name) => goonkMobileState.maps.find((map) => map.name === name).index,
-    scenario,
-  )
-  await page
-    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
-    .tap()
-  await page.locator(`.lobby-picker [data-choice-value="${index}"]`).tap()
-  await wait(
-    (name) => window.tavernTestNativeState?.selectedMap === name,
-    scenario,
-  )
-  await page.locator('.lobby-footer [data-ui=begin]').tap()
-  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
-  await command(5, 1)
-  await wait(() => goonkMobileState.mode === 'town')
-  await command(29, 4)
-  const tavern = page.locator('[data-ui=recruit-heroes]')
-  if (!(await tavern.isVisible())) {
-    await page.locator('.mobile-nav .ui-overflow-trigger').tap()
-  }
-  await tavern.tap()
-  await wait(() => goonkMobileState.dialogKind === 'tavern')
 }
 
-async function demonstrateCandidate(index) {
-  await page.setViewportSize(portrait)
-  await page.locator(`[data-tavern-equipment="${index}"]`).tap()
-  await wait(
-    () =>
-      goonkMobileState.mode === 'hero' &&
-      goonkMobileState.heroWindow?.owned === false,
-  )
-  const armyTab = page.locator('[data-hero-tab=army]')
-  const sectionSelect = page.locator('.hero-bag-tabs .MuiSelect-select')
-  if (await armyTab.isVisible()) {
-    await armyTab.tap()
-  } else if (await sectionSelect.isVisible()) {
-    await sectionSelect.tap()
-    await page.locator('.MuiMenuItem-root[data-value=army]').tap()
+async function inspectTroop(journey, unit, method) {
+  const { page, engine } = journey
+  const slot = troopSlot(journey, unit)
+  if (method === 'button') {
+    await slot.getByText(unit.name, { exact: true }).tap()
+    assert(await page.getByRole('checkbox', { name: words.split }).isDisabled())
+    await openTroopDetails(journey, language, unit)
   } else {
-    await page.locator('.mobile-top>[data-ui-hero-tabs]').tap()
-    await page.locator('[data-ui-hero-tab=army]').tap()
+    await slot.getByRole('img', { name: unit.name }).tap()
+    await engine.until(
+      ({ mode, creatureUnit }) =>
+        mode === 'creature' && creatureUnit?.id === unit.id,
+      `The portrait opens ${unit.name}`,
+    )
   }
-  const army = await page.evaluate(() => goonkMobileState.armies[0])
-  const position = army.slots.findIndex(Boolean)
-  const unit = army.slots[position]
-  const slot = page.locator(`[data-army-slot="${position}"]`)
+  assert.equal(engine.current().creatureUnit.count, unit.count)
+  await page.getByRole('heading', { name: unit.name, exact: true }).waitFor()
+  assert.equal(
+    await page.getByRole('button', { name: words.upgrade }).count(),
+    0,
+    'A candidate troop offers no upgrade',
+  )
+  await closePanel(journey, 'hero')
+  await page.getByRole('region', { name: words.army, exact: true }).waitFor()
+}
 
-  for (const [size, method] of [
+async function demonstrateCandidate(journey, { name }) {
+  const { page, engine } = journey
+  await page.setViewportSize(portrait)
+  await page
+    .getByRole('button', { name: words.equipment(name), exact: true })
+    .tap()
+  await engine.until(
+    ({ mode, heroWindow }) => mode === 'hero' && heroWindow?.owned === false,
+    `The engine shows the candidate ${name}`,
+  )
+  await selectHeroSection(journey, language, 'army')
+  const [army] = engine.current().armies
+  const unit = army.slots.find(Boolean)
+  assert(unit, `${name} leads a troop`)
+  for (const [viewport, method] of [
     [portrait, 'button'],
     [landscape, 'art'],
   ]) {
-    await page.setViewportSize(size)
-    if (method === 'button') {
-      await slot.locator('.hero-army-slot-name').tap()
-      assert(await page.locator('#hero-army-split').isDisabled())
-      await page.locator('[data-hero-army-details]').tap()
-    } else {
-      await slot.locator('.hero-army-slot-art').tap()
-    }
-    await wait(
-      (id) =>
-        goonkMobileState.mode === 'creature' &&
-        goonkMobileState.creatureUnit?.id === id,
-      unit.id,
-    )
-    assert.equal(
-      await page.evaluate(() => goonkMobileState.creatureUnit.count),
-      unit.count,
-    )
-    assert.equal(await page.locator('[data-upgrade]').count(), 0)
-    await page
-      .locator(
-        '[data-presentation-close]:visible, [data-ui-rail-close]:visible',
-      )
-      .tap()
-    await wait(() => goonkMobileState.mode === 'hero')
-    assert.equal(
-      await page.locator('.hero-equipment-page').getAttribute('data-inventory'),
-      'army',
-    )
-    assert.deepEqual(
-      await page.evaluate(() =>
-        goonkMobileState.armies[0].slots.map(
-          (entry) => entry && [entry.id, entry.count],
-        ),
-      ),
-      army.slots.map((entry) => entry && [entry.id, entry.count]),
-    )
+    await page.setViewportSize(viewport)
+    await inspectTroop(journey, unit, method)
+    assert.deepEqual(composition(engine.current().armies[0]), composition(army))
   }
-  await page
-    .locator('[data-hero-close]:visible, [data-ui-rail-close]:visible')
-    .tap()
-  await wait(() => goonkMobileState.dialogKind === 'tavern')
+  await closePanel(journey, 'dialog')
+  await engine.until(
+    ({ dialogKind }) => dialogKind === 'tavern',
+    'The tavern returns',
+  )
   console.log(
     'PASS candidate army details through action and portrait',
-    engine.name(),
+    browserName,
     language,
-    index,
+    name,
     unit.name,
   )
 }
 
-const tavernState = () =>
-  page.evaluate(() => ({
-    resources: goonkMobileState.resources,
-    candidates: goonkMobileState.tavernHeroes,
-  }))
+const tavernState = ({ resources, tavernHeroes }) => ({
+  resources,
+  tavernHeroes,
+})
 
+const journey = await openNativeJourney({
+  browserName,
+  language,
+  viewport: portrait,
+  scenario: creatureTownFixture,
+})
 try {
-  await openTavern()
-  const original = await tavernState()
-  await demonstrateCandidate(0)
-  await demonstrateCandidate(1)
-  assert.deepEqual(await tavernState(), original)
-  assert.deepEqual(errors, [])
-} catch (error) {
-  const state = await page
-    .evaluate(() => ({
-      isolated: window.crossOriginIsolated,
-      mode: window.goonkMobileState?.mode,
-      dialog: window.goonkMobileState?.dialogKind,
-      recovery: window.goonkSessionRecovery?.phase,
-    }))
-    .catch(() => null)
-  console.error('Candidate army browser state', engine.name(), state, errors)
-  throw error
+  const original = tavernState(await openTavern(journey))
+  for (const candidate of Object.values(original.tavernHeroes))
+    await demonstrateCandidate(journey, candidate)
+  assert.deepEqual(tavernState(journey.engine.current()), original)
+  assert.deepEqual(journey.errors, [])
 } finally {
-  await browser.close()
+  await journey.close()
 }

@@ -261,14 +261,15 @@ async function generateMap(journey) {
 }
 
 async function loadInFrench(browser) {
-  const journey = await openLobby(browser, 'fr')
-  const { page, bridge, own, choose } = journey
+  const { page, bridge, own, choose } = await openLobby(browser, 'fr')
   await bridge.replace({
     ...lobby,
-    selectedMap: 'The King and Queen',
+    selectedMap: 'Saved game',
     selectedFaction: 9,
+    maps: [{ index: 0, name: 'Saved game' }],
   })
   await page.getByRole('heading', { name: 'Ton château' }).waitFor()
+  await page.getByRole('button', { name: /Saved game/ }).waitFor()
   await bridge.replace({
     ...lobby,
     mode: 'load',
@@ -278,16 +279,20 @@ async function loadInFrench(browser) {
       { index: 1, name: 'My adventure' },
     ],
   })
+  await page
+    .getByRole('heading', { name: 'Partie sauvegardée', level: 3 })
+    .waitFor()
   const saves = page.getByRole('button', { name: /Choisir une sauvegarde/ })
   await saves.waitFor()
-  const load = page.getByRole('button', { name: 'Charger une partie' })
   assert.equal(await page.getByRole('combobox').count(), 0)
   assert(await own.isHidden())
   assert.equal(await page.getByRole('radiogroup').count(), 0)
   await choose(saves, /adventure/i)
   await bridge.lastCommand([27, 1])
   await bridge.patch({ selectedMap: 'My adventure' })
-  assert(await load.isEnabled())
+  assert(
+    await page.getByRole('button', { name: 'Charger une partie' }).isEnabled(),
+  )
   assert.deepEqual(bridge.errors, [])
 }
 
@@ -300,9 +305,5 @@ await forEachBrowser(async ({ name, browser }) => {
   await generateMap(journey)
   assert.deepEqual(journey.bridge.errors, [])
   await loadInFrench(browser)
-  console.log(
-    'PASS',
-    name,
-    'illustrated castles, searchable maps, difficulty acknowledgement, counts, player factions, keyboard, French and four viewports',
-  )
+  console.log('PASS', name, 'castles, maps, literal names, four viewports')
 })
