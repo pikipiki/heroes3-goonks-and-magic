@@ -544,3 +544,9 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Qualification [51366051996](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51366051996) :** un seul échec, `town-purchases` ne trouve jamais « Loan bank ». Avec l’échec précédent sur « Henchman », les deux boutons absents dépendent d’une option WoG choisie avant le départ.
 - **Recherche :** 36 choix sur 36 confirmés sur le serveur d’essai, cause non reproduite. Le parcours vérifie maintenant que l’option est cochée, enregistrée par le moteur et conservée jusqu’au départ. Un prochain échec dira à quelle étape elle se perd.
 - **Prochaine action :** lire la nouvelle qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 17 h 35
+
+- **Qualification [51376183104](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51376183104) :** verte au second essai. Au premier, `installation-2` et `combat-1` ont échoué au démarrage du jeu ; seuls ces deux groupes ont été rejoués.
+- **Lancement hors ligne :** la trace montre un démarrage en mode temporaire. Le navigateur n’avait pas gardé les données, et l’essai ne le vérifiait pas avant de couper le réseau. La raison du refus de stockage n’est pas connue. L’échec de la campagne, un menu absent après quatre minutes, reste sans cause établie.
+- **Prochaine action :** publier sans changer le jeu, rejouer G2, G3 et G4 sur `main`, puis faire tourner l’essai hors ligne dans un profil enregistré sur le disque.
