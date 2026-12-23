@@ -404,3 +404,10 @@ Parcours `ui-screen-adapters` : réécrit, sans style de masquage ajouté. Déta
 Parcours `new-game-in-session` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
 
 Publication plus courte : la qualification joue maintenant le jeu assemblé et les parcours de `quality`, et la publication reprend ces résultats et les comparaisons visuelles si le code, la référence et les déclarations sont identiques. Règles dans [le guide visuel](../../visual-comparisons.md#résultats-repris-de-la-qualification). Reste à confirmer sur une qualification puis une publication réelles.
+
+## Relais du 23 décembre, 9 h 40
+
+- **Delta :** relectures visuelles de G2 consignées dans le registre. Aucun changement du jeu.
+- **Validations :** publication, G3 et scripts natifs de G4 verts sur `429ef11e`. G2 : 26 témoins verts, 15 en écart voulu et relus.
+- **Reste :** sept règles de masquage, G2 à rejouer, validation commune de G0 à G5.
+- **Prochaine action :** qualifier cette branche, puis la publier avec la reprise des contrôles.

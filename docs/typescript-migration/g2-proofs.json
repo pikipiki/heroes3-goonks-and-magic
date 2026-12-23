@@ -6,7 +6,180 @@
     "package.json",
     "pnpm-lock.yaml"
   ],
-  "reviews": [],
+  "reviews": [
+    {
+      "suite": "gameplay",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-battle-fr-320.png",
+        "matrix-after-chromium-blacksmith-en-320.png",
+        "matrix-after-chromium-campaigns-en-320.png",
+        "matrix-after-chromium-campaigns-fr-844.png",
+        "matrix-after-chromium-creature-en-320.png",
+        "matrix-after-chromium-creature-upgrades-en-320.png",
+        "matrix-after-chromium-creature-upgrades-fr-568.png",
+        "matrix-after-chromium-hall-adibou-sold-out-en-320.png",
+        "matrix-after-chromium-hall-adibou-sold-out-en-716.png",
+        "matrix-after-chromium-hall-en-320.png",
+        "matrix-after-chromium-hall-fr-844.png",
+        "matrix-after-chromium-hall-locked-en-320.png",
+        "matrix-after-chromium-hall-locked-en-568.png",
+        "matrix-after-chromium-hero-army-en-320.png",
+        "matrix-after-chromium-hero-army-selected-en-320.png",
+        "matrix-after-chromium-hero-army-split-en-320.png",
+        "matrix-after-chromium-hero-backpack-en-320.png",
+        "matrix-after-chromium-hero-catapult-en-320.png",
+        "matrix-after-chromium-hero-skills-en-320.png",
+        "matrix-after-chromium-hero-worn-en-320.png",
+        "matrix-after-chromium-hero-worn-filled-en-320.png",
+        "matrix-after-chromium-load-en-1180.png",
+        "matrix-after-chromium-load-en-320.png",
+        "matrix-after-chromium-map-en-320.png",
+        "matrix-after-chromium-market-en-320.png",
+        "matrix-after-chromium-online-browser-en-568.png",
+        "matrix-after-chromium-online-browser-fr-1180.png",
+        "matrix-after-chromium-online-create-en-568.png",
+        "matrix-after-chromium-online-create-en-716.png",
+        "matrix-after-chromium-online-invite-en-568.png",
+        "matrix-after-chromium-online-match-en-568.png",
+        "matrix-after-chromium-online-preview-en-568.png",
+        "matrix-after-chromium-online-scenario-en-568.png",
+        "matrix-after-chromium-recruit-en-320.png",
+        "matrix-after-chromium-recruit-single-en-320.png",
+        "matrix-after-chromium-settings-en-320.png",
+        "matrix-after-chromium-settings-fr-1180.png",
+        "matrix-after-chromium-setup-en-1180.png",
+        "matrix-after-chromium-setup-en-568.png",
+        "matrix-after-chromium-spellbook-adventure-en-320.png",
+        "matrix-after-chromium-spellbook-combat-en-320.png",
+        "matrix-after-chromium-spellbook-readonly-en-320.png",
+        "matrix-after-chromium-tavern-en-320.png",
+        "matrix-after-chromium-thieves-profiles-en-320.png",
+        "matrix-after-chromium-thieves-radar-en-320.png",
+        "matrix-after-chromium-thieves-radar-limited-en-320.png",
+        "matrix-after-chromium-thieves-rankings-en-320.png",
+        "matrix-after-webkit-builder-en-568.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "battle-inspection",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-battle-inspection-illegal-spell-target-fr-320.png",
+        "matrix-after-chromium-battle-inspection-ready-en-568.png",
+        "matrix-after-chromium-battle-inspection-waiting-en-568.png",
+        "matrix-after-chromium-battle-inspection-wall-target-fr-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "campaigns",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-campaign-empty-en-320.png",
+        "matrix-after-chromium-campaign-setup-intro-en-320.png",
+        "matrix-after-chromium-campaign-setup-intro-en-716.png",
+        "matrix-after-chromium-campaign-setup-loading-en-320.png",
+        "matrix-after-chromium-campaign-setup-loading-en-844.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "campaign-media",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-campaign-media-intro-en-320.png",
+        "matrix-after-chromium-campaign-media-loading-en-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "henchman",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-hero-henchman-banner-en-320.png",
+        "matrix-after-chromium-hero-henchman-choose-en-320.png",
+        "matrix-after-chromium-hero-henchman-held-banner-en-320.png",
+        "matrix-after-chromium-hero-henchman-resurrect-available-en-320.png",
+        "matrix-after-chromium-hero-henchman-resurrect-en-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "market",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-market-confirmed-en-320.png",
+        "matrix-after-chromium-market-pending-en-320.png",
+        "matrix-after-chromium-market-shortage-en-320.png",
+        "matrix-after-chromium-market-unconfirmed-en-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "spellbook-states",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-spellbook-missing-icon-en-320.png",
+        "matrix-after-chromium-spellbook-reuse-confirmed-en-320.png",
+        "matrix-after-chromium-spellbook-unavailable-en-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "tavern",
+      "revision": "429ef11ecb74937a159cbd5d458b545430b9dbf5",
+      "images": [
+        "matrix-after-chromium-tavern-empty-en-320.png",
+        "matrix-after-chromium-tavern-recruitment-unavailable-en-320.png",
+        "matrix-after-chromium-tavern-rumor-open-en-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "gameplay",
+      "revision": "18222ad30a974ed9eeb147b7946b6fffd067ecd8",
+      "images": [
+        "matrix-after-chromium-blacksmith-en-320.png",
+        "matrix-after-chromium-hero-army-en-320.png",
+        "matrix-after-chromium-hero-army-selected-en-320.png",
+        "matrix-after-chromium-hero-army-split-en-320.png",
+        "matrix-after-chromium-recruit-en-568.png",
+        "matrix-after-chromium-recruit-single-en-568.png",
+        "matrix-after-webkit-builder-en-320.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "troop-management",
+      "revision": "18222ad30a974ed9eeb147b7946b6fffd067ecd8",
+      "images": [
+        "matrix-after-chromium-hero-troop-actions-fr-360.png",
+        "matrix-after-chromium-hero-troop-actions-fr-568.png",
+        "matrix-after-chromium-hero-troop-deploy-fr-360.png",
+        "matrix-after-chromium-hero-troop-deploy-fr-568.png",
+        "matrix-after-chromium-hero-troop-deploy-ready-fr-360.png",
+        "matrix-after-chromium-hero-troop-deploy-ready-fr-568.png",
+        "matrix-after-chromium-hero-troop-dismiss-fr-360.png",
+        "matrix-after-chromium-hero-troop-dismiss-fr-568.png",
+        "matrix-after-chromium-hero-troop-no-deployment-tile-fr-360.png",
+        "matrix-after-chromium-hero-troop-no-deployment-tile-fr-568.png"
+      ],
+      "decision": "accepted"
+    },
+    {
+      "suite": "troop-equipment",
+      "revision": "18222ad30a974ed9eeb147b7946b6fffd067ecd8",
+      "images": [
+        "matrix-after-chromium-hero-troop-items-empty-fr-360.png",
+        "matrix-after-chromium-hero-troop-items-empty-fr-568.png",
+        "matrix-after-chromium-hero-troop-items-equip-fr-360.png",
+        "matrix-after-chromium-hero-troop-items-equip-fr-568.png"
+      ],
+      "decision": "accepted"
+    }
+  ],
   "pages": {
     "gameplay": {
       "job": "Verify gameplay",
@@ -155,12 +328,26 @@
     "packaged-game": {
       "job": "Verify packaged-game",
       "step": "Verify the packaged game in Chromium and WebKit",
-      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data", "tests/quality/packaged-checks.sh"]
+      "sources": [
+        "scripts",
+        "work/vcmi-wasm",
+        "mod",
+        "maps",
+        "game-data",
+        "tests/quality/packaged-checks.sh"
+      ]
     },
     "temporary-boot": {
       "job": "Verify packaged-game",
       "step": "Verify the packaged game in Chromium and WebKit",
-      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data", "tests/quality/packaged-checks.sh"],
+      "sources": [
+        "scripts",
+        "work/vcmi-wasm",
+        "mod",
+        "maps",
+        "game-data",
+        "tests/quality/packaged-checks.sh"
+      ],
       "suite": "temporary-boot",
       "comparator": "compare-temporary-boot"
     }
