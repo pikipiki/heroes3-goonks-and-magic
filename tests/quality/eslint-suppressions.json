@@ -7250,17 +7250,6 @@
       "count": 3
     }
   },
-  "work/browser-tests/new-game-in-session-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 23
-    }
-  },
   "work/browser-tests/oblivion-overlay.mjs": {
     "id-length": {
       "count": 1

@@ -167,6 +167,14 @@ Six écrans à 320 × 568, 360 × 659, 568 × 280 et 716 × 279, en français et
 
 En paysage, l’ancien parcours attendait 16 px pour tous les titres. Les feuilles actuelles donnent 16 px à la guilde et à la taverne, 14 px au héros (`hero-layout.css`), 18 px aux autres (`components.css`). Le parcours fixe ces valeurs. Les écrans cachés et les captures restent couverts par `material-screen-matrix`.
 
+### `new-game-in-session`
+
+Vrai moteur, jeu construit, 390 × 844. Le joueur quitte sa partie par le menu et retrouve le menu principal. La sauvegarde automatique reste proposée. Il choisit ensuite chacun des dix châteaux et « Random », la difficulté, puis cherche une carte. Il lance enfin une carte aléatoire de taille moyenne, à trois joueurs et avec un souterrain, et joue son premier jour. La page ne se recharge jamais. Le moteur confirme chaque choix.
+
+Défaut du jeu signalé, non corrigé : en paysage, le choix du château, de la carte ou de la sauvegarde est cassé. La bande de titre prend jusqu’à 70 % de la largeur, les noms sont coupés et « Back » sort de l’écran. La règle paysage de `.MuiDialog-paper`, dans `web/ui/reference-layout.css`, crée une bande droite mais ne place que les éléments `MuiDialogTitle`, `MuiDialogContent` et `MuiDialogActions`. Ce choix utilise `header`, `div` et `footer`. De plus, `inset:8px` avec une largeur de 100 % décale la fenêtre de 8 px dans les deux orientations. L’ancien parcours jouait la moitié des châteaux en paysage : cette partie attend la correction.
+
+Contre-épreuves : rechargement au retour au menu, châteaux non transmis au moteur, taille de carte ignorée.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -245,7 +253,7 @@ En paysage, l’ancien parcours attendait 16 px pour tous les titres. Les feuill
 | `modal-rail-chrome` | périmé, remplacé par `ui-rail-chrome` (DOM), `header-close-control` (hors CI) | bandeau refait `475abd4e`, `51663d7c`, `b3e5af32` |
 | `mouse-hover` | encore utile, à réécrire | serveur 8768 fixe ; survol à la souris sans autre contrôle exécuté trouvé |
 | `netlify-badge` | périmé, remplacé par la règle du dépôt | Netlify suspendu par le propriétaire ; lit `../../dist/game.html`, absent |
-| `new-game-in-session` | encore utile, à réécrire | seconde partie sans recharger la page, moteur réel ; `session-recovery` ne couvre pas l’enchaînement complet |
+| `new-game-in-session` | réécrit | voir « Encore utiles réécrits » |
 | `one-on-one` | encore utile, à réécrire | partie à deux joueurs sur serveur 8767 ; aucun contrôle exécuté ne joue ce duel |
 | `online-cheats-layout` | périmé, remplacé par `game-menu-session` (DOM), `online-lobby-match` (DOM) | cherche un texte absent dans la page (`null[1]`) ; codes de triche couverts en DOM |
 | `phone-shared-chrome` | périmé, remplacé par `material-screen-matrix`, `mage-guild` (DOM) | cherche un sélecteur de niveau, absent |
