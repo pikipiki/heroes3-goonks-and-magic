@@ -7,7 +7,7 @@
 - Fait : 31 parcours réécrits, réunis avec `quality/agents-20261222`, deux auxiliaires fondus en un, assertion et défauts manquants rétablis, compteur de scripts de page.
 - Huit parcours étaient aussi réécrits par le premier lot. La version du premier lot est gardée : `army-upgrades-ui`, `commander-selector`, `hero-spellbook`, `lobby-income`, `map-rail-fit`, `mithril-minimap-overflow`, `scenario-previews`, `ui-hosting-fallback`. Ce lot apporte donc 23 parcours en propre, soit 236 contournements et 45 attentes fixes.
 - Reste : voir « Reste à faire ».
-- Prochaine commande : remettre en état ou retirer un parcours orphelin en échec, par exemple `node work/browser-tests/recruitment-families-e2e.mjs`, avant de le réécrire avec `engine-bridge-fixture.mjs`.
+- Prochaine commande : réécrire `marketplace-layout` avec `engine-bridge-fixture.mjs`, puis les autres « encore utiles » du tri.
 
 ## Fichiers réécrits
 
@@ -87,9 +87,147 @@ Trois passages verts de suite dans Chromium et WebKit sur le serveur pour chaque
 
 Les tests de liaison sont verts (102). `wog-options-components` et `mithril-information-components` sont rattachés à leurs preuves natives.
 
+## Tri des parcours orphelins en échec
+
+23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
+
+« DOM » désigne un test Vitest de `tests/quality`, « hors CI » un parcours qu’aucun workflow n’appelle. Un remplaçant couvre le comportement principal d’après son intitulé et ses assertions ; il ne reprend pas forcément chaque mesure du parcours périmé. « Cause supposée » signale un commit non confirmé par un essai avant et après.
+
+| Parcours | Verdict | Preuve |
+| --- | --- | --- |
+| `all-towns-portrait-webkit` | encore utile, à réécrire | la ville Château passe, la deuxième ne prend pas la vue portrait en 30 s dans la page réduite ; cause non établie |
+| `army-accessible` | périmé, remplacé par `army-panel-moves` (DOM), `army-panel-refresh` (DOM) | bouton Armée passé dans « Plus » `f1a5753b`, `c473ab24` |
+| `army-transfer` | périmé, remplacé par `town-army-transfer-packaged` | 124 s ; transfert rejoué par `pages.yml` |
+| `audio-menu-layout` | périmé, remplacé par `game-menu-settings` (DOM) | serveur fixe ; réglage du son couvert par le test DOM |
+| `audio-webkit-repair` | encore utile, à réécrire | serveur fixe ; réparation du son après coupure dans le vrai WebKit |
+| `autocombat-magic` | périmé, remplacé par `mobile-battle-autocombat-timeout` (DOM), `autocombat-magic-native` (hors CI) | `goonkMobileState` n’est plus défini dans sa page réduite ; le parcours natif existe mais reste orphelin |
+| `background-resume` | encore utile, à réécrire | 120 s d’attente sans l’état voulu ; retour d’arrière-plan avec moteur réel. Partiel : `mobile-visibility-recovery` (DOM) |
+| `badge-game` | périmé, remplacé par la règle du dépôt | même motif que `netlify-badge` |
+| `battle-accessibility` | périmé, remplacé par `mobile-and-battle-controls` (DOM) | caméra de départ passée en vue entière ; un toucher automatique ne la change plus |
+| `battle-commander-layout` | périmé, remplacé par `mobile-commander-dialog` (DOM), `compact-battle-controls` (hors CI) | panneau de combat refait `d1fca984`, `e8034fb5` |
+| `battle-guidance` | encore utile, à réécrire | 120 s sans l’état voulu ; aide de combat avec moteur réel |
+| `battle-last-spell` | périmé, remplacé par `spellbook-reuse` (DOM), `ui-widgets` (DOM) | rappel débranché de `mobile.mjs` par `1b7413be`, remplacé par le bouton « ↻ sort » ; `createBattleLastSpell` n’a plus d’appelant dans le jeu |
+| `battle-loss-settings` | périmé, remplacé par `game-menu-settings` (DOM), `battle-losses` (hors CI) | libellé devenu « Estimation des pertes et des soins » `bb60ad61` |
+| `boot-screen` | périmé, remplacé par `boot-screen` (DOM), `boot-screen-native` (hors CI) | couleur de fond attendue `rgb(18, 14, 28)`, aujourd’hui `rgb(36, 26, 16)` ; commit non isolé |
+| `build-direct` | périmé, remplacé par `construction-flow`, `construction-scroll` (hors CI) | bâtiment 5 dans une autre rubrique depuis `b6b4da80` (cause supposée) |
+| `bundled-game` | périmé, remplacé par `session-recovery`, `menu-launch` | page `/heroes-goonk/` et port 8766 fixes ; le paquet est rejoué par `pages.yml` |
+| `campaign-setup` | périmé, remplacé par `campaign-views` (DOM), `material-screen-matrix` | marque de sélection propre retirée ; choix porté par le composant commun `888ec90b` (cause supposée) |
+| `combat-controls-hosted-cheats` | périmé, remplacé par `compact-battle-controls` (hors CI), `game-menu-session` (DOM) | même refonte `d1fca984`, `e8034fb5` |
+| `combat-ui-scroll` | périmé, remplacé par `compact-battle-controls` (hors CI), `spellbook-render` (DOM) | pages du livre supprimées `71e91b21` |
+| `compact-mobile-review` | périmé, remplacé par `hero-equipment` (hors CI), `material-screen-matrix` | onglets du héros `f195a366`, `71e91b21` |
+| `construction-purchase-header` | périmé, remplacé par `construction-flow`, `ui-dialog-and-purchase` (DOM) | bandeau d’achat refait `475abd4e` |
+| `creature-detail-actions` | encore utile, à réécrire | la zone d’animation change quand les actions apparaissent ; aucun contrôle exécuté ne mesure cette zone |
+| `creature-family` | périmé, remplacé par `recruitment-families` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `a272cab2` |
+| `creature-inspection-landscape` | périmé, remplacé par `creature-presentation-details` (DOM), `material-screen-matrix` | un repère de la fiche n’existe plus (`null.getBoundingClientRect`) ; commit non isolé |
+| `creature-overlay-bounds` | encore utile, à réécrire | le panneau s’arrête 34 px au-dessus de la zone sûre ; mesure à refaire avec la règle actuelle |
+| `creature-purchase-composition` | périmé, remplacé par `creature-presentation-recruit` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `1f10c799` |
+| `creature-upgrade-layout` | périmé, remplacé par `army-upgrades-ui` (hors CI), `army-upgrades` (DOM) | même refonte `80f0105b`, `a272cab2` |
+| `eighth-town-widget` | périmé, remplacé par `town-portrait-paint` (DOM), `town-portrait-layout` (DOM) | serveur fixe ; huitième demeure couverte en DOM |
+| `game-components` | périmé, remplacé par `ui-widgets` (DOM) | page de catalogue servie sur port fixe ; composants couverts en DOM et Storybook |
+| `game-components-boundaries` | périmé, remplacé par `ui-widgets` (DOM) | même page de catalogue |
+| `goonk-audio-motion` | encore utile, à réécrire | 124 s puis fermeture ; son et animation Goonk avec moteur réel |
+| `goonk-hd-portraits` | périmé, remplacé par `goonk-hero-portraits`, `progression-and-portraits` (DOM) | données sans `name` : la page réduite ne suit plus le contrat du moteur |
+| `goonk-sound` | encore utile, à réécrire | lit `maps/000-Goonk.vmap`, absent ; sons Goonk sans autre contrôle exécuté |
+| `goonks-xl` | encore utile, à réécrire | carte Goonks XL attendue sur un serveur fixe ; aucun contrôle exécuté ne charge cette carte |
+| `guild-chrome-fit` | périmé, remplacé par `mage-guild` (DOM), `material-screen-matrix` | services de ville recomposés `64f13454`, `4e4cab1b`, `52daaaf2` |
+| `hall-map-layout` | périmé, remplacé par `recruitment-families` (DOM), `material-screen-matrix` | données sans `name` |
+| `hero-movement` | périmé, remplacé par `ui-kingdom-chrome` (DOM), `map-rail-fit` | attend le calendrier sous le menu ; le test DOM fixe la règle actuelle (« moves the calendar to the map rail in short landscape views ») |
+| `hero-paths-withdrawal-compatibility` | encore utile, à réécrire | même blocage que `hero-paths-withdrawal-new-game`, partie sauvegardée |
+| `hero-paths-withdrawal-new-game` | encore utile, à réécrire | sans fin au bout de 124 s, moteur réel ; à refaire en parcours natif (retrait par chemin de héros) |
+| `heroes-design-system` | périmé, remplacé par `material-screen-matrix` | page du catalogue retirée des ressources servies ; prototype gardé dans `docs/design-prototypes/material3` |
+| `hosting` | périmé, remplacé par `ui-hosting-fallback` (hors CI) | serveur local et sortie `../../outputs` ; le repli d’hébergement est rejoué par `ui-hosting-fallback` |
+| `landscape-controls` | encore utile, à réécrire | commande du hall à x = 457 pour un seuil de 472 ; seuil ou écran à trancher |
+| `language-matrix` | encore utile, à réécrire | onglets du héros `f195a366`, `a82fccb8` ; débordement des textes FR/EN sur tous les écrans à garder |
+| `loading` | périmé, remplacé par `boot-screen` (DOM), `storage-progress` | libellé « fichiers restants » absent (ajouté `c172b9de`, touché `1f815687`) |
+| `mage-guild-rail` | périmé, remplacé par `mage-guild` (DOM), `material-screen-matrix` | titre et outils démontés `4e4cab1b` : le haut utile a changé (cause supposée) |
+| `map-actions-layout` | périmé, remplacé par `map-rail-fit`, `ui-navigation-dock` (DOM) | serveur fixe ; actions de carte rassemblées dans la barre (`f1a5753b`) |
+| `map-castle-hd` | encore utile, à réécrire | serveur fixe ; château HD de la carte sans contrôle exécuté trouvé |
+| `map-empty-hero` | défaut réel du jeu | voir défaut 2 |
+| `map-rotation-layout` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `mobile-map-preview` (DOM) | attend l’ancien code de clic ; rejoué avec 0, 1 et 50 redimensionnements pendant l’appui, l’ordre part à chaque fois dans les deux navigateurs |
+| `marketplace-layout` | encore utile, à réécrire | nom et quantité ne partagent plus le même axe ; grille refaite `769259eb`, alignement sans autre contrôle |
+| `material-real-prototypes` | périmé, remplacé par `material-screen-matrix` | outil de capture manuel (`REAL_UI_REF`), pas un contrôle ; à garder comme outil |
+| `menu` | périmé, remplacé par `menu-launch`, `game-menu` (DOM) | chemin `/heroes-goonk/` disparu (HTTP 404 au rejeu) |
+| `mithril-spacing` | périmé, remplacé par `mithril-minimap-overflow` (hors CI), `ui-navigation-dock` (DOM) | Mithril passé dans « Plus » `5e45c222`, `0aaaa78a` |
+| `mobile` | périmé, remplacé par `session-recovery`, `menu-launch` | port fixe, 25 s sans état |
+| `mobile-battle` | périmé, remplacé par `mobile-town-and-battle` (DOM) | bouton « ↩ Carte » disparu ; navigateur piloté à la main |
+| `mobile-content-review` | périmé, remplacé par `construction-flow`, `material-screen-matrix` | bâtiment présent mais non appuyable tel quel ; liste refaite `b6b4da80` |
+| `mobile-memory` | encore utile, à réécrire | Chrome du Mac exigé ; plafonds mémoire (cache 16 Mo) sans autre contrôle exécuté |
+| `mobile-render` | encore utile, à réécrire | demande WebGL, indisponible sur ce serveur (« WebGL unavailable ») ; verdict à rendre sur une machine avec WebGL |
+| `mobile-resources-width` | défaut réel du jeu | voir défaut 1 |
+| `mobile-resume` | périmé, remplacé par `session-recovery` | suite d’un navigateur piloté à la main (port 9223) |
+| `mobile-review-regression` | périmé, remplacé par `hero-equipment` (hors CI), `material-screen-matrix` | onglets du héros `f195a366`, `71e91b21` |
+| `mobile-rotation` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `mobile-viewport` (DOM) | serveur fixe |
+| `mobile-settings-icons` | périmé, remplacé par `game-menu-settings` (DOM), `material-screen-matrix` | réglage de déplacement remplacé `9e79c4ba` |
+| `mobile-visual-refinement` | encore utile, à réécrire | une carte de choix du salon sort du cadre d’accessibilité mesuré ; cause non établie |
+| `mobile-wake-review` | encore utile, à réécrire | encoche simulée par une règle `!important` ; le recouvrement signalé ne se reproduit pas dans la vraie page |
+| `modal-inventory` | périmé, remplacé par `modal-boundary` (hors CI), `ui-modal-boundary-paths` (DOM) | fermeture propre à l’inventaire remplacée par la fenêtre commune `70b6f8bf` |
+| `modal-landscape` | périmé, remplacé par `modal-boundary` (hors CI), `material-screen-matrix` | menu plus long et défilant depuis `bb60ad61` |
+| `modal-rail-chrome` | périmé, remplacé par `ui-rail-chrome` (DOM), `header-close-control` (hors CI) | bandeau refait `475abd4e`, `51663d7c`, `b3e5af32` |
+| `mouse-hover` | encore utile, à réécrire | serveur 8768 fixe ; survol à la souris sans autre contrôle exécuté trouvé |
+| `netlify-badge` | périmé, remplacé par la règle du dépôt | Netlify suspendu par le propriétaire ; lit `../../dist/game.html`, absent |
+| `new-game-in-session` | encore utile, à réécrire | seconde partie sans recharger la page, moteur réel ; `session-recovery` ne couvre pas l’enchaînement complet |
+| `one-on-one` | encore utile, à réécrire | partie à deux joueurs sur serveur 8767 ; aucun contrôle exécuté ne joue ce duel |
+| `online-cheats-layout` | périmé, remplacé par `game-menu-session` (DOM), `online-lobby-match` (DOM) | cherche un texte absent dans la page (`null[1]`) ; codes de triche couverts en DOM |
+| `phone-shared-chrome` | périmé, remplacé par `material-screen-matrix`, `mage-guild` (DOM) | cherche un sélecteur de niveau, absent |
+| `portrait-cameras` | périmé, remplacé par `mobile-map-accessibility` (DOM), `battle-dual-view-pointer` (DOM) | bouton de recentrage retiré `4e4cab1b` |
+| `portrait-performance` | encore utile, à réécrire | 20 lectures de mise en page au lieu de 0, constantes si la boucle double : coût unique, seuil à revoir |
+| `portrait-purchase-header` | périmé, remplacé par `ui-dialog-and-purchase` (DOM), `weekly-context-rail` | bandeau d’achat refait `475abd4e`, `51663d7c`, `b3e5af32` |
+| `progression-layout` | encore utile, à réécrire | famille 5 absente de la liste ; onglets couverts en DOM, tenue de la fenêtre sur sept tailles sans autre contrôle |
+| `public-install` | périmé, remplacé par `session-recovery`, `storage-progress` | installation publique sur serveur fixe, 124 s sans réponse |
+| `public-warm` | périmé, remplacé par `session-recovery` | navigateur piloté à la main (port 9223) |
+| `purchase-context-stack` | périmé, remplacé par `ui-dialog-and-purchase` (DOM), `ui-rail-chrome` (DOM) | bandeau d’achat refait `475abd4e`, `51663d7c`, `b3e5af32` |
+| `purchase-resources` | défaut réel du jeu | voir défaut 1 |
+| `recruit-variants-stretch` | périmé, remplacé par `creature-presentation-recruit` (DOM), `recruitment-view` (hors CI) | formes partagent la hauteur `1f10c799` |
+| `recruitment-cadence` | encore utile, à réécrire | 124 s ; cadence d’achat avec moteur réel |
+| `recruitment-families` | périmé, remplacé par `recruitment-families` (DOM), `recruitment-view` (hors CI) | données sans `name` |
+| `recruitment-screens-regression` | périmé, remplacé par `recruitment-view` (hors CI), `material-screen-matrix` | écrans refaits `5cda5fab` |
+| `recruitment-selection-scroll` | périmé, remplacé par `recruitment-families-paths` (DOM) | données sans `name` ; position de liste couverte en DOM (« keeps the roster position… ») |
+| `resources` | périmé, remplacé par `weekly-context-rail`, `ui-dialog-and-purchase` (DOM) | attend « 19,3k » alors que la barre affiche les quantités entières |
+| `resume-choice` | périmé, remplacé par `session-recovery-state` (DOM), `session-recovery` | page `/resume-check` d’un serveur fixe |
+| `rotation-targets` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `rotation-targets-native` (hors CI) | bouton Armée passé dans « Plus » `f1a5753b`, `c473ab24` |
+| `save-persistence` | périmé, remplacé par `session-recovery` | `goonkMobileState` non défini dans la page ; la reprise après fermeture est rejouée par `pages.yml` |
+| `spellbook-menu` | périmé, remplacé par `hero-spellbook` (hors CI), `spellbook-render` (DOM) | écoles en liste, pages supprimées `71e91b21` |
+| `spellbook-scroll-layout` | périmé, remplacé par `hero-spellbook` (hors CI), `spellbook-reuse` (DOM) | même commit `71e91b21` |
+| `storage` | périmé, remplacé par `game-storage` (DOM), `storage-progress` | Chrome du Mac exigé |
+| `tactics-magic` | encore utile, à réécrire | lit `maps/000-Goonk.vmap`, absent ; phase tactique puis magie avec moteur réel |
+| `tavern-equipment-default` | périmé, remplacé par `tavern-army-details-native`, `hero-equipment-tabs` (DOM) | onglets du héros `f195a366`, `c57218cc` |
+| `tavern-touch-layout` | périmé, remplacé par `mobile-tavern` (DOM), `material-screen-matrix` | noms de héros en `h3` absents ; taverne refaite `b90ff400` |
+| `town` | périmé, remplacé par `town-construction-native` | 124 s ; ville native rejouée par `town-construction-native` |
+| `town-actions-menu` | périmé, remplacé par `mobile-town-and-battle` (DOM), `material-screen-matrix` | services de ville `64f13454`, `4e4cab1b`, `52daaaf2` |
+| `town-buildings-readable` | encore utile, à réécrire | icônes de 20 px au lieu de 24 ; lisibilité des noms dans dix villes sans autre contrôle |
+| `town-entry-transition` | périmé, remplacé par `town-entry-flash` (hors CI), `map-town-transition` (hors CI) | ancien chemin d’image |
+| `town-layout` | périmé, remplacé par `material-screen-matrix`, `town-portrait-layout` (DOM) | serveur fixe |
+| `town-portrait-layout` | périmé, remplacé par `town-portrait-layout` (DOM) | serveur fixe |
+| `troop-actions-layout` | périmé, remplacé par `troop-actions-panel` (DOM) | première tabulation sur Fermer au lieu de Confirmer ; ordre du focus dans le DOM actuel, choix à confirmer |
+| `troops-entry` | périmé, remplacé par `mobile-army-and-exchange` (DOM), `troop-deployment-native` | onglets du héros `f195a366`, `71e91b21` |
+| `tum-earned-xp-upgrade` | encore utile, à réécrire | fixtures et serveur absents ; expérience gagnée puis évolution, sans équivalent exécuté trouvé |
+| `tum-nine-town-stabilization` | encore utile, à réécrire | fixtures et serveur absents ; stabilité des neuf villes |
+| `tum-objects` | encore utile, à réécrire | fixtures et serveur absents ; objets de carte |
+| `tum-sorrow` | encore utile, à réécrire | fixtures et serveur absents ; sort Chagrin |
+| `ui-components` | périmé, remplacé par `header-close-control` (hors CI), `ui-screen-composition` (DOM) | exige un retour masqué ; les éléments inutiles sont maintenant démontés (`c57218cc`) |
+| `ui-screen-adapters` | encore utile, à réécrire | section de réglage visible dans une page réduite sans les feuilles du jeu ; cité par les contrôles qualité, à remettre au vert |
+| `vertical-grid-cache` | périmé, remplacé par `battle-vertical-paint` (DOM) | compare à un module `baseline.mjs` non fourni ; cache couvert (« caches the grid layer… ») |
+| `wog-artifact-rebalance-layout` | périmé, remplacé par `hero-equipment-variants` (DOM) | commande hors de l’onglet ouvert depuis `f195a366` (cause supposée) ; rééquilibrage couvert en DOM |
+| `wog-campaign-army-layout` | périmé, remplacé par `hero-exchange-joining` (DOM) | fermeture envoie la commande 1 au lieu de 93, voulu par `23e0482b` |
+| `wog-campaign-media-layout` | périmé, remplacé par `campaign-views` (DOM) | `media.json` absent ; médias de campagne couverts par le test DOM (« renders thumbnails for image or movie media ») |
+| `wog-campaign-save-compatibility` | encore utile, à réécrire | exige `LEGACY_REPORTS`, contrôle manuel ; vieilles sauvegardes sans autre contrôle trouvé |
+| `wog-specialist-layout` | périmé, remplacé par `hero-equipment-variants` (DOM) | onglets du héros devenus une liste `f195a366`, `71e91b21` |
+
+### Défauts réels du jeu
+
+Reproduits avec les vrais modules de l’interface et un état de moteur simulé, dans Chromium et WebKit. Aucun n’est corrigé ici et aucun test ne s’y adapte.
+
+1. **Quantités de ressources qui se chevauchent à 320 px.** Carte ouverte, écran 320 × 844, six ressources à 9 999 et or à 9 999 999. Les nombres voisins se recouvrent de 1,6 px en français et de 2,1 px en anglais, avec ou sans mithril. Aucun recouvrement à 360 px ni avec des stocks de 999. Vu par `purchase-resources` et `mobile-resources-width`.
+2. **Barre d’actions coupée sur une carte sans héros.** Liste `heroes` vide, portrait 320 × 568, 320 × 640, 360 × 640 et 390 × 844. Les boutons Marcher, Troupes, Villes et Fin tour dépassent de 4 px sous l’écran (barre de 56 px, contenu de 60 px). Correct avec un héros et en paysage. Vu par `map-empty-hero`.
+3. **Libellés des réglages serrés (présentation).** Réglages ouverts à 320 et 390 px : les cinq cases à cocher ont un texte de 60 à 87 px de large, sur deux à quatre lignes, dans une ligne de 282 ou 352 px. Vu pendant le tri, aucun parcours ne le signale.
+
+Écarté après vérification : le bouton Rumeur de la taverne à 716 × 279 commence sous le bord mais la colonne défile et le rend accessible.
+
+`private-freeze-profile` est un outil de mesure manuel et n’entre pas dans ce tri. Le module `web/ui/battle-last-spell.mjs` n’a plus d’appelant dans le jeu depuis `1b7413be`, alors que ses tests le maintiennent : son retrait reste à décider.
+
 ## Reste à faire
 
 - Contrats techniques à laisser : `opfs-bridge*` et `libopfs-bridge*` (workers et fichiers du navigateur), `session-recovery` (système de fichiers du moteur et fermeture brutale), `battle-losses` et `battle-spell-estimates` (fonctions de dessin appelées sans interface), `hero-transition`, `town-entry-flash`, `goonk-hero-portraits` et `adibou-hall` (pixels de canvas).
 - Bloqués par un auxiliaire partagé : les `*-screen-cases.mjs` lisent `window.calls` et publient les états depuis `material-matrix-routes.mjs` et `material-audit.mjs`. Ces deux fichiers doivent d’abord exposer un canal d’état et de commandes.
 - `commander-tree-layout` appartient au lot voisin `parcours-a`.
-- Une centaine de parcours appelés nulle part échouaient déjà au départ : ancienne mise en page, serveurs et chemins locaux figés, fixtures absentes. Décider de leur retrait ou de leur remise en état avant de les réécrire.
+- Réécrire les parcours « encore utiles » du tri, puis décider du retrait des périmés.

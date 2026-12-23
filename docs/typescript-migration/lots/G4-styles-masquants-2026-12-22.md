@@ -266,3 +266,5 @@ Le transfert d’armées dans le vrai jeu et 26 parcours de composants passent �
 Les 31 parcours du lot `parcours-b` ont chacun trois passages verts de suite dans les deux navigateurs.
 
 Les deux lots de parcours sont réunis avec un seul auxiliaire, `engine-bridge-fixture.mjs`. `tests/quality/page-scripts.mjs` compte les scripts de page que le lint ne lit pas ; sa référence ne peut que baisser.
+
+Les 113 parcours orphelins en échec sont triés avec leur preuve, sans suppression. Le tri relève trois défauts d’affichage réels : ressources serrées à 320 px, barre d’actions coupée sur une carte sans héros et libellés de réglages étroits.
