@@ -171,6 +171,10 @@ Dans `mobile-battle-vertical-plane`, une souris appuie en même temps que le doi
 
 ## Couverture de la suite entière
 
+Après les corrections du jeu et la réunion avec `quality/agents-20261222` (`666e79c3`) : 246 fichiers et 1 022 tests DOM réussis, sans mesure de couverture. La dernière mesure date d’avant cette réunion, sur `e11fd5fd` : les modules corrigés sont à 100 %, sauf deux branches de démarrage de `hero-equipment.mjs` que la suite DOM ne couvrait déjà pas avant. Six tests y avaient dépassé leur délai sur un serveur chargé ; ils passent relancés seuls.
+
+Premier lot :
+
 Comparaison des 241 fichiers DOM avec la base `1ca38085` : aucune perte sur 333 modules, 996 tests réussis.
 
 Un premier passage montrait deux branches de `web/mobile.mjs` perdues, que les comparaisons par groupe n’avaient pas vues. L’une venait du groupe 2 : `mobile-spell-targeting` ne lisait plus le repère « + Sort · Allié » en français. Il le vérifie maintenant dans les deux langues. L’autre venait de `mobile-battle-vertical-plane`, corrigé comme indiqué au groupe 7.
