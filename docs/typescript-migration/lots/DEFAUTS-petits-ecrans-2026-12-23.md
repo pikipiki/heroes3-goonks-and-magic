@@ -17,12 +17,12 @@ Les dimensions des personnages ne changent pas.
 
 ## Captures
 
-Toutes les suites de la matrice ont été capturées avant et après, en français et en anglais, dans Chromium et WebKit, à 320, 360 et 716 px de large. `gameplay` l’a aussi été à 430 et 568 px. Les tablettes et le bureau n’ont pas été capturés. Sept suites changent :
+Toutes les suites de la matrice ont été capturées avant et après, en français et en anglais, dans Chromium et WebKit, à 320, 360 et 716 px de large. `gameplay` l’a aussi été à 430, 568 et 844 px. Les tablettes et le bureau n’ont pas été capturés. Sept suites changent :
 
 - `gameplay` : barre de ressources à 320 px, réglages à toutes les tailles, prix d’évolution en paysage ;
 - `campaigns`, `campaign-media`, `market`, `tavern`, `spellbook-states`, `henchman` : barre de ressources à 320 px seulement.
 
-Les dix-neuf autres suites sont identiques. `storybook`, `hosted-library`, `army-quotes`, `session-recovery` et `temporary-boot` n’ont pas donné de résultat ou n’ont pas été lancées. Aucune story n’utilise les éléments modifiés.
+Les dix-neuf autres suites sont identiques. `army-quotes` (112 comparaisons) et `session-recovery` (96) n’ont aucune différence. `storybook`, `hosted-library` et `temporary-boot` n’ont pas été lancées ; aucune story n’utilise les éléments modifiés.
 
 ## Autres contrôles
 

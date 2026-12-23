@@ -311,4 +311,4 @@ Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : cinq min
 
 En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite ; les captures en portrait sont identiques. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
 
-Quatre défauts sur petits écrans sont corrigés sans masquage : ressources à 320 px, barre d’actions sans héros, libellés des réglages, prix d’évolution. Voir [la fiche](DEFAUTS-petits-ecrans-2026-12-23.md).
+Quatre défauts sur petits écrans sont corrigés sans masquage : ressources à 320 px, barre d’actions sans héros, libellés des réglages, prix d’évolution. Sept suites visuelles changent. Voir [la fiche](DEFAUTS-petits-ecrans-2026-12-23.md).
