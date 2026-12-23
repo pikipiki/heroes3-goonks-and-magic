@@ -448,3 +448,5 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 - **Prochaine action :** brancher les parcours du vrai moteur avec leur durée mesurée.
 
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
+
+Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).

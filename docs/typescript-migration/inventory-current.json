@@ -3313,6 +3313,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/bounded-concealment-cases.mjs": {
+    "evidence": "work/browser-tests/bounded-concealment-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/bounded-concealment-e2e.mjs": {
+    "evidence": "tests/quality/quality-journeys.sh (bounded-concealment journey); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-dialog-fixture.mjs": {
     "evidence": "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
