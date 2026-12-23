@@ -119,8 +119,10 @@ async function chooseReward(page, command, recruit) {
       await dialog.locator(`[data-dialog-choice="${selection}"]`).tap()
     await dialog.locator('[data-dialog-confirm]').tap()
     await page.waitForFunction(
-      (previous) => goonkMobileState.windowToken !== previous,
-      token,
+      ({ token: previous, lines }) =>
+        goonkMobileState.windowToken !== previous ||
+        goonkMobileState.dialogPresentation?.lines?.join('\n') !== lines,
+      { token, lines: state.lines?.join('\n') },
     )
   }
   throw new Error('The bandit reward did not appear after victory')

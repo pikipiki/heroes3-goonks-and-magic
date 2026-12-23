@@ -692,3 +692,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Arrêt du moteur à deux joueurs :** reproduit. Sur certaines cartes aléatoires, un joueur commence sans héros ni château, et `onPlayerTurnStarted` demande un premier héros absent. La cause dans le générateur reste à trouver.
 - **Cause trouvée pour les cartes aléatoires :** sur une petite carte avec un modèle à plusieurs zones de départ, le château principal peut ne pas trouver de place. `Modificator::run` avale l’erreur et la carte est livrée sans lui. Correction en préparation pour le moteur 0.4.330.
 - **Preuves liées :** `web/game-menu.css` rejoint les sources reliées.
+
+### 23 décembre 2026, 21 h 25 : rapport d’espionnage
+
+- **Constat :** le parcours classique a échoué deux fois sur l’attente qui suit le bouton « Confirmer » du rapport. L’écran montrait déjà la page suivante.
+- **Cause probable :** `windowToken` est l’adresse mémoire de la fenêtre native. Une nouvelle fenêtre peut reprendre l’adresse de la précédente. Le parcours ne comparait que ce jeton.
+- **Correction :** le parcours compare aussi le texte et les choix affichés, comme les autres parcours classiques. Même correction dans le parcours des primes.
+- **Reste :** donner un numéro croissant aux fenêtres dans une prochaine version du moteur.

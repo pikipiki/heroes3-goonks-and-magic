@@ -90,10 +90,15 @@ async function report(page, command) {
       result.choices.length === 8 &&
       result.choices.every(({ label }) => /^\d/.test(label))
     await confirm(page.locator('.dialog-presentation:visible'))
-    await page.waitForFunction(
-      (token) => goonkMobileState.windowToken !== token,
-      result.token,
-    )
+    await page.waitForFunction(({ token, text, choices }) => {
+      const { windowToken, dialogPresentation } = goonkMobileState
+      return (
+        windowToken !== token ||
+        dialogPresentation?.lines?.join('\n') !== text ||
+        dialogPresentation.choices?.map(({ label }) => label).join('\n') !==
+          choices.map(({ label }) => label).join('\n')
+      )
+    }, result)
   }
   throw new Error('Spy report notices did not settle')
 }
