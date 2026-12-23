@@ -9,6 +9,7 @@ import {
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { setupUser } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -119,7 +120,12 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
   Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
   expect(usePurchaseContext(app)).toBe(true)
-  expect(head.querySelector('.ui-purchase-resources')).toBeTruthy()
+  expect(
+    within(head).getByRole('list', {
+      name: 'Available resources',
+      hidden: true,
+    }),
+  ).toBeTruthy()
   expect(head.dataset.purchaseCompactTitle).toBe('true')
   const cue = within(head).getByText(/Recruits|Recrues/)
 
@@ -266,9 +272,8 @@ it('manages MUI modal boundaries for dialogs, sheets, Escape closing and detachm
     modal: true,
     close: '[data-ui=close-sheet]',
   })
-  document.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-  )
+  await setupUser().keyboard('{Escape}')
+  expect(closedClicks).toEqual(['sheet'])
   sheet.hidden = true
   await vi.waitFor(() => expect(sheetBoundary.open).toBe(false))
 

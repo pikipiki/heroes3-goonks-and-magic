@@ -15,6 +15,7 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import {
+  editUnrelatedField,
   controlPointerCapture,
   touchGestures,
 } from './mobile-user-fixtures.mjs'
@@ -151,12 +152,12 @@ it.each([
     sendState({ ...state, battleUnits: [ally] }, env)
     expect(confirm().textContent).toContain(empty)
     expect(confirm().disabled).toBe(true)
-    const target = chosenTarget('')
+    expect(chosenTarget('')).toBeTruthy()
     expect(targetMenu().disabled).toBe(true)
     const pointer = env.runtime._vcmiMobilePointer
     pointer.mockClear()
     command.mockClear()
-    target.dispatchEvent(new Event('change', { bubbles: true }))
+    await editUnrelatedField(player.user, navigation)
     await player.user.click(confirm())
     expect(confirm().textContent).toContain(empty)
     expect(pointer).not.toHaveBeenCalled()

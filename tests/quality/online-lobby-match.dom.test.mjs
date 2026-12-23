@@ -1,8 +1,14 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mjs'
+import {
+  chooseOption,
+  materialField,
+  playerControls,
+} from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -27,13 +33,13 @@ function setupMatchLobby(language = 'en') {
   }
   const lobby = createOnlineLobby(root, command, vi.fn(), vi.fn())
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
-  const panel = root.querySelector('.online-lobby')
-  return { panel, lobby, command }
+  const panel = screen.getByRole('region')
+  return { panel, player: playerControls(root), lobby, command }
 }
 
-it('selects default preferred scenario, opens scenario picker and confirms map change', () => {
+it('selects default preferred scenario, opens scenario picker and confirms map change', async () => {
   vi.useFakeTimers()
-  const { panel, lobby, command } = setupMatchLobby('en')
+  const { panel, player, lobby, command } = setupMatchLobby('en')
   lobby.openScenarios()
 
   const scenarios = [
@@ -88,26 +94,25 @@ it('selects default preferred scenario, opens scenario picker and confirms map c
     selectedMap: 'Small Duel',
   }
   lobby.update(settled)
-  panel.querySelector('[data-room-action="scenario"]').click()
+  await player.press('Choose a scenario')
   expect(panel.dataset.onlineView).toBe('scenario')
-  const scenarioSearch = panel.querySelector('[data-online-scenario-search]')
-  scenarioSearch.value = 'Small'
-  scenarioSearch.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(panel.querySelector('[data-no-players]')).toBeNull()
-  panel.querySelector('[data-room-id="1"]').click()
+  await player.user.type(screen.getByRole('searchbox'), 'Small')
+  expect(player.findButton(/Alpha Map/u)).toBeNull()
+  expect(screen.getByRole('status').textContent).toBe('1 map')
+  await player.press(/Small Duel/u)
   expect(panel.dataset.onlineView).toBe('match')
 
   lobby.openScenarios()
-  panel.querySelector('[data-room-id="0"]').click()
+  await player.press(/Alpha Map/u)
   expect(command).toHaveBeenCalledWith(84, 0)
   lobby.update({ ...settled, onlineScenarioIndex: 0, selectedMap: 'Alpha Map' })
   expect(panel.dataset.onlineView).toBe('match')
 
   lobby.openScenarios()
-  expectEmptyCatalogueAfterLoading(lobby, panel, settled)
+  expectEmptyCatalogueAfterLoading(lobby, settled)
 })
 
-function expectEmptyCatalogueAfterLoading(lobby, panel, settled) {
+function expectEmptyCatalogueAfterLoading(lobby, settled) {
   const loading = {
     ...settled,
     onlineScenarioIndex: 0,
@@ -116,15 +121,13 @@ function expectEmptyCatalogueAfterLoading(lobby, panel, settled) {
   }
   lobby.update(loading)
   lobby.update(loading)
-  expect(panel.querySelector('.lobby-picker-empty')).toBeNull()
-  const notice = panel.querySelector('[data-online-scenario-loading]')
-  expect(notice.textContent).toBe('Loading scenarios…')
+  const emptyNotice = 'No maps match your filters.'
+  expect(screen.queryByText(emptyNotice)).toBeNull()
+  const notice = screen.getByText('Loading scenarios…')
   lobby.update({ ...loading, mapsLoading: false })
-  expect(panel.querySelector('[data-online-scenario-loading]')).toBeNull()
+  expect(screen.queryByText('Loading scenarios…')).toBeNull()
   expect(notice.isConnected).toBe(false)
-  expect(panel.querySelector('.lobby-picker-empty').textContent).toBe(
-    'No maps match your filters.',
-  )
+  expect(screen.getByText(emptyNotice)).toBeTruthy()
 }
 
 const fallbackMatch = {
@@ -160,9 +163,9 @@ const fallbackMatch = {
   onlineCheatsAllowed: true,
 }
 
-it('handles match host/guest controls, fallback scenario selection, timer, cheats, save and start', () => {
+it('handles match host/guest controls, fallback scenario selection, timer, cheats, save and start', async () => {
   vi.useFakeTimers()
-  const { panel, lobby, command } = setupMatchLobby('fr')
+  const { panel, player, lobby, command } = setupMatchLobby('fr')
 
   lobby.update(fallbackMatch)
   expect(command).toHaveBeenCalledWith(84, 5)
@@ -174,31 +177,30 @@ it('handles match host/guest controls, fallback scenario selection, timer, cheat
     onlineScenarioFits: true,
   }
   lobby.update(ready)
-  const factionSelect = panel.querySelector('[data-online-faction]')
-  factionSelect.value = '1'
-  factionSelect.dispatchEvent(new Event('change', { bubbles: true }))
+  const factionSelect = within(panel).getByDisplayValue('Château')
+  await chooseOption(await materialField('Ton château'), 'Tour')
   expect(command).toHaveBeenCalledWith(37, 1)
 
-  const cheatsBox = panel.querySelector('[data-online-cheats]')
-  cheatsBox.checked = false
-  cheatsBox.dispatchEvent(new Event('change', { bubbles: true }))
-  cheatsBox.checked = true
-  cheatsBox.dispatchEvent(new Event('change', { bubbles: true }))
+  const cheatsBox = screen.getByRole('checkbox', {
+    name: 'Autoriser la triche',
+  })
+  await player.user.click(cheatsBox)
+  await player.user.click(cheatsBox)
   expect(command).toHaveBeenCalledWith(97, 0)
   expect(command).toHaveBeenCalledWith(97, 1)
 
-  panel.querySelector('[data-room-action="classic"]').click()
+  await player.choose(panel, 'Vue classique')
   expect(panel.isConnected).toBe(false)
   command.mockClear()
-  factionSelect.dispatchEvent(new Event('change', { bubbles: true }))
-  cheatsBox.dispatchEvent(new Event('change', { bubbles: true }))
+  sendLateEvent(factionSelect, 'change')
+  sendLateEvent(cheatsBox, 'change')
   expect(command).not.toHaveBeenCalled()
   lobby.show()
   expect(panel.isConnected).toBe(true)
 
-  panel.querySelector('[data-room-action="timer"]').click()
+  await player.press(/^Chrono/u)
   expect(command).toHaveBeenCalledWith(79, 3)
-  panel.querySelector('[data-room-action="start"]').click()
+  await player.press('Commencer')
   expect(command).toHaveBeenCalledWith(22)
   vi.advanceTimersByTime(6100)
 
@@ -208,14 +210,12 @@ it('handles match host/guest controls, fallback scenario selection, timer, cheat
     onlineSaveAvailable: true,
     onlineCanResume: true,
   })
-  panel.querySelector('[data-room-action="save"]').click()
+  await player.choose(panel, 'Dernière sauvegarde en ligne')
   expect(command).toHaveBeenCalledWith(80)
-  expect(panel.querySelector('[data-room-action="start"]').textContent).toBe(
-    'Reprendre',
-  )
+  expect(player.button('Reprendre')).toBeTruthy()
 
   lobby.update({ ...ready, onlineTurnMinutes: 0, onlineLoading: false })
-  panel.querySelector('[data-room-action="timer"]').click()
+  await player.press(/^Chrono/u)
   expect(command).toHaveBeenCalledWith(79, 1)
 
   lobby.update({
@@ -257,7 +257,7 @@ it('waits while scenarios load and skips command when default scenario already m
 })
 
 it('keeps a fitting visible scenario and lists unnamed players as blank', () => {
-  const { panel, lobby, command } = setupMatchLobby('en')
+  const { lobby, command } = setupMatchLobby('en')
   lobby.update({
     ...fallbackMatch,
     onlinePlayers: ['Alice', null],
@@ -265,9 +265,7 @@ it('keeps a fitting visible scenario and lists unnamed players as blank', () => 
     onlineScenarioFits: true,
   })
   expect(command).not.toHaveBeenCalledWith(84, expect.anything())
-  const names = [...panel.querySelectorAll('li')].map(
-    (item) => item.textContent,
-  )
+  const names = screen.getAllByRole('listitem').map((item) => item.textContent)
   expect(names).toContain('')
 })
 

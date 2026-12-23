@@ -1,32 +1,216 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import {silenceTestAudio} from './silent-audio.mjs';
-for(const [kind,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage({viewport:{width:716,height:279},hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
-  await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
-  await page.route('**/market-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/marketplace.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};window.goonkAssetURLs=[{path:"Mods/foo/Content/Sprites/mithril.png",url:"/web/h3-theme/resource-ore.png"}];</script><script type=module src=/web/mobile.mjs></script>'}));
-  await page.goto('http://localhost/market-test?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(()=>{const m=document.createElement('button');m.id='game-menu-toggle';m.textContent='☰';document.querySelector('.mobile-brand').replaceWith(m);});
-  await page.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'market',turn:true,day:8,resources:[9999,9999,9999,9999,9999,9999,9999999,9999],resourceTypes:[{},{},{},{},{},{},{},{id:7,key:'mithril',name:'Mithril',icon:'mithril.png',scope:'foo'}],marketQuotes:[[0,1,10,1],[6,5,5000,1],[7,0,2,1]]}})));await page.waitForSelector('.market-page:not([hidden])');
-  for(const size of [{width:716,height:279},{width:568,height:320},{width:844,height:390},{width:360,height:659}]){
-   await page.setViewportSize(size);await page.waitForTimeout(120);
-   if(size.width<size.height){const top=await page.locator('.mobile-top').boundingBox(),market=await page.locator('.market-page').boundingBox();assert(top.y<market.y&&top.y+top.height<=market.y+1,'Kingdom header stays above portrait marketplace');}
-   const cells=await page.locator('.market-grid[data-side=give] button').evaluateAll(nodes=>nodes.map(e=>{const label=e.querySelector('span'),value=e.querySelector('small'),r=document.createRange();r.selectNodeContents(label);const v=document.createRange();v.selectNodeContents(value);return {box:e.getBoundingClientRect().toJSON(),label:label.getBoundingClientRect().toJSON(),text:r.getBoundingClientRect().toJSON(),value:v.getBoundingClientRect().toJSON(),quantity:value.textContent};}));
-   for(const cell of cells){assert(cell.box.width>=44&&cell.box.height>=44);assert(cell.text.y>=cell.box.y&&cell.value.bottom<=cell.box.bottom,'Labels and quantities remain inside their tile '+JSON.stringify({size,cell}));assert(cell.text.right<=cell.box.right&&cell.value.right<=cell.box.right,'Complete text fits '+JSON.stringify({size,cell}));assert(cell.text.bottom<=cell.value.y,'Label never overlaps quantity '+JSON.stringify({size,cell}));if(size.width>size.height)assert(Math.abs((cell.label.left+cell.label.right)/2-(cell.value.left+cell.value.right)/2)<1,'Name and quantity share their center axis');}
-   assert.equal(cells[6].quantity,'9 999 999','Marketplace gold keeps all digits with spaces');
-   for(const id of ['trade','close']){const r=await page.locator('[data-market='+id+']').boundingBox();assert(r.y>=0&&r.y+r.height<=size.height,'Actions remain visible '+JSON.stringify({size,id,r}));}
-   if(size.width===716)await page.screenshot({path:'/tmp/marketplace-'+kind+'.png'});
-  }
-  await page.locator('.market-grid[data-side=give] [data-resource-id="6"]').click();await page.locator('.market-grid[data-side=receive] [data-resource-id="5"]').click();
-  await page.locator('.market-stepper input').fill('3');
-  const summary=page.locator('.market-total');assert.deepEqual(await summary.locator('.market-total-value').allTextContents(),['15 000','3']);assert.equal(await summary.locator('img').count(),2);assert.match(await summary.getAttribute('aria-label'),/15 000 Gold → 3 Gems/);
-  await page.waitForFunction(()=>[...document.querySelectorAll('.market-total img')].every(i=>i.complete&&i.naturalWidth>0));
-  assert((await summary.locator('img').nth(0).getAttribute('src')).includes('resource-gold.png'));assert((await summary.locator('img').nth(1).getAttribute('src')).includes('resource-gems.png'));
-  await page.evaluate(()=>window.summaryIcon=document.querySelector('.market-total img'));await page.locator('[data-market=plus]').click();assert(await page.evaluate(()=>summaryIcon===document.querySelector('.market-total img')),'Quantity changes preserve decoded icon nodes');
-  for(const language of ['fr','en']){await page.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);for(const size of [{width:360,height:659},{width:716,height:279}]){await page.setViewportSize(size);await page.waitForTimeout(100);const fit=await summary.evaluate(e=>({w:e.clientWidth,sw:e.scrollWidth,h:e.clientHeight,sh:e.scrollHeight}));assert(fit.sw<=fit.w+1&&fit.sh<=fit.h+1,'Icon exchange summary fits '+JSON.stringify({language,size,fit}));assert.equal(await summary.locator('img').nth(0).getAttribute('alt'),language==='fr'?'Or':'Gold');assert.equal(await summary.locator('img').nth(1).getAttribute('alt'),language==='fr'?'Gemmes':'Gems');await page.screenshot({path:'/tmp/market-summary-'+kind+'-'+language+'-'+size.width+'.png'});}}
-  await page.locator('.market-grid[data-side=receive] [data-resource-id="0"]').click();await page.locator('.market-grid[data-side=give] [data-resource-id="7"]').click();assert((await summary.locator('img').first().getAttribute('src')).includes('resource-ore.png'),'Modded resource summary uses its registered icon');
-  assert.deepEqual(errors,[]);console.log('PASS',kind,'marketplace resource labels, aligned quantities, full gold and fixed actions');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  boxesOverlap,
+  colourSpread,
+  elementReference,
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
+
+const landscapes = [
+  { width: 716, height: 279 },
+  { width: 568, height: 320 },
+  { width: 844, height: 390 },
+]
+const portrait = { width: 360, height: 659 }
+const registeredIcon =
+  '<script>window.goonkAssetURLs=[{path:"Mods/foo/Content/Sprites/mithril.png",url:"/web/h3-theme/resource-ore.png"}]</script>'
+const mithril = {
+  id: 7,
+  key: 'mithril',
+  name: 'Mithril',
+  icon: 'mithril.png',
+  scope: 'foo',
 }
+const market = {
+  mode: 'market',
+  turn: true,
+  day: 8,
+  resources: [9999, 9999, 9999, 9999, 9999, 9999, 9999999, 9999],
+  resourceTypes: [{}, {}, {}, {}, {}, {}, {}, mithril],
+  marketQuotes: [
+    [0, 1, 10, 1],
+    [6, 5, 5000, 1],
+    [7, 0, 2, 1],
+  ],
+}
+const languages = {
+  fr: {
+    dialog: 'Marché',
+    give: 'Tu donnes',
+    receive: 'Tu reçois',
+    names: 'Bois Mercure Minerai Soufre Cristaux Gemmes Or Mithril'.split(' '),
+    short: '9,9k',
+    kingdom: 'Ressources du royaume',
+    trade: 'Échanger',
+    close: 'Fermer',
+    lots: 'Lots',
+    more: 'Plus de lots',
+  },
+  en: {
+    dialog: 'Marketplace',
+    give: 'You give',
+    receive: 'You receive',
+    names: 'Wood Mercury Ore Sulfur Crystal Gems Gold Mithril'.split(' '),
+    short: '9.9k',
+    kingdom: 'Kingdom resources',
+    trade: 'Exchange',
+    close: 'Close',
+    lots: 'Lots',
+    more: 'More lots',
+  },
+}
+
+function marketControls(page, words) {
+  const dialog = page.getByRole('dialog', { name: words.dialog })
+  const side = (name) => dialog.getByRole('region', { name })
+  return {
+    dialog,
+    offer: (name) =>
+      side(words.give).getByRole('button', { name: new RegExp(`^${name} · `) }),
+    request: (name) =>
+      side(words.receive).getByRole('button', { name, exact: true }),
+    button: (name) => dialog.getByRole('button', { name, exact: true }),
+    summary: dialog.getByRole('status'),
+  }
+}
+
+async function checkOffer(controls, words, name, message) {
+  const tile = controls.offer(name)
+  const quantity = name === words.names[6] ? '9 999 999' : words.short
+  await tile.tap({ trial: true })
+  const box = await visibleBox(tile, message)
+  const label = await visibleBox(tile.getByText(name, { exact: true }), message)
+  const value = await visibleBox(
+    tile.getByText(quantity, { exact: true }),
+    message,
+  )
+  assert(box.width >= 44 && box.height >= 44, 'Touch target: ' + message)
+  assertInside(label, box, 'The name stays in its tile: ' + message)
+  assertInside(value, box, 'The quantity stays in its tile: ' + message)
+  assert(label.bottom <= value.y, 'The name clears the quantity: ' + message)
+  assert(
+    Math.abs(label.x - value.x) < 1,
+    'Name and quantity share their left edge: ' + message,
+  )
+}
+
+async function checkLayout(page, words, size) {
+  const controls = marketControls(page, words)
+  const message = JSON.stringify(size)
+  await page.setViewportSize(size)
+  const frame = { x: 0, y: 0, ...size }
+  await eventually(
+    () => controls.dialog.boundingBox(),
+    (box) => box.x + box.width <= size.width && box.height <= size.height,
+    'The marketplace follows the viewport',
+  )
+  if (size.width < size.height) {
+    const kingdom = await visibleBox(
+      page.getByRole('list', { name: words.kingdom }),
+      message,
+    )
+    const dialog = await visibleBox(controls.dialog, message)
+    assert(kingdom.bottom <= dialog.y + 1, 'Kingdom resources stay above')
+  }
+  for (const name of words.names)
+    await checkOffer(controls, words, name, name + ' ' + message)
+  for (const name of [words.trade, words.close])
+    assertInside(
+      await visibleBox(controls.button(name), message),
+      frame,
+      name + ' remains visible ' + message,
+    )
+}
+
+async function checkSummaryFit(page, controls, size, resources) {
+  await page.setViewportSize(size)
+  const summary = await visibleBox(controls.summary, 'The summary is shown')
+  assertInside(summary, { x: 0, y: 0, ...size }, 'The summary fits the screen')
+  const parts = []
+  for (const name of resources) {
+    const icon = controls.summary.getByRole('img', { name, exact: true })
+    parts.push(await visibleBox(icon, name))
+  }
+  for (const amount of ['20 000', '4'])
+    parts.push(
+      await visibleBox(controls.summary.getByText(amount, { exact: true })),
+    )
+  for (const part of parts)
+    assertInside(part, summary, 'The exchange stays in its summary')
+  for (const [index, part] of parts.entries())
+    for (const other of parts.slice(index + 1))
+      assert(!boxesOverlap(part, other), 'Icons and amounts stay apart')
+}
+
+async function checkExchange(page, words) {
+  const controls = marketControls(page, words)
+  const [gold, gems] = [words.names[6], words.names[5]]
+  const icon = (name) =>
+    controls.summary.getByRole('img', { name, exact: true })
+  await controls.offer(gold).tap()
+  await controls.request(gems).tap()
+  await controls.dialog.getByRole('spinbutton', { name: words.lots }).fill('3')
+  await controls.summary.getByText('15 000', { exact: true }).waitFor()
+  await controls.summary.getByText('3', { exact: true }).waitFor()
+  assert.match(
+    await controls.summary.getAttribute('aria-label'),
+    new RegExp(`15 000 ${gold} → 3 ${gems}`),
+  )
+  assert.equal(await controls.summary.getByRole('img').count(), 2)
+  for (const [name, file] of [
+    [gold, 'resource-gold.png'],
+    [gems, 'resource-gems.png'],
+  ]) {
+    assert((await icon(name).getAttribute('src')).includes(file), file)
+    assert(
+      (await colourSpread(icon(name))) > 10,
+      'The icon is painted: ' + file,
+    )
+  }
+  const before = await elementReference(icon(gold))
+  await controls.button(words.more).tap()
+  await controls.summary.getByText('20 000', { exact: true }).waitFor()
+  assert.equal(
+    await elementReference(icon(gold)),
+    before,
+    'Quantity changes keep the decoded icon',
+  )
+  for (const size of [portrait, landscapes[0]])
+    await checkSummaryFit(page, controls, size, [gold, gems])
+  await controls.request(words.names[0]).tap()
+  await controls.offer(words.names[7]).tap()
+  assert(
+    (await icon(words.names[7]).getAttribute('src')).includes(
+      'resource-ore.png',
+    ),
+    'A resource added by a mod uses its registered icon',
+  )
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const [language, words] of Object.entries(languages)) {
+    const page = await browser.newPage({
+      viewport: landscapes[0],
+      hasTouch: true,
+      storageState: savedLanguage(language),
+    })
+    const bridge = await openEngineBridge(page, { markup: registeredIcon })
+    await bridge.replace(market)
+    for (const size of [...landscapes, portrait])
+      await checkLayout(page, words, size)
+    await checkExchange(page, words)
+    assert.deepEqual(bridge.errors, [])
+    await page.close()
+    console.log(
+      'PASS',
+      name,
+      language,
+      'market tiles, full gold, fixed actions and exchange summary',
+    )
+  }
+})

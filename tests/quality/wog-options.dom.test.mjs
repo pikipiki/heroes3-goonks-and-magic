@@ -1,8 +1,33 @@
+import { userEvent, waitFor, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { lobby, mountOptions } from './wog-options-dom-fixture.mjs'
 
-it('mounts options only while an editable lobby offers enough rules', () => {
+const choiceNames = { '-1': /^(?:Map|Carte)$/u, 1: /^(?:On|Oui)$/u }
+const user = userEvent.setup({
+  advanceTimers: (delay) =>
+    vi.isFakeTimers() ? vi.advanceTimersByTime(delay) : undefined,
+})
+const rule = (view, name) =>
+  within(view.form()).getByText(name, { selector: 'legend' }).parentElement
+const missingRule = (view, name) =>
+  within(view.form()).queryByText(name, { selector: 'legend' })
+const choice = (view, name, value) =>
+  within(rule(view, name)).getByLabelText(choiceNames[value] ?? value)
+const choose = (view, name, value) => user.click(choice(view, name, value))
+const modeRule = 'Map rule selection'
+const redrawnUnchecked = (radio) =>
+  waitFor(() =>
+    expect(radio.parentElement.classList.contains('Mui-checked')).toBe(false),
+  )
+const openOptions = (view) =>
+  user.click(within(view.menu).getByRole('button', { name: 'Options WoG' }))
+const status = (view) =>
+  within(view.form()).getByRole('status', { hidden: true }).textContent
+const ruleCount = (view) =>
+  within(view.form()).getAllByRole('radiogroup', { hidden: true }).length
+
+it('mounts options only while an editable lobby offers enough rules', async () => {
   const view = mountOptions()
   view.options.observe({ mode: 'map' })
   view.options.update({ mode: 'map' })
@@ -12,16 +37,11 @@ it('mounts options only while an editable lobby offers enough rules', () => {
   expect(view.form()).toBeNull()
   view.options.update(lobby())
   expect(view.form().hidden).toBe(false)
-  expect(
-    view.form().querySelector('[data-ui-accordion-label]').textContent,
-  ).toBe('Options WoG')
-  expect(view.form().querySelectorAll('fieldset')).toHaveLength(6)
-  expect(view.form().querySelector('legend').textContent).toBe('Commanders')
-  expect(view.input(0, 1).checked).toBe(true)
-  expect(view.input(2, -1).checked).toBe(true)
-  expect(view.form().querySelector('[role=status]').textContent).toBe(
-    'Options up to date.',
-  )
+  await openOptions(view)
+  expect(ruleCount(view)).toBe(6)
+  expect(choice(view, 'Commanders', 1).checked).toBe(true)
+  expect(choice(view, 'WoG map replacements', -1).checked).toBe(true)
+  expect(status(view)).toBe('Options up to date.')
   expect(view.form().getAttribute('aria-busy')).toBe('false')
   const originalForm = view.form()
   view.options.update({ mode: 'map' })
@@ -30,61 +50,59 @@ it('mounts options only while an editable lobby offers enough rules', () => {
   view.options.update(lobby())
   expect(view.form()).not.toBe(originalForm)
   const choices = Array(92).fill(-1)
-  const firstOption = view.input(0, 1)
+  const firstOption = choice(view, 'Commanders', 1)
   view.options.update(lobby(choices))
-  expect(view.input(0, 1)).toBe(firstOption)
-  expect(
-    view.input(81, 1).closest('fieldset').querySelector('legend').textContent,
-  ).toBe('Depleting mines')
-  expect(
-    view.input(73, 4).closest('fieldset').querySelectorAll('input'),
-  ).toHaveLength(7)
-  view.choose(73, 4)
+  expect(choice(view, 'Commanders', 1)).toBe(firstOption)
+  expect(choice(view, 'Depleting mines', 1).dataset.wogOption).toBe('81')
+  const modes = rule(view, modeRule)
+  expect(within(modes).getAllByRole('radio', { hidden: true })).toHaveLength(7)
+  await openOptions(view)
+  await choose(view, modeRule, 'Two from selection')
   expect(view.command).toHaveBeenLastCalledWith(109, 73, 4)
   view.options.observe(lobby(choices.with(73, 4)))
   view.options.update(lobby(choices.with(73, 4)))
-  expect(view.input(73, 4).checked).toBe(true)
+  expect(choice(view, modeRule, 'Two from selection').checked).toBe(true)
   view.options.update(lobby())
-  expect(view.form().querySelectorAll('fieldset')).toHaveLength(6)
-  expect(view.input(0, 1)).toBe(firstOption)
-  expect(view.input(73, 4)).toBeNull()
+  expect(ruleCount(view)).toBe(6)
+  expect(choice(view, 'Commanders', 1)).toBe(firstOption)
+  expect(missingRule(view, modeRule)).toBeNull()
 })
 
-it('applies a rule, waits for the engine and confirms it', () => {
+it('applies a rule, waits for the engine and confirms it', async () => {
   const view = mountOptions()
   view.options.update(lobby())
-  view.choose(1, 1)
+  await openOptions(view)
+  await choose(view, 'Troop experience', 1)
   expect(view.command).toHaveBeenCalledWith(109, 1, 1)
   expect(view.onChange).toHaveBeenCalledOnce()
   expect(view.options.pending).toBe(true)
-  view.choose(2, 0)
+  await choose(view, 'WoG map replacements', 'Off')
   expect(view.command).toHaveBeenCalledOnce()
   view.options.update(lobby())
-  expect(view.input(1, 1).checked).toBe(true)
-  expect(view.input(1, 1).disabled).toBe(true)
-  expect(view.form().querySelector('[role=status]').textContent).toBe(
-    'Applying setting…',
-  )
+  expect(choice(view, 'Troop experience', 1).checked).toBe(true)
+  expect(choice(view, 'Troop experience', 1).disabled).toBe(true)
+  expect(status(view)).toBe('Applying setting…')
   expect(view.form().getAttribute('aria-busy')).toBe('true')
   view.options.observe(lobby())
   expect(view.options.pending).toBe(true)
   view.options.observe(lobby([1, 1, -1, 1, 0, 1]))
   expect(view.options.pending).toBe(false)
   view.options.update(lobby([1, 1, -1, 1, 0, 1]))
-  expect(view.input(1, 1).disabled).toBe(false)
+  expect(choice(view, 'Troop experience', 1).disabled).toBe(false)
   const stray = document.createElement('input')
   view.form().append(stray)
-  stray.dispatchEvent(new Event('change', { bubbles: true }))
+  await user.type(stray, 'note')
+  await user.tab()
   view.options.update(
     lobby(undefined, { lobbyReady: false, wogOptions: [1, 1, -1, 1, 0, 1] }),
   )
-  view.input(0, 1).dispatchEvent(new Event('change', { bubbles: true }))
+  await choose(view, 'Commanders', 'Off')
   expect(view.command).toHaveBeenCalledOnce()
   view.options.update(lobby([1, 1, -1, 1, 0, 1]), true)
-  expect(view.input(0, 1).disabled).toBe(true)
+  expect(choice(view, 'Commanders', 1).disabled).toBe(true)
 })
 
-it('offers the three machine skills independently in French and English', () => {
+it('offers the three machine skills independently in French and English', async () => {
   const view = mountOptions()
   const choices = Array(35).fill(-1)
   const expected = [
@@ -99,14 +117,12 @@ it('offers the three machine skills independently in French and English', () => 
   ]) {
     localeSession.language = language
     view.options.update(lobby(choices))
+    if (column === 0) await openOptions(view)
     for (const [offset, captions] of expected.entries()) {
       const index = 32 + offset
-      expect(view.input(index, -1).checked).toBe(true)
-      expect(
-        view.input(index, -1).closest('fieldset').querySelector('legend')
-          .textContent,
-      ).toBe(captions[column])
-      view.choose(index, 1)
+      const caption = captions[column]
+      expect(choice(view, caption, -1).checked).toBe(true)
+      await choose(view, caption, 1)
       expect(view.command).toHaveBeenLastCalledWith(109, index, 1)
       const acknowledged = [...choices]
       acknowledged[index] = 1
@@ -116,58 +132,49 @@ it('offers the three machine skills independently in French and English', () => 
   }
 })
 
-it('offers the companion only when the engine supports that choice', () => {
+it('offers the companion only when the engine supports that choice', async () => {
   const view = mountOptions()
   view.options.update(lobby(Array(35).fill(-1)))
-  expect(view.input(35, 1)).toBeNull()
+  expect(missingRule(view, 'Hero companions')).toBeNull()
   view.options.update(lobby(Array(36).fill(-1)))
-  expect(
-    view.input(35, 1).closest('fieldset').querySelector('legend').textContent,
-  ).toBe('Hero companions')
+  expect(rule(view, 'Hero companions')).toBeTruthy()
   localeSession.language = 'fr'
   view.options.update(lobby(Array(36).fill(-1)))
-  const option = view.input(35, 1)
-  expect(option.closest('fieldset').hidden).toBe(false)
-  expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
-    'Compagnons des héros',
-  )
-  view.choose(35, 1)
+  await openOptions(view)
+  expect(rule(view, 'Compagnons des héros').hidden).toBe(false)
+  await choose(view, 'Compagnons des héros', 1)
   expect(view.command).toHaveBeenLastCalledWith(109, 35, 1)
 })
 
-it('offers spell training separately from Advanced Classes promotions', () => {
+it('offers spell training separately from Advanced Classes promotions', async () => {
   const view = mountOptions()
   view.options.update(lobby(Array(72).fill(-1)))
-  expect(view.input(72, 1)).toBeNull()
+  expect(ruleCount(view)).toBe(72)
+  expect(missingRule(view, 'Spell training')).toBeNull()
   localeSession.language = 'fr'
   view.options.update(lobby(Array(73).fill(-1)))
-  const option = view.input(72, 1)
-  expect(option.closest('fieldset').hidden).toBe(false)
-  expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
-    'Entraînement des sorts',
-  )
-  expect(view.input(72, -1).checked).toBe(true)
-  view.choose(72, 1)
+  await openOptions(view)
+  expect(rule(view, 'Entraînement des sorts').hidden).toBe(false)
+  expect(choice(view, 'Entraînement des sorts', -1).checked).toBe(true)
+  await choose(view, 'Entraînement des sorts', 1)
   expect(view.command).toHaveBeenLastCalledWith(109, 72, 1)
-  expect(view.input(71, -1).checked).toBe(true)
+  expect(choice(view, 'Promotions d’Advanced Classes', -1).checked).toBe(true)
 })
 
-it('offers purchasable machine levels as an independent engine option', () => {
+it('offers purchasable machine levels as an independent engine option', async () => {
   const view = mountOptions()
   view.options.update(lobby(Array(36).fill(-1)))
-  expect(view.input(36, 1)).toBeNull()
+  expect(ruleCount(view)).toBe(36)
+  expect(missingRule(view, 'War machine upgrades')).toBeNull()
   localeSession.language = 'fr'
   view.options.update(lobby(Array(37).fill(-1)))
-  const option = view.input(36, 1)
-  expect(option.closest('fieldset').hidden).toBe(false)
-  expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
-    'Niveaux des machines de guerre',
-  )
-  view.choose(36, 1)
+  await openOptions(view)
+  expect(rule(view, 'Niveaux des machines de guerre').hidden).toBe(false)
+  await choose(view, 'Niveaux des machines de guerre', 1)
   expect(view.command).toHaveBeenLastCalledWith(109, 36, 1)
 })
 
-it('offers the adventure rules only when supported by the engine', () => {
+it('offers the adventure rules only when supported by the engine', async () => {
   const view = mountOptions()
   const labels = [
     'Héros au niveau 5 au départ',
@@ -189,11 +196,10 @@ it('offers the adventure rules only when supported by the engine', () => {
   for (const [offset, label] of labels.entries()) {
     const index = 37 + offset
     view.options.update(lobby(Array(index).fill(-1)))
-    expect(view.input(index, 1)).toBeNull()
+    expect(missingRule(view, label)).toBeNull()
+    if (offset === 0) await openOptions(view)
     view.options.update(lobby(Array(index + 1).fill(-1)))
-    const field = view.input(index, 1).closest('fieldset')
-    expect(field.querySelector('legend').textContent).toBe(label)
-    view.choose(index, 1)
+    await choose(view, label, 1)
     expect(view.command).toHaveBeenLastCalledWith(109, index, 1)
     const acknowledged = Array(index + 1).fill(-1)
     acknowledged[index] = 1
@@ -201,44 +207,39 @@ it('offers the adventure rules only when supported by the engine', () => {
   }
 })
 
-it('reports an unconfirmed rule after ten seconds, in French', () => {
+it('reports an unconfirmed rule after ten seconds, in French', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   localeSession.language = 'fr'
   const view = mountOptions()
   view.options.update(lobby())
-  expect(view.form().querySelector('legend').textContent).toBe('Commandants')
-  expect(view.form().querySelector('.ui-radio-label').textContent).toBe('Carte')
-  expect(view.form().querySelector('[role=status]').textContent).toBe(
-    'Options à jour.',
-  )
-  view.choose(3, 0)
+  await openOptions(view)
+  expect(choice(view, 'Commandants', 'Carte')).toBeTruthy()
+  expect(status(view)).toBe('Options à jour.')
+  await choose(view, 'Deux constructions par jour', 'Non')
   view.options.update(lobby())
-  expect(view.form().querySelector('[role=status]').textContent).toBe(
-    'Application du réglage…',
-  )
+  expect(status(view)).toBe('Application du réglage…')
   vi.advanceTimersByTime(10000)
   expect(view.onChange).toHaveBeenCalledTimes(2)
   view.options.update(lobby())
-  expect(view.form().querySelector('[role=status]').textContent).toBe(
-    'Réglage non confirmé. Réessaie.',
-  )
+  expect(status(view)).toBe('Réglage non confirmé. Réessaie.')
   localeSession.language = 'en'
-  view.choose(3, 0)
+  await redrawnUnchecked(choice(view, 'Deux constructions par jour', 'Non'))
+  await choose(view, 'Deux constructions par jour', 'Non')
   vi.advanceTimersByTime(10000)
   view.options.update(lobby())
-  expect(view.form().querySelector('[role=status]').textContent).toBe(
-    'Setting was not confirmed. Please retry.',
-  )
-  expect(view.form().querySelector('legend').textContent).toBe('Commanders')
+  expect(status(view)).toBe('Setting was not confirmed. Please retry.')
+  expect(rule(view, 'Commanders')).toBeTruthy()
   view.options.observe({ mode: 'map' })
   expect(view.form()).toBeTruthy()
   view.options.update({ mode: 'map' })
   expect(view.form()).toBeNull()
   view.options.update(lobby())
-  expect(view.menu.querySelectorAll('.wog-options')).toHaveLength(1)
+  expect(
+    within(view.menu).getAllByRole('button', { name: 'Options WoG' }),
+  ).toHaveLength(1)
 })
 
-it('offers the enhanced secondary skills separately in English and French', () => {
+it('offers the enhanced secondary skills separately in English and French', async () => {
   const view = mountOptions()
   const choices = Array(69).fill(-1)
   const expected = [
@@ -257,7 +258,9 @@ it('offers the enhanced secondary skills separately in English and French', () =
   ]
 
   view.options.update(lobby(Array(60).fill(-1)))
-  expect(view.input(60, 1)).toBeNull()
+  expect(ruleCount(view)).toBe(60)
+  expect(missingRule(view, 'Enhanced Learning')).toBeTruthy()
+  expect(missingRule(view, 'Enhanced Navigation')).toBeNull()
   for (const [language, column] of [
     ['en', 0],
     ['fr', 1],
@@ -265,18 +268,21 @@ it('offers the enhanced secondary skills separately in English and French', () =
     localeSession.language = language
     view.options.update(lobby(choices))
     for (const [offset, captions] of expected.entries()) {
-      const field = view.input(57 + offset, -1).closest('fieldset')
-      expect(field.hidden).toBe(false)
-      expect(field.querySelector('legend').textContent).toBe(captions[column])
+      const caption = captions[column]
+      expect(rule(view, caption).hidden).toBe(false)
+      expect(choice(view, caption, -1).dataset.wogOption).toBe(
+        String(57 + offset),
+      )
     }
   }
 
-  view.choose(68, 1)
+  await openOptions(view)
+  await choose(view, 'Reconnaissance améliorée', 1)
   expect(view.command).toHaveBeenLastCalledWith(109, 68, 1)
   const acknowledged = [...choices]
   acknowledged[68] = 1
   view.options.observe(lobby(acknowledged))
   view.options.update(lobby(acknowledged))
-  expect(view.input(68, 1).checked).toBe(true)
-  expect(view.input(67, -1).checked).toBe(true)
+  expect(choice(view, 'Reconnaissance améliorée', 1).checked).toBe(true)
+  expect(choice(view, 'Œil d’aigle amélioré', -1).checked).toBe(true)
 })

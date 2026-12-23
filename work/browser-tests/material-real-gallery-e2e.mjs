@@ -1,24 +1,74 @@
-import {chromium,webkit} from 'playwright-core';
-import fs from 'node:fs';
-import path from 'node:path';
-import assert from 'node:assert/strict';
-import {silenceTestAudio} from './silent-audio.mjs';
-for(const [name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});
- try{
-  const page=await browser.newPage({viewport:{width:760,height:1000}});await silenceTestAudio(page);
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  // Serve the exact committed native screenshots locally before publication.
-  await page.route('https://cdn.jsdelivr.net/**/captures/*.jpg',route=>route.fulfill({path:path.resolve('docs/design-prototypes/material3/captures',new URL(route.request().url()).pathname.split('/').at(-1)),contentType:'image/jpeg'}));
-  await page.setContent('<!doctype html><meta charset=utf-8>'+fs.readFileSync('docs/design-prototypes/material3/prototypes.html','utf8'));
-  const data=await page.locator('#heroes-real-gallery').evaluate(r=>r.realCaptureGallery.data);
-  assert.equal(data.samples.length,96);
-  for(const screen of new Set(data.samples.map(s=>s.screen)))for(const viewport of ['360x640','320x568','640x360','568x280']){
-   await page.selectOption('[data-screen]',screen);await page.selectOption('[data-viewport]',viewport);
-   const images=await page.locator('#heroes-real-gallery img').evaluateAll(async nodes=>{await Promise.all(nodes.map(n=>n.decode()));return nodes.map(n=>({width:n.naturalWidth,height:n.naturalHeight,alt:n.alt}));});
-   const [width,height]=viewport.split('x').map(Number);
-   for(const image of images){assert.equal(image.width,width);assert.equal(image.height,height);assert(image.alt.includes('capture native'));}
-  }
-  assert.deepEqual(errors,[]);console.log('PASS',name,'96 genuine native images, screen/format selection and exact dimensions');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { forEachBrowser, eventually } from './engine-bridge-fixture.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const prototypes = path.resolve('docs/design-prototypes/material3')
+const gallery = await readFile(`${prototypes}/prototypes.html`, 'utf8')
+const formats = ['360x640', '320x568', '640x360', '568x280']
+const measure = `<button>Measure the captures</button><script>
+document.querySelector("body>button:last-of-type").onclick=async()=>{const root=document.querySelector("#heroes-real-gallery"),images=[...root.querySelectorAll("img")];await Promise.all(images.map(image=>image.decode()));reportCaptures({samples:root.realCaptureGallery.data.samples.length,images:images.map(({naturalWidth,naturalHeight,alt})=>({width:naturalWidth,height:naturalHeight,alt}))});};
+</script>`
+
+async function openGallery(browser) {
+  const page = await browser.newPage({ viewport: { width: 760, height: 1000 } })
+  const errors = []
+  const reports = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await silenceTestAudio(page)
+  await page.exposeFunction('reportCaptures', (report) => reports.push(report))
+  await page.route('https://cdn.jsdelivr.net/**/captures/*.jpg', (route) => {
+    const name = path.basename(new URL(route.request().url()).pathname)
+    return route.fulfill({
+      path: `${prototypes}/captures/${name}`,
+      contentType: 'image/jpeg',
+    })
+  })
+  await page.setContent(
+    `<!doctype html><meta charset=utf-8>${gallery}${measure}`,
+  )
+  return { page, errors, reports }
 }
+
+async function captures({ page, reports }) {
+  const seen = reports.length
+  await page.getByRole('button', { name: 'Measure the captures' }).click()
+  await eventually(
+    () => reports.length,
+    (count) => count === seen + 1,
+    'The captures are decoded',
+  )
+  return reports.at(-1)
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const scene = await openGallery(browser)
+  const { page } = scene
+  const screen = page.getByLabel('Écran du jeu')
+  const format = page.getByLabel('Format de l’écran')
+  const screens = await screen.getByRole('option').allTextContents()
+  assert(screens.length > 0, 'The gallery lists its screens')
+  let shown = 0
+  for (const label of screens)
+    for (const size of formats) {
+      await screen.selectOption({ label })
+      await format.selectOption(size)
+      const { samples, images } = await captures(scene)
+      assert.equal(samples, 96)
+      shown += images.length
+      const [width, height] = size.split('x').map(Number)
+      for (const image of images) {
+        assert.equal(image.width, width)
+        assert.equal(image.height, height)
+        assert(image.alt.includes('capture native'))
+      }
+    }
+  assert.equal(shown, 96, 'Every capture is shown once')
+  assert.deepEqual(scene.errors, [])
+  console.log(
+    'PASS',
+    name,
+    '96 genuine native images, screen/format selection and exact dimensions',
+  )
+})

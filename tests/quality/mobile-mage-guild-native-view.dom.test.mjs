@@ -1,5 +1,12 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  battlePlayer,
+  mobileScene,
+  mobileShell,
+} from './battle-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 let environment
@@ -19,10 +26,10 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('reparents the same native mage guild surface and restores it on the next town state', () => {
+it('reparents the same native mage guild surface and restores it on the next town state', async () => {
   const command = environment.runtime._vcmiMobileCommand
-  const mobile = document.querySelector('#mobile-app')
-  const scene = mobile.querySelector('#mobile-scene')
+  const mobile = mobileShell()
+  const scene = mobileScene()
   const sceneHome = scene.parentElement
   const townState = {
     mode: 'town',
@@ -45,28 +52,28 @@ it('reparents the same native mage guild surface and restores it on the next tow
   }
   sendState(townState, environment)
   command.mockClear()
-  mobile.querySelector('[data-ui=town-guild]').click()
+  await battlePlayer().pressMore('Guilde des mages')
   expect(command).toHaveBeenCalledExactlyOnceWith(39, 22, 0, 0, 0, 0)
   sendState(guildState, environment)
 
-  const guild = mobile.querySelector('.mobile-mage-guild')
-  expect(guild.querySelector('[data-guild-spell]').textContent).toContain(
-    'Projectile magique',
-  )
-  guild.querySelector('[data-guild-view]').click()
+  const guildView = () => screen.queryByLabelText('Tour de magie')
+  const guild = guildView()
+  const player = playerControls(guild)
+  const spell = () => player.findButton(/Projectile magique/u)
+  expect(spell()).not.toBeNull()
+  await player.press('Vue classique')
   expect(mobile.dataset.mageGuildView).toBe('classic')
-  expect(guild.querySelector('.mage-guild-native-viewport #mobile-scene')).toBe(
-    scene,
-  )
-  expect(guild.querySelector('[data-guild-spell]')).toBeNull()
+  expect(within(guild).getByLabelText('Scène de jeu tactile')).toBe(scene)
+  expect(scene.closest('.mage-guild-native-viewport')).not.toBeNull()
+  expect(spell()).toBeNull()
   expect(command).toHaveBeenCalledTimes(1)
 
-  guild.querySelector('[data-guild-close]').click()
+  await player.press('Fermer')
   expect(command).toHaveBeenLastCalledWith(0, 0, 0, 0, 0, 0)
   sendState(townState, environment)
   expect(scene.parentElement).toBe(sceneHome)
-  expect(mobile.querySelector('.mobile-mage-guild')).toBeNull()
+  expect(guildView()).toBeNull()
   sendState(guildState, environment)
   expect(mobile.dataset.mageGuildView).toBe('mobile')
-  expect(guild.querySelector('[data-guild-spell]')).not.toBeNull()
+  expect(spell()).not.toBeNull()
 })

@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import {
   heroesStone,
@@ -34,9 +35,12 @@ it('exports consistent Heroes UI control finish, typography tokens and component
   }
 })
 
+const game = () => screen.getByRole('region')
+const statusLine = () => screen.queryByRole('status')
+
 async function runInstallScenario(overrides = {}) {
   document.body.innerHTML =
-    '<div id="status"></div><div id="mobile-app" data-mode="menu"></div>'
+    '<div id="status" role="status"></div><div id="mobile-app" role="region" data-mode="menu"></div>'
   vi.resetModules()
   const syncMock =
     overrides.syncAssets ||
@@ -112,7 +116,7 @@ it('installs assets via locks, falls back to temporary mode on low quota or stor
   window.addEventListener('goonk-notice', notice)
   watchCallbacks[0]?.({})
   expect(notice).not.toHaveBeenCalled()
-  document.querySelector('#mobile-app').dataset.mode = 'map'
+  game().dataset.mode = 'map'
   watchCallbacks[0]?.({})
   expect(notice).toHaveBeenCalledOnce()
   expect(notice.mock.lastCall[0].detail).toMatch(/^Mise à jour prête/u)
@@ -172,7 +176,7 @@ it('retains a manifest fetch rejection for a native engine that starts later', a
   const failure = new TypeError('Load failed')
   manifest.reject(failure)
   await vi.waitFor(() =>
-    expect(document.querySelector('#status').textContent).toContain(
+    expect(statusLine().textContent).toContain(
       'Load failed — Recharge la page',
     ),
   )
@@ -235,14 +239,14 @@ it('handles missing status/toast nodes and rejected offline refresh callbacks', 
     },
   })
   await window.goonkAssetsReady
-  document.querySelector('#status').remove()
+  statusLine().remove()
   watchCallbacks[0]?.({})
-  document.querySelector('#mobile-app').dataset.mode = 'map'
+  game().dataset.mode = 'map'
   watchCallbacks[0]?.({})
 
   await runInstallScenario({
     fetch: async () => {
-      document.querySelector('#status')?.remove()
+      statusLine()?.remove()
       return { ok: false, status: 503 }
     },
   })

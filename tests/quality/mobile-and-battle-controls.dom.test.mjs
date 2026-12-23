@@ -5,6 +5,13 @@ import {
   configureMobileSource,
   createCanvasSizer,
 } from '../../web/mobile-render.mjs'
+import {
+  changeCanvasContext,
+  interruptPointer,
+  losePointerCapture,
+  sendCompatibilityClick,
+} from './browser-signal-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   document.body.innerHTML = ''
@@ -21,21 +28,7 @@ function stubRect(node, rect) {
   })
 }
 
-function firePointer(target, type, props = {}) {
-  const event = new Event(type, { bubbles: true, cancelable: true })
-  Object.assign(event, {
-    pointerId: 1,
-    button: 0,
-    isPrimary: true,
-    clientX: 30,
-    clientY: 20,
-    ...props,
-  })
-  target.dispatchEvent(event)
-  return event
-}
-
-it('protects battle control release, guards layout shift and suppresses compatibility clicks', () => {
+it('protects battle control release, guards layout shift and suppresses compatibility clicks', async () => {
   const root = document.createElement('div')
   root.dataset.mode = 'battle'
   const nav = document.createElement('nav')
@@ -66,47 +59,54 @@ it('protects battle control release, guards layout shift and suppresses compatib
   })
   const guard = protectBattleControls(root)
 
-  firePointer(button, 'pointerdown')
-  firePointer(button, 'pointerup', { pointerId: 99 })
-  firePointer(button, 'pointerup')
+  const user = setupUser()
+  const fingers = touchGestures(user, button)
+  const outside = touchGestures(user, document.body)
+  await fingers.press(30, 20)
+  await outside.press(200, 200, 'TouchB')
+  await fingers.release(30, 20, 'TouchB')
+  expect(clicked).toBe(0)
+  await fingers.release(30, 20)
   expect(clicked).toBe(1)
 
-  const compat = new MouseEvent('click', {
-    bubbles: true,
-    cancelable: true,
-    detail: 1,
-  })
-  button.dispatchEvent(compat)
-  expect(compat.defaultPrevented).toBe(true)
+  expect(sendCompatibilityClick(button)).toBe(false)
   expect(clicked).toBe(1)
 
-  const secondary = firePointer(button, 'pointerdown', { isPrimary: false })
-  expect(secondary.defaultPrevented).toBe(true)
+  const presses = vi.fn()
+  window.addEventListener('pointerdown', presses, { capture: true })
+  await fingers.press(30, 20)
+  await fingers.press(30, 20, 'TouchB')
+  window.removeEventListener('pointerdown', presses, { capture: true })
+  const [, [secondPress]] = presses.mock.calls
+  expect(secondPress.isPrimary).toBe(false)
+  expect(secondPress.defaultPrevented).toBe(true)
+  await fingers.release(30, 20)
+  await fingers.release(30, 20, 'TouchB')
+  expect(clicked).toBe(1)
 
-  firePointer(button, 'pointerdown', { button: 2 })
-  firePointer(button, 'pointerdown')
-  firePointer(button, 'pointercancel', { pointerId: 99 })
-  firePointer(button, 'pointercancel', { pointerId: 1 })
-  firePointer(button, 'pointerdown')
-  firePointer(button, 'lostpointercapture', { pointerId: 99 })
-  firePointer(button, 'lostpointercapture', { pointerId: 1 })
+  await user.pointer({ keys: '[MouseRight]', target: button })
+  for (const interrupt of [interruptPointer, losePointerCapture]) {
+    const contact = await fingers.press(30, 20)
+    interrupt(button, contact + 1)
+    interrupt(button, contact)
+    await fingers.release(30, 20)
+  }
+  expect(clicked).toBe(1)
 
-  firePointer(button, 'pointerdown')
+  await fingers.press(30, 20)
   root.dataset.sheet = 'army'
-  firePointer(button, 'pointerup')
+  await fingers.release(30, 20)
   expect(clicked).toBe(1)
 
   button.hasPointerCapture = vi.fn(() => false)
-  firePointer(button, 'pointerdown')
-  firePointer(button, 'pointerup', { clientX: 500 })
+  await fingers.press(30, 20)
+  await fingers.release(500, 20)
   expect(clicked).toBe(1)
 
   root.dataset.mode = 'map'
-  firePointer(button, 'pointerdown')
+  await fingers.press(30, 20)
   guard.cancel()
-  expect(
-    document.head.querySelector('link[href*="battle-controls.css"]'),
-  ).not.toBeNull()
+  expect(document.head.lastElementChild.href).toMatch(/battle-controls\.css$/u)
 })
 
 it('detects mobile layout, configures preserveDrawingBuffer and settles canvas sizing', () => {
@@ -155,18 +155,16 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
   })
   expect(rawGetContext).toHaveBeenNthCalledWith(2, '2d', { alpha: true })
 
-  const lostEvent = new Event('webglcontextlost', { cancelable: true })
-  canvas.dispatchEvent(lostEvent)
-  expect(lostEvent.defaultPrevented).toBe(true)
+  expect(changeCanvasContext(canvas, 'lost')).toBe(false)
 
   const resizeSpy = vi.fn(() => {
     throw new Error('resize')
   })
   window.Module = { _vcmiOnCanvasResize: resizeSpy }
-  canvas.dispatchEvent(new Event('webglcontextrestored'))
+  changeCanvasContext(canvas, 'restored')
   expect(resizeSpy).toHaveBeenCalledTimes(1)
   delete window.Module
-  canvas.dispatchEvent(new Event('webglcontextrestored'))
+  changeCanvasContext(canvas, 'restored')
 
   const bareCanvas = { getContext: vi.fn() }
   configureMobileSource(bareCanvas, true)

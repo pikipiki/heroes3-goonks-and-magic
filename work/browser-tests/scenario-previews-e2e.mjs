@@ -25,7 +25,7 @@ const styles = [
 ]
 const markup = `<div id="mobile-app" style="display:block"><div id="menu"></div></div><script type="module">
 import{createLobbyChoices}from"/web/lobby-choices.mjs";
-Object.assign(globalThis.Module??={},{_vcmiMobilePreviewMap(){reportEngineCall("native-preview",[]);throw Error("Catalogue browsing must never parse a native map");}});
+Object.assign(globalThis.Module??={},{lengthBytesUTF8:text=>text.length,stringToUTF8(){},_malloc:()=>8,_free(){},_vcmiMobilePreviewMap(){reportEngineCall("native-preview",[]);throw Error("Catalogue browsing must never parse a native map");}});
 const menu=document.querySelector("#menu");let choices,state;
 addEventListener("goonk-state",event=>{state=event.detail;if(!choices){
 const label=document.createElement("label"),select=document.createElement("select");select.id="mobile-map-select";
@@ -87,16 +87,37 @@ async function checkThumbnails(page, cards, name) {
   }
 }
 
-await forEachBrowser(async ({ name, browser }) => {
+async function openCatalogue(browser, state) {
   const page = await browser.newPage({
     viewport: sizes[0],
     hasTouch: true,
     storageState: savedLanguage('fr'),
   })
   const bridge = await openEngineBridge(page, { styles, modules: [], markup })
-  await bridge.replace(lobby)
+  await bridge.replace(state)
   await page.getByRole('button', { name: /003-GOONKS-WOG/ }).click()
-  const dialog = page.getByRole('dialog')
+  return { page, bridge, dialog: page.getByRole('dialog') }
+}
+
+async function checkUnlistedMap(browser) {
+  const unlisted = { ...lobby.maps[0], path: 'Maps/CARTE-AJOUTEE.h3m' }
+  const { page, bridge, dialog } = await openCatalogue(browser, {
+    ...lobby,
+    maps: [...lobby.maps, { ...unlisted, index: lobby.maps.length }],
+  })
+  await dialog.getByRole('searchbox').fill('CARTE-AJOUTEE')
+  const card = dialog.getByRole('group').getByRole('button')
+  await card.getByRole('img', { name: 'Aperçu indisponible' }).waitFor()
+  assert.equal(await card.count(), 1)
+  await bridge.settle()
+  assert.deepEqual(bridge.recorded('native-preview'), [])
+  assert.deepEqual(bridge.errors, [])
+  await page.close()
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  await checkUnlistedMap(browser)
+  const { page, bridge, dialog } = await openCatalogue(browser, lobby)
   const cards = dialog.getByRole('group').getByRole('button')
   const ready = cards.getByRole('img', {
     name: 'Aperçu du terrain de la carte',

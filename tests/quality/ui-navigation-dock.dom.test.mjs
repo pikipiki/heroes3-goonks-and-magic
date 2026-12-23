@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import {
   placeMithrilAction,
@@ -11,6 +12,9 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const named = (name) => screen.queryByRole('button', { name })
+const moreButton = () => named('More actions')
+
 function mapApp(navMarkup) {
   const app = document.createElement('div')
   app.id = 'mobile-app'
@@ -19,7 +23,7 @@ function mapApp(navMarkup) {
   Object.defineProperty(app, 'clientHeight', { value: 844 })
   app.innerHTML = `<nav class="mobile-nav">${navMarkup}</nav>`
   document.body.append(app)
-  return app.querySelector('nav')
+  return app.firstElementChild
 }
 
 it('docks the map navigation around Mithril even when a kept action is missing', () => {
@@ -27,9 +31,9 @@ it('docks the map navigation around Mithril even when a kept action is missing',
     '<button data-ui="move">Move</button><button data-ui="endturn">End</button><button data-mithril-open>M</button><button data-ui="heroes">Heroes</button>',
   )
   useNavigation(nav)
-  const more = nav.querySelector(':scope>.ui-overflow-trigger')
-  expect(more).not.toBeNull()
-  expect(nav.querySelector('[data-ui=towns]')).toBeNull()
+  const more = moreButton()
+  expect(more.parentElement).toBe(nav)
+  expect(named('Towns')).toBeNull()
   expect(more.previousElementSibling.dataset.ui).toBe('endturn')
 })
 
@@ -39,7 +43,7 @@ it('docks a crowded map navigation and unfolds a short one', () => {
   )
   useNavigation(crowded)
   expect(crowded.classList.contains('ui-action-dock')).toBe(true)
-  for (const button of [...crowded.querySelectorAll(':scope>button')].slice(2))
+  for (const button of within(crowded).getAllByRole('button').slice(2))
     button.remove()
   crowded.append(document.createElement('span'))
   const hidden = document.createElement('button')
@@ -49,14 +53,16 @@ it('docks a crowded map navigation and unfolds a short one', () => {
   expect(crowded.classList.contains('ui-action-dock')).toBe(false)
 })
 
-it('ignores other keys in a tab group', () => {
+it('ignores other keys in a tab group', async () => {
   const group = document.createElement('div')
   group.innerHTML =
     '<button aria-pressed="true">One</button><button aria-pressed="false">Two</button>'
   document.body.append(group)
   useTabs(group, 'button')
-  const [first, second] = group.querySelectorAll('button')
-  first.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }))
+  const [first, second] = group.children
+  first.focus()
+  await userEvent.keyboard('a')
+  expect(document.activeElement).toBe(first)
   expect(second.tabIndex).toBe(-1)
 })
 
@@ -74,22 +80,19 @@ it('keeps the Mithril action in the navigation while the overlap lasts', () => {
     width: 200,
     height: 50,
   }
-  app.querySelector('.scene-tools').getBoundingClientRect = () => box
-  app.querySelector('#mobile-overview').getBoundingClientRect = () => box
+  const [tools, overview] = app.children
+  tools.getBoundingClientRect = () => box
+  overview.getBoundingClientRect = () => box
   expect(placeMithrilAction(app)).toBe(true)
   expect(placeMithrilAction(app)).toBe(true)
-  expect(app.querySelector('[data-mithril-open]').parentElement.tagName).toBe(
-    'NAV',
-  )
-  app.children[1].remove()
+  expect(named('M').parentElement.tagName).toBe('NAV')
+  overview.remove()
   expect(placeMithrilAction(app)).toBe(false)
   expect(placeMithrilAction(app)).toBe(false)
-  expect(app.querySelector('[data-mithril-open]').parentElement.className).toBe(
-    'scene-tools',
-  )
+  expect(named('M').parentElement).toBe(tools)
 })
 
-it('unfolds the map controls when Mithril leaves an open Plus menu', () => {
+it('unfolds the map controls when Mithril leaves an open Plus menu', async () => {
   const nav = mapApp(
     '<button data-ui="move">Move</button><button data-ui="heroes">Heroes</button><button data-ui="endturn">End</button><button data-ui="towns">Towns</button>',
   )
@@ -98,8 +101,7 @@ it('unfolds the map controls when Mithril leaves an open Plus menu', () => {
     'afterbegin',
     '<div class="scene-tools"><button data-mithril-open>M</button></div><div id="mobile-overview"></div>',
   )
-  const tools = app.querySelector('.scene-tools')
-  const overview = app.querySelector('#mobile-overview')
+  const [tools, overview] = app.children
   const mithril = tools.firstElementChild
   Object.defineProperty(mithril, 'offsetWidth', { value: 44 })
   const box = { top: 0, bottom: 60, left: 0, right: 200 }
@@ -112,9 +114,8 @@ it('unfolds the map controls when Mithril leaves an open Plus menu', () => {
 
   expect(placeMithrilAction(app)).toBe(true)
   useNavigation(nav)
-  const more = nav.querySelector('.ui-overflow-trigger')
-  more.click()
-  expect(mithril.getAttribute('role')).toBe('menuitem')
+  await userEvent.click(moreButton())
+  expect(screen.getByRole('menuitem', { name: 'M' })).toBe(mithril)
   expect(placeMithrilAction(app)).toBe(true)
 
   left = 209
@@ -122,6 +123,6 @@ it('unfolds the map controls when Mithril leaves an open Plus menu', () => {
   expect(mithril.parentElement).toBe(tools)
   expect(mithril.getAttribute('role')).toBeNull()
   useNavigation(nav)
-  expect(nav.querySelector('.ui-overflow-trigger')).toBeNull()
-  expect(nav.querySelector('[data-ui=heroes]').parentElement).toBe(nav)
+  expect(moreButton()).toBeNull()
+  expect(named('Heroes').parentElement).toBe(nav)
 })

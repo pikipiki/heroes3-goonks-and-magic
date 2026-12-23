@@ -1,7 +1,15 @@
+import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
 
 import { localeSession } from '../../web/locale-state.mjs'
 import { warMachinesMarkup } from '../../web/war-machine-stats.mjs'
+
+const machine = (panel, name) =>
+  within(panel).getByRole('heading', { name }).closest('.war-machine-card')
+const artwork = (panel, name) =>
+  within(machine(panel, name)).getByRole('heading').closest('header')
+    .children[0]
+const button = (panel, name) => within(panel).getByRole('button', { name })
 
 it('matches machine art to equipped slots and keeps the service action accessible', () => {
   const panel = document.createElement('div')
@@ -23,15 +31,18 @@ it('matches machine art to equipped slots and keeps the service action accessibl
       ],
     },
   )
-  const images = [...panel.querySelectorAll('.war-machine-card__image')]
-  expect(images.map((image) => image.dataset.artifactIcon)).toEqual([
+  const pictures = ['Ballista', 'Ammo Cart', 'First Aid Tent', 'Catapult'].map(
+    (name) => artwork(panel, name),
+  )
+  expect(pictures.map((picture) => picture.dataset.artifactIcon)).toEqual([
     '31',
+    undefined,
+    undefined,
     '34',
   ])
-  expect(
-    images.every((image) => image.getAttribute('aria-hidden') === 'true'),
-  ).toBe(true)
-  const catapult = panel.querySelector('[data-war-machine="3"]')
+  expect(pictures[0].ariaHidden).toBe('true')
+  expect(pictures[3].ariaHidden).toBe('true')
+  const catapult = within(machine(panel, 'Catapult')).getByRole('button')
   expect(catapult.disabled).toBe(false)
   expect(catapult.getAttribute('aria-label')).toContain('Catapult')
 })
@@ -41,8 +52,8 @@ it('keeps service controls read-only when equipped slot data is absent', () => {
   card.innerHTML = warMachinesMarkup([
     { name: 'Ballista', artifact: 4, active: true },
   ])
-  expect(card.querySelector('canvas')).toBeNull()
-  expect(card.querySelector('[data-war-machine="4"]').disabled).toBe(true)
+  expect(artwork(card, 'Ballista').tagName).not.toBe('CANVAS')
+  expect(button(card, /Ballista/u).disabled).toBe(true)
 })
 
 it('offers a separate destruction action for a capturable machine', () => {
@@ -52,10 +63,7 @@ it('offers a separate destruction action for a capturable machine', () => {
     { name: 'Catapult', artifact: 3, active: true },
   ]
   card.innerHTML = warMachinesMarkup(machines, { canChange: true })
-  expect(
-    card.querySelector('[data-war-machine-active="2"]').textContent,
-  ).toContain('Destroy war machine')
-  expect(card.querySelectorAll('[data-war-machine-active="2"]')).toHaveLength(1)
+  expect(button(card, 'Destroy war machine').disabled).toBe(false)
   const originalLanguage = localeSession.language
   localeSession.language = 'fr'
   try {
@@ -63,10 +71,5 @@ it('offers a separate destruction action for a capturable machine', () => {
   } finally {
     localeSession.language = originalLanguage
   }
-  expect(card.querySelector('[data-war-machine-active="2"]').textContent).toBe(
-    'Détruire la machine',
-  )
-  expect(card.querySelector('[data-war-machine-active="2"]').disabled).toBe(
-    true,
-  )
+  expect(button(card, 'Détruire la machine').disabled).toBe(true)
 })

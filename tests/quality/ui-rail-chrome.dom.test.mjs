@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, userEvent } from 'storybook/test'
 import { setElementSize } from './mobile-fixtures.mjs'
 import { it, expect, vi, afterEach } from 'vitest'
 import { useRailChrome } from '../../web/ui/rail-chrome.mjs'
@@ -10,24 +10,27 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const menuButton = () => screen.queryByRole('button', { name: 'Menu' })
+const closeButton = () => screen.queryByRole('button', { name: 'Close' })
+
 it('renders modal rail chrome in landscape, tracks sources, observers and portrait teardown', async () => {
   useRailChrome(document.createElement('div'))
 
   const app = document.createElement('div')
   app.id = 'mobile-app'
   app.dataset.mode = 'town'
-  Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
-  Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
+  setElementSize(app, 844, 390)
   const chrome = document.createElement('div')
   chrome.className = 'mobile-top'
   chrome.innerHTML =
-    '<button id="game-menu-toggle"></button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="2"></div>'
+    '<button id="game-menu-toggle">Adventure menu</button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="2"></div>'
+  const [gameMenu, resources] = chrome.children
   app.append(chrome)
   document.body.append(app)
   chrome.getBoundingClientRect = () => ({ height: 40 })
 
   const menuClicks = []
-  app.querySelector('#game-menu-toggle').addEventListener('click', () => {
+  gameMenu.addEventListener('click', () => {
     menuClicks.push('menu')
   })
   const paper = document.createElement('div')
@@ -46,30 +49,31 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
 
   useRailChrome(app)
   useRailChrome(app)
-  const currentBar = paper.querySelector('.ui-modal-rail-chrome')
+  const currentMenu = menuButton()
+  const currentBar = currentMenu.parentElement
   paper.append(currentBar.cloneNode(true))
   useRailChrome(app)
-  expect([...paper.querySelectorAll('.ui-modal-rail-chrome')]).toEqual([
-    currentBar,
-  ])
-  expect(paper.querySelector('.ui-modal-rail-chrome')).toBeTruthy()
-  paper.querySelector('[data-ui-modal-menu]').click()
+  expect(screen.getAllByRole('button', { name: 'Menu' })).toEqual([currentMenu])
+  expect([...paper.children]).toEqual([railHead, currentBar])
+  await userEvent.click(currentMenu)
   expect(menuClicks).toEqual(['menu'])
-  paper.querySelector('[data-ui-rail-close]').click()
+  await userEvent.click(closeButton())
   expect(closeClicks).toEqual(['close'])
-  const misplacedClose = paper.querySelector('[data-ui-rail-close]')
+  const misplacedClose = closeButton()
   chrome.append(misplacedClose)
   useRailChrome(app)
-  expect(paper.querySelector('[data-ui-rail-close]')).toBe(misplacedClose)
+  expect(closeButton()).toBe(misplacedClose)
+  expect(currentBar.contains(misplacedClose)).toBe(true)
 
-  app.querySelector('.mobile-resources').setAttribute('aria-label', 'gold')
+  resources.setAttribute('aria-label', 'gold')
   await Promise.resolve()
 
   railClose.disabled = true
   useRailChrome(app)
-  const railCloseBtn = paper.querySelector('[data-ui-rail-close]')
+  const railCloseBtn = closeButton()
+  expect(railCloseBtn.disabled).toBe(true)
   railCloseBtn.disabled = false
-  railCloseBtn.click()
+  await userEvent.click(railCloseBtn)
   expect(closeClicks).toEqual(['close'])
 
   const secondClose = document.createElement('button')
@@ -77,26 +81,24 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
   railClose.remove()
   railHead.append(secondClose)
   useRailChrome(app)
-  const formerMenu = paper.querySelector('[data-ui-modal-menu]')
+  const formerMenu = menuButton()
 
-  Object.defineProperty(app, 'clientWidth', { configurable: true, value: 390 })
-  Object.defineProperty(app, 'clientHeight', { configurable: true, value: 844 })
+  setElementSize(app, 390, 844)
   useRailChrome(app)
-  expect(paper.querySelector('.ui-modal-rail-chrome')).toBeNull()
+  expect(menuButton()).toBeNull()
   expect(formerMenu.isConnected).toBe(false)
-  formerMenu.click()
+  await userEvent.click(formerMenu)
   expect(menuClicks).toEqual(['menu'])
 
-  Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
-  Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
+  setElementSize(app, 844, 390)
   secondClose.remove()
   useRailChrome(app)
-  expect(paper.querySelector('.ui-modal-rail-chrome')).not.toBeNull()
+  expect(paper.contains(menuButton())).toBe(true)
 
-  paper.querySelector('.ui-modal-rail-chrome').remove()
-  app.querySelector('.mobile-resources').remove()
+  menuButton().parentElement.remove()
+  resources.remove()
   useRailChrome(app)
-  expect(paper.querySelector('.ui-modal-rail-chrome')).toBeTruthy()
+  expect(paper.contains(menuButton())).toBe(true)
 })
 
 it('follows the resource strip again after it leaves the page and returns', async () => {

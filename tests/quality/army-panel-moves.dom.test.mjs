@@ -1,3 +1,4 @@
+import { userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { renderArmyPanel } from '../../web/army-panel.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -12,23 +13,31 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const splitBox = (view) => view.panel.querySelector('#army-split')
-const amountBox = (view) => view.panel.querySelector('input[type=number]')
+const inPanel = (view) => within(view.panel)
+const splitBox = (view) => inPanel(view).queryByRole('checkbox')
+const amountBox = (view) =>
+  inPanel(view).getByRole('spinbutton', {
+    name: 'Number of creatures to split',
+  })
+const enterAmount = async (view, amount) => {
+  await userEvent.clear(amountBox(view))
+  await userEvent.type(amountBox(view), amount)
+}
 
-it('selects a troop, toggles it off and moves it to another slot', () => {
+it('selects a troop, toggles it off and moves it to another slot', async () => {
   const view = mountArmy(renderArmyPanel, { onInfo: undefined })
   expect(view.status()).toBe('Choose a unit, then choose its destination.')
-  view.slot(1, 1).click()
+  await userEvent.click(view.slot(1, 1))
   expect(view.status()).toBe('Choose a unit, then choose its destination.')
-  view.slot(1, 0).click()
+  await userEvent.click(view.slot(1, 0))
   expect(view.status()).toBe('Pikemen × 12 · Choose the destination.')
   expect(view.slot(1, 0).getAttribute('aria-pressed')).toBe('true')
   expect(splitBox(view).disabled).toBe(false)
   expect(amountBox(view).value).toBe('6')
-  view.slot(1, 0).click()
+  await userEvent.click(view.slot(1, 0))
   expect(view.slot(1, 0).getAttribute('aria-pressed')).toBe('false')
-  view.slot(1, 0).click()
-  view.slot(2, 3).click()
+  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(view.slot(2, 3))
   expect(view.onMove).toHaveBeenCalledWith({
     fromArmy: 1,
     fromSlot: 0,
@@ -37,38 +46,38 @@ it('selects a troop, toggles it off and moves it to another slot', () => {
     amount: 0,
   })
   expect(view.status()).toBe('Moving…')
-  view.slot(2, 0).click()
+  await userEvent.click(view.slot(2, 0))
   expect(view.onMove).toHaveBeenCalledOnce()
 })
 
-it('splits only into an empty slot with a valid amount', () => {
+it('splits only into an empty slot with a valid amount', async () => {
   const archers = mountArmy(renderArmyPanel)
-  archers.slot(1, 2).click()
+  await userEvent.click(archers.slot(1, 2))
   expect(splitBox(archers).disabled).toBe(true)
-  archers.slot(1, 2).click()
+  await userEvent.click(archers.slot(1, 2))
   expect(archers.onInfo).toHaveBeenCalledWith(1, 2)
   archers.body.remove()
   const view = mountArmy(renderArmyPanel)
-  view.slot(1, 0).click()
-  splitBox(view).checked = true
-  splitBox(view).dispatchEvent(new Event('change'))
+  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(splitBox(view))
+  expect(splitBox(view).checked).toBe(true)
   expect(amountBox(view).disabled).toBe(false)
-  view.slot(2, 0).click()
+  await userEvent.click(view.slot(2, 0))
   expect(view.onMessage).toHaveBeenLastCalledWith(
     'Choose an empty slot to split.',
   )
-  amountBox(view).value = '12'
-  view.slot(1, 1).click()
+  await enterAmount(view, '12')
+  await userEvent.click(view.slot(1, 1))
   expect(view.onMessage).toHaveBeenLastCalledWith(
     'Choose an amount between 1 and 11.',
   )
-  amountBox(view).value = '2.5'
-  view.slot(1, 1).click()
-  amountBox(view).value = '0'
-  view.slot(1, 1).click()
+  await enterAmount(view, '2.5')
+  await userEvent.click(view.slot(1, 1))
+  await enterAmount(view, '0')
+  await userEvent.click(view.slot(1, 1))
   expect(view.onMessage).toHaveBeenCalledTimes(4)
-  amountBox(view).value = '4'
-  view.slot(1, 1).click()
+  await enterAmount(view, '4')
+  await userEvent.click(view.slot(1, 1))
   expect(view.onMove).toHaveBeenCalledWith({
     fromArmy: 1,
     fromSlot: 0,
@@ -76,60 +85,72 @@ it('splits only into an empty slot with a valid amount', () => {
     toSlot: 1,
     amount: 4,
   })
-  const enter = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true })
-  amountBox(view).dispatchEvent(enter)
-  expect(enter.defaultPrevented).toBe(true)
-  const other = new KeyboardEvent('keydown', { key: 'a', cancelable: true })
-  amountBox(view).dispatchEvent(other)
-  expect(other.defaultPrevented).toBe(false)
 })
 
-it('opens details and management from the More menu, in French', () => {
+it('keeps the split amount editable until Enter confirms it', async () => {
+  const view = mountArmy(renderArmyPanel)
+  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(splitBox(view))
+  const amount = amountBox(view)
+  await userEvent.click(amount)
+  await userEvent.keyboard('{Backspace}4')
+  expect(document.activeElement).toBe(amount)
+  await userEvent.keyboard('{Enter}')
+  expect(document.activeElement).not.toBe(amount)
+  expect(amount.value).toBe('4')
+  expect(view.onMove).not.toHaveBeenCalled()
+})
+
+it('opens details and management from the More menu, in French', async () => {
   localeSession.language = 'fr'
   const view = mountArmy(renderArmyPanel)
-  const more = view.panel.querySelector('.ui-overflow-trigger')
-  expect(more.textContent).toBe('Plus')
+  const more = inPanel(view).getByRole('button', { name: 'Plus' })
   expect(more.disabled).toBe(true)
-  view.slot(1, 0).click()
+  await userEvent.click(view.slot(1, 0))
   expect(more.disabled).toBe(false)
   expect(view.status()).toBe('Pikemen × 12 · Choisis la destination.')
-  const [details, manage] = [
-    ...view.panel.querySelectorAll('.army-dock button'),
-  ].filter((button) => ['Fiche', 'Gérer'].includes(button.textContent))
-  details.click()
+  await userEvent.click(more)
+  const details = inPanel(view).getByRole('menuitem', { name: 'Fiche' })
+  const manage = inPanel(view).getByRole('menuitem', { name: 'Gérer' })
+  await userEvent.click(details)
   expect(view.onInfo).toHaveBeenCalledWith(1, 0)
-  manage.click()
+  await userEvent.click(manage)
   expect(view.onManage).toHaveBeenCalledWith(1, 0)
-  view.slot(2, 1).click()
+  await userEvent.click(view.slot(2, 1))
   expect(view.status()).toBe('Déplacement en cours…')
-  details.click()
-  manage.click()
+  await userEvent.click(details)
+  await userEvent.click(manage)
   expect(view.onInfo).toHaveBeenCalledOnce()
   expect(view.onManage).toHaveBeenCalledOnce()
 })
 
-it('omits controls with no command handler', () => {
+it('omits controls with no command handler', async () => {
   const view = mountArmy(renderArmyPanel, {
     onManage: undefined,
     onInfo: undefined,
   })
-  expect(view.panel.querySelector('.ui-overflow-trigger')).toBeNull()
-  view.slot(1, 0).click()
-  expect(view.panel.querySelector('.army-transfer-tools > button')).toBeNull()
+  const commands = () =>
+    inPanel(view)
+      .getAllByRole('button')
+      .map((button) => button.textContent)
+      .filter((label) => /^(?:More|Details|Manage)$/u.test(label))
+  expect(commands()).toEqual([])
+  await userEvent.click(view.slot(1, 0))
+  expect(commands()).toEqual([])
 })
 
-it('shows a read-only roster outside the player turn', () => {
+it('shows a read-only roster outside the player turn', async () => {
   const view = mountArmy(renderArmyPanel, {
     readOnly: true,
     onManage: undefined,
   })
   expect(view.status()).toBe('Available on your turn')
-  expect(view.panel.querySelector('#army-split')).toBeNull()
-  view.slot(1, 0).click()
+  expect(splitBox(view)).toBeNull()
+  await userEvent.click(view.slot(1, 0))
   expect(view.status()).toBe('Pikemen × 12')
-  view.slot(2, 0).click()
+  await userEvent.click(view.slot(2, 0))
   expect(view.status()).toBe('Pikemen × 3')
-  view.slot(2, 4).click()
+  await userEvent.click(view.slot(2, 4))
   expect(view.onMove).not.toHaveBeenCalled()
   localeSession.language = 'fr'
   const french = mountArmy(renderArmyPanel, { readOnly: true })

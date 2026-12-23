@@ -1,29 +1,42 @@
-import { expect as expectInteraction, userEvent, within } from 'storybook/test'
+import { expect as expectInteraction, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { reportScroll } from './browser-signal-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import {
+  controlPointerCapture,
+  gameNavigation,
+  gameScene,
+  gameShell,
+  playerControls,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 
 let environment
+let app
+let map
 let navigation
+let player
 
 beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  navigation = document.querySelector('.mobile-nav')
+  app = gameShell()
+  map = gameScene(app)
+  navigation = gameNavigation(app)
+  player = playerControls(navigation)
 })
 
-it('batches a map drag into one native pan and releases the gesture without selecting a tile', () => {
-  const app = document.querySelector('#mobile-app')
-  const map = app.querySelector('#mobile-scene')
+it('batches a map drag into one native pan and releases the gesture without selecting a tile', async () => {
   setElementSize(app, 390, 844)
   setElementSize(map, 390, 620, 48, 0)
-  map.setPointerCapture = vi.fn()
+  controlPointerCapture(map, true)
   const {
     _vcmiMobileCommand: command,
     _vcmiMobilePan: pan,
@@ -34,20 +47,11 @@ it('batches a map drag into one native pan and releases the gesture without sele
   pan.mockClear()
   pointer.mockClear()
 
-  for (const [type, horizontal, vertical] of [
-    ['pointerdown', 120, 180],
-    ['pointermove', 140, 180],
-    ['pointermove', 155, 192],
-    ['pointerup', 155, 192],
-  ]) {
-    const event = new MouseEvent(type, {
-      bubbles: true,
-      clientX: horizontal,
-      clientY: vertical,
-    })
-    Object.defineProperty(event, 'pointerId', { value: 1 })
-    map.dispatchEvent(event)
-  }
+  const finger = touchGestures(player.user, map)
+  await finger.press(120, 180)
+  await finger.move(140, 180)
+  await finger.move(155, 192)
+  await finger.release(155, 192)
   expect(pan).not.toHaveBeenCalled()
   environment.runFrame(550)
   expect(pan).toHaveBeenCalledOnce()
@@ -69,7 +73,7 @@ afterAll(() => {
 
 it('scrolls the hero list without selecting a hero and respects reduced motion', async () => {
   sendState(sampleMapState, environment)
-  const list = navigation.querySelector('.hero-movement-list')
+  const list = within(navigation).getByRole('list')
   let contentWidth = 320
   Object.defineProperties(list, {
     clientWidth: { value: 160 },
@@ -78,27 +82,26 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   setElementSize(list.parentElement, 160, 48)
   list.scrollBy = vi.fn()
   list.scrollLeft = 0
-  list.dispatchEvent(new Event('scroll'))
-  const previous = navigation.querySelector('[data-hero-scroll="-1"]')
-  const next = navigation.querySelector('[data-hero-scroll="1"]')
+  reportScroll(list)
+  const previous = player.button('Previous heroes')
+  const next = player.button('More heroes')
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
 
-  expect(next.getAttribute('aria-label')).toBe('More heroes')
   expect(next.isConnected).toBe(true)
   expect(previous.disabled).toBe(true)
-  next.click()
+  await player.user.click(next)
   expect(list.scrollBy).toHaveBeenLastCalledWith({
     left: 128,
     behavior: 'smooth',
   })
 
   list.scrollLeft = 160
-  list.dispatchEvent(new Event('scroll'))
+  reportScroll(list)
   expect(next.disabled).toBe(true)
   expect(previous.disabled).toBe(false)
   vi.mocked(matchMedia).mockReturnValueOnce({ matches: true })
-  previous.click()
+  await player.user.click(previous)
   expect(list.scrollBy).toHaveBeenLastCalledWith({
     left: -128,
     behavior: 'instant',
@@ -106,10 +109,7 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   expect(list.scrollBy).toHaveBeenCalledTimes(2)
   expect(command).not.toHaveBeenCalled()
 
-  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-  await user.click(
-    within(navigation).getByRole('button', { name: 'Previous heroes' }),
-  )
+  await player.press('Previous heroes')
   await expectInteraction(previous).toHaveFocus()
   contentWidth = 160
   for (const notify of environment.resizeObservers) notify()
@@ -138,18 +138,20 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   ).toBeNull()
 })
 
-it('accepts a hero selection only while multiple choices belong to the active player', () => {
-  const button = () => navigation.querySelector('[data-hero-index="1"]')
+it('accepts a hero selection only while multiple choices belong to the active player', async () => {
+  const heroes = () => within(navigation).getAllByRole('listitem')
+  const button = (index = 1) =>
+    heroes()[index] && within(heroes()[index]).getByRole('button')
   const command = environment.runtime._vcmiMobileCommand
   sendState({ ...sampleMapState, turn: false }, environment)
   command.mockClear()
   expect(button().disabled).toBe(true)
-  button().click()
+  await player.user.click(button())
   expect(command).not.toHaveBeenCalled()
 
   sendState(sampleMapState, environment)
   expect(button().disabled).toBe(false)
-  button().click()
+  await player.user.click(button())
   expect(command).toHaveBeenCalledExactlyOnceWith(4, 1, 0, 0, 0, 0)
 
   const previous = button()
@@ -157,9 +159,9 @@ it('accepts a hero selection only while multiple choices belong to the active pl
     { ...sampleMapState, heroes: [sampleMapState.heroes[0]] },
     environment,
   )
-  expect(button()).toBeNull()
+  expect(heroes()).toHaveLength(1)
   expect(previous.isConnected).toBe(false)
-  expect(navigation.querySelector('[data-hero-index="0"]').disabled).toBe(true)
-  previous.click()
+  expect(button(0).disabled).toBe(true)
+  await player.user.click(previous)
   expect(command).toHaveBeenCalledTimes(1)
 })

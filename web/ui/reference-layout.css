@@ -119,7 +119,7 @@
   #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav>button{flex-direction:row;gap:4px}
  }
  @container goonk-viewport (orientation:landscape){
-  #mobile-app .creature-presentation :is(canvas,img){width:100%;height:100%;max-height:none;object-fit:contain}
+  #mobile-app .creature-presentation :is(canvas,img):not(:where(.upgrade-price img)){width:100%;height:100%;max-height:none;object-fit:contain}
   #mobile-app .hero-exchange-page>.exchange-inventories{grid-row:1/4;align-self:stretch;height:100%;max-height:none;min-height:0;grid-template-rows:minmax(0,1fr)}
   #mobile-app .exchange-inventories>section{height:100%;min-height:0;overflow:auto}
   #mobile-viewport #mobile-app[data-mode=battle] .battle-panel:not([hidden]){position:relative;display:flex;flex-direction:column;gap:4px;overflow:hidden;border:1px solid #edca84;background:#1d130b;padding:6px 8px 6px 10px;box-sizing:border-box;cursor:pointer}

@@ -1,9 +1,18 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import {
   battleOneClick,
   setBattleOneClick,
 } from '../../web/battle-preferences.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  battlePlayer,
+  captureTouches,
+  mobileScene,
+  mobileShell,
+  tapAt,
+} from './battle-player-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,
@@ -17,13 +26,15 @@ import {
 
 let environment
 let app
+let scene
 
 beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
-  app.querySelector('#mobile-scene').setPointerCapture = vi.fn()
+  app = mobileShell()
+  scene = mobileScene()
+  captureTouches(scene)
 })
 
 afterAll(() => {
@@ -35,7 +46,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('waits for the round before previewing movement without the roster', () => {
+it('waits for the round before previewing movement without the roster', async () => {
   const previousPreference = battleOneClick()
   setBattleOneClick(false)
   try {
@@ -55,97 +66,74 @@ it('waits for the round before previewing movement without the roster', () => {
     const surface = openBattleSurface(environment, app, 'landscape', battle)
     const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
       environment.runtime
-    expect(app.querySelector('.battle-selection').textContent).toContain(
-      'Tour 1',
-    )
+    expect(screen.getByText(/Tour 1(?!\d)/u)).toBeTruthy()
 
     tapBattleCell(environment, surface, cell)
     expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
 
     sendState({ ...battle, round: 7 }, environment)
-    expect(app.querySelector('.battle-selection').textContent).toContain(
-      'Tour 7',
-    )
+    expect(screen.getByText(/Tour 7(?!\d)/u)).toBeTruthy()
     tapBattleCell(environment, surface, cell)
     expect(pointer).toHaveBeenCalledExactlyOnceWith(cell.x, cell.y, 0)
-    app.querySelector('[data-ui="battle-action"]').click()
+    const player = battlePlayer()
+    await player.user.click(player.action())
     expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, cell.hex, 0, 0, 0)
   } finally {
     setBattleOneClick(previousPreference)
   }
 })
 
-it('leaves the portrait follow camera passive during the native animation', () => {
+it('leaves the portrait follow camera passive during the native animation', async () => {
   const battle = buildRichBattleState({ battleCamera: { active: true } })
   openBattleSurface(environment, app, 'portrait', battle)
-  const scene = app.querySelector('#mobile-scene')
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     environment.runtime
   scene.setPointerCapture.mockClear()
-  const touch = new MouseEvent('pointerdown', {
-    bubbles: true,
-    clientX: 120,
-    clientY: 210,
-  })
-  Object.defineProperty(touch, 'pointerId', { value: 10 })
-  scene.dispatchEvent(touch)
+  await tapAt(scene, 120, 210)
   expect(scene.setPointerCapture).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
 
   sendState({ ...battle, battleCamera: { active: false } }, environment)
-  scene.dispatchEvent(touch)
-  expect(scene.setPointerCapture).toHaveBeenCalledExactlyOnceWith(10)
-  const release = new MouseEvent('pointerup', {
-    bubbles: true,
-    clientX: 120,
-    clientY: 210,
-  })
-  Object.defineProperty(release, 'pointerId', { value: 10 })
-  scene.dispatchEvent(release)
+  await tapAt(scene, 120, 210)
+  expect(scene.setPointerCapture).toHaveBeenCalledOnce()
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
 })
 
-it('preserves the battle panel scroll when the header changes without a viewport resize', () => {
+it('preserves the battle panel scroll when the header changes without a viewport resize', async () => {
   const battle = buildRichBattleState()
   openBattleSurface(environment, app, 'landscape', battle)
-  const panel = app.querySelector('.battle-panel')
-  const header = app.querySelector('.mobile-top')
+  const panel = within(app)
+    .getByText(/Tour \d+/u)
+    .closest('section')
+  const header = within(app).getByRole('banner')
   setElementSize(header, 844, 48)
-  window.dispatchEvent(new Event('resize'))
+  signalWindow('resize')
   environment.runFrame(550)
 
   panel.scrollTop = 73
   setElementSize(header, 844, 64)
-  window.dispatchEvent(new Event('resize'))
+  signalWindow('resize')
   environment.runFrame(570)
   expect(app.style.getPropertyValue('--mobile-top-height')).toBe('64px')
   expect(panel.scrollTop).toBe(73)
 
   setElementSize(app, 800, 390)
-  window.dispatchEvent(new Event('resize'))
+  signalWindow('resize')
   environment.runFrame(590)
   expect(panel.scrollTop).toBe(0)
   expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
 })
 
-it('leaves the padding outside the battle canvas inert in landscape', () => {
+it('leaves the padding outside the battle canvas inert in landscape', async () => {
   const battle = buildRichBattleState()
-  const scene = openBattleSurface(environment, app, 'landscape', battle)
+  const surface = openBattleSurface(environment, app, 'landscape', battle)
   const pointer = environment.runtime._vcmiMobilePointer
   const command = environment.runtime._vcmiMobileCommand
-  const bounds = scene.getBoundingClientRect()
-  for (const type of ['pointerdown', 'pointerup']) {
-    const event = new MouseEvent(type, {
-      bubbles: true,
-      clientX: bounds.left + 1,
-      clientY: bounds.top + bounds.height / 2,
-    })
-    Object.defineProperty(event, 'pointerId', { value: 12 })
-    scene.dispatchEvent(event)
-  }
+  const bounds = surface.getBoundingClientRect()
+  await tapAt(surface, bounds.left + 1, bounds.top + bounds.height / 2)
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
 })

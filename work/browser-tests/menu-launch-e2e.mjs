@@ -1,5 +1,109 @@
-import {chromium,webkit}from'playwright-core';import assert from'node:assert/strict';
-for(const kind of ['chromium','webkit']){const b=await(kind==='webkit'?webkit.launch({headless:true,...(process.env.WEBKIT_PATH?{executablePath:process.env.WEBKIT_PATH}:{})}):chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox']})),p=await b.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
-try{await p.route('**/launch-check?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};const c=document.querySelector("canvas").getContext("2d");c.fillStyle="red";c.fillRect(0,0,800,600);</script><script type=module src=/web/mobile.mjs></script>'}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8782')+'/launch-check?mobile=1');await p.waitForSelector('#mobile-app');assert.equal(await p.locator('.menu-launch-status').count(),0);await p.locator('[data-action="20"]').tap();assert.equal(await p.locator('[data-action="20"]').getAttribute('aria-busy'),'true');assert(await p.locator('[data-action="23"]').isDisabled());await p.locator('[data-action="23"]').evaluate(e=>e.click());assert.deepEqual(await p.evaluate(()=>calls.map(c=>c[0])),[20]);await p.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'connecting',launchAction:20}})));assert(await p.locator('.menu-launch-status').getByRole('progressbar').isVisible());assert(!(await p.locator('.scene-tools').isVisible()));await p.evaluate(()=>{const now=Date.now;Date.now=()=>now()+26000;});await p.waitForSelector('[data-ui=restart-launch]');assert.equal(await p.locator('.menu-launch-status').getByRole('progressbar').count(),0);await p.route('**/*new-game=1*',r=>r.fulfill({contentType:'text/html',body:'Retry ready'}));await p.locator('[data-ui=restart-launch]').tap();await p.waitForURL(/new-game=1/);
-await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8782')+'/launch-check?mobile=1');await p.waitForSelector('#mobile-app');assert.equal(await p.locator('.menu-launch-status').count(),0);await p.locator('[data-action="20"]').tap();await p.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'dialog',dialogTitle:'Connection failed',rect:{x:200,y:180,w:400,h:240}}})));await p.locator('#mobile-app[data-mode=dialog]').waitFor();assert(!(await p.locator('.mobile-menu').isVisible()));assert.equal(await p.locator('.menu-launch-status').count(),0);assert.deepEqual(errors,[]);console.log('PASS',kind);
-}finally{await b.close();}}
+import assert from 'node:assert/strict'
+import {
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
+
+const publishedOrigin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8782'
+const pageOptions = {
+  styles: ['mobile.css', 'h3-theme.css', 'mobile-upgrade.css'],
+  modules: ['/web/mobile.mjs'],
+  markup: '<script>window.goonkOnlineConfigured=true;</script>',
+  publishedOrigin,
+}
+const failedConnection = {
+  mode: 'dialog',
+  dialogTitle: 'Connection failed',
+  rect: { x: 200, y: 180, w: 400, h: 240 },
+}
+
+async function openMenu(context) {
+  const page = await context.newPage()
+  await page.clock.install()
+  const bridge = await openEngineBridge(page, pageOptions)
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  await button('New adventure').waitFor()
+  assert.equal(await page.getByRole('status').count(), 0)
+  return { page, bridge, button }
+}
+
+async function checkMenuDetour({ bridge, button }) {
+  await button('Multiplayer').tap()
+  await button('Back').tap()
+  const load = button('Load game')
+  await load.waitFor()
+  if (await load.isEnabled()) await load.tap()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.commands().map(([command]) => command),
+    [20],
+    'A detour through the menu never starts a second launch',
+  )
+}
+
+async function checkRestart(context) {
+  const { page, bridge, button } = await openMenu(context)
+  const start = button('New adventure')
+  const load = button('Load game')
+  await start.tap()
+  await page.getByRole('status').waitFor()
+  assert.equal(await start.getAttribute('aria-busy'), 'true')
+  assert(await load.isDisabled())
+  const place = await visibleBox(load, 'The load action stays visible')
+  await page.touchscreen.tap(
+    place.x + place.width / 2,
+    place.y + place.height / 2,
+  )
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.commands().map(([command]) => command),
+    [20],
+  )
+  await checkMenuDetour({ bridge, button })
+  await bridge.replace({ mode: 'connecting', launchAction: 20 })
+  const progress = page.getByRole('status').getByRole('progressbar')
+  await progress.waitFor()
+  assert.equal(
+    await page.getByRole('main').getByRole('button').count(),
+    0,
+    'The scene tools stay away while the options open',
+  )
+  await page.clock.fastForward(26000)
+  const restart = button('Restart and try again')
+  await restart.waitFor()
+  assert.equal(await progress.count(), 0)
+  await page.route('**/*new-game=1*', (route) =>
+    route.fulfill({ contentType: 'text/html', body: 'Retry ready' }),
+  )
+  await restart.tap()
+  await page.getByText('Retry ready').waitFor()
+  assert.equal(new URL(page.url()).searchParams.get('new-game'), '1')
+  assert.deepEqual(bridge.errors, [])
+}
+
+async function checkNativeDialog(context) {
+  const { page, bridge, button } = await openMenu(context)
+  await button('New adventure').tap()
+  await page.getByRole('status').waitFor()
+  await bridge.replace(failedConnection)
+  await page.getByText('Connection failed', { exact: true }).waitFor()
+  assert.equal(await button('New adventure').count(), 0)
+  assert.equal(await page.getByRole('status').count(), 0)
+  assert.deepEqual(bridge.errors, [])
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const check of [checkRestart, checkNativeDialog]) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      serviceWorkers: 'block',
+      storageState: savedLanguage('en', publishedOrigin),
+    })
+    await check(context)
+    await context.close()
+  }
+  console.log('PASS', name)
+})

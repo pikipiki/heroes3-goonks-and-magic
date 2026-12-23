@@ -29,6 +29,18 @@ export function interruptPointer(surface, pointerId) {
   )
 }
 
+export function liftFinger(surface, pointerId, position) {
+  surface.dispatchEvent(
+    new PointerEvent('pointerup', {
+      bubbles: true,
+      cancelable: true,
+      pointerId,
+      pointerType: 'touch',
+      ...position,
+    }),
+  )
+}
+
 export function failImage(image) {
   image.dispatchEvent(new Event('error'))
 }
@@ -46,10 +58,13 @@ export function requestArmySheet(root) {
 }
 
 const gameEvents = new Set([
+  'goonk-artifacts',
   'goonk-battle-loss-preference',
+  'goonk-hd-portraits',
   'goonk-language',
   'goonk-map-preview',
   'goonk-mobile-mounted',
+  'goonk-portraits',
   'goonk-state',
 ])
 
@@ -76,21 +91,46 @@ export function moveTouches(surface, touches) {
   surface.dispatchEvent(move)
 }
 
-export function losePointerCapture(surface) {
-  surface.dispatchEvent(new PointerEvent('lostpointercapture'))
+export function losePointerCapture(surface, pointerId) {
+  surface.dispatchEvent(new PointerEvent('lostpointercapture', { pointerId }))
+}
+
+export function sendCompatibilityClick(control) {
+  return control.dispatchEvent(
+    new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }),
+  )
+}
+
+export function clearFilePick(input) {
+  input.dispatchEvent(new Event('change', { bubbles: true }))
+}
+
+export function startNativeDrag(surface) {
+  return surface.dispatchEvent(new Event('dragstart', { cancelable: true }))
+}
+
+export function changeCanvasContext(canvas, change) {
+  return canvas.dispatchEvent(
+    new Event(`webglcontext${change}`, { cancelable: true }),
+  )
+}
+
+const playbackSignals = new Set([
+  'ended',
+  'loadedmetadata',
+  'pause',
+  'play',
+  'timeupdate',
+])
+
+export function reportPlayback(media, name) {
+  if (!playbackSignals.has(name)) throw new Error(`Unknown signal: ${name}`)
+  media.dispatchEvent(new Event(name))
 }
 
 export function pressSliderKey(slider, key) {
   slider.focus()
   slider.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
-}
-
-export function repeatPendingSubmit(form) {
-  const waiting = [...form.elements].some(
-    (control) => control.type === 'submit' && control.disabled,
-  )
-  if (!waiting) throw new Error('A player can still send this form')
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
 }
 
 export function sendLateEvent(removed, name) {

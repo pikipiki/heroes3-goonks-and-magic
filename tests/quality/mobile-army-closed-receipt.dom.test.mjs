@@ -28,21 +28,19 @@ it.each([
   { name: 'bulk transfer', expected: [58, 0, 1, 0, 0, 0] },
   { name: 'troop move', expected: [10, 0, 0, 1, 2, 0] },
 ])(
-  'cancels the $name receipt timer when its panel closes',
+  'forgets the $name receipt when its panel closes',
   async ({ name, expected }) => {
     const unit = { id: 1, name: 'Piquier', count: 8 }
-    sendState(
-      {
-        mode: 'town',
-        turn: true,
-        armyTownId: 7,
-        armies: [
-          { id: 0, name: 'Garnison', slots: [unit] },
-          { id: 1, name: 'Catherine', slots: [] },
-        ],
-      },
-      environment,
-    )
+    const state = {
+      mode: 'town',
+      turn: true,
+      armyTownId: 7,
+      armies: [
+        { id: 0, name: 'Garnison', slots: [unit] },
+        { id: 1, name: 'Catherine', slots: [] },
+      ],
+    }
+    sendState(state, environment)
     const panel = await openArmy()
     const panelControls = playerControls(panel)
     const command = environment.runtime._vcmiMobileCommand
@@ -62,6 +60,12 @@ it.each([
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(screen.queryByText(/^Aucun changement confirmé/u)).toBeNull()
     expect(command).toHaveBeenCalledOnce()
+
+    await openArmy()
+    sendState(state, environment)
+    expect(armySlot('Garnison', 1).disabled).toBe(false)
+    expect(screen.queryByText(/^Aucun changement confirmé/u)).toBeNull()
+    await panelControls.press('Fermer')
   },
 )
 
@@ -69,7 +73,7 @@ it.each([
   { name: 'bulk transfer', expected: [58, 0, 1, 0, 0, 0], position: 0 },
   { name: 'troop move', expected: [10, 0, 0, 1, 2, 0], position: 2 },
 ])(
-  'clears the $name receipt timer when the native reply is synchronous',
+  'clears the $name receipt when the native reply is synchronous',
   async ({ name, expected, position }) => {
     const unit = { id: 1, name: 'Piquier', count: 8 }
     const state = {
@@ -103,7 +107,52 @@ it.each([
     expect(armySlot('Catherine', position + 1).textContent).toContain('Piquier')
 
     vi.advanceTimersByTime(8000)
+    sendState(receipt, environment)
     expect(screen.queryByText(/^Aucun changement confirmé/u)).toBeNull()
     await panelControls.press('Fermer')
   },
 )
+
+it('releases the army and reports an unconfirmed transfer or move at the same moment', async () => {
+  const state = {
+    mode: 'town',
+    turn: true,
+    armyTownId: 7,
+    armies: [
+      {
+        id: 0,
+        name: 'Garnison',
+        slots: [{ id: 1, name: 'Piquier', count: 8 }],
+      },
+      { id: 1, name: 'Catherine', slots: [] },
+    ],
+  }
+  const publishAfter = (milliseconds) => {
+    vi.advanceTimersByTime(milliseconds)
+    sendState(state, environment)
+  }
+  sendState(state, environment)
+  const panel = await openArmy()
+  const { user, press } = playerControls(panel)
+  const command = environment.runtime._vcmiMobileCommand
+  command.mockClear()
+  await transferAll(panel)
+  expect(command).toHaveBeenCalledExactlyOnceWith(58, 0, 1, 0, 0, 0)
+  publishAfter(7999)
+  expect(panel.getAttribute('aria-busy')).toBe('true')
+  expect(armySlot('Garnison', 1).disabled).toBe(true)
+  expect(screen.queryByText(/^Aucun changement confirmé/u)).toBeNull()
+  publishAfter(1)
+  expect(panel.hasAttribute('aria-busy')).toBe(false)
+  expect(screen.getByText(/Vérifie les emplacements disponibles/u)).toBeTruthy()
+
+  await user.click(armySlot('Garnison', 1))
+  publishAfter(8000)
+  expect(armySlot('Garnison', 1).getAttribute('aria-pressed')).toBe('true')
+  await user.click(armySlot('Catherine', 4))
+  expect(command).toHaveBeenLastCalledWith(10, 0, 0, 1, 3, 0)
+  publishAfter(8000)
+  expect(panel.hasAttribute('aria-busy')).toBe(false)
+  expect(screen.getByText(/Vérifie la destination/u)).toBeTruthy()
+  await press('Fermer')
+})

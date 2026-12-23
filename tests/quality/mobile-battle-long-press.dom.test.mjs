@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { mobileShell } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,
@@ -22,7 +23,7 @@ it('opens and releases the native battle inspection without issuing an attack', 
   vi.useFakeTimers()
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const root = mobileShell()
   const battle = buildRichBattleState()
   const enemy = battle.battleUnits[1]
   const surface = openBattleSurface(environment, root, 'landscape', battle)

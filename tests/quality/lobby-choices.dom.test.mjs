@@ -7,6 +7,7 @@ import {
   initialChoice,
   mountLobby,
 } from './lobby-choices-fixtures.mjs'
+import { editUnrelatedField } from './mobile-user-fixtures.mjs'
 
 const choicePicker = () => screen.getByRole('dialog')
 const lobbyCard = (name) => screen.getByRole('button', { name })
@@ -201,7 +202,7 @@ it('retains the configured size and income choices as native radios', async () =
   )
   const medium = screen.getByRole('radio', { name: 'Medium' })
   expect(medium.closest('[data-setting]').dataset.setting).toBe('size')
-  medium.dispatchEvent(new Event('change', { bubbles: true }))
+  await editUnrelatedField(userEvent.setup(), medium.closest('[data-setting]'))
   expect(onChange).not.toHaveBeenCalled()
   await userEvent.click(medium)
   expect(screen.getByRole('combobox', { name: /Size/u }).value).toBe('72')

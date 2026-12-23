@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 
 vi.hoisted(() => {
@@ -9,6 +10,7 @@ vi.hoisted(() => {
   }
 })
 
+import './cloneable-event-fixtures.mjs'
 import { isNativeFort, createNativeFort } from '../../web/town-recruitment.mjs'
 import { createMaterialSelects } from '../../web/material-select.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -20,7 +22,27 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('paints native fort cards, skips offscreen boxes and dispatches clicks when active', () => {
+const fortCards = () =>
+  screen.queryAllByRole('button', {
+    name: /^Recruter les créatures du niveau/u,
+  })
+const listField = () =>
+  screen
+    .queryAllByRole('combobox')
+    .filter((field) => !(field instanceof HTMLSelectElement))
+
+function trackCanvases() {
+  const canvases = []
+  const create = document.createElement.bind(document)
+  vi.spyOn(document, 'createElement').mockImplementation((tag) => {
+    const node = create(tag)
+    if (tag === 'canvas') canvases.push(node)
+    return node
+  })
+  return canvases
+}
+
+it('paints native fort cards, skips offscreen boxes and dispatches clicks when active', async () => {
   expect(isNativeFort({ mode: 'map' })).toBe(false)
   expect(
     isNativeFort({
@@ -55,52 +77,48 @@ it('paints native fort cards, skips offscreen boxes and dispatches clicks when a
   const drawCalls = []
   vi.stubGlobal('innerHeight', 500)
   vi.stubGlobal('devicePixelRatio', 2)
-  const origCreate = document.createElement.bind(document)
-  vi.spyOn(document, 'createElement').mockImplementation((tag) => {
-    const node = origCreate(tag)
-    if (tag === 'canvas') {
-      node.getContext = () => ({
-        clearRect: vi.fn(),
-        drawImage: (...args) => drawCalls.push(args),
-      })
-    }
-    return node
+  const canvases = trackCanvases()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    clearRect: vi.fn(),
+    drawImage: (...args) => drawCalls.push(args),
   })
 
   expect(fort.paint({ width: 800, height: 600 })).toBe(true)
-  const cards = [...play.querySelectorAll('.native-fort-card')]
+  const cards = fortCards()
   expect(cards).toHaveLength(2)
-  Object.defineProperty(
-    cards[0].querySelector('canvas'),
-    'getBoundingClientRect',
-    {
-      value: () => ({ top: 10, bottom: 90, width: 80, height: 60 }),
-    },
-  )
-  Object.defineProperty(
-    cards[1].querySelector('canvas'),
-    'getBoundingClientRect',
-    {
-      value: () => ({ top: -100, bottom: -10, width: 80, height: 60 }),
-    },
-  )
+  expect(cards.map((card, index) => card.contains(canvases[index]))).toEqual([
+    true,
+    true,
+  ])
+  canvases[0].getBoundingClientRect = () => ({
+    top: 10,
+    bottom: 90,
+    width: 80,
+    height: 60,
+  })
+  canvases[1].getBoundingClientRect = () => ({
+    top: -100,
+    bottom: -10,
+    width: 80,
+    height: 60,
+  })
   vi.stubGlobal('devicePixelRatio', 0)
   expect(fort.paint({ width: 800, height: 600 })).toBe(true)
   expect(fort.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawCalls).toHaveLength(2)
 
-  cards[0].click()
+  await userEvent.click(cards[0])
   expect(pointerCalls).toEqual([[{ x: 50, y: 50 }, 1]])
 
   currentState = {
     ...currentState,
     fortAreas: [{ x: 10, y: 20, w: 80, h: 60 }],
   }
-  cards[1].click()
+  await userEvent.click(cards[1])
   expect(pointerCalls).toHaveLength(1)
 
   currentState = { ...currentState, turn: false }
-  cards[0].click()
+  await userEvent.click(cards[0])
   expect(pointerCalls).toHaveLength(1)
 
   currentState = { mode: 'town', turn: true }
@@ -109,8 +127,9 @@ it('paints native fort cards, skips offscreen boxes and dispatches clicks when a
   expect(root.dataset.nativeFort).toBeUndefined()
 })
 
-it('mounts the native fort only during its dialog and releases its canvas on exit', () => {
+it('mounts the native fort only during its dialog and releases its canvas on exit', async () => {
   const { root, play } = createPlayRoot()
+  const canvases = trackCanvases()
   const source = { width: 800, height: 600 }
   const pointer = vi.fn()
   const town = { mode: 'town', turn: true }
@@ -120,27 +139,29 @@ it('mounts the native fort only during its dialog and releases its canvas on exi
   let currentState = town
   const fort = createNativeFort({ root, getState: () => currentState, pointer })
   expect(fort.paint(source)).toBe(false)
-  expect(play.querySelector('.native-fort')).toBeNull()
+  expect(play.childElementCount).toBe(0)
 
   currentState = { ...active, fortAreas: [firstArea] }
   expect(fort.paint(source)).toBe(true)
-  const firstCard = play.querySelector('.native-fort-card')
-  const firstCanvas = firstCard.querySelector('canvas')
-  firstCard.click()
+  const [firstCard] = fortCards()
+  const [firstCanvas] = canvases
+  expect(firstCard.contains(firstCanvas)).toBe(true)
+  await userEvent.click(firstCard)
   expect(pointer).toHaveBeenLastCalledWith({ x: 50, y: 50 }, 1)
 
   currentState = town
   expect(fort.paint(source)).toBe(false)
-  expect(play.querySelector('.native-fort')).toBeNull()
+  expect(play.childElementCount).toBe(0)
   expect(firstCanvas.width).toBe(0)
   expect(firstCanvas.height).toBe(0)
 
   currentState = { ...active, fortAreas: [secondArea] }
   expect(fort.paint(source)).toBe(true)
-  expect(play.querySelectorAll('.native-fort')).toHaveLength(1)
-  const secondCard = play.querySelector('.native-fort-card')
+  expect(play.childElementCount).toBe(1)
+  expect(fortCards()).toHaveLength(1)
+  const [secondCard] = fortCards()
   expect(secondCard).not.toBe(firstCard)
-  secondCard.click()
+  await userEvent.click(secondCard)
   expect(pointer).toHaveBeenCalledTimes(2)
   expect(pointer).toHaveBeenLastCalledWith({ x: 140, y: 150 }, 1)
 })
@@ -190,47 +211,40 @@ it('syncs, dispatches change and disposes MUI selects cleanly', async () => {
   root.append(label, listbox, plainSelect)
   document.body.append(root)
 
+  const materialHosts = () =>
+    [root, label]
+      .flatMap((area) => [...area.children])
+      .filter((child) => child.classList.contains('material-select-host'))
   const selects = createMaterialSelects(root)
   selects.update()
   selects.update()
-  expect(root.querySelectorAll('.material-select-host')).toHaveLength(2)
+  expect(listField()).toHaveLength(2)
+  expect(materialHosts()).toHaveLength(2)
   selects.close()
 
   const events = []
   plainSelect.addEventListener('change', () => events.push(plainSelect.value))
-  const combobox =
-    plainSelect.nextElementSibling.querySelector('[role=combobox]')
-  combobox.dispatchEvent(
-    new MouseEvent('mousedown', { bubbles: true, button: 0 }),
-  )
-  await Promise.resolve()
+  const combobox = within(plainSelect.nextElementSibling).getByRole('combobox')
+  await userEvent.click(combobox)
+  const unchanged = await screen.findByRole('option', { name: 'Beta' })
   plainSelect.value = 'b'
-  const betaNoop = [...document.querySelectorAll('[role=option]')].find(
-    (item) => item.textContent === 'Beta',
-  )
-  betaNoop.click()
-  await Promise.resolve()
+  await userEvent.click(unchanged)
   expect(events).toEqual([])
 
   plainSelect.value = 'a'
-  combobox.dispatchEvent(
-    new MouseEvent('mousedown', { bubbles: true, button: 0 }),
-  )
-  await Promise.resolve()
-  const betaItem = [...document.querySelectorAll('[role=option]')].find(
-    (item) => item.textContent === 'Beta',
-  )
-  betaItem.click()
-  await Promise.resolve()
-  expect(events).toContain('b')
+  await userEvent.click(combobox)
+  await userEvent.click(await screen.findByRole('option', { name: 'Beta' }))
+  expect(events).toEqual(['b'])
 
   document.body.append(select)
   plainSelect.remove()
   selects.update()
-  expect(root.querySelectorAll('.material-select-host')).toHaveLength(1)
+  expect(listField()).toHaveLength(1)
+  expect(materialHosts()).toHaveLength(1)
   root.append(select)
   selects.update()
   select.remove()
   selects.update()
-  expect(root.querySelectorAll('.material-select-host')).toHaveLength(0)
+  expect(listField()).toHaveLength(0)
+  expect(materialHosts()).toHaveLength(0)
 })

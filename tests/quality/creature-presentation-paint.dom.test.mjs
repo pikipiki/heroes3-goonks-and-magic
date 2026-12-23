@@ -226,7 +226,7 @@ function fortIcons() {
     rect(460),
     rect(100, 80, -70),
     rect(100, 80, 450),
-  ].map((box) => iconCanvas({ hallIcon: '5' }, box))
+  ].map((box) => iconCanvas({ hallIcon: '4', hallActive: 'true' }, box))
   return {
     still,
     pending,
@@ -245,7 +245,7 @@ const fortState = {
   ],
 }
 
-it('paints the fort icons inside the gallery until every portrait is ready', async () => {
+it('paints only the fort icons inside the gallery until every portrait is ready', async () => {
   const view = mount()
   const icons = fortIcons()
   doubles.hall.canvases = icons.all

@@ -1,6 +1,6 @@
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { interruptPointer } from './browser-signal-fixtures.mjs'
+import { interruptPointer, liftFinger } from './browser-signal-fixtures.mjs'
 
 export function gameShell() {
   return screen.getByRole('region', { name: 'Heroes Goonk tactile' })
@@ -30,7 +30,7 @@ export function statusMatching(area, message) {
     .find((status) => message.test(status.textContent))
 }
 
-function setupUser() {
+export function setupUser() {
   return userEvent.setup({
     advanceTimers: (delay) =>
       vi.isFakeTimers() ? vi.advanceTimersByTime(delay) : undefined,
@@ -123,26 +123,37 @@ export function controlPointerCapture(surface, captured) {
   surface.releasePointerCapture = vi.fn()
 }
 
+const heldTouches = new WeakMap()
+
+function touchesOf(user) {
+  if (!heldTouches.has(user)) heldTouches.set(user, new Map())
+  return heldTouches.get(user)
+}
+
 export function touchGestures(user, target) {
-  const pointers = {}
-  const place = (clientX, clientY) => ({
-    target,
+  const held = touchesOf(user)
+  const place = (clientX, clientY, element = target) => ({
+    target: element,
     coords: { clientX, clientY },
   })
   const press = async (clientX, clientY, finger = 'TouchA') => {
-    target.addEventListener(
+    window.addEventListener(
       'pointerdown',
-      (event) => {
-        pointers[finger] = event.pointerId
-        if (finger !== 'TouchA') event.preventDefault = vi.fn()
-      },
+      ({ pointerId }) => held.set(finger, pointerId),
       { once: true, capture: true },
     )
     await user.pointer({ keys: `[${finger}>]`, ...place(clientX, clientY) })
-    return pointers[finger]
+    return held.get(finger)
+  }
+  const release = async (clientX, clientY, finger = 'TouchA') => {
+    const contact = held.get(finger)
+    held.delete(finger)
+    await user.pointer({ keys: `[/${finger}]`, ...place(clientX, clientY) })
+    if (held.size) liftFinger(target, contact, { clientX, clientY })
   }
   return {
     press,
+    release,
     async pressPair() {
       const first = await press(210, 180)
       await press(330, 180, 'TouchB')
@@ -150,10 +161,7 @@ export function touchGestures(user, target) {
     },
     move: (clientX, clientY, finger = 'TouchA') =>
       user.pointer({ pointerName: finger, ...place(clientX, clientY) }),
-    release: (clientX, clientY) =>
-      user.pointer({ keys: '[/TouchA]', ...place(clientX, clientY) }),
-    liftSecondFinger: (clientX, clientY) =>
-      user.pointer({ keys: '[/TouchB]', ...place(clientX, clientY) }),
-    cancel: () => interruptPointer(target, pointers.TouchA),
+    liftSecondFinger: (clientX, clientY) => release(clientX, clientY, 'TouchB'),
+    cancel: (finger = 'TouchA') => interruptPointer(target, held.get(finger)),
   }
 }

@@ -1,7 +1,12 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { within } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  battlePlayer,
+  mobileScene,
+  mobileShell,
+} from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import {
@@ -28,9 +33,9 @@ beforeAll(async () => {
   vi.useFakeTimers()
   env = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
+  root = mobileShell()
   setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(mobileScene(), 390, 620, 48, 0)
 })
 
 afterAll(() => {
@@ -42,7 +47,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('does not send late battle controls after the native game locks the turn', () => {
+it('does not send late battle controls after the native game locks the turn', async () => {
   const snapshot = buildRichBattleState()
   sendState(snapshot, env)
   sendState(
@@ -79,23 +84,23 @@ it('does not send late battle controls after the native game locks the turn', ()
   expect(pointer).not.toHaveBeenCalled()
 })
 
-it('explains why an English hero cannot cast when a previous magic action is delivered', () => {
+it('explains why an English hero cannot cast when a previous magic action is delivered', async () => {
   localeSession.language = 'en'
   sendState(buildRichBattleState({ heroHasSpellbook: false }), env)
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
   fireDynamicButton('battle-magic')
-  expect(root.querySelector('.toast-mobile').textContent).toBe(
-    'Your hero cannot cast a spell right now.',
-  )
+  expect(
+    screen.getByText('Your hero cannot cast a spell right now.').role,
+  ).toBe('status')
   expect(command).not.toHaveBeenCalled()
 })
 
-it('closes inspection before cancelling an active spell for a deferred wait action', () => {
+it('closes inspection before cancelling an active spell for a deferred wait action', async () => {
   sendState({ mode: 'map', turn: true }, env)
   const targeting = buildRichBattleState({ spellTargeting: true })
   sendState(targeting, env)
-  root.querySelector('[data-ui="battle-inspect"]').click()
+  await battlePlayer().pressMore('Inspect')
   expect(root.dataset.sheet).toBe('battle-inspection')
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
@@ -110,24 +115,24 @@ it('closes inspection before cancelling an active spell for a deferred wait acti
   ])
 })
 
-it('ignores a strategic focus gesture while troop inspection is open', () => {
+it('ignores a strategic focus gesture while troop inspection is open', async () => {
   const snapshot = buildRichBattleState()
   const strategy = openBattleSurface(env, root, 'portrait', snapshot)
-  root.querySelector('[data-ui="battle-inspect"]').click()
+  await battlePlayer().pressMore('Inspect')
   expect(root.dataset.sheet).toBe('battle-inspection')
   const pointer = env.runtime._vcmiMobilePointer
   const command = env.runtime._vcmiMobileCommand
 
-  strategy.dispatchEvent(
-    new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }),
-  )
+  strategy.focus()
+  expect(document.activeElement).toBe(strategy)
+  await battlePlayer().user.keyboard('{ArrowRight}')
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
   expect(root.dataset.sheet).toBe('battle-inspection')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await battlePlayer().user.click(screen.getByRole('button', { name: 'Close' }))
 })
 
-it('does not paint an expired troop preview', () => {
+it('does not paint an expired troop preview', async () => {
   const snapshot = buildRichBattleState()
   openBattleSurface(env, root, 'landscape', snapshot)
   const expired = document.createElement('canvas')
@@ -140,7 +145,7 @@ it('does not paint an expired troop preview', () => {
   expired.remove()
 })
 
-it('cancels a targeted spell from the folded magic action', () => {
+it('cancels a targeted spell from the folded magic action', async () => {
   localeSession.language = 'en'
   const battle = buildRichBattleState()
   const { _vcmiMobileCommand: command } = env.runtime

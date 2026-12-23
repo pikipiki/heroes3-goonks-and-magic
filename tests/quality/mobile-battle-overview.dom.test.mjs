@@ -1,5 +1,11 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  battlePlayer,
+  mobileScene,
+  mobileShell,
+  tapAt,
+} from './battle-player-fixtures.mjs'
 import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
 import {
   installMobileEnv,
@@ -17,24 +23,12 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-function tapOverview(canvas, point, bounds) {
-  for (const type of ['pointerdown', 'pointerup']) {
-    const pointer = new MouseEvent(type, {
-      bubbles: true,
-      clientX: bounds.left + point.x,
-      clientY: bounds.top + point.y,
-    })
-    Object.defineProperty(pointer, 'pointerId', { value: 1 })
-    canvas.dispatchEvent(pointer)
-  }
-}
-
 it('snaps an overview tap on a creature to its native hex before confirming movement', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
-  const app = document.querySelector('#mobile-app')
-  const scene = app.querySelector('#mobile-scene')
+  const app = mobileShell()
+  const scene = mobileScene()
   const bounds = { width: 400, height: 278, top: 60, left: 0 }
   setElementSize(app, bounds.width, 860)
   setElementSize(scene, bounds.width, 420, 341, 0)
@@ -84,14 +78,14 @@ it('snaps an overview tap on a creature to its native hex before confirming move
     environment.runtime
   pointer.mockClear()
   command.mockClear()
-  tapOverview(overview, { x: 110, y: 105 }, bounds)
+  await tapAt(overview, bounds.left + 110, bounds.top + 105)
   expect(pointer).toHaveBeenCalledExactlyOnceWith(pikeman.x, pikeman.y, 0)
   expect(command).not.toHaveBeenCalled()
 
-  tapOverview(overview, { x: 194, y: 119 }, bounds)
+  await tapAt(overview, bounds.left + 194, bounds.top + 119)
   expect(pointer).toHaveBeenLastCalledWith(destination.x, destination.y, 0)
   expect(command).not.toHaveBeenCalled()
-  app.querySelector('[data-ui="battle-action"]').click()
+  await battlePlayer().user.click(battlePlayer().action())
   expect(command).toHaveBeenCalledExactlyOnceWith(
     14,
     4,

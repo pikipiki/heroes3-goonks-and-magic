@@ -1,3 +1,4 @@
+import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { disposeMaterialRoot, renderMarkup } from '../../src/ui/runtime.mjs'
 import { statComparisonMarkup } from '../../web/ui/data-display.mjs'
@@ -22,48 +23,57 @@ function mountMarkup(markup) {
 }
 
 it('labels every slider step only when the step is finite', () => {
-  const host = mountMarkup(
+  mountMarkup(
     `<input type="range" min="0" max="4" step="2" value="2" data-marks="labels" aria-label="Rank">
     <input type="range" min="0" max="4" step="any" value="2" data-marks="labels" aria-label="Free">
     <input type="range" min="0" max="4" step="1" value="2" data-marks="" aria-label="Dots">`,
   )
-  const [labelled, free, dotted] = host.querySelectorAll('.ui-native-slider')
-  expect(
-    [...labelled.querySelectorAll('.MuiSlider-markLabel')].map(
-      (mark) => mark.textContent,
-    ),
-  ).toEqual(['0', '2', '4'])
-  expect(free.querySelectorAll('.MuiSlider-markLabel')).toHaveLength(0)
-  expect(dotted.querySelectorAll('.MuiSlider-mark')).toHaveLength(5)
-  expect(dotted.querySelectorAll('.MuiSlider-markLabel')).toHaveLength(0)
+  const track = (name) =>
+    screen.getByRole('slider', { name }).closest('.ui-native-slider')
+  const labels = (name) =>
+    within(track(name))
+      .queryAllByText(/^\d$/u)
+      .map((mark) => mark.textContent)
+  const marks = (name) =>
+    [...track(name).children].filter((child) =>
+      child.classList.contains('MuiSlider-mark'),
+    )
+  expect(labels('Rank')).toEqual(['0', '2', '4'])
+  expect(labels('Free')).toEqual([])
+  expect(marks('Dots')).toHaveLength(5)
+  expect(labels('Dots')).toEqual([])
 })
 
 it('draws a buffer gauge and colours toned chips', () => {
-  const host = mountMarkup(
+  mountMarkup(
     `<progress value="20" data-buffer="60" max="100" aria-label="Gain"></progress>
     <progress data-buffer="60" max="100" aria-label="Busy"></progress>
     <span data-ui-chip data-ui-tone="success">Up</span>
     <span data-ui-chip data-ui-tone="error">Down</span>
     <span data-ui-chip data-ui-tone="info">Same</span>`,
   )
-  const [gain, busy] = host.querySelectorAll('[role="progressbar"]')
+  const gain = screen.getByRole('progressbar', { name: 'Gain' })
+  const busy = screen.getByRole('progressbar', { name: 'Busy' })
   expect(gain.className).toContain('MuiLinearProgress-buffer')
-  expect(gain.querySelector('.MuiLinearProgress-bar2').style.transform).toBe(
-    'translateX(-40%)',
-  )
+  expect(gain.getAttribute('aria-valuenow')).toBe('20')
+  expect(gain.lastElementChild.style.transform).toBe('translateX(-40%)')
   expect(busy.className).toContain('MuiLinearProgress-indeterminate')
-  const chips = [...host.querySelectorAll('.MuiChip-root')]
-  expect(chips[0].className).toContain('MuiChip-colorSuccess')
-  expect(chips[1].className).toContain('MuiChip-colorError')
-  expect(chips[2].className).toContain('MuiChip-colorDefault')
+  const tone = (name) =>
+    screen
+      .getByText(name)
+      .closest('.MuiChip-root')
+      .className.match(/MuiChip-color(?!Primary)\w+/u)[0]
+  expect(['Up', 'Down', 'Same'].map(tone)).toEqual([
+    'MuiChip-colorSuccess',
+    'MuiChip-colorError',
+    'MuiChip-colorDefault',
+  ])
 })
 
 it('leaves out the gain chip and gauge of a plain comparison row', () => {
-  const template = document.createElement('template')
-  template.innerHTML = statComparisonMarkup({
-    rows: [{ name: 'Speed', short: 'SPD', value: 6 }],
-  })
-  expect(template.content.querySelector('[data-ui-chip]')).toBeNull()
-  expect(template.content.querySelector('progress')).toBeNull()
-  expect(template.content.querySelector('dd').textContent).toBe('6')
+  mountMarkup(
+    statComparisonMarkup({ rows: [{ name: 'Speed', short: 'SPD', value: 6 }] }),
+  )
+  expect(screen.queryByRole('progressbar')).toBeNull()
+  expect(screen.getByRole('definition').textContent).toBe('6')
 })

@@ -118,11 +118,10 @@ export async function selectScenario({ page, engine, words }, name) {
   )
   await page.getByRole('button', { name: words.browse }).tap()
   const catalogue = page.getByRole('dialog', { name: words.catalogue })
-  const [title] = /^\d{3} - /.exec(name) ?? [name]
-  await catalogue.getByRole('searchbox').fill(title)
+  await catalogue.getByRole('searchbox').fill(name)
   await catalogue
     .getByRole('button')
-    .filter({ has: page.getByText(title, { exact: title === name }) })
+    .filter({ has: page.getByText(name, { exact: true }) })
     .tap()
   return engine.until(
     ({ selectedMap, lobbyReady }) => selectedMap === name && lobbyReady,

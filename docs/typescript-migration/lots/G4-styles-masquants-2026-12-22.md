@@ -290,6 +290,12 @@ Le second passage des masquages ne change aucune des 904 images comparées sur l
 Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Cinq défauts du jeu trouvés par ces tests sont corrigés : focus de la vitesse et du scénario, deux noms accessibles et geste à deux doigts en combat. La suite DOM réunie passe : 1 022 tests. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
 Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
 
+Les soixante-douze tests DOM du lot C passent par des gestes de joueur et des requêtes accessibles. Suite complète verte, 1 924 tests. Preuves dans la [fiche du lot](DETTE-tests-dom-c-2026-12-22.md). Le lot C réunit aussi les lots A et B et la branche commune.
+
+Les entrées des menus ouverts par `createPopupMenu` ont maintenant le rôle `menuitem`, dans l’échange entre héros comme dans la répartition des troupes. Un test vérifie ces rôles.
+
+La suite du lot C réécrit treize autres fichiers. Leurs aides rejoignent `mobile-user-fixtures.mjs` et `browser-signal-fixtures.mjs`. Seul `touch-interactions`, contrat technique, garde des exceptions `no-dom-test-bypass`. Les signaux qui restent sont comptés dans `browser-signal-baseline.json`. La mesure de couverture a montré quatre gardes que les gestes ne passaient plus, et chacune a retrouvé son contrôle. Le long test de la guilde des voleurs a son propre fichier, en trois parcours.
+
 Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : deux minuteries de moins, 35 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec deux défauts trouvés et non corrigés. Suite d’interface complète verte, vrai jeu contrôlé dans Chromium et WebKit.
 
 La qualification 51214961826 du lot réuni (`52a409d7`) a refusé trois modules sans mesure complète. `online-login.mjs` est couvert depuis la fusion des tests d’interface B. `stable-capture.mjs` a maintenant ses tests. `lint.mjs` retrouve son contenu mesuré ; le contrôle des signaux passe dans `check-browser-signals.mjs`, lancé par la même commande `lint`.
@@ -306,5 +312,35 @@ Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sau
 
 La publication 51194735568 a cinq contrôles verts sur six. Le transfert de troupes sous WebKit y échoue encore, alors qu’il passe sur le serveur. L’outil de test fait défiler le panneau de 134 px puis appuie aussitôt, et le jeu rejette un appui dont la cible bouge. L’essai fait maintenant défiler avant d’appuyer, et affiche le panneau en cas d’échec. La cause sur GitHub reste une déduction jusqu’au prochain passage.
 
+Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : cinq minuteries de moins, 32 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec quatre défauts corrigés : troupe choisie perdue après un transfert sans réponse, « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
 
-Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois minuteries de moins, 34 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec trois défauts corrigés : « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
+En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite ; les captures en portrait sont identiques. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
+
+Corrections de la relecture sur `quality/agent-relecture-20261223` :
+
+- Un lancement raté ramène au menu avec un message en français ou en anglais. Le cas réel est une connexion perdue avant le début de la partie : le moteur ferme le salon et l’écran de chargement sans rien annoncer. L’image de chargement reste affichée pendant un lancement normal. Le générateur de carte aléatoire est aussi libéré.
+- Des tests échouent de nouveau si une carte coupée continue d’être peinte, si un geste survit au retrait de la scène ou si le nom d’une partie redevient traduisible.
+- Le parcours du recrutement vérifie de nouveau la barre de ressources du hall.
+- Une capture encore survolée au dernier essai échoue. Aucun survol inévitable n’a été trouvé dans la matrice téléphone et tablette.
+
+Reste à faire : couper une vraie connexion en ligne pendant un lancement, car les tests simulent les états du moteur. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
+
+Quatre défauts sur petits écrans sont corrigés sans masquage : ressources à 320 px, barre d’actions sans héros, libellés des réglages, prix d’évolution. Sept suites visuelles changent. Voir [la fiche](DEFAUTS-petits-ecrans-2026-12-23.md).
+
+## Second lot de parcours, 22 décembre
+
+Quatre parcours navigateur appelés par la publication passent par des actions visibles et un auxiliaire de page commun.
+
+Le transfert d’armées dans le vrai jeu et 26 parcours de composants passent à leur tour par des actions visibles. Détail dans la [fiche du lot](DETTE-parcours-b-2026-12-22.md).
+
+Les 31 parcours du lot `parcours-b` ont chacun trois passages verts de suite dans les deux navigateurs.
+
+Les deux lots de parcours sont réunis avec un seul auxiliaire, `engine-bridge-fixture.mjs`. `tests/quality/page-scripts.mjs` compte les scripts de page que le lint ne lit pas ; sa référence ne peut que baisser.
+
+Les 117 parcours orphelins en échec sont triés avec leur preuve, sans suppression. Le tri relève trois défauts d’affichage réels : ressources serrées à 320 px, barre d’actions coupée sur une carte sans héros et libellés de réglages étroits.
+
+Six de ces parcours, encore utiles au joueur, sont réécrits par des actions visibles : marché, fiche créature, commandes en paysage, langues, villes et progression.
+
+Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.
+
+Les ressources restent sur trois rangées jusqu’à 374 px de large, et les parcours des petits écrans et du bâtisseur sont lancés par la CI. Mesures dans `DEFAUTS-petits-ecrans-2026-12-23.md`.
