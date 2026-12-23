@@ -4,7 +4,7 @@ import { guardOnlineNameKeyboard } from '../../web/online-login.mjs'
 import { createTranslator, translate, setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalElement } from './browser-signal-fixtures.mjs'
+import { announceDocumentReady } from './browser-signal-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -192,7 +192,7 @@ it('handles i18n cache overflow, loading DOMContentLoaded, fetch failure and hea
   expect(errorSpy).toHaveBeenCalled()
   const fakeObserver = { disconnect: vi.fn() }
   localeSession.observer = fakeObserver
-  signalElement(document, 'DOMContentLoaded')
+  announceDocumentReady()
   localeSession.observer = null
   localeSession.pendingStart = false
   Object.defineProperty(document, 'readyState', {

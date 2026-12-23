@@ -1540,11 +1540,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-contract-signals.mjs": {
-    "evidence": "tests/quality/online-login-submission.dom.test.mjs:8 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/native-dialog.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

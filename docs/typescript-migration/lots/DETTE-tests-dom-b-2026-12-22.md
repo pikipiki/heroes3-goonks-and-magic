@@ -7,14 +7,14 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 ## Reprise
 
 - Fait : groupes 1 à 7 ci-dessous.
-- En cours : rien. Il reste `touch-interactions` et `town-building-menu-projects`, voir la dernière section.
+- En cours : trois défauts du jeu à corriger, deux points d’accessibilité et de toucher à vérifier, puis les tests dont une mutation a survécu.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
 
 Un fichier est retenu après quatre contrôles : trois passages verts de suite, aucune exception restante, aucune instruction ni branche perdue par rapport aux anciens tests du même groupe, et au moins un défaut volontaire détecté.
 
-Les signaux du navigateur (perte de capture, changement de langue, page masquée) passent par `browser-signal-fixtures.mjs`. `native-contract-signals.mjs` envoie un formulaire sans la validation du navigateur, pour vérifier la garde du module. `game-menu-player-fixtures.mjs` ouvre le menu du jeu par ses boutons.
+Les signaux du navigateur (perte de capture, changement de langue, page masquée) passent par `browser-signal-fixtures.mjs`. La liste et les raisons sont dans « Signaux simulés ». `game-menu-player-fixtures.mjs` ouvre le menu du jeu par ses boutons.
 
 ## Groupe 1
 
@@ -101,7 +101,7 @@ Défauts volontaires : 12 sur 12 détectés, au moins un par fichier.
 
 Couverture : aucune perte sur les 333 modules mesurés, tests propres de `battle-dual-view` compris. Sans eux, trois branches de ce module atteintes par hasard ne le sont plus.
 
-Les signaux du moteur (`goonk-state`) passent par `announceGameState` dans `native-contract-signals.mjs`.
+Les signaux du moteur (`goonk-state`) passent par `announceGameEvent` dans `browser-signal-fixtures.mjs`.
 
 ## Groupe 5
 
@@ -145,7 +145,7 @@ Défauts volontaires : 13 sur 13 détectés, au moins un par fichier.
 | `mobile-desktop-boundary` | 3 | La page entière est comparée avant et après le chargement. |
 | `mobile-online-controls` | 3 | Chaque commande en ligne est désignée par son libellé. |
 | `mobile-spellbook-reuse` | 3 | Sort choisi et relancé par son bouton. |
-| `portraits-and-previews` | 3 | Les aperçus du moteur passent par `announceMapPreview`. |
+| `portraits-and-previews` | 3 | Les aperçus du moteur passent par `announceGameEvent`. |
 | `ui-battle-losses` | 2 | Les signaux de préférence passent par les auxiliaires communs. |
 | `ui-kingdom-chrome` | 3 | Les éléments de la fixture sont gardés en référence au lieu d’être recherchés. |
 | `mobile-optional-art-preload` | 4 | Titre et nouvelle aventure désignés par leur nom. |
@@ -167,13 +167,27 @@ Défauts volontaires : 24 sur 32 détectés, au moins un par fichier. Les huit s
 - `mobile-viewport-compatibility`, deux : écoute du redimensionnement et densité d’écran de la vue verticale.
 - `ui-battle-losses`, `mobile-battle-vertical-plane` et `mobile-battle-row-confirmation`, un chacun : la mutation visait une ligne que le test n’emprunte pas. D’autres mutations y sont détectées.
 
-Dans `mobile-battle-vertical-plane`, un stylet se pose en même temps que le doigt. En combat, `web/battle-controls.mjs` arrête un second doigt, que le navigateur annonce comme non principal. Un stylet reste principal et atteint la scène, comme dans l’ancien test.
+Dans `mobile-battle-vertical-plane`, une souris appuie en même temps que le doigt. En combat, `web/battle-controls.mjs` arrête un second doigt, que le navigateur annonce comme non principal. Une souris reste principale et atteint la scène, comme dans l’ancien test.
 
 ## Couverture de la suite entière
 
 Comparaison des 241 fichiers DOM avec la base `1ca38085` : aucune perte sur 333 modules, 996 tests réussis.
 
 Un premier passage montrait deux branches de `web/mobile.mjs` perdues, que les comparaisons par groupe n’avaient pas vues. L’une venait du groupe 2 : `mobile-spell-targeting` ne lisait plus le repère « + Sort · Allié » en français. Il le vérifie maintenant dans les deux langues. L’autre venait de `mobile-battle-vertical-plane`, corrigé comme indiqué au groupe 7.
+
+## Signaux simulés
+
+Les signaux qu’un joueur peut produire sont devenus de vraies actions : flèches, Entrée, Échap et Tab au clavier, choix de liste, champ quitté, clic. Le module `native-contract-signals.mjs` est supprimé. Les signaux restants sont regroupés dans `browser-signal-fixtures.mjs`, où le lint les compte. La référence monte pour `boot-screen`, `portraits-and-previews`, `online-login-submission` et ce module : leurs signaux venaient d’un module que le compteur ne voyait pas.
+
+| Signal ajouté au module | Pourquoi il reste |
+| --- | --- |
+| `announceGameEvent` | Événements émis par le jeu (`goonk-state`, `goonk-map-preview`, langue, préférences), sans geste direct dans ces tests. |
+| `announceDocumentReady` | `DOMContentLoaded` est émis par le navigateur au chargement. |
+| `reportScroll`, `turnWheel` | jsdom ne fait pas défiler, et `userEvent` n’a pas de molette. |
+| `moveTouches` | `userEvent` émet des événements `pointer`, jamais `touchmove`. |
+| `losePointerCapture` | Émis par le navigateur quand il reprend le doigt. |
+| `pressSliderKey` | Le curseur MUI recopie l’événement de `userEvent`, et jsdom refuse cette copie (« member view is not of type Window »). |
+| `sendLateEvent` | Clic, choix ou envoi reçu par un contrôle déjà retiré. Un joueur ne peut plus l’atteindre ; l’auxiliaire refuse un contrôle encore affiché. |
 
 ## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
 

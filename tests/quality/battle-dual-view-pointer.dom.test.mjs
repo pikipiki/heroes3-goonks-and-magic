@@ -9,8 +9,7 @@ import {
 } from './battle-dual-view-fixtures.mjs'
 import {
   changePageVisibility,
-  signalElement,
-  signalKey,
+  losePointerCapture,
   signalWindow,
 } from './browser-signal-fixtures.mjs'
 import { touchGestures } from './mobile-user-fixtures.mjs'
@@ -130,7 +129,7 @@ it('cancels presses and ignores stale geometry', async () => {
   const touch = strategicTouch(canvas)
   const interruptions = [
     touch.cancel,
-    () => signalElement(canvas, 'lostpointercapture'),
+    () => losePointerCapture(canvas),
     () => signalWindow('blur'),
     () => changePageVisibility(true),
     () => canvas.getBoundingClientRect.mockReturnValue(measured(5, 390, 271)),
@@ -185,7 +184,7 @@ it('keeps arrows inside the field and leaves the detail layout alone', async () 
   view.setView('close')
   view.dual.sync()
   expect(screen.queryByRole('group')).toBeNull()
-  signalKey(canvas, 'ArrowLeft')
+  await key('ArrowLeft')
   await tap(touch)
   expect(view.onFocus).toHaveBeenCalledTimes(4)
 })

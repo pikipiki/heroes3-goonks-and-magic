@@ -1,6 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import { signalChange } from './browser-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
@@ -48,7 +48,7 @@ it('unmounts the scenario controls during play and rebuilds them on return', () 
     expect(difficulty.isConnected).toBe(false)
     expect(difficulty.onchange).toBeNull()
     command.mockClear()
-    signalChange(difficulty)
+    sendLateEvent(difficulty, 'change')
     expect(command).not.toHaveBeenCalled()
 
     sendState({ mode: 'menu' }, environment)

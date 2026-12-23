@@ -1,6 +1,9 @@
 import { expect, it } from 'vitest'
 import { heroExchangeState } from './hero-exchange-fixtures.mjs'
-import { signalElement, signalQueuedClick } from './browser-signal-fixtures.mjs'
+import {
+  announceDialogClosed,
+  sendLateEvent,
+} from './browser-signal-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
 it.each([
@@ -48,7 +51,7 @@ it('keeps the comparison readable on the opponent’s turn without a selection a
   expect(dialog.open).toBe(true)
   await press('closeAdvice')
   expect(dialog.open).toBe(false)
-  signalElement(dialog, 'close')
+  announceDialogClosed(dialog)
   expect(dialog.isConnected).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
@@ -139,7 +142,7 @@ it.each([
     exchange.update(next)
     expect(adviceDialog()).toBeNull()
     expect(dialog.isConnected).toBe(false)
-    signalQueuedClick(preselect)
+    sendLateEvent(preselect, 'click')
     expect(selection()).toBeNull()
     expect(command).not.toHaveBeenCalled()
 
@@ -150,7 +153,7 @@ it.each([
     const reopened = adviceDialog()
     expect(reopened).not.toBe(dialog)
     expect(reopened.open).toBe(true)
-    signalElement(dialog, 'close')
+    announceDialogClosed(dialog)
     expect(adviceDialog()).toBe(reopened)
     exchange.update(next)
     expect(reopened.isConnected).toBe(false)
