@@ -1,7 +1,7 @@
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, expect, it } from 'vitest'
 import {
   changePageVisibility,
-  signalWindow,
+  reportScroll,
 } from './browser-signal-fixtures.mjs'
 import {
   sampleMapState,
@@ -11,15 +11,37 @@ import {
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
+let application
+let scene
+let player
 
-afterEach(() => {
+const scrollPosition = (element) => [element.scrollTop, element.scrollLeft]
+
+function scrollPage(element, top, left) {
+  element.scrollTop = top
+  element.scrollLeft = left
+  reportScroll(element)
+}
+
+function leaveAndReturn(whileHidden = () => {}) {
+  changePageVisibility(true)
+  whileHidden()
+  changePageVisibility(false)
+}
+
+beforeAll(async () => {
+  ;({ env: environment, root: application, scene, player } = await openGame())
+})
+
+afterAll(() => {
   closeGame(environment)
   delete document.hidden
 })
 
-it('pauses map drawing and deferred viewport resets when the tab is hidden again', async () => {
-  const { env, root: application, scene } = await openGame()
-  environment = env
+it('pauses map drawing and deferred viewport resets when the tab is hidden again', () => {
+  scrollPage(application, 17, 3)
+  expect(scrollPosition(application)).toEqual([17, 3])
+
   setElementSize(application, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   const context = scene.getContext('2d')
@@ -27,35 +49,47 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
   environment.runFrame(1000)
   expect(context.drawImage).toHaveBeenCalled()
 
-  signalWindow('focus')
+  leaveAndReturn()
   const scrollTargets = [document.documentElement, document.body, application]
-  for (const element of scrollTargets) {
-    element.scrollTop = 45
-    element.scrollLeft = 28
-  }
   context.drawImage.mockClear()
-  changePageVisibility(true)
-  vi.advanceTimersByTime(600)
-  environment.runFrame(1600)
-  expect(context.drawImage).not.toHaveBeenCalled()
-  expect(
-    scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
-  ).toEqual(scrollTargets.map(() => [45, 28]))
-
-  changePageVisibility(false)
+  application.scrollTop = 8
+  leaveAndReturn(() => {
+    expect(scrollPosition(application)).toEqual([8, 0])
+    for (const element of scrollTargets) scrollPage(element, 45, 28)
+    environment.runFrame(1600)
+    expect(context.drawImage).not.toHaveBeenCalled()
+    expect(scrollTargets.map(scrollPosition)).toEqual(
+      scrollTargets.map(() => [45, 28]),
+    )
+  })
   environment.runFrame(1620)
   environment.runFrame(1640)
   expect(context.drawImage).toHaveBeenCalled()
-  expect(
-    scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
-  ).toEqual(scrollTargets.map(() => [0, 0]))
+  expect(scrollTargets.map(scrollPosition)).toEqual(
+    scrollTargets.map(() => [0, 0]),
+  )
 
   for (const element of scrollTargets) {
-    element.scrollTop = 12
-    element.scrollLeft = 9
+    scrollPage(element, 12, 9)
+    expect(scrollPosition(element)).toEqual([0, 0])
+    scrollPage(element, 30, 4)
+    expect(scrollPosition(element)).toEqual([0, 0])
   }
-  vi.advanceTimersByTime(60)
-  expect(
-    scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
-  ).toEqual(scrollTargets.map(() => [0, 0]))
+})
+
+it.each([
+  ['touches the game', () => player.user.click(application)],
+  ['uses the keyboard', () => player.user.keyboard('{Shift}')],
+])('keeps a scroll made after the player %s', async (action, takeControl) => {
+  leaveAndReturn()
+  expect(scrollPosition(application)).toEqual([0, 0])
+  const panel = document.createElement('div')
+  application.append(panel)
+  scrollPage(panel, 21, 5)
+  expect(scrollPosition(panel)).toEqual([21, 5])
+  panel.remove()
+
+  await takeControl()
+  scrollPage(application, 14, 6)
+  expect(scrollPosition(application)).toEqual([14, 6])
 })

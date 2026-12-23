@@ -1,6 +1,6 @@
 // Serialize/coalesce VFS persistence without holding an engine mutex or making
 // save-sized copies for the optional cloud service on ordinary local games.
-export function createSaveScheduler({sync,schedule=fn=>setTimeout(fn,0),onError=console.error}) {
+export function createSaveScheduler({sync,schedule=queueMicrotask,onError=console.error}) {
   let running=false,scheduled=false;
   const pending=new Map();
   function kick(){
