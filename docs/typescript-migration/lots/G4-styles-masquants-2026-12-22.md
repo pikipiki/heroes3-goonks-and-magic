@@ -418,3 +418,11 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 - **Validations :** qualification verte en 19 minutes, avec le jeu assemblé et les parcours de publication.
 - **Reste :** vérifier que la publication reprend bien ces contrôles, puis rejouer G2.
 - **Prochaine action :** suivre `pages.yml` sur ce commit.
+
+## Matrice des parcours de G1, 23 décembre
+
+- **Delta :** [player-journeys.json](../player-journeys.json) décrit 71 fonctions du joueur, tirées des 144 modules de `web/`. Chacune indique sa réussite, son échec, son annulation, sa reprise et sa preuve avec le vrai moteur. Aucun changement du jeu ni des workflows.
+- **Contrôle :** `tests/quality/player-journeys.test.mjs` refuse un fichier ou un titre de test absent, un test désactivé, un contrôle que la CI n’appelle pas, un module sans fonction et un manque non déclaré. Le nombre de manques ne peut pas monter sans modifier ce test. Il suit les scripts des workflows, sans lire les conditions des étapes ni les noms composés par une matrice, comme dans `g4-native-scripts.yml`.
+- **Reste :** 56 manques, dont 41 preuves avec le vrai moteur. Le fort de la colline n’a aucun test appelé : ses deux modules comptent à 100 % grâce à une ancienne mesure reportée.
+- **Limite :** les tests ont été choisis d’après leur titre, et les cas douteux d’après leur code. Le contrôle ne juge pas la valeur d’une assertion.
+- **Prochaine action :** brancher dans la CI les parcours natifs déjà réécrits, puis écrire ceux qui manquent.

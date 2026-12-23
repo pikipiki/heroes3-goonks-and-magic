@@ -1,0 +1,3874 @@
+{
+  "scope": "Fonctions actives pour le joueur, tirées des modules de web/ et des écrans publiés par le moteur. Chaque état cite un contrôle appelé par la CI, une raison de non-application ou un manque.",
+  "states": {
+    "success": "Réussite",
+    "failure": "Échec",
+    "cancellation": "Annulation",
+    "resume": "Reprise",
+    "engine": "Preuve avec le vrai moteur"
+  },
+  "jobs": {
+    "vitest": [
+      "qualify-lot.yml/measure",
+      "pages.yml/build"
+    ],
+    "node": [
+      "qualify-lot.yml/suites"
+    ],
+    "journeys": [
+      "qualify-lot.yml/journeys",
+      "pages.yml/build"
+    ],
+    "lifecycle": [
+      "qualify-lot.yml/journeys",
+      "g3-lifecycle.yml/lifecycle"
+    ],
+    "packaged": [
+      "qualify-lot.yml/packaged",
+      "pages.yml/build"
+    ],
+    "henchmen": [
+      "qualify-lot.yml/source127"
+    ]
+  },
+  "sharedModules": {
+    "web/castle-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/faction-art.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/faction-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/goonk-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/goonk-hd-portraits.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/goonk-hero-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/image-outline.mjs": "Portraits et contours partagés par plusieurs écrans."
+  },
+  "journeys": [
+    {
+      "name": "Installer le jeu et ouvrir le menu",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/install.mjs",
+        "web/asset-cache.mjs",
+        "web/download-fetch.mjs",
+        "web/engine-startup.mjs",
+        "web/game-mount.mjs",
+        "web/runtime-manifest.mjs",
+        "web/boot-screen.mjs",
+        "web/loading.mjs",
+        "web/loading-state.mjs",
+        "web/hosting-bootstrap.mjs",
+        "web/lazy-assets.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          },
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/storage-progress-e2e.mjs"
+          },
+          {
+            "job": "node",
+            "file": "tests/asset-cache.test.mjs",
+            "test": "A cold install verifies chunks; a warm launch makes zero asset requests"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/install-and-ui-tokens.dom.test.mjs",
+            "test": "installs assets via locks, falls back to temporary mode on low quota or storage failure, and surfaces errors"
+          },
+          {
+            "job": "node",
+            "file": "tests/asset-cache.test.mjs",
+            "test": "Corrupt and interrupted downloads never validate an incomplete file"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/engine-startup.test.mjs",
+            "test": "reports incomplete downloads, timeouts and default globals on failure"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "L’installation n’a pas de bouton d’annulation. Fermer la page l’interrompt, voir la reprise."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/asset-cache.test.mjs",
+            "test": "A failed concurrent install preserves completed files without validating interrupted ones"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jouer sans stockage disponible",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/temporary-assets.mjs",
+        "web/temporary-startup.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/temporary-assets-prefetch.dom.test.mjs",
+            "test": "uses default fetchBinary for 200/206/error responses and mounts files via mountTemporaryAssets"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/temporary-assets.test.mjs",
+            "test": "Temporary reads reject truncated transports and gaps"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "Le mode temporaire est choisi par le jeu, pas par le joueur."
+      },
+      "resume": {
+        "notApplicable": "Rien n’est conservé après la fermeture : ce mode garde les sauvegardes en mémoire."
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rejouer sans réseau",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/offline-release.mjs"
+      ],
+      "success": {
+        "missing": "Aucun contrôle appelé ne relance le jeu sans réseau après une installation.",
+        "candidates": [
+          "work/browser-tests/offline-release-e2e.mjs"
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "test": "stays idle without service worker, isolation, network or controller"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "Le joueur ne déclenche aucune action."
+      },
+      "resume": {
+        "missing": "Le retour du réseau pendant une partie n’est vérifié que par des parcours non appelés.",
+        "candidates": [
+          "work/browser-tests/offline-install-retry-e2e.mjs"
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’ouvre le vrai jeu sans réseau.",
+        "candidates": [
+          "work/browser-tests/loading-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Recevoir une nouvelle version",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/offline-release.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "test": "asks a waiting release to activate and reloads when it takes control"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-mounted-shell.dom.test.mjs",
+            "test": "keeps an update notice on screen until another message replaces it"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "test": "warns when registration fails and reports no update"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "test": "returns false or reloads when the release declines or does not answer"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "test": "waits for a downloading release, then reloads if it took control"
+          }
+        ]
+      },
+      "engine": {
+        "notApplicable": "Le moteur n’intervient pas dans la mise à jour des fichiers."
+      }
+    },
+    {
+      "name": "Gérer le stockage du jeu",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/storage-page.mjs",
+        "web/game-storage.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/game-storage.test.mjs",
+            "test": "Cleanup removes only game data and preserves saves, preferences and unrelated data byte-for-byte"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/runtime-pages.dom.test.mjs",
+            "test": "renders storage manager page, toggles help, clears game data and handles errors"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/game-storage.test.mjs",
+            "test": "A failed deletion is flushed, invalidates the cache index, and never deletes a save"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/runtime-pages.dom.test.mjs",
+            "test": "renders storage manager page, toggles help, clears game data and handles errors"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/game-storage.test.mjs",
+            "test": "A storage cleanup while the page was cached requires a safe reload"
+          }
+        ]
+      },
+      "engine": {
+        "notApplicable": "La page de stockage s’ouvre après la fermeture du moteur."
+      }
+    },
+    {
+      "name": "Reprendre automatiquement la dernière partie",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/session-recovery.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/session-recovery-state.dom.test.mjs",
+            "test": "resumes the newest compatible save after the choice delay"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "test": "reloads after a started load failed"
+          },
+          {
+            "job": "node",
+            "file": "tests/session-recovery.test.mjs",
+            "test": "Cancel, absent/corrupt saves and timeout do not loop or double-start"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/session-recovery.test.mjs",
+            "test": "An early cancellation closes a late opening without selecting or starting a save"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "test": "times out stalled phases and keeps progress after wake"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Revenir au jeu après une mise en veille",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/mobile-viewport.mjs",
+        "web/audio-recovery.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+            "test": "pauses map drawing and deferred viewport resets when the tab is hidden again"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/mobile-viewport.test.mjs",
+            "test": "Wake repairs a viewport that settles after the first 800ms without a resize event"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "La veille vient de l’appareil, pas d’une commande du jeu."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+            "test": "keeps a scroll made after the player %s"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tourner l’écran et jouer en plein écran",
+      "area": "Démarrage et stockage",
+      "code": [
+        "web/mobile-viewport.mjs",
+        "web/mobile-layout.mjs",
+        "web/mobile-render.mjs",
+        "web/mobile.mjs",
+        "web/root-size.mjs",
+        "web/touch-geometry.mjs",
+        "web/mobile-press.mjs",
+        "web/menu-press.mjs",
+        "web/material-select.mjs",
+        "web/back-buttons.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-viewport.dom.test.mjs",
+            "test": "requests fullscreen on trusted play click and respects standalone/failure guards"
+          },
+          {
+            "job": "node",
+            "file": "tests/mobile-viewport.test.mjs",
+            "test": "CSS viewport follows both rotations even when physical orientation and pinch scale lag"
+          },
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/tight-phone-layouts-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-viewport.dom.test.mjs",
+            "test": "repairs a square visual viewport after a wake rotation and writes each size once"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/touch-geometry.test.mjs",
+            "test": "A gesture started before a round trip through landscape stays invalid"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
+            "test": "drops a held button press when the window is resized"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne tourne l’écran pendant une vraie partie.",
+        "candidates": [
+          "work/browser-tests/general-review-native-e2e.mjs",
+          "work/browser-tests/map-rotation-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Lancer une action du menu principal",
+      "area": "Menu principal et préparation",
+      "code": [
+        "web/menu-launch.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/menu-launch-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "test": "mounts mobile shell and navigates home, multiplayer, campaign and lobby menus"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/menu-launch.test.mjs",
+            "test": "Native error dialogs are shown and stop the loading indicator"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/menu-launch-e2e.mjs"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/menu-launch-e2e.mjs"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/menu-launch.test.mjs",
+            "test": "Explicit retries start fresh without losing hosting path or user preferences"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Choisir un scénario et ses réglages",
+      "area": "Menu principal et préparation",
+      "code": [
+        "web/lobby-choices.mjs",
+        "web/scenario-details.mjs",
+        "web/scenario-filters.mjs",
+        "web/scenario-preview.mjs",
+        "web/scenario-title.mjs",
+        "web/setup-choice-icons.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-choices.dom.test.mjs",
+            "test": "opens the map picker, applies a selected map and switches to saved games"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/scenario-filters.dom.test.mjs",
+            "test": "filters maps by size, players, humans, computers and faction"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-lobby-settings.dom.test.mjs",
+            "test": "waits for the native difficulty and faction receipts independently"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-choices.dom.test.mjs",
+            "test": "shows native map metadata and leaves unavailable maps unselectable"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-covered-navigation.dom.test.mjs",
+            "test": "gives the menu back with a message when a launch fails in %s"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-choices.dom.test.mjs",
+            "test": "waits for castle artwork before opening and discards an opening after leaving the lobby"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-choices-refresh.dom.test.mjs",
+            "test": "keeps the scenario picker usable while awaiting map metadata"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Créer une carte aléatoire",
+      "area": "Menu principal et préparation",
+      "code": [
+        "web/lobby-options.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-random-map.dom.test.mjs",
+            "test": "locks random map actions until native confirmation and recovers from timeout"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-options.dom.test.mjs",
+            "test": "drives reopen, map selection, custom map configuration, wog rule sync and start flow"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-covered-navigation.dom.test.mjs",
+            "test": "frees the map generator when a random map fails to launch"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-options.dom.test.mjs",
+            "test": "frees the map generator when the launch is abandoned"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-options.dom.test.mjs",
+            "test": "renders custom map accordion, restores drafts, handles player castle/income changes and language switches"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne génère puis lance une carte aléatoire avec le moteur.",
+        "candidates": [
+          "work/browser-tests/new-game-in-session-e2e.mjs",
+          "work/browser-tests/random-map-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Régler les options WoG de la partie",
+      "area": "Menu principal et préparation",
+      "code": [
+        "web/wog-options.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/wog-options-stability-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/wog-options.dom.test.mjs",
+            "test": "applies a rule, waits for the engine and confirms it"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/wog-options.dom.test.mjs",
+            "test": "reports an unconfirmed rule after ten seconds, in French"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/wog-options-lifecycle.dom.test.mjs",
+            "test": "preserves a temporary lobby selection and resets it after leaving the lobby"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/wog-options-lifecycle.dom.test.mjs",
+            "test": "recreates options after the same preceding panel and after a replaced lobby shell"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          },
+          {
+            "job": "henchmen",
+            "file": "work/browser-tests/wog-henchmen-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jouer à plusieurs sur le même appareil",
+      "area": "Menu principal et préparation",
+      "code": [
+        "web/lobby-options.mjs",
+        "web/lobby-choices.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-lobby-settings.dom.test.mjs",
+            "test": "keeps the random map form on screen during native hotseat setup"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "test": "configures a custom game once the lobby is ready"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/lobby-choices.dom.test.mjs",
+            "test": "keeps player counts inside the choices accepted by the source control"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "Le nombre de joueurs se rétablit par le même contrôle."
+      },
+      "resume": {
+        "missing": "Le passage d’un joueur humain au suivant sur le même appareil n’est vérifié par aucun contrôle appelé.",
+        "candidates": [
+          "work/browser-tests/one-on-one-e2e.mjs"
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne joue une partie à deux joueurs humains avec le moteur.",
+        "candidates": [
+          "work/browser-tests/one-on-one-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Commencer une autre partie sans recharger",
+      "area": "Menu principal et préparation",
+      "code": [
+        "web/game-menu.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu.dom.test.mjs",
+            "test": "sends one request to return to the main menu and waits for native confirmation"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu.dom.test.mjs",
+            "test": "waits for the native command bridge before confirming a return to the main menu"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-transitions.dom.test.mjs",
+            "test": "returns home when the open menu is toggled from the new game prompt"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-owned-controls.dom.test.mjs",
+            "test": "preserves a pending request to end the game across closing and reopening"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne quitte une vraie partie pour en lancer une autre.",
+        "candidates": [
+          "work/browser-tests/new-game-in-session-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Choisir et lancer une campagne",
+      "area": "Campagnes",
+      "code": [
+        "web/campaign-setup.mjs",
+        "web/campaign-media.mjs",
+        "web/campaign-media-data.mjs",
+        "web/campaign-movie-data.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-views.dom.test.mjs",
+            "test": "renders campaign scenario controls, clears .mobile-nav and dispatches commands"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-views.dom.test.mjs",
+            "test": "renders thumbnails for image or movie media, opens modal viewer and cleans up"
+          }
+        ]
+      },
+      "failure": {
+        "missing": "Un échec pendant le chargement d’un scénario de campagne n’est vérifié par aucun test nommé."
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-views.dom.test.mjs",
+            "test": "handles fixed difficulty, intro, loading and closing states in campaign setup"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/session-recovery.test.mjs",
+            "test": "A campaign retry opens campaigns once instead of restoring a saved game"
+          },
+          {
+            "job": "node",
+            "file": "tests/menu-launch.test.mjs",
+            "test": "Completing a campaign mission can reconnect directly into scenario selection"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne lance une campagne avec le moteur.",
+        "candidates": [
+          "work/browser-tests/campaign-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Suivre l’introduction d’une campagne",
+      "area": "Campagnes",
+      "code": [
+        "web/mobile.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+            "test": "gives the campaign introduction the native video frame before restoring the adventure map"
+          }
+        ]
+      },
+      "failure": {
+        "missing": "Une vidéo d’introduction illisible n’est vérifiée par aucun test nommé."
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-views.dom.test.mjs",
+            "test": "handles fixed difficulty, intro, loading and closing states in campaign setup"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+            "test": "gives the campaign introduction the native video frame before restoring the adventure map"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne joue une introduction avec le moteur.",
+        "candidates": [
+          "work/browser-tests/campaign-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Répondre aux dialogues d’une campagne",
+      "area": "Campagnes",
+      "code": [
+        "web/campaign-dialog-form.mjs",
+        "web/dialog-presentation.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
+            "test": "renders campaign dialog inputs, pictures, radio and checklist forms"
+          },
+          {
+            "job": "node",
+            "file": "tests/campaign-dialog-form.test.mjs",
+            "test": "text query replies carry the query ID, exact choice and UTF-8 bytes before freeing their buffer"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-campaign.dom.test.mjs",
+            "test": "replies to scripted campaign dialogs and restores controls when the reply fails"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-campaign.dom.test.mjs",
+            "test": "replies to scripted campaign dialogs and restores controls when the reply fails"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
+            "test": "builds campaign dialog drafts from fallback fields"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Les dialogues écrits d’une campagne ne sont joués avec le moteur que par des parcours non appelés.",
+        "candidates": [
+          "work/browser-tests/wog-campaign-dialog-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Terminer une partie et enregistrer son score",
+      "area": "Campagnes",
+      "code": [
+        "web/high-score-presentation.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/high-score-presentation.test.mjs",
+            "test": "campaign ending shows native completion, score and editable player name"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/high-score-presentation.test.mjs",
+            "test": "defeat has one continue action and no score entry form"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "L’écran de fin ne propose qu’une suite."
+      },
+      "resume": {
+        "notApplicable": "Une partie terminée ne reprend pas."
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne mène une partie jusqu’à sa victoire ou sa défaite."
+      }
+    },
+    {
+      "name": "Enregistrer la partie à la demande",
+      "area": "Sauvegardes",
+      "code": [
+        "web/game-menu.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-session.dom.test.mjs",
+            "test": "reports a manual save outcome in %s for %j"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/runtime-persistence.test.mjs",
+            "test": "announces persistence failure without cloud sync and bounds retained save logs"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "L’action part aussitôt et ne peut pas être annulée."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/runtime-persistence.test.mjs",
+            "test": "rejects every caller affected by a failed flush and can retry the same path"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’utilise le bouton Sauvegarder du vrai jeu.",
+        "candidates": [
+          "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Garder une sauvegarde automatique",
+      "area": "Sauvegardes",
+      "code": [
+        "web/autosave.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          },
+          {
+            "job": "node",
+            "file": "tests/autosave.test.mjs",
+            "test": "Autosave waits for an allowed engine state, prevents overlapping writes, and confirms persistence only"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/autosave-runtime.test.mjs",
+            "test": "coordinates battle deferral, timeouts, online filenames and persistence"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "La sauvegarde automatique ne dépend pas du joueur."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/autosave.test.mjs",
+            "test": "Combat defers periodic writes and checkpoints immediately on returning to the map"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/session-recovery-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Charger une partie enregistrée",
+      "area": "Sauvegardes",
+      "code": [
+        "web/lobby-choices.mjs",
+        "web/scenario-title.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/scenario-names.dom.test.mjs",
+            "test": "names the loaded save even when the list does not contain it"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "test": "waits for the selected manual save before enabling a load"
+          }
+        ]
+      },
+      "failure": {
+        "missing": "Une sauvegarde manuelle illisible n’est vérifiée que pour la reprise automatique."
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "test": "preserves the manual save selection when cancelling an older autosave prompt"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/menu-launch.test.mjs",
+            "test": "restarts action %i with %s and keeps user preferences"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Supprimer la sauvegarde automatique",
+      "area": "Sauvegardes",
+      "code": [
+        "web/mobile.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-autosave-delete-success.dom.test.mjs",
+            "test": "deletes only the selected automatic save before reopening the save picker"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/runtime-persistence.test.mjs",
+            "test": "deletes only the solo autosave while keeping online and manual slots"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-lobby-settings.dom.test.mjs",
+            "test": "keeps the save picker usable after an automatic save cannot be deleted"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "test": "preserves the manual save selection when cancelling an older autosave prompt"
+          }
+        ]
+      },
+      "resume": {
+        "notApplicable": "Une sauvegarde supprimée ne revient pas."
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne supprime une sauvegarde du vrai jeu."
+      }
+    },
+    {
+      "name": "Ouvrir et fermer le menu du jeu",
+      "area": "Menu du jeu et réglages",
+      "code": [
+        "web/game-menu.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu.dom.test.mjs",
+            "test": "waits for the mobile shell and restores the opener when the menu closes"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu.dom.test.mjs",
+            "test": "reports when another player is taking a turn and enables the engine bridge in %s"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu.dom.test.mjs",
+            "test": "closes the desktop menu on Escape and restores the opener"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-owned-controls.dom.test.mjs",
+            "test": "moves the focus to the title when a focused command leaves the menu"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’ouvre le menu dans une vraie partie.",
+        "candidates": [
+          "work/browser-tests/game-menu-dialog-native-e2e.mjs",
+          "work/browser-tests/menu-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Changer la langue",
+      "area": "Menu du jeu et réglages",
+      "code": [
+        "web/i18n.mjs",
+        "web/locale-state.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-settings.dom.test.mjs",
+            "test": "preserves application preferences and translates the save action when language changes"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-login-and-i18n.dom.test.mjs",
+            "test": "handles i18n cache overflow, loading DOMContentLoaded, fetch failure and headless globals"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "Choisir l’autre langue suffit à revenir en arrière."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/locale-state.test.mjs",
+            "test": "initializes from localStorage when available and defaults to en on errors or other values"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-deployment-native-e2e.mjs"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/hero-spellbook-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Couper et rétablir le son",
+      "area": "Menu du jeu et réglages",
+      "code": [
+        "web/game-menu.mjs",
+        "web/audio-recovery.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-settings.dom.test.mjs",
+            "test": "applies saved mute on initialization and waits for acknowledgement before restoring audio"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/audio-recovery.test.mjs",
+            "test": "recovers on gestures and visible lifecycle events using the browser defaults"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-settings.dom.test.mjs",
+            "test": "reports when the browser audio context cannot be recovered"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-transitions.dom.test.mjs",
+            "test": "keeps the mute chosen while the audio resume is still pending"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/audio-recovery.test.mjs",
+            "test": "Keep the mute choice during background recovery and an in-flight resume"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne vérifie le son du vrai jeu.",
+        "candidates": [
+          "work/browser-tests/menu-e2e.mjs",
+          "work/browser-tests/audio-webkit-repair-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Régler les déplacements et le combat",
+      "area": "Menu du jeu et réglages",
+      "code": [
+        "web/map-settings.mjs",
+        "web/map-click-preferences.mjs",
+        "web/battle-preferences.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-settings.dom.test.mjs",
+            "test": "waits for movement settings and sends the selected preferences to the engine"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/map-settings.test.mjs",
+            "test": "syncs saved preferences, observes native updates and persists changes"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-settings.dom.test.mjs",
+            "test": "applies movement settings for the session when browser storage is unavailable"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "Chaque réglage se rétablit par le même contrôle."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/map-settings.test.mjs",
+            "test": "Movement preferences apply to both camps and stale acknowledgements cannot overwrite a newer choice"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne change ces réglages avec le moteur."
+      }
+    },
+    {
+      "name": "Utiliser les codes de triche",
+      "area": "Menu du jeu et réglages",
+      "code": [
+        "web/cheat-codes.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-session.dom.test.mjs",
+            "test": "updates cheat availability and sends the chosen engine command only when allowed"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/runtime-controls.test.mjs",
+            "test": "explains why cheats are unavailable and allows valid player, hero, and town targets"
+          },
+          {
+            "job": "node",
+            "file": "tests/cheat-codes.test.mjs",
+            "test": "Cheats respect game options, turns and selected targets"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "L’action part aussitôt et ne peut pas être annulée."
+      },
+      "resume": {
+        "notApplicable": "Un code n’a pas d’état à reprendre."
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’envoie un code au moteur.",
+        "candidates": [
+          "work/browser-tests/menu-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Déplacer un héros",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/hero-movement.mjs",
+        "web/mobile.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-preview.dom.test.mjs",
+            "test": "confirms a preview only on the same tile at x=%i"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-preview.dom.test.mjs",
+            "test": "waits for the player’s turn before previewing a destination by touch"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-preview.dom.test.mjs",
+            "test": "drops an unconfirmed map move when the player switches to double-click mode"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
+            "test": "cancels the map contact when the canvas collapses before release"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-preview.dom.test.mjs",
+            "test": "keeps a second tap on the same tile pending until the native path arrives"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Explorer la carte et la vue d’ensemble",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/map-overview.mjs",
+        "web/scene-controls.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/map-overview.test.mjs",
+            "test": "A tap targets the native minimap, including the final pixel, never the adventure scene"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "test": "handles map actions, sheets, pointers, overview and wake lifecycle"
+          },
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/map-rail-fit-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+            "test": "ignores a tap in the minimap border and centers the playable region"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-preview.dom.test.mjs",
+            "test": "opens and closes native map inspection without sending a move order"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+            "test": "labels the English aerial view and restores hero centering after its receipt"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’ouvre la vue d’ensemble du vrai jeu.",
+        "candidates": [
+          "work/browser-tests/map-overview-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Choisir un héros ou une ville",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/hero-movement.mjs",
+        "web/mobile.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-hero-carousel.dom.test.mjs",
+            "test": "accepts a hero selection only while multiple choices belong to the active player"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "test": "centers directly on a single castle and waits for a choice when there are two"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+            "test": "explains an empty town list before opening the first town on the map"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-hero-carousel.dom.test.mjs",
+            "test": "scrolls the hero list without selecting a hero and respects reduced motion"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-sheet-close.dom.test.mjs",
+            "test": "removes closed town selection content and restores focus on repeated opens"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne change de héros ou de ville avec le moteur par les boutons du jeu.",
+        "candidates": [
+          "work/browser-tests/town-navigation-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Finir le tour et lire le calendrier",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/game-calendar.mjs",
+        "web/mobile.mjs",
+        "web/action-feedback.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "test": "ends only the active turn and restores the map from the world view"
+          },
+          {
+            "job": "node",
+            "file": "tests/game-calendar.test.mjs",
+            "test": "The calendar follows native seven-day weeks and four-week months at every boundary"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-town-command-guards.dom.test.mjs",
+            "test": "rejects a queued adventure action when the hero and castle disappear"
+          },
+          {
+            "job": "node",
+            "file": "tests/game-calendar.test.mjs",
+            "test": "No game date is invented for menus or incomplete snapshots"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "L’action part aussitôt et ne peut pas être annulée."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lire et choisir dans un message du jeu",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/dialog-presentation.mjs",
+        "web/native-dialog.mjs",
+        "web/game-text.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-paint.dom.test.mjs",
+            "test": "lists choices, inspects received artifacts and restores the focused choice"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/native-dialog.test.mjs",
+            "test": "rejects unavailable or invalid native geometry (%j)"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-message.dom.test.mjs",
+            "test": "defaults the dialog kind and ignores unrelated buttons"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-message.dom.test.mjs",
+            "test": "renders a native message with unique lines, heading and default actions"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-message.dom.test.mjs",
+            "test": "hands the screen to progression choices and to the classic native view"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Construire un bateau",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/dialog-presentation.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-message.dom.test.mjs",
+            "test": "labels shipyard, high score and source campaign actions in both languages"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-message.dom.test.mjs",
+            "test": "labels shipyard, high score and source campaign actions in both languages"
+          }
+        ]
+      },
+      "cancellation": {
+        "missing": "Fermer le chantier sans acheter n’est vérifié par aucun contrôle appelé."
+      },
+      "resume": {
+        "notApplicable": "Le chantier se rouvre sans état conservé."
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’achète un bateau avec le moteur.",
+        "candidates": [
+          "work/browser-tests/shipyard-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Améliorer ses troupes au fort de la colline",
+      "area": "Carte d’aventure",
+      "code": [
+        "web/hill-fort.mjs",
+        "web/hill-fort-bridge.mjs"
+      ],
+      "success": {
+        "missing": "Aucun test appelé n’ouvre cet écran ; sa couverture vient d’une ancienne mesure reportée.",
+        "candidates": [
+          "work/browser-tests/hill-fort-native-e2e.mjs"
+        ]
+      },
+      "failure": {
+        "missing": "Le refus faute d’or n’est vérifié par aucun contrôle appelé.",
+        "candidates": [
+          "work/browser-tests/hill-fort-native-e2e.mjs"
+        ]
+      },
+      "cancellation": {
+        "missing": "Le départ sans achat n’est vérifié par aucun contrôle appelé.",
+        "candidates": [
+          "work/browser-tests/hill-fort-native-e2e.mjs"
+        ]
+      },
+      "resume": {
+        "missing": "La réponse tardive du moteur n’est vérifiée par aucun contrôle appelé.",
+        "candidates": [
+          "work/browser-tests/hill-fort-native-e2e.mjs"
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne visite un fort avec le moteur.",
+        "candidates": [
+          "work/browser-tests/hill-fort-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Équiper et ranger les artefacts",
+      "area": "Héros et armées",
+      "code": [
+        "web/hero-equipment.mjs",
+        "web/artifact-swap-return.mjs",
+        "web/advanced-classes-details.mjs",
+        "web/advanced-classes-locales.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+            "test": "handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack and classic view"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/artifact-swap-return.test.mjs",
+            "test": "returns the displaced artifact to its source or the first free backpack slot"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+            "test": "allows moving a picked artefact only to an allowed slot and keeps an absent backpack empty"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+            "test": "previews an occupied destination and cancels in %s"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/artifact-swap-return.test.mjs",
+            "test": "stops waiting after a bounded number of updates"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne déplace un artefact avec le moteur.",
+        "candidates": [
+          "work/browser-tests/artifact-combination-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Organiser l’armée d’un héros ou d’une ville",
+      "area": "Héros et armées",
+      "code": [
+        "web/army-panel.mjs",
+        "web/army-transfer.mjs",
+        "web/troop-actions.mjs",
+        "web/hero-equipment.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-army-transfer-packaged-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/army-panel-moves.dom.test.mjs",
+            "test": "splits only into an empty slot with a valid amount"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-army-permissions.dom.test.mjs",
+            "test": "restores the original army after an unchanged native response rejects a move"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-army-closed-receipt.dom.test.mjs",
+            "test": "releases the army and reports an unconfirmed transfer or move at the same moment"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-split-permissions.dom.test.mjs",
+            "test": "disarms splitting when $reason"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-management.dom.test.mjs",
+            "test": "evaluates troop action capabilities and handles leave, dismiss and timeout flows"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/army-panel-refresh.dom.test.mjs",
+            "test": "transfers whole armies and stays locked until the armies are refreshed"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-army-transfer-packaged-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Échanger entre deux héros ou avec une garnison",
+      "area": "Héros et armées",
+      "code": [
+        "web/hero-exchange.mjs",
+        "web/creature-exchange-advisor.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-exchange-joining.dom.test.mjs",
+            "test": "confirms an English troop merge between two heroes and waits for the updated armies"
+          },
+          {
+            "job": "lifecycle",
+            "file": "work/browser-tests/hero-exchange-lifecycle-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-exchange.dom.test.mjs",
+            "test": "recovers a timed-out transfer and stops accepting actions when the exchange leaves the screen"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-exchange-joining.dom.test.mjs",
+            "test": "keeps waiting creatures on cancellation and explicitly confirms skipping them"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-exchange-held-receipt.dom.test.mjs",
+            "test": "keeps the original exchange locked while a campaign receipt is still pending"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne fait se rencontrer deux héros avec le moteur.",
+        "candidates": [
+          "work/browser-tests/hero-exchange-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Déposer une troupe sur la carte",
+      "area": "Héros et armées",
+      "code": [
+        "web/troop-deployment.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-deployment-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-deployment-panel.dom.test.mjs",
+            "test": "manages troop deployment selection, quantity inputs, confirm, timeout and closure"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-deployment-panel.dom.test.mjs",
+            "test": "handles troop deployment edge cases, invalid confirms and hero switching"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-deployment-native-e2e.mjs"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-deployment-panel.dom.test.mjs",
+            "test": "keeps a second deployment pending for its own deadline after synchronous native acceptance"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-deployment-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Équiper une troupe",
+      "area": "Héros et armées",
+      "code": [
+        "web/troop-equipment.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-equipment-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-panels.dom.test.mjs",
+            "test": "manages troop equipment inspection, equipping, replacing, removing and timers"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-panels.dom.test.mjs",
+            "test": "explains why equipment cannot be confirmed and enables it after selection"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-equipment-native-e2e.mjs"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/troop-panels.dom.test.mjs",
+            "test": "keeps the selection stable and clears waiting on a synchronous equipment receipt"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/troop-equipment-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Faire évoluer ses troupes en ville",
+      "area": "Héros et armées",
+      "code": [
+        "web/army-upgrades.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/army-upgrades-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/army-upgrades.dom.test.mjs",
+            "test": "handles army upgrade dialog lifecycle and timers"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/army-upgrades.dom.test.mjs",
+            "test": "handles army upgrade failures, stale quotes, unavailable status and error quotes"
+          },
+          {
+            "job": "node",
+            "file": "tests/army-upgrades.test.mjs",
+            "test": "Bulk confirmation requires the complete cumulative budget including rare resources"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/army-upgrades.dom.test.mjs",
+            "test": "handles army upgrade failures, stale quotes, unavailable status and error quotes"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/army-upgrades.dom.test.mjs",
+            "test": "gives a reopened quote its own deadline after a synchronous turn change"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/army-upgrades-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lire la fiche d’une créature et ses conseils",
+      "area": "Héros et armées",
+      "code": [
+        "web/creature-presentation.mjs",
+        "web/creature-detail-tabs.mjs",
+        "web/creature-advice-dialog.mjs",
+        "web/creature-power.mjs",
+        "web/creature-rank-preview.mjs",
+        "web/creature-preview-source.mjs",
+        "web/creature-portraits.mjs",
+        "web/creature-combat-profiles-data.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/hero-army-details-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/creature-presentation-details.dom.test.mjs",
+            "test": "describes a creature from its flags, abilities and active spells"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/creature-advice-dialog.dom.test.mjs",
+            "test": "renders creature advice triggers and handles select action in French"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/creature-exchange-advisor.test.mjs",
+            "test": "returns null for invalid candidates and recommends merging matching stacks in FR and EN"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/creature-advice-dialog.dom.test.mjs",
+            "test": "dismisses creature advice dialogs across verdicts, locales and outside clicks"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/creature-presentation-details.dom.test.mjs",
+            "test": "keeps painted previews across a re-render"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/hero-army-details-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Choisir une compétence au passage de niveau",
+      "area": "Héros et armées",
+      "code": [
+        "web/progression-choices.mjs",
+        "web/commander-tree.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/progression-choices.dom.test.mjs",
+            "test": "renders progression choices, handles families, selection, confirm, cancel and artifact icons"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-commander.dom.test.mjs",
+            "test": "opens the specialization tree, keeps its state and selects abilities"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/progression-choices.dom.test.mjs",
+            "test": "handles invalid family selection and focused select in progression choices"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/progression-choices.dom.test.mjs",
+            "test": "renders progression choices, handles families, selection, confirm, cancel and artifact icons"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mjs",
+            "test": "removes the skill chooser in the tree and remounts it on return"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne vérifie le choix d’une compétence au passage de niveau avec le moteur.",
+        "candidates": [
+          "work/browser-tests/chest-experience-native-e2e.mjs",
+          "work/browser-tests/commander-adventures-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Gérer le compagnon",
+      "area": "Héros et armées",
+      "code": [
+        "web/henchman-sheet.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+            "test": "renders skills, campaign/cave effects, henchman actions and paints hero/atlas canvases"
+          },
+          {
+            "job": "node",
+            "file": "tests/henchman-sheet.test.mjs",
+            "test": "Banner ownership and all nine styles use native availability and existing revisioned actions"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/henchman-sheet.test.mjs",
+            "test": "Henchman requests disable mutations while pending and cannot expose resurrection for living units"
+          }
+        ]
+      },
+      "cancellation": {
+        "missing": "Refuser une proposition ou une résurrection n’est vérifié que par la présence du bouton."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hero-equipment-henchman-transition.dom.test.mjs",
+            "test": "blocks a duplicate banner order before the native command returns"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le parcours du compagnon n’est appelé que pour l’embuscade des voleurs.",
+        "candidates": [
+          "work/browser-tests/wog-henchmen-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Entrer dans une ville et ouvrir ses bâtiments",
+      "area": "Ville",
+      "code": [
+        "web/town-portrait.mjs",
+        "web/hero-transition.mjs",
+        "web/town-services.mjs",
+        "web/town-action-icons.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-construction-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-portrait-paint.dom.test.mjs",
+            "test": "creates labelled touch targets that open built buildings"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-portrait-paint.dom.test.mjs",
+            "test": "treats decode failures and missing decode support as settled"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/hero-transition.test.mjs",
+            "test": "Leaving or cancelling during entry cannot reopen a stale hero window"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-portrait-lifecycle.dom.test.mjs",
+            "test": "remounts the town controls without retaining listeners or replacing the canvas"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-construction-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Construire un bâtiment",
+      "area": "Ville",
+      "code": [
+        "web/town-building-menu.mjs",
+        "web/town-building-layout.mjs",
+        "web/town-building-names.mjs",
+        "web/town-building-summary.mjs",
+        "web/town-building-sizes.mjs",
+        "web/town-building-crops.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-construction-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-building-menu-detail.dom.test.mjs",
+            "test": "builds a building, handles completion, timeout, built view and Grail install"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/mobile-layout.test.mjs",
+            "test": "Construction explains exhausted daily allowance and missing resources"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-construction.dom.test.mjs",
+            "test": "leaves the construction list usable when the confirmation arrives after expiry"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-town-command-guards.dom.test.mjs",
+            "test": "returns from a building detail to the list before closing the construction sheet"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-building-menu-lifecycle.dom.test.mjs",
+            "test": "keeps an unfinished project in its own town across sheet closures"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-construction-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recruter des créatures",
+      "area": "Ville",
+      "code": [
+        "web/town-recruitment.mjs",
+        "web/recruitment-families.mjs",
+        "web/recruitment-summary.mjs",
+        "web/resources.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/recruitment-families.dom.test.mjs",
+            "test": "renders families, adjusts quantities, purchases, unlocks dwellings and handles double tap"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-construction.dom.test.mjs",
+            "test": "recruits the highest built evolution once and reports the native stock change"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/recruitment-summary.test.mjs",
+            "test": "Special-resource shortages and an empty stock have distinct explanations"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/town-construction-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-construction.dom.test.mjs",
+            "test": "closes the recruitment preview from its footer and keeps the existing stock"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/recruitment-families-paths.dom.test.mjs",
+            "test": "keeps a typed quantity and waits for the engine before recruiting again"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le moteur ouvre et ferme le recrutement, mais aucun contrôle appelé ne paie une créature.",
+        "candidates": [
+          "work/browser-tests/recruitment-cadence-e2e.mjs",
+          "work/browser-tests/recruitment-focus-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Recruter toutes les créatures d’un coup",
+      "area": "Ville",
+      "code": [
+        "web/recruitment-batch.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/recruitment-batch.test.mjs",
+            "test": "opens confirmation with highest built evolutions and ignores invalid triggers"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/recruitment-batch.test.mjs",
+            "test": "falls back to the 2200ms timer when stock is unchanged or after leaving fort temporarily"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/recruitment-batch.test.mjs",
+            "test": "aborts pending batches on menu/lobby/load transitions or if the sheet closes early"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/recruitment-batch.test.mjs",
+            "test": "settles partial recruitment bursts after 350ms and renders singular/plural results in FR and EN"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne recrute tout avec le moteur.",
+        "candidates": [
+          "work/browser-tests/recruitment-batch-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Consulter les recrues de la semaine",
+      "area": "Ville",
+      "code": [
+        "web/weekly-recruits.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/weekly-context-rail-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "test": "keeps the weekly forecast subscribed while open and restores focus on close"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/transitions-and-recruits.test.mjs",
+            "test": "renders loading, empty, single-town, and multi-town weekly recruits in FR and EN"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "test": "keeps the weekly forecast subscribed while open and restores focus on close"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "test": "preserves the town selection sheet when the forecast shortcut is activated"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’ouvre cette prévision avec le moteur.",
+        "candidates": [
+          "work/browser-tests/mobile-services-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Engager un héros à la taverne",
+      "area": "Ville",
+      "code": [
+        "web/mobile-tavern.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "test": "renders heroes, cost, extras and sends tavern commands"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "test": "guards stale buttons and explains unavailable recruitment in French"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-tavern-bridge.dom.test.mjs",
+            "test": "provides a single tavern close action and restores the map controls on the native receipt"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "test": "guards stale buttons and explains unavailable recruitment in French"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le moteur ouvre la taverne et la fiche du candidat, mais aucun contrôle appelé n’engage un héros.",
+        "candidates": [
+          "work/browser-tests/tavern-commander-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Acheter et gérer les machines de guerre",
+      "area": "Ville",
+      "code": [
+        "web/town-services.mjs",
+        "web/war-machine-stats.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-services.dom.test.mjs",
+            "test": "renders blacksmith and thieves guild town services and paints previews"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-machine-fleets.dom.test.mjs",
+            "test": "shows stock and supports buying an extra machine in %s"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-services.dom.test.mjs",
+            "test": "explains why a machine upgrade is blocked in French (%s, %s)"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/single-close-control.dom.test.mjs",
+            "test": "leaves the blacksmith with its single cross"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-services.dom.test.mjs",
+            "test": "releases the service commands on exit and restores the current service on return"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’achète une machine à la forge avec le moteur.",
+        "candidates": [
+          "work/browser-tests/mobile-services-native-e2e.mjs",
+          "work/browser-tests/general-review-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Commercer au marché et emprunter",
+      "area": "Ville",
+      "code": [
+        "web/marketplace.mjs",
+        "web/market-loan-bank.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/marketplace.dom.test.mjs",
+            "test": "trades between two resources and confirms when the stock changes"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/market-loan-bank.dom.test.mjs",
+            "test": "offers loans only in an eligible market and shows the outstanding debt"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/marketplace.dom.test.mjs",
+            "test": "reports shortages, timeouts and off-turn trades, and uses fallback names"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/marketplace.dom.test.mjs",
+            "test": "switches to the classic screen, closes and follows the language"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/marketplace.dom.test.mjs",
+            "test": "validates typed lot counts and keeps a focused field untouched"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’échange une ressource avec le moteur."
+      }
+    },
+    {
+      "name": "Consulter la guilde des mages",
+      "area": "Ville",
+      "code": [
+        "web/mage-guild.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "test": "shows the spells of each guild level and inspects them"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "test": "researches, opens all spells and explains unavailable levels in French"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "test": "researches, opens all spells and explains unavailable levels in French"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "test": "shows the spells of each guild level and inspects them"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-mage-guild-native-view.dom.test.mjs",
+            "test": "reparents the same native mage guild surface and restores it on the next town state"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le moteur construit la guilde, mais aucun contrôle appelé n’ouvre sa liste de sorts.",
+        "candidates": [
+          "work/browser-tests/mage-guild-rail-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Consulter la guilde des voleurs",
+      "area": "Ville",
+      "code": [
+        "web/thieves-guild-view.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
+            "test": "renders thieves guild rankings, profiles, tabs and radar"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/guild-empty-radar.dom.test.mjs",
+            "test": "explains an opened radar without any known kingdom or ranking"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-services.dom.test.mjs",
+            "test": "renders blacksmith and thieves guild town services and paints previews"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
+            "test": "ignores tabs of another service and asks for three known rankings"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé n’ouvre cette guilde avec le moteur.",
+        "candidates": [
+          "work/browser-tests/guild-intelligence-native-e2e.mjs",
+          "work/browser-tests/mobile-services-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Utiliser le bâtisseur",
+      "area": "Ville",
+      "code": [
+        "web/cave-builder.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/cave-builder-opening-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/cave-builder.dom.test.mjs",
+            "test": "renders ruined town ghost recruitment and faction rebuild options"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/cave-builder.dom.test.mjs",
+            "test": "renders demolition choices, confirms action and handles timeout"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/cave-builder.dom.test.mjs",
+            "test": "keeps one pending command through reopening and removes the builder on leaving town"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/cave-builder.dom.test.mjs",
+            "test": "keeps one pending command through reopening and removes the builder on leaving town"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne démolit un bâtiment avec le moteur.",
+        "candidates": [
+          "work/browser-tests/wog-cave185-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Acheter des améliorations avec le mithril",
+      "area": "Ville",
+      "code": [
+        "web/mithril-enhancements.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mithril-and-boot.dom.test.mjs",
+            "test": "handles mithril panel open, prices, terrain selection, buying and closing"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/mithril-enhancements.test.mjs",
+            "test": "Mithril site list escapes names and keeps server eligibility authoritative"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mithril-and-boot.dom.test.mjs",
+            "test": "handles mithril panel open, prices, terrain selection, buying and closing"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mithril-and-boot.dom.test.mjs",
+            "test": "handles mithril fallback display mode and town exit closure"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le parcours du mithril n’est appelé que pour des options de carte, jamais pour un achat.",
+        "candidates": [
+          "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Lancer un sort d’aventure",
+      "area": "Sorts",
+      "code": [
+        "web/spellbook.mjs",
+        "web/spell-scroll.mjs",
+        "web/spell-schools.mjs",
+        "web/spell-icons.mjs",
+        "web/spell-icons-data.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/spellbook-render.dom.test.mjs",
+            "test": "renders adventure browsing, French labels, empty books and read-only inspection"
+          },
+          {
+            "job": "node",
+            "file": "tests/spell-scroll.test.mjs",
+            "test": "all native pages become one ordered scroll list, casting resolves its original page"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/spellbook-render.dom.test.mjs",
+            "test": "selects spells, warns about mana or availability and casts"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/spellbook-reuse.dom.test.mjs",
+            "test": "sends navigation commands and closes the book"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/spellbook-reuse.dom.test.mjs",
+            "test": "drops a pending spell after cancellation, hero change or reopening without debit"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le moteur ouvre le livre en aventure, mais aucun contrôle appelé n’y lance un sort."
+      }
+    },
+    {
+      "name": "Lancer un sort en combat",
+      "area": "Sorts",
+      "code": [
+        "web/spellbook.mjs",
+        "web/spell-targeting.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-spell-targeting.dom.test.mjs",
+            "test": "rejects illegal spell targets and commits the legal hex once via the %s"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-spell-targeting.dom.test.mjs",
+            "test": "rejects illegal spell targets and commits the legal hex once via the %s"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-touch-boundary.dom.test.mjs",
+            "test": "explains the exhausted magic turn in English and sends nothing when an enemy is selected"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/spell-targeting.test.mjs",
+            "test": "Cancel only sends native cancellation, with no spell, creature order or mana mutation"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+            "test": "cancels a targeted spell from the folded magic action"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/spell-reuse-transition-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-spell-targeting.dom.test.mjs",
+            "test": "drops a queued defence on spell cancellation timeout and lets the player retry"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Placer ses troupes avant le combat",
+      "area": "Combat",
+      "code": [
+        "web/battle-phase.mjs",
+        "web/battle-guidance.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-confirmation.dom.test.mjs",
+            "test": "places a troop through the tactical control in %s"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs",
+            "test": "holds tactical placement when a native update occupies the previewed cell"
+          }
+        ]
+      },
+      "cancellation": {
+        "missing": "Renoncer à un placement préparé n’est vérifié par aucun contrôle appelé."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-touch-boundary.dom.test.mjs",
+            "test": "waits for the native tactics receipt before offering placement controls"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne place une troupe avec le moteur.",
+        "candidates": [
+          "work/browser-tests/battle-guidance-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Déplacer une troupe et attaquer",
+      "area": "Combat",
+      "code": [
+        "web/battle-action.mjs",
+        "web/battle-controls.mjs",
+        "web/battle-guidance.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/adibou-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-confirmation.dom.test.mjs",
+            "test": "sends a single native move when the player confirms a preview in %s"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-confirmation.dom.test.mjs",
+            "test": "refuses an unreachable enemy before submitting a valid attack"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-row-confirmation.dom.test.mjs",
+            "test": "requires a second tap on the same row before moving a troop"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-blur-move.dom.test.mjs",
+            "test": "requires a new battle preview after the window loses focus"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/adibou-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Attendre, défendre ou battre en retraite",
+      "area": "Combat",
+      "code": [
+        "web/battle-phase.mjs",
+        "web/battle-controls.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-retreat.dom.test.mjs",
+            "test": "waits for spell cancellation and permission before retreating"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-native-controls.dom.test.mjs",
+            "test": "prevents a second wait until the native battle allows it in %s"
+          }
+        ]
+      },
+      "cancellation": {
+        "missing": "Renoncer à la retraite n’est vérifié par aucun contrôle appelé.",
+        "candidates": [
+          "work/browser-tests/battle-guidance-e2e.mjs"
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+            "test": "discards a queued stance when a spell cancellation crosses a round boundary"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne fait attendre, défendre ou fuir une troupe avec le moteur par les boutons.",
+        "candidates": [
+          "work/browser-tests/battle-guidance-e2e.mjs",
+          "work/browser-tests/contextual-battle-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Laisser jouer le combat automatique",
+      "area": "Combat",
+      "code": [
+        "web/battle-autocombat.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+            "test": "waits for spell cancellation and native readiness before switching to autocombat"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-performance-native-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs",
+            "test": "restores the autocombat button after the engine fails to acknowledge it"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/battle-autocombat.test.mjs",
+            "test": "Stopping autocombat is also idempotent and survives temporarily unavailable controls"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/battle-autocombat.test.mjs",
+            "test": "A single press survives a native transition and retries the same desired state until acknowledged"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-performance-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Attaquer ou défendre un château",
+      "area": "Combat",
+      "code": [
+        "web/battle-siege.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-precision.dom.test.mjs",
+            "test": "lets the catapult select a wall from the native siege cells outside the troop list"
+          },
+          {
+            "job": "node",
+            "file": "tests/battle-siege.test.mjs",
+            "test": "catapult targets include only wall sections with a native legal attack"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/battle-siege.test.mjs",
+            "test": "wall-capable troops retain creature targets and keep walls out of ally and spell choices"
+          }
+        ]
+      },
+      "cancellation": {
+        "missing": "Renoncer à une cible de siège n’est vérifié par aucun contrôle appelé."
+      },
+      "resume": {
+        "notApplicable": "La reprise est celle du combat, voir « Déplacer une troupe et attaquer »."
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne joue un siège avec le moteur.",
+        "candidates": [
+          "work/browser-tests/vertical-siege-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Changer de vue pendant le combat",
+      "area": "Combat",
+      "code": [
+        "web/battle-dual-view.mjs",
+        "web/battle-scene.mjs",
+        "web/battle-vertical.mjs",
+        "web/battle-director.mjs",
+        "web/battle-floor.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-dual-view-layout.dom.test.mjs",
+            "test": "switches between the dual portrait layout and the native layout"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-vertical-paint.dom.test.mjs",
+            "test": "returns nothing until planes, atlas, ids and bounds are ready"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-dual-view-pointer.dom.test.mjs",
+            "test": "cancels presses and ignores stale geometry"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-rotation.dom.test.mjs",
+            "test": "restores the dual portrait view after a landscape zoom and keeps that zoom for landscape"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Inspecter une troupe et prévoir les pertes",
+      "area": "Combat",
+      "code": [
+        "web/battle-inspection.mjs",
+        "web/battle-preferences.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-long-press.dom.test.mjs",
+            "test": "opens and releases the native battle inspection without issuing an attack"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "node",
+            "file": "tests/battle-inspection.test.mjs",
+            "test": "inspection is available only in a stable manual battle phase"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+            "test": "closes inspection before cancelling an active spell for a deferred wait action"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
+            "test": "refreshes inspection rights and removes defeated stacks while the sheet is open"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lire le résultat du combat et revenir",
+      "area": "Combat",
+      "code": [
+        "web/battle-result.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-result.test.mjs",
+            "test": "renders victory/defeat casualties, paints side portraits after delay, and confirms once"
+          },
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-result.test.mjs",
+            "test": "renders victory/defeat casualties, paints side portraits after delay, and confirms once"
+          }
+        ]
+      },
+      "cancellation": {
+        "notApplicable": "Le résultat ne propose qu’une suite."
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-result-receipt.dom.test.mjs",
+            "test": "confirms the battle result once and returns to the map after the native receipt"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Se connecter au salon en ligne",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/online-login.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "test": "validates names before calling the engine and accepts Enter"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "test": "validates names before calling the engine and accepts Enter"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "test": "validates names before calling the engine and accepts Enter"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "test": "gives control back on a new login snapshot from WASM and keeps the typed name"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne connecte le moteur à un salon.",
+        "candidates": [
+          "work/browser-tests/online-scenarios-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Créer, rejoindre et régler une partie du salon",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/online-lobby.mjs",
+        "web/online-room-entry.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-lobby-match.dom.test.mjs",
+            "test": "handles match host/guest controls, fallback scenario selection, timer, cheats, save and start"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-lobby-views.dom.test.mjs",
+            "test": "configures create-room options, handles busy states and sends invite searches"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-online-controls.dom.test.mjs",
+            "test": "tells the host in %s that a scenario was not confirmed, once the game keeps publishing the same room"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/online-lobby-unconfirmed.dom.test.mjs",
+            "test": "stays quiet when the scenario is confirmed or the room is left in time"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-online-controls.dom.test.mjs",
+            "test": "waits for native readiness before a host can resume an online match in %s"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Aucun contrôle appelé ne joue une partie du salon avec le moteur.",
+        "candidates": [
+          "work/browser-tests/online-scenarios-native-e2e.mjs"
+        ]
+      }
+    },
+    {
+      "name": "Créer une partie hébergée",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/hosted-match-create.mjs",
+        "web/hosted-match-request.mjs",
+        "web/hosted-castles.mjs",
+        "web/hosted-code-copy.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+            "test": "creates solo and per-seat matches in French and falls back without clipboard"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-castles.dom.test.mjs",
+            "test": "picks a castle for a seat and ignores stale choices"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+            "test": "handles create errors, retries with same requestId and succeeds with roomCode"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+            "test": "does not remount catalogue controls after the creation view is removed"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs",
+            "test": "does not check alerts for a late creation while a saved game is resuming"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le serveur est simulé : aucun contrôle appelé ne crée une partie hébergée de bout en bout."
+      }
+    },
+    {
+      "name": "Rejoindre ou reprendre une partie hébergée",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/hosted-turn-notifications.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs",
+            "test": "claims an invitation before requesting match readiness with the assigned seat"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+            "test": "gates the native connection on hosted match readiness in $language"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-limits.dom.test.mjs",
+            "test": "retries once when the socket never opens, then reports the limit once"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-startup.dom.test.mjs",
+            "test": "abandons a native reconnect when the player leaves during its first retry"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
+            "test": "allows retrying when the native join export is ready before the socket bridge"
+          }
+        ]
+      },
+      "engine": {
+        "missing": "Le serveur est simulé : aucun contrôle appelé ne rejoint une partie hébergée avec le moteur."
+      }
+    },
+    {
+      "name": "Quitter ou supprimer une partie hébergée",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/hosted-turn-notifications.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+            "test": "preserves both saved games while deletion is retried and removes only the acknowledged game"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-edges.dom.test.mjs",
+            "test": "handles invitation claim errors, delete non-json failure, personal code copy and create mode"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-views.dom.test.mjs",
+            "test": "updates the local seat only after confirmed server deletion in $language"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+            "test": "removes the saved code after a late deletion receipt without updating the detached menu"
+          }
+        ]
+      },
+      "engine": {
+        "notApplicable": "La suppression passe par le serveur, sans le moteur."
+      }
+    },
+    {
+      "name": "Recevoir une alerte quand vient son tour",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/turn-notifications.mjs",
+        "web/hosted-turn-notifications.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+            "test": "manages turn notification permissions, persistence, languages and error paths"
+          },
+          {
+            "job": "node",
+            "file": "tests/turn-notifications.test.mjs",
+            "test": "Online turns notify once in the background after consent"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs",
+            "test": "retries an unverified alert status after an endpoint fallback and a network failure"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs",
+            "test": "waits for explicit consent with %s and ignores repeat presses"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-owned-controls.dom.test.mjs",
+            "test": "ignores a notification answer received after the menu closed"
+          }
+        ]
+      },
+      "engine": {
+        "notApplicable": "L’alerte vient du navigateur ou du serveur, pas du moteur."
+      }
+    }
+  ],
+  "acceptedGaps": [
+    "Rejouer sans réseau / success",
+    "Rejouer sans réseau / resume",
+    "Rejouer sans réseau / engine",
+    "Tourner l’écran et jouer en plein écran / engine",
+    "Créer une carte aléatoire / engine",
+    "Jouer à plusieurs sur le même appareil / resume",
+    "Jouer à plusieurs sur le même appareil / engine",
+    "Commencer une autre partie sans recharger / engine",
+    "Choisir et lancer une campagne / failure",
+    "Choisir et lancer une campagne / engine",
+    "Suivre l’introduction d’une campagne / failure",
+    "Suivre l’introduction d’une campagne / engine",
+    "Répondre aux dialogues d’une campagne / engine",
+    "Terminer une partie et enregistrer son score / engine",
+    "Enregistrer la partie à la demande / engine",
+    "Charger une partie enregistrée / failure",
+    "Supprimer la sauvegarde automatique / engine",
+    "Ouvrir et fermer le menu du jeu / engine",
+    "Couper et rétablir le son / engine",
+    "Régler les déplacements et le combat / engine",
+    "Utiliser les codes de triche / engine",
+    "Explorer la carte et la vue d’ensemble / engine",
+    "Choisir un héros ou une ville / engine",
+    "Construire un bateau / cancellation",
+    "Construire un bateau / engine",
+    "Améliorer ses troupes au fort de la colline / success",
+    "Améliorer ses troupes au fort de la colline / failure",
+    "Améliorer ses troupes au fort de la colline / cancellation",
+    "Améliorer ses troupes au fort de la colline / resume",
+    "Améliorer ses troupes au fort de la colline / engine",
+    "Équiper et ranger les artefacts / engine",
+    "Échanger entre deux héros ou avec une garnison / engine",
+    "Choisir une compétence au passage de niveau / engine",
+    "Gérer le compagnon / cancellation",
+    "Gérer le compagnon / engine",
+    "Recruter des créatures / engine",
+    "Recruter toutes les créatures d’un coup / engine",
+    "Consulter les recrues de la semaine / engine",
+    "Engager un héros à la taverne / engine",
+    "Acheter et gérer les machines de guerre / engine",
+    "Commercer au marché et emprunter / engine",
+    "Consulter la guilde des mages / engine",
+    "Consulter la guilde des voleurs / engine",
+    "Utiliser le bâtisseur / engine",
+    "Acheter des améliorations avec le mithril / engine",
+    "Lancer un sort d’aventure / engine",
+    "Placer ses troupes avant le combat / cancellation",
+    "Placer ses troupes avant le combat / engine",
+    "Attendre, défendre ou battre en retraite / cancellation",
+    "Attendre, défendre ou battre en retraite / engine",
+    "Attaquer ou défendre un château / cancellation",
+    "Attaquer ou défendre un château / engine",
+    "Se connecter au salon en ligne / engine",
+    "Créer, rejoindre et régler une partie du salon / engine",
+    "Créer une partie hébergée / engine",
+    "Rejoindre ou reprendre une partie hébergée / engine"
+  ]
+}

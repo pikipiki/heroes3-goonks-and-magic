@@ -1833,6 +1833,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/player-journeys-fixtures.mjs": {
+    "evidence": "tests/quality/player-journeys.test.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/player-journeys.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/portraits-and-previews.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
