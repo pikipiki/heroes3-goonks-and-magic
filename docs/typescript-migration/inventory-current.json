@@ -3947,6 +3947,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/stat-cards-e2e.mjs": {
+    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/static-server.mjs": {
     "control": "vitest",
     "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",

@@ -15,6 +15,7 @@ const wording = {
   fr: {
     title: 'Campagnes',
     hint: 'Choisis une campagne.',
+    empty: 'Aucune campagne compatible n’est installée.',
     menu: 'Menu du jeu',
     close: 'Fermer',
     resources: 'Ressources du royaume',
@@ -25,6 +26,7 @@ const wording = {
   en: {
     title: 'Campaigns',
     hint: 'Choose a campaign.',
+    empty: 'No compatible campaigns are installed.',
     menu: 'Game menu',
     close: 'Close',
     resources: 'Kingdom resources',
@@ -33,7 +35,9 @@ const wording = {
     kind: 'Campaign',
   },
 }
-const selected = (process.env.CASES || 'list,interludes,amounts').split(',')
+const selected = (process.env.CASES || 'list,empty,interludes,amounts').split(
+  ',',
+)
 const portraits = [
   { width: 320, height: 568 },
   { width: 360, height: 640 },
@@ -125,6 +129,14 @@ async function exerciseHeaders(browser, language, context) {
         const parts = [title, hint, close, ...chrome(page, words)]
         await expectApart(parts, place)
         await expectStacked(title, hint, place)
+      }
+    },
+    empty: async () => {
+      for (const viewport of [...portraits, ...landscapes]) {
+        const place = await openAt('campaign-empty', viewport)
+        const message = page.getByText(words.empty, { exact: true })
+        const parts = campaignParts(page, words)
+        await expectApart([message, ...parts], place)
       }
     },
     interludes: async () => {

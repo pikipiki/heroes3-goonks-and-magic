@@ -253,6 +253,14 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: bash tests/quality/qualified.sh journey-header-titles bash tests/quality/quality-journeys.sh header-titles
+      - name: Check castle, map and save picker layouts
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-picker-layout bash tests/quality/quality-journeys.sh picker-layout
+      - name: Check that troop statistics stay inside their cards
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-stat-cards bash tests/quality/quality-journeys.sh stat-cards
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25
