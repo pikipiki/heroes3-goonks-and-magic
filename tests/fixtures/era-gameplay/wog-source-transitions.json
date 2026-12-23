@@ -994,8 +994,9 @@
     ]
   },
   "web/creature-presentation.mjs": {
-    "current": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
+    "current": "e08f7704a32b340be8d29070c2cb44c2322b51681f420ae04e66140a52db29d0",
     "previous": [
+      "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
       "431863ef2c0405694d2a0b53ea67552c29035fa32c063aeb4ab19bcfd8d210d1",
       "0449eef735e05bb96adac5432687bc92bdd9cdc6d3b25df91b5c00de5e1e6eab"
     ]
@@ -1468,6 +1469,30 @@
     "current": "0369a47333bfaf385dcf5d8d5005dc123ed9ba2302d6186e7b6667d0d9fa34ce",
     "previous": [
       "9a9c310ebb142e50b3a96d60d69de97f114ac15378925c53ab11fb480b7c70cb"
+    ]
+  },
+  "web/army-transfer.mjs": {
+    "current": "56aa9bcc8d7424e1c45f4f17384901108f5f26d5edac5bfbcedc36ca2bf9de8b",
+    "previous": [
+      "dc5b8cc277a879fccd945b532ff4f346badaf2400a030cf8e3da0813742ab904"
+    ]
+  },
+  "web/native-dialog.mjs": {
+    "current": "1a5ddaec0aa96a5afbab2ed3cbdb40aeb06fd791ca49d2509e9e6916f90a6427",
+    "previous": [
+      "fc4385fa0f6690967ff3c034b3799e2fa79736d7cf48da99cc686f82471bd0d4"
+    ]
+  },
+  "web/runtime-manifest.mjs": {
+    "current": "ba467741b71da435de2939df3e012841613587ea5c1fea1cdee902d0f8facdb3",
+    "previous": [
+      "eb019c47ed4b37ce325016763d867b6a26e4dc5fa6e7f1b048c3211cb4d0e945"
+    ]
+  },
+  "web/recruitment-families.mjs": {
+    "current": "b607f9f39d136e46d8ffd9f99059f0e9b7452a462d1fd373795d5fb2b720286e",
+    "previous": [
+      "6831b801b4e37a3451f6eda9ff4d25df06e679e87fed8c062007962329097a56"
     ]
   }
 }

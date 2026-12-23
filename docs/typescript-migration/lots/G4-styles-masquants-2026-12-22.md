@@ -766,3 +766,5 @@ La qualification `51458973095` a refusé trois modules sans mesure complète. La
 - **Validations locales :** comparaison de l’ancien et du nouveau code sans différence, 102 tests de liaison et 983 tests Node réussis. Le reste des résultats est dans la fiche.
 - **Reste :** aucun workflow GitHub n’a tourné sur cette branche. La preuve de couverture épinglée dans `pages.yml` est à remplacer après la qualification.
 - **Prochaine action :** relire `quality/agent-p02-20261224`, la qualifier, la publier, puis suivre l’ordre des lots P03 et P04 de la fiche.
+
+Le lien de preuve de `creature-presentation.mjs` dans `wog-source-transitions.json` suit le retrait de la garde.
