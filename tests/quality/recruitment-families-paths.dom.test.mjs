@@ -6,7 +6,7 @@ import {
 } from '../../web/recruitment-families.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalElement } from './browser-signal-fixtures.mjs'
+import { reportScroll } from './browser-signal-fixtures.mjs'
 
 let resizeCallback = null
 const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -172,14 +172,14 @@ it('remembers scrolling only while the fort is open', () => {
   stubRowGeometry()
   app.dataset.mode = 'map'
   listOf(panel).scrollTop = 60
-  signalElement(listOf(panel), 'scroll')
+  reportScroll(listOf(panel))
   panel.innerHTML = ''
   hall.update(makeState())
   expect(listOf(panel).scrollTop).toBe(0)
 
   app.dataset.mode = 'fort'
   listOf(panel).scrollTop = 70
-  signalElement(listOf(panel), 'scroll')
+  reportScroll(listOf(panel))
   panel.innerHTML = ''
   hall.update(makeState())
   expect(listOf(panel).scrollTop).toBe(70)

@@ -1,5 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
+import {
+  changePageVisibility,
+  signalWindow,
+} from './browser-signal-fixtures.mjs'
 import {
   sampleMapState,
   sendState,
@@ -9,10 +12,12 @@ import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 
-afterEach(() => closeGame(environment))
+afterEach(() => {
+  closeGame(environment)
+  delete document.hidden
+})
 
 it('pauses map drawing and deferred viewport resets when the tab is hidden again', async () => {
-  const visibility = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
   const { env, root: application, scene } = await openGame()
   environment = env
   setElementSize(application, 390, 844)
@@ -29,8 +34,7 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
     element.scrollLeft = 28
   }
   context.drawImage.mockClear()
-  visibility.mockReturnValue(true)
-  signalElement(document, 'visibilitychange')
+  changePageVisibility(true)
   vi.advanceTimersByTime(600)
   environment.runFrame(1600)
   expect(context.drawImage).not.toHaveBeenCalled()
@@ -38,8 +42,7 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
     scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
   ).toEqual(scrollTargets.map(() => [45, 28]))
 
-  visibility.mockReturnValue(false)
-  signalElement(document, 'visibilitychange')
+  changePageVisibility(false)
   environment.runFrame(1620)
   environment.runFrame(1640)
   expect(context.drawImage).toHaveBeenCalled()

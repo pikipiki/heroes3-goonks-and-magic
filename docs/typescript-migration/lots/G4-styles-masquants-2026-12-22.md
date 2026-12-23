@@ -255,7 +255,7 @@ Cinq parcours réécrits (`wog-options-layout`, `setup-accordions`, `lobby-incom
 
 Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
 
-Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
 
 Les soixante-douze tests DOM du lot C passent par des gestes de joueur et des requêtes accessibles. Suite complète verte, 1 924 tests. Preuves dans la [fiche du lot](DETTE-tests-dom-c-2026-12-22.md). Le lot C réunit aussi les lots A et B.
 

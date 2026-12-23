@@ -5,7 +5,7 @@ import {
   heroExchangeState,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
-import { signalQueuedClick } from './browser-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
 vi.mock(
@@ -275,7 +275,7 @@ it('handles hold during campaignPending, classicOnly switching, stale advice and
   const staleState = structuredClone(state)
   staleState.turn = false
   exchange.update(staleState)
-  signalQueuedClick(preselect)
+  sendLateEvent(preselect, 'click')
   expect(selection()).toBeNull()
 
   const classicOnlyState = structuredClone(state)

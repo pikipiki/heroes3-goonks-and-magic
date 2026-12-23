@@ -1,10 +1,9 @@
-import { screen } from 'storybook/test'
+import { screen, userEvent } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { verticalBattleGeometry } from '../../web/battle-vertical.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { battleHex } from '../../web/mobile-layout.mjs'
 import { interruptPointer } from './browser-signal-fixtures.mjs'
-import { landPen } from './native-contract-signals.mjs'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import {
@@ -80,12 +79,13 @@ async function expectGesturesToLeaveBattleUntouched(
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
 
   await touch(hand, 'press', dragStart)
-  const pointerId = 99
-  landPen(scene, {
-    clientX: movePoint.x,
-    clientY: movePoint.y + 48,
-    pointerId,
+  const mouse = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await mouse.pointer({
+    keys: '[MouseLeft>]',
+    target: scene,
+    coords: { clientX: movePoint.x, clientY: movePoint.y + 48 },
   })
+  const [pointerId] = scene.setPointerCapture.mock.lastCall
   interruptPointer(scene, pointerId)
   await touch(hand, 'move', enemyPoint)
   await touch(hand, 'release', enemyPoint)
