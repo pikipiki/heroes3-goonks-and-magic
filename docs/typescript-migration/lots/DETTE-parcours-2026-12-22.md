@@ -202,8 +202,29 @@ Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `m
 - Comparaison allégée sur le serveur : différences seulement sur la préparation en paysage, le chargement d’une sauvegarde et le chargement d’une campagne. La salle de recrutement et la carte sont identiques sur 104 images.
 - `town-building-menu-lifecycle` appelait une fonction renommée pendant la réunion des branches ; le nom est corrigé.
 
+## Les huit derniers parcours rouges, 23 décembre
+
+| Parcours | Cause | État |
+| --- | --- | --- |
+| `town-actions-menu` | **défaut du jeu** : en portrait, les trois commandes de la ville n’avaient plus la même largeur (« Plus » bloqué à 96 px) depuis le retrait des `!important` du 21 novembre | défaut corrigé, parcours réécrit |
+| `heroes-design-system` | serveur externe attendu ; **défaut du jeu** : les transitions continuaient quand l’appareil demande moins d’animations, dans le jeu et dans le catalogue | défaut corrigé, le parcours construit et sert lui-même le catalogue |
+| `town-buildings-readable` | périmé : icônes de 20 px prévues jusqu’à 360 px de large | réécrit, légendes et bâtiments relus dans l’image |
+| `recruit-variants-stretch` | périmé : le choix de forme n’est plus monté quand il n’y en a qu’une | réécrit |
+| `material-menu-lifecycle` | périmé | déjà réécrit dans la branche réunie, vérifié sous les deux moteurs |
+| `menu` | périmé : Chrome externe et anciens écrans | réécrit sur le vrai moteur |
+| `game-menu-dialog-native` | périmé : jeu servi à part et commandes internes | réécrit sur le vrai moteur |
+| `loading` | périmé : Chrome externe, attentes fixes et ancienne liste de cartes | **défaut du jeu** trouvé en le réécrivant, voir ci-dessous ; réécrit sur le vrai jeu |
+
+Autre défaut corrigé : la liste d’un sélecteur désactivé pendant qu’elle est ouverte restait affichée (`web/material-select.mjs`). Le nom automatique « Autosave » s’affiche « Sauvegarde automatique » en français ; un nom saisi par le joueur reste tel quel. Le nom de carte du salon en ligne n’est plus traduit par le navigateur.
+
+Défaut du site publié : le catalogue des fichiers contenait deux versions des quatre cartes Goonk (`001` à `004`), celle de `maps/` et une plus ancienne venue de `game-data`. À chaque lancement, l’une remplaçait l’autre : environ 118 Ko retéléchargés et une version de carte différente d’un lancement à l’autre. `scripts/build-site.mjs` garde la version de `maps/`, et `scripts/verify-site.mjs` refuse maintenant un fichier en double. `game-data` n’est pas modifié.
+
+Contrôles : `town-buildings-readable`, `heroes-design-system`, `menu`, `game-menu-dialog-native`, `material-menu-lifecycle`, `recruit-variants-stretch`, `town-actions-menu`, `lobby-visual` et `loading` passent trois fois de suite sous Chromium et WebKit. Contre-épreuves en échec comme prévu : ancien style des commandes de ville, règle d’animation retirée du catalogue, bâtiments sans image, une forme de recrue plus basse que les autres, code de construction retiré, sauvegarde manuelle coupée, ancien catalogue avec les cartes en double. WebKit n’offre pas de stockage dans ces essais : `loading` y vérifie le mode temporaire. Avec moins d’animations demandées, « Construire » passe de 0,12 s à 0 s. Les écrans `town-construction-list` en 320 et 430 px sont identiques avant et après : la fenêtre recouvre les commandes de la ville.
+
+Soupçon non corrigé : ouvrir « Plus » en ville juste après une mise à jour laisse parfois le focus hors du menu. La cause supposée est le nouveau rendu des commandes dans `web/ui/action-dock.mjs`.
+
 ## Reprise
 
-- Fait : 33 parcours du premier lot, puis les six parcours déjà rouges.
+- Fait : les parcours des trois premiers lots, puis les huit derniers parcours rouges.
 - En cours : rien.
-- Prochaine commande : choisir un parcours encore en dette et relever son état. Les suites `gameplay`, `campaigns` et `campaign-media` restent à relire sur GitHub.
+- Prochaine commande : `node tests/quality/lint.mjs`, puis choisir un parcours encore en dette dans la référence ESLint.

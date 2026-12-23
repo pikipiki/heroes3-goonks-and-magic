@@ -283,7 +283,7 @@ async function loadInFrench(browser) {
     .getByRole('heading', { name: 'Partie sauvegardée', level: 3 })
     .waitFor()
   const saves = page.getByRole('button', { name: /Choisir une sauvegarde/ })
-  await saves.waitFor()
+  await saves.getByText('Sauvegarde automatique').waitFor()
   assert.equal(await page.getByRole('combobox').count(), 0)
   assert(await own.isHidden())
   assert.equal(await page.getByRole('radiogroup').count(), 0)

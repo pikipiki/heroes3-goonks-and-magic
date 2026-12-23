@@ -1,3 +1,5 @@
+import {getLanguage} from './locale-state.mjs';
+
 const cyrillicDecoder = new TextDecoder('windows-1251');
 
 export function scenarioTitle(title = '') {
@@ -15,12 +17,14 @@ export function isVisibleScenario(map) {
 }
 
 export function savedGameTitle(save) {
-  return save?.scenario ? `${scenarioTitle(save.scenario)} · ${save.name}` : save?.name || '';
+  const automatic = save?.name === 'Autosave' && getLanguage() === 'fr';
+  const name = automatic ? 'Sauvegarde automatique' : save?.name;
+  return save?.scenario ? `${scenarioTitle(save.scenario)} · ${name}` : name || '';
 }
 
 export function selectionTitle({mode, customMap}, item, fallback = '') {
   if (customMap) return {scenario: '', detail: fallback};
-  if (mode === 'load') return {scenario: savedGameTitle(item) || fallback, detail: ''};
+  if (mode === 'load') return {scenario: savedGameTitle(item ?? {name: fallback}), detail: ''};
   return {scenario: scenarioTitle(item?.name ?? fallback), detail: ''};
 }
 

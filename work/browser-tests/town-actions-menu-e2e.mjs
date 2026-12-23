@@ -1,29 +1,147 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
-const output=process.env.REVIEW_OUTPUT||'/tmp/goonk-town-actions-menu';fs.mkdirSync(output,{recursive:true});
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage({hasTouch:true,serviceWorkers:'block'}),errors=[];page.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(page);
-  await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
-  await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
-  await page.route('**/hero-fixture?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script>'}));
-  await page.goto('http://localhost/hero-fixture?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(()=>window.send=model=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)})));
-  for(const language of['fr','en'])for(const viewport of[{width:316,height:740},{width:320,height:740},{width:360,height:740},{width:390,height:844},{width:430,height:873},{width:844,height:390},{width:716,height:279}]){
-   await page.reload();await page.waitForSelector('#mobile-app');await page.evaluate(()=>window.send=model=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)})));
-   await page.setViewportSize(viewport);await page.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
-   await page.evaluate(()=>send({mode:'map',turn:true}));await page.waitForTimeout(80);
-   await page.evaluate(()=>send({mode:'town',turn:true,townId:1,townName:'Castle',resources:[20,15,20,10,10,10,20000,0],buildings:[{id:16,key:'core:blacksmith',built:true}],townWarMachine:{name:'Ballista'}}));await page.waitForTimeout(250);
-   const nav=page.locator('.mobile-nav'),more=nav.locator(':scope>.ui-overflow-trigger');
-   const geometry=await nav.evaluate(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n),buttons=[...n.children].filter(b=>b.tagName==='BUTTON'&&!b.hidden);return{rect:r.toJSON(),padding:parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth),gap:parseFloat(c.rowGap)||0,buttons:buttons.map(b=>({ui:b.dataset.ui,rect:b.getBoundingClientRect().toJSON()}))}});
-   assert.deepEqual(geometry.buttons.map(b=>b.ui||'more'),['build','back','more']);assert(Math.max(...geometry.buttons.map(b=>b.rect.width))-Math.min(...geometry.buttons.map(b=>b.rect.width))<1,'Three Town actions have equal widths');assert(await nav.evaluate(n=>[...n.children].filter(b=>b.tagName==='BUTTON'&&!b.hidden).every(b=>b.scrollWidth<=b.clientWidth&&b.scrollHeight<=b.clientHeight)),JSON.stringify({viewport,geometry}));const rows=new Set(geometry.buttons.map(b=>Math.round(b.rect.y))).size;assert(Math.abs(geometry.rect.height-(rows*48+(rows-1)*geometry.gap+geometry.padding))<2,JSON.stringify({language,viewport,geometry}));
-   await page.screenshot({path:path.join(output,`${name}-${language}-${viewport.width}-dock.png`)});
-   await page.evaluate(async()=>{const{createUIElement}=await import('/web/ui/material-components.mjs'),{useNavigation}=await import('/web/ui/controls.mjs'),nav=document.querySelector('.mobile-nav'),extra=createUIElement('button');extra.dataset.ui='town-fort';extra.textContent='Extra recruitment action';nav.insertBefore(extra,nav.querySelector('.ui-overflow-trigger'));useNavigation(nav);});
-   await more.tap();const paper=page.locator('.MuiMenu-paper:visible'),list=paper.locator('[role=menu]'),items=list.locator('[role=menuitem]');await paper.waitFor({state:'visible'});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.equal(await items.count(),7,JSON.stringify({language,viewport,items:await items.allTextContents()}));
-   const menu=await list.evaluate(n=>({rect:n.getBoundingClientRect().toJSON(),paper:n.closest('.MuiMenu-paper').getBoundingClientRect().toJSON(),scrollHeight:n.scrollHeight,clientHeight:n.clientHeight}));assert(menu.paper.y>=0&&menu.paper.bottom<=viewport.height+1,JSON.stringify({viewport,menu}));
-   const anchor=await more.boundingBox();assert(menu.paper.bottom<=anchor.y+1,'Action menu opens above Plus, including landscape');
-   const first=await items.first().evaluate(n=>{const image=n.querySelector('img'),text=n.querySelector('span'),a=image?.getBoundingClientRect(),b=text?.getBoundingClientRect();return{height:n.getBoundingClientRect().height,aligned:a&&b?Math.abs((a.top+a.bottom)/2-(b.top+b.bottom)/2)<2:true,ordered:a&&b?a.right<=b.left:true};});assert(first.height>=48&&first.aligned&&first.ordered,'Icons and labels align in one menu row');
-   await items.first().focus();await page.keyboard.press('End');const last=items.last();assert(await last.evaluate(n=>document.activeElement===n));assert(await last.evaluate(n=>{const r=n.getBoundingClientRect(),p=n.closest('.MuiMenu-paper').getBoundingClientRect();return r.top>=p.top-1&&r.bottom<=p.bottom+1;}),'Last item becomes fully visible by menu scrolling');
-   await page.screenshot({path:path.join(output,`${name}-${language}-${viewport.width}.png`)});await page.evaluate(()=>window.before=calls.length);await last.tap();assert.deepEqual(await page.evaluate(()=>calls.slice(before).map(args=>args[0])),[54],'Last action delegates one native command');await page.waitForTimeout(120);
-  }
-  assert.deepEqual(errors,[]);console.log('PASS',name,'Town48px rows, seven aligned MUI Menu actions, last item scroll+single command, FR/EN portrait/landscape');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  eventually,
+  focusedElement,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const sizes = [
+  { width: 316, height: 740 },
+  { width: 320, height: 740 },
+  { width: 360, height: 740 },
+  { width: 390, height: 844 },
+  { width: 430, height: 873 },
+  { width: 844, height: 390 },
+  { width: 716, height: 279 },
+]
+const wording = {
+  fr: {
+    actions: ['Construire', 'Retour', 'Autres actions'],
+    menu: [
+      'Recrutement',
+      'Armées',
+      'Recruter des héros',
+      'Guilde des mages',
+      'Marché',
+      'Baliste',
+    ],
+  },
+  en: {
+    actions: ['Build', 'Back', 'More actions'],
+    menu: [
+      'Recruitment hall',
+      'Armies',
+      'Recruit heroes',
+      'Mage guild',
+      'Marketplace',
+      'Ballista',
+    ],
+  },
 }
+const town = {
+  mode: 'town',
+  turn: true,
+  townId: 1,
+  townName: 'Castle',
+  townFaction: 'core:castle',
+  resources: [20, 15, 20, 10, 10, 10, 20000, 0],
+  buildings: [{ id: 16, key: 'core:blacksmith', built: true }],
+}
+const right = (box) => box.x + box.width
+const bottom = (box) => box.y + box.height
+const boxes = (locators) =>
+  Promise.all(locators.map((locator) => locator.boundingBox()))
+
+function checkDock(dock, size) {
+  const label = JSON.stringify({ size, dock })
+  const screen = { x: 0, y: 0, ...size }
+  for (const [index, box] of dock.entries()) {
+    assertInside(box, screen, 'The action stays on the screen')
+    assert.equal(box.height, 48, 'Actions are 48 pixels high ' + label)
+    assert(
+      Math.abs(box.width - dock[0].width) < 1,
+      'The three town actions have equal widths ' + label,
+    )
+    if (!index) continue
+    const former = dock[index - 1]
+    if (size.height > size.width) {
+      assert.equal(box.y, former.y, 'Actions share a row ' + label)
+      assert(box.x >= right(former), 'Actions never overlap ' + label)
+    } else assert(box.y >= bottom(former), 'Actions are stacked ' + label)
+  }
+}
+
+const focusReaches = (page, name) =>
+  eventually(
+    () => focusedElement(page),
+    (line) => line.includes(`"${name}"`),
+    'The keyboard reaches ' + name,
+  )
+
+async function order({ bridge, item, command }) {
+  await bridge.clear()
+  await item.tap()
+  await bridge.lastCommand(command)
+  assert.equal(bridge.commands().length, 1, 'One command for one action')
+  await item.waitFor({ state: 'detached' })
+}
+
+async function checkMenu({ page, bridge, more, names, size }) {
+  const screen = { x: 0, y: 0, ...size }
+  const anchor = await more.boundingBox()
+  await more.tap()
+  const items = page.getByRole('menuitem')
+  await items.first().waitFor()
+  assert.deepEqual(
+    (await items.allTextContents()).map((text) => text.trim()),
+    names,
+  )
+  const [row, picture, text] = await boxes([
+    items.first(),
+    items.first().getByRole('presentation', { includeHidden: true }),
+    items.first().getByText(names[0]),
+  ])
+  const middle = (box) => box.y + box.height / 2
+  assert(row.height >= 48 && right(picture) <= text.x)
+  assert(Math.abs(middle(picture) - middle(text)) < 2, 'Icon and name align')
+  await items.first().focus()
+  await page.keyboard.press('End')
+  await focusReaches(page, names.at(-1))
+  const last = await items.last().boundingBox()
+  assertInside(last, screen, 'The last action scrolls into view')
+  assert(bottom(last) <= anchor.y + 1, 'The menu opens above its button')
+  await order({ bridge, item: items.last(), command: [39, 16] })
+  await more.tap()
+  await order({ bridge, item: items.first(), command: [54] })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const [language, { actions, menu }] of Object.entries(wording)) {
+    const context = await browser.newContext({
+      hasTouch: true,
+      storageState: savedLanguage(language),
+    })
+    const page = await context.newPage()
+    const bridge = await openEngineBridge(page)
+    const machine = { key: 'core:ballista', name: menu.at(-1) }
+    const dock = page.getByRole('navigation').getByRole('button')
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      await bridge.replace({ mode: 'map', turn: true })
+      await bridge.replace({ ...town, townWarMachine: machine })
+      const buttons = actions.map((label) =>
+        page.getByRole('button', { name: label, exact: true }),
+      )
+      await buttons[0].waitFor()
+      assert.equal(await dock.count(), actions.length)
+      checkDock(await boxes(buttons), size)
+      await checkMenu({ page, bridge, more: buttons[2], names: menu, size })
+    }
+    assert.deepEqual(bridge.errors, [])
+    await context.close()
+  }
+  console.log('PASS', name, 'equal town actions and one command per menu row')
+})

@@ -6099,20 +6099,6 @@
       "count": 8
     }
   },
-  "work/browser-tests/game-menu-dialog-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 17
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 26
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
-    }
-  },
   "work/browser-tests/goonk-animation-profiles.mjs": {
     "id-length": {
       "count": 19
@@ -6430,17 +6416,6 @@
       "count": 5
     }
   },
-  "work/browser-tests/heroes-design-system-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "id-length": {
-      "count": 18
-    },
-    "playwright/no-raw-locators": {
-      "count": 22
-    }
-  },
   "work/browser-tests/hill-fort-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
@@ -6610,20 +6585,6 @@
   "work/browser-tests/libopfs-bridge-resynchronization.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
-    }
-  },
-  "work/browser-tests/loading-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 8
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
@@ -6821,17 +6782,6 @@
   "work/browser-tests/material-select-e2e.mjs": {
     "id-length": {
       "count": 1
-    }
-  },
-  "work/browser-tests/menu-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/menu-launch-native-e2e.mjs": {
@@ -7755,23 +7705,6 @@
       "count": 6
     }
   },
-  "work/browser-tests/recruit-variants-stretch-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 6
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 2
-    }
-  },
   "work/browser-tests/recruitment-abilities-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 8
@@ -8281,38 +8214,9 @@
       "count": 1
     }
   },
-  "work/browser-tests/town-actions-menu-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 5
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 2
-    }
-  },
   "work/browser-tests/town-buildings-readable-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
     "id-length": {
-      "count": 39
-    },
-    "playwright/no-raw-locators": {
-      "count": 7
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
+      "count": 3
     }
   },
   "work/browser-tests/town-construction-native-e2e.mjs": {

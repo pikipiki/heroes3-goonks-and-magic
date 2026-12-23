@@ -1,5 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
 import {
   selectionTitle,
   writeSelectionTitle,
@@ -40,6 +41,22 @@ it('separates the names chosen by a player from the words of the game', () => {
   expect(
     selectionTitle({ mode: 'lobby', customMap: true }, save, 'Random map'),
   ).toEqual({ scenario: '', detail: 'Random map' })
+})
+
+it('names an automatic save in the chosen language and no other save', () => {
+  const saveTitle = (save) => selectionTitle({ mode: 'load' }, save).scenario
+  expect(saveTitle({ name: 'Autosave' })).toBe('Autosave')
+  localeSession.language = 'fr'
+  expect(saveTitle({ name: 'Autosave' })).toBe('Sauvegarde automatique')
+  expect(saveTitle({ name: 'Autosave', scenario: 'Dragon Pass' })).toBe(
+    'Dragon Pass · Sauvegarde automatique',
+  )
+  expect(selectionTitle({ mode: 'load' }, undefined, 'Autosave').scenario).toBe(
+    'Sauvegarde automatique',
+  )
+  for (const name of ['autosave', 'Autosave 2', 'Castle'])
+    expect(saveTitle({ name })).toBe(name)
+  localeSession.language = 'en'
 })
 
 it('protects only the scenario name inside a sentence', () => {
