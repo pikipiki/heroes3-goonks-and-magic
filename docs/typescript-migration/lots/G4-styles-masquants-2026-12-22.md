@@ -290,3 +290,5 @@ Un test vérifie que la feuille d’échange retrouve son « Retour » après la
 Le second passage des masquages ne change aucune des 904 images comparées sur le serveur. Les dix scripts natifs de G4 sont verts sur `ac769753`.
 
 Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+
+Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : deux minuteries de moins, 35 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md).

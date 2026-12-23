@@ -762,20 +762,19 @@ function mount(){
    }
   }catch(_){}
  };
+ let settlingAfterWake=false;
+ const undoWakeScroll=()=>{if(settlingAfterWake)resetDocumentScroll();};
+ const finishWake=()=>{settlingAfterWake=false;};
+ document.addEventListener('scroll',undoWakeScroll,{capture:true,passive:true});
+ for(const action of ['pointerdown','keydown'])document.addEventListener(action,finishWake,{capture:true,passive:true});
  const onWake=()=>{
-  if(document.hidden){resetGestures();return;}
+  settlingAfterWake=!document.hidden;
   resetGestures();
+  if(document.hidden)return;
   viewportAnchor.update();
   sceneSize.release(scene);
   resetDocumentScroll();
   resize();
-  for(const delay of [60,150,300,500]){
-   setTimeout(()=>{
-    if(document.hidden)return;
-    resetDocumentScroll();
-    resize();
-   },delay);
-  }
  };
  let lastRootLandscape=rootSize.width>rootSize.height;
  const syncOrientationControls=()=>{const land=rootSize.width>rootSize.height;if(land!==lastRootLandscape){lastRootLandscape=land;controls();}};
