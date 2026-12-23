@@ -342,3 +342,5 @@ Les 117 parcours orphelins en échec sont triés avec leur preuve, sans suppress
 Six de ces parcours, encore utiles au joueur, sont réécrits par des actions visibles : marché, fiche créature, commandes en paysage, langues, villes et progression.
 
 Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.
+
+Les parcours du lot B sont rejoués avec les entrées de menu `menuitem`. Un seul échoue, sur un défaut du jeu à 320 px décrit dans `DETTE-parcours-b-2026-12-22.md`.

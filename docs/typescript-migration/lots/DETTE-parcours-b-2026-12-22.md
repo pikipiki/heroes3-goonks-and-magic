@@ -124,6 +124,17 @@ Non vérifié sur un iPhone réel.
 - Le transfert d'armée garde le message d'attente, le défilement avant l'appui et l'affichage du panneau en cas d'échec.
 - `engine-bridge-fixture.mjs` réunit les fonctions des deux versions.
 
+## Menus « Plus » annoncés comme entrées de menu
+
+Rejoué le 23 décembre sur `3977718d`, où les entrées des menus « Plus » ont le rôle `menuitem`. Un passage de chaque parcours dans Chromium et WebKit (`all-towns-portrait-webkit` : WebKit seul) : 67 parcours verts sur 68 (`menu-launch` sur le jeu construit, les autres sur les sources), puis `storage-progress`. Le transfert d’armée sur le jeu construit passe en Chromium français et en WebKit anglais. Aucun de ces parcours ne cherche encore un bouton à la place d’une entrée de menu, donc aucun n’est modifié. `adibou-native` et `army-management-native` sont adaptés sur `quality/agent-menuitem-20261223`.
+
+`hero-movement` échoue dans Chromium et s’arrête là. Il signale un défaut du jeu et reste inchangé.
+
+Deux défauts trouvés, non corrigés ici car ils touchent `web/`. Chaque correction proposée a été essayée dans une copie jetable.
+
+1. **Mithril trop haut à 320 px quand son icône manque.** Portrait 320 × 740. Depuis `72a7f54c`, les ressources tiennent en rangées de 14 px, mais le nom affiché à la place de l’icône garde une ligne de 20 px. La case dépasse la liste de 3 px. Proposition, dans le bloc `max-width:359px` de `web/ui/phone-composition.css` : `#mobile-app>.mobile-top .resource-name{line-height:14px}`. Avec elle, `hero-movement` et `tight-phone-layouts` passent dans les deux moteurs.
+2. **Construire ouvre aussi la liste des catégories.** Paysage 844 × 340 dans les deux moteurs, 667 × 375 dans WebKit. Le bouton Construire se trouve sous la future liste « Catégorie ». L’appui ouvre l’écran, puis le `mousedown` de compatibilité ouvre la liste. La garde de `protectTouchClicks` annule ce `mousedown` sans arrêter sa propagation, et la liste MUI y répond. Proposition dans `web/mobile-press.mjs` : ajouter `event.stopPropagation()` à cette garde. Avec elle, huit ouvertures sur huit laissent la liste fermée et `cave-builder-opening` reste vert.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
