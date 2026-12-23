@@ -3690,7 +3690,10 @@
     {
       "name": "Rejoindre ou reprendre une partie hébergée",
       "area": "Multijoueur en ligne",
-      "code": ["web/hosted-turn-notifications.mjs"],
+      "code": [
+        "web/hosted-turn-notifications.mjs",
+        "web/hosted-match-connection.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3737,6 +3740,64 @@
           {
             "job": "engine",
             "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Revenir dans une partie hébergée après une coupure",
+      "area": "Multijoueur en ligne",
+      "code": [
+        "web/hosted-link.mjs",
+        "web/hosted-reconnect.mjs",
+        "web/hosted-reconnect-notice.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-reconnect.dom.test.mjs",
+            "test": "waits for the engine, then returns to the match without a gesture"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-reconnect.dom.test.mjs",
+            "test": "retries with growing pauses and names each obstacle"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-reconnect-choice.dom.test.mjs",
+            "test": "stops on an expired access"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-reconnect-choice.dom.test.mjs",
+            "test": "returns to the menu and closes a connection that is still opening"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/hosted-reconnect-choice.dom.test.mjs",
+            "test": "stops when another device takes the seat, until the player asks"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hosted-reconnect-native-e2e.mjs"
           }
         ]
       }

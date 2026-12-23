@@ -1056,7 +1056,8 @@ void CServerHandler::onDisconnected(const std::shared_ptr<INetworkConnection> & 
 	{
 		endGameplay();
 		GAME->mainmenu()->menu->switchToTab("main");
-		showServerError(LIBRARY->generaltexth->translate("vcmi.server.errors.disconnected"));
+		if(!hosted)
+			showServerError(LIBRARY->generaltexth->translate("vcmi.server.errors.disconnected"));
 	}
 	else
 	{

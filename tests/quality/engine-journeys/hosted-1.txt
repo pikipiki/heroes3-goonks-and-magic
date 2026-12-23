@@ -1,1 +1,2 @@
 dedicated match between both browsers|hosted-match-native-e2e|
+automatic return to a dedicated match|hosted-reconnect-native-e2e|

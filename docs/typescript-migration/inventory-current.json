@@ -125,6 +125,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/ui/status-dialog.jsx": {
+    "control": "vitest",
+    "evidence": "src/ui/runtime.mjs (import); classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "tests/comment-ratchet.test.mjs": {
     "evidence": "package.json : node --test tests/*.test.mjs; execution proof separate",
     "owner": "quality",
@@ -1014,6 +1020,21 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/hosted-link-fixtures.mjs": {
+    "evidence": "tests/quality/hosted-link.dom.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-link.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-match-connection.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hosted-match-create-catalog.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1027,6 +1048,21 @@
   "tests/quality/hosted-player-fixtures.mjs": {
     "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-reconnect-choice.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-reconnect-fixtures.mjs": {
+    "evidence": "tests/quality/hosted-reconnect.dom.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-reconnect.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
@@ -2469,6 +2505,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/status-dialog.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/stories/confirm-dialog.stories.jsx": {
     "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3200,6 +3241,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/hosted-link.mjs": {
+    "control": "vitest",
+    "evidence": "web/hosted-reconnect.mjs (import); classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/hosted-match-connection.mjs": {
+    "control": "vitest",
+    "evidence": "web/hosted-turn-notifications.mjs (import); classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/hosted-reconnect-notice.mjs": {
+    "control": "vitest",
+    "evidence": "web/hosted-reconnect.mjs (import); classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/hosted-reconnect.mjs": {
+    "control": "vitest",
+    "evidence": "web/hosted-turn-notifications.mjs (import); classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "web/market-loan-bank.mjs": {
     "control": "vitest",
     "evidence": "web/marketplace.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
@@ -3505,6 +3570,16 @@
     "role": "active_test"
   },
   "work/browser-tests/hosted-match-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-match-steps.mjs": {
+    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-reconnect-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"

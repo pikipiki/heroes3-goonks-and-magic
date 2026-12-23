@@ -3,6 +3,8 @@ import {renderMarkup,useScreenComponents} from './ui/material-components.mjs';
 import {requestHostedMatch} from './hosted-match-request.mjs';
 import {mountHostedMatchCreation} from './hosted-match-create.mjs';
 import {createHostedCodeCopy} from './hosted-code-copy.mjs';
+import {connectHostedMatch,hostedDestination} from './hosted-match-connection.mjs';
+import {explainsReplacement,followHostedMatch} from './hosted-reconnect.mjs';
 
 const legacySeatCodePattern = /^[A-Za-z0-9_-]{43}$/;
 const shortSeatCodePattern = /^[0-9A-HJKMNP-TV-Z]{12}$/;
@@ -19,65 +21,6 @@ const matchPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 export function requestedHostedMatch(search = location.search) {
   const match = new URLSearchParams(search).get('match');
   return matchPattern.test(match ?? '') ? match : null;
-}
-
-function connectHostedMatch(runtime, destination, token, onLoading, trace) {
-  return new Promise((resolve, reject) => {
-    const sockets = runtime.websocket;
-    const {url, subprotocol} = sockets;
-    const restoreSettings = () => { sockets.url = url; sockets.subprotocol = subprotocol; };
-    let started = false;
-    let opened = false;
-    let finished = false;
-    let limit;
-    const expire = () => fail(opened ? 'load-timeout' : 'socket-timeout');
-    const finish = (error) => {
-      if (finished) return;
-      finished = true;
-      trace.opened = opened;
-      limit.removeEventListener('abort', expire);
-      restoreSettings();
-      for (const event of ['open', 'close', 'error']) sockets.on(event, undefined);
-      window.removeEventListener('goonk-state', update);
-      if (error) reject(error);
-      else resolve();
-    };
-    const update = ({detail: state}) => {
-      if (Number.isInteger(state.sessionState)) trace.engineState = state.sessionState;
-      if (state.sessionState === 6 && state.onlineGame) {
-        finish();
-      } else if (state.sessionState === 0 && started) {
-        fail('engine-ended');
-      } else if (state.sessionState > 0) {
-        started = true;
-        if (state.sessionState === 5) onLoading();
-      }
-    };
-    const fail = phase => finish(new Error('Hosted connection failed.', {cause: phase}));
-    const timeLimit = ms => {
-      limit?.removeEventListener('abort', expire);
-      limit = AbortSignal.timeout(ms);
-      limit.addEventListener('abort', expire, {once: true});
-    };
-    timeLimit(30000);
-    try {
-      window.addEventListener('goonk-state', update);
-      sockets.on('open', () => {
-        if (finished) return;
-        opened = true;
-        restoreSettings();
-        timeLimit(90000);
-        onLoading();
-      });
-      sockets.on('close', () => fail('socket-closed'));
-      sockets.on('error', () => fail('socket-error'));
-      sockets.url = destination.href;
-      sockets.subprotocol = 'binary, goonk.' + token;
-      runtime._vcmiJoinHostedMatch();
-    } catch {
-      fail('engine-error');
-    }
-  });
 }
 
 export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint, publicKey}, language, onJoining, requested = null) {
@@ -795,9 +738,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         return;
       }
       if (playable !== true) throw new Error('Match unavailable.');
-      const destination = new URL('/hosted/game/' + matchId, target);
-      destination.protocol = destination.protocol === 'https:' ? 'wss:' : 'ws:';
-      if (tracePool) destination.searchParams.set('attempt', attempt);
+      const destination = hostedDestination(target, matchId, tracePool && attempt);
       opening = true;
       showLoading('Connexion à la partie…', 'Connecting to the match…');
       const loadMatch = () => {
@@ -806,8 +747,9 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         return connectHostedMatch(runtime, destination, token,
           () => showLoading('Chargement de la partie…', 'Loading the match…'), socketTrace);
       };
+      let socket;
       try {
-        await loadMatch();
+        socket = await loadMatch();
       } catch (error) {
         showLoading('Nouvelle tentative de connexion…', 'Retrying the connection…');
         const retryDeadline = performance.now() + 5000;
@@ -816,10 +758,11 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
           if (!layout.isConnected) return;
         } while (window.goonkGameMenuState?.native?.sessionState !== 0 && performance.now() < retryDeadline);
         if (window.goonkGameMenuState?.native?.sessionState !== 0) throw error;
-        await loadMatch();
+        socket = await loadMatch();
       }
       outcome = 'connected';
       remember(matchId, token, target, name, players);
+      followHostedMatch({runtime, seat: saved, explained: explainsReplacement(response), language}, socket);
       const gameURL = new URL(location.href);
       gameURL.searchParams.set('match', matchId);
       try { history.replaceState(history.state, '', gameURL); } catch {}

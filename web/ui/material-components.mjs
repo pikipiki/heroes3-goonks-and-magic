@@ -8,7 +8,7 @@ export {setClickHandler} from './controls.mjs';
 export {createMaterialElement as createUIElement} from './mui-runtime.mjs';
 export {createMaterialField as createUIField} from './mui-runtime.mjs';
 export {detachMaterialPanel as detachUIPanel} from './mui-runtime.mjs';
-export {requestMaterialConfirmation,requestMaterialNotice} from './mui-runtime.mjs';
+export {requestMaterialConfirmation,requestMaterialNotice,openMaterialStatus} from './mui-runtime.mjs';
 
 export {createPanelMount} from './panel-mount.mjs';
 export {createAccordion} from './accordion.mjs';

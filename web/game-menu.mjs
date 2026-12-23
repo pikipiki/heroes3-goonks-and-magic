@@ -117,6 +117,7 @@ function mountGameMenu(){
     if(!dialog.open)dialog.showModal();
   }
   window.addEventListener('goonk-open-hosted-match',()=>openHostedMatch());
+  window.addEventListener('goonk-hosted-link-lost',()=>{if(dialog.open)dialog.close();});
   function renderStorage(){
     content.dataset.view='storage';
     if(window.Module?.goonkTemporaryStorage){

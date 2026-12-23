@@ -293,7 +293,7 @@ function requestMaterialPrompt({title,message,confirmLabel,cancelLabel,closeLabe
  });
 }
 export function requestMaterialConfirmation(options){return requestMaterialPrompt(options,true);}
-export function requestMaterialNotice(options){return requestMaterialPrompt(options,false);}
+export function requestMaterialNotice(options){return requestMaterialPrompt(options,false);}export {openMaterialStatus} from './status-dialog.jsx';
 
 export function createMaterialElement(tag='div'){
  watch();

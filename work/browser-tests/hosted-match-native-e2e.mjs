@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict'
-import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import {
+  button,
+  createMatch,
+  joinMatch,
+  reachMatch,
+  seatOf,
+  tablet,
+  useLocalHost,
+} from './hosted-match-steps.mjs'
 import { openLocalMatchHost } from './local-match-host.mjs'
 import { openLocalSite } from './local-site.mjs'
 import { action, actionsOf } from './native-battle-steps.mjs'
@@ -8,68 +16,7 @@ import { openNativeMatchServer } from './native-match-server.mjs'
 
 const program = process.env.GOONK_MATCH_SERVER
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
-const tablet = { width: 768, height: 1024 }
-const alertsKeyLength = 87
-const catalogueLimit = 60_000
 const restoredTurn = 'Restored hosted checkpoint for seat 1 on day 1'
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
-
-const useLocalHost = (host) => async (page) => {
-  await page.addInitScript(
-    ([path, publicKey]) => {
-      const endpoint = new URL(path, location.origin).href
-      Object.defineProperty(window, 'goonkHostedAlerts', {
-        get: () => ({ endpoint, poolEndpoint: endpoint, publicKey }),
-        set: () => {},
-      })
-    },
-    [host.alertsPath, 'A'.repeat(alertsKeyLength)],
-  )
-  await page.routeWebSocket(/\/hosted\/game\//u, host.accept)
-}
-
-async function openHostedMatches({ page }) {
-  await button(page, 'Multiplayer').tap()
-  await button(page, 'Dedicated server').tap()
-}
-
-const reachMatch = (game, label) =>
-  game.reach(label, ({ mode, onlineGame }) => mode === 'map' && onlineGame)
-
-const seatOf = ({ currentPlayer, day, resources, heroName }) => ({
-  currentPlayer,
-  day,
-  resources,
-  heroName,
-})
-
-async function createMatch(game, host) {
-  const { page } = game
-  await openHostedMatches(game)
-  await button(page, 'Create new game').tap()
-  await expect(button(page, 'Create match and get code')).toBeEnabled({
-    timeout: catalogueLimit,
-  })
-  await button(page, 'Create match and get code').tap()
-  await page.getByText('Share this code with your guests').waitFor()
-  assert.equal(
-    await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
-    host.roomCode,
-  )
-  await button(page, 'Launch game').tap()
-  return reachMatch(game, 'The match of the host')
-}
-
-async function joinMatch(game, host) {
-  const { page } = game
-  await openHostedMatches(game)
-  await button(page, 'Join with a code').tap()
-  await page
-    .getByRole('textbox', { name: 'Invitation code' })
-    .fill(host.roomCode)
-  await button(page, 'Join game').tap()
-  return reachMatch(game, 'The match of the guest')
-}
 
 async function leaveAndReopen(game) {
   await game.page.reload()
