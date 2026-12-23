@@ -1118,8 +1118,9 @@
     ]
   },
   "web/ui/phone-composition.css": {
-    "current": "efc89af006b2fbb51b78bf44a1cb909cc9fd027dd3b39fe13a655b8deb05d56a",
+    "current": "60e5176447bcf192b7ca01f940a96ff90b09eded1bcda5d2cb637f889e148dcc",
     "previous": [
+      "efc89af006b2fbb51b78bf44a1cb909cc9fd027dd3b39fe13a655b8deb05d56a",
       "73e500bcbe18c06664ae96ac815e9248f0470f0de8e10aaf1b9e8b118815ee20",
       "04a6d47f130a7228a978cf423f20810f1af844634fff11e02e4537a01d51413d",
       "5fef9cddc425c5b358e7cdde474066416d4898b2ba6dbe82833cd651edaaf7f9",
