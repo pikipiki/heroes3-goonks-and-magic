@@ -6,3 +6,4 @@ unknown names are refused in a hosted match|hosted-identifiers-e2e|
 every battle order comes from the player of that side|hosted-battle-orders-e2e|
 two browsers fight in a hosted match and one retreats|hosted-battle-native-e2e|TEST_BROWSER=chromium
 each player of a random map starts with a town|random-map-towns-e2e|
+a player returns to a hosted match and fights again|hosted-second-battle-native-e2e|TEST_BROWSER=chromium

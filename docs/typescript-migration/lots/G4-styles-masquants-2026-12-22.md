@@ -727,3 +727,12 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **G2 :** [51444573837](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444573837) demande une seconde tentative pour `initial-download` (installation des navigateurs trop lente) et `code-copy` (sélection du texte absente de la capture de référence dans WebKit, code identique).
 - **Publication :** [51444512493](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) demande une seconde tentative pour le déploiement des troupes. Le héros tiré au sort avait deux troupes de même nom et de même nombre.
 - **Tests corrigés pour le prochain lot :** `troopSlot` prend la première troupe quand deux portent le même libellé. `hosted-code-copy-compare` recommence la paire de captures, trois fois au plus. Une vraie différence reste présente à chaque essai et bloque toujours.
+
+### 23 décembre 2026, 23 h 25 : moteur 0.4.331, second combat après un retour
+
+- **Défaut :** un joueur qui revient dans une partie hébergée recommence à numéroter les combats à zéro. Si le serveur en a déjà joué un depuis son démarrage, son jeu s’arrête au combat suivant (« null function »). Reproduit avec le moteur 0.4.330 publié.
+- **Correction :** `GameStatePackVisitor::visitBattleStart` prend le numéro envoyé avec le combat. Le protocole et le format des sauvegardes ne changent pas.
+- **Moteur :** seul ce fichier a été recompilé, puis le moteur relié. Sans la correction, la même compilation redonne à l’octet près l’objet du moteur 0.4.330. Seul `vcmiclient.wasm` change.
+- **Preuves :** `hosted-second-battle-native-e2e.mjs` échoue avec le 0.4.330 et passe avec le 0.4.331 dans Chromium et WebKit, avec le serveur natif non corrigé. Deux combats, une sauvegarde rechargée et un autre combat passent aussi en solo et à deux sur un appareil.
+- **Serveur hébergé :** il n’a pas besoin de cette correction pour ce défaut. Revenir pendant un combat y reste refusé.
+- **Suite :** qualifier la branche `quality/agent-numero-combat-20261223`, puis publier. Un joueur garde le défaut tant que sa page utilise l’ancien moteur.
