@@ -437,3 +437,4 @@ Exceptions bornées : les huit règles de masquage restantes ont un parcours ave
 - **Constat :** la publication 51306201849 s’est arrêtée. `qualification-accept.test.mjs` héritait des variables `GOONK_*` et `GITHUB_*` du job, dont les changements visuels déclarés. Le jeu n’est pas en cause et le site n’a pas changé.
 - **Delta :** le test n’hérite plus de ces variables. Les huit règles de masquage bornées sont réunies, avec leur parcours.
 - **Prochaine action :** qualifier, puis publier avec la reprise des contrôles.
+- **Validations :** qualification 51309044126 verte sur `c36263ea`, preuve de couverture épinglée dessus. Prochaine action : suivre `pages.yml` sur ce commit.
