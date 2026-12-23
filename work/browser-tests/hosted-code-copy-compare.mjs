@@ -122,7 +122,7 @@ async function sample(page, source, locale, denied) {
   return page.screenshot({ animations: 'disabled', caret: 'hide' })
 }
 
-async function pair(browser, viewport, locale, denied) {
+async function capturePair(browser, viewport, locale, denied) {
   const images = []
   for (const source of [reference, workspace]) {
     const page = await browser.newPage({
@@ -139,6 +139,24 @@ async function pair(browser, viewport, locale, denied) {
   return images
 }
 
+const paintAttempts = 3
+
+async function pair(browser, viewport, locale, denied) {
+  let result
+  for (let attempt = 0; attempt < paintAttempts; ++attempt) {
+    const [expected, actual] = await capturePair(
+      browser,
+      viewport,
+      locale,
+      denied,
+    )
+    const { changedPixels } = compareStorybookPixels(expected, actual)
+    result = { expected, actual, changedPixels }
+    if (changedPixels === 0) break
+  }
+  return result
+}
+
 const evidence = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await launchForCapture(driver)
@@ -147,7 +165,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
       for (const viewport of viewports) {
         for (const denied of [false, true]) {
           const state = denied ? 'clipboard-denied' : 'clipboard-copied'
-          const [expected, actual] = await pair(
+          const { expected, actual, changedPixels } = await pair(
             browser,
             viewport,
             locale,
@@ -156,7 +174,6 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
           const key = `${engine}-${locale}-${viewport.width}-${state}`
           await writeFile(join(output, key + '-expected.png'), expected)
           await writeFile(join(output, key + '-actual.png'), actual)
-          const { changedPixels } = compareStorybookPixels(expected, actual)
           evidence.push({
             entry: 'hosted-code-copy',
             engine,

@@ -91,7 +91,9 @@ export async function stowWornArtifacts(journey, language) {
 }
 
 export const troopSlot = ({ page }, { name, count }, pressed) =>
-  page.getByRole('button', { name: `${name} × ${count}`, exact: true, pressed })
+  page
+    .getByRole('button', { name: `${name} × ${count}`, exact: true, pressed })
+    .first()
 
 export async function selectTroop(journey, troop) {
   const slot = troopSlot(journey, troop)

@@ -720,3 +720,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Appui sur « Villes » :** non reproduit. 36 parcours complets et 360 ouvertures de ville après la fiche du héros ont réussi dans WebKit.
 - **Suite :** cette révision ne change ni le jeu ni les tests. Elle sert à rejouer G2, G3 et G4.
 
+
+### 23 décembre 2026, 23 h 30 : contrôles rejoués sur la révision commune
+
+- **Révision :** `aabf4236`. [G3](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444577833) et [G4](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444581773) sont verts au premier passage.
+- **G2 :** [51444573837](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444573837) demande une seconde tentative pour `initial-download` (installation des navigateurs trop lente) et `code-copy` (sélection du texte absente de la capture de référence dans WebKit, code identique).
+- **Publication :** [51444512493](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) demande une seconde tentative pour le déploiement des troupes. Le héros tiré au sort avait deux troupes de même nom et de même nombre.
+- **Tests corrigés pour le prochain lot :** `troopSlot` prend la première troupe quand deux portent le même libellé. `hosted-code-copy-compare` recommence la paire de captures, trois fois au plus. Une vraie différence reste présente à chaque essai et bloque toujours.
