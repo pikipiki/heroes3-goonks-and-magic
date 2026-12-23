@@ -33,13 +33,18 @@ const source = (path) => readFileSync(join(workspace, path), 'utf8')
 const pagesPath = '.github/workflows/pages.yml'
 const jobs = qualifiedParts(source('.github/workflows/qualify-lot.yml'))
 const folders = pagesComparisons(source(pagesPath))
-const packagedNames = execFileSync(
-  'bash',
-  'tests/quality/packaged-checks.sh --list 1 2 3 classic'.split(' '),
-  { cwd: workspace, encoding: 'utf8' },
+const names = (...command) =>
+  execFileSync('bash', command, { cwd: workspace, encoding: 'utf8' })
+    .trim()
+    .split('\n')
+const packagedNames = names(
+  ...'tests/quality/packaged-checks.sh --list 1 2 3 classic'.split(' '),
 )
-  .trim()
-  .split('\n')
+const engineNames = names('tests/quality/engine-journeys.sh', '--list')
+const listFolder = 'tests/quality/engine-journeys'
+const engineLists = readdirSync(join(workspace, listFolder)).map(
+  (name) => `${listFolder}/${name}`,
+)
 let sandbox
 let root
 let api
@@ -98,7 +103,7 @@ function publishResults(changes) {
   for (const record of comparisonRecords(jobs, pin.sha, changes))
     files[`compared/${record.part.replace(/[:/]/g, '-')}.json`] =
       JSON.stringify(record)
-  for (const record of checkRecords(packagedNames, pin.sha))
+  for (const record of checkRecords(packagedNames, pin.sha, engineNames))
     files[`checked/${record.name}.json`] = JSON.stringify(record)
   publish('qualified-results', files)
 }
@@ -144,6 +149,8 @@ beforeEach(() => {
     pagesPath,
     'tests/quality/packaged-checks.sh',
     'tests/quality/quality-journeys.sh',
+    'tests/quality/engine-journeys.sh',
+    ...engineLists,
   ]) {
     mkdirSync(join(root, dirname(path)), { recursive: true })
     copyFileSync(join(workspace, path), join(root, path))
@@ -248,7 +255,11 @@ it('accepts the journeys and the packaged game by name', () => {
   rmSync(join(sandbox, 'runner'), { recursive: true })
   mkdirSync(join(sandbox, 'runner'))
   accept('packaged-game', { environment: { GOONK_VISUAL_SKIP: '1' } })
-  expect(accepted()).toEqual(['classic-gameplay', 'packaged-game'])
+  expect(accepted()).toEqual([
+    'classic-gameplay',
+    'engine-journeys',
+    'packaged-game',
+  ])
   expect(
     readFileSync(
       join(sandbox, 'runner/qualified/accepted/packaged-game'),

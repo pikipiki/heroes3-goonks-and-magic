@@ -430,3 +430,11 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la carte et de la sauvegarde sont remises en ordre en paysage, et les noms du moteur ne sont plus retraduits. Aucun style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
 
 Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` le 23 décembre : les seuls changements du jeu de cette branche viennent de ce lot déjà relu.
+
+## Job du vrai moteur, 23 décembre
+
+- **Delta :** job parallèle `engine` dans `qualify-lot.yml`, une partie de 12 minutes au plus par fichier de `tests/quality/engine-journeys/`. `pages.yml` reprend ces résultats ou rejoue les parcours. Premier parcours branché : `new-game-in-session`. Aucun changement du jeu.
+- **Serveur :** ces parcours bloquent le service worker, donc le job sert le jeu avec les en-têtes d’isolation. Sans eux, le menu n’apparaît pas.
+- **Ajouter un lot :** créer son propre fichier de liste, puis remplacer le manque par la preuve dans `player-journeys.json`, avec le job `engine`, et retirer sa ligne de `acceptedGaps`. Ne pas modifier les workflows.
+- **Validations :** tests de la matrice et de la reprise verts en local. Le job n’a encore tourné sur aucun runner.
+- **Prochaine action :** brancher les autres parcours déjà réécrits, avec leur durée mesurée.

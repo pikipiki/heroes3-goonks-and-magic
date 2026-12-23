@@ -4,6 +4,7 @@ import { parse } from '@typescript-eslint/parser'
 
 export const states = ['success', 'failure', 'cancellation', 'resume', 'engine']
 const suitePath = 'tests/quality/quality-journeys.sh'
+const enginePath = 'tests/quality/engine-journeys.sh'
 const lifecyclePath = 'work/browser-tests/lifecycle-suite.mjs'
 const inactive = new Set(['skip', 'todo', 'fails', 'skipIf', 'runIf'])
 
@@ -29,10 +30,11 @@ function vitestFilters(text) {
     .map((options) => options.filter((option) => !option.startsWith('-')))
 }
 
-function followedTexts(text, read) {
+function followedTexts(text, { read, engineLists }) {
   const scripts = [
     ...text.matchAll(/(?:tests\/quality|work\/browser-tests)\/[\w-]+\.sh/gu),
   ].map(([path]) => {
+    if (path === enginePath) return engineLists()
     const source = uncommented(read(path))
     return path === suitePath ? keepListedJourneys(source) : source
   })
@@ -56,10 +58,10 @@ export function workflowJob(workflow, name) {
   )
 }
 
-export function calledControls(command, read) {
+export function calledControls(command, context) {
   const texts = [command]
   for (const text of texts)
-    for (const next of followedTexts(text, read))
+    for (const next of followedTexts(text, context))
       if (!texts.includes(next)) texts.push(next)
   const complete = texts.join('\n')
   const journeys = new Set(
@@ -132,8 +134,13 @@ export function repositoryContext(root) {
       texts.set(path, readFileSync(join(root, path), 'utf8'))
     return texts.get(path)
   }
+  const engineFolder = 'tests/quality/engine-journeys'
   return {
     read,
+    engineLists: () =>
+      readdirSync(join(root, engineFolder))
+        .map((name) => read(`${engineFolder}/${name}`))
+        .join(''),
     exists: (path) => existsSync(join(root, path)),
     modules: readdirSync(join(root, 'web'))
       .filter((name) => name.endsWith('.mjs'))
@@ -145,14 +152,17 @@ export function repositoryContext(root) {
   }
 }
 
-function jobCallers(jobs, { read }) {
+function jobCallers(jobs, context) {
   return Object.fromEntries(
     Object.entries(jobs).map(([job, callers]) => [
       job,
       callers.map((caller) => {
         const [workflow, name] = caller.split('/')
-        const block = workflowJob(read(`.github/workflows/${workflow}`), name)
-        return { caller, calls: calledControls(block, read) }
+        const block = workflowJob(
+          context.read(`.github/workflows/${workflow}`),
+          name,
+        )
+        return { caller, calls: calledControls(block, context) }
       }),
     ]),
   )

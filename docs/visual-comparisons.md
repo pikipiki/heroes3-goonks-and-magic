@@ -35,6 +35,8 @@ La publication rejoue toujours : le lint, les ratchets, Vitest, la preuve de cou
 
 `tests/quality/packaged-checks.sh` et `tests/quality/quality-journeys.sh` portent la liste des contrôles du jeu assemblé et des parcours. Les deux workflows les appellent ; un contrôle s’ajoute donc à un seul endroit.
 
+Les parcours avec le vrai moteur sont listés dans `tests/quality/engine-journeys/<partie>.txt`, une ligne `nom du contrôle|script|VARIABLE=valeur` chacun. Chaque fichier devient une partie parallèle du job `engine` de `qualify-lot.yml`, limitée à 12 minutes. La publication les reprend selon les mêmes conditions, ou les rejoue toutes à la suite. Un nouveau lot ajoute son propre fichier, sans toucher aux workflows.
+
 ## Déclarer un changement visuel voulu
 
 Ajoutez au message du commit une ligne de ce type, en début de ligne :

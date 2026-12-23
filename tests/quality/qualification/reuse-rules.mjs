@@ -127,6 +127,22 @@ export function journeyRefusals(journey, checks, { sha }) {
   return passed ? [] : [`${journey}: not qualified`]
 }
 
+export function engineRefusals(checks, expected, { sha }) {
+  const records = checks.filter(({ name }) => name.startsWith('engine-'))
+  const refusals = records
+    .filter(({ revision }) => revision !== sha)
+    .map(({ name }) => `${name}: another revision`)
+  const passed = records.flatMap((record) => record.checks)
+  if (passed.length !== expected.length || !sameMembers(passed, expected))
+    refusals.push('engine journeys: other checks were qualified')
+  const [fingerprint, ...others] = new Set(
+    records.map((record) => record.fingerprint),
+  )
+  if (others.length || !/^[\da-f]{64}$/u.test(fingerprint))
+    refusals.push('engine journeys: no single fingerprint')
+  return refusals
+}
+
 export function packagedRefusals(checks, expected, context) {
   const records = checks.filter(({ name }) => name.startsWith('packaged-'))
   const refusals = records.flatMap((record) => contextRefusals(record, context))

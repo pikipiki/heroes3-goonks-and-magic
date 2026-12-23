@@ -70,6 +70,11 @@ browser_check 2 "troop equipment on chromium" troop-equipment-native-e2e TEST_BR
 browser_check 2 "troop equipment on webkit" troop-equipment-native-e2e TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native"
 browser_check 1 "battle performance budget on chromium" battle-performance-native-e2e BATTLE_CPU_THROTTLING=2 BATTLE_PERFORMANCE_REPORT="$RUNNER_TEMP/battle-performance.json"
 browser_check classic "classic WoG and ERA gameplay" wog-four-lots-classic-native-e2e
+for list in tests/quality/engine-journeys/*.txt; do
+  while IFS='|' read -r check_name script settings <&3; do
+    browser_check "$(basename "$list" .txt)" "$check_name" "$script" $settings
+  done 3< "$list"
+done
 if [ "${#failed_checks[@]}" -gt 0 ]; then
   printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
   exit 1

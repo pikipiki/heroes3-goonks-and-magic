@@ -29,6 +29,10 @@
     ],
     "henchmen": [
       "qualify-lot.yml/source127"
+    ],
+    "engine": [
+      "qualify-lot.yml/engine",
+      "pages.yml/build"
     ]
   },
   "sharedModules": {
@@ -808,9 +812,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne quitte une vraie partie pour en lancer une autre.",
-        "candidates": [
-          "work/browser-tests/new-game-in-session-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/new-game-in-session-e2e.mjs"
+          }
         ]
       }
     },
@@ -3821,7 +3827,6 @@
     "Créer une carte aléatoire / engine",
     "Jouer à plusieurs sur le même appareil / resume",
     "Jouer à plusieurs sur le même appareil / engine",
-    "Commencer une autre partie sans recharger / engine",
     "Choisir et lancer une campagne / failure",
     "Choisir et lancer une campagne / engine",
     "Suivre l’introduction d’une campagne / failure",

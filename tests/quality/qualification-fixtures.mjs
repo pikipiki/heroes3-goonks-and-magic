@@ -35,7 +35,7 @@ export function comparisonRecords(jobs, sha, changes = {}) {
   )
 }
 
-export function checkRecords(names, sha) {
+export function checkRecords(names, sha, engine = []) {
   const common = { revision: sha, reference, declared: [], fingerprint }
   return [
     {
@@ -56,6 +56,12 @@ export function checkRecords(names, sha) {
       fingerprint: '',
       temporaryBootDifferences: null,
       checks: ['journey-wog-setup'],
+    },
+    {
+      ...common,
+      name: 'engine-preparation-1',
+      temporaryBootDifferences: null,
+      checks: engine,
     },
   ]
 }

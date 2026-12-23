@@ -35,7 +35,7 @@ it('proves every player function with controls that the CI calls', () => {
 })
 
 it('never opens more gaps than the reviewed ones', () => {
-  expect(openGaps(matrix).length).toBeLessThanOrEqual(56)
+  expect(openGaps(matrix).length).toBeLessThanOrEqual(55)
 })
 
 it('refuses a missing file, an unknown test and a journey outside the CI', () => {
@@ -103,12 +103,22 @@ it('follows package scripts and Vitest filters to the called files', () => {
       context.read('.github/workflows/g3-lifecycle.yml'),
       'lifecycle',
     ),
-    context.read,
+    context,
   )
   expect(lifecycle('work/browser-tests/modal-boundary-e2e.mjs')).toBe(true)
   expect(lifecycle('tests/quality/ui-panel-mount.dom.test.mjs')).toBe(true)
   expect(lifecycle('tests/quality/marketplace.dom.test.mjs')).toBe(false)
   expect(lifecycle('tests/autosave.test.mjs')).toBe(false)
+})
+
+it('finds a real engine journey only in the lists of the engine job', () => {
+  const file = 'work/browser-tests/new-game-in-session-e2e.mjs'
+  const workflow = context.read('.github/workflows/qualify-lot.yml')
+  const calls = (job, change = {}) =>
+    calledControls(workflowJob(workflow, job), { ...context, ...change })(file)
+  expect(calls('engine')).toBe(true)
+  expect(calls('packaged')).toBe(false)
+  expect(calls('engine', { engineLists: () => '' })).toBe(false)
 })
 
 it('reads only the tests that really run', () => {
