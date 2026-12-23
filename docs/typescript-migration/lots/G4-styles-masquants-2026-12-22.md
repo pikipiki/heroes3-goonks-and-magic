@@ -550,3 +550,10 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Qualification [51376183104](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51376183104) :** verte au second essai. Au premier, `installation-2` et `combat-1` ont échoué au démarrage du jeu ; seuls ces deux groupes ont été rejoués.
 - **Lancement hors ligne :** la trace montre un démarrage en mode temporaire. Le navigateur n’avait pas gardé les données, et l’essai ne le vérifiait pas avant de couper le réseau. La raison du refus de stockage n’est pas connue. L’échec de la campagne, un menu absent après quatre minutes, reste sans cause établie.
 - **Prochaine action :** publier sans changer le jeu, rejouer G2, G3 et G4 sur `main`, puis faire tourner l’essai hors ligne dans un profil enregistré sur le disque.
+
+## Relais du 23 décembre, 17 h 55
+
+- **Publication [51383286373](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51383286373) :** verte sur `77a7f632`, jeu inchangé. Les contrôles G2, G3 et G4 tournent sur cette version.
+- **Démarrages ratés :** une fenêtre privée de Chromium garde les 758 Mo du jeu en mémoire. Avec 14 Go et quatre cœurs, l’ancien essai hors ligne échoue deux fois sur quatre, menu absent. Avec un profil enregistré sur le disque, il réussit sept fois sur sept et la campagne trois fois sur trois. Les parcours Chromium de `native-journey.mjs` utilisent maintenant ce profil. L’essai hors ligne vérifie aussi que le jeu est bien gardé avant de couper le réseau.
+- **Consignes :** l’usage d’un serveur Hyperstack est autorisé et décrit dans `coordination.md`.
+- **Prochaine action :** noter la validation commune, puis qualifier les corrections du jeu.

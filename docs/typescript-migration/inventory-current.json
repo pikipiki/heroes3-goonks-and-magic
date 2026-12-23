@@ -4044,6 +4044,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/saved-profile.mjs": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/scenario-filter-state-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
