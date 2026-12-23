@@ -367,3 +367,5 @@ Construire n’ouvre plus la liste des catégories sous le doigt, et le nom du m
 La [qualification 51240788279](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51240788279) est verte sur `82eaefdf` : 343 modules mesurés à 100 %. Neuf suites visuelles changent et leurs écrans ont été relus : ressources sur trois rangées jusqu’à 374 px, libellés des réglages, salon en ligne, inspection de combat en paysage, chargement et noms de campagnes. `pages.yml` pointe vers cette preuve.
 
 Reste : vérifier la publication, rejouer G2, puis valider les portes sur une révision commune. À 360 px, le titre « Campagnes » touche la phrase voisine ; ce défaut existait avant ce lot.
+
+Sur `quality/agent-titres-20261223`, le titre et la phrase de la liste des campagnes occupent deux lignes, et les en-têtes de campagne passent sous la barre du haut en paysage. Les autres en-têtes de la matrice ont été mesurés. Détail dans `DEFAUTS-titres-2026-12-23.md`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.

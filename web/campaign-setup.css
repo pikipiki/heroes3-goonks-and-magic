@@ -32,7 +32,13 @@
 
 @layer ui-composition {
  @container goonk-viewport (orientation:landscape) {
-  #mobile-app[data-mode=campaign-scenario] .campaign-setup > .ui-screen-header {
+  #mobile-app:is(
+      [data-mode='campaign-scenario'],
+      [data-mode='campaign-intro'],
+      [data-mode='campaign-loading']
+    )
+    .campaign-setup
+    > .ui-screen-header {
    margin-block-start: var(--mobile-top-height, 56px);
   }
  }
