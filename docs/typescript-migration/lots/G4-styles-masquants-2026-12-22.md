@@ -713,3 +713,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Qualification :** [51433657491](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51433657491) sur `4543bd7f`. Un contrôle a demandé une seconde tentative : dans WebKit, le parcours Adibou n’a pas ouvert la ville après l’appui sur « Villes ». Le même parcours a ensuite réussi douze fois sur douze sur un serveur chargé. La cause n’est pas trouvée.
 - **Jeton de fenêtre :** la réutilisation d’une adresse par deux pages de rapport consécutives est confirmée sur le moteur réel, cinq fois en 48 parcours.
 - **Preuve de sauvegarde :** `readCompletedNativeSave` pouvait lire le fichier pendant que la sauvegarde automatique suivante l’écrivait (4 097 octets lus au lieu de 130 535). La correction est prête et part avec le prochain lot de code.
+
+### 23 décembre 2026, 22 h 40 : bilan après publication
+
+- **En ligne :** `f872e501`, moteur 0.4.330 ([publication](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51441373654)). La feuille du menu et l’empreinte du moteur ont été relues sur le site.
+- **Appui sur « Villes » :** non reproduit. 36 parcours complets et 360 ouvertures de ville après la fiche du héros ont réussi dans WebKit.
+- **Suite :** cette révision ne change ni le jeu ni les tests. Elle sert à rejouer G2, G3 et G4.
+
