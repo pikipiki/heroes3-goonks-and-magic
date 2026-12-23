@@ -628,6 +628,13 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Limite :** la raison du mouvement de la liste n’est toujours pas établie.
 - **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.
 
+## Relais du 23 décembre, 19 h 25
+
+- **[Vérification 51400419590](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51400419590) :** tout est vert, sauf la comparaison `market`. Les parcours du vrai moteur passent, `ville-1` compris.
+- **Écart :** dans WebKit à 320 et 360 px, la liste du marché remonte aussi après l’appui sur « Échanger ». L’échange garde maintenant la position avec le même point d’ancrage que le choix d’une ressource.
+- **Contrôle sur Linux :** les huit captures anglaises de l’échange et de l’offre insuffisante sont identiques aux références, comme les deux du marché ouvert.
+- **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.
+
 ## Validation des demandes d’une partie hébergée, 23 décembre
 
 - **Demandes des joueurs :** le serveur de partie tient sa propre sauvegarde de tour ; une demande de sauvegarde d’un joueur y est sans effet. Le bouton de sauvegarde et la sauvegarde automatique de la page sont déjà inactifs dans ce mode. Pause, statistiques, artefacts et réorganisation d’une armée sont vérifiés pour la place et la connexion du joueur. Un échange au marché doit être complet.
