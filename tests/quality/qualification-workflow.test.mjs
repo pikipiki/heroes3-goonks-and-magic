@@ -75,7 +75,7 @@ it('plays each journey of the publication during the qualification', () => {
     expect(found[0]).toContain("matrix.suite == 'quality'")
   }
   expect(qualification).toContain('quality-journeys.sh all\n')
-  for (const command of ['test:storybook', 'test:lifecycle'])
+  for (const command of ['check:types', 'test:storybook', 'test:lifecycle'])
     expect(qualification).toContain(`tests/quality run ${command}\n`)
   expect(qualification).toContain('compare-storybook-reference.sh\n')
 })
@@ -98,6 +98,7 @@ it('names every reusable comparison after its own suite', () => {
 
 it('always plays the checks that the publication cannot take over', () => {
   for (const command of [
+    'tests/quality run check:types',
     'tests/quality run lint',
     'tests/quality run test\n',
     'verify-coverage.mjs',

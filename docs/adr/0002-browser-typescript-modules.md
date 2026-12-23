@@ -1,0 +1,23 @@
+# ADR 0002 : modules du navigateur écrits en TypeScript
+
+Statut : accepté pour P02, 24 décembre 2026. Reprend l’essai de la branche `pilot/typescript-on-release-20261222`.
+
+## Décision
+
+- La source typée `src/browser/<chemin>.mts` produit `web/<chemin>.mjs`, à la même adresse et avec les mêmes exports. Le chemin suffit : aucune liste de modules n’est à tenir, deux lots parallèles ne modifient donc pas le même fichier.
+- `tests/quality/browser-modules.mjs` retire les types avec le compilateur TypeScript, puis applique Prettier. Le `.mjs` émis reste suivi par Git et n’est plus modifié à la main. Le serveur local, la construction du site, le cache hors ligne et les tests continuent à le lire.
+- `check:types` lance `tsc` avec `tsconfig.browser.json`, puis refuse un `.mjs` absent ou différent de sa source. Ce contrôle bloque `pages.yml` et `qualify-lot.yml`.
+- ESLint lit les types dans `src/browser` et refuse qu’une valeur `any` venue d’une bibliothèque se propage. Les directives `@ts-*` et les modules génériques `declare module '*'` sont refusés.
+- L’inventaire suit chaque source avec le contrôle `emitted`. Son module servi doit y figurer comme `generated_reproducible` et rester dans la sélection de couverture.
+
+esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux travaux avec une seule version épinglée ; esbuild reste réservé aux paquets de `src/ui`.
+
+## Décisions reprises des commentaires retirés
+
+- `native-dialog` : la position de l’icône native est respectée, avec une zone tactile d’au moins 44 px. Les coordonnées sont des points logiques du jeu, sans lien avec la résolution de l’image.
+- `army-transfer` : un transfert groupé préserve la destination, réunit les créatures identiques et laisse une créature au héros source quand tout le reste tient.
+- `runtime-manifest` : le nom du moteur contient son empreinte. Les données doivent viser ce même moteur.
+
+## Hors de ce lot
+
+Les workers, Node et React demandent leurs propres configurations, à créer avec leur premier module. `tsconfig.browser.json` ne contient que les API du DOM.

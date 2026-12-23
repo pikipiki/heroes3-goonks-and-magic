@@ -21,12 +21,12 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 23 décembre 2026. G0 à G5 [validées ensemble](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur la révision publiée `aabf4236`, moteur 0.4.330. [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493). |
-| Lot en cours | P01 — dernier lot de corrections du jeu (moteur 0.4.331), puis P02. [Minuteries héritées](docs/typescript-migration/lots/TIMERS-2026-12-22.md) : 32 appels restants dans `web/`, dont ceux qui demandent un acquittement du moteur C++. |
+| Lot en cours | P02 — [chaîne TypeScript et trois modules pilotes](docs/typescript-migration/lots/P02-2026-12-24.md) sur `quality/agent-p02-20261224`, à qualifier. En parallèle, publication du moteur 0.4.331. [Minuteries héritées](docs/typescript-migration/lots/TIMERS-2026-12-22.md) : 32 appels restants dans `web/`, dont ceux qui demandent un acquittement du moteur C++. |
 | Publication plus courte | La qualification joue aussi le jeu assemblé et les parcours de `quality`. La publication reprend les contrôles déjà verts sur le même code, selon les [conditions de reprise](docs/visual-comparisons.md#résultats-repris-de-la-qualification). À confirmer sur une qualification puis une publication réelles. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Qualifier puis publier le moteur 0.4.331, puis ouvrir P02 avec la chaîne TypeScript et un module pilote. Lots réunis : les deux témoins plus solides, le numéro de combat après un retour en ligne, les appuis qui suivent un bouton déplacé, la validation commune des portes. Ils sont déjà intégrés dans la branche. |
+| Prochaine action | Qualifier puis publier le moteur 0.4.331. Relire ensuite la branche P02, la qualifier sur GitHub, remplacer la preuve de couverture épinglée dans `pages.yml` et publier. Après une publication verte, poser les déclarations de P03, puis lancer les lots P04 décrits dans la fiche P02. |
 | Dernier relais | [Styles et contrôles qui masquent](docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md) |
-| Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
+| Avancement du code | 3 modules applicatifs convertis sur la branche P02, aucun publié. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 autorisée**. G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`, relances et limites indiquées. Une régression rouvre la porte concernée. |
 | Preuve de couverture | [330/330 exacts avec le démontage du rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Quatre seuils à 100 %. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
@@ -78,7 +78,7 @@ Le propriétaire demande de poursuivre les lots de migration séquentiellement a
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
-| P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | À faire, portes ouvertes |
+| P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Prêt à qualifier, non publié |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | À faire |

@@ -65,6 +65,8 @@ NODE
 | `design_prototype` | 7 | `docs/design-prototypes/material3/` (6) et `docs/ui-audit/component-needs.mjs` (1). Prototypes et inventaires UI actifs ; migrés en P09 après P05 |
 | `historical_evidence` | 898 | `outputs/` (4 harnais figés), scripts ponctuels d’import/collecte ERA/WoG sous `scripts/era-bridge/` (265), harnais historiques natifs ERA/WoG sous `work/browser-tests/` (629). Préservés avec leur provenance et leurs empreintes SHA-256 |
 
+Depuis P02, chaque source `src/browser/*.mts` figure dans `inventory-current.json` comme `active_source` avec le contrôle `emitted`. Le `.mjs` qu’elle produit devient `generated_reproducible` et reste mesuré à 100 %. Les `.d.mts` ne produisent rien et n’ont pas d’entrée.
+
 ## Rapprochement de la couverture au 5 décembre 2026
 
 Parmi les 233 sources actives de l’inventaire initial, 224 figurent dans `tests/quality/covered-modules.mjs` et atteignent le seuil de 100 %. Le total de 241 fichiers du seuil inclut aussi dix-sept fichiers hors de cette catégorie initiale, dont les contrôles ajoutés pendant P01, les modules de données et quelques scripts testés en dehors du périmètre de migration.

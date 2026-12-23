@@ -206,3 +206,20 @@ it('allows user-facing actions and retried assertions in browser and component t
     expect(report.messages).toEqual([]);
   }
 });
+
+const typedViolations = async source => {
+  const [report] = await eslint.lintText(source, {filePath: 'src/browser/native-dialog.mts'});
+  return report.messages.map(message => message.ruleId);
+};
+
+it('stops an untyped library value from spreading through browser sources', async () => {
+  expect(await typedViolations('const state = JSON.parse("{}"); export const size: number = state.size;'))
+    .toEqual(['assignment', 'assignment', 'member-access'].map(name => `@typescript-eslint/no-unsafe-${name}`));
+  expect(await typedViolations('const state: unknown = JSON.parse("{}"); export const ready = state !== null;')).toEqual([]);
+});
+
+it('rejects type check exemptions in browser sources', async () => {
+  for (const directive of ['ts-ignore', 'ts-expect-error: later', 'ts-nocheck'])
+    expect(await typedViolations(`// @${directive}\nexport const size = 2;`)).toEqual(['@typescript-eslint/ban-ts-comment']);
+  expect(await typedViolations('declare module "*.mjs" { export const size: number }')).toEqual(['no-restricted-syntax']);
+});

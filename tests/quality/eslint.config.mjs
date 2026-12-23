@@ -1,3 +1,5 @@
+import {fileURLToPath} from 'node:url';
+import typescriptPlugin from '@typescript-eslint/eslint-plugin';
 import typescriptParser from '@typescript-eslint/parser';
 import noHiddenNativeMarkup from './no-hidden-native-markup.mjs';
 import noHiddenNativeTemplate from './no-hidden-native-template.mjs';
@@ -21,6 +23,10 @@ const typeRestrictions = [
   {
     selector: ':matches(TSAsExpression, TSTypeAssertion, TSNonNullExpression)',
     message: 'Use a type annotation, satisfies, or runtime narrowing instead of a type assertion.',
+  },
+  {
+    selector: 'TSModuleDeclaration > Literal.id[value=/\\*/u]',
+    message: 'Declare each module precisely instead of a wildcard.',
   },
 ];
 
@@ -64,5 +70,22 @@ export default [{
   languageOptions: {parser: typescriptParser},
   rules: {
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions],
+  },
+}, {
+  files: ['src/browser/**/*.mts'],
+  languageOptions: {
+    parserOptions: {project: 'tsconfig.browser.json', tsconfigRootDir: fileURLToPath(new URL('../..', import.meta.url))},
+  },
+  plugins: {'@typescript-eslint': typescriptPlugin},
+  rules: {
+    '@typescript-eslint/ban-ts-comment': ['error', {'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true, 'ts-check': true}],
+    '@typescript-eslint/no-floating-promises': 'error',
+    '@typescript-eslint/no-misused-promises': 'error',
+    '@typescript-eslint/no-unsafe-argument': 'error',
+    '@typescript-eslint/no-unsafe-assignment': 'error',
+    '@typescript-eslint/no-unsafe-call': 'error',
+    '@typescript-eslint/no-unsafe-member-access': 'error',
+    '@typescript-eslint/no-unsafe-return': 'error',
+    '@typescript-eslint/switch-exhaustiveness-check': 'error',
   },
 }, ...interactionPolicy];

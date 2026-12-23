@@ -2,15 +2,15 @@
 
 Guide commun à Codex, Claude et Antigravity. Il a servi aux seize modules du lot B, qui donne un exemple de chaque cas : fiche `docs/typescript-migration/lots/TS-b-modules-2026-12-22.md` sur la branche `quality/agent-ts-b-20261222`.
 
-**Avant de commencer.** Aucune conversion n’est permise avant la fermeture de G0 à G5. Les lots de la nuit du 22 au 23 décembre 2026 sont une exception accordée par Franky, sur des branches non publiées. Les outils cités plus bas (`browser-modules.mjs`, `build:browser`, `check:types`) sont sur ces branches et n’arriveront sur `main` qu’avec P02. L’état des portes est dans [MIGRATION_TYPESCRIPT.md](../../MIGRATION_TYPESCRIPT.md).
+**Avant de commencer.** Les outils cités plus bas arrivent avec [P02](lots/P02-2026-12-24.md), qui convertit trois modules pilotes et classe ceux de l’essai du 22 décembre. L’état des portes et le prochain lot autorisé sont dans [MIGRATION_TYPESCRIPT.md](../../MIGRATION_TYPESCRIPT.md).
 
 ## Principe
 
 - La source typée est `src/browser/<chemin>.mts`. Elle génère `web/<chemin>.mjs`, à la même adresse et avec les mêmes exports.
-- `tests/quality/browser-modules.mjs` contient la liste des modules et l’émetteur. Le `.mjs` émis reste suivi par Git ; on ne le modifie plus à la main.
+- `tests/quality/browser-modules.mjs` émet chaque `.mts` trouvé dans `src/browser/`, sans liste à tenir. Le `.mjs` émis reste suivi par Git ; on ne le modifie plus à la main.
 - Une conversion ne change aucun comportement. Un défaut découvert se note dans la fiche du lot et se corrige ailleurs.
 
-Le choix est expliqué dans l’ADR 0002, `docs/adr/0002-browser-typescript-pilot.md` sur la branche `pilot/typescript-on-release-20261222`.
+Le choix est expliqué dans l’[ADR 0002](../adr/0002-browser-typescript-modules.md).
 
 ## 0. Installer les outils
 
@@ -46,7 +46,7 @@ Pour compter les lignes : `tests/quality/node_modules/.bin/prettier web/<chemin>
 1. Copier le `.mjs` vers `src/browser/<chemin>.mts` et ajouter les types.
 2. Garder les imports en `./autre.mjs`. TypeScript trouve `autre.mts` ou `autre.d.mts` à côté.
 3. Importer un type avec `import type`, sinon l’import reste dans le module servi.
-4. Ajouter la ligne `source → cible` dans `browserModules`, par ordre alphabétique.
+4. Dans `inventory-current.json`, inscrire la source avec le rôle `active_source` et le contrôle `emitted`, puis son `.mjs` avec le rôle `generated_reproducible`. Le `.mjs` reste dans la sélection de couverture.
 5. Retirer les commentaires. Une décision utile va dans un ADR ; une répétition disparaît.
 
 Règles de typage, vérifiées par ESLint et `tsc` :
@@ -63,14 +63,14 @@ pnpm --dir tests/quality run build:browser
 pnpm --dir tests/quality run check:types
 ```
 
-Écris ensuite un appel volontairement faux dans un fichier temporaire de `src/browser/`. `tsc` doit le refuser. Supprime ce fichier.
+`browser-modules.test.mjs` vérifie que `tsc` refuse des appels faux aux modules pilotes. Pour un nouveau contrat, écris un appel faux dans un fichier temporaire de `src/browser/`, constate le refus, puis supprime ce fichier.
 
 ## 4. Prouver l’équivalence
 
-Copie le dossier `evidence/ts-b/` pour ton lot et remplace les cas. `compare.mjs` extrait l’ancien module avec `git show`, puis compare exports, résultats, ordre des clés et erreurs.
+Ajoute `evidence/browser-modules/cases/<chemin>.mjs`, qui fournit les cas du module, et inscris-le dans l’inventaire. `compare.mjs` extrait l’ancien `web/` avec Git, puis compare exports, résultats, ordre des clés et erreurs.
 
 ```sh
-node docs/typescript-migration/evidence/<lot>/compare.mjs <SHA de référence> .
+node docs/typescript-migration/evidence/browser-modules/compare.mjs <SHA de référence> . <chemin>
 ```
 
 - Utilise un SHA complet ou court, pas `origin/main`, qui avancera.
@@ -93,7 +93,7 @@ node tests/quality/check-format.mjs --base $QUALITY_BASE
 (cd tests/quality && node check-dom-css.mjs)
 ```
 
-Un nouveau `.mjs` demande une entrée dans `inventory-current.json`. Les `.mts` n’en ont pas encore.
+Chaque nouveau `.mjs` et chaque `.mts` demande une entrée dans `inventory-current.json`. Les `.d.mts` n’en ont pas : `tsc` les lit, le navigateur ne les reçoit pas.
 
 Lance ensuite Vitest avec la couverture du module, les tests Node qui l’importent, puis les écrans concernés dans Chromium et WebKit. Sur une machine partagée, ces étapes vont sur le serveur de test ou GitHub Actions.
 
@@ -134,5 +134,5 @@ Si une preuve native contient l’empreinte du module, ajoute la nouvelle emprei
 2. Partir de cette révision. Pour chaque module, comparer son `.mjs` actuel à celui de la référence du lot : `git diff <SHA de référence> HEAD -- web/<chemin>.mjs`.
 3. Sans différence, reprendre le `.mts` du lot. Avec une différence, la reporter dans le `.mts` ; ne jamais écraser une correction récente avec l’ancien module émis.
 4. Émettre, puis refaire les étapes 3 à 5 avec la nouvelle révision comme référence. Les anciens résultats ne comptent pas pour elle.
-5. Fusionner les listes communes (`browser-modules.mjs`, `inventory-current.json`) à la main. Régénérer `comment-baseline.json` avec `shrink` et `eslint-suppressions.json` avec `--prune-suppressions`.
+5. Fusionner `inventory-current.json` à la main. Régénérer `comment-baseline.json` avec `shrink` et `eslint-suppressions.json` avec `--prune-suppressions`.
 6. Publier par petits groupes et vérifier GitHub Pages après chacun.

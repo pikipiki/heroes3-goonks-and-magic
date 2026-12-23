@@ -1,4 +1,29 @@
 {
+  "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
+    "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/native-dialog.mjs": {
+    "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/runtime-manifest.mjs": {
+    "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/compare.mjs": {
+    "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "prettier.config.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
@@ -100,6 +125,24 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md; isolated characterization pending",
     "owner": "build",
     "role": "active_tool"
+  },
+  "src/browser/army-transfer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-transfer.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/native-dialog.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/native-dialog.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/runtime-manifest.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-manifest.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
   },
   "src/ui/components.mjs": {
     "control": "facade",
@@ -330,6 +373,23 @@
   "tests/quality/browser-capture-contract.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
     "owner": "migration",
+    "role": "active_test"
+  },
+  "tests/quality/browser-module-paths.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/scope-reconcile.mjs (import)",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/browser-modules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json (check:types)",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/browser-modules.test.mjs": {
+    "evidence": "tests/quality/browser-modules.test.mjs (Vitest)",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/browser-signal-fixtures.mjs": {
@@ -2077,6 +2137,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/scope-reconcile-browser.test.mjs": {
+    "evidence": "tests/quality/scope-reconcile-browser.test.mjs (Vitest)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/scope-reconcile-cli.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
     "owner": "quality",
@@ -3179,6 +3244,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/army-transfer.mjs": {
+    "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/artifact-swap-return.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/artifact-swap-return.test.mjs",
@@ -3220,6 +3290,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/native-dialog.mjs": {
+    "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/online-room-entry.mjs": {
     "control": "vitest",
     "evidence": "web/online-lobby.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
@@ -3231,6 +3306,11 @@
     "evidence": "web/mobile.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/runtime-manifest.mjs": {
+    "evidence": "src/browser/runtime-manifest.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/scene-controls.mjs": {
     "control": "vitest",

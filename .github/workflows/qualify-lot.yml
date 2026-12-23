@@ -172,6 +172,8 @@ jobs:
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Check strict types and the served modules
+        run: pnpm --dir tests/quality run check:types
       - run: pnpm test
       - name: Run the publication ratchets against the published branch
         run: |
