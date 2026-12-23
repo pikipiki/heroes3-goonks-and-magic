@@ -214,3 +214,5 @@ Huit parcours natifs pilotés par l’état publié du moteur, détail dans la [
 La mesure des performances en combat et la navigation des villes suivent aussi l’état du moteur ; contre-épreuves dans la fiche du lot C.
 
 Le parcours Adibou accepte un tour supplémentaire dû au moral ; la guilde des voleurs et la préparation de partie suivent l’état du moteur.
+
+La mini-carte et la machine de guerre en ville suivent aussi l’état du moteur.

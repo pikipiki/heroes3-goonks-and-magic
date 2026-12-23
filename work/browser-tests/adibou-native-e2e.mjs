@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import fs from 'node:fs'
+import filesystem from 'node:fs'
 import path from 'node:path'
 import { adibouMap, adibouMapName } from './adibou-native-fixture.mjs'
 import {
@@ -192,7 +192,7 @@ async function playJourney(journey) {
   await strikeWithRoyalForm(journey)
 }
 
-fs.mkdirSync(output, { recursive: true })
+filesystem.mkdirSync(output, { recursive: true })
 const journey = await openNativeJourney({
   browserName,
   language,
@@ -210,7 +210,7 @@ try {
   throw error
 } finally {
   report.errors = journey.errors
-  fs.writeFileSync(
+  filesystem.writeFileSync(
     path.join(output, 'after-report.json'),
     JSON.stringify(report, null, 2),
   )

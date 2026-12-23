@@ -65,11 +65,12 @@ async function followNativeCopies(page) {
   })
   await page.addInitScript(() => {
     let opening = false
+    let displayed = null
     addEventListener(
       'click',
       (event) => {
         const slot = event.target.closest?.('[data-hero-slot="17"]')
-        if (opening || !slot) return
+        if (opening || !slot || displayed !== 'hero') return
         opening = true
         reportBookOpening()
       },
@@ -78,7 +79,8 @@ async function followNativeCopies(page) {
     addEventListener(
       'goonk-state',
       ({ detail }) => {
-        if (detail.mode !== 'hero') opening = false
+        displayed = detail.mode
+        if (displayed !== 'hero') opening = false
       },
       { capture: true },
     )

@@ -27,6 +27,8 @@ Le site d’essai doit être construit avec `GOONK_TEST_ORIGIN`, sinon la règle
 | `town-navigation` (orphelin) | 1 → 0 | 7 → 0 | Réécrit |
 | `guild-intelligence` (orphelin) | 2 → 0 | 6 → 0 | Réécrit |
 | `lobby-design` (orphelin) | 1 → 0 | 2 → 0 | Réécrit |
+| `map-overview` (orphelin) | 2 → 0 | 4 → 0 | Réécrit |
+| `town-war-machine-residency` (orphelin) | 1 → 0 | 7 → 0 | Réécrit |
 | `wog-four-lots-classic` | 0 | 5 | Non réécrit |
 
 Le contournement gardé dans `army-upgrades` envoie une confirmation périmée au moteur. Aucun bouton ne permet ce cas. Ceux de `battle-performance` lisent les compteurs du moteur et chronomètrent les images dans la page.
@@ -52,6 +54,10 @@ Un défaut volontaire est injecté dans la page, hors du dépôt. Chaque parcour
 | `tavern-army-details` | Contact sur le portrait bloqué | Échec attendu |
 | `hero-spellbook` | Copie du livre natif pendant l’ouverture | Échec attendu |
 | `troop-deployment` | Retour du focus empêché | Échec attendu |
+| `town-navigation` | Bouton « Retour » réduit à 30 px | Échec attendu |
+| `guild-intelligence` | Icônes et portraits non dessinés | Échec attendu |
+| `map-overview` | Pointeur du moteur bloqué | Échec attendu |
+| `town-war-machine-residency` | Commande 2 (marcher) ignorée | Échec attendu |
 
 Une première image vide suivie d’une image figée suffisait à valider l’animation. Les tests exigent maintenant trois images différentes.
 
@@ -64,7 +70,8 @@ Une première image vide suivie d’une image figée suffisait à valider l’an
 - `troop-equipment` : le détour par l’onglet Équipement entre deux fiches est remplacé par la désélection de la troupe. Le graphique des rangs est vérifié sous le portrait et centré avec lui, à un pixel près.
 - `battle-target-picker` : les variables internes de la vue verticale sont remplacées par trois effets visibles. La vue stratégique disparaît, le bouton change de texte et le combat s’anime.
 
-- `hero-spellbook` : l’ouverture du livre est constatée par le clic sur l’emplacement 17, plus par l’appel interne de la commande.
+- `hero-spellbook` : l’ouverture du livre est constatée par le clic sur l’emplacement 17, plus par l’appel interne de la commande. Le clic de compatibilité, que le jeu ignore, n’est pas compté : il faussait la mesure sur Chromium.
+- `map-overview` : la carte par défaut a changé de nom, donc l’ancien test ne pouvait plus démarrer. Le nouveau choisit « Goonks — Trésors de WoG ». Les couleurs de la mini-carte sont lues sur une capture d’écran.
 - `town-navigation` : la sortie unique est vérifiée par la suite des modes publiés (ville, puis carte), plus par un compteur posé sur la commande du moteur. La ville est ouverte en portrait, puis l’écran change de taille, à cause du défaut de la liste des villes décrit plus bas.
 - `adibou` : le tour royal est terminé quand le moteur a suspendu puis rendu la main. Le test attendait une autre troupe, mais un bonus de moral fait rejouer la créature royale. Ce cas a fait échouer un passage sur WebKit.
 - `guild-intelligence` : en paysage (716 × 279), le tableau des neuf classements défile et sa dernière ligne n’est visible qu’à moitié. La feuille `thieves-guild.css` prévoit ce défilement. Le test amène chaque ligne à l’écran en paysage et exige encore tout le tableau sans défilement en portrait.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import fs from 'node:fs'
+import filesystem from 'node:fs'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { creatureTownFixture } from './creature-town-fixture.mjs'
 import {
@@ -76,7 +76,7 @@ async function verifyTown(journey, [town, width, height]) {
   return { town, width, height, actions: words.actions }
 }
 
-fs.mkdirSync(out, { recursive: true })
+filesystem.mkdirSync(out, { recursive: true })
 const journey = await openNativeJourney({
   browserName: kind,
   language,
@@ -93,7 +93,7 @@ try {
   const report = []
   for (const layout of layouts) report.push(await verifyTown(journey, layout))
   assert.deepEqual(journey.errors, [])
-  fs.writeFileSync(
+  filesystem.writeFileSync(
     `${out}/report.json`,
     JSON.stringify({ passed: true, language, kind, report }, null, 2),
   )

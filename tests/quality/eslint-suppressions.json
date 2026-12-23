@@ -5076,11 +5076,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/adibou-native-e2e.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "work/browser-tests/adventure-loading-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 3
@@ -8177,20 +8172,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/map-overview-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/map-rail-fit-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 3
@@ -10382,11 +10363,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/town-navigation-native-e2e.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "work/browser-tests/town-portrait-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 14
@@ -10424,17 +10400,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 18
-    }
-  },
-  "work/browser-tests/town-war-machine-residency-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 11
     }
   },
   "work/browser-tests/troop-actions-layout-e2e.mjs": {

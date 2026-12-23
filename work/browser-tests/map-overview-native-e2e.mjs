@@ -1,14 +1,114 @@
-import{chromium}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';
-const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});const c=await browser.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await c.newPage(),report={errors:[],layouts:[]};p.on('pageerror',e=>report.errors.push(e.message));const wait=f=>p.waitForFunction(f,null,{timeout:180000}),click=n=>p.getByRole('button',{name:n,exact:true}).click();
-try{
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8772')+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu');await click('Nouvelle aventure');await wait(()=>goonkMobileState.selectedMap==='Goonks'&&goonkMobileState.lobbyReady);await click('Commencer');await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.mapOverview&&goonkMobileState.heroName);
- report.initial=await p.evaluate(()=>({overview:goonkMobileState.mapOverview,hero:goonkMobileState.heroId,movement:goonkMobileState.movement,hasPath:!!goonkMobileState.hasPath}));assert.equal(report.initial.overview.width,144);assert.equal(report.initial.overview.height,144);
- for(const [width,height]of [[390,844],[844,390],[320,568]]){
-  await p.setViewportSize({width,height});await p.waitForTimeout(250);const mini=p.locator('#mobile-overview');assert(await mini.isVisible());const box=await mini.boundingBox(),tools=await p.locator('.scene-tools').boundingBox();assert(box.x>=tools.x+tools.width,'Minimap must not overlap the touch controls');assert(box.x+box.width<=width&&box.y+box.height<=height);
-  const pixels=await p.evaluate(()=>{const a=document.querySelector('#mobile-overview').getContext('2d').getImageData(0,0,240,240).data;let terrain=0,black=0,gold=0;for(let i=0;i<a.length;i+=4){if(a[i+1]>a[i]*1.15&&a[i+1]>a[i+2]*1.2)terrain++;if(a[i]+a[i+1]+a[i+2]<45)black++;if(a[i]>200&&a[i+1]>170&&a[i+2]<190)gold++;}return{terrain,black,gold};});assert(pixels.terrain>10,'Native explored terrain must be visible');assert(pixels.black>20000,'Unexplored tiles must remain hidden');assert(pixels.gold>5,'Camera frame must be visible');report.layouts.push({width,height,box,pixels});await p.screenshot({path:`/private/tmp/goonk-minimap-${width}x${height}.png`});
- }
- await p.setViewportSize({width:390,height:844});await p.waitForTimeout(250);const box=await p.locator('#mobile-overview').boundingBox();await p.touchscreen.tap(box.x+box.width*.72,box.y+box.height*.68);await p.waitForFunction(v=>goonkMobileState.mapOverview.viewport.x>v.x+30&&goonkMobileState.mapOverview.viewport.y>v.y+30,report.initial.overview.viewport,{timeout:15000});
- const after=await p.evaluate(()=>({hero:goonkMobileState.heroId,movement:goonkMobileState.movement,hasPath:!!goonkMobileState.hasPath,overview:goonkMobileState.mapOverview}));assert.equal(after.hero,report.initial.hero);assert.equal(after.movement,report.initial.movement);assert.equal(after.hasPath,report.initial.hasPath);report.touchPansWithoutMovingHero=true;
- await click('Recentrer sur le héros');await p.waitForFunction(v=>Math.abs(goonkMobileState.mapOverview.viewport.x-v.x)<4&&Math.abs(goonkMobileState.mapOverview.viewport.y-v.y)<4,report.initial.overview.viewport,{timeout:15000});report.recenterWorks=true;
- await p.locator('#mobile-overview').focus();await p.keyboard.press('ArrowRight');await p.waitForFunction(v=>goonkMobileState.mapOverview.viewport.x>v.x+5,report.initial.overview.viewport,{timeout:15000});report.keyboardWorks=true;assert.equal(await p.evaluate(()=>goonkMobileState.movement),report.initial.movement);assert.deepEqual(report.errors,[]);console.log(JSON.stringify(report));
-}catch(e){report.failure=e.stack;await p.screenshot({path:'/private/tmp/goonk-minimap-failure.png'});throw e;}finally{fs.writeFileSync('/private/tmp/goonk-minimap-native-report.json',JSON.stringify(report,null,2));await browser.close();}
+import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { PNG } from '../../tests/quality/node_modules/pngjs/lib/png.js'
+import { openNativeJourney, startScenario } from './native-journey.mjs'
+
+const browserName = process.env.BROWSER || 'chromium'
+const layouts = [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 320, height: 568 },
+]
+const [upright] = layouts
+const report = { layouts: [] }
+
+function classifyPixels(image) {
+  const { data, width, height } = PNG.sync.read(image)
+  const totals = { terrain: 0, black: 0, gold: 0 }
+  for (let offset = 0; offset < data.length; offset += 4) {
+    const [red, green, blue] = data.subarray(offset, offset + 3)
+    if (green > red * 1.15 && green > blue * 1.2) totals.terrain += 1
+    if (red + green + blue < 45) totals.black += 1
+    if (red > 200 && green > 170 && blue < 190) totals.gold += 1
+  }
+  return { ...totals, hidden: totals.black / (width * height) }
+}
+
+const heroState = ({ heroId, movement, hasPath }) => ({
+  heroId,
+  movement,
+  hasPath: Boolean(hasPath),
+})
+
+async function verifyLayout({ page, words }, overview, viewport) {
+  await page.setViewportSize(viewport)
+  await expect(overview).toBeInViewport({ ratio: 0.99 })
+  await expect
+    .poll(async () => {
+      const [map, tool] = await Promise.all([
+        overview.boundingBox(),
+        page.getByRole('button', { name: words.centre }).boundingBox(),
+      ])
+      return (
+        map.x >= tool.x + tool.width ||
+        map.x + map.width <= tool.x ||
+        map.y >= tool.y + tool.height
+      )
+    }, 'The minimap leaves the touch controls free')
+    .toBe(true)
+  await expect
+    .poll(async () => {
+      const pixels = classifyPixels(await overview.screenshot())
+      return {
+        terrain: pixels.terrain > 10,
+        unexplored: pixels.hidden > 0.35,
+        camera: pixels.gold > 5,
+      }
+    })
+    .toEqual({ terrain: true, unexplored: true, camera: true })
+  report.layouts.push({ ...viewport, box: await overview.boundingBox() })
+}
+
+async function verifyCamera({ page, engine, words }, overview) {
+  const initial = heroState(engine.current())
+  const { viewport: start } = engine.current().mapOverview
+  await page.setViewportSize(upright)
+  const { width, height } = await overview.boundingBox()
+  await overview.tap({ position: { x: width * 0.72, y: height * 0.68 } })
+  await engine.until(
+    ({ mapOverview: { viewport } }) =>
+      viewport.x > start.x + 30 && viewport.y > start.y + 30,
+    'A touch on the minimap moves the camera',
+  )
+  assert.deepEqual(heroState(engine.current()), initial)
+  await page.getByRole('button', { name: words.centre }).tap()
+  await engine.until(
+    ({ mapOverview: { viewport } }) =>
+      Math.abs(viewport.x - start.x) < 4 && Math.abs(viewport.y - start.y) < 4,
+    'The camera returns to the hero',
+  )
+  await overview.focus()
+  await page.keyboard.press('ArrowRight')
+  await engine.until(
+    ({ mapOverview: { viewport } }) => viewport.x > start.x + 5,
+    'An arrow key moves the camera',
+  )
+  assert.deepEqual(heroState(engine.current()), initial)
+}
+
+const journey = await openNativeJourney({
+  browserName,
+  language: 'fr',
+  viewport: upright,
+})
+try {
+  await startScenario(journey, 'Goonks — Trésors de WoG')
+  const { mapOverview } = journey.engine.current()
+  assert.equal(mapOverview.width, 144)
+  assert.equal(mapOverview.height, 144)
+  const overview = journey.page.getByRole('group', {
+    name: /^Vue d’ensemble de la carte/,
+  })
+  await verifyCamera(journey, overview)
+  for (const viewport of layouts)
+    await verifyLayout(journey, overview, viewport)
+  assert.deepEqual(journey.errors, [])
+  console.log('PASS native minimap', browserName, JSON.stringify(report))
+} catch (error) {
+  await journey.page.screenshot({
+    path: `/tmp/goonk-minimap-failure-${browserName}.png`,
+  })
+  throw error
+} finally {
+  await journey.close()
+}
