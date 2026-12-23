@@ -10,6 +10,7 @@
 #include "StdInc.h"
 
 #include "HostedRestoreServer.h"
+#include "RandomMapCheck.h"
 
 #include "../lib/CConsoleHandler.h"
 #include "../lib/logging/CBasicLogConfigurator.h"
@@ -43,6 +44,9 @@ static void handleCommandOptions(int argc, const char * argv[], boost::program_o
 	("hosted-cheats", "Allow cheats for every player in this dedicated match")
 	("hosted-restore", "Restore a dedicated match and accept authenticated loopback connections")
 	("verify-turn-checkpoint", "Load and validate the hosted save without opening a network listener")
+	("verify-random-maps", boost::program_options::value<int>(), "Draw that many random maps for two players and describe them")
+	("random-map-side", boost::program_options::value<int>()->default_value(36), "Side of the verified random maps")
+	("random-map-template", boost::program_options::value<std::string>()->default_value(""), "Template of the verified random maps")
 	("turn-checkpoint", "Save to Hosted-Turn.vsgm1 when a human turn starts (one game per user data directory)")
 	("port", boost::program_options::value<ui16>(), "port at which server will listen to connections from client")
 	("lobby", "start server in lobby mode in which server connects to a global lobby");
@@ -196,6 +200,24 @@ int main(int argc, const char * argv[])
 		catch(const std::exception & error)
 		{
 			logGlobal->error("Hosted checkpoint rejected: %s", error.what());
+			exitCode = 1;
+		}
+	}
+	else if(opts.count("verify-random-maps"))
+	{
+		try
+		{
+			RandomMapCheck check(opts["random-map-template"].as<std::string>(), opts["random-map-side"].as<int>());
+			for(int seed = 1; seed <= opts["verify-random-maps"].as<int>(); ++seed)
+			{
+				auto json = check.draw(seed).toCompactString();
+				std::erase(json, '\n');
+				std::cout << "\nGOONK_RANDOM_MAP " << json << std::endl;
+			}
+		}
+		catch(const std::exception & error)
+		{
+			logGlobal->error("Random maps could not be verified: %s", error.what());
 			exitCode = 1;
 		}
 	}

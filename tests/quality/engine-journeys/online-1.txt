@@ -1,3 +1,5 @@
 online room between both browsers|online-room-native-e2e|
 two players on the same device in both browsers|shared-device-native-e2e|
 movement and combat settings in both browsers|play-settings-native-e2e|
+a local player without hero or town ends his turn|empty-player-native-e2e|TEST_BROWSER=chromium
+the same player in WebKit|empty-player-native-e2e|TEST_BROWSER=webkit

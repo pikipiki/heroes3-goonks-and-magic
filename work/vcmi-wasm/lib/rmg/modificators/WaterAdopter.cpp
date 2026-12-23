@@ -229,12 +229,16 @@ void WaterAdopter::createWater(EWaterContent::EWaterContent waterContent)
 	Zone::Lock lock(zone.areaMutex);
 	zone.area()->subtract(waterArea);
 	zone.areaPossible()->subtract(waterArea);
-	auto centerSet = std::max_element(reverseDistanceMap.begin(), reverseDistanceMap.end(), 
-		[](const auto &a, const auto &b) 
+	vstd::erase_if(
+		reverseDistanceMap,
+		[](const auto & tiles)
 		{
-			return a.first < b.first;
-		});
-	zone.setPos(rmg::Area(centerSet->second).getCenterOfMass());
+			return tiles.second.empty();
+		}
+	);
+	if(reverseDistanceMap.empty())
+		throw rmgException("No land in the zone");
+	zone.setPos(rmg::Area(reverseDistanceMap.rbegin()->second).getCenterOfMass());
 	distanceMap = zone.area()->computeDistanceMap(reverseDistanceMap);
 }
 

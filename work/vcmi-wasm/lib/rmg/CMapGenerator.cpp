@@ -41,15 +41,31 @@
 
 VCMI_LIB_NAMESPACE_BEGIN
 
-CMapGenerator::CMapGenerator(CMapGenOptions& mapGenOptions, IGameInfoCallback * cb, int RandomSeed) :
-	mapGenOptions(mapGenOptions), randomSeed(RandomSeed),
-	monolithIndex(0),
-	rand(std::make_unique<CRandomGenerator>(RandomSeed))
+static constexpr int MAX_DRAWS = 20;
+
+CMapGenerator::CMapGenerator(CMapGenOptions & mapGenOptions, IGameInfoCallback * cb, int RandomSeed)
+	: mapGenOptions(mapGenOptions), callback(cb), randomSeed(RandomSeed), monolithIndex(0), rand(std::make_unique<CRandomGenerator>(RandomSeed))
 {
+	requestedOptions = mapGenOptions;
 	loadConfig();
+	prepareDraw();
+}
+
+void CMapGenerator::prepareDraw()
+{
 	mapGenOptions.finalize(*rand);
-	map = std::make_unique<RmgMap>(mapGenOptions, cb);
+	map = std::make_unique<RmgMap>(mapGenOptions, callback);
 	placer = std::make_shared<CZonePlacer>(*map);
+}
+
+void CMapGenerator::discardDraw()
+{
+	placer.reset();
+	map->getZones().clear();
+	map.reset();
+	questArtifacts.clear();
+	monolithIndex = 0;
+	mapGenOptions = requestedOptions;
 }
 
 int CMapGenerator::getRandomSeed() const
@@ -118,7 +134,50 @@ void CMapGenerator::initQuestArtsRemaining()
 	}
 }
 
+std::vector<PlayerColor> CMapGenerator::playersWithoutMainTown() const
+{
+	std::vector<PlayerColor> missing;
+	for(const auto & player : mapGenOptions.getPlayersSettings())
+		if(!map->getPlayer(player.first.getNum()).hasMainTown)
+			missing.push_back(player.first);
+	return missing;
+}
+
 std::unique_ptr<CMap> CMapGenerator::generate()
+{
+	CRandomGenerator nextSeeds(randomSeed);
+	for(int draw = 1;; ++draw)
+	{
+		try
+		{
+			drawMap();
+			const auto missing = playersWithoutMainTown();
+			if(missing.empty())
+				break;
+			throw rmgException(boost::str(boost::format("No room for the main town of player %d") % missing.front().getNum()));
+		}
+		catch(const rmgException & e)
+		{
+			logGlobal->warn("Random map draw %d of %d with template %s failed: %s", draw, MAX_DRAWS, mapGenOptions.getMapTemplate()->getName(), e.what());
+			discardDraw();
+			if(draw == MAX_DRAWS)
+				throw rmgException(boost::str(boost::format("No playable random map after %d draws. %s") % MAX_DRAWS % e.what()));
+		}
+		rand = std::make_unique<CRandomGenerator>(nextSeeds.nextInt());
+		prepareDraw();
+	}
+	Load::Progress::finish();
+
+	map->mapInstance->creationDateTime = std::time(nullptr);
+	map->mapInstance->author = MetaString::createFromTextID("core.genrltxt.740");
+	const auto * mapTemplate = mapGenOptions.getMapTemplate();
+	if(mapTemplate)
+		map->mapInstance->mapVersion = MetaString::createFromRawString(mapTemplate->getName());
+
+	return std::move(map->mapInstance);
+}
+
+void CMapGenerator::drawMap()
 {
 	Load::Progress::reset();
 	Load::Progress::setupStepsTill(5, 30);
@@ -145,15 +204,6 @@ std::unique_ptr<CMap> CMapGenerator::generate()
 		logGlobal->error("Random map generation received exception: %s", e.what());
 		throw;
 	}
-	Load::Progress::finish();
-
-	map->mapInstance->creationDateTime = std::time(nullptr);
-	map->mapInstance->author = MetaString::createFromTextID("core.genrltxt.740");
-	const auto * mapTemplate = mapGenOptions.getMapTemplate();
-	if(mapTemplate)
-		map->mapInstance->mapVersion = MetaString::createFromRawString(mapTemplate->getName());
-
-	return std::move(map->mapInstance);
 }
 
 MetaString CMapGenerator::getMapDescription() const
@@ -331,6 +381,9 @@ void CMapGenerator::genZones()
 {
 	placer->placeZones(rand.get());
 	placer->assignZones(rand.get());
+	for(const auto & zone : map->getZones())
+		if(zone.second->getType() != ETemplateZoneType::WATER && zone.second->area()->empty())
+			throw rmgException(boost::str(boost::format("No room for zone %d") % zone.first));
 	placer->RemoveRoadsForWideConnections();
 	
 	CRoadRandomizer roadRandomizer(*map);

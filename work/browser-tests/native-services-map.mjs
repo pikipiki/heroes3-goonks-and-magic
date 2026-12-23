@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 
 const buildScript = `
 import io, json, sys, zipfile
-name, objects, water, main_hero, seats = json.load(sys.stdin)
+name, objects, water, main_hero, seats, town_owner = json.load(sys.stdin)
 out = io.BytesIO()
 with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as target:
     for entry in source.namelist():
@@ -17,6 +17,7 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
             content['mapName'] = name
         if entry == 'objects.json':
             enemy = next(item for item in content if item['instanceName'] == 'enemyTown')
+            enemy['options']['owner'] = town_owner
             content = [*objects, enemy]
         if entry == 'surface_terrain.json':
             for column, row in water:
@@ -65,10 +66,23 @@ export const placeTown = (buildings, guildSpells = []) =>
 export const troops = (...army) =>
   army.map(([creature, amount]) => ({ type: `core:${creature}`, amount }))
 
-export function buildServicesMap(name, objects, water = [], seats = {}) {
+export function buildServicesMap(
+  name,
+  objects,
+  water = [],
+  seats = {},
+  townOwner = 'blue',
+) {
   const { instanceName } = objects.find(({ type }) => type === 'core:hero')
   return execFileSync('python3', ['-c', buildScript], {
-    input: JSON.stringify([name, objects, water, instanceName, seats]),
+    input: JSON.stringify([
+      name,
+      objects,
+      water,
+      instanceName,
+      seats,
+      townOwner,
+    ]),
     maxBuffer: 1 << 26,
   })
 }

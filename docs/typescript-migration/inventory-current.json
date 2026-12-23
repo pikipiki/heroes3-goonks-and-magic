@@ -3418,6 +3418,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/empty-player-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/engine-bridge-fixture.mjs": {
     "evidence": "work/browser-tests/quick-gestures-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4068,6 +4073,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/random-map-towns-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/recruitment-hall-fixture.mjs": {
     "evidence": "work/browser-tests/recruitment-families-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4154,6 +4164,11 @@
   "work/browser-tests/shared-device-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/shared-device-steps.mjs": {
+    "evidence": "work/browser-tests/shared-battle-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/shell-accessibility-e2e.mjs": {
