@@ -45,7 +45,6 @@
 }
 @media(prefers-reduced-motion:reduce){#mobile-app .lobby-footer button{transition:none}}
 
-@container goonk-viewport (orientation:landscape) and (max-height:500px){#mobile-app .lobby-intro{display:none}}
 #mobile-app .lobby-footer .lobby-status{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @container goonk-viewport (orientation:landscape) and (min-width:560px){#mobile-app .lobby-footer .lobby-status{flex:1}}
 

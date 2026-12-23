@@ -16,7 +16,7 @@ const styles = [
   'online-lobby',
 ]
 
-function fixtureMarkup(desktop) {
+export function fixtureMarkup(desktop) {
   const sheets = styles
     .map((name) => `<link rel=stylesheet href=/web/${name}.css>`)
     .join('')

@@ -256,3 +256,35 @@ Cinq parcours réécrits (`wog-options-layout`, `setup-accordions`, `lobby-incom
 Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
 
 Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+
+Trois parcours réécrits (`lobby-income`, `lobby-visual`, `wog-options-stability`) sont rattachés à leurs preuves natives. Une réécriture de parcours lié à une preuve ERA doit relancer les tests de liaison.
+
+## Scripts natifs de G4 relancés, 22 décembre
+
+La branche `quality/agent-g4-20261222` rejoue `g4-native-scripts.yml` sur l’interface actuelle, avec quatre machines à la fois.
+
+Les dix essais natifs passent ([exécution 51142427670](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51142427670)). La vérification des exceptions a trouvé un défaut en paysage : le salon en ligne affichait les boutons du jeu par-dessus les siens, sous une barre qui cachait son titre. La barre d’actions est maintenant vide sous le salon et le marché mobiles, et revient en vue classique.
+
+Les critères de sortie, les exceptions et les points encore ouverts sont dans [Preuves G3 et G4](G3-G4-preuves-2026-12-22.md).
+
+Le canvas du jeu quitte la page au menu principal, à la préparation, au chargement et dans les campagnes. Les deux tests ajoutés échouent sur l’ancien code.
+
+En combat, l’étiquette « Follow camera » s’affiche « Caméra de suivi » en français et suit le changement de langue.
+
+Un contrôle bloquant refuse les masquages par opacité, découpe ou déplacement hors écran. Les règles CSS qui cachent un élément ont été [relues une par une](G4-revue-masquages-2026-12-22.md) et les règles mortes ou en double sont supprimées.
+
+La publication attend maintenant un job parallèle qui rejoue les parcours de cycle de vie et d’accessibilité de l’enveloppe.
+
+Le canvas du jeu reste affiché pendant le chargement d’une partie, même quand le moteur annonce encore le menu.
+
+Vérifié avec le vrai moteur : l’image de chargement est visible dès l’appui sur « Commencer l’aventure ».
+
+Le workflow `g3-lifecycle.yml` n’a plus de déclencheur de branche.
+
+Le contrôle des masquages lit aussi les scripts et les variables CSS. Douze règles de masquage de plus sont supprimées.
+
+La branche du lot G4 est réunie avec `quality/agents-20261222`. Deux parcours réécrits sans être rattachés à leur preuve native, `setup-accordions` et `wog-options-layout`, faisaient échouer un test de liaison. Ils passent dans les deux navigateurs et leurs empreintes sont enregistrées. Les décors des deux parcours de construction ne contiennent plus le pied « Retour » que le jeu ne monte plus.
+
+Un test vérifie que la feuille d’échange retrouve son « Retour » après la feuille de construction.
+
+Le second passage des masquages ne change aucune des 904 images comparées sur le serveur. Les dix scripts natifs de G4 sont verts sur `ac769753`.

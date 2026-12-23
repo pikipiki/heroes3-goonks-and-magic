@@ -96,7 +96,7 @@ it.each([
 
 it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', async () => {
   vi.useFakeTimers()
-  const { root, player, lobby, command, roomAction, malloc, free } =
+  const { root, player, lobby, command, refresh, roomAction, malloc, free } =
     setupOnlineLobby('en')
 
   lobby.update({ mode: 'map' })
@@ -133,6 +133,7 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
   const create = player.button('Create game')
   await player.choose(roomPanel(), 'Classic view')
   expect(lobby.classic).toBe(true)
+  expect(refresh).toHaveBeenCalledExactlyOnceWith()
   expect(roomPanel()).toBeNull()
   expect(root.hasAttribute('data-mobile-online')).toBe(false)
   await player.user.click(create)

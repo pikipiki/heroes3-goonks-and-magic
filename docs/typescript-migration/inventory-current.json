@@ -352,6 +352,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/check-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/check-dom-css.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
@@ -416,6 +422,17 @@
     "evidence": ".github/workflows/pages.yml:561 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/concealment-review.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-concealment.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/concealment-review.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/coverage-inventory.mjs": {
     "control": "vitest",
@@ -536,6 +553,17 @@
   },
   "tests/quality/dialog-presentation-paint.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/dom-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/concealment-review.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/dom-concealment.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -1340,6 +1368,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/mobile-covered-navigation.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/mobile-delayed-options.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1722,6 +1755,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/pages-lifecycle-contract.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/pages-workflow.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1886,6 +1924,17 @@
     "role": "active_test"
   },
   "tests/quality/screen-capture-process.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/script-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/concealment-review.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/script-concealment.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -3064,6 +3113,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/battle-view-labels-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-dialog-fixture.mjs": {
     "evidence": "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3257,6 +3311,16 @@
   "work/browser-tests/libopfs-bridge-resynchronization.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:21 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/lifecycle-suite.mjs": {
+    "evidence": "tests/quality/package.json#test:lifecycle; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/loading-artwork-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/lobby-choice-proof-compare.mjs": {
@@ -3624,6 +3688,16 @@
   },
   "work/browser-tests/settled-capture.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-accessibility-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-fixture.mjs": {
+    "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

@@ -357,12 +357,6 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] [data-u
   white-space:nowrap;
   line-height:1.2;
  }
- html.goonk-mobile #mobile-app[data-mode=battle] .battle-selection{
-  display:none;
- }
- html.goonk-mobile #mobile-app[data-mode=battle] .battle-strategic-view{
-  display:none;
- }
  html.goonk-mobile #mobile-app[data-mode=battle] .mobile-top{
   grid-column:2;
   grid-row:1;

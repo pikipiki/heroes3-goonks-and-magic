@@ -771,6 +771,35 @@ jobs:
             !${{ runner.temp }}/goonk-visual-reference/**
           retention-days: 30
           if-no-files-found: ignore
+  lifecycle:
+    name: Verify lifecycle and shell accessibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install pinned pnpm
+        timeout-minutes: 3
+        run: npm install --global pnpm@12.3.4
+      - name: Install locked dependencies
+        timeout-minutes: 5
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+          pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - name: Install the pinned journey browsers
+        timeout-minutes: 10
+        run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Build the shared UI
+        timeout-minutes: 5
+        run: pnpm run build:ui
+      - name: Verify unmounting, hidden shell elements and keyboard reach
+        timeout-minutes: 15
+        run: pnpm --dir tests/quality run test:lifecycle
   durations:
     name: Report the durations
     needs: build
@@ -799,7 +828,7 @@ jobs:
           if-no-files-found: error
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, lifecycle]
     concurrency:
       group: github-pages
       cancel-in-progress: false

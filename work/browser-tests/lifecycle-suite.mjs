@@ -1,0 +1,63 @@
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { runWithBrowserRetry } from './retry-browser-crash.mjs'
+
+const root = fileURLToPath(new URL('../../', import.meta.url))
+const port = process.env.LIFECYCLE_PORT ?? '8971'
+const engines = ['chromium', 'webkit']
+process.chdir(root)
+
+const output = await mkdtemp(join(tmpdir(), 'goonk-lifecycle-'))
+const journeys = [
+  ['shell-accessibility'],
+  ['battle-view-labels'],
+  ['loading-artwork'],
+  ['media-viewer-lifecycle'],
+  ['material-menu-lifecycle'],
+  ['material-dialog-adoption'],
+  ['material-dialog-select'],
+  ['modal-boundary'],
+  ['select-upward'],
+  ['hero-exchange-lifecycle', [root, root, output]],
+  ...engines.map((engine) => [
+    'native-dialog-interop',
+    [],
+    { TEST_BROWSER: engine },
+  ]),
+]
+
+const server = spawn(
+  process.execPath,
+  ['work/browser-tests/static-server.mjs'],
+  {
+    env: { ...process.env, PORT: port, GOONK_TEST_SITE_ROOT: root },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  },
+)
+const failures = []
+try {
+  await Promise.race([
+    once(server.stdout, 'data'),
+    once(server, 'exit').then(() => {
+      throw new Error(`The test server could not use port ${port}`)
+    }),
+  ])
+  process.env.GOONK_TEST_ORIGIN = `http://127.0.0.1:${port}`
+  process.env.REVIEW_OUTPUT = output
+  for (const [journey, args = [], settings = {}] of journeys) {
+    console.log(`Running ${journey}`)
+    Object.assign(process.env, settings)
+    const script = `work/browser-tests/${journey}-e2e.mjs`
+    if (runWithBrowserRetry(script, args) !== 0) failures.push(journey)
+  }
+} finally {
+  server.kill()
+  await rm(output, { recursive: true, force: true })
+}
+if (failures.length)
+  throw new Error(`Failed lifecycle journeys: ${failures.join(', ')}`)
+console.log(`PASS ${journeys.length} lifecycle journeys`)
