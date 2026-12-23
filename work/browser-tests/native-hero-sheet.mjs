@@ -122,6 +122,6 @@ export async function assertAnimatedTroop({ page }, language, { name }) {
     exact: true,
   })
   await preview.waitFor()
-  const frames = await countDistinctFrames(preview, 2)
-  assert(frames > 1, `${name} animates on its sheet`)
+  const frames = await countDistinctFrames(preview, 3)
+  assert(frames > 2, `${name} animates on its sheet`)
 }

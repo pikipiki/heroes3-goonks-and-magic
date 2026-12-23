@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { serveWithMaps } from './native-map-overlay.mjs'
 import { followPublishedState } from './native-published-state.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
@@ -92,13 +93,13 @@ export async function chooseAction({ page, words }, name) {
   const bar = page.getByRole('navigation', { name: words.actions })
   const direct = bar.getByRole('button', { name, exact: true })
   const overflow = bar.getByRole('button', { name: words.more })
-  await direct.or(overflow).first().waitFor()
-  if (await direct.isVisible()) {
-    await direct.tap()
-    return
-  }
-  await overflow.tap()
-  await page.getByRole('menuitem', { name, exact: true }).tap()
+  const entry = page.getByRole('menuitem', { name, exact: true })
+  const answer = { timeout: 5000 }
+  await expect(async () => {
+    if (await direct.isVisible()) return direct.tap(answer)
+    if (!(await entry.isVisible())) await overflow.tap(answer)
+    return entry.tap(answer)
+  }).toPass({ timeout: answerLimit })
 }
 
 export async function openLobby({ page, engine, words }) {

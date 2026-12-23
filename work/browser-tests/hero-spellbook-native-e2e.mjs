@@ -116,14 +116,15 @@ async function verifyMapMana(journey) {
   )
 }
 
-async function openBook(journey, copies, openings) {
+async function openBook(journey, copies) {
   const { page, engine } = journey
+  const { openings } = copies
   await page.getByRole('button', { name: words.slot }).tap()
   const { spellbook } = await engine.untilMode('spellbook')
   assert.equal(spellbook.inCombat, false)
   await page.getByRole('dialog', { name: words.book }).waitFor()
   await page.getByRole('tablist', { name: words.kinds }).waitFor()
-  assert.equal(copies.openings, openings, 'The book opening is observed')
+  assert(copies.openings > openings, 'The book opening is observed')
   assert.deepEqual(
     copies.draws,
     [],
@@ -171,10 +172,10 @@ try {
   await startScenario(journey, scenario)
   await verifyMapMana(journey)
   await selectHeroSection(journey, language, 'equipment')
-  await openBook(journey, copies, 1)
+  await openBook(journey, copies)
   await closeBook(journey)
   await journey.page.setViewportSize({ width: 844, height: 390 })
-  await openBook(journey, copies, 2)
+  await openBook(journey, copies)
   await browseSpells(journey)
   await closeBook(journey)
   await closePanel(journey, 'map')

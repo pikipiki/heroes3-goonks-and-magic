@@ -5588,10 +5588,7 @@
   },
   "work/browser-tests/battle-performance-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
+      "count": 4
     }
   },
   "work/browser-tests/battle-result-screen-cases.mjs": {
@@ -10414,17 +10411,8 @@
     }
   },
   "work/browser-tests/town-navigation-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
     "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
+      "count": 1
     }
   },
   "work/browser-tests/town-portrait-layout-e2e.mjs": {
