@@ -1034,8 +1034,9 @@
     ]
   },
   "web/lobby-choices.css": {
-    "current": "99cf0270fbe025b8e1f3fb3d06533922fb44b1dc96243186bf1dcf733c090228",
+    "current": "448b3b6d990ae0a9574c550d8d3522c96555d4d4bf9990a09618c0b864974969",
     "previous": [
+      "99cf0270fbe025b8e1f3fb3d06533922fb44b1dc96243186bf1dcf733c090228",
       "579fca55073b63895a68acf8ec914b824c5b8077ad55c2ffe2933e8d82ff2bc1",
       "2452a434f8f29494c0d7dc3e28d912349264094279169174b01c2746e5bd6bc9"
     ]
@@ -1387,6 +1388,24 @@
     "current": "bf5ea81563b130ded0562961003278f552228c7e516907edcea39fbba7eec467",
     "previous": [
       "d276f8be2fb2023764595173b7124375c2f92fdf62573822ab2fbf1e4d4af2b7"
+    ]
+  },
+  "web/i18n.mjs": {
+    "current": "8b422c1928702d25ec9809c61196884f145f94df45f02d80d7c052842d248dda",
+    "previous": [
+      "020b1a9fb40140776ed81534da4540f3134d94d8de150fc63273628946e00aaf"
+    ]
+  },
+  "web/locale-state.mjs": {
+    "current": "de08f581fd4d9df9973667e847f4b4c5b2a5ddb2eeb6de2214a4c4d28a5cd3a2",
+    "previous": [
+      "3fba5465eb940ab80f07ba7a9c839e800138d6583fd5e431f7762ff6603fd2ad"
+    ]
+  },
+  "scripts/page.mjs": {
+    "current": "43e87571f273c8403850e005c7cc2da29a9f42845908fbe2db95dc41a59a8aa3",
+    "previous": [
+      "0c935553e3d6ba2738cf475088275e2e3865a0ffcaeb09a45f050c6a5756cc23"
     ]
   }
 }
