@@ -1,7 +1,6 @@
 {
   "work/browser-tests/action-dock-teardown-e2e.mjs": 8,
   "work/browser-tests/adibou-hall-e2e.mjs": 1,
-  "work/browser-tests/army-accessible-e2e.mjs": 1,
   "work/browser-tests/army-upgrades-ui-e2e.mjs": 5,
   "work/browser-tests/artifact-transfer-fixture.mjs": 3,
   "work/browser-tests/audio-menu-layout-e2e.mjs": 5,
@@ -137,7 +136,6 @@
   "work/browser-tests/weekly-context-rail-e2e.mjs": 4,
   "work/browser-tests/weekly-roster-state-compare.mjs": 3,
   "work/browser-tests/wog-artifact-rebalance-layout-e2e.mjs": 2,
-  "work/browser-tests/wog-campaign-army-layout-e2e.mjs": 5,
   "work/browser-tests/wog-campaign-media-layout-e2e.mjs": 3,
   "work/browser-tests/wog-options-compare.mjs": 3,
   "work/browser-tests/wog-options-components-e2e.mjs": 14,

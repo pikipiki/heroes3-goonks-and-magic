@@ -181,7 +181,7 @@ Dans les tests repris, les autres signaux sont la fenêtre (taille, orientation,
 
 `web/ui/menu.mjs` donne le rôle `menuitem` aux entrées sans rôle de tout menu. Deux menus étaient concernés : l’échange entre héros et la page d’armée. `ui-menu-entries.dom.test.mjs` vérifie les deux, et la liste des sources liées est à jour.
 
-Suite sur `quality/agent-menuitem-20261223` : `adibou-native-e2e` et `army-management-native-e2e` cherchent maintenant un `menuitem`. `army-accessible-e2e` et quatre anciens parcours (`hero-paths-withdrawal-*`, `tum-earned-xp-upgrade`, `tum-nine-town-stabilization`) visent encore `.army-transfer-tools button` et ne suivent plus le menu « Plus ». Aucun workflow ne les lance.
+Suite sur `quality/agent-menuitem-20261223` : `adibou-native-e2e` et `army-management-native-e2e` cherchent maintenant un `menuitem`. Quatre anciens parcours (`hero-paths-withdrawal-*`, `tum-earned-xp-upgrade`, `tum-nine-town-stabilization`) visent encore `.army-transfer-tools button` et ne suivent plus le menu « Plus ». Aucun workflow ne les lance.
 
 ### Infobulle du radar
 
@@ -229,3 +229,13 @@ Assertions modifiées :
 - `campaign-dialog-and-guild` dépassait 20 s sous charge. Ses contrôles de la guilde sont dans `thieves-guild-comparisons`, en trois parcours, avec la même couverture du module.
 - Réunion avec `quality/agents-20261222` (`54bf34fd`, puis `c95a0f9c`). La feuille de construction se ferme par « Fermer » et n’a plus qu’un « Retour ». Le second envoi du formulaire de connexion passe par `requestSubmit`, donc le signal `repeatPendingSubmit` est retiré. Tests de liaison après réunion : 102 verts, 4 ignorés.
 - Dans `mobile-town-command-guards`, « Retour » est pressé au clavier. À la souris, `userEvent` envoie encore un clic au bouton déjà retiré, et la feuille se ferme. Chromium et WebKit n’envoient pas ce clic (essai séparé, souris et toucher).
+
+### Deux parcours dépassés, sans régression du jeu
+
+`wog-campaign-army-layout-e2e` et `army-accessible-e2e` échouaient aussi sur la version en ligne `18222ad3`, sur les mêmes assertions. Ils passent maintenant par le vrai module mobile et des gestes visibles, dans Chromium et WebKit. Aucun code du jeu n’a changé.
+
+- « Terminer » envoie la commande 1, le bouton OK de la fenêtre native, qui répond au serveur. L’ancien test attendait 93. Le nouveau exige un seul OK et aucune commande 93.
+- Un second appui sur une troupe choisie ouvre sa fiche. L’ancien test attendait une désélection. Fermer puis rouvrir la feuille efface le choix.
+- « Les deux armées tiennent sans défilement » est retiré : la feuille défile déjà en ligne, en portrait comme en paysage. Chaque emplacement doit rester atteignable et ne pas passer sous « Scinder ».
+- La variante « carte » est retirée : aucune action de la carte n’ouvre cette feuille. L’événement `goonk-open-army` n’a plus d’émetteur dans `web/`.
+- L’absence de portrait repeint pendant l’attente est vérifiée par `hero-exchange-portrait-frame.dom.test.mjs`. Le blocage de `touch-action` n’est plus lu dans les styles : un vrai glissement le vérifie dans Chromium, pas dans WebKit.
