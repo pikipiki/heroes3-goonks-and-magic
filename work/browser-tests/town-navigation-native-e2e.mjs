@@ -16,11 +16,13 @@ const words = {
   en: {
     towns: 'Towns',
     list: 'Your towns',
+    close: 'Close panel',
     actions: ['Build', 'Back', 'More actions'],
   },
   fr: {
     towns: 'Villes',
     list: 'Tes villes',
+    close: 'Fermer le panneau',
     actions: ['Construire', 'Retour', 'Autres actions'],
   },
 }[language]
@@ -60,15 +62,15 @@ const apart = (first, second) =>
 async function chooseTown({ page }, town, viewport) {
   const list = page.getByRole('dialog', { name: words.list })
   const row = list.getByRole('button', { name: new RegExp(`\\.${town}$`) })
-  const back = list.getByRole('button', { name: words.actions[1] })
+  const close = list.getByRole('button', { name: words.close, exact: true })
   await expect(async () => {
     await row.scrollIntoViewIfNeeded()
-    const boxes = await Promise.all([row.boundingBox(), back.boundingBox()])
+    const boxes = await Promise.all([row.boundingBox(), close.boundingBox()])
     assert(
       boxes.every((box) => fits(box, viewport)),
-      `${town} and Back fit the screen`,
+      `${town} and Close fit the screen`,
     )
-    assert(apart(...boxes), `Back leaves ${town} uncovered`)
+    assert(apart(...boxes), `Close leaves ${town} uncovered`)
   }).toPass({ timeout: 10000 })
   await page.screenshot({
     path: `${out}/list-${town}-${viewport.width}x${viewport.height}.png`,

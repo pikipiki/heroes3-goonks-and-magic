@@ -201,6 +201,7 @@ async function exerciseCards(browser, language, context) {
       try {
         await measure(name, viewport)
       } catch (error) {
+        if (page.isClosed() || !browser.isConnected()) throw error
         problems.push(
           `${viewport.width}: ${error.message.replaceAll('\n', ' ').slice(0, 260)}`,
         )

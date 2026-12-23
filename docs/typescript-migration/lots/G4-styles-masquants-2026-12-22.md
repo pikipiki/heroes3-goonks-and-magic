@@ -493,3 +493,10 @@ Sur `quality/agent-moteur-ville-20261223`, trois parcours jouent avec le vrai mo
 Le parcours du héros échange aussi des troupes avec la garnison, dans les deux sens. Défaut à corriger, « Annuler » un artefact : fiche du héros, « Sac », choisir une arme alors que la main droite est libre, « Déplacer », puis « Annuler ». L’arme se retrouve équipée au lieu de revenir dans le sac. Cause probable : `putBackPickedArtifact` (`CArtifactsOfHeroBase.cpp`) prend le premier emplacement autorisé, pas celui d’origine.
 
 Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introduction, quatre messages) et un combat (attendre, défendre, fuite refusée puis menée jusqu’à la taverne) se jouent avec le vrai moteur sous Chromium et WebKit. S’y ajoutent une réponse à un dialogue scripté, un siège avec score, et un portail de ville suivi d’un rechargement puis de la suppression de la sauvegarde. Ce dernier parcours est réservé à Chromium, car WebKit sans profil garde les sauvegardes en mémoire. Contre-épreuves : quatre sabotages du jeu font échouer le parcours concerné. Durées sur le serveur Linux partagé : 7 min 23 et 7 min 53. Prochaine action : faire jouer `combat-1.txt` et `combat-2.txt` par le job du vrai moteur et relever sa durée.
+
+## Relais du 23 décembre, 14 h 15
+
+- **Publication :** [51331916023](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51331916023) verte sur `7ea581c3`.
+- **Vérification :** [51334118920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51334118920) rouge sur deux points. La liste des villes n’a plus de bouton « Retour » depuis cette publication ; `town-navigation-native-e2e` contrôle maintenant la croix. WebKit s’est fermé pendant `stat-cards-e2e`, qui comptait la fermeture comme un écart et empêchait la relance prévue ; l’erreur remonte désormais.
+- **Reste :** trois preuves avec le vrai moteur, le bâtisseur et les deux parcours de partie hébergée.
+- **Prochaine action :** lire la qualification de cette branche, puis réunir les dernières preuves.
