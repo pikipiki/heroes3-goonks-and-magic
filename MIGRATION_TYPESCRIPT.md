@@ -20,11 +20,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 23 décembre 2026. Version en ligne : celle de `7ea581c3` pour le jeu ([publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51331916023)). Publication des preuves sans changement du jeu à suivre ; elle sert de révision commune pour G0 à G5. |
+| Mise à jour | 23 décembre 2026. Publication des corrections du jeu réunies, qualifiées à `e68be8c1` ([vérification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51406122866)). Elle sert de révision commune pour G0 à G5. |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve. [Minuteries héritées](docs/typescript-migration/lots/TIMERS-2026-12-22.md) : 32 appels restants dans `web/`, dont ceux qui demandent un acquittement du moteur C++. |
 | Publication plus courte | La qualification joue aussi le jeu assemblé et les parcours de `quality`. La publication reprend les contrôles déjà verts sur le même code, selon les [conditions de reprise](docs/visual-comparisons.md#résultats-repris-de-la-qualification). À confirmer sur une qualification puis une publication réelles. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Qualifier puis publier les corrections du jeu réunies. Lancer ensuite G2, G3 et G4 sur cette version, qui sert de révision commune pour noter la validation de G0 à G5. Les contrôles [G3](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51385636342) et [G4](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51385641243) sont verts sur `77a7f632`. Lots réunis : les parcours sur un profil enregistré, le menu multijoueur, le moteur 0.4.325, le témoin du salon, le défilement du marché, le choix gardé même quand la liste bouge, la liste du marché pendant l’échange. Ils sont déjà intégrés dans la branche. |
+| Prochaine action | Lancer G2, G3 et G4 sur la version publiée, puis noter la validation commune de G0 à G5. Chercher la cause de l’arrêt du moteur vu une fois dans `shared-device-native-e2e`. Intégrer ensuite les protections du moteur. Lots réunis : les corrections du jeu du 23 décembre, . Ils sont déjà intégrés dans la branche. |
 | Dernier relais | [Styles et contrôles qui masquent](docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

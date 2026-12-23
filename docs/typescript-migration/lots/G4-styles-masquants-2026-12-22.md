@@ -634,3 +634,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Écart :** dans WebKit à 320 et 360 px, la liste du marché remonte aussi après l’appui sur « Échanger ». L’échange garde maintenant la position avec le même point d’ancrage que le choix d’une ressource.
 - **Contrôle sur Linux :** les huit captures anglaises de l’échange et de l’offre insuffisante sont identiques aux références, comme les deux du marché ouvert.
 - **Prochaine action :** qualifier, publier, puis rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 20 h 10
+
+- **[Vérification 51406122866](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51406122866) verte à la seconde tentative.** À la première, deux contrôles ont échoué, puis réussi sans changement du code.
+- **`shared-device-native-e2e` :** une exception du moteur a échappé à un fil d’exécution au début de la partie, et la fin de tour n’a plus eu d’effet. Cause non établie, essais répétés à faire.
+- **`espionage` :** la confirmation d’un rapport n’a pas été prise en compte pendant 30 s. Cause non établie.
+- **Prochaine action :** publier, rejouer G2, G3 et G4 sur la version publiée, chercher la cause de l’exception.
