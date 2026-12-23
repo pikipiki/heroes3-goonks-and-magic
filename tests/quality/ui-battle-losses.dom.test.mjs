@@ -10,7 +10,10 @@ import {
 } from '../../web/ui/battle-losses.mjs'
 import { setBattleLossEstimates } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+import {
+  announceGameEvent,
+  changeStorageElsewhere,
+} from './browser-signal-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -18,7 +21,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   localeSession.language = defaultLanguage
   localStorage.clear()
-  signalWindow('goonk-battle-loss-preference')
+  announceGameEvent('goonk-battle-loss-preference')
 })
 
 function sampleBattleState(overrides = {}) {
@@ -167,7 +170,7 @@ it('computes spell unit estimates and respects storage preference updates', () =
   expect(enemyLossDescription(spellState)).toContain('Effet du sort estimé')
 
   setBattleLossEstimates(false)
-  signalWindow('storage')
+  changeStorageElsewhere('heroes-goonk.battle-loss-estimates')
   expect(enemyLossEstimates(sampleBattleState())).toEqual([])
 })
 

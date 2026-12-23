@@ -1,7 +1,7 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalQueuedClick } from './browser-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
@@ -41,7 +41,7 @@ it('confirms the battle result once and returns to the map after the native rece
   expect(result()).toBeNull()
   expect(formerButton.isConnected).toBe(false)
   expect(root.dataset.mode).toBe('map')
-  signalQueuedClick(formerButton)
+  sendLateEvent(formerButton, 'click')
   sendState(snapshot, environment)
   expect(confirm()).not.toBe(formerButton)
   expect(confirm().disabled).toBe(false)

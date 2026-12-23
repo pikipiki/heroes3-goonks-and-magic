@@ -7,7 +7,7 @@ import {
   createBootHandoff,
 } from '../../web/boot-screen.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { announceGameState } from './native-contract-signals.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mjs'
 
 const notices = () =>
   screen
@@ -54,9 +54,9 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   await boot.launching()
   boot.ready()
   boot.progress(100)
-  announceGameState({ mode: 'menu' })
+  announceGameEvent('goonk-state', { mode: 'menu' })
   expect(notices()).toHaveLength(1)
-  announceGameState({ mode: 'map' })
+  announceGameEvent('goonk-state', { mode: 'map' })
   expect(notices()).toEqual([])
 
   const statusTwo = document.createElement('div')
@@ -102,7 +102,7 @@ it('completes boot handoff and removes the spinner when boot attribute is presen
   window.goonkTemporaryBoot = { ready: readySpy }
   vi.resetModules()
   await import('../../web/boot-screen.mjs')
-  announceGameState({ mode: 'menu', rect: { w: 300, h: 200 } })
+  announceGameEvent('goonk-state', { mode: 'menu', rect: { w: 300, h: 200 } })
   expect(spinner.isConnected).toBe(false)
   expect(readySpy).toHaveBeenCalledTimes(1)
 })
@@ -139,7 +139,7 @@ it('hands off without a spinner element', async () => {
   document.body.setAttribute('data-goonk-boot', '')
   vi.resetModules()
   await import('../../web/boot-screen.mjs')
-  announceGameState({ mode: 'menu', rect: { w: 300, h: 200 } })
+  announceGameEvent('goonk-state', { mode: 'menu', rect: { w: 300, h: 200 } })
   expect(document.body.hasAttribute('data-goonk-boot')).toBe(false)
 })
 

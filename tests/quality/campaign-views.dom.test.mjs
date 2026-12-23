@@ -9,9 +9,9 @@ import { campaignMedia } from '../../web/campaign-media-data.mjs'
 import { campaignMovieMedia } from '../../web/campaign-movie-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
 import {
   chooseOption,
+  editUnrelatedField,
   materialField,
   playerControls,
 } from './mobile-user-fixtures.mjs'
@@ -173,7 +173,7 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
   const sent = commands.length
   await player.user.click(start)
   await player.user.click(within(panel).getByRole('heading', { level: 1 }))
-  signalChange(panel)
+  await editUnrelatedField(player.user, panel)
   expect(commands).toHaveLength(sent)
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)
 

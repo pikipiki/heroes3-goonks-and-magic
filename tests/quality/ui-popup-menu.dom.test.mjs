@@ -3,9 +3,8 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { createPopupMenu, closeDetachedMenu } from '../../web/ui/menu.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
+  announceDialogClosed,
   requestDialogCancel,
-  signalElement,
-  signalKey,
   signalWindow,
 } from './browser-signal-fixtures.mjs'
 
@@ -16,7 +15,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('handles popup menu opening, keyboard navigation and focus scrolling', () => {
+it('handles popup menu opening, keyboard navigation and focus scrolling', async () => {
   const frames = []
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     frames.push(callback)
@@ -70,13 +69,17 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', () => 
     ['End', itemTwo],
     ['a', itemOne],
     ['z', itemOne],
-    ['Enter', itemOne],
   ]) {
-    signalKey(document.activeElement, key)
+    await userEvent.keyboard(key.length > 1 ? `{${key}}` : key)
     expect(document.activeElement).toBe(focused)
     expect(menuA.open).toBe(true)
   }
-  signalKey(document.activeElement, 'Tab')
+  await userEvent.keyboard('{Enter}')
+  expect(document.activeElement).toBe(anchor)
+  expect(menuA.open).toBe(false)
+  menuA.show()
+  expect(menuA.list.contains(document.activeElement)).toBe(true)
+  await userEvent.tab()
   expect(document.activeElement).toBe(anchor)
   expect(menuA.open).toBe(false)
 
@@ -158,7 +161,7 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   expect(menuA.open).toBe(false)
   expect(menuB.open).toBe(true)
 
-  signalKey(document.body, 'Escape')
+  await user.keyboard('{Escape}')
   expect(menuB.open).toBe(false)
 
   menuA.show()
@@ -186,7 +189,7 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   expect(requestDialogCancel(container)).toBe(false)
   expect(menuA.open).toBe(false)
   menuA.show()
-  signalElement(container, 'close')
+  announceDialogClosed(container)
   expect(menuA.open).toBe(false)
   menuA.show()
   signalWindow('resize')
