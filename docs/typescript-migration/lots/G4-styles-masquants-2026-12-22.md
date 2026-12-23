@@ -426,3 +426,5 @@ Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs no
 Sur `quality/agent-salon-20261223`, les commandes du salon en ligne restent entières en paysage, « Retour » d’une fenêtre de choix ne passe plus la page en plein écran, et six noms de sorts ne mélangent plus les deux langues. Aucun style de masquage ajouté. Prochaine action : réunir la branche, puis la qualifier.
 
 Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
+
+Suite de `quality/agent-salon-20261223` : la barre du royaume reste visible en portrait pendant les achats de la Tour d’émeraude et des bannières ; aucune règle de masquage ajoutée. Les panneaux gardent leur croix sans second bouton « Retour », qui faisait la même chose. Le parcours `bounded-concealment` vérifie maintenant ces deux règles. Les libellés du générateur de carte et de l’équipement sont traduits.

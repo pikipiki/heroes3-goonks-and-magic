@@ -307,7 +307,6 @@ it('centers directly on a single castle and waits for a choice when there are tw
   expect(towns.map((town) => town.textContent)).toEqual([
     'Steadwick',
     'Brettonia',
-    'Retour',
   ])
   await player.pressKey(towns[1])
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)

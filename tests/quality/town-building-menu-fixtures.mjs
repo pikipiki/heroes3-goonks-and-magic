@@ -245,9 +245,8 @@ export async function mountTownMenu({
   sheet.className = 'mobile-sheet'
   const closeButton = document.createElement('button')
   closeButton.dataset.ui = 'close-sheet'
-  const backButton = document.createElement('button')
   const body = document.createElement('div')
-  sheet.append(closeButton, backButton, body)
+  sheet.append(closeButton, body)
   app.append(sheet)
   document.body.append(app)
 
@@ -259,7 +258,6 @@ export async function mountTownMenu({
     body,
     getState: () => state,
     asset,
-    backButton,
     canOpen,
     openSheet,
     closeSheet,
@@ -270,7 +268,6 @@ export async function mountTownMenu({
     app,
     sheet,
     closeButton,
-    backButton,
     body,
     menu,
     openSheet,

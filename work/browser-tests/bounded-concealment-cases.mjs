@@ -18,6 +18,9 @@ export const wording = {
     generator: 'Générateur de carte aléatoire',
     more: 'Autres actions',
     armies: 'Armées',
+    castles: 'Recentrer sur le château',
+    worn: 'Objets équipés',
+    increase: 'Augmenter le nombre de joueurs',
     available: 'Ressources disponibles',
     kingdom: 'Ressources du royaume',
     recruits: 'Recrues',
@@ -35,6 +38,9 @@ export const wording = {
     generator: 'Random map generator',
     more: 'More actions',
     armies: 'Armies',
+    castles: 'Centre on castle',
+    worn: 'Worn artefacts',
+    increase: 'Increase Players on the new map',
     available: 'Available resources',
     kingdom: 'Kingdom resources',
     recruits: 'Recruits',
@@ -42,6 +48,11 @@ export const wording = {
 }
 export const landscape = { width: 844, height: 390 }
 export const portrait = { width: 390, height: 844 }
+export const towns = ['Steadwick', 'Brettonia'].map((name, index) => ({
+  index,
+  id: index + 1,
+  name,
+}))
 export const square = { width: 600, height: 600 }
 export const railScreen =
   /^(setup|load|message|reward|blacksmith|creature(-upgrades)?|commander(-tree)?|(hall|hero(?!-exchange)|tavern|market|mage-guild|thieves|campaign-score)(-.+)?|campaign-media-(bitmap|movie))$/

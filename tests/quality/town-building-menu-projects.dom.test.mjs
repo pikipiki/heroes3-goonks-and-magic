@@ -208,7 +208,6 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
     body: detachedBody,
     getState: () => sampleTownState({ buildings: undefined }),
     asset: (name) => name,
-    backButton: document.createElement('button'),
     canOpen: () => true,
     openSheet: vi.fn(),
     closeSheet: vi.fn(),

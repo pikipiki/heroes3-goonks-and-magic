@@ -101,7 +101,7 @@ it('returns from a building detail to the list before closing the construction s
   expect(root.dataset.sheet).toBeUndefined()
 })
 
-it('gives the exchange sheet its single return after the construction sheet', async () => {
+it('closes the exchange sheet with its cross alone after the construction sheet', async () => {
   sendState(
     {
       mode: 'map',
@@ -117,9 +117,9 @@ it('gives the exchange sheet its single return after the construction sheet', as
   )
   await player.choose(gameNavigation(root), 'Échanger')
   expect(root.dataset.sheet).toBe('exchange-partner')
-  await player.user.click(
-    within(sheet()).getByRole('button', { name: 'Retour' }),
-  )
+  const exchange = within(sheet())
+  expect(exchange.queryByRole('button', { name: 'Retour' })).toBeNull()
+  await player.user.click(exchange.getByRole('button', { name: 'Fermer' }))
   expect(root.dataset.sheet).toBeUndefined()
 })
 

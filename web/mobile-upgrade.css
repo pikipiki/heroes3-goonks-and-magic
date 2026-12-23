@@ -133,7 +133,6 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-ba
 
 /* Menus open as complete pages rather than a side sheet. */
 #mobile-app .mobile-sheet{inset:var(--mobile-top-height,60px) 0 0;transition:none;animation:none}
-#mobile-app .sheet-head [data-ui=sheet-back]{width:auto;flex:0 0 auto;font-size:var(--ui-type-body1);min-width:72px;padding:4px 8px}
 
 /* Primary confirmation keeps the same hit area in every battle phase in portrait. */
 @container goonk-viewport (orientation:portrait){

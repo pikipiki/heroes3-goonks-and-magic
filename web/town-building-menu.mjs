@@ -68,7 +68,7 @@ export function nextBuildingPrerequisite(state, building) {
   return prerequisites(state, building)[0];
 }
 
-export function createTownBuildingMenu({body, getState, asset, backButton, canOpen, openSheet, closeSheet, command, notify}) {
+export function createTownBuildingMenu({body, getState, asset, canOpen, openSheet, closeSheet, command, notify}) {
   const images = new Map(), urls = new Map(), townProjects = new Map();
   let tab = 'unbuilt', filter = '', selected = null, lockedOpen = false, projectExpanded;
   let commandDock,panelEvents;
@@ -264,7 +264,6 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     if(sheet){sheet.dataset.buildingView=building?'detail':'list';sheet.dataset.buildingProject=String(!!panel.querySelector('.building-project'));sheet.dataset.buildingCompleted=String(!!completedUnlock);sheet.dataset.buildingBack=String(!!building&&!completedUnlock&&(!unlockRoute||project&&selected!==project.id));}
     if(body.firstElementChild!==panel)body.replaceChildren(panel);useScreenControls(panel);
     const commands=actionsFor(state,building);if(commands&&sheet){commandDock=document.createElement('footer');commandDock.className='building-actions';renderMarkup(commandDock,commands);sheet.append(commandDock);useActionDock(commandDock,{surface:'plain'});}
-    if(!building&&document.activeElement===backButton)sheet?.querySelector('[data-ui=close-sheet]')?.focus({preventScroll:true});
     panel.addEventListener('change', changeCategory, listen);
     const goal=panel.querySelector('.building-project');goal?.addEventListener('toggle',()=>{projectExpanded=goal.open;},listen);
     const locked = panel.querySelector('.building-locked');

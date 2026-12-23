@@ -297,8 +297,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "099b954f71d35600c3e80d0506561885e0aeb14a4e17f8448c0ce0fbc7113ae2",
+    "current": "a5f867d8d0c96cb162d61ebd2b47490cc6736adb6f12e561cb924a6ed5fd143c",
     "previous": [
+      "099b954f71d35600c3e80d0506561885e0aeb14a4e17f8448c0ce0fbc7113ae2",
       "7475cc684f6bfc388c814f13427817c91a05143e96aa087dd5ebef2781623a78",
       "b7687a037f79c2fe587ffce4f7d661f1ef24b0b232a366598cfdccec55e65535",
       "612d86e3bc310644647d2218688d246bd8e6f268fc1788805b8d5b9cee3fdec9",
@@ -334,8 +335,9 @@
     ]
   },
   "web/town-building-menu.mjs": {
-    "current": "a85fcdb061bb77e0b00b5c723a24950d285fd94708be5b9155fcbd3f7562122a",
+    "current": "3693653421c88bf2dc6d2bdf575f962c83dc940b59fb0e0e81e000a8374ffcb7",
     "previous": [
+      "a85fcdb061bb77e0b00b5c723a24950d285fd94708be5b9155fcbd3f7562122a",
       "8b436e2e3f9db8e116447ed722a6e50c6c31d668cf901327984449722e6f4bc7",
       "e2c066a65964af2b5ac995985ec3dd68c2e5a1aaaf5f892c53cd4ccda9a28ee0",
       "79468d4e3ce7ff05ed25776d2df556fcf0e92b054833fb913d6020f755498eb3",
@@ -1043,8 +1045,9 @@
     ]
   },
   "web/lobby-choices.mjs": {
-    "current": "3220088d07657a2fd1a93ec606bf68b1cce77490f4dcd2b879111b4ee84ad196",
+    "current": "cbb594ca5b210bcbe31c10707c2e955e632ce61737a62f47ed61e4bde010453d",
     "previous": [
+      "3220088d07657a2fd1a93ec606bf68b1cce77490f4dcd2b879111b4ee84ad196",
       "1d70356f837c432e8cd7224c6596806befb76c72684ecb10422b831569b66f2e",
       "cf41e4c674b04f7966e1ace751b7f41ad08e1bc1aab879e34774aca68e72acb8",
       "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d"
@@ -1077,8 +1080,9 @@
     ]
   },
   "web/mobile-compact.css": {
-    "current": "e71f2a473e16808ae8ae4a22dbdf559c1926a302820d994a26c4ed447cb172fc",
+    "current": "e18dd1cb82834186452d795688aed1b26a789816740599a06cde325059673aae",
     "previous": [
+      "e71f2a473e16808ae8ae4a22dbdf559c1926a302820d994a26c4ed447cb172fc",
       "be985abe98ca5902f524c64720ebe4fdc7941d75cde33eea08d29c65763b139e",
       "f4816d40cd6f047c2a71a6db6ec69868aab5b99d0bf0d0c288d09b8af9541a3e",
       "b4753945bd2ee50e35de22b04b6c2d514b5dacc2cb76e5cec20cf1f3dc288557",
@@ -1256,8 +1260,9 @@
     ]
   },
   "web/ui/screen-layouts.css": {
-    "current": "f2f646dec761bd54a7323ab8e3d27659b5e498e48b61e76aa8b7010ec35bd436",
+    "current": "25940570de7a92bc442643c6d0b37096978ffa3c4abe46c4f3e637a20c8eedff",
     "previous": [
+      "f2f646dec761bd54a7323ab8e3d27659b5e498e48b61e76aa8b7010ec35bd436",
       "270c046c5bcbb7601f2ab3d72af416f66f107a411455bd3e5d450a70680fb200",
       "02a16ed462e88ea0f8281a55b411d1427cd27d36c8fcd8e64804db573dbd2c8e",
       "79b95a900388630e18d881c91a8cbd3107c4aa9274f35c812d56b20608038e45",
@@ -1308,14 +1313,16 @@
     ]
   },
   "web/mobile-followup.css": {
-    "current": "26ee196a3fbbc95c1ec4e0a266c624854dcd26beb248cc6d6f4703cb3ff1b3b1",
+    "current": "53cb15d13741d6eb292c65f90655fdb1cbc1bedc8063c3f3dced2275b43815fd",
     "previous": [
+      "26ee196a3fbbc95c1ec4e0a266c624854dcd26beb248cc6d6f4703cb3ff1b3b1",
       "4a9b279c757e2c66aafe2ac7695b8aa23942d9e8094b6c104fe8152c86409819"
     ]
   },
   "web/mobile-upgrade.css": {
-    "current": "b902effb5721820fab9a42a8ea4f0235ae80a72a83e829d4769dcba29c44f887",
+    "current": "248c28f7c6e007296b9060529a16adb12b4672c98a1b5811d7a1a913d9a95aee",
     "previous": [
+      "b902effb5721820fab9a42a8ea4f0235ae80a72a83e829d4769dcba29c44f887",
       "653808d2763a9d6a447402989ccdd5ff8c0e08e7b54b33b730f7fde6d95cc6e4"
     ]
   },
@@ -1326,8 +1333,9 @@
     ]
   },
   "web/ui/reference-layout.css": {
-    "current": "3c1ec45c9f6b5eb707899b5d5aab297940953133d64aead20b8c9b6d61ad8395",
+    "current": "6a03c2f66aab24fe0e250e2f541b48ddf522e40543d7cb259dd32c6cf248732f",
     "previous": [
+      "3c1ec45c9f6b5eb707899b5d5aab297940953133d64aead20b8c9b6d61ad8395",
       "383fa5eaeeaea257ddad49d4853c36e4fd327ddde6205b9707bd476e695e9e56",
       "dafa6c585d5de00e7cff8488883764aa73900c10398bbd628eda86a8e77eaaf0",
       "f23ec31eecf7e076ad63517f93e8ed6022c43eee758ba9f90d877011c5378219"
@@ -1412,6 +1420,12 @@
     "current": "43e87571f273c8403850e005c7cc2da29a9f42845908fbe2db95dc41a59a8aa3",
     "previous": [
       "0c935553e3d6ba2738cf475088275e2e3865a0ffcaeb09a45f050c6a5756cc23"
+    ]
+  },
+  "web/ui/contracts.mjs": {
+    "current": "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
+    "previous": [
+      "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
     ]
   }
 }
