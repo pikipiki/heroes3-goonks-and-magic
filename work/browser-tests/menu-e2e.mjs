@@ -74,11 +74,7 @@ async function checkCodes(game) {
 const built = ({ buildings }) => buildings.filter((entry) => entry.built).length
 
 async function checkTownCode(game) {
-  await game.page
-    .getByRole('navigation', { name: 'Game actions' })
-    .getByRole('button', { name: 'More actions' })
-    .tap()
-  await game.page.getByRole('menuitem', { name: 'Towns', exact: true }).tap()
+  await button(game.page, 'Towns').tap()
   const before = built(
     await game.reach('The town', ({ mode }) => mode === 'town'),
   )

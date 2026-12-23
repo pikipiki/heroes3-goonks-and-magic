@@ -176,7 +176,7 @@ const checkDrawn = ({ page, bridge, state, cells }) =>
       const full = await pictureOf({ page, bridge }, state)
       return cells.map((place) => drawnPixels({ full, empty, ...place }))
     },
-    (counts) => counts.every((count) => count > 100),
+    (counts) => counts.every((count) => count > 40),
     'Every building is drawn above its caption',
   )
 

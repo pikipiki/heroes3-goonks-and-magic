@@ -213,14 +213,16 @@ Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `m
 | `material-menu-lifecycle` | périmé | déjà réécrit dans la branche réunie, vérifié sous les deux moteurs |
 | `menu` | périmé : Chrome externe et anciens écrans | réécrit sur le vrai moteur |
 | `game-menu-dialog-native` | périmé : jeu servi à part et commandes internes | réécrit sur le vrai moteur |
-| `loading` | périmé : Chrome externe, port 9223, attentes fixes | reste à réécrire |
+| `loading` | périmé : Chrome externe, attentes fixes et ancienne liste de cartes | réécrit sur le vrai jeu ; l’installation complète est longue, contrôle en cours |
 
 Autre défaut corrigé : la liste d’un sélecteur désactivé pendant qu’elle est ouverte restait affichée (`web/material-select.mjs`). Le nom automatique « Autosave » s’affiche « Sauvegarde automatique » en français ; un nom saisi par le joueur reste tel quel. Le nom de carte du salon en ligne n’est plus traduit par le navigateur.
+
+Contrôles : `town-buildings-readable`, `heroes-design-system`, `menu`, `game-menu-dialog-native`, `material-menu-lifecycle`, `recruit-variants-stretch`, `town-actions-menu` et `lobby-visual` passent trois fois de suite sous Chromium et WebKit. Contre-épreuves en échec comme prévu : ancien style des commandes de ville, règle d’animation retirée du catalogue, bâtiments sans image, une forme de recrue plus basse que les autres, code de construction retiré, sauvegarde manuelle coupée. Avec moins d’animations demandées, « Construire » passe de 0,12 s à 0 s. Les écrans `town-construction-list` en 320 et 430 px sont identiques avant et après : la fenêtre recouvre les commandes de la ville.
 
 Soupçon non corrigé : ouvrir « Plus » en ville juste après une mise à jour laisse parfois le focus hors du menu. La cause supposée est le nouveau rendu des commandes dans `web/ui/action-dock.mjs`.
 
 ## Reprise
 
-- Fait : les parcours des trois premiers lots, puis sept des huit derniers parcours rouges.
-- En cours : trois passages de suite et contre-épreuves de ces parcours.
-- Prochaine commande : `node work/browser-tests/loading-e2e.mjs`, à réécrire sur `native-game.mjs`. Il doit garder la progression visible, l’arrivée au menu et le second lancement sans téléchargement.
+- Fait : les parcours des trois premiers lots, puis les huit derniers parcours rouges.
+- En cours : trois passages de `loading`, installation complète de 758 Mo sous Chromium et mode temporaire sous WebKit.
+- Prochaine commande : `GOONK_TEST_ORIGIN=<site construit> node work/browser-tests/loading-e2e.mjs`.

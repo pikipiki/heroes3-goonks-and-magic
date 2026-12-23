@@ -7181,20 +7181,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/loading-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 8
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 18
