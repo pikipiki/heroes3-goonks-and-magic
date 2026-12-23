@@ -538,3 +538,9 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Publication :** [51364597005](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51364597005) arrêtée. Un essai rejoué laisse deux artefacts `qualified-results` et la reprise les refusait, donc tout recommençait. `findArtifact` retient maintenant le dernier essai et refuse encore deux artefacts de même date. Le site reste sur `7ea581c3`.
 - **Parcours de marche :** six autres parcours décochent « One-click movement » avant de toucher « Move », comme `map-services`. Épreuve sous charge en cours sur `quality/agent-marche-20261223`.
 - **Prochaine action :** lire la qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4.
+
+## Relais du 23 décembre, 17 h
+
+- **Qualification [51366051996](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51366051996) :** un seul échec, `town-purchases` ne trouve jamais « Loan bank ». Avec l’échec précédent sur « Henchman », les deux boutons absents dépendent d’une option WoG choisie avant le départ.
+- **Recherche :** 36 choix sur 36 confirmés sur le serveur d’essai, cause non reproduite. Le parcours vérifie maintenant que l’option est cochée, enregistrée par le moteur et conservée jusqu’au départ. Un prochain échec dira à quelle étape elle se perd.
+- **Prochaine action :** lire la nouvelle qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4.
