@@ -23,8 +23,10 @@ Le site d’essai doit être construit avec `GOONK_TEST_ORIGIN`, sinon la règle
 | `troop-equipment` et `troop-rank-native-check` | 0 → 0 | 7 + 1 → 0 | Réécrit |
 | `troop-deployment` | 0 → 0 | 9 → 0 | Réécrit |
 | `battle-target-picker` et `battle-tactics-native-interaction` | 0 → 0 | 12 + 3 → 0 | Réécrit |
-| `battle-performance` | 0 → 0 | 9 → 5 | Préparation réécrite, mesure inchangée |
+| `battle-performance` | 0 → 0 | 9 → 4 | Préparation réécrite, mesure inchangée |
 | `town-navigation` (orphelin) | 1 → 0 | 7 → 0 | Réécrit |
+| `guild-intelligence` (orphelin) | 2 → 0 | 6 → 0 | Réécrit |
+| `lobby-design` (orphelin) | 1 → 0 | 2 → 0 | Réécrit |
 | `wog-four-lots-classic` | 0 | 5 | Non réécrit |
 
 Le contournement gardé dans `army-upgrades` envoie une confirmation périmée au moteur. Aucun bouton ne permet ce cas. Ceux de `battle-performance` lisent les compteurs du moteur et chronomètrent les images dans la page.
@@ -64,6 +66,9 @@ Une première image vide suivie d’une image figée suffisait à valider l’an
 
 - `hero-spellbook` : l’ouverture du livre est constatée par le clic sur l’emplacement 17, plus par l’appel interne de la commande.
 - `town-navigation` : la sortie unique est vérifiée par la suite des modes publiés (ville, puis carte), plus par un compteur posé sur la commande du moteur. La ville est ouverte en portrait, puis l’écran change de taille, à cause du défaut de la liste des villes décrit plus bas.
+- `adibou` : le tour royal est terminé quand le moteur a suspendu puis rendu la main. Le test attendait une autre troupe, mais un bonus de moral fait rejouer la créature royale. Ce cas a fait échouer un passage sur WebKit.
+- `guild-intelligence` : en paysage (716 × 279), le tableau des neuf classements défile et sa dernière ligne n’est visible qu’à moitié. La feuille `thieves-guild.css` prévoit ce défilement. Le test amène chaque ligne à l’écran en paysage et exige encore tout le tableau sans défilement en portrait.
+- `lobby-design` : la carte d’essai porte son propre titre au lieu d’une carte « 000 » du catalogue.
 - `battle-performance` : le combat commence par le bouton « Activer l’autocombat ». Les compteurs, le chronométrage et les budgets sont inchangés.
 
 ## Parcours liés à une preuve par leur empreinte, non touchés

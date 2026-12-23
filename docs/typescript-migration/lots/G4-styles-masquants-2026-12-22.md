@@ -212,3 +212,5 @@ Intégration des lots des agents commencée sur `quality/agents-20261222`, avec 
 Huit parcours natifs pilotés par l’état publié du moteur, détail dans la [fiche du lot C](DETTE-parcours-c-2026-12-22.md).
 
 La mesure des performances en combat et la navigation des villes suivent aussi l’état du moteur ; contre-épreuves dans la fiche du lot C.
+
+Le parcours Adibou accepte un tour supplémentaire dû au moral ; la guilde des voleurs et la préparation de partie suivent l’état du moteur.

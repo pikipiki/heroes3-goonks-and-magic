@@ -7559,20 +7559,6 @@
       "count": 18
     }
   },
-  "work/browser-tests/guild-intelligence-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 16
-    },
-    "playwright/no-raw-locators": {
-      "count": 5
-    }
-  },
   "work/browser-tests/guild-radar-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 15
@@ -8055,20 +8041,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 4
-    }
-  },
-  "work/browser-tests/lobby-design-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 2
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
     }
   },
   "work/browser-tests/lobby-income-e2e.mjs": {

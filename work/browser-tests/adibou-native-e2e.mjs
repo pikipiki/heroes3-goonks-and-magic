@@ -149,7 +149,9 @@ async function strikeWithRoyalForm(journey) {
     actor.count * actor.damageMax * (1 + advantage * 0.05),
   )
   const damageSteps = [stackHealth(target)]
+  const progress = { resolving: false }
   const unfollow = engine.onState((state) => {
+    if (!state.canAct) progress.resolving = true
     const unit = state.battleUnits?.find(
       ({ stackId }) => stackId === target.stackId,
     )
@@ -159,9 +161,8 @@ async function strikeWithRoyalForm(journey) {
   await chooseAction(journey, words.targets)
   await page.getByRole('button', { name: words.attack }).tap()
   await engine.until(
-    ({ canAct, activeStack }) =>
-      damageSteps.length > 1 && canAct && activeStack !== actor.stackId,
-    'The royal attack ends and the next troop can act',
+    ({ canAct }) => damageSteps.length > 1 && progress.resolving && canAct,
+    'The royal attack ends and a troop can act again',
   )
   unfollow()
   const damage = damageSteps[0] - damageSteps.at(-1)
