@@ -707,3 +707,9 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
   - Un joueur sans héros ni château joue son tour, puis la règle normale l’élimine.
 - **Preuves du 0.4.330 :** avec l’ancien générateur, 32 cartes sur 200 (36 × 36, deux joueurs) laissaient un joueur sans château. Avec le nouveau, aucune sur 7 000, en six tirages au plus, sans arrêt. `random-map-towns-e2e` (`hosted-1`) échoue avec l’ancien générateur et `empty-player-native-e2e` (`online-1`) avec le 0.4.329. Ce dernier et `shared-device-native-e2e` passent dans Chromium et WebKit. Format 964 et protocole inchangés. Vitest : 2 290 tests réussis, les cinq mêmes échecs propres à ce Mac.
 - **C++ relu et accepté** à 21 h 40, fusionné dans la branche commune.
+
+### 23 décembre 2026, 22 h 10 : publication du moteur 0.4.330
+
+- **Qualification :** [51433657491](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51433657491) sur `4543bd7f`. Un contrôle a demandé une seconde tentative : dans WebKit, le parcours Adibou n’a pas ouvert la ville après l’appui sur « Villes ». Le même parcours a ensuite réussi douze fois sur douze sur un serveur chargé. La cause n’est pas trouvée.
+- **Jeton de fenêtre :** la réutilisation d’une adresse par deux pages de rapport consécutives est confirmée sur le moteur réel, cinq fois en 48 parcours.
+- **Preuve de sauvegarde :** `readCompletedNativeSave` pouvait lire le fichier pendant que la sauvegarde automatique suivante l’écrivait (4 097 octets lus au lieu de 130 535). La correction est prête et part avec le prochain lot de code.
