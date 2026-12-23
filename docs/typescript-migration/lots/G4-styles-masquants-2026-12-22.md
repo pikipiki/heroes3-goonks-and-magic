@@ -398,3 +398,5 @@ Parcours `battle-guidance` : réécrit, sans style de masquage ajouté. Détail 
 Parcours `ui-screen-adapters` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
 
 Parcours `new-game-in-session` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
+
+Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la carte et de la sauvegarde sont remises en ordre en paysage, et les noms du moteur ne sont plus retraduits. Aucun style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).

@@ -10,6 +10,7 @@ import {
 import { mapName, openNativeGame } from './native-game.mjs'
 
 const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
 const mainMenu = ['New adventure', 'Load game', 'Campaign mode']
 const changes = {
   goonkTown: castle,
@@ -20,6 +21,11 @@ const expected = { players: 3, size: 72, levels: 2 }
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const ownCastle = (page) =>
   page.getByRole('button', { name: /^Starting faction/ }).first()
+
+async function select(choice) {
+  await choice.tap()
+  await expect(choice).toBeChecked()
+}
 
 async function leaveGame(game) {
   const { page } = game
@@ -80,7 +86,7 @@ async function chooseEveryCastle(game) {
 }
 
 async function chooseDifficulty(game) {
-  await game.page.getByRole('radio', { name: 'Hard' }).check()
+  await select(game.page.getByRole('radio', { name: 'Hard' }))
   await game.reach('Hard difficulty', ({ difficulty }) => difficulty === 2)
 }
 
@@ -101,8 +107,8 @@ async function playRandomMap(game) {
   await button(page, 'Random map generator').tap()
   const generator = page.getByRole('region', { name: 'Random map generator' })
   await button(generator, 'Increase Players on the new map').tap()
-  await generator.getByRole('radio', { name: 'Medium' }).check()
-  await generator.getByRole('checkbox', { name: 'Underground level' }).check()
+  await select(generator.getByRole('radio', { name: 'Medium' }))
+  await select(generator.getByRole('checkbox', { name: 'Underground level' }))
   await button(generator, 'Generate and start').tap()
   await game.reach(
     'The generated map',
@@ -114,8 +120,8 @@ async function playRandomMap(game) {
   await actionsOf(page).waitFor()
 }
 
-async function play(kind) {
-  const game = await openNativeGame(kind, { viewport: portrait, changes })
+async function play(kind, viewport) {
+  const game = await openNativeGame(kind, { viewport, changes })
   const loads = []
   game.page.on('load', () => loads.push(game.page.url()))
   try {
@@ -135,6 +141,6 @@ async function play(kind) {
 }
 
 for (const kind of ['chromium', 'webkit']) {
-  await play(kind)
+  for (const viewport of [portrait, landscape]) await play(kind, viewport)
   console.log('PASS', kind, 'a second adventure in the same session')
 }

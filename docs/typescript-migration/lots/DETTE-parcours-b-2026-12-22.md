@@ -159,7 +159,7 @@ Vrai moteur, jeu construit. Le parcours contrôle le placement tactique, la trou
 
 L’ancien parcours attendait un repère doré sous la troupe active. La règle actuelle, dans `tests/battle-guidance.test.mjs`, est un anneau cyan. Contre-épreuves : anneau blanc, cases grises.
 
-Défaut du jeu signalé, non corrigé : en anglais, le commandant « Paladin » s’affiche « Crusader ». Le dictionnaire `web/i18n-dictionary.json` traduit le mot français « Paladin » par « Crusader », et le nom anglais du moteur passe par cette même table. Le parcours vérifie donc le nom des troupes, pas encore celui du commandant.
+Défaut du jeu corrigé le 23 décembre : en anglais, le commandant « Paladin » s’affichait « Crusader ». Voir « Noms du moteur retraduits ». Le parcours vérifie de nouveau le nom du commandant.
 
 ### `ui-screen-adapters`
 
@@ -171,9 +171,36 @@ En paysage, l’ancien parcours attendait 16 px pour tous les titres. Les feuill
 
 Vrai moteur, jeu construit, 390 × 844. Le joueur quitte sa partie par le menu et retrouve le menu principal. La sauvegarde automatique reste proposée. Il choisit ensuite chacun des dix châteaux et « Random », la difficulté, puis cherche une carte. Il lance enfin une carte aléatoire de taille moyenne, à trois joueurs et avec un souterrain, et joue son premier jour. La page ne se recharge jamais. Le moteur confirme chaque choix.
 
-Défaut du jeu signalé, non corrigé : en paysage, le choix du château, de la carte ou de la sauvegarde est cassé. La bande de titre prend jusqu’à 70 % de la largeur, les noms sont coupés et « Back » sort de l’écran. La règle paysage de `.MuiDialog-paper`, dans `web/ui/reference-layout.css`, crée une bande droite mais ne place que les éléments `MuiDialogTitle`, `MuiDialogContent` et `MuiDialogActions`. Ce choix utilise `header`, `div` et `footer`. De plus, `inset:8px` avec une largeur de 100 % décale la fenêtre de 8 px dans les deux orientations. L’ancien parcours jouait la moitié des châteaux en paysage : cette partie attend la correction.
+Défaut du jeu corrigé le 23 décembre : en paysage, le choix du château, de la carte ou de la sauvegarde était cassé. Voir « Fenêtres de choix en paysage ». Le parcours joue de nouveau la partie complète en portrait et en paysage. Les choix se font au doigt : un clic de souris juste après un appui a été ignoré une fois par WebKit, sans doute par la protection contre les doubles appuis.
 
 Contre-épreuves : rechargement au retour au menu, châteaux non transmis au moteur, taille de carte ignorée.
+
+### Fenêtres de choix en paysage
+
+Le château, la carte et la sauvegarde partagent la fenêtre `lobby-picker`. En paysage, `web/lobby-choices.css` place maintenant le titre, la croix et « Retour » à droite, et les choix à gauche. La fenêtre part du bord de l’écran au lieu de 8 px plus loin. Les châteaux tiennent sur trois colonnes de 560 à 799 px et sur quatre au-delà. Sous 680 px, leur nom prend la taille `--ui-type-body2` pour que « Necropolis » et « Stronghold » restent entiers. Les cartes et les sauvegardes sont alignées à gauche.
+
+Le parcours `lobby-picker-layout` contrôle les trois fenêtres à 320, 360, 390, 568, 716, 844 et 1180 px, en français et en anglais, dans Chromium et WebKit, avec un titre de 71 caractères.
+
+Défaut voisin, non corrigé : en portrait, « Retour » est posé au-dessus de « Commencer l’aventure ». Le choix se ferme au relâchement du doigt, puis le navigateur envoie son clic au bouton du dessous. La partie ne démarre pas, mais la page passe en plein écran (`enableFullscreenOnPlay`, `web/mobile-viewport.mjs`).
+
+### Noms du moteur retraduits
+
+Le moteur parle la langue choisie à son démarrage. L’interface repassait ses noms dans la table français → anglais. Un nom anglais identique à un mot français changeait donc de sens. `web/i18n.mjs` garde maintenant ces noms tels quels quand l’interface et le moteur utilisent la même langue. Après un changement de langue en cours de partie, la traduction continue comme avant jusqu’au prochain démarrage : un commandant « Paladin » d’un moteur français s’affiche encore « Crusader » en anglais.
+
+Recherche sur 2 422 noms anglais et 1 592 noms français (troupes, héros, classes, sorts, compétences, bâtiments, artefacts, objets, commandants).
+
+| Langue | Nature | Nom du moteur | Affiché avant |
+| --- | --- | --- | --- |
+| Anglais | commandant | Paladin, Paladins | Crusader, Crusaders |
+| Anglais | commandant | Shaman | Battle Mage |
+| Anglais | troupes | Royal, Dark, Light et Fire Paladin (et pluriels) | … Crusader |
+| Anglais | artefacts | Helmet of Fallen Paladin, Ironfist et Shield of the Dark Paladin, Shield of the Light Paladin | … Crusader |
+| Anglais | artefact | Shaman's Puppet | Battle Mage's Puppet |
+| Anglais | objets de carte | Rock, Subterranean Rocks | Roc, Subterranean Rocs |
+| Anglais | bâtiment | Rock Covered Position | Roc Covered Position |
+| Français | troupes | Archer squelette, Gremlin de Noël (et pluriels) | Arbalétrier squelette, Lutin de Noël |
+
+Aucune collision pour les héros et les sorts en anglais. Restent traduits, car le moteur les fournit dans la mauvaise langue : Château Goonk et Sanctuaire des voies en anglais ; sept banques de créatures (dont Cyclops Stockpile), la spécialité Orcs et Dispel Helpful Spells en français. Ce dernier devient « Dissipation Helpful Sorts », un mélange qui existait déjà et se corrige dans la traduction du sort.
 
 ## Tri des parcours orphelins en échec
 
@@ -189,7 +216,7 @@ Contre-épreuves : rechargement au retour au menu, châteaux non transmis au mot
 | `audio-menu-layout` | périmé, remplacé par `game-menu-settings` (DOM) | serveur fixe ; réglage du son couvert par le test DOM |
 | `audio-webkit-repair` | encore utile, à réécrire | serveur fixe ; réparation du son après coupure dans le vrai WebKit |
 | `autocombat-magic` | périmé, remplacé par `mobile-battle-autocombat-timeout` (DOM), `autocombat-magic-native` (hors CI) | `goonkMobileState` n’est plus défini dans sa page réduite ; le parcours natif existe mais reste orphelin |
-| `background-resume` | encore utile, en attente d’une décision | les navigateurs d’essai ne mettent jamais une page en arrière-plan. Il faut un script de page, que `check-browser-signals.mjs` refuse. Partiel : `mobile-visibility-recovery` (DOM) |
+| `background-resume` | exception à trancher plus tard | l’ancien fichier reste en place. Les navigateurs d’essai ne mettent jamais une page en arrière-plan : une réécriture demande six accès de script de page, et `check-browser-signals.mjs` n’en autorise aucun. Le seuil n’est pas relevé. Partiel : `mobile-visibility-recovery` (DOM) |
 | `badge-game` | périmé, remplacé par la règle du dépôt | même motif que `netlify-badge` |
 | `battle-accessibility` | périmé, remplacé par `mobile-and-battle-controls` (DOM) | caméra de départ passée en vue entière ; un toucher automatique ne la change plus |
 | `battle-commander-layout` | périmé, remplacé par `mobile-commander-dialog` (DOM), `compact-battle-controls` (hors CI) | panneau de combat refait `d1fca984`, `e8034fb5` |
