@@ -15,6 +15,7 @@
 
 #include "../gameState/CGameState.h"
 #include "../networkPacks/NetPacksBase.h"
+#include "../networkPacks/PacksForLobby.h"
 #include "../network/NetworkInterface.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
@@ -30,10 +31,11 @@ public:
 class GameConnectionPackReader final : public IBinaryReader
 {
 public:
-	const std::vector<std::byte> * buffer;
-	size_t position;
+	const std::vector<std::byte> * buffer = nullptr;
+	size_t position = 0;
 
 	int read(std::byte * data, unsigned size) final;
+	std::optional<std::size_t> remaining() const final { return buffer ? buffer->size() - position : 0; }
 };
 
 int GameConnectionPackWriter::write(const std::byte * data, unsigned size)
@@ -86,10 +88,12 @@ void GameConnection::sendPack(const CPack & pack)
 	serializer->clear();
 }
 
-std::unique_ptr<CPack> GameConnection::retrievePack(const std::vector<std::byte> & data)
+template<typename Pack>
+std::unique_ptr<Pack> GameConnection::retrieve(const std::vector<std::byte> & data)
 {
-	std::unique_ptr<CPack> result;
+	std::unique_ptr<Pack> result;
 
+	deserializer->clear();
 	packReader->buffer = &data;
 	packReader->position = 0;
 
@@ -105,6 +109,37 @@ std::unique_ptr<CPack> GameConnection::retrievePack(const std::vector<std::byte>
 	logNetwork->trace("Received CPack of type %s", typeid(*packRawPtr).name());
 	deserializer->clear();
 	return result;
+}
+
+std::unique_ptr<CPack> GameConnection::retrievePack(const std::vector<std::byte> & data)
+{
+	return retrieve<CPack>(data);
+}
+
+template<typename Pack, typename... Others>
+std::unique_ptr<CPack> GameConnection::retrieveOneOf(const std::vector<std::byte> & data)
+{
+	try
+	{
+		return retrieve<Pack>(data);
+	}
+	catch(const std::bad_cast &)
+	{
+		if constexpr(sizeof...(Others) == 0)
+			throw;
+		else
+			return retrieveOneOf<Others...>(data);
+	}
+}
+
+std::unique_ptr<CPack> GameConnection::retrievePlayerMessage(const std::vector<std::byte> & data)
+{
+	return retrieveOneOf<CPackForServer, LobbyClientDisconnected, LobbySetBattleOnlyModeStartInfo, LobbyRestartGame>(data);
+}
+
+std::unique_ptr<LobbyClientConnected> GameConnection::retrieveGreeting(const std::vector<std::byte> & data)
+{
+	return retrieve<LobbyClientConnected>(data);
 }
 
 bool GameConnection::isMyConnection(const std::shared_ptr<INetworkConnection> & otherConnection) const

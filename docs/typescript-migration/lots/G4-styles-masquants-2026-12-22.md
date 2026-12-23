@@ -532,3 +532,15 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Durée :** le contrôle des cartes prend 1 min 58 s sur quatre cœurs d’un serveur Linux partagé et la partie hébergée 1 min 04 s. La compilation du serveur, faite seulement sans cache, ajoute environ 8 min : 11 min 15 s par addition. Deux parcours complets sans cache, ralentis par d’autres travaux, ont pris 12 min 55 s (avant l’allègement du journal du moteur) et 16 min 26 s. Rien n’a encore tourné sur GitHub, où l’étape de compilation a sa propre limite de 20 min.
 - **Compilation dans un clone neuf, non corrigé :** `build-engine.sh` sans argument s’arrête faute de Boost, car Ninja compile le moteur avant ses bibliothèques. Lancer d’abord `build-engine.sh boost-lib tbb-lib minizip-ng-lib squish-lib`.
 - **Prochaine action :** intégrer `quality/agent-serveur-heberge-20261223`, qualifier, puis relever la durée de `hosted-1` sur GitHub.
+
+## Validation des demandes d’une partie hébergée, 23 décembre
+
+- **Demandes des joueurs :** le serveur de partie tient sa propre sauvegarde de tour ; une demande de sauvegarde d’un joueur y est sans effet. Le bouton de sauvegarde et la sauvegarde automatique de la page sont déjà inactifs dans ce mode. Pause, statistiques, artefacts et réorganisation d’une armée sont vérifiés pour la place et la connexion du joueur. Un échange au marché doit être complet.
+- **Lecture des messages :** `lib/era/EraReceivedData.h` borne longueurs, références de texte, variantes, entiers et imbrication. La limite de longueur et celle d’imbrication ne s’appliquent qu’aux messages reçus, pas aux fichiers de sauvegarde. Le type d’un objet est vérifié avant sa lecture.
+- **Noms de fichiers :** `createResource` garde les fichiers dans leur dossier (`lib/era/EraPlayerRequests.h`).
+- **Sans changement :** format d’enregistrement 964 et protocole.
+- **Moteur :** archive `0.4.326-hosted-requests`, compilée en natif sans Docker.
+- **Preuves :** `hosted-requests-e2e`, ajouté à `hosted-1`, joue deux places avec le serveur natif et passe avec le 0.4.326. Deux tests C++ autonomes couvrent les bornes. Les 286 sauvegardes de premier tour écrites par le 0.4.325 se relisent toutes avec le nouveau serveur, en un temps moyen équivalent (1,17 et 1,31 s contre 1,13 et 1,31 s). Une compilation d’essai a appliqué les bornes des messages à ces 286 sauvegardes : aucune n’est refusée. Les 286 cartes démarrent.
+- **Messages de la page :** en rejoignant une partie, la page envoie aussi un message de salon sans effet. Le serveur continue de l’ignorer. Un premier essai le refusait et coupait la connexion ; `hosted-match-native-e2e` l’a montré.
+- **Parcours rejoués avec le 0.4.326 :** partie hébergée, campagne, siège et services de la carte dans Chromium et WebKit ; sort d’aventure avec rechargement d’une sauvegarde dans Chromium. Tous verts.
+- **Prochaine action :** intégrer `quality/agent-protections-20261223` après `quality/agent-serveur-heberge-20261223`, puis qualifier.

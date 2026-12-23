@@ -149,6 +149,7 @@ export function openNativeMatchServer(program) {
   installGame(folder)
   return {
     journal,
+    checkpoint,
     saved: () => existsSync(checkpoint),
     running: () => Boolean(running),
     scenarios: (players) => listScenarios(program, env, players),

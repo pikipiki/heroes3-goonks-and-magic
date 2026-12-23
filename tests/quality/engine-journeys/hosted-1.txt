@@ -1,2 +1,3 @@
 dedicated match between both browsers|hosted-match-native-e2e|
 every hosted map starts|hosted-map-starts-e2e|
+requests stay with their seat|hosted-requests-e2e|

@@ -31,6 +31,8 @@
 #include "era/EraAtmaRuntime.h"
 #include "era/EraConfluxTomeRuntime.h"
 
+#include "../lib/era/EraPlayerRequests.h"
+
 #include "../lib/CPlayerState.h"
 #include "../lib/mapObjects/CGTownInstance.h"
 #include "../lib/mapObjects/CGMysteriousCave.h"
@@ -41,8 +43,35 @@
 #include "../lib/spells/CSpellHandler.h"
 #include "../lib/spells/ISpellMechanics.h"
 
+namespace
+{
+era_bridge::player_requests::TradeNeeds tradeNeeds(EMarketMode mode)
+{
+	switch(mode)
+	{
+	case EMarketMode::RESOURCE_RESOURCE:
+	case EMarketMode::RESOURCE_PLAYER:
+	case EMarketMode::CREATURE_RESOURCE:
+		return {.wanted = true, .amounts = true};
+	case EMarketMode::RESOURCE_ARTIFACT:
+	case EMarketMode::ARTIFACT_RESOURCE:
+		return {.wanted = true, .amounts = false};
+	case EMarketMode::CREATURE_EXP:
+		return {.wanted = false, .amounts = true};
+	default:
+		return {};
+	}
+}
+}
+
 void ApplyGhNetPackVisitor::visitSaveGame(SaveGame & pack)
 {
+	if(!gh.gameServer().acceptsPlayerSaves())
+	{
+		logGlobal->info("The match server keeps its own save");
+		result = true;
+		return;
+	}
 	gh.save(pack.fname, pack.notifySuccess ? pack.player : PlayerColor::CANNOT_DETERMINE);
 	logGlobal->info("Game has been saved as %s", pack.fname);
 	result = true;
@@ -50,6 +79,7 @@ void ApplyGhNetPackVisitor::visitSaveGame(SaveGame & pack)
 
 void ApplyGhNetPackVisitor::visitGamePause(GamePause & pack)
 {
+	gh.throwIfWrongPlayer(connection, &pack);
 	auto turnQuery = std::make_shared<TimerPauseQuery>(&gh, pack.player);
 	turnQuery->queryID = QueryID::CLIENT;
 	gh.queries->addQuery(turnQuery);
@@ -67,7 +97,8 @@ void ApplyGhNetPackVisitor::visitDismissHero(DismissHero & pack)
 {
 	gh.throwIfWrongOwner(connection, &pack, pack.hid);
 	gh.throwIfPlayerNotActive(connection, &pack);
-	result = gh.removeObject(gh.gameInfo().getObj(pack.hid), pack.player);
+	const auto * hero = gh.gameInfo().getHero(pack.hid);
+	result = hero && gh.removeObject(hero, pack.player);
 }
 
 void ApplyGhNetPackVisitor::visitMithrilAction(MithrilAction & pack)
@@ -184,7 +215,7 @@ void ApplyGhNetPackVisitor::visitBulkMoveArmy(BulkMoveArmy & pack)
 
 void ApplyGhNetPackVisitor::visitBulkSplitStack(BulkSplitStack & pack)
 {
-	gh.throwIfWrongPlayer(connection, &pack);
+	gh.throwIfWrongOwner(connection, &pack, pack.srcOwner);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
 	result = gh.bulkSplitStack(pack.src, pack.srcOwner, pack.amount);
@@ -192,7 +223,7 @@ void ApplyGhNetPackVisitor::visitBulkSplitStack(BulkSplitStack & pack)
 
 void ApplyGhNetPackVisitor::visitBulkMergeStacks(BulkMergeStacks & pack)
 {
-	gh.throwIfWrongPlayer(connection, &pack);
+	gh.throwIfWrongOwner(connection, &pack, pack.srcOwner);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
 	result = gh.bulkMergeStacks(pack.src, pack.srcOwner);
@@ -200,7 +231,7 @@ void ApplyGhNetPackVisitor::visitBulkMergeStacks(BulkMergeStacks & pack)
 
 void ApplyGhNetPackVisitor::visitBulkSplitAndRebalanceStack(BulkSplitAndRebalanceStack & pack)
 {
-	gh.throwIfWrongPlayer(connection, &pack);
+	gh.throwIfWrongOwner(connection, &pack, pack.srcOwner);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
 	result = gh.bulkSplitAndRebalanceStack(pack.src, pack.srcOwner);
@@ -242,7 +273,7 @@ void ApplyGhNetPackVisitor::visitSpellResearch(SpellResearch & pack)
 	gh.throwIfWrongOwner(connection, &pack, pack.tid);
 	gh.throwIfPlayerNotActive(connection, &pack);
 	
-	result = gh.spellResearch(pack.tid, pack.spellAtSlot, pack.accepted);
+	result = gh.gameInfo().getTown(pack.tid) && gh.spellResearch(pack.tid, pack.spellAtSlot, pack.accepted);
 }
 
 void ApplyGhNetPackVisitor::visitVisitTownBuilding(VisitTownBuilding & pack)
@@ -250,7 +281,7 @@ void ApplyGhNetPackVisitor::visitVisitTownBuilding(VisitTownBuilding & pack)
 	gh.throwIfWrongOwner(connection, &pack, pack.tid);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
-	result = gh.visitTownBuilding(pack.tid, pack.bid);
+	result = gh.gameInfo().getTown(pack.tid) && gh.visitTownBuilding(pack.tid, pack.bid);
 }
 
 void ApplyGhNetPackVisitor::visitRecruitCreatures(RecruitCreatures & pack)
@@ -272,7 +303,7 @@ void ApplyGhNetPackVisitor::visitUpgradeCreature(UpgradeCreature & pack)
 void ApplyGhNetPackVisitor::visitGarrisonHeroSwap(GarrisonHeroSwap & pack)
 {
 	const CGTownInstance * town = gh.gameInfo().getTown(pack.tid);
-	if(!gh.isPlayerOwns(connection, &pack, pack.tid) && !(town->getGarrisonHero() && gh.isPlayerOwns(connection, &pack, town->getGarrisonHero()->id)))
+	if(!town || (!gh.isPlayerOwns(connection, &pack, pack.tid) && !(town->getGarrisonHero() && gh.isPlayerOwns(connection, &pack, town->getGarrisonHero()->id))))
 		gh.throwNotAllowedAction(connection); //neither town nor garrisoned hero (if present) is ours
 	gh.throwIfPlayerNotActive(connection, &pack);
 
@@ -281,6 +312,7 @@ void ApplyGhNetPackVisitor::visitGarrisonHeroSwap(GarrisonHeroSwap & pack)
 
 void ApplyGhNetPackVisitor::visitExchangeArtifacts(ExchangeArtifacts & pack)
 {
+	gh.throwIfWrongPlayer(connection, &pack);
 	if(gh.gameInfo().getHero(pack.src.artHolder))
 		gh.throwIfWrongPlayer(connection, &pack, gh.gameState().getOwner(pack.src.artHolder)); //second hero can be ally
 	gh.throwIfPlayerNotActive(connection, &pack);
@@ -290,6 +322,7 @@ void ApplyGhNetPackVisitor::visitExchangeArtifacts(ExchangeArtifacts & pack)
 
 void ApplyGhNetPackVisitor::visitBulkExchangeArtifacts(BulkExchangeArtifacts & pack)
 {
+	gh.throwIfWrongPlayer(connection, &pack);
 	if(gh.gameState().getMarket(pack.srcHero) == nullptr)
 		gh.throwIfWrongOwner(connection, &pack, pack.srcHero);
 	if(pack.swap)
@@ -301,6 +334,7 @@ void ApplyGhNetPackVisitor::visitBulkExchangeArtifacts(BulkExchangeArtifacts & p
 
 void ApplyGhNetPackVisitor::visitManageBackpackArtifacts(ManageBackpackArtifacts & pack)
 {
+	gh.throwIfWrongPlayer(connection, &pack);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
 	if(gh.gameInfo().getPlayerRelations(pack.player, gh.gameState().getOwner(pack.artHolder)) != PlayerRelations::ENEMIES)
@@ -347,6 +381,9 @@ void ApplyGhNetPackVisitor::visitTradeOnMarketplace(TradeOnMarketplace & pack)
 		result = era_compat::loan_bank::borrow(gh, pack);
 		return;
 	}
+
+	if(!era_bridge::player_requests::tradeIsComplete(tradeNeeds(pack.mode), pack.r1.size(), pack.r2.size(), pack.val))
+		gh.throwNotAllowedAction(connection);
 
 	const CGObjectInstance * object = gh.gameInfo().getObj(pack.marketId);
 	const CGHeroInstance * hero = gh.gameInfo().getHero(pack.heroId);
@@ -582,7 +619,8 @@ void ApplyGhNetPackVisitor::visitDigWithHero(DigWithHero & pack)
 	gh.throwIfWrongOwner(connection, &pack, pack.id);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
-	result = gh.dig(gh.gameInfo().getHero(pack.id));
+	const auto * hero = gh.gameInfo().getHero(pack.id);
+	result = hero && gh.dig(hero);
 }
 
 void ApplyGhNetPackVisitor::visitCastAdvSpell(CastAdvSpell & pack)
@@ -607,6 +645,7 @@ void ApplyGhNetPackVisitor::visitCastAdvSpell(CastAdvSpell & pack)
 
 void ApplyGhNetPackVisitor::visitRequestStatistic(RequestStatistic & pack)
 {
+	gh.throwIfWrongPlayer(connection, &pack);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
 	result = gh.responseStatistic(pack.player);
@@ -614,7 +653,7 @@ void ApplyGhNetPackVisitor::visitRequestStatistic(RequestStatistic & pack)
 
 void ApplyGhNetPackVisitor::visitPlayerMessage(PlayerMessage & pack)
 {
-	if(!pack.player.isSpectator()) // TODO: clearly not a great way to verify permissions
+	if(!pack.player.isSpectator() || !gh.gameServer().acceptsSpectators()) // TODO: clearly not a great way to verify permissions
 		gh.throwIfWrongPlayer(connection, &pack, pack.player);
 	
 	gh.playerMessages->playerMessage(pack.player, pack.text, pack.currObj);

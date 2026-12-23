@@ -13,6 +13,7 @@
 #include "CFileInputStream.h"
 
 #include "../ExceptionsCommon.h"
+#include "../era/EraPlayerRequests.h"
 #include "../texts/TextOperations.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
@@ -85,6 +86,9 @@ std::unordered_set<ResourcePath> CFilesystemLoader::getFilteredFiles(std::functi
 
 bool CFilesystemLoader::createResource(const std::string & requestedFilename, bool update)
 {
+	if(!era_bridge::player_requests::staysInFolder(requestedFilename))
+		return false;
+
 	std::string filename = requestedFilename;
 	ResourcePath resID(filename);
 	std::lock_guard lock(fileListGuard);

@@ -1279,7 +1279,7 @@ bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui
 	if (((h->getOwner() != t->getOwner())
 		&& complain("Cannot teleport hero to another player"))
 
-	|| (from->getFactionID() != t->getFactionID()
+	|| (from && from->getFactionID() != t->getFactionID()
 		&& complain("Source town and destination town should belong to the same faction"))
 
 	|| ((!from || !from->hasBuilt(BuildingSubID::CASTLE_GATE))
@@ -1827,8 +1827,6 @@ void CGameHandler::save(const std::string & filename, PlayerColor playerToNotify
 	const auto stem	= FileInfo::GetPathStem(filename);
 	const auto savefname = stem.to_string() + ".vsgm1";
 	ResourcePath savePath(stem.to_string(), EResType::SAVEGAME);
-	CResourceHandler::get("local")->createResource(savefname);
-
 	std::string filenameWithoutPath;
 	auto pos = filename.find_last_of("/\\");
 	if (pos != std::string::npos)
@@ -1840,6 +1838,8 @@ void CGameHandler::save(const std::string & filename, PlayerColor playerToNotify
 
 	try
 	{
+		if(!CResourceHandler::get("local")->createResource(savefname))
+			throw std::runtime_error("The save could not be created");
 		CSaveFile save;
 		gameState().saveGame(save);
 		logGlobal->info("Saving server state");
@@ -1897,6 +1897,7 @@ bool CGameHandler::bulkSplitStack(SlotID slotSrc, ObjectInstanceID srcOwner, si3
 		return false;
 
 	const auto * army = dynamic_cast<const CArmedInstance*>(gameInfo().getObjInstance(srcOwner));
+	COMPLAIN_RET_FALSE_IF(!army, "Cannot arrange stacks: invalid army!");
 	const CCreatureSet & creatureSet = *army;
 
 	if((!vstd::contains(creatureSet.stacks, slotSrc) && complain(complainNoCreatures))
@@ -1941,6 +1942,7 @@ bool CGameHandler::bulkMergeStacks(SlotID slotSrc, ObjectInstanceID srcOwner)
 		return false;
 
 	const auto * army = dynamic_cast<const CArmedInstance*>(gameInfo().getObjInstance(srcOwner));
+	COMPLAIN_RET_FALSE_IF(!army, "Cannot arrange stacks: invalid army!");
 	const CCreatureSet & creatureSet = *army;
 
 	if(!vstd::contains(creatureSet.stacks, slotSrc) && complain(complainNoCreatures))
@@ -1988,6 +1990,7 @@ bool CGameHandler::bulkMoveArmy(ObjectInstanceID srcArmy, ObjectInstanceID destA
 
 	const auto * armySrc = dynamic_cast<const CArmedInstance*>(gameInfo().getObjInstance(srcArmy));
 	const auto * armyDest = dynamic_cast<const CArmedInstance*>(gameInfo().getObjInstance(destArmy));
+	COMPLAIN_RET_FALSE_IF(!armySrc || !armyDest, "Cannot arrange stacks: invalid army!");
 
 	if(!vstd::contains(armySrc->stacks, srcSlot) && complain(complainNoCreatures))
 		return false;
@@ -2012,6 +2015,7 @@ bool CGameHandler::bulkSplitAndRebalanceStack(SlotID slotSrc, ObjectInstanceID s
 		return false;
 
 	const auto * army = dynamic_cast<const CArmedInstance*>(gameInfo().getObjInstance(srcOwner));
+	COMPLAIN_RET_FALSE_IF(!army, "Cannot arrange stacks: invalid army!");
 	const CCreatureSet & creatureSet = *army;
 
 	if(!vstd::contains(creatureSet.stacks, slotSrc) && complain(complainNoCreatures))
@@ -2572,6 +2576,7 @@ bool CGameHandler::recruitCreatures(ObjectInstanceID objid, ObjectInstanceID dst
 	const auto * hero = dynamic_cast<const CGHeroInstance *>(gameInfo().getObj(dstid));
 	const auto * c = crid.toCreature();
 
+	COMPLAIN_RET_FALSE_IF(!c, "Cannot recruit: invalid creature!");
 	const bool warMachine = c->warMachine != ArtifactID::NONE;
  COMPLAIN_RET_FALSE_IF(dwelling&&dwelling->sourceCampaignRecruits()&&dwelling->creatures.size()>1&&c->getLevel()==1,"Original source first-level troops join on the dwelling visit.");
 
@@ -2677,7 +2682,7 @@ bool CGameHandler::recruitCreatures(ObjectInstanceID objid, ObjectInstanceID dst
 bool CGameHandler::upgradeCreature(ObjectInstanceID objid, SlotID pos, CreatureID upgID)
 {
 	const auto * obj = dynamic_cast<const CArmedInstance *>(gameInfo().getObjInstance(objid));
-	if (!obj->hasStackAtSlot(pos))
+	if (!obj || !obj->hasStackAtSlot(pos))
 	{
 		COMPLAIN_RET("Cannot upgrade, no stack at slot " + std::to_string(pos));
 	}
@@ -2814,8 +2819,7 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 {
 	const auto * srcArtSet = gameState().getArtSet(src);
 	const auto * dstArtSet = gameState().getArtSet(dst);
-	assert(srcArtSet);
-	assert(dstArtSet);
+	COMPLAIN_RET_FALSE_IF(!srcArtSet || !dstArtSet, "moveArtifact: wrong artifact holder");
 
 	// Make sure exchange is even possible between the two heroes.
 	if(!isAllowedExchange(src.artHolder, dst.artHolder))
@@ -2823,6 +2827,7 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 
 	COMPLAIN_RET_FALSE_IF(!ArtifactUtils::checkIfSlotValid(*srcArtSet, src.slot), "moveArtifact: wrong artifact source slot");
 	const auto * srcArtifact = srcArtSet->getArt(src.slot);
+	COMPLAIN_RET_FALSE_IF(!srcArtifact, "No artifact to move!");
 	auto dstSlot = dst.slot;
 	if(dstSlot == ArtifactPosition::FIRST_AVAILABLE)
 		dstSlot = ArtifactUtils::getArtAnyPosition(dstArtSet, srcArtifact->getTypeId());
@@ -2832,8 +2837,6 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 	const bool isDstSlotOccupied = dstArtSet->bearerType() == ArtBearer::ALTAR ? false : dstArtifact != nullptr;
 	const bool isDstSlotBackpack = dstArtSet->bearerType() == ArtBearer::HERO ? ArtifactUtils::isSlotBackpack(dstSlot) : false;
 
-	if(srcArtifact == nullptr)
-		COMPLAIN_RET("No artifact to move!");
 	if(isDstSlotOccupied && gameState().getOwner(src.artHolder) != gameState().getOwner(dst.artHolder) && !isDstSlotBackpack)
 		COMPLAIN_RET("Can't touch artifact on hero of another player!");
 
@@ -3190,6 +3193,7 @@ bool CGameHandler::switchArtifactsCostume(const PlayerColor & player, const Obje
 bool CGameHandler::assembleArtifacts(ObjectInstanceID heroID, ArtifactPosition artifactSlot, bool assemble, ArtifactID assembleTo)
 {
 	const CGHeroInstance * hero = gameInfo().getHero(heroID);
+	COMPLAIN_RET_FALSE_IF(!hero, "assembleArtifacts: wrong hero's ID");
 	const CArtifactInstance * destArtifact = hero->getArt(artifactSlot);
 
 	if(!destArtifact)
@@ -3201,7 +3205,7 @@ bool CGameHandler::assembleArtifacts(ObjectInstanceID heroID, ArtifactPosition a
 		const CArtifact * combinedArt = assembleTo.toArtifact();
         if(era_compat::eye278Type(combinedArt) && !era_compat::planEye278Assembly(*hero,combinedArt,artifactSlot))
             COMPLAIN_RET("Source278 requires the exact four equipped source parts and available MISC quota");
-		if(!combinedArt->isCombined())
+		if(!combinedArt || !combinedArt->isCombined())
 			COMPLAIN_RET("assembleArtifacts: Artifact being attempted to assemble is not a combined artifacts!");
 		if(!vstd::contains(ArtifactUtils::assemblyPossibilities(hero, destArtifact->getTypeId()), combinedArt))
 		{
@@ -3830,7 +3834,7 @@ bool CGameHandler::buildBoat(ObjectInstanceID objid, PlayerColor playerID)
 {
 	const auto *obj = dynamic_cast<const IShipyard *>(gameInfo().getObj(objid));
 
-	if (obj->shipyardStatus() != IBoatGenerator::GOOD)
+	if (!obj || obj->shipyardStatus() != IBoatGenerator::GOOD)
 	{
 		complain("Cannot build boat in this shipyard!");
 		return false;
