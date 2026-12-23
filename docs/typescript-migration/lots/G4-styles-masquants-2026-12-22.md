@@ -411,3 +411,10 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 - **Validations :** publication, G3 et scripts natifs de G4 verts sur `429ef11e`. G2 : 26 témoins verts, 15 en écart voulu et relus.
 - **Reste :** sept règles de masquage, G2 à rejouer, validation commune de G0 à G5.
 - **Prochaine action :** qualifier cette branche, puis la publier avec la reprise des contrôles.
+
+## Relais du 23 décembre, 10 h
+
+- **Delta :** preuve de couverture épinglée sur la qualification 51288288388, `b360fc00`, 345 modules à 100 %. Aucun changement du jeu.
+- **Validations :** qualification verte en 19 minutes, avec le jeu assemblé et les parcours de publication.
+- **Reste :** vérifier que la publication reprend bien ces contrôles, puis rejouer G2.
+- **Prochaine action :** suivre `pages.yml` sur ce commit.
