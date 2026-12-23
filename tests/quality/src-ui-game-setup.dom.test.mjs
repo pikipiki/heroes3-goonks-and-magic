@@ -1,4 +1,5 @@
-import React, { act, createElement } from 'react'
+import React, { createElement } from 'react'
+import { screen, waitFor, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import {
   ArmyGrid,
@@ -10,18 +11,19 @@ import {
   SearchFilterBar,
   TransferPanel,
 } from '../../src/ui/game/setup-hero.jsx'
-import {
-  chooseMuiSelectOption,
-  clickButtonMatching,
-  iconURL,
-  renderInGameTheme,
-  setInputValue,
-} from './src-ui-fixtures.mjs'
+import { reactPlayer } from './react-player-fixtures.mjs'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+
+const namedButton = (area, name) => within(area).getByRole('button', { name })
+const component = (heading) =>
+  screen
+    .getByRole('heading', { name: heading })
+    .closest('[data-game-component]')
 
 it('renders KingdomChrome, SearchFilterBar, ScenarioCard and HeroIdentityCard', async () => {
   const onQuery = vi.fn()
   const onSelect = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(KingdomChrome, {
         key: 'kc',
@@ -77,20 +79,18 @@ it('renders KingdomChrome, SearchFilterBar, ScenarioCard and HeroIdentityCard', 
       }),
     ]),
   )
-  await setInputValue(
-    host.querySelector('[data-game-component="search"] input'),
-    'dragon',
-  )
-  await act(async () => {
-    host.querySelector('[data-game-component="scenario"] button').click()
-  })
-  expect(onQuery).toHaveBeenCalledWith('dragon')
-  expect(onSelect).toHaveBeenCalledWith('map1')
+  const user = reactPlayer()
+  const search = screen.getByRole('textbox', { name: 'Search' })
+  await user.tripleClick(search)
+  await user.paste('dragon')
+  await user.click(screen.getByRole('button', { name: /Realm/u }))
+  expect(onQuery).toHaveBeenCalledExactlyOnceWith('dragon')
+  expect(onSelect).toHaveBeenCalledExactlyOnceWith('map1')
 })
 
 it('handles PlayerSetup faction, team and control changes', async () => {
   const onChange = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(PlayerSetup, {
       players: [
         {
@@ -123,13 +123,20 @@ it('handles PlayerSetup faction, team and control changes', async () => {
       onChange,
     }),
   )
-  const combos = host.querySelectorAll('[role="combobox"]')
-  await chooseMuiSelectOption(combos[0], 'Tower')
-  await chooseMuiSelectOption(combos[1], 'Team 2')
-  await chooseMuiSelectOption(combos[2], 'Computer')
-  expect(onChange).toHaveBeenCalledWith('p1', { faction: 'tower' })
-  expect(onChange).toHaveBeenCalledWith('p1', { team: '2' })
-  expect(onChange).toHaveBeenCalledWith('p1', { control: 'ai' })
+  const user = reactPlayer()
+  for (const [field, option] of [
+    ['Faction · Red', 'Tower'],
+    ['Team · Red', 'Team 2'],
+    ['Control · Red', 'Computer'],
+  ]) {
+    await user.click(screen.getByRole('combobox', { name: field }))
+    await user.click(screen.getByRole('option', { name: option }))
+  }
+  expect(onChange.mock.calls).toEqual([
+    ['p1', { faction: 'tower' }],
+    ['p1', { team: '2' }],
+    ['p1', { control: 'ai' }],
+  ])
 })
 
 it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel modes', async () => {
@@ -137,7 +144,7 @@ it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel mod
   const onUpgrade = vi.fn()
   const onTransfer = vi.fn()
   const onSplit = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(ArmyGrid, {
         key: 'ag',
@@ -181,34 +188,36 @@ it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel mod
       }),
     ]),
   )
-  const transfers = host.querySelectorAll('[data-game-component="transfer"]')
-  await act(async () => {
-    host.querySelector('[data-game-component="army"] .gx-army-cell').click()
-    host.querySelectorAll('[data-game-component="inventory"] button')[1].click()
-    transfers[0].querySelector('.gx-army-cell').click()
-    transfers[1]
-      .querySelector('[data-game-component="inventory"] button')
-      .click()
-    transfers[0].querySelector('input[type="checkbox"]').click()
-    transfers[0].querySelector('.MuiButton-contained').click()
-  })
-  const army = host.querySelector('[data-game-component="army"]')
-  await clickButtonMatching(army, 'Upgrade all')
-  await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Back')
-  await clickButtonMatching(army, 'Upgrade all')
-  await clickButtonMatching(
-    document.querySelector('[role="dialog"]'),
-    'Confirm',
+  const user = reactPlayer()
+  const army = component('Army')
+  await user.click(namedButton(army, 'Pikeman · 1'))
+  const [inventory] = screen.getAllByRole('group', { name: 'Inventory' })
+  await user.click(namedButton(inventory, /Empty/u))
+  await user.click(screen.getByRole('button', { name: 'Imp · 1' }))
+  await user.click(screen.getByRole('button', { name: /Ring/u }))
+  await user.click(
+    screen.getAllByRole('checkbox', { name: 'Split the troop' })[0],
   )
-  expect(onSelect).toHaveBeenCalledWith({ side: 'left', index: 0 })
-  expect(onSelect).toHaveBeenCalledWith({ side: 'left', index: 1 })
+  await user.click(screen.getAllByRole('button', { name: 'Transfer' })[0])
+  for (const answer of ['Back', 'Confirm']) {
+    await user.click(namedButton(army, 'Upgrade all'))
+    await user.click(namedButton(screen.getByRole('dialog'), answer))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(onUpgrade).toHaveBeenCalledTimes(answer === 'Confirm' ? 1 : 0)
+  }
+  expect(onSelect.mock.calls).toEqual([
+    [0],
+    [1],
+    [{ side: 'left', index: 0 }],
+    [{ side: 'left', index: 1 }],
+  ])
   expect(onUpgrade).toHaveBeenCalledTimes(1)
   expect(onTransfer).toHaveBeenCalledTimes(1)
   expect(onSplit).toHaveBeenCalledWith(true)
 })
 
 it('renders read-only TransferPanel in army and inventory modes without onSelect', async () => {
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(TransferPanel, {
         key: 'tp3',
@@ -225,7 +234,12 @@ it('renders read-only TransferPanel in army and inventory modes without onSelect
       }),
     ]),
   )
+  const troops = screen.getAllByRole('button', { name: /^Empty · \d$/u })
+  expect(troops.map((troop) => troop.disabled)).toEqual(Array(14).fill(true))
+  expect(screen.getAllByRole('group', { name: 'Inventory' })).toHaveLength(2)
   expect(
-    host.querySelectorAll('[data-game-component="transfer"]'),
-  ).toHaveLength(2)
+    screen
+      .getAllByRole('button', { name: 'Transfer' })
+      .map((transfer) => transfer.disabled),
+  ).toEqual([true, true])
 })

@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot, renderMarkup } from '../../src/ui/runtime.mjs'
 
@@ -16,6 +17,11 @@ vi.mock('@mui/material/Slider', async () => {
   return { default: CallbackSlider }
 })
 
+const nativeField = () =>
+  screen
+    .getAllByRole('slider', { hidden: true })
+    .find((field) => field.id === 'volume')
+
 afterEach(() => {
   for (const host of document.body.children) disposeMaterialRoot(host)
   document.body.replaceChildren()
@@ -26,7 +32,7 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   const host = document.createElement('main')
   document.body.append(host)
   renderMarkup(host, '<input type="range" id="volume" value="30">')
-  const previous = host.querySelector('#volume')
+  const previous = nativeField()
   const previousInput = vi.fn()
   const previousChange = vi.fn()
   previous.addEventListener('input', previousInput)
@@ -38,7 +44,7 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   expect(previousChange).toHaveBeenCalledOnce()
 
   renderMarkup(host, '<input type="range" id="volume" value="50">')
-  const current = host.querySelector('#volume')
+  const current = nativeField()
   const currentInput = vi.fn()
   const currentChange = vi.fn()
   current.addEventListener('input', currentInput)

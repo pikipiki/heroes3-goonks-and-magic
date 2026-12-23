@@ -4,6 +4,7 @@ import {
   installSessionRecovery,
   listLocalSaves,
 } from '../../web/session-recovery.mjs'
+import { announceDocumentReady } from './browser-signal-fixtures.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
   emitState,
@@ -14,6 +15,11 @@ import {
   resetRecoveryTest,
   stubDialog,
 } from './session-recovery-fixtures.mjs'
+
+const dialogs = () =>
+  [...document.body.children].filter(({ tagName }) => tagName === 'DIALOG')
+const recoveries = () =>
+  dialogs().filter(({ classList }) => classList.contains('session-recovery'))
 
 afterEach(resetRecoveryTest)
 
@@ -163,10 +169,10 @@ it('finishes immediately without candidates, when skipped, hosted or already in 
 
 it('installs on load once the document is ready', async () => {
   stubDialog()
-  for (const dialog of document.querySelectorAll('dialog')) dialog.remove()
+  for (const dialog of dialogs()) dialog.remove()
   vi.resetModules()
   await import('../../web/session-recovery.mjs')
-  expect(document.querySelectorAll('dialog.session-recovery')).toHaveLength(1)
+  expect(recoveries()).toHaveLength(1)
 })
 
 it('waits for DOMContentLoaded while the document is loading', async () => {
@@ -176,10 +182,10 @@ it('waits for DOMContentLoaded while the document is loading', async () => {
     .spyOn(document, 'readyState', 'get')
     .mockReturnValue('loading')
   await import('../../web/session-recovery.mjs')
-  expect(document.querySelectorAll('dialog.session-recovery')).toHaveLength(0)
+  expect(recoveries()).toHaveLength(0)
   state.mockRestore()
-  document.dispatchEvent(new Event('DOMContentLoaded'))
-  expect(document.querySelectorAll('dialog.session-recovery')).toHaveLength(1)
+  announceDocumentReady()
+  expect(recoveries()).toHaveLength(1)
 })
 
 it('does nothing outside a browser', async () => {
@@ -187,5 +193,5 @@ it('does nothing outside a browser', async () => {
   vi.stubGlobal('window', undefined)
   await import('../../web/session-recovery.mjs')
   vi.unstubAllGlobals()
-  expect(document.querySelectorAll('dialog.session-recovery')).toHaveLength(0)
+  expect(recoveries()).toHaveLength(0)
 })

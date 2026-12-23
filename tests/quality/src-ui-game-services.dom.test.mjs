@@ -1,4 +1,5 @@
-import React, { act, createElement } from 'react'
+import React, { createElement } from 'react'
+import { screen, waitFor, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import {
   KingdomRanking,
@@ -7,18 +8,21 @@ import {
   SaveRecoveryPanel,
   StorageUsage,
 } from '../../src/ui/game/services.jsx'
-import {
-  chooseMuiSelectOption,
-  clickButtonMatching,
-  iconURL,
-  renderInGameTheme,
-  setInputValue,
-} from './src-ui-fixtures.mjs'
+import { clearFilePick } from './browser-signal-fixtures.mjs'
+import { inReact, reactPlayer } from './react-player-fixtures.mjs'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+
+const button = (name) => screen.getByRole('button', { name })
+const answer = async (user, name) => {
+  const dialog = screen.getByRole('dialog')
+  await user.click(within(dialog).getByRole('button', { name }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+}
 
 it('handles MarketTradePanel resource selects, quantity, cancel and confirm', async () => {
   const onChange = vi.fn()
   const onTrade = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(MarketTradePanel, {
       resources: [
         { id: 'wood', name: 'Wood', balance: 20 },
@@ -38,34 +42,33 @@ it('handles MarketTradePanel resource selects, quantity, cancel and confirm', as
       onTrade,
     }),
   )
-  const combos = host.querySelectorAll('[role="combobox"]')
-  await chooseMuiSelectOption(combos[0], 'Ore')
-  await chooseMuiSelectOption(combos[1], 'Ore')
-  await setInputValue(host.querySelector('input[type="number"]'), '3')
-  await clickButtonMatching(host, 'Exchange')
-  await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Back')
-  await clickButtonMatching(host, 'Exchange')
-  await clickButtonMatching(
-    document.querySelector('[role="dialog"]'),
-    'Exchange',
-  )
-  expect(onChange).toHaveBeenCalledWith({
-    give: 'ore',
-    receive: 'gold',
-    amount: 2,
-  })
-  expect(onChange).toHaveBeenCalledWith({
-    give: 'wood',
-    receive: 'ore',
-    amount: 2,
-  })
+  const user = reactPlayer()
+  const choose = async (field, option) => {
+    await user.click(screen.getByRole('combobox', { name: field }))
+    await user.click(screen.getByRole('option', { name: option }))
+  }
+  await choose('You give', 'Ore · 15')
+  await choose('You receive', 'Ore · 15')
+  const amount = screen.getByRole('spinbutton')
+  await user.tripleClick(amount)
+  await user.paste('3')
+  await user.click(button('Exchange'))
+  await answer(user, 'Back')
+  expect(onTrade).not.toHaveBeenCalled()
+  await user.click(button('Exchange'))
+  await answer(user, 'Exchange')
+  expect(onChange.mock.calls).toEqual([
+    [{ give: 'ore', receive: 'gold', amount: 2 }],
+    [{ give: 'wood', receive: 'ore', amount: 2 }],
+    [{ give: 'wood', receive: 'gold', amount: 3 }],
+  ])
   expect(onTrade).toHaveBeenCalledTimes(1)
 })
 
 it('handles KingdomRanking, StorageUsage and RuleOptionRow', async () => {
   const onChange = vi.fn()
   const onMetric = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(KingdomRanking, {
         key: 'kr1',
@@ -130,17 +133,11 @@ it('handles KingdomRanking, StorageUsage and RuleOptionRow', async () => {
       }),
     ]),
   )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="ranking"]'),
-    'Army',
-  )
-  await act(async () => {
-    host
-      .querySelector('[data-game-component="rules"] input[type="checkbox"]')
-      .click()
-  })
-  expect(onMetric).toHaveBeenCalledWith('army')
-  expect(onChange).toHaveBeenCalledWith(true)
+  const user = reactPlayer()
+  await user.click(screen.getByRole('tab', { name: 'Army' }))
+  await user.click(screen.getByRole('checkbox', { name: 'Fast combat' }))
+  expect(onMetric).toHaveBeenCalledExactlyOnceWith('army')
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
 })
 
 it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/confirm', async () => {
@@ -148,7 +145,7 @@ it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/con
   const onExport = vi.fn()
   const onDelete = vi.fn()
   const onImport = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(SaveRecoveryPanel, {
         key: 'sr1',
@@ -169,32 +166,24 @@ it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/con
       createElement(SaveRecoveryPanel, { key: 'sr2', saves: [] }),
     ]),
   )
-  const savePanel = host.querySelector('[data-game-component="save"]')
-  await clickButtonMatching(savePanel, 'Resume')
-  await clickButtonMatching(savePanel, 'Export')
-  await clickButtonMatching(savePanel, 'Delete')
-  await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Back')
-  await clickButtonMatching(savePanel, 'Delete')
-  const confirmDelete = [
-    ...document.querySelector('[role="dialog"]').querySelectorAll('button'),
-  ].find((button) => button.textContent.includes('Delete'))
-  await act(async () => confirmDelete.click())
-  await act(async () => confirmDelete.click())
+  const user = reactPlayer()
+  await user.click(button('Resume'))
+  await user.click(button('Export'))
+  await user.click(button('Delete'))
+  await answer(user, 'Back')
+  expect(onDelete).not.toHaveBeenCalled()
+  await user.click(button('Delete'))
+  await user.dblClick(
+    within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }),
+  )
   expect(onDelete).toHaveBeenCalledTimes(1)
-  const fileInput = savePanel.querySelector('input[type="file"]')
-  Object.defineProperty(fileInput, 'files', { value: [], configurable: true })
-  await act(async () => {
-    fileInput.dispatchEvent(new Event('change', { bubbles: true }))
-  })
-  Object.defineProperty(fileInput, 'files', {
-    value: [new File(['data'], 'save.vcgm')],
-    configurable: true,
-  })
-  await act(async () => {
-    fileInput.dispatchEvent(new Event('change', { bubbles: true }))
-  })
+  const fileInput = screen.getByLabelText('Import a save')
+  inReact(clearFilePick, fileInput)
+  expect(onImport).not.toHaveBeenCalled()
+  const save = new File(['data'], 'save.vcgm')
+  await user.upload(fileInput, save)
   expect(onResume).toHaveBeenCalledWith('s1')
   expect(onExport).toHaveBeenCalledWith('s1')
   expect(onDelete).toHaveBeenCalledWith('s1')
-  expect(onImport).toHaveBeenCalledTimes(1)
+  expect(onImport).toHaveBeenCalledExactlyOnceWith(save)
 })

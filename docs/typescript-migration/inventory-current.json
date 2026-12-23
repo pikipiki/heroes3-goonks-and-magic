@@ -282,6 +282,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-player-fixtures.mjs": {
+    "evidence": "tests/quality/mobile-battle-blur-move.dom.test.mjs:3 (import); tests/quality/mobile-battle-command-guards.dom.test.mjs:9 (import); tests/quality/mobile-battle-confirmation.dom.test.mjs:11 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/battle-presentation.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -398,6 +403,11 @@
     "evidence": "tests/quality/package.json:16 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/cloneable-event-fixtures.mjs": {
+    "evidence": "tests/quality/mithril-and-boot.dom.test.mjs:9 (import); tests/quality/react-player-fixtures.mjs:3 (import); tests/quality/town-views.dom.test.mjs:13 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "tests/quality/commander-and-town-layout.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -616,6 +626,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/exchange-player-fixtures.mjs": {
+    "evidence": "tests/quality/hero-exchange-advice-boundary.dom.test.mjs:7 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:8 (import); tests/quality/hero-exchange-dismissal-owner.dom.test.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/first-panel.mjs": {
     "evidence": "tests/quality/dialog-presentation-fixtures.mjs (import)",
     "owner": "test-fixtures",
@@ -681,6 +696,11 @@
   "tests/quality/game-menu-owned-controls.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/game-menu-pages-fixtures.mjs": {
+    "evidence": "tests/quality/game-menu-online.dom.test.mjs:3 (import); tests/quality/game-menu-session.dom.test.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/game-menu-player-fixtures.mjs": {
@@ -1837,6 +1857,11 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/react-player-fixtures.mjs": {
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs:12 (import); tests/quality/src-ui-game-forms-media.dom.test.mjs:14 (import); tests/quality/src-ui-game-services.dom.test.mjs:11 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/recruitment-batch.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2373,6 +2398,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/thieves-guild-comparisons.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-geometry.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2519,6 +2549,11 @@
     "role": "active_test"
   },
   "tests/quality/ui-markup-primitives.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/ui-menu-entries.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

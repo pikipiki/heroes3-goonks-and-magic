@@ -1,8 +1,15 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import {
   battleOneClick,
   setBattleOneClick,
 } from '../../web/battle-preferences.mjs'
+import {
+  battlePlayer,
+  captureTouches,
+  mobileScene,
+  mobileShell,
+} from './battle-player-fixtures.mjs'
 import {
   openBattleSurface,
   tapBattleCell,
@@ -17,14 +24,16 @@ import {
 
 let env
 let root
+let player
 
 beforeAll(async () => {
   vi.useFakeTimers()
   env = installMobileEnv()
   await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
+  root = mobileShell()
+  player = battlePlayer()
   setElementSize(root, 844, 390)
-  setElementSize(root.querySelector('#mobile-scene'), 740, 330, 48, 0)
+  setElementSize(mobileScene(), 740, 330, 48, 0)
 })
 
 afterAll(() => {
@@ -36,7 +45,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('clears the pending destination when direct movement is enabled during battle', () => {
+it('clears the pending destination when direct movement is enabled during battle', async () => {
   const previousPreference = battleOneClick()
   setBattleOneClick(false)
   try {
@@ -49,10 +58,9 @@ it('clears the pending destination when direct movement is enabled during battle
     }
     const battle = buildRichBattleState({ battleCells: [cell] })
     const surface = openBattleSurface(env, root, 'landscape', battle)
-    surface.setPointerCapture = vi.fn()
+    captureTouches(surface)
     const command = env.runtime._vcmiMobileCommand
-    const move = () =>
-      root.querySelector('.mobile-nav [data-ui="battle-action"]')
+    const move = player.action
     tapBattleCell(env, surface, cell)
     expect(move().disabled).toBe(false)
     expect(command).not.toHaveBeenCalled()
@@ -67,7 +75,7 @@ it('clears the pending destination when direct movement is enabled during battle
   }
 })
 
-it('lets the catapult select a wall from the native siege cells outside the troop list', () => {
+it('lets the catapult select a wall from the native siege cells outside the troop list', async () => {
   vi.advanceTimersByTime(600)
   const battle = buildRichBattleState()
   const catapult = {
@@ -88,15 +96,12 @@ it('lets the catapult select a wall from the native siege cells outside the troo
     battleUnits: [catapult, ...battle.battleUnits.slice(1)],
     battleCells: [wallTarget],
   })
-  expect(root.querySelector('.battle-selection').textContent).toContain(
-    'Choisis une section de rempart',
-  )
-  root.querySelector('[data-ui="targets"]').click()
-  expect(root.querySelector('[data-target-select]').value).toBe('542,280')
-  const confirm = root.querySelector('[data-ui="target-picker-confirm"]')
-  expect(confirm.querySelector('.siege-target-icon')).not.toBeNull()
+  expect(screen.getByText(/Choisis une section de rempart/u)).toBeTruthy()
+  await player.pressMore('Cibles')
+  const confirm = player.targetConfirmation()
+  expect(confirm.textContent).toMatch(/^◎.*1/u)
   expect(env.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
-  confirm.click()
+  await player.user.click(confirm)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledExactlyOnceWith(
     14,
     4,
@@ -107,7 +112,7 @@ it('lets the catapult select a wall from the native siege cells outside the troo
   )
 })
 
-it('can issue a tactical placement while the engine has not sent a unit roster', () => {
+it('can issue a tactical placement while the engine has not sent a unit roster', async () => {
   vi.advanceTimersByTime(700)
   const snapshot = buildRichBattleState({
     tacticsMode: true,
@@ -116,11 +121,11 @@ it('can issue a tactical placement while the engine has not sent a unit roster',
   })
   const surface = openBattleSurface(env, root, 'landscape', snapshot)
   const pointer = env.runtime._vcmiMobilePointer
-  surface.setPointerCapture = vi.fn()
+  captureTouches(surface)
   tapBattleCell(env, surface, { x: 234, y: 280 })
-  const target = root.querySelector('[data-ui="target"]')
+  const target = player.button('✓ Placer')
   expect(target.disabled).toBe(false)
-  target.click()
+  await player.user.click(target)
   expect(pointer.mock.calls).toEqual([
     [234, 280, 0],
     [234, 280, 1],

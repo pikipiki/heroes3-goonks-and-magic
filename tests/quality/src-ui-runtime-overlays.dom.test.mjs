@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   createMaterialDialogBoundary,
@@ -10,6 +11,7 @@ import {
   requestMaterialConfirmation,
   requestMaterialNotice,
 } from '../../src/ui/runtime.mjs'
+import { playerControls, setupUser } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -37,7 +39,7 @@ it('renders material selects, popup menus, isolated elements and fields', async 
     ],
     onChange,
   })
-  expect(selectHost.querySelector('.material-select-trigger')).toBeTruthy()
+  expect(screen.getByRole('combobox', { name: 'Faction' })).toBeTruthy()
 
   const anchor = document.createElement('button')
   const menuHost = document.createElement('div')
@@ -91,7 +93,7 @@ it('renders material selects, popup menus, isolated elements and fields', async 
   expect(emptyField.input).toBeTruthy()
 })
 
-it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
+it('manages dialog boundaries, Escape forwarding, updates and disposal', async () => {
   const app = document.createElement('div')
   app.id = 'mobile-app'
   const nativeRoot = document.createElement('section')
@@ -125,28 +127,19 @@ it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
   expect(nativeRoot.getAttribute('aria-label')).toBe('Updated sheet')
   expect(nativeRoot.getAttribute('aria-describedby')).toBe(originalHint.id)
 
-  child.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 'Escape',
-      code: 'Escape',
-      bubbles: true,
-      cancelable: true,
-    }),
-  )
-  expect(onClose).toHaveBeenCalled()
+  const player = setupUser()
+  child.focus()
+  await player.keyboard('{Escape}')
+  expect(onClose).toHaveBeenCalledOnce()
 
   const nestedModal = document.createElement('div')
   nestedModal.className = 'MuiModal-root'
   const nestedButton = document.createElement('button')
   nestedModal.append(nestedButton)
   nativeRoot.append(nestedModal)
-  nestedButton.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 'Escape',
-      bubbles: true,
-      cancelable: true,
-    }),
-  )
+  nestedButton.focus()
+  await player.keyboard('{Escape}')
+  expect(onClose).toHaveBeenCalledTimes(2)
 
   boundary.update({ ariaDescribedby: updatedHint.id })
   expect(nativeRoot.getAttribute('aria-describedby')).toBe(updatedHint.id)
@@ -169,10 +162,7 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
     confirmLabel: 'Yes',
     cancelLabel: 'No',
   })
-  const confirmButtons = [
-    ...document.querySelectorAll('.MuiDialog-root [role="dialog"] button'),
-  ]
-  confirmButtons.find((button) => button.textContent === 'Yes').click()
+  await playerControls(screen.getByRole('dialog')).press('Yes')
   await vi.advanceTimersByTimeAsync(500)
   expect(await confirmPromise).toBe(true)
 
@@ -182,10 +172,7 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
     confirmLabel: 'Yes',
     cancelLabel: 'No',
   })
-  const cancelButtons = [
-    ...document.querySelectorAll('.MuiDialog-root [role="dialog"] button'),
-  ]
-  cancelButtons.find((button) => button.textContent === 'No').click()
+  await playerControls(screen.getByRole('dialog')).press('No')
   await vi.advanceTimersByTimeAsync(500)
   expect(await cancelPromise).toBe(false)
 
@@ -194,13 +181,8 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
     message: 'Done',
     closeLabel: 'OK',
   })
-  document.querySelector('.MuiDialog-root [role="dialog"]').dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 'Escape',
-      bubbles: true,
-      cancelable: true,
-    }),
-  )
+  screen.getByRole('button', { name: 'OK' }).focus()
+  await setupUser().keyboard('{Escape}')
   await vi.advanceTimersByTimeAsync(500)
   expect(await noticePromise).toBeUndefined()
 })

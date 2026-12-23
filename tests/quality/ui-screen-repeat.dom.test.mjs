@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import {
   applyScreenComponents,
@@ -32,7 +32,9 @@ it('ignores the synthetic close while its native exit is disabled or gone', () =
   const clicks = []
   const exit = screen.getByText('OK')
   exit.addEventListener('click', () => clicks.push('confirm'))
-  const close = lobby.querySelector('[data-ui-header-close]')
+  const close = within(lobby).getByRole('button', {
+    name: /^(?:Close|Fermer)/u,
+  })
   close.click()
   expect(clicks).toEqual(['confirm'])
   exit.disabled = true
@@ -47,7 +49,7 @@ it('keeps a relabelled header return as the single close', () => {
     'online-login',
     '<form><header><h2>Login</h2><button data-close>Back</button></header><button type="submit">Go</button></form>',
   )
-  const close = login.querySelector('[data-close]')
+  const close = within(login).getAllByRole('button')[0]
   expect(close.dataset.uiHeaderClose).toBe('true')
   close.textContent = 'Back'
   applyScreenComponents(login)
@@ -66,7 +68,7 @@ it('leaves docked returns and statuses in place on repeat', () => {
     'mobile-tavern',
     '<header class="tavern-header"><h2>Tavern</h2><button data-tavern-close>✕</button></header><div class="tavern-heroes"></div><p class="tavern-status">Status</p><div class="tavern-extras"></div>',
   )
-  const status = tavern.querySelector('.tavern-status')
+  const status = within(tavern).getByText('Status')
   const dock = status.parentElement
   applyScreenComponents(tavern)
   expect(status.parentElement).toBe(dock)

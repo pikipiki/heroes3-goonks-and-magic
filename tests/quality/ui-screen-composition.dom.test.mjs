@@ -1,4 +1,4 @@
-import { within } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import {
   applyScreenComponents,
@@ -16,6 +16,7 @@ import {
   setClickHandler,
 } from '../../web/ui/controls.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { announceGameEvent, signalWindow } from './browser-signal-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -27,7 +28,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('applies screen contracts, synthetic header closes, return deduplication, docks and observers', () => {
+it('applies screen contracts, synthetic header closes, return deduplication, docks and observers', async () => {
   applyScreenComponents(document.createElement('div'))
 
   const app = document.createElement('div')
@@ -56,11 +57,12 @@ it('applies screen contracts, synthetic header closes, return deduplication, doc
     '<div class="wrap"><div class="lobby-intro"><h2>Setup</h2><button data-x="1">Retour</button><button data-x="1">Back</button><button data-other="2">Back</button></div></div><div class="lobby-scroll"></div><div class="lobby-footer"><button data-ui="back" data-x="1">Back</button></div>'
   app.append(lobby)
   const backClicks = []
-  lobby
-    .querySelector('[data-ui=back]')
-    .addEventListener('click', () => backClicks.push('back'))
+  const [, , lobbyFooter] = lobby.children
+  lobbyFooter.firstElementChild.addEventListener('click', () =>
+    backClicks.push('back'),
+  )
   applyScreenComponents(lobby)
-  lobby.querySelector('[data-ui-header-close]').click()
+  await userEvent.click(within(lobby).getByText('✕'))
   expect(backClicks).toEqual(['back'])
   expect(within(lobby).getByText('✕').dataset.ui).toBe('back')
 
@@ -70,7 +72,9 @@ it('applies screen contracts, synthetic header closes, return deduplication, doc
     '<form><header><h2>Login</h2><button data-close>Back</button></header><button type="submit">Go</button></form>'
   app.append(onlineLogin)
   applyScreenComponents(onlineLogin)
-  expect(onlineLogin.querySelector('form > footer.ui-action-dock')).toBeTruthy()
+  const loginDock = onlineLogin.firstElementChild.lastElementChild
+  expect(loginDock.tagName).toBe('FOOTER')
+  expect(loginDock.classList.contains('ui-action-dock')).toBe(true)
 
   const onlineLobby = document.createElement('section')
   onlineLobby.className = 'online-lobby'
@@ -94,7 +98,9 @@ it('applies screen contracts, synthetic header closes, return deduplication, doc
     '<header class="tavern-header"><h2>Tavern</h2><button data-tavern-close>✕</button></header><div class="tavern-heroes"></div><p class="tavern-status">Status</p><div class="tavern-extras"></div>'
   app.append(tavern)
   applyScreenComponents(tavern)
-  expect(tavern.querySelector('.tavern-extras > .tavern-status')).toBeTruthy()
+  expect(within(tavern).getByText('Status').parentElement.className).toContain(
+    'tavern-extras',
+  )
 })
 
 it('applies modal layouts, hero docks, exchange docks and MutationObserver refresh', async () => {
@@ -117,7 +123,8 @@ it('applies modal layouts, hero docks, exchange docks and MutationObserver refre
     '<header><h2>Cmd</h2></header><div class="commander-tree"></div><footer><button data-dialog-confirm>OK</button></footer>'
   app.append(commander)
   applyScreenComponents(commander)
-  expect(commander.querySelector('.ui-modal-content')).toBeTruthy()
+  const [, tree] = commander.children
+  expect(tree.className).toBe('commander-tree ui-modal-content')
 
   const hero = document.createElement('section')
   hero.className = 'hero-equipment-page'
@@ -142,15 +149,15 @@ it('applies modal layouts, hero docks, exchange docks and MutationObserver refre
   tavern.append(dynDialog)
   await Promise.resolve()
   await Promise.resolve()
-  window.dispatchEvent(new Event('goonk-language'))
-  window.dispatchEvent(new Event('resize'))
-  window.dispatchEvent(new Event('resize'))
+  announceGameEvent('goonk-language')
+  signalWindow('resize')
+  signalWindow('resize')
   while (frames.length) frames.shift()()
   session.refresh()
   session.dispose()
 })
 
-it('wires controls, tabs, steppers, navigation docks, mithril placement and rail chrome', () => {
+it('wires controls, tabs, steppers, navigation docks, mithril placement and rail chrome', async () => {
   const app = document.createElement('div')
   app.id = 'mobile-app'
   app.dataset.mode = 'map'
@@ -164,30 +171,27 @@ it('wires controls, tabs, steppers, navigation docks, mithril placement and rail
     '<div class="controls-box"><input type="hidden"><label><input type="checkbox"></label><input type="range"><div class="amount-row"><input type="number"></div><textarea></textarea><summary>More</summary><button class="army-upgrade-all">Up</button><button class="spell-tile">Sp</button><button data-hero-cancel>X</button><button data-hero-move>Y</button><button class="ui-icon-button">I</button><button class="MuiTab-root">T</button><div class="tabs-bar"><button data-school="air">Air</button><button data-school="fire">Fire</button><button>Other</button></div><div class="hall-quantity"><button>-</button><button>+</button></div></div>'
   document.body.append(app)
 
-  const box = app.querySelector('.controls-box')
+  const [, tools, overview, nav, box] = app.children
   useScreenControls(box)
-  const tabsBar = box.querySelector('.tabs-bar')
-  for (const [sel, key] of [
-    ['[data-school=air]', 'ArrowRight'],
-    ['[data-school=fire]', 'Home'],
-    ['[data-school=air]', 'End'],
-    ['[data-school=fire]', 'ArrowLeft'],
+  const school = (name) => screen.getByRole('button', { name })
+  for (const [from, key, reached] of [
+    ['Air', 'ArrowRight', 'Fire'],
+    ['Fire', 'Home', 'Air'],
+    ['Air', 'End', 'Fire'],
+    ['Fire', 'ArrowLeft', 'Air'],
   ]) {
-    tabsBar
-      .querySelector(sel)
-      .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+    school(from).focus()
+    await userEvent.keyboard(`{${key}}`)
+    expect(document.activeElement).toBe(school(reached))
   }
   useChoiceTile(document.createElement('button'))
-  useQuantityStepper(box.querySelector('.hall-quantity'))
+  useQuantityStepper(within(box).getByText('+').parentElement)
   useTabs(document.createElement('div'))
 
-  const nav = app.querySelector('.mobile-nav')
   useNavigation(nav)
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 700 })
   useNavigation(nav)
 
-  const tools = app.querySelector('.scene-tools')
-  const overview = app.querySelector('#mobile-overview')
   tools.getBoundingClientRect = () => ({
     left: 0,
     right: 200,
@@ -225,11 +229,10 @@ it('wires controls, tabs, steppers, navigation docks, mithril placement and rail
   useNavigation(nav)
 
   const btn = document.createElement('button')
-  const prevent = vi.fn()
+  const prevented = vi.fn()
   setClickHandler(btn, () => false)
   setClickHandler(btn, () => false)
-  const evt = new MouseEvent('click', { cancelable: true })
-  evt.preventDefault = prevent
-  btn.dispatchEvent(evt)
-  expect(prevent).toHaveBeenCalled()
+  btn.addEventListener('click', (event) => prevented(event.defaultPrevented))
+  btn.click()
+  expect(prevented).toHaveBeenCalledExactlyOnceWith(true)
 })

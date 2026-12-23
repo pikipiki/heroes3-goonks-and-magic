@@ -1,0 +1,60 @@
+import { screen, userEvent, within } from 'storybook/test'
+import { afterEach, expect, it } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { createPopupMenu } from '../../web/ui/menu.mjs'
+
+afterEach(() => {
+  installScreenComponents().dispose()
+  document.body.replaceChildren()
+})
+
+function entry(label, role) {
+  const button = document.createElement('button')
+  button.textContent = label
+  if (role) button.setAttribute('role', role)
+  return button
+}
+
+async function openEntries(role, entries) {
+  const anchor = entry('Actions')
+  document.body.append(anchor)
+  const menu = createPopupMenu({ anchor, role })
+  menu.setItems(entries)
+  await userEvent.click(anchor)
+  return menu
+}
+
+const inside = (role) => within(screen.getByRole(role))
+const labels = (controls) => controls.map((control) => control.textContent)
+
+it('announces every action of a menu as a menu entry', async () => {
+  const menu = await openEntries(undefined, [
+    entry('Details'),
+    entry('Split'),
+    entry('Compact view', 'menuitemcheckbox'),
+  ])
+  expect(labels(inside('menu').getAllByRole('menuitem'))).toEqual([
+    'Details',
+    'Split',
+  ])
+  expect(inside('menu').getByRole('menuitemcheckbox').textContent).toBe(
+    'Compact view',
+  )
+  expect(inside('menu').queryByRole('button')).toBeNull()
+
+  menu.setItems([entry('Dismiss')])
+  await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
+  expect(labels(inside('menu').getAllByRole('menuitem'))).toEqual(['Dismiss'])
+  menu.dispose()
+})
+
+it('leaves the choices of a list untouched', async () => {
+  const menu = await openEntries('listbox', [
+    entry('Castle', 'option'),
+    entry('Reset'),
+  ])
+  expect(labels(inside('listbox').getAllByRole('option'))).toEqual(['Castle'])
+  expect(inside('listbox').getByRole('button', { name: 'Reset' })).toBeTruthy()
+  expect(inside('listbox').queryByRole('menuitem')).toBeNull()
+  menu.dispose()
+})

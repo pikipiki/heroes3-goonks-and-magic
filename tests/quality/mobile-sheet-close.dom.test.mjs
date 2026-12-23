@@ -1,6 +1,8 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -22,9 +24,10 @@ it('removes closed town selection content and restores focus on repeated opens',
   vi.useFakeTimers()
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const root = mobileShell()
   sendState(sampleMapState, environment)
-  const openTowns = root.querySelector('[data-ui="towns"]')
+  const actions = battlePlayer()
+  const player = playerControls(root)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
 
@@ -33,19 +36,20 @@ it('removes closed town selection content and restores focus on repeated opens',
     [...sampleMapState.towns].reverse(),
   ]) {
     sendState({ ...sampleMapState, towns }, environment)
-    openTowns.focus()
-    openTowns.click()
+    await actions.pressMore(/^(?:Villes|Towns)$/u)
     expect(root.dataset.sheet).toBe('towns')
     const names = new RegExp(towns.map(({ name }) => name).join('|'), 'u')
     const rows = screen.getAllByRole('button', { name: names })
     expect(rows.map((row) => row.textContent)).toEqual(
       towns.map(({ name }) => name),
     )
-    root.querySelector('[data-ui="close-sheet"]').click()
+    await player.press(/^(?:Fermer|Close)/u)
     expect(root.dataset.sheet).toBeUndefined()
     expect(rows.every((row) => !row.isConnected)).toBe(true)
     expect(screen.queryAllByRole('button', { name: names })).toEqual([])
-    expect(document.activeElement).toBe(openTowns)
+    expect(document.activeElement).toBe(
+      actions.button(/^(?:Autres actions|More actions)$/u),
+    )
   }
   expect(command).not.toHaveBeenCalled()
 })

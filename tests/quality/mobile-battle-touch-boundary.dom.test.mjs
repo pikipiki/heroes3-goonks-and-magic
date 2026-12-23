@@ -1,27 +1,38 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { within } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import {
   battleOneClick,
   setBattleOneClick,
 } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { battlePlayer } from './battle-player-fixtures.mjs'
+import { changeStorageElsewhere } from './browser-signal-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import {
+  controlPointerCapture,
+  gameScene,
+  gameShell,
+} from './mobile-user-fixtures.mjs'
 
 let environment
 let app
+let scene
+let player
 
 beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
-  app.querySelector('#mobile-scene').setPointerCapture = vi.fn()
+  app = gameShell()
+  scene = gameScene(app)
+  controlPointerCapture(scene, true)
+  player = battlePlayer()
 })
 
 afterAll(() => {
@@ -33,7 +44,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('keeps native border controls outside the spell targeting area', () => {
+it('keeps native border controls outside the spell targeting area', async () => {
   const battle = buildRichBattleState()
   const surface = openBattleSurface(environment, app, 'landscape', battle)
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
@@ -55,7 +66,7 @@ it('keeps native border controls outside the spell targeting area', () => {
   const cancelSpell = () =>
     within(app).queryByRole('button', { name: 'Cancel spell' })
   expect(cancelSpell().disabled).toBe(false)
-  cancelSpell().click()
+  await player.user.click(cancelSpell())
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
   expect(cancelSpell().disabled).toBe(true)
 
@@ -64,7 +75,7 @@ it('keeps native border controls outside the spell targeting area', () => {
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('does not send a hex selection while the enemy turn is playing', () => {
+it('does not send a hex selection while the enemy turn is playing', async () => {
   const battle = buildRichBattleState({ turn: false, canAct: false })
   const surface = openBattleSurface(environment, app, 'landscape', battle)
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
@@ -72,7 +83,7 @@ it('does not send a hex selection while the enemy turn is playing', () => {
   tapBattleCell(environment, surface, battle.battleCells[0])
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
-  expect(app.querySelector('[data-ui="wait"]').disabled).toBe(true)
+  expect((await player.openMore('Wait')).disabled).toBe(true)
 })
 
 it('explains the exhausted magic turn in English and sends nothing when an enemy is selected', () => {
@@ -81,9 +92,9 @@ it('explains the exhausted magic turn in English and sends nothing when an enemy
   try {
     const battle = buildRichBattleState({ heroSpellCastLimitReached: true })
     openBattleSurface(environment, app, 'landscape', battle)
-    expect(app.querySelector('.battle-selection').textContent).toContain(
-      'Hero magic returns next round.',
-    )
+    expect(
+      within(app).getByText(/Hero magic returns next round\./u),
+    ).toBeTruthy()
 
     const enemy = { ...battle.battleUnits[1], name: 'Goblin' }
     sendState({ ...battle, targetUnit: enemy }, environment)
@@ -98,7 +109,7 @@ it.each([
   ['fr', 'Soin / Bénéfique', 'Cibler'],
 ])(
   'marks an allied target with a native healing action in %s',
-  (language, badge, targetLabel) => {
+  async (language, badge, targetLabel) => {
     const previousLanguage = localeSession.language
     localeSession.language = language
     try {
@@ -111,19 +122,15 @@ it.each([
         battleUnits: [...battle.battleUnits, ally],
         battleCells: [...battle.battleCells, healCell],
       })
-      app.querySelector('[data-ui="targets"]').click()
-      app.querySelector('[data-ui="battle-allies"]').click()
-      const select = app.querySelector('[data-target-select]')
-      select.value = `${ally.x},${ally.y}`
-      select.dispatchEvent(new Event('change', { bubbles: true }))
+      await player.pressMore(/^(?:Targets|Cibles)$/u)
+      await player.press('Allies')
+      await player.chooseTarget(/Pikeman/u)
 
-      const target = app.querySelector('[data-ui="target-picker-confirm"]')
+      const target = player.targetConfirmation()
       expect(target.textContent).toContain(`${targetLabel} · 2. Pikeman`)
-      expect(
-        target.querySelector('.spell-ally-indicator').textContent,
-      ).toContain(badge)
+      expect(target.textContent).toContain(badge)
       expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
-      target.click()
+      await player.user.click(target)
       expect(
         environment.runtime._vcmiMobileCommand,
       ).toHaveBeenCalledExactlyOnceWith(14, 4, healCell.hex, 0, 0, 0)
@@ -133,29 +140,29 @@ it.each([
   },
 )
 
-it('waits for the native tactics receipt before offering placement controls', () => {
+it('waits for the native tactics receipt before offering placement controls', async () => {
   const pending = buildRichBattleState({
     round: 0,
     tacticsMode: true,
     canEndTactics: false,
   })
   openBattleSurface(environment, app, 'landscape', pending)
-  const endPlacement = () => app.querySelector('[data-ui="end-tactics"]')
-  expect(app.querySelector('.battle-selection').textContent).toContain(
-    'Placement en cours de validation',
-  )
+  const endPlacement = () => player.button('⚔ Fight')
+  expect(
+    within(app).getByText(/Placement en cours de validation/u),
+  ).toBeTruthy()
   expect(endPlacement().disabled).toBe(true)
-  endPlacement().click()
+  await player.user.click(endPlacement())
   const command = environment.runtime._vcmiMobileCommand
   expect(command).not.toHaveBeenCalled()
 
   sendState({ ...pending, canEndTactics: true }, environment)
   expect(endPlacement().disabled).toBe(false)
-  endPlacement().click()
+  await player.user.click(endPlacement())
   expect(command).toHaveBeenCalledExactlyOnceWith(35, 0, 0, 0, 0, 0)
 })
 
-it('marks a clear archery target in English and sends a single native attack', () => {
+it('marks a clear archery target in English and sends a single native attack', async () => {
   const previousLanguage = localeSession.language
   localeSession.language = 'en'
   try {
@@ -171,20 +178,20 @@ it('marks a clear archery target in English and sends a single native attack', (
       battleCells: [battle.battleCells[0], shoot],
     })
 
-    app.querySelector('[data-ui="targets"]').click()
-    const confirmation = app.querySelector('[data-ui="target-picker-confirm"]')
-    expect(confirmation.querySelector('.ranged-indicator').textContent).toBe(
-      '◎ Shoot without moving',
-    )
+    await player.pressMore('Targets')
+    const confirmation = player.targetConfirmation()
+    expect(
+      within(confirmation).getByText('◎ Shoot without moving'),
+    ).toBeTruthy()
     expect(command).not.toHaveBeenCalled()
-    confirmation.click()
+    await player.user.click(confirmation)
     expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, shoot.hex, 0, 0, 0)
   } finally {
     localeSession.language = previousLanguage
   }
 })
 
-it('distinguishes English ally spells from unavailable targets before casting', () => {
+it('distinguishes English ally spells from unavailable targets before casting', async () => {
   const previousLanguage = localeSession.language
   localeSession.language = 'en'
   try {
@@ -201,22 +208,20 @@ it('distinguishes English ally spells from unavailable targets before casting', 
       battleCells: [valid, invalid],
     })
 
-    app.querySelector('[data-ui="targets"]').click()
-    const confirm = app.querySelector('[data-ui="target-picker-confirm"]')
+    await player.pressMore('Targets')
+    const confirm = player.targetConfirmation()
     expect(confirm.textContent).toContain('Cast · 1. Archer')
-    expect(confirm.querySelector('.spell-ally-indicator').textContent).toBe(
-      '+ Spell · Ally',
-    )
+    expect(within(confirm).getByText('+ Spell · Ally')).toBeTruthy()
     const command = environment.runtime._vcmiMobileCommand
     expect(command).not.toHaveBeenCalled()
-    confirm.click()
+    await player.user.click(confirm)
     expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, valid.hex, 0, 0, 0)
   } finally {
     localeSession.language = previousLanguage
   }
 })
 
-it('labels an English enemy spell target and preserves its native hex', () => {
+it('labels an English enemy spell target and preserves its native hex', async () => {
   const previousLanguage = localeSession.language
   localeSession.language = 'en'
   try {
@@ -234,13 +239,11 @@ it('labels an English enemy spell target and preserves its native hex', () => {
       ],
     })
 
-    app.querySelector('[data-ui="targets"]').click()
-    const confirm = app.querySelector('[data-ui="target-picker-confirm"]')
+    await player.pressMore('Targets')
+    const confirm = player.targetConfirmation()
     expect(confirm.textContent).toContain('Gobelin × 15')
-    expect(confirm.querySelector('.spell-enemy-indicator').textContent).toBe(
-      '◇ Spell · Enemy',
-    )
-    confirm.click()
+    expect(within(confirm).getByText('◇ Spell · Enemy')).toBeTruthy()
+    await player.user.click(confirm)
     expect(
       environment.runtime._vcmiMobileCommand,
     ).toHaveBeenCalledExactlyOnceWith(14, 3, 25, 0, 0, 0)
@@ -253,12 +256,10 @@ it('refreshes accessible combat estimates when the matching preference changes i
   const previousLanguage = localeSession.language
   const key = 'heroes-goonk.battle-loss-estimates'
   const original = localStorage.getItem(key)
-  const dispatchPreference = (changedKey) =>
-    window.dispatchEvent(new StorageEvent('storage', { key: changedKey }))
   localeSession.language = 'en'
   try {
     localStorage.setItem(key, 'false')
-    dispatchPreference(key)
+    changeStorageElsewhere(key)
     const battle = buildRichBattleState()
     const [archer, enemy] = battle.battleUnits
     openBattleSurface(environment, app, 'landscape', {
@@ -268,24 +269,23 @@ it('refreshes accessible combat estimates when the matching preference changes i
         { ...enemy, attackLosses: { actor: archer.stackId, min: 2, max: 4 } },
       ],
     })
-    const scene = app.querySelector('#mobile-scene')
     const originalDescription = scene.getAttribute('aria-label')
     expect(originalDescription).not.toContain('Gobelin : −2–4')
 
     localStorage.setItem(key, 'true')
-    dispatchPreference('unrelated-preference')
+    changeStorageElsewhere('unrelated-preference')
     expect(scene.getAttribute('aria-label')).toBe(originalDescription)
-    dispatchPreference(key)
+    changeStorageElsewhere(key)
     expect(scene.getAttribute('aria-label')).toContain('Gobelin : −2–4')
     localStorage.setItem(key, 'false')
-    dispatchPreference(key)
+    changeStorageElsewhere(key)
     expect(scene.getAttribute('aria-label')).toBe(originalDescription)
     localStorage.setItem(key, 'true')
-    dispatchPreference(key)
+    changeStorageElsewhere(key)
     expect(scene.getAttribute('aria-label')).toContain('Gobelin : −2–4')
     sendState({ mode: 'map', turn: true }, environment)
-    dispatchPreference(key)
-    expect(app.querySelector('.battle-panel')).toBeNull()
+    changeStorageElsewhere(key)
+    expect(screen.queryByLabelText('Créature sélectionnée')).toBeNull()
     expect(scene.getAttribute('aria-label')).toBe('Touch game scene')
     localeSession.language = 'fr'
     sendState({ mode: 'map', turn: true }, environment)
@@ -293,7 +293,7 @@ it('refreshes accessible combat estimates when the matching preference changes i
   } finally {
     if (original === null) localStorage.removeItem(key)
     else localStorage.setItem(key, original)
-    dispatchPreference(key)
+    changeStorageElsewhere(key)
     localeSession.language = previousLanguage
   }
 })

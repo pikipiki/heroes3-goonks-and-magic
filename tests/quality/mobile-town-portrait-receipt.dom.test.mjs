@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -6,6 +6,11 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import {
+  gameScene,
+  gameShell,
+  playerControls,
+} from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 import { FakeImage, loadAll } from './town-portrait-fixtures.mjs'
@@ -29,9 +34,10 @@ it('releases the new building focus after opening that building in the town port
   environment = installMobileEnv()
   vi.stubGlobal('Image', FakeImage)
   await import('../../web/mobile.mjs')
-  const application = document.querySelector('#mobile-app')
+  const application = gameShell()
+  const player = playerControls(application)
   setElementSize(application, 390, 844)
-  setElementSize(application.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(gameScene(application), 390, 620, 48, 0)
 
   const guild = {
     id: 1,
@@ -51,13 +57,17 @@ it('releases the new building focus after opening that building in the town port
   await vi.advanceTimersByTimeAsync(450)
   environment.runFrame(450)
   expect(application.dataset.sheet).toBeUndefined()
-  application.querySelector('[data-ui="build"]').click()
+  await player.press('Construire')
   await loadAll()
   for (const limit of limits.splice(0)) limit.expire()
   await vi.advanceTimersByTimeAsync(1600)
   expect(application.dataset.sheet).toBe('build')
-  application.querySelector('[data-building-id="1"]').click()
-  application.querySelector('[data-building-action]').click()
+  await player.press(/^Guilde des mages/u)
+  await player.user.click(
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: 'Construire',
+    }),
+  )
   const command = environment.runtime._vcmiMobileCommand
   expect(command).toHaveBeenLastCalledWith(8, 1, 0, 0, 0, 0)
 
@@ -84,9 +94,7 @@ it('releases the new building focus after opening that building in the town port
   expect(application.dataset.townLayout).toBe('portrait')
   expect(application.dataset.sheet).toBeUndefined()
 
-  const guildEntrance = application.querySelector('[data-town-building="1"]')
-  expect(guildEntrance).not.toBeNull()
-  guildEntrance.click()
+  await player.press(/Guilde des mages/u)
   expect(command).toHaveBeenLastCalledWith(39, 1, 0, 0, 0, 0)
 
   sendState(builtTown, environment)

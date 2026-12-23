@@ -1,4 +1,5 @@
-import React, { act, createElement } from 'react'
+import React, { createElement, useState } from 'react'
+import { screen, waitFor, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import {
   ConsequenceSummary,
@@ -6,13 +7,38 @@ import {
   MediaViewer,
   NativeDialogForm,
 } from '../../src/ui/game/services.jsx'
-import {
-  chooseMuiSelectOption,
-  clickButtonMatching,
-  iconURL,
-  renderInGameTheme,
-  setInputValue,
-} from './src-ui-fixtures.mjs'
+import { failImage, reportPlayback } from './browser-signal-fixtures.mjs'
+import { reactPlayer, inReact } from './react-player-fixtures.mjs'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+
+const user = reactPlayer()
+const area = (name) => screen.getByRole('region', { name })
+const inArea = (name) => within(area(name))
+const region = (name, element) =>
+  createElement('section', { key: name, 'aria-label': name }, element)
+const completeValues = {
+  agree: true,
+  choice: 2,
+  multi: ['b'],
+  pick: 'y',
+  num: 4,
+  note: 'updated',
+}
+
+const submitWithEnter = async (name, field) => {
+  inArea(name).getByRole('textbox', { name: field }).focus()
+  await user.keyboard('{Enter}')
+}
+
+function LiveForm({ initial, onChange, ...props }) {
+  const [values, setValues] = useState(initial)
+  const update = (next) => {
+    onChange(next)
+    setValues(next)
+  }
+  const live = { ...props, values, onChange: update }
+  return createElement(NativeDialogForm, live)
+}
 
 const formFields = [
   { id: 'agree', type: 'checkbox', label: 'Agree', required: true },
@@ -54,216 +80,229 @@ it('handles CopyCodeField clipboard success/fallback and ConsequenceSummary', as
   const onCopy = vi.fn().mockResolvedValue()
   const onAck = vi.fn()
   const onConfirm = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
-      createElement(CopyCodeField, { key: 'cc1', code: 'ABC', onCopy }),
-      createElement(CopyCodeField, { key: 'cc2', code: 'DEF' }),
-      createElement(ConsequenceSummary, {
-        key: 'cs',
-        items: [{ id: 1, label: 'Loss', description: 'Gold lost' }],
-        cost: { gold: 100 },
-        recovered: { wood: 5 },
-        iconURL,
-        warning: 'Careful',
-        acknowledged: true,
-        onAcknowledge: onAck,
-        onConfirm,
-      }),
+      region('Hosted', createElement(CopyCodeField, { code: 'ABC', onCopy })),
+      region('Shared', createElement(CopyCodeField, { code: 'DEF' })),
+      region(
+        'Summary',
+        createElement(ConsequenceSummary, {
+          items: [{ id: 1, label: 'Loss', description: 'Gold lost' }],
+          cost: { gold: 100 },
+          recovered: { wood: 5 },
+          iconURL,
+          warning: 'Careful',
+          acknowledged: true,
+          onAcknowledge: onAck,
+          onConfirm,
+        }),
+      ),
     ]),
   )
-  const copyButtons = host.querySelectorAll(
-    '[data-game-component="copy"] button',
+  const copy = (name) =>
+    user.click(inArea(name).getByRole('button', { name: 'Copy code' }))
+  vi.stubGlobal('navigator', {})
+  await copy('Hosted')
+  await copy('Shared')
+  expect((await inArea('Hosted').findByRole('status')).textContent).toBe(
+    'Code copied.',
   )
-  await act(async () => {
-    copyButtons[0].click()
-    copyButtons[1].click()
-  })
-  vi.stubGlobal('navigator', {
-    clipboard: { writeText: vi.fn().mockResolvedValue() },
-  })
-  await act(async () => {
-    copyButtons[1].click()
-    host
-      .querySelector(
-        '[data-game-component="consequences"] input[type="checkbox"]',
-      )
-      .click()
-    host.querySelector('[data-game-component="consequences"] button').click()
-  })
+  expect((await inArea('Shared').findByRole('status')).textContent).toBe(
+    'Automatic copy unavailable. Select and copy the code.',
+  )
+  const code = inArea('Shared').getByRole('textbox')
+  expect(document.activeElement).toBe(code)
+  expect([code.selectionStart, code.selectionEnd]).toEqual([0, 3])
+  const writeText = vi.fn().mockResolvedValue()
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  await copy('Shared')
+  expect(await inArea('Shared').findByText('Code copied.')).toBeTruthy()
+  expect(writeText).toHaveBeenCalledExactlyOnceWith('DEF')
+  await user.click(inArea('Summary').getByRole('checkbox'))
+  await user.click(inArea('Summary').getByRole('button', { name: 'Confirm' }))
   expect(onCopy).toHaveBeenCalledWith('ABC')
   expect(onAck).toHaveBeenCalledWith(false)
   expect(onConfirm).toHaveBeenCalledTimes(1)
 })
 
+const emptyMulti = {
+  id: 'multi',
+  type: 'multiple',
+  label: 'Empty multi',
+  options: [{ value: 'a', label: 'Alpha' }],
+}
+
 it('validates and updates NativeDialogForm across checkbox, radio, multiple, select, number and text fields', async () => {
   const onChange = vi.fn()
   const onSubmit = vi.fn()
-  const host = await renderInGameTheme(
+  const complete = {
+    agree: true,
+    choice: 1,
+    multi: ['a'],
+    pick: 'x',
+    num: 3,
+    note: 'hi',
+  }
+  const invalid = { ...complete, multi: ['bad'], num: 9 }
+  const handlers = { onChange, onSubmit }
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
-      createElement(NativeDialogForm, {
-        key: 'nd1',
-        fields: formFields,
-        values: {
-          agree: true,
-          choice: 1,
-          multi: ['a'],
-          pick: 'x',
-          num: 3,
-          note: 'hi',
-        },
-        onChange,
-        onSubmit,
-        onCancel: vi.fn(),
-      }),
-      createElement(NativeDialogForm, {
-        key: 'nd2',
-        fields: formFields,
-        values: { agree: true, choice: 1, multi: ['bad'], pick: 'x', num: 9 },
-        onChange,
-        onSubmit,
-      }),
-      createElement(NativeDialogForm, {
-        key: 'nd3',
-        fields: [
-          {
-            id: 'multi',
-            type: 'multiple',
-            label: 'Empty multi',
-            options: [{ value: 'a', label: 'Alpha' }],
-          },
-        ],
-        values: {},
-        onChange,
-        onSubmit,
-      }),
+      region(
+        'Complete',
+        createElement(LiveForm, {
+          fields: formFields,
+          initial: complete,
+          onCancel: vi.fn(),
+          ...handlers,
+        }),
+      ),
+      region(
+        'Invalid',
+        createElement(LiveForm, {
+          fields: formFields,
+          initial: invalid,
+          ...handlers,
+        }),
+      ),
+      region(
+        'Empty',
+        createElement(LiveForm, {
+          fields: [emptyMulti],
+          initial: {},
+          ...handlers,
+        }),
+      ),
     ]),
   )
-  const forms = host.querySelectorAll('form[data-game-component="dynamic"]')
-  const boxes = forms[0].querySelectorAll('input[type="checkbox"]')
-  await act(async () => {
-    boxes[0].click()
-    forms[0].querySelectorAll('input[type="radio"]')[1].click()
-    boxes[1].click()
-    boxes[2].click()
-    forms[2].querySelector('input[type="checkbox"]').click()
-  })
-  await chooseMuiSelectOption(
-    forms[0].querySelector('[role="combobox"]'),
-    'Option Y',
-  )
-  await setInputValue(forms[0].querySelector('input[type="number"]'), '4')
-  await setInputValue(forms[0].querySelector('input[type="number"]'), '')
-  await setInputValue(forms[0].querySelector('input[type="text"]'), 'updated')
-  await act(async () => {
-    forms[0].dispatchEvent(
-      new Event('submit', { bubbles: true, cancelable: true }),
-    )
-    forms[1].dispatchEvent(
-      new Event('submit', { bubbles: true, cancelable: true }),
-    )
-  })
-  expect(onSubmit).toHaveBeenCalledTimes(1)
-  expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ pick: 'y' }))
-  expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ num: 4 }))
-  expect(onChange).toHaveBeenCalledWith(
-    expect.objectContaining({ note: 'updated' }),
-  )
+  const form = within(area('Complete'))
+  const agree = form.getByRole('checkbox', { name: 'Agree' })
+  const confirm = form.getByRole('button', { name: 'Confirm' })
+  await user.click(agree)
+  expect(confirm.disabled).toBe(true)
+  await user.click(agree)
+  await user.click(form.getByRole('radio', { name: 'Two' }))
+  await user.click(form.getByRole('checkbox', { name: 'Alpha' }))
+  expect(confirm.disabled).toBe(true)
+  await user.click(form.getByRole('checkbox', { name: 'Beta' }))
+  await user.click(inArea('Empty').getByRole('checkbox', { name: 'Alpha' }))
+  expect(onChange).toHaveBeenLastCalledWith({ multi: ['a'] })
+  await user.click(form.getByRole('combobox'))
+  await user.click(await screen.findByRole('option', { name: 'Option Y' }))
+  await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+  const amount = form.getByRole('spinbutton', { name: 'Num' })
+  await user.clear(amount)
+  expect(confirm.disabled).toBe(true)
+  await user.type(amount, '4')
+  const note = form.getByRole('textbox', { name: 'Note' })
+  await user.clear(note)
+  await user.type(note, 'updated')
+  await submitWithEnter('Complete', 'Note')
+  await submitWithEnter('Invalid', 'Note')
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith(completeValues)
 })
 
-it('controls MediaViewer image and video playback, mute, seek and error handling', async () => {
-  const host = await renderInGameTheme(
-    createElement(React.Fragment, null, [
-      createElement(MediaViewer, {
-        key: 'img',
-        src: '/pic.png',
-        kind: 'image',
-        title: 'Poster',
-        caption: 'Art',
-        onClose: vi.fn(),
-      }),
-      createElement(MediaViewer, {
-        key: 'vid',
-        src: '/clip.mp4',
-        kind: 'video',
-        title: 'Intro',
-        caption: 'Movie',
-      }),
-    ]),
-  )
-  const video = host.querySelector('video')
-  let paused = true
-  let duration = Number.NaN
-  Object.defineProperty(video, 'paused', {
-    get: () => paused,
-    configurable: true,
-  })
-  Object.defineProperty(video, 'duration', {
-    get: () => duration,
-    configurable: true,
-  })
+function controlPlayback(video) {
+  const state = { paused: true, duration: Number.NaN }
+  for (const key of ['paused', 'duration'])
+    Object.defineProperty(video, key, {
+      get: () => state[key],
+      configurable: true,
+    })
   video.play = vi.fn(async () => {
-    paused = false
-    video.dispatchEvent(new Event('play'))
+    state.paused = false
+    inReact(reportPlayback, video, 'play')
   })
   video.pause = vi.fn(() => {
-    paused = true
-    video.dispatchEvent(new Event('pause'))
+    state.paused = true
+    inReact(reportPlayback, video, 'pause')
   })
-  await act(async () => {
-    video.dispatchEvent(new Event('loadedmetadata'))
-    duration = 12
-    video.dispatchEvent(new Event('loadedmetadata'))
-    video.currentTime = 4
-    video.dispatchEvent(new Event('timeupdate'))
-  })
-  const vidSection = host.querySelectorAll('[data-game-component="media"]')[1]
-  await clickButtonMatching(vidSection, 'Play')
-  await clickButtonMatching(vidSection, 'Pause')
-  await clickButtonMatching(vidSection, 'Mute')
-  await act(async () => {
-    video.dispatchEvent(new Event('ended'))
-  })
-  await setInputValue(vidSection.querySelector('input[type="range"]'), '6')
+  return state
+}
+
+it('controls MediaViewer image and video playback, mute, seek and error handling', async () => {
+  await renderInGameTheme(
+    createElement(React.Fragment, null, [
+      region(
+        'Picture',
+        createElement(MediaViewer, {
+          src: '/pic.png',
+          kind: 'image',
+          title: 'Poster',
+          caption: 'Art',
+          onClose: vi.fn(),
+        }),
+      ),
+      region(
+        'Film',
+        createElement(MediaViewer, {
+          src: '/clip.mp4',
+          kind: 'video',
+          title: 'Intro',
+          caption: 'Movie',
+        }),
+      ),
+    ]),
+  )
+  const film = within(area('Film'))
+  const press = (name) => user.click(film.getByRole('button', { name }))
+  const video = film.getByLabelText('Intro')
+  const position = film.getByRole('slider', { name: 'Video position' })
+  const playback = controlPlayback(video)
+  inReact(reportPlayback, video, 'loadedmetadata')
+  expect(position.disabled).toBe(true)
+  playback.duration = 12
+  inReact(reportPlayback, video, 'loadedmetadata')
+  expect(position.disabled).toBe(false)
+  video.currentTime = 4
+  inReact(reportPlayback, video, 'timeupdate')
+  expect(position.value).toBe('4')
+  await press('Play')
+  expect(video.play).toHaveBeenCalledOnce()
+  await press('Pause')
+  expect(video.pause).toHaveBeenCalledOnce()
+  await press('Mute')
+  expect(video.muted).toBe(true)
+  inReact(reportPlayback, video, 'ended')
+  position.focus()
+  await user.keyboard('{ArrowRight}{ArrowRight}')
+  expect(video.currentTime).toBe(6)
   video.play = vi.fn(async () => {
     throw new Error('blocked')
   })
-  await clickButtonMatching(vidSection, 'Play')
-  expect(vidSection.textContent).toContain('Unable to play this media.')
-  await act(async () => {
-    host.querySelector('img').dispatchEvent(new Event('error'))
-  })
-  expect(
-    host.querySelector('[data-game-component="media"]').textContent,
-  ).toContain('Unable to play this media.')
+  await press('Play')
+  expect((await film.findByRole('alert')).textContent).toBe(
+    'Unable to play this media.',
+  )
+  const picture = within(area('Picture'))
+  inReact(failImage, picture.getByRole('img', { name: 'Poster' }))
+  expect(picture.getByRole('alert').textContent).toBe(
+    'Unable to play this media.',
+  )
 })
 
 it('refuses unknown choices and empty required fields', async () => {
   const onSubmit = vi.fn()
-  const host = await renderInGameTheme(
+  const form = (values, busy = false) =>
+    createElement(NativeDialogForm, {
+      fields: formFields,
+      values,
+      busy,
+      onChange: vi.fn(),
+      onSubmit,
+    })
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
-      createElement(NativeDialogForm, {
-        key: 'unknown',
-        fields: formFields,
-        values: { agree: true, choice: 3 },
-        onChange: vi.fn(),
-        onSubmit,
-      }),
-      createElement(NativeDialogForm, {
-        key: 'empty',
-        fields: formFields,
-        values: {},
-        onChange: vi.fn(),
-        onSubmit,
-      }),
+      region('Unknown', form({ agree: true, choice: 3 })),
+      region('Empty', form({})),
+      region('Busy', form(completeValues, true)),
     ]),
   )
-  const forms = host.querySelectorAll('form[data-game-component="dynamic"]')
-  await act(async () => {
-    for (const form of forms)
-      form.dispatchEvent(
-        new Event('submit', { bubbles: true, cancelable: true }),
-      )
-  })
+  for (const name of ['Unknown', 'Empty', 'Busy']) {
+    const confirm = inArea(name).getByRole('button', { name: 'Confirm' })
+    await submitWithEnter(name, 'Note')
+    confirm.form.requestSubmit()
+    expect(confirm.disabled).toBe(true)
+  }
   expect(onSubmit).not.toHaveBeenCalled()
-  expect(forms[1].querySelector('input[type="radio"]:checked')).toBeNull()
+  expect(inArea('Empty').queryByRole('radio', { checked: true })).toBeNull()
 })

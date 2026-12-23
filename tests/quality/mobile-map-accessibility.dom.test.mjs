@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import {
   battleLossEstimates,
   setBattleLossEstimates,
@@ -13,19 +13,33 @@ import {
   setElementSize,
   setOverviewSize,
 } from './mobile-fixtures.mjs'
+import {
+  gameNavigation,
+  gameScene,
+  gameShell,
+  playerControls,
+  topBar,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 
 let env
 let root
+let scene
+let navigation
+let player
 
 beforeAll(async () => {
   vi.useFakeTimers()
   env = installMobileEnv({ language: 'fr' })
   await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
+  root = gameShell()
+  scene = gameScene(root)
+  navigation = gameNavigation(root)
+  player = playerControls(root)
   setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('.mobile-top'), 390, 48)
-  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(topBar(root), 390, 48)
+  setElementSize(navigation, 390, 56, 788, 0)
+  setElementSize(scene, 390, 620, 48, 0)
   setOverviewSize(240, 240, 48, 0)
   vi.advanceTimersByTime(500)
 })
@@ -40,7 +54,10 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('labels the English aerial view and restores hero centering after its receipt', () => {
+const overview = () =>
+  screen.queryByLabelText(/^(?:Vue d’ensemble|(?:Map|Town) overview)/u)
+
+it('labels the English aerial view and restores hero centering after its receipt', async () => {
   const command = env.runtime._vcmiMobileCommand
   const previousLanguage = localeSession.language
   try {
@@ -51,7 +68,7 @@ it('labels the English aerial view and restores hero centering after its receipt
     })
     expect(center.textContent).toBe('🗺️ Normal view')
     command.mockClear()
-    center.click()
+    await player.user.click(center)
     expect(command).toHaveBeenCalledExactlyOnceWith(87, 0, 0, 0, 0, 0)
     sendState({ ...sampleMapState, worldView: false }, env)
     expect(center.textContent).toBe('◎ Hero')
@@ -61,30 +78,45 @@ it('labels the English aerial view and restores hero centering after its receipt
   }
 })
 
-it('leaves overview keys alone until the map has a drawable region', () => {
-  const overview = root.querySelector('#mobile-overview')
+it('leaves overview keys alone until the map has a drawable region', async () => {
   const pointer = env.runtime._vcmiMobilePointer
-  const keydown = (key) => {
-    const event = new KeyboardEvent('keydown', {
-      key,
-      bubbles: true,
-      cancelable: true,
-    })
-    overview.dispatchEvent(event)
+  const pageKeys = vi.fn()
+  const pressOverviewKey = async (key) => {
+    overview().focus()
+    window.addEventListener('keydown', pageKeys, { capture: true })
+    await player.user.keyboard(`{${key}}`)
+    window.removeEventListener('keydown', pageKeys, { capture: true })
+    const [event] = pageKeys.mock.lastCall
     return event.defaultPrevented
   }
   sendState({ mode: 'menu' }, env)
   pointer.mockClear()
-  expect(keydown('ArrowRight')).toBe(false)
+  expect(overview()).toBeNull()
 
-  sendState({ ...sampleMapState, mapOverview: undefined }, env)
-  expect(keydown('Tab')).toBe(false)
-  expect(keydown('ArrowRight')).toBe(true)
+  sendState(sampleMapState, env)
+  env.runFrame(2300)
+  pointer.mockClear()
+  overview().focus()
+  setElementSize(scene, 844, 342, 48, 0)
+  vi.advanceTimersByTime(450)
+  sendState({ ...sampleMapState, mode: 'town' }, env)
+  expect(root.dataset.mode).toBe('town')
+  expect(await pressOverviewKey('ArrowRight')).toBe(false)
   expect(pointer).not.toHaveBeenCalled()
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState(sampleMapState, env)
+  env.runFrame(2350)
+  pointer.mockClear()
+  sendState({ ...sampleMapState, mapOverview: undefined })
+  expect(await pressOverviewKey('Tab')).toBe(false)
+  expect(await pressOverviewKey('ArrowRight')).toBe(true)
+  expect(pointer).not.toHaveBeenCalled()
+  env.runFrame(2400)
+  expect(overview()).toBeNull()
 
   sendState(sampleMapState, env)
   env.runFrame(2500)
-  expect(keydown('ArrowRight')).toBe(true)
+  expect(await pressOverviewKey('ArrowRight')).toBe(true)
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -92,8 +124,7 @@ it('leaves overview keys alone until the map has a drawable region', () => {
   )
 })
 
-it('ignores a tap in the minimap border and centers the playable region', () => {
-  const overview = root.querySelector('#mobile-overview')
+it('ignores a tap in the minimap border and centers the playable region', async () => {
   const pointer = env.runtime._vcmiMobilePointer
   const mapOverview = {
     ...sampleMapState.mapOverview,
@@ -102,28 +133,26 @@ it('ignores a tap in the minimap border and centers the playable region', () => 
   sendState({ ...sampleMapState, mapOverview }, env)
   pointer.mockClear()
 
-  const tap = (clientY) =>
-    overview.dispatchEvent(
-      new MouseEvent('pointerdown', { clientX: 120, clientY, bubbles: true }),
-    )
-  tap(54)
+  const finger = touchGestures(player.user, overview())
+  await finger.press(120, 54)
   expect(pointer).not.toHaveBeenCalled()
-  tap(168)
+  await finger.release(120, 54)
+  await finger.press(120, 168)
   expect(pointer).toHaveBeenCalledExactlyOnceWith(682, 74, 5)
+  await finger.release(120, 168)
 })
 
 it('keeps the map canvas and hero focus when changing battle loss estimates', () => {
   sendState(sampleMapState, env)
   const command = env.runtime._vcmiMobileCommand
-  const scene = root.querySelector('#mobile-scene')
-  const center = root.querySelector('[data-ui="center"]')
+  const center = player.button('Recentrer sur le héros')
   const preference = battleLossEstimates()
   center.focus()
   command.mockClear()
   try {
     setBattleLossEstimates(!preference)
     expect(battleLossEstimates()).toBe(!preference)
-    expect(root.querySelector('#mobile-scene')).toBe(scene)
+    expect(gameScene(root)).toBe(scene)
     expect(scene.getAttribute('aria-label')).toBe('Scène de jeu tactile')
     expect(document.activeElement).toBe(center)
     expect(command).not.toHaveBeenCalled()
@@ -132,23 +161,23 @@ it('keeps the map canvas and hero focus when changing battle loss estimates', ()
   }
 })
 
-it('explains an empty town list before opening the first town on the map', () => {
+it('explains an empty town list before opening the first town on the map', async () => {
   const command = env.runtime._vcmiMobileCommand
-  const towns = () => root.querySelector('[data-ui="towns"]')
+  const openTowns = () => player.choose(navigation, 'Villes')
+  const sheet = () => screen.queryByRole('dialog')
   const map = { ...sampleMapState, towns: undefined }
   sendState(map, env)
   command.mockClear()
-  towns().click()
+  await openTowns()
   expect(root.dataset.sheet).toBe('towns')
-  expect(root.querySelector('.sheet-body').textContent).toBe(
-    'Aucun élément disponible.',
-  )
+  expect(within(sheet()).getByText('Aucun élément disponible.')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await player.press('Fermer')
+  expect(sheet()).toBeNull()
 
   const [town] = sampleMapState.towns
   sendState({ ...map, towns: [town] }, env)
-  towns().click()
+  await openTowns()
   expect(command).toHaveBeenCalledExactlyOnceWith(5, town.index, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 })

@@ -1,7 +1,20 @@
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
-it('waits for the hero army snapshot before inspecting or managing a troop', () => {
+async function openArmy(panel) {
+  const player = playerControls(panel)
+  await player.press(/^Army · /u)
+  return {
+    click: player.user.click,
+    slot: () => player.button(/#1$|^(?:Archer|Pikeman) × /u),
+    inspect: () => player.button('🔍 Details'),
+    manage: () => player.button('Manage troop'),
+    upgrade: () => player.button('Upgrade all'),
+  }
+}
+
+it('waits for the hero army snapshot before inspecting or managing a troop', async () => {
   const { panel, equipment, command, onManage, onUpgradeAll } =
     setupArmyEquipment('en')
   const hero = {
@@ -9,18 +22,14 @@ it('waits for the hero army snapshot before inspecting or managing a troop', () 
     turn: true,
     heroWindow: { id: 21, name: 'Orrin', owned: true },
   }
-  const slot = () => panel.querySelector('[data-army-slot="0"]')
-  const inspect = () => panel.querySelector('[data-hero-army-details]')
-  const manage = () => panel.querySelector('[data-hero-manage-troops]')
-  const upgrade = () => panel.querySelector('[data-hero-upgrade-all]')
 
   equipment.update(hero)
-  panel.querySelector('[data-hero-tab="army"]').click()
+  const { click, slot, inspect, manage, upgrade } = await openArmy(panel)
   expect(slot().ariaLabel).toBe('Empty slot #1')
   expect(inspect().disabled).toBe(true)
   expect(manage().disabled).toBe(true)
   expect(upgrade().disabled).toBe(true)
-  slot().click()
+  await click(slot())
   expect(slot().ariaPressed).toBe('false')
   expect(command).not.toHaveBeenCalled()
   expect(onManage).not.toHaveBeenCalled()
@@ -31,14 +40,14 @@ it('waits for the hero army snapshot before inspecting or managing a troop', () 
     armies: [{ id: 21, slots: [{ id: 2, name: 'Archer', count: 4 }] }],
   })
   expect(slot().ariaLabel).toBe('Archer × 4')
-  slot().click()
-  manage().click()
-  inspect().click()
+  await click(slot())
+  await click(manage())
+  await click(inspect())
   expect(onManage).toHaveBeenCalledExactlyOnceWith(21, 0)
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
 })
 
-it('waits for the right army when a different hero has the same name', () => {
+it('waits for the right army when a different hero has the same name', async () => {
   const { panel, equipment, command, onManage, onUpgradeAll } =
     setupArmyEquipment('en')
   const archer = { id: 2, name: 'Archer', count: 4 }
@@ -51,25 +60,21 @@ it('waits for the right army when a different hero has the same name', () => {
     heroWindow: { id: 21, name: 'Orrin', owned: true },
     armies: [otherArmy],
   }
-  const slot = () => panel.querySelector('[data-army-slot="0"]')
-  const inspect = () => panel.querySelector('[data-hero-army-details]')
-  const manage = () => panel.querySelector('[data-hero-manage-troops]')
-  const upgrade = () => panel.querySelector('[data-hero-upgrade-all]')
 
   equipment.update(state)
-  panel.querySelector('[data-hero-tab="army"]').click()
+  const { click, slot, inspect, manage, upgrade } = await openArmy(panel)
   expect(slot().ariaLabel).toBe('Empty slot #1')
-  slot().click()
+  await click(slot())
   expect(inspect().disabled).toBe(true)
   expect(manage().disabled).toBe(true)
   expect(upgrade().disabled).toBe(true)
 
   equipment.update({ ...state, armies: [otherArmy, ownerArmy] })
   expect(slot().ariaLabel).toBe('Pikeman × 8')
-  slot().click()
-  inspect().click()
-  manage().click()
-  upgrade().click()
+  await click(slot())
+  await click(inspect())
+  await click(manage())
+  await click(upgrade())
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
   expect(onManage).toHaveBeenCalledExactlyOnceWith(21, 0)
   expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(21)

@@ -298,8 +298,8 @@
   "web/mobile.mjs": {
     "current": "ff33448a5b9b603d5ee499cdaecb4284a044c4db06b89939df34f08ab8a7ff36",
     "previous": [
-      "7d2befcef30bc63fbe5d1a0f87f2c382f554d86cd60b57eaae7e8039fb773cf1",
       "612d86e3bc310644647d2218688d246bd8e6f268fc1788805b8d5b9cee3fdec9",
+      "7d2befcef30bc63fbe5d1a0f87f2c382f554d86cd60b57eaae7e8039fb773cf1",
       "7724c32afb55f74a864b3e6fcc6c8241cd97b82b18038ae74a01a57ed6421bc2",
       "25f134c71cb510d390d6e48bb62b235df997dca39773c87e2490da1da6a7d57e",
       "58ac25e2510cff39c22a3e1420dc682c888b131032dedb3b437a6a172956ee4f",
@@ -1335,6 +1335,12 @@
     "current": "18533f24a7836cbba4912907dcf210f6f8c886f81540fe39af9326b400f7d38a",
     "previous": [
       "ac1b9623a38b9d7eb85efa72dff610d90f90282a7cbff6767b8ca6109a33ce7b"
+    ]
+  },
+  "web/ui/menu.mjs": {
+    "current": "59909f8932a3b700650f909ad38d74adcef6d51ebe027fa7dd39f4ac118b2800",
+    "previous": [
+      "02415998c778006b4b483d620ad0792feba85ee8aebd0171b3dd38305d197dea"
     ]
   }
 }

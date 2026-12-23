@@ -1,4 +1,4 @@
-import { within } from 'storybook/test'
+import { userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { renderMarkup, restoreMovedActions } from '../../web/ui/render.mjs'
 import {
@@ -16,6 +16,9 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const inside = (area, name) => within(area).queryByRole('button', { name })
+const moreIn = (area) => inside(area, /More actions|Autres actions/u)
+
 it('restores moved MUI action nodes and removes orphan docks during renderMarkup', () => {
   const root = document.createElement('section')
   const external = document.createElement('div')
@@ -25,8 +28,8 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
     root,
     '<header><button data-ui-header-close="true">X</button></header><div class="slot"><button class="a">A</button><button class="b">B</button></div><footer></footer>',
   )
-  const firstBtn = root.querySelector('.a')
-  const secondBtn = root.querySelector('.b')
+  const firstBtn = inside(root, 'A')
+  const secondBtn = inside(root, 'B')
   const wrapper = document.createElement('div')
   root.append(wrapper)
   wrapper.append(firstBtn)
@@ -36,8 +39,8 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
     '<div class="slot"><button class="a">A</button><button class="b">B</button></div>',
     { stable: true },
   )
-  wrapper.append(root.querySelector('.a'))
-  root.querySelector('.b').remove()
+  wrapper.append(inside(root, 'A'))
+  inside(root, 'B').remove()
 
   const orphanClose = document.createElement('span')
   orphanClose.setAttribute('data-ui-header-close', 'true')
@@ -53,7 +56,9 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
     '<div class="slot"><button class="a">A</button><button class="b">B</button></div>',
     { stable: true },
   )
-  expect(root.querySelector('[data-ui-header-close]')).toBeNull()
+  expect(orphanClose.isConnected).toBe(false)
+  expect(orphanDock.isConnected).toBe(false)
+  expect(inside(root, 'X')).toBeNull()
 
   const otherRoot = document.createElement('section')
   document.body.append(otherRoot)
@@ -61,8 +66,8 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
     otherRoot,
     '<div class="wrap"><button class="x">X</button><button class="y">Y</button></div>',
   )
-  const movedX = otherRoot.querySelector('.x')
-  const movedY = otherRoot.querySelector('.y')
+  const movedX = inside(otherRoot, 'X')
+  const movedY = inside(otherRoot, 'Y')
   const inner = document.createElement('div')
   inner.append(movedX)
   external.append(inner)
@@ -74,7 +79,7 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
   expect(secondBtn).toBeTruthy()
 })
 
-it('manages action dock overflow menus, groups, replacement and restoration', () => {
+it('manages action dock overflow menus, groups, replacement and restoration', async () => {
   useActionDock(null)
   const unusedDock = document.createElement('div')
   closeActionDockMenu(unusedDock)
@@ -99,8 +104,7 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   document.body.append(dock)
 
   useActionDock(dock, { limit: 2, surface: 'panel' })
-  const overflowTrigger = () =>
-    within(dock).queryByRole('button', { name: /More actions|Autres actions/ })
+  const overflowTrigger = () => moreIn(dock)
   const moreBtn = overflowTrigger()
   expect(moreBtn.hidden).toBe(false)
   expect(midOne.getAttribute('role')).toBe('menuitem')
@@ -112,7 +116,7 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   expect(midOne.parentElement).toBe(dock)
   expect(midOne.getAttribute('role')).toBeNull()
 
-  moreBtn.click()
+  await userEvent.click(moreBtn)
   expect(moreBtn.getAttribute('aria-expanded')).toBe('true')
   useActionDock(dock, { overflow: false })
   expect(moreBtn.isConnected).toBe(false)
@@ -145,7 +149,7 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   closeActionDockMenu(plainDock)
   btnThree.remove()
   useActionDock(plainDock, { limit: 1 })
-  expect(plainDock.querySelector('.ui-overflow-trigger')).toBeTruthy()
+  expect(moreIn(plainDock)).toBeTruthy()
 })
 
 it('applies battle controls action docks only in battle mode and without target picker', () => {
@@ -179,8 +183,8 @@ it('applies battle controls action docks only in battle mode and without target 
   root.append(nav, team)
   document.body.append(root)
   useBattleControls(root)
-  expect(nav.querySelector('.ui-overflow-trigger')).toBeTruthy()
-  expect(team.querySelector('.ui-overflow-trigger')).toBeTruthy()
+  expect(moreIn(nav)).toBeTruthy()
+  expect(moreIn(team)).toBeTruthy()
 
   const picker = document.createElement('div')
   picker.className = 'target-picker-head'

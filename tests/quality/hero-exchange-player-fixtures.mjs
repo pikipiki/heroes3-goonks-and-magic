@@ -57,7 +57,7 @@ export function playExchange(state, language = 'fr') {
   const action = (name) => {
     const opened = area.queryByRole('menu')
     return (
-      opened && within(opened).queryByRole('button', { name: labels[name] })
+      opened && within(opened).queryByRole('menuitem', { name: labels[name] })
     )
   }
   return {
