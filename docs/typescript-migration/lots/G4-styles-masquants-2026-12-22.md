@@ -270,3 +270,5 @@ Les deux lots de parcours sont réunis avec un seul auxiliaire, `engine-bridge-f
 Les 117 parcours orphelins en échec sont triés avec leur preuve, sans suppression. Le tri relève trois défauts d’affichage réels : ressources serrées à 320 px, barre d’actions coupée sur une carte sans héros et libellés de réglages étroits.
 
 Six de ces parcours, encore utiles au joueur, sont réécrits par des actions visibles : marché, fiche créature, commandes en paysage, langues, villes et progression.
+
+Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.

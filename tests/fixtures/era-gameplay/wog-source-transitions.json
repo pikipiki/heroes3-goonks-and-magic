@@ -1242,5 +1242,11 @@
     "previous": [
       "9847cfa54d321e61b29127c4e9feab879842a3acec4e6a03765f23bf22b47569"
     ]
+  },
+  "web/mobile-press.mjs": {
+    "current": "c4988d18e02805d2055b4bca02cbd8fda3f6696c9ea61a8cad6436ef5bc76e98",
+    "previous": [
+      "c314b452ff3d609a00d9fb1789153172300d77c3d3b5f22ef4a2b0e16b8c6c28"
+    ]
   }
 }

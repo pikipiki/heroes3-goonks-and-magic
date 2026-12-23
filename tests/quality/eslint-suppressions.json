@@ -7768,20 +7768,6 @@
       "count": 49
     }
   },
-  "work/browser-tests/mobile-wake-review-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 14
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
-    }
-  },
   "work/browser-tests/modal-inventory-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 5

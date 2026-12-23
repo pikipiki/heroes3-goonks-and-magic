@@ -2293,6 +2293,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/touch-ghost-focus.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-interactions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3103,6 +3108,11 @@
   "work/browser-tests/campaign-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/cave-builder-opening-e2e.mjs": {
+    "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md (manual journey); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/cave-builder-qualification-states.mjs": {

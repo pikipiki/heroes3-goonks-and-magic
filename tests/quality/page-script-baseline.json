@@ -81,7 +81,6 @@
   "work/browser-tests/mobile-upgrade-states.mjs": 2,
   "work/browser-tests/mobile-variant-fixture.mjs": 5,
   "work/browser-tests/mobile-visual-refinement-e2e.mjs": 3,
-  "work/browser-tests/mobile-wake-review-e2e.mjs": 3,
   "work/browser-tests/modal-landscape-e2e.mjs": 1,
   "work/browser-tests/modal-rail-chrome-e2e.mjs": 1,
   "work/browser-tests/native-battle-layout-e2e.mjs": 3,

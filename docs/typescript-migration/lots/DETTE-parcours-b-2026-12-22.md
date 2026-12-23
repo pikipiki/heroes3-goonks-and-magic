@@ -89,7 +89,7 @@ Les tests de liaison sont verts (102). `wog-options-components` et `mithril-info
 
 ## Orphelins remis en état
 
-Six parcours « encore utiles » du tri sont réécrits, soit 53 contournements et 9 attentes fixes en moins. Ils échouaient au départ ; leur attente suit maintenant l'écran actuel, dans Chromium et WebKit.
+Sept parcours « encore utiles » du tri sont réécrits, soit 67 contournements et 13 attentes fixes en moins. Ils échouaient au départ ; leur attente suit maintenant l'écran actuel, dans Chromium et WebKit.
 
 | Parcours | Avant | Ce qui change |
 | --- | --- | --- |
@@ -99,10 +99,23 @@ Six parcours « encore utiles » du tri sont réécrits, soit 53 contournements 
 | `language-matrix` | 8 / 2 | Les 58 états d'écran, les rubriques du héros, les vues de la guilde et trois pages du menu sont lus dans l'arbre accessible, en deux langues et deux orientations. Les sous-états ouverts par sélecteur CSS (constructeur, Mithril, arbre du commandant, scission) ne sont vus que fermés. |
 | `all-towns-portrait-webkit` | 5 / 1 | Neuf villes, deux langues, quatre tailles et deux navigateurs au lieu d'un : noms complets, 44 px, aucun recouvrement, un seul ordre par appui, même place dans les deux langues. Les bâtiments restent affichés en paysage, l'ancien parcours les voulait masqués. |
 | `progression-layout` | 11 / 0 | Tour d'émeraude et équipement des troupes sur sept tailles : achat bloqué tant que le moteur n'a pas confirmé le choix, actions fixes appuyables, mêmes éléments et même place après 40 mises à jour. Le compte des nœuds remplacés et la largeur défilante n'ont pas d'équivalent accessible. |
+| `mobile-wake-review` | 14 / 4 | Refus de la taverne, récompense du coffre, compétence du commandant après un réveil simulé et page des codes, sur cinq tailles. L'encoche simulée et la taille des icônes du commandant ne sont plus vérifiées : l'écran propose maintenant une liste. La salle de recrutement et la fiche du héros ne sont pas reprises ici. |
 
-Trois passages verts de suite dans les deux navigateurs pour chacun. Contre-épreuves, toutes détectées : quantité décalée de 9 px au marché, prix non payable ignoré, placement des bâtiments sans espacement, libellé français dans le marché anglais, barre d'actions descendue de 30 px en paysage, achat permis avant la réponse du moteur, propositions recréées à chaque mise à jour. Une première contre-épreuve du paysage n'était pas vue, car le parcours faisait défiler la page vers la commande : il ne le fait plus que pour le bouton Rumeur.
+Trois passages verts de suite dans les deux navigateurs pour chacun. Contre-épreuves, toutes détectées : quantité décalée de 9 px au marché, prix non payable ignoré, placement des bâtiments sans espacement, libellé français dans le marché anglais, barre d'actions descendue de 30 px en paysage, achat permis avant la réponse du moteur, propositions recréées à chaque mise à jour, récompenses du coffre sorties de l'écran, recrutement refusé rendu actif. Une première contre-épreuve du paysage n'était pas vue, car le parcours faisait défiler la page vers la commande : il ne le fait plus que pour le bouton Rumeur.
 
 `town-buildings-readable` reste à réécrire pour les légendes coupées et les dessins ; les zones d'appui et les noms sont repris ci-dessus.
+
+## Bâtisseur ouvert avec un défilement
+
+Le bouton s'active dès que le doigt se lève et l'écran s'ouvre. Le navigateur émule ensuite un `mousedown` au même endroit : il mettait au focus le bouton « Démolir » arrivé sous le doigt, et WebKit faisait défiler la liste pour le montrer entier. Le délai entre les deux explique la variation d'une exécution à l'autre. Le clic émulé était déjà bloqué : aucune démolition n'était choisie. Le focus d'ouverture et la capture ne sont pas en cause.
+
+`web/mobile-press.mjs` refuse maintenant ce `mousedown` lorsqu'il vise un autre élément que le bouton appuyé. La règle vaut pour tous les écrans de jeu.
+
+- `tests/quality/touch-ghost-focus.dom.test.mjs` : échoue sans la correction, et vérifie qu'un appui normal met toujours au focus son bouton. Module à 100 % sur les quatre mesures.
+- `work/browser-tests/cave-builder-opening-e2e.mjs` : dix ouvertures identiques par taille (320, 568, 716) et par langue, dans Chromium et WebKit. Échoue sans la correction à 716 × 279 (première ligne à -19 px). Ce parcours n'est pas encore appelé par la CI.
+- Matrice WebKit avec et sans la correction : 696 captures, trois différentes, toutes du bâtisseur (568 en, 716 fr et en).
+
+Non vérifié sur un iPhone réel.
 
 ## Tri des parcours orphelins en échec
 
@@ -176,7 +189,7 @@ Trois passages verts de suite dans les deux navigateurs pour chacun. Contre-épr
 | `mobile-rotation` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `mobile-viewport` (DOM) | serveur fixe |
 | `mobile-settings-icons` | périmé, remplacé par `game-menu-settings` (DOM), `material-screen-matrix` | réglage de déplacement remplacé `9e79c4ba` |
 | `mobile-visual-refinement` | encore utile, à réécrire | une carte de choix du salon sort du cadre d’accessibilité mesuré ; cause non établie |
-| `mobile-wake-review` | encore utile, à réécrire | encoche simulée par une règle `!important` ; le recouvrement signalé ne se reproduit pas dans la vraie page |
+| `mobile-wake-review` | encore utile, réécrit | encoche simulée par une règle `!important` ; le recouvrement signalé ne se reproduit pas dans la vraie page |
 | `modal-inventory` | périmé, remplacé par `modal-boundary` (hors CI), `ui-modal-boundary-paths` (DOM) | fermeture propre à l’inventaire remplacée par la fenêtre commune `70b6f8bf` |
 | `modal-landscape` | périmé, remplacé par `modal-boundary` (hors CI), `material-screen-matrix` | menu plus long et défilant depuis `bb60ad61` |
 | `modal-rail-chrome` | périmé, remplacé par `ui-rail-chrome` (DOM), `header-close-control` (hors CI) | bandeau refait `475abd4e`, `51663d7c`, `b3e5af32` |
