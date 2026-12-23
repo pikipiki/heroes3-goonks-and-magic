@@ -518,4 +518,5 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **« Autoriser la triche » :** à chaque changement du salon, `CLobbyScreen::updateAfterStateChange` remettait la préférence enregistrée et annulait le choix de l’hôte. Elle n’est plus appliquée qu’à l’ouverture du salon.
 - **Moteur :** archive `0.4.324-artifact-return-lobby-cheats`, compilée en natif sans Docker. Aucun changement du format d’enregistrement ni de `MobileBridge.cpp`.
 - **Preuves :** `hero-growth-native-e2e` et `online-room-native-e2e` échouent avec le moteur 0.4.323 et passent avec le 0.4.324, dans Chromium et WebKit.
-- **Instabilité antérieure, non corrigée :** `map-services-native-e2e` échoue parfois sous forte charge dans Chromium, « Move » restant grisé pendant une marche. Vu avec les deux moteurs : 2 essais sur 21 avec le 0.4.324, 1 sur 12 avec le 0.4.323. Cause non établie.
+- **Marche instable de `map-services-native-e2e` :** elle vient du parcours, pas du moteur. Elle est corrigée sur `quality/agent-map-services-20261223`.
+- **Chemins du Mac :** le wasm contenait les dossiers de compilation, avec le nom d’utilisateur dans le 0.4.323. `build-engine.sh` les remplace par des chemins relatifs et `pack-engine.mjs` refuse une archive qui en contient.

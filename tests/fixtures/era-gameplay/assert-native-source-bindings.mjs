@@ -11,7 +11,7 @@ const archiveUpgrade = {
   current:
     'outputs/vcmi-wasm-goonk-0.4.324-artifact-return-lobby-cheats-engine.tar.gz',
   archiveSha256:
-    'd38d04afba4cdf98e4609dad5a169369c98d21f2f5eb761fa939488e319cc003',
+    '1c301d76eb806dd174ac460ab2055a619e83493b236095e295f41b3e4edcd568',
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
