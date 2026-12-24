@@ -1787,3 +1787,9 @@ Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont �
 - **Seul écart voulu :** la liste a le rôle `group`, nécessaire pour que son nom soit annoncé.
 - **Reste :** contrôle complet, pull request, puis attente de lancement, menu d’accueil et salon.
 - **Prochaine action :** ouvrir la pull request, puis lancer le contrôle complet après la publication du moteur.
+
+### Corrections après le contrôle 51683137224, 25 décembre, 0 h 40
+
+- **En-tête resté à l’écran :** quand la liste s’ouvrait juste après l’écran des cartes ou des sauvegardes, l’ancien en-tête restait sous le nouveau. La mise en page l’avait déplacé, et React ne le retirait plus. `renderScreen` libère maintenant l’écran précédent, comme `renderMarkup`. Un test échoue sans la correction. Mes 72 captures partaient d’un écran neuf et ne voyaient pas ce défaut.
+- **Couverture :** le réglage de Vitest est dans `tests/quality/vitest-settings.mjs`, mesuré par un test ordinaire. `vitest.config.mjs` ne fait que le réexporter. Une branche de `check-ui-components` manquait de test.
+- **Combat rejoué dans une partie hébergée :** le parcours a signalé une fois un ordre envoyé trop tôt au moteur. À vérifier au prochain contrôle.

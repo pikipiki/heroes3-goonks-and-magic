@@ -49,6 +49,20 @@ it('reports a malformed catalogue and keeps the last valid one', () => {
   ])
 })
 
+it('removes the header that another screen moved out of its place', () => {
+  renderMarkup(
+    menu,
+    '<div class="lobby-scroll"><header><h1>Ton aventure</h1></header></div>',
+  )
+  menu.prepend(view().getByRole('banner'))
+  catalogue.update({ campaigns })
+  expect(
+    view()
+      .getAllByRole('heading')
+      .map((item) => item.textContent),
+  ).toEqual(['Campagnes'])
+})
+
 it('gives the menu back to the other screens and returns to the list', () => {
   catalogue.update({ campaigns })
   menu.dataset.kind = 'menu'

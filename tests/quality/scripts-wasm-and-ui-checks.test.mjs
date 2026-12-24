@@ -186,6 +186,15 @@ it('detects UI library, MUI-only, native action and !important violations', () =
   expect(
     requiresUiLibrary('web/ui/helper.mjs', 'root.innerHTML = "<button>"'),
   ).toBe(false)
+  const page =
+    "import { List } from '../containers/List'\nexport const Page = () => <List />"
+  expect(requiresUiLibrary('src/pages/Page.tsx', page)).toBe(false)
+  expect(requiresUiLibrary('src/pages/Page.tsx', `${page} <p>`)).toBe(true)
+  expect(requiresUiLibrary('src/pages/Page.test.tsx', '<Page />')).toBe(false)
+  expect(requiresUiLibrary('web/page.jsx', page)).toBe(false)
+  expect(
+    requiresUiLibrary('src/providers/Scene.tsx', '<Scene.Provider />'),
+  ).toBe(false)
   expect(
     importsUiLibrary(
       "import { createUIElement } from './ui/material-components.mjs'",

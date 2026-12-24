@@ -6883,6 +6883,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/vitest-settings.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/vitest.config.mjs:1 (export); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/vitest-settings.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/vitest-sharp-stub.mjs": {
     "evidence": "tests/quality/vitest.config.mjs:44 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6904,8 +6915,8 @@
     "role": "active_test"
   },
   "tests/quality/vitest.config.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:10-12 (Vitest default config), tests/quality/vitest.config.mjs (projects and coverage); classification evidence, execution proof separate",
+    "control": "facade",
+    "evidence": "tests/quality/vitest-settings.test.mjs",
     "owner": "quality",
     "role": "active_tool"
   },
