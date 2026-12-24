@@ -65,6 +65,8 @@ inline void refill(CGameHandler & handler, bool firstDay)
 				packet.state["stocks"][key].Integer() = firstDay ? 2 : std::min(stock(world, *town, artifact) + 2, 150);
 		}
 	}
+	if(!packet.state.isStruct())
+		return;
 	handler.sendAndApply(packet);
 }
 }

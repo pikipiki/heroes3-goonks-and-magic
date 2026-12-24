@@ -1276,3 +1276,14 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** contrôle complet 51588361791 vert, 43 tâches sur 43, sur `0561a1d3`. 130 comparaisons identiques à la version en ligne. `lobby-choices` est identique après sa correction.
 - **Reste :** lots 10 A, 15, 16 et 17. Sur l'iPhone simulé de GitHub, un premier appui se perd aussi sur la version en ligne d'avant ce lot. La cause est à trouver.
 - **Prochaine action :** vérifier la publication Pages, les fichiers servis et un vrai démarrage.
+
+### 24 décembre 2026 : moteur 0.4.334, départ avec plusieurs machines de guerre
+
+- **Défaut :** avec l'option WoG « Plusieurs exemplaires de machines de guerre », la partie restait sur « Chargement de l'aventure… » quand la carte n'avait au départ ni ville vendant des machines, ni fabrique. C'était le cas de « Goonks — Trésors de WoG » et de « Dogs Of War ».
+- **Cause :** `refill` envoyait un état vide au premier jour. Le moteur refuse un état qui n'est pas un objet et lève une exception.
+- **Correction :** `EraWarMachineFleetRuntime.h` n'envoie rien quand il n'y a aucun stock. `stock` donne alors la valeur par défaut. Compilation native, sans Docker.
+- **Archive :** seuls `vcmiclient.wasm` et `vcmiclient.js` changent par rapport au 0.4.333.
+- **Preuves :** `war-machine-fleet-start-native-e2e.mjs` échoue avec le 0.4.333 et passe avec le 0.4.334 dans Chromium. Les deux cartes s'ouvrent aussi avec les 92 options activées. `pnpm test` : 983 réussis, 55 ignorés, aucun échec.
+- **Migration :** aucun module TypeScript modifié, les lots en cours gardent leur position.
+- **Reste :** WebKit n'a pas été essayé sur ce départ.
+- **Prochaine action :** contrôle complet GitHub, puis publication et vérification du moteur en ligne.
