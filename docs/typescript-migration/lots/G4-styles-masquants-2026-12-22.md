@@ -1647,3 +1647,18 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 1 080 liaisons bonnes, 535 tests de preuve verts, 2 754 tests Vitest verts. Tous les modules mesurés sous `web/` sont complets, fonctions comprises.
 - **Prochaine action :** relancer le contrôle complet de cette branche et publier les lots 20 et 22 à 29, dont le contrôle 51646803744 est vert.
 
+### Publication des lots 20 et 22 à 29, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `4c716c7e`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51646803744), dont `source127`. Un parcours hors ligne sous WebKit avait échoué au premier passage, car une page ne s’était pas ouverte en 30 secondes. Il est vert au second, sans changement du code, et réussit 113 fois sur 113 en local.
+- **Reste :** la publication Pages, les fichiers servis, un vrai démarrage, puis l’essai sur iPhone simulé.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit.
+
+### Publication de la porte du moteur, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `78ec96cb`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51655524529). « part 3 classic » avait échoué au premier passage sur un message de l’ordinateur adverse, qui abandonnait un trajet impossible. Elle est verte au second, sans changement du code.
+- **Essai iPhone :** l’exécution 51661617521 n’a pas démarré, faute de machine Mac libre chez GitHub. Elle est relancée. Cette publication apporte l’outil d’essai corrigé.
+- **Reste :** la publication Pages, les fichiers servis et un vrai démarrage.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit, puis réunir le découpage de `mobile.mjs`.
+
