@@ -920,3 +920,20 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Laissés en `.mjs` :** `ui/scroll-anchor`, `hosting-bootstrap` et `download-fetch`, pour les raisons données dans la fiche P04-fg.
 - **Prochaine action :** contrôle complet avec le troisième lot si le deuxième passe.
 - **Test de sauvegarde automatique :** réécrit avec les écouteurs enregistrés, sans événement synthétique ajouté. `web/autosave.mjs` reste couvert à 100 %.
+
+### 24 décembre 2026 : moteur 0.4.333, une nouvelle aventure après avoir quitté un combat
+
+- **Défaut :** quitter une partie juste après un combat, puis lancer une aventure sans recharger la page, restait bloqué sur « Preparing your game ». Il touchait aussi les parties locales. Il dépendait du moment du départ, pas du mode en ligne.
+- **Cause :** le fil réseau du moteur attend la fin d’une animation de la carte, par exemple le monstre vaincu qui s’efface. Le retour au menu détruisait la carte sans réveiller ce fil. Il ne traitait plus rien, donc la connexion suivante n’aboutissait jamais.
+- **Correction :** avant de détruire la partie, `CServerHandler` réveille les attentes d’animation et de dialogue, puis attend que le fil réseau ait quitté le paquet en cours. Ce fil reste en vie pour la partie suivante. `ConditionalWait` tient compte d’un arrêt demandé avant l’attente.
+- **Preuves :** `leave-after-battle-native-e2e.mjs` échoue avec le 0.4.332 et passe avec le 0.4.333 dans Chromium et WebKit. Onze autres départs passent aussi dans les deux : pendant la marche, résultat ouvert, en combat et en fin de tour.
+- **Essais :** les étapes communes avec `battle-replay-native-e2e.mjs` sont dans `quick-battle-steps.mjs`.
+- **Prochaine action :** relire `quality/agent-retour-local-20261224`, puis la qualifier avec le moteur 0.4.333.
+
+### Moteur 0.4.333 réuni au quatrième lot, 24 décembre 2026
+
+- **Défaut corrigé :** partir au menu pendant une animation de la carte, juste après un combat, bloquait l’aventure suivante sur « Preparing your game… ». Le défaut touchait aussi les parties locales.
+- **Relecture :** l’attente se fait sous le verrou de l’interface et le paquet en cours se termine avant la destruction de la partie.
+- **À vérifier par le contrôle complet :** `campaign-journey` (groupe `combat-1`), non joué sur le Mac.
+- **Limite :** quitter pendant que l’ordinateur calcule son coup peut attendre la fin de ce calcul, durée non mesurée.
+- **Prochaine action :** contrôle complet de la branche `quality/lot-4-20261224`, après la publication du deuxième lot.

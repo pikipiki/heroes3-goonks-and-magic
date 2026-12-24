@@ -88,8 +88,18 @@ public:
 
 	void requestTermination()
 	{
-		isTerminating = true;
-		setFree();
+		{
+			std::unique_lock lock(mx);
+			isTerminating = true;
+			isBusyValue = false;
+		}
+		cond.notify_all();
+	}
+
+	bool isTerminationRequested()
+	{
+		std::unique_lock lock(mx);
+		return isTerminating;
 	}
 
 	bool isBusy()
@@ -101,7 +111,7 @@ public:
 	void waitWhileBusy()
 	{
 		std::unique_lock un(mx);
-		cond.wait(un, [this](){ return !isBusyValue;});
+		cond.wait(un, [this](){ return isTerminating || !isBusyValue;});
 
 		if (isTerminating)
 			throw TerminationRequestedException();

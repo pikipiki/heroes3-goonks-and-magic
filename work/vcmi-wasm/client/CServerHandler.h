@@ -114,12 +114,15 @@ class CServerHandler final : public IServerAPI, public LobbyInfo, public INetwor
 
 	std::string hostedAIKey;
 	std::mutex headlessNetworkMutex;
+	std::condition_variable_any packetHandled;
+	bool handlingPacket = false;
 	std::thread threadNetwork;
 
 	std::atomic<EClientState> state;
 
 	void threadRunNetwork();
 	void waitForServerShutdown();
+	void stopHandlingPackets();
 
 	void onPacketReceived(const NetworkConnectionPtr &, const std::vector<std::byte> & message) override;
 	void onConnectionFailed(const std::string & errorMessage) override;

@@ -4321,6 +4321,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/leave-after-battle-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/libopfs-bridge-absolute-mount.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:30 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4824,6 +4829,11 @@
   "work/browser-tests/qualify-town-transfer.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/quick-battle-steps.mjs": {
+    "evidence": "work/browser-tests/battle-replay-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/random-map-towns-e2e.mjs": {
