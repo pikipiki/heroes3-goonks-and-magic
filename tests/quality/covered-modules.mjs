@@ -100,6 +100,7 @@ export const coveredModules = [
   'web/audio-recovery.mjs',
   'web/autosave.mjs',
   'web/back-buttons.mjs',
+  'web/battle-action-paint.mjs',
   'web/battle-action.mjs',
   'web/battle-autocombat.mjs',
   'web/battle-controls.mjs',

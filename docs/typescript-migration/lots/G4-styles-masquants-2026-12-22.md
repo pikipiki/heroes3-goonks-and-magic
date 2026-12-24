@@ -1001,7 +1001,7 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 ### 24 décembre 2026 : P04-i, attentes gardées en mémoire
 
-- **Delta :** nouveau module `timed-wait`, utilisé par `download-fetch`, `offline-release`, `hosted-match-request` et `action-feedback`. Les trois derniers ont une source `.mts` et n’utilisent plus `setTimeout`.
-- **Validations :** 15 132 comparaisons sans différence sur les trois modules convertis, couverture de 100 %, mise à jour hors ligne rejouée dans Chromium et WebKit.
+- **Delta :** nouveau module `timed-wait`, utilisé par `download-fetch`, `offline-release`, `hosted-match-request` et `action-feedback`. Les trois derniers ont une source `.mts` et n’utilisent plus `setTimeout`. `battle-director`, son dessin `battle-action-paint` et `scenario-preview` sont aussi convertis.
+- **Validations :** 57 161 comparaisons sans différence sur les modules convertis, couverture de 100 %, mise à jour hors ligne rejouée dans Chromium et WebKit.
 - **Reste :** `town-building-menu` garde son attente fragile, car son empreinte est contrôlée par la preuve native `source127`. Détails dans la [fiche P04-i](P04-i-2026-12-24.md).
-- **Prochaine action :** convertir `battle-director`, `scenario-preview`, `temporary-assets` et `asset-cache` sur la même branche.
+- **Prochaine action :** convertir `temporary-assets` et `asset-cache` sur la même branche.

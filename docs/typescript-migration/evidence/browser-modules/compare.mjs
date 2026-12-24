@@ -59,8 +59,10 @@ function prepareCandidate() {
   })
 }
 
-const load = (side, name) =>
-  import(pathToFileURL(join(sides[side], 'web', `${name}.mjs`)).href)
+const addressOf = (side, name) =>
+  pathToFileURL(join(sides[side], 'web', `${name}.mjs`)).href
+
+const load = (side, name) => import(addressOf(side, name))
 
 const minified = (side, name) =>
   transformSync(readFileSync(join(sides[side], 'web', `${name}.mjs`), 'utf8'), {
@@ -77,9 +79,9 @@ const show = (value) =>
     breakLength: Infinity,
   })
 
-async function outcome(action, module) {
+async function outcome(action, module, address) {
   try {
-    return show(await action(module))
+    return show(await action(module, address))
   } catch (error) {
     return `throws ${error.name}: ${error.message} ${error.code}`
   }
@@ -105,8 +107,8 @@ async function compare(name) {
   let refused = 0
   for (const [label, action] of cases()) {
     checked++
-    const expected = await outcome(action, before)
-    const actual = await outcome(action, after)
+    const expected = await outcome(action, before, addressOf('before', name))
+    const actual = await outcome(action, after, addressOf('after', name))
     if (expected.startsWith('throws ')) refused++
     if (expected !== actual) differences.push({ label, expected, actual })
   }

@@ -46,6 +46,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `download-fetch` : seuls les échecs passagers d’une lecture sont retentés. Un refus définitif du serveur reste visible.
 - `timed-wait` : le signal d’attente est gardé dans le module, car WebKit peut perdre un signal que rien ne référence.
 - `hosted-match-request` : l’hébergeur peut renvoyer une erreur de passerelle ou retenir la première demande pendant son réveil. À réserver aux lectures et aux demandes que le serveur peut recevoir deux fois sans risque.
+- `scenario-preview` : les vignettes encodées du catalogue sont lues pendant l’ouverture du salon. Chaque image paresseuse se décode elle-même, pour ne pas garder des centaines d’images décodées en mémoire.
 - `castle-hd-portraits-data` et `faction-hd-portraits-data` : dans chaque planche, les créatures suivent l’ordre du recrutement, évolutions comprises. Les planches de faction ont trois colonnes. Celles du huitième niveau montrent la créature puis son évolution.
 - `goonk-hd-portraits` : les planches Goonk sont chargées au démarrage. Celles des autres factions le sont à la demande.
 - `spell-icons` : les icônes décodées restent en mémoire entre deux ouvertures du livre.

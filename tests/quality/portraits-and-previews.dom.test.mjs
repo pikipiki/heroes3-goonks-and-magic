@@ -227,3 +227,31 @@ it('handles empty, pre-cached and failed preview catalogue fetches cleanly', asy
   const offlineMod = await import('../../web/scenario-preview.mjs')
   expect(await offlineMod.warmScenarioPreviews()).toBe(false)
 })
+
+it('ignores unreadable preview messages and catalogues', async () => {
+  vi.resetModules()
+  const listen = vi.spyOn(window, 'addEventListener')
+  let catalogue = null
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ ok: true, json: async () => catalogue })),
+  )
+  const emptyMod = await import('../../web/scenario-preview.mjs')
+  expect(await emptyMod.warmScenarioPreviews()).toBe(false)
+  const receive = listen.mock.calls.find(
+    ([name]) => name === 'goonk-map-preview',
+  )[1]
+  receive(new Event('goonk-map-preview'))
+  receive(new CustomEvent('goonk-map-preview'))
+  receive(new CustomEvent('goonk-map-preview', { detail: { key: 3 } }))
+  expect(await emptyMod.scenarioPreview('3', { catalogueOnly: true })).toEqual(
+    [],
+  )
+
+  vi.resetModules()
+  catalogue = { previews: { 'MAPS/BROKEN.H3M': 'x', 'MAPS/LOST.H3M': [4] } }
+  const brokenMod = await import('../../web/scenario-preview.mjs')
+  expect(await brokenMod.warmScenarioPreviews()).toBe(true)
+  expect(await brokenMod.scenarioPreview('maps/broken.h3m')).toEqual([])
+  expect(await brokenMod.scenarioPreview('maps/lost.h3m')).toEqual([])
+})

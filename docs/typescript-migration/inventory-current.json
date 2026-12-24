@@ -44,6 +44,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-director.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-floor.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -221,6 +226,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scenario-details.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scenario-preview.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -452,6 +462,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-action-paint.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-director.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-action.mts": {
     "control": "emitted",
     "evidence": "tests/battle-action.test.mjs",
@@ -461,6 +477,12 @@
   "src/browser/battle-autocombat.mts": {
     "control": "emitted",
     "evidence": "tests/battle-autocombat.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-director.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-director.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -719,6 +741,12 @@
   "src/browser/scenario-details.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-preview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3960,6 +3988,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-action-paint.mjs": {
+    "evidence": "src/browser/battle-action-paint.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-action.mjs": {
     "evidence": "src/browser/battle-action.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3967,6 +4000,11 @@
   },
   "web/battle-autocombat.mjs": {
     "evidence": "src/browser/battle-autocombat.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-director.mjs": {
+    "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4223,6 +4261,11 @@
   },
   "web/scenario-details.mjs": {
     "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-preview.mjs": {
+    "evidence": "src/browser/scenario-preview.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

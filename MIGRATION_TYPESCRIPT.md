@@ -105,7 +105,7 @@ Le propriétaire demande de poursuivre les lots de migration séquentiellement a
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Prêt à qualifier, non publié |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Onze déclarations partagées prêtes, reste à faire |
-| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | En cours : menus, ville, héros, créatures, ordres, sorts, dessin du combat, modules autonomes, relance des téléchargements, textes, portraits, stockage, affichage, son, attentes et mise à jour hors ligne convertis, à intégrer |
+| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | En cours : menus, ville, héros, créatures, ordres, sorts, dessin du combat, modules autonomes, relance des téléchargements, textes, portraits, stockage, affichage, son, attentes, mise à jour hors ligne, caméra de combat et aperçus des cartes convertis, à intégrer |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | À faire |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | À faire |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |

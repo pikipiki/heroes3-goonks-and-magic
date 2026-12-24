@@ -3349,11 +3349,6 @@
       "count": 2
     }
   },
-  "web/battle-director.mjs": {
-    "id-length": {
-      "count": 23
-    }
-  },
   "web/battle-dual-view.mjs": {
     "id-length": {
       "count": 12
@@ -3679,11 +3674,6 @@
   "web/scenario-filters.mjs": {
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "web/scenario-preview.mjs": {
-    "id-length": {
-      "count": 2
     }
   },
   "web/session-recovery.mjs": {

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const file='web/scenario-previews.json',data=JSON.parse(fs.readFileSync(file));
 test('The complete scenario catalogue has compact precomputed previews and an explicit unavailable entry',()=>{
- assert(fs.readFileSync('web/scenario-preview.mjs','utf8').includes("const catalogueRevision='"+createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,16)+"';"),'Catalogue changes must invalidate the preload URL');
+ assert(fs.readFileSync('web/scenario-preview.mjs','utf8').includes("const catalogueRevision = '"+createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,16)+"'\n"),'Catalogue changes must invalidate the preload URL');
  assert.equal(data.schema,2);assert.equal(data.count,357);assert.equal(Object.keys(data.previews).length,357);assert.equal(data.size,128);
  assert.deepEqual(data.unavailable,['MAPS/XL_WARZONE_A']);assert(data.images.length>100);assert(fs.statSync(file).size<2000000);
  for(const [key,ids]of Object.entries(data.previews)){

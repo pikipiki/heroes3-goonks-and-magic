@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "01c3b276768c5e1fd9249dd67784dd4438717ad2",
+  "sourceCommit": "5fb80ddf2f4efdda5acbc53ea77bba9872577d02",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2528,
-    "comments": 1291,
-    "commentLines": 1505,
-    "fullCommentOnlyLines": 1483,
+    "files": 2534,
+    "comments": 1289,
+    "commentLines": 1503,
+    "fullCommentOnlyLines": 1481,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1483
+    "narrativeCandidateLines": 1481
   },
   "areas": {
     "docs": {
-      "files": 70,
+      "files": 72,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 101,
+      "files": 104,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 185,
-      "comments": 273,
-      "fullCommentOnlyLines": 279,
-      "narrativeCandidateLines": 279
+      "files": 186,
+      "comments": 271,
+      "fullCommentOnlyLines": 277,
+      "narrativeCandidateLines": 277
     },
     "work/browser-tests": {
       "files": 936,
@@ -1521,10 +1521,6 @@
       "295de13bd22b97db63173b63f5b95ddb0a6f26694727606c1155f6e7560c652d": 1,
       "c560cadee3f08338c88d59bf6e7d8f1ca319673fcafe24b8c322489c49c3451a": 1,
       "9109863bd8f771aa883e1a5a91fbb1327c2f15b66e7c7346c73fcbe059313bd3": 1
-    },
-    "web/scenario-preview.mjs": {
-      "73d7fdfa4295a30094aefab7f43b16f73d014ab7fdf8bb444d091459054c1703": 1,
-      "7f0eb6cdfd0f77dc255462b6b111ac34703707ee6c5d6d458b67756843dc4b9a": 1
     },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,
