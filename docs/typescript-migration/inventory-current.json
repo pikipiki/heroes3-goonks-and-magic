@@ -24,6 +24,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/asset-cache.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/audio-recovery.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -264,6 +269,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/temporary-assets.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/touch-geometry.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -447,6 +457,24 @@
   "src/browser/artifact-swap-return.mts": {
     "control": "emitted",
     "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/asset-cache.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/asset-cache.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/asset-progress.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/asset-cache.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/asset-transfer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/asset-cache-flow.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -786,6 +814,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/temporary-asset-transport.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/temporary-assets-read.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/temporary-assets.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/temporary-assets-prefetch.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/timed-wait.mts": {
     "control": "emitted",
     "evidence": "tests/quality/timed-wait.test.mjs",
@@ -950,6 +990,11 @@
     "role": "active_test"
   },
   "tests/quality/asset-cache.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/asset-pack-memory.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -2013,6 +2058,11 @@
   "tests/quality/material-select.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/memory-fixture.mjs": {
+    "evidence": "tests/quality/timed-wait.test.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/menu-launch-screens.test.mjs": {
@@ -3978,6 +4028,21 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/asset-cache.mjs": {
+    "evidence": "src/browser/asset-cache.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/asset-progress.mjs": {
+    "evidence": "src/browser/asset-progress.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/asset-transfer.mjs": {
+    "evidence": "src/browser/asset-transfer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/audio-recovery.mjs": {
     "evidence": "src/browser/audio-recovery.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4302,6 +4367,16 @@
   },
   "web/spell-targeting.mjs": {
     "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/temporary-asset-transport.mjs": {
+    "evidence": "src/browser/temporary-asset-transport.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/temporary-assets.mjs": {
+    "evidence": "src/browser/temporary-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

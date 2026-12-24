@@ -21,7 +21,7 @@ try{for(const name of (browserOnly?[browserOnly]:probe?['webkit']:['webkit','chr
 
  let navs=0;p.on('framenavigated',f=>{if(f===p.mainFrame())navs++;});
  const state=()=>p.evaluate(()=>goonkMobileState),cmd=(...a)=>p.evaluate(a=>Module._vcmiMobileCommand(...a),[...a,...Array(6-a.length).fill(0)]),wait=(f,a)=>Promise.race([p.waitForFunction(f,a,{timeout:90000}),fatal]);
- await p.route(/\/web\/temporary-assets\.mjs(?:\?.*)?$/,r=>{let source=fs.readFileSync(root+'/web/temporary-assets.mjs','utf8');source=source.replace(' return reader;',' reader.testMemory=()=>({maxBytes,cachedBytes,entries:cache.size});\n return reader;').replace('return {prefetch: (entries, options)','return {testMemory:read.testMemory,prefetch: (entries, options)');return r.fulfill({body:source,contentType:'text/javascript'});});
+ await p.route(/\/web\/temporary-assets\.mjs(?:\?.*)?$/,r=>{let source=fs.readFileSync(root+'/web/temporary-assets.mjs','utf8');for(const [before,after] of [['bytes: () => cachedBytes,','bytes: () => cachedBytes,\n    entries: () => cache.size,'],['prefetch: createPrefetch(store, options)','prefetch: createPrefetch(store, options), testMemory: () => ({maxBytes,cachedBytes:store.bytes(),entries:store.entries()})'],['prefetch: (entries, options) =>','testMemory: read.testMemory, prefetch: (entries, options) =>']]){assert(source.includes(before),'Point de mesure absent : '+before);source=source.replace(before,after);}return r.fulfill({body:source,contentType:'text/javascript'});});
  await p.goto(origin+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');
  const fixture=execFileSync('python3',['-c',`import zipfile,json,io,sys
 army=sys.argv[1];out=io.BytesIO()

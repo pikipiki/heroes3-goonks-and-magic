@@ -23,7 +23,8 @@
     "web/goonk-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/goonk-hd-portraits.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/goonk-hero-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
-    "web/image-outline.mjs": "Portraits et contours partagés par plusieurs écrans."
+    "web/image-outline.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/timed-wait.mjs": "Attente partagée par les relances réseau, la mise à jour hors ligne et les boutons."
   },
   "journeys": [
     {
@@ -32,6 +33,8 @@
       "code": [
         "web/install.mjs",
         "web/asset-cache.mjs",
+        "web/asset-progress.mjs",
+        "web/asset-transfer.mjs",
         "web/download-fetch.mjs",
         "web/engine-startup.mjs",
         "web/game-mount.mjs",
@@ -102,7 +105,11 @@
     {
       "name": "Jouer sans stockage disponible",
       "area": "Démarrage et stockage",
-      "code": ["web/temporary-assets.mjs", "web/temporary-startup.mjs"],
+      "code": [
+        "web/temporary-assets.mjs",
+        "web/temporary-asset-transport.mjs",
+        "web/temporary-startup.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3377,6 +3384,7 @@
         "web/battle-scene.mjs",
         "web/battle-vertical.mjs",
         "web/battle-director.mjs",
+        "web/battle-action-paint.mjs",
         "web/battle-floor.mjs"
       ],
       "success": {

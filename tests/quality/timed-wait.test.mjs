@@ -1,12 +1,7 @@
-import { runInNewContext } from 'node:vm'
-import { setFlagsFromString } from 'node:v8'
 import { afterEach, expect, it, vi } from 'vitest'
 import { startWait } from '../../web/timed-wait.mjs'
+import { freeMemory, nextTurn } from './memory-fixture.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
-
-setFlagsFromString('--expose-gc')
-const collectGarbage = runInNewContext('gc')
-const nextTurn = () => new Promise((resolve) => setImmediate(resolve))
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -22,12 +17,6 @@ function watchSignals() {
     return signal
   })
   return { signals, forget: () => timeout.mockClear() }
-}
-
-async function freeMemory() {
-  await nextTurn()
-  collectGarbage()
-  await nextTurn()
 }
 
 it('finishes once the requested duration has passed', async () => {

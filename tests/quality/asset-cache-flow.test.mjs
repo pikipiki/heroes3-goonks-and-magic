@@ -124,3 +124,53 @@ it('reports progress on its own while a download waits', async () => {
   release(okResponse([5, 6]))
   await expect(sync).resolves.toMatchObject({ downloaded: 2 })
 })
+
+const plainFile = (name, extra = {}) => ({
+  path: `Data/${name}.bin`,
+  url: `/${name}`,
+  size: 2,
+  hash: name,
+  chunks: [{ offset: 0, size: 2, hash: '1-2' }],
+  ...extra,
+})
+
+it('installs everything again after an unreadable index', async () => {
+  const storage = memoryStorage()
+  storage.setItem('heroes-goonk.asset-index.v1', '3')
+  const result = await syncAssets({
+    manifest: { files: [plainFile('one')] },
+    opfs: memoryDisk(),
+    storage,
+    fetcher: async () => okResponse([1, 2]),
+    digest,
+  })
+  expect(result).toEqual({ downloaded: 2, reused: 0, files: 1 })
+})
+
+it('names a file that has no address', async () => {
+  await expect(
+    syncAssets({
+      manifest: { files: [plainFile('lost', { url: undefined })] },
+      opfs: memoryDisk(),
+      storage: memoryStorage(),
+      fetcher: async () => okResponse([1, 2]),
+      digest,
+    }),
+  ).rejects.toThrow('Téléchargement impossible : Data/lost.bin')
+})
+
+it('keeps the first failure when several downloads fail', async () => {
+  const files = ['one', 'two', 'three'].map((name) => plainFile(name))
+  const fetcher = vi.fn(async (url) => ({ ok: false, status: url.length }))
+  await expect(
+    syncAssets({
+      manifest: { files },
+      opfs: memoryDisk(),
+      storage: memoryStorage(),
+      fetcher,
+      digest,
+      concurrency: 2,
+    }),
+  ).rejects.toThrow('Téléchargement impossible : Data/one.bin (4)')
+  expect(fetcher).toHaveBeenCalledTimes(2)
+})
