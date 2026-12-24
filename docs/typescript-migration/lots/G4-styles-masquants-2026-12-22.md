@@ -942,3 +942,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Preuve :** contrôle complet `51490306744` entièrement vert sur `e0547efe`. Seules les preuves de couverture et les fiches changent dans le commit publié.
 - **Prochaine action :** vérifier Pages, puis lire le contrôle de `quality/lot-4-20261224`.
+
+### 24 décembre 2026 : P04-h, relance des téléchargements
+
+- **Delta :** `download-fetch` a une source `.mts` et n’utilise plus `setTimeout`. Il attend un signal d’expiration, gardé en mémoire jusqu’à son événement.
+- **Validations :** 71 875 comparaisons sans différence, 17 défauts volontaires sur 18 détectés, le dernier sans effet. Couverture de 100 %. Délais mesurés dans Chromium et WebKit. Un test vérifie que la libération de la mémoire ne perd pas l’attente.
+- **Reste :** `offline-release` et `town-building-menu` attendent un signal sans le garder, avec un risque de blocage dans Safari. Détails dans la [fiche P04-h](P04-h-2026-12-24.md).
+- **Prochaine action :** convertir les modules de données et de calcul sur la même branche.
