@@ -1281,6 +1281,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/army-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-sheet.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/army-slot.mts": {
     "control": "emitted",
     "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
@@ -1455,6 +1461,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-presses.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-presses.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-result.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-result.dom.test.mjs",
@@ -1539,6 +1551,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/button-presses.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/map-presses.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/campaign-dialog-form.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
@@ -1590,6 +1608,12 @@
   "src/browser/cheat-codes.mts": {
     "control": "emitted",
     "evidence": "tests/cheat-codes.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/choice-cards.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/map-presses.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2451,6 +2475,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/map-presses.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/map-presses.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/map-settings.mts": {
     "control": "emitted",
     "evidence": "tests/quality/map-settings.test.mjs",
@@ -3057,6 +3087,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-presses.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-presses.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-recruitment.mts": {
     "control": "emitted",
     "evidence": "tests/quality/town-views.dom.test.mjs",
@@ -3602,6 +3638,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/army-sheet.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/army-transfer.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3709,6 +3750,11 @@
     "role": "active_test"
   },
   "tests/quality/battle-presentation.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-presses.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -4775,6 +4821,11 @@
     "role": "active_test"
   },
   "tests/quality/map-click-preferences.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/map-presses.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -6281,6 +6332,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/town-presses.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/town-services.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -6892,6 +6948,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/army-sheet.mjs": {
+    "evidence": "src/browser/army-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/army-slot.mjs": {
     "evidence": "src/browser/army-slot.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7037,6 +7098,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-presses.mjs": {
+    "evidence": "src/browser/battle-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-result.mjs": {
     "evidence": "src/browser/battle-result.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7107,6 +7173,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/button-presses.mjs": {
+    "evidence": "src/browser/button-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/campaign-dialog-form.mjs": {
     "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7149,6 +7220,11 @@
   },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/choice-cards.mjs": {
+    "evidence": "src/browser/choice-cards.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -7872,6 +7948,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/map-presses.mjs": {
+    "evidence": "src/browser/map-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/map-settings.mjs": {
     "evidence": "src/browser/map-settings.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8374,6 +8455,11 @@
   },
   "web/town-portrait.mjs": {
     "evidence": "src/browser/town-portrait.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-presses.mjs": {
+    "evidence": "src/browser/town-presses.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

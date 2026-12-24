@@ -1694,3 +1694,12 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** le salon et la campagne, à écrire directement en React, la liste de l’armée et les ordres des boutons.
 - **Prochaine action :** lire le contrôle complet de la porte et réunir les quatre découpages pour la publication suivante.
 
+### Découpage de `mobile.mjs`, cinquième lot, 24 décembre 2026
+
+- **Delta :** `button-presses` envoie chaque bouton à une action nommée, à la place d’une suite de 70 conditions. `battle-presses`, `town-presses` et `map-presses` portent ces actions par domaine. `army-sheet` ouvre la liste des armées et attend la confirmation du moteur. `choice-cards` écrit les listes de villes et de héros. Les ordres correspondants ont un nom dans `src/browser/engine/`. La largeur des cartes de ville passe d’un style écrit dans le code à la classe `mobile-card--wide`. `mobile.mjs` passe de 69 à 61 Ko.
+- **Validations :** 68 000 actions identiques à l’ancien code, dans douze mille parties tirées au sort et deux langues. 53 tests ajoutés, six modules couverts à 100 %.
+- **Essai iPhone de `106c8458` :** l’exécution 51658163283 a échoué, car `safaridriver` a perdu l’appui sur « Start adventure ». L’outil corrigé avec Appium arrive avec la porte du moteur. L’essai de la version publiée est relancé avec lui (51661617521).
+- **Contrôle de la porte (51655524529) :** 42 parties vertes sur 43. « part 3 classic » a échoué sur un message de l’ordinateur adverse, « Unable to complete chain … he cannot do this », quand il abandonne un trajet impossible. Le moteur est identique à celui en ligne. Partie relancée sans changer le test.
+- **Reste :** `controls`, `update`, l’état de lancement et le montage dans `mobile.mjs`. Le salon et la campagne s’écriront directement en React.
+- **Prochaine action :** lancer le contrôle complet de cette branche, puis publier la porte et le découpage.
+

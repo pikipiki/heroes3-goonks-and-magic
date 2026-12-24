@@ -1,4 +1,4 @@
-import { orderCodes } from './order-codes.mjs'
+import { flagOf, orderCodes } from './order-codes.mjs'
 import type { SendOrder } from './order-codes.mjs'
 
 type SendBuildingOrder = (code: number, buildingId: number | null) => void
@@ -22,6 +22,8 @@ export const townOrders = Object.freeze({
     send(orderCodes.constructBuilding, buildingId),
   openBuilding: (send: SendOrder, buildingId: number) =>
     send(orderCodes.openBuilding, buildingId),
+  openFort: (send: SendOrder) => send(orderCodes.openFort),
+  hireCommander: (send: SendOrder) => send(orderCodes.hireCommander),
   openDwelling: (send: SendOrder, level: number) =>
     send(orderCodes.openDwelling, level),
   improveBuilding: (send: SendBuildingOrder, buildingId: number | null) =>
@@ -45,6 +47,11 @@ export const townOrders = Object.freeze({
 })
 
 export const recruitmentOrders = Object.freeze({
+  setAmount: (send: SendOrder, amount: number) =>
+    send(orderCodes.setRecruitAmount, amount),
+  confirm: (send: SendOrder) => send(orderCodes.confirmRecruitment),
+  showWeekly: (send: SendOrder, shown: boolean) =>
+    send(orderCodes.showWeeklyRecruits, flagOf(shown)),
   close: (send: SendOrder) => send(orderCodes.closeRecruitment),
   recruitAll: (send: SendOrder) => send(orderCodes.recruitAll),
   selectCreature: (send: SendOrder, level: number, unitId: number) =>

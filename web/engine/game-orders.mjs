@@ -45,3 +45,14 @@ export const campaignOrders = Object.freeze({
   skipScene: (send) => send(orderCodes.skipCampaignScene),
   start: (send) => send(orderCodes.startCampaign),
 })
+export const mapOrders = Object.freeze({
+  moveHero: (send) => send(orderCodes.moveHero),
+  endTurn: (send) => send(orderCodes.endTurn),
+  selectHero: (send, index) => send(orderCodes.selectHero, index),
+  openTown: (send, index) => send(orderCodes.openTown, index),
+  centerOnHero: (send) => send(orderCodes.centerOnHero),
+  centerOnTown: (send, index) => send(orderCodes.centerOnTown, index),
+  leaveWorldView: (send) => send(orderCodes.leaveWorldView),
+  meetHero: (send, heroId) => send(orderCodes.meetHero, heroId),
+  openSaveWindow: (send) => send(orderCodes.openSaveWindow),
+})

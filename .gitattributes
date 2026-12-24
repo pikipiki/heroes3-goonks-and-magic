@@ -45,6 +45,7 @@ web/army-panel-dock.mjs linguist-generated
 web/army-panel-texts.mjs linguist-generated
 web/army-panel.mjs linguist-generated
 web/army-roster.mjs linguist-generated
+web/army-sheet.mjs linguist-generated
 web/army-slot.mjs linguist-generated
 web/army-transfer.mjs linguist-generated
 web/army-upgrade-page.mjs linguist-generated
@@ -74,6 +75,7 @@ web/battle-panel.mjs linguist-generated
 web/battle-phase.mjs linguist-generated
 web/battle-point-choice.mjs linguist-generated
 web/battle-preferences.mjs linguist-generated
+web/battle-presses.mjs linguist-generated
 web/battle-result.mjs linguist-generated
 web/battle-scene-actions.mjs linguist-generated
 web/battle-scene.mjs linguist-generated
@@ -88,6 +90,7 @@ web/battle-vertical-grid.mjs linguist-generated
 web/battle-vertical-marks.mjs linguist-generated
 web/battle-vertical.mjs linguist-generated
 web/boot-screen.mjs linguist-generated
+web/button-presses.mjs linguist-generated
 web/campaign-dialog-form.mjs linguist-generated
 web/campaign-media.mjs linguist-generated
 web/campaign-setup-markup.mjs linguist-generated
@@ -97,6 +100,7 @@ web/cave-builder-offers.mjs linguist-generated
 web/cave-builder-page.mjs linguist-generated
 web/cave-builder.mjs linguist-generated
 web/cheat-codes.mjs linguist-generated
+web/choice-cards.mjs linguist-generated
 web/closest-target.mjs linguist-generated
 web/commander-tree.mjs linguist-generated
 web/creature-advice-dialog.mjs linguist-generated
@@ -240,6 +244,7 @@ web/mage-guild.mjs linguist-generated
 web/map-click-preferences.mjs linguist-generated
 web/map-overview-controls.mjs linguist-generated
 web/map-overview.mjs linguist-generated
+web/map-presses.mjs linguist-generated
 web/map-settings.mjs linguist-generated
 web/market-exchange.mjs linguist-generated
 web/market-labels.mjs linguist-generated
@@ -341,6 +346,7 @@ web/town-portrait-overlay.mjs linguist-generated
 web/town-portrait-pictures.mjs linguist-generated
 web/town-portrait-sites.mjs linguist-generated
 web/town-portrait.mjs linguist-generated
+web/town-presses.mjs linguist-generated
 web/town-recruitment.mjs linguist-generated
 web/town-scene-actions.mjs linguist-generated
 web/town-services.mjs linguist-generated

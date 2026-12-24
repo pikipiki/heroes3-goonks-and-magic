@@ -6,6 +6,7 @@ export const armyOrders = Object.freeze({
     const { armyId, slot } = from
     send(orderCodes.moveTroop, armyId, slot, target.armyId, target.slot, 0)
   },
+  swapArmies: (send, from, target) => send(orderCodes.swapArmies, from, target),
   splitTroop: (send, from, target, amount) => {
     const { armyId, slot } = from
     send(

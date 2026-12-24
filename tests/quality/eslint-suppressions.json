@@ -3284,13 +3284,13 @@
   },
   "web/mobile.mjs": {
     "id-length": {
-      "count": 49
+      "count": 35
     },
     "max-lines": {
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 3
+      "count": 2
     }
   },
   "web/troop-deployment.mjs": {
