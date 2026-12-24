@@ -3817,6 +3817,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/blank-lines.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/code-structure.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/blank-lines.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/boot-install-fixture.mjs": {
     "evidence": "tests/quality/compare-temporary-boot.mjs:12 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3939,6 +3950,17 @@
   "tests/quality/cloneable-event-fixtures.mjs": {
     "evidence": "tests/quality/mithril-and-boot.dom.test.mjs:9 (import); tests/quality/react-player-fixtures.mjs:3 (import); tests/quality/town-views.dom.test.mjs:13 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/code-structure.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/code-structure.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/commander-and-town-layout.test.mjs": {
@@ -6231,6 +6253,17 @@
   },
   "tests/quality/storybook-pixels.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/structure-rules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/code-structure.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/structure-rules.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },

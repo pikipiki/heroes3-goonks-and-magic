@@ -1781,3 +1781,11 @@ Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont �
 - Contrôle complet [51680822354](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51680822354) : 43 parties vertes sur `f358f2c5`.
 - Démarrages réels en boucle sous WebKit avec ce moteur : 631 réussis, aucun gel. L’ancien moteur gelait environ une fois sur 313. Ce résultat est encourageant. Il ne prouve pas encore à lui seul que le gel a disparu, car l’ancien moteur aurait eu environ 13 % de chances de faire aussi bien.
 - Reste à faire : vérifier la publication, puis relancer plusieurs fois l’essai iPhone.
+
+## Suite des règles d’écriture, 25 décembre, 1 h
+
+- **Delta :** cinq règles demandées par Franky en relisant la pull request 9 : lignes vides, `function` pour les fonctions nommées, aucune fonction dans la valeur d’un objet, noms d’au moins quatre lettres, types dans un `.types.ts` à côté du composant. Elles sont décrites dans `AGENTS.md`.
+- **Fonctionnement :** `code-structure.mjs` compte les écarts de chaque fichier de `src/` et les lignes vides des tests de `tests/quality/`. La référence ne peut que baisser. Un nouveau fichier doit être sans écart.
+- **Aucun changement dans le jeu.**
+- **Validations :** tests des règles et 100 % de couverture sur les quatre modules touchés.
+- **Reste à faire :** appliquer ces règles à la pull request 9, y ajouter React Testing Library, puis ajouter les lignes vides partout dans `src/` par correction automatique.
