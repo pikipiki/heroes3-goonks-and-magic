@@ -27,8 +27,8 @@ export function inlineScriptHashes(html) {
   for (const match of html.matchAll(
     /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi,
   )) {
-    const attributes = match[1] ?? ''
-    const body = match[2] ?? ''
+    const attributes = String(match[1])
+    const body = String(match[2])
     if (/(?:^|\s)src\s*=/i.test(attributes) || !body.trim()) continue
     hashes.push("'" + digest(body) + "'")
   }

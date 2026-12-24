@@ -1339,3 +1339,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques à `22f27cc4` : 20 002, 40 007 et 1 501 pour les scripts ; 6 001, 4 501, 902 et 502 pour le lot 15. La réponse de DeepSeek pour `script-policy` importait `node:process` : sa preuve a été refusée, l’import est retiré à la relecture.
 - **Reste :** lots 10 A, 16 et 20 chez les agents, contrôle complet GitHub, puis publication.
 - **Prochaine action :** réunir les lots 10 A et 16.
+
+### 24 décembre 2026 : cas de comparaison du lot 21
+
+- **Delta :** cas de comparaison pour `assets`, `goonk-experience-profiles` et `boot-screen`, écrits avant l’envoi à DeepSeek. `script-policy` ne garde plus de branche impossible.
+- **Validations :** code non converti identique à `22f27cc4` : 1 509, 20 001 et 5 001 comparaisons. `script-policy` reste identique et couvert à 100 %.
+- **Reste :** réponse de DeepSeek, puis relecture.
+- **Prochaine action :** réunir les lots 10 A et 16.

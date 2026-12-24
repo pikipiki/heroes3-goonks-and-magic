@@ -46,7 +46,12 @@ const pathOf = (name) =>
 function prepareReference() {
   mkdirSync(sides.before)
   const archive = join(workspace, 'reference.tar')
-  const served = [':(glob)web/**/*.mjs', ':(glob)scripts/*.mjs']
+  const served = [
+    ':(glob)web/**/*.mjs',
+    ':(glob)scripts/*.mjs',
+    'web/ui/tokens.css',
+    'web/boot-screen.css',
+  ]
   const options = ['archive', '-o', archive, base, '--', ...served]
   execFileSync('git', options, { cwd: root })
   execFileSync('tar', ['-xf', archive, '-C', sides.before])

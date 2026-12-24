@@ -195,6 +195,12 @@ it('keeps production and non-Netlify builds limited to their configured paths', 
   ).toEqual(standardSources)
   expect(
     bundledScriptSources(bundledFiles, {
+      NETLIFY: 'true',
+      CONTEXT: 'deploy-preview',
+    }),
+  ).toEqual(standardSources)
+  expect(
+    bundledScriptSources(bundledFiles, {
       GOONK_TEST_ORIGIN: 'http://127.0.0.1:8000/local',
     }),
   ).toContain('http://127.0.0.1:8000/web/')
