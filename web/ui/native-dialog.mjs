@@ -1,43 +1,61 @@
-const dialogs = new WeakMap();
-
-// Keep the legacy dialog API and events while MUI owns modality, focus and
-// backdrop. Calling the browser's showModal would create a second modal stack.
+const dialogs = new WeakMap()
+const isDialog = (element) => element.tagName === 'DIALOG'
+function replaceMethods(dialog, methods) {
+  const previous = Object.keys(methods).map((name) => ({
+    name,
+    descriptor: Object.getOwnPropertyDescriptor(dialog, name),
+  }))
+  for (const [name, value] of Object.entries(methods))
+    Object.defineProperty(dialog, name, {
+      configurable: true,
+      writable: true,
+      value,
+    })
+  return () => {
+    for (const { name, descriptor } of previous)
+      if (descriptor) Object.defineProperty(dialog, name, descriptor)
+      else Reflect.deleteProperty(dialog, name)
+  }
+}
+function mountDialog(dialog, boundary) {
+  const show = () => {
+    if (!dialog.isConnected)
+      throw new DOMException(
+        'The dialog is not connected to a document.',
+        'InvalidStateError',
+      )
+    dialog.setAttribute('open', '')
+    record.boundary.setOpen(true)
+  }
+  const close = (value) => {
+    if (!dialog.open) return
+    if (value !== undefined) dialog.returnValue = String(value)
+    dialog.removeAttribute('open')
+    record.boundary.setOpen(false)
+    queueMicrotask(() => dialog.dispatchEvent(new Event('close')))
+  }
+  const restoreMethods = replaceMethods(dialog, {
+    show,
+    showModal: show,
+    close,
+  })
+  const record = {
+    boundary,
+    api: {
+      dispose() {
+        if (dialogs.get(dialog) !== record) return
+        restoreMethods()
+        dialogs.delete(dialog)
+      },
+    },
+  }
+  dialogs.set(dialog, record)
+  return record.api
+}
 export function installNativeDialog(root, boundary) {
- if (root.tagName !== 'DIALOG') return null;
- const existing = dialogs.get(root);
- if (existing) {
-  existing.boundary = boundary;
-  return existing.api;
- }
- const previous = new Map(['show', 'showModal', 'close'].map(name => [name, Object.getOwnPropertyDescriptor(root, name)]));
- const record = {boundary};
- const show = () => {
-  if (!root.isConnected) {
-   const Exception = root.ownerDocument.defaultView.DOMException;
-   throw new Exception('The dialog is not connected to a document.', 'InvalidStateError');
-  }
-  root.setAttribute('open', '');
-  record.boundary.setOpen(true);
- };
- const close = value => {
-  if (!root.open) return;
-  if (value !== undefined) root.returnValue = String(value);
-  root.removeAttribute('open');
-  record.boundary.setOpen(false);
-  // Native close listeners run after the initiating action. Preserve that
-  // ordering, including cleanup listeners on dialogs removed in the meantime.
-  queueMicrotask(() => root.dispatchEvent(new root.ownerDocument.defaultView.Event('close')));
- };
- for (const [name, value] of [['show', show], ['showModal', show], ['close', close]])
-  Object.defineProperty(root, name, {configurable:true, writable:true, value});
- record.api = {dispose() {
-  if (dialogs.get(root) !== record) return;
-  for (const [name, descriptor] of previous) {
-   if (descriptor) Object.defineProperty(root, name, descriptor);
-   else delete root[name];
-  }
-  dialogs.delete(root);
- }};
- dialogs.set(root, record);
- return record.api;
+  if (!isDialog(root)) return null
+  const existing = dialogs.get(root)
+  if (!existing) return mountDialog(root, boundary)
+  existing.boundary = boundary
+  return existing.api
 }

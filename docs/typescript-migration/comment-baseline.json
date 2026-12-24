@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "a9c9bc63fdc19028a972506bd0c364c4c8803a9f",
+  "sourceCommit": "45667ea3f97fa888fbec0d30055909155fa45cfd",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2700,
-    "comments": 1198,
-    "commentLines": 1405,
-    "fullCommentOnlyLines": 1383,
+    "files": 2703,
+    "comments": 1194,
+    "commentLines": 1401,
+    "fullCommentOnlyLines": 1379,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1383
+    "narrativeCandidateLines": 1379
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 179,
+      "files": 182,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 208,
-      "comments": 180,
-      "fullCommentOnlyLines": 179,
-      "narrativeCandidateLines": 179
+      "comments": 176,
+      "fullCommentOnlyLines": 175,
+      "narrativeCandidateLines": 175
     },
     "work/browser-tests": {
       "files": 937,
@@ -1509,12 +1509,6 @@
     "web/ui/modal-boundary.mjs": {
       "d6ea45291f550d28322e90b51fd82a8481b2a9f1f8553b35cb0990fbb81fbdea": 1,
       "ff0ec1b04216f51e641767bbbe127e24c3d189f31d59a4884f8457eb04827801": 1
-    },
-    "web/ui/native-dialog.mjs": {
-      "ce3af28f909270d3495fbff3df4b2133822f235615d4095d4fba6cafff6efe1c": 1,
-      "ebdb4c0f3a5ddbde7bf6e3111ad056d760ef34b53a52393981aad67a3489ef3f": 1,
-      "be9d4485edbac7b81336b325053dbae57d7920b8674dad765fad5d4944914c16": 1,
-      "ce4c7582a13949ba614329e4e67481c9ef14570ad43ae9c4983bb860112e781d": 1
     },
     "web/ui/purchase-context.mjs": {
       "fd2c456233b9261737212f4a5194220002b8b04b775faaadba53f4d8912295d4": 1,

@@ -56,8 +56,10 @@ async function shown(using) {
     using: 'xpath',
     value: using,
   })
-  for (const { [elementKey]: element } of found)
-    if (await session('GET', `/element/${element}/displayed`)) return element
+  for (const { [elementKey]: element } of found) {
+    const { width, height } = await session('GET', `/element/${element}/rect`)
+    if (width && height) return element
+  }
   return null
 }
 

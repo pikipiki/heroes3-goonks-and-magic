@@ -772,6 +772,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/back-buttons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/commander-and-town-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-action-paint.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-director.dom.test.mjs",
@@ -1498,9 +1504,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/native-dialog.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-dialog-and-purchase.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/native-viewport.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-layout-adapters.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/panel-mount.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-panel-mount.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4165,6 +4183,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/troop-deployment-panel.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/troop-management.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -4759,6 +4782,11 @@
   },
   "web/autosave.mjs": {
     "evidence": "src/browser/autosave.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/back-buttons.mjs": {
+    "evidence": "src/browser/back-buttons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5396,16 +5424,20 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/ui/native-dialog.mjs": {
+    "evidence": "src/browser/ui/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/native-viewport.mjs": {
     "evidence": "src/browser/ui/native-viewport.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
   "web/ui/panel-mount.mjs": {
-    "control": "vitest",
-    "evidence": "web/ui/material-components.mjs (export); tests/quality/ui-panel-mount.dom.test.mjs",
+    "evidence": "src/browser/ui/panel-mount.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/ui/split-button.mjs": {
     "evidence": "src/browser/ui/split-button.mts (pnpm --dir tests/quality run build:browser)",
@@ -6823,10 +6855,5 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
     "owner": "native-bridge",
     "role": "active_source"
-  },
-  "tests/quality/troop-deployment-panel.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   }
 }

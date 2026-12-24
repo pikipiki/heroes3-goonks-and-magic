@@ -1169,3 +1169,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** types, lint, commentaires et inventaire verts après réunion. Les douze fichiers de tests en échec sur un serveur chargé passent une fois rejoués, 80 tests sur 80.
 - **Reste :** partie A du huitième lot, dixième lot, tests complets et contrôle GitHub.
 - **Prochaine action :** relire puis réunir les branches des trois agents encore actifs.
+
+### 24 décembre 2026 : treizième lot et essai iPhone
+
+- **Delta :** `back-buttons`, `ui/native-dialog` et `ui/panel-mount` sont en TypeScript. L'essai iPhone mesure la taille des boutons, car Safari sur iOS refuse la commande qui dit si un élément est affiché.
+- **Validations :** comparaisons identiques à l'ancien code, 31 tests ciblés, types et lint verts. Détails dans la [fiche P04-s](P04-s-2026-12-24.md).
+- **Reste :** partie A du huitième lot, dixième lot et contrôle GitHub.
+- **Prochaine action :** lire le troisième essai iPhone, puis réunir les branches des agents.
