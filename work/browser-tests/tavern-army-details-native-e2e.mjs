@@ -69,7 +69,9 @@ async function inspectTroop(journey, unit, method) {
     )
   }
   assert.equal(engine.current().creatureUnit.count, unit.count)
-  await page.getByRole('heading', { name: unit.name, exact: true }).waitFor()
+  await page
+    .getByRole('heading', { name: `${unit.name} × ${unit.count}`, exact: true })
+    .waitFor()
   assert.equal(
     await page.getByRole('button', { name: words.upgrade }).count(),
     0,

@@ -892,3 +892,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Correction :** retour au test de `b13e7d20`. Aucun code du jeu modifié.
 - **Premier lot :** `23a07a33` est en ligne, publication `51485167144`, vrai démarrage vérifié jusqu’à la carte.
 - **Prochaine action :** relire le contrôle complet du deuxième lot, puis publier.
+
+### Parcours de la taverne, 24 décembre 2026
+
+- **Échec :** « tavern army details » dans `51487333097`. Le parcours cherchait le nom seul, alors que la fiche affiche « Nom × N ».
+- **Correction :** il vérifie maintenant le nom et l’effectif. Les parcours Adibou et des améliorations gardent le nom seul, comme l’écran.
+- **Reste :** ce parcours est à confirmer par le contrôle complet, il n’a pas été rejoué sur le Mac.
