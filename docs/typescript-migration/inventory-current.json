@@ -869,6 +869,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/purchase-context.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-z-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/radar-chart.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
     "owner": "migration",
@@ -901,6 +906,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/weekly-recruits.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/wog-options.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-z-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1140,6 +1150,16 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/era-bridge/compatibility/erm-inventory.mjs": {
+    "evidence": "src/scripts/era-bridge/compatibility/erm-inventory.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/era-bridge/compatibility/erm-tokens.mjs": {
+    "evidence": "src/scripts/era-bridge/compatibility/erm-tokens.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/era-bridge/creature-animations.mjs": {
     "evidence": "src/scripts/era-bridge/creature-animations.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -1167,10 +1187,9 @@
     "role": "generated_reproducible"
   },
   "scripts/era-bridge/roster8/sulfide-source.mjs": {
-    "control": "vitest",
-    "evidence": "active dependency imported by scripts/era-bridge/runtime-policy.mjs:1 (blob c636b7a5); direct Vitest import tests/quality/scripts-era-bridge-runtime-policy.test.mjs:2 (blob e98e80f1); already in covered-modules.mjs:48; proof of coverage separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/era-bridge/roster8/sulfide-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/goonk-experience-profiles.mjs": {
     "evidence": "src/scripts/goonk-experience-profiles.mts (pnpm --dir tests/quality run build:browser)",
@@ -3056,6 +3075,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/purchase-context.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/purchase-context-screens.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/radar-chart.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-layout-adapters.dom.test.mjs",
@@ -3095,6 +3120,36 @@
   "src/browser/weekly-recruits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/transitions-and-recruits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-first-rules.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-further-rules.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options-classic.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-options-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-options-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3176,6 +3231,18 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/era-bridge/compatibility/erm-inventory.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-erm-inventory.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/compatibility/erm-tokens.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-erm-inventory.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/era-bridge/creature-animations.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-era-bridge-parsers.test.mjs",
@@ -3197,6 +3264,12 @@
   "src/scripts/era-bridge/resources.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-era-bridge-parsers.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/roster8/sulfide-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-sulfide-source.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -5181,6 +5254,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/purchase-context-screens.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/qualification-accept.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -5513,6 +5591,11 @@
     "role": "active_test"
   },
   "tests/quality/scripts-era-bridge-runtime-policy.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scripts-era-bridge-sulfide-source.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8052,6 +8135,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/purchase-context.mjs": {
+    "evidence": "src/browser/ui/purchase-context.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/radar-chart.mjs": {
     "evidence": "src/browser/ui/radar-chart.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8084,6 +8172,31 @@
   },
   "web/weekly-recruits.mjs": {
     "evidence": "src/browser/weekly-recruits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-first-rules.mjs": {
+    "evidence": "src/browser/wog-first-rules.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-further-rules.mjs": {
+    "evidence": "src/browser/wog-further-rules.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-options-markup.mjs": {
+    "evidence": "src/browser/wog-options-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-options-panel.mjs": {
+    "evidence": "src/browser/wog-options-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-options.mjs": {
+    "evidence": "src/browser/wog-options.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

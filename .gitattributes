@@ -24,10 +24,13 @@ scripts/cpp-coverage-ratchet.mjs linguist-generated
 scripts/cpp-quality-checks.mjs linguist-generated
 scripts/dedupe-local-test-assets.mjs linguist-generated
 scripts/era-bridge/bridge-error.mjs linguist-generated
+scripts/era-bridge/compatibility/erm-inventory.mjs linguist-generated
+scripts/era-bridge/compatibility/erm-tokens.mjs linguist-generated
 scripts/era-bridge/creature-animations.mjs linguist-generated
 scripts/era-bridge/def-frame.mjs linguist-generated
 scripts/era-bridge/objects/bank-guard-slots.mjs linguist-generated
 scripts/era-bridge/resources.mjs linguist-generated
+scripts/era-bridge/roster8/sulfide-source.mjs linguist-generated
 scripts/goonk-experience-profiles.mjs linguist-generated
 scripts/mod-assets.mjs linguist-generated
 scripts/script-policy.mjs linguist-generated
@@ -341,6 +344,7 @@ web/ui/native-viewport.mjs linguist-generated
 web/ui/navigation.mjs linguist-generated
 web/ui/panel-mount.mjs linguist-generated
 web/ui/primitives.mjs linguist-generated
+web/ui/purchase-context.mjs linguist-generated
 web/ui/radar-chart.mjs linguist-generated
 web/ui/rail-chrome.mjs linguist-generated
 web/ui/scroll-anchor.mjs linguist-generated
@@ -348,3 +352,8 @@ web/ui/split-button.mjs linguist-generated
 web/ui/vertical-tabs.mjs linguist-generated
 web/war-machine-stats.mjs linguist-generated
 web/weekly-recruits.mjs linguist-generated
+web/wog-first-rules.mjs linguist-generated
+web/wog-further-rules.mjs linguist-generated
+web/wog-options-markup.mjs linguist-generated
+web/wog-options-panel.mjs linguist-generated
+web/wog-options.mjs linguist-generated

@@ -546,11 +546,6 @@
       "count": 17
     }
   },
-  "scripts/era-bridge/compatibility/erm-inventory.mjs": {
-    "id-length": {
-      "count": 15
-    }
-  },
   "scripts/era-bridge/compatibility/inventory.mjs": {
     "id-length": {
       "count": 41
@@ -1422,11 +1417,6 @@
   "scripts/era-bridge/roster8/stronghold-source.mjs": {
     "id-length": {
       "count": 4
-    }
-  },
-  "scripts/era-bridge/roster8/sulfide-source.mjs": {
-    "id-length": {
-      "count": 6
     }
   },
   "scripts/era-bridge/roster8/templar-caster.mjs": {
@@ -3317,17 +3307,6 @@
   "web/ui/screen.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "web/wog-options.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "work/browser-tests/adibou-dwelling-native-e2e.mjs": {

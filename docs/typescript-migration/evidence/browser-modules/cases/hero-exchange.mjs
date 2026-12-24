@@ -204,7 +204,11 @@ async function play(module, seed, address, scene) {
   const random = createRandom(seed * 7919)
   const journal = []
   const clock = createClock()
-  const restoreClock = clock.install({})
+  const restoreClock = clock.install({
+    setInterval: () => 0,
+    clearInterval: () => {},
+    requestAnimationFrame: (action) => clock.plan(16, action),
+  })
   const release = record(journal)
   speak(random)
   try {

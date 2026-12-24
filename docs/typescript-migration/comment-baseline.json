@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "46595a111738e7d8357be48409033d7fb0fa095b",
+  "sourceCommit": "94b0fa0388a287efff6b5b0e3b43ebb4142aa298",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3132,
-    "comments": 1059,
-    "commentLines": 1266,
-    "fullCommentOnlyLines": 1245,
+    "files": 3149,
+    "comments": 1042,
+    "commentLines": 1246,
+    "fullCommentOnlyLines": 1225,
     "mixedLines": 21,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1245
+    "narrativeCandidateLines": 1225
   },
   "areas": {
     "docs": {
-      "files": 215,
+      "files": 217,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -29,28 +29,28 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 338,
-      "comments": 458,
-      "fullCommentOnlyLines": 621,
-      "narrativeCandidateLines": 621
+      "files": 339,
+      "comments": 452,
+      "fullCommentOnlyLines": 612,
+      "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 377,
+      "files": 385,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 928,
+      "files": 930,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 335,
-      "comments": 75,
-      "fullCommentOnlyLines": 74,
-      "narrativeCandidateLines": 74
+      "files": 339,
+      "comments": 64,
+      "fullCommentOnlyLines": 63,
+      "narrativeCandidateLines": 63
     },
     "work/browser-tests": {
       "files": 938,
@@ -382,13 +382,6 @@
     },
     "scripts/era-bridge/campaigns/program-merger.mjs": {
       "66e41d9345d07a7fae8f9fc6d07b50daf7250a82c4b1416b138e30990b41ed36": 1
-    },
-    "scripts/era-bridge/compatibility/erm-inventory.mjs": {
-      "09a8070d27e6e028b8b9925f1557dd26067cc0dc26b64d84e8cd77cca26d3a3e": 1,
-      "9e288993007304e27dbcf5f62002895310e2bf9f58a643df9a952737db975453": 1,
-      "c99cd4d5a45246187304b9101c98415de8fe5dd8d80692af3d029d36ad5e43cc": 1,
-      "6db1962211614f947ba5ea00d2add54e17f7a4ab3eaed815f2c482abcf3069ab": 1,
-      "209c0597549db8dcdf5908d9cb1fd31e2e80110437cba9e801f2f7bb602b5d1f": 1
     },
     "scripts/era-bridge/compatibility/inventory.mjs": {
       "f6739c0df5124eeb1602ca91b618b87ed1ad6b5dcaf638d5d238d1d387b5ce7a": 1,
@@ -1012,9 +1005,6 @@
     "scripts/era-bridge/roster8/stronghold-source.mjs": {
       "a6b3013cebda604b3ec3d0f33db6dd3271488c12de9c9b3ed4daf03ff330a7e0": 1
     },
-    "scripts/era-bridge/roster8/sulfide-source.mjs": {
-      "a5f6f90869cb283c5accbbfecc9fa651ba7bf7ca57cb783b1d3d60fa72534202": 1
-    },
     "scripts/era-bridge/roster8/templar-caster.mjs": {
       "0d2e4cd701aedd63ed2919068348c7fead74366e2ca3878fb66f13d0230c2598": 1
     },
@@ -1299,19 +1289,6 @@
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,
       "43e30345b838b59a70a715032a9d8893cfab28c35539b3551d18a87fc2bbafc9": 1
-    },
-    "web/ui/purchase-context.mjs": {
-      "fd2c456233b9261737212f4a5194220002b8b04b775faaadba53f4d8912295d4": 1,
-      "d67b7ca3e7e2a1c38d7ef63b954063c3d6bca57495fb1cf331f0b42406a8863b": 1,
-      "e1a264c4468b9854cddf9de1b10f6c82a41340a84f7c66a7c23b948249aec200": 1,
-      "32d541fef30cacc097434cd639f78027f23e9808bf0772d04c4f0288e3f1bb7c": 1,
-      "db408bba4ce0a553b9e6575cf33b12dfb3265b0a53bda5656c749184e2a26c81": 1,
-      "b23cd9f53fc0637f5470de31b40f07c06ca486d3c46c103022746a25c57d63d9": 1,
-      "efb6ae91b912dec08c95355e9d3b3433aee258494b189767c6c1d563a5af1e6e": 1,
-      "a211e8c173560d0ff1bd300b8648cba9a4e5361d1feff381a3357a8dba81eda9": 1,
-      "600a7ef173407cc53326a96fc65e9adc8650dc454e0727b28e2fe0325a7ec0ca": 1,
-      "2273db5452fbea4b2196d35e4597341364c8b0759566de2d2cf056368e8cf790": 1,
-      "4443808ce7581a5bc77db30955b0d84ef50b82cf2b855e2970cb1f79dea7492d": 1
     },
     "web/ui/render.mjs": {
       "f0d4542905c4f1a81d6499bf01104b808d9a33cce430339f20804cf32ed9aefe": 1,

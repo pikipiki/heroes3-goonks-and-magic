@@ -670,7 +670,13 @@
     {
       "name": "Régler les options WoG de la partie",
       "area": "Menu principal et préparation",
-      "code": ["web/wog-options.mjs"],
+      "code": [
+        "web/wog-options.mjs",
+        "web/wog-first-rules.mjs",
+        "web/wog-further-rules.mjs",
+        "web/wog-options-markup.mjs",
+        "web/wog-options-panel.mjs"
+      ],
       "success": {
         "proof": [
           {

@@ -1,13 +1,15 @@
 import { userEvent, waitFor, within } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
+import {
+  controlNetworkLimits,
+  passLimits,
+  reachLimit,
+} from './network-limit-fixture.mjs'
 import { lobby, mountOptions } from './wog-options-dom-fixture.mjs'
 
 const choiceNames = { '-1': /^(?:Map|Carte)$/u, 1: /^(?:On|Oui)$/u }
-const user = userEvent.setup({
-  advanceTimers: (delay) =>
-    vi.isFakeTimers() ? vi.advanceTimersByTime(delay) : undefined,
-})
+const user = userEvent.setup()
 const rule = (view, name) =>
   within(view.form()).getByText(name, { selector: 'legend' }).parentElement
 const missingRule = (view, name) =>
@@ -208,7 +210,7 @@ it('offers the adventure rules only when supported by the engine', async () => {
 })
 
 it('reports an unconfirmed rule after ten seconds, in French', async () => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  const limits = controlNetworkLimits()
   localeSession.language = 'fr'
   const view = mountOptions()
   view.options.update(lobby())
@@ -218,14 +220,14 @@ it('reports an unconfirmed rule after ten seconds, in French', async () => {
   await choose(view, 'Deux constructions par jour', 'Non')
   view.options.update(lobby())
   expect(status(view)).toBe('Application du réglage…')
-  vi.advanceTimersByTime(10000)
+  await reachLimit(limits, 10000)
   expect(view.onChange).toHaveBeenCalledTimes(2)
   view.options.update(lobby())
   expect(status(view)).toBe('Réglage non confirmé. Réessaie.')
   localeSession.language = 'en'
   await redrawnUnchecked(choice(view, 'Deux constructions par jour', 'Non'))
   await choose(view, 'Deux constructions par jour', 'Non')
-  vi.advanceTimersByTime(10000)
+  await reachLimit(limits, 10000)
   view.options.update(lobby())
   expect(status(view)).toBe('Setting was not confirmed. Please retry.')
   expect(rule(view, 'Commanders')).toBeTruthy()
@@ -285,4 +287,26 @@ it('offers the enhanced secondary skills separately in English and French', asyn
   view.options.update(lobby(acknowledged))
   expect(choice(view, 'Reconnaissance améliorée', 1).checked).toBe(true)
   expect(choice(view, 'Œil d’aigle amélioré', -1).checked).toBe(true)
+})
+
+it('forgets the ten second limit once the engine confirms or the lobby closes', async () => {
+  const limits = controlNetworkLimits()
+  const view = mountOptions()
+  view.options.update(lobby())
+  await openOptions(view)
+  await choose(view, 'Troop experience', 1)
+  const confirmed = lobby([1, 1, -1, 1, 0, 1])
+  view.options.observe(confirmed)
+  view.options.update(confirmed)
+  await passLimits(limits)
+  expect(view.onChange).toHaveBeenCalledOnce()
+  expect(view.options.pending).toBe(false)
+  expect(status(view)).toBe('Options up to date.')
+  await choose(view, 'Commanders', 'Off')
+  view.options.observe({ mode: 'map' })
+  expect(view.options.pending).toBe(false)
+  await passLimits(limits)
+  expect(view.onChange).toHaveBeenCalledTimes(2)
+  view.options.update(confirmed)
+  expect(status(view)).toBe('Options up to date.')
 })

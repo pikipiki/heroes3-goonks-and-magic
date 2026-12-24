@@ -1555,3 +1555,34 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Mesures de départ :** 7 modules écoutent l’état, 4 envoient des ordres, 73 modules écrivent du HTML en texte avec 151 appels.
 - **Reste :** compter les appels à `renderMarkup` dans le contrôle qualité, pour que leur nombre ne puisse que baisser. Commencer par la porte du moteur après la publication en préparation.
 - **Prochaine action :** expliquer l’écart de `hero-exchange`, puis lancer le contrôle complet du lot 20.
+
+### Ressources des écrans d’achat, lot 28, 24 décembre 2026
+
+- **Delta :** `ui/purchase-context` vient d’une source TypeScript. Sa déclaration provisoire est supprimée. Nouveau test : `purchase-context-screens.dom.test.mjs`.
+- **Validations :** 802 comparaisons identiques à `22f27cc4`, couverture à 100 %, types et règles verts. Voir la [fiche P04-z](P04-z-2026-12-24.md).
+- **Reste :** `wog-options`. `troop-deployment` reste en `.mjs` en attendant le choix de Franky.
+- **Prochaine action :** convertir `wog-options`, puis lier les empreintes.
+
+### Options WoG, lot 28, 24 décembre 2026
+
+- **Delta :** `wog-options` vient de sources TypeScript, avec quatre petits modules servis en plus. 501 modules couverts attendus.
+- **Validations :** 408 comparaisons identiques à `22f27cc4`, couverture à 100 %, types et règles verts. Voir la [fiche P04-z](P04-z-2026-12-24.md).
+- **Reste :** parcours Chromium et WebKit et défauts volontaires, en cours sur le serveur de test. `source127` et le vrai moteur ne sont pas rejoués.
+- **Prochaine action :** relire la branche, lier les empreintes, puis réunir.
+
+### Constantes nommées, lot 28, 24 décembre 2026
+
+- **Delta :** `ui/purchase-context` et `wog-options-markup` nomment leurs dernières valeurs en dur. Trois tests de plus pour les écrans d’achat.
+- **Validations :** 802 et 408 comparaisons identiques, neuf parcours dans deux navigateurs, 64 captures sans écart. Voir la [fiche P04-z](P04-z-2026-12-24.md).
+- **Reste :** lier les empreintes, rejouer `source127` et le vrai moteur.
+- **Prochaine action :** relire la branche, puis réunir.
+
+### Réunion des lots 28 et 29, 24 décembre 2026
+
+- **Delta :** les options WoG et les ressources des écrans d’achat rejoignent la branche commune. Les empreintes liées et l’inventaire de compatibilité ERA suivent les nouveaux fichiers. Le lot 29 ajoute deux scripts écrits par DeepSeek, `sulfide-source` et `erm-inventory`. La lecture des commandes ERM a son propre fichier, `erm-tokens`. Leurs types ont été corrigés à la relecture, sans nouvel appel payant.
+- **Validations du lot 28 :** types stricts verts, Vitest passe 2 616 tests sur 2 616 après la réunion. Les comparaisons de l’agent sont identiques, 802 et 408.
+- **Validations du lot 29 :** 12 003 et 20 005 comparaisons identiques à `22f27cc4`, couverture à 100 %, types stricts verts. Vitest complet à rejouer sur GitHub avec ce lot.
+- **Règle à suivre :** après un changement de `web/wog-options.mjs`, mettre à jour son empreinte dans `outputs/era-compatibility/inventory.json`. Le test Node `era-compatibility-inventory` la contrôle, mais aucun workflow ne le lance.
+- **Écart de `hero-exchange` :** il vient de l’essai. MUI vérifie le focus toutes les 50 ms avec `setInterval`. Cet essai laissait passer ce contrôle sur la vraie horloge, alors que les essais communs des dialogues l’arrêtent. Selon la charge, l’ancien code donne aussi les deux résultats. L’essai arrête maintenant ce minuteur : 24 passages sur 24 sont identiques sous forte charge, avec huit séries. Il en différait 4 sur 24 avant.
+- **Reste :** `source127`, le contrôle complet GitHub, puis l’iPhone simulé, qui attend une machine Mac libre chez GitHub.
+- **Prochaine action :** lancer le contrôle complet sur une branche `qualify/`.

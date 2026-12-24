@@ -1,3 +1,8 @@
+export declare function renderMarkup(
+  target: Element,
+  markup: string,
+  options?: { readonly stable?: boolean },
+): void
 export declare function disposeMaterialRoot(
   host: Element,
   restoreDom?: boolean,
