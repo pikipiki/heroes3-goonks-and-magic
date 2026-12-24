@@ -15,15 +15,16 @@ const historical = Object.freeze({
 })
 const qualified = Object.freeze({
   'package.json':
-    'bda2559ea579629d3c038e9f79231ba1b6097218e59c0f733dc2d3f471dbcf9a',
+    '70a260847a8342024d15ffaf2e9ef6b3fc2215dc39aad7f2deab38ff600084ea',
   'pnpm-lock.yaml':
-    'c65e7102a3e8cea74ac6b11c1801e0ad1861d2fdeee51a2d07543d2a369b7afd',
+    '8a9a8cc79145d368ea16728eb058c5ae5188d27c6648e294339f54e9221366d8',
   'pnpm-workspace.yaml':
     '838ea60f85998ef6c60cd7e6d4b5c2595f85ac7c4a431fa270607f2642d0a237',
 })
 const upgradedTestTools = Object.freeze({
   'playwright-core': ['1.56.1', '1.65.2'],
 })
+const addedDependencies = Object.freeze({ zod: '4.6.7' })
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 function checkedLegacy(file) {
@@ -51,6 +52,11 @@ function assertQualifiedRoot(root) {
     assert.equal(legacy.devDependencies[name], original, name)
     assert.equal(current.devDependencies[name], upgraded, name)
     current.devDependencies[name] = original
+  }
+  for (const [name, version] of Object.entries(addedDependencies)) {
+    assert(!Object.hasOwn(legacy.dependencies, name), name)
+    assert.equal(current.dependencies[name], version, name)
+    delete current.dependencies[name]
   }
   for (const [script, command] of Object.entries(current.scripts)) {
     current.scripts[script] = command.replaceAll('pnpm run', 'npm run')

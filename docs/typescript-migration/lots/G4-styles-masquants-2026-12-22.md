@@ -1636,5 +1636,6 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Delta :** `battle-schema` décrit l’état du combat et remplace le type écrit à la main. `state-check` signale une valeur inattendue sans arrêter la partie. `zod` 4.6.7 est ajouté et servi par `web/engine/schema-runtime.mjs`, construit par `build:ui`.
 - **Validations :** 2 754 tests Vitest verts et deux échecs propres au Mac, déjà connus. 2 011 états réels acceptés. Les champs du schéma sont comparés à ce que le C++ écrit. Mesures dans l’[ADR 0003](../../adr/0003-engine-data-checked-with-zod.md).
 - **Tests corrigés :** huit tests envoyaient un état que le moteur n’envoie pas, avec un champ `null`, `undefined` ou une case sans numéro.
+- **Preuve des paquets :** `package-manager-proof` admet `zod` comme seul ajout. Le verrou pnpm gagne huit lignes et n’en perd aucune. Ces empreintes restent provisoires jusqu’au contrôle complet du jeu assemblé.
 - **Reste :** le vrai moteur et les parcours sur GitHub, avec la prochaine qualification.
 - **Prochaine action :** réunir cette branche après la publication de la porte du moteur.
