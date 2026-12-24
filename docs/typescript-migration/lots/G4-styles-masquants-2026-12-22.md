@@ -937,3 +937,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **À vérifier par le contrôle complet :** `campaign-journey` (groupe `combat-1`), non joué sur le Mac.
 - **Limite :** quitter pendant que l’ordinateur calcule son coup peut attendre la fin de ce calcul, durée non mesurée.
 - **Prochaine action :** contrôle complet de la branche `quality/lot-4-20261224`, après la publication du deuxième lot.
+
+### Publication du deuxième lot, 24 décembre 2026 à 3 h 45
+
+- **Preuve :** contrôle complet `51490306744` entièrement vert sur `e0547efe`. Seules les preuves de couverture et les fiches changent dans le commit publié.
+- **Prochaine action :** vérifier Pages, puis lire le contrôle de `quality/lot-4-20261224`.
