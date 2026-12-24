@@ -61,7 +61,7 @@ const scripts = {
 }
 
 function play(module, seed, address, script) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   speak(random)
   localStorage.setItem(

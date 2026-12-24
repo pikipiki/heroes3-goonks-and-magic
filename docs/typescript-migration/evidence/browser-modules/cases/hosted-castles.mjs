@@ -45,7 +45,7 @@ function drawScenario(random) {
 }
 
 function play(module, seed, address) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   QuietImage.requested = []
   QuietImage.decoded = 0

@@ -71,7 +71,7 @@ function watchRadar() {
 }
 
 function play(module, seed, address) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   return playScreen(
     '<div id="host"></div><div id="radar"></div>',
