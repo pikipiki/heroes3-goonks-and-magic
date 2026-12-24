@@ -1583,6 +1583,7 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations du lot 28 :** types stricts verts, Vitest passe 2 616 tests sur 2 616 après la réunion. Les comparaisons de l’agent sont identiques, 802 et 408.
 - **Validations du lot 29 :** 12 003 et 20 005 comparaisons identiques à `22f27cc4`, couverture à 100 %, types stricts verts. Vitest complet à rejouer sur GitHub avec ce lot.
 - **Règle à suivre :** après un changement de `web/wog-options.mjs`, mettre à jour son empreinte dans `outputs/era-compatibility/inventory.json`. Le test Node `era-compatibility-inventory` la contrôle, mais aucun workflow ne le lance.
+- **Empreintes liées :** `town-building-summary`, `henchman-sheet` et `ui/radar-chart` avaient changé sans être liés. Les 1 080 liaisons bonnes de `main` le sont aussi ici. Six autres fichiers ont une liaison périmée, déjà sur `main` et hors de ces lots.
 - **Écart de `hero-exchange` :** il vient de l’essai. MUI vérifie le focus toutes les 50 ms avec `setInterval`. Cet essai laissait passer ce contrôle sur la vraie horloge, alors que les essais communs des dialogues l’arrêtent. Selon la charge, l’ancien code donne aussi les deux résultats. L’essai arrête maintenant ce minuteur : 24 passages sur 24 sont identiques sous forte charge, avec huit séries. Il en différait 4 sur 24 avant.
 - **Reste :** `source127`, le contrôle complet GitHub, puis l’iPhone simulé, qui attend une machine Mac libre chez GitHub.
 - **Prochaine action :** lancer le contrôle complet sur une branche `qualify/`.

@@ -1567,8 +1567,9 @@
     ]
   },
   "web/town-building-summary.mjs": {
-    "current": "7d1889a9ae508e3b15b1c6159715a7136533f6ec6d6cd138c55023ec0001f1ad",
+    "current": "1fb7cdb770018a87cb9cb5d71446da1f4dbbfc55e812fb0a522736789da75d70",
     "previous": [
+      "7d1889a9ae508e3b15b1c6159715a7136533f6ec6d6cd138c55023ec0001f1ad",
       "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e"
     ]
   },
@@ -1576,6 +1577,18 @@
     "current": "74e18f49987db0b18ae3fc97ec699b734b0216450ad1e7829bce32f9f353a4e0",
     "previous": [
       "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea"
+    ]
+  },
+  "web/henchman-sheet.mjs": {
+    "current": "6b9fb74f1988ef41bf0ea9b131d6d89c21cb7f0f242f35ecd756bd5e5961683a",
+    "previous": [
+      "4dfae3f0045157342f056e78122e320158d6e1b8e6845117409c496ebfb37586"
+    ]
+  },
+  "web/ui/radar-chart.mjs": {
+    "current": "ba0ddcb2221185eca12ed342b36bab0f56a3a6af8be5b2194d9cf784a026aa03",
+    "previous": [
+      "6eb2e0fe30730aede9fd3f4e0335b4bf97b7bc80c385381ff52cb0bbf3ecf9b9"
     ]
   }
 }
