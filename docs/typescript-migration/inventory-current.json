@@ -14,6 +14,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-exchange-advisor.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-power.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/creature-preview-source.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
@@ -86,6 +96,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/compare.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/creature-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -214,9 +229,45 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-combat-traits.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-exchange-advisor.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-exchange-report.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-power.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-preview-source.mts": {
     "control": "emitted",
     "evidence": "tests/creature-preview-source.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-stack-damage.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-team-compatibility.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3423,11 +3474,31 @@
     "owner": "distribution",
     "role": "third_party"
   },
+  "web/creature-combat-traits.mjs": {
+    "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-detail-tabs.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/creature-exchange-advisor.mjs": {
+    "evidence": "src/browser/creature-exchange-advisor.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-exchange-report.mjs": {
+    "evidence": "src/browser/creature-exchange-report.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-power.mjs": {
+    "evidence": "src/browser/creature-power.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/creature-preview-source.mjs": {
     "evidence": "src/browser/creature-preview-source.mts (pnpm --dir tests/quality run build:browser)",
@@ -3439,6 +3510,16 @@
     "evidence": "web/creature-presentation.mjs:11 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/creature-stack-damage.mjs": {
+    "evidence": "src/browser/creature-stack-damage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-team-compatibility.mjs": {
+    "evidence": "src/browser/creature-team-compatibility.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/game-text.mjs": {
     "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",

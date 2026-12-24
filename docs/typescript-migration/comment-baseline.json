@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "369752b7868b6e6dc1ecc18e191df757ea059747",
+  "sourceCommit": "8e0c0dfa71793349c0f068666695e8141c2cdbd3",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2403,
-    "comments": 1395,
-    "commentLines": 1609,
-    "fullCommentOnlyLines": 1586,
+    "files": 2411,
+    "comments": 1378,
+    "commentLines": 1592,
+    "fullCommentOnlyLines": 1569,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1586
+    "narrativeCandidateLines": 1569
   },
   "areas": {
     "docs": {
-      "files": 22,
+      "files": 26,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 42,
+      "files": 46,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 369,
-      "fullCommentOnlyLines": 374,
-      "narrativeCandidateLines": 374
+      "comments": 352,
+      "fullCommentOnlyLines": 357,
+      "narrativeCandidateLines": 357
     },
     "work/browser-tests": {
       "files": 931,
@@ -1396,31 +1396,10 @@
     "web/creature-combat-profiles-data.mjs": {
       "ffcdd2728ab17d06fe9d98f6bee1e59fc1362ac731676d03758054beb655159b": 1
     },
-    "web/creature-exchange-advisor.mjs": {
-      "0c971d7b2f46a499009602cde3a90d6a0933afc6606a6302f614468d696dc6f2": 1,
-      "5eee467fc3a8836173189ddefbc2c6fa857f5d3fb6f308ee5efa5d91313c4be5": 1,
-      "3fb0d5b203bbc14ea97afc29b9f31e92c4845a69658b0650870a38e1094e4fb3": 1,
-      "99e5375a8f5429f35f7174fae32572e3fe4d5f55cdc2c9ebda0f0c81a93d4cf2": 1,
-      "74e17f60f84cc69f9beeb6c645e6f1d0bc89008bccfd53c3d33bac3a309075e6": 1,
-      "05457a31e6d818185dccdb0df853f3586b4e97299f06a8d32be42641ebda7339": 1,
-      "67c5aa71e2491b0fcca8fc84c6cf2dbbbc14e76f4e3dbc6d63ac53f23c3fc502": 1,
-      "dcc5803bb0730e56e935c35ecdced5d247769f461ccb9f2c72609ce27e2ca524": 1,
-      "228c958f82d1e713a81707c5a74cc4c46008030772fe234113754f94cb621a3c": 1,
-      "dffa6a5003c87a7c9cf93fbe196356c0bcb4cb86f3c2a3a7b8adb74bb46c6950": 1
-    },
     "web/creature-portraits.mjs": {
       "1a7ffc04587b4f0b5f5b2dccce103bbdb07da3b3b29c0e076cc4ca4b7906f868": 1,
       "6e0025d0f30392405ee10629b2c820381b95bbd49b0d2c6bd3aea1cb88416c32": 1,
       "921591c291e0c74e4c50ab99ecc93a292271dd0e89d905e255a5b0760916ac12": 1
-    },
-    "web/creature-power.mjs": {
-      "9b2497f32ba4c1975266a160e9d6aaa65d64222b65a2736c292187c6946c1bf5": 1,
-      "e849c771a3cdf635f96fecfa35050e2c895737bb02cfcb9baee3d110a817ef8d": 1,
-      "de39d19a931473288a3eea0096f3c689828f0b101b9257a2e01379411f34065e": 1,
-      "1a5abfabbc258f53fb150ff2d886de1d14d2f0db22eb756634b033376c3a400f": 1,
-      "0c52cdfb08ec18797f34dc5a716f1ff356b520d5d66343a73bf192274a7a8176": 1,
-      "717ff02606f538ea2da8200f34640b0c2c2fe35d884085af9a0c7d4e2ec4493c": 1,
-      "f16964cc72fa6adc1ee85132fd3d4995cc8211bdb3c1e8e9d7d5d3d4560fc0f7": 1
     },
     "web/creature-presentation.mjs": {
       "0ab5f11d871b0096f91d64d867f5f9053785a0d939f3982fd5adb0f718edc662": 1,

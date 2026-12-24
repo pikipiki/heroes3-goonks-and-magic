@@ -788,3 +788,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** 90 659 comparaisons sans différence, couverture de 100 %. 176 défauts volontaires sur 180 sont détectés, les quatre autres sont sans effet.
 - **Reste :** P04-d et P04-e. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
 - **Prochaine action :** convertir la puissance des créatures (P04-d) sur la même branche.
+
+### 24 décembre 2026 : P04-d, puissance des créatures
+
+- **Delta :** `creature-power` et `creature-exchange-advisor` ont une source `.mts`. Leur code est réparti dans quatre nouveaux modules servis, ajoutés à l’inventaire, à la couverture et aux parcours des joueurs.
+- **Validations :** 95 888 comparaisons sans différence, couverture de 100 %. 721 défauts volontaires sur 732 sont détectés, les onze autres sont sans effet.
+- **Reste :** P04-e. Deux défauts du jeu sont décrits dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md), à corriger à part.
+- **Prochaine action :** convertir les ordres et les sorts (P04-e) sur la même branche.

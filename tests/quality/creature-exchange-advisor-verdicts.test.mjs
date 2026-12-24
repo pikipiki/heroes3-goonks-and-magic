@@ -111,3 +111,41 @@ it('swaps out a powerless undead stack from a slotless army', () => {
   expect(advice).toMatchObject({ action: 'swap', targetSlot: null })
   expect(advice.deltaPercent).toBe(100)
 })
+
+it('swaps the stack with the best net gain wherever it stands', () => {
+  const guards = Array.from({ length: 7 }, (_entry, index) =>
+    unit({
+      id: index,
+      slot: index,
+      name: `Guard ${index}`,
+      count: index === 5 ? 1 : 30,
+    }),
+  )
+  const advice = adviseCreatureExchange(
+    unit({ id: 99, name: 'Recruit', count: 15 }),
+    guards,
+  )
+  expect(advice).toMatchObject({
+    action: 'swap',
+    verdict: 'recommended',
+    targetSlot: 5,
+  })
+  expect(advice.targetUnit).toBe(guards[5])
+})
+
+it('keeps the first of several stacks that offer the same net gain', () => {
+  const guards = Array.from({ length: 7 }, (_entry, index) =>
+    unit({
+      id: index,
+      slot: index,
+      name: `Guard ${index}`,
+      count: index === 2 || index === 5 ? 1 : 30,
+    }),
+  )
+  const advice = adviseCreatureExchange(
+    unit({ id: 99, name: 'Recruit', count: 15 }),
+    guards,
+  )
+  expect(advice).toMatchObject({ action: 'swap', targetSlot: 2 })
+  expect(advice.targetUnit).toBe(guards[2])
+})
