@@ -1212,7 +1212,19 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/action-tile.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/commander-skill.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/data-display.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
     "owner": "frontend",
@@ -1221,6 +1233,12 @@
   "src/browser/ui/hero-summary.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/native-viewport.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-layout-adapters.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4944,6 +4962,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/action-tile.mjs": {
+    "evidence": "src/browser/ui/action-tile.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/commander-skill.mjs": {
     "evidence": "src/browser/ui/commander-skill.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4955,6 +4978,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/ui/data-display.mjs": {
+    "evidence": "src/browser/ui/data-display.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/hero-summary.mjs": {
     "evidence": "src/browser/ui/hero-summary.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4965,6 +4993,11 @@
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/ui/native-viewport.mjs": {
+    "evidence": "src/browser/ui/native-viewport.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/ui/panel-mount.mjs": {
     "control": "vitest",

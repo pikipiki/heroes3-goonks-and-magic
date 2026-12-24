@@ -1091,3 +1091,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Delta :** comparaisons et déclarations pour trois autres petits modules d'interface. Aucun module servi ne change. Voir `P04-q-2026-12-24.md`.
 - **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat. Réunir le huitième et le neuvième lot dès que les agents rendent leur travail.
+
+### Onzième lot converti, 24 décembre 2026
+
+- **Delta :** `ui/action-tile`, `ui/native-viewport` et `ui/data-display` viennent de TypeScript. Voir `P04-q-2026-12-24.md`.
+- **Validations :** comparaisons égales, types, lint et inventaire sans erreur.
+- **Prochaine action :** réunir les lots prêts, puis une seule qualification complète.
