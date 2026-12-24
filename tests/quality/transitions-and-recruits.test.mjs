@@ -5,7 +5,8 @@ import {mapTwoClicks, setMapTwoClicks} from '../../web/map-click-preferences.mjs
 import {townActionIcon, townWarMachineIcon, warmTownActionIcons} from '../../web/town-action-icons.mjs';
 import {createWeeklyRecruits} from '../../web/weekly-recruits.mjs';
 
-vi.mock('../../web/ui/material-components.mjs', () => ({
+vi.mock('../../web/ui/material-components.mjs', async () => ({
+  escapeUI: (await vi.importActual('../../web/ui/primitives.mjs')).escapeUI,
   renderMarkup(target, markup) {
     target.innerHTML = markup;
     target.selector = markup.includes('<select>')
@@ -220,7 +221,8 @@ describe('createWeeklyRecruits', () => {
     panel.open(multiTownState);
     expect(body.innerHTML).toContain('<select>');
     document.activeElement = body.selector;
-    body.selector.listeners.get('change')({target: {value: '1'}});
+    body.selector.value = '1';
+    body.selector.listeners.get('change')();
     expect(body.innerHTML).toContain('Summoning portal');
     expect(body.selector.focused).toBe(true);
 

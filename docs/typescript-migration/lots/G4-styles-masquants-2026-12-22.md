@@ -1040,3 +1040,18 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Relecture :** ancien et nouveau code lus ligne par ligne, sans différence hors données incorrectes. Les deux catalogues de traduction réels passent la nouvelle validation.
 - **Empreintes :** onze fichiers enregistrés dans `wog-source-transitions.json`. Le vrai moteur n'a pas encore été rejoué : le travail `source127` du contrôle complet doit être vert avant toute publication.
 - **Reste :** seconde moitié du lot, puis contrôle complet.
+
+### 24 décembre 2026 : P04-j, fenêtres, chargement et noms des bâtiments
+
+- **Delta :** les quatorze modules, avec cinq petits modules partagés à la fin du lot. `recruitment-batch` attend avec `timed-wait` au lieu de `setTimeout`.
+- **Validations :** aucune différence entre l’ancien et le nouveau code, couverture de 100 %, écrans comparés dans Chromium et WebKit. Les chiffres et les défauts non détectés sont dans la [fiche P04-j](P04-j-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur. Si `game-calendar` est converti dans une autre branche, supprimer `src/browser/game-calendar.d.mts` à la réunion.
+- **Prochaine action :** relire `quality/agent-lot7-a-20261224`, la réunir avec l’autre partie du lot, puis lancer le contrôle complet.
+
+### Septième lot réuni, 24 décembre 2026
+
+- **Delta :** quatorze modules de chargement, de recrutement, de campagne et de ville, plus cinq petits modules servis. 103 modules TypeScript en tout, 365 modules couverts attendus.
+- **Relecture :** ancien et nouveau code lus en entier, sauf les données des bâtiments, comparées par le programme de l'agent.
+- **Validations locales :** types verts, Vitest 2 460 réussis et les deux échecs déjà connus sur ce Mac.
+- **Non vérifié :** l'écran de chargement n'a pas de comparaison en vrai navigateur hors du contrôle complet.
+- **Prochaine action :** lire le contrôle complet, dont `source127`, puis publier.

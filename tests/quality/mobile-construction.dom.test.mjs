@@ -15,7 +15,7 @@ import {
   statusMatching,
   touchGestures,
 } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 
 let env
@@ -260,7 +260,7 @@ it('recruits the highest built evolution once and reports the native stock chang
   expect(root.dataset.sheet).toBe('recruit-all')
 
   sendState({ ...hall, fortFamilies: [{ ...family, count: 0 }] }, env)
-  await vi.advanceTimersByTimeAsync(350)
+  await reachLimit(limits, 350)
   expect(root.dataset.sheet).toBe('recruitment-summary')
   expect(
     within(sheet()).getByText(

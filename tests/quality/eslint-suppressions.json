@@ -3507,16 +3507,6 @@
       "count": 1
     }
   },
-  "web/loading-state.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/loading.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
   "web/lobby-choices.mjs": {
     "id-length": {
       "count": 37
@@ -3604,14 +3594,6 @@
   "web/progression-choices.mjs": {
     "id-length": {
       "count": 9
-    }
-  },
-  "web/recruitment-batch.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 7
     }
   },
   "web/recruitment-families.mjs": {
@@ -3729,11 +3711,6 @@
   "web/ui/screen.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "web/weekly-recruits.mjs": {
-    "id-length": {
-      "count": 1
     }
   },
   "web/wog-options.mjs": {

@@ -18,12 +18,14 @@
   },
   "sharedModules": {
     "web/castle-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/closest-target.mjs": "Recherche du contrôle touché, partagée par plusieurs écrans.",
     "web/faction-art.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/faction-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/goonk-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/goonk-hd-portraits.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/goonk-hero-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/image-outline.mjs": "Portraits et contours partagés par plusieurs écrans.",
+    "web/required-value.mjs": "Refus d’un élément attendu mais absent, partagé par plusieurs écrans.",
     "web/timed-wait.mjs": "Attente partagée par les relances réseau, la mise à jour hors ligne et les boutons."
   },
   "journeys": [
@@ -3498,7 +3500,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/battle-result.test.mjs",
+            "file": "tests/quality/battle-result.dom.test.mjs",
             "test": "renders victory/defeat casualties, paints side portraits after delay, and confirms once"
           },
           {
@@ -3511,7 +3513,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/battle-result.test.mjs",
+            "file": "tests/quality/battle-result.dom.test.mjs",
             "test": "renders victory/defeat casualties, paints side portraits after delay, and confirms once"
           }
         ]

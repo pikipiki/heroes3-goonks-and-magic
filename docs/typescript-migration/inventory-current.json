@@ -84,6 +84,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-result.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-scene.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -94,6 +99,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/campaign-dialog-form.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/campaign-media.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/castle-hd-portraits-data.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -101,6 +116,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/cheat-codes.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-detail-tabs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -179,6 +199,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hill-fort-bridge.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-code-copy.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-request.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
@@ -199,6 +229,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/loading-state.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/loading.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/locale-state.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -216,6 +256,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/map-settings.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/market-loan-bank.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -251,6 +296,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/offline-release.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/recruitment-batch.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -294,6 +344,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scene-controls.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/setup-choice-icons.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
     "owner": "migration",
@@ -334,8 +389,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/town-building-crops.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/town-building-layout.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/town-building-names.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -359,6 +424,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/weekly-recruits.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/compare.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -366,6 +436,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/creature-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/dom-environment.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/dom-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -610,6 +690,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-result.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-result.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-scene.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-rendering.test.mjs",
@@ -640,6 +726,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/campaign-dialog-form.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/campaign-media.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/castle-hd-portraits-data.mts": {
     "control": "emitted",
     "evidence": "tests/faction-hd-portraits.test.mjs",
@@ -652,9 +750,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/closest-target.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/required-and-closest.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-combat-traits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-detail-tabs.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -766,6 +876,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hill-fort-bridge.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hill-fort-bridge.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-code-copy.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-match-request.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-controls.test.mjs",
@@ -790,6 +912,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/loading-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/loading-runtime.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/loading.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/loading-runtime.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/locale-state.mts": {
     "control": "emitted",
     "evidence": "tests/quality/locale-state.test.mjs",
@@ -811,6 +945,12 @@
   "src/browser/map-settings.mts": {
     "control": "emitted",
     "evidence": "tests/quality/map-settings.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/market-loan-bank.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-loan-bank.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -862,9 +1002,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-batch.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-batch.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-summary.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-summary.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/required-value.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/required-and-closest.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -907,6 +1059,12 @@
   "src/browser/scenario-title.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-title.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -970,9 +1128,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-crops.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-layout.mts": {
     "control": "emitted",
     "evidence": "tests/quality/commander-and-town-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -988,6 +1158,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town/evil-building-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town/later-building-crops.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town/neutral-building-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/turn-notifications.mts": {
     "control": "emitted",
     "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
@@ -997,6 +1185,12 @@
   "src/browser/war-machine-stats.mts": {
     "control": "emitted",
     "evidence": "tests/quality/war-machine-cards.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/weekly-recruits.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/transitions-and-recruits.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1201,8 +1395,8 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-result.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/battle-result.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -1947,6 +2141,11 @@
   },
   "tests/quality/hidden-rules-characterization.test.mjs": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hill-fort-bridge.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -2966,6 +3165,11 @@
     "evidence": ".github/workflows/pages.yml:159 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/required-and-closest.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/resources-and-catalogue.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -4259,6 +4463,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-result.mjs": {
+    "evidence": "src/browser/battle-result.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-scene.mjs": {
     "evidence": "src/browser/battle-scene.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4284,6 +4493,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/campaign-dialog-form.mjs": {
+    "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/campaign-media.mjs": {
+    "evidence": "src/browser/campaign-media.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/castle-hd-portraits-data.mjs": {
     "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4291,6 +4510,11 @@
   },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/closest-target.mjs": {
+    "evidence": "src/browser/closest-target.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4305,10 +4529,9 @@
     "role": "generated_reproducible"
   },
   "web/creature-detail-tabs.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "evidence": "src/browser/creature-detail-tabs.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/creature-exchange-advisor.mjs": {
     "evidence": "src/browser/creature-exchange-advisor.mts (pnpm --dir tests/quality run build:browser)",
@@ -4407,16 +4630,20 @@
     "role": "generated_reproducible"
   },
   "web/hill-fort-bridge.mjs": {
-    "control": "vitest",
-    "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
+    "evidence": "src/browser/hill-fort-bridge.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/hill-fort.mjs": {
     "control": "vitest",
     "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/hosted-code-copy.mjs": {
+    "evidence": "src/browser/hosted-code-copy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/hosted-match-request.mjs": {
     "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
@@ -4435,6 +4662,16 @@
   },
   "web/lazy-assets.mjs": {
     "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/loading-state.mjs": {
+    "evidence": "src/browser/loading-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/loading.mjs": {
+    "evidence": "src/browser/loading.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4459,10 +4696,9 @@
     "role": "generated_reproducible"
   },
   "web/market-loan-bank.mjs": {
-    "control": "vitest",
-    "evidence": "web/marketplace.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
+    "evidence": "src/browser/market-loan-bank.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/menu-launch.mjs": {
     "evidence": "src/browser/menu-launch.mts (pnpm --dir tests/quality run build:browser)",
@@ -4510,8 +4746,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/recruitment-batch.mjs": {
+    "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-summary.mjs": {
     "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/required-value.mjs": {
+    "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4551,10 +4797,9 @@
     "role": "generated_reproducible"
   },
   "web/scene-controls.mjs": {
-    "control": "vitest",
-    "evidence": "web/mobile.mjs (import); tests/quality/scene-controls.dom.test.mjs",
+    "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/setup-choice-icons.mjs": {
     "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
@@ -4606,8 +4851,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/town-building-crops.mjs": {
+    "evidence": "src/browser/town-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-building-layout.mjs": {
     "evidence": "src/browser/town-building-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-names.mjs": {
+    "evidence": "src/browser/town-building-names.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4618,6 +4873,21 @@
   },
   "web/town/eighth/building-art.mjs": {
     "evidence": "src/browser/town/eighth/building-art.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town/evil-building-names.mjs": {
+    "evidence": "src/browser/town/evil-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town/later-building-crops.mjs": {
+    "evidence": "src/browser/town/later-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town/neutral-building-names.mjs": {
+    "evidence": "src/browser/town/neutral-building-names.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4646,6 +4916,11 @@
   },
   "web/war-machine-stats.mjs": {
     "evidence": "src/browser/war-machine-stats.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/weekly-recruits.mjs": {
+    "evidence": "src/browser/weekly-recruits.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

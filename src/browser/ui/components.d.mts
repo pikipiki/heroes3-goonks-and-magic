@@ -19,3 +19,12 @@ export declare function statGridMarkup(
   stats: readonly StatEntry[],
   options?: { readonly label?: string },
 ): string
+export declare function decorateButton(
+  button: HTMLButtonElement,
+  options?: { readonly icon?: boolean; readonly variant?: string },
+): HTMLButtonElement
+export declare function useScreenComponents(root: Element): void
+export declare function useActionDock(
+  dock: Element,
+  options?: { readonly overflow?: boolean; readonly limit?: number },
+): void
