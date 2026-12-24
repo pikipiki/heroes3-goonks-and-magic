@@ -34,6 +34,7 @@ export interface AccordionOptions {
   readonly className?: string
   readonly markup?: string
   readonly open?: boolean
+  readonly existingHost?: HTMLElement | null | undefined
 }
 
 export interface RatingOptions {

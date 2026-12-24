@@ -1525,3 +1525,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 802 comparaisons identiques à `22f27cc4`, couverture à 100 %, types et règles verts. Voir la [fiche P04-z](P04-z-2026-12-24.md).
 - **Reste :** `wog-options`. `troop-deployment` reste en `.mjs` en attendant le choix de Franky.
 - **Prochaine action :** convertir `wog-options`, puis lier les empreintes.
+
+### Options WoG, lot 28, 24 décembre 2026
+
+- **Delta :** `wog-options` vient de sources TypeScript, avec quatre petits modules servis en plus. 501 modules couverts attendus.
+- **Validations :** 408 comparaisons identiques à `22f27cc4`, couverture à 100 %, types et règles verts. Voir la [fiche P04-z](P04-z-2026-12-24.md).
+- **Reste :** parcours Chromium et WebKit et défauts volontaires, en cours sur le serveur de test. `source127` et le vrai moteur ne sont pas rejoués.
+- **Prochaine action :** relire la branche, lier les empreintes, puis réunir.

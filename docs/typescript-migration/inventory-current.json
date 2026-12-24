@@ -879,6 +879,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/wog-options.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-z-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/compare.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -2982,6 +2987,36 @@
   "src/browser/weekly-recruits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/transitions-and-recruits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-first-rules.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-further-rules.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options-classic.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-options-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-options-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/wog-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/wog-options.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7895,6 +7930,31 @@
   },
   "web/weekly-recruits.mjs": {
     "evidence": "src/browser/weekly-recruits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-first-rules.mjs": {
+    "evidence": "src/browser/wog-first-rules.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-further-rules.mjs": {
+    "evidence": "src/browser/wog-further-rules.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-options-markup.mjs": {
+    "evidence": "src/browser/wog-options-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-options-panel.mjs": {
+    "evidence": "src/browser/wog-options-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/wog-options.mjs": {
+    "evidence": "src/browser/wog-options.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

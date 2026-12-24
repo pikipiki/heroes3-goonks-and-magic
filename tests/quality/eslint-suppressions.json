@@ -3335,17 +3335,6 @@
       "count": 2
     }
   },
-  "web/wog-options.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
