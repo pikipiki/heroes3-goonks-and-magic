@@ -998,3 +998,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Cause :** le compilateur calculait `staysInFolder` d’avance sur des textes constants. Le code était vérifié sans être exécuté pendant la mesure.
 - **Delta :** le test transmet ses textes à l’exécution par `RuntimeTestInput.h`. Mesure locale : 100 % des lignes, fonctions et branches. Aucun changement du moteur.
 - **Reste :** vérifier ce contrôle, en plus de Pages, après chaque publication.
+
+### Publication des lots 3 à 5, 24 décembre 2026
+
+- **Preuves :** contrôle complet `51506466820` et contrôle C++ `51506507165` verts sur `01c3b276`.
+- **Décision :** la publication `51501651952` des lots 3 et 4 est annulée. Ses captures dataient d’avant la publication des lots 1 et 2 ; elle rejouait donc toutes les comparaisons. Ce commit contient les mêmes lots.
+- **Règle à retenir :** lancer le contrôle complet d’un lot après la publication du précédent, sinon ses captures ne sont pas reprises.
+- **Prochaine action :** vérifier Pages, le contrôle C++ et un vrai démarrage.
