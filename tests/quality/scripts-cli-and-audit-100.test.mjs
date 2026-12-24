@@ -244,6 +244,11 @@ it('covers build-ui export and both CLI entrypoint path formats', async () => {
     path.join(tmp, 'src/ui/runtime.mjs'),
     'export const runtime = 1\n',
   )
+  nodeFs.mkdirSync(path.join(tmp, 'src/browser/engine'), { recursive: true })
+  nodeFs.writeFileSync(
+    path.join(tmp, 'src/browser/engine/schema-runtime.d.mts'),
+    'export const schema = 1\n',
+  )
   process.chdir(tmp)
 
   const runImport = async (arg1) => {

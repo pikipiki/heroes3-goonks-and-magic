@@ -211,7 +211,8 @@ export function installMobileEnv({ language = 'fr' } = {}) {
 }
 
 export function sendState(detail, env) {
-  window.dispatchEvent(new CustomEvent('goonk-state', { detail }))
+  const received = JSON.parse(JSON.stringify(detail))
+  window.dispatchEvent(new CustomEvent('goonk-state', { detail: received }))
   if (env) {
     env.runFrame(16)
     env.runFrame(32)

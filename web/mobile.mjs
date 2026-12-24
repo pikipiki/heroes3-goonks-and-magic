@@ -2,6 +2,7 @@ import {battlePictures,battleSpriteBounds,creaturePreviews,forgetBattlePictures,
 import {enableDisplay,panMap,sendOrder,sendPointer} from './engine/engine-gate.mjs';
 import {watchState} from './engine/engine-state.mjs';
 import {orderCodes} from './engine/order-codes.mjs';
+import {checkBattleState} from './engine/state-check.mjs';
 import {buttonContentMarkup} from './ui/primitives.mjs';
 import {createRootSize} from './root-size.mjs';
 import {createSceneControls} from './scene-controls.mjs';
@@ -411,6 +412,7 @@ function mount(){
   openSheet,closeSheet,command,notify});
  const heroTransition=createHeroTransition(update,{ready:next=>portraitTown.prepare(next,townPortraitEnabled)&&creaturePreviewsReady(next,creaturePreviews().rects)});
  watchState(next=>{
+  if(next.mode==='battle')checkBattleState(next);
   if(next.mode==='town')townBuildings.warm(next);else if(next.mode!=='fort')townBuildings.cancel(['menu','lobby','load'].includes(next.mode));
   heroTransition.receive(next,state.mode);
  });

@@ -1767,6 +1767,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/battle-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-schema.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/engine-gate.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-gate.dom.test.mjs",
@@ -1806,6 +1812,18 @@
   "src/browser/engine/order-codes.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-schema.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/state-check.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-schema.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3577,6 +3595,11 @@
   },
   "tests/quality/battle-result.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-schema.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7124,6 +7147,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/battle-schema.mjs": {
+    "evidence": "src/browser/engine/battle-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/engine-gate.mjs": {
     "evidence": "src/browser/engine/engine-gate.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7156,6 +7184,16 @@
   },
   "web/engine/order-codes.mjs": {
     "evidence": "src/browser/engine/order-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/schema.mjs": {
+    "evidence": "src/browser/engine/schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/state-check.mjs": {
+    "evidence": "src/browser/engine/state-check.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

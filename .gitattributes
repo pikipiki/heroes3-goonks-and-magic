@@ -126,6 +126,7 @@ web/dialog-state.mjs linguist-generated
 web/download-fetch.mjs linguist-generated
 web/engine/army-orders.mjs linguist-generated
 web/engine/battle-orders.mjs linguist-generated
+web/engine/battle-schema.mjs linguist-generated
 web/engine/engine-gate.mjs linguist-generated
 web/engine/engine-pictures.mjs linguist-generated
 web/engine/engine-state.mjs linguist-generated
@@ -133,6 +134,8 @@ web/engine/engine-texts.mjs linguist-generated
 web/engine/game-orders.mjs linguist-generated
 web/engine/hero-orders.mjs linguist-generated
 web/engine/order-codes.mjs linguist-generated
+web/engine/schema.mjs linguist-generated
+web/engine/state-check.mjs linguist-generated
 web/engine/town-orders.mjs linguist-generated
 web/exchange-actions.mjs linguist-generated
 web/exchange-data.mjs linguist-generated

@@ -1630,3 +1630,11 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** [exécution verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51634422459) sur la version publiée `21b14daa`. Salon, carte, bâtiments, fin du tour, menu, portrait et paysage. Les captures ont été relues.
 - **Reste :** ajouter un combat. L’essai dure environ 35 minutes sur le Mac de GitHub.
 - **Prochaine action :** lire l’essai qui suivra la prochaine publication.
+
+### Zod sur l’état du combat, 24 décembre 2026
+
+- **Delta :** `battle-schema` décrit l’état du combat et remplace le type écrit à la main. `state-check` signale une valeur inattendue sans arrêter la partie. `zod` 4.6.7 est ajouté et servi par `web/engine/schema-runtime.mjs`, construit par `build:ui`.
+- **Validations :** 2 754 tests Vitest verts et deux échecs propres au Mac, déjà connus. 2 011 états réels acceptés. Les champs du schéma sont comparés à ce que le C++ écrit. Mesures dans l’[ADR 0003](../../adr/0003-engine-data-checked-with-zod.md).
+- **Tests corrigés :** huit tests envoyaient un état que le moteur n’envoie pas, avec un champ `null`, `undefined` ou une case sans numéro.
+- **Reste :** le vrai moteur et les parcours sur GitHub, avec la prochaine qualification.
+- **Prochaine action :** réunir cette branche après la publication de la porte du moteur.

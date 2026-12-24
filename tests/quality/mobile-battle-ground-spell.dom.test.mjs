@@ -19,12 +19,11 @@ it('casts a ground spell only at an empty hex authorized by the engine', async (
   environment = env
   const allowed = { hex: 56, x: 256, y: 238, spellTarget: true }
   const denied = { hex: 58, x: 344, y: 238, spellTarget: false }
-  const waitingForIndex = { x: 432, y: 322, spellTarget: true }
   const waitingForPermission = { hex: 59, x: 388, y: 294 }
   const battle = buildRichBattleState({
     spellTargeting: true,
     selectedSpell: 'Fire Wall',
-    battleCells: [allowed, denied, waitingForPermission, waitingForIndex],
+    battleCells: [allowed, denied, waitingForPermission],
   })
   const surface = openBattleSurface(environment, root, 'landscape', battle)
   surface.setPointerCapture = vi.fn()
@@ -37,10 +36,6 @@ it('casts a ground spell only at an empty hex authorized by the engine', async (
   expect(
     screen.queryByText('This spell cannot target that unit or hex.'),
   ).toBeNull()
-
-  tapBattleCell(environment, surface, waitingForIndex)
-  expect(command).not.toHaveBeenCalled()
-  expect(pointer).not.toHaveBeenCalled()
 
   tapBattleCell(environment, surface, denied)
   expect(

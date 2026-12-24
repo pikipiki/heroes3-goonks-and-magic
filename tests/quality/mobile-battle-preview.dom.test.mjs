@@ -103,7 +103,7 @@ it('keeps painting a friendly battle preview when the native active stack is mis
   )
 
   preview().drawImage.mockClear()
-  sendState({ ...battle, activeUnit: null }, env)
+  sendState({ ...battle, activeUnit: undefined }, env)
   expect(preview().drawImage).toHaveBeenLastCalledWith(
     atlas,
     8,
@@ -121,7 +121,13 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
   sendState({ mode: 'map', turn: true }, env)
   const battle = buildRichBattleState()
   sendState(
-    { ...battle, round: 0, activeUnit: null, activeStack: -1, battleUnits: [] },
+    {
+      ...battle,
+      round: 0,
+      activeUnit: undefined,
+      activeStack: -1,
+      battleUnits: [],
+    },
     env,
   )
   expect(turnTitle()).toBe('Préparation du combat')
@@ -201,7 +207,7 @@ it('drops the selected portrait when a target disappears from the native roster'
 
   detail.drawImage.mockClear()
   detail.clearRect.mockClear()
-  sendState({ ...setup, battleUnits: [], activeUnit: null }, env)
+  sendState({ ...setup, battleUnits: [], activeUnit: undefined }, env)
   expect(detail.clearRect).toHaveBeenCalledWith(0, 0, 128, 128)
   expect(detail.drawImage).not.toHaveBeenCalled()
 })
@@ -219,7 +225,7 @@ it('uses the allied creature data when the active unit arrives without a stack i
       ...battle,
       round: undefined,
       canAct: false,
-      activeUnit: null,
+      activeUnit: undefined,
       activeStack: undefined,
       battleUnits: undefined,
     },

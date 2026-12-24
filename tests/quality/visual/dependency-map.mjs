@@ -5,6 +5,7 @@ export const visualPath =
   /^(web\/|src\/|work\/browser-tests\/|tests\/quality\/|scripts\/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github\/workflows\/pages\.yml$)/
 
 const sourceOutputs = [
+  'web/engine/schema-runtime.mjs',
   'web/ui/mui-runtime.mjs',
   'web/ui/radar-runtime.mjs',
   'web/ui/tokens.css',

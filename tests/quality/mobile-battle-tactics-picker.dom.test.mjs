@@ -56,7 +56,11 @@ it('keeps tactics confirmation disabled until the native roster arrives', async 
     tacticsMode: true,
     canEndTactics: true,
   })
-  const withoutRoster = { ...battle, activeUnit: null, battleUnits: undefined }
+  const withoutRoster = {
+    ...battle,
+    activeUnit: undefined,
+    battleUnits: undefined,
+  }
   openBattleSurface(environment, root, 'landscape', withoutRoster)
   await player.pressMore('Army')
   const confirmation = player.targetConfirmation
