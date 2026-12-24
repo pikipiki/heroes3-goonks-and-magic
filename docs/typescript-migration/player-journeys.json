@@ -411,6 +411,7 @@
         "web/touch-geometry.mjs",
         "web/mobile-press.mjs",
         "web/menu-press.mjs",
+        "web/press-target.mjs",
         "web/material-select.mjs",
         "web/back-buttons.mjs"
       ],

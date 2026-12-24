@@ -49,6 +49,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-controls.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-director.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
@@ -209,8 +214,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/menu-press.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/mobile-layout.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/mobile-press.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -345,6 +360,11 @@
     "role": "historical_evidence"
   },
   "docs/typescript-migration/evidence/browser-modules/page-fixture.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/press-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -530,6 +550,12 @@
   "src/browser/battle-autocombat.mts": {
     "control": "emitted",
     "evidence": "tests/battle-autocombat.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -767,9 +793,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/menu-press.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/press-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-layout.mts": {
     "control": "emitted",
     "evidence": "tests/mobile-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-press.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/press-edges.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -788,6 +826,12 @@
   "src/browser/offline-release.mts": {
     "control": "emitted",
     "evidence": "tests/quality/offline-release-refresh.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/press-target.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/press-edges.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2777,6 +2821,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/press-edges.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/progression-and-portraits.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -4137,6 +4186,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-controls.mjs": {
+    "evidence": "src/browser/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-director.mjs": {
     "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4367,8 +4421,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/menu-press.mjs": {
+    "evidence": "src/browser/menu-press.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/mobile-layout.mjs": {
     "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/mobile-press.mjs": {
+    "evidence": "src/browser/mobile-press.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4392,6 +4456,11 @@
     "evidence": "web/online-lobby.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/press-target.mjs": {
+    "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/recruitment-summary.mjs": {
     "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",

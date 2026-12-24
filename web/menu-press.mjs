@@ -1,36 +1,157 @@
-import {touchGeometry,isPointerClick} from './touch-geometry.mjs';
-import {releasedOnSameButton} from './mobile-press.mjs';
-const handlesOwnPress=button=>button.dataset.directPress==='true'||button.hasAttribute('data-ui-accordion-summary');
-
-// Keep the original menu button through a touch, even when a status update
-// changes the layout. Its delayed click must never hit a different action.
-export function protectMenuButtons(root,activate,{context=()=>'',clock=()=>performance.now(),nativeClick=false}={}){
- let held=null,shieldUntil=-Infinity;
- const consume=e=>{e.preventDefault();e.stopImmediatePropagation();};
- const cancel=()=>{held=null;shieldUntil=clock()+900;};
- const doc=root.ownerDocument;doc.addEventListener('pointerdown',()=>{shieldUntil=-Infinity;},true);doc.addEventListener('click',e=>{if(clock()<shieldUntil&&!root.contains(e.target)&&(e.detail>0||e.pointerType==='touch'||e.pointerType==='pen'))consume(e);},true);
- root.addEventListener('pointerdown',e=>{
-  shieldUntil=-Infinity;const button=e.target.closest?.('button');if(!button||!root.contains(button)||e.button>0||nativeClick||button.hasAttribute('data-native-click')||handlesOwnPress(button))return;
-  consume(e);if(e.isPrimary===false){cancel();return;}
-  held={button,id:e.pointerId,x:e.clientX,y:e.clientY,disabled:button.disabled,context:context(),geometry:touchGeometry(button)};try{button.setPointerCapture(e.pointerId);}catch{}
- },true);
- root.addEventListener('pointerup',e=>{
-  if(!held||held.id!==e.pointerId)return;const p=held;held=null;shieldUntil=clock()+900;consume(e);try{p.button.releasePointerCapture(e.pointerId);}catch{}
-  if(p.disabled||p.context!==context()||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12||!releasedOnSameButton(p.button,p.geometry,e))return;
-  activate(p.button);
- },true);
- root.addEventListener('pointercancel',cancel,true);
- root.addEventListener('lostpointercapture',e=>{if(held?.id===e.pointerId)cancel();},true);
- root.addEventListener('click',e=>{
-  // The opener can retarget its delayed compatibility click inside the newly
-  // visible dialog. A fresh pointerdown clears this shield for the next tap.
-  if(clock()<shieldUntil&&(e.detail>0||e.pointerType==='touch'||e.pointerType==='pen')){consume(e);return;}
-  const button=e.target.closest?.('button');
-  if(!button||!root.contains(button)||handlesOwnPress(button))return;
-  consume(e);
-  if(!button.disabled&&(nativeClick||!isPointerClick(e)||button.hasAttribute('data-native-click')))activate(button);
- },true);
- // Form controls keep their browser defaults; their input must stay in the menu.
- for(const type of ['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','touchstart','touchmove','touchend','wheel'])root.addEventListener(type,e=>e.stopPropagation());
- return {cancel};
+import { releasedOnSameButton } from './mobile-press.mjs'
+import {
+  capturePointer,
+  elementOf,
+  nodeOf,
+  releasePointer,
+} from './press-target.mjs'
+import { isPointerClick, touchGeometry } from './touch-geometry.mjs'
+const shieldDuration = 900
+const largestTravel = 12
+const privateEvents = [
+  'pointerdown',
+  'pointermove',
+  'pointerup',
+  'mousedown',
+  'mousemove',
+  'mouseup',
+  'touchstart',
+  'touchmove',
+  'touchend',
+  'wheel',
+]
+const handlesOwnPress = (button) =>
+  button.dataset['directPress'] === 'true' ||
+  button.hasAttribute('data-ui-accordion-summary')
+const keepsNativeClick = (button) => button.hasAttribute('data-native-click')
+function consume(event) {
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
+const isTouchClick = (event) =>
+  event.detail > 0 ||
+  ('pointerType' in event &&
+    (event.pointerType === 'touch' || event.pointerType === 'pen'))
+function createShield(clock) {
+  let until = -Infinity
+  return {
+    raise() {
+      until = clock() + shieldDuration
+    },
+    lower() {
+      until = -Infinity
+    },
+    stops: (event) => clock() < until && isTouchClick(event),
+  }
+}
+function shieldPage(root, shield) {
+  const doc = root.ownerDocument
+  doc.addEventListener('pointerdown', () => shield.lower(), true)
+  doc.addEventListener(
+    'click',
+    (event) => {
+      if (!root.contains(nodeOf(event.target)) && shield.stops(event))
+        consume(event)
+    },
+    true,
+  )
+}
+function keepEventsInside(root) {
+  for (const type of privateEvents)
+    root.addEventListener(type, (event) => event.stopPropagation())
+}
+function handleClicks(root, activate, shield, nativeClick) {
+  root.addEventListener(
+    'click',
+    (event) => {
+      if (shield.stops(event)) {
+        consume(event)
+        return
+      }
+      const button = elementOf(event.target)?.closest('button')
+      if (!button || !root.contains(button) || handlesOwnPress(button)) return
+      consume(event)
+      if (button.disabled) return
+      if (nativeClick || !isPointerClick(event) || keepsNativeClick(button))
+        activate(button)
+    },
+    true,
+  )
+}
+export function protectMenuButtons(
+  root,
+  activate,
+  {
+    context = () => '',
+    clock = () => performance.now(),
+    nativeClick = false,
+  } = {},
+) {
+  let held = null
+  const shield = createShield(clock)
+  const cancel = () => {
+    held = null
+    shield.raise()
+  }
+  const hold = (button, event) => {
+    const { pointerId, clientX, clientY } = event
+    const { disabled } = button
+    const geometry = touchGeometry(button)
+    held = {
+      button,
+      pointerId,
+      clientX,
+      clientY,
+      disabled,
+      context: context(),
+      geometry,
+    }
+    capturePointer(button, pointerId)
+  }
+  shieldPage(root, shield)
+  root.addEventListener(
+    'pointerdown',
+    (event) => {
+      shield.lower()
+      const button = elementOf(event.target)?.closest('button')
+      if (!button || !root.contains(button) || event.button > 0) return
+      if (nativeClick || keepsNativeClick(button) || handlesOwnPress(button))
+        return
+      consume(event)
+      if (event.isPrimary === false) cancel()
+      else hold(button, event)
+    },
+    true,
+  )
+  root.addEventListener(
+    'pointerup',
+    (event) => {
+      if (!held || held.pointerId !== event.pointerId) return
+      const press = held
+      held = null
+      shield.raise()
+      consume(event)
+      releasePointer(press.button, event.pointerId)
+      const travel = Math.hypot(
+        event.clientX - press.clientX,
+        event.clientY - press.clientY,
+      )
+      if (press.disabled || press.context !== context()) return
+      if (travel > largestTravel) return
+      if (releasedOnSameButton(press.button, press.geometry, event))
+        activate(press.button)
+    },
+    true,
+  )
+  root.addEventListener('pointercancel', cancel, true)
+  root.addEventListener(
+    'lostpointercapture',
+    (event) => {
+      if (held?.pointerId === event.pointerId) cancel()
+    },
+    true,
+  )
+  handleClicks(root, activate, shield, nativeClick)
+  keepEventsInside(root)
+  return { cancel }
 }

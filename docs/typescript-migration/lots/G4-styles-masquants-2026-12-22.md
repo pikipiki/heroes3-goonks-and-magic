@@ -1023,7 +1023,7 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 ### 24 décembre 2026 : P04-k, langue, appuis tactiles et vues partagées
 
-- **Delta :** `town-building-menu` garde en mémoire son attente de 1 600 ms, avec un test qui échoue sur l’ancien code. `i18n`, `locale-state`, `resources` et `faction-art` sont en TypeScript.
-- **Validations :** comparaisons identiques, couverture à 100 % des quatre modules, types verts.
+- **Delta :** `town-building-menu` garde en mémoire son attente de 1 600 ms, avec un test qui échoue sur l’ancien code. `i18n`, `locale-state`, `resources` et `faction-art` sont en TypeScript. `mobile-press`, `menu-press` et `battle-controls` sont en TypeScript et partagent le nouveau module servi `press-target`.
+- **Validations :** comparaisons identiques, couverture à 100 %, cinq parcours tactiles verts dans Chromium et WebKit. Quatre autres parcours échouent aussi avec l’ancien code.
 - **Reste :** les empreintes des modules convertis et de `town-building-menu` dans `wog-source-transitions.json`, à mettre à jour après relecture et avec le vrai moteur. Détails dans la [fiche P04-k](P04-k-2026-12-24.md).
-- **Prochaine action :** convertir les appuis tactiles, puis le calendrier, les héros et les sauvegardes sur la même branche.
+- **Prochaine action :** convertir le calendrier, les héros et les sauvegardes sur la même branche.

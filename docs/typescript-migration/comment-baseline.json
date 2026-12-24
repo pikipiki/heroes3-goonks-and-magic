@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "a9a44fbf2ffe42a880322fddaaaff5368094da50",
+  "sourceCommit": "7fe37cd47169eb52f0d9ef0336a41491a540c075",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2555,
-    "comments": 1260,
-    "commentLines": 1469,
-    "fullCommentOnlyLines": 1447,
+    "files": 2565,
+    "comments": 1247,
+    "commentLines": 1456,
+    "fullCommentOnlyLines": 1434,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1447
+    "narrativeCandidateLines": 1434
   },
   "areas": {
     "docs": {
-      "files": 79,
+      "files": 83,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 109,
+      "files": 113,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 905,
+      "files": 906,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 189,
-      "comments": 242,
-      "fullCommentOnlyLines": 243,
-      "narrativeCandidateLines": 243
+      "files": 190,
+      "comments": 229,
+      "fullCommentOnlyLines": 230,
+      "narrativeCandidateLines": 230
     },
     "work/browser-tests": {
       "files": 936,
@@ -1272,10 +1272,6 @@
     "web/army-panel.mjs": {
       "88c4ebb48419299618bb604825cb0eed4e95f784debcdd03b3566e75635879e7": 1
     },
-    "web/battle-controls.mjs": {
-      "d697b4cdd9aae8de53a6438b49f098a50109c046d0e7337a10c138ecba48f314": 1,
-      "b2d11fe222365ec2f3816b7bb63d7e8d732ae4878f925d21014b2f3cf3465bc5": 1
-    },
     "web/battle-dual-view.mjs": {
       "08d84fd3a784106a3e9dd2eb18be83eaa66060c55ab635cea9cfcde9d1cb90bb": 1,
       "8056f88f4cc28f4b2df7a8b375fcb729b694a2dc4db1c9c4ac99e8820d9e57e0": 1,
@@ -1417,21 +1413,6 @@
     "web/material-select.mjs": {
       "090c8abf07c18af6095538dd708f8ffc0cc0d578ad4ee9d787a84dcb592537b6": 1,
       "5e3d77b5bc49d2bc3625d912c3a114d00aa2ce643bf2523fb26dcc96583620d3": 1
-    },
-    "web/menu-press.mjs": {
-      "b3a138c1a9cb6034242526cdb09b06211e74b1af5627ff2fe1fa5fe4962536a2": 1,
-      "1e3ebeec6e8f834724ac0f2e68a9cb25f84b40f7b23dc01e0213427ef1f1d7de": 1,
-      "3c13d92bfd1557b0d36475d88a5565d127f73db08b5ddbea45579b21b07bd7d4": 1,
-      "f3f4698e5e51976a5630f1864639cfa146a33ddff8d8768a7ad20178af5a5599": 1,
-      "fc365825f658d68aec3ee7c43f6a618145dc42ab960d17e119d1256475e8ea65": 1
-    },
-    "web/mobile-press.mjs": {
-      "b0f2018b94a879c1343b9ef14e02b607ac7747eaef44863ee9a45b0320b61d0a": 1,
-      "dfda2d561d1d9d9a1e8fbc7b3ea66e08a359181742c1191056529e9aa369b97e": 1,
-      "a743252cda8573232932497db4331726c66070706f553d9efeea27602182b4e1": 1,
-      "02d4cc128885f6d4fa8f47a175f6868c0da3e9eea69b045fe2db293e59ceb43b": 1,
-      "8b2224da5f21c60ce067ae23b24d8fb0f869e9f8f123dee18c3b4767830c35b3": 1,
-      "e485cea09a6eb23f97b4b3af1ef1eed336b61f91f4d189b32daf68eeb013e51d": 1
     },
     "web/mobile-tavern.mjs": {
       "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1

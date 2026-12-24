@@ -64,6 +64,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `locale-state` : tous les exemplaires du module, même chargés avec une autre version d’adresse, partagent une seule langue et un seul observateur. Deux observateurs qui traduisent en sens opposés bloqueraient la page au changement de langue.
 - `i18n` : la première entrée du catalogue est le libellé de référence ; un synonyme ajouté ensuite ne la remplace pas. Les correspondances sont réservées dans le texte d’origine, de la plus longue à la plus courte. Un texte déjà traduit ne repasse jamais par une autre règle. Le choix de la langue est immédiat et n’attend pas le catalogue.
 - `resources` : l’ordre des quantités suit le registre du moteur, pas des identifiants fixes. Une icône vient d’abord du mod propriétaire de la ressource, avec les mêmes entrées que les portraits.
+- `mobile-press`, `menu-press` et `battle-controls` : un appui agit au relâchement et garde sa cible d’origine, même si une sauvegarde ou un nouvel état change la page. Le clic tardif du navigateur ne peut ni agir deux fois ni atteindre un autre bouton. D’anciens iOS envoient ce clic avec `detail = 0` ; un clic du clavier reste valable après sa touche.
+- `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
 
 ## Hors de ce lot
 

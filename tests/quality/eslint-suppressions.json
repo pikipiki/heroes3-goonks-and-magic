@@ -3339,11 +3339,6 @@
       "count": 11
     }
   },
-  "web/battle-controls.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/battle-dual-view.mjs": {
     "id-length": {
       "count": 12
@@ -3563,11 +3558,6 @@
     },
     "no-restricted-syntax": {
       "count": 1
-    }
-  },
-  "web/menu-press.mjs": {
-    "id-length": {
-      "count": 8
     }
   },
   "web/mithril-enhancements.mjs": {
