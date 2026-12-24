@@ -3360,11 +3360,6 @@
       "count": 2
     }
   },
-  "web/battle-action.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/battle-controls.mjs": {
     "id-length": {
       "count": 2
@@ -3394,11 +3389,6 @@
     },
     "no-restricted-syntax": {
       "count": 12
-    }
-  },
-  "web/battle-inspection.mjs": {
-    "id-length": {
-      "count": 6
     }
   },
   "web/battle-scene.mjs": {
@@ -3471,22 +3461,9 @@
       "count": 1
     }
   },
-  "web/creature-exchange-advisor.mjs": {
-    "id-length": {
-      "count": 24
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/creature-portraits.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/creature-power.mjs": {
-    "id-length": {
-      "count": 17
     }
   },
   "web/creature-presentation.mjs": {
@@ -3497,11 +3474,6 @@
       "count": 1
     },
     "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "web/creature-preview-source.mjs": {
-    "id-length": {
       "count": 2
     }
   },
@@ -3585,11 +3557,6 @@
   "web/hero-movement.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/hero-transition.mjs": {
-    "id-length": {
-      "count": 2
     }
   },
   "web/hosted-castles.mjs": {
@@ -3846,11 +3813,6 @@
     }
   },
   "web/spell-icons.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "web/spell-scroll.mjs": {
     "id-length": {
       "count": 2
     }

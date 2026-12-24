@@ -1,272 +1,206 @@
-// Pure scoring and tactical recommendation engine for creature exchange.
-// Evaluates stats, stack count, special abilities/effects, and team compatibility
-// (undead morale penalty, adventure map speed, ranged role synergy).
-
-import {scoreCreatureStack,moraleActionFactor,creatureCombatTraits} from './creature-power.mjs';
-export {scoreCreatureStack};
-
-function num(value,fallback=0){
- const parsed=Number(value);
- return Number.isFinite(parsed)?parsed:fallback;
-}
-
-function isLivingWithMorale(unit){
- return !!unit?.name&&creatureCombatTraits(unit).moraleEnabled;
-}
-
-function isUndead(unit){
- return creatureCombatTraits(unit).undead;
-}
-
-function isShooter(unit){
- return creatureCombatTraits(unit).flags.shooter;
-}
-
-function minArmySpeed(units){
- const speeds=units.filter(u=>u?.name&&num(u.count)>0).map(u=>Math.max(1,num(u.speed,4)));
- return speeds.length?Math.min(...speeds):0;
-}
-
-function teamCompatibility(candidate,currentUnits,resultingUnits,language='fr'){
- const fr=language==='fr';
- const notes=[];
- let synergyDelta=0;
-
- // 1. Undead / living morale compatibility
- const hadUndead=currentUnits.some(isUndead);
- const hasLivingBefore=currentUnits.some(isLivingWithMorale);
- const hasUndeadAfter=resultingUnits.some(isUndead);
- const hasLivingAfter=resultingUnits.some(isLivingWithMorale);
-
- if(hadUndead!==hasUndeadAfter){
-  const living=resultingUnits.filter(isLivingWithMorale);
-  const step=hadUndead?1:-1;
-  synergyDelta=Math.round(living.reduce((delta,unit)=>{
-   const before=num(unit.morale,hadUndead?-1:0),after=before+step;
-   return delta+scoreCreatureStack(unit).total*(Math.sqrt(moraleActionFactor(after)/moraleActionFactor(before))-1);
-  },0));
-  if(hasLivingAfter)notes.push(hasUndeadAfter
-   ?{kind:'warn',text:fr?'Mort-vivant dans une armée vivante (−1 Moral à l’équipe)':'Undead in a living army (−1 team Morale)'}
-   :{kind:'good',text:fr?'Supprime la pénalité de moral des morts-vivants (+1 Moral)':'Removes undead morale penalty (+1 Morale)'});
- }else if(isUndead(candidate)&&hasLivingAfter){
-  notes.push({kind:'neutral',text:fr?'Mort-vivant (pénalité de moral déjà active)':'Undead (morale penalty already active)'});
- }else if(hasLivingBefore&&isLivingWithMorale(candidate)&&!hadUndead){
-  notes.push({kind:'good',text:fr?'Compatible avec le moral de l’équipe':'Compatible with team morale'});
- }
-
- // 2. Adventure map speed impact (slowest unit sets hero movement)
- const speedBefore=minArmySpeed(currentUnits);
- const speedAfter=minArmySpeed(resultingUnits);
- if(speedBefore>0&&speedAfter>0){
-  const diff=speedAfter-speedBefore;
-  if(diff<=-2){
-   notes.push({kind:'warn',text:fr?`Ralentit le déplacement sur carte (vitesse min ${speedBefore} → ${speedAfter})`:`Slows map movement (min speed ${speedBefore} → ${speedAfter})`});
-  }else if(diff>=2){
-   notes.push({kind:'good',text:fr?`Accélère le déplacement sur carte (vitesse min ${speedBefore} → ${speedAfter})`:`Boosts map movement (min speed ${speedBefore} → ${speedAfter})`});
+import { finiteNumber } from './creature-combat-traits.mjs'
+import {
+  comparisonRows,
+  detailReasons,
+  whySummary,
+} from './creature-exchange-report.mjs'
+import { scoreCreatureStack } from './creature-power.mjs'
+import { teamCompatibility } from './creature-team-compatibility.mjs'
+export { scoreCreatureStack }
+const scored = (unit) => ({
+  unit,
+  score: scoreCreatureStack(unit),
+})
+const percentOf = (delta, total) =>
+  total > 0 ? Math.round((delta / total) * 100) : 100
+function mergeAdvice(candidate, target, french) {
+  const { unit, score } = target
+  const merged = {
+    ...unit,
+    count: finiteNumber(unit.count) + finiteNumber(candidate.unit.count),
   }
- }
-
- // 3. Ranged tactical synergy
- const shootersBefore=currentUnits.filter(isShooter).length;
- const shootersAfter=resultingUnits.filter(isShooter).length;
- if(isShooter(candidate)&&shootersBefore===0){
-  notes.push({kind:'good',text:fr?'Apporte un premier tireur à l’équipe':'Adds the army’s first ranged unit'});
- }else if(shootersBefore>0&&shootersAfter===0){
-  notes.push({kind:'warn',text:fr?'Supprimerait votre seul tireur':'Would remove your only ranged unit'});
- }
-
- return {synergyDelta,notes};
-}
-
-function buildWhySummary(candidate,candScore,targetUnit,targetScore,compatNotes,verdict,language='fr'){
- const fr=language==='fr';
- const points=[];
- if(targetUnit){
-  const candDmg=candScore.roundDamage,targDmg=targetScore.roundDamage;
-  const candHp=candScore.totalHealth,targHp=targetScore.totalHealth;
-  if(candDmg>targDmg*1.15)points.push(fr?'dégâts par tour supérieurs':'higher damage per turn');
-  else if(candDmg<targDmg*0.85)points.push(fr?'dégâts par tour inférieurs':'lower damage per turn');
-  if(candHp>targHp*1.15)points.push(fr?'plus de PV cumulés':'more total HP');
-  else if(candHp<targHp*0.85)points.push(fr?'moins de PV cumulés':'less total HP');
-  if(num(candidate.speed,0)>=num(targetUnit.speed,0)+2)points.push(fr?'plus rapide':'faster');
-  else if(num(candidate.speed,0)<=num(targetUnit.speed,0)-2)points.push(fr?'plus lent':'slower');
-  if(candScore.attacksPerTurn>targetScore.attacksPerTurn)points.push(fr?'plus de frappes par tour':'more strikes per turn');
- }
- for(const note of compatNotes){
-  if(note.kind==='good'||note.kind==='warn')points.push(note.text.charAt(0).toLowerCase()+note.text.slice(1));
- }
- if(!points.length){
-  return verdict==='recommended'
-   ?(fr?'Renforce la puissance globale de votre armée.':'Strengthens your overall army power.')
-   :verdict==='neutral'
-    ?(fr?'Puissance globale très proche de la troupe actuelle.':'Overall power is very close to your current stack.')
-    :(fr?'Réduirait la puissance globale de votre armée.':'Would reduce your overall army power.');
- }
- const text=points.slice(0,3).join(', ');
- return text.charAt(0).toUpperCase()+text.slice(1)+'.';
-}
-
-function formatEffects(score,language='fr'){
- const fr=language==='fr';
- const labels={
-  shooter:fr?'Tireur':'Shooter',
-  flying:fr?'Vol':'Flying',
-  noRetaliation:fr?'Sans riposte':'No retaliation',
-  allAdjacent:fr?'Circulaire':'All adjacent',
-  mindImmune:fr?'Immun. esprit':'Mind immune',
-  chargeImmune:fr?'Anti-charge':'Charge immune',
-  multiAttack:fr?'Frappes multiples':'Multiple strikes',
-  attackSpell:fr?'Magie de combat':'Combat magic'
- };
- const parts=score.tags.map(t=>labels[t]).filter(Boolean);
- if(score.conditional)parts.push(fr?'Effets conditionnels':'Conditional effects');
- return parts.length?parts.join(', '):'—';
-}
-
-function buildComparisonRows(candidate,candScore,targetUnit,targetScore,language='fr'){
- const fr=language==='fr';
- const fmt=n=>Math.round(n).toLocaleString(fr?'fr-FR':'en-US');
- const rate=n=>n.toLocaleString(fr?'fr-FR':'en-US',{maximumFractionDigits:2});
- const cmp=(a,b)=>targetUnit?(a>b?'better':a<b?'worse':'equal'):'equal';
- const candAvgDmg=(num(candidate.damageMin,1)+num(candidate.damageMax,1))/2;
- const targAvgDmg=targetUnit?(num(targetUnit.damageMin,1)+num(targetUnit.damageMax,1))/2:0;
- const rows=[
-  {key:'score',label:fr?'Puissance estimée':'Estimated power',candidateDisplay:fmt(candScore.total),targetDisplay:targetUnit?fmt(targetScore.total):'—',diff:cmp(candScore.total,targetScore?.total||0),highlight:true},
-  {key:'count',label:fr?'Effectif':'Count',candidateDisplay:`×${fmt(num(candidate.count,0))}`,targetDisplay:targetUnit?`×${fmt(num(targetUnit.count,0))}`:'—',diff:cmp(num(candidate.count,0),num(targetUnit?.count,0))},
-  {key:'totalDamage',label:fr?'Dégâts / frappe':'Damage / strike',candidateDisplay:fmt(candScore.totalDamage),targetDisplay:targetUnit?fmt(targetScore.totalDamage):'—',diff:cmp(candScore.totalDamage,targetScore?.totalDamage||0)},
-  {key:'attacks',label:fr?'Frappes / tour':'Strikes / turn',candidateDisplay:rate(candScore.attacksPerTurn),targetDisplay:targetUnit?rate(targetScore.attacksPerTurn):'—',diff:cmp(candScore.attacksPerTurn,targetScore?.attacksPerTurn||0)},
-  {key:'roundDamage',label:fr?'Dégâts bruts / tour':'Raw damage / turn',candidateDisplay:fmt(candScore.roundDamage),targetDisplay:targetUnit?fmt(targetScore.roundDamage):'—',diff:cmp(candScore.roundDamage,targetScore?.roundDamage||0)},
-  {key:'magicDamage',label:fr?'Dont magie':'Including magic',candidateDisplay:fmt(candScore.magicRoundDamage),targetDisplay:targetUnit?fmt(targetScore.magicRoundDamage):'—',diff:cmp(candScore.magicRoundDamage,targetScore?.magicRoundDamage||0)},
-  {key:'totalHealth',label:fr?'PV totaux':'Total health',candidateDisplay:fmt(candScore.totalHealth),targetDisplay:targetUnit?fmt(targetScore.totalHealth):'—',diff:cmp(candScore.totalHealth,targetScore?.totalHealth||0)},
-  {key:'attack',label:fr?'Attaque':'Attack',candidateDisplay:fmt(num(candidate.attack,0)),targetDisplay:targetUnit?fmt(num(targetUnit.attack,0)):'—',diff:cmp(num(candidate.attack,0),num(targetUnit?.attack,0))},
-  {key:'defense',label:fr?'Défense':'Defense',candidateDisplay:fmt(num(candidate.defense,0)),targetDisplay:targetUnit?fmt(num(targetUnit.defense,0)):'—',diff:cmp(num(candidate.defense,0),num(targetUnit?.defense,0))},
-  {key:'damage',label:fr?'Dégâts / unité':'Damage / unit',candidateDisplay:`${num(candidate.damageMin,1)}–${num(candidate.damageMax,1)}`,targetDisplay:targetUnit?`${num(targetUnit.damageMin,1)}–${num(targetUnit.damageMax,1)}`:'—',diff:cmp(candAvgDmg,targAvgDmg)},
-  {key:'health',label:fr?'PV / unité':'Health / unit',candidateDisplay:fmt(num(candidate.health,0)),targetDisplay:targetUnit?fmt(num(targetUnit.health,0)):'—',diff:cmp(num(candidate.health,0),num(targetUnit?.health,0))},
-  {key:'speed',label:fr?'Vitesse':'Speed',candidateDisplay:fmt(num(candidate.speed,0)),targetDisplay:targetUnit?fmt(num(targetUnit.speed,0)):'—',diff:cmp(num(candidate.speed,0),num(targetUnit?.speed,0))},
-  {key:'effects',label:fr?'Effets':'Effects',candidateDisplay:formatEffects(candScore,language),targetDisplay:targetUnit?formatEffects(targetScore,language):'—',diff:cmp(candScore.effectsMultiplier,targetScore?.effectsMultiplier||1)}
- ];
- return rows;
-}
-
-function buildDetailReasons(candidate,candScore,targetUnit,targetScore,compatNotes,language='fr'){
- const fr=language==='fr';
- const reasons=[];
- const dmg=`${num(candidate.damageMin,1)}–${num(candidate.damageMax,1)}`;
- reasons.push(fr
-  ?`Stats : ATQ ${num(candidate.attack,0)} · DEF ${num(candidate.defense,0)} · DÉG ${dmg} · PV ${num(candidate.health,0)} · VIT ${num(candidate.speed,0)}`
-  :`Stats: ATK ${num(candidate.attack,0)} · DEF ${num(candidate.defense,0)} · DMG ${dmg} · HP ${num(candidate.health,0)} · SPD ${num(candidate.speed,0)}`);
- reasons.push(fr
-  ?`Effectif : ×${num(candidate.count,0)} (score puissance ${candScore.total.toLocaleString('fr-FR')})`
-  :`Count: ×${num(candidate.count,0)} (power score ${candScore.total.toLocaleString('en-US')})`);
- if(candScore.tags.length||candScore.abilityCount>0){
-  reasons.push((fr?'Effets : ':'Effects: ')+formatEffects(candScore,language));
- }
- if(targetUnit){
-  reasons.push(fr
-   ?`Comparé à : ${targetUnit.name} ×${targetUnit.count} (score ${targetScore.total.toLocaleString('fr-FR')})`
-   :`Compared to: ${targetUnit.name} ×${targetUnit.count} (score ${targetScore.total.toLocaleString('en-US')})`);
- }
- for(const note of compatNotes)reasons.push(note.text);
- return reasons;
-}
-
-export function adviseCreatureExchange(candidate,heroRoster=[],language='fr'){
- const fr=language==='fr';
- if(!candidate?.name||num(candidate.count)<=0)return null;
- const candScore=scoreCreatureStack(candidate);
- const occupied=heroRoster.filter(u=>u?.name&&num(u.count)>0);
-
- // Case 1: Same creature already in hero's army → merge!
- const mergeSlot=occupied.find(u=>u.id!==undefined&&candidate.id!==undefined?u.id===candidate.id:u.name===candidate.name);
- if(mergeSlot){
-  const targetScore=scoreCreatureStack(mergeSlot);
-  const netDelta=scoreCreatureStack({...mergeSlot,count:num(mergeSlot.count)+num(candidate.count)}).total-targetScore.total;
-  const headline=fr?`Conseillé : fusionner avec ${mergeSlot.name} ×${mergeSlot.count}`:`Recommended: merge with ${mergeSlot.name} ×${mergeSlot.count}`;
-  return {
-   verdict:'recommended',
-   action:'merge',
-   targetSlot:mergeSlot.slot??null,
-   targetUnit:mergeSlot,
-   candidateScore:candScore.total,
-   targetScore:targetScore.total,
-   netDelta,
-   deltaPercent:targetScore.total>0?Math.round((netDelta/targetScore.total)*100):100,
-   headline,
-   why:fr?'Renforce directement la pile existante sans utiliser d’emplacement supplémentaire.':'Directly reinforces your existing stack using no extra slot.',
-   shortBadge:fr?'Fusion':'Merge',
-   comparison:buildComparisonRows(candidate,candScore,mergeSlot,targetScore,language),
-   teamNotes:[{kind:'good',text:fr?'Même créature : renfort gratuit sans prendre d’emplacement':'Same creature: free reinforcement using no extra slot'}],
-   reasons:buildDetailReasons(candidate,candScore,mergeSlot,targetScore,[{kind:'good',text:fr?'Même créature : renfort gratuit sans prendre d’emplacement':'Same creature: free reinforcement using no extra slot'}],language)
-  };
- }
-
- // Case 2: Empty slot available (< 7 stacks)
- const emptyIndex=heroRoster.findIndex(u=>!u?.name||num(u.count)<=0);
- const emptySlot=emptyIndex>=0?{...(heroRoster[emptyIndex]||{}),slot:heroRoster[emptyIndex]?.slot??emptyIndex}:heroRoster.length<7?{slot:Array.from({length:7},(_,i)=>i).find(i=>!occupied.some(u=>u.slot===i))}:null;
- if(emptySlot){
-  // Still show the weakest stack so the player can judge the newcomer.
-  const weakest=occupied.map(unit=>({unit,score:scoreCreatureStack(unit)})).sort((a,b)=>a.score.total-b.score.total)[0]||null;
-  const resulting=[...occupied,candidate];
-  const compat=teamCompatibility(candidate,occupied,resulting,language);
-  const netDelta=candScore.total+compat.synergyDelta;
-  const verdict=netDelta>0?'recommended':netDelta>-candScore.total*0.15?'neutral':'not-recommended';
-  const headline=verdict==='recommended'
-   ?(fr?'Conseillé : ajouter dans un emplacement libre':'Recommended: add to an empty slot')
-   :verdict==='neutral'
-    ?(fr?'Mitigé : emplacement libre mais impact équipe':'Mixed: empty slot, but team trade-off')
-    :(fr?'Déconseillé : pénalise trop votre équipe':'Not recommended: hurts team synergy');
-  return {
-   verdict,
-   action:'add',
-   targetSlot:emptySlot.slot,
-   targetUnit:weakest?.unit||null,
-   candidateScore:candScore.total,
-   targetScore:weakest?.score.total||0,
-   netDelta,
-   deltaPercent:100,
-   headline,
-   why:buildWhySummary(candidate,candScore,null,null,compat.notes,verdict,language),
-   shortBadge:verdict==='recommended'?(fr?'Ajouter':'Add'):verdict==='neutral'?(fr?'Mitigé':'Mixed'):(fr?'Éviter':'Skip'),
-   comparison:buildComparisonRows(candidate,candScore,weakest?.unit||null,weakest?.score||null,language),
-   teamNotes:compat.notes,
-   reasons:buildDetailReasons(candidate,candScore,weakest?.unit||null,weakest?.score||null,compat.notes,language)
-  };
- }
-
- // Case 3: Full 7-slot army → evaluate swapping against every slot and pick best net gain
- let best=null;
- for(const slot of occupied){
-  const slotScore=scoreCreatureStack(slot);
-  const resulting=occupied.map(u=>u===slot?candidate:u);
-  const compat=teamCompatibility(candidate,occupied,resulting,language);
-  const netDelta=(candScore.total-slotScore.total)+compat.synergyDelta;
-  const deltaPercent=slotScore.total>0?Math.round((netDelta/slotScore.total)*100):100;
-  if(!best||netDelta>best.netDelta){
-   best={slot,slotScore,compat,netDelta,deltaPercent};
+  const netDelta = scoreCreatureStack(merged).total - score.total
+  const note = {
+    kind: 'good',
+    text: french
+      ? 'Même créature : renfort gratuit sans prendre d’emplacement'
+      : 'Same creature: free reinforcement using no extra slot',
   }
- }
- const threshold=candScore.conditional||best.slotScore.conditional?25:8;
- const verdict=best.deltaPercent>=threshold?'recommended':best.deltaPercent>=-threshold?'neutral':'not-recommended';
- const sign=best.deltaPercent>0?'+':'';
- const headline=verdict==='recommended'
-  ?(fr?`Conseillé : échanger contre ${best.slot.name} ×${best.slot.count} (${sign}${best.deltaPercent} %)`:`Recommended: swap for ${best.slot.name} ×${best.slot.count} (${sign}${best.deltaPercent}%)`)
-  :verdict==='neutral'
-   ?(fr?`Équilibré : proche de ${best.slot.name} ×${best.slot.count} (${sign}${best.deltaPercent} %)`:`Even trade: similar to ${best.slot.name} ×${best.slot.count} (${sign}${best.deltaPercent}%)`)
-   :(fr?`Déconseillé : plus faible que ${best.slot.name} ×${best.slot.count} (${sign}${best.deltaPercent} %)`:`Not recommended: weaker than ${best.slot.name} ×${best.slot.count} (${sign}${best.deltaPercent}%)`);
- return {
-  verdict,
-  action:'swap',
-  targetSlot:best.slot.slot??null,
-  targetUnit:best.slot,
-  candidateScore:candScore.total,
-  targetScore:best.slotScore.total,
-  netDelta:best.netDelta,
-  deltaPercent:best.deltaPercent,
-  headline,
-  why:buildWhySummary(candidate,candScore,best.slot,best.slotScore,best.compat.notes,verdict,language),
-  shortBadge:verdict==='recommended'?`${sign}${best.deltaPercent}%`:verdict==='neutral'?'≈':`${best.deltaPercent}%`,
-  comparison:buildComparisonRows(candidate,candScore,best.slot,best.slotScore,language),
-  teamNotes:best.compat.notes,
-  reasons:buildDetailReasons(candidate,candScore,best.slot,best.slotScore,best.compat.notes,language)
- };
+  return {
+    verdict: 'recommended',
+    action: 'merge',
+    targetSlot: unit.slot ?? null,
+    targetUnit: unit,
+    candidateScore: candidate.score.total,
+    targetScore: score.total,
+    netDelta,
+    deltaPercent: percentOf(netDelta, score.total),
+    headline: french
+      ? `Conseillé : fusionner avec ${unit.name} ×${unit.count}`
+      : `Recommended: merge with ${unit.name} ×${unit.count}`,
+    why: french
+      ? 'Renforce directement la pile existante sans utiliser d’emplacement supplémentaire.'
+      : 'Directly reinforces your existing stack using no extra slot.',
+    shortBadge: french ? 'Fusion' : 'Merge',
+    comparison: comparisonRows(candidate, target, french),
+    teamNotes: [note],
+    reasons: detailReasons(candidate, target, [note], french),
+  }
+}
+function addHeadline(verdict, french) {
+  return verdict === 'recommended'
+    ? french
+      ? 'Conseillé : ajouter dans un emplacement libre'
+      : 'Recommended: add to an empty slot'
+    : verdict === 'neutral'
+      ? french
+        ? 'Mitigé : emplacement libre mais impact équipe'
+        : 'Mixed: empty slot, but team trade-off'
+      : french
+        ? 'Déconseillé : pénalise trop votre équipe'
+        : 'Not recommended: hurts team synergy'
+}
+function addBadge(verdict, french) {
+  return verdict === 'recommended'
+    ? french
+      ? 'Ajouter'
+      : 'Add'
+    : verdict === 'neutral'
+      ? french
+        ? 'Mitigé'
+        : 'Mixed'
+      : french
+        ? 'Éviter'
+        : 'Skip'
+}
+function addAdvice(candidate, occupied, targetSlot, french) {
+  const weakest =
+    occupied
+      .map(scored)
+      .sort((first, second) => first.score.total - second.score.total)[0] ||
+    null
+  const { synergyDelta, notes } = teamCompatibility(
+    candidate.unit,
+    occupied,
+    [...occupied, candidate.unit],
+    french,
+  )
+  const { total } = candidate.score
+  const netDelta = total + synergyDelta
+  const verdict =
+    netDelta > 0
+      ? 'recommended'
+      : netDelta > -total * 0.15
+        ? 'neutral'
+        : 'not-recommended'
+  return {
+    verdict,
+    action: 'add',
+    targetSlot,
+    targetUnit: weakest?.unit || null,
+    candidateScore: total,
+    targetScore: weakest?.score.total || 0,
+    netDelta,
+    deltaPercent: 100,
+    headline: addHeadline(verdict, french),
+    why: whySummary(candidate, null, notes, verdict, french),
+    shortBadge: addBadge(verdict, french),
+    comparison: comparisonRows(candidate, weakest, french),
+    teamNotes: notes,
+    reasons: detailReasons(candidate, weakest, notes, french),
+  }
+}
+function swapHeadline({ unit }, percent, verdict, french) {
+  const stack = `${unit.name} ×${unit.count}`
+  return verdict === 'recommended'
+    ? french
+      ? `Conseillé : échanger contre ${stack} (${percent} %)`
+      : `Recommended: swap for ${stack} (${percent}%)`
+    : verdict === 'neutral'
+      ? french
+        ? `Équilibré : proche de ${stack} (${percent} %)`
+        : `Even trade: similar to ${stack} (${percent}%)`
+      : french
+        ? `Déconseillé : plus faible que ${stack} (${percent} %)`
+        : `Not recommended: weaker than ${stack} (${percent}%)`
+}
+function swapAdvice(candidate, occupied, french) {
+  const best = occupied
+    .map((unit) => {
+      const slot = scored(unit)
+      const resulting = occupied.map((other) =>
+        other === unit ? candidate.unit : other,
+      )
+      const compatibility = teamCompatibility(
+        candidate.unit,
+        occupied,
+        resulting,
+        french,
+      )
+      const netDelta =
+        candidate.score.total - slot.score.total + compatibility.synergyDelta
+      const deltaPercent = percentOf(netDelta, slot.score.total)
+      return { slot, compatibility, netDelta, deltaPercent }
+    })
+    .reduce((kept, option) => (option.netDelta > kept.netDelta ? option : kept))
+  const { slot, compatibility, netDelta, deltaPercent } = best
+  const { notes } = compatibility
+  const threshold =
+    candidate.score.conditional || slot.score.conditional ? 25 : 8
+  const verdict =
+    deltaPercent >= threshold
+      ? 'recommended'
+      : deltaPercent >= -threshold
+        ? 'neutral'
+        : 'not-recommended'
+  const percent = `${deltaPercent > 0 ? '+' : ''}${deltaPercent}`
+  return {
+    verdict,
+    action: 'swap',
+    targetSlot: slot.unit.slot ?? null,
+    targetUnit: slot.unit,
+    candidateScore: candidate.score.total,
+    targetScore: slot.score.total,
+    netDelta,
+    deltaPercent,
+    headline: swapHeadline(slot, percent, verdict, french),
+    why: whySummary(candidate, slot, notes, verdict, french),
+    shortBadge:
+      verdict === 'recommended'
+        ? `${percent}%`
+        : verdict === 'neutral'
+          ? '≈'
+          : `${deltaPercent}%`,
+    comparison: comparisonRows(candidate, slot, french),
+    teamNotes: notes,
+    reasons: detailReasons(candidate, slot, notes, french),
+  }
+}
+export function adviseCreatureExchange(unit, heroRoster = [], language = 'fr') {
+  const french = language === 'fr'
+  if (!unit?.name || finiteNumber(unit.count) <= 0) return null
+  const candidate = scored(unit)
+  const occupied = heroRoster.flatMap((slot) =>
+    slot?.name && finiteNumber(slot.count) > 0 ? [slot] : [],
+  )
+  const sameCreature = occupied.find((slot) =>
+    slot.id !== undefined && unit.id !== undefined
+      ? slot.id === unit.id
+      : slot.name === unit.name,
+  )
+  if (sameCreature) return mergeAdvice(candidate, scored(sameCreature), french)
+  const emptyIndex = heroRoster.findIndex(
+    (slot) => !slot?.name || finiteNumber(slot.count) <= 0,
+  )
+  if (emptyIndex >= 0) {
+    const targetSlot = heroRoster[emptyIndex]?.slot ?? emptyIndex
+    return addAdvice(candidate, occupied, targetSlot, french)
+  }
+  if (heroRoster.length < 7) {
+    const targetSlot = Array.from({ length: 7 }, (_slot, index) => index).find(
+      (index) => !occupied.some((slot) => slot.slot === index),
+    )
+    return addAdvice(candidate, occupied, targetSlot, french)
+  }
+  return swapAdvice(candidate, occupied, french)
 }

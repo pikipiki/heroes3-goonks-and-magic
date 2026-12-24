@@ -1941,7 +1941,12 @@
     {
       "name": "Échanger entre deux héros ou avec une garnison",
       "area": "Héros et armées",
-      "code": ["web/hero-exchange.mjs", "web/creature-exchange-advisor.mjs"],
+      "code": [
+        "web/hero-exchange.mjs",
+        "web/creature-exchange-advisor.mjs",
+        "web/creature-exchange-report.mjs",
+        "web/creature-team-compatibility.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2161,6 +2166,8 @@
         "web/creature-detail-tabs.mjs",
         "web/creature-advice-dialog.mjs",
         "web/creature-power.mjs",
+        "web/creature-combat-traits.mjs",
+        "web/creature-stack-damage.mjs",
         "web/creature-rank-preview.mjs",
         "web/creature-preview-source.mjs",
         "web/creature-portraits.mjs",

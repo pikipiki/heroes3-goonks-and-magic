@@ -1,0 +1,246 @@
+import { combatRules } from './creature-combat-profiles-data.mjs'
+import {
+  clamp,
+  creatureCombatTraits,
+  finiteNumber,
+  modeApplies,
+} from './creature-combat-traits.mjs'
+import type {
+  CombatFlag,
+  CombatUnit,
+  CreatureCombatTraits,
+} from './creature-combat-traits.mjs'
+import {
+  attackRates,
+  attackSpellDamage,
+  castingDamage,
+  horizon,
+  physicalDamage,
+  stackDamage,
+} from './creature-stack-damage.mjs'
+
+export { creatureCombatTraits }
+
+export type StackTag =
+  | 'shooter'
+  | 'flying'
+  | 'noRetaliation'
+  | 'allAdjacent'
+  | 'mindImmune'
+  | 'chargeImmune'
+  | 'multiAttack'
+  | 'attackSpell'
+
+export interface StackScore {
+  readonly total: number
+  readonly unitPower: number
+  readonly statPower: number
+  readonly engineValue: number
+  readonly totalDamage: number
+  readonly totalHealth: number
+  readonly physicalRoundDamage: number
+  readonly magicRoundDamage: number
+  readonly roundDamage: number
+  readonly attacksPerTurn: number
+  readonly castsPerTurn?: number
+  readonly effectsMultiplier: number
+  readonly tags: readonly StackTag[]
+  readonly abilityCount: number
+  readonly rank: number
+  readonly conditional: boolean
+}
+
+const referenceStats: readonly number[] = [5, 15, 25]
+const flagTags: readonly (readonly [CombatFlag, StackTag])[] = [
+  ['shooter', 'shooter'],
+  ['flying', 'flying'],
+  ['blocksRetaliation', 'noRetaliation'],
+  ['attacksAllAdjacent', 'allAdjacent'],
+  ['mindImmune', 'mindImmune'],
+  ['chargeImmune', 'chargeImmune'],
+]
+const conditionalFlags: readonly CombatFlag[] = [
+  'flying',
+  'blocksRetaliation',
+  'attacksAllAdjacent',
+  'mindImmune',
+  'chargeImmune',
+]
+
+const average = (values: readonly number[]): number =>
+  values.reduce((sum, value) => sum + value, 0) / values.length
+
+export function attackDefenseFactor(attack: number, defense: number): number {
+  const difference = attack - defense
+  return difference >= 0
+    ? 1 +
+        Math.min(
+          combatRules.attackPointDamageFactorCap,
+          difference * combatRules.attackPointDamageFactor,
+        )
+    : 1 -
+        Math.min(
+          combatRules.defensePointDamageFactorCap,
+          -difference * combatRules.defensePointDamageFactor,
+        )
+}
+
+export function moraleActionFactor(morale: unknown): number {
+  const value = clamp(Math.trunc(finiteNumber(morale)), -3, 3)
+  return value > 0
+    ? 1 +
+        Number(combatRules.goodMoraleChance[value - 1]) /
+          combatRules.moraleDiceSize
+    : value < 0
+      ? 1 -
+        Number(combatRules.badMoraleChance[-value - 1]) /
+          combatRules.moraleDiceSize
+      : 1
+}
+
+function outgoingDamageFactor(
+  unit: CombatUnit,
+  traits: CreatureCombatTraits,
+): number {
+  const attack = Math.max(0, finiteNumber(unit.attack))
+  const defenseIgnored =
+    clamp(traits.sum('ENEMY_DEFENCE_REDUCTION'), 0, 100) / 100
+  return average(
+    referenceStats.map((defense) =>
+      attackDefenseFactor(attack, defense * (1 - defenseIgnored)),
+    ),
+  )
+}
+
+function incomingDamageFactor(
+  unit: CombatUnit,
+  traits: CreatureCombatTraits,
+): number {
+  const defense = Math.max(0, finiteNumber(unit.defense))
+  const reduction = (ranged: boolean): number =>
+    clamp(
+      traits.bonuses
+        .filter(
+          (bonus) =>
+            bonus.type === 'GENERAL_DAMAGE_REDUCTION' &&
+            modeApplies(bonus, ranged) &&
+            (bonus.subtype === undefined ||
+              bonus.subtype === -1 ||
+              bonus.subtype === (ranged ? 1 : 0)),
+        )
+        .reduce((value, bonus) => value + finiteNumber(bonus.val), 0),
+      0,
+      90,
+    ) / 100
+  return (
+    average(
+      referenceStats.map((attack) => attackDefenseFactor(attack, defense)),
+    ) * average([1 - reduction(false), 1 - reduction(true)])
+  )
+}
+
+function stackHealth(unit: CombatUnit, count: number): number {
+  const health = Math.max(1, finiteNumber(unit.health, 1))
+  return Math.max(
+    0,
+    health * count -
+      (unit.currentHealth === undefined
+        ? 0
+        : health - clamp(finiteNumber(unit.currentHealth), 0, health)),
+  )
+}
+
+const emptyScore = (): StackScore => ({
+  total: 0,
+  unitPower: 0,
+  statPower: 0,
+  engineValue: 0,
+  totalDamage: 0,
+  totalHealth: 0,
+  physicalRoundDamage: 0,
+  magicRoundDamage: 0,
+  roundDamage: 0,
+  attacksPerTurn: 0,
+  effectsMultiplier: 1,
+  tags: [],
+  abilityCount: 0,
+  rank: 0,
+  conditional: false,
+})
+
+export function scoreCreatureStack(
+  unit: CombatUnit | null | undefined,
+): StackScore {
+  const count = Math.max(0, Math.floor(finiteNumber(unit?.count)))
+  if (!unit?.name || !count) return emptyScore()
+  const traits = creatureCombatTraits(unit)
+  const totalDamage = stackDamage(unit, count)
+  const totalHealth = stackHealth(unit, count)
+  const rates = attackRates(unit, traits)
+  const strikes = physicalDamage(unit, traits, rates, totalDamage)
+  const triggered = attackSpellDamage(traits, rates, count)
+  const casting = castingDamage(traits, count)
+  const casts = Math.max(
+    0,
+    finiteNumber(unit.remainingCasts, traits.sum('CASTS')),
+  )
+  const castShare =
+    casting.damage > strikes + triggered.damage
+      ? Math.min(horizon, casts) / horizon
+      : 0
+  const physicalRoundDamage = strikes * (1 - castShare)
+  const magicRoundDamage =
+    triggered.damage * (1 - castShare) + casting.damage * castShare
+  const offense =
+    physicalRoundDamage * outgoingDamageFactor(unit, traits) + magicRoundDamage
+  const effectiveHealth =
+    totalHealth / Math.max(0.03, incomingDamageFactor(unit, traits))
+  const speedFactor = clamp(
+    1 + (finiteNumber(unit.speed, 8) - 8) * 0.015,
+    0.9,
+    1.12,
+  )
+  const total = Math.round(
+    Math.sqrt(
+      Math.max(0, offense) *
+        moraleActionFactor(traits.moraleEnabled ? unit.morale : 0) *
+        effectiveHealth,
+    ) *
+      speedFactor *
+      10,
+  )
+  const attacksPerTurn = (rates.ranged + rates.melee) * (1 - castShare)
+  const tags = flagTags
+    .filter(([flag]) => traits.flags[flag])
+    .map(([, tag]) => tag)
+  if (attacksPerTurn > 1) tags.push('multiAttack')
+  if (magicRoundDamage > 0) tags.push('attackSpell')
+  const rank = finiteNumber(unit.experienceRank)
+  return {
+    total,
+    unitPower: Math.round(total / count),
+    statPower: total / count,
+    engineValue: 0,
+    totalDamage: Math.round(totalDamage),
+    totalHealth,
+    physicalRoundDamage,
+    magicRoundDamage,
+    roundDamage: physicalRoundDamage + magicRoundDamage,
+    attacksPerTurn,
+    castsPerTurn: castShare,
+    effectsMultiplier:
+      totalDamage > 0
+        ? (physicalRoundDamage + magicRoundDamage) / totalDamage
+        : 1,
+    tags,
+    abilityCount: traits.bonuses.length,
+    rank: Math.max(0, rank),
+    conditional:
+      traits.conditional ||
+      rank > 0 ||
+      triggered.unknown ||
+      casting.unknown ||
+      !traits.source ||
+      conditionalFlags.some((name) => traits.flags[name]),
+  }
+}

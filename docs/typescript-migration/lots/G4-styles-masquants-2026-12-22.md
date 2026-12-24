@@ -858,3 +858,24 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Récompense `source127` :** rejouée par le vrai moteur 0.4.332 dans l’exécution `51485602420` sur `022fba0e`, même témoin. La preuve est mise à jour depuis ce rejeu, puis l’exécution a été arrêtée pour repartir de la version corrigée.
 - **Troisième lot relu :** P04-c, P04-d et P04-e à `3744a493`, seize modules, sans changement de comportement vu à la relecture.
 - **Prochaine action :** contrôle complet du deuxième lot, puis publication.
+
+### 24 décembre 2026 : P04-c, modules des héros
+
+- **Delta :** quatre modules ont une source `.mts`. Leurs adresses et leurs exports ne changent pas. La comparaison de la ville détecte maintenant les deux défauts restés sans preuve en P04-b.
+- **Validations :** 90 659 comparaisons sans différence, couverture de 100 %. 176 défauts volontaires sur 180 sont détectés, les quatre autres sont sans effet.
+- **Reste :** P04-d et P04-e. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
+- **Prochaine action :** convertir la puissance des créatures (P04-d) sur la même branche.
+
+### 24 décembre 2026 : P04-d, puissance des créatures
+
+- **Delta :** `creature-power` et `creature-exchange-advisor` ont une source `.mts`. Leur code est réparti dans quatre nouveaux modules servis, ajoutés à l’inventaire, à la couverture et aux parcours des joueurs.
+- **Validations :** 95 888 comparaisons sans différence, couverture de 100 %. 721 défauts volontaires sur 732 sont détectés, les onze autres sont sans effet.
+- **Reste :** P04-e. Deux défauts du jeu sont décrits dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md), à corriger à part.
+- **Prochaine action :** convertir les ordres et les sorts (P04-e) sur la même branche.
+
+### 24 décembre 2026 : P04-e, ordres de combat et sorts
+
+- **Delta :** six modules ont une source `.mts`. `spell-targeting` et `mobile-layout` restent en `.mjs`, car une preuve native cite leur empreinte.
+- **Validations :** 130 189 comparaisons sans différence, couverture de 100 %. 179 défauts volontaires sur 181 sont détectés, les deux autres sont sans effet. Onze écrans sont identiques dans Chromium et WebKit.
+- **Reste :** relire et intégrer P02, P03 et P04-a à P04-e. Décider du sort de la preuve native avant de convertir les deux modules restants et une partie de P04-f. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
+- **Prochaine action :** relire la branche `quality/agent-p04-cde-20261224`, puis la qualifier sur GitHub.

@@ -1,3 +1,5 @@
+import { localeSession } from '../../../../web/locale-state.mjs'
+
 export const oddValues = [
   undefined,
   null,
@@ -75,3 +77,21 @@ export const warmingCase = (name) => [
     return [first === module[name](), results, StubImage.requested]
   },
 ]
+
+export const inEachLanguage = (action) => (module) =>
+  ['fr', 'en'].map((language) => {
+    localeSession.language = language
+    return action(module)
+  })
+
+export function playSteps(steps, actions) {
+  const log = []
+  for (const step of steps) {
+    try {
+      log.push([step.name, actions[step.name](step, log)])
+    } catch (error) {
+      log.push([step.name, error.name])
+    }
+  }
+  return log
+}

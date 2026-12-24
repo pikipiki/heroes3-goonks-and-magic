@@ -1,6 +1,36 @@
 {
+  "docs/typescript-migration/evidence/browser-modules/battle-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/artifact-swap-return.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-action.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-autocombat.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-inspection.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-phase.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -9,8 +39,28 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-exchange-advisor.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-power.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-preview-source.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/game-text.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-transition.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -54,6 +104,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-schools.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-scroll.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/town-action-icons.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
     "owner": "migration",
@@ -79,8 +139,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/war-machine-stats.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/compare.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/creature-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -197,15 +267,93 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/artifact-swap-return.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-action.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-action.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-autocombat.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-autocombat.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-inspection.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-inspection.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-phase.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-phase.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/cheat-codes.mts": {
     "control": "emitted",
     "evidence": "tests/cheat-codes.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-combat-traits.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-exchange-advisor.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-exchange-report.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-power.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-preview-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/creature-preview-source.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-stack-damage.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-team-compatibility.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/game-text.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-text.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-transition.mts": {
+    "control": "emitted",
+    "evidence": "tests/hero-transition.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -245,6 +393,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/spell-schools.mts": {
+    "control": "emitted",
+    "evidence": "tests/spell-schools.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-scroll.mts": {
+    "control": "emitted",
+    "evidence": "tests/spell-scroll.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-action-icons.mts": {
     "control": "emitted",
     "evidence": "tests/mobile-layout.test.mjs",
@@ -266,6 +426,12 @@
   "src/browser/town/eighth/building-art.mts": {
     "control": "emitted",
     "evidence": "tests/eighth-town-widget.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/war-machine-stats.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/war-machine-cards.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3385,10 +3551,29 @@
     "role": "generated_reproducible"
   },
   "web/artifact-swap-return.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "evidence": "src/browser/artifact-swap-return.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
+  },
+  "web/battle-action.mjs": {
+    "evidence": "src/browser/battle-action.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-autocombat.mjs": {
+    "evidence": "src/browser/battle-autocombat.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-inspection.mjs": {
+    "evidence": "src/browser/battle-inspection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-phase.mjs": {
+    "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
@@ -3400,11 +3585,36 @@
     "owner": "distribution",
     "role": "third_party"
   },
+  "web/creature-combat-traits.mjs": {
+    "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-detail-tabs.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/creature-exchange-advisor.mjs": {
+    "evidence": "src/browser/creature-exchange-advisor.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-exchange-report.mjs": {
+    "evidence": "src/browser/creature-exchange-report.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-power.mjs": {
+    "evidence": "src/browser/creature-power.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-preview-source.mjs": {
+    "evidence": "src/browser/creature-preview-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/creature-rank-preview.mjs": {
     "control": "vitest",
@@ -3412,8 +3622,23 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/creature-stack-damage.mjs": {
+    "evidence": "src/browser/creature-stack-damage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-team-compatibility.mjs": {
+    "evidence": "src/browser/creature-team-compatibility.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/game-text.mjs": {
     "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-transition.mjs": {
+    "evidence": "src/browser/hero-transition.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3483,6 +3708,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/spell-schools.mjs": {
+    "evidence": "src/browser/spell-schools.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-scroll.mjs": {
+    "evidence": "src/browser/spell-scroll.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-action-icons.mjs": {
     "evidence": "src/browser/town-action-icons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3522,10 +3757,9 @@
     "role": "active_source"
   },
   "web/war-machine-stats.mjs": {
-    "control": "vitest",
-    "evidence": "web/hero-equipment.mjs:8 (import); web/town-services.mjs:6 (import); already in selected coverage; classification evidence, execution proof separate",
+    "evidence": "src/browser/war-machine-stats.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "work/browser-tests/action-dock-teardown-e2e.mjs": {
     "evidence": "Browser lifecycle qualification and Pages review 50899294123; exact released contract",
