@@ -816,3 +816,12 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 22 372 comparaisons sans différence, couverture de 100 %. Les dix villes du vrai moteur gardent les mêmes boutons aux mêmes places, en portrait et en paysage. Seize écrans simulés sont identiques sur Chromium et WebKit.
 - **Reste :** 23 défauts volontaires sur 404 ne sont pas détectés. 21 sont sans effet, deux concernent un cas jamais rencontré. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
 - **Prochaine action :** relire et intégrer P03 puis P04-a/b, ensuite reprendre les autres lots P04 de la fiche P02.
+
+### 24 décembre 2026 : effectif sur la fiche d’une troupe
+
+- **Demande du propriétaire :** la fiche affiche de nouveau le nombre de créatures quand aucune amélioration n’est proposée, par exemple « Cerbère astral × 23 ».
+- **Origine du retrait :** `5cda5fab` (24 novembre) l’a masqué parmi des corrections de disposition, sans raison écrite. Le reste de ce changement est conservé.
+- **Correction :** `web/creature-presentation.mjs` écrit l’effectif dans le titre. Aucun style ne change et aucune ligne n’est prise à la description. Avec une amélioration, l’effectif reste sur sa carte ; une créature du catalogue, sans troupe, garde son nom seul.
+- **Preuves :** le parcours `creature-inspection-landscape` vérifie cinq tailles dès 320 px, un effectif de 123 456 et la croix dégagée, en français et en anglais, dans Chromium et WebKit.
+- **Reste :** le module est lié au témoin `source127`. Son empreinte dans `rogue-ambush-frontend-revalidation.json` est à mettre à jour depuis un nouveau passage du témoin ; d’ici là, le contrôle de cette preuve échoue.
+- **Prochaine action :** retirer « Recommencer le combat » des parties en ligne dans le moteur.
