@@ -1080,3 +1080,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Delta :** le guide de coordination conseille Opus 5.6 au lieu d'Opus 5.5, à la demande de Franky. Aucun code ne change.
 - **Prochaine action :** inchangée, réunir avec le huitième lot.
+
+### Suite entière relevée sur un serveur Linux, 24 décembre 2026
+
+- **Résultat du neuvième lot :** 2 462 tests Vitest réussis, dont quatre rejoués après l'installation de `zip`, absent du serveur au premier essai. Les trois échecs vus sur le Mac n'y apparaissent pas.
+- **Consigne :** le guide de coordination demande de lire la charge du Mac avant de lancer des agents, et de démarrer le serveur d'abord si elle est trop haute.
+- **Prochaine action :** inchangée, réunir avec le huitième lot.

@@ -67,6 +67,8 @@ Le propriétaire autorise l’assistant à créer un serveur Hyperstack dès qu�
 - Lancer plusieurs parcours ou agents en parallèle quand le Mac est chargé.
 - Compiler le serveur natif ou mesurer une charge.
 
+Avant de lancer un agent ou une suite entière, lire la charge du Mac avec `uptime`. Si la moyenne sur cinq minutes dépasse deux fois le nombre de processeurs (`sysctl -n hw.ncpu`), ou si plus de deux agents doivent tester en même temps, démarrer le serveur d’abord.
+
 Un contrôle court, une lecture de code ou une vérification déjà lancée sur GitHub ne justifient pas un serveur. Un résultat obtenu sur ce serveur aide au diagnostic. La qualification reste celle de GitHub Actions.
 
 **Règles**
