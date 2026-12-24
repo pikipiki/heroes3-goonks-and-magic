@@ -1,0 +1,16 @@
+[
+  "web/engine/army-orders.mjs",
+  "web/engine/battle-orders.mjs",
+  "web/engine/battle-schema.mjs",
+  "web/engine/engine-gate.mjs",
+  "web/engine/engine-pictures.mjs",
+  "web/engine/engine-state.mjs",
+  "web/engine/engine-texts.mjs",
+  "web/engine/game-orders.mjs",
+  "web/engine/hero-orders.mjs",
+  "web/engine/order-codes.mjs",
+  "web/engine/order-wait.mjs",
+  "web/engine/schema.mjs",
+  "web/engine/state-check.mjs",
+  "web/engine/town-orders.mjs"
+]

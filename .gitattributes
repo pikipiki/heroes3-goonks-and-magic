@@ -231,6 +231,7 @@ web/locale-state.mjs linguist-generated
 web/mage-guild-markup.mjs linguist-generated
 web/mage-guild.mjs linguist-generated
 web/map-click-preferences.mjs linguist-generated
+web/map-overview-controls.mjs linguist-generated
 web/map-overview.mjs linguist-generated
 web/map-settings.mjs linguist-generated
 web/market-exchange.mjs linguist-generated
@@ -285,6 +286,8 @@ web/scenario-filters.mjs linguist-generated
 web/scenario-preview.mjs linguist-generated
 web/scenario-title.mjs linguist-generated
 web/scene-controls.mjs linguist-generated
+web/scene-region.mjs linguist-generated
+web/scene-texts.mjs linguist-generated
 web/screen-orders.mjs linguist-generated
 web/session-recovery.mjs linguist-generated
 web/setup-choice-icons.mjs linguist-generated
@@ -365,6 +368,7 @@ web/ui/rail-chrome.mjs linguist-generated
 web/ui/scroll-anchor.mjs linguist-generated
 web/ui/split-button.mjs linguist-generated
 web/ui/vertical-tabs.mjs linguist-generated
+web/wake-recovery.mjs linguist-generated
 web/war-machine-stats.mjs linguist-generated
 web/weekly-recruits.mjs linguist-generated
 web/wog-first-rules.mjs linguist-generated

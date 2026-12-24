@@ -1,3 +1,4 @@
+import engineModules from './covered-engine-modules.json' with { type: 'json' }
 import lobbyModules from './covered-lobby-modules.json' with { type: 'json' }
 import toolingModules from './covered-tooling-modules.json' with { type: 'json' }
 
@@ -96,20 +97,6 @@ export const coveredModules = [
   'web/dialog-presentation.mjs',
   'web/download-fetch.mjs',
   'web/engine-startup.mjs',
-  'web/engine/army-orders.mjs',
-  'web/engine/battle-orders.mjs',
-  'web/engine/battle-schema.mjs',
-  'web/engine/engine-gate.mjs',
-  'web/engine/engine-pictures.mjs',
-  'web/engine/engine-state.mjs',
-  'web/engine/engine-texts.mjs',
-  'web/engine/game-orders.mjs',
-  'web/engine/hero-orders.mjs',
-  'web/engine/order-codes.mjs',
-  'web/engine/order-wait.mjs',
-  'web/engine/schema.mjs',
-  'web/engine/state-check.mjs',
-  'web/engine/town-orders.mjs',
   'web/exchange-actions.mjs',
   'web/exchange-data.mjs',
   'web/exchange-instruction.mjs',
@@ -159,6 +146,7 @@ export const coveredModules = [
   'web/locale-state.mjs',
   'web/mage-guild.mjs',
   'web/map-click-preferences.mjs',
+  'web/map-overview-controls.mjs',
   'web/map-overview.mjs',
   'web/map-settings.mjs',
   'web/market-exchange.mjs',
@@ -209,6 +197,8 @@ export const coveredModules = [
   'web/scenario-preview.mjs',
   'web/scenario-title.mjs',
   'web/scene-controls.mjs',
+  'web/scene-region.mjs',
+  'web/scene-texts.mjs',
   'web/screen-orders.mjs',
   'web/session-recovery.mjs',
   'web/setup-choice-icons.mjs',
@@ -280,6 +270,7 @@ export const coveredModules = [
   'web/ui/scroll-anchor.mjs',
   'web/ui/split-button.mjs',
   'web/ui/vertical-tabs.mjs',
+  'web/wake-recovery.mjs',
   'web/war-machine-stats.mjs',
   'web/weekly-recruits.mjs',
   'web/wog-options.mjs',
@@ -294,6 +285,7 @@ export const coveredModules = [
   'tests/quality/browser-modules.mjs',
   'tests/quality/covered-modules.mjs',
   'tests/quality/eslint.config.mjs',
+  ...engineModules,
   ...lobbyModules,
   ...toolingModules,
 ]

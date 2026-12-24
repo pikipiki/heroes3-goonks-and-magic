@@ -1,5 +1,8 @@
 import {battlePictures,battleSpriteBounds,creaturePreviews,forgetBattlePictures,shownWindowToken} from './engine/engine-pictures.mjs';
 import {enableDisplay,panMap,sendOrder,sendPointer} from './engine/engine-gate.mjs';
+import {sceneRegion} from './scene-region.mjs';
+import {sceneHint as describeScene,sceneTitle,turnCountdown} from './scene-texts.mjs';
+import {connectWakeRecovery} from './wake-recovery.mjs';
 import {watchState} from './engine/engine-state.mjs';
 import {createConstructionWait,createDifficultyWait,createFactionWait,createHeroMoveWait,createRecruitmentWait,finishedBuilding,troopCount} from './screen-orders.mjs';
 import {orderCodes} from './engine/order-codes.mjs';
@@ -64,7 +67,8 @@ import {createBattleDirector,paintBattleAction} from './battle-director.mjs';
 import {battleGuidance,paintActiveCreature,paintShotTargets,paintMeleeTargets,paintSpellTargets,paintSelectedTile} from './battle-guidance.mjs';
 import {createBattleDualView,fitBattleDetail} from './battle-dual-view.mjs';
 import {createCreaturePresentation} from './creature-presentation.mjs';
-import {paintMapOverview,mapOverviewTarget,mapOverviewViewport} from './map-overview.mjs';
+import {paintMapOverview} from './map-overview.mjs';
+import {connectOverviewControls} from './map-overview-controls.mjs';
 import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay,editingViewport} from './mobile-viewport.mjs';
 import {canCloseTavern} from './native-dialog.mjs';
 import {createMobileTavern} from './mobile-tavern.mjs';
@@ -73,7 +77,7 @@ import {createTownPortrait,isGoonkTown,supportsTownPortrait,eighthTownRecruitmen
 import {createTownBuildingMenu} from './town-building-menu.mjs';
 import {battleCapabilities,battleTeamCapabilities} from './battle-phase.mjs';
 import {bindPress,protectTouchClicks} from './mobile-press.mjs';
-import {fitNativeBattle,nativeBattleClose,paintMovementRange,paintBattleGrid,battleFocus,drawUnit,NATIVE_BATTLE_REGION,BATTLE_HEX_VERTICES} from './battle-scene.mjs';
+import {fitNativeBattle,nativeBattleClose,paintMovementRange,paintBattleGrid,battleFocus,drawUnit,BATTLE_HEX_VERTICES} from './battle-scene.mjs';
 import {installAutosave} from './autosave.mjs';
 import {fitRegion,fitTown,scenePoint,mapDrag,battleHex} from './mobile-layout.mjs';
 import {isMobileLayout} from './mobile-render.mjs';
@@ -311,7 +315,7 @@ function mount(){
   }
   if(next.mode==='recruit'&&state.mode==='dialog')recruitment.forget();
   const changedTurn=next.turn!==state.turn,changedActor=next.activeStack!==state.activeStack,changedPhase=!!next.tacticsMode!==!!state.tacticsMode;const change=next.mode!==state.mode;const changedSpell=!!next.spellTargeting!==!!state.spellTargeting;state=next;if(heroMove.settle(state)?.outcome==='observed'){selectedPoint=null;command(orderCodes.moveHero);}if(changedSpell){selectedPoint=null;battleMove=false;}spellRecovery.update(state);autocombat.update(state);root.dataset.mode=state.mode;window.goonkMobileState=state;if(state.mode==='map'&&!state.heroName&&state.heroes?.length&&state.turn)command(orderCodes.selectHero,0);
-  screenTitle.textContent=(state.mode==='creature'?state.creatureUnit?.name:null)||state.dialogTitle||(state.mode==='battle'&&state.autoCombat?'Autocombat':null)||(state.mode==='recruit'?'Recruter '+(state.recruitUnit?.name||''):null)||state.townName||state.activeUnit?.name||state.heroName||({menu:'Le royaume des Goonks',lobby:'Préparer la partie',dialog:'Votre décision','hero-exchange':'Échange entre héros'}[state.mode])||'Heroes Goonk';
+  screenTitle.textContent=sceneTitle(state);
   const hasResources=renderResources(resources,state.resources,state.resourceTypes);resourcesMount.toggle(hasResources);sceneControls.setResources(hasResources);sceneControls.update(state);root.dataset.hasResources=String(hasResources&&!['battle','hero','hero-exchange'].includes(state.mode));updateCalendar(state,sheetKind==='weekly-recruits');
   const menuVisible=['menu','lobby','load','campaign','connecting'].includes(state.mode);
   if(menuVisible)menuMount.show();
@@ -397,13 +401,8 @@ function mount(){
 
 
 
-  const fr=getLanguage()==='fr';
-  const hint=state.mode==='map'?(!state.turn?(fr?'Tour adverse en cours…':'Enemy turn in progress…'):state.hasPath?(fr?`Trajet choisi${state.pathTurns?' · '+state.pathTurns+' jour(s)':''}. Touche à nouveau la même destination pour partir.`:`Path selected${state.pathTurns?' · '+state.pathTurns+' day(s)':''}. Tap the same destination again to move.`):state.exchangePartners?.length?(fr?'Utilise Échanger pour transférer des objets ou des troupes.':'Use Exchange to transfer items or troops.'):(mapTwoClicks()?(fr?'Touche une case pour voir le trajet, puis la même case pour partir.':'Tap a hex to preview the path, then tap it again to move.'):(fr?'Touche une case pour y déplacer le héros. Ouvre tes châteaux avec Villes.':'Tap a hex to move your hero there. Open your castles with Towns.'))):(fr?'Pince pour zoomer. Glisse pour atteindre les commandes.':'Pinch to zoom. Drag to reach controls.');
-  const seconds=Math.ceil(Math.max(0,state.turnRemainingMs||0)/1000);
-  const countdown=state.mode==='map'&&state.turnRemainingMs!==undefined
-   ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' · ' : '';
   recruitmentBatch.update(state);
-  sceneHint.textContent=countdown+hint;controls();if(sheetKind==='army')followArmyReceipt(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
+  sceneHint.textContent=turnCountdown(state)+describeScene(state,{language:getLanguage(),twoClicks:mapTwoClicks()});controls();if(sheetKind==='army')followArmyReceipt(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
   if(newTownBuilding&&state.mode==='town'&&newTownBuilding.town!==state.armyTownId)clearNewBuilding();
   const constructed=construction.settle(state);if(constructed?.outcome==='observed'){const built=finishedBuilding(state,constructed.order);newTownBuilding={town:state.armyTownId,...built};portraitTown.highlight(built.id);townWhole=true;townPortraitEnabled=true;focus=null;if(sheetKind==='build')closeSheet();notify('New building: '+built.name);}
 
@@ -713,7 +712,7 @@ function mount(){
   if(ui==='commander-mobile'){dialogPresentation.show();return;}if(ui==='town-view'){townWhole=!townWhole;focus=null;resetGestures();townZoom.textContent=townWhole?'＋ Zoom in':'− Zoom out';controls();return;}if(ui==='center'){if(state.mode==='map'&&state.worldView){zoom=1;focus=null;resetGestures();command(orderCodes.leaveWorldView);return;}zoom=1;focus=null;resetGestures();command(orderCodes.centerOnHero);if(sheetKind)closeSheet();}if(ui==='center-town'){if(state.mode==='map'&&state.towns?.length){zoom=1;focus=null;resetGestures();if(state.towns.length===1)command(orderCodes.centerOnTown,state.towns[0].index);else{openSheet('town-focus','Choose a castle');for(const town of state.towns){const b=createUIElement('button');b.className='mobile-card';b.textContent=town.name;setClickHandler(b,()=>{command(orderCodes.centerOnTown,town.index);closeSheet();});body.append(b);}}}return;}if(ui==='save'&&state.mode==='map'&&state.turn){command(orderCodes.openSaveWindow);closeSheet();notify('Sauvegarde demandée : Goonk-mobile');}if(ui==='endturn'&&state.mode==='map'&&state.turn){command(orderCodes.endTurn);return;}
  });
  root.addEventListener('goonk-open-army',()=>{command(orderCodes.closeHero);showList('army');});
- function getRegion(){if(state.mode==='map')return state.mapOverview?.view||{x:6,y:6,w:598,h:550};if(state.mode==='town')return {x:0,y:0,w:800,h:374};if(state.mode==='battle')return NATIVE_BATTLE_REGION;return state.rect&&state.rect.w>0?state.rect:{x:0,y:0,w:800,h:600};}
+
  let quickOrderUntil=0;
  window.addEventListener('goonk-battle-click-preference',()=>{if(state.mode==='battle'){selectedPoint=null;controls();renderBattlePanel();}});
  window.addEventListener('goonk-map-click-preference',()=>{heroMove.forget();if(state.mode==='map')selectedPoint=null;});
@@ -746,25 +745,16 @@ function mount(){
    else{if(!mapTwoClicks()||confirm)heroMove.begin({heroId:state.heroId});if(!confirm)pointer(point,4);}}else{if(state.mode==='town'&&newTownBuilding?.rect){const r=newTownBuilding.rect;if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h)clearNewBuilding();}pointer(point,1);}});
  window.addEventListener('goonk-second-touch',()=>{if(gesture)gesture.moved=true;});
  scene.addEventListener('pointercancel',event=>{if(pointers.delete(event.pointerId)){gesture=null;initialDistance=0;}});
- function centerMapOverview(point){
-  if(!point)return;
-  mapPan.cancel();focus=null;selectedPoint=null;pointer(point,5);
- }
- overview.addEventListener('pointerdown',event=>{const r=overview.getBoundingClientRect();if(state.mode==='map'){event.preventDefault();event.stopPropagation();if(event.button===2)return;const point=mapOverviewTarget(state.mapOverview,event.clientX-r.left-overview.clientLeft,event.clientY-r.top-overview.clientTop,overview.clientWidth,overview.clientHeight);centerMapOverview(point);return;}townWhole=false;focus={x:(event.clientX-r.left)/r.width*800,y:187};});
- overview.addEventListener('contextmenu', event => {
-  const box = state.mode === 'map' ? state.mapOverview?.rect : undefined;
-  if (!box || !state.turn) return;
-  event.preventDefault();
-  pointer({x: Math.round(box.x + box.w / 2), y: Math.round(box.y + box.h / 2)}, 2);
- });
- overview.addEventListener('keydown',event=>{if(state.mode!=='map')return;const steps={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]},step=steps[event.key];if(!step)return;event.preventDefault();event.stopPropagation();const area=mapOverviewViewport(state.mapOverview,layout,240,240);if(!area)return;const point=mapOverviewTarget(state.mapOverview,Math.max(0,Math.min(239,area.x+area.w/2+step[0])),Math.max(0,Math.min(239,area.y+area.h/2+step[1])),240,240);centerMapOverview(point);});
-
+ connectOverviewControls({overview,getState:()=>state,getLayout:()=>layout,
+  onCenter:point=>{mapPan.cancel();focus=null;selectedPoint=null;pointer(point,5);},
+  onInspect:point=>pointer(point,2),
+  onTownFocus:point=>{townWhole=false;focus=point;}});
  function frame(time){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(root.dataset.uiLoading!=='true'&&state.windowToken!==undefined&&shownWindowToken()!==undefined&&state.windowToken!==shownWindowToken())return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}lastFrame=time;const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
 
   ctx.setTransform(pixels.x,0,0,pixels.y,0,0);if(portraitTown.paint(ctx,w,h,state,townPortraitEnabled)){layout=null;overviewMount.hide();return;}
   syncCenterButton();
   if(verticalActive()){if(paintPortraitBattle(tracking)){syncBattleView();paintBattlePreviews();return;}ctx.fillStyle='#26351b';ctx.fillRect(0,0,w,h);layout=null;return;}
-  region=getRegion();let z=zoom;if(state.mode==='map'){const base=Math.min(w/region.w,h/region.h);const scale=rootSize.width>rootSize.height?Math.max(w/region.w,h/region.h):Math.min(1.4,Math.max(.8,Math.min(w/320,h/420)));z=zoom*scale/base;}if(state.mode==='battle'){const isZoomed=dualBattle.active||orientedBattleView()==='close';const target=((isZoomed||tracking.kind)?tracking.focus:battleFocus(state,focus,battleCamera));if(!battleCamera)battleCamera={...target};else{const factor=cameraMotion.matches?1:.28;battleCamera.x+=(target.x-battleCamera.x)*factor;battleCamera.y+=(target.y-battleCamera.y)*factor;}}layout=state.mode==='battle'?((dualBattle.active||orientedBattleView()==='close')?(()=>{const next=fitBattleDetail(w,h,battleCamera,tracking.points);battleDetailScale+=(next.scale-battleDetailScale)*(cameraMotion.matches?1:.18);return fitBattleDetail(w,h,battleCamera,tracking.points,battleDetailScale);})():fitNativeBattle(w,h,battleCamera,orientedBattleView())):state.mode==='town'?fitTown(w,h,focus,townWhole):fitRegion(w,h,region,z,focus);ctx.setTransform(pixels.x,0,0,pixels.y,0,0);ctx.clearRect(0,0,w,h);const sx=original.width/800,sy=original.height/600;ctx.drawImage(original,layout.x*sx,layout.y*sy,layout.w*sx,layout.h*sy,layout.dx,layout.dy,layout.w*layout.scale,layout.h*layout.scale);
+  region=sceneRegion(state);let z=zoom;if(state.mode==='map'){const base=Math.min(w/region.w,h/region.h);const scale=rootSize.width>rootSize.height?Math.max(w/region.w,h/region.h):Math.min(1.4,Math.max(.8,Math.min(w/320,h/420)));z=zoom*scale/base;}if(state.mode==='battle'){const isZoomed=dualBattle.active||orientedBattleView()==='close';const target=((isZoomed||tracking.kind)?tracking.focus:battleFocus(state,focus,battleCamera));if(!battleCamera)battleCamera={...target};else{const factor=cameraMotion.matches?1:.28;battleCamera.x+=(target.x-battleCamera.x)*factor;battleCamera.y+=(target.y-battleCamera.y)*factor;}}layout=state.mode==='battle'?((dualBattle.active||orientedBattleView()==='close')?(()=>{const next=fitBattleDetail(w,h,battleCamera,tracking.points);battleDetailScale+=(next.scale-battleDetailScale)*(cameraMotion.matches?1:.18);return fitBattleDetail(w,h,battleCamera,tracking.points,battleDetailScale);})():fitNativeBattle(w,h,battleCamera,orientedBattleView())):state.mode==='town'?fitTown(w,h,focus,townWhole):fitRegion(w,h,region,z,focus);ctx.setTransform(pixels.x,0,0,pixels.y,0,0);ctx.clearRect(0,0,w,h);const sx=original.width/800,sy=original.height/600;ctx.drawImage(original,layout.x*sx,layout.y*sy,layout.w*sx,layout.h*sy,layout.dx,layout.dy,layout.w*layout.scale,layout.h*layout.scale);
   if(state.mode==='map'){overviewMount.toggle(!!state.mapOverview);if(overviewMount.mounted){if(overview.width!==240||overview.height!==240){overview.width=240;overview.height=240;}paintMapOverview(overviewCtx,original,state.mapOverview,layout);}}
   if(state.mode==='town'){overviewMount.show();if(overview.width!==240||overview.height!==112){overview.width=240;overview.height=112;}overviewCtx.drawImage(original,0,0,800*sx,374*sy,0,0,240,112);overviewCtx.strokeStyle='#ffec9e';overviewCtx.lineWidth=3;overviewCtx.strokeRect(layout.x/800*240,layout.y/374*112,layout.w/800*240,layout.h/374*112);}
   paintedGeometry=touchGeometry(scene);
@@ -772,34 +762,11 @@ function mount(){
  }
  requestAnimationFrame(frame);
  const resize=coalesceViewportResize(()=>({width:root.clientWidth,height:root.clientHeight,sceneWidth:scene.clientWidth,sceneHeight:scene.clientHeight,top:Math.ceil((root.querySelector('.mobile-top').getBoundingClientRect().bottom-root.getBoundingClientRect().top)/4)*4}),size=>{if(state.mode==='battle')syncBattleSelection();const selected=state.mode==='battle'?selectedPoint:null;const panel=battlePanel,viewportKey=size.width+':'+size.height;if(panel._viewportKey!==viewportKey){panel._viewportKey=viewportKey;panel.scrollTop=0;panel.scrollLeft=0;}resetGestures();selectedPoint=selected;focus=state.mode==='battle'?(selected||battleCamera):null;root.style.setProperty('--mobile-top-height',size.top+'px');});
- const resetDocumentScroll=()=>{
-  try{
-   window.scrollTo(0,0);
-   for(const element of [document.documentElement,document.body,root].filter(Boolean)){
-    element.scrollTop=0;
-    element.scrollLeft=0;
-   }
-  }catch(_){}
- };
- let settlingAfterWake=false;
- const finishWake=()=>{settlingAfterWake=false;};
- const finishWakeWhileTyping=()=>{if(editingViewport(window))finishWake();};
- const undoWakeScroll=()=>{finishWakeWhileTyping();if(settlingAfterWake)resetDocumentScroll();};
- document.addEventListener('scroll',undoWakeScroll,{capture:true,passive:true});
- for(const action of ['pointerdown','keydown'])document.addEventListener(action,finishWake,{capture:true,passive:true});
- document.addEventListener('focusin',finishWakeWhileTyping);
- const onWake=()=>{
-  settlingAfterWake=!document.hidden;
-  resetGestures();
-  if(document.hidden)return;
-  viewportAnchor.update();
-  sceneSize.release(scene);
-  resetDocumentScroll();
-  resize();
- };
+ connectWakeRecovery({root,isTyping:()=>editingViewport(window),onChange:resetGestures,
+  onReturn:()=>{viewportAnchor.update();sceneSize.release(scene);},onSettled:resize});
  let lastRootLandscape=rootSize.width>rootSize.height;
  const syncOrientationControls=()=>{const land=rootSize.width>rootSize.height;if(land!==lastRootLandscape){lastRootLandscape=land;controls();}};
- window.addEventListener('resize',()=>{touches.cancel();resize();controls();});window.addEventListener('orientationchange',()=>{resetGestures();resize();controls();});window.visualViewport?.addEventListener('resize',()=>{resize();syncOrientationControls();});window.visualViewport?.addEventListener('scroll',resize);window.addEventListener('blur',resetGestures);window.addEventListener('focus',onWake);window.addEventListener('pageshow',onWake);document.addEventListener('visibilitychange',onWake);const viewportObserver=new ResizeObserver(()=>{syncOrientationControls();resize();});viewportObserver.observe(root);const topEl=root.querySelector('.mobile-top');if(topEl)viewportObserver.observe(topEl);resize();
+ window.addEventListener('resize',()=>{touches.cancel();resize();controls();});window.addEventListener('orientationchange',()=>{resetGestures();resize();controls();});window.visualViewport?.addEventListener('resize',()=>{resize();syncOrientationControls();});window.visualViewport?.addEventListener('scroll',resize);window.addEventListener('blur',resetGestures);const viewportObserver=new ResizeObserver(()=>{syncOrientationControls();resize();});viewportObserver.observe(root);const topEl=root.querySelector('.mobile-top');if(topEl)viewportObserver.observe(topEl);resize();
 
  window.goonkAssetsReady?.then(()=>{const image=(window.goonkAssetURLs||[]).find(x=>x.path.endsWith('/goonk/town.png'));if(image)menu.style.setProperty('--welcome-image',`url("${image.url}")`);});
  const sceneMount=mountPanel('#mobile-scene');sceneMount.show();

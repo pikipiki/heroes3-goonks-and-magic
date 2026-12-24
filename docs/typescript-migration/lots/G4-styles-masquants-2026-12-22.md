@@ -1648,3 +1648,11 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Comparaisons terminées :** `hero-equipment` et `hero-exchange` sont identiques. Les 34 modules de la porte du moteur le sont donc tous.
 - **Reste :** les attentes des autres modules, un lot à la fois, puis le contrôle GitHub.
 - **Prochaine action :** découper `mobile.mjs` par responsabilité.
+
+### Découpage de `mobile.mjs`, premier lot, 24 décembre 2026
+
+- **Delta :** quatre responsabilités quittent `mobile.mjs`, qui passe de 95 à 91 Ko. `scene-texts` donne le titre, l’aide et le temps restant, `scene-region` donne le cadrage, `map-overview-controls` reçoit les gestes de la mini-carte et `wake-recovery` remet la page en place au retour de veille.
+- **Validations :** 360 000 comparaisons identiques avec l’ancien code pour les textes et le cadrage, 2 799 tests Vitest verts, quatre modules couverts à 100 %. Les deux échecs propres au Mac restent les mêmes.
+- **Parcours hors ligne :** l’exécution 51646803744 a échoué parce qu’une page n’a pas fini de s’ouvrir en 30 secondes sous WebKit. Le même essai réussit 113 fois sur 113 en local. La partie est relancée sans modifier le test.
+- **Reste :** l’aide au combat, la liste de l’armée, le salon, le dessin de la scène et les boutons.
+- **Prochaine action :** sortir le choix d’une cible de combat, puis le panneau de combat.
