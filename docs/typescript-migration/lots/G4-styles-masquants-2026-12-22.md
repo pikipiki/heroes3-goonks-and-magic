@@ -774,3 +774,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** 115 937 comparaisons avec l’ancien code, sans différence de comportement. 205 défauts volontaires sur 206 sont détectés, le dernier est sans effet. Couverture de 100 %.
 - **Reste :** P04-b (ville), puis les autres lots P04. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
 - **Prochaine action :** convertir les quatre modules de la ville sur la même branche.
+
+### 24 décembre 2026 : P04-b, modules de la ville
+
+- **Delta :** quatre modules de la ville ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
+- **Validations :** 22 372 comparaisons sans différence, couverture de 100 %. Les dix villes du vrai moteur gardent les mêmes boutons aux mêmes places, en portrait et en paysage. Seize écrans simulés sont identiques sur Chromium et WebKit.
+- **Reste :** 23 défauts volontaires sur 404 ne sont pas détectés. 21 sont sans effet, deux concernent un cas jamais rencontré. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
+- **Prochaine action :** relire et intégrer P03 puis P04-a/b, ensuite reprendre les autres lots P04 de la fiche P02.

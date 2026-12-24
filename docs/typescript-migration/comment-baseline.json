@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "476d04adb26d6ac8bedd75043c98cff068fe0228",
+  "sourceCommit": "58a9e88fa3c082d09031f7958caebf64e746a817",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2395,
-    "comments": 1410,
-    "commentLines": 1624,
-    "fullCommentOnlyLines": 1601,
+    "files": 2403,
+    "comments": 1402,
+    "commentLines": 1616,
+    "fullCommentOnlyLines": 1593,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1601
+    "narrativeCandidateLines": 1593
   },
   "areas": {
     "docs": {
-      "files": 18,
+      "files": 22,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 38,
+      "files": 42,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 384,
-      "fullCommentOnlyLines": 389,
-      "narrativeCandidateLines": 389
+      "comments": 376,
+      "fullCommentOnlyLines": 381,
+      "narrativeCandidateLines": 381
     },
     "work/browser-tests": {
       "files": 931,
@@ -1725,25 +1725,12 @@
       "0a824e3c37d5ff298cf0a8599cf9e2d7091b1341a696b9f92e99b23770d49777": 1,
       "e260dc4f8759122b2e6f77e948a32b07f66897f336eceadcc495b2525bb35460": 1
     },
-    "web/town-action-icons.mjs": {
-      "fb584f5e02cf193f1ed8c7b316fc83c78f0e03dcae7a870469651da5162d5238": 1,
-      "187b9708fd82125fb2e9c73a7375a9747f37c8dfe3644ea6e24e7e8a6e5cd3ca": 1
-    },
     "web/town-building-crops.mjs": {
       "eb2f9963ce95383709c4975f8a6cecc46d795a9c88bcd683bc2ff4a769daad54": 1
-    },
-    "web/town-building-layout.mjs": {
-      "69d77a39af114a34ac1a1446a48bb09612b9244716fbf0c0382c8236da935def": 1,
-      "5fa73393b8e72c6e851412b378e41c157081d7170126f1fdeb83c17af79c0968": 1,
-      "134118b22111383858a6accde5c1546f06ba4406238bca15b92c1c45e74c78e4": 1,
-      "abea25e56b2c12f469f81c590f0773a90436bfdac612113dd149ea60acc06a85": 1
     },
     "web/town-building-names.mjs": {
       "f23667601f659a21c66acac6f0b43343b2da6b2729cce4a0bcd4bc058258ee75": 1,
       "f5b17f2d5627e2967e7c24c3bf9beaff07d23a6e6c2b1c764684e90d8cdf9b5b": 1
-    },
-    "web/town-building-sizes.mjs": {
-      "577fdea47c2b77d1fe34d4dc5c3fca4e21aeec3d8f5625cc70f05bb70f4d27fd": 1
     },
     "web/town-building-summary.mjs": {
       "6ca8ba7eee277f4549342988eda4ce0819c89d34c1ad20c8a57fe325f74efb4f": 1
@@ -1758,9 +1745,6 @@
     },
     "web/town-services.mjs": {
       "318ad68366b3e416b956d159a8dcb1f5f139b8f5a58b351b9e013aadfed8ea9c": 1
-    },
-    "web/town/eighth/building-art.mjs": {
-      "3a59a144ff6b748c6933b73e9d09d995b3017e751e4a109da201b8fc5919421d": 1
     },
     "web/troop-deployment.mjs": {
       "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
