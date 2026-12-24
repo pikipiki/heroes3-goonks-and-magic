@@ -26,6 +26,7 @@ const dialogs = Array.from({ length: 40 }, (empty, index) => index)
 const rounds = Array.from({ length: 6 }, (empty, index) => index)
 const [griffins, archers] = [2, 3]
 const freeHex = 116
+const journalLength = 60
 const duels = [
   {
     row: 12,
@@ -175,6 +176,9 @@ try {
   await accepted(match[red], give(1, red, actions.surrender), 'Own surrender')
   for (const seat of match) seat.leave()
   console.log('PASS each battle order comes from the player of that side')
+} catch (error) {
+  console.error(engine.journal.slice(-journalLength).join('\n'))
+  throw error
 } finally {
   await engine.stop()
   engine.remove()
