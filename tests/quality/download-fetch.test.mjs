@@ -1,8 +1,9 @@
 import {afterEach, describe, expect, test, vi} from 'vitest';
 import {downloadFetch} from '../../web/download-fetch.mjs';
+import {controlNetworkLimits} from './network-limit-fixture.mjs';
 
 afterEach(() => {
-  vi.useRealTimers();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -51,19 +52,25 @@ describe('engine download retries', () => {
     expect(lastResponse.bodyUsed).toBe(false);
   });
 
-  test('propagates the last network error after the default backoff', async () => {
-    vi.useFakeTimers();
+  test('waits for each retry signal before trying again', async () => {
+    const limits = controlNetworkLimits();
     const error = new TypeError('Connection lost');
     const fetcher = vi.fn().mockRejectedValue(error);
     vi.stubGlobal('fetch', fetcher);
 
     const failure = expect(downloadFetch('/engine.wasm')).rejects.toBe(error);
-    await vi.advanceTimersByTimeAsync(399);
+    await vi.waitFor(() => expect(limits).toHaveLength(1));
+    expect(limits[0].duration).toBe(400);
     expect(fetcher).toHaveBeenCalledTimes(1);
-    await vi.advanceTimersByTimeAsync(400);
+
+    limits[0].expire();
+    await vi.waitFor(() => expect(limits).toHaveLength(2));
+    expect(limits[1].duration).toBe(800);
     expect(fetcher).toHaveBeenCalledTimes(2);
-    await vi.advanceTimersByTimeAsync(401);
+
+    limits[1].expire();
     await failure;
     expect(fetcher).toHaveBeenCalledTimes(3);
+    expect(limits).toHaveLength(2);
   });
 });

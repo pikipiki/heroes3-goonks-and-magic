@@ -244,3 +244,19 @@ it('acquires shared storage locks, handles BFCache reload and maintenance locks'
     ),
   ).toBe('done')
 })
+
+it('counts every file when the installed index cannot be read', () => {
+  const manifest = { files: [{ path: 'Data/a', size: 7 }] }
+  const indexed = (index) => ({ getItem: () => index })
+  const blocked = {
+    getItem: () => {
+      throw new Error('blocked')
+    },
+  }
+  expect(missingManifestBytes(manifest, blocked)).toBe(7)
+  expect(missingManifestBytes(manifest, indexed('5'))).toBe(7)
+  expect(missingManifestBytes({ files: [] }, indexed('null'))).toBe(0)
+  expect(() => missingManifestBytes(manifest, indexed('null'))).toThrow(
+    TypeError,
+  )
+})

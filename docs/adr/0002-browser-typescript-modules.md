@@ -43,6 +43,17 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `image-outline` : la silhouette teintée est gardée en mémoire par image, puis étendue de quelques pixels d’écran.
 - `touch-geometry` : les mesures sont en pixels CSS. Elles ne suivent ni la résolution du canvas ni l’orientation précédente. Safari peut annoncer `detail = 0` pour un clic tactile : seule une paire d’appuis complète active un contrôle au doigt, et un clic du clavier reste valable.
 - `autosave` : la sauvegarde demandée quand la page passe en arrière-plan est faite au mieux. Le cycle de dix secondes reste la référence.
+- `download-fetch` : seuls les échecs passagers d’une lecture sont retentés. Un refus définitif du serveur reste visible. Le signal d’attente est gardé dans le module, car WebKit peut perdre un signal que rien ne référence.
+- `castle-hd-portraits-data` et `faction-hd-portraits-data` : dans chaque planche, les créatures suivent l’ordre du recrutement, évolutions comprises. Les planches de faction ont trois colonnes. Celles du huitième niveau montrent la créature puis son évolution.
+- `goonk-hd-portraits` : les planches Goonk sont chargées au démarrage. Celles des autres factions le sont à la demande.
+- `spell-icons` : les icônes décodées restent en mémoire entre deux ouvertures du livre.
+- `scenario-title` : d’anciennes cartes ont un titre russe en Windows-1251, sans le signaler. Le moteur le transmet en Latin-1.
+- `creature-portraits` : les créatures sans planche détaillée utilisent l’atlas natif. La taille affichée est gardée en mémoire, car la mesurer à chaque image force un calcul de mise en page.
+- `game-mount` : la bibliothèque OPFS construit toujours ses dossiers. Seul le montage de démarrage regroupe les fichiers du jeu et réutilise les accès de la première liste.
+- `lazy-assets` : VCMI lit ses fichiers de façon synchrone. Ils restent sur le disque et seuls de petits blocs exacts entrent dans un cache borné. Un octet placé en tête empêche le navigateur de décoder un bloc binaire comme du texte. Les lectures anticipées se font une par une, pour ne pas multiplier la mémoire utilisée sur iPhone. La lecture des octets est vérifiée avant de remplacer un fichier.
+- `game-storage` : le nettoyage hors ligne reste dans le dossier du jeu, car un hébergement peut servir plusieurs sites. Il attend la fermeture de tous les onglets du jeu. Au retour sur une page gardée en mémoire, seul un vrai changement des fichiers la recharge.
+- `mobile-render` : la vue tactile lit le canvas après son affichage, donc Safari ne doit pas l’avoir effacé. Pendant une rotation, la surface n’est remplacée qu’une fois la taille stable.
+- `audio-recovery` : reprendre le contexte audio de SDL, sans en créer un second ni changer le choix du joueur. Sans la catégorie `playback`, iOS suit le bouton silencieux. La reprise est appelée dans le geste, avant toute attente.
 
 ## Hors de ce lot
 

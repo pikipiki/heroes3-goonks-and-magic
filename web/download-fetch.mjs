@@ -1,9 +1,42 @@
-// Retry only transient GET failures; permanent HTTP failures stay visible.
-export async function downloadFetch(url,options,{fetcher=fetch,pause=ms=>new Promise(r=>setTimeout(r,ms))}={}){
- for(let attempt=0;;attempt++){
-  let response;
-  try{response=await fetcher(url,options);}catch(error){if(attempt>=2)throw error;await pause(400*2**attempt);continue;}
-  if(attempt>=2||![408,429,500,502,503,504].includes(response.status))return response;
-  await response.body?.cancel();await pause(400*2**attempt);
- }
+const transientStatuses = [408, 429, 500, 502, 503, 504]
+const firstDelay = 400
+const allowedRetries = 2
+const activeWaits = new Set()
+function waitForRetry(duration) {
+  const signal = AbortSignal.timeout(duration)
+  activeWaits.add(signal)
+  return new Promise((resume) => {
+    signal.addEventListener(
+      'abort',
+      () => {
+        activeWaits.delete(signal)
+        resume()
+      },
+      { once: true },
+    )
+  })
+}
+export async function downloadFetch(
+  address,
+  options,
+  { fetcher = fetch, pause = waitForRetry } = {},
+) {
+  for (let attempt = 0; ; attempt++) {
+    const delay = firstDelay * 2 ** attempt
+    let response
+    try {
+      response = await fetcher(address, options)
+    } catch (error) {
+      if (attempt >= allowedRetries) throw error
+      await pause(delay)
+      continue
+    }
+    if (
+      attempt >= allowedRetries ||
+      !transientStatuses.includes(response.status)
+    )
+      return response
+    await response.body?.cancel()
+    await pause(delay)
+  }
 }

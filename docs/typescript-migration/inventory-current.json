@@ -4,6 +4,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/advanced-classes-locales.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -11,6 +16,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/artifact-swap-return.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/audio-recovery.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -64,6 +74,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/castle-hd-portraits-data.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/cheat-codes.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
     "owner": "migration",
@@ -71,6 +86,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/creature-exchange-advisor.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-portraits.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -84,8 +104,33 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/download-fetch.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/faction-hd-portraits-data.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-mount.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-storage.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/game-text.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/goonk-hd-portraits.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -101,6 +146,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/image-outline.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/lazy-assets.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -129,8 +179,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/mobile-render.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/native-dialog.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/recruitment-summary.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -149,8 +209,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scenario-title.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/setup-choice-icons.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-icons.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -326,6 +396,12 @@
     "owner": "build",
     "role": "active_tool"
   },
+  "src/browser/advanced-classes-locales.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/advanced-classes-locales.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/army-transfer.mts": {
     "control": "emitted",
     "evidence": "tests/quality/army-transfer.test.mjs",
@@ -335,6 +411,12 @@
   "src/browser/artifact-swap-return.mts": {
     "control": "emitted",
     "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/audio-recovery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/audio-recovery.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -416,6 +498,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/castle-hd-portraits-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/faction-hd-portraits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/cheat-codes.mts": {
     "control": "emitted",
     "evidence": "tests/cheat-codes.test.mjs",
@@ -437,6 +525,12 @@
   "src/browser/creature-exchange-report.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-portraits.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-portrait-events.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -464,9 +558,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/download-fetch.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/download-fetch.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/faction-hd-portraits-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/faction-hd-portraits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-mount.mts": {
+    "control": "emitted",
+    "evidence": "tests/game-mount.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-storage.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-storage.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/game-text.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-text.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/goonk-hd-portraits.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -485,6 +609,12 @@
   "src/browser/image-outline.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lazy-assets.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lazy-assets.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -518,9 +648,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-render.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/native-dialog.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-summary.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-summary.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -542,7 +684,19 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/scenario-title.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-title.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/setup-choice-icons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/visual-helpers.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-icons.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
     "owner": "frontend",
@@ -1052,6 +1206,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/creature-portrait-events.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/creature-power.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1155,6 +1314,11 @@
     "role": "active_tool"
   },
   "tests/quality/dom-visibility.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/download-fetch-memory.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -3718,10 +3882,9 @@
     "role": "active_source"
   },
   "web/advanced-classes-locales.mjs": {
-    "control": "vitest",
-    "evidence": "web/advanced-classes-details.mjs:2 (import); web/progression-choices.mjs:6 (import); already in selected coverage; classification evidence, execution proof separate",
+    "evidence": "src/browser/advanced-classes-locales.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/army-transfer.mjs": {
     "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
@@ -3730,6 +3893,11 @@
   },
   "web/artifact-swap-return.mjs": {
     "evidence": "src/browser/artifact-swap-return.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/audio-recovery.mjs": {
+    "evidence": "src/browser/audio-recovery.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3798,6 +3966,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/castle-hd-portraits-data.mjs": {
+    "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3829,6 +4002,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/creature-portraits.mjs": {
+    "evidence": "src/browser/creature-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-power.mjs": {
     "evidence": "src/browser/creature-power.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3855,8 +4033,33 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/download-fetch.mjs": {
+    "evidence": "src/browser/download-fetch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/faction-hd-portraits-data.mjs": {
+    "evidence": "src/browser/faction-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-mount.mjs": {
+    "evidence": "src/browser/game-mount.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-storage.mjs": {
+    "evidence": "src/browser/game-storage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/game-text.mjs": {
     "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/goonk-hd-portraits.mjs": {
+    "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3884,6 +4087,11 @@
   },
   "web/image-outline.mjs": {
     "evidence": "src/browser/image-outline.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lazy-assets.mjs": {
+    "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3918,6 +4126,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/mobile-render.mjs": {
+    "evidence": "src/browser/mobile-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/native-dialog.mjs": {
     "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3928,6 +4141,11 @@
     "evidence": "web/online-lobby.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/recruitment-summary.mjs": {
+    "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/root-size.mjs": {
     "evidence": "src/browser/root-size.mts (pnpm --dir tests/quality run build:browser)",
@@ -3944,6 +4162,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/scenario-title.mjs": {
+    "evidence": "src/browser/scenario-title.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/scene-controls.mjs": {
     "control": "vitest",
     "evidence": "web/mobile.mjs (import); tests/quality/scene-controls.dom.test.mjs",
@@ -3952,6 +4175,11 @@
   },
   "web/setup-choice-icons.mjs": {
     "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-icons.mjs": {
+    "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

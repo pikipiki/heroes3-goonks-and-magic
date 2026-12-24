@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "0772604ab72f872e060a8daf81ed0f7a0c8353c1",
+  "sourceCommit": "15adaa67a2b90dff493e97cf7c2081f931532c91",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2476,
-    "comments": 1332,
-    "commentLines": 1546,
-    "fullCommentOnlyLines": 1523,
-    "mixedLines": 23,
+    "files": 2514,
+    "comments": 1293,
+    "commentLines": 1507,
+    "fullCommentOnlyLines": 1485,
+    "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1523
+    "narrativeCandidateLines": 1485
   },
   "areas": {
     "docs": {
-      "files": 52,
+      "files": 66,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,25 +35,25 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 74,
+      "files": 94,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 895,
+      "files": 897,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 184,
-      "comments": 314,
-      "fullCommentOnlyLines": 319,
-      "narrativeCandidateLines": 319
+      "comments": 275,
+      "fullCommentOnlyLines": 281,
+      "narrativeCandidateLines": 281
     },
     "work/browser-tests": {
-      "files": 934,
+      "files": 936,
       "comments": 440,
       "fullCommentOnlyLines": 469,
       "narrativeCandidateLines": 469
@@ -1276,16 +1276,6 @@
       "892646d3a006e4c09aee3f61629d121e7a7deb79d6dd41375d898848e75bd1f8": 1,
       "62a1b75ca60c5828f110a7738d13d6825718927fe2814008708c85a093ebc1db": 1
     },
-    "web/audio-recovery.mjs": {
-      "ce3ea5d808fceb9540ba3ea077f87dbd0a38d9b8dbc091905e50f6b5b0b45057": 1,
-      "93499f3cce0c9cd0a928c14b66fe2e4502166e5705295df20fa70a1a0d302055": 1,
-      "6018139f0dcbf3cdd3723c81e16343a7d6dd6324ac84c10a8d31847a3b6fcc71": 1,
-      "9061e0278d16d2fcf95711ebc2dd08c3ee4919ef54801542fc823b0e939b45e4": 1,
-      "520af236e8fb98c916f8076dea75b7a8a67c0404309a6dc96011a3ebc6e3bc93": 1,
-      "f7263e4d3bb012e852de2da9bd48f77f8e977caaacaa47e8f5723efa6f0d328b": 1,
-      "3c4e48c6e10c44233f4d2f4f47789f7a419317a792c5911655ef4dcb7b8c9e53": 1,
-      "fa840b762ab93fd7d98439e3ba8e3b94b704935f6268311f37cf0d897a34a264": 1
-    },
     "web/battle-controls.mjs": {
       "d697b4cdd9aae8de53a6438b49f098a50109c046d0e7337a10c138ecba48f314": 1,
       "b2d11fe222365ec2f3816b7bb63d7e8d732ae4878f925d21014b2f3cf3465bc5": 1
@@ -1323,9 +1313,6 @@
     "web/campaign-movie-data.mjs": {
       "5202c92fbd2f83fbc75364db15a7d4a2efb2958a4766efc6832eefb23c6db324": 1
     },
-    "web/castle-hd-portraits-data.mjs": {
-      "6dc6865c3dedbf2417d85194a2ddb0d52af062d14185a2cd8f999e0f1745ed96": 1
-    },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
       "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
@@ -1355,11 +1342,6 @@
     "web/creature-combat-profiles-data.mjs": {
       "ffcdd2728ab17d06fe9d98f6bee1e59fc1362ac731676d03758054beb655159b": 1
     },
-    "web/creature-portraits.mjs": {
-      "1a7ffc04587b4f0b5f5b2dccce103bbdb07da3b3b29c0e076cc4ca4b7906f868": 1,
-      "6e0025d0f30392405ee10629b2c820381b95bbd49b0d2c6bd3aea1cb88416c32": 1,
-      "921591c291e0c74e4c50ab99ecc93a292271dd0e89d905e255a5b0760916ac12": 1
-    },
     "web/creature-presentation.mjs": {
       "0ab5f11d871b0096f91d64d867f5f9053785a0d939f3982fd5adb0f718edc662": 1,
       "b2db1198f1aceda805afa18f3d21bc1aa019941ad95c3039841ac6d475d57e25": 1,
@@ -1380,35 +1362,13 @@
       "ab1d27d044b3ff61afba903ac2d3e4603dcf416a4740dc1d54af206957730daa": 1,
       "1f1e97ee4bc8a7f128ca14afea1718fa1d1d68475ebb5b5e5702d7c1dd65aca8": 1
     },
-    "web/download-fetch.mjs": {
-      "6f9bedb6086f0ccccbf0d17eeeb408dae005e2b47418c192c546d917ae49c27e": 1
-    },
     "web/engine-startup.mjs": {
       "fbe3766b36896c142493d4201b93e1b3ad5b7fcf890dd9ed03281e5fe1cc20a8": 1,
       "ab01e70306b7e12217aaaba699f955cddb14860e20a16edcaafd213d3e9187b7": 1,
       "76ca8475a0f9b81ac4533a63eb76c49c36a765270435ec6177b7263d267a8b3f": 1
     },
-    "web/faction-hd-portraits-data.mjs": {
-      "46419ce2cd74ad7223555cc0e1dfb66f9313b87da5a8a94b15bb2991c6f71608": 1,
-      "8c4c36fb7e23c441a01012caf0a457bea112d9e77adaa5e7805f85a05cc9f7c5": 1,
-      "2357239207f015576f93989c79b13a7254216e7b7e9cb0750383bc8369ed0a1f": 1,
-      "9ca8a072ae8de9f980ef03cdba7af833a23cfdbefcf5a132e327312d9aaae21a": 1
-    },
-    "web/game-mount.mjs": {
-      "08b930db73a7c36499da69662510f6761ca4a3d618af1fb438a06229edeee055": 1,
-      "33a9ec864ab8baeba64794556a1a4a91e6a2f5fc9994e95489c016c53b2c5b0d": 1
-    },
-    "web/game-storage.mjs": {
-      "7c1d247136609a2170de16020cb0cf9afc1574b1dbdcbf6e8accd6c284b63fbf": 1,
-      "8604e7da4b3bd2270b14d033e47f60b119373ba3197c910458b08b5f632a6a3e": 1,
-      "6a2f8def7511e962879d8c6150852be9bada0789cc76dfdcdd4de064f8ba6afc": 1,
-      "3f978cb500b3a37cba171a3beff80e2317c6b475ec8e6f4034fd2705696ab690": 1
-    },
     "web/goonk-hd-portraits-data.mjs": {
       "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
-    },
-    "web/goonk-hd-portraits.mjs": {
-      "6d38a23812fc1422eb0c38fe2de817e32f850936a39e8dee216a78dfe7f07cdd": 1
     },
     "web/goonk-hero-portraits-data.mjs": {
       "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
@@ -1455,14 +1415,6 @@
     "web/install.mjs": {
       "d39c703a505627196d99367cc9c6c3e1734e5c6d7fd55f60070cbb63ad888ef8": 1
     },
-    "web/lazy-assets.mjs": {
-      "e8448a55f128c9d5f92bd6f09dfb6e679fb8bc23b585b20b12466baa33f3d430": 1,
-      "87d66721b5b1f6a47abd2cdf3e9c010ce1bb9594b637200c862edf5b261a95c8": 1,
-      "51e9d38c53492006e4fbe6ddedf7d728728bbddf3707755db4e0facea6b67e55": 1,
-      "35963208c9d947511764fe21ca7f6f3d94c5648538962ce299bfd44533ece736": 1,
-      "03b7b82d2d1da20ba1a745d2bf80172b6803df5b515444528b25a1c944aa8230": 1,
-      "2845353455d9dc14097f31629113ac73ac259ec12db37e3a2a796e09d0eabff1": 1
-    },
     "web/loading-state.mjs": {
       "771f43564509b12d4c696e8d79932ec457bcdabf26e4a41b31d6f3170f7d001e": 1,
       "e538d2885b742fcdc2d3888df8f0983d7866410666c72dceb69e7114371d9a4f": 1,
@@ -1502,12 +1454,6 @@
       "02d4cc128885f6d4fa8f47a175f6868c0da3e9eea69b045fe2db293e59ceb43b": 1,
       "8b2224da5f21c60ce067ae23b24d8fb0f869e9f8f123dee18c3b4767830c35b3": 1,
       "e485cea09a6eb23f97b4b3af1ef1eed336b61f91f4d189b32daf68eeb013e51d": 1
-    },
-    "web/mobile-render.mjs": {
-      "80d1e49df4c2bf8611fcb6dc4acdd5600705235c1b681a4d2f0b38a3d647fb31": 1,
-      "99d5042fac24515292abae96049aa3e4dfedf00fc27c60938b236a827619928a": 1,
-      "8595c48c1c294b119348d3f81ee39f7cb718d4dca5a2d471db58c27b32b145dc": 1,
-      "fbae53bbbdf89deb0d9eb15e659a518f27661b0c78f7d35cbf4b0b1e6d6ad672": 1
     },
     "web/mobile-tavern.mjs": {
       "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1
@@ -1566,9 +1512,6 @@
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
       "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
     },
-    "web/recruitment-summary.mjs": {
-      "9abae7131adc139dd87f8377ee9ab162af4c531a468cccbf0ca53a86f768ad05": 1
-    },
     "web/resources.mjs": {
       "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
       "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
@@ -1587,10 +1530,6 @@
       "73d7fdfa4295a30094aefab7f43b16f73d014ab7fdf8bb444d091459054c1703": 1,
       "7f0eb6cdfd0f77dc255462b6b111ac34703707ee6c5d6d458b67756843dc4b9a": 1
     },
-    "web/scenario-title.mjs": {
-      "b5485338f8246977afb865d7a0b2474957566b7e8f1090ecdf48c2eaa5867c51": 1,
-      "4758119fe35a020a7d67e5c93f0edded2df78ba00c244f5a9184a1b1131f77b6": 1
-    },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,
       "2a9f65453a6f98a5c9e317a68c57ffde8d0ca088ab7d0e86160b8023d3e97f04": 1,
@@ -1599,10 +1538,6 @@
     },
     "web/spell-icons-data.mjs": {
       "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1
-    },
-    "web/spell-icons.mjs": {
-      "e07f735bcde806daaad59eedb30157b1ae20d5878e414dff815ec01f8126a1cf": 1,
-      "b0965628b2eb947018e21e4086e712ae36abfce5ffa393296048a84daa5009b4": 1
     },
     "web/spellbook.mjs": {
       "a9c534a2d1c680a9dab180dc50c8509e880dc3c0851acd9c61edfa1030b59ec8": 1,

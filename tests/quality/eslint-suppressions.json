@@ -3424,11 +3424,6 @@
       "count": 1
     }
   },
-  "web/creature-portraits.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
   "web/creature-presentation.mjs": {
     "id-length": {
       "count": 36
@@ -3451,14 +3446,6 @@
       "count": 1
     }
   },
-  "web/download-fetch.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/faction-art.mjs": {
     "no-restricted-syntax": {
       "count": 1
@@ -3470,21 +3457,6 @@
     },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "web/game-mount.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/game-storage.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/goonk-hd-portraits.mjs": {
-    "id-length": {
-      "count": 6
     }
   },
   "web/henchman-sheet.mjs": {
@@ -3578,11 +3550,6 @@
       "count": 1
     }
   },
-  "web/lazy-assets.mjs": {
-    "id-length": {
-      "count": 11
-    }
-  },
   "web/loading-state.mjs": {
     "id-length": {
       "count": 1
@@ -3637,11 +3604,6 @@
     }
   },
   "web/mithril-enhancements.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
-  "web/mobile-render.mjs": {
     "id-length": {
       "count": 3
     }
@@ -3716,11 +3678,6 @@
       "count": 32
     }
   },
-  "web/recruitment-summary.mjs": {
-    "id-length": {
-      "count": 8
-    }
-  },
   "web/resources.mjs": {
     "id-length": {
       "count": 7
@@ -3753,11 +3710,6 @@
   "web/session-recovery.mjs": {
     "id-length": {
       "count": 9
-    }
-  },
-  "web/spell-icons.mjs": {
-    "id-length": {
-      "count": 2
     }
   },
   "web/spellbook.mjs": {

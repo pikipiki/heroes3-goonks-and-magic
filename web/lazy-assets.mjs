@@ -1,110 +1,233 @@
-// Native VCMI uses synchronous file reads. OPFS File snapshots stay on disk;
-// only small, byte-exact Blob slices enter this bounded LRU on demand.
-export function readBlobBlock(blob){
- // A leading sentinel prevents XHR's BOM sniffing from re-decoding binary blocks.
- const url=URL.createObjectURL(new Blob([new Uint8Array([0]),blob]));
- try{
-  const request=new XMLHttpRequest();request.open('GET',url,false);
-  request.overrideMimeType('text/plain; charset=x-user-defined');request.send();
-  if(request.status!==200)throw Error('Local asset read failed: '+request.status);
-  const text=request.responseText,bytes=new Uint8Array(Math.max(0,text.length-1));
-  for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i+1)&255;
-  if(bytes.length!==blob.size)throw Error('Incomplete local asset read');
-  return bytes;
- }finally{URL.revokeObjectURL(url);}
-}
-export function createAssetBlockCache({maxBytes=16*1024*1024,blockBytes=64*1024,read=readBlobBlock}={}){
- if(blockBytes<1||maxBytes<blockBytes)throw Error('Invalid asset cache budget');
- const blocks=new Map(),ids=new WeakMap(),prefetches=new WeakMap();let nextId=0,bytes=0,prefetchQueue=Promise.resolve();
- const stats={maxBytes,blockBytes,residentBytes:0,peakBytes:0,hits:0,misses:0};
- const prefix=file=>{if(!ids.has(file))ids.set(file,++nextId);return ids.get(file)+':';};
- function touch(key){const part=blocks.get(key);if(part){blocks.delete(key);blocks.set(key,part);}return part;}
- function remove(key){const part=blocks.get(key);if(part){bytes-=part.length;blocks.delete(key);}}
- function remember(key,part){
-  if(part.length>maxBytes)return;
-  remove(key);
-  while(bytes+part.length>maxBytes&&blocks.size)remove(blocks.keys().next().value);
-  blocks.set(key,part);bytes+=part.length;stats.residentBytes=bytes;stats.peakBytes=Math.max(stats.peakBytes,bytes);
- }
- function rememberWhole(file,part){
-  if(part.length>maxBytes)return;
-  const base=prefix(file);for(const key of blocks.keys())if(key.startsWith(base))remove(key);
-  remember(base+'whole',part);
- }
- function block(file,index){
-  const key=prefix(file)+index,hot=touch(key);
-  if(hot){stats.hits++;return hot;}
-  stats.misses++;const part=read(file.slice(index*blockBytes,Math.min(file.size,(index+1)*blockBytes)));
-  remember(key,part);return part;
- }
- function prefetch(file){
-  if(!file||!Number.isFinite(file.size)||file.size>maxBytes||touch(prefix(file)+'whole'))return Promise.resolve();
-  if(prefetches.has(file))return prefetches.get(file);
-  // Serialize prefetch buffers as well as bounding residency: parallel whole
-  // audio reads must not temporarily multiply the memory budget on iPhone.
-  const task=prefetchQueue.then(async()=>{
-   if(touch(prefix(file)+'whole'))return;
-   const buffer=await file.arrayBuffer?.();
-   if(buffer&&buffer.byteLength===file.size)rememberWhole(file,new Uint8Array(buffer));
-  }).catch(()=>{});
-  prefetches.set(file,task);prefetchQueue=task.finally(()=>prefetches.delete(file));return task;
- }
- return {stats,prefetch,read(file,target,offset,length,position){
-  const count=Math.max(0,Math.min(length,file.size-position));let copied=0;
-  if(!count)return 0;
-  const whole=touch(prefix(file)+'whole');
-  if(whole){target.set(whole.subarray(position,position+count),offset);stats.hits++;return count;}
-  if(count>blockBytes*2){
-   const part=read(file.slice(position,position+count));target.set(part,offset);
-   if(position===0&&count===file.size&&count<=8*1024*1024)rememberWhole(file,part);
-   return count;
+const mebibyte = 1024 * 1024
+const largestRetainedRead = 8 * mebibyte
+const gameFolder = '/home/web_user/.local/share/vcmi/'
+export function readBlobBlock(blob) {
+  const address = URL.createObjectURL(new Blob([new Uint8Array([0]), blob]))
+  try {
+    const request = new XMLHttpRequest()
+    request.open('GET', address, false)
+    request.overrideMimeType('text/plain; charset=x-user-defined')
+    request.send()
+    if (request.status !== 200)
+      throw Error(`Local asset read failed: ${request.status}`)
+    const text = request.responseText
+    const bytes = new Uint8Array(Math.max(0, text.length - 1))
+    for (let index = 0; index < text.length; index++)
+      bytes[index] = text.charCodeAt(index + 1) & 255
+    if (bytes.length !== blob.size) throw Error('Incomplete local asset read')
+    return bytes
+  } finally {
+    URL.revokeObjectURL(address)
   }
-  while(copied<count){const at=position+copied,index=Math.floor(at/blockBytes),part=block(file,index),start=at%blockBytes,n=Math.min(count-copied,part.length-start);if(n<=0)throw Error('Invalid asset block');target.set(part.subarray(start,start+n),offset+copied);copied+=n;}
-  return copied;
- }};
 }
-export function installLazyAssets(module,files){
- // Verify browser byte handling before replacing any filesystem nodes.
- const probe=Uint8Array.from({length:256},(_,i)=>i),actual=readBlobBlock(new Blob([probe]));
- if(!probe.every((value,i)=>actual[i]===value))throw Error('Local asset reads are not byte-exact');
- const FS=module.FS,cache=createAssetBlockCache();
- const pathToBlob=new Map();
- module.goonkAssetCache=cache.stats;
- module.isLazyAsset=path=>files.has(path);
- module.installLazyAsset=(path,{blob})=>{
-  pathToBlob.set(path,blob);
-  installAssetFile(FS,path,blob.size,(...args)=>cache.read(blob,...args));
- };
- module.prefetchLazyAsset=async path=>{
-  const blob=pathToBlob.get(path);
-  if(blob)await cache.prefetch(blob);
- };
- if(typeof window!=='undefined'){
-  window.goonkPrefetchLazyAsset=module.prefetchLazyAsset;
- }
+function createBlockStore(maxBytes, stats) {
+  const blocks = new Map()
+  const prefixes = new WeakMap()
+  let nextFile = 0
+  let bytes = 0
+  function prefix(file) {
+    const known = prefixes.get(file)
+    if (known) return known
+    const created = `${++nextFile}:`
+    prefixes.set(file, created)
+    return created
+  }
+  function touch(key) {
+    const part = blocks.get(key)
+    if (part) {
+      blocks.delete(key)
+      blocks.set(key, part)
+    }
+    return part
+  }
+  function remove(key) {
+    bytes -= blocks.get(key)?.length ?? 0
+    blocks.delete(key)
+  }
+  function remember(key, part) {
+    if (part.length > maxBytes) return
+    remove(key)
+    for (const oldest of blocks.keys()) {
+      if (bytes + part.length <= maxBytes) break
+      remove(oldest)
+    }
+    blocks.set(key, part)
+    bytes += part.length
+    stats.residentBytes = bytes
+    stats.peakBytes = Math.max(stats.peakBytes, bytes)
+  }
+  function rememberWhole(file, part) {
+    if (part.length > maxBytes) return
+    const base = prefix(file)
+    for (const key of blocks.keys()) if (key.startsWith(base)) remove(key)
+    remember(`${base}whole`, part)
+  }
+  return {
+    remember,
+    rememberWhole,
+    touch,
+    blockKey: (file, index) => prefix(file) + index,
+    whole: (file) => touch(`${prefix(file)}whole`),
+  }
 }
-
-export async function prefetchGameAssets(module,paths=[]){
- const prefix='/home/web_user/.local/share/vcmi/';
- for(const p of paths){
-  const full=p.startsWith('/')?p:prefix+p;
-  await module.prefetchLazyAsset?.(full).catch(()=>{});
- }
+function createPrefetch(store, maxBytes) {
+  const prefetches = new WeakMap()
+  let queue = Promise.resolve()
+  async function load(file) {
+    if (store.whole(file)) return
+    const buffer = await file.arrayBuffer?.()
+    if (buffer && buffer.byteLength === file.size)
+      store.rememberWhole(file, new Uint8Array(buffer))
+  }
+  return (file) => {
+    if (
+      !file ||
+      !Number.isFinite(file.size) ||
+      file.size > maxBytes ||
+      store.whole(file)
+    )
+      return Promise.resolve()
+    const running = prefetches.get(file)
+    if (running) return running
+    const task = queue.then(() => load(file)).catch(() => {})
+    prefetches.set(file, task)
+    queue = task.finally(() => prefetches.delete(file))
+    return task
+  }
 }
-
-export function installAssetFile(FS,path,size,read){
- FS.writeFile(path,new Uint8Array(0));const node=FS.lookupPath(path).node,originalStream=node.stream_ops,originalNode=node.node_ops;
- node.usedBytes=size;
- const materialize=(copy=true)=>{
-  if(!node.goonkMaterialize)return;
-  const contents=new Uint8Array(copy?size:0);if(copy)read(contents,0,contents.length,0);
-  node.contents=contents;node.usedBytes=contents.length;node.stream_ops=originalStream;node.node_ops=originalNode;delete node.goonkMaterialize;
- };
- node.goonkMaterialize=materialize;
- node.node_ops={...originalNode,setattr:(n,attr)=>{if(attr.size!==undefined)materialize(attr.size!==0);return originalNode.setattr(n,attr);}};
- node.stream_ops={...originalStream,
-  read:(stream,buffer,offset,length,position)=>node.goonkMaterialize?read(buffer,offset,length,position):originalStream.read(stream,buffer,offset,length,position),
-  write:(...args)=>{materialize();return originalStream.write(...args);},
-  mmap:(...args)=>{materialize();return originalStream.mmap(...args);}
- };
+export function createAssetBlockCache({
+  maxBytes = 16 * mebibyte,
+  blockBytes = 64 * 1024,
+  read = readBlobBlock,
+} = {}) {
+  if (blockBytes < 1 || maxBytes < blockBytes)
+    throw Error('Invalid asset cache budget')
+  const stats = {
+    maxBytes,
+    blockBytes,
+    residentBytes: 0,
+    peakBytes: 0,
+    hits: 0,
+    misses: 0,
+  }
+  const store = createBlockStore(maxBytes, stats)
+  function block(file, index) {
+    const key = store.blockKey(file, index)
+    const hot = store.touch(key)
+    if (hot) {
+      stats.hits++
+      return hot
+    }
+    stats.misses++
+    const start = index * blockBytes
+    const part = read(
+      file.slice(start, Math.min(file.size, start + blockBytes)),
+    )
+    store.remember(key, part)
+    return part
+  }
+  function readBlocks(file, ...request) {
+    const [target, offset, count, position] = request
+    let copied = 0
+    while (copied < count) {
+      const place = position + copied
+      const part = block(file, Math.floor(place / blockBytes))
+      const start = place % blockBytes
+      const size = Math.min(count - copied, part.length - start)
+      if (size <= 0) throw Error('Invalid asset block')
+      target.set(part.subarray(start, start + size), offset + copied)
+      copied += size
+    }
+    return copied
+  }
+  return {
+    stats,
+    prefetch: createPrefetch(store, maxBytes),
+    read(file, ...request) {
+      const [target, offset, length, position] = request
+      const count = Math.max(0, Math.min(length, file.size - position))
+      if (!count) return 0
+      const whole = store.whole(file)
+      if (whole) {
+        target.set(whole.subarray(position, position + count), offset)
+        stats.hits++
+        return count
+      }
+      if (count <= blockBytes * 2)
+        return readBlocks(file, target, offset, count, position)
+      const part = read(file.slice(position, position + count))
+      target.set(part, offset)
+      if (position === 0 && count === file.size && count <= largestRetainedRead)
+        store.rememberWhole(file, part)
+      return count
+    },
+  }
+}
+export function installLazyAssets(module, files) {
+  const probe = Uint8Array.from(Array(256).keys())
+  const actual = readBlobBlock(new Blob([probe]))
+  if (!probe.every((value, index) => actual[index] === value))
+    throw Error('Local asset reads are not byte-exact')
+  const { FS: fileSystem } = module
+  const cache = createAssetBlockCache()
+  const blobs = new Map()
+  module.goonkAssetCache = cache.stats
+  module.isLazyAsset = (path) => files.has(path)
+  module.installLazyAsset = (path, { blob }) => {
+    blobs.set(path, blob)
+    installAssetFile(fileSystem, path, blob.size, (...request) =>
+      cache.read(blob, ...request),
+    )
+  }
+  module.prefetchLazyAsset = async (path) => {
+    const blob = blobs.get(path)
+    if (blob) await cache.prefetch(blob)
+  }
+  if (typeof window !== 'undefined')
+    window.goonkPrefetchLazyAsset = module.prefetchLazyAsset
+}
+export async function prefetchGameAssets(module, paths = []) {
+  for (const path of paths) {
+    const complete = path.startsWith('/') ? path : gameFolder + path
+    await module.prefetchLazyAsset?.(complete).catch(() => {})
+  }
+}
+export function installAssetFile(fileSystem, path, size, read) {
+  fileSystem.writeFile(path, new Uint8Array(0))
+  const { node } = fileSystem.lookupPath(path)
+  const { stream_ops: originalStream, node_ops: originalNode } = node
+  node.usedBytes = size
+  const materialize = (copy = true) => {
+    if (!node.goonkMaterialize) return
+    const contents = new Uint8Array(copy ? size : 0)
+    if (copy) read(contents, 0, contents.length, 0)
+    node.contents = contents
+    node.usedBytes = contents.length
+    node.stream_ops = originalStream
+    node.node_ops = originalNode
+    delete node.goonkMaterialize
+  }
+  node.goonkMaterialize = materialize
+  node.node_ops = {
+    ...originalNode,
+    setattr: (target, attributes) => {
+      if (attributes.size !== undefined) materialize(attributes.size !== 0)
+      return originalNode.setattr(target, attributes)
+    },
+  }
+  node.stream_ops = {
+    ...originalStream,
+    read: (stream, ...request) =>
+      node.goonkMaterialize
+        ? read(...request)
+        : originalStream.read(stream, ...request),
+    write: (...request) => {
+      materialize()
+      return originalStream.write(...request)
+    },
+    mmap: (...request) => {
+      materialize()
+      return originalStream.mmap(...request)
+    },
+  }
 }

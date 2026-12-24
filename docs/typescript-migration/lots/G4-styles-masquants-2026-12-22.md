@@ -962,3 +962,32 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** quand un choix du menu « Plus » n’apparaît pas, le message d’échec donne les 24 derniers appuis et commandes reçus par le jeu.
 - **Validations :** message vérifié avec un choix absent sous WebKit. Le parcours des services réussit dans Chromium et WebKit.
 - **Prochaine action :** réunir les modules de `quality/agent-p04-g-20261224`, puis contrôle complet.
+
+### 24 décembre 2026 : P04-h, relance des téléchargements
+
+- **Delta :** `download-fetch` a une source `.mts` et n’utilise plus `setTimeout`. Il attend un signal d’expiration, gardé en mémoire jusqu’à son événement.
+- **Validations :** 71 875 comparaisons sans différence, 17 défauts volontaires sur 18 détectés, le dernier sans effet. Couverture de 100 %. Délais mesurés dans Chromium et WebKit. Un test vérifie que la libération de la mémoire ne perd pas l’attente.
+- **Reste :** `offline-release` et `town-building-menu` attendent un signal sans le garder, avec un risque de blocage dans Safari. Détails dans la [fiche P04-h](P04-h-2026-12-24.md).
+- **Prochaine action :** convertir les modules de données et de calcul sur la même branche.
+
+### 24 décembre 2026 : P04-h, textes, portraits et icônes
+
+- **Delta :** sept modules ont une source `.mts` : deux catalogues de portraits, `goonk-hd-portraits`, `spell-icons`, `advanced-classes-locales`, `scenario-title` et `recruitment-summary`. Quatre modules voisins reçoivent une déclaration de types.
+- **Validations :** 18 285 comparaisons sans différence, couverture de 100 %. 541 défauts volontaires sur 546 détectés, les cinq autres sans effet.
+- **Reste :** les captures avant et après, à faire avec le groupe suivant. Détails dans la [fiche P04-h](P04-h-2026-12-24.md).
+- **Prochaine action :** convertir les modules de fichiers, d’affichage et de son sur la même branche.
+
+### 24 décembre 2026 : P04-h, fichiers, affichage et son
+
+- **Delta :** six modules ont une source `.mts` : `mobile-render`, `game-mount`, `lazy-assets`, `audio-recovery`, `game-storage` et `creature-portraits`. La branche compte treize modules convertis, plus `download-fetch`.
+- **Validations :** 27 184 comparaisons sans différence, couverture de 100 %. Treize défauts volontaires restent non détectés : onze sans effet, deux sur le texte d’une erreur. 96 images d’écran et 228 portraits identiques avant et après dans Chromium et WebKit.
+- **Reste :** contrôle complet GitHub, parcours avec le vrai moteur et installation réelle non exécutés. Modules laissés en `.mjs` et raisons dans la [fiche P04-h](P04-h-2026-12-24.md).
+- **Prochaine action :** relire `quality/agent-p04-g-20261224`, puis la qualifier sur GitHub.
+
+### Cinquième lot réuni, 24 décembre 2026
+
+- **Delta :** trois réglages issus de DeepSeek et quatorze modules de données, de portraits, de son et de stockage. 60 modules convertis au total.
+- **Relecture :** anciens et nouveaux codes comparés à la lecture, avec les preuves de la fiche P04-h.
+- **Validations locales :** types verts. Vitest : 2 409 tests réussis et 2 échecs déjà connus sur ce Mac (`git-quality-native-contract`, `visual-workspace-reference`).
+- **Reste :** contrôle complet GitHub. `web/offline-release.mjs` et `web/town-building-menu.mjs` attendent un `AbortSignal` sans le garder ; il pourrait être perdu dans WebKit.
+- **Prochaine action :** lancer le contrôle complet, puis corriger ces deux attentes.

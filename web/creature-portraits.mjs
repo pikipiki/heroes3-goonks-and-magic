@@ -1,46 +1,128 @@
-import{hdCreaturePortrait,paintHDCreature}from'./goonk-hd-portraits.mjs';
-// Creatures outside the illustrated town rosters use the native portrait atlas.
-export function creaturePortrait(unit){return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${Number(unit.id)}" data-creature-key="${String(unit.key||'').replace(/[^a-z0-9:_.-]/gi,'')}" role="img" aria-label="${String(unit.name||'Creature').replace(/[&<>"']/g,'')}"></canvas>`;}
-// Portrait artwork is static between atlas updates. Cache its CSS geometry;
-// measuring every animation frame forces layout after unrelated UI writes.
-const portraitRoots=new WeakMap(),portraitSizes=new WeakMap();
-let resizeObserver;
-function portraitCanvases(root){
- if(typeof MutationObserver==='undefined'||typeof ResizeObserver==='undefined')return root.querySelectorAll('[data-creature-portrait]');
- let record=portraitRoots.get(root);
- if(!record){
-  record={dirty:true,nodes:[]};
-  record.observer=new MutationObserver(()=>{record.dirty=true;});
-  record.observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['data-creature-portrait','data-creature-key']});
-  portraitRoots.set(root,record);
- }
- if(record.dirty){
-  const nodes=[...root.querySelectorAll('[data-creature-portrait]')],present=new Set(nodes);
-  for(const old of record.nodes)if(!present.has(old)){resizeObserver?.unobserve(old);portraitSizes.delete(old);}
-  record.nodes=nodes;record.dirty=false;
- }
- return record.nodes;
+import { hdCreaturePortrait, paintHDCreature } from './goonk-hd-portraits.mjs'
+const atlasCell = 96
+const atlasColumns = 8
+const largestPortrait = 768
+const portraitSelector = '[data-creature-portrait]'
+const watchedRoots = new WeakMap()
+const portraitSizes = new WeakMap()
+let resizeObserver
+export function creaturePortrait(unit) {
+  const creatureId = Number(unit.id)
+  const key = String(unit.key || '').replace(/[^a-z0-9:_.-]/gi, '')
+  const name = String(unit.name || 'Creature').replace(/[&<>"']/g, '')
+  return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${key}" role="img" aria-label="${name}"></canvas>`
 }
-function portraitSize(canvas){
- if(typeof ResizeObserver!=='undefined'){
-  resizeObserver??=new ResizeObserver(entries=>{for(const entry of entries)portraitSizes.delete(entry.target);});
-  let size=portraitSizes.get(canvas);
-  if(size===undefined){const box=canvas.getBoundingClientRect();size=Math.max(box.width,box.height);portraitSizes.set(canvas,size);resizeObserver.observe(canvas);}
-  return size;
- }
- const box=canvas.getBoundingClientRect();return Math.max(box.width,box.height);
+function watchRoot(root) {
+  const known = watchedRoots.get(root)
+  if (known) return known
+  const record = { dirty: true, nodes: [] }
+  record.observer = new MutationObserver(() => {
+    record.dirty = true
+  })
+  record.observer.observe(root, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['data-creature-portrait', 'data-creature-key'],
+  })
+  watchedRoots.set(root, record)
+  return record
 }
-export function paintCreaturePortraits(root){
- const atlas=window.goonkPortraitAtlas,ids=window.goonkPortraitIds;
- for(const c of portraitCanvases(root)){
-  const id=Number(c.dataset.creaturePortrait),hd=hdCreaturePortrait({key:c.dataset.creatureKey}),index=ids?.get(id),source=hd?.image||atlas;
-  if(!source||!hd&&index===undefined)continue;
-  const size=hd?Math.min(768,Math.max(96,Math.ceil(portraitSize(c)*(devicePixelRatio||1)))):96;
-  if(c._portraitSource===source&&c._portraitIndex===id&&c._portraitVersion===window.goonkPortraitVersion&&c.width===size)continue;
-  if(c.width!==size||c.height!==size){c.width=size;c.height=size;}
-  const ctx=c.getContext('2d');ctx.clearRect(0,0,size,size);
-  if(hd)paintHDCreature(ctx,hd,size,size);else ctx.drawImage(atlas,index%8*96,Math.floor(index/8)*96,96,96,0,0,size,size);
-  c._portraitSource=source;c._portraitIndex=id;c._portraitVersion=window.goonkPortraitVersion;
- }
+function portraitCanvases(root) {
+  if (
+    typeof MutationObserver === 'undefined' ||
+    typeof ResizeObserver === 'undefined'
+  )
+    return root.querySelectorAll(portraitSelector)
+  const record = watchRoot(root)
+  if (record.dirty) {
+    const nodes = [...root.querySelectorAll(portraitSelector)]
+    const present = new Set(nodes)
+    for (const old of record.nodes)
+      if (!present.has(old)) {
+        resizeObserver?.unobserve(old)
+        portraitSizes.delete(old)
+      }
+    record.nodes = nodes
+    record.dirty = false
+  }
+  return record.nodes
 }
-if(typeof window!=='undefined'){window.addEventListener('goonk-portraits',()=>{window.goonkPortraitVersion=(window.goonkPortraitVersion||0)+1;paintCreaturePortraits(document);});window.addEventListener('goonk-hd-portraits',()=>paintCreaturePortraits(document));}
+function measure(canvas) {
+  const { width, height } = canvas.getBoundingClientRect()
+  return Math.max(width, height)
+}
+function portraitSize(canvas) {
+  if (typeof ResizeObserver === 'undefined') return measure(canvas)
+  resizeObserver ??= new ResizeObserver((entries) => {
+    for (const { target } of entries) portraitSizes.delete(target)
+  })
+  const known = portraitSizes.get(canvas)
+  if (known !== undefined) return known
+  const size = measure(canvas)
+  portraitSizes.set(canvas, size)
+  resizeObserver.observe(canvas)
+  return size
+}
+function detailedArtwork(canvas) {
+  const portrait = hdCreaturePortrait({ key: canvas.dataset['creatureKey'] })
+  if (!portrait) return null
+  const pixels = Math.ceil(portraitSize(canvas) * (devicePixelRatio || 1))
+  const size = Math.min(largestPortrait, Math.max(atlasCell, pixels))
+  return {
+    source: portrait.image,
+    size,
+    draw: (context) => paintHDCreature(context, portrait, size, size),
+  }
+}
+function atlasArtwork(creatureId) {
+  const source = window.goonkPortraitAtlas
+  const index = window.goonkPortraitIds?.get(creatureId)
+  if (!source || index === undefined) return null
+  const left = (index % atlasColumns) * atlasCell
+  const top = Math.floor(index / atlasColumns) * atlasCell
+  const cell = [atlasCell, atlasCell]
+  return {
+    source,
+    size: atlasCell,
+    draw: (context) =>
+      context.drawImage(source, left, top, ...cell, 0, 0, ...cell),
+  }
+}
+function paintPortrait(canvas) {
+  const creatureId = Number(canvas.dataset['creaturePortrait'])
+  const artwork = detailedArtwork(canvas) ?? atlasArtwork(creatureId)
+  if (!artwork) return
+  const { source, size, draw } = artwork
+  const version = window.goonkPortraitVersion
+  if (
+    canvas._portraitSource === source &&
+    canvas._portraitIndex === creatureId &&
+    canvas._portraitVersion === version &&
+    canvas.width === size
+  )
+    return
+  if (canvas.width !== size || canvas.height !== size) {
+    canvas.width = size
+    canvas.height = size
+  }
+  const context = canvas.getContext('2d')
+  if (!context) throw new TypeError('Canvas drawing is unavailable')
+  context.clearRect(0, 0, size, size)
+  draw(context)
+  canvas._portraitSource = source
+  canvas._portraitIndex = creatureId
+  canvas._portraitVersion = version
+}
+export function paintCreaturePortraits(root) {
+  for (const canvas of portraitCanvases(root)) paintPortrait(canvas)
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('goonk-portraits', () => {
+    window.goonkPortraitVersion = (window.goonkPortraitVersion || 0) + 1
+    paintCreaturePortraits(document)
+  })
+  window.addEventListener('goonk-hd-portraits', () =>
+    paintCreaturePortraits(document),
+  )
+}
