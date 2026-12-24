@@ -83,7 +83,8 @@ declare global {
     { readonly loaded: number; readonly total: number } | undefined
   var goonkEngineStartupError: unknown
   var goonkHostedAlerts: unknown
-  var goonkCreaturePreviewRects: ReadonlyMap<unknown, unknown> | undefined
+  var goonkCreaturePreviewRects:
+    { readonly has: (key: unknown) => boolean } | undefined
   var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined

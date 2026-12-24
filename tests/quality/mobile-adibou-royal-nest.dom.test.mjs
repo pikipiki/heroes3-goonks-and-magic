@@ -60,8 +60,8 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
   )
   expect(player.findButton('Dwelling required')).toBeNull()
   await player.press(/^How to unlock/u)
-  expect(limits.map((limit) => limit.duration)).toEqual([1600])
-  limits[0].expire()
+  expect(limits.map((limit) => limit.duration)).toEqual([320, 1600])
+  for (const limit of limits) limit.expire()
   await vi.advanceTimersByTimeAsync(1_650)
 
   expect(root.dataset.sheet).toBe('build')

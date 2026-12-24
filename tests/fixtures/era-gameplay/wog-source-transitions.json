@@ -1198,8 +1198,9 @@
     ]
   },
   "web/army-panel.mjs": {
-    "current": "946e014a30659ad77711c2b4e042335cc3c9f0f8e737c5dd718de6e69e7c7ffc",
+    "current": "2540302390c7113df7916a35dc59b2c3b47e2ae19442527cc4d76179af78dda1",
     "previous": [
+      "946e014a30659ad77711c2b4e042335cc3c9f0f8e737c5dd718de6e69e7c7ffc",
       "17fa94985674361fee2e386a2e6c736b1c4717b9524993aed71aca37a2c45f9e",
       "c0f1830b23ebce57b77740dc45a3e2b5c87714b91e97b342332fec10c4065fa5",
       "b2564b08a325b5bb7a3aaff6c640eec307103490af029c7a1362956e6ed75231"
@@ -1519,8 +1520,9 @@
     ]
   },
   "web/recruitment-families.mjs": {
-    "current": "b607f9f39d136e46d8ffd9f99059f0e9b7452a462d1fd373795d5fb2b720286e",
+    "current": "88790579209717ab82de53ec7c4a7fb94d273f2fdc07c3c0d4e26b0e6d2c89ad",
     "previous": [
+      "b607f9f39d136e46d8ffd9f99059f0e9b7452a462d1fd373795d5fb2b720286e",
       "6831b801b4e37a3451f6eda9ff4d25df06e679e87fed8c062007962329097a56"
     ]
   },

@@ -19,6 +19,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/army-panel.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -444,6 +449,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/recruitment-families.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/recruitment-summary.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -844,6 +854,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/recruitment-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/scene-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -851,6 +866,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/screen-play.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/steady-screen.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1019,6 +1039,36 @@
   "src/browser/advanced-classes-names.mts": {
     "control": "emitted",
     "evidence": "tests/quality/advanced-classes-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-dock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-texts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-roster.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-slot.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2075,6 +2125,54 @@
   "src/browser/recruitment-batch.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-batch.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-families.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-detail.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-forms.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-layout.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-preview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-rows.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-stock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5800,6 +5898,31 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/army-panel-dock.mjs": {
+    "evidence": "src/browser/army-panel-dock.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel-texts.mjs": {
+    "evidence": "src/browser/army-panel-texts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel.mjs": {
+    "evidence": "src/browser/army-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-roster.mjs": {
+    "evidence": "src/browser/army-roster.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-slot.mjs": {
+    "evidence": "src/browser/army-slot.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/army-transfer.mjs": {
     "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6682,6 +6805,46 @@
   },
   "web/recruitment-batch.mjs": {
     "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-families.mjs": {
+    "evidence": "src/browser/recruitment-families.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-detail.mjs": {
+    "evidence": "src/browser/recruitment-hall-detail.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-forms.mjs": {
+    "evidence": "src/browser/recruitment-hall-forms.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-layout.mjs": {
+    "evidence": "src/browser/recruitment-hall-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-markup.mjs": {
+    "evidence": "src/browser/recruitment-hall-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-preview.mjs": {
+    "evidence": "src/browser/recruitment-hall-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-rows.mjs": {
+    "evidence": "src/browser/recruitment-hall-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-stock.mjs": {
+    "evidence": "src/browser/recruitment-stock.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

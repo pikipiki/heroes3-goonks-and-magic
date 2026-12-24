@@ -7,6 +7,7 @@ import {
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { reportScroll } from './browser-signal-fixtures.mjs'
+import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
 
 let resizeCallback = null
 const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -209,4 +210,43 @@ it('keeps a typed quantity and waits for the engine before recruiting again', as
   hall.focusUnit(2)
   await user.click(control(panel, BUILD))
   expect(openBuildings).toHaveBeenCalledWith(30, 'Marksman', 2)
+})
+
+it('restores the fort header with a working back button', async () => {
+  const { panel, command, hall } = setupHall()
+  panel.innerHTML =
+    '<header class="creature-view-head"><h2>Fort &amp; co</h2><button data-recruit-all>Recruit all</button></header><div class="hall-return-dock"></div>'
+  hall.update(makeState())
+  expect(within(panel).getByRole('heading', { name: 'Fort & co' })).toBeTruthy()
+  expect(control(panel, 'Recruit all').classList.contains('primary')).toBe(true)
+  await userEvent.click(control(panel, 'Back to previous screen'))
+  expect(command).toHaveBeenCalledWith(43)
+})
+
+it('names the form of a creature sent without its rank', () => {
+  const { panel, hall } = setupHall()
+  hall.update(
+    makeState({
+      fortFamilies: undefined,
+      fortRows: [{ id: 4, level: 0, name: 'Imp', built: true, count: 1 }],
+    }),
+  )
+  expect(control(panel, 'Imp, form NaN, unlocked')).not.toBeNull()
+})
+
+it('keeps the preview of the last creature chosen while a field has the focus', async () => {
+  simulateClock()
+  const { panel, command, hall } = setupHall()
+  hall.update(makeState())
+  const input = within(panel).getByRole('spinbutton')
+  input.focus()
+  await flushAsync(200)
+  const marksman = control(panel, 'Marksman, form II, locked')
+  marksman.click()
+  expect(marksman.getAttribute('aria-pressed')).toBe('true')
+  expect(document.activeElement).not.toBe(marksman)
+  await flushAsync(319)
+  expect(command).not.toHaveBeenCalled()
+  await flushAsync(1)
+  expect(command).toHaveBeenCalledExactlyOnceWith(60, 0, 2)
 })

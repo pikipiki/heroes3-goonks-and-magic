@@ -1399,3 +1399,26 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** fichiers convertis relus contre l'ancien code, types verts. Comparaison avec `22f27cc4` rejouée après la réunion : 2 302 contrôles pour le mithril, 121 pour la guilde, 752 pour l'équipement et 168 pour l'échange, tous identiques. Trois empreintes liées dans `wog-source-transitions.json`.
 - **Reste :** le vrai moteur (`source127`) sera rejoué par le contrôle complet. Lots 16 et 20 à réunir.
 - **Prochaine action :** réunir le lot 16, rejouer dessus les cas écrits par l'agent 10 A, puis le lot 20, puis lancer le contrôle complet.
+
+### 24 décembre 2026 : P04-v, panneau des armées
+
+- **Delta :** `army-panel` en TypeScript, avec quatre modules servis de plus. Les commentaires retirés sont dans l’ADR 0002.
+- **Validations :** 201 contrôles identiques à `0561a1d3`, couverture de 100 %, types et lint des fichiers changés verts. Voir [P04-v](P04-v-2026-12-24.md).
+- **Reste :** `recruitment-families`, empreinte de `army-panel` à lier, contrôle complet GitHub.
+- **Prochaine action :** convertir `recruitment-families` sur la même branche.
+
+### 24 décembre 2026 : P04-v, écran de recrutement
+
+- **Delta :** `recruitment-families` en TypeScript, avec sept modules servis de plus. Son `setTimeout` et sa suppression ESLint disparaissent.
+- **Validations :** 203 contrôles identiques à `0561a1d3`. Couverture de 100 %, types et lint complets verts. Voir [P04-v](P04-v-2026-12-24.md).
+- **Reste :** deux empreintes à lier après revue, contrôle complet GitHub, vrai moteur et iPhone. Le nombre de modules couverts attendu est 443 sur cette branche, à recompter à la réunion.
+- **Prochaine action :** relire `quality/agent-lot16-20261224` et la réunir, puis lancer le contrôle complet avec `source127`.
+- **Complément :** la suite d’actions du recrutement est enrichie, toujours 203 contrôles identiques. L’ordre « sélection retirée, puis erreur » après fermeture est vérifié sur les deux versions.
+
+### Réunion du lot 16, 24 décembre 2026
+
+- **Delta :** `army-panel` et `recruitment-families` viennent de sources TypeScript, avec onze petits modules servis en plus. 467 modules couverts.
+- **Validations :** fichiers relus contre l'ancien code. Comparaison avec `22f27cc4` rejouée après la réunion avec les cas des deux agents, tous identiques : 201 et 157 contrôles pour l'armée, 203 et 2 002 pour le recrutement. 2 553 tests Vitest réussis sur 2 553 sur le serveur de test, types verts. Deux empreintes liées.
+- **Limite connue :** trois comportements du recrutement ne sont vérifiés par aucun essai volontairement fautif : la mémorisation du défilement, l'appel à `useScreenComponents` et une condition du bouton d'achat.
+- **Reste :** le vrai moteur (`source127`), le lot 20 et le lot 22.
+- **Prochaine action :** réunir le lot 20, relire la réponse de DeepSeek pour le lot 22, puis lancer le contrôle complet.
