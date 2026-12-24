@@ -1776,6 +1776,12 @@ Validations : un programme réduit à cet échange se bloque 24 fois sur 36 sans
 
 Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont échoué au même moment du jeu, et cette correction peut les expliquer.
 
+### Résultat des essais, 25 décembre, 0 h 20
+
+- Contrôle complet [51680822354](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51680822354) : 43 parties vertes sur `f358f2c5`.
+- Démarrages réels en boucle sous WebKit avec ce moteur : 631 réussis, aucun gel. L’ancien moteur gelait environ une fois sur 313. Ce résultat est encourageant. Il ne prouve pas encore à lui seul que le gel a disparu, car l’ancien moteur aurait eu environ 13 % de chances de faire aussi bien.
+- Reste à faire : vérifier la publication, puis relancer plusieurs fois l’essai iPhone.
+
 ## Liste des campagnes en React, 24 décembre, 23 h 55
 
 - **Delta :** premier écran écrit en React TypeScript, avec composants, conteneur, page, fournisseur et lecture de l’état par `useSyncExternalStore`. Son HTML écrit en texte est retiré de `mobile.mjs`. L’état de cet écran a son schéma Zod.
