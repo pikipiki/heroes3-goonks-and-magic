@@ -942,3 +942,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Preuve :** contrôle complet `51490306744` entièrement vert sur `e0547efe`. Seules les preuves de couverture et les fiches changent dans le commit publié.
 - **Prochaine action :** vérifier Pages, puis lire le contrôle de `quality/lot-4-20261224`.
+
+### Publication des troisième et quatrième lots, 24 décembre 2026
+
+- **Preuve :** contrôle complet `51494493260` vert sur `586d2099`, 43 tâches. `services-1` a échoué au premier essai et réussi au deuxième, sans changement de code.
+- **Échec isolé :** sous WebKit, le menu « Plus » de la ville ne montrait pas « Recruitment hall » juste après l’arrivée en ville. Le parcours exact réussit six fois sur six en local et 72 ouvertures répétées aussi. La cause n’est pas établie.
+- **Prochaine action :** vérifier Pages et un vrai démarrage. Ajouter le journal des appuis au message d’échec de `chooseMore`.
