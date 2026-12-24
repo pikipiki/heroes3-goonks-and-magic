@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "231c35140bc931446f11c604b92a5ee36b36d25d",
+  "sourceCommit": "0561a1d39dcc5e17779f02912cf876e12b0a5c29",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2865,
-    "comments": 1152,
-    "commentLines": 1359,
-    "fullCommentOnlyLines": 1337,
+    "files": 2871,
+    "comments": 1150,
+    "commentLines": 1357,
+    "fullCommentOnlyLines": 1335,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1337
+    "narrativeCandidateLines": 1335
   },
   "areas": {
     "docs": {
-      "files": 154,
+      "files": 158,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -30,18 +30,18 @@
     },
     "scripts": {
       "files": 336,
-      "comments": 492,
-      "fullCommentOnlyLines": 654,
-      "narrativeCandidateLines": 654
+      "comments": 490,
+      "fullCommentOnlyLines": 652,
+      "narrativeCandidateLines": 652
     },
     "src": {
-      "files": 257,
+      "files": 258,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 918,
+      "files": 919,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -121,10 +121,6 @@
     "scripts/check-ui-components.mjs": {
       "b49d8e6f098350c6a5184e8c05aee6f721674076b7686a979b5150ba1ee1f3c4": 1,
       "2150b9782888076311b4be9948450f43d2198e47d2da129d91fbc2b2a3f07ed6": 1
-    },
-    "scripts/copy-public-tree.mjs": {
-      "53ff517f681202af4f47ff6af8da278fa427076338f6fabb723c75faaf51731a": 1,
-      "d6d622f54f17c03faeb61619e9489a58dce87d9e9f3208e6588731b8afbee25a": 1
     },
     "scripts/dedupe-local-test-assets.mjs": {
       "3f88d105d37990dce0e619c10e734fade9d391d8f12bc151ba1074436242f07a": 1,

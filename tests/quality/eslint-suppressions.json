@@ -129,11 +129,6 @@
       "count": 1
     }
   },
-  "scripts/copy-public-tree.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "scripts/dedupe-local-test-assets.mjs": {
     "id-length": {
       "count": 9

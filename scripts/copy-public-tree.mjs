@@ -1,16 +1,19 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
-// Build outputs are rewritten for caching. Materialize links so those writes
-// cannot reach source files and published asset walkers see regular files.
-export function copyPublicTree(source,destination){
- const sourceStat=fs.statSync(source);
- if(fs.lstatSync(destination,{throwIfNoEntry:false})?.isSymbolicLink())fs.unlinkSync(destination);
- if(sourceStat.isDirectory()){
-  fs.mkdirSync(destination,{recursive:true});
-  for(const name of fs.readdirSync(source))copyPublicTree(path.join(source,name),path.join(destination,name));
- }else if(sourceStat.isFile()){
-  fs.rmSync(destination,{force:true});
-  fs.copyFileSync(source,destination);
- }else throw Error('Unsupported public source file: '+source);
+import filesystem from 'node:fs'
+import path from 'node:path'
+export function copyPublicTree(source, destination) {
+  const sourceStat = filesystem.statSync(source)
+  if (
+    filesystem
+      .lstatSync(destination, { throwIfNoEntry: false })
+      ?.isSymbolicLink()
+  )
+    filesystem.unlinkSync(destination)
+  if (sourceStat.isDirectory()) {
+    filesystem.mkdirSync(destination, { recursive: true })
+    for (const name of filesystem.readdirSync(source))
+      copyPublicTree(path.join(source, name), path.join(destination, name))
+  } else if (sourceStat.isFile()) {
+    filesystem.rmSync(destination, { force: true })
+    filesystem.copyFileSync(source, destination)
+  } else throw Error('Unsupported public source file: ' + source)
 }

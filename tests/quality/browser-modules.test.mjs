@@ -51,6 +51,8 @@ afterEach(() => {
 it('serves each typed source at its former address', () => {
   expect(servedModule('src/browser/town/names.mts')).toBe('web/town/names.mjs')
   expect(isBrowserSource('src/browser/town/names.mts')).toBe(true)
+  expect(servedModule('src/scripts/pages.mts')).toBe('scripts/pages.mjs')
+  expect(isBrowserSource('src/scripts/pages.mts')).toBe(true)
   for (const path of [
     'src/browser/names.d.mts',
     'src/ui/names.mts',
@@ -111,22 +113,31 @@ it('checks the repository when executed directly', async () => {
   expect(process.exitCode).toBe(0)
 })
 
-it('type checks every source and refuses invalid calls', () => {
-  const config = typescript.getParsedCommandLineOfConfigFile(
-    join(projectRoot, 'tsconfig.browser.json'),
+const typeConfig = (family) =>
+  typescript.getParsedCommandLineOfConfigFile(
+    join(projectRoot, `tsconfig.${family}.json`),
     {},
     { ...typescript.sys, onUnRecoverableConfigFileDiagnostic: vi.fn() },
   )
-  expect(config.options).toMatchObject({
+
+it.each(['browser', 'scripts'])('type checks every %s source', (family) => {
+  const { options, fileNames } = typeConfig(family)
+  expect(options).toMatchObject({
     strict: true,
     noUncheckedIndexedAccess: true,
     exactOptionalPropertyTypes: true,
   })
-  expect(config.fileNames).toEqual(
-    expect.arrayContaining(
-      browserSources(projectRoot).map((source) => join(projectRoot, source)),
-    ),
+  const sources = browserSources(projectRoot).filter((source) =>
+    source.startsWith(`src/${family}/`),
   )
+  expect(sources).not.toHaveLength(0)
+  expect(fileNames).toEqual(
+    expect.arrayContaining(sources.map((source) => join(projectRoot, source))),
+  )
+})
+
+it('refuses invalid calls between typed modules', () => {
+  const config = typeConfig('browser')
   const probe = join(root, 'src/browser/probe.mts')
   const pilot = (name) => join(projectRoot, 'src/browser', `${name}.mjs`)
   writeFileSync(

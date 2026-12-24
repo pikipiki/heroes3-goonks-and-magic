@@ -1269,3 +1269,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** suite complète de 2 532 tests verte juste avant cette correction, 63 tests du salon verts après. Les autres modules comparés sont identiques.
 - **Délais iPhone :** le script attend que le simulateur accepte d'ouvrir une adresse.
 - **Prochaine action :** contrôle complet GitHub de cette révision, puis publication.
+
+### 24 décembre 2026 : lot 17, premiers scripts de construction
+
+- **Delta :** `src/scripts/X.mts` écrit `scripts/X.mjs`, avec les types de Node 22. `copy-public-tree` sert de pilote. Les cas de comparaison de `version-runtime`, `wasm-constant` et `asset-packs` sont écrits avant l'envoi à DeepSeek.
+- **Preuve :** les quatre scripts sont identiques à `0561a1d3`. Le pilote donne le même code minifié.
+- **Validations :** types, lint et tests ciblés. Suite complète et contrôle GitHub à faire avec le lot réuni.
+- **Reste :** envoyer les trois scripts à DeepSeek, puis relire.
+- **Prochaine action :** préparer le lot `delegated/`.
