@@ -832,3 +832,4 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Sort refusé une fois dans `hosted-battle-orders` :** 149 essais sur le Mac passent, la cause reste inconnue. Le parcours affiche désormais la fin du journal du serveur quand il échoue.
 - **Reste :** rejouer la récompense `source127`, car `creature-presentation.mjs` a changé, puis lancer le contrôle complet. Le test de liaison `source127` est rouge jusque-là.
 - **Essai DeepSeek préparé :** comparaisons pour `map-click-preferences` (306), `map-settings` (4 114) et `turn-notifications` (4 018), stables sur le code actuel. Conversion à relire avant toute intégration.
+- **Tableau de suivi :** repris du dépôt principal, où Codex l’a ajouté le 24 décembre. Il ouvre `MIGRATION_TYPESCRIPT.md` et doit être actualisé avant chaque changement d’assistant.
