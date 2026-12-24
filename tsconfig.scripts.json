@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.browser.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "typeRoots": ["./tests/quality/node_modules/@types"],
+    "types": ["node"]
+  },
+  "include": ["src/scripts/**/*.mts"]
+}

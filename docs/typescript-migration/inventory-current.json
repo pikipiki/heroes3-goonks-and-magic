@@ -474,6 +474,26 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/asset-packs.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/copy-public-tree.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/version-runtime.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/wasm-constant.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/session-recovery.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
     "owner": "migration",
@@ -740,6 +760,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "scripts/asset-packs.mjs": {
+    "evidence": "src/scripts/asset-packs.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/check-comments.mjs": {
     "control": "vitest",
     "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
@@ -769,6 +794,11 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "scripts/copy-public-tree.mjs": {
+    "evidence": "src/scripts/copy-public-tree.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/cpp-comment-ratchet.mjs": {
     "control": "vitest",
@@ -829,6 +859,16 @@
     "evidence": ".github/workflows/pages.yml; Vitest qualification pending",
     "owner": "build",
     "role": "active_tool"
+  },
+  "scripts/version-runtime.mjs": {
+    "evidence": "src/scripts/version-runtime.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/wasm-constant.mjs": {
+    "evidence": "src/scripts/wasm-constant.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/wasm-native/pack-engine.mjs": {
     "control": "vitest",
@@ -2131,6 +2171,30 @@
     "evidence": "tests/quality/transitions-and-recruits.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/scripts/asset-packs.mts": {
+    "control": "emitted",
+    "evidence": "tests/asset-packs.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/copy-public-tree.mts": {
+    "control": "emitted",
+    "evidence": "tests/copy-public-tree.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/version-runtime.mts": {
+    "control": "emitted",
+    "evidence": "tests/version-runtime.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/wasm-constant.mts": {
+    "control": "emitted",
+    "evidence": "tests/wasm-constant.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
   },
   "src/ui/components.mjs": {
     "control": "facade",

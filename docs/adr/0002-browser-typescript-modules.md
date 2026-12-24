@@ -93,7 +93,10 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `creature-advice-dialog` : l’échange de héros et les écrans de recrutement partagent ce dialogue. Un appui à côté ne le ferme que si le geste a commencé après l’ouverture ; `closedby="any"` le fermerait avec l’appui qui l’a ouvert.
 - `install` : le worker OPFS transmet le message du navigateur sans le nom de son `DOMException`. Le message sert donc aussi à reconnaître un stockage indisponible.
 - `battle-vertical` : le plateau natif est projeté, avec ses règles et des images droites. La marge d’herbe du bas est réservée au compteur de la dernière pile. Seules les positions d’animation sont interpolées, jamais l’état du jeu ni les cibles. La grille dessinée est gardée tant que les cases et leur occupation ne changent pas. Un nouveau combat efface les poses.
+- `scripts/copy-public-tree` : la construction réécrit ses fichiers pour le cache. Les liens sont donc remplacés par de vrais fichiers, pour ne jamais modifier les sources.
+- `scripts/wasm-constant` : la lecture est limitée à une fonction qui renvoie une constante i32, sans variable locale. Elle donne la version de l’ABI sans démarrer le jeu.
+- `scripts/asset-packs` : chaque fichier garde son chemin, mais des octets identiques ne sont publiés qu’une fois par type. Les paquets gardent l’ordre des fichiers voisins, pour le mode temporaire. Les doublons ne sont retirés qu’à l’intérieur d’un paquet.
 
 ## Hors de ce lot
 
-Les workers, Node et React demandent leurs propres configurations, à créer avec leur premier module. `tsconfig.browser.json` ne contient que les API du DOM.
+Les workers, Node et React demandent leurs propres configurations, à créer avec leur premier module. `tsconfig.browser.json` ne contient que les API du DOM. Les scripts de construction ont `tsconfig.scripts.json`, avec les API de Node 22 : une source `src/scripts/X.mts` écrit `scripts/X.mjs`, et les commandes existantes ne changent pas.

@@ -30,6 +30,25 @@ const typeRestrictions = [
   },
 ];
 
+const typedSources = (family) => ({
+  files: [`src/${family}/**/*.mts`],
+  languageOptions: {
+    parserOptions: {project: `tsconfig.${family}.json`, tsconfigRootDir: fileURLToPath(new URL('../..', import.meta.url))},
+  },
+  plugins: {'@typescript-eslint': typescriptPlugin},
+  rules: {
+    '@typescript-eslint/ban-ts-comment': ['error', {'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true, 'ts-check': true}],
+    '@typescript-eslint/no-floating-promises': 'error',
+    '@typescript-eslint/no-misused-promises': 'error',
+    '@typescript-eslint/no-unsafe-argument': 'error',
+    '@typescript-eslint/no-unsafe-assignment': 'error',
+    '@typescript-eslint/no-unsafe-call': 'error',
+    '@typescript-eslint/no-unsafe-member-access': 'error',
+    '@typescript-eslint/no-unsafe-return': 'error',
+    '@typescript-eslint/switch-exhaustiveness-check': 'error',
+  },
+});
+
 export default [{
   files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   languageOptions: {ecmaVersion: 'latest', parserOptions: {ecmaFeatures: {jsx: true}}},
@@ -71,21 +90,4 @@ export default [{
   rules: {
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions],
   },
-}, {
-  files: ['src/browser/**/*.mts'],
-  languageOptions: {
-    parserOptions: {project: 'tsconfig.browser.json', tsconfigRootDir: fileURLToPath(new URL('../..', import.meta.url))},
-  },
-  plugins: {'@typescript-eslint': typescriptPlugin},
-  rules: {
-    '@typescript-eslint/ban-ts-comment': ['error', {'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true, 'ts-check': true}],
-    '@typescript-eslint/no-floating-promises': 'error',
-    '@typescript-eslint/no-misused-promises': 'error',
-    '@typescript-eslint/no-unsafe-argument': 'error',
-    '@typescript-eslint/no-unsafe-assignment': 'error',
-    '@typescript-eslint/no-unsafe-call': 'error',
-    '@typescript-eslint/no-unsafe-member-access': 'error',
-    '@typescript-eslint/no-unsafe-return': 'error',
-    '@typescript-eslint/switch-exhaustiveness-check': 'error',
-  },
-}, ...interactionPolicy];
+}, typedSources('browser'), typedSources('scripts'), ...interactionPolicy];

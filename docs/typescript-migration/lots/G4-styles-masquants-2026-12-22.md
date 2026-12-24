@@ -1283,3 +1283,18 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** les tests échouent avec l'ancien code et passent avec le nouveau.
 - **Reste :** lots 10 A, 15, 16 et 17 à relire et à réunir.
 - **Prochaine action :** contrôle complet avec ces lots.
+
+### 24 décembre 2026 : lot 17, premiers scripts de construction
+
+- **Delta :** `src/scripts/X.mts` écrit `scripts/X.mjs`, avec les types de Node 22. `copy-public-tree` sert de pilote. Les cas de comparaison de `version-runtime`, `wasm-constant` et `asset-packs` sont écrits avant l'envoi à DeepSeek.
+- **Preuve :** les quatre scripts sont identiques à `0561a1d3`. Le pilote donne le même code minifié.
+- **Validations :** types, lint et tests ciblés. Suite complète et contrôle GitHub à faire avec le lot réuni.
+- **Reste :** envoyer les trois scripts à DeepSeek, puis relire.
+- **Prochaine action :** préparer le lot `delegated/`.
+
+### 24 décembre 2026 : lot 17, trois scripts écrits par DeepSeek
+
+- **Delta :** `scripts/version-runtime`, `scripts/wasm-constant` et `scripts/asset-packs` viennent de sources TypeScript. Claude a relu les demandes, puis les réponses ligne par ligne. Aucune correction n'a été nécessaire.
+- **Validations :** 25 052, 60 001 et 30 001 comparaisons identiques à la version publiée. Types, règles et tests des scripts réussis.
+- **Reste :** lots 10 A, 15 et 16 à relire et à réunir.
+- **Prochaine action :** contrôle complet avec ces lots.

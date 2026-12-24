@@ -129,11 +129,6 @@
       "count": 1
     }
   },
-  "scripts/copy-public-tree.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "scripts/dedupe-local-test-assets.mjs": {
     "id-length": {
       "count": 9
@@ -1590,16 +1585,6 @@
   "scripts/verify-site.mjs": {
     "id-length": {
       "count": 16
-    }
-  },
-  "scripts/version-runtime.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "scripts/wasm-constant.mjs": {
-    "id-length": {
-      "count": 9
     }
   },
   "src/ui/fitted-text.jsx": {
