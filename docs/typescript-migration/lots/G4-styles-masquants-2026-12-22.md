@@ -1117,3 +1117,4 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** `iphone-simulator.yml` lance un iPhone simulé sur un Mac de GitHub après une publication réussie. Il ne retarde donc pas la publication.
 - **Parcours :** `iphone-simulator.mjs` démarre une partie, ouvre la ville et les bâtiments, finit un tour et contrôle le menu dans les deux sens de l'écran.
 - **Reste :** qualifier le premier passage, puis ajouter un combat.
+- **Accès à la page :** aucun script. Le parcours trouve, regarde et touche les boutons par les commandes de `safaridriver`.

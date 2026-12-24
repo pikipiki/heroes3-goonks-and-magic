@@ -5367,6 +5367,7 @@
     "role": "active_test"
   },
   "work/browser-tests/iphone-simulator.mjs": {
+    "evidence": "iPhone simulator workflow after each Pages publication",
     "owner": "quality",
     "role": "active_test"
   },

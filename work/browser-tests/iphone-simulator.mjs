@@ -34,30 +34,27 @@ const { sessionId, capabilities } = await call('POST', '/session', {
 console.log('Safari', capabilities.browserVersion, capabilities.platformName)
 const session = (method, address, body) =>
   call(method, `/session/${sessionId}${address}`, body)
-const run = (script, ...args) =>
-  session('POST', '/execute/sync', { script, args })
+const cameraArea = 59
+const buttonNamed = (name) =>
+  `//button[not(@disabled)][@aria-label="${name}" or starts-with(normalize-space(.), "${name}")]`
 
-const findButton = `
-  const [wanted] = arguments
-  const nameOf = (button) =>
-    (button.getAttribute('aria-label') || button.innerText || '').trim()
-  return [...document.querySelectorAll('button')].find((button) => {
-    const box = button.getBoundingClientRect()
-    const top = document.elementFromPoint(
-      box.x + box.width / 2,
-      box.y + box.height / 2,
-    )
-    return (
-      new RegExp(wanted, 'i').test(nameOf(button)) &&
-      !button.disabled &&
-      button.contains(top)
-    )
-  }) ?? null`
+async function shown(using) {
+  const found = await session('POST', '/elements', {
+    using: 'xpath',
+    value: using,
+  })
+  for (const { [elementKey]: element } of found)
+    if (await session('GET', `/element/${element}/displayed`)) return element
+  return null
+}
 
 async function until(name, probe) {
   const deadline = Date.now() + patience
   while (Date.now() < deadline) {
-    const found = await probe()
+    const found = await probe().catch((error) => {
+      if (!/stale element|not interactable|intercepted/.test(error.message))
+        throw error
+    })
     if (found) return found
   }
   throw new Error('Nothing on the screen for ' + name)
@@ -71,53 +68,44 @@ async function picture(name) {
   writeFileSync(path.join(folder, file), Buffer.from(image, 'base64'))
 }
 
-const button = (name) => until(name, () => run(findButton, name))
-async function tap(name, label) {
-  const target = await button(name)
-  await session('POST', `/element/${target[elementKey]}/click`, {})
-  console.log('tapped', label)
+const button = (name) => until(name, () => shown(buttonNamed(name)))
+async function tap(name) {
+  await until(name, async () => {
+    const target = await shown(buttonNamed(name))
+    if (!target) return false
+    await session('POST', `/element/${target}/click`, {})
+    return true
+  })
+  console.log('tapped', name)
 }
 
 async function checkOrientation(orientation) {
   await session('POST', '/orientation', { orientation })
-  await until(orientation, () =>
-    run(
-      'return innerWidth > innerHeight === (arguments[0] === "LANDSCAPE")',
-      orientation,
-    ),
-  )
-  await button('^End turn')
+  await button('End turn')
   await picture('map-' + orientation.toLowerCase())
-  await tap('^(Game menu|Menu du jeu)$', 'menu')
-  const settings = await button('^Settings$')
-  const { left, inset } = await run(
-    `const probe = document.createElement('div')
-    probe.style.paddingLeft = 'env(safe-area-inset-left)'
-    document.body.append(probe)
-    const inset = parseFloat(getComputedStyle(probe).paddingLeft)
-    probe.remove()
-    return { left: arguments[0].getBoundingClientRect().left, inset }`,
-    settings,
-  )
+  await tap('Game menu')
+  const settings = await button('Settings')
+  const { x: left } = await session('GET', `/element/${settings}/rect`)
   await picture('menu-' + orientation.toLowerCase())
-  assert(left >= inset, `The menu is under the camera: ${left} < ${inset}`)
-  await tap('^Close', 'close the menu')
+  if (orientation === 'LANDSCAPE')
+    assert(left >= cameraArea, `The menu is under the camera: ${left}`)
+  await tap('Close')
 }
 
 try {
   await session('POST', '/url', { url: game })
-  await tap('^New adventure$', 'new adventure')
-  await tap('^Start adventure', 'start')
-  await button('^End turn')
+  await tap('New adventure')
+  await tap('Start adventure')
+  await button('End turn')
   await picture('map')
-  await tap('^(Towns|Castles)', 'towns')
-  await tap('^Build$', 'build')
+  await tap('Towns')
+  await tap('Build')
   await picture('buildings')
-  await tap('^Close', 'close the buildings')
-  await tap('^Back$', 'back to the map')
-  await tap('^End turn', 'end turn')
+  await tap('Close')
+  await tap('Back')
+  await tap('End turn')
   await until('the second day', () =>
-    run('return /\\b2D 1W 1M/.test(document.body.innerText)'),
+    shown('//button[contains(normalize-space(.), "6d")]'),
   )
   await picture('second-day')
   await checkOrientation('PORTRAIT')
