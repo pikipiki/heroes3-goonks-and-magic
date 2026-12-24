@@ -795,3 +795,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Parcours `creature-sheets` :** à 320 px, la dernière valeur est visible à 98,8 % avec les polices de Linux, soit un quart de pixel coupé par l’arrondi. Le seuil du test passe de 99 % à 97 %, moins d’un pixel.
 - **Parcours `hosted-battle-orders` :** un sort de Rouge a été refusé une fois. Le même moteur l’accepte dans le contrôle précédent et dans 50 essais sur le Mac. La cause reste ouverte, la boucle continue avec les journaux du serveur.
 - Tous les autres contrôles sont verts.
+
+### Publication du premier lot TypeScript, 24 décembre 2026 à 2 h 45
+
+- **Preuve :** contrôle complet `51479981581` vert sur `26fd9dec`. La publication n’ajoute que les preuves de couverture et ces notes.
+- **Contenu :** trois modules TypeScript, moteur 0.4.331, neuf parcours réparés.
+- **Réserve :** un sort refusé une seule fois dans `hosted-battle-orders` au contrôle précédent, sans cause trouvée.
+- **Suite :** branche `quality/lot-suivant-20261224`, à contrôler après cette publication.
