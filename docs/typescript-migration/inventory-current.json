@@ -419,6 +419,21 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/commander-skill.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/hero-summary.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/split-button.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/war-machine-stats.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",

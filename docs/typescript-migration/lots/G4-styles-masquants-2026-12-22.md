@@ -1062,3 +1062,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Correction de compte :** 73 modules étaient en ligne avant ce lot, et non 72. Un module d'un sous-dossier manquait au décompte.
 - **Reste :** huitième lot confié à deux agents Claude, sur des fichiers séparés.
 - **Prochaine action :** vérifier Pages et un vrai démarrage, puis relire le huitième lot.
+
+### Préparation d'un lot délégué, 24 décembre 2026
+
+- **Delta :** cas de comparaison et déclaration pour trois petits modules d'interface. Aucun module servi ne change. Voir `P04-n-2026-12-24.md`.
+- **Tableau commun :** suppression des volumes et conteneurs Docker heroes reportée, avec l'accord de Franky.
+- **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat.
