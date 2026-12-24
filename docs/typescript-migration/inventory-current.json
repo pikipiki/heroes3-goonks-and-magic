@@ -5745,6 +5745,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/spell-targeting-retreat.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/spellbook-fixtures.mjs": {
     "evidence": "tests/quality/mobile-spellbook-reuse.dom.test.mjs:4 (import); tests/quality/spellbook-render.dom.test.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

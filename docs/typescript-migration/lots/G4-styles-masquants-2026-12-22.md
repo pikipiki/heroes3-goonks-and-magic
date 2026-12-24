@@ -1587,3 +1587,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Écart de `hero-exchange` :** il vient de l’essai. MUI vérifie le focus toutes les 50 ms avec `setInterval`. Cet essai laissait passer ce contrôle sur la vraie horloge, alors que les essais communs des dialogues l’arrêtent. Selon la charge, l’ancien code donne aussi les deux résultats. L’essai arrête maintenant ce minuteur : 24 passages sur 24 sont identiques sous forte charge, avec huit séries. Il en différait 4 sur 24 avant.
 - **Reste :** `source127`, le contrôle complet GitHub, puis l’iPhone simulé, qui attend une machine Mac libre chez GitHub.
 - **Prochaine action :** lancer le contrôle complet sur une branche `qualify/`.
+
+### Fuite pendant l’annulation d’un sort, 24 décembre 2026
+
+- **Delta :** un test vérifie que la fuite demandée pendant la visée d’un sort attend l’accord du moteur. La mesure du [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51642871910) signalait ce cas non testé dans `spell-targeting`, réécrit pour respecter la règle du ternaire à un niveau.
+- **Validations :** 51 instructions sur 51 et 47 branches sur 47 dans ce fichier. 360 tests verts parmi ceux du combat, des sorts et du mobile.
+- **Reste :** relancer le contrôle complet, puis publier.
+- **Prochaine action :** lire le nouveau contrôle de `qualify/lot-20-20261224`.
