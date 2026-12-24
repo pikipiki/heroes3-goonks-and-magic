@@ -419,8 +419,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/accordion.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-r-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/action-tile.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-q-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/battle-last-spell.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-r-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -446,6 +456,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/split-button.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/vertical-tabs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-r-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },

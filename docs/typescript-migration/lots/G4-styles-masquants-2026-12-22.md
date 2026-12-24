@@ -1105,3 +1105,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** les marges du menu tiennent compte de l'encoche dans les deux sens. Sans encoche, elles gardent la même valeur.
 - **Validation :** `creature-overlay-bounds-e2e.mjs` contrôle le menu. Il échoue sans la correction et passe avec elle dans Chromium et WebKit.
 - **Prochaine action :** réunir ce correctif avec les lots prêts, puis contrôler `source127` dans la qualification complète.
+
+### Préparation du douzième lot, 24 décembre 2026
+
+- **Delta :** comparaisons pour les onglets, l'accordéon et le dernier sort. Aucun module servi ne change. Voir `P04-r-2026-12-24.md`.
+- **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat.
