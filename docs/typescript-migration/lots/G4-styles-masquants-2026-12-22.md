@@ -858,3 +858,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Récompense `source127` :** rejouée par le vrai moteur 0.4.332 dans l’exécution `51485602420` sur `022fba0e`, même témoin. La preuve est mise à jour depuis ce rejeu, puis l’exécution a été arrêtée pour repartir de la version corrigée.
 - **Troisième lot relu :** P04-c, P04-d et P04-e à `3744a493`, seize modules, sans changement de comportement vu à la relecture.
 - **Prochaine action :** contrôle complet du deuxième lot, puis publication.
+
+### Correction du test du conseil, 24 décembre 2026 à 3 h 20
+
+- **Échec :** la mesure de couverture de `51487333097` s’arrête sur une erreur du test ajouté par `50f87257`. Il remettait dans la page un bouton déjà retiré, alors que la branche `if(advice)` n’existe plus dans la version commune.
+- **Correction :** retour au test de `b13e7d20`. Aucun code du jeu modifié.
+- **Premier lot :** `23a07a33` est en ligne, publication `51485167144`, vrai démarrage vérifié jusqu’à la carte.
+- **Prochaine action :** relire le contrôle complet du deuxième lot, puis publier.
