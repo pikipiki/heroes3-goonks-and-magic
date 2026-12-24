@@ -1429,3 +1429,4 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51607929692) avec le vrai moteur et toutes les comparaisons d'écrans.
 - **Reste :** publication Pages, comparaison des fichiers servis et vrai démarrage.
 - **Prochaine action :** réunir les lots 20, 23 et 24 dans `quality/lot-20-20261224`. Le correctif moteur 0.4.334 de `qualify/flottes-machines-20261224` devra reprendre cette publication avant la sienne.
+- **Correction :** la [première publication](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51614292896) a été refusée. `pages.yml` attendait 456 modules couverts au lieu de 467. Le nombre se recalcule à chaque renouvellement des preuves.
