@@ -235,4 +235,7 @@ it('wires controls, tabs, steppers, navigation docks, mithril placement and rail
   btn.addEventListener('click', (event) => prevented(event.defaultPrevented))
   btn.click()
   expect(prevented).toHaveBeenCalledExactlyOnceWith(true)
+  setClickHandler(btn, null)
+  btn.click()
+  expect(prevented).toHaveBeenLastCalledWith(false)
 })

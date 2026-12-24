@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "bbb969ea3b3fbd5ab49812ec9990e0cf138f51ec",
+  "sourceCommit": "4571b6e7f6c83b72ef80ea111a7607a75193ced0",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2998,
-    "comments": 1106,
-    "commentLines": 1313,
-    "fullCommentOnlyLines": 1291,
+    "files": 3030,
+    "comments": 1094,
+    "commentLines": 1301,
+    "fullCommentOnlyLines": 1279,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1291
+    "narrativeCandidateLines": 1279
   },
   "areas": {
     "docs": {
-      "files": 186,
+      "files": 197,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 637
     },
     "src": {
-      "files": 319,
+      "files": 333,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 297,
-      "comments": 105,
-      "fullCommentOnlyLines": 104,
-      "narrativeCandidateLines": 104
+      "files": 304,
+      "comments": 93,
+      "fullCommentOnlyLines": 92,
+      "narrativeCandidateLines": 92
     },
     "work/browser-tests": {
       "files": 937,
@@ -1294,9 +1294,6 @@
     "web/hosting-bootstrap.mjs": {
       "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1
     },
-    "web/mobile-tavern.mjs": {
-      "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1
-    },
     "web/mobile-viewport.mjs": {
       "f8e2b82bf1a8f874955cf38515d81a8cf562c95d3e4b89d6d05761135b34f632": 1,
       "e2ea54cbe48d5b8b80a1bf475a252a110a70988761d5459b300fb33ca0a1fb01": 1,
@@ -1340,27 +1337,11 @@
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
     },
-    "web/town-building-summary.mjs": {
-      "6ca8ba7eee277f4549342988eda4ce0819c89d34c1ad20c8a57fe325f74efb4f": 1
-    },
     "web/troop-deployment.mjs": {
       "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
     },
     "web/ui/action-dock.mjs": {
       "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
-    },
-    "web/ui/battle-controls.mjs": {
-      "518c8a338830b386dc50965b4c4360486fb9fb2e85e8e899be59b6680708f98b": 1,
-      "f05055e840335346fdc673742b5b0f10d41c92dc4a950c2cd9812bfb61238ac2": 1
-    },
-    "web/ui/contracts.mjs": {
-      "6c0d01c4d343a5c56423d6586a305eb59e216efe32966f21df80d57545083acf": 1,
-      "2879cb17a5a64c5e73c7a86005d693fb905407c9e30d2e8743813142531c70b7": 1,
-      "2dc473242e7ff917bcb1dd447f2b4197f3bebab4c4833b6d90b3ce1463f2ed73": 1
-    },
-    "web/ui/controls.mjs": {
-      "4cb8bc65005a89fc9e5ab560228d24bbf9ee1c5dccbe9cd28d54caf5306edb73": 1,
-      "428213b32109a9bd4de19092fa2e00fa00d015ba9091d153207655f83cb1f0a9": 1
     },
     "web/ui/creature-overview.mjs": {
       "5c00b90d6ba263e3577f4a1faa53e3a1d44b7c782082b60c2dc3894060539c06": 1,
@@ -1389,11 +1370,6 @@
       "793a39d8de5cceb84c53feaea531b3adc2d0dcb69b56d654a79af1f6c863fb3c": 1,
       "b249da737c53b921f977a47a059693aff29541d706d3fec854ed99b3bf186fd8": 1,
       "e3e63ba5fcc7c4b699c2bf654f8ba8a7bc77c8fe67b5dd186c4ee409136da825": 1
-    },
-    "web/ui/scroll-anchor.mjs": {
-      "3df213f83c139743ce9def28793ebeaed6b34abc35464a80dbd57d5adda55e2c": 1,
-      "b8f898d429ece96c5e5566e2753a0d0d86d8967ad06aa2c495586b59cf7aaf37": 1,
-      "f9f2d564c61a53538493c3ec4f7319f091a577012cc1e23c9965d50391bdbcf3": 1
     },
     "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
       "fd9023c991662a9a369f97ec4de53d3d9d60a1b82e6faea5528766c60608ac41": 1

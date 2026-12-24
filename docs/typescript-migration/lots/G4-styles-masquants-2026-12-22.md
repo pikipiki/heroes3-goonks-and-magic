@@ -1454,6 +1454,16 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Essai iPhone :** la troisième tentative de l’exécution 51599554151 a échoué au démarrage, avec « FetchEvent.respondWith received an error: TypeError: Load failed ». L’appui perdu n’a pas été atteint. Essai relancé.
 - **Prochaine action :** réunir le lot 20, puis les lots 23 et 24.
 
-## Lot 26 préparé, 24 décembre, 17 h
+## Lot 24 réuni et lot 26 préparé, 24 décembre, 17 h
 
 Cas de comparaison écrits avant l’envoi à DeepSeek pour `scripts/audit/creature-preview-focus` (22 001 contrôles) et `scripts/dedupe-local-test-assets` (5 002 contrôles, avec de vrais fichiers et de vrais liens). L’ancien code est égal à lui-même. Les modules `scripts/era-bridge` demandent d’abord leurs types : ils viendront par petites grappes.
+
+### Socle des composants natifs, 24 décembre 2026
+
+- **Delta :** huit modules du lot 24 viennent de sources TypeScript, avec sept petits modules servis en plus. 474 modules couverts, et `pages.yml` attend maintenant ce nombre.
+- **Validations :** comparaisons avec `5642cf24` identiques, couverture de 100 %, types et lint verts, quatorze parcours verts dans Chromium et WebKit. Détails et limites dans la [fiche P04-y](P04-y-2026-12-24.md).
+- **Reste :** empreintes à lier après revue, `source127`, contrôle complet et iPhone.
+- **Fin du lot :** fautes volontaires et suite entière faites, un test ajouté pour la fermeture du menu « Plus ». Quatre lignes restent vérifiées par relecture seulement.
+- **Prochaine action :** relire `quality/agent-lot24-20261224`, lier les empreintes, puis lancer `source127`.
+
+Le lot 24 (contrôles communs, taverne, bandeau du royaume) est relu contre l’ancien code et réuni. Ses huit empreintes sont liées. Reste à réunir les lots 20, 23 et 26 avant le contrôle complet.

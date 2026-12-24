@@ -2713,7 +2713,12 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": ["web/mobile-tavern.mjs"],
+      "code": [
+        "web/mobile-tavern.mjs",
+        "web/tavern-actions.mjs",
+        "web/tavern-markup.mjs",
+        "web/tavern-portraits.mjs"
+      ],
       "success": {
         "proof": [
           {

@@ -353,8 +353,9 @@
     ]
   },
   "web/ui/controls.mjs": {
-    "current": "932ee0635b877d903b25925d8dc1c81d14f921bb4f2dba1bb16cb160682172e4",
+    "current": "2ff04e3cd31b50ed779a08c7fa991b07edc2113122705009e5166fae0fc504f1",
     "previous": [
+      "932ee0635b877d903b25925d8dc1c81d14f921bb4f2dba1bb16cb160682172e4",
       "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73",
       "bb2f81c1f7bcebb4f0229e7128f521fe21dcf32ddfd3a08e63d21126acc26dff",
       "1d13e4d28a3001181d5f3ba0a338edf3e2af2d9c3bcd314dead2da8b57ba1106"
@@ -1466,8 +1467,9 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
+    "current": "f9ed2c0160ae53e41cb3846ba3833c6dd7c7a63e3a1e47ea0dac13b137c5901a",
     "previous": [
+      "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
       "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
     ]
   },
@@ -1531,6 +1533,42 @@
     "previous": [
       "1211e3dee3901a415fe887f119eb03e30e4dfc60a567f6507ded8cad4916eb61",
       "7e56122516a9c423e8f90d9ac31fb4632843c133b93c26e6dacb565975fadc87"
+    ]
+  },
+  "web/ui/primitives.mjs": {
+    "current": "a38d29a468c0cc2ac4e2e9d8c03a54e3f431843c10e707b2d69a10d546904d62",
+    "previous": [
+      "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b"
+    ]
+  },
+  "web/ui/scroll-anchor.mjs": {
+    "current": "f4f4227a09ac46927c868b8099f2b7647c7749c6c1c84cb01a810722c9023c73",
+    "previous": [
+      "5ef9390f5a11e97101bcf7968dfe27a0960267929295a3b58514740c5fbbccda"
+    ]
+  },
+  "web/ui/kingdom-chrome.mjs": {
+    "current": "8990f1ed606c70f899ab4b6bb826182a468701fab85787f2a920e819e2694cab",
+    "previous": [
+      "6cd43a71046f9a48151dd1f5faf6349ec56cb77fbcd000c23c404ca7dfa137c0"
+    ]
+  },
+  "web/ui/battle-controls.mjs": {
+    "current": "a41fc1c16c5fc0fa69199c08cbff1174c4e23b529904940dc880adbb8d613cc4",
+    "previous": [
+      "f5574aed1ce6a39c581de98b2a1c466b8d4fe99de32ce4e9aff09ea8c2b49f5e"
+    ]
+  },
+  "web/town-building-summary.mjs": {
+    "current": "7d1889a9ae508e3b15b1c6159715a7136533f6ec6d6cd138c55023ec0001f1ad",
+    "previous": [
+      "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e"
+    ]
+  },
+  "web/mobile-tavern.mjs": {
+    "current": "74e18f49987db0b18ae3fc97ec699b734b0216450ad1e7829bce32f9f353a4e0",
+    "previous": [
+      "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea"
     ]
   }
 }

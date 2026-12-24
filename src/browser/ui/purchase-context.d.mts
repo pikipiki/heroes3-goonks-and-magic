@@ -10,3 +10,4 @@ export declare function renderRecruitCalendar(
 export declare function disposeRecruitCalendar(
   host: HTMLElement | null | undefined,
 ): null
+export declare function usePurchaseContext(root: HTMLElement): boolean
