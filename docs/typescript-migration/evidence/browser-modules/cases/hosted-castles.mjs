@@ -63,6 +63,8 @@ function play(module, seed, address) {
           castles.humanSeats,
           castles.factions,
           { kind: picker.dataset.kind, open: picker.open },
+          picker.getAttribute('aria-labelledby'),
+          picker.querySelector('header button')?.getAttribute('aria-label'),
           html.replace(pickerTag, '<dialog>').replace(boundary, ''),
         )
       }

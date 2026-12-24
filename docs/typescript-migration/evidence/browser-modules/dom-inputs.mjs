@@ -1,3 +1,4 @@
+import './dom-environment.mjs'
 import { localeSession } from '../../../../web/locale-state.mjs'
 
 const properties = [
@@ -19,11 +20,19 @@ const properties = [
   'selectionEnd',
 ]
 const servedFolder = /file:\S*?\/web\//g
-const styleHash = /\bmui-[a-z0-9]{5,}\b/g
-const reactIds = /\b_r_\w+_/g
+const styleHash = /\bmui-[a-z0-9]{4,}\b/g
 const fading =
   / ?(?:visibility: hidden|transition: opacity [^;]*|opacity: [01]);/g
+const reactName = /\b_r_[a-z0-9]+_/g
 const ripple = /<span class="MuiTouchRipple-root[^"]*"><\/span>/g
+
+function renameInOrder() {
+  const names = new Map()
+  return (name) => {
+    if (!names.has(name)) names.set(name, `react-${names.size}`)
+    return names.get(name)
+  }
+}
 
 export function describe(root) {
   const controls = [
@@ -39,7 +48,7 @@ export function describe(root) {
     root.outerHTML
       .replaceAll(servedFolder, 'served:')
       .replaceAll(styleHash, 'mui-style')
-      .replaceAll(reactIds, 'react-id')
+      .replaceAll(reactName, renameInOrder())
       .replaceAll(fading, '')
       .replaceAll(ripple, ''),
     controls,
@@ -49,6 +58,7 @@ export function describe(root) {
 export function onStage(markup, action) {
   const stage = document.createElement('main')
   stage.innerHTML = markup
+  document.body.removeAttribute('style')
   document.body.replaceChildren(stage)
   const clean = () => document.body.replaceChildren()
   let result
@@ -72,7 +82,8 @@ export const speak = (random) =>
   (localeSession.language = random.pick(['fr', 'en']))
 
 export async function releaseScreen(address) {
-  const components = await import(new URL('./ui/components.mjs', address))
+  const [folder] = String(address).split(/(?<=\/web\/)/)
+  const components = await import(new URL('./ui/components.mjs', folder))
   components.installScreenComponents().dispose()
 }
 

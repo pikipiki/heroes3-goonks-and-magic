@@ -113,7 +113,7 @@ function play(module, seed) {
           return
         }
         const { pick: pickUnit, units, markers, scale, left, top } = view
-        journal.push([units, markers, scale, left, top, view.occlusion])
+        journal.push([units, markers, scale, left, top])
         for (const place of [...units, ...markers].slice(0, 6))
           journal.push(
             pickUnit({ x: place.left ?? place.x, y: place.top ?? place.y }),
