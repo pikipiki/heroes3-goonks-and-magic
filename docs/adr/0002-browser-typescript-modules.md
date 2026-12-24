@@ -75,6 +75,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `town-recruitment` : les zones natives décident des recrutements possibles, y compris pour les rangées ajoutées par un mod. Chaque panneau est copié à part, pour que la page mobile se réorganise sans étirer l’image.
 - `town-services` : les achats et les renseignements visibles suivent les règles et les réponses du moteur.
 - `town-portrait` : les ancres décrivent des bâtiments entiers, posés sur une ligne commune à chaque terrasse. Une image native reste entière dans sa terrasse et dans sa zone tactile.
+- `spellbook` : la fermeture du livre et la fin du ciblage peuvent arriver avant la mise à jour du mana. Le sort candidat est gardé pendant les états de combat. Un livre rouvert sans dépense de mana confirme une annulation, et le dernier sort réussi ne change pas.
+- `creature-advice-dialog` : l’échange de héros et les écrans de recrutement partagent ce dialogue. Un appui à côté ne le ferme que si le geste a commencé après l’ouverture ; `closedby="any"` le fermerait avec l’appui qui l’a ouvert.
 
 ## Hors de ce lot
 

@@ -3391,11 +3391,6 @@
       "count": 12
     }
   },
-  "web/creature-advice-dialog.mjs": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "web/creature-combat-profiles-data.mjs": {
     "max-lines": {
       "count": 1
@@ -3594,11 +3589,6 @@
     }
   },
   "web/session-recovery.mjs": {
-    "id-length": {
-      "count": 9
-    }
-  },
-  "web/spellbook.mjs": {
     "id-length": {
       "count": 9
     }

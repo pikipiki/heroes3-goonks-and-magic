@@ -1,0 +1,202 @@
+import { required } from './required-value.mjs'
+import {
+  chipMarkup,
+  escapeUI,
+  statComparisonMarkup,
+} from './ui/material-components.mjs'
+const radarMargin = { top: 24, bottom: 14, left: 36, right: 36 }
+const attributeDefinitions = [
+  {
+    key: 'attack',
+    en: ['Attack', 'ATK'],
+    fr: ['Attaque', 'ATQ'],
+    read: (stats) => stats.attack,
+  },
+  {
+    key: 'defense',
+    en: ['Defense', 'DEF'],
+    fr: ['Défense', 'DÉF'],
+    read: (stats) => stats.defense,
+  },
+  {
+    key: 'damage',
+    en: ['Damage', 'DMG'],
+    fr: ['Dégâts', 'DGT'],
+    read: (stats) => (stats.damageMin + stats.damageMax) / 2,
+    show: (stats) => `${stats.damageMin}–${stats.damageMax}`,
+  },
+  {
+    key: 'health',
+    en: ['Health', 'HP'],
+    fr: ['Points de vie', 'PV'],
+    read: (stats) => stats.health,
+  },
+  {
+    key: 'speed',
+    en: ['Speed', 'SPD'],
+    fr: ['Vitesse', 'VIT'],
+    read: (stats) => stats.speed,
+  },
+]
+const statNames = [
+  'attack',
+  'defense',
+  'damageMin',
+  'damageMax',
+  'health',
+  'speed',
+]
+const isRecord = (value) => typeof value === 'object' && value !== null
+const isRankStats = (stats) =>
+  isRecord(stats) && statNames.every((name) => Number.isFinite(stats[name]))
+export const isRankList = (ranks) =>
+  Array.isArray(ranks) &&
+  ranks.length > 1 &&
+  ranks.every(
+    (entry, index) =>
+      isRecord(entry) && entry.rank === index && isRankStats(entry.stats),
+  )
+function attributeScale(definition, ranks) {
+  const values = ranks.map((entry) => definition.read(entry.stats))
+  const lowest = Math.floor(Math.min(...values) * 0.8)
+  const highest = Math.max(...values)
+  return { lowest, highest: highest > lowest ? highest : lowest + 1 }
+}
+const scaled = (value, scale) =>
+  Math.max(
+    0,
+    Math.min(
+      100,
+      ((value - scale.lowest) / (scale.highest - scale.lowest)) * 100,
+    ),
+  )
+function gainChip(definition, current, preview) {
+  if (definition.key === 'damage') {
+    const minimum = preview.damageMin - current.damageMin
+    const maximum = preview.damageMax - current.damageMax
+    if (!minimum && !maximum) return null
+    const rising = minimum + maximum > 0
+    return {
+      label: `${rising ? '▲' : '▼'} ${Math.abs(minimum)}/${Math.abs(maximum)}`,
+      tone: rising ? 'success' : 'error',
+    }
+  }
+  const difference = definition.read(preview) - definition.read(current)
+  if (!difference) return null
+  return {
+    label: `${difference > 0 ? '▲' : '▼'} ${Math.abs(difference)}`,
+    tone: difference > 0 ? 'success' : 'error',
+  }
+}
+const plainBonus = (text) => String(text).replace(/[{}]/g, '')
+function bonusChanges({ current, preview, isFrench }) {
+  const before = current.bonuses || []
+  const after = preview.bonuses || []
+  const gained = after.filter((bonus) => !before.includes(bonus))
+  const lost = before.filter((bonus) => !after.includes(bonus))
+  if (!gained.length && !lost.length) return ''
+  const chips = [
+    ...gained.map((bonus) =>
+      chipMarkup({ label: '▲ ' + plainBonus(bonus), tone: 'success' }),
+    ),
+    ...lost.map((bonus) =>
+      chipMarkup({ label: '▼ ' + plainBonus(bonus), tone: 'error' }),
+    ),
+  ].join('')
+  const label = isFrench ? 'Capacités modifiées' : 'Changed abilities'
+  return `<p class="creature-rank__bonuses" aria-label="${escapeUI(label)}">${chips}</p>`
+}
+function shownStats(unit, current, preview) {
+  const shown = (name) => {
+    const known = unit?.[name]
+    return known !== undefined && Number.isFinite(known)
+      ? known + preview[name] - current[name]
+      : preview[name]
+  }
+  return {
+    attack: shown('attack'),
+    defense: shown('defense'),
+    damageMin: shown('damageMin'),
+    damageMax: shown('damageMax'),
+    health: shown('health'),
+    speed: shown('speed'),
+  }
+}
+export function comparisonMarkup(comparison) {
+  const { ranks, isFrench, unit } = comparison
+  const current = comparison.current.stats
+  const preview = comparison.preview.stats
+  const shownCurrent = shownStats(unit, current, current)
+  const shownPreview = shownStats(unit, current, preview)
+  const rows = attributeDefinitions.map((definition) => {
+    const [name, short] = isFrench ? definition.fr : definition.en
+    const scale = attributeScale(definition, ranks)
+    const before = scaled(definition.read(current), scale)
+    const after = scaled(definition.read(preview), scale)
+    const show = definition.show || definition.read
+    return {
+      name,
+      short,
+      value: show(shownPreview),
+      gain: gainChip(definition, current, preview),
+      progress: {
+        value: Math.min(before, after),
+        buffer: Math.max(before, after),
+        label: `${name} · ${show(shownCurrent)} → ${show(shownPreview)}`,
+      },
+    }
+  })
+  const table = statComparisonMarkup({
+    rows,
+    label: isFrench ? 'Caractéristiques du rang' : 'Rank attributes',
+  })
+  return table + bonusChanges(comparison)
+}
+function rankSeries({ rank, stats }, { ranks, isFrench }, color) {
+  return {
+    id: `rank-${rank}`,
+    label: (isFrench ? 'Rang ' : 'Rank ') + rank,
+    color,
+    data: attributeDefinitions.map((definition) =>
+      scaled(definition.read(stats), attributeScale(definition, ranks)),
+    ),
+    valueFormatter: (_value, { dataIndex }) => {
+      const definition = required(
+        attributeDefinitions[dataIndex],
+        'rank attribute',
+      )
+      return String((definition.show || definition.read)(stats))
+    },
+  }
+}
+export function radarModel(comparison) {
+  const { current, preview, isFrench } = comparison
+  const series = [
+    {
+      ...rankSeries(current, comparison, '#edca84'),
+      fillArea: true,
+      hideMark: true,
+    },
+  ]
+  if (preview.rank !== current.rank)
+    series.push({
+      ...rankSeries(
+        preview,
+        comparison,
+        preview.rank > current.rank ? '#b5f07a' : '#ffb4ab',
+      ),
+      hideMark: false,
+    })
+  return {
+    metrics: attributeDefinitions.map((definition) => ({
+      name: (isFrench ? definition.fr : definition.en)[1],
+      min: 0,
+      max: 100,
+    })),
+    series,
+    margin: radarMargin,
+    label: isFrench
+      ? `Radar des 5 forces : rang ${current.rank} comparé au rang ${preview.rank}`
+      : `Five attributes radar: rank ${current.rank} compared with rank ${preview.rank}`,
+  }
+}

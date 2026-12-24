@@ -1775,7 +1775,11 @@
     {
       "name": "Améliorer ses troupes au fort de la colline",
       "area": "Carte d’aventure",
-      "code": ["web/hill-fort.mjs", "web/hill-fort-bridge.mjs"],
+      "code": [
+        "web/hill-fort.mjs",
+        "web/hill-fort-markup.mjs",
+        "web/hill-fort-bridge.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1828,6 +1832,7 @@
         "web/hero-equipment.mjs",
         "web/artifact-swap-return.mjs",
         "web/advanced-classes-details.mjs",
+        "web/advanced-classes-names.mjs",
         "web/advanced-classes-locales.mjs"
       ],
       "success": {
@@ -2179,6 +2184,7 @@
         "web/creature-combat-traits.mjs",
         "web/creature-stack-damage.mjs",
         "web/creature-rank-preview.mjs",
+        "web/creature-rank-model.mjs",
         "web/creature-preview-source.mjs",
         "web/creature-portraits.mjs",
         "web/creature-combat-profiles-data.mjs"
@@ -3005,6 +3011,8 @@
       "area": "Sorts",
       "code": [
         "web/spellbook.mjs",
+        "web/spellbook-markup.mjs",
+        "web/spellbook-model.mjs",
         "web/spell-scroll.mjs",
         "web/spell-schools.mjs",
         "web/spell-icons.mjs",
@@ -3063,7 +3071,12 @@
     {
       "name": "Lancer un sort en combat",
       "area": "Sorts",
-      "code": ["web/spellbook.mjs", "web/spell-targeting.mjs"],
+      "code": [
+        "web/spellbook.mjs",
+        "web/spellbook-markup.mjs",
+        "web/spellbook-model.mjs",
+        "web/spell-targeting.mjs"
+      ],
       "success": {
         "proof": [
           {

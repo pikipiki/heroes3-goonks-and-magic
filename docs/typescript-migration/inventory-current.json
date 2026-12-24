@@ -9,6 +9,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/advanced-classes-details.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/advanced-classes-locales.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -119,6 +124,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-advice-dialog.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/creature-detail-tabs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -141,6 +151,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/creature-preview-source.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-rank-preview.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -201,6 +216,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/hill-fort-bridge.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hill-fort.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -381,6 +401,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/spell-targeting.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spellbook.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -622,9 +647,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/advanced-classes-details.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/advanced-classes-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/advanced-classes-locales.mts": {
     "control": "emitted",
     "evidence": "tests/quality/advanced-classes-locales.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/advanced-classes-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/advanced-classes-details.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -796,6 +833,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-advice-dialog.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-advice-dialog.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-combat-traits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-power.test.mjs",
@@ -835,6 +878,18 @@
   "src/browser/creature-preview-source.mts": {
     "control": "emitted",
     "evidence": "tests/creature-preview-source.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-rank-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-rank-preview.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-rank-preview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-rank-preview.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -919,6 +974,18 @@
   "src/browser/hill-fort-bridge.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hill-fort-bridge.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hill-fort-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hill-fort.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hill-fort.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hill-fort.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1159,6 +1226,24 @@
   "src/browser/spell-targeting.mts": {
     "control": "emitted",
     "evidence": "tests/spell-targeting.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spellbook-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-render.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spellbook-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-render.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spellbook.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-render.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4480,13 +4565,17 @@
     "role": "generated_reproducible"
   },
   "web/advanced-classes-details.mjs": {
-    "control": "vitest",
-    "evidence": "web/hero-equipment.mjs:9 (import); web/progression-choices.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
+    "evidence": "src/browser/advanced-classes-details.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/advanced-classes-locales.mjs": {
     "evidence": "src/browser/advanced-classes-locales.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/advanced-classes-names.mjs": {
+    "evidence": "src/browser/advanced-classes-names.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4635,6 +4724,11 @@
     "owner": "distribution",
     "role": "third_party"
   },
+  "web/creature-advice-dialog.mjs": {
+    "evidence": "src/browser/creature-advice-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-combat-traits.mjs": {
     "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4670,11 +4764,15 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/creature-rank-preview.mjs": {
-    "control": "vitest",
-    "evidence": "web/creature-presentation.mjs:11 (import); already in selected coverage; classification evidence, execution proof separate",
+  "web/creature-rank-model.mjs": {
+    "evidence": "src/browser/creature-rank-model.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
+  },
+  "web/creature-rank-preview.mjs": {
+    "evidence": "src/browser/creature-rank-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/creature-stack-damage.mjs": {
     "evidence": "src/browser/creature-stack-damage.mts (pnpm --dir tests/quality run build:browser)",
@@ -4746,11 +4844,15 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/hill-fort.mjs": {
-    "control": "vitest",
-    "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
+  "web/hill-fort-markup.mjs": {
+    "evidence": "src/browser/hill-fort-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
+  },
+  "web/hill-fort.mjs": {
+    "evidence": "src/browser/hill-fort.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/hosted-castle-cards.mjs": {
     "evidence": "src/browser/hosted-castle-cards.mts (pnpm --dir tests/quality run build:browser)",
@@ -4955,6 +5057,21 @@
   },
   "web/spell-targeting.mjs": {
     "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spellbook-markup.mjs": {
+    "evidence": "src/browser/spellbook-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spellbook-model.mjs": {
+    "evidence": "src/browser/spellbook-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spellbook.mjs": {
+    "evidence": "src/browser/spellbook.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
