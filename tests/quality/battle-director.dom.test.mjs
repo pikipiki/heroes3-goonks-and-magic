@@ -226,3 +226,12 @@ it('frames a battle without units around the default centre', () => {
   expect(native.focus).toEqual({ x: 400, y: 249 })
   createBattleDirector().confirm({ mode: 'battle' }, { x: 1, y: 1 })
 })
+
+it('paints a spell without targets nor destination as an empty action', () => {
+  const ctx = { save: vi.fn(), restore: vi.fn(), beginPath: vi.fn() }
+  const layout = { x: 0, y: 0, w: 800, h: 555, dx: 0, dy: 0, scale: 1 }
+  paintBattleAction(ctx, { kind: 'spell' }, layout)
+  expect(ctx.save).toHaveBeenCalledOnce()
+  expect(ctx.beginPath).not.toHaveBeenCalled()
+  expect(ctx.restore).toHaveBeenCalledOnce()
+})

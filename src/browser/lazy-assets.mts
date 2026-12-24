@@ -46,7 +46,7 @@ interface FileNode {
   goonkMaterialize?: (copy?: boolean) => void
 }
 
-interface EngineFileSystem {
+export interface EngineFileSystem {
   readonly writeFile: (path: string, contents: Uint8Array) => void
   readonly lookupPath: (path: string) => { readonly node: FileNode }
 }

@@ -3323,14 +3323,6 @@
       "count": 24
     }
   },
-  "web/action-feedback.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 6
-    }
-  },
   "web/army-panel.mjs": {
     "id-length": {
       "count": 4
@@ -3347,19 +3339,9 @@
       "count": 11
     }
   },
-  "web/asset-cache.mjs": {
-    "id-length": {
-      "count": 9
-    }
-  },
   "web/battle-controls.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "web/battle-director.mjs": {
-    "id-length": {
-      "count": 23
     }
   },
   "web/battle-dual-view.mjs": {
@@ -3516,11 +3498,6 @@
       "count": 1
     }
   },
-  "web/hosted-match-request.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    }
-  },
   "web/hosted-turn-notifications.mjs": {
     "goonk/no-set-timeout": {
       "count": 2
@@ -3641,14 +3618,6 @@
       "count": 3
     }
   },
-  "web/offline-release.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 1
-    }
-  },
   "web/online-lobby.mjs": {
     "id-length": {
       "count": 3
@@ -3702,11 +3671,6 @@
       "count": 1
     }
   },
-  "web/scenario-preview.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/session-recovery.mjs": {
     "id-length": {
       "count": 9
@@ -3715,14 +3679,6 @@
   "web/spellbook.mjs": {
     "id-length": {
       "count": 9
-    }
-  },
-  "web/temporary-assets.mjs": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 1
     }
   },
   "web/thieves-guild-view.mjs": {

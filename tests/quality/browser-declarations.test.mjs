@@ -168,7 +168,10 @@ it('declares only battle fields that the native engine publishes', () => {
       .filter((field) => !records.some((record) => field in record))
       .map((field) => `${type}.${field}`),
   )
-  expect(missing).toEqual(['ActiveBattleUnit.canHealOrBuff'])
+  expect(missing).toEqual([
+    'ActiveBattleUnit.name',
+    'ActiveBattleUnit.canHealOrBuff',
+  ])
   expect(declaredFields('battle-sprite-bounds', 'SpriteBounds')).toEqual(
     Object.keys(bounds[0]),
   )

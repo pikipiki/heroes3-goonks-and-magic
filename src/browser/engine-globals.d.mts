@@ -2,6 +2,14 @@ import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { AssetLocation } from './resources.mjs'
 
+interface MapPreviewTools {
+  readonly _vcmiMobilePreviewMap: (path: number) => void
+  readonly _malloc: (size: number) => number
+  readonly _free: (pointer: number) => void
+  readonly lengthBytesUTF8: (text: string) => number
+  readonly stringToUTF8: (text: string, pointer: number, size: number) => void
+}
+
 declare global {
   interface Navigator {
     readonly audioSession?: { type: string }
@@ -17,7 +25,7 @@ declare global {
           fifth: number,
         ) => void
         readonly _vcmiOnCanvasResize?: () => void
-      })
+      } & (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }))
     | undefined
   var goonkAssetURLs: readonly AssetLocation[] | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined

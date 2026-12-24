@@ -157,3 +157,15 @@ it('caches blocks with LRU eviction, validates archive bounds and handles whole-
     ),
   ).toBe(6)
 })
+
+it('refuses an asset without any address', () => {
+  const reader = createTemporaryAssetReader({ read: () => new Uint8Array(4) })
+  const lost = {
+    path: 'Data/lost.bin',
+    size: 4,
+    chunks: [{ offset: 0, size: 4 }],
+  }
+  expect(() => reader(lost, new Uint8Array(4), 0, 4, 0)).toThrow(
+    'Archive du jeu incomplète.',
+  )
+})

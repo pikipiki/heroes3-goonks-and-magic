@@ -43,7 +43,14 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `image-outline` : la silhouette teintée est gardée en mémoire par image, puis étendue de quelques pixels d’écran.
 - `touch-geometry` : les mesures sont en pixels CSS. Elles ne suivent ni la résolution du canvas ni l’orientation précédente. Safari peut annoncer `detail = 0` pour un clic tactile : seule une paire d’appuis complète active un contrôle au doigt, et un clic du clavier reste valable.
 - `autosave` : la sauvegarde demandée quand la page passe en arrière-plan est faite au mieux. Le cycle de dix secondes reste la référence.
-- `download-fetch` : seuls les échecs passagers d’une lecture sont retentés. Un refus définitif du serveur reste visible. Le signal d’attente est gardé dans le module, car WebKit peut perdre un signal que rien ne référence.
+- `download-fetch` : seuls les échecs passagers d’une lecture sont retentés. Un refus définitif du serveur reste visible.
+- `timed-wait` : le signal d’attente est gardé dans le module, car WebKit peut perdre un signal que rien ne référence.
+- `hosted-match-request` : l’hébergeur peut renvoyer une erreur de passerelle ou retenir la première demande pendant son réveil. À réserver aux lectures et aux demandes que le serveur peut recevoir deux fois sans risque.
+- `scenario-preview` : les vignettes encodées du catalogue sont lues pendant l’ouverture du salon. Chaque image paresseuse se décode elle-même, pour ne pas garder des centaines d’images décodées en mémoire.
+- `temporary-assets` : les fichiers lus en continu se rechargent, donc leur mémoire est plafonnée. Le reste va au moteur, aux animations de combat et au son sur iPhone. Un téléchargement d’avance ne retire jamais un fichier utilisé par le jeu, et cette place est revérifiée après la réponse.
+- `temporary-assets` : seules les archives `.lod` et `.snd` sont lues par blocs. Les lectures d’une même archive se suivent, car un hébergeur sans `Range` renvoie le fichier entier, qui sert alors à tous les blocs.
+- `temporary-asset-transport` : une tranche qui commence par une marque d’ordre des octets (BOM) est décodée comme du texte. Elle est relue avec un octet de plus au début.
+- `asset-cache` : tout le catalogue est vérifié avant la première écriture. Les écritures en cours se terminent avant l’enregistrement des fichiers vérifiés, même après un échec.
 - `castle-hd-portraits-data` et `faction-hd-portraits-data` : dans chaque planche, les créatures suivent l’ordre du recrutement, évolutions comprises. Les planches de faction ont trois colonnes. Celles du huitième niveau montrent la créature puis son évolution.
 - `goonk-hd-portraits` : les planches Goonk sont chargées au démarrage. Celles des autres factions le sont à la demande.
 - `spell-icons` : les icônes décodées restent en mémoire entre deux ouvertures du livre.

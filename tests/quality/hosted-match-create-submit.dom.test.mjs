@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceDialogClosed } from './browser-signal-fixtures.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 class QuietImage {
   decode() {
@@ -296,6 +297,7 @@ it('creates match without seats array and handles personal code copy', async () 
 })
 
 it('does not remount catalogue controls after the creation view is removed', async () => {
+  const limits = controlNetworkLimits()
   const fetchMock = vi
     .fn()
     .mockResolvedValueOnce(jsonResponse({}, 503))
@@ -305,7 +307,8 @@ it('does not remount catalogue controls after the creation view is removed', asy
   view.activate(view.open)
   view.root.remove()
 
-  await flushAsync(1500)
+  await reachLimit(limits, 750)
+  await flushAsync()
   expect(fetchMock).toHaveBeenCalledTimes(2)
   const removed = within(view.root)
   expect(removed.queryByText(/^Loading/u)).toBeNull()

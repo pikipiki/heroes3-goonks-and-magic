@@ -14,6 +14,7 @@ import {
 } from './hosted-turn-notifications-fixtures.mjs'
 import { requestDialogCancel } from './browser-signal-fixtures.mjs'
 import { deletionDialog } from './hosted-player-fixtures.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -74,6 +75,7 @@ it('preserves both saved games while deletion is retried and removes only the ac
     }),
   )
 
+  const limits = controlNetworkLimits()
   const view = mountHosted({ language: 'en', requested: matchId })
   try {
     await flushAsync()
@@ -84,7 +86,7 @@ it('preserves both saved games while deletion is retried and removes only the ac
     view.controller.activate(remove)
     expect(requestDialogCancel(dialog)).toBe(true)
     view.controller.activate(confirm)
-    await flushAsync(749)
+    await flushAsync()
     expect(deletion).toHaveBeenCalledTimes(1)
     expect(dialog.getAttribute('aria-busy')).toBe('true')
     expect(confirm.disabled).toBe(true)
@@ -97,7 +99,8 @@ it('preserves both saved games while deletion is retried and removes only the ac
     expect(dialog.open).toBe(true)
     expect(savedGames()).toEqual([requested, retained])
 
-    await flushAsync(1)
+    await reachLimit(limits, 750)
+    await flushAsync()
     expect(deletion).toHaveBeenCalledTimes(2)
     expect(deletion.mock.calls[0]).toEqual(deletion.mock.calls[1])
     expect(savedGames()).toEqual([requested, retained])

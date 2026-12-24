@@ -45,6 +45,6 @@ try{
  const output={schema:1,count:maps.length,size:128,terrainOnly,unavailable:failed.map(map=>map.path.toUpperCase()),previews};
  fs.writeFileSync('web/scenario-previews.json',execFileSync('python3',['scripts/scenario-previews.py','pack'],{input:JSON.stringify(output),maxBuffer:20000000}));
  const revision=createHash('sha256').update(fs.readFileSync('web/scenario-previews.json')).digest('hex').slice(0,16);
- fs.writeFileSync('web/scenario-preview.mjs',fs.readFileSync('web/scenario-preview.mjs','utf8').replace(/const catalogueRevision='[a-f0-9]+';/,"const catalogueRevision='"+revision+"';"));
+ for(const file of ['src/browser/scenario-preview.mts','web/scenario-preview.mjs'])fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/const catalogueRevision = '[a-f0-9]+'/,"const catalogueRevision = '"+revision+"'"));
  console.log('Prepared',output.count,'native map previews;',fs.statSync('web/scenario-previews.json').size,'bytes');
 }finally{await browser.close();}

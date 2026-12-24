@@ -21,6 +21,7 @@ import {
   joinControl,
   savedGameButton,
 } from './hosted-player-fixtures.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -222,6 +223,7 @@ it('claims an invitation before requesting match readiness with the assigned sea
     dispatchEngineState({ sessionState: 6, onlineGame: true })
   })
   window.Module = runtime
+  const limits = controlNetworkLimits()
   const view = mountHosted({ language: 'en' })
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
   await enterCode(view.container, 'abcd')
@@ -232,7 +234,8 @@ it('claims an invitation before requesting match readiness with the assigned sea
     'Waiting for the dedicated server…',
   )
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
-  await flushAsync(750)
+  await reachLimit(limits, 750)
+  await flushAsync()
   expect(seatRequests).toEqual(['claim', 'claim', 'readiness'])
   expect(new Set(claimIds).size).toBe(1)
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([

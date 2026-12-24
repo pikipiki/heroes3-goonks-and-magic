@@ -1005,3 +1005,18 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Décision :** la publication `51501651952` des lots 3 et 4 est annulée. Ses captures dataient d’avant la publication des lots 1 et 2 ; elle rejouait donc toutes les comparaisons. Ce commit contient les mêmes lots.
 - **Règle à retenir :** lancer le contrôle complet d’un lot après la publication du précédent, sinon ses captures ne sont pas reprises.
 - **Prochaine action :** vérifier Pages, le contrôle C++ et un vrai démarrage.
+
+### 24 décembre 2026 : P04-i, attentes gardées en mémoire
+
+- **Delta :** nouveau module `timed-wait`, utilisé par `download-fetch`, `offline-release`, `hosted-match-request` et `action-feedback`. Les trois derniers ont une source `.mts` et n’utilisent plus `setTimeout`. `battle-director`, son dessin `battle-action-paint` et `scenario-preview` sont aussi convertis, puis `temporary-assets` et `asset-cache`, découpés en cinq modules.
+- **Validations :** 81 252 comparaisons sans différence sur les modules convertis, couverture de 100 %, mise à jour hors ligne rejouée dans Chromium et WebKit. Lecture et installation de fichiers identiques dans ces deux navigateurs.
+- **Reste :** contrôle complet GitHub. `town-building-menu` garde son attente fragile, car son empreinte est contrôlée par la preuve native `source127`. `mobile-viewport` reste en `.mjs`, faute d’iPhone pour vérifier ses minuteries. Détails dans la [fiche P04-i](P04-i-2026-12-24.md).
+- **Prochaine action :** relire `quality/agent-p04-i-20261224`, puis lancer le contrôle complet.
+
+### Sixième lot réuni, 24 décembre 2026
+
+- **Delta :** `offline-release`, `hosted-match-request`, `action-feedback`, `battle-director`, `scenario-preview`, `temporary-assets` et `asset-cache` convertis, avec cinq petits modules partagés. 72 modules TypeScript au total, 359 modules couverts.
+- **Relecture :** anciens et nouveaux codes lus en entier. Aucune différence de comportement relevée, hors données invalides décrites dans la fiche P04-i.
+- **Validations locales :** types et inventaire verts. Vitest : 2 422 tests réussis et 2 échecs déjà connus sur ce Mac.
+- **Reste :** contrôle complet avec le vrai moteur. `web/town-building-menu.mjs` garde une attente fragile à la ligne 377 ; la corriger demande de rejouer la preuve `source127`. Les trois outils adaptés hors CI n’ont pas été rejoués.
+- **Prochaine action :** lire le contrôle complet, puis publier.

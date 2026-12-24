@@ -1,27 +1,15 @@
+import { startWait } from './timed-wait.mjs'
+
 const transientStatuses = [408, 429, 500, 502, 503, 504]
 const firstDelay = 400
 const allowedRetries = 2
-const activeWaits = new Set<AbortSignal>()
 
 interface DownloadTools {
   fetcher?: (address: string, options?: RequestInit) => Promise<Response>
   pause?: (duration: number) => Promise<void>
 }
 
-function waitForRetry(duration: number) {
-  const signal = AbortSignal.timeout(duration)
-  activeWaits.add(signal)
-  return new Promise<void>((resume) => {
-    signal.addEventListener(
-      'abort',
-      () => {
-        activeWaits.delete(signal)
-        resume()
-      },
-      { once: true },
-    )
-  })
-}
+const waitForRetry = (duration: number) => startWait(duration).finished
 
 export async function downloadFetch(
   address: string,

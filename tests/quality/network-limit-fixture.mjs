@@ -16,3 +16,20 @@ export function controlNetworkLimits() {
   })
   return limits
 }
+
+async function expireNext(limits, duration) {
+  const limit = await vi.waitFor(() => {
+    const running = limits.findLast(
+      ({ signal, duration: planned }) =>
+        planned === duration && !signal.aborted,
+    )
+    if (!running) throw new Error(`No running limit of ${duration} ms`)
+    return running
+  })
+  limit.expire()
+  await Promise.resolve()
+}
+
+export async function reachLimit(limits, ...durations) {
+  for (const duration of durations) await expireNext(limits, duration)
+}

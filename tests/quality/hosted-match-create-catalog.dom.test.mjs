@@ -5,6 +5,7 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 import { flushAsync } from './hosted-turn-notifications-fixtures.mjs'
 import { chooseOption, playerControls } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 class QuietImage {
   decode() {
@@ -271,6 +272,7 @@ it('opens map picker, filters compositions, handles partial failures and delegat
 })
 
 it('handles 503 server wake wait and picker closing before background catalogues settle', async () => {
+  const limits = controlNetworkLimits()
   let remainingTwoFailures = 2
   let firstFour = true
   let resolveSlow
@@ -281,18 +283,9 @@ it('handles 503 server wake wait and picker closing before background catalogues
       return Promise.resolve(jsonResponse({}, 503))
     }
     if (query.includes('players=2')) {
-      return Promise.resolve(
-        jsonResponse({
-          scenarios: [
-            {
-              id: 'solo-map',
-              name: 'Solo Map',
-              width: 36,
-              castles: [[castle]],
-            },
-          ],
-        }),
-      )
+      const castles = [[castle]]
+      const map = { id: 'solo-map', name: 'Solo Map', width: 36, castles }
+      return Promise.resolve(jsonResponse({ scenarios: [map] }))
     }
     if (query.includes('players=3')) {
       return new Promise((resolve) => {
@@ -311,7 +304,8 @@ it('handles 503 server wake wait and picker closing before background catalogues
   view.activate(view.open)
   await flushAsync(100)
   expect(screen.getByText('Waiting for the dedicated server…')).toBeTruthy()
-  await flushAsync(5000)
+  await reachLimit(limits, 750, 1500)
+  await flushAsync()
   expect(chosenMap('Solo Map')).toBeTruthy()
 
   view.activate(mapButton())
@@ -320,7 +314,8 @@ it('handles 503 server wake wait and picker closing before background catalogues
   await choosePlayers(view.root, '3')
   await flushAsync(1000)
   resolveSlow(jsonResponse({ scenarios: sampleScenarios(3) }))
-  await flushAsync(1000)
+  await reachLimit(limits, 750)
+  await flushAsync()
   expect(picker.open).toBe(false)
   expect(mapsNotice()).toBeNull()
 

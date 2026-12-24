@@ -29,8 +29,25 @@ export interface BattleUnit extends BattlePoint {
   readonly canMeleeAt?: boolean
 }
 
+export interface BattleTarget extends BattleUnit {
+  readonly cells?: readonly BattlePoint[]
+}
+
+export interface BattleCamera {
+  readonly sequence?: number
+  readonly active?: boolean
+  readonly kind?: string
+  readonly label?: string
+  readonly actor?: BattleTarget | null
+  readonly targets?: readonly BattleTarget[]
+  readonly destination?: BattlePoint
+  readonly path?: readonly BattlePoint[]
+  readonly previewPath?: readonly BattlePoint[]
+}
+
 export interface ActiveBattleUnit {
   readonly id?: number
+  readonly name?: string
   readonly key?: string
   readonly controlled?: boolean
   readonly canHealOrBuff?: boolean
@@ -62,7 +79,7 @@ export interface BattleState extends BattlePhaseState {
   readonly creatureSpellName?: string
   readonly creatureSpellTargeting?: boolean
   readonly focus?: BattlePoint
-  readonly battleCamera?: { readonly active?: boolean }
+  readonly battleCamera?: BattleCamera
 }
 
 export type NativeCommand = (action: number, value: number) => void
