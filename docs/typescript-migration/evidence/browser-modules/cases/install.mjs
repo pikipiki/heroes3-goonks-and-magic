@@ -105,7 +105,7 @@ export async function prepare() {
 }
 
 function play(_module, seed, address) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   speak(random)
   localStorage.clear()

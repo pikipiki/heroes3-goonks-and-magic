@@ -90,7 +90,7 @@ function addIcon(stage, index) {
 }
 
 function play(module, seed, address) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   speak(random)
   const atlases = [undefined, { name: 'first' }, { name: 'second' }]

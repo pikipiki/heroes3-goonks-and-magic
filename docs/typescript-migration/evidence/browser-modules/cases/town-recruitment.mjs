@@ -32,7 +32,7 @@ function drawState({ next, pick }) {
 }
 
 function play(module, seed) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   speak(random)
   const markup = next(9) ? '<div class="mobile-play"></div>' : ''

@@ -67,7 +67,7 @@ function drawAtlasIds({ next, pick }) {
 }
 
 function play(module, seed) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   return playScreen(
     '',

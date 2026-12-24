@@ -21,7 +21,7 @@ const keepFailure = (random) =>
   random.next(4) || localStorage.setItem('heroes-goonk.storage-failed', 'true')
 
 function play(_module, seed, address) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   speak(random)
   localStorage.clear()

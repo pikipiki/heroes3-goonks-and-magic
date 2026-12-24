@@ -35,7 +35,7 @@ const points = [
 ]
 
 function play(module, seed, address) {
-  const random = createRandom(seed * 2654435)
+  const random = createRandom(seed)
   const { next, pick } = random
   return playScreen('', async ({ stage, journal }) => {
     const draw = () => ({

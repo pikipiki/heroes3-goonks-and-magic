@@ -1059,6 +1059,6 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 ### 24 décembre 2026 : P04-l, ville, dialogues, installation et vue verticale
 
 - **Delta :** treize modules TypeScript. Quinze modules servis naissent du découpage. `town/building-art` reste en `.mjs`, car un outil le génère à partir des archives du jeu.
-- **Validations :** 13 comparaisons sans écart avec l’outil corrigé de la réunion, 100 % de couverture, types et lint verts. Vitest entier sur le serveur : 2 474 réussis, et 8 tests bloqués par la charge qui passent relancés seuls.
+- **Validations :** 13 comparaisons sans écart avec l’outil corrigé et le générateur d’entrées de la réunion, 100 % de couverture, types et lint verts. Vitest entier sur le serveur : 2 474 réussis, et 8 tests bloqués par la charge qui passent relancés seuls.
 - **Reste :** contrôle complet GitHub, vrai moteur et iPhone. Si l’autre partie du lot apporte `boot-screen.mts`, supprimer `src/browser/boot-screen.d.mts` à la réunion. Le nombre de modules couverts attendu passe à 380 et doit être recompté avec la partie B.
 - **Prochaine action :** relire `quality/agent-lot8-a-20261224`, la réunir avec la partie B, puis lancer le contrôle complet avec `source127`.
