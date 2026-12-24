@@ -885,3 +885,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Contenu :** seize modules P04-c, P04-d et P04-e, réunis sur le deuxième lot. 351 modules mesurés.
 - **Contrôles sur le Mac :** comparaisons sans écart, types, lint, 983 tests Node.
 - **Prochaine action :** contrôle complet après la publication du deuxième lot. Branche `quality/lot-3-20261224`.
+
+### Correction du test du conseil, 24 décembre 2026 à 3 h 20
+
+- **Échec :** la mesure de couverture de `51487333097` s’arrête sur une erreur du test ajouté par `50f87257`. Il remettait dans la page un bouton déjà retiré, alors que la branche `if(advice)` n’existe plus dans la version commune.
+- **Correction :** retour au test de `b13e7d20`. Aucun code du jeu modifié.
+- **Premier lot :** `23a07a33` est en ligne, publication `51485167144`, vrai démarrage vérifié jusqu’à la carte.
+- **Prochaine action :** relire le contrôle complet du deuxième lot, puis publier.
