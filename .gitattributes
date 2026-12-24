@@ -69,8 +69,10 @@ web/battle-floor.mjs linguist-generated
 web/battle-guidance.mjs linguist-generated
 web/battle-inspection.mjs linguist-generated
 web/battle-instruction.mjs linguist-generated
+web/battle-marks.mjs linguist-generated
 web/battle-panel.mjs linguist-generated
 web/battle-phase.mjs linguist-generated
+web/battle-point-choice.mjs linguist-generated
 web/battle-preferences.mjs linguist-generated
 web/battle-result.mjs linguist-generated
 web/battle-scene-actions.mjs linguist-generated
@@ -293,7 +295,10 @@ web/scenario-preview.mjs linguist-generated
 web/scenario-title.mjs linguist-generated
 web/scene-action.mjs linguist-generated
 web/scene-actions.mjs linguist-generated
+web/scene-camera.mjs linguist-generated
 web/scene-controls.mjs linguist-generated
+web/scene-gestures.mjs linguist-generated
+web/scene-overview.mjs linguist-generated
 web/scene-region.mjs linguist-generated
 web/scene-texts.mjs linguist-generated
 web/screen-orders.mjs linguist-generated

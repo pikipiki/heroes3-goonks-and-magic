@@ -1425,6 +1425,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-marks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-camera.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-panel.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-shown-unit.dom.test.mjs",
@@ -1434,6 +1440,12 @@
   "src/browser/battle-phase.mts": {
     "control": "emitted",
     "evidence": "tests/battle-phase.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-point-choice.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-point-choice.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2769,9 +2781,27 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/scene-camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-camera.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/scene-controls.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scene-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-gestures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-gestures.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-overview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-camera.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3671,6 +3701,11 @@
   "tests/quality/battle-player-fixtures.mjs": {
     "evidence": "tests/quality/mobile-battle-blur-move.dom.test.mjs:3 (import); tests/quality/mobile-battle-command-guards.dom.test.mjs:9 (import); tests/quality/mobile-battle-confirmation.dom.test.mjs:11 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/battle-point-choice.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/battle-presentation.test.mjs": {
@@ -5636,8 +5671,18 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/scene-camera.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scene-controls.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scene-gestures.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -6967,6 +7012,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-marks.mjs": {
+    "evidence": "src/browser/battle-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-panel.mjs": {
     "evidence": "src/browser/battle-panel.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6974,6 +7024,11 @@
   },
   "web/battle-phase.mjs": {
     "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-point-choice.mjs": {
+    "evidence": "src/browser/battle-point-choice.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8092,8 +8147,23 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/scene-camera.mjs": {
+    "evidence": "src/browser/scene-camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/scene-controls.mjs": {
     "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scene-gestures.mjs": {
+    "evidence": "src/browser/scene-gestures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scene-overview.mjs": {
+    "evidence": "src/browser/scene-overview.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

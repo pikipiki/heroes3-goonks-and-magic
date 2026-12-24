@@ -22,7 +22,11 @@ import {canInspectBattle,inspectionUnits,battleInspectionMarkup} from './battle-
 import {mapTwoClicks} from './map-click-preferences.mjs';
 import {createCaveBuilder} from './cave-builder.mjs';
 import {defaultBattleView,battleOneClick} from './battle-preferences.mjs';
-import {paintSiegeTargets} from './battle-siege.mjs';
+import {chooseBattlePoint} from './battle-point-choice.mjs';
+import {connectSceneGestures} from './scene-gestures.mjs';
+import {createDetailCamera,followTarget,limitZoom,mapZoom} from './scene-camera.mjs';
+import {paintBattleMarks,paintBattlePreviews} from './battle-marks.mjs';
+import {paintMapPicture,paintScene,paintTownPicture} from './scene-overview.mjs';
 import {createBattleResult} from './battle-result.mjs';
 import {sceneActionMarkup,wordingFor} from './scene-action.mjs';
 import {sceneActionsMarkup} from './scene-actions.mjs';
@@ -31,7 +35,6 @@ import {paintVerticalBattle,resetVerticalBattle} from './battle-vertical.mjs';
 import {standardizeBackButtons,normalizeReturnControls} from './back-buttons.mjs';
 import {createTownServices} from './town-services.mjs';
 import {createDialogPresentation} from './dialog-presentation.mjs';
-import {plainGameText} from './game-text.mjs';
 import {deleteSoloAutosave} from './runtime-scheduling.mjs';
 import {isVisibleScenario,savedGameTitle,scenarioTitle,selectionTitle,writeSelectionTitle} from './scenario-title.mjs';
 import {createOnlineLogin} from './online-login.mjs';
@@ -47,10 +50,10 @@ import {createArmyUpgrades} from './army-upgrades.mjs';
 import {createHeroEquipment} from './hero-equipment.mjs';
 import {createMithrilEnhancements} from './mithril-enhancements.mjs';
 import {createHeroExchange} from './hero-exchange.mjs';
-import {canCancelSpell,createSpellTargetingRecovery,spellTargetCell} from './spell-targeting.mjs';
+import {canCancelSpell,createSpellTargetingRecovery} from './spell-targeting.mjs';
 import {watchHeroMovement} from './hero-movement.mjs';
 import {createMenuLaunch,restartLaunchURL} from './menu-launch.mjs';
-import {touchGeometry,sameTouchGeometry,localPointer} from './touch-geometry.mjs';
+import {touchGeometry} from './touch-geometry.mjs';
 import {createLobbyOptions} from './lobby-options.mjs';
 import {createWogOptions} from './wog-options.mjs';
 import {getLanguage,translate} from './i18n.mjs';
@@ -66,23 +69,21 @@ import {createRecruitmentBatch} from './recruitment-batch.mjs';
 import {createCanvasSizer} from './mobile-render.mjs';
 import {createNativeFort} from './town-recruitment.mjs';
 import {protectBattleControls} from './battle-controls.mjs';
-import {paintBattleFloor} from './battle-floor.mjs';
-import {createBattleDirector,paintBattleAction} from './battle-director.mjs';
-import {battleGuidance,paintActiveCreature,paintShotTargets,paintMeleeTargets,paintSpellTargets,paintSelectedTile} from './battle-guidance.mjs';
-import {createBattleDualView,fitBattleDetail} from './battle-dual-view.mjs';
+import {createBattleDirector} from './battle-director.mjs';
+import {battleGuidance} from './battle-guidance.mjs';
+import {createBattleDualView} from './battle-dual-view.mjs';
 import {createCreaturePresentation} from './creature-presentation.mjs';
-import {paintMapOverview} from './map-overview.mjs';
 import {connectOverviewControls} from './map-overview-controls.mjs';
 import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay,editingViewport} from './mobile-viewport.mjs';
 import {createMobileTavern} from './mobile-tavern.mjs';
 import {renderResources} from './resources.mjs';
-import {createTownPortrait,isGoonkTown,supportsTownPortrait,eighthTownRecruitment} from './town-portrait.mjs';
+import {createTownPortrait,supportsTownPortrait} from './town-portrait.mjs';
 import {createTownBuildingMenu} from './town-building-menu.mjs';
 import {battleCapabilities,battleTeamCapabilities} from './battle-phase.mjs';
 import {bindPress,protectTouchClicks} from './mobile-press.mjs';
-import {fitNativeBattle,nativeBattleClose,paintMovementRange,paintBattleGrid,battleFocus,drawUnit,BATTLE_HEX_VERTICES} from './battle-scene.mjs';
+import {fitNativeBattle,nativeBattleClose,battleFocus} from './battle-scene.mjs';
 import {installAutosave} from './autosave.mjs';
-import {fitRegion,fitTown,scenePoint,mapDrag,battleHex} from './mobile-layout.mjs';
+import {fitRegion,fitTown,scenePoint,mapDrag} from './mobile-layout.mjs';
 import {isMobileLayout} from './mobile-render.mjs';
 isMobileLayout();
 const homeMenu = '<h1>Le royaume des Goonks</h1><p>Une aventure au bout des doigts.<br>Explore, construis et mène tes peluches au combat.</p><button class="primary" data-action="'+orderCodes.openNewGame+'">Nouvelle aventure</button><button data-action="'+orderCodes.openSavedGames+'">Charger une partie</button><button data-action="'+orderCodes.openCampaigns+'">Mode campagne</button>';
@@ -147,7 +148,7 @@ function mount(){
  const battleControls=protectBattleControls(root);
  let pendingAuto=null,deletingSoloAutosave=false;
  const battlePanelView=createBattlePanel({panel:battlePanel,team:battleTeamActions,scene,selection:battleSelection,subtitle:unitSub,subtitleMount:unitSubMount,stats:unitStats,statsMount:unitStatsMount});
- let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,region,lastFrame=0,selectedPoint=null,gesture=null,initialDistance=0,sheetKind='',armySelection=null,armySignature='',armyReceipt=null,armyFocus=null,splitAmount=0,pointers=new Map(),previousFocus,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,townWhole=false,townPortraitEnabled=true,detailReturn='';
+ let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,selectedPoint=null,sheetKind='',armySelection=null,armySignature='',armyReceipt=null,armyFocus=null,splitAmount=0,previousFocus,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,townWhole=false,townPortraitEnabled=true,detailReturn='';
  const effectiveBattle=()=>pendingAuto===true?{...state,autoCombat:true}:state;
  const feedback=createActionFeedback(root);
  const loadingState=createLoadingState(root);
@@ -182,11 +183,10 @@ function mount(){
  };
  const spellRecovery=createSpellTargetingRecovery({command:(action,value=0)=>{if(action===orderCodes.setAutoCombat)autocombat.request(state,!!value);else if(action===orderCodes.waitInBattle||action===orderCodes.defendInBattle)battleStance(action);else command(action,value);},onChange:()=>{renderBattlePanel();controls();},onError:message=>notify(message)});
  let noticeEnd=Infinity;
- setInterval(()=>{spellRecovery.update(state);autocombat.update(state);if(Date.now()>=noticeEnd)toastMount.hide();},250);
+ setInterval(()=>{spellRecovery.update(state);autocombat.update(state);if(Date.now()>=noticeEnd)toastMount.hide();if(heldPopup&&Date.now()>=heldPopup.end){const {point}=heldPopup;heldPopup=null;if(point===openPopup)pointer(point,3);}},250);
  const cancelSpell=(action=null,value=0)=>{selectedPoint=null;battleMove=false;if(sheetKind)closeSheet();return spellRecovery.request(state,action,value);};
- let openPopup=null;
+ const popupDuration=1700;let openPopup=null,heldPopup=null;
  const pointer=(point,action=0)=>{
-  if(action===3&&point!==openPopup)return;
   if(action===2&&openPopup)sendPointer(openPopup,3);
   if(action===2)openPopup=point;
   if(action===3)openPopup=null;
@@ -196,7 +196,7 @@ function mount(){
  const mapPan=createMapPan(panMap);
  const notify=(text,duration=2800)=>{toastMount.show();toast.textContent=text;noticeEnd=Date.now()+duration;};
  window.addEventListener('goonk-notice',event=>{notify(event.detail,Infinity);});
- const director=createBattleDirector(),cameraMotion=matchMedia('(prefers-reduced-motion: reduce)');let battleDetailScale=1,battleSession=false;
+ const director=createBattleDirector(),cameraMotion=matchMedia('(prefers-reduced-motion: reduce)');let battleSession=false;const frameDetail=createDetailCamera();
  let portraitVertical=false,verticalCommand=false,verticalGeometry=null;
  const verticalActive=()=>state.mode==='battle'&&rootSize.width<rootSize.height&&portraitVertical;
  const orientedBattleView=()=>rootSize.width<rootSize.height?'whole':battleView;
@@ -381,7 +381,7 @@ function mount(){
   if(!needed&&sceneMount.mounted){resetGestures();sceneSize.release(scene);layout=null;}
   sceneMount.toggle(needed);
  }
- function resetGestures(){touches.cancel();battleControls.cancel();mapPan.cancel();for(const id of pointers.keys()){try{if(scene.hasPointerCapture(id))scene.releasePointerCapture(id);}catch{}}pointers.clear();gesture=null;initialDistance=0;selectedPoint=null;layout=null;paintedGeometry=null;}
+ function resetGestures(){touches.cancel();battleControls.cancel();mapPan.cancel();gestures.release();selectedPoint=null;layout=null;paintedGeometry=null;}
  function paintPortraitBattle(tracking){
   const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return false;
   const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));ctx.setTransform(pixels.x,0,0,pixels.y,0,0);
@@ -500,23 +500,6 @@ function mount(){
  }
  window.addEventListener('goonk-battle-loss-preference',()=>{if(state.mode==='battle')renderBattlePanel();});
  window.addEventListener('storage',event=>{if(event.key==='heroes-goonk.battle-loss-estimates'&&state.mode==='battle')renderBattlePanel();});
- function paintBattlePreviews(){
-  const units=state.battleUnits||[],{atlas,cells:atlasIds}=battlePictures();
-  const selected=selectedPoint&&units.find(unit=>Math.hypot(unit.x-selectedPoint.x,unit.y-selectedPoint.y)<16);
-  const active=selected||units.find(unit=>unit.stackId===state.activeStack)
-   ||units.find(unit=>unit.id===state.activeUnit?.id)||units.find(unit=>!unit.enemy);
-  const detail=battlePanel.querySelector('#battle-creature-detail').getContext('2d');
-  detail.clearRect(0,0,128,128);
-  if(active)drawUnit(detail,active,atlas,atlasIds,64,64,124);
-
-  for(const canvas of root.querySelectorAll('[data-unit-preview]')){
-   const [unitX,unitY]=canvas.dataset.unitPreview.split(',').map(Number);
-   const preview=units.find(unit=>unit.x===unitX&&unit.y===unitY);
-   const context=canvas.getContext('2d');
-   context.clearRect(0,0,90,90);
-   if(preview)drawUnit(context,preview,atlas,atlasIds,45,45,88);
-  }
- }
  root.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;if(button.dataset.heroIndex!==undefined){selectedPoint=null;focus=null;resetGestures();command(orderCodes.selectHero,Number(button.dataset.heroIndex));return;}if(button.dataset.heroScroll!==undefined){const list=nav.querySelector('.hero-movement-list');list?.scrollBy({left:Number(button.dataset.heroScroll)*list.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}if(button.dataset.campaign!==undefined){command(orderCodes.chooseCampaign,Number(button.dataset.campaign));return;}if(button.dataset.action){command(Number(button.dataset.action));return;}const ui=button.dataset.ui;if(ui==='target-picker-back'){closeBattleTargets();return;}if(ui==='target-picker-confirm'){const value=nav.querySelector('[data-target-select]')?.value;closeBattleTargets();if(value){const [x,y]=value.split(',').map(Number);if(state.tacticsMode){selectedPoint=null;focus={x,y};pointer({x,y},1);return;}selectBattlePoint({x,y});}return;}if(ui==='restart-launch'&&launch.pending?.failed){button.disabled=true;location.assign(restartLaunchURL(location.href,launch.pending.action));return;}
 
   if(ui==='battle-inspect'){if(canInspectBattle(state))showBattleInspection();return;}
@@ -576,7 +559,7 @@ function mount(){
   if(ui==='hero-mobile'){heroEquipment.showMobile();return;}if(ui==='hero-back'){heroEquipment.showMobile();return;}
   if(['heroes','towns','build','army'].includes(ui))return showList(ui);
   if(ui==='confirm-recruit'){if(!state.turn)return;const u=state.recruitUnit,amount=Number(root.querySelector('#recruit-number').value);if(!u||!Number.isInteger(amount)||amount<1||amount>state.recruitMaximum){notify('Choisis une quantité entre 1 et '+state.recruitMaximum);return;}recruitment.begin({id:u.id,name:u.name,amount,before:troopCount(townArmy,u.id)});command(orderCodes.setRecruitAmount,amount);command(orderCodes.confirmRecruitment);return;}if(ui==='max-recruit'){command(orderCodes.setRecruitAmount,state.recruitMaximum||0);return;}if(ui==='cancel-recruit'){recruitment.forget();command(orderCodes.closeRecruitment);return;}
-  if(ui==='presentation-back'){command(orderCodes.closeCreature);return;}if(ui==='close-sheet')return closeSheet();if(ui==='zoom-in'){zoom=Math.min(4,zoom*1.25);return;}if(ui==='zoom-out'){zoom=Math.max(.5,zoom/1.25);return;}
+  if(ui==='presentation-back'){command(orderCodes.closeCreature);return;}if(ui==='close-sheet')return closeSheet();if(ui==='zoom-in'){zoom=limitZoom(zoom*1.25);return;}if(ui==='zoom-out'){zoom=limitZoom(zoom/1.25);return;}
   if(ui==='wait'||ui==='defend'){
    const action=ui==='wait'?orderCodes.waitInBattle:orderCodes.defendInBattle;
    if(canCancelSpell(state))cancelSpell(action);else battleStance(action);
@@ -616,46 +599,67 @@ function mount(){
  function quickBattleOrder(point,hex,action,time){
   quickOrderUntil=time+600;director.confirm(state,point);selectedPoint=null;controls();command(orderCodes.aimSpell,action,hex);
  }
- function selectBattlePoint(point){const time=Date.now();if(spellRecovery.pending||time<quickOrderUntil)return;if(point.y<86||point.y>558||point.x<58||point.x>742){if(!state.spellTargeting)pointer(point,1);return;}if(!battleCapabilities(effectiveBattle()).move)return;const unit=(state.battleUnits||[]).find(u=>(verticalActive()?Math.hypot(u.x-point.x,u.y-point.y)<22:Math.abs(u.x-point.x)<25&&point.y>=u.y-58&&point.y<=u.y+16));if(state.spellTargeting){
-   const cell=spellTargetCell(state,unit||point);
-   selectedPoint=cell?{x:cell.x,y:cell.y}:null;
-   battleMove=false;
-   if(cell?.spellTarget===true&&Number.isInteger(cell.hex)){
-    quickBattleOrder(cell,cell.hex,3,time);
-    return;
-   }
-   if(!cell){notify('This spell cannot target that unit or hex.');}
-   renderBattlePanel();controls();return;
-  }if(state.tacticsMode&&unit){if(!unit.enemy)pointer({x:unit.x,y:unit.y},1);return;}const previousPoint=battleMove?selectedPoint:null;selectedPoint=unit?{x:unit.x,y:unit.y}:battleHex(point);const cell=(state.battleCells||[]).find(c=>c.x===selectedPoint.x&&c.y===selectedPoint.y);if(unit?.enemy&&!cell?.actionLabel&&unit.canShootAt===false&&unit.canMeleeAt===false){selectedPoint=null;notify('Target out of range. Move closer before attacking.');return;}if(!unit&&cell&&!cell.reachable&&!cell.actionLabel){selectedPoint=null;notify('Cette case est hors de portée ou bloquée.');return;}
-  const attackingWall=cell?.siegeTarget&&cell.actionLabel==='Attack';
-  battleMove=!attackingWall&&(!unit||unit.stackId===state.activeStack);
-  const confirmingMove=previousPoint&&previousPoint.x===selectedPoint.x&&previousPoint.y===selectedPoint.y;
-  const action=contextualBattleAction(state,selectedPoint);
-  if(action.enabled&&(!battleMove||battleOneClick()||confirmingMove)){quickBattleOrder(selectedPoint,action.hex,4,time);return;}
-  pointer(selectedPoint,0);renderBattlePanel();controls();}
- const sceneContact=event=>sameTouchGeometry(scene,paintedGeometry)?localPointer(scene,event):null;
- scene.addEventListener('pointerdown',event=>{event.preventDefault();if(verticalActive())paintPortraitBattle();if(state.mode==='battle'&&dualBattle.active&&state.battleCamera?.active)return;if(pointers.size>=2)return;const local=sceneContact(event);if(!local)return;scene.setPointerCapture(event.pointerId);pointers.set(event.pointerId,{x:local.x,y:local.y});if(pointers.size===2){const [a,b]=[...pointers.values()];initialDistance=Math.hypot(a.x-b.x,a.y-b.y);gesture=null;return;}gesture={startX:local.x,startY:local.y,x:local.x,y:local.y,time:Date.now(),moved:false,geometry:touchGeometry(scene)};});
- scene.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId))return;const local=sceneContact(event);if(!local){resetGestures();return;}pointers.set(event.pointerId,{x:local.x,y:local.y});if(pointers.size===2){if(state.mode==='battle')return;const [a,b]=[...pointers.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);if(initialDistance>0)zoom=Math.max(.5,Math.min(4,zoom*distance/initialDistance));initialDistance=distance;return;}if(verticalActive()){if(gesture)gesture.moved ||= Math.hypot(local.x-gesture.startX,local.y-gesture.startY)>9;return;}if(!gesture||!layout)return;const dx=local.x-gesture.x,dy=local.y-gesture.y;gesture.moved ||= Math.hypot(local.x-gesture.startX,local.y-gesture.startY)>9;gesture.x=local.x;gesture.y=local.y;if(gesture.moved){if(state.mode==='map')(()=>{const d=mapDrag(dx,dy,layout.scale);mapPan.add(d.x,d.y);})();else if((state.mode!=='town'||!townWhole)&&(state.mode!=='battle'||(!state.battleCamera?.active&&(dualBattle.active||nativeBattleClose(scene.clientWidth,scene.clientHeight,orientedBattleView()))))){focus={x:(focus?.x??layout.x+layout.w/2)-dx/layout.scale,y:(focus?.y??layout.y+layout.h/2)-dy/layout.scale};if(state.mode==='battle'){battleCamera={...focus};director.explore(focus);}}}});
- scene.addEventListener('pointerup',event=>{if(!pointers.delete(event.pointerId))return;initialDistance=0;if(!gesture||!layout||!sameTouchGeometry(scene,gesture.geometry)){resetGestures();return;}const local=sceneContact(event);if(!local){resetGestures();return;}const g=gesture;gesture=null;if(g.moved){return;}let point=verticalActive()&&verticalGeometry?(verticalGeometry.pick(local)||verticalGeometry.unproject(local)):scenePoint(local.x,local.y,layout);if(!point)return;if(Date.now()-g.time>550){if(state.mode==='map')selectedPoint=null;pointer(point,2);setTimeout(()=>pointer(point,3),1700);return;}if(state.mode==='battle'){if(!dualBattle.active)selectBattlePoint(point);}else if(state.mode==='map'){if(!state.turn)return;const confirm=mapTwoClicks()&&selectedPoint&&Math.hypot(selectedPoint.x-point.x,selectedPoint.y-point.y)<16;
-   selectedPoint=point;heroMove.forget();
-   if(confirm&&state.hasPath){selectedPoint=null;command(orderCodes.moveHero);}
-   else{if(!mapTwoClicks()||confirm)heroMove.begin({heroId:state.heroId});if(!confirm)pointer(point,4);}}else{if(state.mode==='town'&&newTownBuilding?.rect){const r=newTownBuilding.rect;if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h)clearNewBuilding();}pointer(point,1);}});
- window.addEventListener('goonk-second-touch',()=>{if(gesture)gesture.moved=true;});
- scene.addEventListener('pointercancel',event=>{if(pointers.delete(event.pointerId)){gesture=null;initialDistance=0;}});
+ function selectBattlePoint(point){
+  const time=Date.now();if(spellRecovery.pending||time<quickOrderUntil)return;
+  const choice=chooseBattlePoint({state,capabilities:battleCapabilities(effectiveBattle()),point,previous:battleMove?selectedPoint:null,vertical:verticalActive(),oneClick:battleOneClick()});
+  if(choice.kind==='ignored')return;
+  if(choice.kind==='pressed'){pointer(choice.point,1);return;}
+  if(choice.kind==='refused'){selectedPoint=null;notify(choice.notice);return;}
+  selectedPoint=choice.point;battleMove=!!choice.moving;
+  if(choice.kind==='ordered'){quickBattleOrder(choice.point,choice.hex,choice.order==='spell'?3:4,time);return;}
+  if(choice.notice)notify(choice.notice);
+  if(choice.kind==='selected')pointer(selectedPoint,0);
+  renderBattlePanel();controls();
+ }
+ function dragScene(dx,dy){
+  if(state.mode==='map'){const d=mapDrag(dx,dy,layout.scale);mapPan.add(d.x,d.y);return;}
+  if(state.mode==='town'&&townWhole)return;
+  if(state.mode==='battle'&&(state.battleCamera?.active||!dualBattle.active&&!nativeBattleClose(scene.clientWidth,scene.clientHeight,orientedBattleView())))return;
+  focus={x:(focus?.x??layout.x+layout.w/2)-dx/layout.scale,y:(focus?.y??layout.y+layout.h/2)-dy/layout.scale};
+  if(state.mode==='battle'){battleCamera={...focus};director.explore(focus);}
+ }
+ function tapMap(point){
+  if(!state.turn)return;
+  const twoClicks=mapTwoClicks(),confirm=twoClicks&&selectedPoint&&Math.hypot(selectedPoint.x-point.x,selectedPoint.y-point.y)<16;
+  selectedPoint=point;heroMove.forget();
+  if(confirm&&state.hasPath){selectedPoint=null;command(orderCodes.moveHero);return;}
+  if(!twoClicks||confirm)heroMove.begin({heroId:state.heroId});
+  if(!confirm)pointer(point,4);
+ }
+ function tapScene(local,held){
+  const point=verticalActive()&&verticalGeometry?(verticalGeometry.pick(local)||verticalGeometry.unproject(local)):scenePoint(local.x,local.y,layout);
+  if(!point)return;
+  if(held){if(state.mode==='map')selectedPoint=null;pointer(point,2);heldPopup={point,end:Date.now()+popupDuration};return;}
+  if(state.mode==='battle'){if(!dualBattle.active)selectBattlePoint(point);return;}
+  if(state.mode==='map'){tapMap(point);return;}
+  const built=newTownBuilding?.rect;
+  if(state.mode==='town'&&built&&point.x>=built.x&&point.x<=built.x+built.w&&point.y>=built.y&&point.y<=built.y+built.h)clearNewBuilding();
+  pointer(point,1);
+ }
+ const gestures=connectSceneGestures({scene,getPaintedGeometry:()=>paintedGeometry,isPainted:()=>!!layout,
+  acceptsTouch:()=>{if(verticalActive())paintPortraitBattle();return!(state.mode==='battle'&&dualBattle.active&&state.battleCamera?.active);},
+  canPinch:()=>state.mode!=='battle',canDrag:()=>!verticalActive(),
+  onPinch:(distance,previous)=>{zoom=limitZoom(zoom*distance/previous);},onDrag:dragScene,onTap:tapScene,onLost:resetGestures});
  connectOverviewControls({overview,getState:()=>state,getLayout:()=>layout,
   onCenter:point=>{mapPan.cancel();focus=null;selectedPoint=null;pointer(point,5);},
   onInspect:point=>pointer(point,2),
   onTownFocus:point=>{townWhole=false;focus=point;}});
- function frame(time){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(root.dataset.uiLoading!=='true'&&state.windowToken!==undefined&&shownWindowToken()!==undefined&&state.windowToken!==shownWindowToken())return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}lastFrame=time;const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
+ function frame(){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(root.dataset.uiLoading!=='true'&&state.windowToken!==undefined&&shownWindowToken()!==undefined&&state.windowToken!==shownWindowToken())return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
 
   ctx.setTransform(pixels.x,0,0,pixels.y,0,0);if(portraitTown.paint(ctx,w,h,state,townPortraitEnabled)){layout=null;overviewMount.hide();return;}
   syncCenterButton();
-  if(verticalActive()){if(paintPortraitBattle(tracking)){syncBattleView();paintBattlePreviews();return;}ctx.fillStyle='#26351b';ctx.fillRect(0,0,w,h);layout=null;return;}
-  region=sceneRegion(state);let z=zoom;if(state.mode==='map'){const base=Math.min(w/region.w,h/region.h);const scale=rootSize.width>rootSize.height?Math.max(w/region.w,h/region.h):Math.min(1.4,Math.max(.8,Math.min(w/320,h/420)));z=zoom*scale/base;}if(state.mode==='battle'){const isZoomed=dualBattle.active||orientedBattleView()==='close';const target=((isZoomed||tracking.kind)?tracking.focus:battleFocus(state,focus,battleCamera));if(!battleCamera)battleCamera={...target};else{const factor=cameraMotion.matches?1:.28;battleCamera.x+=(target.x-battleCamera.x)*factor;battleCamera.y+=(target.y-battleCamera.y)*factor;}}layout=state.mode==='battle'?((dualBattle.active||orientedBattleView()==='close')?(()=>{const next=fitBattleDetail(w,h,battleCamera,tracking.points);battleDetailScale+=(next.scale-battleDetailScale)*(cameraMotion.matches?1:.18);return fitBattleDetail(w,h,battleCamera,tracking.points,battleDetailScale);})():fitNativeBattle(w,h,battleCamera,orientedBattleView())):state.mode==='town'?fitTown(w,h,focus,townWhole):fitRegion(w,h,region,z,focus);ctx.setTransform(pixels.x,0,0,pixels.y,0,0);ctx.clearRect(0,0,w,h);const sx=original.width/800,sy=original.height/600;ctx.drawImage(original,layout.x*sx,layout.y*sy,layout.w*sx,layout.h*sy,layout.dx,layout.dy,layout.w*layout.scale,layout.h*layout.scale);
-  if(state.mode==='map'){overviewMount.toggle(!!state.mapOverview);if(overviewMount.mounted){if(overview.width!==240||overview.height!==240){overview.width=240;overview.height=240;}paintMapOverview(overviewCtx,original,state.mapOverview,layout);}}
-  if(state.mode==='town'){overviewMount.show();if(overview.width!==240||overview.height!==112){overview.width=240;overview.height=112;}overviewCtx.drawImage(original,0,0,800*sx,374*sy,0,0,240,112);overviewCtx.strokeStyle='#ffec9e';overviewCtx.lineWidth=3;overviewCtx.strokeRect(layout.x/800*240,layout.y/374*112,layout.w/800*240,layout.h/374*112);}
+  if(verticalActive()){if(paintPortraitBattle(tracking)){syncBattleView();paintBattlePreviews(root,state,selectedPoint);return;}ctx.fillStyle='#26351b';ctx.fillRect(0,0,w,h);layout=null;return;}
+  const size={width:w,height:h},detailed=dualBattle.active||orientedBattleView()==='close';
+  if(state.mode==='battle'){
+   battleCamera=followTarget(battleCamera,detailed||tracking.kind?tracking.focus:battleFocus(state,focus,battleCamera),cameraMotion.matches);
+   layout=detailed?frameDetail(size,battleCamera,tracking.points,cameraMotion.matches):fitNativeBattle(w,h,battleCamera,orientedBattleView());
+  }else if(state.mode==='town')layout=fitTown(w,h,focus,townWhole);
+  else{const region=sceneRegion(state);layout=fitRegion(w,h,region,state.mode==='map'?mapZoom(size,region,zoom,rootSize.width>rootSize.height):zoom,focus);}
+  ctx.setTransform(pixels.x,0,0,pixels.y,0,0);ctx.clearRect(0,0,w,h);paintScene(ctx,original,layout);
+  if(state.mode==='map'){overviewMount.toggle(!!state.mapOverview);if(overviewMount.mounted)paintMapPicture(overviewCtx,original,state.mapOverview,layout);}
+  if(state.mode==='town'){overviewMount.show();paintTownPicture(overviewCtx,original,layout);}
   paintedGeometry=touchGeometry(scene);
-  if(state.mode==='battle'){if(!dualBattle.active){paintBattleFloor(ctx,state,layout);paintSiegeTargets(ctx,state,p=>({x:layout.dx+(p.x-layout.x)*layout.scale,y:layout.dy+(p.y-layout.y)*layout.scale}));const guidance=battleGuidance(effectiveBattle());paintShotTargets(ctx,guidance.shotTargets,layout);paintMeleeTargets(ctx,guidance.meleeTargets,layout);paintActiveCreature(ctx,guidance,layout);if(!tracking.preview)paintBattleAction(ctx,tracking,layout);const activeSpellOrBuffTargets=[...new Set([...guidance.spellTargets,...guidance.beneficialTargets])];paintSpellTargets(ctx,activeSpellOrBuffTargets,layout);paintSpellTargets(ctx,guidance.invalidSpellTargets,layout,true);paintSelectedTile(ctx,selectedPoint,layout,state,battleMove);}paintEnemyLosses(ctx,effectiveBattle(),layout);syncBattleView();dualBattle.paint(original,layout,selectedPoint,tracking,battleMove);paintBattlePreviews();}
+  if(state.mode==='battle'){if(!dualBattle.active)paintBattleMarks(ctx,{state,effective:effectiveBattle(),layout,selected:selectedPoint,moving:battleMove,tracking});paintEnemyLosses(ctx,effectiveBattle(),layout);syncBattleView();dualBattle.paint(original,layout,selectedPoint,tracking,battleMove);paintBattlePreviews(root,state,selectedPoint);}
  }
  requestAnimationFrame(frame);
  const resize=coalesceViewportResize(()=>({width:root.clientWidth,height:root.clientHeight,sceneWidth:scene.clientWidth,sceneHeight:scene.clientHeight,top:Math.ceil((root.querySelector('.mobile-top').getBoundingClientRect().bottom-root.getBoundingClientRect().top)/4)*4}),size=>{if(state.mode==='battle')syncBattleSelection();const selected=state.mode==='battle'?selectedPoint:null;const panel=battlePanel,viewportKey=size.width+':'+size.height;if(panel._viewportKey!==viewportKey){panel._viewportKey=viewportKey;panel.scrollTop=0;panel.scrollLeft=0;}resetGestures();selectedPoint=selected;focus=state.mode==='battle'?(selected||battleCamera):null;root.style.setProperty('--mobile-top-height',size.top+'px');});

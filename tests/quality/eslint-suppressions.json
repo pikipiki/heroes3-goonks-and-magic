@@ -3283,11 +3283,8 @@
     }
   },
   "web/mobile.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
-      "count": 62
+      "count": 49
     },
     "max-lines": {
       "count": 1

@@ -280,12 +280,28 @@ it('opens and closes native map inspection without sending a move order', async 
   expect(pointer.mock.calls.map((call) => call[2])).toEqual([2])
   vi.advanceTimersByTime(1699)
   expect(pointer).toHaveBeenCalledTimes(1)
-  vi.advanceTimersByTime(1)
+  vi.advanceTimersByTime(250)
   expect(pointer.mock.calls.map((call) => call[2])).toEqual([2, 3])
   expect(pointer.mock.calls[0].slice(0, 2)).toEqual(
     pointer.mock.calls[1].slice(0, 2),
   )
   expect(command).not.toHaveBeenCalled()
+})
+
+it('leaves a newer inspection open when the held one ends', async () => {
+  const mapOverview = {
+    rect: { x: 600, y: 20, w: 180, h: 180 },
+    view: { x: 0, y: 0, w: 600, h: 560 },
+  }
+  sendState({ ...sampleMapState, hasPath: false, mapOverview }, env)
+  const pointer = env.runtime._vcmiMobilePointer
+  pointer.mockClear()
+  await tapMap(120, 180, 551)
+  const overview = within(root).getByRole('group', { name: /Vue d’ensemble/u })
+  await setupUser().pointer({ keys: '[MouseRight]', target: overview })
+  vi.advanceTimersByTime(2000)
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([2, 3, 2])
+  sendState({ ...sampleMapState, hasPath: false }, env)
 })
 
 it.each([120, 200])(

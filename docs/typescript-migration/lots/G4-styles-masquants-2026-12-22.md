@@ -1679,3 +1679,11 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** le salon, la liste de l’armée, les gestes et le dessin de la scène.
 - **Prochaine action :** lire le contrôle complet de la porte, puis réunir ce découpage pour la publication suivante.
 
+### Découpage de `mobile.mjs`, quatrième lot, 24 décembre 2026
+
+- **Delta :** `battle-point-choice` décide ce que fait un toucher en combat et rend une réponse nommée : ignoré, refusé, visé, choisi ou ordonné. `scene-gestures` suit les doigts et reconnaît un toucher, un appui long, un glissement et un pincement. `scene-camera` calcule le cadrage, `scene-overview` dessine la scène et la mini-carte, `battle-marks` dessine les repères de combat. `mobile.mjs` passe de 74 à 69 Ko et perd ses imports inutilisés.
+- **Minuterie retirée :** un aperçu ouvert par un appui long se ferme maintenant au prochain passage du contrôle existant, donc après 1,7 à 1,95 seconde au lieu de 1,7. Un `setTimeout` de moins.
+- **Validations :** 30 000 gestes et 18 000 dessins identiques à l’ancien code, dans six mille situations tirées au sort. 32 tests, cinq modules couverts à 100 %.
+- **Reste :** le salon et la campagne, à écrire directement en React, la liste de l’armée et les ordres des boutons.
+- **Prochaine action :** lire le contrôle complet de la porte et réunir les quatre découpages pour la publication suivante.
+

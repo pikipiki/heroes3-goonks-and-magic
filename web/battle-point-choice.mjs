@@ -1,0 +1,84 @@
+import { contextualBattleAction } from './battle-action.mjs'
+import { battleHex } from './mobile-layout.mjs'
+import { spellTargetCell } from './spell-targeting.mjs'
+const board = { left: 58, right: 742, top: 86, bottom: 558 }
+const verticalReach = 22
+const unitTouch = { side: 25, above: 58, below: 16 }
+const notices = {
+  spell: 'This spell cannot target that unit or hex.',
+  range: 'Target out of range. Move closer before attacking.',
+  blocked: 'Cette case est hors de portée ou bloquée.',
+}
+const ignored = { kind: 'ignored' }
+const isOutsideBoard = ({ x: across, y: down }) =>
+  down < board.top ||
+  down > board.bottom ||
+  across < board.left ||
+  across > board.right
+function isTouched(unit, point, vertical) {
+  if (vertical)
+    return Math.hypot(unit.x - point.x, unit.y - point.y) < verticalReach
+  return (
+    Math.abs(unit.x - point.x) < unitTouch.side &&
+    point.y >= unit.y - unitTouch.above &&
+    point.y <= unit.y + unitTouch.below
+  )
+}
+function chooseSpellPoint(state, point) {
+  const cell = spellTargetCell(state, point)
+  if (!cell) return { kind: 'aimed', point: null, notice: notices.spell }
+  const target = { x: cell.x, y: cell.y }
+  if (cell.spellTarget !== true || !Number.isInteger(cell.hex))
+    return { kind: 'aimed', point: target }
+  return {
+    kind: 'ordered',
+    order: 'spell',
+    point: target,
+    hex: cell.hex,
+    moving: false,
+  }
+}
+function refusal(unit, cell) {
+  if (cell?.actionLabel) return ''
+  if (!unit) return cell && !cell.reachable ? notices.blocked : ''
+  const unreachable =
+    unit.enemy && unit.canShootAt === false && unit.canMeleeAt === false
+  return unreachable ? notices.range : ''
+}
+function chooseUnitOrCell(view, unit, selected) {
+  const { state, previous, oneClick } = view
+  const cell = state.battleCells?.find(
+    (candidate) => candidate.x === selected.x && candidate.y === selected.y,
+  )
+  const notice = refusal(unit, cell)
+  if (notice) return { kind: 'refused', notice }
+  const attacksWall = !!cell?.siegeTarget && cell.actionLabel === 'Attack'
+  const moving = !attacksWall && (!unit || unit.stackId === state.activeStack)
+  const confirmed =
+    !!previous && previous.x === selected.x && previous.y === selected.y
+  const action = contextualBattleAction(state, selected)
+  if (!action.enabled || (moving && !oneClick && !confirmed))
+    return { kind: 'selected', point: selected, moving }
+  return {
+    kind: 'ordered',
+    order: 'action',
+    point: selected,
+    hex: action.hex,
+    moving,
+  }
+}
+export function chooseBattlePoint(view) {
+  const { state, capabilities, point, vertical } = view
+  if (isOutsideBoard(point))
+    return state.spellTargeting ? ignored : { kind: 'pressed', point }
+  if (!capabilities.move) return ignored
+  const unit = state.battleUnits?.find((candidate) =>
+    isTouched(candidate, point, vertical),
+  )
+  const place = unit && { x: unit.x, y: unit.y }
+  if (state.spellTargeting) return chooseSpellPoint(state, place ?? point)
+  if (state.tacticsMode && unit && place)
+    return unit.enemy ? ignored : { kind: 'pressed', point: place }
+  const selected = place ?? battleHex(point)
+  return selected ? chooseUnitOrCell(view, unit, selected) : ignored
+}

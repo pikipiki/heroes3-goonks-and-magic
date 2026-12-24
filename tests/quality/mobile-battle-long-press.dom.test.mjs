@@ -35,7 +35,7 @@ it('opens and releases the native battle inspection without issuing an attack', 
   expect(pointer).toHaveBeenCalledExactlyOnceWith(enemy.x, enemy.y, 2)
   vi.advanceTimersByTime(1699)
   expect(pointer).toHaveBeenCalledOnce()
-  vi.advanceTimersByTime(1)
+  vi.advanceTimersByTime(250)
   expect(pointer.mock.calls).toEqual([
     [enemy.x, enemy.y, 2],
     [enemy.x, enemy.y, 3],
@@ -54,7 +54,7 @@ it('opens and releases the native battle inspection without issuing an attack', 
   expect(pointer.mock.calls).toEqual(replaced)
   vi.advanceTimersByTime(1699)
   expect(pointer.mock.calls).toEqual(replaced)
-  vi.advanceTimersByTime(1)
+  vi.advanceTimersByTime(250)
   expect(pointer.mock.calls).toEqual([...replaced, [ally.x, ally.y, 3]])
   vi.advanceTimersByTime(3400)
   expect(pointer).toHaveBeenCalledTimes(4)
