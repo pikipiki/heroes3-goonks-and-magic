@@ -942,3 +942,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Preuve :** contrôle complet `51490306744` entièrement vert sur `e0547efe`. Seules les preuves de couverture et les fiches changent dans le commit publié.
 - **Prochaine action :** vérifier Pages, puis lire le contrôle de `quality/lot-4-20261224`.
+
+### Trois modules écrits par DeepSeek et corrigés, 24 décembre 2026
+
+- **Delta :** `map-click-preferences`, `map-settings` et `turn-notifications` passent en TypeScript.
+- **Relecture :** la première réponse est gardée telle quelle. Dans la deuxième, deux appels étaient devenus facultatifs et deux casts étaient présents. La troisième avait des erreurs de types. Ces points sont corrigés.
+- **Preuves :** comparaison avec la version publiée sans différence (306, 4 114 et 4 018 contrôles), types stricts, lint et couverture à 100 %.
+- **Reste à faire :** réunir ce lot aux modules de données suivants, puis contrôle complet.

@@ -112,6 +112,17 @@ it('uses default hidden and language callbacks for turn notifications', async ()
   expect(defaultOptsApi.pending).toBe(false)
 })
 
+it('stays silent when permission is granted without a service worker', async () => {
+  const api = createTurnNotifications({
+    storage: { getItem: () => 'true', setItem: vi.fn() },
+    notification: { permission: 'granted', requestPermission: vi.fn() },
+    serviceWorker: null,
+    hidden: () => true,
+  })
+  expect(api.enabled).toBe(true)
+  expect(await api.update({ onlineGame: true, turn: true, day: 1 })).toBe(false)
+})
+
 it('copies hosted resume codes with clipboard success, fallback selection and race guards', async () => {
   const writeText = vi.fn().mockResolvedValue(undefined)
   vi.stubGlobal('navigator', { clipboard: { writeText } })

@@ -106,3 +106,18 @@ it('handles unavailable or failing storage gracefully', () => {
   const fallback = createMapSettings()
   expect(fallback.current.moveTime).toBe(150)
 })
+
+it('refuses to send a setting without a sender', () => {
+  const storage = {
+    getItem: () => JSON.stringify({ moveTime: 25, hideEnemyMoves: false }),
+    setItem: vi.fn(),
+  }
+  const settings = createMapSettings({ storage })
+  settings.observe('not a native state')
+  expect(settings.current.ready).toBe(false)
+  expect(() => settings.observe({ moveTime: 150, enemyMoveTime: 150 })).toThrow(
+    TypeError,
+  )
+  expect(() => settings.change({ moveTime: 50 })).toThrow(TypeError)
+  expect(storage.setItem).toHaveBeenCalledOnce()
+})
