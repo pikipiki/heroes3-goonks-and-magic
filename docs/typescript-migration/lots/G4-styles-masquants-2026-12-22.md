@@ -795,3 +795,24 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Parcours `creature-sheets` :** à 320 px, la dernière valeur est visible à 98,8 % avec les polices de Linux, soit un quart de pixel coupé par l’arrondi. Le seuil du test passe de 99 % à 97 %, moins d’un pixel.
 - **Parcours `hosted-battle-orders` :** un sort de Rouge a été refusé une fois. Le même moteur l’accepte dans le contrôle précédent et dans 50 essais sur le Mac. La cause reste ouverte, la boucle continue avec les journaux du serveur.
 - Tous les autres contrôles sont verts.
+
+### 24 décembre 2026 : P03, déclarations partagées
+
+- **Delta :** onze `.d.mts` dans `src/browser/`, comparés au code C++, aux catalogues complets et à deux sièges joués avec le moteur 0.4.331. Aucun module servi ne change.
+- **Validations :** le test `browser-declarations` refuse une donnée fausse et un champ que le moteur n’envoie pas. Les 44 sources de l’essai compilent avec ces déclarations.
+- **Reste :** trois constats sur le jeu sont notés, sans correction, dans la [fiche P03](P03-2026-12-24.md).
+- **Prochaine action :** convertir les menus (P04-a) et la ville (P04-b) à partir de cette branche.
+
+### 24 décembre 2026 : P04-a, modules des menus
+
+- **Delta :** six modules des menus ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
+- **Validations :** 115 937 comparaisons avec l’ancien code, sans différence de comportement. 205 défauts volontaires sur 206 sont détectés, le dernier est sans effet. Couverture de 100 %.
+- **Reste :** P04-b (ville), puis les autres lots P04. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
+- **Prochaine action :** convertir les quatre modules de la ville sur la même branche.
+
+### 24 décembre 2026 : P04-b, modules de la ville
+
+- **Delta :** quatre modules de la ville ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
+- **Validations :** 22 372 comparaisons sans différence, couverture de 100 %. Les dix villes du vrai moteur gardent les mêmes boutons aux mêmes places, en portrait et en paysage. Seize écrans simulés sont identiques sur Chromium et WebKit.
+- **Reste :** 23 défauts volontaires sur 404 ne sont pas détectés. 21 sont sans effet, deux concernent un cas jamais rencontré. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
+- **Prochaine action :** relire et intégrer P03 puis P04-a/b, ensuite reprendre les autres lots P04 de la fiche P02.
