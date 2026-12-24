@@ -97,6 +97,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `battle-loss-layout` : l’estimation reste collée au compteur de sa pile, sans bulle détachée. Le rectangle du compteur vient du rendu natif ou de la vue verticale, jamais du sens de la créature animée. Les places voisines sont attribuées ensemble, pour qu’une première étiquette ne prenne pas la seule place de sa voisine.
 - `battle-dual-view` : la caméra de suivi garde les dimensions natives, soit une case d’au moins 44 pixels CSS de large. Elle s’éloigne tout de suite quand un tir commence : une transition ne doit jamais couper le tireur ni la cible, même si la caméra bougeait encore. Sa place reste réservée sur une grande tablette en portrait. Une créature touchée se reconnaît au centre de son image, pas à ses pieds, pour distinguer deux rangées voisines.
 - `rail-chrome` : une seule sortie, à côté des ressources du royaume. La commande native reste sur son écran d’origine, donc reconstruire un panneau ne laisse jamais un ancien bouton actif.
+- `modal-boundary` : quand MUI déplace un panneau dans son dialogue, l’emplacement d’origine reste son parent logique. MUI seul gère le fond, le piège du focus, son retour et l’empilement des dialogues.
 
 ## Hors de ce lot
 

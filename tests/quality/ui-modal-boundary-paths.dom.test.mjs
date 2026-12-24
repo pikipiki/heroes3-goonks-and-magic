@@ -86,6 +86,23 @@ it('ignores Escape for modals without a close control and backdrop clicks', asyn
   expect(looseBoundary.open).toBe(true)
 })
 
+it('keeps a closable sheet open when its backdrop is pressed', async () => {
+  const sheet = modalSection('mobile-sheet')
+  const close = document.createElement('button')
+  close.dataset.ui = 'close-sheet'
+  const clicks = vi.fn()
+  close.addEventListener('click', clicks)
+  sheet.append(close)
+  document.body.append(sheet)
+  const boundary = attachModal(sheet)
+  const { nextElementSibling: surround } = screen.getByTestId('sentinelStart')
+  expect(surround.contains(sheet)).toBe(true)
+  await userEvent.click(surround)
+  await settle()
+  expect(clicks).not.toHaveBeenCalled()
+  expect(boundary.open).toBe(true)
+})
+
 it('closes a modal hidden by a logical ancestor or its portal container', async () => {
   const holder = document.createElement('div')
   const section = modalSection()

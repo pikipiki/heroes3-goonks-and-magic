@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "e886adbf3a62792f47e8c95a0bf80d82a35fad75",
+  "sourceCommit": "1027d759e8a4af397d69c73249917f2f47213fdc",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2875,
-    "comments": 1133,
-    "commentLines": 1340,
-    "fullCommentOnlyLines": 1318,
+    "files": 2877,
+    "comments": 1131,
+    "commentLines": 1338,
+    "fullCommentOnlyLines": 1316,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1318
+    "narrativeCandidateLines": 1316
   },
   "areas": {
     "docs": {
-      "files": 156,
+      "files": 157,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 261,
+      "files": 262,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 265,
-      "comments": 115,
-      "fullCommentOnlyLines": 114,
-      "narrativeCandidateLines": 114
+      "comments": 113,
+      "fullCommentOnlyLines": 112,
+      "narrativeCandidateLines": 112
     },
     "work/browser-tests": {
       "files": 937,
@@ -1416,10 +1416,6 @@
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,
       "43e30345b838b59a70a715032a9d8893cfab28c35539b3551d18a87fc2bbafc9": 1
-    },
-    "web/ui/modal-boundary.mjs": {
-      "d6ea45291f550d28322e90b51fd82a8481b2a9f1f8553b35cb0990fbb81fbdea": 1,
-      "ff0ec1b04216f51e641767bbbe127e24c3d189f31d59a4884f8457eb04827801": 1
     },
     "web/ui/purchase-context.mjs": {
       "fd2c456233b9261737212f4a5194220002b8b04b775faaadba53f4d8912295d4": 1,

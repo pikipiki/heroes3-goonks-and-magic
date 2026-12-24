@@ -92,7 +92,6 @@ export interface BattleState extends BattlePhaseState {
   readonly activeUnit?: ActiveBattleUnit
   readonly selectedSpell?: string
   readonly selectedSpellId?: number
-  readonly animating?: boolean
   readonly creatureCanCast?: boolean
   readonly creatureSpellName?: string
   readonly creatureSpellTargeting?: boolean

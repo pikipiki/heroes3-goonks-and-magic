@@ -16,6 +16,10 @@ import { uiText } from './primitives.mjs'
 
 export { layoutCounterLosses, overlaps } from './battle-loss-layout.mjs'
 
+interface LossBattle extends BattleState {
+  readonly animating?: boolean
+}
+
 export interface LossEstimate {
   readonly unit: BattleUnit
   readonly label: string
@@ -85,7 +89,7 @@ function hasNativeLosses(
 }
 
 export function enemyLossEstimates(
-  state: BattleState,
+  state: LossBattle,
   show: boolean = enabled,
 ): LossEstimate[] {
   if (!show || state.mode !== 'battle' || state.animating) return []
@@ -270,7 +274,7 @@ function paintLabels(
 
 export function paintEnemyLosses(
   ctx: CanvasRenderingContext2D,
-  state: BattleState,
+  state: LossBattle,
   layout: LossField,
   {
     occlusion = [],

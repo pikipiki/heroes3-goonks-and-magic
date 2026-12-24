@@ -52,3 +52,22 @@ export declare function createMaterialMenu(
   host: Element,
   options: MaterialMenuOptions,
 ): MaterialMenu
+
+export interface MaterialDialogOptions {
+  readonly container?: Element
+  readonly onClose?: (event: unknown, reason: string) => void
+}
+
+export interface MaterialDialogBoundary {
+  readonly anchor: Comment | null
+  readonly open: boolean
+  readonly setOpen: (open: boolean) => void
+  readonly update: (options: MaterialDialogOptions) => void
+  readonly dispose: () => void
+}
+
+export declare function createMaterialDialogBoundary(
+  root: HTMLElement,
+  options?: MaterialDialogOptions,
+): MaterialDialogBoundary
+export declare function isMaterialNodeAlive(node: Node): boolean
