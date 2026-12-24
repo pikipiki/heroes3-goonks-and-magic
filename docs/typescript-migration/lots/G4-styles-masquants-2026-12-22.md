@@ -871,3 +871,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Échec :** « tavern army details » dans `51487333097`. Le parcours cherchait le nom seul, alors que la fiche affiche « Nom × N ».
 - **Correction :** il vérifie maintenant le nom et l’effectif. Les parcours Adibou et des améliorations gardent le nom seul, comme l’écran.
 - **Reste :** ce parcours est à confirmer par le contrôle complet, il n’a pas été rejoué sur le Mac.
+
+### Publication du deuxième lot, 24 décembre 2026 à 3 h 45
+
+- **Preuve :** contrôle complet `51490306744` entièrement vert sur `e0547efe`. Seules les preuves de couverture et les fiches changent dans le commit publié.
+- **Prochaine action :** vérifier Pages, puis lire le contrôle de `quality/lot-4-20261224`.
