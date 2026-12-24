@@ -50,6 +50,7 @@ function prepareReference() {
     ':(glob)web/**/*.mjs',
     ':(glob)scripts/*.mjs',
     ':(glob)scripts/audit/*.mjs',
+    ':(glob)scripts/era-bridge/**/*.mjs',
     'web/ui/tokens.css',
     'web/boot-screen.css',
   ]

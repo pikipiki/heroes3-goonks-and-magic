@@ -1469,3 +1469,5 @@ Cas de comparaison écrits avant l’envoi à DeepSeek pour `scripts/audit/creat
 Le lot 24 (contrôles communs, taverne, bandeau du royaume) est relu contre l’ancien code et réuni. Ses huit empreintes sont liées. Reste à réunir les lots 20, 23 et 26 avant le contrôle complet.
 
 Le lot 26 est intégré. DeepSeek avait mal recopié la règle qui reconnaît les fichiers du moteur (`vcmiclient.data.<empreinte>`) et modifié les types par des conversions interdites. La comparaison a refusé la réponse. Après correction, 22 001 et 5 002 comparaisons sont identiques à l’ancien code et les deux scripts sont couverts à 100 %.
+
+Lot 27 préparé pour DeepSeek : `scripts/era-bridge/resources`, `def-frame` et `objects/bank-guard-slots`. Les comparaisons (18 015, 19 949 et 25 006) couvrent les réussites et chaque refus. Elles sont égales sur l’ancien code avant l’envoi. Le comparateur lit aussi `scripts/era-bridge/**`.

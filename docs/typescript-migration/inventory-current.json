@@ -569,6 +569,26 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/attempt.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/def-frame.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/objects/bank-guard-slots.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/resources.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/goonk-experience-profiles.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
@@ -2775,7 +2795,7 @@
   },
   "src/scripts/audit/creature-preview-focus.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "evidence": "tests/quality/scripts-media-and-focus-100.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -2829,7 +2849,7 @@
   },
   "src/scripts/dedupe-local-test-assets.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "evidence": "tests/quality/scripts-dedupe-assets.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
