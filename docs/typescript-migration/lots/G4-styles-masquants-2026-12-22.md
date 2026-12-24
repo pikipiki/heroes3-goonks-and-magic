@@ -949,3 +949,4 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Relecture :** la première réponse est gardée telle quelle. Dans la deuxième, deux appels étaient devenus facultatifs et deux casts étaient présents. La troisième avait des erreurs de types. Ces points sont corrigés.
 - **Preuves :** comparaison avec la version publiée sans différence (306, 4 114 et 4 018 contrôles), types stricts, lint et couverture à 100 %.
 - **Reste à faire :** réunir ce lot aux modules de données suivants, puis contrôle complet.
+- **Registre :** les trois fichiers servis sont classés comme générés depuis leur source.

@@ -3887,8 +3887,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/map-click-preferences.mjs": {
+    "evidence": "src/browser/map-click-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/map-overview.mjs": {
     "evidence": "src/browser/map-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/map-settings.mjs": {
+    "evidence": "src/browser/map-settings.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3982,6 +3992,11 @@
   },
   "web/town/eighth/building-art.mjs": {
     "evidence": "src/browser/town/eighth/building-art.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/turn-notifications.mjs": {
+    "evidence": "src/browser/turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
