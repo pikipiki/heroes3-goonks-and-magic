@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { startWait } from '../../web/timed-wait.mjs'
+import { createTimer, startWait } from '../../web/timed-wait.mjs'
 import { freeMemory, nextTurn } from './memory-fixture.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -64,4 +64,33 @@ it('lets the browser free a cancelled or finished signal', async () => {
     undefined,
     undefined,
   ])
+})
+
+it('runs a timer action once its duration has passed', async () => {
+  const limits = controlNetworkLimits()
+  const action = vi.fn()
+  const timer = createTimer(4000, action)
+  timer.stop()
+  expect(timer.running).toBe(false)
+  timer.start()
+  expect(timer.running).toBe(true)
+  expect(limits.map(({ duration }) => duration)).toEqual([4000])
+  await passLimits(limits)
+  expect(action).toHaveBeenCalledOnce()
+  expect(timer.running).toBe(true)
+  timer.stop()
+  expect(timer.running).toBe(false)
+})
+
+it('forgets a stopped timer and starts a new one', async () => {
+  const limits = controlNetworkLimits()
+  const action = vi.fn()
+  const timer = createTimer(200, action)
+  timer.start()
+  timer.stop()
+  await passLimits(limits)
+  expect(action).not.toHaveBeenCalled()
+  timer.start()
+  await passLimits(limits)
+  expect(action).toHaveBeenCalledOnce()
 })

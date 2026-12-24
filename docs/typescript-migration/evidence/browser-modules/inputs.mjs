@@ -21,7 +21,7 @@ export const oddValues = [
 ]
 
 export function createRandom(seed) {
-  let state = seed
+  let state = Math.imul(seed, 2654435761) >>> 0
   const next = (limit) => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
     return Math.floor((state / 4294967296) * limit)

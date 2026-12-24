@@ -299,6 +299,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/online-login.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/online-room-entry.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/recruitment-batch.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -346,6 +356,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scene-controls.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/session-recovery.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -436,6 +451,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/creature-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/dialog-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -996,9 +1016,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/online-login.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-login-submission.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-room-entry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/press-target.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recovery-progress.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recovery-saves.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recovery-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1065,6 +1115,12 @@
   "src/browser/scene-controls.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scene-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/session-recovery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3504,6 +3560,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/session-recovery-custom.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/session-recovery-fixtures.mjs": {
     "evidence": "tests/quality/hero-exchange-fixtures.mjs:7 (import); tests/quality/session-recovery-flows.dom.test.mjs:16 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4735,14 +4796,33 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/online-room-entry.mjs": {
-    "control": "vitest",
-    "evidence": "web/online-lobby.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
+  "web/online-login.mjs": {
+    "evidence": "src/browser/online-login.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
+  },
+  "web/online-room-entry.mjs": {
+    "evidence": "src/browser/online-room-entry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/press-target.mjs": {
     "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recovery-progress.mjs": {
+    "evidence": "src/browser/recovery-progress.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recovery-saves.mjs": {
+    "evidence": "src/browser/recovery-saves.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recovery-session.mjs": {
+    "evidence": "src/browser/recovery-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4798,6 +4878,11 @@
   },
   "web/scene-controls.mjs": {
     "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/session-recovery.mjs": {
+    "evidence": "src/browser/session-recovery.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

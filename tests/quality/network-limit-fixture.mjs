@@ -30,6 +30,11 @@ async function expireNext(limits, duration) {
   await Promise.resolve()
 }
 
+export async function passLimits(limits) {
+  for (const { signal, expire } of limits) if (!signal.aborted) expire()
+  await Promise.resolve()
+}
+
 export async function reachLimit(limits, ...durations) {
   for (const duration of durations) await expireNext(limits, duration)
 }

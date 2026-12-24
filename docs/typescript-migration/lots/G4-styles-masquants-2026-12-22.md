@@ -1055,3 +1055,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations locales :** types verts, Vitest 2 460 réussis et les deux échecs déjà connus sur ce Mac.
 - **Non vérifié :** l'écran de chargement n'a pas de comparaison en vrai navigateur hors du contrôle complet.
 - **Prochaine action :** lire le contrôle complet, dont `source127`, puis publier.
+
+### 24 décembre 2026 : P04-m, connexion et reprise de partie
+
+- **Delta :** `online-login`, `online-room-entry` et `session-recovery` sont en TypeScript, avec trois petits modules servis. `timed-wait` fournit `createTimer`. L’outil de comparaison tire maintenant aussi l’anglais dès le premier état.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur.
+- **Prochaine action :** convertir les panneaux d’armée, puis le marché et le démarrage.

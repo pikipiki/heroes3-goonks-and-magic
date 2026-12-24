@@ -19,6 +19,32 @@ export interface PanelMount {
   readonly toggle: (visible: boolean) => void
 }
 
+export interface AccordionOptions {
+  readonly parent: Element
+  readonly className?: string
+  readonly markup?: string
+  readonly open?: boolean
+}
+
+export interface RatingOptions {
+  readonly value: number
+  readonly max?: number
+  readonly label?: string
+}
+
+export declare function createAccordion(
+  options: AccordionOptions,
+): HTMLDetailsElement
+export declare const commanderSkillArt: (skillId: number) => string
+export declare function ratingMarkup(options: RatingOptions): string
+export declare function chipMarkup(options: {
+  readonly label: string
+  readonly tone?: string
+}): string
+export declare function setClickHandler(
+  node: HTMLElement,
+  handler: ((event: MouseEvent) => unknown) | null,
+): void
 export declare function renderMarkup(target: Element, markup: string): void
 export declare function createUIElement<
   Tag extends keyof HTMLElementTagNameMap,

@@ -299,7 +299,7 @@
     {
       "name": "Reprendre automatiquement la dernière partie",
       "area": "Démarrage et stockage",
-      "code": ["web/session-recovery.mjs"],
+      "code": ["web/session-recovery.mjs", "web/recovery-session.mjs", "web/recovery-saves.mjs", "web/recovery-progress.mjs"],
       "success": {
         "proof": [
           {

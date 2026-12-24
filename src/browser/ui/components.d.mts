@@ -1,3 +1,5 @@
+import type { AssetLocation } from '../resources.mjs'
+
 export interface ButtonOptions {
   readonly label: string
   readonly attributes?: string
@@ -13,7 +15,25 @@ export interface StatEntry {
   readonly icon?: string
 }
 
+export interface HeaderOptions {
+  readonly title: unknown
+  readonly titleId?: string
+  readonly subtitle?: string
+  readonly closeAttributes?: string
+  readonly closeLabel?: string
+}
+
+export interface ResourceCostOptions {
+  readonly values: readonly number[]
+  readonly resourceTypes?: readonly unknown[] | undefined
+  readonly assets?: readonly AssetLocation[]
+}
+
 export declare const escapeUI: (value: unknown) => string
+export declare const uiText: <Text>(english: Text, french: Text) => Text
+export declare function screenHeaderMarkup(options: HeaderOptions): string
+export declare function resourceCostMarkup(options: ResourceCostOptions): string
+export declare function useScreenControls(root: Element): void
 export declare function buttonMarkup(options: ButtonOptions): string
 export declare function statGridMarkup(
   stats: readonly StatEntry[],
