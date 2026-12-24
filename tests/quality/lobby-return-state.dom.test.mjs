@@ -1,0 +1,88 @@
+import { screen } from 'storybook/test'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { createCampaignSetup } from '../../web/campaign-setup.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import { createOnlineLobby } from '../../web/online-lobby.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { renderMarkup } from '../../web/ui/material-components.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
+
+let root
+let command
+let player
+
+beforeEach(() => {
+  localeSession.language = 'en'
+  root = document.createElement('main')
+  root.innerHTML =
+    '<div class="mobile-play"></div><nav class="mobile-nav"><button>Map</button></nav>'
+  document.body.append(root)
+  command = vi.fn()
+  player = playerControls(root)
+})
+
+afterEach(() => {
+  installScreenComponents().dispose()
+  document.body.replaceChildren()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+const campaign = {
+  mode: 'campaign-scenario',
+  campaignScenario: {
+    selected: 0,
+    canStart: true,
+    scenarios: [{ id: 0, name: 'Homecoming', available: true }],
+    bonuses: [],
+  },
+}
+
+it('opens a campaign ready to start again after leaving it', async () => {
+  const setup = createCampaignSetup({ root, command })
+  setup.update(campaign)
+  const start = () => player.button('Start scenario')
+  const oldStart = start()
+  await player.user.click(oldStart)
+  expect(command).toHaveBeenCalledExactlyOnceWith(67)
+  expect(player.button('Starting scenario…').disabled).toBe(true)
+  setup.update({ mode: 'menu' })
+  setup.update(campaign)
+  expect(start().disabled).toBe(false)
+})
+
+it('ignores a press that reaches a campaign panel already closed', () => {
+  const setup = createCampaignSetup({ root, command })
+  setup.update(campaign)
+  const start = player.button('Start scenario')
+  setup.update({ mode: 'menu' })
+  sendLateEvent(start, 'click')
+  expect(command).not.toHaveBeenCalled()
+})
+
+it('clears the adventure buttons at once and after a late refresh', async () => {
+  const setup = createCampaignSetup({ root, command })
+  setup.update(campaign)
+  const navigation = screen.getByRole('navigation')
+  expect(navigation.childElementCount).toBe(0)
+  renderMarkup(navigation, '<button>Map</button>', { stable: true })
+  expect(navigation.childElementCount).toBe(1)
+  await Promise.resolve()
+  expect(navigation.childElementCount).toBe(0)
+})
+
+it('returns to the same place after the classic view, then to the top of a new page', async () => {
+  vi.stubGlobal('Module', { _vcmiOnlineRoomAction: vi.fn() })
+  const lobby = createOnlineLobby(root, command, vi.fn(), vi.fn())
+  const browser = { mode: 'online-lobby', onlinePage: 'browser' }
+  const list = () => screen.getByRole('region').children.item(1)
+  lobby.update(browser)
+  list().scrollTop = 64
+  await player.choose(screen.getByRole('region'), 'Classic view')
+  expect(screen.queryByRole('region')).toBeNull()
+  lobby.show()
+  expect(list().scrollTop).toBe(64)
+  lobby.update({ ...browser, onlinePage: 'create' })
+  expect(list().scrollTop).toBe(0)
+})

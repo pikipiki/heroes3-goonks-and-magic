@@ -1096,5 +1096,6 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Tests :** l’horloge simulée de ces tests règle aussi les limites de temps du navigateur. Les durées et les vérifications ne changent pas.
 - **Validations :** comparaison identique, couverture à 100 %, types et lint complet verts, 2 480 tests Vitest réussis sur 2 480.
 - **Correction :** le test `mobile-random-map` suit maintenant les nouvelles limites de temps du salon.
+- **Tests ajoutés :** demande de carte, retour au salon ou à la campagne, création d’un salon et chrono.
 - **Reste :** six empreintes à mettre à jour après relecture, puis le vrai moteur à rejouer sur GitHub.
 - **Prochaine action :** relire la branche `quality/agent-lot10-b-20261224` et la réunir avec les autres parties du lot.
