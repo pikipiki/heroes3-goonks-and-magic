@@ -43,6 +43,11 @@ function prepareReference() {
   for (const name of generated)
     if (existsSync(join(root, 'web', name)))
       cpSync(join(root, 'web', name), join(sides.before, 'web', name))
+  cpSync(
+    join(import.meta.dirname, 'opfs-worker-double.mjs'),
+    join(sides.before, 'opfs-worker.js'),
+  )
+  writeFileSync(join(sides.before, 'package.json'), '{"type":"module"}')
 }
 
 function prepareCandidate() {
@@ -97,11 +102,12 @@ const shape = (module) =>
   )
 
 async function compare(name) {
+  const { default: cases, prepare } = await import(`./cases/${name}.mjs`)
+  await prepare?.()
   const [before, after] = [
     await load('before', name),
     await load('after', name),
   ]
-  const { default: cases } = await import(`./cases/${name}.mjs`)
   const differences = shape(before) === shape(after) ? [] : ['exports']
   let checked = 1
   let refused = 0

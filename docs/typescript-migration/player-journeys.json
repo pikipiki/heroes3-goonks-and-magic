@@ -2350,6 +2350,11 @@
       "area": "Ville",
       "code": [
         "web/town-portrait.mjs",
+        "web/town-portrait-labels.mjs",
+        "web/town-portrait-layout.mjs",
+        "web/town-portrait-overlay.mjs",
+        "web/town-portrait-pictures.mjs",
+        "web/town-portrait-sites.mjs",
         "web/hero-transition.mjs",
         "web/town-services.mjs",
         "web/town-action-icons.mjs"
@@ -2793,7 +2798,7 @@
     {
       "name": "Consulter la guilde des mages",
       "area": "Ville",
-      "code": ["web/mage-guild.mjs"],
+      "code": ["web/mage-guild.mjs", "web/mage-guild-markup.mjs"],
       "success": {
         "proof": [
           {
@@ -3649,6 +3654,7 @@
         "web/hosted-match-create.mjs",
         "web/hosted-match-request.mjs",
         "web/hosted-castles.mjs",
+        "web/hosted-castle-cards.mjs",
         "web/hosted-code-copy.mjs"
       ],
       "success": {

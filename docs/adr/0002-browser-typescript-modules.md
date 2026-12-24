@@ -72,6 +72,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
 - `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
 - `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
+- `town-recruitment` : les zones natives décident des recrutements possibles, y compris pour les rangées ajoutées par un mod. Chaque panneau est copié à part, pour que la page mobile se réorganise sans étirer l’image.
+- `town-services` : les achats et les renseignements visibles suivent les règles et les réponses du moteur.
+- `town-portrait` : les ancres décrivent des bâtiments entiers, posés sur une ligne commune à chaque terrasse. Une image native reste entière dans sa terrasse et dans sa zone tactile.
 
 ## Hors de ce lot
 

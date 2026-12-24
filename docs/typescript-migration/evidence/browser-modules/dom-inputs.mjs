@@ -20,6 +20,9 @@ const properties = [
 ]
 const servedFolder = /file:\S*?\/web\//g
 const styleHash = /\bmui-[a-z0-9]{5,}\b/g
+const reactIds = /\b_r_\w+_/g
+const fading =
+  / ?(?:visibility: hidden|transition: opacity [^;]*|opacity: [01]);/g
 const ripple = /<span class="MuiTouchRipple-root[^"]*"><\/span>/g
 
 export function describe(root) {
@@ -36,6 +39,8 @@ export function describe(root) {
     root.outerHTML
       .replaceAll(servedFolder, 'served:')
       .replaceAll(styleHash, 'mui-style')
+      .replaceAll(reactIds, 'react-id')
+      .replaceAll(fading, '')
       .replaceAll(ripple, ''),
     controls,
   ]

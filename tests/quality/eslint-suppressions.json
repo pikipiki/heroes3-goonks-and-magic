@@ -3461,14 +3461,6 @@
       "count": 3
     }
   },
-  "web/hosted-castles.mjs": {
-    "id-length": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/hosted-match-create.mjs": {
     "goonk/no-set-timeout": {
       "count": 1
@@ -3521,14 +3513,6 @@
     },
     "id-length": {
       "count": 8
-    }
-  },
-  "web/mage-guild.mjs": {
-    "id-length": {
-      "count": 4
-    },
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "web/marketplace.mjs": {
@@ -3636,19 +3620,6 @@
     },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "web/town-portrait.mjs": {
-    "id-length": {
-      "count": 53
-    },
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "web/town-recruitment.mjs": {
-    "id-length": {
-      "count": 5
     }
   },
   "web/troop-actions.mjs": {
