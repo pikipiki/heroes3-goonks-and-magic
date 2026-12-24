@@ -779,3 +779,13 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Preuves :** le parcours `creature-inspection-landscape` vérifie cinq tailles dès 320 px, un effectif de 123 456 et la croix dégagée, en français et en anglais, dans Chromium et WebKit.
 - **Reste :** le module est lié au témoin `source127`. Son empreinte dans `rogue-ambush-frontend-revalidation.json` est à mettre à jour depuis un nouveau passage du témoin ; d’ici là, le contrôle de cette preuve échoue.
 - **Prochaine action :** retirer « Recommencer le combat » des parties en ligne dans le moteur.
+
+### 24 décembre 2026 : moteur 0.4.332, plus de « Recommencer le combat » en ligne
+
+- **Demande du propriétaire :** ce bouton disparaît des parties en ligne et reste dans les parties locales.
+- **Où il existe :** seulement dans la fenêtre native de résultat, après un combat rapide. Ni le menu de combat ni l’écran de résultat de la page ne le proposent. Sur mobile il n’est pas dessiné, mais la commande d’annulation du moteur ou un appui natif à sa place relançait le combat en ligne avec le 0.4.331. La touche Échap de la page ne le déclenchait pas.
+- **Correction :** `BattleResultWindow.cpp` ne crée plus le bouton quand `inLobbyRoom()` est vrai. C’est le seul changement du moteur 0.4.332, compilé en natif.
+- **Règle vérifiée :** la partie est « en ligne » à la première connexion et après un rechargement, puis « locale » pour une aventure lancée dans la même page après avoir quitté une partie en ligne.
+- **Preuves :** `battle-replay-native-e2e.mjs` passe avec le 0.4.332 dans Chromium et WebKit et échoue avec le 0.4.331. En ligne, Échap, la commande d’annulation et un appui à la place du bouton laissent le résultat ouvert. En local, le combat recommence. Confirmer revient à la carte dans les deux cas.
+- **Défaut existant, non corrigé :** après un combat en ligne, revenir au menu puis lancer une aventure locale sans recharger la page reste bloqué sur « Preparing your game ». Observé aussi avec le 0.4.331, cause non établie. Recharger la page suffit.
+- **Prochaine action :** relire `quality/agent-reglages-20261224`, puis la qualifier avec le moteur 0.4.332.
