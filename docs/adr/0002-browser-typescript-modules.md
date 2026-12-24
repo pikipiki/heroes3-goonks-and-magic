@@ -93,6 +93,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `creature-advice-dialog` : l’échange de héros et les écrans de recrutement partagent ce dialogue. Un appui à côté ne le ferme que si le geste a commencé après l’ouverture ; `closedby="any"` le fermerait avec l’appui qui l’a ouvert.
 - `install` : le worker OPFS transmet le message du navigateur sans le nom de son `DOMException`. Le message sert donc aussi à reconnaître un stockage indisponible.
 - `battle-vertical` : le plateau natif est projeté, avec ses règles et des images droites. La marge d’herbe du bas est réservée au compteur de la dernière pile. Seules les positions d’animation sont interpolées, jamais l’état du jeu ni les cibles. La grille dessinée est gardée tant que les cases et leur occupation ne changent pas. Un nouveau combat efface les poses.
+- `battle-losses` : l’estimation est une annotation du canvas, pas un contrôle. Elle ne change ni les images natives, ni le cadrage, ni les zones tactiles. Le moteur a déjà simulé chaque sort sur chaque cible permise. Un soin ordinaire rend des points de vie sans ranimer de créature : l’affichage indique donc des PV, et une résurrection le nombre réel d’unités.
+- `battle-loss-layout` : l’estimation reste collée au compteur de sa pile, sans bulle détachée. Le rectangle du compteur vient du rendu natif ou de la vue verticale, jamais du sens de la créature animée. Les places voisines sont attribuées ensemble, pour qu’une première étiquette ne prenne pas la seule place de sa voisine.
 
 ## Hors de ce lot
 

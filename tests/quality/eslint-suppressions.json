@@ -3492,14 +3492,6 @@
       "count": 22
     }
   },
-  "web/ui/battle-losses.mjs": {
-    "id-length": {
-      "count": 30
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "web/ui/controls.mjs": {
     "id-length": {
       "count": 2

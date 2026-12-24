@@ -38,6 +38,7 @@ const drawBounds = (random) =>
 
 const withCounts = (state, { pick }) => ({
   ...state,
+  activeStack: state.activeStack ?? 0,
   battleUnits: state.battleUnits?.map((unit) => ({
     ...unit,
     count: pick([undefined, null, 0, 7, 12345]),

@@ -1260,3 +1260,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** suite complète et comparaison générale en cours sur le serveur.
 - **Reste :** lot 10 A, `lobby-choices`, contrôle GitHub.
 - **Prochaine action :** lire les deux résultats du serveur.
+
+### 24 décembre 2026 : P04-u, pertes estimées en combat
+
+- **Delta :** `ui/battle-losses` en TypeScript strict, avec la place des étiquettes dans `ui/battle-loss-layout`. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 4 201 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `battle-dual-view`, `ui/rail-chrome` et `ui/modal-boundary` sur la même branche. Contrôle complet GitHub.
+- **Prochaine action :** convertir `battle-dual-view`, dont l’empreinte figure dans `wog-source-transitions.json`.

@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "231c35140bc931446f11c604b92a5ee36b36d25d",
+  "sourceCommit": "42d7beab4a5039d3757de13d6d488c13d751cfbf",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2865,
-    "comments": 1152,
-    "commentLines": 1359,
-    "fullCommentOnlyLines": 1337,
+    "files": 2864,
+    "comments": 1141,
+    "commentLines": 1348,
+    "fullCommentOnlyLines": 1326,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1337
+    "narrativeCandidateLines": 1326
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 257,
+      "files": 256,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 262,
-      "comments": 134,
-      "fullCommentOnlyLines": 133,
-      "narrativeCandidateLines": 133
+      "comments": 123,
+      "fullCommentOnlyLines": 122,
+      "narrativeCandidateLines": 122
     },
     "work/browser-tests": {
       "files": 937,
@@ -1407,19 +1407,6 @@
     "web/ui/battle-controls.mjs": {
       "518c8a338830b386dc50965b4c4360486fb9fb2e85e8e899be59b6680708f98b": 1,
       "f05055e840335346fdc673742b5b0f10d41c92dc4a950c2cd9812bfb61238ac2": 1
-    },
-    "web/ui/battle-losses.mjs": {
-      "98a9c03825b9eb81812f84176c892cf99af237c1b145568011d897f7fdff9845": 1,
-      "4f2a5c1efd27f8df87ef64485107424fafe38e5da41d58d29a6c785321658b50": 1,
-      "4a301ab17da6313d52993e7e3ced4118590020dd345c77eddd90cb87304f0656": 1,
-      "3dd1ed237bddf3e870cb53537d0ef55e69377acd96fcd92d2ecd69543febe61b": 1,
-      "6e808b837cc3e56bbce494253384f24f240fcd9e8640ef168aff9a7c85a8a074": 1,
-      "aedf4a9fcf284a531cfe99a278eb612c482a1cf689f1fe441aa4c8457d6f548d": 1,
-      "b845fe81f9f30551d6bce40edf02b10b761521e4f528a41f7bcf1cf38c55b9e4": 1,
-      "108852415d4798d3375b83b4bb8a93891c2fad77ea2081f279d9b6ff6e8c0681": 1,
-      "002663c44017bea3edcd59d22a93830ac01a7d8bb0f78f82bfb53d332a126dac": 1,
-      "d8a023b1d0862e0cd97e3cc069d7e0e5543f2bc38da898e9f8ee69c1a5fa832e": 1,
-      "3e4cfd20c807f89230b80ff4dd0d4fc64780e7fb67c9031dab1f70f796719b35": 1
     },
     "web/ui/contracts.mjs": {
       "6c0d01c4d343a5c56423d6586a305eb59e216efe32966f21df80d57545083acf": 1,
