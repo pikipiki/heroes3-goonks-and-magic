@@ -1775,3 +1775,9 @@ Delta : `scripts/wasm-native/emscripten-proxy-signal.patch` reprend cette correc
 Validations : un programme réduit à cet échange se bloque 24 fois sur 36 sans la correction et 0 fois sur 36 avec elle. Les démarrages réels en boucle sont notés plus bas.
 
 Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont échoué au même moment du jeu, et cette correction peut les expliquer.
+
+### Résultat des essais, 25 décembre, 0 h 20
+
+- Contrôle complet [51680822354](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51680822354) : 43 parties vertes sur `f358f2c5`.
+- Démarrages réels en boucle sous WebKit avec ce moteur : 631 réussis, aucun gel. L’ancien moteur gelait environ une fois sur 313. Ce résultat est encourageant. Il ne prouve pas encore à lui seul que le gel a disparu, car l’ancien moteur aurait eu environ 13 % de chances de faire aussi bien.
+- Reste à faire : vérifier la publication, puis relancer plusieurs fois l’essai iPhone.
