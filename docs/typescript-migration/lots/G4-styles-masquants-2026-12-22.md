@@ -1711,3 +1711,26 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Contrôle complet du découpage :** l’exécution 51662791758 sur `a13314ab` est rouge dans « suites ». `tests/native-battle.test.mjs` cherchait cinq lignes de code dans le texte de `mobile.mjs`, déplacées par le découpage. Ces lectures sont retirées. Les comportements sont testés sur les modules : ordres bloqués pendant l’annulation d’un sort, case choisie, commandant affiché.
 - **Prochaine action :** relancer le contrôle complet avec les lots 1 à 6, réunis avec la porte publiée.
 
+
+### Publication des lots 20 et 22 à 29, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `4c716c7e`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51646803744), dont `source127`. Un parcours hors ligne sous WebKit avait échoué au premier passage, car une page ne s’était pas ouverte en 30 secondes. Il est vert au second, sans changement du code, et réussit 113 fois sur 113 en local.
+- **Reste :** la publication Pages, les fichiers servis, un vrai démarrage, puis l’essai sur iPhone simulé.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit.
+
+### Publication de la porte du moteur, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `78ec96cb`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51655524529). « part 3 classic » avait échoué au premier passage sur un message de l’ordinateur adverse, qui abandonnait un trajet impossible. Elle est verte au second, sans changement du code.
+- **Essai iPhone :** l’exécution 51661617521 n’a pas démarré, faute de machine Mac libre chez GitHub. Elle est relancée. Cette publication apporte l’outil d’essai corrigé.
+- **Reste :** la publication Pages, les fichiers servis et un vrai démarrage.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit, puis réunir le découpage de `mobile.mjs`.
+
+### Code visible dans les pull requests, 24 décembre 2026
+
+- **Demande de Franky :** voir les lignes de code modifiées sur GitHub.
+- **Cause :** `.gitattributes` marquait 388 fichiers `.mjs` comme générés. GitHub les repliait. Les lots partaient aussi directement sur `main`, sans pull request.
+- **Delta :** seuls les données, les preuves JSON et le verrou pnpm restent repliés. Les `.mjs` s’affichent comme les sources TypeScript.
+- **Règle :** chaque lot passe par une pull request vers `main`, assez petite pour que GitHub affiche tous ses fichiers. Elle est fusionnée après le contrôle complet.
+
