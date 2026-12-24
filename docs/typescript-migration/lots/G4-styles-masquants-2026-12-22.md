@@ -949,3 +949,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 71 875 comparaisons sans différence, 17 défauts volontaires sur 18 détectés, le dernier sans effet. Couverture de 100 %. Délais mesurés dans Chromium et WebKit. Un test vérifie que la libération de la mémoire ne perd pas l’attente.
 - **Reste :** `offline-release` et `town-building-menu` attendent un signal sans le garder, avec un risque de blocage dans Safari. Détails dans la [fiche P04-h](P04-h-2026-12-24.md).
 - **Prochaine action :** convertir les modules de données et de calcul sur la même branche.
+
+### 24 décembre 2026 : P04-h, textes, portraits et icônes
+
+- **Delta :** sept modules ont une source `.mts` : deux catalogues de portraits, `goonk-hd-portraits`, `spell-icons`, `advanced-classes-locales`, `scenario-title` et `recruitment-summary`. Quatre modules voisins reçoivent une déclaration de types.
+- **Validations :** 18 285 comparaisons sans différence, couverture de 100 %. 541 défauts volontaires sur 546 détectés, les cinq autres sans effet.
+- **Reste :** les captures avant et après, à faire avec le groupe suivant. Détails dans la [fiche P04-h](P04-h-2026-12-24.md).
+- **Prochaine action :** convertir les modules de fichiers, d’affichage et de son sur la même branche.

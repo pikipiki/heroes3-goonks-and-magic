@@ -1,11 +1,9 @@
 import { translate } from './i18n.mjs'
-
 const careerTitles = ['Commander career', 'Carrière du commandant']
 const careerPrompts = [
   'Choose a specialization for your commander.',
   'Choisis une spécialisation pour ton commandant.',
 ]
-
 const careerNames = {
   1: ['Fighter', 'Combattant'],
   2: ['Ranger', 'Rôdeur'],
@@ -35,7 +33,6 @@ const careerNames = {
   28: ['Necromancer', 'Nécromancien'],
   29: ['Ancient', 'Ancien'],
 }
-
 const classArtifactNames = [
   ['Helmet of the Commander', 'Casque du commandant'],
   ['Precious Longsword', 'Épée longue précieuse'],
@@ -47,16 +44,14 @@ const classArtifactNames = [
   ['Commander’s Brooch', 'Broche du commandant'],
   ['Royal Armor', 'Armure royale'],
 ]
-
 export function commanderCareerCopy(french) {
   const language = Number(french)
   return { title: careerTitles[language], prompt: careerPrompts[language] }
 }
-
 export function careerChoiceName(choice, french) {
-  return careerNames[choice.career?.role]?.[Number(french)] ?? choice.label
+  const role = String(choice.career?.role)
+  return careerNames[role]?.[Number(french)] ?? choice.label
 }
-
 export function artifactPieceName(name, french) {
   const localized = classArtifactNames.find((pair) => pair.includes(name))
   return localized?.[Number(french)] ?? translate(name, french ? 'fr' : 'en')

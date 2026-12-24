@@ -3474,11 +3474,6 @@
       "count": 1
     }
   },
-  "web/goonk-hd-portraits.mjs": {
-    "id-length": {
-      "count": 6
-    }
-  },
   "web/henchman-sheet.mjs": {
     "id-length": {
       "count": 2
@@ -3713,11 +3708,6 @@
       "count": 32
     }
   },
-  "web/recruitment-summary.mjs": {
-    "id-length": {
-      "count": 8
-    }
-  },
   "web/resources.mjs": {
     "id-length": {
       "count": 7
@@ -3750,11 +3740,6 @@
   "web/session-recovery.mjs": {
     "id-length": {
       "count": 9
-    }
-  },
-  "web/spell-icons.mjs": {
-    "id-length": {
-      "count": 2
     }
   },
   "web/spellbook.mjs": {

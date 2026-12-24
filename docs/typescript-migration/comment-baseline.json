@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "586d209962e8bc362b31497c8d8c9772124a5a65",
+  "sourceCommit": "c525e63fa97800fedcebff564c803da3217ccfb7",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2478,
-    "comments": 1331,
-    "commentLines": 1545,
-    "fullCommentOnlyLines": 1522,
+    "files": 2499,
+    "comments": 1320,
+    "commentLines": 1534,
+    "fullCommentOnlyLines": 1511,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1522
+    "narrativeCandidateLines": 1511
   },
   "areas": {
     "docs": {
-      "files": 52,
+      "files": 60,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 74,
+      "files": 86,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 895,
+      "files": 896,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 184,
-      "comments": 313,
-      "fullCommentOnlyLines": 318,
-      "narrativeCandidateLines": 318
+      "comments": 302,
+      "fullCommentOnlyLines": 307,
+      "narrativeCandidateLines": 307
     },
     "work/browser-tests": {
       "files": 936,
@@ -1323,9 +1323,6 @@
     "web/campaign-movie-data.mjs": {
       "5202c92fbd2f83fbc75364db15a7d4a2efb2958a4766efc6832eefb23c6db324": 1
     },
-    "web/castle-hd-portraits-data.mjs": {
-      "6dc6865c3dedbf2417d85194a2ddb0d52af062d14185a2cd8f999e0f1745ed96": 1
-    },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
       "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
@@ -1385,12 +1382,6 @@
       "ab01e70306b7e12217aaaba699f955cddb14860e20a16edcaafd213d3e9187b7": 1,
       "76ca8475a0f9b81ac4533a63eb76c49c36a765270435ec6177b7263d267a8b3f": 1
     },
-    "web/faction-hd-portraits-data.mjs": {
-      "46419ce2cd74ad7223555cc0e1dfb66f9313b87da5a8a94b15bb2991c6f71608": 1,
-      "8c4c36fb7e23c441a01012caf0a457bea112d9e77adaa5e7805f85a05cc9f7c5": 1,
-      "2357239207f015576f93989c79b13a7254216e7b7e9cb0750383bc8369ed0a1f": 1,
-      "9ca8a072ae8de9f980ef03cdba7af833a23cfdbefcf5a132e327312d9aaae21a": 1
-    },
     "web/game-mount.mjs": {
       "08b930db73a7c36499da69662510f6761ca4a3d618af1fb438a06229edeee055": 1,
       "33a9ec864ab8baeba64794556a1a4a91e6a2f5fc9994e95489c016c53b2c5b0d": 1
@@ -1403,9 +1394,6 @@
     },
     "web/goonk-hd-portraits-data.mjs": {
       "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
-    },
-    "web/goonk-hd-portraits.mjs": {
-      "6d38a23812fc1422eb0c38fe2de817e32f850936a39e8dee216a78dfe7f07cdd": 1
     },
     "web/goonk-hero-portraits-data.mjs": {
       "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
@@ -1563,9 +1551,6 @@
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
       "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
     },
-    "web/recruitment-summary.mjs": {
-      "9abae7131adc139dd87f8377ee9ab162af4c531a468cccbf0ca53a86f768ad05": 1
-    },
     "web/resources.mjs": {
       "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
       "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
@@ -1584,10 +1569,6 @@
       "73d7fdfa4295a30094aefab7f43b16f73d014ab7fdf8bb444d091459054c1703": 1,
       "7f0eb6cdfd0f77dc255462b6b111ac34703707ee6c5d6d458b67756843dc4b9a": 1
     },
-    "web/scenario-title.mjs": {
-      "b5485338f8246977afb865d7a0b2474957566b7e8f1090ecdf48c2eaa5867c51": 1,
-      "4758119fe35a020a7d67e5c93f0edded2df78ba00c244f5a9184a1b1131f77b6": 1
-    },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,
       "2a9f65453a6f98a5c9e317a68c57ffde8d0ca088ab7d0e86160b8023d3e97f04": 1,
@@ -1596,10 +1577,6 @@
     },
     "web/spell-icons-data.mjs": {
       "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1
-    },
-    "web/spell-icons.mjs": {
-      "e07f735bcde806daaad59eedb30157b1ae20d5878e414dff815ec01f8126a1cf": 1,
-      "b0965628b2eb947018e21e4086e712ae36abfce5ffa393296048a84daa5009b4": 1
     },
     "web/spellbook.mjs": {
       "a9c534a2d1c680a9dab180dc50c8509e880dc3c0851acd9c61edfa1030b59ec8": 1,

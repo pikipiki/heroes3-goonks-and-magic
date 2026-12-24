@@ -4,6 +4,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/advanced-classes-locales.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -64,6 +69,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/castle-hd-portraits-data.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/cheat-codes.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
     "owner": "migration",
@@ -89,8 +99,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/faction-hd-portraits-data.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/game-text.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/goonk-hd-portraits.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -139,6 +159,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/recruitment-summary.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/root-size.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -154,8 +179,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scenario-title.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/setup-choice-icons.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-icons.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -331,6 +366,12 @@
     "owner": "build",
     "role": "active_tool"
   },
+  "src/browser/advanced-classes-locales.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/advanced-classes-locales.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/army-transfer.mts": {
     "control": "emitted",
     "evidence": "tests/quality/army-transfer.test.mjs",
@@ -421,6 +462,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/castle-hd-portraits-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/faction-hd-portraits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/cheat-codes.mts": {
     "control": "emitted",
     "evidence": "tests/cheat-codes.test.mjs",
@@ -475,9 +522,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/faction-hd-portraits-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/faction-hd-portraits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/game-text.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-text.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/goonk-hd-portraits.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -523,6 +582,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-summary.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-summary.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/root-size.mts": {
     "control": "emitted",
     "evidence": "tests/quality/root-size.dom.test.mjs",
@@ -541,7 +606,19 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/scenario-title.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-title.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/setup-choice-icons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/visual-helpers.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-icons.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
     "owner": "frontend",
@@ -3711,10 +3788,9 @@
     "role": "active_source"
   },
   "web/advanced-classes-locales.mjs": {
-    "control": "vitest",
-    "evidence": "web/advanced-classes-details.mjs:2 (import); web/progression-choices.mjs:6 (import); already in selected coverage; classification evidence, execution proof separate",
+    "evidence": "src/browser/advanced-classes-locales.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/army-transfer.mjs": {
     "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
@@ -3791,6 +3867,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/castle-hd-portraits-data.mjs": {
+    "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3853,8 +3934,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/faction-hd-portraits-data.mjs": {
+    "evidence": "src/browser/faction-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/game-text.mjs": {
     "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/goonk-hd-portraits.mjs": {
+    "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3917,6 +4008,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/recruitment-summary.mjs": {
+    "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/root-size.mjs": {
     "evidence": "src/browser/root-size.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3932,6 +4028,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/scenario-title.mjs": {
+    "evidence": "src/browser/scenario-title.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/scene-controls.mjs": {
     "control": "vitest",
     "evidence": "web/mobile.mjs (import); tests/quality/scene-controls.dom.test.mjs",
@@ -3940,6 +4041,11 @@
   },
   "web/setup-choice-icons.mjs": {
     "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-icons.mjs": {
+    "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -25,6 +25,8 @@ const catalogues = {
     'damageSpells',
     'creatureCombatProfiles',
   ],
+  'goonk-hd-portraits-data': ['default'],
+  'spell-icons-data': ['default'],
   'temporary-startup': ['default', 'gameplayReads'],
   'town-building-crops': ['townBuildingCrops'],
   'town-building-names': ['townBuildingNames'],
@@ -92,6 +94,11 @@ function declaredFields(module, type) {
     .map(({ name }) => name)
 }
 
+function runtimeKind(type) {
+  if (type.getCallSignatures().length) return 'function'
+  return type.flags & typescript.TypeFlags.StringLike ? 'string' : 'object'
+}
+
 let samples
 
 beforeAll(async () => {
@@ -123,16 +130,19 @@ it('declares only values that the served modules export', async () => {
     const file = program.getSourceFile(join(sources, `${name}.d.mts`))
     const values = checker
       .getExportsOfModule(checker.getSymbolAtLocation(file))
-      .filter(({ flags }) => flags & typescript.SymbolFlags.Value)
+      .map((symbol) => ({
+        name: symbol.name,
+        value:
+          symbol.flags & typescript.SymbolFlags.Alias
+            ? checker.getAliasedSymbol(symbol)
+            : symbol,
+      }))
+      .filter(({ value }) => value.flags & typescript.SymbolFlags.Value)
     expect(values.length).toBeGreaterThan(0)
-    for (const value of values) {
-      const callable = checker
-        .getTypeOfSymbolAtLocation(value, file)
-        .getCallSignatures().length
-      expect(typeof module[value.name], `${name} ${value.name}`).toBe(
-        callable ? 'function' : 'object',
+    for (const { name: exported, value } of values)
+      expect(typeof module[exported], `${name} ${exported}`).toBe(
+        runtimeKind(checker.getTypeOfSymbolAtLocation(value, file)),
       )
-    }
   }
 })
 
