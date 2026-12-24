@@ -1295,6 +1295,6 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 ### 24 décembre 2026 : lot 17, trois scripts écrits par DeepSeek
 
 - **Delta :** `scripts/version-runtime`, `scripts/wasm-constant` et `scripts/asset-packs` viennent de sources TypeScript. Claude a relu les demandes, puis les réponses ligne par ligne. Aucune correction n'a été nécessaire.
-- **Validations :** 25 052, 60 001 et 30 001 comparaisons identiques à la version publiée. Types, règles et tests des scripts réussis.
+- **Validations :** référence des commentaires réduite. 25 052, 60 001 et 30 001 comparaisons identiques à la version publiée. Types, règles et tests des scripts réussis.
 - **Reste :** lots 10 A, 15 et 16 à relire et à réunir.
 - **Prochaine action :** contrôle complet avec ces lots.

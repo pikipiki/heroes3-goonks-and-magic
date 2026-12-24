@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "0561a1d39dcc5e17779f02912cf876e12b0a5c29",
+  "sourceCommit": "c74e2368a9659df30addc38d8687161a8111f585",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2871,
-    "comments": 1150,
-    "commentLines": 1357,
-    "fullCommentOnlyLines": 1335,
+    "files": 2874,
+    "comments": 1142,
+    "commentLines": 1349,
+    "fullCommentOnlyLines": 1327,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1335
+    "narrativeCandidateLines": 1327
   },
   "areas": {
     "docs": {
@@ -30,12 +30,12 @@
     },
     "scripts": {
       "files": 336,
-      "comments": 490,
-      "fullCommentOnlyLines": 652,
-      "narrativeCandidateLines": 652
+      "comments": 482,
+      "fullCommentOnlyLines": 644,
+      "narrativeCandidateLines": 644
     },
     "src": {
-      "files": 258,
+      "files": 261,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -63,12 +63,6 @@
     "docs/ui-audit/component-needs.mjs": {
       "e3828dd16554b7fa792e3e07c19dbf8b7224fe4ddf2e0530054577fc17192bad": 1,
       "dae744def155f3ab46a10dfe637bb23cfa1776f14e357063282b8e10cd412926": 1
-    },
-    "scripts/asset-packs.mjs": {
-      "bc3ce0d6036ef2554671d13d8baf7adcd8d34be5550a7d6d5256606a3bb8a773": 1,
-      "875ba1679c90c44105b9c2639383051f4d47bf8dce161212f11bd123587f3a74": 1,
-      "02079516167cabc834a1485bc181e08ff97d4532905c2aa67a18251ce32efd53": 1,
-      "cf50c67add1259b8fdd09cc89e7d48f74e6bdfbd8989456cb29e2ad2765951a0": 1
     },
     "scripts/audit/creature-preview-focus.mjs": {
       "2eb40e4146e06f4d34465b59a1676d02dc93c2accd5c6bc26cd7d5cee3b867e0": 1
@@ -1111,14 +1105,6 @@
     },
     "scripts/verify-site.mjs": {
       "465c2a9dd02758dc62914dd344e0a5e6863741aa2d35c033bfd5b80e305bb9b0": 1
-    },
-    "scripts/version-runtime.mjs": {
-      "da7597aa115ec72ad24773074e30497db7dc60167788050c1ada47d7abc7bd8e": 1,
-      "3caca0aa74e52a9e892af8a792aa824dc3e1853bc13e15d5d0a02987f9b1b02c": 1
-    },
-    "scripts/wasm-constant.mjs": {
-      "685fdb4bb958a0541b5d49a67813df2013701eeb175a9e2dbf035314d3851dd1": 1,
-      "680159dd53e52e5dc96b181868f8fa18c6f8940c54021281c062b859278557ab": 1
     },
     "src/ui/components.mjs": {
       "7cd16bd650055000bb2548a8dff309323fc66ab036f4082a8cebcab694bb4a01": 1,
