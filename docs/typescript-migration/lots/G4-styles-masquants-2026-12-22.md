@@ -956,3 +956,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 18 285 comparaisons sans différence, couverture de 100 %. 541 défauts volontaires sur 546 détectés, les cinq autres sans effet.
 - **Reste :** les captures avant et après, à faire avec le groupe suivant. Détails dans la [fiche P04-h](P04-h-2026-12-24.md).
 - **Prochaine action :** convertir les modules de fichiers, d’affichage et de son sur la même branche.
+
+### 24 décembre 2026 : P04-h, fichiers, affichage et son
+
+- **Delta :** six modules ont une source `.mts` : `mobile-render`, `game-mount`, `lazy-assets`, `audio-recovery`, `game-storage` et `creature-portraits`. La branche compte treize modules convertis, plus `download-fetch`.
+- **Validations :** 27 184 comparaisons sans différence, couverture de 100 %. Treize défauts volontaires restent non détectés : onze sans effet, deux sur le texte d’une erreur. 96 images d’écran et 228 portraits identiques avant et après dans Chromium et WebKit.
+- **Reste :** contrôle complet GitHub, parcours avec le vrai moteur et installation réelle non exécutés. Modules laissés en `.mjs` et raisons dans la [fiche P04-h](P04-h-2026-12-24.md).
+- **Prochaine action :** relire `quality/agent-p04-g-20261224`, puis la qualifier sur GitHub.

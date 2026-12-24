@@ -3,7 +3,7 @@ import factionPortraits from './faction-hd-portraits-data.mjs'
 import portraits, { type PortraitCrop } from './goonk-hd-portraits-data.mjs'
 
 interface PortraitUnit {
-  readonly key?: string
+  readonly key?: string | undefined
 }
 
 export interface CreaturePortrait extends PortraitCrop {

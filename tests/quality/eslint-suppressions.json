@@ -3424,11 +3424,6 @@
       "count": 1
     }
   },
-  "web/creature-portraits.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
   "web/creature-presentation.mjs": {
     "id-length": {
       "count": 36
@@ -3461,16 +3456,6 @@
       "count": 7
     },
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "web/game-mount.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/game-storage.mjs": {
-    "id-length": {
       "count": 1
     }
   },
@@ -3565,11 +3550,6 @@
       "count": 1
     }
   },
-  "web/lazy-assets.mjs": {
-    "id-length": {
-      "count": 11
-    }
-  },
   "web/loading-state.mjs": {
     "id-length": {
       "count": 1
@@ -3629,11 +3609,6 @@
     }
   },
   "web/mithril-enhancements.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
-  "web/mobile-render.mjs": {
     "id-length": {
       "count": 3
     }
