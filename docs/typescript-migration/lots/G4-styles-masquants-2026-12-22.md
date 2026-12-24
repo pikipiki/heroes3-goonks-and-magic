@@ -858,3 +858,12 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Récompense `source127` :** rejouée par le vrai moteur 0.4.332 dans l’exécution `51485602420` sur `022fba0e`, même témoin. La preuve est mise à jour depuis ce rejeu, puis l’exécution a été arrêtée pour repartir de la version corrigée.
 - **Troisième lot relu :** P04-c, P04-d et P04-e à `3744a493`, seize modules, sans changement de comportement vu à la relecture.
 - **Prochaine action :** contrôle complet du deuxième lot, puis publication.
+
+### 24 décembre 2026 : moteur 0.4.333, une nouvelle aventure après avoir quitté un combat
+
+- **Défaut :** quitter une partie juste après un combat, puis lancer une aventure sans recharger la page, restait bloqué sur « Preparing your game ». Il touchait aussi les parties locales. Il dépendait du moment du départ, pas du mode en ligne.
+- **Cause :** le fil réseau du moteur attend la fin d’une animation de la carte, par exemple le monstre vaincu qui s’efface. Le retour au menu détruisait la carte sans réveiller ce fil. Il ne traitait plus rien, donc la connexion suivante n’aboutissait jamais.
+- **Correction :** avant de détruire la partie, `CServerHandler` réveille les attentes d’animation et de dialogue, puis attend que le fil réseau ait quitté le paquet en cours. Ce fil reste en vie pour la partie suivante. `ConditionalWait` tient compte d’un arrêt demandé avant l’attente.
+- **Preuves :** `leave-after-battle-native-e2e.mjs` échoue avec le 0.4.332 et passe avec le 0.4.333 dans Chromium et WebKit. Onze autres départs passent aussi dans les deux : pendant la marche, résultat ouvert, en combat et en fin de tour.
+- **Essais :** les étapes communes avec `battle-replay-native-e2e.mjs` sont dans `quick-battle-steps.mjs`.
+- **Prochaine action :** relire `quality/agent-retour-local-20261224`, puis la qualifier avec le moteur 0.4.333.

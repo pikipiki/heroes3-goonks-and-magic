@@ -1870,7 +1870,7 @@ void CPlayerInterface::waitForAllDialogs()
 	if (!makingTurn)
 		return;
 
-	while(!dialogs.empty())
+	while(!dialogs.empty() && !showingDialog->isTerminationRequested())
 	{
 		auto unlockInterface = vstd::makeUnlockGuard(ENGINE->interfaceMutex);
 		std::this_thread::sleep_for(std::chrono::milliseconds(5));

@@ -62,6 +62,7 @@
 #include "../lib/rmg/CMapGenOptions.h"
 #include "../lib/serializer/GameConnection.h"
 #include "../lib/UnlockGuard.h"
+#include "../lib/ScopeGuard.h"
 
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_io.hpp>
@@ -761,6 +762,7 @@ void CServerHandler::showHighScoresAndEndGameplay(PlayerColor player, bool victo
 
 void CServerHandler::endGameplay()
 {
+	stopHandlingPackets();
 	client->finishGameplay();
 
 	// Game is ending
@@ -1013,9 +1015,34 @@ void CServerHandler::onPacketReceived(const std::shared_ptr<INetworkConnection> 
 	if(connection != networkConnection || getState() == EClientState::DISCONNECTING)
 		return;
 
+	handlingPacket = true;
+	const auto handled = vstd::makeScopeGuard([this]()
+	{
+		handlingPacket = false;
+		packetHandled.notify_all();
+	});
+
 	auto pack = logicConnection->retrievePack(message);
 	ServerHandlerCPackVisitor visitor(*this);
-	pack->visit(visitor);
+	try
+	{
+		pack->visit(visitor);
+	}
+	catch(const TerminationRequestedException &)
+	{
+		logNetwork->info("The game is closing: stopped handling the current packet");
+	}
+}
+
+// The network thread may be waiting for an animation or a dialog of this game.
+// Let it leave that wait before the objects it waits on are destroyed.
+void CServerHandler::stopHandlingPackets()
+{
+	if(!ENGINE || !ENGINE->amIGuiThread())
+		return;
+
+	client->endNetwork();
+	packetHandled.wait(ENGINE->interfaceMutex, [this](){ return !handlingPacket; });
 }
 
 void CServerHandler::onDisconnected(const std::shared_ptr<INetworkConnection> & connection, const std::string & errorMessage)

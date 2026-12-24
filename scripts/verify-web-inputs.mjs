@@ -2,7 +2,7 @@ import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.332-local-replay-engine.tar.gz'
+const archive = 'outputs/vcmi-wasm-goonk-0.4.333-leave-game-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -11,7 +11,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  '364b229c8f1af666ed73a40dda9b1008b6c9aedb75add1e03e622befa1270193'
+  '42edfa3270aebacc7e1fba58621a0ff2c91a38bcda8c1f2d58b28a14c574d3ab'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

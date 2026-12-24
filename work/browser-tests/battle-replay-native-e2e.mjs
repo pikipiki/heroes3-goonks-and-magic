@@ -1,71 +1,17 @@
 import assert from 'node:assert/strict'
-import { writeFileSync } from 'node:fs'
-import path from 'node:path'
+import { button, createMatch, reachMatch } from './hosted-match-steps.mjs'
+import { actionsOf } from './native-battle-steps.mjs'
 import {
-  button,
-  createMatch,
-  reachMatch,
-  tablet,
-  useLocalHost,
-} from './hosted-match-steps.mjs'
-import { openLocalMatchHost } from './local-match-host.mjs'
-import { openLocalSite } from './local-site.mjs'
-import { actionsOf, startAdventure } from './native-battle-steps.mjs'
-import { mapName, openNativeGame } from './native-game.mjs'
-import { openNativeMatchServer } from './native-match-server.mjs'
-import {
-  buildServicesMap,
-  place,
-  placeHero,
-  troops,
-} from './native-services-map.mjs'
+  fightQuickly,
+  isResult,
+  onMap,
+  openQuickBattles,
+  result,
+  startLocalGame,
+} from './quick-battle-steps.mjs'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
-const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
-const scenario = 'MAPS/battle-replay'
 const replayPlace = [221, 540, 1]
-const savedTweaks = 'settings.gameTweaks={'
-const peasants = (column) =>
-  place('monster', 'core:peasant', [column, 9], {
-    amount: 1,
-    character: 'savage',
-    neverFlees: true,
-  })
-const map = (name) =>
-  buildServicesMap(
-    name,
-    [
-      placeHero('christian', [7, 9], { army: troops(['blackDragon', 5]) }),
-      ...[12, 15, 18].map(peasants),
-    ],
-    [],
-    { red: 'PlayerOrAI', blue: 'PlayerOrAI' },
-  )
-
-function useQuickCombat(page) {
-  assert(page.includes(savedTweaks), 'The page writes the engine settings')
-  return page.replace(
-    savedTweaks,
-    `settings.adventure={...settings.adventure,quickCombat:true};${savedTweaks}`,
-  )
-}
-
-const isResult = ({ dialogKind }) => dialogKind === 'battle-result'
-const result = ({ page }) => page.getByRole('dialog', { name: 'Victory' })
-const onMap = ({ mode, turn, heroMoving, onlineGame, autosaveAllowed }) =>
-  mode === 'map' && turn && !heroMoving && (onlineGame || autosaveAllowed)
-
-async function fightQuickly(game) {
-  await game.reach('A quiet map', onMap)
-  await game.command(29, 3)
-  await game.command(6)
-  await game.settle()
-  await game.prepare({ pointer: [433, 281, 4] })
-  await game.reach('The path', ({ hasPath }) => hasPath)
-  await game.command(2)
-  await game.reach('The result', isResult)
-  await result(game).waitFor()
-}
 
 async function confirmResult(game) {
   await result(game)
@@ -123,13 +69,6 @@ async function reloadMatch(game) {
   await reachMatch(game, 'The match again')
 }
 
-async function startLocalGame(game) {
-  await game.page.getByRole('button', { name: 'New adventure' }).waitFor()
-  await game.prepare({ file: map(mapName).toString('base64') })
-  await startAdventure(game)
-  assert.equal(game.state().onlineGame, false, 'The adventure is local')
-}
-
 async function leaveGame({ page, reach }) {
   await button(page, 'Game menu').tap()
   await button(page, 'New game').tap()
@@ -137,29 +76,8 @@ async function leaveGame({ page, reach }) {
   await reach('The main menu', ({ mode }) => mode === 'menu')
 }
 
-const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
-writeFileSync(
-  path.join(engine.game, 'Maps/battle-replay.vmap'),
-  map('Battle replay'),
-)
-const host = openLocalMatchHost({
-  ...engine,
-  scenarios: async (players) =>
-    (await engine.scenarios(players)).filter((entry) => entry.id === scenario),
-})
-const site = await openLocalSite({
-  origin,
-  service: host.service,
-  rewritePage: useQuickCombat,
-})
-let game
+const { game, host, close } = await openQuickBattles(kind)
 try {
-  game = await openNativeGame(kind, {
-    viewport: tablet,
-    changes: {},
-    site: site.origin,
-    prepare: useLocalHost(host),
-  })
   await createMatch(game, host)
   await leaveGame(game)
   await startLocalGame(game)
@@ -176,8 +94,5 @@ try {
   game.finish()
   console.log('PASS', kind, 'a battle starts again in local games only')
 } finally {
-  await game?.close()
-  site.close()
-  await host.close()
-  engine.remove()
+  await close()
 }
