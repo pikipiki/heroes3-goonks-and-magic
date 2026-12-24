@@ -1026,3 +1026,17 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Preuve :** contrôle complet `51515294257` vert au premier essai sur `9827f1bb`, vrai moteur compris.
 - **Reste :** septième lot confié à deux agents Claude, sur des fichiers séparés.
 - **Prochaine action :** vérifier Pages et un vrai démarrage, puis relire le septième lot.
+
+### 24 décembre 2026 : P04-k, langue, appuis tactiles et vues partagées
+
+- **Delta :** `town-building-menu` garde en mémoire son attente de 1 600 ms, avec un test qui échoue sur l’ancien code. `i18n`, `locale-state`, `resources` et `faction-art` sont en TypeScript. `mobile-press`, `menu-press` et `battle-controls` sont en TypeScript et partagent le nouveau module servi `press-target`. `game-calendar`, `hero-movement` et `runtime-scheduling` sont en TypeScript. Le message de sauvegarde n’utilise plus `setTimeout`.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Suite Vitest entière : 2 453 réussites et les deux échecs déjà connus sur ce Mac.
+- **Reste :** les empreintes des modules convertis et de `town-building-menu` dans `wog-source-transitions.json`, à mettre à jour après relecture et avec le vrai moteur. Détails dans la [fiche P04-k](P04-k-2026-12-24.md).
+- **Prochaine action :** relire la branche, mettre à jour les onze empreintes, puis lancer le contrôle complet avec le vrai moteur.
+
+### Réunion de la première moitié du septième lot, 24 décembre 2026
+
+- **Delta :** dix modules de langue, de ressources, de calendrier et d'appui, plus `press-target`. L'attente de `town-building-menu` ne peut plus être perdue par WebKit.
+- **Relecture :** ancien et nouveau code lus ligne par ligne, sans différence hors données incorrectes. Les deux catalogues de traduction réels passent la nouvelle validation.
+- **Empreintes :** onze fichiers enregistrés dans `wog-source-transitions.json`. Le vrai moteur n'a pas encore été rejoué : le travail `source127` du contrôle complet doit être vert avant toute publication.
+- **Reste :** seconde moitié du lot, puis contrôle complet.

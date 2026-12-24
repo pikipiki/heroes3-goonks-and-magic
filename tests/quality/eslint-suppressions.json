@@ -3339,11 +3339,6 @@
       "count": 11
     }
   },
-  "web/battle-controls.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/battle-dual-view.mjs": {
     "id-length": {
       "count": 12
@@ -3428,11 +3423,6 @@
       "count": 1
     }
   },
-  "web/faction-art.mjs": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "web/game-menu.mjs": {
     "id-length": {
       "count": 7
@@ -3468,11 +3458,6 @@
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 3
-    }
-  },
-  "web/hero-movement.mjs": {
-    "id-length": {
       "count": 3
     }
   },
@@ -3515,11 +3500,6 @@
   "web/hosting-bootstrap.mjs": {
     "id-length": {
       "count": 1
-    }
-  },
-  "web/i18n.mjs": {
-    "id-length": {
-      "count": 14
     }
   },
   "web/install.mjs": {
@@ -3573,11 +3553,6 @@
     },
     "no-restricted-syntax": {
       "count": 1
-    }
-  },
-  "web/menu-press.mjs": {
-    "id-length": {
-      "count": 8
     }
   },
   "web/mithril-enhancements.mjs": {
@@ -3645,25 +3620,6 @@
     },
     "id-length": {
       "count": 32
-    }
-  },
-  "web/resources.mjs": {
-    "id-length": {
-      "count": 7
-    },
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "web/runtime-scheduling.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "web/scenario-filters.mjs": {

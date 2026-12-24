@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "876e2243f29339f62e6c52ae1c5fccb243d397f2",
+  "sourceCommit": "82e44da01367492fd3e7013102bbc27e6a7c9161",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2545,
-    "comments": 1272,
-    "commentLines": 1486,
-    "fullCommentOnlyLines": 1464,
+    "files": 2574,
+    "comments": 1237,
+    "commentLines": 1446,
+    "fullCommentOnlyLines": 1424,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1464
+    "narrativeCandidateLines": 1424
   },
   "areas": {
     "docs": {
-      "files": 74,
+      "files": 86,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 108,
+      "files": 118,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 901,
+      "files": 907,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 189,
-      "comments": 254,
-      "fullCommentOnlyLines": 260,
-      "narrativeCandidateLines": 260
+      "files": 190,
+      "comments": 219,
+      "fullCommentOnlyLines": 220,
+      "narrativeCandidateLines": 220
     },
     "work/browser-tests": {
       "files": 936,
@@ -1272,10 +1272,6 @@
     "web/army-panel.mjs": {
       "88c4ebb48419299618bb604825cb0eed4e95f784debcdd03b3566e75635879e7": 1
     },
-    "web/battle-controls.mjs": {
-      "d697b4cdd9aae8de53a6438b49f098a50109c046d0e7337a10c138ecba48f314": 1,
-      "b2d11fe222365ec2f3816b7bb63d7e8d732ae4878f925d21014b2f3cf3465bc5": 1
-    },
     "web/battle-dual-view.mjs": {
       "08d84fd3a784106a3e9dd2eb18be83eaa66060c55ab635cea9cfcde9d1cb90bb": 1,
       "8056f88f4cc28f4b2df7a8b375fcb729b694a2dc4db1c9c4ac99e8820d9e57e0": 1,
@@ -1377,10 +1373,6 @@
       "c2826e5c2cc2965872e888741be4b7b6a46e41ca8329858683012c3b36eff11f": 1,
       "3d79e970c9f7294a6d6e2957497f249790cbe61963c817344e545abd9e4e45b8": 1
     },
-    "web/hero-movement.mjs": {
-      "d661f8af9dfc4002eb41ef6f8bd2e4ce37a65d9a16002215c537a987e885f92a": 1,
-      "b9683b838e14154d046f03d7fe903dc9e7ea86cba8dd7874c18ebb8b2a09a5f9": 1
-    },
     "web/hosted-match-create.mjs": {
       "94447055460049f203419bce54e55f2ff858eea40639e8c65ec923358e2d2907": 1
     },
@@ -1394,15 +1386,6 @@
     },
     "web/hosting-bootstrap.mjs": {
       "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1
-    },
-    "web/i18n.mjs": {
-      "45ffba24575b9d7c2b289e7aa3f2a4ff41ca8626529726e43ee65cd0d6c90a3c": 1,
-      "e58e41403b28ba425d7db85d0a7ff28064d090739a2ee24a1beac2c60ce5abc5": 1,
-      "4dde614c7e69ae3d87a0073a35efd90c5e01bd64271ebf5ffedc496e2d647d16": 1,
-      "2f44044840fd9197314c3724aca43c37fcdc5975ca3b1983723b3849f6d2086a": 1,
-      "a76d22616a2faf404adc65371d7c2695fe2a03a574a3e14a6eba1fa94352e5d7": 1,
-      "8929acf3526e7b819fc2d877119ab105f07b92a69aec649fdcb2d3040bd6fb76": 1,
-      "650d10cbd8571d71c564315a2a922e340b6fc4ea5cead78dd68176883a54256f": 1
     },
     "web/install.mjs": {
       "d39c703a505627196d99367cc9c6c3e1734e5c6d7fd55f60070cbb63ad888ef8": 1
@@ -1423,29 +1406,9 @@
       "5dcf3e3911a915af895b202bcfa0e79279cf5fa5845c238e5b96c6caf81fbec2": 1,
       "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1
     },
-    "web/locale-state.mjs": {
-      "c1b2963e81dadcbd268d31b3885da603353169cde644910ca606e9b288ba7bf2": 1,
-      "22715543974e7f39823259e984aa29b13fc20df47bc4c10a790652bb6b7b9738": 1,
-      "001c4a194d648ac17c82c5a449a0000815e5ac0721dfbebecb5fc342808ef081": 1
-    },
     "web/material-select.mjs": {
       "090c8abf07c18af6095538dd708f8ffc0cc0d578ad4ee9d787a84dcb592537b6": 1,
       "5e3d77b5bc49d2bc3625d912c3a114d00aa2ce643bf2523fb26dcc96583620d3": 1
-    },
-    "web/menu-press.mjs": {
-      "b3a138c1a9cb6034242526cdb09b06211e74b1af5627ff2fe1fa5fe4962536a2": 1,
-      "1e3ebeec6e8f834724ac0f2e68a9cb25f84b40f7b23dc01e0213427ef1f1d7de": 1,
-      "3c13d92bfd1557b0d36475d88a5565d127f73db08b5ddbea45579b21b07bd7d4": 1,
-      "f3f4698e5e51976a5630f1864639cfa146a33ddff8d8768a7ad20178af5a5599": 1,
-      "fc365825f658d68aec3ee7c43f6a618145dc42ab960d17e119d1256475e8ea65": 1
-    },
-    "web/mobile-press.mjs": {
-      "b0f2018b94a879c1343b9ef14e02b607ac7747eaef44863ee9a45b0320b61d0a": 1,
-      "dfda2d561d1d9d9a1e8fbc7b3ea66e08a359181742c1191056529e9aa369b97e": 1,
-      "a743252cda8573232932497db4331726c66070706f553d9efeea27602182b4e1": 1,
-      "02d4cc128885f6d4fa8f47a175f6868c0da3e9eea69b045fe2db293e59ceb43b": 1,
-      "8b2224da5f21c60ce067ae23b24d8fb0f869e9f8f123dee18c3b4767830c35b3": 1,
-      "e485cea09a6eb23f97b4b3af1ef1eed336b61f91f4d189b32daf68eeb013e51d": 1
     },
     "web/mobile-tavern.mjs": {
       "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1
@@ -1503,20 +1466,6 @@
       "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
       "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
-    },
-    "web/resources.mjs": {
-      "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
-      "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
-    },
-    "web/runtime-scheduling.mjs": {
-      "439bd3a08508396193c2b1f2ef53c186649a4e09812f976a2f579828b78b2bb9": 1,
-      "9dff3014ae4a2d4bc3ac488c66de50b7d7828e0009e0b7059867579367a6c818": 1,
-      "c69eb8ac4d0ed139df574e5c7dc6a3dcfc33b00bc6e2664b7aa1149030d41d56": 1,
-      "72e6d9a5966069da53f4a929b00406bbd38c9fdb709949d047a1fe12b42ce421": 1,
-      "4cb56cd63f28ac516bb566b025710e8062e94a37cbdf945cbd2895f89cd1527c": 1,
-      "295de13bd22b97db63173b63f5b95ddb0a6f26694727606c1155f6e7560c652d": 1,
-      "c560cadee3f08338c88d59bf6e7d8f1ca319673fcafe24b8c322489c49c3451a": 1,
-      "9109863bd8f771aa883e1a5a91fbb1327c2f15b66e7c7346c73fcbe059313bd3": 1
     },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,

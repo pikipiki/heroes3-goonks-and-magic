@@ -61,6 +61,13 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `game-storage` : le nettoyage hors ligne reste dans le dossier du jeu, car un hébergement peut servir plusieurs sites. Il attend la fermeture de tous les onglets du jeu. Au retour sur une page gardée en mémoire, seul un vrai changement des fichiers la recharge.
 - `mobile-render` : la vue tactile lit le canvas après son affichage, donc Safari ne doit pas l’avoir effacé. Pendant une rotation, la surface n’est remplacée qu’une fois la taille stable.
 - `audio-recovery` : reprendre le contexte audio de SDL, sans en créer un second ni changer le choix du joueur. Sans la catégorie `playback`, iOS suit le bouton silencieux. La reprise est appelée dans le geste, avant toute attente.
+- `locale-state` : tous les exemplaires du module, même chargés avec une autre version d’adresse, partagent une seule langue et un seul observateur. Deux observateurs qui traduisent en sens opposés bloqueraient la page au changement de langue.
+- `i18n` : la première entrée du catalogue est le libellé de référence ; un synonyme ajouté ensuite ne la remplace pas. Les correspondances sont réservées dans le texte d’origine, de la plus longue à la plus courte. Un texte déjà traduit ne repasse jamais par une autre règle. Le choix de la langue est immédiat et n’attend pas le catalogue.
+- `resources` : l’ordre des quantités suit le registre du moteur, pas des identifiants fixes. Une icône vient d’abord du mod propriétaire de la ressource, avec les mêmes entrées que les portraits.
+- `mobile-press`, `menu-press` et `battle-controls` : un appui agit au relâchement et garde sa cible d’origine, même si une sauvegarde ou un nouvel état change la page. Le clic tardif du navigateur ne peut ni agir deux fois ni atteindre un autre bouton. D’anciens iOS envoient ce clic avec `detail = 0` ; un clic du clavier reste valable après sa touche.
+- `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
+- `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
+- `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
 
 ## Hors de ce lot
 

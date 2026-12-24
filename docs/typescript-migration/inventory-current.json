@@ -49,6 +49,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-controls.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-director.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
@@ -124,8 +129,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/faction-art.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/faction-hd-portraits-data.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-calendar.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -149,6 +164,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-movement.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hero-transition.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
@@ -164,6 +184,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/i18n.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/image-outline.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -171,6 +196,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/lazy-assets.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/locale-state.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -194,8 +224,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/menu-press.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/mobile-layout.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/mobile-press.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -219,6 +259,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/resources.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/root-size.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -226,6 +271,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/runtime-manifest.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/runtime-scheduling.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -321,6 +371,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/page-fixture.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/press-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -508,6 +568,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-director.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-director.dom.test.mjs",
@@ -640,9 +706,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/faction-art.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/faction-art.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/faction-hd-portraits-data.mts": {
     "control": "emitted",
     "evidence": "tests/faction-hd-portraits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-calendar.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-calendar.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -670,6 +748,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-movement.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-movement.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-transition.mts": {
     "control": "emitted",
     "evidence": "tests/hero-transition.test.mjs",
@@ -688,6 +772,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/i18n.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-login-and-i18n.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/image-outline.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
@@ -697,6 +787,12 @@
   "src/browser/lazy-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/lazy-assets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/locale-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/locale-state.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -724,9 +820,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/menu-press.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/press-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-layout.mts": {
     "control": "emitted",
     "evidence": "tests/mobile-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-press.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/press-edges.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -748,9 +856,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/press-target.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/press-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-summary.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-summary.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/resources.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/resources.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -763,6 +883,12 @@
   "src/browser/runtime-manifest.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-manifest.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/runtime-scheduling.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-persistence.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1445,6 +1571,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/engine-language.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/engine-names.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1464,6 +1595,11 @@
   "tests/quality/exchange-player-fixtures.mjs": {
     "evidence": "tests/quality/hero-exchange-advice-boundary.dom.test.mjs:7 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:8 (import); tests/quality/hero-exchange-dismissal-owner.dom.test.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/faction-art.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/first-panel.mjs": {
@@ -1515,6 +1651,11 @@
   },
   "tests/quality/g2-review.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/game-calendar-page.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -2718,6 +2859,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/press-edges.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/progression-and-portraits.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2820,6 +2966,11 @@
     "evidence": ".github/workflows/pages.yml:159 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/resources-and-catalogue.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/resources.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -3392,6 +3543,11 @@
     "role": "active_test"
   },
   "tests/quality/town-building-menu-list.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/town-building-menu-memory.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -4068,6 +4224,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-controls.mjs": {
+    "evidence": "src/browser/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-director.mjs": {
     "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4195,8 +4356,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/faction-art.mjs": {
+    "evidence": "src/browser/faction-art.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/faction-hd-portraits-data.mjs": {
     "evidence": "src/browser/faction-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-calendar.mjs": {
+    "evidence": "src/browser/game-calendar.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4217,6 +4388,11 @@
   },
   "web/goonk-hd-portraits.mjs": {
     "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-movement.mjs": {
+    "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4247,6 +4423,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/i18n.mjs": {
+    "evidence": "src/browser/i18n.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/image-outline.mjs": {
     "evidence": "src/browser/image-outline.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4254,6 +4435,11 @@
   },
   "web/lazy-assets.mjs": {
     "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/locale-state.mjs": {
+    "evidence": "src/browser/locale-state.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4283,8 +4469,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/menu-press.mjs": {
+    "evidence": "src/browser/menu-press.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/mobile-layout.mjs": {
     "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/mobile-press.mjs": {
+    "evidence": "src/browser/mobile-press.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4309,8 +4505,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/press-target.mjs": {
+    "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-summary.mjs": {
     "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/resources.mjs": {
+    "evidence": "src/browser/resources.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4321,6 +4527,11 @@
   },
   "web/runtime-manifest.mjs": {
     "evidence": "src/browser/runtime-manifest.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/runtime-scheduling.mjs": {
+    "evidence": "src/browser/runtime-scheduling.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
