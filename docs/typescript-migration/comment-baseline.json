@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "8f1addc0ce972282eb0ecd8004b88dc68acefd4a",
+  "sourceCommit": "18914908a264161db498eb0a8939ae95a52186f6",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2621,
-    "comments": 1226,
-    "commentLines": 1435,
-    "fullCommentOnlyLines": 1413,
+    "files": 2623,
+    "comments": 1223,
+    "commentLines": 1432,
+    "fullCommentOnlyLines": 1410,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1413
+    "narrativeCandidateLines": 1410
   },
   "areas": {
     "docs": {
-      "files": 102,
+      "files": 105,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 142,
+      "files": 141,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 195,
-      "comments": 208,
-      "fullCommentOnlyLines": 209,
-      "narrativeCandidateLines": 209
+      "comments": 205,
+      "fullCommentOnlyLines": 206,
+      "narrativeCandidateLines": 206
     },
     "work/browser-tests": {
       "files": 936,
@@ -1541,9 +1541,6 @@
       "2c44e5e48249b7eda8d3f69dadcb34f602900af6e5aadcc30c957a92a3298811": 1,
       "09f4216264aa27de6b13737d0ace8db8070b0ef4cf7c742fa613a7d8859ec85c": 1
     },
-    "web/ui/hero-summary.mjs": {
-      "c6e7c3293493f281382577049475fc91a2ff169fbab915af8fbfe76bcc8f5957": 1
-    },
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,
       "43e30345b838b59a70a715032a9d8893cfab28c35539b3551d18a87fc2bbafc9": 1
@@ -1590,10 +1587,6 @@
       "3df213f83c139743ce9def28793ebeaed6b34abc35464a80dbd57d5adda55e2c": 1,
       "b8f898d429ece96c5e5566e2753a0d0d86d8967ad06aa2c495586b59cf7aaf37": 1,
       "f9f2d564c61a53538493c3ec4f7319f091a577012cc1e23c9965d50391bdbcf3": 1
-    },
-    "web/ui/split-button.mjs": {
-      "abc0289de1999c03fbf390e3d23d7abdb3e0b662b59a86892e9f9b0fd3ca7d10": 1,
-      "cbb04c2ad25baa148f874072f81901c454b6803988f1cc83df3a112d0f019509": 1
     },
     "web/ui/vertical-tabs.mjs": {
       "6b6f1d390eb896e13484640433b90d8d58416306504c6244c43c0194343cd2a3": 1,

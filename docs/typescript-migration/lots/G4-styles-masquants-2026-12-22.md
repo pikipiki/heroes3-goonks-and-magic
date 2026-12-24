@@ -1068,3 +1068,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** cas de comparaison et déclaration pour trois petits modules d'interface. Aucun module servi ne change. Voir `P04-n-2026-12-24.md`.
 - **Tableau commun :** suppression des volumes et conteneurs Docker heroes reportée, avec l'accord de Franky.
 - **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat.
+
+### Trois modules d'interface délégués, 24 décembre 2026
+
+- **Septième lot publié :** `a26c9083`, Pages 51539242527 verte, 103 fichiers servis identiques, vrai démarrage sans erreur.
+- **Delta :** `ui/split-button`, `ui/commander-skill` et `ui/hero-summary` viennent de sources TypeScript. Comparaison identique, types et règles verts.
+- **Vitest entier local :** 2 459 réussis, 3 échecs. L'un est connu sur ce Mac (`visual-workspace-reference`). Le nom des deux autres n'a pas été conservé : les relever à la prochaine suite entière. 135 tests ciblés sont verts.
+- **Prochaine action :** réunir avec le huitième lot, relancer la suite entière en gardant son journal, puis le contrôle complet.

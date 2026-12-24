@@ -1197,6 +1197,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/commander-skill.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/hero-summary.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/split-button.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/war-machine-stats.mts": {
     "control": "emitted",
     "evidence": "tests/quality/war-machine-cards.dom.test.mjs",
@@ -4911,11 +4929,21 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/commander-skill.mjs": {
+    "evidence": "src/browser/ui/commander-skill.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/components.mjs": {
     "control": "facade",
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/ui/hero-summary.mjs": {
+    "evidence": "src/browser/ui/hero-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/ui/material-components.mjs": {
     "control": "facade",
@@ -4928,6 +4956,11 @@
     "evidence": "web/ui/material-components.mjs (export); tests/quality/ui-panel-mount.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/ui/split-button.mjs": {
+    "evidence": "src/browser/ui/split-button.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/war-machine-stats.mjs": {
     "evidence": "src/browser/war-machine-stats.mts (pnpm --dir tests/quality run build:browser)",

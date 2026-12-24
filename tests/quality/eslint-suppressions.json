@@ -3683,11 +3683,6 @@
       "count": 2
     }
   },
-  "web/ui/commander-skill.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/ui/controls.mjs": {
     "id-length": {
       "count": 2
