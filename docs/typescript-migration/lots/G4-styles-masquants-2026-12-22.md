@@ -1353,3 +1353,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 201 comparaisons identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
 - **Reste :** bilan des défauts volontaires, contrôle complet GitHub. Les empreintes des trois modules sont à lier après `source127`.
 - **Prochaine action :** relire la branche, puis la réunir.
+
+### 24 décembre 2026 : P04-w, bilan des défauts volontaires
+
+- **Delta :** deux fichiers de test nouveaux et trois tests de dialogue plus stricts. Aucun module servi ne change.
+- **Validations :** tests ciblés, types et lint verts. Bilan dans la [fiche P04-w](P04-w-2026-12-24.md).
+- **Reste :** contrôle complet GitHub, `source127`, vrais navigateurs et iPhone simulé. Le focus perdu dans la liste d’artefacts est un défaut ancien à corriger à part.
+- **Prochaine action :** relire la branche, puis la réunir.

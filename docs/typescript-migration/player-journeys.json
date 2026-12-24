@@ -1749,7 +1749,7 @@
           {
             "job": "vitest",
             "file": "tests/quality/dialog-presentation-paint.dom.test.mjs",
-            "test": "lists choices, inspects received artifacts and restores the focused choice"
+            "test": "lists choices, inspects received artifacts and keeps the scroll position"
           },
           {
             "job": "packaged",

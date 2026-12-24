@@ -149,6 +149,7 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
   view.dialog.update({ mode: 'map' })
   view.dialog.update({ mode: 'map' })
   expect(view.panel.isConnected).toBe(true)
+  expect(limits).toHaveLength(1)
   await reachLimit(limits, 120)
   expect(view.panel.isConnected).toBe(false)
   view.dialog.update(quest)
@@ -159,6 +160,8 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
     dialogPresentation: { title: 'Reward' },
   })
   await passLimits(limits)
+  await Promise.resolve()
+  expect(view.panel.isConnected).toBe(true)
   expect(title(view)).toBe('Reward')
   const score = {
     mode: 'dialog',
