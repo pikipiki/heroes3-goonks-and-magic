@@ -3362,11 +3362,6 @@
       "count": 1
     }
   },
-  "web/campaign-setup.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
   "web/cave-builder.mjs": {
     "goonk/no-set-timeout": {
       "count": 1
@@ -3507,22 +3502,6 @@
       "count": 1
     }
   },
-  "web/lobby-choices.mjs": {
-    "id-length": {
-      "count": 37
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "web/lobby-options.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 8
-    }
-  },
   "web/mage-guild.mjs": {
     "id-length": {
       "count": 4
@@ -3583,14 +3562,6 @@
       "count": 3
     }
   },
-  "web/online-lobby.mjs": {
-    "id-length": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/progression-choices.mjs": {
     "id-length": {
       "count": 9
@@ -3602,11 +3573,6 @@
     },
     "id-length": {
       "count": 32
-    }
-  },
-  "web/scenario-filters.mjs": {
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "web/session-recovery.mjs": {

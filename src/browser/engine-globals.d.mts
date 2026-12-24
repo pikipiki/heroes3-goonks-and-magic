@@ -28,6 +28,7 @@ declare global {
         ) => void
         readonly _vcmiMobileHillFort?: HillFortCommand
         readonly _vcmiOnCanvasResize?: () => void
+        readonly _vcmiOnlineRoomAction?: unknown
       } & CampaignModule &
         (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }))
     | undefined

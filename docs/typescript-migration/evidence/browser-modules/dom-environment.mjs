@@ -43,3 +43,6 @@ window.Element.prototype.getClientRects = function getClientRects() {
   return this.isConnected ? [this.getBoundingClientRect()] : []
 }
 window.HTMLImageElement.prototype.decode = () => Promise.resolve()
+window.CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
+  for (let index = 0; index < this.length; index++) yield this[index]
+}

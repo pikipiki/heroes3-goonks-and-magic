@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "18914908a264161db498eb0a8939ae95a52186f6",
+  "sourceCommit": "8b22514869bf1087f815469c533a924cd34e9748",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2623,
-    "comments": 1223,
-    "commentLines": 1432,
-    "fullCommentOnlyLines": 1410,
+    "files": 2626,
+    "comments": 1216,
+    "commentLines": 1425,
+    "fullCommentOnlyLines": 1403,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1410
+    "narrativeCandidateLines": 1403
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 141,
+      "files": 144,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 195,
-      "comments": 205,
-      "fullCommentOnlyLines": 206,
-      "narrativeCandidateLines": 206
+      "comments": 198,
+      "fullCommentOnlyLines": 199,
+      "narrativeCandidateLines": 199
     },
     "work/browser-tests": {
       "files": 936,
@@ -1390,16 +1390,6 @@
     "web/install.mjs": {
       "d39c703a505627196d99367cc9c6c3e1734e5c6d7fd55f60070cbb63ad888ef8": 1
     },
-    "web/lobby-choices.mjs": {
-      "6d3a5f45d952efd0ab6f49b24543dfad1695376dc63fbb3aa3255578469cf130": 1,
-      "121accf473d9be9117ffe49998a8fbe4dad736ecebd1b1b6ee18889448ecd500": 1
-    },
-    "web/lobby-options.mjs": {
-      "e8d4ca40801dacb88df1a510eb662e518427867c1ced28ebe06686509d7bbf1c": 1,
-      "e1a198da672f2f69cdb4126c75dc6d6b3a1fa9480a3c58ee067740fdd3541ce2": 1,
-      "5dcf3e3911a915af895b202bcfa0e79279cf5fa5845c238e5b96c6caf81fbec2": 1,
-      "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1
-    },
     "web/material-select.mjs": {
       "090c8abf07c18af6095538dd708f8ffc0cc0d578ad4ee9d787a84dcb592537b6": 1,
       "5e3d77b5bc49d2bc3625d912c3a114d00aa2ce643bf2523fb26dcc96583620d3": 1
@@ -1443,9 +1433,6 @@
       "276d51303140d3995b7a77410b0ca5d76f524eedaffe9b29aba0bfd19fa50711": 1,
       "004fc1fe03f3003e044dd17c5293b99f7d0446fb779598421cb2e601cc8e1b2d": 1,
       "db74b3bcebc07cc845a0e94e4121041574c2b64b2f85d8d477452d16ea4dadfc": 1
-    },
-    "web/online-lobby.mjs": {
-      "65cea692becbcbafc801660decc7925135b55f2ab16252721d4932a7d53856ae": 1
     },
     "web/online-login.mjs": {
       "cc106c5d9df752bd4d9d3c9da86ed93acc5d2100deb9ea6f17e0ed28d7fe5616": 1

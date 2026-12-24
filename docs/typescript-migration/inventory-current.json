@@ -109,6 +109,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/campaign-setup.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/castle-hd-portraits-data.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -239,6 +244,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/lobby-choices.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/lobby-options.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/locale-state.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -299,6 +314,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/online-lobby.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/recruitment-batch.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -331,6 +351,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scenario-details.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scenario-filters.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -753,6 +778,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/campaign-setup-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/campaign-setup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/castle-hd-portraits-data.mts": {
     "control": "emitted",
     "evidence": "tests/faction-hd-portraits.test.mjs",
@@ -939,6 +976,54 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/lobby-choice-fields.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choice-picker.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choice-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choices.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-faction-cards.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-map-request.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-player-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/locale-state.mts": {
     "control": "emitted",
     "evidence": "tests/quality/locale-state.test.mjs",
@@ -1011,6 +1096,42 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/online-lobby-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-lobby-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-lobby-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-lobby.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-room-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-scenario-list.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/press-target.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
@@ -1062,6 +1183,18 @@
   "src/browser/scenario-details.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-filter-fields.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-filters.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-filters.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-filters.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4536,6 +4669,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/campaign-setup-markup.mjs": {
+    "evidence": "src/browser/campaign-setup-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/campaign-setup.mjs": {
+    "evidence": "src/browser/campaign-setup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/castle-hd-portraits-data.mjs": {
     "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4708,6 +4851,46 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/lobby-choice-fields.mjs": {
+    "evidence": "src/browser/lobby-choice-fields.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choice-picker.mjs": {
+    "evidence": "src/browser/lobby-choice-picker.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choice-source.mjs": {
+    "evidence": "src/browser/lobby-choice-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choices.mjs": {
+    "evidence": "src/browser/lobby-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-faction-cards.mjs": {
+    "evidence": "src/browser/lobby-faction-cards.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-map-request.mjs": {
+    "evidence": "src/browser/lobby-map-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-options.mjs": {
+    "evidence": "src/browser/lobby-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-player-options.mjs": {
+    "evidence": "src/browser/lobby-player-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/locale-state.mjs": {
     "evidence": "src/browser/locale-state.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4768,11 +4951,41 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/online-lobby-panel.mjs": {
+    "evidence": "src/browser/online-lobby-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-lobby-state.mjs": {
+    "evidence": "src/browser/online-lobby-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-lobby-view.mjs": {
+    "evidence": "src/browser/online-lobby-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-lobby.mjs": {
+    "evidence": "src/browser/online-lobby.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/online-room-entry.mjs": {
     "control": "vitest",
     "evidence": "web/online-lobby.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/online-room-markup.mjs": {
+    "evidence": "src/browser/online-room-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-scenario-list.mjs": {
+    "evidence": "src/browser/online-scenario-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/press-target.mjs": {
     "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
@@ -4816,6 +5029,16 @@
   },
   "web/scenario-details.mjs": {
     "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-filter-fields.mjs": {
+    "evidence": "src/browser/scenario-filter-fields.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-filters.mjs": {
+    "evidence": "src/browser/scenario-filters.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

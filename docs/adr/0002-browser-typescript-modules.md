@@ -72,6 +72,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
 - `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
 - `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
+- `lobby-map-request` : un salon rouvert n’a pas encore de carte choisie. Demander sa carte par défaut évite d’attendre un état qui ne viendrait jamais. Les règles WoG sont rétablies une par une, après chaque accusé de réception, pour qu’un état simultané n’écrase pas les précédentes.
+- `lobby-choices` : les contrôles restent montés entre le choix du joueur et la réponse du moteur. Seuls la liste et le texte des options changent leur composition, jamais l’état coché ou occupé.
+- `online-lobby` : ce panneau écrit lui-même le français et l’anglais. Les noms de joueurs et de scénarios ne passent pas par la traduction automatique.
 
 ## Hors de ce lot
 

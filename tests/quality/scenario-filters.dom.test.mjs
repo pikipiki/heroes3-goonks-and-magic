@@ -236,3 +236,15 @@ it('keeps the scenario panel detached while opening a non-map picker first', asy
   await userEvent.type(searchField(), 'Missing')
   expect(screen.getByText('No matching choices.')).toBeTruthy()
 })
+
+it('leaves a map without a player count out of the computer filter', async () => {
+  const { root, filters } = mountPicker()
+  filters.update([
+    entry(root, 'Unknown', { width: 36, height: 36, humans: 1 }),
+    entry(root, 'Known', { width: 36, height: 36, players: 4, humans: 1 }),
+  ])
+  expect(await filterOptions('Players')).toEqual(['Any', '4'])
+  expect(await filterOptions('Computers')).toEqual(['Any', '3'])
+  await choose('Computers', '3')
+  expect(visibleNames()).toEqual(['Known'])
+})

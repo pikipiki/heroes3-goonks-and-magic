@@ -1,0 +1,15 @@
+[
+  "web/campaign-setup-markup.mjs",
+  "web/lobby-choice-fields.mjs",
+  "web/lobby-choice-picker.mjs",
+  "web/lobby-choice-source.mjs",
+  "web/lobby-faction-cards.mjs",
+  "web/lobby-map-request.mjs",
+  "web/lobby-player-options.mjs",
+  "web/online-lobby-panel.mjs",
+  "web/online-lobby-state.mjs",
+  "web/online-lobby-view.mjs",
+  "web/online-room-markup.mjs",
+  "web/online-scenario-list.mjs",
+  "web/scenario-filter-fields.mjs"
+]

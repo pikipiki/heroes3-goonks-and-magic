@@ -1,3 +1,4 @@
+import lobbyModules from './covered-lobby-modules.json' with { type: 'json' }
 import toolingModules from './covered-tooling-modules.json' with { type: 'json' }
 
 export const coveredModules = [
@@ -288,5 +289,6 @@ export const coveredModules = [
   'tests/quality/browser-modules.mjs',
   'tests/quality/covered-modules.mjs',
   'tests/quality/eslint.config.mjs',
+  ...lobbyModules,
   ...toolingModules,
 ]

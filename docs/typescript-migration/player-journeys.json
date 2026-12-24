@@ -532,8 +532,13 @@
       "area": "Menu principal et préparation",
       "code": [
         "web/lobby-choices.mjs",
+        "web/lobby-faction-cards.mjs",
+        "web/lobby-choice-source.mjs",
+        "web/lobby-choice-picker.mjs",
+        "web/lobby-choice-fields.mjs",
         "web/scenario-details.mjs",
         "web/scenario-filters.mjs",
+        "web/scenario-filter-fields.mjs",
         "web/scenario-preview.mjs",
         "web/scenario-title.mjs",
         "web/setup-choice-icons.mjs"
@@ -601,7 +606,11 @@
     {
       "name": "Créer une carte aléatoire",
       "area": "Menu principal et préparation",
-      "code": ["web/lobby-options.mjs"],
+      "code": [
+        "web/lobby-options.mjs",
+        "web/lobby-player-options.mjs",
+        "web/lobby-map-request.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -712,7 +721,16 @@
     {
       "name": "Jouer à plusieurs sur le même appareil",
       "area": "Menu principal et préparation",
-      "code": ["web/lobby-options.mjs", "web/lobby-choices.mjs"],
+      "code": [
+        "web/lobby-options.mjs",
+        "web/lobby-player-options.mjs",
+        "web/lobby-map-request.mjs",
+        "web/lobby-choices.mjs",
+        "web/lobby-faction-cards.mjs",
+        "web/lobby-choice-source.mjs",
+        "web/lobby-choice-picker.mjs",
+        "web/lobby-choice-fields.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -810,6 +828,7 @@
       "area": "Campagnes",
       "code": [
         "web/campaign-setup.mjs",
+        "web/campaign-setup-markup.mjs",
         "web/campaign-media.mjs",
         "web/campaign-media-data.mjs",
         "web/campaign-movie-data.mjs"
@@ -1102,7 +1121,14 @@
     {
       "name": "Charger une partie enregistrée",
       "area": "Sauvegardes",
-      "code": ["web/lobby-choices.mjs", "web/scenario-title.mjs"],
+      "code": [
+        "web/lobby-choices.mjs",
+        "web/lobby-faction-cards.mjs",
+        "web/lobby-choice-source.mjs",
+        "web/lobby-choice-picker.mjs",
+        "web/lobby-choice-fields.mjs",
+        "web/scenario-title.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3591,7 +3617,15 @@
     {
       "name": "Créer, rejoindre et régler une partie du salon",
       "area": "Multijoueur en ligne",
-      "code": ["web/online-lobby.mjs", "web/online-room-entry.mjs"],
+      "code": [
+        "web/online-lobby.mjs",
+        "web/online-scenario-list.mjs",
+        "web/online-room-markup.mjs",
+        "web/online-lobby-view.mjs",
+        "web/online-lobby-state.mjs",
+        "web/online-lobby-panel.mjs",
+        "web/online-room-entry.mjs"
+      ],
       "success": {
         "proof": [
           {

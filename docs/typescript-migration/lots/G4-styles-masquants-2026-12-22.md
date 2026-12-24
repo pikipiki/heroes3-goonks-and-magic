@@ -1075,3 +1075,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** `ui/split-button`, `ui/commander-skill` et `ui/hero-summary` viennent de sources TypeScript. Comparaison identique, types et règles verts.
 - **Vitest entier local :** 2 459 réussis, 3 échecs. L'un est connu sur ce Mac (`visual-workspace-reference`). Le nom des deux autres n'a pas été conservé : les relever à la prochaine suite entière. 135 tests ciblés sont verts.
 - **Prochaine action :** réunir avec le huitième lot, relancer la suite entière en gardant son journal, puis le contrôle complet.
+
+### Dixième lot, salon, 24 décembre 2026
+
+- **Delta :** `scenario-filters`, `campaign-setup`, `lobby-options`, `lobby-choices` et `online-lobby` viennent de sources TypeScript, avec treize petits modules servis. 378 modules couverts attendus. Voir `P04-p-2026-12-24.md`.
+- **Validations :** comparaisons identiques, types, lint complet et inventaire verts.
+- **Reste :** cinq empreintes à mettre à jour après relecture. `wog-options` reste en `.mjs`, car deux autres preuves le lient.
+- **Prochaine action :** convertir `hosted-match-create`, puis `hosted-turn-notifications`.
