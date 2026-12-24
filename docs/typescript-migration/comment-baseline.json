@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "4bb922dcd2faa7a954c066043a726148ae2ba811",
+  "sourceCommit": "681e66e86ff910b63cda8e94cf57a2178988c7a8",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 2901,
-    "comments": 1120,
-    "commentLines": 1327,
-    "fullCommentOnlyLines": 1305,
+    "comments": 1116,
+    "commentLines": 1323,
+    "fullCommentOnlyLines": 1301,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1305
+    "narrativeCandidateLines": 1301
   },
   "areas": {
     "docs": {
@@ -30,9 +30,9 @@
     },
     "scripts": {
       "files": 336,
-      "comments": 481,
-      "fullCommentOnlyLines": 643,
-      "narrativeCandidateLines": 643
+      "comments": 477,
+      "fullCommentOnlyLines": 639,
+      "narrativeCandidateLines": 639
     },
     "src": {
       "files": 274,
@@ -1093,12 +1093,6 @@
       "fcc568a2749d8f7bc1cddd8eff43cd79decec2cb6e1f7d6ffb719ff1f0a68ab9": 1,
       "2b5020f9512b5845e1a5b566de97b6a933b033d5aa040155da27834be8177acf": 1,
       "841b1c1d3726af84c0d21e682b6a04c4f2a410a2f31b8b13f1bcb1ec2e82a6a3": 1
-    },
-    "scripts/verify-asset-transports.mjs": {
-      "e941f442cb81f774f6f5b49a12fddd557dc916e13c961b3435fe93c909403c55": 1,
-      "588b71d8c33cfbf63622b86176df1b8e1bf0ce9ed99c25a4ab225cabf466b358": 1,
-      "ccc9c04deb28f55031f378e20df963fe593ef8d380e9378a2cf050536208fd59": 1,
-      "e8eb74281cf3f550eb23fbb5ffc611f0899e962369e6de7184e64cc346d7de67": 1
     },
     "scripts/verify-site.mjs": {
       "465c2a9dd02758dc62914dd344e0a5e6863741aa2d35c033bfd5b80e305bb9b0": 1

@@ -1353,3 +1353,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques à `22f27cc4` : 1 509, 5 001 et 20 001. Types, lint, tests et couverture à 100 %.
 - **Reste :** lots 10 A, 16 et 20, contrôle complet GitHub, essai iPhone.
 - **Prochaine action :** réunir les lots 10 A et 16.
+
+### 24 décembre 2026 : contrôle des fichiers publiés
+
+- **Delta :** `verify-asset-transports` en TypeScript strict, découpé en petites fonctions.
+- **Validations :** 3 002 comparaisons identiques à `22f27cc4`, avec de vrais fichiers, 15 défauts provoqués, un fichier de plus de 4 Mio et le nombre de fichiers ouverts. Couverture à 100 %.
+- **Reste :** lots 10 A, 16 et 20, contrôle complet GitHub, essai iPhone.
+- **Prochaine action :** réunir les lots 10 A et 16.

@@ -519,6 +519,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/verify-asset-transports.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/version-runtime.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
@@ -913,6 +918,11 @@
   },
   "scripts/script-policy.mjs": {
     "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/verify-asset-transports.mjs": {
+    "evidence": "src/scripts/verify-asset-transports.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
   },
@@ -2321,6 +2331,12 @@
   "src/scripts/script-policy.mts": {
     "control": "emitted",
     "evidence": "tests/script-policy.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/verify-asset-transports.mts": {
+    "control": "emitted",
+    "evidence": "tests/verify-asset-transports.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },

@@ -1567,11 +1567,6 @@
       "count": 1
     }
   },
-  "scripts/verify-asset-transports.mjs": {
-    "id-length": {
-      "count": 6
-    }
-  },
   "scripts/verify-site.mjs": {
     "id-length": {
       "count": 16
