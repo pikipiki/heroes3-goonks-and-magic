@@ -37,20 +37,20 @@ export function createCodeRow({ seat, code }, translate) {
   row.append(codeLabel(seat, translate), element, copy)
   return row
 }
-function selectCode(host) {
-  required(host.focus, 'invitation focus').call(host)
-  required(host.select, 'invitation selection').call(host)
-}
 export function copyInvitation(button, translate) {
-  const host = required(button.previousElementSibling, 'invitation code')
+  const field = required(
+    button.parentElement?.querySelector('input'),
+    'invitation code',
+  )
+  const selectCode = () => {
+    field.focus()
+    field.select()
+  }
   if (!navigator.clipboard?.writeText) {
-    selectCode(host)
+    selectCode()
     return
   }
-  navigator.clipboard.writeText(String(host.value)).then(
-    () => {
-      button.textContent = translate('Copied', 'Copié')
-    },
-    () => selectCode(host),
-  )
+  navigator.clipboard.writeText(field.value).then(() => {
+    button.textContent = translate('Copied', 'Copié')
+  }, selectCode)
 }

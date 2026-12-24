@@ -1276,3 +1276,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** contrôle complet 51588361791 vert, 43 tâches sur 43, sur `0561a1d3`. 130 comparaisons identiques à la version en ligne. `lobby-choices` est identique après sa correction.
 - **Reste :** lots 10 A, 15, 16 et 17. Sur l'iPhone simulé de GitHub, un premier appui se perd aussi sur la version en ligne d'avant ce lot. La cause est à trouver.
 - **Prochaine action :** vérifier la publication Pages, les fichiers servis et un vrai démarrage.
+
+### 24 décembre 2026 : bouton « Copier le code »
+
+- **Delta :** le bouton copie le code affiché. Il copiait « undefined », parce qu'il lisait le cadre du champ. Sans accès au presse-papiers, le code est maintenant sélectionné, alors qu'une erreur arrêtait l'action.
+- **Validations :** les tests échouent avec l'ancien code et passent avec le nouveau.
+- **Reste :** lots 10 A, 15, 16 et 17 à relire et à réunir.
+- **Prochaine action :** contrôle complet avec ces lots.

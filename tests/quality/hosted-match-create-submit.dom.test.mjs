@@ -73,6 +73,14 @@ const submitButton = (view) =>
   controls(view, /^(?:Create match and get|Créer la partie et obtenir)/u)[0]
 const copyInvitation = (view) =>
   controls(view, /^(?:Copy code|Copier le code)$/u)[0]
+const invitation = (view) => within(view.root).getAllByRole('textbox')[0]
+function expectSelected(field) {
+  expect(document.activeElement).toBe(field)
+  expect([field.selectionStart, field.selectionEnd]).toEqual([
+    0,
+    field.value.length,
+  ])
+}
 const announcements = (view) =>
   within(view.root)
     .getAllByRole('status')
@@ -167,13 +175,11 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   await flushAsync()
   expect(copyButton.textContent).toBe('Copied')
 
-  const fieldWrapper = copyButton.previousElementSibling
-  const focusSpy = vi.spyOn(fieldWrapper, 'focus')
-  fieldWrapper.select = vi.fn()
+  expect(writeText).toHaveBeenCalledWith('ROOM9')
+
   view.activate(copyButton)
   await flushAsync()
-  expect(focusSpy).toHaveBeenCalled()
-  expect(fieldWrapper.select).toHaveBeenCalled()
+  expectSelected(invitation(view))
 
   const [launchButton] = controls(view, 'Launch game')
   view.activate(launchButton)
@@ -249,7 +255,8 @@ it('creates solo and per-seat matches in French and falls back without clipboard
   expect(within(seatView.root).getByText('Bleu')).toBeTruthy()
 
   const copyButton = copyInvitation(seatView)
-  expect(() => seatView.activate(copyButton)).toThrow(TypeError)
+  seatView.activate(copyButton)
+  expectSelected(invitation(seatView))
 
   const [personalButton] = controls(seatView, /personnel/u)
   seatView.activate(personalButton)

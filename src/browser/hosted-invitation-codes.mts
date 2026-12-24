@@ -2,12 +2,6 @@ import type { HostTranslate, InvitationCode } from './hosted-match-answer.mjs'
 import { required } from './required-value.mjs'
 import { createUIElement, createUIField } from './ui/material-components.mjs'
 
-interface CodeHost extends Element {
-  readonly value?: string
-  readonly focus?: () => void
-  readonly select?: () => void
-}
-
 const englishColors = [
   'Red',
   'Blue',
@@ -51,24 +45,20 @@ export function createCodeRow(
   return row
 }
 
-function selectCode(host: CodeHost) {
-  required(host.focus, 'invitation focus').call(host)
-  required(host.select, 'invitation selection').call(host)
-}
-
 export function copyInvitation(button: Element, translate: HostTranslate) {
-  const host: CodeHost = required(
-    button.previousElementSibling,
+  const field = required(
+    button.parentElement?.querySelector('input'),
     'invitation code',
   )
+  const selectCode = () => {
+    field.focus()
+    field.select()
+  }
   if (!navigator.clipboard?.writeText) {
-    selectCode(host)
+    selectCode()
     return
   }
-  navigator.clipboard.writeText(String(host.value)).then(
-    () => {
-      button.textContent = translate('Copied', 'Copié')
-    },
-    () => selectCode(host),
-  )
+  navigator.clipboard.writeText(field.value).then(() => {
+    button.textContent = translate('Copied', 'Copié')
+  }, selectCode)
 }
