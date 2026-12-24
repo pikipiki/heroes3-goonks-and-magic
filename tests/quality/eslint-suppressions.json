@@ -3331,11 +3331,6 @@
       "count": 1
     }
   },
-  "web/battle-dual-view.mjs": {
-    "id-length": {
-      "count": 12
-    }
-  },
   "web/campaign-media-data.mjs": {
     "max-lines": {
       "count": 1

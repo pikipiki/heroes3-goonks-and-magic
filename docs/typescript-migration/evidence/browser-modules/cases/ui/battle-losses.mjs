@@ -1,4 +1,4 @@
-import { series } from '../../dom-inputs.mjs'
+import { series, speak } from '../../dom-inputs.mjs'
 import { createRandom, sample } from '../../inputs.mjs'
 import { drawLayout, drawScene, recordedBattles } from '../../scene-inputs.mjs'
 import { playScreen, recordedContext, takeSteps } from '../../screen-play.mjs'
@@ -174,6 +174,7 @@ function play(module, seed) {
     ])
     let scene = [drawState(random), drawField(random), drawAreas(random)]
     const paint = () => {
+      speak(random)
       const [state] = scene
       journal.push(
         module.paintEnemyLosses(ctx, ...scene),
@@ -246,10 +247,10 @@ function layoutCase(seed) {
 
 export default function* battleLossesCases() {
   for (let seed = 1; seed <= 1500; seed++) yield [`${seed}`, layoutCase(seed)]
-  for (let gap = 0; gap < 200; gap++) {
+  for (let gap = 0; gap < 2000; gap++) {
     const random = createRandom(gap)
     const [first, second] = [1, 2].map(() =>
-      drawBox(random, random.next(60), random.next(30)),
+      drawBox(random, random.next(60), random.next(24)),
     )
     yield [
       `overlap ${gap}`,

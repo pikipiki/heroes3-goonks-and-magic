@@ -142,6 +142,8 @@
   "tools/migration-harness/import-guard.mjs",
   "web/advanced-classes-names.mjs",
   "web/artifact-swap-return.mjs",
+  "web/battle-dual-geometry.mjs",
+  "web/battle-dual-input.mjs",
   "web/battle-vertical-geometry.mjs",
   "web/battle-vertical-grid.mjs",
   "web/battle-vertical-marks.mjs",

@@ -1267,3 +1267,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 4 201 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
 - **Reste :** `battle-dual-view`, `ui/rail-chrome` et `ui/modal-boundary` sur la même branche. Contrôle complet GitHub.
 - **Prochaine action :** convertir `battle-dual-view`, dont l’empreinte figure dans `wog-source-transitions.json`.
+
+### 24 décembre 2026 : P04-u, double vue du combat
+
+- **Delta :** `battle-dual-view` en TypeScript strict, avec ses cadrages et ses appuis dans deux modules. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 4 501 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `ui/rail-chrome`, `ui/modal-boundary`, contrôle complet GitHub. L’empreinte de `battle-dual-view` est à lier dans `wog-source-transitions.json` après `source127`.
+- **Prochaine action :** convertir `ui/rail-chrome`.

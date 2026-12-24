@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "42d7beab4a5039d3757de13d6d488c13d751cfbf",
+  "sourceCommit": "59e924791c925ceff8c4d862a1e91766d95acb4f",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2864,
-    "comments": 1141,
-    "commentLines": 1348,
-    "fullCommentOnlyLines": 1326,
+    "files": 2869,
+    "comments": 1135,
+    "commentLines": 1342,
+    "fullCommentOnlyLines": 1320,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1326
+    "narrativeCandidateLines": 1320
   },
   "areas": {
     "docs": {
-      "files": 154,
+      "files": 155,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 256,
+      "files": 258,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 918,
+      "files": 919,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 262,
-      "comments": 123,
-      "fullCommentOnlyLines": 122,
-      "narrativeCandidateLines": 122
+      "files": 263,
+      "comments": 117,
+      "fullCommentOnlyLines": 116,
+      "narrativeCandidateLines": 116
     },
     "work/browser-tests": {
       "files": 937,
@@ -1271,14 +1271,6 @@
     },
     "web/army-panel.mjs": {
       "88c4ebb48419299618bb604825cb0eed4e95f784debcdd03b3566e75635879e7": 1
-    },
-    "web/battle-dual-view.mjs": {
-      "08d84fd3a784106a3e9dd2eb18be83eaa66060c55ab635cea9cfcde9d1cb90bb": 1,
-      "8056f88f4cc28f4b2df7a8b375fcb729b694a2dc4db1c9c4ac99e8820d9e57e0": 1,
-      "107e416510edf4a80667bf7d0ec2cf6ebffcf52c41762de31341f684c5fb20db": 1,
-      "3fb639a35833beda2c3e98e7e60c6faec8468a0816fed247834cbcc543ae0c91": 1,
-      "22f65fe2e69968e8a30381b4bfeab44cd168ddeb1f7929e677037fd36290466a": 1,
-      "72dbc8a88bbbf9cf80f34b2a9b84ee637e9bab547ccdbbb5da9c12afbccc5cb5": 1
     },
     "web/campaign-media-data.mjs": {
       "18c647bdb334d75a30aec75b4f274a5836724607a2d2e2fe2d9e1c200c52a471": 1

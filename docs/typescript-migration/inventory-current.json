@@ -74,6 +74,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-dual-view.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-floor.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -952,6 +957,24 @@
   "src/browser/battle-director.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-director.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-dual-geometry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-dual-view-geometry.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-dual-input.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-dual-view-pointer.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-dual-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-dual-view-layout.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5459,6 +5482,21 @@
   },
   "web/battle-director.mjs": {
     "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-dual-geometry.mjs": {
+    "evidence": "src/browser/battle-dual-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-dual-input.mjs": {
+    "evidence": "src/browser/battle-dual-input.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-dual-view.mjs": {
+    "evidence": "src/browser/battle-dual-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
