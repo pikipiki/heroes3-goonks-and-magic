@@ -1199,3 +1199,35 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques à la version publiée, tests ciblés, types et lint verts. Détails dans la [fiche P04-t](P04-t-2026-12-24.md).
 - **Reste :** partie A du huitième lot, dixième lot et contrôle GitHub.
 - **Prochaine action :** réunir les branches des agents, puis lancer le contrôle complet.
+
+### Dixième lot, salon, 24 décembre 2026
+
+- **Delta :** `scenario-filters`, `campaign-setup`, `lobby-options`, `lobby-choices` et `online-lobby` viennent de sources TypeScript, avec treize petits modules servis. 378 modules couverts attendus. Voir `P04-p-2026-12-24.md`.
+- **Validations :** comparaisons identiques, types, lint complet et inventaire verts.
+- **Reste :** cinq empreintes à mettre à jour après relecture. `wog-options` reste en `.mjs`, car deux autres preuves le lient.
+- **Prochaine action :** convertir `hosted-match-create`, puis `hosted-turn-notifications`.
+
+### Dixième lot, création de partie, 24 décembre 2026
+
+- **Delta :** `hosted-match-create` vient d’une source TypeScript, avec sept petits modules servis. 385 modules couverts attendus.
+- **Validations :** comparaison identique, couverture à 100 %, types et lint verts.
+- **Reste :** aucune empreinte à changer pour ce module.
+- **Prochaine action :** convertir `hosted-turn-notifications`, sans changer l’ordre des requêtes ni de la connexion.
+
+### Dixième lot, parties en ligne, 24 décembre 2026
+
+- **Delta :** `hosted-turn-notifications` vient d’une source TypeScript, découpée en vingt fichiers servis. 404 modules couverts attendus. Voir `P04-p-2026-12-24.md`.
+- **Tests :** l’horloge simulée de ces tests règle aussi les limites de temps du navigateur. Les durées et les vérifications ne changent pas.
+- **Validations :** comparaison identique, couverture à 100 %, types et lint complet verts, 2 480 tests Vitest réussis sur 2 480.
+- **Correction :** le test `mobile-random-map` suit maintenant les nouvelles limites de temps du salon.
+- **Tests ajoutés :** demande de carte, retour au salon ou à la campagne, création d’un salon et chrono.
+- **Reste :** six empreintes à mettre à jour après relecture, puis le vrai moteur à rejouer sur GitHub.
+- **Prochaine action :** relire la branche `quality/agent-lot10-b-20261224` et la réunir avec les autres parties du lot.
+
+### 24 décembre 2026 : réunion du lot 10 B
+
+- **Delta :** salon, création de partie et parties en ligne réunis avec les lots 8 B à 14. Types partagés accordés entre `online-room-entry`, `hosted-connection` et l'état du moteur.
+- **Constat :** le générateur de séries plus varié montrait un écart sur deux séries de `hosted-match-create`. La fenêtre des châteaux était photographiée pendant sa disparition. Après attente de la fin de l'affichage, les 150 séries sont identiques.
+- **Validations :** 399 tests ciblés, types et lint verts. Sept modules identiques à `a26c9083`.
+- **Reste :** `lobby-choices` à rejouer, son ancien code lève une erreur tardive qui arrête la comparaison. Lots 8 A et 10 A.
+- **Prochaine action :** réunir le lot 8 A.

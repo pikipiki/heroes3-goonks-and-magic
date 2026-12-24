@@ -7,6 +7,7 @@ import {
   matchId,
   mountJoinWithAlerts,
   shortCode,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import {
   enterCode,
@@ -52,7 +53,7 @@ const wording = {
 }
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   localStorage.clear()
   sessionStorage.clear()
   installDomStubs()

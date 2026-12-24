@@ -1,0 +1,148 @@
+import {
+  createLobbyPanel,
+  elementIn,
+  type LobbyPanel,
+} from './online-lobby-panel.mjs'
+import { translate, viewOf, type OnlineSession } from './online-lobby-state.mjs'
+import {
+  onlineInviteMarkup,
+  onlineRoomButton,
+  onlineRoomEntryMarkup,
+  onlineRoomTitle,
+} from './online-room-entry.mjs'
+import { roomMarkup, startMarkup } from './online-room-markup.mjs'
+import { createScenarioList } from './online-scenario-list.mjs'
+import { required } from './required-value.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
+
+const entryViews = new Set(['browser', 'create', 'preview'])
+const nestedViews = new Set(['invite', 'scenario'])
+
+const backToRoom = (disabled = false) =>
+  onlineRoomButton(translate('Back to room', 'Retour au salon'), 'room', {
+    disabled,
+  })
+
+interface ViewContext {
+  readonly view: LobbyPanel
+  readonly session: OnlineSession
+  readonly scenarios: ReturnType<typeof createScenarioList>
+}
+
+function filterPlayers({ view, session }: ViewContext) {
+  const { body } = view.parts
+  const search = elementIn<HTMLInputElement>(
+    body,
+    '[data-online-player-search]',
+  )
+  const { hasMatches, content } = onlineInviteMarkup(
+    session.state,
+    search.value,
+    session.requested,
+    translate,
+  )
+  view.write(elementIn(body, '[data-online-players]'), content)
+  view.updateNotice(
+    required(search.closest('section'), 'online invitation section'),
+    'data-no-players',
+    hasMatches
+      ? ''
+      : translate(
+          'No matching players online.',
+          'Aucun joueur en ligne ne correspond.',
+        ),
+  )
+}
+
+function renderInvite(context: ViewContext) {
+  const { view } = context
+  const { body, footer } = view.parts
+  if (!body.querySelector('[data-online-player-search]'))
+    view.write(
+      body,
+      `<section><label>${translate('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
+          <div class="online-list" data-online-players></div></section>`,
+    )
+  filterPlayers(context)
+  view.write(footer, backToRoom())
+}
+
+function renderBody(context: ViewContext, name: string) {
+  const { view, session, scenarios } = context
+  const { body, footer } = view.parts
+  const { state, sending, pendingScenario } = session
+  if (entryViews.has(name)) {
+    const markup = onlineRoomEntryMarkup(name, { ...session, translate })
+    view.write(body, markup.body)
+    view.write(footer, markup.footer)
+  } else if (name === 'invite') renderInvite(context)
+  else if (name === 'scenario') {
+    scenarios.render(body)
+    view.write(footer, backToRoom(Boolean(sending)))
+  } else {
+    view.write(body, roomMarkup(state))
+    view.write(footer, startMarkup(state, sending, pendingScenario))
+  }
+}
+
+function renderHeader({ view, session }: ViewContext, name: string) {
+  const { parts, actions, panel } = view
+  const { state, sending } = session
+  const nested = nestedViews.has(name)
+  const busy = Boolean(state.onlineCreating || sending)
+  if (nested) actions.removeClose()
+  else actions.showClose(parts, name === 'create' && busy)
+  panel.dataset.onlineView = name
+  parts.title.textContent = onlineRoomTitle(name, translate) ?? null
+  parts.account.textContent = state.onlineAccount || ''
+  if (nested || busy) actions.removeClassic()
+  else actions.showClassic()
+}
+
+export function createLobbyView(root: Element, session: OnlineSession) {
+  const view = createLobbyPanel(root)
+  const scenarios = createScenarioList(session, view)
+  const context = { view, session, scenarios }
+  let scrollTop = 0
+
+  function unmount() {
+    ;({ scrollTop } = view.parts.body)
+    view.unmount()
+    scenarios.forget()
+  }
+
+  function render() {
+    const active = Boolean(session.page) && !session.classicMode
+    root.toggleAttribute('data-mobile-online', active)
+    const { mounted } = view
+    if (!active) {
+      if (mounted) unmount()
+      return
+    }
+    if (!mounted) view.mount()
+    const name = viewOf(session)
+    renderHeader(context, name)
+    renderBody(context, name)
+    if (mounted) return
+    view.parts.body.scrollTop = scrollTop
+    useScreenComponents(view.panel)
+  }
+
+  return {
+    panel: view.panel,
+    filterPlayers: () => filterPlayers(context),
+    render,
+    get mounted() {
+      return view.mounted
+    },
+    scrollToTop() {
+      view.parts.body.scrollTop = 0
+    },
+    resetScroll() {
+      if (view.body) view.body.scrollTop = 0
+      scrollTop = 0
+    },
+  }
+}
+
+export type LobbyView = ReturnType<typeof createLobbyView>

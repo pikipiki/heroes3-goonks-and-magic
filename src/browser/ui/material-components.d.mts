@@ -41,11 +41,38 @@ export declare function chipMarkup(options: {
   readonly label: string
   readonly tone?: string
 }): string
+export interface MaterialSelects {
+  readonly update: () => void
+  readonly close: () => void
+}
+
+export interface RadioChoice {
+  readonly value: string
+  readonly label: string
+  readonly iconSrc?: string | undefined
+  readonly attributes?: string
+  readonly disabled?: boolean
+  readonly checked?: boolean
+}
+
+export declare function renderMarkup(
+  target: Element,
+  markup: string,
+  options?: { readonly stable?: boolean },
+): void
+export declare function restoreMovedActions(root: Element): void
+export declare function detachUIPanel(panel: ChildNode, owner: Node): void
 export declare function setClickHandler(
-  node: HTMLElement,
+  node: Element,
   handler: ((event: MouseEvent) => unknown) | null,
 ): void
-export declare function renderMarkup(target: Element, markup: string): void
+export declare function radioChoicesMarkup(options: {
+  readonly name: string
+  readonly label?: string
+  readonly className?: string
+  readonly choices?: readonly RadioChoice[]
+}): string
+export declare function createMaterialSelects(root: Element): MaterialSelects
 export declare function createUIElement<
   Tag extends keyof HTMLElementTagNameMap,
 >(tag: Tag): HTMLElementTagNameMap[Tag]

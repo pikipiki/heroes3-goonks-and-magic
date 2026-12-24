@@ -1,309 +1,220 @@
-import {createUIElement,useScreenComponents,renderMarkup,restoreMovedActions,escapeUI as escape} from './ui/material-components.mjs';
-import {onlineInviteMarkup,onlineRoomButton as button,onlineRoomEntryMarkup,onlineRoomTitle,onlineUnconfirmedMessage,sendOnlineRoomAction as sendRoomAction} from './online-room-entry.mjs';
-import {showScenarioPreview} from './scenario-preview.mjs';
-import {isVisibleScenario,scenarioTitle} from './scenario-title.mjs';
-import {getLanguage} from './locale-state.mjs';
-import {scenarioDetails} from './scenario-details.mjs';
-import {mountScenarioFilters} from './scenario-filters.mjs';
-
-const turnLimits = [0, 1, 2, 3, 5, 10];
-const answerLimit = 6000;
-
+import { closestTarget } from './closest-target.mjs'
+import {
+  answerLimit,
+  changePage,
+  createSession,
+  forgetAnswer,
+  translate,
+} from './online-lobby-state.mjs'
+import { createLobbyView } from './online-lobby-view.mjs'
+import {
+  onlineUnconfirmedMessage,
+  sendOnlineRoomAction,
+} from './online-room-entry.mjs'
+import { isVisibleScenario } from './scenario-title.mjs'
+const turnLimits = [0, 1, 2, 3, 5, 10]
+function begin({ session, view, command }, action, code, ...values) {
+  session.sending = action
+  session.answerDeadline = Date.now() + answerLimit
+  view.render()
+  command(code, ...values)
+}
+function openScenarios({ session, view }) {
+  const { onlineHost, onlineLoading, onlineRoomLimit } = session.state
+  if (session.page !== 'match' || !onlineHost) return
+  if (onlineLoading || !onlineRoomLimit) return
+  session.classicMode = false
+  session.roomView = 'scenario'
+  view.render()
+  view.scrollToTop()
+}
+function openRoomView({ session, view }, roomView) {
+  session.roomView = roomView
+  view.render()
+  view.scrollToTop()
+}
+function chooseScenario(context, roomId) {
+  const { session, view } = context
+  const index = Number(roomId)
+  session.defaultScenario = true
+  if (index === session.state.onlineScenarioIndex) {
+    session.roomView = ''
+    view.render()
+    return
+  }
+  session.pendingScenario = index
+  begin(context, 'choose-scenario', 84, index)
+}
+const setPrivate =
+  (privateRoom) =>
+  ({ session, view }) => {
+    session.privateRoom = privateRoom
+    view.render()
+  }
+const setLoading =
+  (loadGame) =>
+  ({ session, view }) => {
+    session.loadGame = loadGame
+    view.render()
+  }
+const roomActions = new Map([
+  [
+    'classic',
+    ({ session, view, refresh }) => {
+      session.classicMode = true
+      view.render()
+      refresh()
+    },
+  ],
+  ['back', ({ command }) => command(0)],
+  ['create', ({ command }) => command(81)],
+  [
+    'limit',
+    ({ session, view }, roomId) => {
+      session.limit = Number(roomId)
+      view.render()
+    },
+  ],
+  ['private', setPrivate(true)],
+  ['public', setPrivate(false)],
+  ['new', setLoading(false)],
+  ['load', setLoading(true)],
+  [
+    'confirm-room',
+    (context) => {
+      const { limit, privateRoom, loadGame } = context.session
+      begin(
+        context,
+        'confirm-room',
+        82,
+        limit,
+        Number(privateRoom),
+        Number(loadGame),
+      )
+    },
+  ],
+  ['preview', (_context, roomId) => sendOnlineRoomAction(0, roomId)],
+  ['join', (context) => begin(context, 'join', 83)],
+  ['invite', (context) => openRoomView(context, 'invite')],
+  ['room', (context) => openRoomView(context, '')],
+  [
+    'send-invite',
+    ({ session, view }, roomId) => {
+      session.requested.set(roomId, Date.now() + answerLimit)
+      sendOnlineRoomAction(1, roomId)
+      view.render()
+    },
+  ],
+  ['scenario', openScenarios],
+  ['choose-scenario', chooseScenario],
+  [
+    'timer',
+    ({ session, command }) => {
+      const current = turnLimits.indexOf(session.state.onlineTurnMinutes || 0)
+      command(79, turnLimits[current + 1] ?? 0)
+    },
+  ],
+  ['save', ({ command }) => command(80)],
+  ['start', (context) => begin(context, 'start', 22)],
+])
+function changeOption({ session, command }, target) {
+  const { onlineHost, onlineLoading } = session.state
+  if (
+    target instanceof HTMLSelectElement &&
+    target.matches('[data-online-faction]')
+  )
+    command(37, Number(target.value))
+  if (
+    target instanceof HTMLInputElement &&
+    target.matches('[data-online-cheats]') &&
+    onlineHost &&
+    !onlineLoading
+  )
+    command(97, target.checked ? 1 : 0)
+}
+function listen(context) {
+  const { view } = context
+  view.panel.addEventListener('click', (event) => {
+    const target = closestTarget(event, '[data-room-action]')
+    if (!view.mounted || !target || target.disabled) return
+    const { roomAction, roomId } = target.dataset
+    roomActions.get(roomAction)?.(context, roomId)
+  })
+  view.panel.addEventListener('input', ({ target }) => {
+    if (
+      target instanceof Element &&
+      target.matches('[data-online-player-search]')
+    )
+      view.filterPlayers()
+  })
+  view.panel.addEventListener('change', ({ target }) =>
+    changeOption(context, target),
+  )
+}
+function chooseDefaultScenario({ session, command }) {
+  const { state } = session
+  if (session.page !== 'match' || session.defaultScenario) return
+  if (!state.onlineHost || state.onlineLoading || !state.onlineRoomLimit) return
+  const visible = (state.onlineScenarios || []).filter(isVisibleScenario)
+  const preferred = visible.find((map) => map.width === 36 && map.castleChoice)
+  if (!preferred && state.mapsLoading) return
+  session.defaultScenario = true
+  const unusable =
+    !state.onlineScenarioFits ||
+    !isVisibleScenario({ name: state.selectedMap ?? '' })
+  const chosen = preferred ?? (unusable ? visible[0] : undefined)
+  if (!chosen || chosen.index === state.onlineScenarioIndex) return
+  session.pendingScenario = chosen.index
+  session.answerDeadline = Date.now() + answerLimit
+  command(84, chosen.index)
+}
+const pageOf = ({ mode, onlinePage }) =>
+  mode === 'online-lobby' && window.Module?._vcmiOnlineRoomAction
+    ? onlinePage || ''
+    : ''
 export function createOnlineLobby(root, command, refresh, notify) {
-  const panel = document.createElement('section');
-  panel.className = 'online-lobby';
-  // This panel renders both languages itself; player and scenario names are literal.
-  panel.setAttribute('translate', 'no');
-  panel.setAttribute('aria-labelledby', 'online-lobby-title');
-  const play = root.querySelector('.mobile-play');
-  let header, classic, body, footer, title, account;
-  let scrollTop = 0;
-
-  function mountPanel() {
-    play.append(panel);
-    renderMarkup(panel, '<header><div><h2 id="online-lobby-title"></h2><p data-online-account></p></div></header><div class="online-lobby-body"></div><footer class="online-lobby-actions"></footer>');
-    header = panel.querySelector('header');
-    body = panel.querySelector('.online-lobby-body');
-    footer = document.createElement('div');
-    footer.className = 'ui-action-group';
-    panel.querySelector('footer').append(footer);
-    title = header.querySelector('h2');
-    account = header.querySelector('[data-online-account]');
-  }
-
-  function unmountPanel() {
-    scrollTop = body.scrollTop;
-    updateClose(false, false);
-    renderMarkup(panel, '');
-    panel.remove();
-    header = classic = body = footer = title = account = scenarioFilters = undefined;
-  }
-  let closeButton;
-  let state = {}, page = '', classicMode = false, sending = '', answerDeadline = Infinity;
-  let limit = 2, privateRoom = true, loadGame = false, roomView = '', pendingScenario;
-  const requested = new Map();
-  const t = (english, french) => getLanguage() === 'fr' ? french : english;
-  const write = (element, html) => {
-    if (element.dataset.markup !== html) {
-      if (element === footer && classic) {
-        restoreMovedActions(footer);
-        header.insertBefore(classic, closeButton);
-      }
-      element.dataset.markup = html;
-      renderMarkup(element,html);
-    }
-  };
-  function updateClose(visible, disabled) {
-    if (!visible) {
-      closeButton?.remove();
-      closeButton = undefined;
-      return;
-    }
-    if (!closeButton) {
-      closeButton = createUIElement('button');
-      closeButton.type = 'button';
-      closeButton.dataset.roomAction = 'back';
-      closeButton.dataset.uiHeaderClose = 'true';
-      closeButton.textContent = '✕';
-      header.append(closeButton);
-    }
-    closeButton.setAttribute('aria-label', t('Close', 'Fermer'));
-    closeButton.disabled = disabled;
-  }
-  function updateClassic(visible) {
-    if (!visible) {
-      classic?.remove();
-      classic = undefined;
-      return;
-    }
-    if (!classic) {
-      classic = createUIElement('button');
-      classic.type = 'button';
-      classic.dataset.roomAction = 'classic';
-      header.insertBefore(classic, closeButton);
-    }
-    classic.textContent = t('Classic view', 'Vue classique');
-  }
-  function updateNotice(parent, attribute, message) {
-    let slot = parent.querySelector(':scope > .online-lobby__notice');
-    if (!message) {
-      slot?.remove();
-      return;
-    }
-    if (!slot) {
-      slot = document.createElement('div');
-      slot.className = 'online-lobby__notice';
-      parent.append(slot);
-    }
-    write(slot, `<p ${attribute}>${escape(message)}</p>`);
-  }
-
-  function filterPlayers() {
-    const search = body.querySelector('[data-online-player-search]');
-    const {hasMatches,content}=onlineInviteMarkup(state,search.value,requested,t);
-    write(body.querySelector('[data-online-players]'),content);
-    updateNotice(search.closest('section'), 'data-no-players', hasMatches ? '' :
-      t('No matching players online.', 'Aucun joueur en ligne ne correspond.'));
-  }
-
-  let defaultScenario = false;
-  let scenarioFilters;
-  function showSelectedPreview(list, matches) {
-    const index = matches.findIndex(({map}) => map.index === state.onlineScenarioIndex);
-    const row = list.children[index];
-    if (!row || row.querySelector('img')) return;
-    const image = document.createElement('img');
-    image.width = image.height = 80;
-    row.prepend(image);
-    showScenarioPreview(image, matches[index].map.path);
-  }
-  function renderScenarios() {
-    const humans = state.onlineRoomLimit;
-    const fr = getLanguage() === 'fr';
-    const scenarios = (state.onlineScenarios || []).filter(isVisibleScenario).map(map => ({
-      ...map, humans, castleChoices: map.humanCastleChoices,
-    }));
-    const list = body.querySelector('[data-online-scenarios]');
-    scenarioFilters.setCatalogueLoading(!!state.mapsLoading && !scenarios.length);
-    const rowMarkup = map => button(scenarioTitle(map.name), 'choose-scenario', {
-      details: scenarioDetails(map, fr), id: String(map.index),
-      pressed: map.index === state.onlineScenarioIndex, disabled: !!sending,
-    });
-    const markup = scenarios.map(rowMarkup).join('');
-    if (markup !== list.dataset.markup) {
-      list.dataset.markup = markup;
-      let stable = false;
-      scenarioFilters.update(scenarios.map(map => ({name: scenarioTitle(map.name), map})), {french: fr, show(matches) {
-        renderMarkup(list, matches.map(({map}) => rowMarkup(map)).join(''), {stable});
-        stable = true;
-        showSelectedPreview(list, matches);
-      }});
-    }
-    updateNotice(body, 'data-online-scenario-loading role="status"', state.mapsLoading
-      ? t('Loading scenarios…', 'Chargement des scénarios…') : '');
-  }
-
-  function render() {
-    const active = Boolean(page) && !classicMode;
-    root.toggleAttribute('data-mobile-online', active);
-    const mounted = panel.parentElement === play;
-    if (!active) {
-      if (mounted) unmountPanel();
-      return;
-    }
-    if (!mounted) mountPanel();
-    const view = page === 'match' && roomView ? roomView : page;
-    updateClose(view !== 'invite' && view !== 'scenario', view === 'create' && Boolean(state.onlineCreating || sending));
-    panel.dataset.onlineView = view;
-    title.textContent = onlineRoomTitle(view, t);
-    account.textContent = state.onlineAccount || '';
-    updateClassic(view !== 'invite' && view !== 'scenario' && !sending && !state.onlineCreating);
-    if (['browser','create','preview'].includes(view)) {
-      const markup = onlineRoomEntryMarkup(view, {state, translate:t, sending, limit, privateRoom, loadGame});
-      write(body, markup.body);
-      write(footer, markup.footer);
-    } else if (view === 'invite') {
-      if (!body.querySelector('[data-online-player-search]')) {
-        write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
-          <div class="online-list" data-online-players></div></section>`);
-      }
-      filterPlayers();
-      write(footer, button(t('Back to room', 'Retour au salon'), 'room'));
-    } else if (view === 'scenario') {
-      if (!body.querySelector('[data-online-scenario-search]')) {
-        write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type="search" data-online-scenario-search></label>
-          <div class="online-list" data-online-scenarios></div>`);
-        scenarioFilters = mountScenarioFilters(body);
-      }
-      renderScenarios();
-      write(footer, button(t('Back to room', 'Retour au salon'), 'room', {disabled: !!sending}));
-    } else {
-      const count = state.onlinePlayerCount || 0;
-      const limitLabel = state.onlineRoomLimit ? `${count}/${state.onlineRoomLimit}` : String(count);
-      const minutes = state.onlineTurnMinutes || 0;
-      write(body, `<section><h3>${t('Players in the room', 'Joueurs dans le salon')} · ${limitLabel}</h3>
-        ${state.onlinePlayers?.length ? `<ul>${state.onlinePlayers.map(name => `<li>${escape(name)}</li>`).join('')}</ul>` : ''}
-        ${count < 2 ? `<p>${t('Waiting for another player to join.', 'En attente d’un autre joueur.')}</p>` : ''}
-        ${state.onlineHost ? button(t('Invite players', 'Inviter des joueurs'), 'invite') : ''}</section>
-        <section><h3>${t('Scenario', 'Scénario')}</h3>${state.selectedMap ? `<p translate="no">${escape(scenarioTitle(state.selectedMap))}</p>` : `<p>${t('No scenario selected.', 'Aucun scénario sélectionné.')}</p>`}
-        ${state.onlineFactions?.length > 1 ? `<label>${t('Your castle', 'Ton château')}<select data-online-faction>${(state.onlineRandomFaction ? [{id:-1,name:t('Random','Aléatoire')}] : []).concat(state.onlineFactions).map(faction => `<option value="${faction.id}"${faction.id===state.onlineFaction?' selected':''}>${escape(faction.name)}</option>`).join('')}</select></label>` : ''}
-        ${state.onlineHost && !state.onlineLoading ? `<div class="online-pair">${button(t('Choose a scenario', 'Choisir un scénario'), 'scenario', {disabled: !state.onlineRoomLimit})}${button(`${t('Turn timer', 'Chrono')} · ${minutes ? minutes + ' min' : t('Off', 'Désactivé')}`, 'timer', {disabled:!state.selectedMap})}</div>` : ''}
-        <label class="online-cheats-option"><input type="checkbox" data-online-cheats ${state.onlineCheatsAllowed ? 'checked' : ''} ${!state.onlineHost || state.onlineLoading ? 'disabled' : ''}>${t('Allow cheats', 'Autoriser la triche')}</label>
-        ${state.onlineHost && state.onlineLoading && state.onlineSaveAvailable ? button(t('Last online save', 'Dernière sauvegarde en ligne'), 'save') : ''}</section>`);
-      const canStart = pendingScenario === undefined && count >= 2 && !!state.selectedMap && (state.onlineLoading ? state.onlineCanResume : state.onlineScenarioFits !== false);
-      write(footer, state.onlineHost ? button(
-        sending ? t('Starting…', 'Démarrage…') : state.onlineLoading ? t('Resume game', 'Reprendre') : t('Start game', 'Commencer'),
-        'start', {primary:true, disabled:!canStart || !!sending}
-      ) : `<p>${t('Waiting for the host to start.', 'En attente du lancement par l’hôte.')}</p>`);
-    }
-    if (!mounted) {
-      body.scrollTop = scrollTop;
-      useScreenComponents(panel);
-    }
-  }
-
-  function begin(action, ...args) {
-    sending = action;
-    answerDeadline = Date.now() + answerLimit;
-    render();
-    command(...args);
-  }
-
-  function releaseUnanswered() {
-    notify(onlineUnconfirmedMessage(pendingScenario !== undefined, t));
-    sending = '';
-    pendingScenario = undefined;
-    answerDeadline = Infinity;
-  }
-
-  function openScenarios() {
-    if (page !== 'match' || !state.onlineHost || state.onlineLoading || !state.onlineRoomLimit) return;
-    classicMode = false;
-    roomView = 'scenario';
-    render();
-    body.scrollTop = 0;
-  }
-
-  panel.addEventListener('click', event => {
-    const target = event.target.closest('[data-room-action]');
-    if (panel.parentElement !== play || !target || target.disabled) return;
-    const {roomAction: action, roomId: id} = target.dataset;
-    switch (action) {
-      case 'classic': classicMode = true; render(); refresh(); break;
-      case 'back': command(0); break;
-      case 'create': command(81); break;
-      case 'limit': limit = Number(id); render(); break;
-      case 'private': case 'public': privateRoom = action === 'private'; render(); break;
-      case 'new': case 'load': loadGame = action === 'load'; render(); break;
-      case 'confirm-room': begin(action, 82, limit, Number(privateRoom), Number(loadGame)); break;
-      case 'preview': sendRoomAction(0, id); break;
-      case 'join': begin(action, 83); break;
-      case 'invite': case 'room': roomView = action === 'invite' ? action : ''; render(); body.scrollTop = 0; break;
-      case 'send-invite': requested.set(id, Date.now() + 6000); sendRoomAction(1, id); render(); break;
-      case 'scenario': openScenarios(); break;
-      case 'choose-scenario': {
-        const index = Number(id);
-        defaultScenario = true;
-        if (index === state.onlineScenarioIndex) { roomView = ''; render(); break; }
-        pendingScenario = index;
-        begin(action, 84, index);
-        break;
-      }
-      case 'timer': command(79, turnLimits[(turnLimits.indexOf(state.onlineTurnMinutes || 0) + 1) % turnLimits.length]); break;
-      case 'save': command(80); break;
-      case 'start': begin(action, 22); break;
-    }
-  });
-
-  panel.addEventListener('input', event => {
-    if (event.target.matches('[data-online-player-search]')) filterPlayers();
-  });
-
-  panel.addEventListener('change', event => {
-    if (event.target.matches('[data-online-faction]')) command(37, Number(event.target.value));
-    if (event.target.matches('[data-online-cheats]') && state.onlineHost && !state.onlineLoading) command(97, event.target.checked ? 1 : 0);
-  });
+  const session = createSession()
+  const view = createLobbyView(root, session)
+  const context = { session, view, command, refresh }
+  listen(context)
   return {
-    get active() { return panel.parentElement === play; },
-    get classic() { return classicMode && !!page; },
-    show() { classicMode = false; render(); },
-    openScenarios,
+    get active() {
+      return view.mounted
+    },
+    get classic() {
+      return session.classicMode && Boolean(session.page)
+    },
+    show() {
+      session.classicMode = false
+      view.render()
+    },
+    openScenarios: () => openScenarios(context),
     update(next) {
-      state = next;
-      const newPage = next.mode === 'online-lobby' && window.Module?._vcmiOnlineRoomAction ? next.onlinePage || '' : '';
-      if (newPage !== page) {
-        answerDeadline = Infinity;
-        sending = '';
-        roomView = '';
-        pendingScenario = undefined;
-        defaultScenario = false;
-        requested.clear();
-        if (!newPage) classicMode = false;
-        if (newPage === 'create') { limit = 2; privateRoom = true; loadGame = false; }
-        page = newPage;
-        if (body) body.scrollTop = 0;
-        scrollTop = 0;
+      session.state = next
+      const page = pageOf(next)
+      if (page !== session.page) {
+        changePage(session, page)
+        view.resetScroll()
       }
-      if (pendingScenario !== undefined && pendingScenario === next.onlineScenarioIndex) {
-        answerDeadline = Infinity;
-        sending = roomView = '';
-        pendingScenario = undefined;
+      const { pendingScenario } = session
+      if (
+        pendingScenario !== undefined &&
+        pendingScenario === next.onlineScenarioIndex
+      ) {
+        forgetAnswer(session)
+        session.roomView = ''
       }
-      if (Date.now() >= answerDeadline) releaseUnanswered();
-      if (page === 'match' && next.onlineHost && !next.onlineLoading && !defaultScenario && next.onlineRoomLimit) {
-        const visible = (next.onlineScenarios || []).filter(isVisibleScenario);
-        const preferred = visible.find(map => map.width === 36 && map.castleChoice);
-        if (preferred || !next.mapsLoading) {
-          defaultScenario = true;
-          const chosen = preferred || ((!next.onlineScenarioFits || !isVisibleScenario({name:next.selectedMap})) && visible[0]);
-          if (chosen && chosen.index !== next.onlineScenarioIndex) {
-            pendingScenario = chosen.index;
-            answerDeadline = Date.now() + answerLimit;
-            command(84, chosen.index);
-          }
-        }
+      if (Date.now() >= session.answerDeadline) {
+        notify(
+          onlineUnconfirmedMessage(
+            session.pendingScenario !== undefined,
+            translate,
+          ),
+        )
+        forgetAnswer(session)
       }
-      render();
-    }
-  };
+      chooseDefaultScenario(context)
+      view.render()
+    },
+  }
 }

@@ -111,6 +111,7 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
     jsonResponse({ error: 'full' }, 409),
     jsonResponse({ error: 'rate-limit' }, 429),
     { ok: false, status: 400, json: () => Promise.reject(new Error('bad')) },
+    jsonResponse(null),
     jsonResponse({ matchId: 'broken' }, 200),
     jsonResponse(
       { matchId: 'match-1', hostToken: 'HOST1', roomCode: 'ROOM9' },
@@ -144,6 +145,8 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   expect(bodies[1].requestId).toBe(bodies[0].requestId)
   expect(bodies[0].factions).toEqual([9, null])
 
+  view.activate(submit)
+  await flushAsync()
   view.activate(submit)
   await flushAsync()
   view.activate(submit)

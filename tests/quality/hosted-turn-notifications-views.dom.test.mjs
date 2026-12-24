@@ -19,12 +19,13 @@ import {
   secondMatchId,
   shortCode,
   storageKey,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import { requestDialogCancel } from './browser-signal-fixtures.mjs'
 import { deletionDialog, savedGameButton } from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   localStorage.clear()
   sessionStorage.clear()
   installDomStubs()

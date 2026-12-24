@@ -4,12 +4,13 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileShell } from './battle-player-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
 
 let environment
 let player
 
 beforeAll(async () => {
-  vi.useFakeTimers()
+  simulateClock()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
   player = playerControls(mobileShell())
@@ -50,9 +51,9 @@ it('locks random map actions until native confirmation and recovers from timeout
   expect(start().disabled).toBe(true)
   expect(generate().getAttribute('aria-busy')).toBe('true')
 
-  vi.advanceTimersByTime(29999)
+  await flushAsync(29999)
   expect(generate().disabled).toBe(true)
-  vi.advanceTimersByTime(1)
+  await flushAsync(1)
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
   expect(
@@ -72,9 +73,9 @@ it('locks random map actions until native confirmation and recovers from timeout
   expect(command).toHaveBeenNthCalledWith(3, 22, 0, 0, 0, 0, 0)
   expect(generate().disabled).toBe(true)
 
-  vi.advanceTimersByTime(89999)
+  await flushAsync(89999)
   expect(generate().disabled).toBe(true)
-  vi.advanceTimersByTime(1)
+  await flushAsync(1)
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
   expect(

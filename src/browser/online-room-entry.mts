@@ -1,8 +1,6 @@
 import { escapeUI } from './ui/primitives.mjs'
 
-type RoomView =
-  'browser' | 'create' | 'invite' | 'match' | 'preview' | 'scenario'
-type Translate = (english: string, french: string) => string
+export type RoomTranslate = (english: string, french: string) => string
 
 interface OnlineRoom {
   readonly id: string
@@ -23,7 +21,7 @@ interface InviteState {
   readonly onlinePlayers?: readonly (string | undefined)[]
 }
 
-interface RoomState {
+export interface RoomEntryState extends InviteState {
   readonly onlineInvites?: readonly OnlineRoom[]
   readonly onlineRooms?: readonly OnlineRoom[]
   readonly onlineCreating?: boolean
@@ -32,8 +30,8 @@ interface RoomState {
 }
 
 interface RoomEntry {
-  readonly state: RoomState
-  readonly translate: Translate
+  readonly state: RoomEntryState
+  readonly translate: RoomTranslate
   readonly sending?: unknown
   readonly limit?: number
   readonly privateRoom?: boolean
@@ -48,20 +46,21 @@ interface RoomButton {
   readonly details?: string | undefined
 }
 
-export function onlineRoomTitle(view: RoomView, translate: Translate) {
-  return {
+export function onlineRoomTitle(view: string, translate: RoomTranslate) {
+  const titles: Readonly<Record<string, string>> = {
     browser: translate('Rooms and invitations', 'Salons et invitations'),
     create: translate('Create a room', 'Créer un salon'),
     preview: translate('Join a room', 'Rejoindre un salon'),
     match: translate('Your room', 'Ton salon'),
     invite: translate('Invite players', 'Inviter des joueurs'),
     scenario: translate('Choose a scenario', 'Choisir un scénario'),
-  }[view]
+  }
+  return titles[view]
 }
 
 export function onlineUnconfirmedMessage(
   choosingScenario: unknown,
-  translate: Translate,
+  translate: RoomTranslate,
 ) {
   return choosingScenario
     ? translate(
@@ -105,7 +104,7 @@ export function onlineRoomButton(
 function roomList(
   rooms: readonly OnlineRoom[],
   invited: boolean,
-  translate: Translate,
+  translate: RoomTranslate,
 ) {
   return rooms
     .map((room) =>
@@ -121,8 +120,8 @@ function roomList(
 export function onlineInviteMarkup(
   state: InviteState,
   query: string,
-  requested: ReadonlyMap<string, number>,
-  translate: Translate,
+  requested: ReadonlyMap<string | undefined, number>,
+  translate: RoomTranslate,
 ) {
   const search = query.trim().toLocaleLowerCase()
   const candidates = (state.onlineInviteCandidates || []).filter(
@@ -209,7 +208,7 @@ function previewMarkup({ state, translate, sending }: RoomEntry) {
   }
 }
 
-export function onlineRoomEntryMarkup(view: RoomView, entry: RoomEntry) {
+export function onlineRoomEntryMarkup(view: string, entry: RoomEntry) {
   if (view === 'browser') return browserMarkup(entry)
   if (view === 'create') return creationMarkup(entry)
   return previewMarkup(entry)

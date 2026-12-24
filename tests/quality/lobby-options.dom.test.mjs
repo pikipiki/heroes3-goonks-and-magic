@@ -4,9 +4,9 @@ import { createLobbyOptions } from '../../web/lobby-options.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { sendLateEvent } from './browser-signal-fixtures.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 afterEach(() => {
-  vi.useRealTimers()
   vi.restoreAllMocks()
   installScreenComponents().dispose()
   document.body.innerHTML = ''
@@ -41,11 +41,6 @@ function setupLobby(initialState) {
   }
 }
 
-const player = () =>
-  userEvent.setup({
-    advanceTimers: (delay) =>
-      vi.isFakeTimers() ? vi.advanceTimersByTime(delay) : undefined,
-  })
 const field = (menu, label) => within(menu).getByLabelText(label)
 const generator = (menu) =>
   within(menu).getByRole('button', { name: 'Random map generator' })
@@ -89,7 +84,7 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
       },
     ],
   }
-  const user = player()
+  const user = userEvent.setup()
   const { menu, area, command, lobby } = setupLobby(baseState)
   lobby.update({ mode: 'map' })
   lobby.update(baseState)
@@ -157,8 +152,7 @@ async function triggerStarting(user, menu, lobby) {
 }
 
 it('drives reopen, map selection, custom map configuration, wog rule sync and start flow', async () => {
-  vi.useFakeTimers()
-  const user = player()
+  const user = userEvent.setup()
   const initial = {
     mode: 'lobby',
     lobbyReady: true,
@@ -238,8 +232,8 @@ it('drives reopen, map selection, custom map configuration, wog rule sync and st
 })
 
 it('handles direct configure, dialog failures, non-lobby abort, timeouts and disabled guards', async () => {
-  vi.useFakeTimers()
-  const user = player()
+  const limits = controlNetworkLimits()
+  const user = userEvent.setup()
   const ready = {
     mode: 'lobby',
     lobbyReady: true,
@@ -264,13 +258,13 @@ it('handles direct configure, dialog failures, non-lobby abort, timeouts and dis
   expect(lobby.error).toContain('Impossible')
 
   await user.click(generateButton(menu))
-  vi.advanceTimersByTime(31000)
+  await reachLimit(limits, 30000)
   expect(lobby.error).toContain('Impossible')
   expect(onChange).toHaveBeenCalled()
 
   localeSession.language = 'en'
   await user.click(generateButton(menu))
-  vi.advanceTimersByTime(31000)
+  await reachLimit(limits, 30000)
   expect(lobby.error).toContain('Could not prepare')
 
   await user.click(generateButton(menu))
@@ -288,12 +282,12 @@ it('handles direct configure, dialog failures, non-lobby abort, timeouts and dis
   expect(lobby.error).toContain('carte aléatoire')
 
   await triggerStarting(user, menu, lobby)
-  vi.advanceTimersByTime(91000)
+  await reachLimit(limits, 90000)
   expect(lobby.error).toContain('trop de temps')
 
   localeSession.language = 'en'
   await triggerStarting(user, menu, lobby)
-  vi.advanceTimersByTime(91000)
+  await reachLimit(limits, 90000)
   expect(lobby.error).toContain('too long')
 
   await triggerStarting(user, menu, lobby)
@@ -306,19 +300,21 @@ it('handles direct configure, dialog failures, non-lobby abort, timeouts and dis
 })
 
 it('frees the map generator when the launch is abandoned', async () => {
-  vi.useFakeTimers()
-  const user = player()
+  const limits = controlNetworkLimits()
+  const user = userEvent.setup()
   const initial = { mode: 'lobby', lobbyReady: true, lobbyHumanCount: 1 }
-  const { menu, lobby } = setupLobby(initial)
+  const { menu, lobby, onChange } = setupLobby(initial)
   lobby.update(initial)
   await triggerStarting(user, menu, lobby)
   expect(lobby.starting).toBe(true)
-  const timers = vi.getTimerCount()
   lobby.abandon()
   expect([lobby.starting, lobby.pending, lobby.error]).toEqual([
     false,
     false,
     '',
   ])
-  expect(vi.getTimerCount()).toBe(timers - 1)
+  onChange.mockClear()
+  await reachLimit(limits, 30000, 90000)
+  expect(onChange).not.toHaveBeenCalled()
+  expect(lobby.error).toBe('')
 })

@@ -7,6 +7,8 @@ import type { SaveFiles } from './recovery-saves.mjs'
 import type { AssetLocation } from './resources.mjs'
 
 interface NativeWindow extends NativeState {
+  readonly onlineGame?: boolean
+  readonly sessionState?: number
   readonly rect?: { readonly w: number; readonly h: number }
 }
 
@@ -58,6 +60,7 @@ declare global {
         readonly _vcmiMobileHillFort?: HillFortCommand
         readonly FS?: SaveFiles
         readonly _vcmiOnCanvasResize?: () => void
+        readonly _vcmiOnlineRoomAction?: unknown
       } & CampaignModule &
         (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }) &
         (OnlineTools | MissingOnlineTools))

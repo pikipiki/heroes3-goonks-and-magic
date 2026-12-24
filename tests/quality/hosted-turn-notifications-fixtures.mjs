@@ -1,5 +1,12 @@
 import { vi } from 'vitest'
 import { mountHostedTurnNotifications } from '../../web/hosted-turn-notifications.mjs'
+import { flushAsync } from './simulated-clock-fixture.mjs'
+
+export {
+  flushAsync,
+  holdConnectionLimits,
+  simulateClock,
+} from './simulated-clock-fixture.mjs'
 
 export const matchId = '11111111-2222-3333-4444-555555555555'
 export const secondMatchId = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
@@ -24,12 +31,6 @@ export function jsonResponse(payload, status = 200) {
     json: () => Promise.resolve(payload),
     text: () => Promise.resolve(JSON.stringify(payload)),
   }
-}
-
-export async function flushAsync(milliseconds = 50) {
-  await vi.advanceTimersByTimeAsync(milliseconds)
-  await Promise.resolve()
-  await Promise.resolve()
 }
 
 export function installDomStubs() {

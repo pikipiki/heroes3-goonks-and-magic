@@ -21,15 +21,22 @@ const properties = [
 ]
 const servedFolder = /file:\S*?\/web\//g
 const styleHash = /\bmui-[a-z0-9]{4,}\b/g
-const reactName = /\b_r_[a-z0-9]+_/g
-const ripple = /<span class="MuiTouchRipple-root[^"]*"><\/span>/g
+const countedId = /_r_[0-9a-z]+_|\bui-menu-\d+/g
+const focusMark = / Mui-focusVisible\b/g
 
-function renameInOrder() {
-  const names = new Map()
-  return (name) => {
-    if (!names.has(name)) names.set(name, `react-${names.size}`)
-    return names.get(name)
-  }
+function withStableIds(markup) {
+  const order = new Map()
+  return markup.replaceAll(countedId, (name) => {
+    if (!order.has(name)) order.set(name, order.size)
+    return `counted-${order.get(name)}`
+  })
+}
+
+function markupOf(root) {
+  const copy = root.cloneNode(true)
+  for (const ripple of copy.querySelectorAll('.MuiTouchRipple-root'))
+    ripple.remove()
+  return copy.outerHTML
 }
 
 export function describe(root) {
@@ -43,11 +50,10 @@ export function describe(root) {
     element === document.activeElement,
   ])
   return [
-    root.outerHTML
+    withStableIds(markupOf(root))
       .replaceAll(servedFolder, 'served:')
       .replaceAll(styleHash, 'mui-style')
-      .replaceAll(reactName, renameInOrder())
-      .replaceAll(ripple, ''),
+      .replaceAll(focusMark, ''),
     controls,
   ]
 }

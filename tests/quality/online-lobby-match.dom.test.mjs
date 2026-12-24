@@ -278,3 +278,46 @@ it('protects the name of the chosen game from translation', () => {
   expect(row('Aucun scénario sélectionné.')).toBeNull()
   expect(panel.dataset.onlineView).toBe('match')
 })
+
+it('returns the turn timer to no limit after ten minutes', async () => {
+  const { player, lobby, command } = setupMatchLobby('en')
+  lobby.update({
+    ...fallbackMatch,
+    onlineHost: true,
+    onlineLoading: false,
+    onlineScenarioFits: true,
+    onlineRoomLimit: 2,
+    onlineTurnMinutes: 10,
+    selectedMap: 'Arena',
+  })
+  await player.press(/Turn timer/u)
+  expect(command).toHaveBeenLastCalledWith(79, 0)
+})
+
+it('keeps the scenario picker closed while a saved game loads', () => {
+  const { panel, lobby } = setupMatchLobby('en')
+  lobby.update({ ...fallbackMatch, onlineHost: true, onlineLoading: true })
+  lobby.openScenarios()
+  expect(panel.dataset.onlineView).toBe('match')
+})
+
+it('keeps the current game when a fitting scenario has no name yet', () => {
+  const { lobby, command } = setupMatchLobby('en')
+  lobby.update({
+    ...fallbackMatch,
+    onlineHost: true,
+    onlineLoading: false,
+    onlineRoomLimit: 2,
+    onlineScenarioFits: true,
+    onlineScenarios: [],
+    selectedMap: undefined,
+  })
+  expect(command).not.toHaveBeenCalledWith(84, expect.anything())
+})
+
+it('shows the room without a title for a page it does not know', () => {
+  const { panel, lobby } = setupMatchLobby('en')
+  lobby.update({ ...fallbackMatch, onlinePage: 'later' })
+  expect(panel.textContent).toContain('Players in the room')
+  expect(panel.textContent).not.toContain('Your room')
+})

@@ -124,6 +124,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/campaign-setup.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/castle-hd-portraits-data.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -234,8 +239,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-create.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-request.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-turn-notifications.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -261,6 +276,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/loading.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/lobby-choices.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/lobby-options.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -334,6 +359,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/online-lobby.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/online-login.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
     "owner": "migration",
@@ -381,6 +411,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scenario-details.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scenario-filters.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -580,6 +615,11 @@
     "role": "historical_evidence"
   },
   "docs/typescript-migration/evidence/browser-modules/dom-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hosted-answers.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -902,6 +942,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/campaign-setup-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/campaign-setup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/castle-hd-portraits-data.mts": {
     "control": "emitted",
     "evidence": "tests/faction-hd-portraits.test.mjs",
@@ -1076,15 +1128,183 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-alerts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-claim.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-code-copy.mts": {
     "control": "emitted",
     "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-connection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-delete-dialog.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-deletion.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-invitation-codes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-access.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-field.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-trial.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby-render.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby-views.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-map-picker.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-answer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-catalogue.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-create.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-form.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-match-request.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-controls.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-settings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-mode-buttons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-presence.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-requests.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-saved-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-scenario-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-seats.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-turn-notifications.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1115,6 +1335,54 @@
   "src/browser/loading.mts": {
     "control": "emitted",
     "evidence": "tests/quality/loading-runtime.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choice-fields.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choice-picker.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choice-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-choices.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-faction-cards.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-map-request.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-player-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-options.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1226,6 +1494,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/online-lobby-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-lobby-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-lobby-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-lobby.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/online-login.mts": {
     "control": "emitted",
     "evidence": "tests/quality/online-login-submission.dom.test.mjs",
@@ -1233,6 +1525,18 @@
     "role": "active_source"
   },
   "src/browser/online-room-entry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-room-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/online-scenario-list.mts": {
     "control": "emitted",
     "evidence": "tests/quality/online-lobby-views.dom.test.mjs",
     "owner": "frontend",
@@ -1319,6 +1623,18 @@
   "src/browser/scenario-details.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-filter-fields.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-filters.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-filters.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-filters.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2573,6 +2889,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hosted-turn-notifications-fixtures.mjs": {
     "evidence": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs:15 (import); tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs:14 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2729,12 +3050,22 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/lobby-map-request.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/lobby-options.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/lobby-picker-lists.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/lobby-return-state.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -3391,6 +3722,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/online-room-choices.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/pack-engine-tool.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
     "owner": "quality",
@@ -3906,6 +4242,11 @@
   "tests/quality/session-recovery-state.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/simulated-clock-fixture.mjs": {
+    "evidence": "tests/quality/mobile-random-map.dom.test.mjs:7 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/single-close-control.dom.test.mjs": {
@@ -4907,6 +5248,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/campaign-setup-markup.mjs": {
+    "evidence": "src/browser/campaign-setup-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/campaign-setup.mjs": {
+    "evidence": "src/browser/campaign-setup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/castle-hd-portraits-data.mjs": {
     "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5069,13 +5420,153 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/hosted-alerts.mjs": {
+    "evidence": "src/browser/hosted-alerts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-claim.mjs": {
+    "evidence": "src/browser/hosted-claim.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-code-copy.mjs": {
     "evidence": "src/browser/hosted-code-copy.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/hosted-connection.mjs": {
+    "evidence": "src/browser/hosted-connection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-delete-dialog.mjs": {
+    "evidence": "src/browser/hosted-delete-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-deletion.mjs": {
+    "evidence": "src/browser/hosted-deletion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-invitation-codes.mjs": {
+    "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join-access.mjs": {
+    "evidence": "src/browser/hosted-join-access.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join-field.mjs": {
+    "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join-trial.mjs": {
+    "evidence": "src/browser/hosted-join-trial.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join.mjs": {
+    "evidence": "src/browser/hosted-join.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby-actions.mjs": {
+    "evidence": "src/browser/hosted-lobby-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby-render.mjs": {
+    "evidence": "src/browser/hosted-lobby-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby-views.mjs": {
+    "evidence": "src/browser/hosted-lobby-views.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby.mjs": {
+    "evidence": "src/browser/hosted-lobby.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-map-picker.mjs": {
+    "evidence": "src/browser/hosted-map-picker.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-answer.mjs": {
+    "evidence": "src/browser/hosted-match-answer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-catalogue.mjs": {
+    "evidence": "src/browser/hosted-match-catalogue.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-create.mjs": {
+    "evidence": "src/browser/hosted-match-create.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-form.mjs": {
+    "evidence": "src/browser/hosted-match-form.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-match-request.mjs": {
     "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-settings.mjs": {
+    "evidence": "src/browser/hosted-match-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-view.mjs": {
+    "evidence": "src/browser/hosted-match-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-mode-buttons.mjs": {
+    "evidence": "src/browser/hosted-mode-buttons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-presence.mjs": {
+    "evidence": "src/browser/hosted-presence.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-requests.mjs": {
+    "evidence": "src/browser/hosted-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-saved-actions.mjs": {
+    "evidence": "src/browser/hosted-saved-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-scenario-controls.mjs": {
+    "evidence": "src/browser/hosted-scenario-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-seats.mjs": {
+    "evidence": "src/browser/hosted-seats.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-turn-notifications.mjs": {
+    "evidence": "src/browser/hosted-turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5101,6 +5592,46 @@
   },
   "web/loading.mjs": {
     "evidence": "src/browser/loading.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choice-fields.mjs": {
+    "evidence": "src/browser/lobby-choice-fields.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choice-picker.mjs": {
+    "evidence": "src/browser/lobby-choice-picker.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choice-source.mjs": {
+    "evidence": "src/browser/lobby-choice-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-choices.mjs": {
+    "evidence": "src/browser/lobby-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-faction-cards.mjs": {
+    "evidence": "src/browser/lobby-faction-cards.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-map-request.mjs": {
+    "evidence": "src/browser/lobby-map-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-options.mjs": {
+    "evidence": "src/browser/lobby-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-player-options.mjs": {
+    "evidence": "src/browser/lobby-player-options.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5194,6 +5725,26 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/online-lobby-panel.mjs": {
+    "evidence": "src/browser/online-lobby-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-lobby-state.mjs": {
+    "evidence": "src/browser/online-lobby-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-lobby-view.mjs": {
+    "evidence": "src/browser/online-lobby-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-lobby.mjs": {
+    "evidence": "src/browser/online-lobby.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/online-login.mjs": {
     "evidence": "src/browser/online-login.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5201,6 +5752,16 @@
   },
   "web/online-room-entry.mjs": {
     "evidence": "src/browser/online-room-entry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-room-markup.mjs": {
+    "evidence": "src/browser/online-room-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/online-scenario-list.mjs": {
+    "evidence": "src/browser/online-scenario-list.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5271,6 +5832,16 @@
   },
   "web/scenario-details.mjs": {
     "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-filter-fields.mjs": {
+    "evidence": "src/browser/scenario-filter-fields.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-filters.mjs": {
+    "evidence": "src/browser/scenario-filters.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

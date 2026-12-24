@@ -15,6 +15,7 @@ import {
   secondMatchId,
   shortCode,
   storageKey,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import {
   enterCode,
@@ -24,7 +25,7 @@ import {
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   localStorage.clear()
   sessionStorage.clear()
   installDomStubs()

@@ -51,3 +51,6 @@ document.body.append(firstFocus)
 firstFocus.focus()
 firstFocus.matches(':focus-visible')
 firstFocus.remove()
+window.CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
+  for (let index = 0; index < this.length; index++) yield this[index]
+}

@@ -1,13 +1,14 @@
 import { escapeUI } from './ui/primitives.mjs'
 export function onlineRoomTitle(view, translate) {
-  return {
+  const titles = {
     browser: translate('Rooms and invitations', 'Salons et invitations'),
     create: translate('Create a room', 'Créer un salon'),
     preview: translate('Join a room', 'Rejoindre un salon'),
     match: translate('Your room', 'Ton salon'),
     invite: translate('Invite players', 'Inviter des joueurs'),
     scenario: translate('Choose a scenario', 'Choisir un scénario'),
-  }[view]
+  }
+  return titles[view]
 }
 export function onlineUnconfirmedMessage(choosingScenario, translate) {
   return choosingScenario
