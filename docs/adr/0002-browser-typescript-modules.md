@@ -103,6 +103,10 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `battle-dual-view` : la caméra de suivi garde les dimensions natives, soit une case d’au moins 44 pixels CSS de large. Elle s’éloigne tout de suite quand un tir commence : une transition ne doit jamais couper le tireur ni la cible, même si la caméra bougeait encore. Sa place reste réservée sur une grande tablette en portrait. Une créature touchée se reconnaît au centre de son image, pas à ses pieds, pour distinguer deux rangées voisines.
 - `rail-chrome` : une seule sortie, à côté des ressources du royaume. La commande native reste sur son écran d’origine, donc reconstruire un panneau ne laisse jamais un ancien bouton actif.
 - `modal-boundary` : quand MUI déplace un panneau dans son dialogue, l’emplacement d’origine reste son parent logique. MUI seul gère le fond, le piège du focus, son retour et l’empilement des dialogues.
+- `army-panel` : la liste des troupes garde la même forme quand une troupe est choisie ou séparée.
+- `recruitment-hall-rows` : en portrait, la salle montre toujours deux familles complètes, quelle que soit la faction ou la barre du navigateur. Une rotation change la hauteur des lignes ; la liste revient au même endroit.
+- `hero-equipment` : la silhouette est décodée pendant le démarrage, avant la première ouverture de l’équipement.
+- `exchange-receipts` : une fenêtre de garnison répond à une question du serveur par son bouton OK. L’action 1 appuie dessus et envoie la réponse. L’action 93 ferme la fenêtre sans répondre, et le joueur reste bloqué.
 
 ## Hors de ce lot
 

@@ -82,3 +82,43 @@ it('rejects a deferred combination of an artefact that is now being moved', asyn
   expect(command).not.toHaveBeenCalled()
   expect(player.button(/: Empty$/u).disabled).toBe(false)
 })
+
+const armedHero = (count) => ({
+  mode: 'hero',
+  turn: true,
+  heroWindow: {
+    id: 5,
+    name: 'Orrin',
+    owned: true,
+    slots: [{ slot: 0, name: 'Helm', icon: 1, artifactId: 7 }],
+    backpack: [],
+  },
+  armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count }] }],
+})
+
+it('drops a delayed move once the game asks for the army sheet', async () => {
+  const { panel, equipment, command } = setupArmyEquipment('en')
+  equipment.update(armedHero(10))
+  const player = playerControls(panel)
+  await player.press('Head: Helm')
+  const move = player.button('Move')
+  expect(move.disabled).toBe(false)
+  equipment.showArmy()
+  command.mockClear()
+
+  deliverDeferredControl(panel, move)
+  expect(command).not.toHaveBeenCalled()
+})
+
+it('keeps the hero sheet up to date while a drawing holds the focus', () => {
+  const { panel, equipment } = setupArmyEquipment('en')
+  const drawing = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  drawing.setAttribute('tabindex', '0')
+  document.body.append(drawing)
+  equipment.update(armedHero(10))
+  drawing.focus()
+
+  equipment.update(armedHero(11))
+  expect(playerControls(panel).button('Army · 1')).toBeTruthy()
+  expect(document.activeElement).toBe(drawing)
+})

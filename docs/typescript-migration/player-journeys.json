@@ -1857,6 +1857,16 @@
       "area": "Héros et armées",
       "code": [
         "web/hero-equipment.mjs",
+        "web/hero-equipment-actions.mjs",
+        "web/hero-equipment-view.mjs",
+        "web/hero-sheet-data.mjs",
+        "web/hero-sheet-markup.mjs",
+        "web/hero-skills-markup.mjs",
+        "web/hero-artifact-markup.mjs",
+        "web/hero-army-actions.mjs",
+        "web/hero-army-markup.mjs",
+        "web/hero-army-view.mjs",
+        "web/artifact-icons.mjs",
         "web/artifact-swap-return.mjs",
         "web/advanced-classes-details.mjs",
         "web/advanced-classes-names.mjs",
@@ -1985,6 +1995,15 @@
       "area": "Héros et armées",
       "code": [
         "web/hero-exchange.mjs",
+        "web/exchange-actions.mjs",
+        "web/exchange-data.mjs",
+        "web/exchange-instruction.mjs",
+        "web/exchange-orders.mjs",
+        "web/exchange-receipts.mjs",
+        "web/exchange-sheet-markup.mjs",
+        "web/exchange-slot-markup.mjs",
+        "web/exchange-state.mjs",
+        "web/exchange-view.mjs",
         "web/creature-exchange-advisor.mjs",
         "web/creature-exchange-report.mjs",
         "web/creature-team-compatibility.mjs"
@@ -2885,7 +2904,7 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": ["web/thieves-guild-view.mjs"],
+      "code": ["web/thieves-guild-view.mjs", "web/thieves-guild-markup.mjs"],
       "success": {
         "proof": [
           {
@@ -2987,7 +3006,7 @@
     {
       "name": "Acheter des améliorations avec le mithril",
       "area": "Ville",
-      "code": ["web/mithril-enhancements.mjs"],
+      "code": ["web/mithril-enhancements.mjs", "web/mithril-offers.mjs"],
       "success": {
         "proof": [
           {

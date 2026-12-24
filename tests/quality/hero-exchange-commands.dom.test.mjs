@@ -1,5 +1,5 @@
 import { within } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import { pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,
@@ -7,6 +7,7 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 async function retype({ user, quantity }, value) {
   await user.clear(quantity())
@@ -176,15 +177,15 @@ it.each([
     await press('close')
     expect(command).toHaveBeenCalledExactlyOnceWith(closeCommand)
     expect(close().disabled).toBe(true)
-    vi.advanceTimersByTime(3999)
+    await passTime(3999)
     expect(close().disabled).toBe(true)
-    vi.advanceTimersByTime(1)
+    await passTime(1)
     expect(close().disabled).toBe(false)
 
     await press('close')
     expect(command.mock.calls).toEqual([[closeCommand], [closeCommand]])
     exchange.update({ mode: 'map' })
-    vi.advanceTimersByTime(4000)
+    await passTime(4000)
     expect(panel.isConnected).toBe(false)
     exchange.update(state)
     expect(close().disabled).toBe(false)

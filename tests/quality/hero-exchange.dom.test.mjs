@@ -1,5 +1,5 @@
 import { screen, within } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import { exchangePlayer } from './exchange-player-fixtures.mjs'
 import { canvasContext, pikeman } from './creature-presentation-fixtures.mjs'
 import {
@@ -8,6 +8,7 @@ import {
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 it('reveals only compatible equipment slots and waits for the destination artifact', async () => {
   const state = heroExchangeState()
@@ -141,7 +142,7 @@ it('recovers a timed-out transfer and stops accepting actions when the exchange 
   await player.tap(0, 0)
   await player.tap(1, 0)
   await player.confirm()
-  await vi.advanceTimersByTimeAsync(8000)
+  await passTime(8000)
   expect(player.summary()).toContain('Transfert non confirmé')
   expect(player.confirmation().disabled).toBe(false)
   expect(menu.exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)

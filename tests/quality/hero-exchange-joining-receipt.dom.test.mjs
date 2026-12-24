@@ -1,11 +1,12 @@
 import { screen } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import {
   emptyStack,
   heroExchangeState,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 function joiningExchange() {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
@@ -16,7 +17,7 @@ function joiningExchange() {
 async function cancelConfirmation({ user, panel }) {
   expect(otherDialogs(panel)).toHaveLength(1)
   await user.click(screen.getByRole('button', { name: 'Cancel' }))
-  await vi.advanceTimersByTimeAsync(500)
+  await passTime(500)
 }
 
 it('requires explicit confirmation to leave waiting troops behind when the transfer was never received', async () => {
@@ -25,7 +26,7 @@ it('requires explicit confirmation to leave waiting troops behind when the trans
   await menu.pick(1, 0)
   await menu.press('confirm')
 
-  await vi.advanceTimersByTimeAsync(8000)
+  await passTime(8000)
   expect(menu.panel.textContent).toContain('Transfer not confirmed.')
   await menu.press('reset')
   expect(menu.button('joined')).toBeNull()

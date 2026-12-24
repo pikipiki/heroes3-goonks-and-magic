@@ -1,6 +1,7 @@
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import { heroExchangeState } from './hero-exchange-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 it('releases closed inventories and preserves the campaign result until the map is ready', async () => {
   const state = heroExchangeState({ troopsOnly: true })
@@ -59,7 +60,7 @@ it('releases the mobile tray when the native exchange takes over', async () => {
   expect(inventory.isConnected).toBe(false)
   expect(exchange.hold({ mode: 'map', campaignPending: true })).toBe(false)
 
-  vi.advanceTimersByTime(4000)
+  await passTime(4000)
   expect(panel.childElementCount).toBe(0)
   exchange.update(state)
   exchange.showMobile()

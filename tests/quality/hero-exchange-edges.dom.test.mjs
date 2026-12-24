@@ -1,5 +1,5 @@
 import { screen } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import {
   announceDialogClosed,
   sendCompatibilityClick,
@@ -12,6 +12,7 @@ import {
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 function buildEquipmentAndTroopState() {
   return heroExchangeState({
@@ -169,7 +170,7 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
   await player.choose('Faire partir')
   await answerPrompt('Renvoyer')
   expect(command).toHaveBeenCalledWith(113, 24, 0, pikemen(4).id, 4)
-  vi.advanceTimersByTime(8000)
+  await passTime(8000)
   expect(player.summary()).toContain('Renvoi non confirmé. Réessaie.')
 
   await player.pick('Orrin', 'Piquiers, 4')

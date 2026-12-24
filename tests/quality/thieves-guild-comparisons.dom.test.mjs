@@ -108,6 +108,16 @@ it('renders thieves guild rankings, profiles, tabs and radar', async () => {
   expect(screen.getByText(/CustomAI/u)).toBeTruthy()
 })
 
+it('keeps the portrait of a hero whose creature has no name', async () => {
+  const { guild } = mountGuild()
+  localeSession.language = 'en'
+  const unnamed = { color: 0, hero: 'Orrin', creatureId: 2 }
+  guild.update({ players: [unnamed], rows: [] })
+  await userEvent.click(screen.getByText('Details'))
+  expect(screen.getAllByText(/Orrin/u).length).toBeGreaterThan(0)
+  expect(screen.queryByText(/undefined/u)).toBeNull()
+})
+
 it('compares two kingdoms and drops a comparison with itself', async () => {
   const { guild, panel } = mountGuild()
   localeSession.language = 'fr'

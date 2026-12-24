@@ -1360,3 +1360,42 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 3 002 comparaisons identiques à `22f27cc4`, avec de vrais fichiers, 15 défauts provoqués, un fichier de plus de 4 Mio et le nombre de fichiers ouverts. Couverture à 100 %.
 - **Reste :** lots 10 A, 16 et 20, contrôle complet GitHub, essai iPhone.
 - **Prochaine action :** réunir les lots 10 A et 16.
+
+### Mithril, guilde des voleurs et troupes d'une armée, 24 décembre 2026
+
+- **Delta :** `mithril-enhancements`, `thieves-guild-view` et `army-panel` viennent de sources TypeScript, avec cinq petits modules servis en plus. 370 modules couverts attendus.
+- **Validations :** aucune différence entre l'ancien et le nouveau code sur 2 574 comparaisons, couverture de 100 %, types et règles verts. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Empreintes :** les trois fichiers sont liés par `wog-source-transitions.json`. Elles ne sont pas modifiées ici et le vrai moteur n'a pas été rejoué.
+- **Reste :** `recruitment-families`, `hero-equipment` et `hero-exchange`, déjà écrits, sont en cours de contrôle.
+- **Prochaine action :** finir ces deux groupes, relire la branche, enregistrer les empreintes, puis lancer le contrôle complet.
+
+### Recrutement et équipement des héros, 24 décembre 2026
+
+- **Delta :** `recruitment-families` et `hero-equipment` viennent de sources TypeScript, avec quatorze petits modules servis en plus. 384 modules couverts attendus.
+- **Validations :** aucune différence sur 2 723 comparaisons, couverture de 100 %, 83 tests ciblés verts, types et règles verts. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Empreintes :** les deux fichiers sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
+- **Reste :** `hero-exchange`, déjà écrit, est en cours de contrôle avec l'horloge simulée. Les parcours tactiles et la suite entière viennent ensuite.
+- **Prochaine action :** finir `hero-exchange`, puis relire la branche.
+
+### Correction du recrutement des héros, 24 décembre 2026
+
+- **Delta :** `recruitment-purchase` désélectionne de nouveau les cartes avant d'échouer quand le recrutement est déjà fermé. Les cas de comparaison du lot savent maintenant parcourir une feuille de style.
+- **Cause :** la première comparaison du recrutement s'arrêtait à l'ouverture des écrans et ne voyait pas cet écart. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Validations :** 2 002 comparaisons identiques pour le recrutement, 157 pour l'armée, 2 302 pour le mithril, 121 pour la guilde et 722 pour l'équipement.
+- **Prochaine action :** finir `hero-exchange`, puis les parcours tactiles et la suite entière.
+
+### Échange entre deux héros, 24 décembre 2026
+
+- **Delta :** `hero-exchange` vient de sources TypeScript, avec neuf petits modules servis en plus. 393 modules couverts attendus. L'adresse de la silhouette du héros est de nouveau écrite en toutes lettres dans `hero-equipment`, pour que l'outil de test la reconnaisse. `mobile-adibou-royal-nest` voit maintenant l'attente de 320 ms de l'aperçu et la termine lui-même.
+- **Validations :** aucune différence entre l'ancien et le nouveau code, couverture de 100 %, types et règles verts, parcours tactiles verts dans les deux navigateurs. Chiffres dans la [fiche P04-o](P04-o-2026-12-24.md).
+- **Comparaisons :** les six modules du lot sont rejoués avec l'outil corrigé de `quality/reunion-lots-8-13-20261224`, et avec des suites dirigées pour la division, les confirmations et les ordres rares.
+- **Suite entière sur le serveur de test :** 2 470 réussis, aucun échec.
+- **Empreintes :** cinq fichiers convertis sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
+- **Prochaine action :** relire la branche, enregistrer les cinq empreintes, la réunir avec les autres lots, puis lancer le contrôle complet.
+
+### Réunion du lot 10 A et comparaisons du lot 22, 24 décembre 2026
+
+- **Delta :** `mithril-enhancements`, `thieves-guild-view`, `hero-equipment` et `hero-exchange` rejoignent le lot 18, avec leurs petits modules. `army-panel` et `recruitment-families` avaient aussi été confiés au lot 16 par erreur : la version du lot 16 est gardée et arrive à la réunion suivante. Les cas de comparaison de `cpp-coverage-ratchet` et `cpp-comment-ratchet` sont écrits avant leur envoi à DeepSeek.
+- **Validations :** fichiers convertis relus contre l'ancien code, types verts. Comparaison avec `22f27cc4` rejouée après la réunion : 2 302 contrôles pour le mithril, 121 pour la guilde, 752 pour l'équipement et 168 pour l'échange, tous identiques. Trois empreintes liées dans `wog-source-transitions.json`.
+- **Reste :** le vrai moteur (`source127`) sera rejoué par le contrôle complet. Lots 16 et 20 à réunir.
+- **Prochaine action :** réunir le lot 16, rejouer dessus les cas écrits par l'agent 10 A, puis le lot 20, puis lancer le contrôle complet.

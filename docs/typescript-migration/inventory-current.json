@@ -239,6 +239,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-equipment.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-exchange.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hero-movement.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -379,6 +389,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/mithril-enhancements.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/mobile-layout.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -499,7 +514,17 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/cpp-comment-ratchet.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/cpp-comment-scan.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/cpp-coverage-ratchet.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -576,6 +601,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/temporary-assets.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/thieves-guild-view.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -756,6 +786,26 @@
   },
   "docs/typescript-migration/evidence/browser-modules/dom-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hero-command-scenes.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hero-equipment-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hero-exchange-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hero-scenes.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -987,6 +1037,12 @@
   "src/browser/army-upgrades.mts": {
     "control": "emitted",
     "evidence": "tests/quality/army-upgrades.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/artifact-icons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1326,6 +1382,60 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/exchange-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-instruction.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-receipts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-sheet-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-slot-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/faction-art.mts": {
     "control": "emitted",
     "evidence": "tests/quality/faction-art.test.mjs",
@@ -1368,9 +1478,75 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-army-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-army-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-army-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-artifact-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-equipment-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-equipment-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-equipment.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-exchange.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-movement.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-movement.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-sheet-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-sheet-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-skills-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1770,6 +1946,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mithril-enhancements.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mithril-and-boot.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mithril-offers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mithril-and-boot.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-layout.mts": {
     "control": "emitted",
     "evidence": "tests/mobile-layout.test.mjs",
@@ -2031,6 +2219,18 @@
   "src/browser/temporary-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/temporary-assets-prefetch.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/thieves-guild-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/thieves-guild-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4727,6 +4927,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/simulated-time-fixture.mjs": {
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/single-close-control.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -5610,6 +5815,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/artifact-icons.mjs": {
+    "evidence": "src/browser/artifact-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/artifact-swap-return.mjs": {
     "evidence": "src/browser/artifact-swap-return.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5895,6 +6105,51 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/exchange-actions.mjs": {
+    "evidence": "src/browser/exchange-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-data.mjs": {
+    "evidence": "src/browser/exchange-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-instruction.mjs": {
+    "evidence": "src/browser/exchange-instruction.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-orders.mjs": {
+    "evidence": "src/browser/exchange-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-receipts.mjs": {
+    "evidence": "src/browser/exchange-receipts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-sheet-markup.mjs": {
+    "evidence": "src/browser/exchange-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-slot-markup.mjs": {
+    "evidence": "src/browser/exchange-slot-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-state.mjs": {
+    "evidence": "src/browser/exchange-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-view.mjs": {
+    "evidence": "src/browser/exchange-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/faction-art.mjs": {
     "evidence": "src/browser/faction-art.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5930,8 +6185,63 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/hero-army-actions.mjs": {
+    "evidence": "src/browser/hero-army-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-army-markup.mjs": {
+    "evidence": "src/browser/hero-army-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-army-view.mjs": {
+    "evidence": "src/browser/hero-army-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-artifact-markup.mjs": {
+    "evidence": "src/browser/hero-artifact-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-equipment-actions.mjs": {
+    "evidence": "src/browser/hero-equipment-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-equipment-view.mjs": {
+    "evidence": "src/browser/hero-equipment-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-equipment.mjs": {
+    "evidence": "src/browser/hero-equipment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-exchange.mjs": {
+    "evidence": "src/browser/hero-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hero-movement.mjs": {
     "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-sheet-data.mjs": {
+    "evidence": "src/browser/hero-sheet-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-sheet-markup.mjs": {
+    "evidence": "src/browser/hero-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-skills-markup.mjs": {
+    "evidence": "src/browser/hero-skills-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6265,6 +6575,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/mithril-enhancements.mjs": {
+    "evidence": "src/browser/mithril-enhancements.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/mithril-offers.mjs": {
+    "evidence": "src/browser/mithril-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/mobile-layout.mjs": {
     "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6482,6 +6802,16 @@
   },
   "web/temporary-assets.mjs": {
     "evidence": "src/browser/temporary-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/thieves-guild-markup.mjs": {
+    "evidence": "src/browser/thieves-guild-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/thieves-guild-view.mjs": {
+    "evidence": "src/browser/thieves-guild-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

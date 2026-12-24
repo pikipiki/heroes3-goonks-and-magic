@@ -7,6 +7,7 @@ import {
 } from './hero-exchange-fixtures.mjs'
 import { sendLateEvent } from './browser-signal-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 vi.mock(
   import('../../web/ui/material-components.mjs'),
@@ -162,7 +163,7 @@ it('re-enables Skip after a confirmed close receives no response', async () => {
   const confirmation = await startConfirmation(() => press('skip'))
   await confirmPrompt(confirmation, 'Transfer nothing')
   expect(command).toHaveBeenCalledWith(1)
-  vi.advanceTimersByTime(4000)
+  await passTime(4000)
   expect(button('skip').disabled).toBe(false)
 })
 
@@ -200,7 +201,7 @@ it('reports when dismissal receives no response', async () => {
   const confirmation = await startConfirmation(() => act('dismiss'))
   await confirmPrompt(confirmation, 'Dismiss')
   expect(command).toHaveBeenCalledWith(113, 24, 0, pikemen(3).id, 3)
-  vi.advanceTimersByTime(8000)
+  await passTime(8000)
   expect(panel.textContent).toContain('Dismissal not confirmed. Retry.')
 })
 
@@ -216,7 +217,7 @@ it('re-enables the final confirmation after troops join and the close times out'
   exchange.update(afterMerge)
   await press('joined')
   expect(button('joined').disabled).toBe(true)
-  vi.advanceTimersByTime(4000)
+  await passTime(4000)
   expect(button('joined').disabled).toBe(false)
 })
 

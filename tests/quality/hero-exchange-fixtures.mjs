@@ -5,6 +5,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { pikeman, useStyleIterator } from './creature-presentation-fixtures.mjs'
 import { stubDialog } from './session-recovery-fixtures.mjs'
+import { simulateTime } from './simulated-time-fixture.mjs'
 
 useStyleIterator()
 const previousLanguage = localeSession.language
@@ -44,7 +45,7 @@ afterAll(() => {
 
 beforeEach(() => {
   serveCatalogues()
-  vi.useFakeTimers()
+  simulateTime()
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
     addEventListener: vi.fn(),

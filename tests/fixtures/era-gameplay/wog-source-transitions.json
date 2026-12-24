@@ -281,8 +281,9 @@
     ]
   },
   "web/hero-equipment.mjs": {
-    "current": "704e0a967b3673dceb97bc0be18f16e7a76f5c8c47fe42f111b1d0983051feb8",
+    "current": "b241590c5149468cc9c9c51c1c5b84d51eb7f14c59741b98239e22f08160f3ee",
     "previous": [
+      "704e0a967b3673dceb97bc0be18f16e7a76f5c8c47fe42f111b1d0983051feb8",
       "db5a89c176b375aba8f567d32274b14cf9d903dd9bb34ff4253205c2a7ed3539",
       "3f79ba89ca8d4ceb500e9af0c9643c6d29910585c24113f470e3b05e33dc3a4c",
       "83c65dbaf5c8c75296f466293acdb3ec7a89987b911d4901537c15713e8bfa6c",
@@ -1007,14 +1008,16 @@
     ]
   },
   "web/mithril-enhancements.mjs": {
-    "current": "14318bfe37512bfe70c0fa44cf1fb18023321732a47c4ac534ba222e7ac97695",
+    "current": "4a3998e227c39fee501bcd64f9edca1866ee012069b1bd1eccab9ce765ec6b24",
     "previous": [
+      "14318bfe37512bfe70c0fa44cf1fb18023321732a47c4ac534ba222e7ac97695",
       "d560dd1d24aa0e442bf27f31227be68fe9f99170aecb796879306686e4cf1739"
     ]
   },
   "web/thieves-guild-view.mjs": {
-    "current": "521b7c8e919abc928a72f00106db432f2a03a8456e70b0852a930e85744d2370",
+    "current": "30485895ee2a7c9e6cebea119a092a8d5d7fe91d86bb60350d5bf8ce8b458683",
     "previous": [
+      "521b7c8e919abc928a72f00106db432f2a03a8456e70b0852a930e85744d2370",
       "6de153c800dc041014629a4a29ab3f8370ea31a35a412d6d6b812f5194999be4",
       "ccc73e5a83ec1818026b427399d28bc034f9c9004dab5f83e32b3a7f8fb31098"
     ]

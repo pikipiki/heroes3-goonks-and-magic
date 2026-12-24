@@ -2,6 +2,7 @@ import { closestTarget } from './closest-target.mjs'
 import { plainGameText } from './game-text.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
+import type { GuildData } from './thieves-guild-markup.mjs'
 import { createThievesGuildView } from './thieves-guild-view.mjs'
 import {
   escapeUI,
@@ -48,7 +49,7 @@ interface ServiceState {
   readonly mode?: string
   readonly dialogKind?: string
   readonly blacksmith?: Blacksmith | null
-  readonly thievesGuild?: unknown
+  readonly thievesGuild?: GuildData | null
 }
 
 interface TownServicesOptions {
