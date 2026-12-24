@@ -1508,9 +1508,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/hero-navigation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/hero-summary.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/menu.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-popup-menu.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5423,6 +5435,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/hero-navigation.mjs": {
+    "evidence": "src/browser/ui/hero-navigation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/hero-summary.mjs": {
     "evidence": "src/browser/ui/hero-summary.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5433,6 +5450,11 @@
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/ui/menu.mjs": {
+    "evidence": "src/browser/ui/menu.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/ui/native-dialog.mjs": {
     "evidence": "src/browser/ui/native-dialog.mts (pnpm --dir tests/quality run build:browser)",

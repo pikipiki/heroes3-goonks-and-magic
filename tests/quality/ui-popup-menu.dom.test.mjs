@@ -186,12 +186,6 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   expect(menuA.open).toBe(false)
 
   menuA.show()
-  expect(requestDialogCancel(container)).toBe(false)
-  expect(menuA.open).toBe(false)
-  menuA.show()
-  announceDialogClosed(container)
-  expect(menuA.open).toBe(false)
-  menuA.show()
   signalWindow('resize')
   expect(menuA.open).toBe(false)
   menuA.show()
@@ -213,4 +207,24 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
 
   menuA.dispose()
   menuB.dispose()
+})
+
+it('closes a popup menu only with the dialog that holds it', () => {
+  const { container, anchor, anchorTwo } = makeAnchorPair()
+  const menu = createPopupMenu({ anchor })
+  menu.show()
+  const dialogs = [
+    [anchorTwo, true],
+    [container, false],
+  ]
+  for (const [dialog, remains] of dialogs) {
+    expect(requestDialogCancel(dialog)).toBe(remains)
+    expect(menu.open).toBe(remains)
+  }
+  menu.show()
+  for (const [dialog, remains] of dialogs) {
+    announceDialogClosed(dialog)
+    expect(menu.open).toBe(remains)
+  }
+  menu.dispose()
 })

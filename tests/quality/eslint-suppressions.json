@@ -3619,11 +3619,6 @@
       "count": 2
     }
   },
-  "web/ui/menu.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "web/ui/modal-boundary.mjs": {
     "id-length": {
       "count": 2

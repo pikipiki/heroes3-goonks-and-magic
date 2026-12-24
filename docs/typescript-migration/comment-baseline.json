@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "45667ea3f97fa888fbec0d30055909155fa45cfd",
+  "sourceCommit": "0b12a5ba9974b669c49b70dc1c4530502784bedb",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2703,
-    "comments": 1194,
-    "commentLines": 1401,
-    "fullCommentOnlyLines": 1379,
+    "files": 2706,
+    "comments": 1192,
+    "commentLines": 1399,
+    "fullCommentOnlyLines": 1377,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1379
+    "narrativeCandidateLines": 1377
   },
   "areas": {
     "docs": {
-      "files": 128,
+      "files": 130,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 182,
+      "files": 183,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 208,
-      "comments": 176,
-      "fullCommentOnlyLines": 175,
-      "narrativeCandidateLines": 175
+      "comments": 174,
+      "fullCommentOnlyLines": 173,
+      "narrativeCandidateLines": 173
     },
     "work/browser-tests": {
       "files": 937,
@@ -1497,10 +1497,6 @@
     "web/ui/creature-overview.mjs": {
       "5c00b90d6ba263e3577f4a1faa53e3a1d44b7c782082b60c2dc3894060539c06": 1,
       "d0dd994abdcd4b1f041cdf7658ad2b3b3005eb7d62759bc78d41b4beba854502": 1
-    },
-    "web/ui/hero-navigation.mjs": {
-      "2c44e5e48249b7eda8d3f69dadcb34f602900af6e5aadcc30c957a92a3298811": 1,
-      "09f4216264aa27de6b13737d0ace8db8070b0ef4cf7c742fa613a7d8859ec85c": 1
     },
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,

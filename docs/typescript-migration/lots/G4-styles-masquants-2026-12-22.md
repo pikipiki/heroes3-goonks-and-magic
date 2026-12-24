@@ -1192,3 +1192,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** `battle-controls`, `menu-press` et `mobile-press` sont identiques à `f270d99d`. Leur écart avec `aabf4236` vient de cette correction voulue des appuis.
 - **Reste :** quatrième passage iPhone, lots 8 A, 10 et 14, contrôle GitHub.
 - **Prochaine action :** lire le quatrième passage, puis relire le lot 14.
+
+### 24 décembre 2026 : quatorzième lot
+
+- **Delta :** `ui/menu` et `ui/hero-navigation` sont en TypeScript. Écrits par DeepSeek, relus et corrigés par Claude.
+- **Validations :** comparaisons identiques à la version publiée, tests ciblés, types et lint verts. Détails dans la [fiche P04-t](P04-t-2026-12-24.md).
+- **Reste :** partie A du huitième lot, dixième lot et contrôle GitHub.
+- **Prochaine action :** réunir les branches des agents, puis lancer le contrôle complet.
