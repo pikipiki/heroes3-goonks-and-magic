@@ -1,0 +1,162 @@
+import {
+  creatureDetailTabsMarkup,
+  mountCreatureDetailTabs,
+} from './creature-detail-tabs.mjs'
+import { mountRankPreview } from './creature-rank-preview.mjs'
+import {
+  hasCreatureExperience,
+  statisticsMarkup,
+  type ExperiencedUnit,
+} from './creature-view-experience.mjs'
+import {
+  arrangePurchase,
+  createFeatured,
+  createUpgrades,
+  descriptionPanel,
+  headerMarkup,
+  inspectionDescription,
+  purchaseDetails,
+} from './creature-view-layout.mjs'
+import type { PreviewCanvas } from './creature-view-paint.mjs'
+import { keepPictures, restorePictures } from './creature-view-pictures.mjs'
+import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { bindPress } from './mobile-press.mjs'
+import type {
+  RecruitmentHall,
+  RecruitmentHallOptions,
+} from './recruitment-families.mjs'
+import {
+  detachUIPanel,
+  renderMarkup,
+  useCreatureOverview,
+  type PanelMount,
+} from './ui/material-components.mjs'
+
+interface DetailSelection {
+  tab: string
+  rank?: number
+}
+
+export interface ViewSession {
+  readonly command: RecruitmentHallOptions['command']
+  readonly root: HTMLElement
+  readonly panel: HTMLElement
+  readonly mount: PanelMount
+  readonly hall: RecruitmentHall
+  readonly navigation: Element
+  readonly amount: Element
+  readonly syncAdvice: (state: CreatureViewState, unit: ShownUnit) => void
+  readonly reducedMotion: MediaQueryList
+  state: CreatureViewState
+  signature: string
+  canvases: readonly PreviewCanvas[]
+  iconsDirty: boolean
+  selection: DetailSelection
+  detailUnit: number | undefined
+  disposeDetails: () => void
+}
+
+function detachAmount({ amount, root }: ViewSession) {
+  amount.querySelector('.recruit-economy')?.remove()
+  detachUIPanel(amount, root)
+}
+
+export function closeView(session: ViewSession) {
+  if (!session.signature) return
+  session.disposeDetails()
+  session.detailUnit = undefined
+  session.hall.reset()
+  detachAmount(session)
+  for (const canvas of session.canvases) {
+    canvas.width = 0
+    canvas.height = 0
+  }
+  session.canvases = []
+  session.panel.replaceChildren()
+  session.signature = ''
+}
+
+export function resetSelection(session: ViewSession, unit: ShownUnit) {
+  const isInspection = session.state.mode === 'creature'
+  if (
+    isInspection &&
+    session.detailUnit === unit?.id &&
+    (session.selection.tab !== 'statistics' || hasCreatureExperience(unit))
+  )
+    return
+  session.detailUnit = isInspection ? unit?.id : undefined
+  session.selection = { tab: 'description' }
+}
+
+function mountStatistics(
+  { selection }: ViewSession,
+  unit: ExperiencedUnit,
+  target: Element,
+) {
+  return mountRankPreview(target.querySelector('[data-rank-preview-host]'), {
+    ranks: unit.experienceRanks,
+    currentRank: unit.experienceRank,
+    language: getLanguage(),
+    unit,
+    selection,
+    radarHost: target.querySelector('.creature-inspection__chart'),
+  })
+}
+
+function renderInspection(session: ViewSession, unit: ShownUnit) {
+  const { panel, selection, state } = session
+  const description = inspectionDescription(unit)
+  const hasTabs = hasCreatureExperience(unit)
+  const featured = createFeatured(
+    unit,
+    hasTabs
+      ? creatureDetailTabsMarkup(selection.tab, getLanguage())
+      : descriptionPanel(description),
+    { isInspection: true, hasTabs },
+  )
+  panel.append(featured)
+  if (hasTabs)
+    session.disposeDetails = mountCreatureDetailTabs(featured, selection, {
+      description,
+      statistics: () => statisticsMarkup(unit),
+      mountStatistics: (target) => mountStatistics(session, unit, target),
+    })
+  const upgrades = state.creatureUpgrades || []
+  if (upgrades.length)
+    panel.append(createUpgrades(upgrades, unit, state.resourceTypes))
+}
+
+export function renderView(
+  session: ViewSession,
+  unit: ShownUnit,
+  signature: string,
+) {
+  const { panel, root, navigation, hall, state, amount } = session
+  const { mode } = state
+  session.disposeDetails()
+  session.disposeDetails = () => {}
+  if (navigation.parentElement === panel) root.append(navigation)
+  if (mode === 'fort' && panel.querySelector('.hall-layout'))
+    hall.rememberScroll()
+  session.signature = signature
+  detachAmount(session)
+  const pictures = keepPictures(session.canvases)
+  renderMarkup(panel, headerMarkup(state, unit))
+  if (mode === 'recruit') {
+    const featured = createFeatured(unit, purchaseDetails(unit))
+    panel.append(featured)
+    arrangePurchase(panel, featured, amount, state, unit)
+  } else if (mode === 'creature') {
+    renderInspection(session, unit)
+    useCreatureOverview(panel, { mode })
+  }
+  const close = panel.querySelector<HTMLButtonElement>(
+    '[data-presentation-close]',
+  )
+  if (close) bindPress(close, () => session.command(43))
+  session.canvases = [
+    ...panel.querySelectorAll<PreviewCanvas>('[data-preview-creature]'),
+  ]
+  restorePictures(session.canvases, pictures)
+}

@@ -96,11 +96,22 @@ web/creature-exchange-advisor.mjs linguist-generated
 web/creature-exchange-report.mjs linguist-generated
 web/creature-portraits.mjs linguist-generated
 web/creature-power.mjs linguist-generated
+web/creature-presentation.mjs linguist-generated
 web/creature-preview-source.mjs linguist-generated
 web/creature-rank-model.mjs linguist-generated
 web/creature-rank-preview.mjs linguist-generated
+web/creature-recruit-advice.mjs linguist-generated
 web/creature-stack-damage.mjs linguist-generated
 web/creature-team-compatibility.mjs linguist-generated
+web/creature-view-experience.mjs linguist-generated
+web/creature-view-layout.mjs linguist-generated
+web/creature-view-markup.mjs linguist-generated
+web/creature-view-paint.mjs linguist-generated
+web/creature-view-pictures.mjs linguist-generated
+web/creature-view-purchase.mjs linguist-generated
+web/creature-view-render.mjs linguist-generated
+web/creature-view-state.mjs linguist-generated
+web/creature-view-texts.mjs linguist-generated
 web/dialog-content.mjs linguist-generated
 web/dialog-labels.mjs linguist-generated
 web/dialog-opener.mjs linguist-generated
@@ -135,6 +146,7 @@ web/game-mount.mjs linguist-generated
 web/game-storage.mjs linguist-generated
 web/game-text.mjs linguist-generated
 web/goonk-hd-portraits.mjs linguist-generated
+web/henchman-sheet.mjs linguist-generated
 web/hero-army-actions.mjs linguist-generated
 web/hero-army-markup.mjs linguist-generated
 web/hero-army-view.mjs linguist-generated
@@ -315,6 +327,7 @@ web/ui/commander-skill.mjs linguist-generated
 web/ui/contracts.mjs linguist-generated
 web/ui/control-tabs.mjs linguist-generated
 web/ui/controls.mjs linguist-generated
+web/ui/creature-overview.mjs linguist-generated
 web/ui/data-display.mjs linguist-generated
 web/ui/hero-navigation.mjs linguist-generated
 web/ui/hero-summary.mjs linguist-generated
@@ -328,6 +341,7 @@ web/ui/native-viewport.mjs linguist-generated
 web/ui/navigation.mjs linguist-generated
 web/ui/panel-mount.mjs linguist-generated
 web/ui/primitives.mjs linguist-generated
+web/ui/radar-chart.mjs linguist-generated
 web/ui/rail-chrome.mjs linguist-generated
 web/ui/scroll-anchor.mjs linguist-generated
 web/ui/split-button.mjs linguist-generated

@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "d2669db84fcf518cf05ebcc3323da17da476899d",
+  "sourceCommit": "ac0386f28a125ebbc60255bb686573b3a619c4d2",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3098,
-    "comments": 1068,
-    "commentLines": 1275,
-    "fullCommentOnlyLines": 1254,
+    "files": 3130,
+    "comments": 1059,
+    "commentLines": 1266,
+    "fullCommentOnlyLines": 1245,
     "mixedLines": 21,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1254
+    "narrativeCandidateLines": 1245
   },
   "areas": {
     "docs": {
-      "files": 207,
+      "files": 215,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 621
     },
     "src": {
-      "files": 364,
+      "files": 377,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 925,
+      "files": 926,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 325,
-      "comments": 84,
-      "fullCommentOnlyLines": 83,
-      "narrativeCandidateLines": 83
+      "files": 335,
+      "comments": 75,
+      "fullCommentOnlyLines": 74,
+      "narrativeCandidateLines": 74
     },
     "work/browser-tests": {
       "files": 938,
@@ -1233,15 +1233,6 @@
     "web/creature-combat-profiles-data.mjs": {
       "ffcdd2728ab17d06fe9d98f6bee1e59fc1362ac731676d03758054beb655159b": 1
     },
-    "web/creature-presentation.mjs": {
-      "0ab5f11d871b0096f91d64d867f5f9053785a0d939f3982fd5adb0f718edc662": 1,
-      "b2db1198f1aceda805afa18f3d21bc1aa019941ad95c3039841ac6d475d57e25": 1,
-      "c42c92524a3be03105bb00910e915b98b52dc45284798e74f2c3a33ad898be73": 1,
-      "ca6c7a9ebad957cdc7935bb8a0ad0a227f9e53c4f2c3948e906abb3432d38a4b": 1,
-      "73fcacaad9472bed33f45084bdc03f9af07904b656bea0b1f941bac16bb4fbbf": 1,
-      "c7cff1aab4b7238e2b18739c4da9515144ea865eed6863f57697ff2d0d823cb0": 1,
-      "07afc1ecf2caeb2e12e196242a4b93c3b903a9d016e23733d40ea304da75a159": 1
-    },
     "web/engine-startup.mjs": {
       "fbe3766b36896c142493d4201b93e1b3ad5b7fcf890dd9ed03281e5fe1cc20a8": 1,
       "ab01e70306b7e12217aaaba699f955cddb14860e20a16edcaafd213d3e9187b7": 1,
@@ -1304,10 +1295,6 @@
     },
     "web/ui/action-dock.mjs": {
       "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
-    },
-    "web/ui/creature-overview.mjs": {
-      "5c00b90d6ba263e3577f4a1faa53e3a1d44b7c782082b60c2dc3894060539c06": 1,
-      "d0dd994abdcd4b1f041cdf7658ad2b3b3005eb7d62759bc78d41b4beba854502": 1
     },
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,

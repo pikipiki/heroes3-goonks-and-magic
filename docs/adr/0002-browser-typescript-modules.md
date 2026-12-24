@@ -119,6 +119,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `town-building-summary` : les cartes de bâtiments partagent des libellés de fonction, jamais des extraits de description.
 - `tavern-portraits` : la boîte CSS du portrait ne change pas. Seule la surface de dessin suit la densité de l’écran.
 - `dialog-presentation` : les décisions restent dans le moteur. Le dialogue DOM présente les composants natifs et envoie les appuis à leurs coordonnées logiques du moment. La dernière fenêtre de récompense suit le dernier paquet d’état du script : une attente de 120 ms évite de montrer la carte entre les deux. Le texte et le défilement restent en place pendant le trajet d’une réponse. MUI possède les contrôles, et la copie de l’image native garde les canvas réellement affichés. Le défilement est rendu une fois l’en-tête et les actions MUI à leur taille finale, sinon l’ancrage du navigateur le décale.
+- `creature-recruit-advice` : le conseil concerne une créature qui n’est pas encore dans l’armée du héros en visite. Une troupe déjà présente ne reçoit jamais cette comparaison.
+- `creature-presentation` : l’animation, le choix de créature, le focus et la quantité restent en place pendant une mise à jour du moteur. Remplacer le panneau viderait les images pendant une trame et ferait clignoter l’écran sur mobile. La galerie des familles garde sa liste et sa sélection.
+- `ui/creature-overview` : une seule composition sert à l’inspection et à l’achat. Le canvas natif et les commandes gardent leur propriétaire quand la disposition change.
 
 ## Hors de ce lot
 

@@ -1,0 +1,87 @@
+import { renderOnce } from './creature-view-markup.mjs'
+import type { PreviewCanvas } from './creature-view-paint.mjs'
+import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
+import {
+  creaturePrices,
+  recruitNarrative,
+  speak,
+} from './creature-view-texts.mjs'
+import { required } from './required-value.mjs'
+import { creatureStatsMarkup } from './ui/material-components.mjs'
+
+const shownTitles = new WeakMap<Element, string>()
+
+const partOf = (panel: Element, selector: string) =>
+  required(panel.querySelector<HTMLElement>(selector), selector)
+
+function refreshPicture(canvas: PreviewCanvas | undefined, unit: ShownUnit) {
+  const unitId = String(unit?.id)
+  if (!canvas || canvas.dataset['previewCreature'] === unitId) return
+  canvas.dataset['previewCreature'] = unitId
+  canvas._previewVersion = null
+  canvas.setAttribute('aria-label', `Animated ${unit?.name || ''}`)
+}
+
+function refreshTitle(panel: Element, unit: ShownUnit) {
+  const title = partOf(panel, '.creature-view-head h2')
+  const name = unit?.name || ''
+  if (shownTitles.get(title) === name) return
+  shownTitles.set(title, name)
+  title.textContent = name
+}
+
+function refreshDescription(panel: Element, unit: ShownUnit) {
+  const description = partOf(panel, '.recruit-description')
+  const markup = recruitNarrative(unit)
+  const unitId = String(unit?.id)
+  const changed = description.dataset['unit'] !== unitId
+  renderOnce(description, markup)
+  if (!changed) return
+  description.scrollTop = 0
+  description.dataset['unit'] = unitId
+}
+
+function refreshChoices(
+  panel: Element,
+  { previewUnits }: CreatureViewState,
+  unit: ShownUnit,
+) {
+  for (const button of panel.querySelectorAll<HTMLElement>('[data-variant]')) {
+    const choice = previewUnits?.[Number(button.dataset['variant'])]
+    const pressed = String(choice?.id === unit?.id)
+    if (button.getAttribute('aria-pressed') !== pressed)
+      button.setAttribute('aria-pressed', pressed)
+  }
+}
+
+export function refreshPurchase(
+  panel: Element,
+  canvas: PreviewCanvas | undefined,
+  state: CreatureViewState,
+  unit: ShownUnit,
+): void {
+  refreshPicture(canvas, unit)
+  refreshTitle(panel, unit)
+  renderOnce(
+    panel.querySelector('.creature-facts'),
+    creatureStatsMarkup(unit || {}),
+  )
+  refreshDescription(panel, unit)
+  const stock = partOf(panel, '.recruit-stock strong')
+  const count = String(unit?.count ?? 0)
+  if (stock.textContent !== count) stock.textContent = count
+  refreshChoices(panel, state, unit)
+}
+
+export function refreshPrice(
+  panel: Element,
+  state: CreatureViewState,
+  unit: ShownUnit,
+): void {
+  const price = panel.querySelector('.featured-price')
+  if (price)
+    renderOnce(
+      price,
+      `<span>${speak('Coût par créature', 'Cost per creature')}</span>${creaturePrices(unit || {}, 1, state.resourceTypes)}`,
+    )
+}

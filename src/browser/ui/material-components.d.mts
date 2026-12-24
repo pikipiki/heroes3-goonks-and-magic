@@ -100,6 +100,10 @@ export interface ConfirmationOptions {
   readonly cancelLabel?: string
 }
 
+export declare function useCreatureOverview(
+  panel: HTMLElement,
+  options: { readonly mode?: string | undefined },
+): void
 export declare function requestMaterialConfirmation(
   options: ConfirmationOptions,
 ): Promise<boolean>

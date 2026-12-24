@@ -19,7 +19,7 @@
   "bindings": {
     "web/creature-presentation.mjs": {
       "historicalSha256": "53306f04b30df9ffd8283ca2add784ffbd70a5b832a4d0e5f33f699d06a47b3d",
-      "sha256": "3ff7391cd60b50f738def91e25fd651913e439588c9088dadd17b64392a1d62a"
+      "sha256": "d65320cd04dd3a9ed70b9e1fc243978ec0e64cad8d0438ddec6770d43efe37a6"
     },
     "web/ui/creature-overview.css": {
       "historicalSha256": "c87be396ff5cad7c1d70e2a9b329f40df16e15cb5ce72eff27819b7d4892b028",
@@ -27,7 +27,7 @@
     },
     "web/ui/creature-overview.mjs": {
       "historicalSha256": "0a7a25713b66b25b544f940ef320a322be505b52d4ee8189a602f9bb01114341",
-      "sha256": "5fdf00fa79052ab60be0e26c51bb28060ec579b9da1123bfa4431d2cb7024667"
+      "sha256": "55b77dffed7b2e863e04a30f7f0d12a3fdeaec876a06856888e322bd0aadd486"
     },
     "web/ui/screen.mjs": {
       "historicalSha256": "8b3b3d14d248da4426e5d125c60f14f01a93b0abf76e821ab860de711eba0441",

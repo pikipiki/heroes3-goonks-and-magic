@@ -102,6 +102,8 @@ declare global {
       }
     | undefined
   var goonkHostedAlerts: HostedOptions | undefined
+  var goonkCreaturePreviewAtlas: CanvasImageSource | undefined
+  var goonkCreaturePreviewVersion: number | undefined
   var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined

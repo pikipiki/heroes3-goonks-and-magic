@@ -194,6 +194,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-presentation.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/creature-preview-source.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
@@ -251,6 +256,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/goonk-hd-portraits.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/henchman-sheet.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -584,6 +594,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/compatibility/erm-inventory.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/def-frame.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
@@ -595,6 +610,11 @@
     "role": "historical_evidence"
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/resources.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/era-bridge/roster8/sulfide-source.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -794,6 +814,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/creature-overview.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/data-display.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-q-2026-12-24.md",
     "owner": "migration",
@@ -844,6 +869,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/radar-chart.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/rail-chrome.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
     "owner": "migration",
@@ -891,6 +921,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/creature-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/creature-view-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/creature-view-scenes.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1546,6 +1586,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-presentation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-preview-source.mts": {
     "control": "emitted",
     "evidence": "tests/creature-preview-source.test.mjs",
@@ -1564,6 +1610,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-recruit-advice.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-stack-damage.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-power.test.mjs",
@@ -1573,6 +1625,60 @@
   "src/browser/creature-team-compatibility.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-experience.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-layout.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-paint.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-purchase.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-render.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-view-texts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1777,6 +1883,12 @@
   "src/browser/goonk-hd-portraits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/henchman-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spell-scroll-henchman.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2860,6 +2972,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/creature-overview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-layout-adapters.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/data-display.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
@@ -2935,6 +3053,12 @@
   "src/browser/ui/primitives.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/radar-chart.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-layout-adapters.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3582,6 +3706,11 @@
     "role": "active_test"
   },
   "tests/quality/creature-presentation-advice.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/creature-presentation-combat.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -6675,6 +6804,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/creature-presentation.mjs": {
+    "evidence": "src/browser/creature-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-preview-source.mjs": {
     "evidence": "src/browser/creature-preview-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6690,6 +6824,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/creature-recruit-advice.mjs": {
+    "evidence": "src/browser/creature-recruit-advice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-stack-damage.mjs": {
     "evidence": "src/browser/creature-stack-damage.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6697,6 +6836,51 @@
   },
   "web/creature-team-compatibility.mjs": {
     "evidence": "src/browser/creature-team-compatibility.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-experience.mjs": {
+    "evidence": "src/browser/creature-view-experience.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-layout.mjs": {
+    "evidence": "src/browser/creature-view-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-markup.mjs": {
+    "evidence": "src/browser/creature-view-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-paint.mjs": {
+    "evidence": "src/browser/creature-view-paint.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-pictures.mjs": {
+    "evidence": "src/browser/creature-view-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-purchase.mjs": {
+    "evidence": "src/browser/creature-view-purchase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-render.mjs": {
+    "evidence": "src/browser/creature-view-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-state.mjs": {
+    "evidence": "src/browser/creature-view-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/creature-view-texts.mjs": {
+    "evidence": "src/browser/creature-view-texts.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6867,6 +7051,11 @@
   },
   "web/goonk-hd-portraits.mjs": {
     "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/henchman-sheet.mjs": {
+    "evidence": "src/browser/henchman-sheet.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -7776,6 +7965,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/creature-overview.mjs": {
+    "evidence": "src/browser/ui/creature-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/data-display.mjs": {
     "evidence": "src/browser/ui/data-display.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7844,6 +8038,11 @@
   },
   "web/ui/primitives.mjs": {
     "evidence": "src/browser/ui/primitives.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/radar-chart.mjs": {
+    "evidence": "src/browser/ui/radar-chart.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

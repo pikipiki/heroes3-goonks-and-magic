@@ -4,8 +4,8 @@ import type { TeamNote } from './creature-team-compatibility.mjs'
 import { escapeUI, renderMarkup } from './ui/material-components.mjs'
 
 interface AdviceUnit {
-  readonly name?: string
-  readonly count?: number
+  readonly name?: string | null
+  readonly count?: unknown
 }
 
 interface CreatureAdvice {

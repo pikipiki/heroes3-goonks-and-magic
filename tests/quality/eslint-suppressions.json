@@ -3276,22 +3276,6 @@
       "count": 1
     }
   },
-  "web/creature-presentation.mjs": {
-    "id-length": {
-      "count": 36
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "web/henchman-sheet.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/hosting-bootstrap.mjs": {
     "id-length": {
       "count": 1

@@ -120,6 +120,8 @@ Sortie : pilote strict sans échappatoire, URL publique inchangée, tests de con
 
 ### P03 Typer les frontières du moteur et les échanges
 
+Priorité depuis l’audit du 24 décembre 2026 : suivre l’[ordre des travaux approuvé](../../MIGRATION_TYPESCRIPT.md#ordre-des-travaux-après-laudit-du-24-décembre-2026), avec Zod pour vérifier les données reçues.
+
 Créer les modèles partagés des identifiants, ressources, créatures, armées, héros, états et commandes. Documenter les événements UI/moteur et le cycle des fenêtres. Couvrir les distinctions type de héros/objet héros et nombre/index qui ont des conséquences de jeu.
 
 Recenser les fonctions natives utilisées, leurs signatures et les données de FS sans réécrire le moteur C++. Contrôler les définitions sur des payloads publics anonymisés ou des fixtures construites. Écrire des tests de types pertinents pour les commandes incorrectes, ainsi que des tests d’exécution des adaptateurs conservés.

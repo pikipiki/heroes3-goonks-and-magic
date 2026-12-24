@@ -1518,3 +1518,26 @@ Lot 27 : `scripts/era-bridge/resources`, `def-frame` et `objects/bank-guard-slot
 - **Prochaine action :** vérifier le moteur servi, puis reprendre les lots 20, 23 et 24.
 
 Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 20, 24 et 27. Le comparateur copie aussi les modules nés d’un découpage dans `scripts/era-bridge`.
+
+### 24 décembre 2026 : P04-x, fiche de créature et compagnon
+
+- **Delta :** `creature-presentation`, `ui/creature-overview`, `ui/radar-chart` et `henchman-sheet` en TypeScript, avec dix petits modules servis de plus. Les raisons des commentaires retirés sont dans l’ADR 0002.
+- **Validations :** 1 018 contrôles identiques à `22f27cc4`, couverture de 100 %, types et lint verts. Parcours Chromium et WebKit verts, 32 captures sans pixel différent. Voir [P04-x](P04-x-2026-12-24.md).
+- **Reste :** défauts volontaires de `creature-presentation`, quatre empreintes à lier, contrôle complet GitHub, vrai moteur et iPhone.
+- **Prochaine action :** relire `quality/agent-lot23-20261224`, lier les empreintes, la réunir, puis lancer le contrôle complet avec `source127`.
+
+### 24 décembre 2026 : P04-x, scènes ciblées et défauts volontaires
+
+- **Delta :** 36 suites de comparaison de plus pour la fiche de créature : combat, achat et galerie du fort. Aucun code servi ne change.
+- **Validations :** 2 556 tests Vitest réussis sur 2 556, types et lint complets verts. `creature-detail-tabs` et `hero-exchange` restent identiques à `22f27cc4`. 737 défauts volontaires sur 817 détectés pour la fiche.
+- **Reste :** 80 défauts volontaires à trier, `compare.mjs` à rejouer avec les nouvelles scènes, quatre empreintes à lier, contrôle complet GitHub, vrai moteur et iPhone.
+- **Prochaine action :** réunir `quality/agent-lot23-20261224`, puis lancer le contrôle complet avec `source127`.
+
+### 24 décembre 2026 : lot 23 réuni
+
+- **Delta :** `quality/agent-lot23-20261224` (`a3ff0c0d`) relu ligne à ligne et réuni aux lots 20, 22 et 24 à 27. Les descriptions de types en double sont fusionnées. Les empreintes de `creature-presentation` et `ui/creature-overview` sont liées. Cas de comparaison du lot 29 (`sulfide-source`, `erm-inventory`) écrits avant la conversion.
+- **Validations :** types stricts verts. Après la réunion, sept comparaisons avec `22f27cc4` sont identiques : `creature-presentation`, `ui/creature-overview`, `ui/radar-chart`, `henchman-sheet`, `creature-rank-preview`, `creature-detail-tabs` et `dialog-presentation`. Vitest passe 2 592 tests sur 2 592.
+- **À expliquer avant de publier :** `hero-exchange` diffère à la série 6. La réunion ne change aucun fichier que cette comparaison charge. L’origine est cherchée à part.
+- **Plan :** l’ordre des travaux approuvé par Franky après l’audit est inscrit dans `MIGRATION_TYPESCRIPT.md`, avec Zod pour les données reçues et la fin des valeurs en dur. La réunion précédente, sans le lot 23, passe 2 589 tests Vitest sur 2 589.
+- **Reste :** `source127`, qui valide les deux empreintes liées, le contrôle complet GitHub et l’essai sur iPhone simulé. 80 défauts volontaires de la fiche de créature ne sont pas triés.
+- **Prochaine action :** lire le contrôle complet, publier s’il est vert, puis envoyer le lot 29.
