@@ -300,7 +300,12 @@
     {
       "name": "Reprendre automatiquement la dernière partie",
       "area": "Démarrage et stockage",
-      "code": ["web/session-recovery.mjs", "web/recovery-session.mjs", "web/recovery-saves.mjs", "web/recovery-progress.mjs"],
+      "code": [
+        "web/session-recovery.mjs",
+        "web/recovery-session.mjs",
+        "web/recovery-saves.mjs",
+        "web/recovery-progress.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -778,7 +783,11 @@
     {
       "name": "Commencer une autre partie sans recharger",
       "area": "Menu principal et préparation",
-      "code": ["web/game-menu.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-actions.mjs",
+        "web/game-menu-pages.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1032,7 +1041,12 @@
     {
       "name": "Enregistrer la partie à la demande",
       "area": "Sauvegardes",
-      "code": ["web/game-menu.mjs", "web/runtime-scheduling.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-actions.mjs",
+        "web/game-menu-messages.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1231,7 +1245,13 @@
     {
       "name": "Ouvrir et fermer le menu du jeu",
       "area": "Menu du jeu et réglages",
-      "code": ["web/game-menu.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-chrome.mjs",
+        "web/game-menu-markup.mjs",
+        "web/game-menu-model.mjs",
+        "web/game-menu-pages.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1280,7 +1300,11 @@
     {
       "name": "Changer la langue",
       "area": "Menu du jeu et réglages",
-      "code": ["web/i18n.mjs", "web/locale-state.mjs"],
+      "code": [
+        "web/game-menu-settings.mjs",
+        "web/i18n.mjs",
+        "web/locale-state.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1327,7 +1351,13 @@
     {
       "name": "Couper et rétablir le son",
       "area": "Menu du jeu et réglages",
-      "code": ["web/game-menu.mjs", "web/audio-recovery.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-actions.mjs",
+        "web/game-menu-settings.mjs",
+        "web/game-menu-messages.mjs",
+        "web/audio-recovery.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2273,7 +2303,11 @@
     {
       "name": "Choisir une compétence au passage de niveau",
       "area": "Héros et armées",
-      "code": ["web/progression-choices.mjs", "web/progression-page.mjs", "web/commander-tree.mjs"],
+      "code": [
+        "web/progression-choices.mjs",
+        "web/progression-page.mjs",
+        "web/commander-tree.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2777,7 +2811,14 @@
     {
       "name": "Commercer au marché et emprunter",
       "area": "Ville",
-      "code": ["web/marketplace.mjs", "web/market-view.mjs", "web/market-total.mjs", "web/market-labels.mjs", "web/market-exchange.mjs", "web/market-loan-bank.mjs"],
+      "code": [
+        "web/marketplace.mjs",
+        "web/market-view.mjs",
+        "web/market-total.mjs",
+        "web/market-labels.mjs",
+        "web/market-exchange.mjs",
+        "web/market-loan-bank.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2934,7 +2975,11 @@
     {
       "name": "Utiliser le bâtisseur",
       "area": "Ville",
-      "code": ["web/cave-builder.mjs", "web/cave-builder-page.mjs", "web/cave-builder-offers.mjs"],
+      "code": [
+        "web/cave-builder.mjs",
+        "web/cave-builder-page.mjs",
+        "web/cave-builder-offers.mjs"
+      ],
       "success": {
         "proof": [
           {

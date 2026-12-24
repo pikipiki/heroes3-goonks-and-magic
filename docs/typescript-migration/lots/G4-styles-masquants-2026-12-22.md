@@ -1332,3 +1332,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 502 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts, 2 537 tests Vitest réussis sur le serveur.
 - **Reste :** contrôle complet GitHub, vrai moteur, vrais navigateurs et iPhone simulé. Les empreintes de `battle-dual-view` et de `ui/rail-chrome` sont à lier après `source127`.
 - **Prochaine action :** relire le quinzième lot, puis le réunir.
+
+### 24 décembre 2026 : P04-w, menu du jeu
+
+- **Delta :** `game-menu` en TypeScript strict, découpé en neuf modules. Voir la [fiche P04-w](P04-w-2026-12-24.md).
+- **Validations :** 101 séries identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
+- **Reste :** `town-building-menu` et `dialog-presentation` sur la même branche, défauts volontaires, contrôle complet GitHub. L’empreinte de `game-menu` est à lier après `source127`.
+- **Prochaine action :** convertir `town-building-menu`.

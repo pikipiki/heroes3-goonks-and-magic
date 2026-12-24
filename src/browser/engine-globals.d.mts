@@ -4,13 +4,16 @@ import type { CampaignModule } from './campaign-dialog-form.mjs'
 import type { SyncResult } from './asset-cache.mjs'
 import type { FortificationPiece } from './battle-siege.mjs'
 import type { TemporaryBoot } from './boot-screen.mjs'
+import type { MenuState } from './game-menu-model.mjs'
+import type { HostedOptions } from './hosted-turn-notifications.mjs'
 import type { HillFortCommand } from './hill-fort.mjs'
 import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
 import type { SaveFiles } from './recovery-saves.mjs'
 import type { AssetLocation } from './resources.mjs'
 
-interface NativeWindow extends NativeState {
-  readonly onlineGame?: boolean
+interface NativeWindow extends NativeState, MenuState {
+  readonly mode?: string
+  readonly day?: number
   readonly sessionState?: number
   readonly rect?: { readonly w: number; readonly h: number }
 }
@@ -53,6 +56,7 @@ declare global {
   }
   interface WindowEventMap {
     readonly 'goonk-state': CustomEvent<NativeWindow | null>
+    readonly 'goonk-autosave-status': CustomEvent<AutosaveStatus>
   }
   var Module:
     | (AudioModule & {
@@ -64,6 +68,9 @@ declare global {
           fourth: number,
           fifth: number,
         ) => void
+        readonly _vcmiMobileEnable?: (mode: number) => void
+        readonly _vcmiJoinHostedMatch?: () => void
+        readonly goonkTemporaryStorage?: boolean
         readonly _vcmiMobileHillFort?: HillFortCommand
         readonly FS?: SaveFiles
         readonly _vcmiOnCanvasResize?: () => void
@@ -82,7 +89,14 @@ declare global {
   var goonkEngineProgress:
     { readonly loaded: number; readonly total: number } | undefined
   var goonkEngineStartupError: unknown
-  var goonkHostedAlerts: unknown
+  var goonkGameMenuState:
+    | {
+        readonly muted: boolean
+        readonly ready: boolean
+        readonly native: NativeWindow
+      }
+    | undefined
+  var goonkHostedAlerts: HostedOptions | undefined
   var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined

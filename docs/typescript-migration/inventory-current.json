@@ -219,6 +219,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-menu.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/game-mount.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -746,6 +751,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/menu-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1304,6 +1314,60 @@
   "src/browser/game-calendar.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-calendar.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-chrome.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-messages.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-pages.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-settings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-storage.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2944,6 +3008,11 @@
   },
   "tests/quality/game-calendar.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/game-menu-actions.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -5828,6 +5897,51 @@
   },
   "web/game-calendar.mjs": {
     "evidence": "src/browser/game-calendar.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-actions.mjs": {
+    "evidence": "src/browser/game-menu-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-chrome.mjs": {
+    "evidence": "src/browser/game-menu-chrome.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-markup.mjs": {
+    "evidence": "src/browser/game-menu-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-messages.mjs": {
+    "evidence": "src/browser/game-menu-messages.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-model.mjs": {
+    "evidence": "src/browser/game-menu-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-pages.mjs": {
+    "evidence": "src/browser/game-menu-pages.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-settings.mjs": {
+    "evidence": "src/browser/game-menu-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-storage.mjs": {
+    "evidence": "src/browser/game-menu-storage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu.mjs": {
+    "evidence": "src/browser/game-menu.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
