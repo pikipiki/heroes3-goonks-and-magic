@@ -5366,6 +5366,10 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/iphone-simulator.mjs": {
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/landscape-screens.mjs": {
     "evidence": "work/browser-tests/landscape-controls-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

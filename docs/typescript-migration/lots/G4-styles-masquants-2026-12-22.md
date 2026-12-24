@@ -1110,3 +1110,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Delta :** comparaisons pour les onglets, l'accordéon et le dernier sort. Aucun module servi ne change. Voir `P04-r-2026-12-24.md`.
 - **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat.
+
+### Essai automatique sur iPhone simulé, 24 décembre 2026
+
+- **Demande :** le propriétaire souhaite essayer chaque publication dans le vrai Safari d'iOS, sans charger son Mac.
+- **Delta :** `iphone-simulator.yml` lance un iPhone simulé sur un Mac de GitHub après une publication réussie. Il ne retarde donc pas la publication.
+- **Parcours :** `iphone-simulator.mjs` démarre une partie, ouvre la ville et les bâtiments, finit un tour et contrôle le menu dans les deux sens de l'écran.
+- **Reste :** qualifier le premier passage, puis ajouter un combat.

@@ -1,0 +1,44 @@
+name: iPhone simulator
+on:
+  workflow_run:
+    workflows: ['Publish Heroes Goonk to GitHub Pages']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: ['iphone/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-simulator-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  safari:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: work/browser-tests/iphone-simulator.mjs
+          sparse-checkout-cone-mode: false
+      - name: Start one iPhone
+        run: |
+          xcrun simctl list devices available | grep iPhone
+          udid="$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')"
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+      - name: Play the published game in Safari
+        run: |
+          sudo safaridriver --enable
+          safaridriver --port 4723 &
+          until curl -s http://127.0.0.1:4723/status > /dev/null; do :; done
+          node work/browser-tests/iphone-simulator.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: iphone-report
+          path: iphone-report
+          retention-days: 7
