@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "4571b6e7f6c83b72ef80ea111a7607a75193ced0",
+  "sourceCommit": "f421fa337dc374d092e2ba9dea1ff93abaac3c5c",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3030,
-    "comments": 1094,
-    "commentLines": 1301,
-    "fullCommentOnlyLines": 1279,
-    "mixedLines": 22,
+    "files": 3032,
+    "comments": 1086,
+    "commentLines": 1293,
+    "fullCommentOnlyLines": 1272,
+    "mixedLines": 21,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1279
+    "narrativeCandidateLines": 1272
   },
   "areas": {
     "docs": {
@@ -30,12 +30,12 @@
     },
     "scripts": {
       "files": 336,
-      "comments": 475,
-      "fullCommentOnlyLines": 637,
-      "narrativeCandidateLines": 637
+      "comments": 467,
+      "fullCommentOnlyLines": 630,
+      "narrativeCandidateLines": 630
     },
     "src": {
-      "files": 333,
+      "files": 335,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -63,9 +63,6 @@
     "docs/ui-audit/component-needs.mjs": {
       "e3828dd16554b7fa792e3e07c19dbf8b7224fe4ddf2e0530054577fc17192bad": 1,
       "dae744def155f3ab46a10dfe637bb23cfa1776f14e357063282b8e10cd412926": 1
-    },
-    "scripts/audit/creature-preview-focus.mjs": {
-      "2eb40e4146e06f4d34465b59a1676d02dc93c2accd5c6bc26cd7d5cee3b867e0": 1
     },
     "scripts/audit/creature-skins.mjs": {
       "9168306e6f4e4c2a265db7a8f294967189be30b7b143141138409eb3006f1501": 1
@@ -111,15 +108,6 @@
     "scripts/build-ui-review.mjs": {
       "2c43fdf19c50355be6bf1919aa7b0747df9b4db94cfd5b49b74bf92ed3768b33": 1,
       "3d136a6b2110105ba8241db902459e35a3f739628086736dd1a554c38e087454": 1
-    },
-    "scripts/dedupe-local-test-assets.mjs": {
-      "3f88d105d37990dce0e619c10e734fade9d391d8f12bc151ba1074436242f07a": 1,
-      "84690d393deb4ff47a760acadd52597b5bad13b9f59e51fe5cb07fa6585fa8b4": 1,
-      "0b1f3d368ca41156714184124e7f70da5d2c2d29569363708a771ecfd505ba6c": 1,
-      "b8986a715e767b413ce080dbbe851ae56f52347244b8d025d6265d864a025804": 1,
-      "115bd51186651b028b436f0c70aa55b2f763286a19e364e060aa954db0870b47": 1,
-      "ee03dc846d9dbaf44628a79f95b9de76d674fdb5e207141b75d87c14104221c1": 1,
-      "a2e0191e6fb8cd2ae8c9f3b221b129446174024985ee36889b981d763a4ab467": 1
     },
     "scripts/era-bridge/amethyst.mjs": {
       "1868acd239c35967b5cd8432910a3af60785ffaecea609f88c3c1b3a88312517": 1,

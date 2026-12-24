@@ -965,6 +965,11 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/audit/creature-preview-focus.mjs": {
+    "evidence": "src/scripts/audit/creature-preview-focus.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/base-game.mjs": {
     "evidence": "src/scripts/base-game.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -1032,6 +1037,11 @@
   },
   "scripts/cpp-quality-checks.mjs": {
     "evidence": "src/scripts/cpp-quality-checks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/dedupe-local-test-assets.mjs": {
+    "evidence": "src/scripts/dedupe-local-test-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
   },
@@ -2763,6 +2773,12 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/audit/creature-preview-focus.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/base-game.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
@@ -2808,6 +2824,12 @@
   "src/scripts/cpp-quality-checks.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cpp-quality-checks.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/dedupe-local-test-assets.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },

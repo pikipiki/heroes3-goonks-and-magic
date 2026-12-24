@@ -264,4 +264,9 @@ it('covers creature-preview-focus CLI validation and JSON output', async () => {
   await runCli([auditDir, outputPath])
   expect(logSpy).toHaveBeenCalled()
   expect(nodeFs.existsSync(outputPath)).toBe(true)
+
+  nodeFs.writeFileSync(path.join(auditDir, 'catalog-0.json'), 'null')
+  await expect(runCli([auditDir, outputPath])).rejects.toThrow(
+    /full animation catalog/,
+  )
 })

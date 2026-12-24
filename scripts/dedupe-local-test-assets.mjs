@@ -1,89 +1,220 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
-import {fileURLToPath} from 'node:url';
-
-const digestBuffer=Buffer.allocUnsafe(1024*1024);
-const digest = file => {
- const hash=crypto.createHash('sha256'),fd=fs.openSync(file,'r'),buffer=digestBuffer;
- try {let count;while((count=fs.readSync(fd,buffer,0,buffer.length,null)))hash.update(buffer.subarray(0,count));}
- finally {fs.closeSync(fd);}
- return hash.digest('hex');
-};
-const unchanged=(a,b)=>a.dev===b.dev&&a.ino===b.ino&&a.size===b.size&&a.mtimeMs===b.mtimeMs&&a.ctimeMs===b.ctimeMs;
-function* walk(dir){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
-  const file=path.join(dir,entry.name);
-  if(entry.isDirectory())yield* walk(file);
-  else if(entry.isFile())yield file;
- }
-}
-
-// Only generated release snapshots are eligible. Optional site files come from
-// a public-file allowlist, never source mods, saves, profiles or the live dist.
-export function dedupeLocalTestAssets(root,{apply=false,includeSiteFiles=false,onProgress=()=>{}}={}){
- root=path.resolve(root);
- if(fs.lstatSync(root).isSymbolicLink())throw Error('Snapshot root must be a real directory');
- const canonical=new Map(),verifiedInodes=new Map(),report={apply,includeSiteFiles,snapshots:0,checkedFiles:0,hashedFiles:0,duplicateFiles:0,alreadyShared:0,linkedFiles:0,duplicateBytes:0};
- for(const entry of fs.readdirSync(root,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
-  if(!entry.isDirectory()||!/^release\d+[a-z]?$/.test(entry.name))continue;
-  const assets=path.join(root,entry.name,'assets');
-  if(!fs.existsSync(assets)||fs.lstatSync(assets).isSymbolicLink())continue;
-  report.snapshots++;
-  const shell=[];
-  if(includeSiteFiles){
-   const snapshot=path.dirname(assets),web=path.join(snapshot,'web');
-   for(const item of fs.readdirSync(snapshot,{withFileTypes:true})){
-    if(item.isFile()&&(/^(?:_headers|asset-manifest\.json|engine-build\.json|game\.html|index\.html|storage\.html|coi-serviceworker\.js|dialogs\.js|dosvcmi\.png|hosting-bootstrap\.mjs|mini-lz4\.js|opfs-worker\.js|vcmiclient\.js\.symbols)$/.test(item.name)||/^vcmiclient(?:\.data)?\.[a-f0-9]{16}\.(?:js|data|wasm)$/.test(item.name)))shell.push(path.join(snapshot,item.name));
-   }
-   if(fs.existsSync(web)&&fs.lstatSync(web).isDirectory())for(const file of walk(web))if(/\.(?:mjs|js|css|html|webp|png|bmp|svg|webmanifest)$/.test(file))shell.push(file);
+import filesystem from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+const digestBuffer = Buffer.allocUnsafe(1024 * 1024)
+const digest = (file) => {
+  const hash = crypto.createHash('sha256')
+  const descriptor = filesystem.openSync(file, 'r')
+  try {
+    let count
+    while (
+      (count = filesystem.readSync(
+        descriptor,
+        digestBuffer,
+        0,
+        digestBuffer.length,
+        null,
+      ))
+    ) {
+      hash.update(digestBuffer.subarray(0, count))
+    }
+  } finally {
+    filesystem.closeSync(descriptor)
   }
-  const shellSet=new Set(shell);
-  for(const file of (function*(){yield* walk(assets);yield* shell;})()){
-   const rel=path.relative(assets,file).split(path.sep).join('/');
-   const match=/^(?:base|packs)\/([a-f0-9]{64})\.bin$/.exec(rel)||/^data\/([a-f0-9]{64})\/(?:Data|Maps|Mp3|Mods)\/.+/.exec(rel);
-   if(!match&&!shellSet.has(file))continue;
-   const before=fs.lstatSync(file);if(!before.isFile())continue;
-   // Rechecking a hard link reads the same inode. Reuse verification only while
-   // its identity, size and timestamps still match, and check the expected hash
-   // too: a wrongly named hard link must never pass through this cache.
-   const inodeKey=[before.dev,before.ino].join(':'),verified=verifiedInodes.get(inodeKey);
-   let actualHash;
-   if(verified&&unchanged(verified.stat,before))actualHash=verified.hash;
-   else {actualHash=digest(file);report.hashedFiles++;}
-   if(match&&actualHash!==match[1])throw Error('Content hash mismatch: '+file);
-   const engineHash=/^vcmiclient(?:\.data)?\.([a-f0-9]{16})\.(?:js|data|wasm)$/.exec(path.basename(file));
-   if(engineHash&&!actualHash.startsWith(engineHash[1]))throw Error('Content hash mismatch: '+file);
-   const after=fs.lstatSync(file);if(!unchanged(before,after))throw Error('Asset changed during verification: '+file);
-   verifiedInodes.set(inodeKey,{stat:after,hash:actualHash});
-   report.checkedFiles++;
-   const key=[before.dev,before.mode,before.size,actualHash].join(':'),first=canonical.get(key);
-   if(!first){canonical.set(key,{file,stat:after});continue;}
-   const source=fs.lstatSync(first.file);
-   // Linking changes ctime/link counts, but must never change the content.
-   if(source.dev!==first.stat.dev||source.ino!==first.stat.ino||source.size!==first.stat.size||source.mtimeMs!==first.stat.mtimeMs)throw Error('Canonical asset changed: '+first.file);
-   if(source.ino===after.ino){report.alreadyShared++;continue;}
-   report.duplicateFiles++;report.duplicateBytes+=before.size;
-   if(apply){
-    const temp=file+'.dedupe-'+crypto.randomUUID();
-    try{
-     fs.linkSync(first.file,temp);
-     if(!unchanged(after,fs.lstatSync(file)))throw Error('Asset changed before replacement: '+file);
-     fs.renameSync(temp,file); // atomic: readers always see the same verified bytes
-     verifiedInodes.set([source.dev,source.ino].join(':'),{stat:fs.lstatSync(file),hash:actualHash});
-     report.linkedFiles++;
-    }finally{if(fs.existsSync(temp))fs.unlinkSync(temp);}
-   }
-  }
-  onProgress({...report});
- }
- return report;
+  return hash.digest('hex')
 }
-
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const args=process.argv.slice(2),root=args.find(a=>a.startsWith('--root='))?.slice(7);
- if(!root)throw Error('Usage: node scripts/dedupe-local-test-assets.mjs --root=work/campaign-validation217 [--include-site-files] [--apply] [--report=/tmp/report.json]');
- const report=dedupeLocalTestAssets(root,{apply:args.includes('--apply'),includeSiteFiles:args.includes('--include-site-files'),onProgress:r=>console.log(JSON.stringify(r))});
- const output=args.find(a=>a.startsWith('--report='))?.slice(9);if(output)fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify(report));
+const unchanged = (first, second) =>
+  first.dev === second.dev &&
+  first.ino === second.ino &&
+  first.size === second.size &&
+  first.mtimeMs === second.mtimeMs &&
+  first.ctimeMs === second.ctimeMs
+function* walk(dir) {
+  for (const entry of filesystem.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name)
+    if (entry.isDirectory()) yield* walk(file)
+    else if (entry.isFile()) yield file
+  }
+}
+const collectSiteFiles = (snapshot, includeSiteFiles) => {
+  const shell = []
+  if (!includeSiteFiles) return shell
+  const web = path.join(snapshot, 'web')
+  for (const item of filesystem.readdirSync(snapshot, {
+    withFileTypes: true,
+  })) {
+    if (
+      item.isFile() &&
+      (/^(?:_headers|asset-manifest\.json|engine-build\.json|game\.html|index\.html|storage\.html|coi-serviceworker\.js|dialogs\.js|dosvcmi\.png|hosting-bootstrap\.mjs|mini-lz4\.js|opfs-worker\.js|vcmiclient\.js\.symbols)$/.test(
+        item.name,
+      ) ||
+        /^vcmiclient(?:\.data)?\.[a-f0-9]{16}\.(?:js|data|wasm)$/.test(
+          item.name,
+        ))
+    )
+      shell.push(path.join(snapshot, item.name))
+  }
+  if (filesystem.existsSync(web) && filesystem.lstatSync(web).isDirectory()) {
+    for (const file of walk(web)) {
+      if (/\.(?:mjs|js|css|html|webp|png|bmp|svg|webmanifest)$/.test(file))
+        shell.push(file)
+    }
+  }
+  return shell
+}
+function contentAddress(assets, file) {
+  const name = path.relative(assets, file).split(path.sep).join('/')
+  return (
+    /^(?:base|packs)\/([a-f0-9]{64})\.bin$/.exec(name) ||
+    /^data\/([a-f0-9]{64})\/(?:Data|Maps|Mp3|Mods)\/.+/.exec(name)
+  )
+}
+function hashOf(file, before, inodeKey, { report, verifiedInodes }) {
+  const verified = verifiedInodes.get(inodeKey)
+  if (verified && unchanged(verified.stat, before)) return verified.hash
+  report.hashedFiles++
+  return digest(file)
+}
+function checkNames(file, actualHash, address) {
+  const engine =
+    /^vcmiclient(?:\.data)?\.([a-f0-9]{16})\.(?:js|data|wasm)$/.exec(
+      path.basename(file),
+    )
+  const engineHash = engine?.[1]
+  if (
+    (address && actualHash !== address[1]) ||
+    (engineHash !== undefined && !actualHash.startsWith(engineHash))
+  )
+    throw Error('Content hash mismatch: ' + file)
+}
+function shareFile(
+  file,
+  source,
+  after,
+  actualHash,
+  { report, verifiedInodes },
+) {
+  const temp = file + '.dedupe-' + crypto.randomUUID()
+  try {
+    filesystem.linkSync(source.path, temp)
+    if (!unchanged(after, filesystem.lstatSync(file)))
+      throw Error('Asset changed before replacement: ' + file)
+    filesystem.renameSync(temp, file)
+    verifiedInodes.set([source.dev, source.ino].join(':'), {
+      stat: filesystem.lstatSync(file),
+      hash: actualHash,
+    })
+    report.linkedFiles++
+  } finally {
+    if (filesystem.existsSync(temp)) filesystem.unlinkSync(temp)
+  }
+}
+function processFile(file, address, state) {
+  const { report, canonical, verifiedInodes } = state
+  const before = filesystem.lstatSync(file)
+  if (!before.isFile()) return
+  const inodeKey = [before.dev, before.ino].join(':')
+  const actualHash = hashOf(file, before, inodeKey, state)
+  checkNames(file, actualHash, address)
+  const after = filesystem.lstatSync(file)
+  if (!unchanged(before, after))
+    throw Error('Asset changed during verification: ' + file)
+  verifiedInodes.set(inodeKey, { stat: after, hash: actualHash })
+  report.checkedFiles++
+  const key = [before.dev, before.mode, before.size, actualHash].join(':')
+  const first = canonical.get(key)
+  if (!first) {
+    canonical.set(key, { file, stat: after })
+    return
+  }
+  const { dev, ino, mode, size, mtimeMs, ctimeMs } = filesystem.lstatSync(
+    first.file,
+  )
+  if (
+    dev !== first.stat.dev ||
+    ino !== first.stat.ino ||
+    size !== first.stat.size ||
+    mtimeMs !== first.stat.mtimeMs
+  )
+    throw Error('Canonical asset changed: ' + first.file)
+  if (ino === after.ino) {
+    report.alreadyShared++
+    return
+  }
+  report.duplicateFiles++
+  report.duplicateBytes += before.size
+  if (!report.apply) return
+  const source = { path: first.file, dev, ino, mode, size, mtimeMs, ctimeMs }
+  shareFile(file, source, after, actualHash, state)
+}
+function* snapshotFiles(assets, siteFiles) {
+  yield* walk(assets)
+  yield* siteFiles
+}
+export function dedupeLocalTestAssets(
+  root,
+  { apply = false, includeSiteFiles = false, onProgress = () => {} } = {},
+) {
+  const resolvedRoot = path.resolve(root)
+  if (filesystem.lstatSync(resolvedRoot).isSymbolicLink())
+    throw Error('Snapshot root must be a real directory')
+  const state = {
+    report: {
+      apply,
+      includeSiteFiles,
+      snapshots: 0,
+      checkedFiles: 0,
+      hashedFiles: 0,
+      duplicateFiles: 0,
+      alreadyShared: 0,
+      linkedFiles: 0,
+      duplicateBytes: 0,
+    },
+    canonical: new Map(),
+    verifiedInodes: new Map(),
+  }
+  const entries = filesystem.readdirSync(resolvedRoot, { withFileTypes: true })
+  entries.sort((first, second) => first.name.localeCompare(second.name))
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !/^release\d+[a-z]?$/.test(entry.name)) continue
+    const assets = path.join(resolvedRoot, entry.name, 'assets')
+    if (
+      !filesystem.existsSync(assets) ||
+      filesystem.lstatSync(assets).isSymbolicLink()
+    )
+      continue
+    state.report.snapshots++
+    const snapshot = path.dirname(assets)
+    const shell = collectSiteFiles(snapshot, includeSiteFiles)
+    const shellSet = new Set(shell)
+    for (const file of snapshotFiles(assets, shell)) {
+      const address = contentAddress(assets, file)
+      if (address || shellSet.has(file)) processFile(file, address, state)
+    }
+    onProgress({ ...state.report })
+  }
+  return state.report
+}
+function runDedupe(args) {
+  const rootPath = args.find((entry) => entry.startsWith('--root='))?.slice(7)
+  if (!rootPath)
+    throw Error(
+      'Usage: node scripts/dedupe-local-test-assets.mjs --root=work/campaign-validation217 [--include-site-files] [--apply] [--report=/tmp/report.json]',
+    )
+  const report = dedupeLocalTestAssets(rootPath, {
+    apply: args.includes('--apply'),
+    includeSiteFiles: args.includes('--include-site-files'),
+    onProgress: (progress) => console.log(JSON.stringify(progress)),
+  })
+  const output = args.find((entry) => entry.startsWith('--report='))?.slice(9)
+  if (output)
+    filesystem.writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
+  console.log(JSON.stringify(report))
+}
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  runDedupe(process.argv.slice(2))
 }

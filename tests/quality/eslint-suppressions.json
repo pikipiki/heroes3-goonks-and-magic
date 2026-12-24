@@ -34,11 +34,6 @@
       "count": 18
     }
   },
-  "scripts/audit/creature-preview-focus.mjs": {
-    "id-length": {
-      "count": 24
-    }
-  },
   "scripts/audit/creature-skins.mjs": {
     "id-length": {
       "count": 32
@@ -107,11 +102,6 @@
   "scripts/check-comments.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "scripts/dedupe-local-test-assets.mjs": {
-    "id-length": {
-      "count": 9
     }
   },
   "scripts/era-bridge/amethyst.mjs": {
