@@ -584,6 +584,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/town-building-menu.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/town-building-names.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -721,6 +726,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/compare.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/construction-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -2079,9 +2089,27 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-artwork.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-commands.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-crops.mts": {
     "control": "emitted",
     "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-detail.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2091,9 +2119,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-list.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-menu.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-names.mts": {
     "control": "emitted",
     "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6535,8 +6593,23 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/town-building-artwork.mjs": {
+    "evidence": "src/browser/town-building-artwork.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-commands.mjs": {
+    "evidence": "src/browser/town-building-commands.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-building-crops.mjs": {
     "evidence": "src/browser/town-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-detail.mjs": {
+    "evidence": "src/browser/town-building-detail.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6545,8 +6618,33 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/town-building-list.mjs": {
+    "evidence": "src/browser/town-building-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-menu.mjs": {
+    "evidence": "src/browser/town-building-menu.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-model.mjs": {
+    "evidence": "src/browser/town-building-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-building-names.mjs": {
     "evidence": "src/browser/town-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-panel.mjs": {
+    "evidence": "src/browser/town-building-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-session.mjs": {
+    "evidence": "src/browser/town-building-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

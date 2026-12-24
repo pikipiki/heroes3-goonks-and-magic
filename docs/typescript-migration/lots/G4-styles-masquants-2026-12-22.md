@@ -1339,3 +1339,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 101 séries identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
 - **Reste :** `town-building-menu` et `dialog-presentation` sur la même branche, défauts volontaires, contrôle complet GitHub. L’empreinte de `game-menu` est à lier après `source127`.
 - **Prochaine action :** convertir `town-building-menu`.
+
+### 24 décembre 2026 : P04-w, construction en ville
+
+- **Delta :** `town-building-menu` en TypeScript strict, découpé en huit modules. Voir la [fiche P04-w](P04-w-2026-12-24.md).
+- **Validations :** 501 comparaisons identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
+- **Reste :** `dialog-presentation`, défauts volontaires, contrôle complet GitHub. Les empreintes de `game-menu` et de `town-building-menu` sont à lier après `source127`.
+- **Prochaine action :** convertir `dialog-presentation`.

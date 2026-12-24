@@ -47,7 +47,11 @@ export declare function decorateButton<Control extends HTMLElement>(
 export declare function useScreenComponents(root: Element): void
 export declare function useActionDock(
   dock: Element,
-  options?: { readonly overflow?: boolean; readonly limit?: number },
+  options?: {
+    readonly overflow?: boolean
+    readonly limit?: number
+    readonly surface?: string
+  },
 ): void
 export interface ScreenComponents {
   readonly dispose: () => void

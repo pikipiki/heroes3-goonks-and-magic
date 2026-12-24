@@ -1,6 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
@@ -138,6 +139,7 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
 })
 
 it('builds a building, handles completion, timeout, built view and Grail install', async () => {
+  const limits = controlNetworkLimits()
   const state = sampleTownState()
   const view = await openTownMenu({ initialState: state })
   await view.menu.open()
@@ -150,7 +152,8 @@ it('builds a building, handles completion, timeout, built view and Grail install
   expect(view.command).toHaveBeenCalledWith(8, 10)
   expect(view.player.button('Construction en cours…').disabled).toBe(true)
 
-  await vi.advanceTimersByTimeAsync(8000)
+  await reachLimit(limits, 8000)
+  await vi.advanceTimersByTimeAsync(0)
   expect(view.notify).toHaveBeenCalledWith('Construction non confirmée.')
 
   await view.player.press('Construire')

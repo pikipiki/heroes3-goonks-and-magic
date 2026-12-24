@@ -1,6 +1,7 @@
+import { within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
@@ -190,7 +191,8 @@ it('waits for the dwelling built from recruitment and keeps the selected creatur
   expect(view.sheet.dataset.buildingCompleted).toBe('true')
   expect(view.body.textContent).toContain('Créature débloquée · Piquier')
   expect(view.player.findButton(/^Constru/u)).toBeNull()
-  await vi.advanceTimersByTimeAsync(8000)
+  await passLimits(limits)
+  await vi.advanceTimersByTimeAsync(0)
   expect(view.notify).toHaveBeenCalledOnce()
   expect(view.menu.cancel()).toEqual(route)
 })
@@ -204,7 +206,8 @@ it('clears construction feedback on close even if native confirmation arrives la
   expect(view.command).toHaveBeenCalledExactlyOnceWith(8, 1)
   view.menu.cancel()
   expect(view.player.findButton(/^Constru(?:ire|ction en cours)/u)).toBeNull()
-  await vi.advanceTimersByTimeAsync(8000)
+  await passLimits(limits)
+  await vi.advanceTimersByTimeAsync(0)
   expect(view.notify).not.toHaveBeenCalled()
 
   view.setState(replaceBuilding(initialState, 1, { built: true, state: 2 }))
@@ -212,4 +215,33 @@ it('clears construction feedback on close even if native confirmation arrives la
   await view.openStep(/^Construits/u)
   expect(view.tile('Guilde des mages 1')).toBeTruthy()
   expect(view.notify).not.toHaveBeenCalled()
+})
+
+it('keeps a project usable when the engine no longer lists its buildings', async () => {
+  const initialState = sampleTownState()
+  const without = (removed) => ({
+    ...initialState,
+    buildings: initialState.buildings.filter((item) => item.id !== removed),
+  })
+  const view = await openTownMenu({ initialState })
+  await view.menu.open()
+  await view.openBuilding('Château')
+  view.setState(without(3))
+  await view.player.press('Aller à Fort ›')
+  expect(view.title('Château')).toBeTruthy()
+
+  view.setState(initialState)
+  await view.player.press('Aller à Fort ›')
+  expect(view.step('Citadelle')).toBeTruthy()
+  view.menu.update(without(2))
+  expect(view.title('Fort')).toBeTruthy()
+  expect(within(view.body).queryByRole('tab', { name: 'Citadelle' })).toBeNull()
+})
+
+it('lists a constructed building that only has a description', async () => {
+  const initialState = replaceBuilding(sampleTownState(), 11, { built: true })
+  const view = await openTownMenu({ initialState })
+  await view.menu.open()
+  await view.openStep(/^Construits/u)
+  expect(view.tile('Bâtiment sans nom').textContent).not.toContain('variantes')
 })
