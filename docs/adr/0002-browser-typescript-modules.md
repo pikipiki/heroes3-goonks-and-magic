@@ -30,6 +30,10 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `creature-power` : mêmes facteurs et plafonds d’attaque et de défense que `DamageCalculator` de VCMI. Trois valeurs de référence évitent de traiter une attaque absolue comme un bonus universel. La vitesse ne sert qu’à départager.
 - `creature-stack-damage` : lancer un sort consomme l’action. Le meilleur sort, limité en nombre, remplace donc des attaques au lieu de s’y ajouter.
 - `creature-exchange-advisor` : le conseil examine dans l’ordre la fusion avec la même créature, l’emplacement libre, puis le meilleur gain net parmi les sept piles. Avec un emplacement libre, la pile la plus faible reste montrée pour situer la nouvelle venue. Le moral, la vitesse de la pile la plus lente et la présence de tireurs comptent aussi.
+- `battle-action` : le moteur fournit les libellés et la légalité des actions, y compris les sorts de créature, les soins, les piles larges et les corps. Ne pas déduire une capacité du nom d’une créature et ne pas consommer le hasard du jeu pour prévisualiser les sorts des génies.
+- `battle-autocombat` : la commande 44 fixe un état explicite ; la répéter ne peut pas couper le combat automatique. L’intention du joueur survit à une indisponibilité passagère du moteur et à un état périmé.
+- `spell-schools` : ordre des onglets mobiles : Tous, Air, Terre, Feu, Eau. Identifiants natifs : ANY = −1, AIR = 0, FIRE = 1, EARTH = 2, WATER = 3.
+- `spell-scroll` : hors combat, le livre natif est paginé. Les pages sont réunies dans une seule liste ; la page native n’est rejointe qu’au lancement du sort.
 
 ## Hors de ce lot
 

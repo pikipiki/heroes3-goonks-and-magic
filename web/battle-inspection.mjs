@@ -1,8 +1,57 @@
-import {getLanguage} from './locale-state.mjs';
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function canInspectBattle(state){return state.mode==='battle'&&state.manualControl!==false&&!state.autoCombat&&!!(state.canAct||state.canEndTactics);}
-export function inspectionUnits(state){return(state.battleUnits||[]).filter(u=>Number.isInteger(u.stackId)&&u.stackId>=0&&u.count>0);}
-export function battleInspectionMarkup(state,portrait=()=> ''){
- const fr=getLanguage()==='fr',units=inspectionUnits(state),ready=canInspectBattle(state);
- return `<p class="battle-inspection-help">${ready?(fr?'Choisis une créature pour ouvrir sa fiche. Cette action ne déplace aucune troupe et ne lance ni attaque ni sort.':'Choose a creature to open its details. Inspection does not move a unit, attack or cast a spell.'):(fr?'Les fiches seront disponibles lorsque tu pourras jouer.':'Details are available when you can act.')}</p>`+[false,true].map(enemy=>`<section class="battle-inspection-group"><h3>${enemy?(fr?'Ennemis':'Enemies'):(fr?'Alliés':'Allies')}</h3><div class="battle-inspection-roster">${units.filter(u=>!!u.enemy===enemy).map(u=>`<button type="button" data-inspect-stack="${u.stackId}" ${ready?'':'disabled'}>${portrait(u)}<strong>${esc(u.name)}</strong><span>× ${u.count} · ${u.currentHealth??u.health??0}/${u.maximumHealth??u.health??0} ${fr?'PV':'HP'}</span><small>${fr?'Voir la fiche':'View details'}</small></button>`).join('')}</div></section>`).join('');
+import { getLanguage } from './locale-state.mjs'
+const entities = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}
+const escapeText = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (char) => String(entities[char]))
+export function canInspectBattle(state) {
+  return (
+    state.mode === 'battle' &&
+    state.manualControl !== false &&
+    !state.autoCombat &&
+    !!(state.canAct || state.canEndTactics)
+  )
+}
+export function inspectionUnits(state) {
+  return (state.battleUnits || []).filter(
+    (unit) =>
+      Number.isInteger(unit.stackId) &&
+      Number(unit.stackId) >= 0 &&
+      Number(unit.count) > 0,
+  )
+}
+function rosterEntry(unit, portrait, french, ready) {
+  const health = `${unit.currentHealth ?? unit.health ?? 0}/${unit.maximumHealth ?? unit.health ?? 0} ${french ? 'PV' : 'HP'}`
+  return `<button type="button" data-inspect-stack="${unit.stackId}" ${ready ? '' : 'disabled'}>${portrait(unit)}<strong>${escapeText(unit.name)}</strong><span>× ${unit.count} · ${health}</span><small>${french ? 'Voir la fiche' : 'View details'}</small></button>`
+}
+export function battleInspectionMarkup(state, portrait = () => '') {
+  const french = getLanguage() === 'fr'
+  const units = inspectionUnits(state)
+  const ready = canInspectBattle(state)
+  const help = ready
+    ? french
+      ? 'Choisis une créature pour ouvrir sa fiche. Cette action ne déplace aucune troupe et ne lance ni attaque ni sort.'
+      : 'Choose a creature to open its details. Inspection does not move a unit, attack or cast a spell.'
+    : french
+      ? 'Les fiches seront disponibles lorsque tu pourras jouer.'
+      : 'Details are available when you can act.'
+  const groups = [false, true].map((enemy) => {
+    const title = enemy
+      ? french
+        ? 'Ennemis'
+        : 'Enemies'
+      : french
+        ? 'Alliés'
+        : 'Allies'
+    const roster = units
+      .filter((unit) => !!unit.enemy === enemy)
+      .map((unit) => rosterEntry(unit, portrait, french, ready))
+      .join('')
+    return `<section class="battle-inspection-group"><h3>${title}</h3><div class="battle-inspection-roster">${roster}</div></section>`
+  })
+  return `<p class="battle-inspection-help">${help}</p>${groups.join('')}`
 }

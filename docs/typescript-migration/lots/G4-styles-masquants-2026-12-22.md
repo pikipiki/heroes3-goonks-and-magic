@@ -795,3 +795,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** 95 888 comparaisons sans différence, couverture de 100 %. 721 défauts volontaires sur 732 sont détectés, les onze autres sont sans effet.
 - **Reste :** P04-e. Deux défauts du jeu sont décrits dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md), à corriger à part.
 - **Prochaine action :** convertir les ordres et les sorts (P04-e) sur la même branche.
+
+### 24 décembre 2026 : P04-e, ordres de combat et sorts
+
+- **Delta :** six modules ont une source `.mts`. `spell-targeting` et `mobile-layout` restent en `.mjs`, car une preuve native cite leur empreinte.
+- **Validations :** 130 189 comparaisons sans différence, couverture de 100 %. 179 défauts volontaires sur 181 sont détectés, les deux autres sont sans effet. Onze écrans sont identiques dans Chromium et WebKit.
+- **Reste :** relire et intégrer P02, P03 et P04-a à P04-e. Décider du sort de la preuve native avant de convertir les deux modules restants et une partie de P04-f. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
+- **Prochaine action :** relire la branche `quality/agent-p04-cde-20261224`, puis la qualifier sur GitHub.

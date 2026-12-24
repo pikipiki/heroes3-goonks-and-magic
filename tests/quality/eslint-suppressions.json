@@ -3360,11 +3360,6 @@
       "count": 2
     }
   },
-  "web/battle-action.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/battle-controls.mjs": {
     "id-length": {
       "count": 3
@@ -3394,11 +3389,6 @@
     },
     "no-restricted-syntax": {
       "count": 12
-    }
-  },
-  "web/battle-inspection.mjs": {
-    "id-length": {
-      "count": 6
     }
   },
   "web/battle-scene.mjs": {
@@ -3823,11 +3813,6 @@
     }
   },
   "web/spell-icons.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "web/spell-scroll.mjs": {
     "id-length": {
       "count": 2
     }

@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "8e0c0dfa71793349c0f068666695e8141c2cdbd3",
+  "sourceCommit": "8ad55639af1f548e967d4e8efbd85bbe6440f325",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2411,
-    "comments": 1378,
-    "commentLines": 1592,
-    "fullCommentOnlyLines": 1569,
+    "files": 2424,
+    "comments": 1370,
+    "commentLines": 1584,
+    "fullCommentOnlyLines": 1561,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1569
+    "narrativeCandidateLines": 1561
   },
   "areas": {
     "docs": {
-      "files": 26,
+      "files": 29,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 46,
+      "files": 52,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 177,
-      "comments": 352,
-      "fullCommentOnlyLines": 357,
-      "narrativeCandidateLines": 357
+      "files": 181,
+      "comments": 344,
+      "fullCommentOnlyLines": 349,
+      "narrativeCandidateLines": 349
     },
     "work/browser-tests": {
       "files": 931,
@@ -1289,14 +1289,6 @@
     "web/autosave.mjs": {
       "3279ce506a5eeff37ad6cd1e9cbccc940fafd471c81f9042a3289f8de80fe46f": 1
     },
-    "web/battle-action.mjs": {
-      "bb30b944c2d7c0857d6acdf0d8224ddbcd8249a93978a9c4f4627a71ae89f652": 1,
-      "6decfb4eb111e6e7c8b33061a2bea115293a656dfba79fdd9878caea0673368a": 1
-    },
-    "web/battle-autocombat.mjs": {
-      "b2631d9608dc434a39cecdd6425219551e9b315510b6e4efabc3bd0f00bc3b50": 1,
-      "e346e0ebcd3b60fb323aa41673e0ef1ce8e25bc334f3f35881f5cd17709eb510": 1
-    },
     "web/battle-controls.mjs": {
       "d697b4cdd9aae8de53a6438b49f098a50109c046d0e7337a10c138ecba48f314": 1,
       "b2d11fe222365ec2f3816b7bb63d7e8d732ae4878f925d21014b2f3cf3465bc5": 1
@@ -1650,14 +1642,6 @@
     "web/spell-icons.mjs": {
       "e07f735bcde806daaad59eedb30157b1ae20d5878e414dff815ec01f8126a1cf": 1,
       "b0965628b2eb947018e21e4086e712ae36abfce5ffa393296048a84daa5009b4": 1
-    },
-    "web/spell-schools.mjs": {
-      "362df887786e531b4e2e682b881860e1e210c0a89703d3a4d4e267417f51d5ea": 1,
-      "8d8892894de9ff71df06f4a40da5a41677c3d2707aece55be5795aab58d5bb63": 1
-    },
-    "web/spell-scroll.mjs": {
-      "0cdab073f2d65d740b66f6712624e52dab2e649f7b8d3041f9dabb329b8e1d55": 1,
-      "a8b295113ed6c790acecb89c6effcb4117d3a1cd6f561d9c2f00ede6baff4a31": 1
     },
     "web/spell-targeting.mjs": {
       "a9eb2e5b1519adb90198f45ea95e3e6b5e0832b46da71137efd748307b87cabc": 1,

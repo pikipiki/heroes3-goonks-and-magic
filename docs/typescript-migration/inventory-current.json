@@ -1,10 +1,35 @@
 {
+  "docs/typescript-migration/evidence/browser-modules/battle-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
   "docs/typescript-migration/evidence/browser-modules/cases/artifact-swap-return.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-action.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-autocombat.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-inspection.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-phase.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -66,6 +91,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/setup-choice-icons.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-schools.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-scroll.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -223,6 +258,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-action.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-action.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-autocombat.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-autocombat.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-inspection.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-inspection.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-phase.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-phase.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/cheat-codes.mts": {
     "control": "emitted",
     "evidence": "tests/cheat-codes.test.mjs",
@@ -316,6 +375,18 @@
   "src/browser/setup-choice-icons.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-schools.mts": {
+    "control": "emitted",
+    "evidence": "tests/spell-schools.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-scroll.mts": {
+    "control": "emitted",
+    "evidence": "tests/spell-scroll.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3464,6 +3535,26 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-action.mjs": {
+    "evidence": "src/browser/battle-action.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-autocombat.mjs": {
+    "evidence": "src/browser/battle-autocombat.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-inspection.mjs": {
+    "evidence": "src/browser/battle-inspection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-phase.mjs": {
+    "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3594,6 +3685,16 @@
   },
   "web/setup-choice-icons.mjs": {
     "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-schools.mjs": {
+    "evidence": "src/browser/spell-schools.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-scroll.mjs": {
+    "evidence": "src/browser/spell-scroll.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
