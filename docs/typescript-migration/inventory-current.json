@@ -419,13 +419,28 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/action-tile.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-q-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/commander-skill.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/data-display.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-q-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/hero-summary.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/native-viewport.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-q-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },

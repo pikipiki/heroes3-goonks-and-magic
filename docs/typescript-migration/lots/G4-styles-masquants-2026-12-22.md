@@ -1086,3 +1086,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Résultat du neuvième lot :** 2 462 tests Vitest réussis, dont quatre rejoués après l'installation de `zip`, absent du serveur au premier essai. Les trois échecs vus sur le Mac n'y apparaissent pas.
 - **Consigne :** le guide de coordination demande de lire la charge du Mac avant de lancer des agents, et de démarrer le serveur d'abord si elle est trop haute.
 - **Prochaine action :** inchangée, réunir avec le huitième lot.
+
+### Préparation du onzième lot, 24 décembre 2026
+
+- **Delta :** comparaisons et déclarations pour trois autres petits modules d'interface. Aucun module servi ne change. Voir `P04-q-2026-12-24.md`.
+- **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat. Réunir le huitième et le neuvième lot dès que les agents rendent leur travail.
