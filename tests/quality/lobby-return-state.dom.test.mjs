@@ -5,7 +5,6 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { renderMarkup } from '../../web/ui/material-components.mjs'
-import { sendLateEvent } from './browser-signal-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 let root
@@ -52,12 +51,15 @@ it('opens a campaign ready to start again after leaving it', async () => {
   expect(start().disabled).toBe(false)
 })
 
-it('ignores a press that reaches a campaign panel already closed', () => {
+it('ignores a press that reaches a campaign panel already closed', async () => {
   const setup = createCampaignSetup({ root, command })
   setup.update(campaign)
   const start = player.button('Start scenario')
   setup.update({ mode: 'menu' })
-  sendLateEvent(start, 'click')
+  const heard = vi.fn()
+  start.addEventListener('click', heard)
+  await player.user.click(start)
+  expect(heard).toHaveBeenCalledOnce()
   expect(command).not.toHaveBeenCalled()
 })
 

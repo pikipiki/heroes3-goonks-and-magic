@@ -1231,3 +1231,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 399 tests ciblés, types et lint verts. Sept modules identiques à `a26c9083`.
 - **Reste :** `lobby-choices` à rejouer, son ancien code lève une erreur tardive qui arrête la comparaison. Lots 8 A et 10 A.
 - **Prochaine action :** réunir le lot 8 A.
+
+### 24 décembre 2026 : quatrième essai iPhone
+
+- **Constat :** le premier téléchargement prend 290 secondes sur le Mac de GitHub. L'accueil s'affiche et l'appui sur « New adventure » part, mais le salon ne s'ouvre pas en 5 minutes. La cause n'est pas connue : appui perdu ou moteur lent.
+- **Delta :** le script appuie jusqu'à trois fois, prend une image après chaque attente et écrit le nombre d'appuis nécessaires. Le test du salon utilise un vrai appui au lieu d'un signal du navigateur.
+- **Reste :** cinquième passage. Plus d'un appui nécessaire serait un défaut à étudier.
+- **Prochaine action :** réunir le lot 8 A.

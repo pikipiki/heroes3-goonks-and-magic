@@ -99,6 +99,19 @@ async function tap(name) {
   console.log('tapped', name)
 }
 
+async function openLobby() {
+  for (let presses = 1; presses <= 3; presses++) {
+    await tap('New adventure')
+    const opened = await button('Start adventure').catch(() => null)
+    await picture(`lobby-${presses}`)
+    if (opened) {
+      console.log('lobby opened after presses:', presses)
+      return
+    }
+  }
+  throw new Error('New adventure never opened the lobby')
+}
+
 async function checkOrientation(orientation) {
   await session('POST', '/orientation', { orientation })
   await button('End turn')
@@ -117,7 +130,7 @@ try {
   const opened = Date.now()
   await button('New adventure', downloadPatience)
   console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
-  await tap('New adventure')
+  await openLobby()
   await tap('Start adventure')
   await button('End turn')
   await picture('map')
