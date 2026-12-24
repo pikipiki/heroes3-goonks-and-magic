@@ -31,8 +31,12 @@ declare global {
       } & CampaignModule &
         (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }))
     | undefined
+  var goonkArtifactAtlas: HTMLCanvasElement | undefined
+  var goonkArtifactIds: ReadonlyMap<number, number> | undefined
   var goonkAssetURLs: readonly AssetLocation[] | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined
+  var goonkCreaturePreviewRects: ReadonlyMap<unknown, unknown> | undefined
+  var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined
   var goonkMobileActive: boolean | undefined

@@ -72,6 +72,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
 - `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
 - `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
+- `army-panel` : la liste des troupes garde la même forme quand une troupe est choisie ou séparée.
 
 ## Hors de ce lot
 

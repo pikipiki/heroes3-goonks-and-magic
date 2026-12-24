@@ -14,6 +14,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/army-panel.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -274,6 +279,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/mithril-enhancements.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/mobile-layout.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -376,6 +386,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/temporary-assets.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/thieves-guild-view.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -600,6 +615,30 @@
   "src/browser/advanced-classes-locales.mts": {
     "control": "emitted",
     "evidence": "tests/quality/advanced-classes-locales.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-dock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-slots.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-text.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -981,6 +1020,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mithril-enhancements.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mithril-and-boot.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mithril-offers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mithril-and-boot.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-layout.mts": {
     "control": "emitted",
     "evidence": "tests/mobile-layout.test.mjs",
@@ -1122,6 +1173,18 @@
   "src/browser/temporary-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/temporary-assets-prefetch.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/thieves-guild-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/thieves-guild-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4411,6 +4474,26 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/army-panel-dock.mjs": {
+    "evidence": "src/browser/army-panel-dock.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel-slots.mjs": {
+    "evidence": "src/browser/army-panel-slots.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel-text.mjs": {
+    "evidence": "src/browser/army-panel-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel.mjs": {
+    "evidence": "src/browser/army-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/army-transfer.mjs": {
     "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4743,6 +4826,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/mithril-enhancements.mjs": {
+    "evidence": "src/browser/mithril-enhancements.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/mithril-offers.mjs": {
+    "evidence": "src/browser/mithril-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/mobile-layout.mjs": {
     "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4866,6 +4959,16 @@
   },
   "web/temporary-assets.mjs": {
     "evidence": "src/browser/temporary-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/thieves-guild-markup.mjs": {
+    "evidence": "src/browser/thieves-guild-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/thieves-guild-view.mjs": {
+    "evidence": "src/browser/thieves-guild-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

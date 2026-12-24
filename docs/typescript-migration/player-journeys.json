@@ -1885,6 +1885,9 @@
       "area": "Héros et armées",
       "code": [
         "web/army-panel.mjs",
+        "web/army-panel-dock.mjs",
+        "web/army-panel-slots.mjs",
+        "web/army-panel-text.mjs",
         "web/army-transfer.mjs",
         "web/troop-actions.mjs",
         "web/hero-equipment.mjs"
@@ -2847,7 +2850,7 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": ["web/thieves-guild-view.mjs"],
+      "code": ["web/thieves-guild-view.mjs", "web/thieves-guild-markup.mjs"],
       "success": {
         "proof": [
           {
@@ -2949,7 +2952,7 @@
     {
       "name": "Acheter des améliorations avec le mithril",
       "area": "Ville",
-      "code": ["web/mithril-enhancements.mjs"],
+      "code": ["web/mithril-enhancements.mjs", "web/mithril-offers.mjs"],
       "success": {
         "proof": [
           {

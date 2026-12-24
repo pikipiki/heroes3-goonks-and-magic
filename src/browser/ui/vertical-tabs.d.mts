@@ -9,4 +9,6 @@ export declare function verticalTabsMarkup(options: {
   readonly label?: string
   readonly items?: readonly VerticalTab[]
   readonly horizontal?: boolean
+  readonly landscapeOnly?: boolean
+  readonly indicatorSide?: string
 }): string

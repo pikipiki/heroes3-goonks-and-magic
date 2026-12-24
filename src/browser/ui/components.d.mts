@@ -28,3 +28,26 @@ export declare function useActionDock(
   dock: Element,
   options?: { readonly overflow?: boolean; readonly limit?: number },
 ): void
+export interface ScreenHeaderOptions {
+  readonly title: string
+  readonly titleId?: string
+  readonly subtitle?: string
+  readonly closeAttributes?: string
+  readonly closeLabel?: string
+}
+
+export declare function screenHeaderMarkup(options: ScreenHeaderOptions): string
+export declare function actionDockMarkup(content: string): string
+export declare function dismissMithrilAction(
+  root: Element,
+  button: HTMLButtonElement,
+): void
+
+export interface MaterialSelects {
+  readonly update: () => void
+  readonly close: () => void
+}
+
+export declare function createMaterialSelects(root: Element): MaterialSelects
+
+export { createPopupMenu } from './menu.mjs'

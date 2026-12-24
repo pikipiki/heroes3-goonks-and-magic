@@ -16,6 +16,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Validé et publié | Septième lot sur `a26c9083` : 30 modules, et l’attente fragile de `town-building-menu` corrigée. Soit 103 modules TypeScript en tout. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51539242527), fichiers servis identiques et vrai démarrage vérifié. |
 | En cours | Huitième lot, branches `quality/agent-lot8-a-20261224` et `quality/agent-lot8-b-20261224` : 27 modules prévus. | Relire, réunir, puis lancer le contrôle complet. |
 | Validé localement | Trois petits modules d’interface écrits par DeepSeek, relus et corrigés, branche `quality/lot-9-20261224`. | Voir [P04-n](docs/typescript-migration/lots/P04-n-2026-12-24.md). À réunir avec le huitième lot. |
+| En cours | Dixième lot, première moitié, branche `quality/agent-lot10-a-20261224` : armée, recrutement, équipement et échange des héros. Premier groupe converti : `mithril-enhancements`, `thieves-guild-view` et `army-panel`. | Voir [P04-o](docs/typescript-migration/lots/P04-o-2026-12-24.md). Finir les deux autres groupes, puis relire. |
 | Terminé | Fichiers heroes dans Docker : 10 conteneurs et 15 volumes supprimés le 24 décembre avec l’accord de Franky. `heroes-goonk-era-oracle` et les images heroes sont conservés. | 2 362 fichiers absents de Git sauvegardés sur le Mac de Franky (privé, ne pas publier), relus sans erreur juste avant la suppression. |
 
 Les chiffres de l’inventaire local sont des estimations signalées. La sauvegarde est vérifiée.

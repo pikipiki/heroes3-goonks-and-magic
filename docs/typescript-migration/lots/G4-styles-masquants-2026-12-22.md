@@ -1075,3 +1075,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** `ui/split-button`, `ui/commander-skill` et `ui/hero-summary` viennent de sources TypeScript. Comparaison identique, types et règles verts.
 - **Vitest entier local :** 2 459 réussis, 3 échecs. L'un est connu sur ce Mac (`visual-workspace-reference`). Le nom des deux autres n'a pas été conservé : les relever à la prochaine suite entière. 135 tests ciblés sont verts.
 - **Prochaine action :** réunir avec le huitième lot, relancer la suite entière en gardant son journal, puis le contrôle complet.
+
+### Mithril, guilde des voleurs et troupes d'une armée, 24 décembre 2026
+
+- **Delta :** `mithril-enhancements`, `thieves-guild-view` et `army-panel` viennent de sources TypeScript, avec cinq petits modules servis en plus. 370 modules couverts attendus.
+- **Validations :** aucune différence entre l'ancien et le nouveau code sur 2 574 comparaisons, couverture de 100 %, types et règles verts. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Empreintes :** les trois fichiers sont liés par `wog-source-transitions.json`. Elles ne sont pas modifiées ici et le vrai moteur n'a pas été rejoué.
+- **Reste :** `recruitment-families`, `hero-equipment` et `hero-exchange`, déjà écrits, sont en cours de contrôle.
+- **Prochaine action :** finir ces deux groupes, relire la branche, enregistrer les empreintes, puis lancer le contrôle complet.
