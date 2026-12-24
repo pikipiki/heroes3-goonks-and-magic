@@ -3428,11 +3428,6 @@
       "count": 1
     }
   },
-  "web/faction-art.mjs": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "web/game-menu.mjs": {
     "id-length": {
       "count": 7
@@ -3515,11 +3510,6 @@
   "web/hosting-bootstrap.mjs": {
     "id-length": {
       "count": 1
-    }
-  },
-  "web/i18n.mjs": {
-    "id-length": {
-      "count": 14
     }
   },
   "web/install.mjs": {
@@ -3645,14 +3635,6 @@
     },
     "id-length": {
       "count": 32
-    }
-  },
-  "web/resources.mjs": {
-    "id-length": {
-      "count": 7
-    },
-    "no-restricted-syntax": {
-      "count": 1
     }
   },
   "web/runtime-scheduling.mjs": {

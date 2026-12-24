@@ -61,6 +61,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `game-storage` : le nettoyage hors ligne reste dans le dossier du jeu, car un hébergement peut servir plusieurs sites. Il attend la fermeture de tous les onglets du jeu. Au retour sur une page gardée en mémoire, seul un vrai changement des fichiers la recharge.
 - `mobile-render` : la vue tactile lit le canvas après son affichage, donc Safari ne doit pas l’avoir effacé. Pendant une rotation, la surface n’est remplacée qu’une fois la taille stable.
 - `audio-recovery` : reprendre le contexte audio de SDL, sans en créer un second ni changer le choix du joueur. Sans la catégorie `playback`, iOS suit le bouton silencieux. La reprise est appelée dans le geste, avant toute attente.
+- `locale-state` : tous les exemplaires du module, même chargés avec une autre version d’adresse, partagent une seule langue et un seul observateur. Deux observateurs qui traduisent en sens opposés bloqueraient la page au changement de langue.
+- `i18n` : la première entrée du catalogue est le libellé de référence ; un synonyme ajouté ensuite ne la remplace pas. Les correspondances sont réservées dans le texte d’origine, de la plus longue à la plus courte. Un texte déjà traduit ne repasse jamais par une autre règle. Le choix de la langue est immédiat et n’attend pas le catalogue.
+- `resources` : l’ordre des quantités suit le registre du moteur, pas des identifiants fixes. Une icône vient d’abord du mod propriétaire de la ressource, avec les mêmes entrées que les portraits.
 
 ## Hors de ce lot
 
