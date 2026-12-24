@@ -1218,9 +1218,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Delta :** `hosted-turn-notifications` vient d’une source TypeScript, découpée en vingt fichiers servis. 404 modules couverts attendus. Voir `P04-p-2026-12-24.md`.
 - **Tests :** l’horloge simulée de ces tests règle aussi les limites de temps du navigateur. Les durées et les vérifications ne changent pas.
-- **Validations :** comparaison identique, couverture à 100 %, types et lint complet verts, 2 480 tests Vitest réussis sur 2 480.
+- **Validations :** comparaison identique, couverture à 100 %, types et lint complet verts, 2 490 tests Vitest réussis sur 2 490 avant la correction de focus.
 - **Correction :** le test `mobile-random-map` suit maintenant les nouvelles limites de temps du salon.
 - **Tests ajoutés :** demande de carte, retour au salon ou à la campagne, création d’un salon et chrono.
+- **Comparaison rejouée avec d’autres séries :** un défaut de focus corrigé dans `lobby-choices`. `hosted-match-create` diffère dans les séries 12 et 129, à analyser avant la réunion.
 - **Reste :** six empreintes à mettre à jour après relecture, puis le vrai moteur à rejouer sur GitHub.
 - **Prochaine action :** relire la branche `quality/agent-lot10-b-20261224` et la réunir avec les autres parties du lot.
 
@@ -1260,3 +1261,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** suite complète et comparaison générale en cours sur le serveur.
 - **Reste :** lot 10 A, `lobby-choices`, contrôle GitHub.
 - **Prochaine action :** lire les deux résultats du serveur.
+
+### 24 décembre 2026 : focus du choix de château
+
+- **Delta :** après un réglage du nombre de joueurs, choisir un château plaçait le focus sur la carte au lieu de sa section. Ce défaut venait de la conversion et n'a pas été publié. Il est corrigé.
+- **Preuve :** les séries plus variées l'ont trouvé. Un test Vitest échoue avec le défaut et passe avec la correction. `lobby-choices` est identique à `a26c9083`.
+- **Validations :** suite complète de 2 532 tests verte juste avant cette correction, 63 tests du salon verts après. Les autres modules comparés sont identiques.
+- **Délais iPhone :** le script attend que le simulateur accepte d'ouvrir une adresse.
+- **Prochaine action :** contrôle complet GitHub de cette révision, puis publication.

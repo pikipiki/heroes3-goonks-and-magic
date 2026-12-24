@@ -36,10 +36,11 @@ function placeControl(host, select) {
   host.setAttribute('aria-busy', String(select.dataset.updating === 'true'))
 }
 function focusChoice(host, value, counter) {
-  const choice = counter
-    ? `[data-counter="${counter}"]`
-    : `[data-setup-choice][value="${CSS.escape(value)}"]`
-  const focus = host?.querySelector(choice) ?? host?.querySelector('button')
+  const focus = counter
+    ? host?.querySelector(`[data-counter="${counter}"]`)
+    : (host?.querySelector(
+        `[data-setup-choice][value="${CSS.escape(value)}"]`,
+      ) ?? host?.querySelector('button'))
   const target = focus && !focus.disabled ? focus : host
   target?.focus({ preventScroll: true })
 }

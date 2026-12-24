@@ -3293,6 +3293,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/lobby-choices-focus.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/lobby-choices-refresh.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
