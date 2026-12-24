@@ -26,6 +26,8 @@ const drawnCalendars = new WeakMap<Element, string>()
 const headerSelector =
   '.mobile-sheet:not([hidden])>.sheet-head,.progression-page:not([hidden]):not(.troop-equipment-page):not(:has(.troop-action-unit))>header'
 const otherModes = ['map', 'battle', 'menu', 'lobby', 'campaign']
+const narrowestTitledHeader = 240
+const closeButtonReserve = 64
 let titleMeasure: CanvasRenderingContext2D | undefined
 
 const isLandscape = ({ clientWidth, clientHeight }: HTMLElement) =>
@@ -35,7 +37,8 @@ const measureTitles = () =>
   required(document.createElement('canvas').getContext('2d'), 'title measure')
 
 function compactPurchaseTitle(root: HTMLElement, header: HTMLElement) {
-  if (!isLandscape(root) || header.clientWidth < 240) return false
+  if (!isLandscape(root) || header.clientWidth < narrowestTitledHeader)
+    return false
   const title = header.querySelector(':scope>h2,:scope>.ui-heading h2')
   if (!title) return false
   const subtitle = header.querySelector(':scope>.ui-heading p')
@@ -43,7 +46,7 @@ function compactPurchaseTitle(root: HTMLElement, header: HTMLElement) {
   titleMeasure ??= measureTitles()
   titleMeasure.font = getComputedStyle(title).font
   const { width } = titleMeasure.measureText(title.textContent.trim())
-  return width <= header.clientWidth - 64
+  return width <= header.clientWidth - closeButtonReserve
 }
 
 function clearPurchaseHeader(header: OptionalElement) {

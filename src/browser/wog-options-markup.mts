@@ -52,9 +52,12 @@ const choiceLabels = (index: number) =>
       )
     : uiText(['Map', 'On', 'Off'], ['Carte', 'Oui', 'Non'])
 
-const ruleTexts = (rule: WogRule, index: number) => ({
-  title: uiText(rule[0], rule[1]),
-  help: uiText(rule[2], rule[3]),
+const ruleTexts = (
+  [english, french, englishHelp, frenchHelp]: WogRule,
+  index: number,
+) => ({
+  title: uiText(english, french),
+  help: uiText(englishHelp, frenchHelp),
   labels: choiceLabels(index),
 })
 

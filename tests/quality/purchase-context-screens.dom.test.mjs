@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { waitFor, within } from 'storybook/test'
 import { usePurchaseContext } from '../../web/ui/purchase-context.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -7,6 +7,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
+  vi.restoreAllMocks()
   installScreenComponents().dispose()
   localeSession.language = defaultLanguage
   document.body.innerHTML = ''
@@ -46,7 +47,7 @@ function openTown() {
     app.append(sheet)
     return { header, sheet }
   }
-  return { app, gold, quantity, openSheet }
+  return { app, gold, quantity, resources, openSheet }
 }
 
 const strips = (area) =>
@@ -100,4 +101,59 @@ it('follows the kingdom quantities while the sheet stays open', async () => {
       }),
     ).toBeTruthy(),
   )
+})
+
+it('shows the recruit reminder again when the town screen reopens', () => {
+  const { app, openSheet } = openTown()
+  const { header, sheet } = openSheet()
+  const calendar = createElement('div', '')
+  calendar.dataset.uiHeaderCalendar = ''
+  calendar.dataset.days = '3'
+  sheet.append(calendar)
+  usePurchaseContext(app)
+  expect(within(header).getByText('3d')).toBeTruthy()
+  app.dataset.mode = 'map'
+  usePurchaseContext(app)
+  expect(within(header).queryByText('3d')).toBeNull()
+  expect(strips(header)).toHaveLength(0)
+  app.dataset.mode = 'town'
+  usePurchaseContext(app)
+  expect(within(header).getByText('3d')).toBeTruthy()
+  expect(strips(header)).toHaveLength(1)
+})
+
+it('shares the header with a title only while the close button still fits', () => {
+  let width = 176
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    measureText: () => ({ width }),
+  })
+  const { app, openSheet } = openTown()
+  const sheet = createElement('section', 'mobile-sheet')
+  const header = createElement(
+    'header',
+    'sheet-head',
+    createElement('h2', '', 'Hall'),
+  )
+  measure(header, 240, 48)
+  sheet.append(header)
+  openSheet().sheet.replaceWith(sheet)
+  usePurchaseContext(app)
+  expect(header.dataset.purchaseCompactTitle).toBe('true')
+  width = 177
+  usePurchaseContext(app)
+  expect(header.dataset.purchaseCompactTitle).toBe('false')
+})
+
+it('follows the new resource strip once the shell replaced the old one', async () => {
+  const { app, quantity, resources, openSheet } = openTown()
+  const { header } = openSheet()
+  usePurchaseContext(app)
+  const replacement = resources.cloneNode(true)
+  resources.replaceWith(replacement)
+  usePurchaseContext(app)
+  quantity.textContent = '7'
+  await Promise.resolve()
+  expect(within(header).getByText('500')).toBeTruthy()
+  within(replacement).getByText('500').textContent = '640'
+  await waitFor(() => expect(within(header).getByText('640')).toBeTruthy())
 })

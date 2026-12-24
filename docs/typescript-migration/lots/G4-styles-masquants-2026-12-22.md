@@ -1532,3 +1532,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 408 comparaisons identiques à `22f27cc4`, couverture à 100 %, types et règles verts. Voir la [fiche P04-z](P04-z-2026-12-24.md).
 - **Reste :** parcours Chromium et WebKit et défauts volontaires, en cours sur le serveur de test. `source127` et le vrai moteur ne sont pas rejoués.
 - **Prochaine action :** relire la branche, lier les empreintes, puis réunir.
+
+### Constantes nommées, lot 28, 24 décembre 2026
+
+- **Delta :** `ui/purchase-context` et `wog-options-markup` nomment leurs dernières valeurs en dur. Trois tests de plus pour les écrans d’achat.
+- **Validations :** 802 et 408 comparaisons identiques, neuf parcours dans deux navigateurs, 64 captures sans écart. Voir la [fiche P04-z](P04-z-2026-12-24.md).
+- **Reste :** lier les empreintes, rejouer `source127` et le vrai moteur.
+- **Prochaine action :** relire la branche, puis réunir.

@@ -45,9 +45,9 @@ const choiceLabels = (index) =>
         ],
       )
     : uiText(['Map', 'On', 'Off'], ['Carte', 'Oui', 'Non'])
-const ruleTexts = (rule, index) => ({
-  title: uiText(rule[0], rule[1]),
-  help: uiText(rule[2], rule[3]),
+const ruleTexts = ([english, french, englishHelp, frenchHelp], index) => ({
+  title: uiText(english, french),
+  help: uiText(englishHelp, frenchHelp),
   labels: choiceLabels(index),
 })
 export const firstRuleTexts = (count) => wogRules.slice(0, count).map(ruleTexts)
