@@ -1129,3 +1129,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** onglets, accordéon et dernier sort écrits par DeepSeek, relus en entier, puis servis depuis TypeScript.
 - **Validations :** 204, 203 et 1 504 cas égaux, 378 cas égaux pour les onglets de créature qui en dépendent. Types et lint verts.
 - **Prochaine action :** série Vitest complète, puis réunion des lots.
+
+### Préparation du treizième lot, 24 décembre 2026
+
+- **Delta :** comparaisons pour les boutons de retour, le dialogue natif et le montage des panneaux. Types ajoutés pour les fonctions voisines. Aucun module servi ne change. Voir `P04-s-2026-12-24.md`.
+- **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat.

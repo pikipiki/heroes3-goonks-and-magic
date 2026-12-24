@@ -5,3 +5,7 @@ export declare function disposeMaterialRoot(
 export declare function createMaterialElement<
   Tag extends keyof HTMLElementTagNameMap,
 >(tag: Tag): HTMLElementTagNameMap[Tag]
+export declare function detachMaterialPanel(
+  panel: Element,
+  owner: Element,
+): void

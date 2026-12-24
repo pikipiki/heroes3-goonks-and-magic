@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "6f384f31f26c788e227034f8b9eaf371e368f263",
+  "sourceCommit": "f783ef84f317c4ca25f67bb830ed33a4156fc267",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2633,
-    "comments": 1218,
-    "commentLines": 1425,
-    "fullCommentOnlyLines": 1403,
+    "files": 2639,
+    "comments": 1212,
+    "commentLines": 1419,
+    "fullCommentOnlyLines": 1397,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1403
+    "narrativeCandidateLines": 1397
   },
   "areas": {
     "docs": {
-      "files": 108,
+      "files": 111,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 148,
+      "files": 150,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,12 +48,12 @@
     },
     "web": {
       "files": 195,
-      "comments": 200,
-      "fullCommentOnlyLines": 199,
-      "narrativeCandidateLines": 199
+      "comments": 194,
+      "fullCommentOnlyLines": 193,
+      "narrativeCandidateLines": 193
     },
     "work/browser-tests": {
-      "files": 936,
+      "files": 937,
       "comments": 440,
       "fullCommentOnlyLines": 469,
       "narrativeCandidateLines": 469
@@ -1489,20 +1489,12 @@
     "web/troop-deployment.mjs": {
       "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
     },
-    "web/ui/accordion.mjs": {
-      "66292da390367ee7ee1482b5c87c75f07f335ae3d7dfbe5181f76dae80bce809": 1,
-      "b03db513e09c598d1a45f99086b3e1823aae3799c8c01b548900585fa88d57fb": 1
-    },
     "web/ui/action-dock.mjs": {
       "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
     },
     "web/ui/battle-controls.mjs": {
       "518c8a338830b386dc50965b4c4360486fb9fb2e85e8e899be59b6680708f98b": 1,
       "f05055e840335346fdc673742b5b0f10d41c92dc4a950c2cd9812bfb61238ac2": 1
-    },
-    "web/ui/battle-last-spell.mjs": {
-      "e001460c78a343288f0cbf04d2b10a6042722f6d703a306253cde0457ee540d8": 1,
-      "95210393f4da7a95268f00f3ff66973fb9919f206711c9f4dbbe039251a0cbdb": 1
     },
     "web/ui/battle-losses.mjs": {
       "98a9c03825b9eb81812f84176c892cf99af237c1b145568011d897f7fdff9845": 1,
@@ -1576,10 +1568,6 @@
       "3df213f83c139743ce9def28793ebeaed6b34abc35464a80dbd57d5adda55e2c": 1,
       "b8f898d429ece96c5e5566e2753a0d0d86d8967ad06aa2c495586b59cf7aaf37": 1,
       "f9f2d564c61a53538493c3ec4f7319f091a577012cc1e23c9965d50391bdbcf3": 1
-    },
-    "web/ui/vertical-tabs.mjs": {
-      "6b6f1d390eb896e13484640433b90d8d58416306504c6244c43c0194343cd2a3": 1,
-      "f772b610eee7a65505bd3c99681e384c3d8fe417dcda27995331cac3b11a429c": 1
     },
     "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
       "fd9023c991662a9a369f97ec4de53d3d9d60a1b82e6faea5528766c60608ac41": 1

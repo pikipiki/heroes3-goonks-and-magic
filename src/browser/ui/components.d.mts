@@ -28,3 +28,10 @@ export declare function useActionDock(
   dock: Element,
   options?: { readonly overflow?: boolean; readonly limit?: number },
 ): void
+export interface ScreenComponents {
+  readonly dispose: () => void
+}
+export declare function refreshScreenComponents(root?: Element): void
+export declare function installScreenComponents(
+  root?: Element,
+): ScreenComponents
