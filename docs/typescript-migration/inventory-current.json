@@ -5298,6 +5298,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/naming-rules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/writing-rules.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/native-army-keyboard-activation.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -6819,6 +6825,23 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/writing-rules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/writing-rules.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/written-words.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/writing-rules.mjs:11 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs": {
     "control": "vitest",

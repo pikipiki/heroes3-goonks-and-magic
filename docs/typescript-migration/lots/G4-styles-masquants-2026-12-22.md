@@ -1756,3 +1756,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Échec rare :** dans 51662791758, « town army transfer » sous WebKit a attendu 120 secondes le bouton « Towns » après « Start adventure ». Le même parcours est rejoué en boucle : 480 parties réussies sur 480 sous macOS. La cause n’est pas trouvée.
 - **Prochaine action :** vérifier Pages après la fusion, puis écrire la liste des campagnes en React.
 
+## Règles d’écriture dans le linter, 24 décembre, 23 h 40
+
+Delta : le linter vérifie les textes affichés, les accolades, les `import type`, les types de retour et les noms. Le détail est dans `AGENTS.md`. Les pull requests ont une taille visée et une catégorie.
+
+Validations : 44 cas sur les règles, couverture complète des trois modules. La référence de départ compte 7 558 écarts dans les sources TypeScript existantes, dont 2 531 accolades, 2 186 textes et 1 819 types de retour. Aucun code du jeu ne change.
+
+Reste à faire : baisser cette référence par petites pull requests, un domaine à la fois.

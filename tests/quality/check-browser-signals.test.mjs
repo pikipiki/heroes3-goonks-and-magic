@@ -4,10 +4,12 @@ const signals = vi.hoisted(() => vi.fn())
 const scripts = vi.hoisted(() => vi.fn())
 const values = vi.hoisted(() => vi.fn())
 const markup = vi.hoisted(() => vi.fn())
+const writing = vi.hoisted(() => vi.fn())
 vi.mock('./browser-signals.mjs', () => ({ reportBrowserSignals: signals }))
 vi.mock('./page-scripts.mjs', () => ({ reportPageScripts: scripts }))
 vi.mock('./hard-coded-values.mjs', () => ({ reportHardCodedValues: values }))
 vi.mock('./text-markup.mjs', () => ({ reportTextMarkup: markup }))
+vi.mock('./writing-rules.mjs', () => ({ reportWritingRules: writing }))
 
 const { exitCode } = process
 const base = 'a'.repeat(40)
@@ -24,13 +26,14 @@ afterEach(() => {
 })
 
 it.each([
-  ['passes when every reference holds', [0, 0, 0, 0], 0],
-  ['fails when the browser signal reference is exceeded', [1, 0, 0, 0], 1],
-  ['fails when the page script reference is exceeded', [0, 1, 0, 0], 1],
-  ['fails when the hard-coded value reference is exceeded', [0, 0, 1, 0], 1],
-  ['fails when the text markup reference is exceeded', [0, 0, 0, 1], 1],
+  ['passes when every reference holds', [0, 0, 0, 0, 0], 0],
+  ['fails when the browser signal reference is exceeded', [1, 0, 0, 0, 0], 1],
+  ['fails when the page script reference is exceeded', [0, 1, 0, 0, 0], 1],
+  ['fails when the hard-coded value reference is exceeded', [0, 0, 1, 0, 0], 1],
+  ['fails when the text markup reference is exceeded', [0, 0, 0, 1, 0], 1],
+  ['fails when the writing rule reference is exceeded', [0, 0, 0, 0, 1], 1],
 ])('%s', async (_title, results, expected) => {
-  const reports = [signals, scripts, values, markup]
+  const reports = [signals, scripts, values, markup, writing]
   reports.forEach((report, index) => report.mockReturnValue(results[index]))
 
   await import('./check-browser-signals.mjs')

@@ -52,6 +52,18 @@ Le nom de chaque composant de logique dans `src/containers/` se termine par `Con
 
 Colocaliser chaque composant React TypeScript avec ses styles, stories et tests dans un dossier portant son nom. Utiliser par exemple `src/components/recruitment/RecruitmentCard/RecruitmentCard.tsx`, `RecruitmentCard.css`, `RecruitmentCard.stories.tsx` et `RecruitmentCard.test.tsx`. Le composant importe sa feuille locale. Nommer les classes CSS créées ou renommées pendant la migration selon BEM (`block__element--modifier`). Storybook découvre les stories dans `src/components` et `src/containers`. Le thème MUI, les tokens, les styles partagés et la configuration Storybook restent communs.
 
+### Règles d’écriture vérifiées par le linter
+
+Ces règles valent pour les sources TypeScript de `src/`. Elles bloquent le nouveau code. L’ancien code garde une référence, `tests/quality/writing-rule-baseline.json`, qui ne peut que baisser.
+
+- **Textes affichés** : ils sont dans `src/i18n/fr.json` et `src/i18n/en.json`, jamais dans le code. Un composant demande un texte par sa clé.
+- **Accolades** : tout `if`, `else`, `for` ou `while` a ses accolades. Prettier fixe la mise en forme.
+- **Imports** : les `import type` sont séparés et regroupés après les autres imports.
+- **Types de retour** : chaque fonction déclarée écrit le sien.
+- **Noms** : composant React, classe, type et interface en `PascalCase` ; fonction en `camelCase` ; hook en `use` suivi de `PascalCase` ; constante globale immuable en `UPPER_SNAKE_CASE`.
+
+Appliquer aussi SOLID avec mesure : une responsabilité par module, et des dépendances reçues par les propriétés ou les paramètres. Ne pas ajouter de classe ni d’interface seulement pour suivre le principe. Ce point se vérifie à la relecture.
+
 ## Bibliothèque UI obligatoire
 
 Avant toute modification d’interface, lire `docs/ui-components.md`. Réutiliser les vrais composants MUI de `src/ui/components.mjs`, le thème unique `src/ui/theme.mjs` et, pour les fabriques natives existantes, `web/ui/material-components.mjs`. Toute nouvelle interface, tout nouveau bouton, menu, sélecteur, en-tête ou zone d’actions doit être composé à partir de cette bibliothèque. Si un composant manque, l’ajouter à la bibliothèque puis le réutiliser ; ne pas dupliquer le HTML/CSS d’un écran existant.
