@@ -143,12 +143,13 @@ it('handles loading, timers, retries and error states', async () => {
     .mockResolvedValueOnce(jsonResponse({ scenarios: [] }))
   vi.stubGlobal('fetch', fetchMock)
 
+  const limits = controlNetworkLimits()
   const view = mountCreation()
   expect(screen.queryByText('Waiting for the dedicated server…')).toBeNull()
   expect(view.activate(document.createElement('button'))).toBe(false)
   expect(view.activate(view.open)).toBe(true)
   expect(view.activate(view.open)).toBe(true)
-  await vi.advanceTimersByTimeAsync(5000)
+  await reachLimit(limits, 5000)
   const loader = screen.getByText('Waiting for the dedicated server…')
 
   resolveFirst(

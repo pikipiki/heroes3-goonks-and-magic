@@ -1082,3 +1082,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques, types, lint complet et inventaire verts.
 - **Reste :** cinq empreintes à mettre à jour après relecture. `wog-options` reste en `.mjs`, car deux autres preuves le lient.
 - **Prochaine action :** convertir `hosted-match-create`, puis `hosted-turn-notifications`.
+
+### Dixième lot, création de partie, 24 décembre 2026
+
+- **Delta :** `hosted-match-create` vient d’une source TypeScript, avec sept petits modules servis. 385 modules couverts attendus.
+- **Validations :** comparaison identique, couverture à 100 %, types et lint verts.
+- **Reste :** aucune empreinte à changer pour ce module.
+- **Prochaine action :** convertir `hosted-turn-notifications`, sans changer l’ordre des requêtes ni de la connexion.

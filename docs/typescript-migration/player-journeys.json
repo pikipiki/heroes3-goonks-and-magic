@@ -3681,6 +3681,13 @@
       "area": "Multijoueur en ligne",
       "code": [
         "web/hosted-match-create.mjs",
+        "web/hosted-invitation-codes.mjs",
+        "web/hosted-map-picker.mjs",
+        "web/hosted-match-catalogue.mjs",
+        "web/hosted-match-settings.mjs",
+        "web/hosted-match-answer.mjs",
+        "web/hosted-match-form.mjs",
+        "web/hosted-match-view.mjs",
         "web/hosted-match-request.mjs",
         "web/hosted-castles.mjs",
         "web/hosted-code-copy.mjs"

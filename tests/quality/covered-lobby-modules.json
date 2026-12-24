@@ -1,5 +1,12 @@
 [
   "web/campaign-setup-markup.mjs",
+  "web/hosted-invitation-codes.mjs",
+  "web/hosted-map-picker.mjs",
+  "web/hosted-match-answer.mjs",
+  "web/hosted-match-catalogue.mjs",
+  "web/hosted-match-form.mjs",
+  "web/hosted-match-settings.mjs",
+  "web/hosted-match-view.mjs",
   "web/lobby-choice-fields.mjs",
   "web/lobby-choice-picker.mjs",
   "web/lobby-choice-source.mjs",

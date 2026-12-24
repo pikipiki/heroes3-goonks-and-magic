@@ -214,6 +214,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-create.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-request.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
@@ -940,9 +945,57 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-invitation-codes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-map-picker.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-answer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-catalogue.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-create.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-form.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-match-request.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-controls.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-settings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-match-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4821,8 +4874,48 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/hosted-invitation-codes.mjs": {
+    "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-map-picker.mjs": {
+    "evidence": "src/browser/hosted-map-picker.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-answer.mjs": {
+    "evidence": "src/browser/hosted-match-answer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-catalogue.mjs": {
+    "evidence": "src/browser/hosted-match-catalogue.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-create.mjs": {
+    "evidence": "src/browser/hosted-match-create.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-form.mjs": {
+    "evidence": "src/browser/hosted-match-form.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-match-request.mjs": {
     "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-settings.mjs": {
+    "evidence": "src/browser/hosted-match-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-match-view.mjs": {
+    "evidence": "src/browser/hosted-match-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
