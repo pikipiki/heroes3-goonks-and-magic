@@ -1734,3 +1734,17 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Delta :** seuls les données, les preuves JSON et le verrou pnpm restent repliés. Les `.mjs` s’affichent comme les sources TypeScript.
 - **Règle :** chaque lot passe par une pull request vers `main`, assez petite pour que GitHub affiche tous ses fichiers. Elle est fusionnée après le contrôle complet.
 
+
+### Première pull request du découpage, 24 décembre 2026
+
+- **Delta :** ordres en attente, textes, panneau de combat et boutons des écrans, réunis avec la version publiée. `.gitattributes` ne replie plus le code.
+- **Validations :** celles des lots 1 à 3, décrites plus haut. Le contrôle complet porte sur la seconde pull request, qui contient aussi celle-ci.
+- **Reste :** la seconde pull request, avec les gestes, la caméra, les boutons et les armées.
+- **Prochaine action :** lire le contrôle complet, puis fusionner les deux pull requests ensemble.
+
+### Deux pull requests pour le découpage, 24 décembre 2026
+
+- **Première :** `lot/ordres-et-ecrans` vers `main`, avec les ordres en attente, les textes et le panneau de combat.
+- **Seconde :** `qualify/decoupage-mobile-20261224` vers la première, avec les gestes, la caméra, les boutons et les armées. Le contrôle complet porte sur elle.
+- **Limite mesurée :** GitHub déplie environ 5 000 lignes par pull request. Rester sous 4 000 lignes modifiées.
+
