@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { refreshOfflineRelease } from '../../web/offline-release.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 import {
   FakeWorker,
   acceptOn,
@@ -8,12 +8,14 @@ import {
   stubBrowser,
 } from './offline-release-fixtures.mjs'
 
+const nextTurn = () => new Promise((resolve) => setImmediate(resolve))
+let limits
+
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
+  limits = controlNetworkLimits()
 })
 
 afterEach(() => {
-  vi.useRealTimers()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -42,6 +44,10 @@ it('warns when registration fails and reports no update', async () => {
   stubBrowser({ registration: new Error('blocked') })
   expect(await refreshOfflineRelease(vi.fn())).toBe(false)
   expect(warn).toHaveBeenCalledWith('Offline cache unavailable:', 'blocked')
+  const { serviceWorker } = stubBrowser()
+  serviceWorker.register.mockRejectedValue('blocked')
+  expect(await refreshOfflineRelease(vi.fn())).toBe(false)
+  expect(warn).toHaveBeenLastCalledWith('Offline cache unavailable:', undefined)
 })
 
 it('returns false when nothing is pending, even if the update check fails', async () => {
@@ -66,7 +72,7 @@ it('gives up on a slow update check', async () => {
   registration.update.mockReturnValue(new Promise(() => {}))
   stubBrowser({ registration })
   const result = refreshOfflineRelease(vi.fn())
-  await vi.advanceTimersByTimeAsync(12000)
+  await reachLimit(limits, 12000)
   expect(await result).toBe(false)
 })
 
@@ -76,7 +82,7 @@ it('waits for a downloading release, then reloads if it took control', async () 
   const browser = stubBrowser({ registration })
   const status = vi.fn()
   const result = refreshOfflineRelease(status)
-  await vi.advanceTimersByTimeAsync(0)
+  await nextTurn()
   expect(status).toHaveBeenCalledWith('Téléchargement de la mise à jour…')
   browser.serviceWorker.controller = { id: 'new' }
   installing.become('installed')
@@ -89,7 +95,7 @@ it('stops after an installation that leaves no waiting worker', async () => {
   const registration = fakeRegistration({ installing })
   stubBrowser({ registration })
   const result = refreshOfflineRelease(vi.fn())
-  await vi.advanceTimersByTimeAsync(0)
+  await nextTurn()
   installing.become('redundant')
   expect(await result).toBe(false)
 })
@@ -100,7 +106,7 @@ it('asks a waiting release to activate and reloads when it takes control', async
   acceptOn(waiting)
   const status = vi.fn()
   const result = refreshOfflineRelease(status)
-  await vi.advanceTimersByTimeAsync(1)
+  await nextTurn()
   expect(waiting.postMessage).toHaveBeenCalledWith(
     { type: 'goonk.apply-offline-release', deadline: expect.any(Number) },
     [expect.anything()],
@@ -124,9 +130,9 @@ it('ignores foreign controller events while waiting for the activation', async (
   const browser = stubBrowser({ registration: fakeRegistration({ waiting }) })
   acceptOn(waiting)
   const result = refreshOfflineRelease(vi.fn()).catch((error) => error)
-  await vi.advanceTimersByTimeAsync(1)
+  await nextTurn()
   browser.serviceWorker.dispatchEvent(new Event('controllerchange'))
-  await vi.advanceTimersByTimeAsync(8000)
+  await reachLimit(limits, 8000)
   expect((await result).message).toBe(
     'La mise à jour est prête mais le navigateur ne l’a pas encore activée.',
   )
@@ -142,9 +148,9 @@ it('returns false or reloads when the release declines or does not answer', asyn
     registration: fakeRegistration({ waiting: silent }),
   })
   const result = refreshOfflineRelease(vi.fn())
-  await vi.advanceTimersByTimeAsync(1)
+  await nextTurn()
   browser.serviceWorker.controller = { id: 'other' }
-  await vi.advanceTimersByTimeAsync(8000)
+  await reachLimit(limits, 8000)
   await result
   expect(browser.reload).toHaveBeenCalledOnce()
 })
@@ -183,13 +189,12 @@ it('waits briefly for an update check when a release appears meanwhile', async (
   })
   registration.update.mockReturnValue(new Promise(() => {}))
   stubBrowser({ registration })
-  const limits = controlNetworkLimits()
   const result = refreshOfflineRelease(vi.fn())
-  await vi.advanceTimersByTimeAsync(1500)
-  expect(limits.map((limit) => limit.duration)).toEqual([1500])
+  await nextTurn()
+  expect(limits.map((limit) => limit.duration)).toEqual([12000, 1500])
   expect(worker.postMessage).not.toHaveBeenCalled()
-  limits[0].expire()
-  limits[0].expire()
+  limits[1].expire()
+  limits[1].expire()
   expect(await result).toBe(false)
   expect(worker.postMessage).toHaveBeenCalledOnce()
 })
@@ -203,10 +208,19 @@ it('applies the release as soon as the update check ends, without its limit', as
     get: () => (reads++ === 0 ? null : worker),
   })
   stubBrowser({ registration })
-  const limits = controlNetworkLimits()
   expect(await refreshOfflineRelease(vi.fn())).toBe(false)
   expect(worker.postMessage).toHaveBeenCalledOnce()
-  limits[0].expire()
-  await vi.advanceTimersByTimeAsync(0)
+  limits[1].expire()
+  await nextTurn()
   expect(worker.postMessage).toHaveBeenCalledOnce()
+})
+
+it('stops waiting for an installation that never ends', async () => {
+  const installing = new FakeWorker('installing')
+  const registration = fakeRegistration({ installing })
+  const browser = stubBrowser({ registration })
+  const result = refreshOfflineRelease(vi.fn())
+  await reachLimit(limits, 120000)
+  expect(await result).toBe(false)
+  expect(browser.reload).not.toHaveBeenCalled()
 })

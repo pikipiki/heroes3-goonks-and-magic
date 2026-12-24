@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "15adaa67a2b90dff493e97cf7c2081f931532c91",
+  "sourceCommit": "01c3b276768c5e1fd9249dd67784dd4438717ad2",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2514,
-    "comments": 1293,
-    "commentLines": 1507,
-    "fullCommentOnlyLines": 1485,
+    "files": 2528,
+    "comments": 1291,
+    "commentLines": 1505,
+    "fullCommentOnlyLines": 1483,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1485
+    "narrativeCandidateLines": 1483
   },
   "areas": {
     "docs": {
-      "files": 66,
+      "files": 70,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 94,
+      "files": 101,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 897,
+      "files": 899,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 184,
-      "comments": 275,
-      "fullCommentOnlyLines": 281,
-      "narrativeCandidateLines": 281
+      "files": 185,
+      "comments": 273,
+      "fullCommentOnlyLines": 279,
+      "narrativeCandidateLines": 279
     },
     "work/browser-tests": {
       "files": 936,
@@ -1387,10 +1387,6 @@
     },
     "web/hosted-match-create.mjs": {
       "94447055460049f203419bce54e55f2ff858eea40639e8c65ec923358e2d2907": 1
-    },
-    "web/hosted-match-request.mjs": {
-      "728c12acf57a5e52e53af1cf55ed0c3a0207844f18de376ec9c05fbc33dc1bd9": 1,
-      "e7cf053043ae6f57f4240e2306807282940888a7149b1eac7035480c465160b5": 1
     },
     "web/hosted-turn-notifications.mjs": {
       "8defa0a40d0054f4ea4143bd07914e6a1cbeb4c61fbb843653fab0374d53bbba": 1,

@@ -216,6 +216,7 @@ export const coveredModules = [
   'web/temporary-assets.mjs',
   'web/temporary-startup.mjs',
   'web/thieves-guild-view.mjs',
+  'web/timed-wait.mjs',
   'web/touch-geometry.mjs',
   'web/town-action-icons.mjs',
   'web/town-building-crops.mjs',

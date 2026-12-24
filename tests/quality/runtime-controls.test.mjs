@@ -2,13 +2,16 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {cheatCodes, unavailableReason} from '../../web/cheat-codes.mjs';
 import {requestHostedMatch} from '../../web/hosted-match-request.mjs';
 import {createActionFeedback} from '../../web/action-feedback.mjs';
+import {controlNetworkLimits, reachLimit} from './network-limit-fixture.mjs';
+
+let limits;
 
 beforeEach(() => {
-  vi.useFakeTimers();
+  limits = controlNetworkLimits();
 });
 
 afterEach(() => {
-  vi.useRealTimers();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -43,9 +46,9 @@ describe('requestHostedMatch', () => {
       .mockResolvedValueOnce({status: 201});
     vi.stubGlobal('fetch', retryFetch);
     const pendingRetry = requestHostedMatch('/rooms', {}, onWait);
-    await vi.advanceTimersByTimeAsync(750);
-    await vi.advanceTimersByTimeAsync(1500);
-    await vi.advanceTimersByTimeAsync(3000);
+    await reachLimit(limits, 750);
+    await reachLimit(limits, 1500);
+    await reachLimit(limits, 3000);
     await expect(pendingRetry).resolves.toEqual({status: 201});
     expect(onWait).toHaveBeenCalledTimes(3);
 
@@ -68,30 +71,35 @@ describe('requestHostedMatch', () => {
   });
 });
 
-describe('createActionFeedback', () => {
-  function createButton() {
-    const attrs = new Map();
-    const button = {
-      isConnected: true,
-      disabled: false,
-      setAttribute: (name, value) => attrs.set(name, value),
-      getAttribute: (name) => attrs.get(name),
-      removeAttribute: (name) => attrs.delete(name),
-      closest: (selector) => (selector === 'button' ? button : null),
-    };
-    return button;
-  }
+function createButton() {
+  const attrs = new Map();
+  const button = {
+    isConnected: true,
+    disabled: false,
+    setAttribute: (name, value) => attrs.set(name, value),
+    getAttribute: (name) => attrs.get(name),
+    removeAttribute: (name) => attrs.delete(name),
+    closest: (selector) => (selector === 'button' ? button : null),
+  };
+  return button;
+}
 
+function openFeedback() {
+  const root = new EventTarget();
+  const feedback = createActionFeedback(root);
+  const click = (target) => {
+    const event = new Event('click');
+    Object.defineProperty(event, 'target', {value: target});
+    root.dispatchEvent(event);
+  };
+  return {feedback, click};
+}
+
+describe('createActionFeedback', () => {
   it('tracks slow clicks, marks buttons busy, observes state changes, and clears on timeout', async () => {
-    const root = new EventTarget();
-    const feedback = createActionFeedback(root);
+    const {feedback, click} = openFeedback();
     const firstButton = createButton();
     const secondButton = createButton();
-    const click = (target) => {
-      const event = new Event('click');
-      Object.defineProperty(event, 'target', {value: target});
-      root.dispatchEvent(event);
-    };
 
     feedback.observe({mode: 'map'});
     feedback.paint();
@@ -142,11 +150,24 @@ describe('createActionFeedback', () => {
     feedback.clear();
     await Promise.resolve();
     expect(secondButton.disabled).toBe(false);
+  });
 
+  it('releases a waiting button once its limit is reached', async () => {
+    const {feedback, click} = openFeedback();
+    const secondButton = createButton();
     click(secondButton);
     feedback.begin(5, {mode: 'map'});
     secondButton.isConnected = false;
-    vi.advanceTimersByTime(15000);
+    await reachLimit(limits, 15000);
+    expect(secondButton.disabled).toBe(true);
+    secondButton.isConnected = true;
+    secondButton.disabled = false;
+
+    feedback.begin(22, {mode: 'map'});
+    await Promise.resolve();
+    expect(secondButton.disabled).toBe(true);
+    await reachLimit(limits, 90000);
+    expect(feedback.starting).toBe(false);
     expect(secondButton.disabled).toBe(false);
   });
 });

@@ -4,7 +4,11 @@ import {requestHostedMatch} from '../web/hosted-match-request.mjs';
 
 test('a dedicated match request survives a cold start with the same creation ID', async t => {
   const requests = [];
-  t.mock.method(globalThis, 'setTimeout', callback => queueMicrotask(callback));
+  t.mock.method(AbortSignal, 'timeout', () => {
+    const limit = new AbortController();
+    queueMicrotask(() => limit.abort());
+    return limit.signal;
+  });
   t.mock.method(globalThis, 'fetch', async (_url, options) => {
     requests.push(options.body);
     if (requests.length === 1) throw new TypeError('Gateway unavailable');

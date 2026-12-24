@@ -4,6 +4,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/action-feedback.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/advanced-classes-locales.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -144,6 +149,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-request.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/image-outline.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -186,6 +196,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/native-dialog.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/offline-release.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -294,6 +309,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/virtual-clock.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "prettier.config.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
@@ -395,6 +415,12 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md; isolated characterization pending",
     "owner": "build",
     "role": "active_tool"
+  },
+  "src/browser/action-feedback.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-controls.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
   },
   "src/browser/advanced-classes-locales.mts": {
     "control": "emitted",
@@ -606,6 +632,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-match-request.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-controls.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/image-outline.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
@@ -657,6 +689,12 @@
   "src/browser/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/native-dialog.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/offline-release.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-release-refresh.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -717,6 +755,12 @@
   "src/browser/spell-targeting.mts": {
     "control": "emitted",
     "evidence": "tests/spell-targeting.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/timed-wait.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/timed-wait.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3224,6 +3268,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/timed-wait.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-choice.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3875,6 +3924,11 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "web/action-feedback.mjs": {
+    "evidence": "src/browser/action-feedback.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/advanced-classes-details.mjs": {
     "control": "vitest",
     "evidence": "web/hero-equipment.mjs:9 (import); web/progression-choices.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
@@ -4085,6 +4139,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/hosted-match-request.mjs": {
+    "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/image-outline.mjs": {
     "evidence": "src/browser/image-outline.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4133,6 +4192,11 @@
   },
   "web/native-dialog.mjs": {
     "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/offline-release.mjs": {
+    "evidence": "src/browser/offline-release.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4195,6 +4259,11 @@
   },
   "web/spell-targeting.mjs": {
     "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/timed-wait.mjs": {
+    "evidence": "src/browser/timed-wait.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -7,6 +7,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 
 const slowReplyMs = 4500
 const updater = readFileSync('web/offline-release.mjs', 'utf8')
+const timedWait = readFileSync('web/timed-wait.mjs', 'utf8')
 const script = `import {refreshOfflineRelease} from './offline-release.mjs';
 const [status,ready,control,update]=document.querySelectorAll('p');
 const showControl=()=>{control.textContent=navigator.serviceWorker.controller?'Offline copy active':'';};
@@ -31,6 +32,7 @@ const server = await startServer(async (request, response) => {
     'game.html': `<!doctype html><head><title>${version}</title><meta name="goonk-release" content="${version}"></head><body><p></p><p></p><p></p><p></p><script type="module" src="./web/start.mjs"></script></body>`,
     'web/start.mjs': script,
     'web/offline-release.mjs': updater,
+    'web/timed-wait.mjs': timedWait,
   }
   const body =
     name === 'coi-serviceworker.js'
@@ -62,17 +64,14 @@ async function checkSaved(context) {
 }
 
 async function installSlowRelease(page) {
-  const held = new AbortController()
+  const slowReply = AbortSignal.timeout(slowReplyMs)
   network.version = 'slow'
-  network.release = once(held.signal, 'abort')
-  await page.clock.install()
-  const reloading = page.reload()
+  network.release = once(slowReply, 'abort')
+  await page.reload()
   await page.getByText('Téléchargement de la mise à jour…').waitFor()
-  await page.clock.runFor(slowReplyMs)
-  await page.getByText('Téléchargement de la mise à jour…').waitFor()
-  held.abort()
-  await reloading
+  assert.equal(slowReply.aborted, false)
   await ready(page, 'slow')
+  assert.equal(slowReply.aborted, true)
   network.release = null
 }
 
