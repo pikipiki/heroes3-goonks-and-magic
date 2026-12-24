@@ -7,6 +7,7 @@ import {
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { reportScroll } from './browser-signal-fixtures.mjs'
+import { passTime, simulateTime } from './simulated-time-fixture.mjs'
 
 let resizeCallback = null
 const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -124,6 +125,19 @@ const setHeight = (list, height) =>
     configurable: true,
   })
 
+it('puts the creature header back when the player returns to the hall', async () => {
+  const { command, hall, panel } = setupHall()
+  panel.innerHTML =
+    '<div class="hall-return-dock"></div><header class="creature-view-head"><h2>Fort &amp; hall</h2></header><button data-recruit-all>Recruit all</button>'
+  hall.update(makeState())
+
+  const page = within(panel)
+  expect(page.getByRole('heading', { name: 'Fort & hall' })).toBeTruthy()
+  expect(control(panel, 'Recruit all')).toBeTruthy()
+  await userEvent.click(control(panel, 'Back to previous screen'))
+  expect(command).toHaveBeenLastCalledWith(43)
+})
+
 it('builds row families without recruits and halls without buildings', async () => {
   const imp = { level: 0, count: 1, id: 5, name: 'Imp' }
   expect(recruitmentFamilies({ fortRows: [imp] })[0].variants).toEqual([imp])
@@ -186,7 +200,7 @@ it('remembers scrolling only while the fort is open', () => {
 })
 
 it('keeps a typed quantity and waits for the engine before recruiting again', async () => {
-  vi.useFakeTimers()
+  simulateTime()
   localeSession.language = 'fr'
   const { panel, command, hall, openBuildings } = setupHall()
   hall.update(makeState())
@@ -202,7 +216,7 @@ it('keeps a typed quantity and waits for the engine before recruiting again', as
   expect(buy.textContent).toBe('Recrutement…')
   hall.update(makeState())
   expect(buy.textContent).toBe('Recrutement…')
-  vi.advanceTimersByTime(6000)
+  await passTime(6000)
   hall.update(makeState())
   expect(buy.textContent).toBe('Recruter 2')
 

@@ -3428,17 +3428,6 @@
       "count": 2
     }
   },
-  "web/hero-equipment.mjs": {
-    "id-length": {
-      "count": 24
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    }
-  },
   "web/hero-exchange.mjs": {
     "goonk/no-set-timeout": {
       "count": 2
@@ -3581,14 +3570,6 @@
   "web/progression-choices.mjs": {
     "id-length": {
       "count": 9
-    }
-  },
-  "web/recruitment-families.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 32
     }
   },
   "web/scenario-filters.mjs": {

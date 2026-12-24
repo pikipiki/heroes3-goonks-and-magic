@@ -1083,3 +1083,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Empreintes :** les trois fichiers sont liés par `wog-source-transitions.json`. Elles ne sont pas modifiées ici et le vrai moteur n'a pas été rejoué.
 - **Reste :** `recruitment-families`, `hero-equipment` et `hero-exchange`, déjà écrits, sont en cours de contrôle.
 - **Prochaine action :** finir ces deux groupes, relire la branche, enregistrer les empreintes, puis lancer le contrôle complet.
+
+### Recrutement et équipement des héros, 24 décembre 2026
+
+- **Delta :** `recruitment-families` et `hero-equipment` viennent de sources TypeScript, avec quatorze petits modules servis en plus. 384 modules couverts attendus.
+- **Validations :** aucune différence sur 2 723 comparaisons, couverture de 100 %, 83 tests ciblés verts, types et règles verts. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Empreintes :** les deux fichiers sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
+- **Reste :** `hero-exchange`, déjà écrit, est en cours de contrôle avec l'horloge simulée. Les parcours tactiles et la suite entière viennent ensuite.
+- **Prochaine action :** finir `hero-exchange`, puis relire la branche.

@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "8b22514869bf1087f815469c533a924cd34e9748",
+  "sourceCommit": "9d9cc05803c29bbea6dc70e6237fcb303568b2b6",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2626,
-    "comments": 1222,
-    "commentLines": 1431,
-    "fullCommentOnlyLines": 1409,
+    "files": 2683,
+    "comments": 1218,
+    "commentLines": 1427,
+    "fullCommentOnlyLines": 1405,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1409
+    "narrativeCandidateLines": 1405
   },
   "areas": {
     "docs": {
-      "files": 105,
+      "files": 111,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 144,
+      "files": 175,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 909,
+      "files": 910,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 195,
-      "comments": 204,
-      "fullCommentOnlyLines": 205,
-      "narrativeCandidateLines": 205
+      "files": 214,
+      "comments": 200,
+      "fullCommentOnlyLines": 201,
+      "narrativeCandidateLines": 201
     },
     "work/browser-tests": {
       "files": 936,
@@ -1362,9 +1362,6 @@
     "web/goonk-hero-portraits-data.mjs": {
       "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
     },
-    "web/hero-equipment.mjs": {
-      "6d16fd8f4a0319d7302f8ff3f7fee821ecb46a2e0bb36bd1cf9aeaaa705847b3": 1
-    },
     "web/hero-exchange.mjs": {
       "008c671761be1bd49dd841ae2a74fd43ed14cea78813146a88779d98e9b09fa6": 1,
       "c2826e5c2cc2965872e888741be4b7b6a46e41ca8329858683012c3b36eff11f": 1,
@@ -1446,11 +1443,6 @@
     },
     "web/online-login.mjs": {
       "cc106c5d9df752bd4d9d3c9da86ed93acc5d2100deb9ea6f17e0ed28d7fe5616": 1
-    },
-    "web/recruitment-families.mjs": {
-      "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
-      "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
-      "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
     },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,

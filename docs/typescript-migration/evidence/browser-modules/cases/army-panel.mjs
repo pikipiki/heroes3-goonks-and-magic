@@ -153,4 +153,45 @@ async function play(module, seed, address) {
   }
 }
 
-export default () => series(150, play)
+const splitAmounts = ['', '0', '1', '2', '2.5', '11', '12', '13']
+
+function splitTroop(stage, amount, target) {
+  const slots = () => [...stage.querySelectorAll('.army-troop')]
+  slots()[0].click()
+  stage.querySelector('#army-split').click()
+  stage.querySelector('input[type=number]').value = amount
+  slots()[target].click()
+}
+
+async function playSplits(module, seed, address) {
+  const random = createRandom(seed * 7919)
+  speak(random)
+  const unit = { id: 1, name: 'Pikemen', count: 12 }
+  const armies = [{ id: 1, name: 'Orrin', slots: [unit, { ...unit }, null] }]
+  try {
+    return splitAmounts.flatMap((amount) =>
+      [0, 1, 2].map((target) =>
+        onStage('', (stage) => {
+          const journal = []
+          module.renderArmyPanel({
+            body: stage,
+            armies,
+            portrait: () => '',
+            onMove: (move) => journal.push(['onMove', move]),
+            onMessage: (message) => journal.push(['onMessage', message]),
+          })
+          splitTroop(stage, amount, target)
+          return [...journal, drawn(stage)]
+        }),
+      ),
+    )
+  } finally {
+    await releaseScreen(address)
+    await settle()
+  }
+}
+
+export default () => [
+  ...series(150, play),
+  ...series(6, playSplits).map(([label, action]) => [`split ${label}`, action]),
+]

@@ -73,6 +73,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
 - `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
 - `army-panel` : la liste des troupes garde la même forme quand une troupe est choisie ou séparée.
+- `recruitment-hall-rows` : en portrait, la salle montre toujours deux familles complètes, quelle que soit la faction ou la barre du navigateur. Une rotation change la hauteur des lignes ; la liste revient au même endroit.
+- `hero-equipment` : la silhouette est décodée pendant le démarrage, avant la première ouverture de l’équipement.
 
 ## Hors de ce lot
 

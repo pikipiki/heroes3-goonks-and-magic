@@ -8,6 +8,7 @@ import {
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { reportScroll } from './browser-signal-fixtures.mjs'
+import { passTime, simulateTime } from './simulated-time-fixture.mjs'
 
 let resizeCallback = null
 const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -157,7 +158,7 @@ it('computes recruitmentFamilies fallback and recruitMaximum bounds', () => {
 })
 
 it('renders families, adjusts quantities, purchases, unlocks dwellings and handles double tap', async () => {
-  vi.useFakeTimers()
+  simulateTime()
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
   const { panel, command, hall, openBuildings } = setupHall()
   hall.update(makeState())
@@ -167,7 +168,7 @@ it('renders families, adjusts quantities, purchases, unlocks dwellings and handl
       .map((stock) => stock.textContent),
   ).toEqual(['5 available', '1 available'])
   expect(hall.canvases.length).toBe(3)
-  vi.advanceTimersByTime(350)
+  await passTime(350)
   expect(command).toHaveBeenCalledWith(60, 0, 1)
 
   const input = within(panel).getByRole('spinbutton', {
