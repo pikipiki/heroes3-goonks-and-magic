@@ -833,3 +833,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Reste :** rejouer la récompense `source127`, car `creature-presentation.mjs` a changé, puis lancer le contrôle complet. Le test de liaison `source127` est rouge jusque-là.
 - **Essai DeepSeek préparé :** comparaisons pour `map-click-preferences` (306), `map-settings` (4 114) et `turn-notifications` (4 018), stables sur le code actuel. Conversion à relire avant toute intégration.
 - **Tableau de suivi :** repris du dépôt principal, où Codex l’a ajouté le 24 décembre. Il ouvre `MIGRATION_TYPESCRIPT.md` et doit être actualisé avant chaque changement d’assistant.
+
+### Publication du premier lot TypeScript, 24 décembre 2026 à 2 h 45
+
+- **Preuve :** contrôle complet `51479981581` vert sur `26fd9dec`. La publication n’ajoute que les preuves de couverture et ces notes.
+- **Contenu :** trois modules TypeScript, moteur 0.4.331, neuf parcours réparés.
+- **Réserve :** un sort refusé une seule fois dans `hosted-battle-orders` au contrôle précédent, sans cause trouvée.
+- **Suite :** branche `quality/lot-suivant-20261224`, à contrôler après cette publication.
