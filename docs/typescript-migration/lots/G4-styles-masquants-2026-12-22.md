@@ -850,3 +850,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Preuves :** `battle-replay-native-e2e.mjs` passe avec le 0.4.332 dans Chromium et WebKit et échoue avec le 0.4.331. En ligne, Échap, la commande d’annulation et un appui à la place du bouton laissent le résultat ouvert. En local, le combat recommence. Confirmer revient à la carte dans les deux cas.
 - **Défaut existant, non corrigé :** après un combat en ligne, revenir au menu puis lancer une aventure locale sans recharger la page reste bloqué sur « Preparing your game ». Observé aussi avec le 0.4.331, cause non établie. Recharger la page suffit.
 - **Prochaine action :** relire `quality/agent-reglages-20261224`, puis la qualifier avec le moteur 0.4.332.
+
+### Deuxième lot, 24 décembre 2026 à 3 h 15
+
+- **Contenu :** P03, P04-a, P04-b, nombre de créatures sur la fiche, moteur 0.4.332.
+- **Récompense `source127` :** rejouée par le vrai moteur 0.4.332 dans l’exécution `51485602420` sur `022fba0e`, même témoin. La preuve est mise à jour depuis ce rejeu, puis l’exécution a été arrêtée pour repartir de la version corrigée.
+- **Troisième lot relu :** P04-c, P04-d et P04-e à `3744a493`, seize modules, sans changement de comportement vu à la relecture.
+- **Prochaine action :** contrôle complet du deuxième lot, puis publication.
