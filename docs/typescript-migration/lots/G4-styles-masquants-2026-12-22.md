@@ -1437,3 +1437,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 40 001 et 2 004 contrôles, avec un faux compilateur, des inclusions en boucle et des annotations interdites.
 - **En parallèle :** lot 23 (`creature-presentation`, `ui/creature-overview`, `ui/radar-chart`, `henchman-sheet`) et lot 24 (`ui/primitives`, `ui/contracts`, `ui/controls`, `ui/scroll-anchor`, `ui/kingdom-chrome`, `ui/battle-controls`, `town-building-summary`, `mobile-tavern`) sont écrits par deux agents Claude, sur les branches `quality/agent-lot23-20261224` et `quality/agent-lot24-20261224`.
 - **Prochaine action :** relire les deux réponses, puis réunir le lot 20.
+
+### Lot 25, 24 décembre 2026
+
+- **Delta :** `check-ui-components` et `cpp-quality-checks` écrits par DeepSeek, `base-game` par Claude. Le premier a reçu une correction de nom (`fs` devient `filesystem`).
+- **Validations :** 40 001, 2 004 et 5 502 comparaisons égales avec l’ancien code, types et tests ciblés réussis.
+- **Différence voulue :** une liste des données du jeu qui n’est pas un objet avec des fichiers est refusée avec un message clair. Les fichiers sont tous vérifiés avant la première écriture, comme avant.
+- **Essai iPhone :** la troisième tentative de l’exécution 51599554151 a échoué au démarrage, avec « FetchEvent.respondWith received an error: TypeError: Load failed ». L’appui perdu n’a pas été atteint. Essai relancé.
+- **Prochaine action :** réunir le lot 20, puis les lots 23 et 24.

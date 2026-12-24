@@ -514,6 +514,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/base-game.mjs": {
+    "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/boot-screen.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
@@ -905,6 +910,11 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/base-game.mjs": {
+    "evidence": "src/scripts/base-game.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/boot-screen.mjs": {
     "evidence": "src/scripts/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -940,6 +950,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "scripts/check-ui-components.mjs": {
+    "evidence": "src/scripts/check-ui-components.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/copy-public-tree.mjs": {
     "evidence": "src/scripts/copy-public-tree.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -961,10 +976,9 @@
     "role": "generated_reproducible"
   },
   "scripts/cpp-quality-checks.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:12 (explicit path); .github/workflows/cpp-quality-gate.yml:24 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/cpp-quality-checks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/era-bridge/objects/bank-extras.mjs": {
     "control": "vitest",
@@ -2604,9 +2618,21 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/base-game.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/boot-screen.mts": {
     "control": "emitted",
     "evidence": "tests/boot-screen.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/check-ui-components.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-wasm-and-ui-checks.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -2631,6 +2657,12 @@
   "src/scripts/cpp-coverage-ratchet.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/cpp-quality-checks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cpp-quality-checks.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -2801,6 +2833,11 @@
     "role": "active_test"
   },
   "tests/quality/autosave-runtime.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/base-game-manifest.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

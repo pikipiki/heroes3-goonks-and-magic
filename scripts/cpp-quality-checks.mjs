@@ -3,7 +3,6 @@ import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -13,7 +12,6 @@ const eraRoots = [
   path.join(repoRoot, 'work/vcmi-wasm/server/era'),
   path.join(repoRoot, 'work/vcmi-wasm/test/era'),
 ]
-
 function collectCppFiles(directory) {
   if (!nodeFs.existsSync(directory)) return []
   const files = []
@@ -24,7 +22,6 @@ function collectCppFiles(directory) {
   }
   return files.sort()
 }
-
 export function checkNoLintAnnotations(roots = eraRoots) {
   const violations = []
   for (const root of roots) {
@@ -39,27 +36,23 @@ export function checkNoLintAnnotations(roots = eraRoots) {
   }
   return violations
 }
-
+function includesOf(file, known) {
+  const text = nodeFs.readFileSync(file, 'utf8')
+  const pattern = /^\s*#include\s+"([^"]+)"/gm
+  return Array.from(text.matchAll(pattern), ([, ...groups]) =>
+    path.resolve(path.dirname(file), groups.join('')),
+  ).filter((target) => known.has(target))
+}
 export function findIncludeCycles(roots = eraRoots.slice(0, 2)) {
   const allFiles = roots.flatMap(collectCppFiles)
   const known = new Set(allFiles)
-  const graph = new Map()
-  for (const file of allFiles) {
-    const text = nodeFs.readFileSync(file, 'utf8')
-    const edges = []
-    for (const match of text.matchAll(/^\s*#include\s+"([^"]+)"/gm)) {
-      const target = path.resolve(path.dirname(file), match[1])
-      if (known.has(target)) edges.push(target)
-    }
-    graph.set(file, edges)
-  }
   const state = new Map()
   const stack = []
   const cycles = []
   const visit = (node) => {
     state.set(node, 1)
     stack.push(node)
-    for (const next of graph.get(node)) {
+    for (const next of includesOf(node, known)) {
       const status = state.get(next) || 0
       if (status === 1) {
         const start = stack.indexOf(next)
@@ -80,10 +73,9 @@ export function findIncludeCycles(roots = eraRoots.slice(0, 2)) {
   }
   return cycles
 }
-
 export function runStandaloneSanitizerTests(
   testDir = path.join(repoRoot, 'work/vcmi-wasm/test/era'),
-  compiler = process.env.CXX || 'clang++',
+  compiler = process.env['CXX'] || 'clang++',
 ) {
   const sources = collectCppFiles(testDir).filter((file) =>
     file.endsWith('Standalone.cpp'),
@@ -116,7 +108,6 @@ export function runStandaloneSanitizerTests(
     nodeFs.rmSync(outDir, { recursive: true, force: true })
   }
 }
-
 export function runCppQualityGate(argv, log, options = {}) {
   const nolints = checkNoLintAnnotations(options.roots)
   if (nolints.length) {

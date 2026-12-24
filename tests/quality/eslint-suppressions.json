@@ -49,11 +49,6 @@
       "count": 1
     }
   },
-  "scripts/base-game.mjs": {
-    "id-length": {
-      "count": 8
-    }
-  },
   "scripts/build-adibou-dwelling.mjs": {
     "id-length": {
       "count": 12
@@ -112,11 +107,6 @@
   "scripts/check-comments.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "scripts/check-ui-components.mjs": {
-    "id-length": {
-      "count": 1
     }
   },
   "scripts/dedupe-local-test-assets.mjs": {
