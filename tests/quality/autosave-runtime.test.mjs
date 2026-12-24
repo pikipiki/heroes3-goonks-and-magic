@@ -7,6 +7,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+function recordedWindow() {
+  const winListeners = new Map();
+  const command = vi.fn();
+  const dispatched = [];
+  const fakeWindow = {
+    Module: {_vcmiMobileCommand: command},
+    addEventListener: (name, handler) => winListeners.set(name, handler),
+    dispatchEvent: (event) => dispatched.push(event),
+  };
+  return {fakeWindow, winListeners, command, dispatched};
+}
+
 it('coordinates battle deferral, timeouts, online filenames and persistence', async () => {
   let now = 1000;
   const requests = [];
@@ -63,15 +75,8 @@ it('coordinates battle deferral, timeouts, online filenames and persistence', as
 
 it('installs window, interval and visibility listeners', () => {
   vi.useFakeTimers();
-  const winListeners = new Map();
   const docListeners = new Map();
-  const command = vi.fn();
-  const dispatched = [];
-  const fakeWindow = {
-    Module: {_vcmiMobileCommand: command},
-    addEventListener: (name, handler) => winListeners.set(name, handler),
-    dispatchEvent: (event) => dispatched.push(event),
-  };
+  const {fakeWindow, winListeners, command, dispatched} = recordedWindow();
   const fakeDocument = {
     hidden: false,
     addEventListener: (name, handler) => docListeners.set(name, handler),
@@ -111,14 +116,14 @@ it.each([
   ['goonk-save-persisted', undefined],
 ])('keeps the running save after an unreadable %s answer', (type, detail) => {
   vi.useFakeTimers();
-  const page = new EventTarget();
-  vi.stubGlobal('window', page);
-  vi.stubGlobal('document', new EventTarget());
+  const {fakeWindow, winListeners, command} = recordedWindow();
+  vi.stubGlobal('window', fakeWindow);
+  vi.stubGlobal('document', {addEventListener: () => {}});
   installAutosave();
-  const send = (name, value) => page.dispatchEvent(new CustomEvent(name, {detail: value}));
-  send('goonk-state', {mode: 'map', autosaveAllowed: true});
-  send('goonk-save-now');
-  page.dispatchEvent(new Event(type));
-  send(type, detail);
-  expect(page.goonkAutosaveStatus.phase).toBe('saving');
+  winListeners.get('goonk-state')({detail: {mode: 'map', autosaveAllowed: true}});
+  winListeners.get('goonk-save-now')();
+  expect(command).toHaveBeenCalledOnce();
+  winListeners.get(type)({});
+  winListeners.get(type)({detail});
+  expect(fakeWindow.goonkAutosaveStatus.phase).toBe('saving');
 });

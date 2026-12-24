@@ -919,3 +919,4 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Relecture :** anciens et nouveaux fichiers comparés, sans changement de comportement vu avec les données que le moteur et la page envoient.
 - **Laissés en `.mjs` :** `ui/scroll-anchor`, `hosting-bootstrap` et `download-fetch`, pour les raisons données dans la fiche P04-fg.
 - **Prochaine action :** contrôle complet avec le troisième lot si le deuxième passe.
+- **Test de sauvegarde automatique :** réécrit avec les écouteurs enregistrés, sans événement synthétique ajouté. `web/autosave.mjs` reste couvert à 100 %.
