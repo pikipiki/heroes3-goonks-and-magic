@@ -169,3 +169,19 @@ it('returns undefined when state layouts conflict across double-wide and narrow 
     }),
   ).toBeUndefined()
 })
+
+it('names the option that a mixed guard layout needs and did not receive', () => {
+  const state = {
+    guardians: { type: Array(7).fill(1), count: Array(7).fill(1) },
+  }
+  expect(() => resolveEraBankGuardLayout(10, { states: [] })).toThrow(
+    'Missing layouts',
+  )
+  expect(() =>
+    resolveEraBankGuardLayout(
+      10,
+      { states: [state] },
+      { layouts: makeLayouts() },
+    ),
+  ).toThrow('Missing resolveCreature')
+})

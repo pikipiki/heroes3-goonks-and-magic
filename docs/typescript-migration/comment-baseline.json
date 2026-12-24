@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "ff6278bde196fdffec5f958168311d4d2707a3d7",
+  "sourceCommit": "e7cab58d1bfba20bda43c7b34ec71e53fd011dd0",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3090,
-    "comments": 1077,
-    "commentLines": 1284,
-    "fullCommentOnlyLines": 1263,
+    "files": 3097,
+    "comments": 1068,
+    "commentLines": 1275,
+    "fullCommentOnlyLines": 1254,
     "mixedLines": 21,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1263
+    "narrativeCandidateLines": 1254
   },
   "areas": {
     "docs": {
@@ -29,13 +29,13 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 336,
-      "comments": 467,
-      "fullCommentOnlyLines": 630,
-      "narrativeCandidateLines": 630
+      "files": 338,
+      "comments": 458,
+      "fullCommentOnlyLines": 621,
+      "narrativeCandidateLines": 621
     },
     "src": {
-      "files": 359,
+      "files": 364,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -601,11 +601,6 @@
     "scripts/era-bridge/creatures/stat-plan.mjs": {
       "95180d75f660016449dc33a3978516f4d23eb4f2d44ac6f0267bcc5874284cac": 1
     },
-    "scripts/era-bridge/def-frame.mjs": {
-      "89a7636caec3052c2eeb334361fa9a38ee3f626e734b92926424161a6a106e9f": 1,
-      "960b2d74bf703f32e742e8936b2b8e0d5b6548a091f2bb290b17f6100d7d5e0e": 1,
-      "8329617102b05dd6c2153f89479542af465379845469caf837dace20a55e15b1": 1
-    },
     "scripts/era-bridge/erm-options.mjs": {
       "c4cd2bf2abb4136c79473764d91af7ead0aa0d896b098a5c57efcd469196c7cf": 1
     },
@@ -667,10 +662,6 @@
       "5615f0a15e3b2e56421f6bb78b345da6f4e6a977c161456221c0b4a9e75b02df": 1,
       "ca051bcc94dbc753e61abca9e7cf5712195ef2dbf9fecab6b0bfeced529ceb6f": 1,
       "9aedbe37fb1aa9dbbf330ae18f653c68bfbdd27ae4e832184265d279fec8f48c": 1
-    },
-    "scripts/era-bridge/objects/bank-guard-slots.mjs": {
-      "4faf52877812ef634cc216ef20e5d332a7c8dcc0cf3fa789d3b2ff485691d5f1": 1,
-      "ec8a1ba6157bccca9e5e6407b06101f2e823ba3c59c6e6c4ceb8762ed98673e9": 1
     },
     "scripts/era-bridge/objects/bank-sound-policies.mjs": {
       "2a082299963accc0ef416568a7313746228e073f678b5c268dfdf35758a06a32": 1
@@ -785,12 +776,6 @@
     },
     "scripts/era-bridge/report-priority-coverage.mjs": {
       "053f9e2a154e468058f5ce584c6251be650f953907487d595d1569906f98d11b": 1
-    },
-    "scripts/era-bridge/resources.mjs": {
-      "993ccef83451856dc942ae1bddd56e34c18ee1c2220b1c888dbfc7f8dd46096a": 1,
-      "270b51ab9f98c099826db6f419ededcc8af0aacec4af595a38dd3fc4ce106e4b": 1,
-      "ca62c2fbc3ffd78862a56b18af3227dd95fef8ebdee732babcfbf965b1258e01": 1,
-      "d2495d4788dcddf5c4bb290058b55e0eaf8b28ade56802258904fdb3693d7a1f": 1
     },
     "scripts/era-bridge/roster8/artifact-prerequisite-sources.mjs": {
       "e03fc97f22521078ea30df4793012081563f98298fc7c62e11fb5c7446f57a64": 1

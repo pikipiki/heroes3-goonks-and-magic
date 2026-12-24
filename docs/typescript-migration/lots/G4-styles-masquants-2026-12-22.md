@@ -1501,3 +1501,5 @@ Lot 27 préparé pour DeepSeek : `scripts/era-bridge/resources`, `def-frame` et 
 - **Prochaine action :** relire la branche, puis la réunir.
 
 Lot 20 réuni (`game-menu`, `town-building-menu`, `dialog-presentation`, 24 fichiers servis). Les types décrits par deux agents sont accordés sur les modules convertis. Dix-huit comparaisons avec `22f27cc4` rejouées après la fusion, toutes égales, dont les cas qui partagent l’horloge des dialogues.
+
+Lot 27 : `scripts/era-bridge/resources`, `def-frame` et `objects/bank-guard-slots` écrits par DeepSeek (exécution privée 51625629788, coupée par son délai de 12 minutes après les trois réponses réglées), relus et corrigés par Claude : une conversion forcée retirée, une fonction découpée, l’argument facultatif rétabli. 62 970 comparaisons égales, couverture à 100 %, 44 essais Vitest et 10 essais Node réussis. `.gitattributes` demande à GitHub de replier les fichiers écrits par un programme.

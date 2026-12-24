@@ -190,3 +190,10 @@ it('validates raw dimensions and clips legacy portrait origins inside the canvas
     )
   }
 })
+
+it('shades the first eight portrait colors and keeps the others opaque', () => {
+  const [uncompressed] = sampleFrames()
+  const bytes = buildDef([{ ...uncompressed, data: Buffer.from([4, 10]) }])
+  const { rgba } = readDefFrame(bytes, 0, { legacyPortrait: true })
+  expect([...rgba]).toEqual([255, 0, 255, 128, 100, 150, 200, 255])
+})

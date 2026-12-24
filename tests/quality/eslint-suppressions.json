@@ -820,11 +820,6 @@
       "count": 7
     }
   },
-  "scripts/era-bridge/def-frame.mjs": {
-    "id-length": {
-      "count": 15
-    }
-  },
   "scripts/era-bridge/erm-options.mjs": {
     "id-length": {
       "count": 7
@@ -901,11 +896,6 @@
   "scripts/era-bridge/objects/bank-extras.mjs": {
     "id-length": {
       "count": 6
-    }
-  },
-  "scripts/era-bridge/objects/bank-guard-slots.mjs": {
-    "id-length": {
-      "count": 9
     }
   },
   "scripts/era-bridge/objects/build-cave-demolition.mjs": {
@@ -1082,11 +1072,6 @@
   "scripts/era-bridge/report-priority-coverage.mjs": {
     "id-length": {
       "count": 10
-    }
-  },
-  "scripts/era-bridge/resources.mjs": {
-    "id-length": {
-      "count": 14
     }
   },
   "scripts/era-bridge/roster8/artifact-prerequisite-sources.mjs": {

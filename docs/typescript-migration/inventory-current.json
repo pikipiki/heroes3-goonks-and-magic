@@ -1095,6 +1095,21 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/era-bridge/bridge-error.mjs": {
+    "evidence": "src/scripts/era-bridge/bridge-error.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/era-bridge/creature-animations.mjs": {
+    "evidence": "src/scripts/era-bridge/creature-animations.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/era-bridge/def-frame.mjs": {
+    "evidence": "src/scripts/era-bridge/def-frame.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/era-bridge/objects/bank-extras.mjs": {
     "control": "vitest",
     "evidence": "active dependency imported by scripts/era-bridge/banks.mjs:2 (blob b17c5ce5); direct Vitest import tests/quality/scripts-era-bridge-bank-helpers.test.mjs:7 (blob 900b2dec); already in covered-modules.mjs:43; proof of coverage separate",
@@ -1102,10 +1117,14 @@
     "role": "active_tool"
   },
   "scripts/era-bridge/objects/bank-guard-slots.mjs": {
-    "control": "vitest",
-    "evidence": "active dependency imported by scripts/era-bridge/banks.mjs:1 (blob b17c5ce5); direct Vitest import tests/quality/scripts-era-bridge-bank-slots.test.mjs:5 (blob 540c1c7e); already in covered-modules.mjs:44; proof of coverage separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/era-bridge/objects/bank-guard-slots.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/era-bridge/resources.mjs": {
+    "evidence": "src/scripts/era-bridge/resources.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/era-bridge/roster8/sulfide-source.mjs": {
     "control": "vitest",
@@ -3024,6 +3043,36 @@
   "src/scripts/dedupe-local-test-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-dedupe-assets.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/bridge-error.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-parsers.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/creature-animations.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-parsers.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/def-frame.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-def-frame.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/objects/bank-guard-slots.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-bank-slots.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/era-bridge/resources.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-era-bridge-parsers.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
