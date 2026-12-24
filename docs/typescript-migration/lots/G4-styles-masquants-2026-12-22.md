@@ -1020,3 +1020,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations locales :** types et inventaire verts. Vitest : 2 422 tests réussis et 2 échecs déjà connus sur ce Mac.
 - **Reste :** contrôle complet avec le vrai moteur. `web/town-building-menu.mjs` garde une attente fragile à la ligne 377 ; la corriger demande de rejouer la preuve `source127`. Les trois outils adaptés hors CI n’ont pas été rejoués.
 - **Prochaine action :** lire le contrôle complet, puis publier.
+
+### Publication du sixième lot, 24 décembre 2026
+
+- **Preuve :** contrôle complet `51515294257` vert au premier essai sur `9827f1bb`, vrai moteur compris.
+- **Reste :** septième lot confié à deux agents Claude, sur des fichiers séparés.
+- **Prochaine action :** vérifier Pages et un vrai démarrage, puis relire le septième lot.
