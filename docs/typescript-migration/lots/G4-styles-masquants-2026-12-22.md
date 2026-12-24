@@ -1782,7 +1782,7 @@ Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont �
 - **Règles d’écriture :** les textes sont dans `src/i18n/fr.json` et `en.json`, lus par `useTranslation`. Une clé inconnue est refusée par TypeScript.
 - **Outillage :** `tsconfig.ui.json`, tests `src/**/*.test.tsx`, stories, inventaire et couverture des fichiers `.ts` et `.tsx`, ESLint typé. 573 modules couverts.
 - **Validations :** 72 captures sur 72 identiques au pixel sous Chromium et WebKit, en français et en anglais, dans six tailles, avec zéro, deux et trente campagnes. Mêmes dimensions et styles calculés. Le parcours `campaign-catalogue-layout-e2e.mjs` passe sous les deux navigateurs.
-- **Contrôle des composants avant commit :** il demandait la bibliothèque commune à tout fichier `.tsx`. Il accepte maintenant trois cas sans balise HTML ni import MUI direct ou hors du jeu publié : une page ou un conteneur qui assemble nos composants, un fournisseur de contexte, et un fichier de test. Un bouton écrit à la main reste refusé.
+- **Contrôle des composants avant commit :** il demandait la bibliothèque commune à tout fichier `.tsx`. Il accepte maintenant trois cas sans balise HTML ni import MUI direct ou hors du jeu publié : une page ou un conteneur qui assemble nos composants, un fournisseur de contexte, et un fichier de test. Un bouton écrit à la main reste refusé. Les nouvelles constantes de ce script suivent la règle de nommage.
 - **Barre du bas :** elle n’est plus rendue sur cet écran, au lieu d’être masquée par CSS.
 - **Seul écart voulu :** la liste a le rôle `group`, nécessaire pour que son nom soit annoncé.
 - **Reste :** contrôle complet, pull request, puis attente de lancement, menu d’accueil et salon.
