@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "sourceCommit": "834b7821e632583e774b9daab96896f235ad93f4",
+  "sourceCommit": "5642cf2494583d85c287e1a5e7641348aed1ad29",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2989,
+    "files": 2991,
     "comments": 1108,
     "commentLines": 1315,
     "fullCommentOnlyLines": 1293,
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 639
     },
     "src": {
-      "files": 314,
+      "files": 316,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33

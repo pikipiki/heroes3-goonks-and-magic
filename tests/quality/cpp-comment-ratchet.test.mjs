@@ -90,3 +90,9 @@ it('only lets the committed baseline shrink against the base commit', () => {
   const smaller = JSON.stringify({ ...report, files: {} })
   expect(() => run({ previousText: smaller })).toThrow('may only shrink')
 })
+
+it('refuses a base commit whose baseline has no files', () => {
+  expect(() => run({ previousText: '{}' })).toThrow(
+    'Invalid C++ comment baseline at the base commit.',
+  )
+})

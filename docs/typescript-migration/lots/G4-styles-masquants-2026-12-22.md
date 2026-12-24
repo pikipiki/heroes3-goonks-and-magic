@@ -1422,3 +1422,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Limite connue :** trois comportements du recrutement ne sont vérifiés par aucun essai volontairement fautif : la mémorisation du défilement, l'appel à `useScreenComponents` et une condition du bouton d'achat.
 - **Reste :** le vrai moteur (`source127`), le lot 20 et le lot 22.
 - **Prochaine action :** réunir le lot 20, relire la réponse de DeepSeek pour le lot 22, puis lancer le contrôle complet.
+
+### Lot 22, scripts de contrôle du C++, 24 décembre 2026
+
+- **Delta :** `cpp-coverage-ratchet` et `cpp-comment-ratchet` viennent de sources TypeScript écrites par DeepSeek et relues avant et après par Claude. Aucun fichier servi ne change.
+- **Validations :** 24 013 et 20 502 comparaisons identiques à `22f27cc4`, couverture de 100 %, 16 tests ciblés verts, types verts.
+- **Correction de Claude :** la consigne envoyée à DeepSeek demandait d'annoter directement le résultat de `JSON.parse`, ce que la règle `no-unsafe-assignment` refuse. Les données lues partent maintenant de `unknown` et sont contrôlées. Seule différence voulue : une référence ou un export qui n'est pas un objet est refusé avec un message clair, au lieu d'une erreur interne ou d'un passage silencieux.
+- **Contrôle complet :** les lots 10 A, 15 à 17, 19 et 21 passent dans l'[exécution 51607929692](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51607929692), sur `5642cf24`. Ce lot 22 et le lot 20 attendent la publication suivante, sur la branche `quality/lot-20-20261224`.
+- **Prochaine action :** lire cette exécution, publier `5642cf24`, puis réunir le lot 20.

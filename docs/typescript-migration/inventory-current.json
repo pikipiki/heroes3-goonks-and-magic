@@ -936,10 +936,9 @@
     "role": "generated_reproducible"
   },
   "scripts/cpp-comment-ratchet.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:9 (explicit path); .github/workflows/cpp-quality-gate.yml:21 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/cpp-comment-ratchet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/cpp-comment-scan.mjs": {
     "evidence": "src/scripts/cpp-comment-scan.mts (pnpm --dir tests/quality run build:browser)",
@@ -947,10 +946,9 @@
     "role": "generated_reproducible"
   },
   "scripts/cpp-coverage-ratchet.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:14 (explicit path); .github/workflows/cpp-quality-gate.yml:26 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/cpp-coverage-ratchet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/cpp-quality-checks.mjs": {
     "control": "vitest",
@@ -2608,9 +2606,21 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/cpp-comment-ratchet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/cpp-comment-scan.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cpp-comment-scan.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/cpp-coverage-ratchet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },

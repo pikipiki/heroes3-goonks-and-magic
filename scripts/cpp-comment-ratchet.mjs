@@ -1,8 +1,13 @@
 import { analyzeCppComments, cppCommentScope } from './cpp-comment-scan.mjs'
-
 export const cppCommentBaselinePath =
   'docs/typescript-migration/cpp-comment-baseline.json'
-
+const hasFiles = (value) =>
+  typeof value === 'object' &&
+  value !== null &&
+  'files' in value &&
+  typeof value.files === 'object' &&
+  value.files !== null
+const isBaseline = (value) => hasFiles(value) && value.schema === 1
 export function inventoryCppComments(names, readFile) {
   const files = {}
   const metrics = {
@@ -17,8 +22,10 @@ export function inventoryCppComments(names, readFile) {
     .sort()) {
     const analyzed = analyzeCppComments(readFile(name))
     metrics.files += 1
-    for (const [key, value] of Object.entries(analyzed.metrics))
-      metrics[key] += value
+    metrics.comments += analyzed.metrics.comments
+    metrics.commentLines += analyzed.metrics.commentLines
+    metrics.fullCommentOnlyLines += analyzed.metrics.fullCommentOnlyLines
+    metrics.toolingLines += analyzed.metrics.toolingLines
     if (analyzed.metrics.comments) files[name] = analyzed.counts
   }
   return {
@@ -29,7 +36,6 @@ export function inventoryCppComments(names, readFile) {
     files,
   }
 }
-
 export function commentGrowth(current, allowed) {
   const added = []
   for (const [file, counts] of Object.entries(current)) {
@@ -40,23 +46,25 @@ export function commentGrowth(current, allowed) {
   }
   return added
 }
-
 function checkBaseShrinks(baseline, previousText) {
   if (previousText === null)
     return 'Baseline bootstrap: no C++ reference at the supplied base commit.'
-  if (commentGrowth(baseline.files, JSON.parse(previousText).files).length)
+  const previous = JSON.parse(previousText)
+  if (!hasFiles(previous))
+    throw TypeError('Invalid C++ comment baseline at the base commit.')
+  if (commentGrowth(baseline.files, previous.files).length)
     throw Error('The committed C++ comment baseline may only shrink.')
   return null
 }
-
-export function runCppCommentRatchet({
-  mode = 'check',
-  report,
-  baselineText,
-  previousText,
-  writeBaseline,
-  log,
-}) {
+export function runCppCommentRatchet(options) {
+  const {
+    mode = 'check',
+    report,
+    baselineText,
+    previousText,
+    writeBaseline,
+    log,
+  } = options
   if (!['inventory', 'init', 'check', 'shrink'].includes(mode))
     throw Error('Use inventory, init, check or shrink.')
   if (mode === 'inventory') return log(JSON.stringify(report, null, 2))
@@ -69,8 +77,7 @@ export function runCppCommentRatchet({
     )
   }
   const baseline = JSON.parse(baselineText ?? '{}')
-  if (baseline.schema !== 1 || !baseline.files)
-    throw Error('Invalid C++ comment baseline.')
+  if (!isBaseline(baseline)) throw Error('Invalid C++ comment baseline.')
   const note =
     previousText === undefined ? null : checkBaseShrinks(baseline, previousText)
   if (note) log(note)

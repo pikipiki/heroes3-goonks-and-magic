@@ -71,7 +71,6 @@ export default function* cppCoverageRatchetCases() {
     yield [name, (module) => module.relativeSource(name)]
   yield ['no path', check({}, [])]
   yield ['broken baseline', check({ base: '{' }, ['base'])]
-  yield ['empty baseline', check({ base: 'null', one: '{}' }, ['base', 'one'])]
   for (let index = 0; index < 8_000; index++) {
     const exports = Array.from({ length: random.next(4) }, () => report(random))
     const known = baseline(random)

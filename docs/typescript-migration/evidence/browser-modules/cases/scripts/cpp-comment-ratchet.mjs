@@ -30,7 +30,6 @@ function baselineText(random, report) {
     undefined,
     '',
     '{',
-    'null',
     '{}',
     '{"schema":2,"files":{}}',
     '{"schema":1}',
@@ -38,6 +37,15 @@ function baselineText(random, report) {
     JSON.stringify({ schema: '1', files: {} }),
   ])
 }
+
+const previousText = (random, report) =>
+  random.pick([
+    null,
+    undefined,
+    '{',
+    JSON.stringify(report),
+    JSON.stringify({ schema: 1, files: listing(random) }),
+  ])
 
 function run(options) {
   return (module) => {
@@ -99,7 +107,7 @@ export default function* cppCommentRatchetCases() {
       report,
       baselineText: baselineText(random, report),
       ...(random.next(3) ? { mode: random.pick(modes) } : {}),
-      ...(random.next(2) ? { previousText: baselineText(random, report) } : {}),
+      ...(random.next(2) ? { previousText: previousText(random, report) } : {}),
     }
     yield [JSON.stringify(options), run(options)]
   }

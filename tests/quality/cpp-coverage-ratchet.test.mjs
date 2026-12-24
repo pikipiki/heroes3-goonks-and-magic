@@ -68,3 +68,12 @@ it('reads the baseline and exports, then reports the result', () => {
     'FAIL C++ coverage lib/era/Other.h: 10.00 % < 80 %',
   )
 })
+
+it('refuses a baseline or an export that is not an object', () => {
+  const files = { empty: 'null', valid: '{}' }
+  const run = (paths) => runCoverageCheck(paths, (path) => files[path], console)
+  expect(() => run(['empty', 'valid'])).toThrow(
+    'Invalid C++ coverage baseline.',
+  )
+  expect(() => run(['valid', 'empty'])).toThrow('Invalid C++ coverage export.')
+})
