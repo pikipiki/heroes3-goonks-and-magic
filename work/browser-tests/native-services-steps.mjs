@@ -14,7 +14,7 @@ import { buildServicesMap } from './native-services-map.mjs'
 export const wood = 0
 export const gold = 6
 
-async function enableOption({ page, engine }, option) {
+export async function enableOption({ page, engine }, option) {
   const choice = page.getByRole('radiogroup', { name: option, exact: true })
   const radio = choice.getByRole('radio', { name: 'On', exact: true })
   const before = engine.current().wogOptions

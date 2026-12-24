@@ -8974,6 +8974,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/war-machine-fleet-start-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/weekly-roster-state-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",

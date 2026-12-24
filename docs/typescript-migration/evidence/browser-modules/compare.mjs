@@ -71,11 +71,12 @@ function prepareCandidate() {
   cpSync(sides.before, sides.after, { recursive: true })
   for (const name of new Set([...extended, ...names]))
     cpSync(join(candidate, pathOf(name)), join(sides.after, pathOf(name)))
-  cpSync(join(candidate, 'web'), join(sides.after, 'web'), {
-    recursive: true,
-    force: false,
-    filter: (path) => !extname(path) || path.endsWith('.mjs'),
-  })
+  for (const folder of ['web', 'scripts/era-bridge'])
+    cpSync(join(candidate, folder), join(sides.after, folder), {
+      recursive: true,
+      force: false,
+      filter: (path) => !extname(path) || path.endsWith('.mjs'),
+    })
 }
 
 const addressOf = (side, name) =>

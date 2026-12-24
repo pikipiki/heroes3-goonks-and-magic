@@ -1503,3 +1503,18 @@ Lot 27 préparé pour DeepSeek : `scripts/era-bridge/resources`, `def-frame` et 
 Lot 20 réuni (`game-menu`, `town-building-menu`, `dialog-presentation`, 24 fichiers servis). Les types décrits par deux agents sont accordés sur les modules convertis. Dix-huit comparaisons avec `22f27cc4` rejouées après la fusion, toutes égales, dont les cas qui partagent l’horloge des dialogues.
 
 Lot 27 : `scripts/era-bridge/resources`, `def-frame` et `objects/bank-guard-slots` écrits par DeepSeek (exécution privée 51625629788, coupée par son délai de 12 minutes après les trois réponses réglées), relus et corrigés par Claude : une conversion forcée retirée, une fonction découpée, l’argument facultatif rétabli. 62 970 comparaisons égales, couverture à 100 %, 44 essais Vitest et 10 essais Node réussis. `.gitattributes` demande à GitHub de replier les fichiers écrits par un programme.
+
+### 24 décembre 2026 : moteur 0.4.334, départ avec plusieurs machines de guerre
+
+- **Défaut :** avec l'option WoG « Plusieurs exemplaires de machines de guerre », la partie restait sur « Chargement de l'aventure… » quand la carte n'avait au départ ni ville vendant des machines, ni fabrique. C'était le cas de « Goonks — Trésors de WoG » et de « Dogs Of War ».
+- **Cause :** `refill` envoyait un état vide au premier jour. Le moteur refuse un état qui n'est pas un objet et lève une exception.
+- **Correction :** `EraWarMachineFleetRuntime.h` n'envoie rien quand il n'y a aucun stock. `stock` donne alors la valeur par défaut. Compilation native, sans Docker.
+- **Archive :** seuls `vcmiclient.wasm` et `vcmiclient.js` changent par rapport au 0.4.333.
+- **Preuves :** `war-machine-fleet-start-native-e2e.mjs` échoue avec le 0.4.333 et passe avec le 0.4.334 dans Chromium. Il passe aussi dans WebKit. Les deux cartes s'ouvrent aussi avec les 92 options activées. `pnpm test` : 983 réussis, 55 ignorés, aucun échec.
+- **Migration :** aucun module TypeScript modifié, les lots en cours gardent leur position.
+- **Réunion :** `c8d6ba76` puis `21b14daa` fusionnés, sans changement du moteur.
+- **Validations :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51616271914) sur `87e5d638`.
+- **Reste :** publication Pages et vrai démarrage en ligne.
+- **Prochaine action :** vérifier le moteur servi, puis reprendre les lots 20, 23 et 24.
+
+Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 20, 24 et 27. Le comparateur copie aussi les modules nés d’un découpage dans `scripts/era-bridge`.
