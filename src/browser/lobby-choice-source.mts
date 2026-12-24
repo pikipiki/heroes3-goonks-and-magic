@@ -57,7 +57,7 @@ export type ChangeChoice = (select: HTMLSelectElement, value: string) => void
 
 const writtenTexts = new WeakMap<Element, string>()
 
-export const elementIn = <Kind extends Element>(
+export const elementIn = <Kind extends Element = HTMLElement>(
   parent: Element,
   selector: string,
 ) => required(parent.querySelector<Kind>(selector), `lobby ${selector}`)

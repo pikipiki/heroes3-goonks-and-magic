@@ -66,6 +66,17 @@ it('ignores other keys in a tab group', async () => {
   expect(second.tabIndex).toBe(-1)
 })
 
+it('leaves tabs already owned by Material UI unchanged', () => {
+  const owner = document.createElement('div')
+  owner.className = 'MuiTabs-root'
+  owner.innerHTML = '<div><button aria-pressed="true">One</button></div>'
+  document.body.append(owner)
+  const [group] = owner.children
+  useTabs(group, 'button')
+  expect(group.hasAttribute('role')).toBe(false)
+  expect(named('One').classList.contains('ui-tab')).toBe(false)
+})
+
 it('keeps the Mithril action in the navigation while the overlap lasts', () => {
   const app = document.createElement('div')
   app.dataset.mode = 'map'

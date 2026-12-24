@@ -109,6 +109,12 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `exchange-receipts` : une fenêtre de garnison répond à une question du serveur par son bouton OK. L’action 1 appuie dessus et envoie la réponse. L’action 93 ferme la fenêtre sans répondre, et le joueur reste bloqué.
 - `army-panel` : choisir ou scinder une troupe ne change jamais la taille ni la place des cases.
 - `recruitment-families` : le point de la liste reste le même quand une rotation change la hauteur des lignes. En portrait, deux familles entières restent visibles, quelles que soient la faction et la barre du navigateur. Le portrait s’adapte à la place restante.
+- `ui/contracts` : les actions générales appartiennent à une barre d’actions. Les onglets, les choix, les quantités et les actions d’une ligne restent près de leur contenu. Chaque adaptateur déclare les vraies limites de son écran, et les commandes restent aux gestionnaires natifs.
+- `ui/navigation` : la commande d’échange reste disponible dans le menu MUI entre deux états natifs. L’y ranger ne doit pas faire déplier la barre au rafraîchissement suivant.
+- `ui/scroll-anchor` : la vue d’un formulaire reste stable quand ses disponibilités ou ses messages changent. Le focus tactile natif peut déplacer la liste après l’événement, surtout avec WebKit. Glisser ou tourner la molette annule l’ancrage, et aucun geste de défilement n’est bloqué.
+- `ui/battle-controls` : les commandes gardent leurs gestionnaires natifs. Les actions secondaires utilisent le même menu « Plus » que les autres barres compactes.
+- `town-building-summary` : les cartes de bâtiments partagent des libellés de fonction, jamais des extraits de description.
+- `tavern-portraits` : la boîte CSS du portrait ne change pas. Seule la surface de dessin suit la densité de l’écran.
 
 ## Hors de ce lot
 

@@ -109,13 +109,7 @@ it('mounts, re-mounts and restores native viewport nodes cleanly', () => {
   expect(nullViewport.element).toBeUndefined()
 })
 
-it('captures, restores and cancels scroll anchors on pointer, touch, wheel and keyboard input', async () => {
-  const frames = []
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
-    frames.push(callback)
-    return frames.length
-  })
-
+function tallScroller() {
   const scroller = document.createElement('div')
   scroller.style.overflowY = 'auto'
   Object.defineProperty(scroller, 'scrollHeight', {
@@ -130,6 +124,17 @@ it('captures, restores and cancels scroll anchors on pointer, touch, wheel and k
     configurable: true,
     value: 300,
   })
+  return scroller
+}
+
+it('captures, restores and cancels scroll anchors on pointer, touch, wheel and keyboard input', async () => {
+  const frames = []
+  vi.stubGlobal('requestAnimationFrame', (callback) => {
+    frames.push(callback)
+    return frames.length
+  })
+
+  const scroller = tallScroller()
   scroller.scrollTop = 120
   scroller.scrollLeft = 10
 
@@ -178,8 +183,13 @@ it('captures, restores and cancels scroll anchors on pointer, touch, wheel and k
     coords: { clientX: 12, clientY: 12 },
   })
   expect(drift(0)).toBe(120)
-  moveTouches(root, [{ clientX: 50, clientY: 50 }])
-  expect(drift(40)).toBe(40)
+  for (const [touches, position] of [
+    [[], 120],
+    [[{ clientX: 50, clientY: 50 }], 40],
+  ]) {
+    moveTouches(root, touches)
+    expect(drift(40)).toBe(position)
+  }
   expect(settle()).toBe(40)
 
   anchor.begin()

@@ -1,6 +1,9 @@
 import type { RadarModel } from './radar-runtime.mjs'
 
 export * from './components.mjs'
+export { useBattleControls } from './battle-controls.mjs'
+export { setClickHandler } from './controls.mjs'
+export { useKingdomChrome } from './kingdom-chrome.mjs'
 
 export interface MaterialField {
   readonly element: HTMLElement
@@ -46,15 +49,6 @@ export interface MaterialSelects {
   readonly close: () => void
 }
 
-export interface RadioChoice {
-  readonly value: string
-  readonly label: string
-  readonly iconSrc?: string | undefined
-  readonly attributes?: string
-  readonly disabled?: boolean
-  readonly checked?: boolean
-}
-
 export interface Chip {
   readonly label: string
   readonly tone?: string
@@ -79,16 +73,6 @@ export declare function renderMarkup(
 ): void
 export declare function restoreMovedActions(root: Element): void
 export declare function detachUIPanel(panel: ChildNode, owner: Node): void
-export declare function setClickHandler(
-  node: Element,
-  handler: ((event: MouseEvent) => unknown) | null,
-): void
-export declare function radioChoicesMarkup(options: {
-  readonly name: string
-  readonly label?: string
-  readonly className?: string
-  readonly choices?: readonly RadioChoice[]
-}): string
 export declare function createMaterialSelects(root: Element): MaterialSelects
 export declare function chipMarkup(chip: Chip): string
 export declare function statComparisonMarkup(options: {

@@ -1422,3 +1422,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Limite connue :** trois comportements du recrutement ne sont vérifiés par aucun essai volontairement fautif : la mémorisation du défilement, l'appel à `useScreenComponents` et une condition du bouton d'achat.
 - **Reste :** le vrai moteur (`source127`), le lot 20 et le lot 22.
 - **Prochaine action :** réunir le lot 20, relire la réponse de DeepSeek pour le lot 22, puis lancer le contrôle complet.
+
+### Socle des composants natifs, 24 décembre 2026
+
+- **Delta :** huit modules du lot 24 viennent de sources TypeScript, avec sept petits modules servis en plus. 474 modules couverts, et `pages.yml` attend maintenant ce nombre.
+- **Validations :** comparaisons avec `5642cf24` identiques, couverture de 100 %, types et lint verts, quatorze parcours verts dans Chromium et WebKit. Détails et limites dans la [fiche P04-y](P04-y-2026-12-24.md).
+- **Reste :** empreintes à lier après revue, `source127`, contrôle complet et iPhone.
+- **Prochaine action :** finir les fautes volontaires et la suite entière, puis relire la branche.
