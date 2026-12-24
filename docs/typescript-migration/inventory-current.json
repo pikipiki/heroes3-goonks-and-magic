@@ -8780,5 +8780,10 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
     "owner": "native-bridge",
     "role": "active_source"
+  },
+  "docs/typescript-migration/evidence/browser-modules/creature-view-scenes.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-x-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
   }
 }

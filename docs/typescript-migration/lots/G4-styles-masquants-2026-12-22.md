@@ -1429,3 +1429,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 1 018 contrôles identiques à `22f27cc4`, couverture de 100 %, types et lint verts. Parcours Chromium et WebKit verts, 32 captures sans pixel différent. Voir [P04-x](P04-x-2026-12-24.md).
 - **Reste :** défauts volontaires de `creature-presentation`, quatre empreintes à lier, contrôle complet GitHub, vrai moteur et iPhone.
 - **Prochaine action :** relire `quality/agent-lot23-20261224`, lier les empreintes, la réunir, puis lancer le contrôle complet avec `source127`.
+
+### 24 décembre 2026 : P04-x, scènes ciblées et défauts volontaires
+
+- **Delta :** 36 suites de comparaison de plus pour la fiche de créature : combat, achat et galerie du fort. Aucun code servi ne change.
+- **Validations :** 2 556 tests Vitest réussis sur 2 556, types et lint complets verts. `creature-detail-tabs` et `hero-exchange` restent identiques à `22f27cc4`. 737 défauts volontaires sur 817 détectés pour la fiche.
+- **Reste :** 80 défauts volontaires à trier, `compare.mjs` à rejouer avec les nouvelles scènes, quatre empreintes à lier, contrôle complet GitHub, vrai moteur et iPhone.
+- **Prochaine action :** réunir `quality/agent-lot23-20261224`, puis lancer le contrôle complet avec `source127`.

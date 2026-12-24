@@ -3,6 +3,7 @@ import {
   createCreature,
   createView,
 } from '../creature-view-inputs.mjs'
+import { scenes } from '../creature-view-scenes.mjs'
 import { describe, releaseScreen, send, series, speak } from '../dom-inputs.mjs'
 import { createRandom } from '../inputs.mjs'
 import {
@@ -30,6 +31,8 @@ class LoadedImage extends QuietImage {
   complete = true
   naturalWidth = 10
 }
+
+const everyday = { view: createView, change: changeView, steps: () => [] }
 
 const createGlobals = ({ next, pick }, frames) => ({
   ...frames.values,
@@ -70,9 +73,9 @@ const canvasState = (canvas) => [
   canvas._hallPaint?.slice(1).map((value) => value?.name ?? value),
 ]
 
-function createEngine(random, journal) {
+function createEngine(random, journal, { view, change }) {
   const engine = {
-    state: createView(random),
+    state: view(random),
     view: null,
     update(state) {
       engine.state = state
@@ -84,13 +87,13 @@ function createEngine(random, journal) {
     },
     command(...request) {
       journal.push(['command', ...request])
-      if (!random.next(6)) engine.update(changeView(random, engine.state))
+      if (!random.next(6)) engine.update(change(random, engine.state))
     },
   }
   return engine
 }
 
-function createSteps(random, { stage, engine, journal }) {
+function createSteps(random, { stage, engine, journal, scene }) {
   const { next, pick } = random
   const all = (selector) => [...stage.querySelectorAll(selector)]
   const press = (selector) => {
@@ -111,7 +114,10 @@ function createSteps(random, { stage, engine, journal }) {
     }
   }
   const repeat = () => engine.update(structuredClone(engine.state))
-  const change = () => engine.update(changeView(random, engine.state))
+  const change = () => engine.update(scene.change(random, engine.state))
+  const special = scene.steps({ random, stage, all, press, paint })
+  if (scene !== everyday)
+    return [repeat, change, change, paint, ...special, ...special]
   return [
     repeat,
     ...Array(4).fill(change),
@@ -175,18 +181,25 @@ function forgetFocus() {
   button.remove()
 }
 
-async function play(module, seed, address) {
+async function play(module, seed, address, scene = everyday) {
   const random = createRandom(seed)
   const frames = createFrames()
   forgetFocus()
   speak(random)
-  const restore = stubGlobals(createGlobals(random, frames))
+  const values = createGlobals(random, frames)
+  if (scene.isReady)
+    Object.assign(values, {
+      devicePixelRatio: 1,
+      goonkPortraitAtlas: { name: 'portraits' },
+      goonkPortraitVersion: 1,
+    })
+  const restore = stubGlobals(values)
   try {
     return await playScreen(
       page,
       async ({ stage, journal }) => {
         const [root] = stage.children
-        const engine = createEngine(random, journal)
+        const engine = createEngine(random, journal, scene)
         root.addEventListener('goonk-recruit-all', ({ type }) =>
           journal.push(type),
         )
@@ -196,7 +209,12 @@ async function play(module, seed, address) {
           pointer: (point, button) => journal.push(['pointer', point, button]),
           openBuildings: (...request) => journal.push(['open', ...request]),
         })
-        const steps = createSteps(random, { stage, engine, journal })
+        const steps = createSteps(random, {
+          stage,
+          engine,
+          journal,
+          scene,
+        })
         const note = () =>
           journal.push(
             describe(stage),
@@ -234,4 +252,10 @@ function adviceCheck(module) {
 export default function* creaturePresentationCases() {
   yield ['recruitment advice', adviceCheck]
   yield* series(160, (...values) => withoutFocusRing(() => play(...values)))
+  const names = Object.keys(scenes)
+  for (const [label, action] of series(36, (module, seed, address) => {
+    const scene = scenes[names[seed % names.length]]
+    return withoutFocusRing(() => play(module, seed, address, scene))
+  }))
+    yield [`scene ${label}`, action]
 }
