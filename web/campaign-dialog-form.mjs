@@ -1,12 +1,13 @@
+export {
+  sendCampaignDialogDraft,
+  sendCampaignDialogReply,
+} from './engine/engine-texts.mjs'
 import { campaignMediaPicture } from './campaign-media.mjs'
 import { plainGameText } from './game-text.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createUIField } from './ui/material-components.mjs'
 const iconSize = 96
-const largestInteger = 2147483647
-const smallestInteger = -2147483648
-const textLimit = 2048
 export function campaignDialogDraft(model) {
   return {
     queryId: model.queryId,
@@ -150,35 +151,4 @@ export function renderCampaignDialogForm(
   if (pictures.childElementCount) form.append(pictures)
   if (model.choices?.length) form.append(createChoices(context, model.choices))
   return form
-}
-const isInteger = (value, lowest) =>
-  Number.isInteger(value) && value >= lowest && value <= largestInteger
-const isValidAnswer = ({ queryId, selection, text }) =>
-  isInteger(queryId, 0) &&
-  isInteger(selection, smallestInteger) &&
-  typeof text === 'string' &&
-  !text.includes('\0')
-function sendAnswer(answer, engine, send) {
-  if (!isValidAnswer(answer)) return false
-  const { queryId, selection, text } = answer
-  const bytes = new TextEncoder().encode(text)
-  if (bytes.length > textLimit) return false
-  const pointer = engine._malloc(bytes.length + 1)
-  if (!pointer) return false
-  try {
-    engine.HEAPU8.set(bytes, pointer)
-    engine.HEAPU8[pointer + bytes.length] = 0
-    send(queryId, selection, pointer)
-    return true
-  } finally {
-    engine._free(pointer)
-  }
-}
-export function sendCampaignDialogReply(answer, engine = window.Module) {
-  if (!engine?._vcmiMobileCampaignReply) return false
-  return sendAnswer(answer, engine, engine._vcmiMobileCampaignReply)
-}
-export function sendCampaignDialogDraft(answer, engine = window.Module) {
-  if (!engine?._vcmiMobileCampaignDraft) return false
-  return sendAnswer(answer, engine, engine._vcmiMobileCampaignDraft)
 }

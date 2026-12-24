@@ -1,3 +1,4 @@
+import { resizeCanvas } from './engine/engine-gate.mjs'
 const narrowOrTouch = '(max-width: 960px), (pointer: coarse)'
 const configured = new WeakSet()
 export function isMobileLayout(win = window) {
@@ -11,7 +12,7 @@ export function isMobileLayout(win = window) {
 }
 function redrawEngine() {
   try {
-    window.Module?._vcmiOnCanvasResize?.()
+    resizeCanvas()
   } catch {
     return
   }

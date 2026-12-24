@@ -1767,6 +1767,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/engine-gate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-gate.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/engine-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-gate.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/engine-texts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-gate.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/game-orders.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -3933,6 +3951,11 @@
   },
   "tests/quality/download-fetch.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/engine-gate.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7071,6 +7094,21 @@
   },
   "web/engine/battle-orders.mjs": {
     "evidence": "src/browser/engine/battle-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/engine-gate.mjs": {
+    "evidence": "src/browser/engine/engine-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/engine-state.mjs": {
+    "evidence": "src/browser/engine/engine-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/engine-texts.mjs": {
+    "evidence": "src/browser/engine/engine-texts.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

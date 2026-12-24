@@ -1594,3 +1594,11 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 82 tests couvrent les six fichiers à 100 %. L’un d’eux vérifie que chaque numéro est lu par `MobileBridge.cpp`. Dans `mobile.mjs`, remettre les numéros à la place des noms redonne l’ancien fichier à l’octet près. Types stricts verts, 1 080 liaisons bonnes comme sur `main`.
 - **Reste :** lire les 34 comparaisons avec `22f27cc4`, lancées sur le serveur de test, puis le contrôle complet GitHub. `hill-fort` garde sa propre fonction native.
 - **Prochaine action :** réunir la réception de l’état du jeu dans un seul module.
+
+### Porte du moteur, 24 décembre 2026
+
+- **Delta :** `engine-state` reçoit l’état du jeu, `engine-gate` envoie les ordres et les gestes, `engine-texts` prête la mémoire du moteur pour les textes. Quinze modules TypeScript et `mobile.mjs` passent par eux. ESLint refuse `goonk-state` et les fonctions `_vcmi…` hors du dossier `engine`, avec la seule exception de `troop-deployment.mjs`.
+- **Différence volontaire :** l’ordre 95 du combat vertical part avec ses trois zéros finaux, comme tous les autres. Le moteur recevait déjà zéro à la place de ces valeurs absentes. Trois tests décrivent cet appel complet.
+- **Validations :** les neuf fichiers du dossier sont couverts à 100 % par 109 tests. Les quatorze modules comparés avec `22f27cc4` sont identiques. Types stricts et règles verts.
+- **Reste :** les variables globales `goonk…`, puis Vitest complet et le contrôle GitHub avec cette branche. `scripts/page.mjs` lit encore `goonk-state` pour la page d’ordinateur.
+- **Prochaine action :** réunir cette branche après la publication des lots 20 à 29.

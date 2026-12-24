@@ -32,6 +32,20 @@ it.each([
   expect(await violations(source, 'mts')).toEqual(['no-restricted-syntax']);
 });
 
+it.each([
+  'window.Module?._vcmiMobileEnable?.(display);',
+  "window.addEventListener('goonk-state', receive);",
+  "window.removeEventListener('goonk-state', receive);",
+  "window.dispatchEvent(new CustomEvent('goonk-state'));",
+])('keeps engine access in its folder: %s', async (source) => {
+  const report = async (filePath) => {
+    const [{messages}] = await eslint.lintText(source, {filePath});
+    return messages.map(({ruleId}) => ruleId);
+  };
+  expect(await report('web/quality-probe.mjs')).toEqual(['no-restricted-syntax']);
+  expect(await report('web/engine/quality-probe.mjs')).toEqual([]);
+});
+
 it('allows named engine orders', async () => {
   expect(await violations('creatureOrders.inspect(command, creature); command(orderCodes.cancel);', 'mts')).toEqual([]);
 });

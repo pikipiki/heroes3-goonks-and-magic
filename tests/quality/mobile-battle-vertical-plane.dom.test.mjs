@@ -154,7 +154,7 @@ it('waits for the native battle planes before accepting targets on the vertical 
   command.mockClear()
   canvas.fillRect.mockClear()
   await player.press('Changer la vue du combat')
-  expect(command).toHaveBeenLastCalledWith(95, 1, 0)
+  expect(command).toHaveBeenLastCalledWith(95, 1, 0, 0, 0, 0)
   expect(root.dataset.verticalBattle).toBe('true')
 
   const project = verticalBattleGeometry(width, height).project

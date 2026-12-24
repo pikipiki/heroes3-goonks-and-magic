@@ -81,7 +81,6 @@
   "src/browser/mobile-layout.mts": 7,
   "src/browser/mobile-render.mts": 2,
   "src/browser/online-lobby.mts": 1,
-  "src/browser/online-login.mts": 1,
   "src/browser/online-room-entry.mts": 1,
   "src/browser/online-scenario-list.mts": 1,
   "src/browser/recruitment-families.mts": 2,

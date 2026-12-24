@@ -1,15 +1,16 @@
+import { canSendOrders, sendOrder } from './engine/engine-gate.mjs'
 import { gameOrders } from './engine/game-orders.mjs'
 import { cheatCodes } from './cheat-codes.mjs'
 import { newGameMarkup } from './game-menu-markup.mjs'
 import { turnAlertsMessage } from './game-menu-messages.mjs'
-import { blocksStorage, sendMenuCommand } from './game-menu-model.mjs'
+import { blocksStorage } from './game-menu-model.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
 import { uiText } from './ui/primitives.mjs'
 export const mutedKey = 'heroes-goonk.audio-muted'
 function applyCheat({ status }, cheatId) {
   const cheat = cheatCodes.find((entry) => entry.id === cheatId)
   if (!cheat) return
-  gameOrders.useCheat(sendMenuCommand, cheat.id)
+  gameOrders.useCheat(sendOrder, cheat.id)
   status.textContent = `Code envoyé au moteur : ${cheat.code}`
 }
 function goBack({ dialog, content, pages }) {
@@ -39,11 +40,11 @@ function askNewGame({ content, pages, progress }) {
 }
 function startNewGame({ progress, getState }, button) {
   if (progress.newGame || !getState().day) return
-  if (!window.Module?._vcmiMobileCommand) return
+  if (!canSendOrders()) return
   progress.newGame = true
   button.disabled = true
   button.setAttribute('aria-busy', 'true')
-  gameOrders.leaveGame(sendMenuCommand)
+  gameOrders.leaveGame(sendOrder)
 }
 function toggleAlerts({ status, pages, alerts }) {
   const change = alerts.toggle()
@@ -61,7 +62,7 @@ function rememberMuted(muted) {
 async function resumeSound({ status, sound, audio }) {
   const running = await audio.resume({ repair: true })
   if (sound.muted) return
-  if (running) gameOrders.playSoundSample(sendMenuCommand)
+  if (running) gameOrders.playSoundSample(sendOrder)
   status.textContent = running
     ? 'Son réactivé.'
     : 'Coupe puis réactive le son pour relancer l’audio.'
@@ -72,7 +73,7 @@ function toggleSound(parts) {
   sound.muted = muted
   sound.pending = muted
   rememberMuted(muted)
-  gameOrders.setSoundMuted(sendMenuCommand, muted)
+  gameOrders.setSoundMuted(sendOrder, muted)
   if (!muted) void resumeSound(parts)
   audio.observe()
   pages.render()

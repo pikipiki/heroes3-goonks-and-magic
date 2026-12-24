@@ -1,4 +1,6 @@
-import { orderCodes } from './engine/order-codes.mjs'
+import { watchState } from './engine/engine-state.mjs'
+import { sendOrder } from './engine/engine-gate.mjs'
+import { gameOrders } from './engine/game-orders.mjs'
 const isRecord = (value) => typeof value === 'object' && value !== null
 const isAccepted = (value) =>
   isRecord(value) &&
@@ -82,15 +84,7 @@ export function createAutosave({
 }
 export function installAutosave() {
   const controller = createAutosave({
-    request: (saveId) =>
-      window.Module?._vcmiMobileCommand?.(
-        orderCodes.saveGame,
-        saveId,
-        0,
-        0,
-        0,
-        0,
-      ),
+    request: (saveId) => gameOrders.save(sendOrder, saveId),
     onStatus(value) {
       window.goonkAutosaveStatus = value
       window.dispatchEvent(
@@ -98,7 +92,9 @@ export function installAutosave() {
       )
     },
   })
-  listenFor('goonk-state', isRecord, (state) => controller.update(state))
+  watchState((state) => {
+    if (isRecord(state)) controller.update(state)
+  })
   listenFor('goonk-autosave-accepted', isAccepted, (answer) =>
     controller.accepted(answer),
   )

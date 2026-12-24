@@ -1,3 +1,5 @@
+import {enableDisplay,panMap,sendOrder,sendPointer} from './engine/engine-gate.mjs';
+import {watchState} from './engine/engine-state.mjs';
 import {orderCodes} from './engine/order-codes.mjs';
 import {buttonContentMarkup} from './ui/primitives.mjs';
 import {createRootSize} from './root-size.mjs';
@@ -160,7 +162,7 @@ function mount(){
  const launch=createMenuLaunch({onChange:value=>{if(value?.failed)feedback.clear();renderLaunch(value);}});setInterval(()=>{if(!document.hidden)launch.tick();},500);
  let pendingTownConstruction=null,newTownBuilding=null;
  const clearNewBuilding=()=>{newTownBuilding=null;portraitTown.highlight(null);};
- const command=(a,b=0,c=0,d=0,e=0,f=0)=>{if(a===orderCodes.constructBuilding&&state.mode==='town')pendingTownConstruction={town:state.armyTownId,id:b,until:Date.now()+10000};if(a===orderCodes.cancel&&state.mode==='town')clearNewBuilding();if(!launch.begin(a,state.mode))return;feedback.begin(a,state);if(opensMobileWindow(a,b))heroTransition.begin(state.mode);window.Module?._vcmiMobileCommand?.(a,b,c,d,e,f);};
+ const command=(a,b=0,c=0,d=0,e=0,f=0)=>{if(a===orderCodes.constructBuilding&&state.mode==='town')pendingTownConstruction={town:state.armyTownId,id:b,until:Date.now()+10000};if(a===orderCodes.cancel&&state.mode==='town')clearNewBuilding();if(!launch.begin(a,state.mode))return;feedback.begin(a,state);if(opensMobileWindow(a,b))heroTransition.begin(state.mode);sendOrder(a,b,c,d,e,f);};
  const autocombat=createBattleAutocombat({command,onChange:value=>{pendingAuto=value;renderBattlePanel();controls();},onError:message=>notify(message)});
  const battleStance=action=>{
   if(!battleCapabilities(effectiveBattle()).combatReady||!Number.isInteger(state.activeStack)||(action===orderCodes.waitInBattle&&state.canWait===false))return;
@@ -171,7 +173,6 @@ function mount(){
  let noticeEnd=Infinity;
  setInterval(()=>{spellRecovery.update(state);autocombat.update(state);if(Date.now()>=noticeEnd)toastMount.hide();},250);
  const cancelSpell=(action=null,value=0)=>{selectedPoint=null;battleMove=false;if(sheetKind)closeSheet();return spellRecovery.request(state,action,value);};
- const sendPointer=(point,action)=>window.Module?._vcmiMobilePointer?.(point.x,point.y,action);
  let openPopup=null;
  const pointer=(point,action=0)=>{
   if(action===3&&point!==openPopup)return;
@@ -181,14 +182,14 @@ function mount(){
   sendPointer(point,action);
  };
  const touches=protectTouchClicks(root,{context:()=>state.mode+':'+sheetKind+':'+state.heroId+':'+state.activeStack});
- const mapPan=createMapPan(d=>window.Module?._vcmiMobilePan?.(d.x,d.y));
+ const mapPan=createMapPan(panMap);
  const notify=(text,duration=2800)=>{toastMount.show();toast.textContent=text;noticeEnd=Date.now()+duration;};
  window.addEventListener('goonk-notice',event=>{notify(event.detail,Infinity);});
  const director=createBattleDirector(),cameraMotion=matchMedia('(prefers-reduced-motion: reduce)');let battleDetailScale=1,battleSession=false;
  let portraitVertical=false,verticalCommand=false,verticalGeometry=null;
  const verticalActive=()=>state.mode==='battle'&&rootSize.width<rootSize.height&&portraitVertical;
  const orientedBattleView=()=>rootSize.width<rootSize.height?'whole':battleView;
- const syncVertical=()=>{const active=verticalActive();if(active!==verticalCommand){verticalCommand=active;window.Module?._vcmiMobileCommand?.(orderCodes.setVerticalBattle,active?1:0,0);}if(root.dataset.verticalBattle!==String(active))root.dataset.verticalBattle=String(active);if(!active)verticalGeometry=null;};
+ const syncVertical=()=>{const active=verticalActive();if(active!==verticalCommand){verticalCommand=active;sendOrder(orderCodes.setVerticalBattle,active?1:0,0);}if(root.dataset.verticalBattle!==String(active))root.dataset.verticalBattle=String(active);if(!active)verticalGeometry=null;};
  const dualBattle=createBattleDualView({root,scene,getState:effectiveBattle,getView:()=>verticalActive()?'vertical':orientedBattleView(),onFocus:(point,unit)=>{
   if(sheetKind)return;
   const target=unit?{x:unit.x,y:unit.y}:point;
@@ -408,12 +409,11 @@ function mount(){
  const townBuildings=createTownBuildingMenu({body,getState:()=>state,asset,canOpen:route=>state.mode===(route?'fort':'town')&&!sheetKind,
   openSheet,closeSheet,command,notify});
  const heroTransition=createHeroTransition(update,{ready:next=>portraitTown.prepare(next,townPortraitEnabled)&&creaturePreviewsReady(next,window.goonkCreaturePreviewRects)});
- window.addEventListener('goonk-state',event=>{
-  const next=event.detail;
+ watchState(next=>{
   if(next.mode==='town')townBuildings.warm(next);else if(next.mode!=='fort')townBuildings.cancel(['menu','lobby','load'].includes(next.mode));
   heroTransition.receive(next,state.mode);
  });
- const enable=()=>{if(window.Module?._vcmiMobileEnable){window.Module._vcmiMobileEnable(1);return true;}return false;};
+ const enable=()=>enableDisplay(1);
  const ready=setInterval(()=>{enable();if(window.goonkMobileState)clearInterval(ready);},250);
  function syncScene(){
   const needed=root.dataset.uiLoading==='true'||!['menu','lobby','load','campaign'].includes(state.mode);

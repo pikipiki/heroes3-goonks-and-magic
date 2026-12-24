@@ -13,6 +13,7 @@ export const gameOrders = Object.freeze({
   openSavedGames: (send: SendOrder) => send(orderCodes.openSavedGames),
   chooseSave: (send: SendOrder, index: number) =>
     send(orderCodes.chooseSave, index),
+  save: (send: SendOrder, saveId: number) => send(orderCodes.saveGame, saveId),
   leaveGame: (send: SendOrder) => send(orderCodes.leaveGame),
   useCheat: (send: SendOrder, cheatId: number) =>
     send(orderCodes.useCheat, cheatId),

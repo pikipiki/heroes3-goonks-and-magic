@@ -10,6 +10,3 @@ export const pageTitles = {
 }
 export const blocksStorage = ({ mode }) =>
   mode === 'battle' || mode === 'dialog'
-export function sendMenuCommand(action, value = 0, preview = 0) {
-  window.Module?._vcmiMobileCommand?.(action, value, preview, 0, 0, 0)
-}

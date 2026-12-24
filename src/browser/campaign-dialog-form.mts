@@ -1,3 +1,7 @@
+export {
+  sendCampaignDialogDraft,
+  sendCampaignDialogReply,
+} from './engine/engine-texts.mjs'
 import type { DialogRect } from './dialog-state.mjs'
 import {
   campaignMediaPicture,
@@ -55,28 +59,7 @@ interface FormContext {
   readonly saveDraft: () => void
 }
 
-type SendAnswer = (queryId: number, selection: number, text: number) => void
-
-interface CampaignMemory {
-  readonly HEAPU8: Uint8Array
-  readonly _malloc: (size: number) => number
-  readonly _free: (pointer: number) => void
-}
-
-export type CampaignModule =
-  | (CampaignMemory & {
-      readonly _vcmiMobileCampaignReply?: SendAnswer
-      readonly _vcmiMobileCampaignDraft?: SendAnswer
-    })
-  | {
-      readonly _vcmiMobileCampaignReply?: undefined
-      readonly _vcmiMobileCampaignDraft?: undefined
-    }
-
 const iconSize = 96
-const largestInteger = 2147483647
-const smallestInteger = -2147483648
-const textLimit = 2048
 
 export function campaignDialogDraft(model: CampaignDialogModel): CampaignDraft {
   return {
@@ -238,50 +221,4 @@ export function renderCampaignDialogForm(
   if (pictures.childElementCount) form.append(pictures)
   if (model.choices?.length) form.append(createChoices(context, model.choices))
   return form
-}
-
-const isInteger = (value: number, lowest: number) =>
-  Number.isInteger(value) && value >= lowest && value <= largestInteger
-
-const isValidAnswer = ({ queryId, selection, text }: CampaignDraft) =>
-  isInteger(queryId, 0) &&
-  isInteger(selection, smallestInteger) &&
-  typeof text === 'string' &&
-  !text.includes('\0')
-
-function sendAnswer(
-  answer: CampaignDraft,
-  engine: CampaignMemory,
-  send: SendAnswer,
-) {
-  if (!isValidAnswer(answer)) return false
-  const { queryId, selection, text } = answer
-  const bytes = new TextEncoder().encode(text)
-  if (bytes.length > textLimit) return false
-  const pointer = engine._malloc(bytes.length + 1)
-  if (!pointer) return false
-  try {
-    engine.HEAPU8.set(bytes, pointer)
-    engine.HEAPU8[pointer + bytes.length] = 0
-    send(queryId, selection, pointer)
-    return true
-  } finally {
-    engine._free(pointer)
-  }
-}
-
-export function sendCampaignDialogReply(
-  answer: CampaignDraft,
-  engine: CampaignModule | null | undefined = window.Module,
-) {
-  if (!engine?._vcmiMobileCampaignReply) return false
-  return sendAnswer(answer, engine, engine._vcmiMobileCampaignReply)
-}
-
-export function sendCampaignDialogDraft(
-  answer: CampaignDraft,
-  engine: CampaignModule | null | undefined = window.Module,
-) {
-  if (!engine?._vcmiMobileCampaignDraft) return false
-  return sendAnswer(answer, engine, engine._vcmiMobileCampaignDraft)
 }

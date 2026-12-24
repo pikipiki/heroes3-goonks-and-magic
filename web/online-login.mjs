@@ -1,3 +1,4 @@
+import { sendPlayerName } from './engine/engine-texts.mjs'
 import { onlineOrders } from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { required } from './required-value.mjs'
@@ -110,19 +111,10 @@ export function createOnlineLogin(root, command) {
       ? ''
       : required(nameInput(), 'player name').value.trim()
     if (!state.onlineHasAccount && !/^[A-Za-z0-9]{4,20}$/u.test(name)) return
-    const bytes = new TextEncoder().encode(name)
-    const module = window.Module
-    if (bytes.length > 80 || !module?._vcmiOnlineLogin) return
-    const pointer = module._malloc(bytes.length + 1)
-    if (!pointer) return
-    submitting = true
-    try {
-      module.HEAPU8.set(bytes, pointer)
-      module._vcmiOnlineLogin(pointer, bytes.length)
-    } finally {
-      module._free(pointer)
-    }
-    render()
+    const sent = sendPlayerName(name, () => {
+      submitting = true
+    })
+    if (sent) render()
   })
   window.addEventListener('goonk-language', () => {
     if (panel.isConnected) render()

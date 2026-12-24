@@ -1,15 +1,10 @@
+export type { HostedRuntime } from './engine/engine-gate.mjs'
+export { canJoinHostedMatch } from './engine/engine-gate.mjs'
+import type { EngineState } from './engine/engine-state.mjs'
+import { watchState } from './engine/engine-state.mjs'
+import type { HostedRuntime } from './engine/engine-gate.mjs'
+import { joinHostedMatch } from './engine/engine-gate.mjs'
 import { required } from './required-value.mjs'
-
-export interface HostedSockets {
-  url: string
-  subprotocol: string
-  on: (event: string, handler: (() => void) | undefined) => void
-}
-
-export interface HostedRuntime {
-  readonly websocket: HostedSockets
-  readonly _vcmiJoinHostedMatch: () => void
-}
 
 export interface SocketTrace {
   opened?: boolean
@@ -42,12 +37,6 @@ declare global {
 export const readEngineState = () =>
   window.goonkGameMenuState?.native?.sessionState
 
-export const canJoinHostedMatch = (module: unknown): module is HostedRuntime =>
-  typeof module === 'object' &&
-  module !== null &&
-  '_vcmiJoinHostedMatch' in module &&
-  Boolean(module._vcmiJoinHostedMatch)
-
 function createTimeLimit(expire: () => void) {
   let limit: AbortSignal | undefined
   const cancel = () => limit?.removeEventListener('abort', expire)
@@ -70,6 +59,7 @@ function openConnection(
   let started = false
   let opened = false
   let finished = false
+  let stopWatching = () => {}
   const limit = createTimeLimit(() =>
     fail(opened ? 'load-timeout' : 'socket-timeout'),
   )
@@ -86,7 +76,7 @@ function openConnection(
     limit.cancel()
     restoreSettings()
     for (const event of socketEvents) sockets.on(event, undefined)
-    window.removeEventListener('goonk-state', update)
+    stopWatching()
     settle(error)
   }
 
@@ -94,8 +84,8 @@ function openConnection(
     finish(new Error('Hosted connection failed.', { cause: phase }))
   }
 
-  function update({ detail }: WindowEventMap['goonk-state']) {
-    const { sessionState = NaN, onlineGame } = required(detail, 'engine state')
+  function update(state: EngineState) {
+    const { sessionState = NaN, onlineGame } = required(state, 'engine state')
     if (Number.isInteger(sessionState)) trace.engineState = sessionState
     if (sessionState === 6 && onlineGame) finish()
     else if (sessionState === 0 && started) fail('engine-ended')
@@ -115,13 +105,13 @@ function openConnection(
 
   limit.start(socketPatience)
   try {
-    window.addEventListener('goonk-state', update)
+    stopWatching = watchState(update)
     sockets.on('open', open)
     sockets.on('close', () => fail('socket-closed'))
     sockets.on('error', () => fail('socket-error'))
     sockets.url = destination.href
     sockets.subprotocol = `binary, goonk.${token}`
-    runtime._vcmiJoinHostedMatch()
+    joinHostedMatch(runtime)
   } catch {
     fail('engine-error')
   }

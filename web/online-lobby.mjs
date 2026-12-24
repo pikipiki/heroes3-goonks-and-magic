@@ -1,3 +1,4 @@
+import { canManageRooms, sendOnlineRoomAction } from './engine/engine-texts.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import {
   lobbyOrders,
@@ -13,10 +14,7 @@ import {
   translate,
 } from './online-lobby-state.mjs'
 import { createLobbyView } from './online-lobby-view.mjs'
-import {
-  onlineUnconfirmedMessage,
-  sendOnlineRoomAction,
-} from './online-room-entry.mjs'
+import { onlineUnconfirmedMessage } from './online-room-entry.mjs'
 import { isVisibleScenario } from './scenario-title.mjs'
 const turnLimits = [0, 1, 2, 3, 5, 10]
 function begin({ session, view, command }, action, code, ...values) {
@@ -175,9 +173,7 @@ function chooseDefaultScenario({ session, command }) {
   command(orderCodes.chooseOnlineMap, chosen.index)
 }
 const pageOf = ({ mode, onlinePage }) =>
-  mode === 'online-lobby' && window.Module?._vcmiOnlineRoomAction
-    ? onlinePage || ''
-    : ''
+  mode === 'online-lobby' && canManageRooms() ? onlinePage || '' : ''
 export function createOnlineLobby(root, command, refresh, notify) {
   const session = createSession()
   const view = createLobbyView(root, session)

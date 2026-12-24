@@ -21,6 +21,15 @@ const namedOrders = ['callee.name', 'callee.property.name'].map((name) => ({
   message: 'Name the engine order: use engine/order-codes.mjs instead of a number.',
 }));
 
+const engineAccess = [
+  'MemberExpression[property.name=/^_vcmi/u]',
+  'CallExpression[callee.property.name=/^(?:add|remove)EventListener$/u][arguments.0.value="goonk-state"]',
+  'NewExpression[callee.name="CustomEvent"][arguments.0.value="goonk-state"]',
+].map((selector) => ({
+  selector,
+  message: 'Reach the engine through the modules of the engine folder.',
+}));
+
 const typeRestrictions = [
   {
     selector: 'TSAnyKeyword',
@@ -89,8 +98,8 @@ export default [{
   rules: {'goonk/no-hidden-native-markup': 'error', 'goonk/no-hidden-native-template': 'error', 'goonk/no-hidden-native-ui': 'error'},
 }, {
   files: ['web/**/*.mjs'],
-  ignores: ['web/troop-deployment.mjs'],
-  rules: {'no-restricted-syntax': ['error', explicitBinding, ...namedOrders]},
+  ignores: ['web/engine/**', 'web/troop-deployment.mjs'],
+  rules: {'no-restricted-syntax': ['error', explicitBinding, ...namedOrders, ...engineAccess]},
 }, {
   files: ['src/**/*.{jsx,tsx}'],
   rules: {'goonk/no-hidden-react-ui': 'error'},
@@ -101,4 +110,8 @@ export default [{
     'no-nested-ternary': 'error',
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders],
   },
+}, {
+  files: ['src/browser/**/*.mts'],
+  ignores: ['src/browser/engine/**'],
+  rules: {'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders, ...engineAccess]},
 }, typedSources('browser'), typedSources('scripts'), ...interactionPolicy];

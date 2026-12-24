@@ -1,3 +1,4 @@
+export { sendOnlineRoomAction } from './engine/engine-texts.mjs'
 import { escapeUI } from './ui/primitives.mjs'
 
 export type RoomTranslate = (english: string, french: string) => string
@@ -71,20 +72,6 @@ export function onlineUnconfirmedMessage(
         'No answer from the game yet. Wait a moment or try again.',
         'Le jeu n’a pas encore répondu. Patiente un instant ou réessaie.',
       )
-}
-
-export function sendOnlineRoomAction(action: number, targetId?: string) {
-  const module = window.Module
-  if (!module?._vcmiOnlineRoomAction) return
-  const bytes = new TextEncoder().encode(targetId)
-  const pointer = module._malloc(bytes.length)
-  if (!pointer) return
-  try {
-    module.HEAPU8.set(bytes, pointer)
-    module._vcmiOnlineRoomAction(action, pointer, bytes.length)
-  } finally {
-    module._free(pointer)
-  }
 }
 
 export function onlineRoomButton(

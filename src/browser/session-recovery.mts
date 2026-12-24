@@ -1,3 +1,5 @@
+import { announceState, interceptState } from './engine/engine-state.mjs'
+import { orderSender } from './engine/engine-gate.mjs'
 import { requestedHostedMatch } from './hosted-turn-notifications.mjs'
 import type { CustomGame, RecoveryInfo } from './recovery-progress.mjs'
 import { listLocalSaves } from './recovery-saves.mjs'
@@ -185,21 +187,9 @@ export function installSessionRecovery({
     ...request,
     hosted: Boolean(win.goonkHostedAlerts && requestedHostedMatch(search)),
     onRestart: () => restartWithoutResume(win),
-    onMenu: (state) =>
-      win.dispatchEvent(new CustomEvent('goonk-state', { detail: state })),
+    onMenu: (state) => announceState(win, state),
     listSaves: () => listLocalSaves(win.Module?.FS),
-    command: (
-      action,
-      ...[first = 0, second = 0, third = 0, fourth = 0, fifth = 0]
-    ) =>
-      win.Module?._vcmiMobileCommand?.(
-        action,
-        first,
-        second,
-        third,
-        fourth,
-        fifth,
-      ),
+    command: orderSender(win),
     onStatus: (info) => {
       win.goonkSessionRecovery = info
       dialog.paint(info)
@@ -207,14 +197,10 @@ export function installSessionRecovery({
   })
   const lifecycle = new AbortController()
   const { signal } = lifecycle
-  win.addEventListener(
-    'goonk-state',
-    (event) => {
-      recovery.update(required(event.detail, 'native state'))
-      if (recovery.intercept) event.stopImmediatePropagation()
-    },
-    { capture: true, signal },
-  )
+  interceptState(win, signal, (state) => {
+    recovery.update(required(state, 'native state'))
+    return recovery.intercept
+  })
   const timer = win.setInterval(() => {
     if (!doc.hidden) recovery.tick()
   }, tickPeriod)

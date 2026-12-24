@@ -1,3 +1,4 @@
+import { resizeCanvas } from './engine/engine-gate.mjs'
 interface MobileWindow {
   readonly location: { readonly search: string }
   readonly navigator?: {
@@ -37,7 +38,7 @@ export function isMobileLayout(win: MobileWindow = window) {
 
 function redrawEngine() {
   try {
-    window.Module?._vcmiOnCanvasResize?.()
+    resizeCanvas()
   } catch {
     return
   }

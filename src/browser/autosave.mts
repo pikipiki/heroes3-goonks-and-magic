@@ -1,4 +1,6 @@
-import { orderCodes } from './engine/order-codes.mjs'
+import { watchState } from './engine/engine-state.mjs'
+import { sendOrder } from './engine/engine-gate.mjs'
+import { gameOrders } from './engine/game-orders.mjs'
 export interface AutosaveStatus {
   readonly phase: 'waiting' | 'saving' | 'saved' | 'error'
   readonly lastSaved: number | null
@@ -138,15 +140,7 @@ export function createAutosave({
 
 export function installAutosave(): AutosaveController {
   const controller = createAutosave({
-    request: (saveId) =>
-      window.Module?._vcmiMobileCommand?.(
-        orderCodes.saveGame,
-        saveId,
-        0,
-        0,
-        0,
-        0,
-      ),
+    request: (saveId) => gameOrders.save(sendOrder, saveId),
     onStatus(value) {
       window.goonkAutosaveStatus = value
       window.dispatchEvent(
@@ -154,7 +148,9 @@ export function installAutosave(): AutosaveController {
       )
     },
   })
-  listenFor('goonk-state', isRecord, (state) => controller.update(state))
+  watchState((state) => {
+    if (isRecord(state)) controller.update(state)
+  })
   listenFor('goonk-autosave-accepted', isAccepted, (answer) =>
     controller.accepted(answer),
   )

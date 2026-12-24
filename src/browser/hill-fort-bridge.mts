@@ -1,3 +1,5 @@
+import { watchState } from './engine/engine-state.mjs'
+import { canUseHillFort, sendHillFortOrder } from './engine/engine-gate.mjs'
 import { createHillFort } from './hill-fort.mjs'
 import { required } from './required-value.mjs'
 
@@ -67,7 +69,7 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
     command(action, mask, hash, token) {
       awaitingCommand = action
       if (snapshot) snapshot = { ...snapshot, operation: undefined }
-      window.Module?._vcmiMobileHillFort?.(action, mask, hash, token)
+      sendHillFortOrder(action, mask, hash, token)
     },
   })
   const navigation = createNavigationSlot(root)
@@ -89,12 +91,10 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
     snapshot = data
   })
 
-  window.addEventListener('goonk-state', (event) => {
-    if (
-      windowToken !== undefined &&
-      detailOf(event).windowToken !== windowToken
-    )
-      clear()
+  watchState((state) => {
+    if (windowToken === undefined) return
+    const shown = required(state, 'goonk-state details')
+    if (shown.windowToken !== windowToken) clear()
   })
 
   function requestSnapshot(token: number) {
@@ -102,7 +102,7 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
     if (awaitingCommand !== undefined || (snapshot && !snapshot.quote)) return
     if (now - lastRequest < requestInterval) return
     lastRequest = now
-    window.Module?._vcmiMobileHillFort?.(snapshotAction, 0, 0, token)
+    sendHillFortOrder(snapshotAction, 0, 0, token)
   }
 
   return {
@@ -111,7 +111,7 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
       if (
         current.windowToken === undefined ||
         !waitsForFort(current) ||
-        !window.Module?._vcmiMobileHillFort
+        !canUseHillFort()
       ) {
         if (windowToken !== undefined) clear()
         return false

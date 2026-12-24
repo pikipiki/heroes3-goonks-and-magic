@@ -257,8 +257,8 @@ it('toggles the English portrait camera through the native bridge', async () => 
   expect(button.getAttribute('aria-pressed')).toBe('false')
   expect(application.dataset.verticalBattle).toBe('false')
   expect(command.mock.calls).toEqual([
-    [95, 1, 0],
-    [95, 0, 0],
+    [95, 1, 0, 0, 0, 0],
+    [95, 0, 0, 0, 0, 0],
   ])
 })
 

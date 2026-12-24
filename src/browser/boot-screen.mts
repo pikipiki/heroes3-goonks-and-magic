@@ -1,3 +1,5 @@
+import type { EngineState } from './engine/engine-state.mjs'
+import { watchState } from './engine/engine-state.mjs'
 import { formatBytes } from './loading.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
@@ -54,12 +56,12 @@ function announceReady() {
 
   function dismiss() {
     dismissal.stop()
-    globalThis.removeEventListener('goonk-state', followGame)
+    stopFollowing()
     notice.remove()
   }
 
-  function followGame({ detail }: CustomEvent<NativeWindow | null>) {
-    if (detail?.mode && !menuModes.includes(detail.mode)) dismiss()
+  function followGame(state: EngineState) {
+    if (state?.mode && !menuModes.includes(state.mode)) dismiss()
   }
 
   notice.className = 'temporary-boot-ready'
@@ -67,7 +69,7 @@ function announceReady() {
   notice.textContent = '✓ Jeu chargé — prêt à jouer'
   document.body.append(notice)
   dismissal.start()
-  globalThis.addEventListener('goonk-state', followGame)
+  const stopFollowing = watchState(followGame)
 }
 
 function showFailure(status: Element, error: unknown) {
@@ -219,11 +221,9 @@ if (
     finish: () => {
       document.body.removeAttribute('data-goonk-boot')
       document.querySelector('#spinner')?.remove()
-      window.removeEventListener('goonk-state', receive)
+      stopWatching()
       window.goonkTemporaryBoot?.ready()
     },
   })
-  const receive = ({ detail }: CustomEvent<NativeWindow | null>) =>
-    handoff.receive(detail)
-  window.addEventListener('goonk-state', receive)
+  const stopWatching = watchState((state) => handoff.receive(state))
 }

@@ -1,14 +1,12 @@
+export { canJoinHostedMatch } from './engine/engine-gate.mjs'
+import { watchState } from './engine/engine-state.mjs'
+import { joinHostedMatch } from './engine/engine-gate.mjs'
 import { required } from './required-value.mjs'
 const socketEvents = ['open', 'close', 'error']
 const socketPatience = 30000
 const loadingPatience = 90000
 export const readEngineState = () =>
   window.goonkGameMenuState?.native?.sessionState
-export const canJoinHostedMatch = (module) =>
-  typeof module === 'object' &&
-  module !== null &&
-  '_vcmiJoinHostedMatch' in module &&
-  Boolean(module._vcmiJoinHostedMatch)
 function createTimeLimit(expire) {
   let limit
   const cancel = () => limit?.removeEventListener('abort', expire)
@@ -30,6 +28,7 @@ function openConnection(
   let started = false
   let opened = false
   let finished = false
+  let stopWatching = () => {}
   const limit = createTimeLimit(() =>
     fail(opened ? 'load-timeout' : 'socket-timeout'),
   )
@@ -44,14 +43,14 @@ function openConnection(
     limit.cancel()
     restoreSettings()
     for (const event of socketEvents) sockets.on(event, undefined)
-    window.removeEventListener('goonk-state', update)
+    stopWatching()
     settle(error)
   }
   function fail(phase) {
     finish(new Error('Hosted connection failed.', { cause: phase }))
   }
-  function update({ detail }) {
-    const { sessionState = NaN, onlineGame } = required(detail, 'engine state')
+  function update(state) {
+    const { sessionState = NaN, onlineGame } = required(state, 'engine state')
     if (Number.isInteger(sessionState)) trace.engineState = sessionState
     if (sessionState === 6 && onlineGame) finish()
     else if (sessionState === 0 && started) fail('engine-ended')
@@ -69,13 +68,13 @@ function openConnection(
   }
   limit.start(socketPatience)
   try {
-    window.addEventListener('goonk-state', update)
+    stopWatching = watchState(update)
     sockets.on('open', open)
     sockets.on('close', () => fail('socket-closed'))
     sockets.on('error', () => fail('socket-error'))
     sockets.url = destination.href
     sockets.subprotocol = `binary, goonk.${token}`
-    runtime._vcmiJoinHostedMatch()
+    joinHostedMatch(runtime)
   } catch {
     fail('engine-error')
   }

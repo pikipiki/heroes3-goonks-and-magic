@@ -1,3 +1,9 @@
+import { watchState } from './engine/engine-state.mjs'
+import {
+  canJoinHostedMatch,
+  enableDisplay,
+  sendOrder,
+} from './engine/engine-gate.mjs'
 import { gameOrders } from './engine/game-orders.mjs'
 import { opfsList } from '../opfs-worker.js'
 import { installAudioRecovery } from './audio-recovery.mjs'
@@ -7,7 +13,6 @@ import type { MenuProgress } from './game-menu-actions.mjs'
 import { createMenuChrome } from './game-menu-chrome.mjs'
 import { menuMarkup } from './game-menu-markup.mjs'
 import { autosaveMessage, savedMessage } from './game-menu-messages.mjs'
-import { sendMenuCommand } from './game-menu-model.mjs'
 import type { MenuSound, MenuState } from './game-menu-model.mjs'
 import { createMenuPages } from './game-menu-pages.mjs'
 import type { MenuPages } from './game-menu-pages.mjs'
@@ -70,7 +75,7 @@ function mountDialog() {
 
 function keepEngineEnabled(sound: MenuSound) {
   const timer = setInterval(() => {
-    window.Module?._vcmiMobileEnable?.(window.goonkMobileActive ? 1 : 2)
+    enableDisplay(window.goonkMobileActive ? 1 : 2)
     if (sound.ready) clearInterval(timer)
   }, 250)
 }
@@ -99,7 +104,7 @@ function observeSound(sound: MenuSound, { audioMuted }: MenuState) {
     sound.ready = true
     if (!sound.muted) return
     sound.pending = true
-    gameOrders.setSoundMuted(sendMenuCommand, true)
+    gameOrders.setSoundMuted(sendOrder, true)
   } else if (sound.pending !== null) {
     if (audioMuted === sound.pending) sound.pending = null
   } else if (typeof audioMuted === 'boolean') sound.muted = audioMuted
@@ -166,8 +171,8 @@ function observeGame(parts: MenuParts) {
   const { progress } = parts
   const showOnlineTurn = createOnlineTurn()
   let requested = requestedHostedMatch()
-  window.addEventListener('goonk-state', ({ detail }) => {
-    const state = required(detail, 'game state')
+  watchState((received) => {
+    const state = required(received, 'game state')
     menu.state = state
     settings.observe(state)
     showOnlineTurn(state)
@@ -182,7 +187,7 @@ function observeGame(parts: MenuParts) {
       requested &&
       window.goonkHostedAlerts &&
       state.mode === 'menu' &&
-      window.Module?._vcmiJoinHostedMatch
+      canJoinHostedMatch(window.Module)
     ) {
       openHosted(parts, requested)
       requested = null

@@ -37,6 +37,7 @@ const orders = [
   ['start', gameOrders.startGame, [], [22]],
   ['saved games', gameOrders.openSavedGames, [], [23]],
   ['choose save', gameOrders.chooseSave, [4], [27, 4]],
+  ['save', gameOrders.save, [9], [34, 9]],
   ['leave', gameOrders.leaveGame, [], [71]],
   ['cheat', gameOrders.useCheat, [3], [29, 3]],
   ['mute', gameOrders.setSoundMuted, [true], [28, 1]],

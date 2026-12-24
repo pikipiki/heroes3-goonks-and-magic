@@ -43,7 +43,3 @@ export const pageTitles: Readonly<Record<MenuPage, string>> = {
 
 export const blocksStorage = ({ mode }: MenuState) =>
   mode === 'battle' || mode === 'dialog'
-
-export function sendMenuCommand(action: number, value = 0, preview = 0) {
-  window.Module?._vcmiMobileCommand?.(action, value, preview, 0, 0, 0)
-}

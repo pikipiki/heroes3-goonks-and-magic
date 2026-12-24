@@ -1,6 +1,6 @@
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
-import type { CampaignModule } from './campaign-dialog-form.mjs'
+import type { CampaignModule } from './engine/engine-texts.mjs'
 import type { SyncResult } from './asset-cache.mjs'
 import type { DialogRect } from './dialog-state.mjs'
 import type { FortificationPiece } from './battle-siege.mjs'
@@ -16,6 +16,7 @@ interface NativeWindow extends NativeState, MenuState {
   readonly mode?: string
   readonly day?: number
   readonly sessionState?: number
+  readonly windowToken?: number
   readonly rect?: { readonly w: number; readonly h: number }
 }
 
@@ -70,6 +71,12 @@ declare global {
           fifth: number,
         ) => void
         readonly _vcmiMobileEnable?: (mode: number) => void
+        readonly _vcmiMobilePointer?: (
+          left: number,
+          top: number,
+          action: number,
+        ) => void
+        readonly _vcmiMobilePan?: (right: number, down: number) => void
         readonly _vcmiJoinHostedMatch?: () => void
         readonly goonkTemporaryStorage?: boolean
         readonly _vcmiMobileHillFort?: HillFortCommand

@@ -1,3 +1,4 @@
+import { canPreviewMaps, requestMapPreview } from './engine/engine-texts.mjs'
 import { getLanguage } from './locale-state.mjs'
 
 export interface PreviewOptions {
@@ -87,20 +88,12 @@ export async function scenarioPreview(
   if (catalogueOnly) return []
   const waiting = pending.get(key)
   if (waiting) return waiting
-  const engine = globalThis.Module
-  if (!engine?._vcmiMobilePreviewMap) return []
+  if (!canPreviewMaps()) return []
   const promise = new Promise<Images>((resolve) => {
     receivers.set(key, resolve)
   })
   pending.set(key, promise)
-  const size = engine.lengthBytesUTF8(name) + 1
-  const pointer = engine._malloc(size)
-  try {
-    engine.stringToUTF8(name, pointer, size)
-    engine._vcmiMobilePreviewMap(pointer)
-  } finally {
-    engine._free(pointer)
-  }
+  requestMapPreview(name)
   return promise
 }
 

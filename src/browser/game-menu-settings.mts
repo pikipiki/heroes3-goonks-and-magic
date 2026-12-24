@@ -1,3 +1,4 @@
+import { sendOrder } from './engine/engine-gate.mjs'
 import { gameOrders } from './engine/game-orders.mjs'
 import {
   battleLossEstimates,
@@ -17,7 +18,6 @@ import {
   soundMessage,
   turnHelp,
 } from './game-menu-messages.mjs'
-import { sendMenuCommand } from './game-menu-model.mjs'
 import type { MenuSound, MenuState } from './game-menu-model.mjs'
 import { getLanguage, setLanguage } from './i18n.mjs'
 import { mapTwoClicks, setMapTwoClicks } from './map-click-preferences.mjs'
@@ -153,7 +153,7 @@ export function createMenuSettings({
 }: SettingsParts): MenuSettings {
   const movement = createMapSettings({
     send: ({ moveTime, hideEnemyMoves }) =>
-      gameOrders.setMovementSpeed(sendMenuCommand, moveTime, hideEnemyMoves),
+      gameOrders.setMovementSpeed(sendOrder, moveTime, hideEnemyMoves),
   })
   const selects = createMaterialSelects(dialog)
   const shownHelp = new WeakMap<Element, string>()

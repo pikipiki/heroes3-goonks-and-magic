@@ -8,6 +8,7 @@ export const gameOrders = Object.freeze({
   startGame: (send) => send(orderCodes.startGame),
   openSavedGames: (send) => send(orderCodes.openSavedGames),
   chooseSave: (send, index) => send(orderCodes.chooseSave, index),
+  save: (send, saveId) => send(orderCodes.saveGame, saveId),
   leaveGame: (send) => send(orderCodes.leaveGame),
   useCheat: (send, cheatId) => send(orderCodes.useCheat, cheatId),
   setSoundMuted: (send, muted) => send(orderCodes.setSoundMuted, flagOf(muted)),

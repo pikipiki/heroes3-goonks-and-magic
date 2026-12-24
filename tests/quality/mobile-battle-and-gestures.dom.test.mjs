@@ -52,7 +52,7 @@ it('covers battle target picker, spells, inspection refresh, and siege', async (
 
   await player.press(battleViewButton)
   env.runFrame(80)
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(95, 1, 0)
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(95, 1, 0, 0, 0, 0)
   await player.press(battleViewButton)
   env.runFrame(100)
 
