@@ -5,6 +5,7 @@ import {
   drawPlace,
   drawScene,
   recordedBattles,
+  recordedBounds,
 } from '../scene-inputs.mjs'
 import { playScreen, takeSteps } from '../screen-play.mjs'
 
@@ -34,7 +35,13 @@ const canvasSizes = [
 const tracking = [
   null,
   undefined,
-  { label: 'Tir', preview: true },
+  {
+    kind: 'shoot',
+    label: 'Tir',
+    preview: true,
+    actor: { x: 100, y: 100 },
+    targets: [{ x: 300, y: 200 }],
+  },
   { label: '' },
   { kind: 'attack', actor: { x: 100, y: 100 }, targets: [{ x: 300, y: 200 }] },
   {
@@ -44,6 +51,17 @@ const tracking = [
     path: [{ x: 100, y: 90 }],
   },
 ]
+const readyFields = {
+  round: 1,
+  canAct: true,
+  manualControl: true,
+  autoCombat: false,
+  tacticsMode: false,
+  spellTargeting: false,
+  animating: false,
+  activeStack: 1,
+  activeUnit: { controlled: true },
+}
 const boxes = ['[10,20,390,271]', '[0,0,195,135]', '[0,0,0,0]']
 const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter']
 
@@ -57,9 +75,27 @@ function measure(element, [width, height]) {
 
 function drawState(random) {
   const { next, pick } = random
+  const scene = next(3) ? drawScene(random) : pick(recordedBattles)
+  const mode = next(7) ? 'battle' : 'map'
+  if (!next(3) || !scene.battleUnits?.length) return { ...scene, mode }
+  const [actor, ...others] = scene.battleUnits
   return {
-    ...(next(3) ? drawScene(random) : pick(recordedBattles)),
-    mode: next(7) ? 'battle' : 'map',
+    ...scene,
+    ...readyFields,
+    mode,
+    battleUnits: [
+      { ...actor, stackId: 1, enemy: false },
+      ...others.map((unit, index) => ({
+        ...unit,
+        stackId: index + 2,
+        name: 'Archer',
+        enemy: true,
+        count: 9,
+        canShootAt: true,
+        attackLosses: { actor: 1, min: 1, max: 1 + next(8) },
+        countBounds: { x: unit.x - 10, y: unit.y + 9, w: 20, h: 13 },
+      })),
+    ],
   }
 }
 
@@ -152,7 +188,8 @@ function openView(module, { journal, random, root, scene, field }) {
     onFocus: (...focus) => journal.push(['focus', ...focus]),
   })
   const link = document.head.children[links]
-  journal.push([Object.keys(dual), link.rel, link.href])
+  const [, served] = link.href.split('/web/')
+  journal.push([Object.keys(dual), link.rel, served])
   link.remove()
   return dual
 }
@@ -218,6 +255,7 @@ function play(module, seed) {
   return playScreen(page, playField(module, random), {
     devicePixelRatio: random.pick([2, 2, 1, 3, 0]),
     innerHeight: random.pick([600, 0, 300]),
+    goonkBattleSpriteBounds: random.pick([undefined, recordedBounds]),
   })
 }
 

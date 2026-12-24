@@ -649,6 +649,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/rail-chrome.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/split-button.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
     "owner": "migration",
@@ -2145,6 +2150,12 @@
   "src/browser/ui/panel-mount.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-panel-mount.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/rail-chrome.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-rail-chrome.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6489,6 +6500,11 @@
   },
   "web/ui/panel-mount.mjs": {
     "evidence": "src/browser/ui/panel-mount.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/rail-chrome.mjs": {
+    "evidence": "src/browser/ui/rail-chrome.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

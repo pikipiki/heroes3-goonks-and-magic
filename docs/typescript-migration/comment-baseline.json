@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "59e924791c925ceff8c4d862a1e91766d95acb4f",
+  "sourceCommit": "e886adbf3a62792f47e8c95a0bf80d82a35fad75",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2869,
-    "comments": 1135,
-    "commentLines": 1342,
-    "fullCommentOnlyLines": 1320,
+    "files": 2875,
+    "comments": 1133,
+    "commentLines": 1340,
+    "fullCommentOnlyLines": 1318,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1320
+    "narrativeCandidateLines": 1318
   },
   "areas": {
     "docs": {
-      "files": 155,
+      "files": 156,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 258,
+      "files": 261,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 263,
-      "comments": 117,
-      "fullCommentOnlyLines": 116,
-      "narrativeCandidateLines": 116
+      "files": 265,
+      "comments": 115,
+      "fullCommentOnlyLines": 114,
+      "narrativeCandidateLines": 114
     },
     "work/browser-tests": {
       "files": 937,
@@ -1433,10 +1433,6 @@
       "600a7ef173407cc53326a96fc65e9adc8650dc454e0727b28e2fe0325a7ec0ca": 1,
       "2273db5452fbea4b2196d35e4597341364c8b0759566de2d2cf056368e8cf790": 1,
       "4443808ce7581a5bc77db30955b0d84ef50b82cf2b855e2970cb1f79dea7492d": 1
-    },
-    "web/ui/rail-chrome.mjs": {
-      "0f6753725cfea9f6df21c26ebdf27a5edab02d60f4879ec8143bc2dc60a6c44c": 1,
-      "de26c4a949e1510f0ea1f9faa07782b197cedc9ba9e11b6b5a3baec72868e107": 1
     },
     "web/ui/render.mjs": {
       "f0d4542905c4f1a81d6499bf01104b808d9a33cce430339f20804cf32ed9aefe": 1,
