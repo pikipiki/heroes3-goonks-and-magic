@@ -5976,6 +5976,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/text-markup.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/text-markup.test.mjs": {
+    "evidence": "Vitest checks the text markup counter in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/thieves-guild-comparisons.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

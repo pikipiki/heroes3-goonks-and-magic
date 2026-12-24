@@ -1609,3 +1609,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** les neuf fichiers du dossier sont couverts à 100 % par 109 tests. Les quatorze modules comparés avec `22f27cc4` sont identiques. Types stricts et règles verts.
 - **Reste :** les variables globales `goonk…`, puis Vitest complet et le contrôle GitHub avec cette branche. `scripts/page.mjs` lit encore `goonk-state` pour la page d’ordinateur.
 - **Prochaine action :** réunir cette branche après la publication des lots 20 à 29.
+
+### HTML écrit en texte, 24 décembre 2026
+
+- **Delta :** `text-markup` compte les écritures de HTML en texte dans `src` et dans les modules `web` écrits à la main. Le contrôle accompagne ceux du lint et refuse toute hausse. Départ : 165 dans 78 fichiers.
+- **Validations :** 32 tests verts, couverture à 100 % du compteur. Un ajout volontaire fait échouer le contrôle dans ces tests.
+- **Reste :** convertir les écrans vers React, un écran entier à la fois, à partir de P05.
+- **Prochaine action :** essayer Zod sur un seul message du moteur.

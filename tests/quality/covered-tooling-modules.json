@@ -116,6 +116,7 @@
   "tests/quality/script-concealment.mjs",
   "tests/quality/storybook-pixels.mjs",
   "tests/quality/test-interaction-policy.mjs",
+  "tests/quality/text-markup.mjs",
   "tests/quality/verify-coverage.mjs",
   "tests/quality/visual-changes.mjs",
   "tests/quality/visual-queue.mjs",
