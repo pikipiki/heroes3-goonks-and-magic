@@ -1276,3 +1276,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** branche de diagnostic seulement. L'essai relève les événements reçus par la page à chaque appui.
 - **Cause :** pas encore établie.
 - **Prochaine action :** lire le relevé, puis corriger le jeu ou l'essai.
+
+### 24 décembre 2026 : l'appui perdu vient de l'outil d'essai
+
+- **Constat :** le relevé montre que Safari reçoit le début de l'appui, jamais sa fin. La fin n'arrive qu'avec l'appui suivant, 90 secondes plus tard. Le jeu agit ensuite 22 millisecondes après la fin de l'appui. La carte s'est ouverte normalement.
+- **Delta :** l'essai pose puis lève le doigt lui-même. Il note ce que la page a reçu.
+- **Reste :** un essai entier, puis un combat.
+- **Prochaine action :** lire ce nouvel essai.
