@@ -1118,3 +1118,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Parcours :** `iphone-simulator.mjs` démarre une partie, ouvre la ville et les bâtiments, finit un tour et contrôle le menu dans les deux sens de l'écran.
 - **Reste :** qualifier le premier passage, puis ajouter un combat.
 - **Accès à la page :** aucun script. Le parcours trouve, regarde et touche les boutons par les commandes de `safaridriver`.
+
+### Méthode de travail commune, 24 décembre 2026
+
+- **Delta :** `MIGRATION_TYPESCRIPT.md` et `coordination.md` décrivent le travail en parallèle, le rôle de DeepSeek et l'essai sur iPhone simulé sans son. La consigne vaut pour Claude Code, Codex et Antigravity.
+- **Prochaine action :** qualifier le premier passage de `iphone-simulator.yml`.

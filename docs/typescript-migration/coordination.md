@@ -81,6 +81,34 @@ Un contrôle court, une lecture de code ou une vérification déjà lancée sur 
 6. Ne pas en faire un exécuteur GitHub.
 7. Donner à chaque agent son dossier et ses ports. Garder environ quatre cœurs par parcours : une machine saturée crée de faux échecs.
 
+## Avancer en parallèle sans régression
+
+Le but est de finir vite sans casser le jeu (décision de Franky, 24 décembre 2026).
+
+| Travail | Qui | En parallèle |
+| --- | --- | --- |
+| Modules difficiles : états multiples, minuteries, réseau, moteur | L’assistant actif et ses agents | Oui, un clone et une liste de fichiers par agent |
+| Petits fichiers simples | DeepSeek, trois par envoi au plus | Oui, pendant le travail des agents |
+| Tests longs | Serveur Hyperstack | Oui. Ouvrir un second serveur si le premier dépasse deux fois son nombre de processeurs |
+| Réunion des lots et publication | L’assistant actif seul | Non, un lot à la fois |
+
+Avant chaque réunion :
+
+1. Comparer l’ancien et le nouveau module sur les cas de `docs/typescript-migration/evidence/browser-modules`.
+2. Lire en entier chaque réponse de DeepSeek, puis passer les types, le lint et toute la série Vitest.
+3. Rejouer sur un serveur libre les échecs obtenus sur une machine surchargée avant de les classer.
+4. Lancer un seul contrôle complet pour les lots réunis, puis publier. Ne retirer aucun test pour gagner du temps.
+
+## Essayer le jeu sur un iPhone simulé
+
+Playwright couvre Chromium et WebKit. L’iPhone simulé montre en plus l’encoche, les barres de Safari, la rotation et le vrai toucher. Il ne sert pas à refaire tous les tests.
+
+- **Où :** `.github/workflows/iphone-simulator.yml`, sur un Mac de GitHub, après une publication réussie. Il ne la retarde pas.
+- **Quoi :** `work/browser-tests/iphone-simulator.mjs`. Il pilote Safari avec `safaridriver`, sans script dans la page.
+- **État :** premier passage à qualifier le 24 décembre 2026. Tant qu’il n’est pas vert, faire l’essai à la main.
+- **Sur le Mac du propriétaire :** aucun son. Servir une copie du jeu dont la sortie audio reste suspendue, vérifier le silence, puis éteindre le simulateur. Les boutons de volume ne suffisent pas.
+- **Limite :** un simulateur ne remplace pas un vrai iPhone pour la vitesse et la mémoire.
+
 ## Mesurer trois lots avant de changer de forfait
 
 Comparer un petit test de branche, un contrat DOM et un parcours avec le vrai moteur. Les durées de CI et les attentes de quota se comptent séparément. Noter les valeurs absentes comme inconnues. Garder les dépenses privées hors du dépôt partagé.
