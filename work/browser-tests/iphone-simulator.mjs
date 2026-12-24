@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
-const driver = process.env.SAFARI_DRIVER ?? 'http://127.0.0.1:4723'
+const driver = process.env.APPIUM_SERVER ?? 'http://127.0.0.1:4723'
 const game =
   process.env.GAME_URL ?? 'https://pikipiki.github.io/heroes3-goonks-and-magic/'
 const folder = path.resolve(process.env.IPHONE_REPORT ?? 'iphone-report')
@@ -26,10 +26,16 @@ const openSession = () =>
   call('POST', '/session', {
     capabilities: {
       alwaysMatch: {
-        browserName: 'safari',
         platformName: 'iOS',
-        'safari:useSimulator': true,
-        'safari:deviceUDID': process.env.SIMULATOR_UDID,
+        browserName: 'Safari',
+        'appium:automationName': 'XCUITest',
+        'appium:udid': process.env.SIMULATOR_UDID,
+        'appium:nativeWebTap': true,
+        'appium:nativeWebTapStrict': true,
+        'appium:noReset': true,
+        'appium:safariInitialUrl': '',
+        'appium:wdaLaunchTimeout': 280_000,
+        'appium:webviewConnectTimeout': 60_000,
       },
     },
   })
@@ -45,12 +51,12 @@ async function connect(attempts) {
 }
 
 const { sessionId, capabilities } = await connect(4)
-console.log('Safari', capabilities.browserVersion, capabilities.platformName)
+console.log('Safari on iOS', capabilities.platformVersion)
 const session = (method, address, body) =>
   call(method, `/session/${sessionId}${address}`, body)
 const cameraArea = 59
 const buttonNamed = (name) =>
-  `//button[not(@disabled)][@aria-label="${name}" or starts-with(normalize-space(.), "${name}")]`
+  `//button[not(@disabled)][@aria-label="${name}" or starts-with(normalize-space(.), "${name}") or .//*[normalize-space(.)="${name}"]]`
 
 let lastSeen = 'nothing looked up'
 async function shown(using) {
@@ -67,12 +73,14 @@ async function shown(using) {
   return null
 }
 
+const passing =
+  /stale element|not interactable|intercepted|debugger did not respond/
+
 async function until(name, probe, limit = patience) {
   const deadline = Date.now() + limit
   while (Date.now() < deadline) {
     const found = await probe().catch((error) => {
-      if (!/stale element|not interactable|intercepted/.test(error.message))
-        throw error
+      if (!passing.test(error.message)) throw error
     })
     if (found) return found
   }
@@ -89,6 +97,7 @@ async function picture(name) {
 
 const button = (name, limit) =>
   until(name, () => shown(buttonNamed(name)), limit)
+
 async function tap(name) {
   await until(name, async () => {
     const target = await shown(buttonNamed(name))
@@ -97,19 +106,6 @@ async function tap(name) {
     return true
   })
   console.log('tapped', name)
-}
-
-async function openLobby() {
-  for (let presses = 1; presses <= 3; presses++) {
-    await tap('New adventure')
-    const opened = await button('Start adventure').catch(() => null)
-    await picture(`lobby-${presses}`)
-    if (opened) {
-      console.log('lobby opened after presses:', presses)
-      return
-    }
-  }
-  throw new Error('New adventure never opened the lobby')
 }
 
 async function checkOrientation(orientation) {
@@ -130,7 +126,9 @@ try {
   const opened = Date.now()
   await button('New adventure', downloadPatience)
   console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
-  await openLobby()
+  await tap('New adventure')
+  await button('Start adventure')
+  await picture('lobby')
   await tap('Start adventure')
   await button('End turn')
   await picture('map')

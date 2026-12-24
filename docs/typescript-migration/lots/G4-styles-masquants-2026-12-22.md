@@ -1623,3 +1623,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 2 743 tests Vitest verts. Deux échecs propres au Mac, déjà connus. Module couvert à 100 %. Sur le serveur, 33 modules de la porte du moteur et 9 modules des images sont identiques à `22f27cc4`.
 - **Reste :** les comparaisons longues de `hero-equipment` et `hero-exchange`, puis le contrôle complet GitHub. Les autres variables `goonk…` appartiennent à la page et partiront avec le découpage de `mobile.mjs`.
 - **Prochaine action :** essayer Zod sur un seul message du moteur.
+
+### Essai iPhone réussi, 24 décembre 2026
+
+- **Delta :** l’essai passe de `safaridriver` à Appium, qui envoie de vrais appuis du système. `safaridriver` relâchait le doigt au point 0,0 et le jeu refusait l’appui. L’essai reconnaît aussi un bouton dont le texte suit une icône et attend Safari pendant la compilation du moteur.
+- **Validations :** [exécution verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51634422459) sur la version publiée `21b14daa`. Salon, carte, bâtiments, fin du tour, menu, portrait et paysage. Les captures ont été relues.
+- **Reste :** ajouter un combat. L’essai dure environ 35 minutes sur le Mac de GitHub.
+- **Prochaine action :** lire l’essai qui suivra la prochaine publication.
