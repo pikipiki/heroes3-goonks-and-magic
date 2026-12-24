@@ -24,6 +24,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `town-building-layout` : chaque bâtiment et son nom occupent une zone tactile séparée, avec un écart qui n’appartient à aucun voisin. La place du nom est la même dans toutes les langues, donc changer de langue ne déplace pas les bâtiments.
 - `town-building-sizes` : ce sont les dimensions des images Goonk existantes.
 - `town/eighth/building-art` : ce module ne contient que des illustrations. Les règles de construction et de recrutement restent dans le moteur.
+- `creature-preview-source` : la forteresse publie une seule image vivante, celle de la forme choisie. `previewKey` fait autorité ; les dimensions n’identifient pas une image vivante.
+- `hero-transition` : une fenêtre native peut s’afficher avant que son état n’arrive. La vue mobile reste figée jusqu’à l’état et son canvas ; une commande refusée ou sans effet ne la bloque pas. Le recrutement n’envoie que l’image de l’aperçu choisi.
 
 ## Hors de ce lot
 

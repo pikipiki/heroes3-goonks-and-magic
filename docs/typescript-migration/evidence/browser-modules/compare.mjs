@@ -11,7 +11,7 @@ import {
 } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { inspect } from 'node:util'
 
@@ -52,6 +52,11 @@ function prepareCandidate() {
       join(candidate, 'web', `${name}.mjs`),
       join(sides.after, 'web', `${name}.mjs`),
     )
+  cpSync(join(candidate, 'web'), join(sides.after, 'web'), {
+    recursive: true,
+    force: false,
+    filter: (path) => !extname(path) || path.endsWith('.mjs'),
+  })
 }
 
 const load = (side, name) =>

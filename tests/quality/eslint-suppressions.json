@@ -3500,11 +3500,6 @@
       "count": 2
     }
   },
-  "web/creature-preview-source.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/dialog-presentation.mjs": {
     "goonk/no-set-timeout": {
       "count": 1
@@ -3585,11 +3580,6 @@
   "web/hero-movement.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/hero-transition.mjs": {
-    "id-length": {
-      "count": 2
     }
   },
   "web/hosted-castles.mjs": {

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "58a9e88fa3c082d09031f7958caebf64e746a817",
+  "sourceCommit": "369752b7868b6e6dc1ecc18e191df757ea059747",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 2403,
-    "comments": 1402,
-    "commentLines": 1616,
-    "fullCommentOnlyLines": 1593,
+    "comments": 1395,
+    "commentLines": 1609,
+    "fullCommentOnlyLines": 1586,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1593
+    "narrativeCandidateLines": 1586
   },
   "areas": {
     "docs": {
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 376,
-      "fullCommentOnlyLines": 381,
-      "narrativeCandidateLines": 381
+      "comments": 369,
+      "fullCommentOnlyLines": 374,
+      "narrativeCandidateLines": 374
     },
     "work/browser-tests": {
       "files": 931,
@@ -1431,10 +1431,6 @@
       "c7cff1aab4b7238e2b18739c4da9515144ea865eed6863f57697ff2d0d823cb0": 1,
       "07afc1ecf2caeb2e12e196242a4b93c3b903a9d016e23733d40ea304da75a159": 1
     },
-    "web/creature-preview-source.mjs": {
-      "e018c1ad8a37f5a55700dc4cda7af7f0bb2c3c51b7ecf0ea09019c24ad51d485": 1,
-      "964e6815a61bd7dc1f7f230c1859658b35e66214da6dbd5c8a6c0ae5d22c515f": 1
-    },
     "web/dialog-presentation.mjs": {
       "031688d5970a18ae7aa4dbd911ffea249562d021c23dd7da6bbaedb49490ec2c": 1,
       "d5e37b5c1e00f80cc963600dab3f55214a01b5cea4b5a61658feb6fd09b220ff": 1,
@@ -1490,13 +1486,6 @@
     "web/hero-movement.mjs": {
       "d661f8af9dfc4002eb41ef6f8bd2e4ce37a65d9a16002215c537a987e885f92a": 1,
       "b9683b838e14154d046f03d7fe903dc9e7ea86cba8dd7874c18ebb8b2a09a5f9": 1
-    },
-    "web/hero-transition.mjs": {
-      "d16443e40b245cd105ced48fcc98a140a3b940a64267b81d20e3950f500cccca": 1,
-      "c6d2a6df6148938ba05cc9ad7a1267c210f44de61e27c62fe3b253f8662fee5d": 1,
-      "82960815018229564450e402955cc11a4ad8a4a26e42d598180905f4ebbcb88d": 1,
-      "63770314ea87870e166b156f7c10d1519fe016ee6f48e76773ccd4f03b7c671d": 1,
-      "f70a342a0b0a60a5cb8c7b3fbfc88529047ad83ec3f5fa847dd88cb6319c79cd": 1
     },
     "web/hosted-match-create.mjs": {
       "94447055460049f203419bce54e55f2ff858eea40639e8c65ec923358e2d2907": 1

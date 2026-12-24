@@ -781,3 +781,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** 22 372 comparaisons sans différence, couverture de 100 %. Les dix villes du vrai moteur gardent les mêmes boutons aux mêmes places, en portrait et en paysage. Seize écrans simulés sont identiques sur Chromium et WebKit.
 - **Reste :** 23 défauts volontaires sur 404 ne sont pas détectés. 21 sont sans effet, deux concernent un cas jamais rencontré. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
 - **Prochaine action :** relire et intégrer P03 puis P04-a/b, ensuite reprendre les autres lots P04 de la fiche P02.
+
+### 24 décembre 2026 : P04-c, modules des héros
+
+- **Delta :** quatre modules ont une source `.mts`. Leurs adresses et leurs exports ne changent pas. La comparaison de la ville détecte maintenant les deux défauts restés sans preuve en P04-b.
+- **Validations :** 90 659 comparaisons sans différence, couverture de 100 %. 176 défauts volontaires sur 180 sont détectés, les quatre autres sont sans effet.
+- **Reste :** P04-d et P04-e. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
+- **Prochaine action :** convertir la puissance des créatures (P04-d) sur la même branche.

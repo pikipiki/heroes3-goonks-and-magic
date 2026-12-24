@@ -4,13 +4,28 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/artifact-swap-return.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/cheat-codes.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-preview-source.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/game-text.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-transition.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -61,6 +76,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/town/eighth/building-art.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/war-machine-stats.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -182,15 +202,33 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/artifact-swap-return.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/cheat-codes.mts": {
     "control": "emitted",
     "evidence": "tests/cheat-codes.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-preview-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/creature-preview-source.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/game-text.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-text.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-transition.mts": {
+    "control": "emitted",
+    "evidence": "tests/hero-transition.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -251,6 +289,12 @@
   "src/browser/town/eighth/building-art.mts": {
     "control": "emitted",
     "evidence": "tests/eighth-town-widget.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/war-machine-stats.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/war-machine-cards.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3365,10 +3409,9 @@
     "role": "generated_reproducible"
   },
   "web/artifact-swap-return.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "evidence": "src/browser/artifact-swap-return.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/cheat-codes.mjs": {
     "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
@@ -3386,6 +3429,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/creature-preview-source.mjs": {
+    "evidence": "src/browser/creature-preview-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/creature-rank-preview.mjs": {
     "control": "vitest",
     "evidence": "web/creature-presentation.mjs:11 (import); already in selected coverage; classification evidence, execution proof separate",
@@ -3394,6 +3442,11 @@
   },
   "web/game-text.mjs": {
     "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-transition.mjs": {
+    "evidence": "src/browser/hero-transition.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3502,10 +3555,9 @@
     "role": "active_source"
   },
   "web/war-machine-stats.mjs": {
-    "control": "vitest",
-    "evidence": "web/hero-equipment.mjs:8 (import); web/town-services.mjs:6 (import); already in selected coverage; classification evidence, execution proof separate",
+    "evidence": "src/browser/war-machine-stats.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "work/browser-tests/action-dock-teardown-e2e.mjs": {
     "evidence": "Browser lifecycle qualification and Pages review 50899294123; exact released contract",

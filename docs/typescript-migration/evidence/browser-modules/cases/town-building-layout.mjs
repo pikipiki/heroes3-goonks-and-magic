@@ -138,9 +138,9 @@ function* randomTowns() {
   }
 }
 
-function* alignedTowns() {
-  const random = createRandom(7)
-  for (let index = 0; index < 6000; index++) {
+function* alignedTowns(label, count, seed, screen) {
+  const random = createRandom(seed)
+  for (let index = 0; index < count; index++) {
     const buildings = Array.from({ length: 3 + random.next(12) }, () => ({
       key: 'tavern',
       artKey: 'none',
@@ -149,9 +149,9 @@ function* alignedTowns() {
       w: 40 * (2 + random.next(4)),
       h: 40 * (1 + random.next(4)),
     }))
-    const [width, height] = [200 + random.next(400), 200 + random.next(400)]
+    const [width, height] = screen(random)
     yield [
-      `aligned ${index}`,
+      `${label} ${index}`,
       (module) =>
         module.denseTownBuildings(
           width,
@@ -165,10 +165,15 @@ function* alignedTowns() {
   }
 }
 
+const side = (random) => 200 + random.next(400)
+const boundedScreen = (random) => [side(random), side(random)]
+const endlessScreen = (random) => [side(random), Infinity]
+
 export default function* townBuildingLayoutCases() {
   yield* labels()
   yield* captions()
   yield* realTowns()
   yield* randomTowns()
-  yield* alignedTowns()
+  yield* alignedTowns('aligned', 6000, 7, boundedScreen)
+  yield* alignedTowns('endless', 300, 8, endlessScreen)
 }
