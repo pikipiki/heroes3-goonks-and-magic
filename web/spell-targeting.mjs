@@ -1,6 +1,8 @@
 import { battleOrders } from './engine/battle-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
+import { createOrderWait } from './engine/order-wait.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
+const cancellationLifetime = 5000
 export const canCancelSpell = (state) =>
   state.mode === 'battle' &&
   state.spellTargeting === true &&
@@ -27,58 +29,46 @@ function actionReady(state, pending) {
   if (pending.action === orderCodes.retreat) return state.canRetreat === true
   return pending.actor === undefined || state.activeStack === pending.actor
 }
+const isCancelled = (state, order) =>
+  !state.spellTargeting && (order.action === null || actionReady(state, order))
 export function createSpellTargetingRecovery({
   command,
   onChange = () => {},
   onError = () => {},
   clock = () => Date.now(),
 }) {
-  let pending = null
-  const clear = () => {
-    pending = null
-    onChange()
-  }
+  const wait = createOrderWait({
+    clock,
+    lifetime: cancellationLifetime,
+    isAbandoned: (state, { round }) =>
+      state.mode !== 'battle' || !!state.tacticsMode || state.round !== round,
+    isObserved: isCancelled,
+  })
   return {
     request(state, action = null, value = 0) {
-      if (pending || !canCancelSpell(state)) return false
-      pending = {
+      if (wait.pending || !canCancelSpell(state)) return false
+      wait.begin({
         action,
         value,
         actor: state.activeStack,
         round: state.round,
-        started: clock(),
-      }
+      })
       battleOrders.stopAiming(command)
       onChange()
       return true
     },
     update(state) {
-      if (!pending) return
-      if (
-        state.mode !== 'battle' ||
-        state.tacticsMode ||
-        state.round !== pending.round
-      ) {
-        clear()
-        return
-      }
-      if (clock() - pending.started > 5000) {
-        clear()
+      const settled = wait.settle(state)
+      if (!settled) return
+      const { outcome, order } = settled
+      onChange()
+      if (outcome === 'expired')
         onError('Spell cancellation was not confirmed. Try Cancel spell again.')
-        return
-      }
-      if (state.spellTargeting) return
-      const { action, value } = pending
-      if (action === null) {
-        clear()
-        return
-      }
-      if (!actionReady(state, pending)) return
-      clear()
-      command(action, value)
+      if (outcome === 'observed' && order.action !== null)
+        command(order.action, order.value)
     },
     get pending() {
-      return pending
+      return wait.pending
     },
   }
 }

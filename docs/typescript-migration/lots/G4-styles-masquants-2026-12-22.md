@@ -1639,3 +1639,12 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Preuve des paquets :** `package-manager-proof` admet `zod` comme seul ajout. Le verrou pnpm gagne huit lignes et n’en perd aucune. Ces empreintes restent provisoires jusqu’au contrôle complet du jeu assemblé.
 - **Reste :** le vrai moteur et les parcours sur GitHub, avec la prochaine qualification.
 - **Prochaine action :** réunir cette branche après la publication de la porte du moteur.
+
+### Suivi commun des ordres en attente, 24 décembre 2026
+
+- **Delta :** `order-wait` suit un ordre jusqu’à son effet dans l’état du jeu, son abandon ou son expiration. `screen-orders` l’utilise pour le recrutement, la ville et la difficulté du salon, le déplacement du héros et la construction. Ces cinq attentes quittent `mobile.mjs`. L’annulation d’un sort l’utilise aussi.
+- **Conservé :** les délais de 1,5, 5 et 10 secondes, l’ordre des vérifications et l’envoi de l’état chaque seconde. Le combat automatique garde son suivi, car il renvoie son ordre et accepte une réponse tardive.
+- **Validations :** 2 771 tests Vitest verts, 40 001 vérifications identiques à `22f27cc4` pour l’annulation d’un sort. Les deux échecs propres au Mac restent les mêmes.
+- **Comparaisons terminées :** `hero-equipment` et `hero-exchange` sont identiques. Les 34 modules de la porte du moteur le sont donc tous.
+- **Reste :** les attentes des autres modules, un lot à la fois, puis le contrôle GitHub.
+- **Prochaine action :** découper `mobile.mjs` par responsabilité.

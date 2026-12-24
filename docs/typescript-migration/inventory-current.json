@@ -1815,6 +1815,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/order-wait.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/screen-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-schema.test.mjs",
@@ -2712,6 +2718,12 @@
   "src/browser/scene-controls.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scene-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/screen-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/screen-orders.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5567,6 +5579,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/screen-orders.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/script-concealment.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/concealment-review.mjs:5 (import); classification evidence, execution proof separate",
@@ -7187,6 +7204,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/order-wait.mjs": {
+    "evidence": "src/browser/engine/order-wait.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/schema.mjs": {
     "evidence": "src/browser/engine/schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7934,6 +7956,11 @@
   },
   "web/scene-controls.mjs": {
     "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/screen-orders.mjs": {
+    "evidence": "src/browser/screen-orders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

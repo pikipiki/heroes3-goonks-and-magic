@@ -1,5 +1,6 @@
 import { battleOrders } from './engine/battle-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
+import { createOrderWait, type SentOrder } from './engine/order-wait.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 import type {
   BattleCell,
@@ -8,13 +9,16 @@ import type {
   NativeCommand,
 } from './battle-state.mjs'
 
-export interface PendingSpellCancellation {
+const cancellationLifetime = 5000
+
+interface SpellCancellation {
   readonly action: number | null
   readonly value: number
   readonly actor: number | undefined
   readonly round: number | null | undefined
-  readonly started: number
 }
+
+export type PendingSpellCancellation = SentOrder<SpellCancellation>
 
 export interface SpellTargetingRecoveryOptions {
   readonly command: NativeCommand
@@ -64,58 +68,50 @@ function actionReady(
   return pending.actor === undefined || state.activeStack === pending.actor
 }
 
+const isCancelled = (
+  state: BattleState,
+  order: PendingSpellCancellation,
+): boolean =>
+  !state.spellTargeting && (order.action === null || actionReady(state, order))
+
 export function createSpellTargetingRecovery({
   command,
   onChange = () => {},
   onError = () => {},
   clock = () => Date.now(),
 }: SpellTargetingRecoveryOptions): SpellTargetingRecovery {
-  let pending: PendingSpellCancellation | null = null
-  const clear = (): void => {
-    pending = null
-    onChange()
-  }
+  const wait = createOrderWait<SpellCancellation, BattleState>({
+    clock,
+    lifetime: cancellationLifetime,
+    isAbandoned: (state, { round }) =>
+      state.mode !== 'battle' || !!state.tacticsMode || state.round !== round,
+    isObserved: isCancelled,
+  })
   return {
     request(state, action = null, value = 0) {
-      if (pending || !canCancelSpell(state)) return false
-      pending = {
+      if (wait.pending || !canCancelSpell(state)) return false
+      wait.begin({
         action,
         value,
         actor: state.activeStack,
         round: state.round,
-        started: clock(),
-      }
+      })
       battleOrders.stopAiming(command)
       onChange()
       return true
     },
     update(state) {
-      if (!pending) return
-      if (
-        state.mode !== 'battle' ||
-        state.tacticsMode ||
-        state.round !== pending.round
-      ) {
-        clear()
-        return
-      }
-      if (clock() - pending.started > 5000) {
-        clear()
+      const settled = wait.settle(state)
+      if (!settled) return
+      const { outcome, order } = settled
+      onChange()
+      if (outcome === 'expired')
         onError('Spell cancellation was not confirmed. Try Cancel spell again.')
-        return
-      }
-      if (state.spellTargeting) return
-      const { action, value } = pending
-      if (action === null) {
-        clear()
-        return
-      }
-      if (!actionReady(state, pending)) return
-      clear()
-      command(action, value)
+      if (outcome === 'observed' && order.action !== null)
+        command(order.action, order.value)
     },
     get pending() {
-      return pending
+      return wait.pending
     },
   }
 }
