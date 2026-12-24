@@ -1548,3 +1548,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Pas de valeur en dur :** `hard-coded-values.mjs` compte, dans les fonctions des sources TypeScript, les nombres autres que 0, 1 et 2 et les adresses web. Un nouveau fichier part de zéro. La référence compte 949 valeurs dans 141 fichiers et ne peut que baisser.
 - **Validations :** types stricts verts. Les comparaisons avec `22f27cc4` des modules réécrits, ou des modules qui les emploient, sont identiques. `hosted-lobby-render` n’a pas de comparaison propre : Vitest le vérifie. Vitest passe 2 609 tests sur 2 609.
 - **Reste :** remplacer d’abord les numéros d’ordres du moteur par des noms, puis réduire le reste par petits lots.
+
+### 24 décembre 2026 : architecture approuvée par Franky
+
+- **Delta :** `MIGRATION_TYPESCRIPT.md` porte cinq décisions : une seule porte vers le moteur, un type d’état par écran, un seul suivi des ordres en attente, toute l’interface en React et des dossiers par domaine. Aucun code ne change.
+- **Mesures de départ :** 7 modules écoutent l’état, 4 envoient des ordres, 73 modules écrivent du HTML en texte avec 151 appels.
+- **Reste :** compter les appels à `renderMarkup` dans le contrôle qualité, pour que leur nombre ne puisse que baisser. Commencer par la porte du moteur après la publication en préparation.
+- **Prochaine action :** expliquer l’écart de `hero-exchange`, puis lancer le contrôle complet du lot 20.
