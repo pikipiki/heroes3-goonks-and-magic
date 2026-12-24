@@ -1449,6 +1449,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-scene-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-actions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-scene.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-rendering.test.mjs",
@@ -2589,6 +2595,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/online-scene-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-actions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/press-target.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
@@ -2742,6 +2754,18 @@
   "src/browser/scenario-title.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-title.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-action.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-actions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-actions.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3006,6 +3030,12 @@
   "src/browser/town-recruitment.mts": {
     "control": "emitted",
     "evidence": "tests/quality/town-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-scene-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-actions.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5601,6 +5631,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/scene-actions.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scene-controls.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -6952,6 +6987,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-scene-actions.mjs": {
+    "evidence": "src/browser/battle-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-scene.mjs": {
     "evidence": "src/browser/battle-scene.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7907,6 +7947,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/online-scene-actions.mjs": {
+    "evidence": "src/browser/online-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/press-target.mjs": {
     "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8034,6 +8079,16 @@
   },
   "web/scenario-title.mjs": {
     "evidence": "src/browser/scenario-title.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scene-action.mjs": {
+    "evidence": "src/browser/scene-action.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scene-actions.mjs": {
+    "evidence": "src/browser/scene-actions.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8254,6 +8309,11 @@
   },
   "web/town-recruitment.mjs": {
     "evidence": "src/browser/town-recruitment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-scene-actions.mjs": {
+    "evidence": "src/browser/town-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

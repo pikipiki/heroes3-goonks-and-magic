@@ -7,7 +7,7 @@ import {watchState} from './engine/engine-state.mjs';
 import {createConstructionWait,createDifficultyWait,createFactionWait,createHeroMoveWait,createRecruitmentWait,finishedBuilding,troopCount} from './screen-orders.mjs';
 import {orderCodes} from './engine/order-codes.mjs';
 import {checkBattleState} from './engine/state-check.mjs';
-import {buttonContentMarkup,escapeUI as escape} from './ui/primitives.mjs';
+import {escapeUI as escape} from './ui/primitives.mjs';
 import {createRootSize} from './root-size.mjs';
 import {createSceneControls} from './scene-controls.mjs';
 import {paintEnemyLosses} from './ui/battle-losses.mjs';
@@ -17,13 +17,15 @@ import {useNavigation,placeMithrilAction,useKingdomChrome,renderMarkup,setClickH
 import {createBattlePanel} from './battle-panel.mjs';
 import {isSelectedUnit} from './battle-shown-unit.mjs';
 import {chooseTarget,targetPickerMarkup} from './battle-target-picker.mjs';
-import{townActionIcon,townWarMachineIcon,warmTownActionIcons}from'./town-action-icons.mjs';
+import{warmTownActionIcons}from'./town-action-icons.mjs';
 import {canInspectBattle,inspectionUnits,battleInspectionMarkup} from './battle-inspection.mjs';
 import {mapTwoClicks} from './map-click-preferences.mjs';
 import {createCaveBuilder} from './cave-builder.mjs';
 import {defaultBattleView,battleOneClick} from './battle-preferences.mjs';
 import {paintSiegeTargets} from './battle-siege.mjs';
 import {createBattleResult} from './battle-result.mjs';
+import {sceneActionMarkup,wordingFor} from './scene-action.mjs';
+import {sceneActionsMarkup} from './scene-actions.mjs';
 import {contextualBattleAction} from './battle-action.mjs';
 import {paintVerticalBattle,resetVerticalBattle} from './battle-vertical.mjs';
 import {standardizeBackButtons,normalizeReturnControls} from './back-buttons.mjs';
@@ -46,7 +48,7 @@ import {createHeroEquipment} from './hero-equipment.mjs';
 import {createMithrilEnhancements} from './mithril-enhancements.mjs';
 import {createHeroExchange} from './hero-exchange.mjs';
 import {canCancelSpell,createSpellTargetingRecovery,spellTargetCell} from './spell-targeting.mjs';
-import {heroMovementSummary,watchHeroMovement} from './hero-movement.mjs';
+import {watchHeroMovement} from './hero-movement.mjs';
 import {createMenuLaunch,restartLaunchURL} from './menu-launch.mjs';
 import {touchGeometry,sameTouchGeometry,localPointer} from './touch-geometry.mjs';
 import {createLobbyOptions} from './lobby-options.mjs';
@@ -72,7 +74,6 @@ import {createCreaturePresentation} from './creature-presentation.mjs';
 import {paintMapOverview} from './map-overview.mjs';
 import {connectOverviewControls} from './map-overview-controls.mjs';
 import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay,editingViewport} from './mobile-viewport.mjs';
-import {canCloseTavern} from './native-dialog.mjs';
 import {createMobileTavern} from './mobile-tavern.mjs';
 import {renderResources} from './resources.mjs';
 import {createTownPortrait,isGoonkTown,supportsTownPortrait,eighthTownRecruitment} from './town-portrait.mjs';
@@ -227,7 +228,6 @@ function mount(){
  const portrait=unit=>{if(hasHDCreaturePortrait(unit))return creaturePortrait(unit);const url=asset(unit?.icon);return url?`<img data-native-portrait="${Number(unit.id)}" src="${escape(url)}" alt="${escape(unit.name)}">`:creaturePortrait(unit);};
  const heroExchange=createHeroExchange({root,command,refresh:controls,portrait});
  root.addEventListener('error',event=>{const image=event.target;if(image.matches?.('img[data-native-portrait]')){const holder=document.createElement('span');renderMarkup(holder,creaturePortrait({id:Number(image.dataset.nativePortrait),name:image.alt}));image.replaceWith(holder.firstElementChild);}},true);
- const btn=(text,ui,primary=false,disabled=false)=>`<button data-ui="${ui}" ${disabled?'disabled':''} class="${primary?'primary':''}">${text}</button>`;
  const paintHeroMovement=watchHeroMovement(nav);
  const onlineLogin=createOnlineLogin(root,command);
  const onlineLobby=createOnlineLobby(root,command,()=>controls(),message=>notify(message));
@@ -239,64 +239,16 @@ function mount(){
  const turnLimits=[0,1,2,3,5,10];
  function controls(){
   sceneControls.update(state);
-  const m=state.mode,cap=battleCapabilities(effectiveBattle()),target=(state.battleUnits||[]).find(u=>selectedPoint&&Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16),blocked=!state.spellTargeting&&target?.enemy&&target.canShootAt===false&&target.canMeleeAt===false;let items;
-  const fr=getLanguage()==='fr';
-  if(state.dialogKind==='battle-result'&&state.battleResult)items=[];
-  else if(m==='map')items=[heroMovementSummary(state,getLanguage()),btn(buttonContentMarkup({label:fr?'Marcher':'Move',icon:'➤'}),'move',true,!state.hasPath||!state.turn),btn(buttonContentMarkup({label:fr?'Troupes':'Troops',iconSrc:'./web/h3-theme/troops.svg'}),'heroes',false,!state.heroName&&!state.heroes?.length),btn(buttonContentMarkup({label:fr?'Villes':'Towns',iconSrc:townActionIcon('hall')}),'towns'),...(state.turn&&state.exchangePartners?.length?[btn(fr?'<span aria-hidden="true">⇄ </span>Échanger':'<span aria-hidden="true">⇄ </span>Exchange','hero-exchange',true)]:[]),btn(buttonContentMarkup({label:fr?'Fin tour':'End turn',icon:'☀'}),'endturn',false,!state.turn)];
-  else if(onlineLobby.active||m==='market'&&!marketplace.classic)items=[];
-  else if(m==='online-lobby'&&(state.onlineCanCreate||state.onlineInvitation)){
-   items=[...(state.onlineCanCreate?[btn(fr?'Créer une partie':'Create game','online-create',!state.onlineInvitation)]:[]),
-    ...(state.onlineInvitation?[btn((fr?'Invitation de ':'Invitation from ')+escape(state.onlineInvitation),'online-invitation',true)]:[]),
-    btn('↩ Back','back')];
-  }
-  else if(m==='online-lobby'&&state.onlineMatch){
-   const minutes=state.onlineTurnMinutes||0;
-   const timerLabel=(fr?'Chrono':'Turn timer')+' · '+(minutes?minutes+' min':fr?'désactivé':'off');
-   items=[...(state.onlineHost&&!state.onlineLoading?[btn(fr?'Choisir un scénario':'Choose a scenario','online-scenario',false,!state.onlineRoomLimit),btn(timerLabel,'online-timer',false,!state.selectedMap)]:[]),
-    ...(state.onlineHost&&state.onlineLoading&&state.onlineSaveAvailable?[btn(fr?'Dernière partie en ligne':'Last online save','online-save')]:[]),
-    ...(state.onlineHost?[btn(state.onlineLoading?(fr?'Reprendre':'Resume game'):(fr?'Commencer':'Start game'),'begin',true,!state.selectedMap||(state.onlineLoading&&!state.onlineCanResume))]:[]),
-    btn('↩ Back','back')];
-  }
-  else if(m==='market')items=[btn(fr?'Vue mobile':'Mobile view','market-mobile'),btn('↩ Back','market-back')];
-  else if(m==='hero-exchange')items=heroExchange.classic?[btn(fr?'Vue mobile':'Mobile view','exchange-mobile'),btn(fr?'Fermer l’échange':'Close exchange','exchange-close'),btn('＋ Zoom','zoom-in'),btn('− Zoom','zoom-out')]:[];
-  else if(m==='hero')items=[];
-  else if(m==='fort'||m==='creature')items=[];
-  else if(canCloseTavern(state))items=[];
-  else if(m==='dialog'&&state.dialogKind==='fort')items=[btn(fr?'Retour au château':'Back to castle','back')];
-  else if(m==='dialog'&&state.dialogKind==='commander')items=[btn('↩ Back','presentation-back')];
-  else if(m==='dialog'&&state.dialogKind==='commander-level-up'){
-   items=[btn(fr?'✓ Valider la compétence':'✓ Confirm skill','accept',true),btn('＋ Zoom','zoom-in'),btn('− Zoom','zoom-out')];
-  }
-  else if(m==='town')items=[[fr?'Recrutement':'Recruitment hall','town-fort','hall'],[fr?'Armées':'Armies','army','armies'],[fr?'Construire':'Build','build','build'],[fr?'Recruter des héros':'Recruit heroes','recruit-heroes','heroes'],[fr?'Guilde des mages':'Mage guild','town-guild','guild'],[fr?'Marché':'Marketplace','town-market','market'],...(state.townCommanderRecruitment?[[fr?'Engager un commandant':'Hire a commander','hire-commander','heroes']]:[])].map(([label,ui,icon])=>`<button data-ui="${ui}" class="town-action"><img class="town-action-icon" src="${townActionIcon(icon)}" width="28" height="28" alt=""><span>${label}</span></button>`);
-  else if(m==='battle'&&cap.tactics)items=[btn(fr?'✓ Placer':'✓ Place','target',true,!selectedPoint||!cap.move),btn(fr?'⚔ Combattre':'⚔ Fight','end-tactics',false,!cap.endTactics),btn(fr?'Troupes':'Army','tactic-units',false,!cap.endTactics),btn(fr?'Suivante':'Next','next-tactics',false,!cap.endTactics)];
-  else if(m==='battle'){
-   const action=contextualBattleAction(state,selectedPoint);
-   const magicCancel=state.spellTargeting===true;
-   const cancelSpellAction=canCancelSpell(state);
-   const magicDisabled=!!spellRecovery.pending||(!magicCancel&&(!cap.magic||(!state.heroHasSpellbook||state.heroCanCast===false)));
-   items=[btn(cancelSpellAction?(fr?'Annuler le sort':'Cancel spell'):translate(action.label),'battle-action',true,cancelSpellAction?!!spellRecovery.pending:(!cap.move||!!spellRecovery.pending||!action.enabled)),
-    btn(fr?'Magie':'Magic','battle-magic',false,magicDisabled),
-    btn(fr?'Cibles':'Targets','targets',false,!cap.move||!!spellRecovery.pending),
-    btn(state.canWait===false?(fr?'Déjà attendu':'Already waited'):(fr?'Attendre':'Wait'),'wait',false,state.canWait===false||!(cap.combatReady||cap.targeting)||!!spellRecovery.pending),
-    btn(fr?'⛨ Défendre':'⛨ Defend','defend',false,!(cap.combatReady||cap.targeting)||!!spellRecovery.pending),btn(fr?'Inspecter':'Inspect','battle-inspect',false,!canInspectBattle(state))].map(html=>html.replace('<button ','<button translate="no" '));
-  }
-  else if(m==='recruit')items=[btn(fr?'Recruter':'Recruit','confirm-recruit',true,!state.turn||!(state.recruitAmount>0)),btn(fr?'Tout':'All','max-recruit',false,!(state.recruitMaximum>0)),btn(fr?'Retour':'Back','cancel-recruit')];
-  else if(m==='campaign')items=[btn('Back','back')];
-  else if(m==='lobby')items=[btn(fr?'▶ Commencer':'▶ Start game','begin'),btn(fr?'✓ Valider':'✓ Confirm','accept'),btn(fr?'↩ Retour':'↩ Back','back')];
-  else items=[btn(fr?'✓ Valider':'✓ Confirm','accept',true),btn(fr?'↩ Retour':'↩ Back','back'),btn('＋ Zoom','zoom-in'),btn('− Zoom','zoom-out')];
-  if(m==='town'){const smith=state.buildings?.find(b=>b.built&&String(b.key).split(':').at(-1)==='blacksmith');items.push(`<button data-ui="town-blacksmith" class="town-action town-machine-action" ${smith?'':'disabled'}><img class="town-action-icon" src="${townWarMachineIcon(state.townWarMachine)}" width="28" height="28" alt=""><span>${escape(state.townWarMachine?.name||(fr?'Machine de guerre':'War machine'))}</span></button>`,btn(fr?'Retour':'Back','back'));}
-  if(state.dialogKind==='blacksmith'||state.dialogKind==='thieves-guild')items=[];
-  if(state.dialogPresentation&&!dialogPresentation.classic)items=[];
-  if(m==='dialog'&&state.dialogKind==='commander'&&dialogPresentation.classic)items.push(btn('Mobile view','commander-mobile'));
-  if(m==='online-lobby'&&onlineLobby.classic)(items ||= []).push(btn(fr?'Vue mobile':'Mobile view','online-mobile'));
-  if(['menu','lobby','load','campaign','spellbook','mage-guild','connecting','online-login'].includes(m))items=[];
-  if(m==='battle'&&battleTargetPicker){
+  const french=getLanguage()==='fr';let html;
+  if(state.mode==='battle'&&battleTargetPicker){
    const guidance=battleGuidance(effectiveBattle()),choice=chooseTarget(state,guidance,battleTab,selectedPoint);
    if(choice.picked&&!isSelectedUnit(choice.picked,selectedPoint))previewBattleTarget(choice.picked);
-   items=[targetPickerMarkup({...choice,guidance,casting:!!state.spellTargeting,french:fr,button:btn})];
+   html=targetPickerMarkup({...choice,guidance,casting:!!state.spellTargeting,french,button:(label,action)=>sceneActionMarkup({action,label})});
+  }else{
+   html=sceneActionsMarkup({state,capabilities:battleCapabilities(effectiveBattle()),selectedPoint,spellPending:!!spellRecovery.pending,wording:wordingFor(french),onlineLobby,classicMarket:marketplace.classic,classicExchange:heroExchange.classic,classicDialog:dialogPresentation.classic},getLanguage());
   }
   const heroScroll=nav.querySelector('.hero-movement-list')?.scrollLeft||0;
-  const html=items.join(''),layout=rootSize.width>rootSize.height&&rootSize.height<600?'compact':'regular';if(navHTML!==html||nav.dataset.uiLayout!==layout){renderMarkup(nav,html,{stable:true});navHTML=html;nav.dataset.uiLayout=layout;if(battleTargetPicker){for(const b of nav.querySelectorAll('.target-picker-head button'))b.setAttribute('aria-pressed',String(b.dataset.ui==='battle-'+battleTab));}
+  const layout=rootSize.width>rootSize.height&&rootSize.height<600?'compact':'regular';if(navHTML!==html||nav.dataset.uiLayout!==layout){renderMarkup(nav,html,{stable:true});navHTML=html;nav.dataset.uiLayout=layout;if(battleTargetPicker){for(const b of nav.querySelectorAll('.target-picker-head button'))b.setAttribute('aria-pressed',String(b.dataset.ui==='battle-'+battleTab));}
   }placeMithrilAction(root);useNavigation(nav);useKingdomChrome(root);const presentationBack=nav.querySelector('[data-ui=presentation-back]');if(presentationBack&&!presentationBack.dataset.directPress)bindPress(presentationBack,()=>command(orderCodes.closeCreature));feedback.paint();const heroList=nav.querySelector('.hero-movement-list');if(heroList)heroList.scrollLeft=heroScroll;paintHeroMovement();
  }
  const marketplace=createMarketplace({root,command,refresh:controls});

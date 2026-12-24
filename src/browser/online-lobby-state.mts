@@ -14,6 +14,9 @@ export interface OnlineScenario extends LobbyMap {
 export interface OnlineLobbyState extends RoomEntryState {
   readonly mode?: string
   readonly onlinePage?: string
+  readonly onlineCanCreate?: boolean
+  readonly onlineInvitation?: string
+  readonly onlineMatch?: boolean
   readonly onlineAccount?: string
   readonly onlineHost?: boolean
   readonly onlineLoading?: boolean

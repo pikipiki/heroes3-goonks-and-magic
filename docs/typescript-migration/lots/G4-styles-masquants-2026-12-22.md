@@ -1672,3 +1672,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 1 080 liaisons bonnes, 535 tests de preuve verts, 2 754 tests Vitest verts. Tous les modules mesurés sous `web/` sont complets, fonctions comprises.
 - **Prochaine action :** relancer le contrôle complet de cette branche et publier les lots 20 et 22 à 29, dont le contrôle 51646803744 est vert.
 
+### Découpage de `mobile.mjs`, troisième lot, 24 décembre 2026
+
+- **Delta :** les boutons du bas de chaque écran deviennent des données : un ordre, un texte, une image et un état. `scene-actions` choisit la liste de l’écran, avec un module pour la ville, un pour le combat et un pour la partie en ligne. Seul `scene-action` transforme un bouton en page. C’est l’unique endroit à remplacer par un composant React. Les choix qui étaient toujours remplacés ensuite ne sont pas repris, par exemple ceux du salon et de la campagne.
+- **Validations :** 60 000 comparaisons identiques avec l’ancien code dans vingt écrans et deux langues, 23 tests, cinq modules couverts à 100 %, 2 825 tests Vitest verts. Le tirage au sort des comparaisons précédentes variait trop peu. Celle du panneau de combat est rejouée avec un meilleur tirage, 60 000 cas identiques.
+- **Reste :** le salon, la liste de l’armée, les gestes et le dessin de la scène.
+- **Prochaine action :** lire le contrôle complet de la porte, puis réunir ce découpage pour la publication suivante.
+

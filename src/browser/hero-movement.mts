@@ -13,7 +13,7 @@ interface MovingHero {
   readonly hasSpellbook?: unknown
 }
 
-interface HeroRosterState {
+export interface HeroRosterState {
   readonly turn?: unknown
   readonly heroes?: readonly MovingHero[]
   readonly heroId?: unknown

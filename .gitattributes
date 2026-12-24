@@ -73,6 +73,7 @@ web/battle-panel.mjs linguist-generated
 web/battle-phase.mjs linguist-generated
 web/battle-preferences.mjs linguist-generated
 web/battle-result.mjs linguist-generated
+web/battle-scene-actions.mjs linguist-generated
 web/battle-scene.mjs linguist-generated
 web/battle-selection-marks.mjs linguist-generated
 web/battle-shown-unit.mjs linguist-generated
@@ -263,6 +264,7 @@ web/online-login.mjs linguist-generated
 web/online-room-entry.mjs linguist-generated
 web/online-room-markup.mjs linguist-generated
 web/online-scenario-list.mjs linguist-generated
+web/online-scene-actions.mjs linguist-generated
 web/press-target.mjs linguist-generated
 web/progression-choices.mjs linguist-generated
 web/progression-page.mjs linguist-generated
@@ -289,6 +291,8 @@ web/scenario-filter-fields.mjs linguist-generated
 web/scenario-filters.mjs linguist-generated
 web/scenario-preview.mjs linguist-generated
 web/scenario-title.mjs linguist-generated
+web/scene-action.mjs linguist-generated
+web/scene-actions.mjs linguist-generated
 web/scene-controls.mjs linguist-generated
 web/scene-region.mjs linguist-generated
 web/scene-texts.mjs linguist-generated
@@ -333,6 +337,7 @@ web/town-portrait-pictures.mjs linguist-generated
 web/town-portrait-sites.mjs linguist-generated
 web/town-portrait.mjs linguist-generated
 web/town-recruitment.mjs linguist-generated
+web/town-scene-actions.mjs linguist-generated
 web/town-services.mjs linguist-generated
 web/town/eighth/building-art.mjs linguist-generated
 web/town/evil-building-names.mjs linguist-generated
