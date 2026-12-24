@@ -375,6 +375,11 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/browser-declarations.test.mjs": {
+    "evidence": "tests/quality/browser-declarations.test.mjs (Vitest)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/browser-module-paths.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/scope-reconcile.mjs (import)",

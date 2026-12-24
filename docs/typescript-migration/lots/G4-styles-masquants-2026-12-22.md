@@ -760,3 +760,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations locales :** comparaison de l’ancien et du nouveau code sans différence, 102 tests de liaison et 983 tests Node réussis. Le reste des résultats est dans la fiche.
 - **Reste :** aucun workflow GitHub n’a tourné sur cette branche. La preuve de couverture épinglée dans `pages.yml` est à remplacer après la qualification.
 - **Prochaine action :** relire `quality/agent-p02-20261224`, la qualifier, la publier, puis suivre l’ordre des lots P03 et P04 de la fiche.
+
+### 24 décembre 2026 : P03, déclarations partagées
+
+- **Delta :** onze `.d.mts` dans `src/browser/`, comparés au code C++, aux catalogues complets et à deux sièges joués avec le moteur 0.4.331. Aucun module servi ne change.
+- **Validations :** le test `browser-declarations` refuse une donnée fausse et un champ que le moteur n’envoie pas. Les 44 sources de l’essai compilent avec ces déclarations.
+- **Reste :** trois constats sur le jeu sont notés, sans correction, dans la [fiche P03](P03-2026-12-24.md).
+- **Prochaine action :** convertir les menus (P04-a) et la ville (P04-b) à partir de cette branche.

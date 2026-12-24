@@ -1,0 +1,438 @@
+{
+  "engine": "0.4.331",
+  "states": [
+    {
+      "mode": "battle",
+      "round": 1,
+      "canAct": true,
+      "manualControl": true,
+      "autoCombat": false,
+      "canAutoCombat": true,
+      "canQueueAutoCombat": false,
+      "tacticsMode": false,
+      "canEndTactics": false,
+      "canUseMagic": true,
+      "canRetreat": true,
+      "spellTargeting": false,
+      "activeStack": 0,
+      "creatureCanCast": false,
+      "creatureSpellTargeting": false,
+      "focus": {
+        "x": 80,
+        "y": 406
+      },
+      "battleCamera": {
+        "active": false,
+        "actor": null,
+        "destination": {
+          "x": 146,
+          "y": 532
+        },
+        "kind": "attack",
+        "label": "",
+        "sequence": 4,
+        "targets": [
+          {
+            "cells": [
+              {
+                "x": 146,
+                "y": 532
+              },
+              {
+                "x": 102,
+                "y": 532
+              }
+            ],
+            "name": "Archangel",
+            "stackId": 5,
+            "x": 146,
+            "y": 532
+          }
+        ]
+      },
+      "activeUnit": {
+        "id": 145,
+        "key": "core:catapult",
+        "controlled": true,
+        "abilities": [
+          "{Catapult}\nThis unit can fire at walls during a town siege",
+          "{No Distance Penalty}\nRanged attacks always deal full damage, regardless of distance",
+          "{Shooter}\nThis unit can use ammunition to perform ranged attacks"
+        ],
+        "stackId": 0
+      },
+      "battleCells": [
+        {
+          "actionLabel": "",
+          "hex": 1,
+          "kind": 1,
+          "reachable": false,
+          "x": 102,
+          "y": 112
+        },
+        {
+          "actionLabel": "Attack",
+          "hex": 12,
+          "kind": 5,
+          "reachable": false,
+          "siegeTarget": true,
+          "siegeWall": true,
+          "wallPart": 6,
+          "wallState": 2,
+          "x": 586,
+          "y": 112
+        },
+        {
+          "actionLabel": "",
+          "hex": 45,
+          "kind": 5,
+          "reachable": false,
+          "siegeWall": true,
+          "wallPart": -2,
+          "wallState": 2,
+          "x": 542,
+          "y": 196
+        },
+        {
+          "actionLabel": "",
+          "hex": 120,
+          "kind": 1,
+          "reachable": true,
+          "x": 80,
+          "y": 406
+        }
+      ],
+      "battleUnits": [
+        {
+          "id": 0,
+          "key": "core:pikeman",
+          "stackId": 6,
+          "enemy": true,
+          "occupied": [49],
+          "name": "Pikeman",
+          "count": 50,
+          "health": 10,
+          "currentHealth": 10,
+          "maximumHealth": 10,
+          "canShootAt": false,
+          "canMeleeAt": false,
+          "x": 718,
+          "y": 196
+        },
+        {
+          "id": 145,
+          "key": "core:catapult",
+          "stackId": 0,
+          "enemy": false,
+          "occupied": [120, 119],
+          "name": "Catapult",
+          "count": 1,
+          "health": 1000,
+          "currentHealth": 1000,
+          "maximumHealth": 1000,
+          "canShootAt": false,
+          "canMeleeAt": false,
+          "x": 80,
+          "y": 406
+        }
+      ]
+    },
+    {
+      "mode": "battle",
+      "round": 1,
+      "canAct": true,
+      "manualControl": true,
+      "autoCombat": false,
+      "canAutoCombat": true,
+      "canQueueAutoCombat": false,
+      "tacticsMode": false,
+      "canEndTactics": false,
+      "canUseMagic": true,
+      "canRetreat": true,
+      "spellTargeting": false,
+      "activeStack": 5,
+      "creatureCanCast": true,
+      "creatureSpellName": "Resurrection",
+      "creatureSpellTargeting": false,
+      "focus": {
+        "x": 146,
+        "y": 532
+      },
+      "battleCamera": {
+        "active": false,
+        "actor": {
+          "cells": [
+            {
+              "x": 146,
+              "y": 448
+            },
+            {
+              "x": 102,
+              "y": 448
+            }
+          ],
+          "name": "Catapult",
+          "stackId": 4,
+          "x": 146,
+          "y": 448
+        },
+        "kind": "",
+        "label": "",
+        "sequence": 6
+      },
+      "activeUnit": {
+        "id": 13,
+        "key": "core:archangel",
+        "controlled": true,
+        "abilities": [
+          "{Advanced King}\nReceives additional damage from units under Advanced Slayer spell",
+          "{Flying}\nThis unit flies and ignores battlefield obstacles while moving",
+          "{Hates Arch Devils}\nDeals 50% extra damage to Arch Devils",
+          "{Hates Devils}\nDeals 50% extra damage to Devils",
+          "{Increases allies morale}\nAngels and Archangels increase allies Morale by one",
+          "{Spellcaster}\nCan cast Resurrection"
+        ],
+        "stackId": 5
+      },
+      "battleCells": [
+        {
+          "actionLabel": "",
+          "hex": 1,
+          "kind": 1,
+          "reachable": false,
+          "x": 102,
+          "y": 112
+        },
+        {
+          "actionLabel": "Move",
+          "hex": 2,
+          "kind": 0,
+          "reachable": false,
+          "x": 146,
+          "y": 112
+        },
+        {
+          "actionLabel": "Move",
+          "hex": 3,
+          "kind": 0,
+          "reachable": true,
+          "x": 190,
+          "y": 112
+        },
+        {
+          "actionLabel": "",
+          "hex": 12,
+          "kind": 5,
+          "reachable": false,
+          "siegeWall": true,
+          "wallPart": 6,
+          "wallState": 2,
+          "x": 586,
+          "y": 112
+        },
+        {
+          "actionLabel": "Attack",
+          "hex": 49,
+          "kind": 1,
+          "reachable": false,
+          "x": 718,
+          "y": 196
+        },
+        {
+          "actionLabel": "",
+          "hex": 172,
+          "kind": 1,
+          "reachable": true,
+          "x": 146,
+          "y": 532
+        },
+        {
+          "actionLabel": "Move",
+          "hex": 183,
+          "kind": 0,
+          "reachable": false,
+          "siegeWall": true,
+          "wallPart": 1,
+          "wallState": 2,
+          "x": 630,
+          "y": 532
+        }
+      ],
+      "battleUnits": [
+        {
+          "id": 0,
+          "key": "core:pikeman",
+          "stackId": 6,
+          "enemy": true,
+          "occupied": [49],
+          "name": "Pikeman",
+          "count": 50,
+          "health": 10,
+          "currentHealth": 10,
+          "maximumHealth": 10,
+          "canShootAt": false,
+          "canMeleeAt": true,
+          "x": 718,
+          "y": 196
+        },
+        {
+          "id": 145,
+          "key": "core:catapult",
+          "stackId": 0,
+          "enemy": false,
+          "occupied": [120, 119],
+          "name": "Catapult",
+          "count": 1,
+          "health": 1000,
+          "currentHealth": 1000,
+          "maximumHealth": 1000,
+          "canShootAt": false,
+          "canMeleeAt": true,
+          "x": 80,
+          "y": 406
+        }
+      ]
+    },
+    {
+      "mode": "battle",
+      "round": 1,
+      "canAct": true,
+      "manualControl": true,
+      "autoCombat": false,
+      "canAutoCombat": true,
+      "canQueueAutoCombat": false,
+      "tacticsMode": false,
+      "canEndTactics": false,
+      "canUseMagic": true,
+      "canRetreat": true,
+      "spellTargeting": true,
+      "activeStack": 5,
+      "selectedSpell": "Resurrection",
+      "creatureCanCast": true,
+      "creatureSpellTargeting": true,
+      "focus": {
+        "x": 146,
+        "y": 532
+      },
+      "battleCamera": {
+        "active": false,
+        "actor": {
+          "cells": [
+            {
+              "x": 146,
+              "y": 448
+            },
+            {
+              "x": 102,
+              "y": 448
+            }
+          ],
+          "name": "Catapult",
+          "stackId": 4,
+          "x": 146,
+          "y": 448
+        },
+        "kind": "",
+        "label": "",
+        "sequence": 6
+      },
+      "activeUnit": {
+        "id": 13,
+        "key": "core:archangel",
+        "controlled": true,
+        "abilities": [
+          "{Advanced King}\nReceives additional damage from units under Advanced Slayer spell",
+          "{Flying}\nThis unit flies and ignores battlefield obstacles while moving",
+          "{Hates Arch Devils}\nDeals 50% extra damage to Arch Devils",
+          "{Hates Devils}\nDeals 50% extra damage to Devils",
+          "{Increases allies morale}\nAngels and Archangels increase allies Morale by one",
+          "{Spellcaster}\nCan cast Resurrection"
+        ],
+        "stackId": 5
+      },
+      "battleCells": [
+        {
+          "hex": 1,
+          "kind": 1,
+          "reachable": false,
+          "spellTarget": false,
+          "x": 102,
+          "y": 112
+        },
+        {
+          "hex": 3,
+          "kind": 0,
+          "reachable": true,
+          "spellTarget": false,
+          "x": 190,
+          "y": 112
+        },
+        {
+          "hex": 12,
+          "kind": 5,
+          "reachable": false,
+          "siegeWall": true,
+          "spellTarget": false,
+          "wallPart": 6,
+          "wallState": 2,
+          "x": 586,
+          "y": 112
+        }
+      ],
+      "battleUnits": [
+        {
+          "id": 0,
+          "key": "core:pikeman",
+          "stackId": 6,
+          "enemy": true,
+          "occupied": [49],
+          "name": "Pikeman",
+          "count": 50,
+          "health": 10,
+          "currentHealth": 10,
+          "maximumHealth": 10,
+          "canShootAt": false,
+          "canMeleeAt": true,
+          "x": 718,
+          "y": 196
+        },
+        {
+          "id": 145,
+          "key": "core:catapult",
+          "stackId": 0,
+          "enemy": false,
+          "occupied": [120, 119],
+          "name": "Catapult",
+          "count": 1,
+          "health": 1000,
+          "currentHealth": 1000,
+          "maximumHealth": 1000,
+          "canShootAt": false,
+          "canMeleeAt": true,
+          "x": 80,
+          "y": 406
+        }
+      ]
+    }
+  ],
+  "bounds": [
+    {
+      "stackId": 6,
+      "x": 706,
+      "y": 107,
+      "w": 31,
+      "h": 105,
+      "renderX": 718,
+      "renderY": 196
+    },
+    {
+      "stackId": 7,
+      "x": 689,
+      "y": 391,
+      "w": 45,
+      "h": 73,
+      "renderX": 718,
+      "renderY": 448
+    }
+  ]
+}
