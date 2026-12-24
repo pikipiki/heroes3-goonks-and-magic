@@ -3499,7 +3499,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/battle-result.test.mjs",
+            "file": "tests/quality/battle-result.dom.test.mjs",
             "test": "renders victory/defeat casualties, paints side portraits after delay, and confirms once"
           },
           {
@@ -3512,7 +3512,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/battle-result.test.mjs",
+            "file": "tests/quality/battle-result.dom.test.mjs",
             "test": "renders victory/defeat casualties, paints side portraits after delay, and confirms once"
           }
         ]

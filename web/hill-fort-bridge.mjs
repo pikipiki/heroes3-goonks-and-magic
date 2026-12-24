@@ -1,8 +1,43 @@
 import { createHillFort } from './hill-fort.mjs'
-
+import { required } from './required-value.mjs'
 const snapshotAction = 0
-
+const requestInterval = 160
+const isRecord = (value) => typeof value === 'object' && value !== null
+function detailOf(event) {
+  const detail = Reflect.get(event, 'detail')
+  const [found] = [detail].filter(isRecord)
+  return required(found, `${event.type} details`)
+}
+const waitsForFort = (state) =>
+  state.mode === 'dialog' &&
+  !state.dialogKind &&
+  !state.dialogPresentation &&
+  Number.isInteger(state.windowToken)
+function createNavigationSlot(root) {
+  const navigation = root.querySelector('.mobile-nav')
+  let release
+  return {
+    get detached() {
+      return release !== undefined
+    },
+    restore() {
+      release?.()
+      release = undefined
+    },
+    detach() {
+      if (release) return
+      const anchor = root.ownerDocument.createComment('')
+      const shown = required(navigation, 'game navigation')
+      shown.replaceWith(anchor)
+      release = () => anchor.replaceWith(shown)
+    },
+  }
+}
 export function createHillFortBridge({ root, getState }) {
+  let windowToken
+  let snapshot
+  let awaitingCommand
+  let lastRequest = -Infinity
   const view = createHillFort({
     root,
     command(action, mask, hash, token) {
@@ -11,45 +46,44 @@ export function createHillFortBridge({ root, getState }) {
       window.Module?._vcmiMobileHillFort?.(action, mask, hash, token)
     },
   })
-  const navigation = root.querySelector('.mobile-nav')
-  let windowToken
-  let snapshot
-  let awaitingCommand
-  let lastRequest = -Infinity
-  let navigationAnchor
-
+  const navigation = createNavigationSlot(root)
   function clear() {
-    navigationAnchor?.replaceWith(navigation)
-    navigationAnchor = undefined
+    navigation.restore()
     windowToken = undefined
     snapshot = undefined
     awaitingCommand = undefined
     lastRequest = -Infinity
     view.update({})
   }
-
   window.addEventListener('goonk-hill-fort', (event) => {
-    const data = event.detail
+    const data = detailOf(event)
     if (data.windowToken !== windowToken) return
     if (awaitingCommand !== undefined && data.action !== awaitingCommand) return
     awaitingCommand = undefined
     snapshot = data
   })
-
   window.addEventListener('goonk-state', (event) => {
-    if (windowToken !== undefined && event.detail.windowToken !== windowToken)
+    if (
+      windowToken !== undefined &&
+      detailOf(event).windowToken !== windowToken
+    )
       clear()
   })
-
+  function requestSnapshot(token) {
+    const now = performance.now()
+    if (awaitingCommand !== undefined || (snapshot && !snapshot.quote)) return
+    if (now - lastRequest < requestInterval) return
+    lastRequest = now
+    window.Module?._vcmiMobileHillFort?.(snapshotAction, 0, 0, token)
+  }
   return {
     paint(source) {
       const current = getState()
-      const eligible =
-        current.mode === 'dialog' &&
-        !current.dialogKind &&
-        !current.dialogPresentation &&
-        Number.isInteger(current.windowToken)
-      if (!eligible || !window.Module?._vcmiMobileHillFort) {
+      if (
+        current.windowToken === undefined ||
+        !waitsForFort(current) ||
+        !window.Module?._vcmiMobileHillFort
+      ) {
         if (windowToken !== undefined) clear()
         return false
       }
@@ -57,23 +91,12 @@ export function createHillFortBridge({ root, getState }) {
         clear()
         windowToken = current.windowToken
       }
-      const now = performance.now()
-      if (
-        awaitingCommand === undefined &&
-        (!snapshot || snapshot.quote) &&
-        now - lastRequest >= 160
-      ) {
-        lastRequest = now
-        window.Module._vcmiMobileHillFort(snapshotAction, 0, 0, windowToken)
-      }
+      requestSnapshot(current.windowToken)
       if (!snapshot?.quote) {
-        if (navigationAnchor) clear()
+        if (navigation.detached) clear()
         return false
       }
-      if (!navigationAnchor) {
-        navigationAnchor = root.ownerDocument.createComment('')
-        navigation.replaceWith(navigationAnchor)
-      }
+      navigation.detach()
       view.update({
         ...current,
         hillFort: snapshot.quote,

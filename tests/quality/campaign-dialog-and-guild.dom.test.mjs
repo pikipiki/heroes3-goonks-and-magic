@@ -117,9 +117,21 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', async 
   expect(within(emptyForm).queryByRole('group')).toBeNull()
 })
 
+it('refuses numbered pictures that come without their choices', () => {
+  const model = { queryId: 8, kind: 'pictures', pictures: [{ rect: {} }] }
+  const draft = { queryId: 8, selection: 0, text: '' }
+  const options = { confirm: vi.fn(), icons: [] }
+  expect(() => renderCampaignDialogForm(model, draft, options)).toThrow(
+    TypeError,
+  )
+})
+
 it('validates and marshals campaign dialog replies and drafts to WASM memory', () => {
   expect(
     sendCampaignDialogReply({ queryId: 1, selection: 0, text: '' }, null),
+  ).toBe(false)
+  expect(
+    sendCampaignDialogDraft({ queryId: 1, selection: 0, text: '' }, {}),
   ).toBe(false)
   const heap = new Uint8Array(4096)
   const replies = []

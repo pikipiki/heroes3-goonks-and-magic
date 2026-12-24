@@ -1,5 +1,7 @@
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
+import type { CampaignModule } from './campaign-dialog-form.mjs'
+import type { HillFortCommand } from './hill-fort.mjs'
 import type { AssetLocation } from './resources.mjs'
 
 interface MapPreviewTools {
@@ -24,8 +26,10 @@ declare global {
           fourth: number,
           fifth: number,
         ) => void
+        readonly _vcmiMobileHillFort?: HillFortCommand
         readonly _vcmiOnCanvasResize?: () => void
-      } & (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }))
+      } & CampaignModule &
+        (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }))
     | undefined
   var goonkAssetURLs: readonly AssetLocation[] | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined

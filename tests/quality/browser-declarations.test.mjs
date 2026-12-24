@@ -20,6 +20,8 @@ const recorded = JSON.parse(
   ),
 )
 const catalogues = {
+  'campaign-media-data': ['campaignMedia'],
+  'campaign-movie-data': ['campaignMovieMedia'],
   'creature-combat-profiles-data': [
     'combatRules',
     'damageSpells',
