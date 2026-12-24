@@ -1,3 +1,4 @@
+import './dom-environment.mjs'
 import { localeSession } from '../../../../web/locale-state.mjs'
 
 const properties = [
@@ -19,7 +20,7 @@ const properties = [
   'selectionEnd',
 ]
 const servedFolder = /file:\S*?\/web\//g
-const styleHash = /\bmui-[a-z0-9]{5,}\b/g
+const styleHash = /\bmui-[a-z0-9]{4,}\b/g
 const countedId = /_r_[0-9a-z]+_|\bui-menu-\d+/g
 const focusMark = / Mui-focusVisible\b/g
 
@@ -60,6 +61,7 @@ export function describe(root) {
 export function onStage(markup, action) {
   const stage = document.createElement('main')
   stage.innerHTML = markup
+  document.body.removeAttribute('style')
   document.body.replaceChildren(stage)
   const clean = () => document.body.replaceChildren()
   let result
@@ -83,7 +85,8 @@ export const speak = (random) =>
   (localeSession.language = random.pick(['fr', 'en']))
 
 export async function releaseScreen(address) {
-  const components = await import(new URL('./ui/components.mjs', address))
+  const [folder] = String(address).split(/(?<=\/web\/)/)
+  const components = await import(new URL('./ui/components.mjs', folder))
   components.installScreenComponents().dispose()
 }
 

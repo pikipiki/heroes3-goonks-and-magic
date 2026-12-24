@@ -134,6 +134,7 @@ export function createFactionCards({
     record: CardArt,
     key: string,
   ) {
+    const button = elementIn(control.host, 'button')
     const illustration = document.createElement('div')
     renderMarkup(illustration, artwork.markup(select, select.value))
     const figure = elementIn(illustration, 'figure')
@@ -143,7 +144,6 @@ export function createFactionCards({
       update(select, control, optionsOf(select))
       return
     }
-    const button = elementIn(control.host, 'button')
     elementIn(button, 'figure').replaceWith(figure)
     record.shownKey = key
     replaceText(elementIn(button, 'strong'), record.label)

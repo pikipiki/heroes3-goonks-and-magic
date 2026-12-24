@@ -53,12 +53,11 @@ function focusChoice(
   value: string,
   counter: string | undefined,
 ) {
-  const choice = counter
-    ? `[data-counter="${counter}"]`
-    : `[data-setup-choice][value="${CSS.escape(value)}"]`
-  const focus =
-    host?.querySelector<HTMLInputElement | HTMLButtonElement>(choice) ??
-    host?.querySelector('button')
+  const focus = counter
+    ? host?.querySelector<HTMLButtonElement>(`[data-counter="${counter}"]`)
+    : (host?.querySelector<HTMLInputElement>(
+        `[data-setup-choice][value="${CSS.escape(value)}"]`,
+      ) ?? host?.querySelector('button'))
   const target = focus && !focus.disabled ? focus : host
   target?.focus({ preventScroll: true })
 }

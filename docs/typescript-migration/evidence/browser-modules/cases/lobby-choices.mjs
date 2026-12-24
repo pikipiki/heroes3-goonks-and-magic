@@ -1,3 +1,4 @@
+import { setImmediate as afterRejections } from 'node:timers/promises'
 import {
   describe,
   onStage,
@@ -172,11 +173,22 @@ function playerSteps({ pick }, stage) {
   ]
 }
 
+function watchLateErrors() {
+  const late = []
+  const record = ({ name }) => late.push(name)
+  process.on('unhandledRejection', record)
+  return {
+    late,
+    stop: () => process.off('unhandledRejection', record),
+  }
+}
+
 async function play(module, seed, address) {
   const random = createRandom(seed)
   const { next, pick } = random
   const journal = []
   const page = stubPage(random, journal)
+  const errors = watchLateErrors()
   speak(random)
   try {
     const previews = new URL('./scenario-preview.mjs', address)
@@ -225,10 +237,12 @@ async function play(module, seed, address) {
       }
       page.release(999)
       await page.pass(1000)
-      journal.push(describe(stage))
+      await afterRejections()
+      journal.push(describe(stage), ['late errors', ...errors.late])
       return journal
     })
   } finally {
+    errors.stop()
     page.restore()
     await releaseScreen(address)
   }
