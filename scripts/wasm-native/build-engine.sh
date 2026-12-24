@@ -2,6 +2,10 @@
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 source "$repo/work/toolchain/emsdk/emsdk_env.sh" >/dev/null 2>&1
+if ! patch -d "$EMSDK/upstream/emscripten" -p1 -R -f -s --dry-run <"$repo/scripts/wasm-native/emscripten-proxy-signal.patch" >/dev/null 2>&1; then
+  echo "Emscripten can freeze the page after a file read: run scripts/wasm-native/setup.sh first" >&2
+  exit 1
+fi
 build="${VCMI_WASM_BUILD_DIR:-$repo/work/vcmi-wasm/emscripten}"
 jobs="${VCMI_WASM_JOBS:-4}"
 targets=("$@")

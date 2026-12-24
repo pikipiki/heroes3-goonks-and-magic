@@ -13,3 +13,9 @@ cd "$emsdk"
 ./emsdk activate --embedded "$EMSDK_VERSION"
 source "$emsdk/emsdk_env.sh" >/dev/null
 emcc --version | head -1
+fix="$repo/scripts/wasm-native/emscripten-proxy-signal.patch"
+system="$emsdk/upstream/emscripten"
+if ! patch -d "$system" -p1 -R -f -s --dry-run <"$fix" >/dev/null 2>&1; then
+  patch -d "$system" -p1 -f <"$fix"
+fi
+embuilder build libc-mt --force

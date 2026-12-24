@@ -1763,3 +1763,15 @@ Delta : le linter vérifie les textes affichés, les accolades, les `import type
 Validations : 44 cas sur les règles, couverture complète des trois modules. La référence de départ compte 7 558 écarts dans les sources TypeScript existantes, dont 2 531 accolades, 2 186 textes et 1 819 types de retour. Aucun code du jeu ne change.
 
 Reste à faire : baisser cette référence par petites pull requests, un domaine à la fois.
+
+## Moteur 0.4.335, gel au démarrage d’une partie, 24 décembre, 23 h 50
+
+Constat : une partie sur environ 313 restait figée après « Start adventure » sous WebKit. La page ne répondait plus.
+
+Cause, lue dans les piles de la page figée : l’écran de choix lit les cartes dans un autre fil, qui demande chaque lecture au fil principal. Emscripten 4.0.23 réveille ce fil après avoir libéré le verrou. S’il repart entre les deux, la mémoire du verrou est déjà réutilisée et le fil principal attend sans fin. [Emscripten l’a corrigé](https://github.com/emscripten-core/emscripten/pull/26582) après cette version.
+
+Delta : `scripts/wasm-native/emscripten-proxy-signal.patch` reprend cette correction, deux lignes inversées à deux endroits. `setup.sh` l’applique et `build-engine.sh` refuse de compiler sans elle. Aucune source du jeu ne change. Entre deux compilations identiques, avec et sans la correction, 26 octets diffèrent.
+
+Validations : un programme réduit à cet échange se bloque 24 fois sur 36 sans la correction et 0 fois sur 36 avec elle. Les démarrages réels en boucle sont notés plus bas.
+
+Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont échoué au même moment du jeu, et cette correction peut les expliquer.
