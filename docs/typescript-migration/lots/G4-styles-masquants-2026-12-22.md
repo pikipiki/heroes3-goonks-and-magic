@@ -1453,3 +1453,7 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Différence voulue :** une liste des données du jeu qui n’est pas un objet avec des fichiers est refusée avec un message clair. Les fichiers sont tous vérifiés avant la première écriture, comme avant.
 - **Essai iPhone :** la troisième tentative de l’exécution 51599554151 a échoué au démarrage, avec « FetchEvent.respondWith received an error: TypeError: Load failed ». L’appui perdu n’a pas été atteint. Essai relancé.
 - **Prochaine action :** réunir le lot 20, puis les lots 23 et 24.
+
+## Lot 26 préparé, 24 décembre, 17 h
+
+Cas de comparaison écrits avant l’envoi à DeepSeek pour `scripts/audit/creature-preview-focus` (22 001 contrôles) et `scripts/dedupe-local-test-assets` (5 002 contrôles, avec de vrais fichiers et de vrais liens). L’ancien code est égal à lui-même. Les modules `scripts/era-bridge` demandent d’abord leurs types : ils viendront par petites grappes.

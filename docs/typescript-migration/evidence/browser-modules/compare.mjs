@@ -49,6 +49,7 @@ function prepareReference() {
   const served = [
     ':(glob)web/**/*.mjs',
     ':(glob)scripts/*.mjs',
+    ':(glob)scripts/audit/*.mjs',
     'web/ui/tokens.css',
     'web/boot-screen.css',
   ]
