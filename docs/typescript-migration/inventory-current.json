@@ -842,10 +842,9 @@
     "role": "active_tool"
   },
   "scripts/cpp-comment-scan.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:10 (explicit path); .github/workflows/cpp-quality-gate.yml:22 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/cpp-comment-scan.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/cpp-coverage-ratchet.mjs": {
     "control": "vitest",
@@ -884,10 +883,14 @@
     "role": "active_tool"
   },
   "scripts/mod-assets.mjs": {
-    "control": "vitest",
-    "evidence": "tests/mod-assets.test.mjs; Vitest qualification pending",
-    "owner": "build",
-    "role": "active_tool"
+    "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/script-policy.mjs": {
+    "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/verify-web-inputs.mjs": {
     "control": "vitest",
@@ -2258,6 +2261,24 @@
   "src/scripts/copy-public-tree.mts": {
     "control": "emitted",
     "evidence": "tests/copy-public-tree.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/cpp-comment-scan.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cpp-comment-scan.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/mod-assets.mts": {
+    "control": "emitted",
+    "evidence": "tests/mod-assets.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/script-policy.mts": {
+    "control": "emitted",
+    "evidence": "tests/script-policy.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },

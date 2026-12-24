@@ -1332,3 +1332,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 502 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts, 2 537 tests Vitest réussis sur le serveur.
 - **Reste :** contrôle complet GitHub, vrai moteur, vrais navigateurs et iPhone simulé. Les empreintes de `battle-dual-view` et de `ui/rail-chrome` sont à lier après `source127`.
 - **Prochaine action :** relire le quinzième lot, puis le réunir.
+
+### 24 décembre 2026 : lots 15 et 19 réunis
+
+- **Delta :** quinzième lot relu et réuni (pertes en combat, double vue, barre latérale, dialogues). Trois scripts de construction passent en TypeScript strict avec DeepSeek : `script-policy`, `cpp-comment-scan` et `mod-assets`.
+- **Validations :** comparaisons identiques à `22f27cc4` : 20 002, 40 007 et 1 501 pour les scripts ; 6 001, 4 501, 902 et 502 pour le lot 15. La réponse de DeepSeek pour `script-policy` importait `node:process` : sa preuve a été refusée, l’import est retiré à la relecture.
+- **Reste :** lots 10 A, 16 et 20 chez les agents, contrôle complet GitHub, puis publication.
+- **Prochaine action :** réunir les lots 10 A et 16.
