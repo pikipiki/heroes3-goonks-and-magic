@@ -73,12 +73,14 @@ async function shown(using) {
   return null
 }
 
+const passing =
+  /stale element|not interactable|intercepted|debugger did not respond/
+
 async function until(name, probe, limit = patience) {
   const deadline = Date.now() + limit
   while (Date.now() < deadline) {
     const found = await probe().catch((error) => {
-      if (!/stale element|not interactable|intercepted/.test(error.message))
-        throw error
+      if (!passing.test(error.message)) throw error
     })
     if (found) return found
   }

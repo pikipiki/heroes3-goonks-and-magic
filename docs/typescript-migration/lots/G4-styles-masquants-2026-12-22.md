@@ -1294,3 +1294,5 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 ## Essai iPhone, cause de l’appui sans effet, 24 décembre, 17 h
 
 L’exécution 51599554151 a enregistré quatre appuis sur « New adventure ». Le doigt se pose sur le bouton, au point 201,253. L’outil `safaridriver` annonce ensuite un relâchement au point 0,0. Le jeu refuse cet appui, car le doigt semble avoir quitté le bouton. Cette protection est voulue et le jeu n’est pas modifié. L’essai utilise maintenant Appium, qui envoie de vrais appuis du système au simulateur. Résultat à lire sur la branche `iphone/essai-20261224`.
+
+Essai iPhone 51618548030 : pendant le démarrage, le jeu recharge la page et compile le moteur. Safari ne répond pas à l’outil pendant plus de deux minutes. Le script attend désormais la réponse suivante, avec la même limite totale.
