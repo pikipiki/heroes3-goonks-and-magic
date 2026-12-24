@@ -1346,3 +1346,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** code non converti identique à `22f27cc4` : 1 509, 20 001 et 5 001 comparaisons. `script-policy` reste identique et couvert à 100 %.
 - **Reste :** réponse de DeepSeek, puis relecture.
 - **Prochaine action :** réunir les lots 10 A et 16.
+
+### 24 décembre 2026 : lot 21, trois scripts de construction
+
+- **Delta :** `assets`, `boot-screen` et `goonk-experience-profiles` en TypeScript strict, écrits par DeepSeek et relus. La réponse pour `assets` oubliait le champ `notes` : son code est repris après une preuve faite ici.
+- **Validations :** comparaisons identiques à `22f27cc4` : 1 509, 5 001 et 20 001. Types, lint, tests et couverture à 100 %.
+- **Reste :** lots 10 A, 16 et 20, contrôle complet GitHub, essai iPhone.
+- **Prochaine action :** réunir les lots 10 A et 16.

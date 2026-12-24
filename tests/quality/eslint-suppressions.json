@@ -29,11 +29,6 @@
       "count": 2
     }
   },
-  "scripts/assets.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
   "scripts/audit-ui-components.mjs": {
     "id-length": {
       "count": 18
@@ -57,11 +52,6 @@
   "scripts/base-game.mjs": {
     "id-length": {
       "count": 8
-    }
-  },
-  "scripts/boot-screen.mjs": {
-    "id-length": {
-      "count": 1
     }
   },
   "scripts/build-adibou-dwelling.mjs": {

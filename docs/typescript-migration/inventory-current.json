@@ -815,6 +815,16 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/assets.mjs": {
+    "evidence": "src/scripts/assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/boot-screen.mjs": {
+    "evidence": "src/scripts/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/check-comments.mjs": {
     "control": "vitest",
     "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
@@ -892,10 +902,9 @@
     "role": "active_tool"
   },
   "scripts/goonk-experience-profiles.mjs": {
-    "control": "vitest",
-    "evidence": "scripts/build-adibou.mjs:7 (import); tests/quality/scripts-goonk-experience-profiles.test.mjs:6 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
+    "evidence": "src/scripts/goonk-experience-profiles.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/mod-assets.mjs": {
     "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
@@ -2273,6 +2282,18 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/assets.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/boot-screen.mts": {
+    "control": "emitted",
+    "evidence": "tests/boot-screen.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/copy-public-tree.mts": {
     "control": "emitted",
     "evidence": "tests/copy-public-tree.test.mjs",
@@ -2282,6 +2303,12 @@
   "src/scripts/cpp-comment-scan.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cpp-comment-scan.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/goonk-experience-profiles.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-goonk-experience-profiles.test.mjs",
     "owner": "tooling",
     "role": "active_tool"
   },
