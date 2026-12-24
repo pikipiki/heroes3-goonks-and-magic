@@ -2740,7 +2740,7 @@
     {
       "name": "Commercer au marché et emprunter",
       "area": "Ville",
-      "code": ["web/marketplace.mjs", "web/market-loan-bank.mjs"],
+      "code": ["web/marketplace.mjs", "web/market-view.mjs", "web/market-total.mjs", "web/market-labels.mjs", "web/market-exchange.mjs", "web/market-loan-bank.mjs"],
       "success": {
         "proof": [
           {

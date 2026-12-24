@@ -104,6 +104,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/boot-screen.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/campaign-dialog-form.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -126,6 +131,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/cheat-codes.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/commander-tree.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -271,6 +281,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/market-loan-bank.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/marketplace.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/material-select.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -788,6 +808,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/boot-screen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/boot-screen.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/campaign-dialog-form.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
@@ -833,6 +859,12 @@
   "src/browser/closest-target.mts": {
     "control": "emitted",
     "evidence": "tests/quality/required-and-closest.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/commander-tree.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/commander-and-town-layout.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1034,9 +1066,45 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/market-exchange.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/market-labels.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/market-loan-bank.mts": {
     "control": "emitted",
     "evidence": "tests/quality/market-loan-bank.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/market-total.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/market-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/marketplace.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/material-select.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/material-select.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4660,6 +4728,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/boot-screen.mjs": {
+    "evidence": "src/browser/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/campaign-dialog-form.mjs": {
     "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4704,6 +4777,11 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées",
     "owner": "distribution",
     "role": "third_party"
+  },
+  "web/commander-tree.mjs": {
+    "evidence": "src/browser/commander-tree.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/creature-combat-traits.mjs": {
     "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
@@ -4882,8 +4960,38 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/market-exchange.mjs": {
+    "evidence": "src/browser/market-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/market-labels.mjs": {
+    "evidence": "src/browser/market-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/market-loan-bank.mjs": {
     "evidence": "src/browser/market-loan-bank.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/market-total.mjs": {
+    "evidence": "src/browser/market-total.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/market-view.mjs": {
+    "evidence": "src/browser/market-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/marketplace.mjs": {
+    "evidence": "src/browser/marketplace.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/material-select.mjs": {
+    "evidence": "src/browser/material-select.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

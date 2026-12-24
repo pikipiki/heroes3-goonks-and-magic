@@ -1069,3 +1069,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
 - **Reste :** contrôle complet GitHub et vrai moteur.
 - **Prochaine action :** convertir le marché, le démarrage, les listes et l’arbre du commandant.
+
+### 24 décembre 2026 : P04-m, marché, démarrage et listes
+
+- **Delta :** `marketplace`, `boot-screen`, `material-select` et `commander-tree` sont en TypeScript, avec quatre petits modules servis. Douze des treize modules du lot sont convertis.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur.
+- **Prochaine action :** relire `quality/agent-lot8-b-20261224`, la réunir avec l’autre moitié du huitième lot, puis lancer le contrôle complet.

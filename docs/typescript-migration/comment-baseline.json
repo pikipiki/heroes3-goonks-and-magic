@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "ed4ccf920d81c5956d58f7a5829f0e7a32c9539c",
+  "sourceCommit": "509a2ce6cb7d74d38a497ea27249b36b7e4e00d5",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 2662,
-    "comments": 1221,
-    "commentLines": 1430,
-    "fullCommentOnlyLines": 1408,
+    "comments": 1212,
+    "commentLines": 1421,
+    "fullCommentOnlyLines": 1399,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1408
+    "narrativeCandidateLines": 1399
   },
   "areas": {
     "docs": {
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 204,
-      "comments": 203,
-      "fullCommentOnlyLines": 204,
-      "narrativeCandidateLines": 204
+      "comments": 194,
+      "fullCommentOnlyLines": 195,
+      "narrativeCandidateLines": 195
     },
     "work/browser-tests": {
       "files": 936,
@@ -1292,13 +1292,6 @@
       "948effbed56b0f2c742f173fa2116c7607512da6f19f9fcebd35890ddde2256c": 1,
       "f392d3ba5a16d792561de9382821788918e037c49c9c36efa1920983d2c341d1": 1
     },
-    "web/boot-screen.mjs": {
-      "0aa4c78b4a22e1fb5ac65d665ecb102529859a8c9402ffa72eb4351dbbf98fd5": 1,
-      "329823d4fc0c45c5a049c27fd1304cb6678fb2f599480d08bb68713a85027877": 1,
-      "30593b475255325c2e945f8f2b6cfceb93ee4ac05904a1c04baf4bad3775279a": 1,
-      "5c18edac1ee970d99b90e04640c8da505201e1910ed9167029b4df5b31cd1e24": 1,
-      "fe110bb80592628b3e72185f8d5a6d1f23a21bff4bb215c725597c21227ebd76": 1
-    },
     "web/campaign-media-data.mjs": {
       "18c647bdb334d75a30aec75b4f274a5836724607a2d2e2fe2d9e1c200c52a471": 1
     },
@@ -1317,10 +1310,6 @@
       "8bd0ca776dc4e8b106c13ef66915ceb60bdf7f07fdb895b8635ae770fbb8663e": 1,
       "f5ddc5fbfd40153e060b959135318cfc90d07ee13846f05f4e037a269c05f14f": 1,
       "2cdf46424ab780482c12109b839306b27b2963fee5982513c56ebc08c1cf3ca0": 1
-    },
-    "web/commander-tree.mjs": {
-      "be6ba8b5981859b3f6686d974916c7b185936a85453dfae78206cf11a94583f8": 1,
-      "7dd1f05d8dc8c76221bf0fdb9f0a2fee3854d7115281c4bea9efb15379d7f38c": 1
     },
     "web/creature-advice-dialog.mjs": {
       "006f090e5b13f84392253afeb056c3854375c76fa6e10c757471345571298bd8": 1,
@@ -1399,10 +1388,6 @@
       "e1a198da672f2f69cdb4126c75dc6d6b3a1fa9480a3c58ee067740fdd3541ce2": 1,
       "5dcf3e3911a915af895b202bcfa0e79279cf5fa5845c238e5b96c6caf81fbec2": 1,
       "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1
-    },
-    "web/material-select.mjs": {
-      "090c8abf07c18af6095538dd708f8ffc0cc0d578ad4ee9d787a84dcb592537b6": 1,
-      "5e3d77b5bc49d2bc3625d912c3a114d00aa2ce643bf2523fb26dcc96583620d3": 1
     },
     "web/mobile-tavern.mjs": {
       "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1

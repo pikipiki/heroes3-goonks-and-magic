@@ -8,6 +8,7 @@ import {
 } from '../../web/boot-screen.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 const notices = () =>
   screen
@@ -28,12 +29,14 @@ afterEach(() => {
 
 it('drives temporary boot progress, monitor, watchdog, ready dismissal and errors', async () => {
   vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     callback()
     return 1
   })
   expect(temporaryProgress(TEMPORARY_STARTUP_BYTES)).toBe(99)
   expect(temporaryProgress(50, 100)).toBe(50)
+  expect(TEMPORARY_STARTUP_BYTES).toBe(405 * 1024 * 1024)
 
   document.body.setAttribute('data-goonk-boot', '')
   const status = document.createElement('div')
@@ -53,8 +56,12 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   boot.progress(500)
   await boot.launching()
   boot.ready()
+  expect(limits.map(({ duration }) => duration)).toEqual([180000, 6000])
+  await passLimits(limits.slice(0, 1))
+  expect(status.textContent).not.toContain('could not finish')
   boot.progress(100)
-  announceGameEvent('goonk-state', { mode: 'menu' })
+  for (const mode of ['menu', 'lobby'])
+    announceGameEvent('goonk-state', { mode })
   expect(notices()).toHaveLength(1)
   announceGameEvent('goonk-state', { mode: 'map' })
   expect(notices()).toEqual([])
@@ -76,7 +83,7 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   const statusThree = document.createElement('div')
   document.body.append(statusThree)
   createTemporaryBoot(statusThree)
-  vi.advanceTimersByTime(180000)
+  await passLimits(limits)
   expect(statusThree.textContent).toContain('could not finish loading')
 })
 
@@ -143,8 +150,8 @@ it('hands off without a spinner element', async () => {
   expect(document.body.hasAttribute('data-goonk-boot')).toBe(false)
 })
 
-it('creates the ready notice only on handoff and never extends it after a duplicate receipt', () => {
-  vi.useFakeTimers()
+it('creates the ready notice only on handoff and never extends it after a duplicate receipt', async () => {
+  const limits = controlNetworkLimits()
   const status = document.createElement('div')
   document.body.append(status)
   const boot = createTemporaryBoot(status)
@@ -155,10 +162,10 @@ it('creates the ready notice only on handoff and never extends it after a duplic
   const displayed = notice()
   expect(notices()).toEqual([displayed])
   expect(displayed.textContent).toContain('prêt à jouer')
-  vi.advanceTimersByTime(5999)
   boot.ready()
   expect(notice()).toBe(displayed)
-  vi.advanceTimersByTime(1)
+  expect(limits.map(({ duration }) => duration)).toEqual([180000, 6000])
+  await passLimits(limits)
   expect(notices()).toEqual([])
   boot.ready()
   expect(notices()).toEqual([])
