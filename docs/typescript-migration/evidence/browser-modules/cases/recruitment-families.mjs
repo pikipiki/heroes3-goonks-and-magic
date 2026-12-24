@@ -1,3 +1,4 @@
+import '../style-iterator.mjs'
 import {
   describe,
   onStage,
@@ -286,6 +287,12 @@ function families(module, seed) {
 }
 
 export default function* hallCases() {
+  yield [
+    'first focus',
+    async (module, address) => {
+      await play(module, 1, address)
+    },
+  ]
   yield* series(500, play)
   for (const [label, action] of series(1500, families))
     yield [`stock ${label}`, action]

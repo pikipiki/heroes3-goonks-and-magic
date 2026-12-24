@@ -152,8 +152,8 @@ export function createPurchase(options, session) {
   }
   function render() {
     const { pending, selectedId, state } = session
-    const unit = selected()
     markSelected(panel, selectedId)
+    const unit = selected()
     const hasRoom = armyAccepts(state, unit)
     const detail = partOf(panel, '.hall-detail')
     const maximum = recruitMaximum(unit, state.resources)

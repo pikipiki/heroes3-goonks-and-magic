@@ -1091,3 +1091,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Empreintes :** les deux fichiers sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
 - **Reste :** `hero-exchange`, déjà écrit, est en cours de contrôle avec l'horloge simulée. Les parcours tactiles et la suite entière viennent ensuite.
 - **Prochaine action :** finir `hero-exchange`, puis relire la branche.
+
+### Correction du recrutement des héros, 24 décembre 2026
+
+- **Delta :** `recruitment-purchase` désélectionne de nouveau les cartes avant d'échouer quand le recrutement est déjà fermé. Les cas de comparaison du lot utilisent `style-iterator.mjs`.
+- **Cause :** la première comparaison du recrutement s'arrêtait à l'ouverture des écrans et ne voyait pas cet écart. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Validations :** 2 002 comparaisons identiques pour le recrutement, 157 pour l'armée, 2 302 pour le mithril, 121 pour la guilde et 722 pour l'équipement.
+- **Prochaine action :** finir `hero-exchange`, puis les parcours tactiles et la suite entière.

@@ -1,3 +1,4 @@
+import '../style-iterator.mjs'
 import {
   describe,
   onStage,
