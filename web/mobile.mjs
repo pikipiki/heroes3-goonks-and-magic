@@ -1,3 +1,4 @@
+import {battlePictures,battleSpriteBounds,creaturePreviews,forgetBattlePictures,shownWindowToken} from './engine/engine-pictures.mjs';
 import {enableDisplay,panMap,sendOrder,sendPointer} from './engine/engine-gate.mjs';
 import {watchState} from './engine/engine-state.mjs';
 import {orderCodes} from './engine/order-codes.mjs';
@@ -377,7 +378,7 @@ function mount(){
   if(state.mode==='menu'&&menu.dataset.kind==='menu'&&multiplayerAvailable()!==!!menu.querySelector('[data-open-multiplayer]'))showHomeMenu();
   // Keep the army sheet on screen until the creature presentation is ready.
   if(change&&state.mode==='creature'&&sheetKind==='army')detailReturn='army';
-  if(change){battleTargetPicker=false;delete root.dataset.targetPicker;if(!['lobby','load'].includes(state.mode))requestedMapName=null;mode=state.mode;if(mode==='battle'){if(!battleSession){resetVerticalBattle();portraitVertical=defaultBattleView()==='vertical';window.goonkBattleSpriteBounds=[];window.goonkBattlePlanes=null;command(orderCodes.endBattleOpening);battleCamera=null;battleView='whole';}battleSession=true;}if(mode==='town')townWhole=true;selectedPoint=null;zoom=1;focus=null;if(sheetKind)closeSheet();}
+  if(change){battleTargetPicker=false;delete root.dataset.targetPicker;if(!['lobby','load'].includes(state.mode))requestedMapName=null;mode=state.mode;if(mode==='battle'){if(!battleSession){resetVerticalBattle();portraitVertical=defaultBattleView()==='vertical';forgetBattlePictures();command(orderCodes.endBattleOpening);battleCamera=null;battleView='whole';}battleSession=true;}if(mode==='town')townWhole=true;selectedPoint=null;zoom=1;focus=null;if(sheetKind)closeSheet();}
   if(state.mode==='battle'&&(change||changedActor||changedPhase)){selectedPoint=null;battleMove=false;const actor=battleGuidance(state).actor;if(actor){focus=state.focus||actor;battleCamera={...focus};}}
   syncScene();
   battleResult.update(state);dialogPresentation.update(state);
@@ -408,7 +409,7 @@ function mount(){
  }
  const townBuildings=createTownBuildingMenu({body,getState:()=>state,asset,canOpen:route=>state.mode===(route?'fort':'town')&&!sheetKind,
   openSheet,closeSheet,command,notify});
- const heroTransition=createHeroTransition(update,{ready:next=>portraitTown.prepare(next,townPortraitEnabled)&&creaturePreviewsReady(next,window.goonkCreaturePreviewRects)});
+ const heroTransition=createHeroTransition(update,{ready:next=>portraitTown.prepare(next,townPortraitEnabled)&&creaturePreviewsReady(next,creaturePreviews().rects)});
  watchState(next=>{
   if(next.mode==='town')townBuildings.warm(next);else if(next.mode!=='fort')townBuildings.cancel(['menu','lobby','load'].includes(next.mode));
   heroTransition.receive(next,state.mode);
@@ -424,7 +425,8 @@ function mount(){
  function paintPortraitBattle(tracking){
   const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return false;
   const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));ctx.setTransform(pixels.x,0,0,pixels.y,0,0);
-  const next=paintVerticalBattle(ctx,w,h,state,selectedPoint,window.goonkBattlePlanes,window.goonkBattleAtlas,window.goonkBattleAtlasIds,window.goonkBattleSpriteBounds,tracking||director.frame(state,selectedPoint));
+  const pictures=battlePictures();
+  const next=paintVerticalBattle(ctx,w,h,state,selectedPoint,pictures.planes,pictures.atlas,pictures.cells,battleSpriteBounds(),tracking||director.frame(state,selectedPoint));
   if(!next)return false;verticalGeometry=next;layout={scale:next.scale};paintedGeometry=touchGeometry(scene);overviewMount.hide();return true;
  }
  let battleViewButton;
@@ -600,7 +602,7 @@ function mount(){
  window.addEventListener('goonk-battle-loss-preference',()=>{if(state.mode==='battle')renderBattlePanel();});
  window.addEventListener('storage',event=>{if(event.key==='heroes-goonk.battle-loss-estimates'&&state.mode==='battle')renderBattlePanel();});
  function paintBattlePreviews(){
-  const units=state.battleUnits||[],atlas=window.goonkBattleAtlas,atlasIds=window.goonkBattleAtlasIds;
+  const units=state.battleUnits||[],{atlas,cells:atlasIds}=battlePictures();
   const selected=selectedPoint&&units.find(unit=>Math.hypot(unit.x-selectedPoint.x,unit.y-selectedPoint.y)<16);
   const active=selected||units.find(unit=>unit.stackId===state.activeStack)
    ||units.find(unit=>unit.id===state.activeUnit?.id)||units.find(unit=>!unit.enemy);
@@ -754,7 +756,7 @@ function mount(){
  });
  overview.addEventListener('keydown',event=>{if(state.mode!=='map')return;const steps={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]},step=steps[event.key];if(!step)return;event.preventDefault();event.stopPropagation();const area=mapOverviewViewport(state.mapOverview,layout,240,240);if(!area)return;const point=mapOverviewTarget(state.mapOverview,Math.max(0,Math.min(239,area.x+area.w/2+step[0])),Math.max(0,Math.min(239,area.y+area.h/2+step[1])),240,240);centerMapOverview(point);});
 
- function frame(time){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(root.dataset.uiLoading!=='true'&&state.windowToken!==undefined&&window.goonkNativeWindowToken!==undefined&&state.windowToken!==window.goonkNativeWindowToken)return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}lastFrame=time;const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
+ function frame(time){requestAnimationFrame(frame);if(document.hidden||!original.width)return;if(heroTransition.frame())return;if(root.dataset.uiLoading!=='true'&&state.windowToken!==undefined&&shownWindowToken()!==undefined&&state.windowToken!==shownWindowToken())return;paintCreaturePortraits(root);if(spellbook.active||mageGuild.active||marketplace.active||onlineLogin.active||onlineLobby.active)return;if(campaignSetup.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}if(heroEquipment.paint(original)||heroExchange.paint(original)||creatureView.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}lastFrame=time;const tracking=director.frame(state,selectedPoint);syncVertical();dualBattle.sync();if(battleResult.paint(original)||dialogPresentation.paint(original)||tavern.paint(original)||townServices.paint(original)||nativeFort.paint(original)){sceneSize.release(scene);layout=null;overviewMount.hide();return;}const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));
 
   ctx.setTransform(pixels.x,0,0,pixels.y,0,0);if(portraitTown.paint(ctx,w,h,state,townPortraitEnabled)){layout=null;overviewMount.hide();return;}
   syncCenterButton();

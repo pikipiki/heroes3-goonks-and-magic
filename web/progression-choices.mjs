@@ -1,3 +1,4 @@
+import { artifactPictures } from './engine/engine-pictures.mjs'
 import { progressionOrders } from './engine/hero-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
@@ -22,7 +23,7 @@ if (typeof document !== 'undefined') {
   document.head.append(link)
 }
 export function paintProgressionArtifacts(root) {
-  const { goonkArtifactAtlas: atlas, goonkArtifactIds: cells } = window
+  const { atlas, cells } = artifactPictures()
   if (!atlas || !cells) return
   for (const canvas of root.querySelectorAll('[data-progression-icon]')) {
     const artifact = Number(canvas.dataset['progressionIcon'])

@@ -1773,6 +1773,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/engine-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-pictures.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/engine-state.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-gate.dom.test.mjs",
@@ -3971,6 +3977,11 @@
   },
   "tests/quality/engine-orders.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/engine-pictures.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7115,6 +7126,11 @@
   },
   "web/engine/engine-gate.mjs": {
     "evidence": "src/browser/engine/engine-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/engine-pictures.mjs": {
+    "evidence": "src/browser/engine/engine-pictures.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

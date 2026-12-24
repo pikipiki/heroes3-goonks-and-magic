@@ -21,10 +21,14 @@ const namedOrders = ['callee.name', 'callee.property.name'].map((name) => ({
   message: 'Name the engine order: use engine/order-codes.mjs instead of a number.',
 }));
 
+const enginePictures =
+  '/^goonk(?:Artifact(?:Atlas|Ids)|Battle(?:Atlas|AtlasIds|Planes|SpriteBounds|SpriteBoundsComplete)|CreaturePreview(?:Atlas|ImageData|Rects|Version)|HeroIconAtlas|Minimap(?:Atlas|Level|Version)|NativeWindowToken|Portrait(?:Atlas|Ids|Version)|Siege(?:Atlas|Pieces)|VisitedObjectAtlas)$/u';
 const engineAccess = [
   'MemberExpression[property.name=/^_vcmi/u]',
   'CallExpression[callee.property.name=/^(?:add|remove)EventListener$/u][arguments.0.value="goonk-state"]',
   'NewExpression[callee.name="CustomEvent"][arguments.0.value="goonk-state"]',
+  `MemberExpression[property.name=${enginePictures}]`,
+  `ObjectPattern > Property[key.name=${enginePictures}]`,
 ].map((selector) => ({
   selector,
   message: 'Reach the engine through the modules of the engine folder.',

@@ -99,6 +99,7 @@ export const coveredModules = [
   'web/engine/army-orders.mjs',
   'web/engine/battle-orders.mjs',
   'web/engine/engine-gate.mjs',
+  'web/engine/engine-pictures.mjs',
   'web/engine/engine-state.mjs',
   'web/engine/engine-texts.mjs',
   'web/engine/game-orders.mjs',

@@ -1,3 +1,4 @@
+import { renewCreatureIcons } from './engine/engine-pictures.mjs'
 import castlePortraits from './castle-hd-portraits-data.mjs'
 import factionPortraits from './faction-hd-portraits-data.mjs'
 import portraits from './goonk-hd-portraits-data.mjs'
@@ -18,7 +19,7 @@ function loadSheet(file) {
   void image
     .decode()
     .then(() => {
-      window.goonkPortraitVersion = (window.goonkPortraitVersion || 0) + 1
+      renewCreatureIcons()
       window.dispatchEvent(new Event('goonk-hd-portraits'))
     })
     .catch(() => {})

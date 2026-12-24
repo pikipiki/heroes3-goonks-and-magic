@@ -1,3 +1,4 @@
+import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
 import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
@@ -106,7 +107,7 @@ function restoreFocus(panel: Element, focus: SheetFocus) {
 function showCommanderArt(panel: Element, session: HeroSession) {
   const art = panel.querySelector('.hero-commander-art')
   if (!art) return
-  const painted = Boolean(window.goonkHeroIconAtlas)
+  const painted = Boolean(heroIconAtlas())
   if (art.querySelector(painted ? 'canvas' : 'img')) return
   renderMarkup(
     art,
@@ -223,7 +224,7 @@ export function createHeroView(options: ViewOptions) {
       const area = session.state.heroWindow?.portrait
       const face = panel.querySelector<HTMLCanvasElement>('.hero-face')
       if (face && area?.w) paintFace(face, source, area)
-      const { goonkHeroIconAtlas: atlas } = window
+      const atlas = heroIconAtlas()
       if (atlas) {
         showCommanderArt(panel, session)
         paintHeroIcons(panel, atlas)

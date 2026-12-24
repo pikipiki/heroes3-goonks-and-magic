@@ -127,6 +127,7 @@ web/download-fetch.mjs linguist-generated
 web/engine/army-orders.mjs linguist-generated
 web/engine/battle-orders.mjs linguist-generated
 web/engine/engine-gate.mjs linguist-generated
+web/engine/engine-pictures.mjs linguist-generated
 web/engine/engine-state.mjs linguist-generated
 web/engine/engine-texts.mjs linguist-generated
 web/engine/game-orders.mjs linguist-generated

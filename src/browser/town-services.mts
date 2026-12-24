@@ -1,3 +1,4 @@
+import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { windowOrders } from './engine/game-orders.mjs'
 import { townOrders } from './engine/town-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
@@ -228,7 +229,7 @@ function paintServicePreview(
   captureAt: number,
 ) {
   if (!panel.isConnected) return false
-  const atlas = window.goonkHeroIconAtlas
+  const atlas = heroIconAtlas()
   if (state.dialogKind === 'thieves-guild' && atlas)
     for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
       '[data-guild-icon]',

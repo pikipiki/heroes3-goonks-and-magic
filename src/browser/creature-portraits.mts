@@ -1,3 +1,4 @@
+import { creatureIcons, renewCreatureIcons } from './engine/engine-pictures.mjs'
 import { hdCreaturePortrait, paintHDCreature } from './goonk-hd-portraits.mjs'
 
 interface PortraitUnit {
@@ -108,8 +109,8 @@ function detailedArtwork(canvas: PortraitCanvas): Artwork | null {
 }
 
 function atlasArtwork(creatureId: number): Artwork | null {
-  const source = window.goonkPortraitAtlas
-  const index = window.goonkPortraitIds?.get(creatureId)
+  const { atlas: source, cells } = creatureIcons()
+  const index = cells?.get(creatureId)
   if (!source || index === undefined) return null
   const left = (index % atlasColumns) * atlasCell
   const top = Math.floor(index / atlasColumns) * atlasCell
@@ -127,7 +128,7 @@ function paintPortrait(canvas: PortraitCanvas) {
   const artwork = detailedArtwork(canvas) ?? atlasArtwork(creatureId)
   if (!artwork) return
   const { source, size, draw } = artwork
-  const version = window.goonkPortraitVersion
+  const { version } = creatureIcons()
   if (
     canvas._portraitSource === source &&
     canvas._portraitIndex === creatureId &&
@@ -154,7 +155,7 @@ export function paintCreaturePortraits(root: ParentNode) {
 
 if (typeof window !== 'undefined') {
   window.addEventListener('goonk-portraits', () => {
-    window.goonkPortraitVersion = (window.goonkPortraitVersion || 0) + 1
+    renewCreatureIcons()
     paintCreaturePortraits(document)
   })
   window.addEventListener('goonk-hd-portraits', () =>

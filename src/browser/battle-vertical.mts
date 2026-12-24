@@ -1,3 +1,4 @@
+import { siegePictures, type BattlePlanes } from './engine/engine-pictures.mjs'
 import { paintBattleAction } from './battle-director.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import {
@@ -34,12 +35,6 @@ export {
 
 interface VerticalBattle extends BattleState {
   readonly animating?: boolean
-}
-
-interface BattlePlanes {
-  readonly ground?: HTMLCanvasElement | null
-  readonly background?: HTMLCanvasElement | null
-  readonly effects?: HTMLCanvasElement | null
 }
 
 interface Pose {
@@ -233,6 +228,7 @@ export function paintVerticalBattle(
   followSprites(bounds, ids, now)
   const geometry = verticalBattleGeometry(width, height)
   const { scale, project } = geometry
+  const siege = siegePictures()
   const field = {
     project,
     scale,
@@ -252,8 +248,8 @@ export function paintVerticalBattle(
     state,
     project,
     scale,
-    globalThis.window?.goonkSiegeAtlas,
-    globalThis.window?.goonkSiegePieces || [],
+    siege.atlas,
+    siege.pieces,
   )
   grid.paint(ctx, width, height, state, project)
   paintSelection(ctx, state, selected, project)

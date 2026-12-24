@@ -1,3 +1,4 @@
+import { minimapPicture } from './engine/engine-pictures.mjs'
 const clamp = (value, limit) => Math.max(0, Math.min(limit, value))
 function overlap(first, second) {
   const left = Math.max(first.x, second.x)
@@ -81,10 +82,7 @@ export function paintMapOverview(ctx, source, map, layout) {
   ctx.fillStyle = '#080906'
   ctx.fillRect(0, 0, width, height)
   ctx.imageSmoothingEnabled = false
-  const atlas =
-    typeof window !== 'undefined' && window.goonkMinimapLevel === map.level
-      ? window.goonkMinimapAtlas
-      : null
+  const atlas = minimapPicture(map.level)
   const [image, left, top, wide, tall] = atlas
     ? [atlas, 0, 0, atlas.width, atlas.height]
     : [

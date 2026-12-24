@@ -1616,3 +1616,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Validations :** 32 tests verts, couverture à 100 % du compteur. Un ajout volontaire fait échouer le contrôle dans ces tests.
 - **Reste :** convertir les écrans vers React, un écran entier à la fois, à partir de P05.
 - **Prochaine action :** essayer Zod sur un seul message du moteur.
+
+### Images du moteur, 24 décembre 2026
+
+- **Delta :** `engine-pictures` lit les images, les cadres et le jeton de fenêtre que le moteur pose sur la page. Douze modules TypeScript et `mobile.mjs` passent par lui. ESLint refuse les autres accès aux vingt variables concernées.
+- **Validations :** 2 743 tests Vitest verts. Deux échecs propres au Mac, déjà connus. Module couvert à 100 %. Sur le serveur, 33 modules de la porte du moteur et 9 modules des images sont identiques à `22f27cc4`.
+- **Reste :** les comparaisons longues de `hero-equipment` et `hero-exchange`, puis le contrôle complet GitHub. Les autres variables `goonk…` appartiennent à la page et partiront avec le découpage de `mobile.mjs`.
+- **Prochaine action :** essayer Zod sur un seul message du moteur.

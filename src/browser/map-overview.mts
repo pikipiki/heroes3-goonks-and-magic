@@ -1,3 +1,4 @@
+import { minimapPicture } from './engine/engine-pictures.mjs'
 export interface MapRegion {
   readonly x: number
   readonly y: number
@@ -127,10 +128,7 @@ export function paintMapOverview(
   ctx.fillStyle = '#080906'
   ctx.fillRect(0, 0, width, height)
   ctx.imageSmoothingEnabled = false
-  const atlas =
-    typeof window !== 'undefined' && window.goonkMinimapLevel === map.level
-      ? window.goonkMinimapAtlas
-      : null
+  const atlas = minimapPicture(map.level)
   const [image, left, top, wide, tall]: [HTMLCanvasElement, ...number[]] = atlas
     ? [atlas, 0, 0, atlas.width, atlas.height]
     : [

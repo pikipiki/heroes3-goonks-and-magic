@@ -1,6 +1,7 @@
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CampaignModule } from './engine/engine-texts.mjs'
+import type { BattlePlanes } from './engine/engine-pictures.mjs'
 import type { SyncResult } from './asset-cache.mjs'
 import type { DialogRect } from './dialog-state.mjs'
 import type { FortificationPiece } from './battle-siege.mjs'
@@ -93,8 +94,11 @@ declare global {
   var VCMI_WASM_URL: unknown
   var goonkAssetsReady: Promise<SyncResult | TemporaryInstall> | undefined
   var goonkCacheStats: SyncResult | undefined
+  var goonkBattleAtlas: CanvasImageSource | undefined
+  var goonkBattleAtlasIds: ReadonlyMap<number, number> | undefined
+  var goonkBattlePlanes: BattlePlanes | null | undefined
+  var goonkNativeWindowToken: number | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined
-  var goonkCreaturePreviewAtlas: CanvasImageSource | undefined
   var goonkCreaturePreviewRects:
     ReadonlyMap<string | number, DialogRect> | undefined
   var goonkVisitedObjectAtlas: HTMLCanvasElement | undefined

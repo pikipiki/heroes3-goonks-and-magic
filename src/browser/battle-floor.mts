@@ -1,3 +1,7 @@
+import {
+  battleSpriteBounds,
+  hasEverySpriteBounds,
+} from './engine/engine-pictures.mjs'
 import { paintBattleGrid, paintMovementRange } from './battle-scene.mjs'
 import type { OccludedBox } from './battle-scene.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
@@ -48,15 +52,12 @@ export function paintBattleFloor(
   ctx: CanvasRenderingContext2D,
   state: BattleState,
   layout: FittedLayout,
-  bounds:
-    | readonly SpriteBounds[]
-    | null
-    | undefined = globalThis.goonkBattleSpriteBounds,
+  bounds: readonly SpriteBounds[] | null | undefined = battleSpriteBounds(),
 ): boolean {
   if (
     !Array.isArray(bounds) ||
     !bounds.length ||
-    globalThis.goonkBattleSpriteBoundsComplete === false ||
+    !hasEverySpriteBounds() ||
     !state.canAct ||
     state.autoCombat ||
     state.battleCamera?.active

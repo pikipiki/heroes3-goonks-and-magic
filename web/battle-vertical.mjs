@@ -1,3 +1,4 @@
+import { siegePictures } from './engine/engine-pictures.mjs'
 import { paintBattleAction } from './battle-director.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import {
@@ -149,6 +150,7 @@ export function paintVerticalBattle(
   followSprites(bounds, ids, now)
   const geometry = verticalBattleGeometry(width, height)
   const { scale, project } = geometry
+  const siege = siegePictures()
   const field = {
     project,
     scale,
@@ -168,8 +170,8 @@ export function paintVerticalBattle(
     state,
     project,
     scale,
-    globalThis.window?.goonkSiegeAtlas,
-    globalThis.window?.goonkSiegePieces || [],
+    siege.atlas,
+    siege.pieces,
   )
   grid.paint(ctx, width, height, state, project)
   paintSelection(ctx, state, selected, project)

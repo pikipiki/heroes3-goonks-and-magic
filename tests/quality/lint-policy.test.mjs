@@ -37,6 +37,8 @@ it.each([
   "window.addEventListener('goonk-state', receive);",
   "window.removeEventListener('goonk-state', receive);",
   "window.dispatchEvent(new CustomEvent('goonk-state'));",
+  'const atlas = window.goonkPortraitAtlas;',
+  'const { goonkArtifactIds: cells } = window;',
 ])('keeps engine access in its folder: %s', async (source) => {
   const report = async (filePath) => {
     const [{messages}] = await eslint.lintText(source, {filePath});

@@ -1,3 +1,4 @@
+import { creaturePreviews } from './engine/engine-pictures.mjs'
 import { creatureOrders, recruitmentOrders } from './engine/town-orders.mjs'
 import { fortPreviewSources } from './creature-preview-source.mjs'
 import { bindPress } from './mobile-press.mjs'
@@ -179,7 +180,7 @@ function updateHall(session, next) {
   session.state = next
   next.previewUnits = fortPreviewSources(
     next.previewUnits,
-    window.goonkCreaturePreviewRects,
+    creaturePreviews().rects,
   )
   session.families = recruitmentFamilies(next)
   if (session.pending && isAnswered(session, session.pending))

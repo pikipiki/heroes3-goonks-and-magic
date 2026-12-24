@@ -1,3 +1,4 @@
+import { artifactPictures } from './engine/engine-pictures.mjs'
 import { required } from './required-value.mjs'
 
 const drawnIcons = new WeakMap<Element, string>()
@@ -10,8 +11,7 @@ if (typeof window !== 'undefined')
   window.addEventListener('goonk-artifacts', () => artifactVersion++)
 
 export function paintArtifactIcons(panel: ParentNode) {
-  const atlas = window.goonkArtifactAtlas
-  const positions = window.goonkArtifactIds
+  const { atlas, cells: positions } = artifactPictures()
   if (!atlas || !positions) return
   for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
     '[data-artifact-icon]',

@@ -1,3 +1,7 @@
+import {
+  creaturePreviews,
+  visitedObjectPicture,
+} from './engine/engine-pictures.mjs'
 import type { CampaignIcon } from './campaign-dialog-form.mjs'
 import type { DialogRect } from './dialog-state.mjs'
 import { required } from './required-value.mjs'
@@ -74,7 +78,7 @@ function createObjectPainter(panel: Element) {
   let area: DialogRect = { x: 0, y: 0, w: 0, h: 0 }
   return () => {
     const canvas = panel.querySelector<HTMLCanvasElement>('.visited-object-art')
-    const { goonkVisitedObjectAtlas: picture } = window
+    const picture = visitedObjectPicture()
     if (!canvas || !picture) return
     clear(canvas)
     if (measured !== picture) {
@@ -87,8 +91,7 @@ function createObjectPainter(panel: Element) {
 
 function paintCreature(panel: Element, previewKey: string | undefined) {
   const canvas = panel.querySelector<HTMLCanvasElement>('.commander-preview')
-  const { goonkCreaturePreviewAtlas: atlas, goonkCreaturePreviewRects: rects } =
-    window
+  const { atlas, rects } = creaturePreviews()
   const rect = previewKey === undefined ? undefined : rects?.get(previewKey)
   if (!canvas || !rect || !atlas) return
   clear(canvas)

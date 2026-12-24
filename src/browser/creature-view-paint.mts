@@ -1,3 +1,4 @@
+import { creatureIcons, creaturePreviews } from './engine/engine-pictures.mjs'
 import type {
   CreatureViewState,
   PreviewCreature,
@@ -46,9 +47,10 @@ interface Size {
 const portraitSize = 96
 const portraitColumns = 8
 
-const isCurrentIcon = ({ _hallPaint: painted }: PreviewCanvas) =>
-  painted?.[1] === window.goonkPortraitVersion &&
-  painted?.[2] === window.goonkPortraitAtlas
+function isCurrentIcon({ _hallPaint: painted }: PreviewCanvas) {
+  const { version, atlas } = creatureIcons()
+  return painted?.[1] === version && painted?.[2] === atlas
+}
 
 const isOutside = (box: DOMRect, clip: DOMRect | null | undefined) =>
   box.bottom < 0 ||
@@ -61,7 +63,7 @@ const isOutside = (box: DOMRect, clip: DOMRect | null | undefined) =>
 
 function atlasRectOf(unit: PreviewCreature | undefined, unitId: number) {
   if (!unit?.previewAtlas) return null
-  return window.goonkCreaturePreviewRects?.get(unit.previewKey ?? unitId)
+  return creaturePreviews().rects?.get(unit.previewKey ?? unitId)
 }
 
 function resize(canvas: PreviewCanvas, { width, height }: Size) {
@@ -92,7 +94,7 @@ function drawLive(
   }
   context.drawImage(
     atlasRect
-      ? required(window.goonkCreaturePreviewAtlas, 'creature preview atlas')
+      ? required(creaturePreviews().atlas, 'creature preview atlas')
       : source,
     crop.x,
     crop.y,
@@ -110,8 +112,8 @@ function drawPortrait(
   unitId: number,
   { width, height }: Size,
 ) {
-  const index = window.goonkPortraitIds?.get(unitId)
-  const atlas = window.goonkPortraitAtlas
+  const { atlas, cells } = creatureIcons()
+  const index = cells?.get(unitId)
   if (index === undefined || !atlas) return
   const size = Math.min(width, height)
   context.drawImage(
@@ -183,11 +185,11 @@ export function paintPreview(
   const height = Math.round(box.height * scale)
   if (width < 1 || height < 1) return true
   resize(canvas, { width, height })
-  const { goonkPortraitVersion, goonkPortraitAtlas } = window
+  const icons = creatureIcons()
   const paintKey = [
     portrait?.image,
-    goonkPortraitVersion,
-    goonkPortraitAtlas,
+    icons.version,
+    icons.atlas,
     unitId,
     width,
     height,
@@ -198,9 +200,9 @@ export function paintPreview(
     canvas._hallPaint?.every((value, index) => value === paintKey[index])
   )
     return true
-  const isPainted = isStaticIcon && !!(portrait || goonkPortraitAtlas)
+  const isPainted = isStaticIcon && !!(portrait || icons.atlas)
   canvas._hallPaint = isPainted ? paintKey : null
-  const version = window.goonkCreaturePreviewVersion
+  const { version } = creaturePreviews()
   if (atlasRect && canvas._previewVersion === version) return true
   canvas._previewVersion = atlasRect ? version : null
   const picture = { unitId, isIcon, rect, portrait, atlasRect }
