@@ -1,6 +1,7 @@
 import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import {
+  dismissMithrilAction,
   placeMithrilAction,
   useNavigation,
   useTabs,
@@ -103,7 +104,7 @@ it('keeps the Mithril action in the navigation while the overlap lasts', () => {
   expect(named('M').parentElement).toBe(tools)
 })
 
-it('unfolds the map controls when Mithril leaves an open Plus menu', async () => {
+async function openMithrilMenu() {
   const nav = mapApp(
     '<button data-ui="move">Move</button><button data-ui="heroes">Heroes</button><button data-ui="endturn">End</button><button data-ui="towns">Towns</button>',
   )
@@ -120,20 +121,37 @@ it('unfolds the map controls when Mithril leaves an open Plus menu', async () =>
     ...box,
     right: mithril.parentElement === tools ? 200 : 150,
   })
-  let left = 195
-  overview.getBoundingClientRect = () => ({ ...box, left, right: left + 122 })
+  const place = { left: 195 }
+  overview.getBoundingClientRect = () => ({
+    ...box,
+    left: place.left,
+    right: place.left + 122,
+  })
 
   expect(placeMithrilAction(app)).toBe(true)
   useNavigation(nav)
   await userEvent.click(moreButton())
   expect(screen.getByRole('menuitem', { name: 'M' })).toBe(mithril)
   expect(placeMithrilAction(app)).toBe(true)
+  return { app, nav, tools, mithril, place }
+}
 
-  left = 209
+it('unfolds the map controls when Mithril leaves an open Plus menu', async () => {
+  const { app, nav, tools, mithril, place } = await openMithrilMenu()
+  place.left = 209
   expect(placeMithrilAction(app)).toBe(false)
   expect(mithril.parentElement).toBe(tools)
   expect(mithril.getAttribute('role')).toBeNull()
+  expect(moreButton().getAttribute('aria-expanded')).toBe('false')
   useNavigation(nav)
   expect(moreButton()).toBeNull()
   expect(named('Heroes').parentElement).toBe(nav)
+})
+
+it('closes the open Plus menu when the Mithril action is dismissed', async () => {
+  const { app, mithril } = await openMithrilMenu()
+  expect(moreButton()).toBeNull()
+  dismissMithrilAction(app, mithril)
+  expect(mithril.getAttribute('role')).toBeNull()
+  expect(moreButton().getAttribute('aria-expanded')).toBe('false')
 })

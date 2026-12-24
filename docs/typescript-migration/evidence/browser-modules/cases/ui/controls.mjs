@@ -225,6 +225,35 @@ function playScene(module, { mode, size, offer, extra }) {
   )
 }
 
+const nearBoxes = [
+  ...[19, 20, 21, 58, 59, 60, 95, 96].map((width) => [0, 10, width, 40]),
+  ...[69, 70, 71].map((top) => [0, top, 96, 40]),
+  ...[9, 10, 11].map((height) => [0, 0, 96, height]),
+  ...[154, 155, 156].map((left) => [left, 10, 40, 40]),
+]
+
+function playOverlap(module, { width, folded }) {
+  const markup = `<div id="mobile-app" data-mode="map"><div class="scene-tools" data-box="[0,0,20,40]">${addMithril}</div>
+<div id="mobile-overview" data-box="[95,10,60,60]"></div><nav class="mobile-nav"></nav></div>`
+  return playScreen(markup, ({ stage, journal }) => {
+    const app = stage.querySelector('#mobile-app')
+    const button = app.querySelector('[data-mithril-open]')
+    const tools = app.querySelector('.scene-tools')
+    const nav = app.querySelector('.mobile-nav')
+    const place = (box) => {
+      tools.dataset.box = JSON.stringify(box)
+      journal.push([box, module.placeMithrilAction(app), describe(stage)])
+    }
+    Object.defineProperty(button, 'offsetWidth', { value: width })
+    for (const box of nearBoxes) {
+      place([0, 10, 10, 40])
+      if (folded) nav.append(button)
+      place(box)
+      place(box)
+    }
+  })
+}
+
 function* navigationScenes() {
   for (const mode of sceneModes)
     for (const size of [...sizes, [600, 600], [500, 599]])
@@ -280,6 +309,12 @@ export default function* controlsCases() {
   yield* series(400, playNavigation)
   for (const scene of navigationScenes())
     yield [JSON.stringify(scene), (module) => playScene(module, scene)]
+  for (const width of [0, 30])
+    for (const folded of [true, false])
+      yield [
+        `overlap ${width} ${folded}`,
+        (module) => playOverlap(module, { width, folded }),
+      ]
   yield* series(200, playClicks)
   yield* series(60, playSmall)
   yield ['release', (module, address) => releaseScreen(new URL('..', address))]

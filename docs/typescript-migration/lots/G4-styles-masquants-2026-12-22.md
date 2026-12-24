@@ -1428,4 +1428,5 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** huit modules du lot 24 viennent de sources TypeScript, avec sept petits modules servis en plus. 474 modules couverts, et `pages.yml` attend maintenant ce nombre.
 - **Validations :** comparaisons avec `5642cf24` identiques, couverture de 100 %, types et lint verts, quatorze parcours verts dans Chromium et WebKit. Détails et limites dans la [fiche P04-y](P04-y-2026-12-24.md).
 - **Reste :** empreintes à lier après revue, `source127`, contrôle complet et iPhone.
-- **Prochaine action :** finir les fautes volontaires et la suite entière, puis relire la branche.
+- **Fin du lot :** fautes volontaires et suite entière faites, un test ajouté pour la fermeture du menu « Plus ». Quatre lignes restent vérifiées par relecture seulement.
+- **Prochaine action :** relire `quality/agent-lot24-20261224`, lier les empreintes, puis lancer `source127`.
