@@ -1269,3 +1269,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** suite complète de 2 532 tests verte juste avant cette correction, 63 tests du salon verts après. Les autres modules comparés sont identiques.
 - **Délais iPhone :** le script attend que le simulateur accepte d'ouvrir une adresse.
 - **Prochaine action :** contrôle complet GitHub de cette révision, puis publication.
+
+### 24 décembre 2026 : publication des lots 8 à 14
+
+- **Delta :** 113 modules TypeScript de plus, 216 en tout. Le menu ne passe plus sous l'appareil photo en paysage.
+- **Validations :** contrôle complet 51588361791 vert, 43 tâches sur 43, sur `0561a1d3`. 130 comparaisons identiques à la version en ligne. `lobby-choices` est identique après sa correction.
+- **Reste :** lots 10 A, 15, 16 et 17. Sur l'iPhone simulé de GitHub, un premier appui se perd aussi sur la version en ligne d'avant ce lot. La cause est à trouver.
+- **Prochaine action :** vérifier la publication Pages, les fichiers servis et un vrai démarrage.
