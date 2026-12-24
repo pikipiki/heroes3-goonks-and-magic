@@ -1134,3 +1134,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Delta :** comparaisons pour les boutons de retour, le dialogue natif et le montage des panneaux. Types ajoutés pour les fonctions voisines. Aucun module servi ne change. Voir `P04-s-2026-12-24.md`.
 - **Prochaine action :** relire la demande exacte, l'envoyer, puis relire le résultat.
+
+### Premier passage sur iPhone simulé, 24 décembre 2026
+
+- **Résultat :** exécution 51569769996 rouge avant le jeu. `safaridriver` a dépassé son délai en ouvrant Safari sur un simulateur tout juste démarré.
+- **Delta :** ouvrir Safari avant la session, puis accepter jusqu'à quatre essais de connexion. Le parcours lui-même n'est jamais rejoué.
+- **Prochaine action :** lire le deuxième passage.

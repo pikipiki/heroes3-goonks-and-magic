@@ -33,6 +33,8 @@ jobs:
       - name: Play the published game in Safari
         run: |
           sudo safaridriver --enable
+          xcrun simctl openurl "$SIMULATOR_UDID" https://pikipiki.github.io/
+          until xcrun simctl spawn "$SIMULATOR_UDID" launchctl list | grep -q com.apple.mobilesafari; do :; done
           safaridriver --port 4723 &
           until curl -s http://127.0.0.1:4723/status > /dev/null; do :; done
           node work/browser-tests/iphone-simulator.mjs

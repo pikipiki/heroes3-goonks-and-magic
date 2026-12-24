@@ -21,16 +21,29 @@ async function call(method, address, body) {
   return value
 }
 
-const { sessionId, capabilities } = await call('POST', '/session', {
-  capabilities: {
-    alwaysMatch: {
-      browserName: 'safari',
-      platformName: 'iOS',
-      'safari:useSimulator': true,
-      'safari:deviceUDID': process.env.SIMULATOR_UDID,
+const openSession = () =>
+  call('POST', '/session', {
+    capabilities: {
+      alwaysMatch: {
+        browserName: 'safari',
+        platformName: 'iOS',
+        'safari:useSimulator': true,
+        'safari:deviceUDID': process.env.SIMULATOR_UDID,
+      },
     },
-  },
-})
+  })
+
+async function connect(attempts) {
+  try {
+    return await openSession()
+  } catch (error) {
+    if (attempts === 1) throw error
+    console.log('Safari was not ready:', error.message)
+    return connect(attempts - 1)
+  }
+}
+
+const { sessionId, capabilities } = await connect(4)
 console.log('Safari', capabilities.browserVersion, capabilities.platformName)
 const session = (method, address, body) =>
   call(method, `/session/${sessionId}${address}`, body)
