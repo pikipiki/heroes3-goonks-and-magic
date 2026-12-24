@@ -802,3 +802,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** 130 189 comparaisons sans différence, couverture de 100 %. 179 défauts volontaires sur 181 sont détectés, les deux autres sont sans effet. Onze écrans sont identiques dans Chromium et WebKit.
 - **Reste :** relire et intégrer P02, P03 et P04-a à P04-e. Décider du sort de la preuve native avant de convertir les deux modules restants et une partie de P04-f. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
 - **Prochaine action :** relire la branche `quality/agent-p04-cde-20261224`, puis la qualifier sur GitHub.
+
+### 24 décembre 2026 : P04-f, dessin du combat
+
+- **Delta :** six modules ont une source `.mts`, dont `spell-targeting` et `mobile-layout`. Trois nouveaux modules servis allègent `battle-guidance` et `battle-siege`. La preuve native qui cite d’anciennes empreintes n’est lue par aucun contrôle ; elle reste inchangée, valable pour sa révision.
+- **Validations :** 319 388 comparaisons sans différence, couverture de 100 %. 1 414 défauts volontaires sur 1 419 sont détectés, les cinq autres ne changent aucun résultat. Images identiques dans Chromium et WebKit, en français et en anglais, en portrait et en paysage.
+- **Reste :** les modules autonomes (P04-g). Détails dans la [fiche P04-f/g](P04-fg-2026-12-24.md).
+- **Prochaine action :** convertir les modules autonomes sur la même branche.

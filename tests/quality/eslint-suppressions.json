@@ -3375,35 +3375,6 @@
       "count": 12
     }
   },
-  "web/battle-floor.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
-  "web/battle-guidance.mjs": {
-    "id-length": {
-      "count": 26
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 12
-    }
-  },
-  "web/battle-scene.mjs": {
-    "id-length": {
-      "count": 23
-    }
-  },
-  "web/battle-siege.mjs": {
-    "id-length": {
-      "count": 40
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/battle-vertical.mjs": {
     "id-length": {
       "count": 42
@@ -3691,11 +3662,6 @@
   "web/mithril-enhancements.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/mobile-layout.mjs": {
-    "id-length": {
-      "count": 10
     }
   },
   "web/mobile-render.mjs": {

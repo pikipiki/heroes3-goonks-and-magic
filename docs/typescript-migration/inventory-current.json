@@ -24,6 +24,16 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-floor.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-guidance.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-inspection.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
@@ -31,6 +41,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-phase.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-scene.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-siege.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -74,6 +94,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/mobile-layout.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/native-dialog.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -101,6 +126,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/spell-scroll.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/spell-targeting.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -141,6 +171,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/scene-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -270,6 +305,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-floor.mts": {
+    "control": "emitted",
+    "evidence": "tests/battle-floor.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-guidance.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-guidance.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-inspection.mts": {
     "control": "emitted",
     "evidence": "tests/battle-inspection.test.mjs",
@@ -279,6 +326,36 @@
   "src/browser/battle-phase.mts": {
     "control": "emitted",
     "evidence": "tests/battle-phase.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-scene.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-rendering.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-selection-marks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-guidance.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-siege-gate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-siege.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-siege.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-siege.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-target-marks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-guidance.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -354,6 +431,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-layout.mts": {
+    "control": "emitted",
+    "evidence": "tests/mobile-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/native-dialog.test.mjs",
@@ -387,6 +470,12 @@
   "src/browser/spell-scroll.mts": {
     "control": "emitted",
     "evidence": "tests/spell-scroll.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-targeting.mts": {
+    "control": "emitted",
+    "evidence": "tests/spell-targeting.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3545,6 +3634,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-floor.mjs": {
+    "evidence": "src/browser/battle-floor.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-guidance.mjs": {
+    "evidence": "src/browser/battle-guidance.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-inspection.mjs": {
     "evidence": "src/browser/battle-inspection.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3552,6 +3651,31 @@
   },
   "web/battle-phase.mjs": {
     "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-scene.mjs": {
+    "evidence": "src/browser/battle-scene.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-selection-marks.mjs": {
+    "evidence": "src/browser/battle-selection-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-siege-gate.mjs": {
+    "evidence": "src/browser/battle-siege-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-siege.mjs": {
+    "evidence": "src/browser/battle-siege.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-target-marks.mjs": {
+    "evidence": "src/browser/battle-target-marks.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3650,6 +3774,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/mobile-layout.mjs": {
+    "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/native-dialog.mjs": {
     "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3695,6 +3824,11 @@
   },
   "web/spell-scroll.mjs": {
     "evidence": "src/browser/spell-scroll.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-targeting.mjs": {
+    "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
