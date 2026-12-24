@@ -950,3 +950,15 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Preuves :** comparaison avec la version publiée sans différence (306, 4 114 et 4 018 contrôles), types stricts, lint et couverture à 100 %.
 - **Reste à faire :** réunir ce lot aux modules de données suivants, puis contrôle complet.
 - **Registre :** les trois fichiers servis sont classés comme générés depuis leur source.
+
+### Publication des troisième et quatrième lots, 24 décembre 2026
+
+- **Preuve :** contrôle complet `51494493260` vert sur `586d2099`, 43 tâches. `services-1` a échoué au premier essai et réussi au deuxième, sans changement de code.
+- **Échec isolé :** sous WebKit, le menu « Plus » de la ville ne montrait pas « Recruitment hall » juste après l’arrivée en ville. Le parcours exact réussit six fois sur six en local et 72 ouvertures répétées aussi. La cause n’est pas établie.
+- **Prochaine action :** vérifier Pages et un vrai démarrage. Ajouter le journal des appuis au message d’échec de `chooseMore`.
+
+### Diagnostic des appuis perdus, 24 décembre 2026
+
+- **Delta :** quand un choix du menu « Plus » n’apparaît pas, le message d’échec donne les 24 derniers appuis et commandes reçus par le jeu.
+- **Validations :** message vérifié avec un choix absent sous WebKit. Le parcours des services réussit dans Chromium et WebKit.
+- **Prochaine action :** réunir les modules de `quality/agent-p04-g-20261224`, puis contrôle complet.

@@ -1,4 +1,5 @@
 const keptActions = 24
+const journals = new WeakMap()
 
 function observeActions() {
   const nameOf = (element) =>
@@ -53,8 +54,20 @@ export async function keepLastActions(page) {
     actions.push(JSON.parse(action))
     if (actions.length > keptActions) actions.shift()
   })
+  journals.set(page, actions)
   await page.addInitScript(observeActions)
   return () => [...actions]
+}
+
+export async function withLastActions(page, action) {
+  try {
+    return await action()
+  } catch (error) {
+    const actions = describeActions(journals.get(page) ?? [])
+    throw new Error(`${error.message}\nLast actions:\n${actions}`, {
+      cause: error,
+    })
+  }
 }
 
 export const describeActions = (actions) =>

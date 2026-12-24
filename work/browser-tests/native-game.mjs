@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { EventEmitter, once } from 'node:events'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright-core'
+import { keepLastActions } from './native-action-journal.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
@@ -178,6 +179,7 @@ export async function openNativeGame(
   const link = connect(page)
   await link.ready
   await page.addInitScript(linkScript)
+  await keepLastActions(page)
   await prepare(page)
   const game = gameControls(link)
   const file = buildMap(changes)

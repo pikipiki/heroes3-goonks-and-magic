@@ -1,3 +1,4 @@
+import { withLastActions } from './native-action-journal.mjs'
 import { mapName } from './native-game.mjs'
 
 export const castle = {
@@ -40,7 +41,9 @@ export const action = (page, name) =>
   actionsOf(page).getByRole('button', { name, exact: true })
 export async function chooseMore(page, name) {
   await action(page, 'More actions').tap()
-  await page.getByRole('menuitem', { name, exact: true }).tap()
+  await withLastActions(page, () =>
+    page.getByRole('menuitem', { name, exact: true }).tap(),
+  )
 }
 
 export async function startAdventure(game) {
