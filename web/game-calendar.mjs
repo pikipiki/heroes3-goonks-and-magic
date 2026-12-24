@@ -1,73 +1,107 @@
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
 import { getLanguage } from './locale-state.mjs'
+import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+const requiredResources = 7
+const recruitModes = new Set(['map', 'town', 'fort'])
+const modesWithoutCalendar = new Set([
+  'menu',
+  'load',
+  'lobby',
+  'campaign',
+  'connecting',
+  'battle',
+])
+const cueMarkup =
+  '<span data-recruit-label></span><strong data-recruit-days></strong><span class="calendar-chevron" aria-hidden="true">›</span>'
 export function gameDate(day) {
-  if (!Number.isInteger(day) || day < 1) return null
-  const weekday = ((day - 1) % 7) + 1,
-    week = (Math.floor((day - 1) / 7) % 4) + 1,
-    month = Math.floor((day - 1) / 28) + 1
-  return { weekday, week, month, untilNextWeek: 8 - weekday }
+  if (typeof day !== 'number' || !Number.isInteger(day) || day < 1) return null
+  const weekday = ((day - 1) % 7) + 1
+  return {
+    weekday,
+    week: (Math.floor((day - 1) / 7) % 4) + 1,
+    month: Math.floor((day - 1) / 28) + 1,
+    untilNextWeek: 8 - weekday,
+  }
 }
-export const canViewWeeklyRecruits = (state) =>
-  ['map', 'town', 'fort'].includes(state.mode)
+export const canViewWeeklyRecruits = (state) => recruitModes.has(state.mode)
+const showsCalendar = ({ mode, resources }) =>
+  !modesWithoutCalendar.has(mode) &&
+  !!resources &&
+  resources.length >= requiredResources
+function requirePart(part, name) {
+  if (!part) throw new TypeError(`Calendar part is missing: ${name}`)
+  return part
+}
 function mountCalendar(header) {
   const calendar = createUIElement('button')
   calendar.type = 'button'
   calendar.className = 'mobile-calendar'
-  calendar.dataset.ui = 'weekly-recruits'
+  calendar.dataset['ui'] = 'weekly-recruits'
   const date = document.createElement('span')
   const cue = document.createElement('span')
   cue.className = 'calendar-recruit-cue'
-  renderMarkup(
-    cue,
-    '<span data-recruit-label></span><strong data-recruit-days></strong><span class="calendar-chevron" aria-hidden="true">›</span>',
-  )
-  const cueLabel = cue.querySelector('[data-recruit-label]'),
-    cueDays = cue.querySelector('[data-recruit-days]')
+  renderMarkup(cue, cueMarkup)
+  const cueLabel = cue.querySelector('[data-recruit-label]')
+  const cueDays = cue.querySelector('[data-recruit-days]')
   calendar.append(date, cue)
-  header.append(calendar)
-  return { calendar, date, cueLabel, cueDays }
-}
-
-export function createGameCalendar(root) {
-  const header = root.querySelector('.mobile-top')
-  let mountedCalendar
-  return (state, expanded = false) => {
-    const value = gameDate(state.day),
-      visible =
-        !!value &&
-        !['menu', 'load', 'lobby', 'campaign', 'connecting', 'battle'].includes(
-          state.mode,
-        ) &&
-        state.resources?.length >= 7
-    root.dataset.hasCalendar = String(visible)
-    if (!visible) {
-      mountedCalendar?.calendar.remove()
-      mountedCalendar = undefined
-      return
-    }
-    mountedCalendar ??= mountCalendar(header)
-    updateCalendar(mountedCalendar, state, value, expanded)
+  requirePart(header, 'header').append(calendar)
+  return {
+    calendar,
+    date,
+    cueLabel: requirePart(cueLabel, 'label'),
+    cueDays: requirePart(cueDays, 'days'),
   }
 }
-
-function updateCalendar(mountedCalendar, state, value, expanded) {
-  const { calendar, date, cueLabel, cueDays } = mountedCalendar
-  const english = getLanguage() === 'en',
-    daysLeft = 7 - value.weekday,
-    englishDays = daysLeft === 1 ? '1 day left' : `${daysLeft} days left`,
-    label = english
-      ? `Day ${value.weekday} · Week ${value.week} · Month ${value.month}`
-      : `Jour ${value.weekday} · Semaine ${value.week} · Mois ${value.month}`,
-    remaining = english
-      ? value.weekday === 7
-        ? 'Last day of the week'
-        : `${englishDays} this week`
-      : value.weekday === 7
-        ? 'Dernier jour de la semaine'
-        : `Encore ${daysLeft} j cette semaine`
-  const town = state.mode === 'town' ? state.townName || '' : ''
-  calendar.dataset.hasLocation = String(!!town)
-  const recruits = canViewWeeklyRecruits(state)
+export function createGameCalendar(root) {
+  const header = root.querySelector('.mobile-top')
+  let mounted
+  return (state, expanded = false) => {
+    const value = gameDate(state.day)
+    const visible = value !== null && showsCalendar(state)
+    root.dataset['hasCalendar'] = String(visible)
+    if (!visible) {
+      mounted?.calendar.remove()
+      mounted = undefined
+      return
+    }
+    mounted ??= mountCalendar(header)
+    updateCalendar(mounted, state, value, expanded)
+  }
+}
+function englishText(value, day) {
+  const { weekday, week, month, untilNextWeek: days } = value
+  const label = `Day ${weekday} · Week ${week} · Month ${month}`
+  const daysLeft = 7 - weekday
+  const left = daysLeft === 1 ? '1 day left' : `${daysLeft} days left`
+  return {
+    label,
+    remaining: daysLeft ? `${left} this week` : 'Last day of the week',
+    recruits: days === 1 ? 'Recruits in 1 day' : `Recruits in ${days} days`,
+    shortLabel: 'Recruits',
+    shortDays: `${days}d`,
+    compact: `${weekday}D ${week}W ${month}M`,
+    title: (status) => `Game day ${day}. ${label}. ${status}.`,
+  }
+}
+function frenchText(value, day) {
+  const { weekday, week, month, untilNextWeek: days } = value
+  const label = `Jour ${weekday} · Semaine ${week} · Mois ${month}`
+  const daysLeft = 7 - weekday
+  return {
+    label,
+    remaining: daysLeft
+      ? `Encore ${daysLeft} j cette semaine`
+      : 'Dernier jour de la semaine',
+    recruits: days === 1 ? 'Recrues dans 1 jour' : `Recrues dans ${days} jours`,
+    shortLabel: 'Recrues',
+    shortDays: `${days} j`,
+    compact: `${weekday}J ${week}S ${month}M`,
+    title: (status) => `Jour ${day} de la partie. ${label}. ${status}.`,
+  }
+}
+function setText(element, text) {
+  if (element.textContent !== text) element.textContent = text
+}
+function updateRecruitAccess(calendar, recruits, expanded) {
   calendar.disabled = !recruits
   if (recruits) {
     calendar.setAttribute('aria-haspopup', 'dialog')
@@ -76,37 +110,40 @@ function updateCalendar(mountedCalendar, state, value, expanded) {
     calendar.removeAttribute('aria-haspopup')
     calendar.removeAttribute('aria-expanded')
   }
-  const days = value.untilNextWeek
+}
+function updateCalendar(
+  { calendar, date, cueLabel, cueDays },
+  state,
+  value,
+  expanded,
+) {
+  const text =
+    getLanguage() === 'en'
+      ? englishText(value, state.day)
+      : frenchText(value, state.day)
+  const town = state.mode === 'town' ? state.townName || '' : ''
+  const recruits = canViewWeeklyRecruits(state)
+  calendar.dataset['hasLocation'] = String(!!town)
+  updateRecruitAccess(calendar, recruits, expanded)
   Object.assign(calendar.dataset, {
     calendarDay: String(value.weekday),
     calendarWeek: String(value.week),
     calendarMonth: String(value.month),
-    recruitDays: String(days),
+    recruitDays: String(value.untilNextWeek),
   })
-  const recruitLabel = english
-    ? days === 1
-      ? 'Recruits in 1 day'
-      : `Recruits in ${days} days`
-    : days === 1
-      ? 'Recrues dans 1 jour'
-      : `Recrues dans ${days} jours`
-  const status = recruits ? recruitLabel : remaining
-  calendar.toggleAttribute('data-recruits-soon', recruits && days === 1)
+  calendar.toggleAttribute(
+    'data-recruits-soon',
+    recruits && value.untilNextWeek === 1,
+  )
+  const place = town ? `${town}. ` : ''
   if (recruits)
     calendar.setAttribute(
       'aria-label',
-      `${town ? town + '. ' : ''}${label}. ${recruitLabel}`,
+      `${place}${text.label}. ${text.recruits}`,
     )
   else calendar.removeAttribute('aria-label')
-  const shortLabel = english ? 'Recruits' : 'Recrues',
-    shortDays = english ? `${days}d` : `${days} j`
-  if (cueLabel.textContent !== shortLabel) cueLabel.textContent = shortLabel
-  if (cueDays.textContent !== shortDays) cueDays.textContent = shortDays
-  const compact = english
-    ? `${value.weekday}D ${value.week}W ${value.month}M`
-    : `${value.weekday}J ${value.week}S ${value.month}M`
-  if (date.textContent !== compact) date.textContent = compact
-  calendar.title = english
-    ? `Game day ${state.day}. ${label}. ${status}.`
-    : `Jour ${state.day} de la partie. ${label}. ${status}.`
+  setText(cueLabel, text.shortLabel)
+  setText(cueDays, text.shortDays)
+  setText(date, text.compact)
+  calendar.title = text.title(recruits ? text.recruits : text.remaining)
 }

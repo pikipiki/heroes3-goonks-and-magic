@@ -89,3 +89,26 @@ it('leaves the next arrow usable when the arrows themselves hide a hero', () => 
   expect(arrow('More heroes').disabled).toBe(false)
   expect(arrow('Previous heroes').disabled).toBe(true)
 })
+
+it('returns to the selected hero when a used arrow disappears', () => {
+  contentWidth = 391
+  paint()
+  arrow('More heroes').focus()
+  expect(document.activeElement).toBe(arrow('More heroes'))
+
+  contentWidth = 263
+  paint()
+  expect(document.activeElement).toBe(
+    within(navigation).getByRole('button', { name: /Christian/ }),
+  )
+})
+
+it('takes down the arrows of a roster that the page replaced', () => {
+  contentWidth = 391
+  paint()
+  const slot = arrow('More heroes').parentElement
+  navigation.replaceChildren()
+  paint()
+  expect(within(slot).queryByRole('button')).toBeNull()
+  expect(arrow('More heroes')).toBeNull()
+})

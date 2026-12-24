@@ -66,6 +66,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `resources` : l’ordre des quantités suit le registre du moteur, pas des identifiants fixes. Une icône vient d’abord du mod propriétaire de la ressource, avec les mêmes entrées que les portraits.
 - `mobile-press`, `menu-press` et `battle-controls` : un appui agit au relâchement et garde sa cible d’origine, même si une sauvegarde ou un nouvel état change la page. Le clic tardif du navigateur ne peut ni agir deux fois ni atteindre un autre bouton. D’anciens iOS envoient ce clic avec `detail = 0` ; un clic du clavier reste valable après sa touche.
 - `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
+- `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
+- `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
 
 ## Hors de ce lot
 

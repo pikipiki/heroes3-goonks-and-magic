@@ -3461,11 +3461,6 @@
       "count": 3
     }
   },
-  "web/hero-movement.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
   "web/hosted-castles.mjs": {
     "id-length": {
       "count": 3
@@ -3625,17 +3620,6 @@
     },
     "id-length": {
       "count": 32
-    }
-  },
-  "web/runtime-scheduling.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "web/scenario-filters.mjs": {

@@ -139,6 +139,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-calendar.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/game-mount.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -156,6 +161,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/goonk-hd-portraits.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-movement.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -261,6 +271,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/runtime-manifest.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/runtime-scheduling.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -703,6 +718,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/game-calendar.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-calendar.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/game-mount.mts": {
     "control": "emitted",
     "evidence": "tests/game-mount.test.mjs",
@@ -724,6 +745,12 @@
   "src/browser/goonk-hd-portraits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-movement.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-movement.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -856,6 +883,12 @@
   "src/browser/runtime-manifest.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-manifest.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/runtime-scheduling.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-persistence.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1618,6 +1651,11 @@
   },
   "tests/quality/g2-review.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/game-calendar-page.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -4328,6 +4366,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/game-calendar.mjs": {
+    "evidence": "src/browser/game-calendar.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/game-mount.mjs": {
     "evidence": "src/browser/game-mount.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4345,6 +4388,11 @@
   },
   "web/goonk-hd-portraits.mjs": {
     "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-movement.mjs": {
+    "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4479,6 +4527,11 @@
   },
   "web/runtime-manifest.mjs": {
     "evidence": "src/browser/runtime-manifest.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/runtime-scheduling.mjs": {
+    "evidence": "src/browser/runtime-scheduling.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

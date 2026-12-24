@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "7fe37cd47169eb52f0d9ef0336a41491a540c075",
+  "sourceCommit": "82e44da01367492fd3e7013102bbc27e6a7c9161",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2565,
-    "comments": 1247,
-    "commentLines": 1456,
-    "fullCommentOnlyLines": 1434,
+    "files": 2574,
+    "comments": 1237,
+    "commentLines": 1446,
+    "fullCommentOnlyLines": 1424,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1434
+    "narrativeCandidateLines": 1424
   },
   "areas": {
     "docs": {
-      "files": 83,
+      "files": 86,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 113,
+      "files": 118,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 906,
+      "files": 907,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 190,
-      "comments": 229,
-      "fullCommentOnlyLines": 230,
-      "narrativeCandidateLines": 230
+      "comments": 219,
+      "fullCommentOnlyLines": 220,
+      "narrativeCandidateLines": 220
     },
     "work/browser-tests": {
       "files": 936,
@@ -1373,10 +1373,6 @@
       "c2826e5c2cc2965872e888741be4b7b6a46e41ca8329858683012c3b36eff11f": 1,
       "3d79e970c9f7294a6d6e2957497f249790cbe61963c817344e545abd9e4e45b8": 1
     },
-    "web/hero-movement.mjs": {
-      "d661f8af9dfc4002eb41ef6f8bd2e4ce37a65d9a16002215c537a987e885f92a": 1,
-      "b9683b838e14154d046f03d7fe903dc9e7ea86cba8dd7874c18ebb8b2a09a5f9": 1
-    },
     "web/hosted-match-create.mjs": {
       "94447055460049f203419bce54e55f2ff858eea40639e8c65ec923358e2d2907": 1
     },
@@ -1470,16 +1466,6 @@
       "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
       "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
-    },
-    "web/runtime-scheduling.mjs": {
-      "439bd3a08508396193c2b1f2ef53c186649a4e09812f976a2f579828b78b2bb9": 1,
-      "9dff3014ae4a2d4bc3ac488c66de50b7d7828e0009e0b7059867579367a6c818": 1,
-      "c69eb8ac4d0ed139df574e5c7dc6a3dcfc33b00bc6e2664b7aa1149030d41d56": 1,
-      "72e6d9a5966069da53f4a929b00406bbd38c9fdb709949d047a1fe12b42ce421": 1,
-      "4cb56cd63f28ac516bb566b025710e8062e94a37cbdf945cbd2895f89cd1527c": 1,
-      "295de13bd22b97db63173b63f5b95ddb0a6f26694727606c1155f6e7560c652d": 1,
-      "c560cadee3f08338c88d59bf6e7d8f1ca319673fcafe24b8c322489c49c3451a": 1,
-      "9109863bd8f771aa883e1a5a91fbb1327c2f15b66e7c7346c73fcbe059313bd3": 1
     },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,

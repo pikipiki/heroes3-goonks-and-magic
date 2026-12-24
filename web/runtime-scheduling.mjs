@@ -1,89 +1,196 @@
-// Serialize/coalesce VFS persistence without holding an engine mutex or making
-// save-sized copies for the optional cloud service on ordinary local games.
-export function createSaveScheduler({sync,schedule=queueMicrotask,onError=console.error}) {
-  let running=false,scheduled=false;
-  const pending=new Map();
-  function kick(){
-    if(running||scheduled||!pending.size)return;
-    scheduled=true;schedule(async()=>{
-      scheduled=false;running=true;
-      const batch=[...pending];pending.clear();
-      try{await sync(batch.map(([path])=>path));for(const [,item] of batch)item.resolve();}
-      catch(error){onError(error);for(const [,item] of batch)item.reject(error);}
-      finally{running=false;kick();}
-    });
+import { startWait } from './timed-wait.mjs'
+const saveRoot = '/home/web_user/.local/share/vcmi'
+const soloAutosave = 'goonk-auto.vsgm1'
+const autosavePaths = new Set(
+  ['goonk-auto', 'goonk-online-auto'].map(
+    (name) => `${saveRoot}/saves/${name}.vsgm1`,
+  ),
+)
+const toastDuration = 250
+const keptSaves = 40
+const keptErrors = 20
+const cloudKeyLength = 5
+export function createSaveScheduler({
+  sync,
+  schedule = queueMicrotask,
+  onError = console.error,
+}) {
+  let running = false
+  let scheduled = false
+  const pending = new Map()
+  async function flush() {
+    scheduled = false
+    running = true
+    const batch = [...pending]
+    pending.clear()
+    try {
+      await sync(batch.map(([path]) => path))
+      for (const [, save] of batch) save.resolve()
+    } catch (error) {
+      onError(error)
+      for (const [, save] of batch) save.reject(error)
+    } finally {
+      running = false
+      kick()
+    }
   }
-  return path=>new Promise((resolve,reject)=>{
-    const previous=pending.get(path);
-    pending.set(path,{resolve:()=>{previous?.resolve();resolve();},reject:error=>{previous?.reject(error);reject(error);}});
-    kick();
-  });
-}
-const saveRoot='/home/web_user/.local/share/vcmi';
-const opfsCall=run=>new Promise((resolve,reject)=>run((error,value)=>error?reject(error):resolve(value)));
-
-export async function persistSaveFiles(module,paths){
-  if(module.goonkTemporaryStorage)return;
-  const {FS,OPFS}=module;
-  const canWriteDirectly=OPFS?.loadLocalEntry&&OPFS.storeRemoteEntry&&OPFS.callWorker
-    && paths.every(path=>['goonk-auto','goonk-online-auto'].some(name=>path.toLowerCase()===saveRoot+'/saves/'+name+'.vsgm1'));
-  if(!canWriteDirectly)return opfsCall(done=>FS.syncfs(false,done));
-  const mount=FS.lookupPath(saveRoot).node.mount;
-  if(mount?.opts?.root!==saveRoot||mount.opts.folder)return opfsCall(done=>FS.syncfs(false,done));
-
-  // The engine has already closed these saves. Reuse the mounted OPFS worker
-  // so autosave touches only the files it changed and flushes the same metadata.
-  for(const path of paths){
-    const entry=await opfsCall(done=>OPFS.loadLocalEntry(path,done));
-    await opfsCall(done=>OPFS.storeRemoteEntry(mount,path,entry,done));
+  function kick() {
+    if (running || scheduled || !pending.size) return
+    scheduled = true
+    schedule(flush)
   }
-  await opfsCall(done=>OPFS.callWorker('flush',{root:saveRoot},done));
+  return (path) =>
+    new Promise((resolve, reject) => {
+      const previous = pending.get(path)
+      pending.set(path, {
+        resolve() {
+          previous?.resolve()
+          resolve()
+        },
+        reject(error) {
+          previous?.reject(error)
+          reject(error)
+        },
+      })
+      kick()
+    })
 }
-
-// The load screen can delete only the solo autosave. Touch its OPFS entry
-// directly so a stale tab cannot replace unrelated saves during a full sync.
-export async function deleteSoloAutosave(module){
-  const {FS,OPFS}=module;
-  const dir=saveRoot+'/Saves';
-  const file=FS.readdir(dir).find(name=>name.toLowerCase()==='goonk-auto.vsgm1');
-  if(!file)return;
-  if(module.goonkTemporaryStorage){FS.unlink(dir+'/'+file);return;}
-  const mount=FS.lookupPath(saveRoot).node.mount;
-  if(mount?.opts?.root!==saveRoot||mount.opts.folder)throw new Error('Autosave storage is unavailable');
-  await opfsCall(done=>OPFS.removeRemoteEntry(mount,dir+'/'+file,done));
-  await opfsCall(done=>OPFS.callWorker('flush',{root:saveRoot},done));
+const storageCall = (run) =>
+  new Promise((resolve, reject) =>
+    run((error, value) => (error ? reject(error) : resolve(value))),
+  )
+const isSaveWorker = (worker) =>
+  !!worker?.loadLocalEntry && !!worker.storeRemoteEntry && !!worker.callWorker
+function savesMount(files) {
+  const { mount } = files.lookupPath(saveRoot).node
+  return mount?.opts?.root === saveRoot && !mount.opts.folder ? mount : null
 }
-
-export function installRuntimeScheduling(module){
-  const stats=window.goonkRuntimeStats={saves:[],errors:[]};
-  const persist=createSaveScheduler({
-    sync:async paths=>{
-      const start=performance.now();
-      let ok=false;
-      try{await persistSaveFiles(module,paths);ok=true;}
-      finally{
-        stats.saves.push({at:Date.now(),durationMs:Math.round(performance.now()-start),ok});
-        if(stats.saves.length>40)stats.saves.shift();
+export async function persistSaveFiles(module, paths) {
+  if (module.goonkTemporaryStorage) return undefined
+  const { FS: files, OPFS: worker } = module
+  const synchronize = () => storageCall((done) => files.syncfs(false, done))
+  if (
+    !isSaveWorker(worker) ||
+    !paths.every((path) => autosavePaths.has(path.toLowerCase()))
+  )
+    return synchronize()
+  const mount = savesMount(files)
+  if (!mount) return synchronize()
+  for (const path of paths) {
+    const entry = await storageCall((done) => worker.loadLocalEntry(path, done))
+    await storageCall((done) =>
+      worker.storeRemoteEntry(mount, path, entry, done),
+    )
+  }
+  await storageCall((done) =>
+    worker.callWorker('flush', { root: saveRoot }, done),
+  )
+  return undefined
+}
+export async function deleteSoloAutosave(module) {
+  const { FS: files, OPFS: worker } = module
+  const folder = `${saveRoot}/Saves`
+  const file = files
+    .readdir(folder)
+    .find((name) => name.toLowerCase() === soloAutosave)
+  if (!file) return
+  const path = `${folder}/${file}`
+  if (module.goonkTemporaryStorage) {
+    files.unlink(path)
+    return
+  }
+  const mount = savesMount(files)
+  if (!mount) throw new Error('Autosave storage is unavailable')
+  await storageCall((done) => worker.removeRemoteEntry(mount, path, done))
+  await storageCall((done) =>
+    worker.callWorker('flush', { root: saveRoot }, done),
+  )
+}
+function readCloudKey() {
+  try {
+    return localStorage.getItem('mp.v8key')
+  } catch {
+    return null
+  }
+}
+async function copyToCloud(module, path) {
+  const key = readCloudKey()
+  if (module.goonkTemporaryStorage || !module.fsUpdate) return
+  if (typeof key !== 'string' || key.length !== cloudKeyLength) return
+  const bytes = module.FS.readFile(path)
+  const encoded = new TextEncoder().encode(`${path}\0`)
+  const name = module._malloc(encoded.length)
+  const data = module._malloc(bytes.length)
+  module.HEAPU8.set(encoded, name)
+  module.HEAPU8.set(bytes, data)
+  await module.fsUpdate(name, data, bytes.length)
+}
+function measureSaves(module, stats) {
+  return createSaveScheduler({
+    async sync(paths) {
+      const start = performance.now()
+      let saved = false
+      try {
+        await persistSaveFiles(module, paths)
+        saved = true
+      } finally {
+        const durationMs = Math.round(performance.now() - start)
+        stats.saves.push({ at: Date.now(), durationMs, ok: saved })
+        if (stats.saves.length > keptSaves) stats.saves.shift()
       }
     },
-    onError:error=>{stats.errors.push(String(error));if(stats.errors.length>20)stats.errors.shift();}
-  });
-  module.persistLocalSave=path=>{
-    const toast=document.querySelector('#save-toast');let failed=false;clearTimeout(module._goonkToastTimer);module._goonkToastTimer=setTimeout(()=>toast?.classList.add('hidden','opacity-0'),250);toast?.classList.remove('hidden','opacity-0');toast?.querySelector('.save-toast__subtitle')?.replaceChildren('Enregistrement sur cet appareil…');
-    if(module.goonkTemporaryStorage)toast?.querySelector('.save-toast__subtitle')?.replaceChildren('Sauvegarde temporaire dans cet onglet…');
-    return persist(path).then(async()=>{
-      window.dispatchEvent(new CustomEvent('goonk-save-persisted',{detail:{path,ok:true}}));
-      let key;try{key=localStorage.getItem('mp.v8key');}catch{}
-      if(module.goonkTemporaryStorage||typeof key!=='string'||key.length!==5||!module.fsUpdate)return;
-      // Preserve optional upstream cloud sync. Ordinary local saves allocate
-      // neither of these copies, and never wait on a network request.
-      const bytes=module.FS.readFile(path),encoded=new TextEncoder().encode(path+'\0');
-      const namePtr=module._malloc(encoded.length),dataPtr=module._malloc(bytes.length);
-      module.HEAPU8.set(encoded,namePtr);module.HEAPU8.set(bytes,dataPtr);
-      await module.fsUpdate(namePtr,dataPtr,bytes.length);
-    }).catch(error=>{
-      failed=true;clearTimeout(module._goonkToastTimer);toast?.classList.remove('hidden','opacity-0');window.dispatchEvent(new CustomEvent('goonk-save-persisted',{detail:{path,ok:false,error:String(error)}}));console.error('Save persistence failed',error);
-      toast?.querySelector('.save-toast__subtitle')?.replaceChildren('Sauvegarde locale non enregistrée. Réessaie avant de fermer le jeu.');
-    }).finally(()=>{if(failed||!toast)return;toast.classList.add('opacity-0');Promise.all(toast.getAnimations().map(animation=>animation.finished)).then(()=>toast.classList.add('hidden'),()=>{});});
-  };
+    onError(error) {
+      stats.errors.push(String(error))
+      if (stats.errors.length > keptErrors) stats.errors.shift()
+    },
+  })
+}
+const announceSave = (detail) =>
+  window.dispatchEvent(new CustomEvent('goonk-save-persisted', { detail }))
+function fadeToast(toast) {
+  toast.classList.add('opacity-0')
+  void Promise.all(
+    toast.getAnimations().map((animation) => animation.finished),
+  ).then(
+    () => toast.classList.add('hidden'),
+    () => {},
+  )
+}
+export function installRuntimeScheduling(module) {
+  const stats = { saves: [], errors: [] }
+  window.goonkRuntimeStats = stats
+  const persist = measureSaves(module, stats)
+  let cancelToast
+  module.persistLocalSave = (path) => {
+    const toast = document.querySelector('#save-toast')
+    const describe = (text) =>
+      toast?.querySelector('.save-toast__subtitle')?.replaceChildren(text)
+    let failed = false
+    cancelToast?.()
+    const limit = startWait(toastDuration)
+    cancelToast = limit.cancel
+    void limit.finished.then(() => toast?.classList.add('hidden', 'opacity-0'))
+    toast?.classList.remove('hidden', 'opacity-0')
+    describe('Enregistrement sur cet appareil…')
+    if (module.goonkTemporaryStorage)
+      describe('Sauvegarde temporaire dans cet onglet…')
+    return persist(path)
+      .then(() => {
+        announceSave({ path, ok: true })
+        return copyToCloud(module, path)
+      })
+      .catch((error) => {
+        failed = true
+        cancelToast?.()
+        toast?.classList.remove('hidden', 'opacity-0')
+        announceSave({ path, ok: false, error: String(error) })
+        console.error('Save persistence failed', error)
+        describe(
+          'Sauvegarde locale non enregistrée. Réessaie avant de fermer le jeu.',
+        )
+      })
+      .finally(() => {
+        if (!failed && toast) fadeToast(toast)
+      })
+  }
 }

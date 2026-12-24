@@ -1,5 +1,6 @@
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
 import {createSaveScheduler, deleteSoloAutosave, installRuntimeScheduling, persistSaveFiles} from '../../web/runtime-scheduling.mjs';
+import {controlNetworkLimits} from './network-limit-fixture.mjs';
 
 const storageRoot = '/home/web_user/.local/share/vcmi';
 const saveDirectory = storageRoot + '/Saves';
@@ -254,4 +255,43 @@ it('announces persistence failure without cloud sync and bounds retained save lo
   expect(label.replaceChildren).toHaveBeenLastCalledWith('Sauvegarde locale non enregistrée. Réessaie avant de fermer le jeu.');
   expect(browser.goonkRuntimeStats.saves).toHaveLength(40);
   expect(browser.goonkRuntimeStats.errors).toHaveLength(20);
+});
+
+it('hides a slow save message after a quarter of a second', async () => {
+  const limits = controlNetworkLimits();
+  const {module, toast, filesystem} = persistenceSession();
+  filesystem.syncfs.mockImplementation(() => {});
+  void module.persistLocalSave(saveDirectory + '/Manual.vsgm1');
+  expect(limits.map(({duration}) => duration)).toEqual([250]);
+  expect(toast.classList.add).not.toHaveBeenCalled();
+  limits[0].expire();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(toast.classList.add.mock.calls).toEqual([['hidden', 'opacity-0']]);
+});
+
+it('keeps a new save message visible past the limit of the previous one', async () => {
+  const limits = controlNetworkLimits();
+  const {module, toast, filesystem} = persistenceSession();
+  filesystem.syncfs.mockImplementation(() => {});
+  void module.persistLocalSave(saveDirectory + '/Manual.vsgm1');
+  void module.persistLocalSave(saveDirectory + '/Manual.vsgm1');
+  limits[0].expire();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(toast.classList.add).not.toHaveBeenCalled();
+  limits[1].expire();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(toast.classList.add).toHaveBeenCalledOnce();
+});
+
+it.each([null, 'too long for a key'])('keeps a save local with the cloud key %s', async (key) => {
+  const {module, filesystem, getItem, events} = persistenceSession();
+  getItem.mockReturnValue(key);
+  filesystem.readFile = vi.fn();
+  module.fsUpdate = vi.fn();
+  const pending = module.persistLocalSave(soloSavePath);
+  await vi.runAllTimersAsync();
+  await pending;
+  expect(events).toEqual([{path: soloSavePath, ok: true}]);
+  expect(filesystem.readFile).not.toHaveBeenCalled();
+  expect(module.fsUpdate).not.toHaveBeenCalled();
 });
