@@ -1430,3 +1430,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Correction de Claude :** la consigne envoyée à DeepSeek demandait d'annoter directement le résultat de `JSON.parse`, ce que la règle `no-unsafe-assignment` refuse. Les données lues partent maintenant de `unknown` et sont contrôlées. Seule différence voulue : une référence ou un export qui n'est pas un objet est refusé avec un message clair, au lieu d'une erreur interne ou d'un passage silencieux.
 - **Contrôle complet :** les lots 10 A, 15 à 17, 19 et 21 passent dans l'[exécution 51607929692](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51607929692), sur `5642cf24`. Ce lot 22 et le lot 20 attendent la publication suivante, sur la branche `quality/lot-20-20261224`.
 - **Prochaine action :** lire cette exécution, publier `5642cf24`, puis réunir le lot 20.
+
+### Comparaisons du lot 25, 24 décembre 2026
+
+- **Delta :** cas de comparaison écrits pour `check-ui-components` et `cpp-quality-checks`, avant leur envoi à DeepSeek. Aucun script ne change encore.
+- **Validations :** 40 001 et 2 004 contrôles, avec un faux compilateur, des inclusions en boucle et des annotations interdites.
+- **En parallèle :** lot 23 (`creature-presentation`, `ui/creature-overview`, `ui/radar-chart`, `henchman-sheet`) et lot 24 (`ui/primitives`, `ui/contracts`, `ui/controls`, `ui/scroll-anchor`, `ui/kingdom-chrome`, `ui/battle-controls`, `town-building-summary`, `mobile-tavern`) sont écrits par deux agents Claude, sur les branches `quality/agent-lot23-20261224` et `quality/agent-lot24-20261224`.
+- **Prochaine action :** relire les deux réponses, puis réunir le lot 20.
