@@ -1422,3 +1422,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Limite connue :** trois comportements du recrutement ne sont vérifiés par aucun essai volontairement fautif : la mémorisation du défilement, l'appel à `useScreenComponents` et une condition du bouton d'achat.
 - **Reste :** le vrai moteur (`source127`), le lot 20 et le lot 22.
 - **Prochaine action :** réunir le lot 20, relire la réponse de DeepSeek pour le lot 22, puis lancer le contrôle complet.
+
+### Publication des lots 10 A, 15, 16, 17, 19 et 21, 24 décembre 2026
+
+- **Delta :** preuves de couverture renouvelées et tableau commun mis à jour. Le code est celui de `5642cf24`.
+- **Validations :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51607929692) avec le vrai moteur et toutes les comparaisons d'écrans.
+- **Reste :** publication Pages, comparaison des fichiers servis et vrai démarrage.
+- **Prochaine action :** réunir les lots 20, 23 et 24 dans `quality/lot-20-20261224`. Le correctif moteur 0.4.334 de `qualify/flottes-machines-20261224` devra reprendre cette publication avant la sienne.
