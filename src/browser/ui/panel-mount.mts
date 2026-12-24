@@ -9,7 +9,7 @@ export interface PanelMount {
 }
 
 export function createPanelMount(
-  panel: Element,
+  panel: HTMLElement,
   container: Element,
 ): PanelMount {
   const place = document.createComment('panel')

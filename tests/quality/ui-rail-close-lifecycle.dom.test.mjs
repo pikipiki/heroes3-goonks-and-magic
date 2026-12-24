@@ -131,3 +131,22 @@ it('mounts the recruitment calendar only while the rail has no exit', () => {
   expect(cue()).toBeNull()
   expect(remounted.isConnected).toBe(false)
 })
+
+it('waits for a visible kingdom bar and a page with a rail header', () => {
+  const app = mountRail(false)
+  const controls = within(app)
+  const kingdom = controls.getByRole('navigation', { name: 'Kingdom' })
+  const railClose = () =>
+    controls.queryByRole('button', { name: label, hidden: true })
+  setViewport(app, 844, 390)
+  kingdom.getBoundingClientRect = () => ({ height: 0 })
+  useRailChrome(app)
+  expect(railClose()).toBeNull()
+  kingdom.getBoundingClientRect = () => ({ height: 45 })
+  useRailChrome(app)
+  expect(railClose()).not.toBeNull()
+  controls.getByLabelText('Fixture rail header').remove()
+  useRailChrome(app)
+  expect(railClose()).toBeNull()
+  expect(app.dataset.uiRailChrome).toBe('false')
+})

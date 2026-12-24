@@ -3316,11 +3316,6 @@
       "count": 1
     }
   },
-  "web/battle-dual-view.mjs": {
-    "id-length": {
-      "count": 12
-    }
-  },
   "web/campaign-media-data.mjs": {
     "max-lines": {
       "count": 1
@@ -3477,20 +3472,7 @@
       "count": 22
     }
   },
-  "web/ui/battle-losses.mjs": {
-    "id-length": {
-      "count": 30
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "web/ui/controls.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "web/ui/modal-boundary.mjs": {
     "id-length": {
       "count": 2
     }

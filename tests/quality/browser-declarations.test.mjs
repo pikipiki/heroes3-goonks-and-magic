@@ -171,6 +171,10 @@ it('declares only battle fields that the native engine publishes', () => {
       .map((field) => `${type}.${field}`),
   )
   expect(missing).toEqual([
+    'BattleState.selectedSpellId',
+    'BattleUnit.attackLosses',
+    'BattleUnit.spellEstimate',
+    'BattleUnit.countBounds',
     'ActiveBattleUnit.name',
     'ActiveBattleUnit.canHealOrBuff',
   ])

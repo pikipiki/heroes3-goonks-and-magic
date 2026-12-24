@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "c74e2368a9659df30addc38d8687161a8111f585",
+  "sourceCommit": "1dc8c3c04b59698fc45eb680dc794d16120bd593",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2874,
-    "comments": 1142,
-    "commentLines": 1349,
-    "fullCommentOnlyLines": 1327,
+    "files": 2892,
+    "comments": 1121,
+    "commentLines": 1328,
+    "fullCommentOnlyLines": 1306,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1327
+    "narrativeCandidateLines": 1306
   },
   "areas": {
     "docs": {
-      "files": 158,
+      "files": 165,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 644
     },
     "src": {
-      "files": 261,
+      "files": 268,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 919,
+      "files": 920,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 262,
-      "comments": 134,
-      "fullCommentOnlyLines": 133,
-      "narrativeCandidateLines": 133
+      "files": 265,
+      "comments": 113,
+      "fullCommentOnlyLines": 112,
+      "narrativeCandidateLines": 112
     },
     "work/browser-tests": {
       "files": 937,
@@ -1254,14 +1254,6 @@
     "web/army-panel.mjs": {
       "88c4ebb48419299618bb604825cb0eed4e95f784debcdd03b3566e75635879e7": 1
     },
-    "web/battle-dual-view.mjs": {
-      "08d84fd3a784106a3e9dd2eb18be83eaa66060c55ab635cea9cfcde9d1cb90bb": 1,
-      "8056f88f4cc28f4b2df7a8b375fcb729b694a2dc4db1c9c4ac99e8820d9e57e0": 1,
-      "107e416510edf4a80667bf7d0ec2cf6ebffcf52c41762de31341f684c5fb20db": 1,
-      "3fb639a35833beda2c3e98e7e60c6faec8468a0816fed247834cbcc543ae0c91": 1,
-      "22f65fe2e69968e8a30381b4bfeab44cd168ddeb1f7929e677037fd36290466a": 1,
-      "72dbc8a88bbbf9cf80f34b2a9b84ee637e9bab547ccdbbb5da9c12afbccc5cb5": 1
-    },
     "web/campaign-media-data.mjs": {
       "18c647bdb334d75a30aec75b4f274a5836724607a2d2e2fe2d9e1c200c52a471": 1
     },
@@ -1390,19 +1382,6 @@
       "518c8a338830b386dc50965b4c4360486fb9fb2e85e8e899be59b6680708f98b": 1,
       "f05055e840335346fdc673742b5b0f10d41c92dc4a950c2cd9812bfb61238ac2": 1
     },
-    "web/ui/battle-losses.mjs": {
-      "98a9c03825b9eb81812f84176c892cf99af237c1b145568011d897f7fdff9845": 1,
-      "4f2a5c1efd27f8df87ef64485107424fafe38e5da41d58d29a6c785321658b50": 1,
-      "4a301ab17da6313d52993e7e3ced4118590020dd345c77eddd90cb87304f0656": 1,
-      "3dd1ed237bddf3e870cb53537d0ef55e69377acd96fcd92d2ecd69543febe61b": 1,
-      "6e808b837cc3e56bbce494253384f24f240fcd9e8640ef168aff9a7c85a8a074": 1,
-      "aedf4a9fcf284a531cfe99a278eb612c482a1cf689f1fe441aa4c8457d6f548d": 1,
-      "b845fe81f9f30551d6bce40edf02b10b761521e4f528a41f7bcf1cf38c55b9e4": 1,
-      "108852415d4798d3375b83b4bb8a93891c2fad77ea2081f279d9b6ff6e8c0681": 1,
-      "002663c44017bea3edcd59d22a93830ac01a7d8bb0f78f82bfb53d332a126dac": 1,
-      "d8a023b1d0862e0cd97e3cc069d7e0e5543f2bc38da898e9f8ee69c1a5fa832e": 1,
-      "3e4cfd20c807f89230b80ff4dd0d4fc64780e7fb67c9031dab1f70f796719b35": 1
-    },
     "web/ui/contracts.mjs": {
       "6c0d01c4d343a5c56423d6586a305eb59e216efe32966f21df80d57545083acf": 1,
       "2879cb17a5a64c5e73c7a86005d693fb905407c9e30d2e8743813142531c70b7": 1,
@@ -1420,10 +1399,6 @@
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,
       "43e30345b838b59a70a715032a9d8893cfab28c35539b3551d18a87fc2bbafc9": 1
     },
-    "web/ui/modal-boundary.mjs": {
-      "d6ea45291f550d28322e90b51fd82a8481b2a9f1f8553b35cb0990fbb81fbdea": 1,
-      "ff0ec1b04216f51e641767bbbe127e24c3d189f31d59a4884f8457eb04827801": 1
-    },
     "web/ui/purchase-context.mjs": {
       "fd2c456233b9261737212f4a5194220002b8b04b775faaadba53f4d8912295d4": 1,
       "d67b7ca3e7e2a1c38d7ef63b954063c3d6bca57495fb1cf331f0b42406a8863b": 1,
@@ -1436,10 +1411,6 @@
       "600a7ef173407cc53326a96fc65e9adc8650dc454e0727b28e2fe0325a7ec0ca": 1,
       "2273db5452fbea4b2196d35e4597341364c8b0759566de2d2cf056368e8cf790": 1,
       "4443808ce7581a5bc77db30955b0d84ef50b82cf2b855e2970cb1f79dea7492d": 1
-    },
-    "web/ui/rail-chrome.mjs": {
-      "0f6753725cfea9f6df21c26ebdf27a5edab02d60f4879ec8143bc2dc60a6c44c": 1,
-      "de26c4a949e1510f0ea1f9faa07782b197cedc9ba9e11b6b5a3baec72868e107": 1
     },
     "web/ui/render.mjs": {
       "f0d4542905c4f1a81d6499bf01104b808d9a33cce430339f20804cf32ed9aefe": 1,

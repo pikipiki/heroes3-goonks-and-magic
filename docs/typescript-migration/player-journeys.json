@@ -3429,6 +3429,8 @@
       "area": "Combat",
       "code": [
         "web/battle-dual-view.mjs",
+        "web/battle-dual-geometry.mjs",
+        "web/battle-dual-input.mjs",
         "web/battle-scene.mjs",
         "web/battle-vertical.mjs",
         "web/battle-vertical-geometry.mjs",

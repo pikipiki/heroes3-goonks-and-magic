@@ -1,1 +1,1 @@
-export { escapeUI, uiText } from './components.mjs'
+export { decorateButton, escapeUI, uiText } from './components.mjs'

@@ -74,6 +74,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-dual-view.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/battle-floor.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
     "owner": "migration",
@@ -634,6 +639,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/battle-losses.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/commander-skill.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
     "owner": "migration",
@@ -659,6 +669,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/modal-boundary.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/native-dialog.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-s-2026-12-24.md",
     "owner": "migration",
@@ -671,6 +686,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/panel-mount.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-s-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/rail-chrome.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1002,6 +1022,24 @@
   "src/browser/battle-director.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-director.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-dual-geometry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-dual-view-geometry.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-dual-input.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-dual-view-pointer.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-dual-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-dual-view-layout.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2115,6 +2153,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/battle-loss-layout.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-battle-loss-layout.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/battle-losses.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-battle-losses.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/commander-skill.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
@@ -2145,6 +2195,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/modal-boundary.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-modal-boundary-paths.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-dialog-and-purchase.dom.test.mjs",
@@ -2160,6 +2216,12 @@
   "src/browser/ui/panel-mount.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-panel-mount.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/rail-chrome.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-rail-chrome.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4908,6 +4970,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/ui-battle-loss-layout.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/ui-battle-losses.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -5521,6 +5588,21 @@
   },
   "web/battle-director.mjs": {
     "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-dual-geometry.mjs": {
+    "evidence": "src/browser/battle-dual-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-dual-input.mjs": {
+    "evidence": "src/browser/battle-dual-input.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-dual-view.mjs": {
+    "evidence": "src/browser/battle-dual-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6454,6 +6536,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/battle-loss-layout.mjs": {
+    "evidence": "src/browser/ui/battle-loss-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/battle-losses.mjs": {
+    "evidence": "src/browser/ui/battle-losses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/commander-skill.mjs": {
     "evidence": "src/browser/ui/commander-skill.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6491,6 +6583,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/modal-boundary.mjs": {
+    "evidence": "src/browser/ui/modal-boundary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/native-dialog.mjs": {
     "evidence": "src/browser/ui/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6503,6 +6600,11 @@
   },
   "web/ui/panel-mount.mjs": {
     "evidence": "src/browser/ui/panel-mount.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/rail-chrome.mjs": {
+    "evidence": "src/browser/ui/rail-chrome.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

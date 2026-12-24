@@ -990,8 +990,9 @@
     ]
   },
   "web/battle-dual-view.mjs": {
-    "current": "2344b1a151586fcba006732e0ad081b16d498467f4a10435f0dc6fc79c17435d",
+    "current": "ede77ef91de7479aa4aa363cad8575642eac0b927502b0efb01c8459e912a056",
     "previous": [
+      "2344b1a151586fcba006732e0ad081b16d498467f4a10435f0dc6fc79c17435d",
       "51508fd0520c92f2f32f513ee5ac1fa6cd13b6fad3facd9c270184e1950d5787",
       "9b089766a11efd938a534cec505fd5132fededcc24f392e8eead7d1aba02ddf9"
     ]
@@ -1169,8 +1170,9 @@
     ]
   },
   "web/ui/rail-chrome.mjs": {
-    "current": "7effbe35066ea27282e4fbf5c897e5849e1e0b2dfb98db3706d91b06c77ac205",
+    "current": "128bc826b1a4fa232108d21450a16978b1c05613f46a3e91c324354d79dd0315",
     "previous": [
+      "7effbe35066ea27282e4fbf5c897e5849e1e0b2dfb98db3706d91b06c77ac205",
       "b2d603e6c44f539f8c647558ccc6bc80da1b92067b9ebbf8c67eddd54575158f"
     ]
   },

@@ -1304,3 +1304,31 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** cas de comparaison de `script-policy`, `cpp-comment-scan` et `mod-assets`, écrits avant l'envoi.
 - **Validations :** 20 002, 40 007 et 1 501 comparaisons identiques sur le code non converti.
 - **Prochaine action :** envoyer les trois demandes relues à DeepSeek.
+
+### 24 décembre 2026 : P04-u, pertes estimées en combat
+
+- **Delta :** `ui/battle-losses` en TypeScript strict, avec la place des étiquettes dans `ui/battle-loss-layout`. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 4 201 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `battle-dual-view`, `ui/rail-chrome` et `ui/modal-boundary` sur la même branche. Contrôle complet GitHub.
+- **Prochaine action :** convertir `battle-dual-view`, dont l’empreinte figure dans `wog-source-transitions.json`.
+
+### 24 décembre 2026 : P04-u, double vue du combat
+
+- **Delta :** `battle-dual-view` en TypeScript strict, avec ses cadrages et ses appuis dans deux modules. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 4 501 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `ui/rail-chrome`, `ui/modal-boundary`, contrôle complet GitHub. L’empreinte de `battle-dual-view` est à lier dans `wog-source-transitions.json` après `source127`.
+- **Prochaine action :** convertir `ui/rail-chrome`.
+
+### 24 décembre 2026 : P04-u, barre latérale
+
+- **Delta :** `ui/rail-chrome` en TypeScript strict. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 902 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `ui/modal-boundary`, contrôle complet GitHub. Les empreintes de `battle-dual-view` et de `ui/rail-chrome` sont à lier après `source127`.
+- **Prochaine action :** convertir `ui/modal-boundary`.
+
+### 24 décembre 2026 : P04-u, dialogues
+
+- **Delta :** `ui/modal-boundary` en TypeScript strict, champs de pertes du combat vérifiés contre le moteur, test de l’appui sur le fond. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 502 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts, 2 537 tests Vitest réussis sur le serveur.
+- **Reste :** contrôle complet GitHub, vrai moteur, vrais navigateurs et iPhone simulé. Les empreintes de `battle-dual-view` et de `ui/rail-chrome` sont à lier après `source127`.
+- **Prochaine action :** relire le quinzième lot, puis le réunir.

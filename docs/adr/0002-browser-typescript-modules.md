@@ -96,6 +96,11 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `scripts/copy-public-tree` : la construction réécrit ses fichiers pour le cache. Les liens sont donc remplacés par de vrais fichiers, pour ne jamais modifier les sources.
 - `scripts/wasm-constant` : la lecture est limitée à une fonction qui renvoie une constante i32, sans variable locale. Elle donne la version de l’ABI sans démarrer le jeu.
 - `scripts/asset-packs` : chaque fichier garde son chemin, mais des octets identiques ne sont publiés qu’une fois par type. Les paquets gardent l’ordre des fichiers voisins, pour le mode temporaire. Les doublons ne sont retirés qu’à l’intérieur d’un paquet.
+- `battle-losses` : l’estimation est une annotation du canvas, pas un contrôle. Elle ne change ni les images natives, ni le cadrage, ni les zones tactiles. Le moteur a déjà simulé chaque sort sur chaque cible permise. Un soin ordinaire rend des points de vie sans ranimer de créature : l’affichage indique donc des PV, et une résurrection le nombre réel d’unités.
+- `battle-loss-layout` : l’estimation reste collée au compteur de sa pile, sans bulle détachée. Le rectangle du compteur vient du rendu natif ou de la vue verticale, jamais du sens de la créature animée. Les places voisines sont attribuées ensemble, pour qu’une première étiquette ne prenne pas la seule place de sa voisine.
+- `battle-dual-view` : la caméra de suivi garde les dimensions natives, soit une case d’au moins 44 pixels CSS de large. Elle s’éloigne tout de suite quand un tir commence : une transition ne doit jamais couper le tireur ni la cible, même si la caméra bougeait encore. Sa place reste réservée sur une grande tablette en portrait. Une créature touchée se reconnaît au centre de son image, pas à ses pieds, pour distinguer deux rangées voisines.
+- `rail-chrome` : une seule sortie, à côté des ressources du royaume. La commande native reste sur son écran d’origine, donc reconstruire un panneau ne laisse jamais un ancien bouton actif.
+- `modal-boundary` : quand MUI déplace un panneau dans son dialogue, l’emplacement d’origine reste son parent logique. MUI seul gère le fond, le piège du focus, son retour et l’empilement des dialogues.
 
 ## Hors de ce lot
 
