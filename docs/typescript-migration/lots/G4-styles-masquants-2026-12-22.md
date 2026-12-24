@@ -879,3 +879,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 130 189 comparaisons sans différence, couverture de 100 %. 179 défauts volontaires sur 181 sont détectés, les deux autres sont sans effet. Onze écrans sont identiques dans Chromium et WebKit.
 - **Reste :** relire et intégrer P02, P03 et P04-a à P04-e. Décider du sort de la preuve native avant de convertir les deux modules restants et une partie de P04-f. Détails dans la [fiche P04-c/d/e](P04-cde-2026-12-24.md).
 - **Prochaine action :** relire la branche `quality/agent-p04-cde-20261224`, puis la qualifier sur GitHub.
+
+### Troisième lot, 24 décembre 2026
+
+- **Contenu :** seize modules P04-c, P04-d et P04-e, réunis sur le deuxième lot. 351 modules mesurés.
+- **Contrôles sur le Mac :** comparaisons sans écart, types, lint, 983 tests Node.
+- **Prochaine action :** contrôle complet après la publication du deuxième lot. Branche `quality/lot-3-20261224`.
