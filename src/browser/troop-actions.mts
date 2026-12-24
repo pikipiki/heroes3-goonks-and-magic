@@ -1,3 +1,4 @@
+import { armyOrders } from './engine/army-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { createDialogOpener } from './dialog-opener.mjs'
 import { getLanguage } from './locale-state.mjs'
@@ -69,7 +70,6 @@ interface TroopView extends Progress {
   readonly inTown: boolean
 }
 
-const dismissAction = 113
 const answerLimit = 5000
 const idle: Progress = { confirming: false, pending: false, message: '' }
 
@@ -267,7 +267,7 @@ export function createTroopActions({
   function confirmDismissal({ army, slot, id: unitId, count }: Selection) {
     progress = { ...progress, pending: true }
     answer.start()
-    command(dismissAction, army, slot, unitId, count)
+    armyOrders.dismissTroop(command, { armyId: army, slot }, unitId, count)
     if (selection) render()
   }
 

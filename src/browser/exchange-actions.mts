@@ -1,3 +1,4 @@
+import { armyOrders } from './engine/army-orders.mjs'
 import { adviseCreatureExchange } from './creature-exchange-advisor.mjs'
 import {
   clearSelection,
@@ -17,8 +18,6 @@ import {
 } from './exchange-orders.mjs'
 import type { ActionOptions, ButtonAction } from './exchange-orders.mjs'
 import { required } from './required-value.mjs'
-
-const showDetails = 41
 
 function readSlotAddress(address = ''): readonly [number, number] {
   const [side = Number.NaN, slot = Number.NaN] = address.split(':').map(Number)
@@ -167,7 +166,11 @@ export function createExchangeActions(options: ActionOptions) {
     const { source } = session
     const troop = itemAt(session, source)
     if (source && troop?.name && showsTroops(session))
-      command(showDetails, heroAt(session, source.side).id, troop.slot)
+      armyOrders.inspectTroop(
+        command,
+        heroAt(session, source.side).id,
+        troop.slot,
+      )
   }
 
   const actions: readonly (readonly [string, ButtonAction])[] = [

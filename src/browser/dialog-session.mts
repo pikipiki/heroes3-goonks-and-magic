@@ -1,3 +1,4 @@
+import { progressionOrders } from './engine/hero-orders.mjs'
 import {
   campaignDialogDraft,
   renderCampaignDialogForm,
@@ -150,7 +151,8 @@ function showTree(
       session.treeFilter = skillId
       redrawDialog(session)
     },
-    onSelect: (choiceId) => session.command(96, choiceId),
+    onSelect: (choiceId) =>
+      progressionOrders.selectCommanderSkill(session.command, choiceId),
   })
   actions.before(tree, ...tree.querySelectorAll('.tree-toolbar'))
 }

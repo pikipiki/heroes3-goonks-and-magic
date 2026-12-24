@@ -1,3 +1,4 @@
+import { orderCodes } from './engine/order-codes.mjs'
 const adapted = new Set([
   'map',
   'battle',
@@ -12,13 +13,32 @@ const adapted = new Set([
   'hero-exchange',
   'dialog',
 ])
+const spellbookSlot = 17
+const openingOrders = new Set([
+  orderCodes.cancel,
+  orderCodes.openTown,
+  orderCodes.constructBuilding,
+  orderCodes.openDwelling,
+  orderCodes.closeRecruitment,
+  orderCodes.openBuilding,
+  orderCodes.inspectTroop,
+  orderCodes.inspectCreature,
+  orderCodes.closeCreature,
+  orderCodes.selectSpell,
+  orderCodes.openFort,
+  orderCodes.openHero,
+  orderCodes.closeHero,
+  orderCodes.inspectTavernHero,
+  orderCodes.closeMarket,
+  orderCodes.openCommander,
+  orderCodes.recruitHero,
+  orderCodes.finishExchange,
+])
 export function opensMobileWindow(action, value = 0) {
   return (
-    [
-      0, 5, 8, 30, 33, 39, 41, 42, 43, 49, 54, 55, 63, 72, 74, 85, 86, 93,
-    ].includes(action) ||
-    (action === 14 && value === 0) ||
-    (action === 62 && value === 17)
+    openingOrders.has(action) ||
+    (action === orderCodes.aimSpell && value === 0) ||
+    (action === orderCodes.pressArtifact && value === spellbookSlot)
   )
 }
 export function creaturePreviewsReady(state, rects) {

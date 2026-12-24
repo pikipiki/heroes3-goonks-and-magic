@@ -1,3 +1,9 @@
+import { orderCodes } from './engine/order-codes.mjs'
+import {
+  lobbyOrders,
+  onlineOrders,
+  windowOrders,
+} from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
   answerLimit,
@@ -43,7 +49,7 @@ function chooseScenario(context, roomId) {
     return
   }
   session.pendingScenario = index
-  begin(context, 'choose-scenario', 84, index)
+  begin(context, 'choose-scenario', orderCodes.chooseOnlineMap, index)
 }
 const setPrivate =
   (privateRoom) =>
@@ -66,8 +72,8 @@ const roomActions = new Map([
       refresh()
     },
   ],
-  ['back', ({ command }) => command(0)],
-  ['create', ({ command }) => command(81)],
+  ['back', ({ command }) => windowOrders.cancel(command)],
+  ['create', ({ command }) => onlineOrders.createRoom(command)],
   [
     'limit',
     ({ session, view }, roomId) => {
@@ -86,7 +92,7 @@ const roomActions = new Map([
       begin(
         context,
         'confirm-room',
-        82,
+        orderCodes.confirmOnlineRoom,
         limit,
         Number(privateRoom),
         Number(loadGame),
@@ -94,7 +100,7 @@ const roomActions = new Map([
     },
   ],
   ['preview', (_context, roomId) => sendOnlineRoomAction(0, roomId)],
-  ['join', (context) => begin(context, 'join', 83)],
+  ['join', (context) => begin(context, 'join', orderCodes.joinOnlineRoom)],
   ['invite', (context) => openRoomView(context, 'invite')],
   ['room', (context) => openRoomView(context, '')],
   [
@@ -111,11 +117,11 @@ const roomActions = new Map([
     'timer',
     ({ session, command }) => {
       const current = turnLimits.indexOf(session.state.onlineTurnMinutes || 0)
-      command(79, turnLimits[current + 1] ?? 0)
+      onlineOrders.setTurnLimit(command, turnLimits[current + 1] ?? 0)
     },
   ],
-  ['save', ({ command }) => command(80)],
-  ['start', (context) => begin(context, 'start', 22)],
+  ['save', ({ command }) => onlineOrders.chooseSave(command)],
+  ['start', (context) => begin(context, 'start', orderCodes.startGame)],
 ])
 function changeOption({ session, command }, target) {
   const { onlineHost, onlineLoading } = session.state
@@ -123,14 +129,14 @@ function changeOption({ session, command }, target) {
     target instanceof HTMLSelectElement &&
     target.matches('[data-online-faction]')
   )
-    command(37, Number(target.value))
+    lobbyOrders.chooseTown(command, Number(target.value))
   if (
     target instanceof HTMLInputElement &&
     target.matches('[data-online-cheats]') &&
     onlineHost &&
     !onlineLoading
   )
-    command(97, target.checked ? 1 : 0)
+    onlineOrders.allowCheats(command, target.checked)
 }
 function listen(context) {
   const { view } = context
@@ -166,7 +172,7 @@ function chooseDefaultScenario({ session, command }) {
   if (!chosen || chosen.index === state.onlineScenarioIndex) return
   session.pendingScenario = chosen.index
   session.answerDeadline = Date.now() + answerLimit
-  command(84, chosen.index)
+  command(orderCodes.chooseOnlineMap, chosen.index)
 }
 const pageOf = ({ mode, onlinePage }) =>
   mode === 'online-lobby' && window.Module?._vcmiOnlineRoomAction

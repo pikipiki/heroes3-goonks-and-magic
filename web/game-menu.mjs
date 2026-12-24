@@ -1,3 +1,4 @@
+import { gameOrders } from './engine/game-orders.mjs'
 import { opfsList } from '../opfs-worker.js'
 import { installAudioRecovery } from './audio-recovery.mjs'
 import { createMenuActions, mutedKey } from './game-menu-actions.mjs'
@@ -85,7 +86,7 @@ function observeSound(sound, { audioMuted }) {
     sound.ready = true
     if (!sound.muted) return
     sound.pending = true
-    sendMenuCommand(28, 1)
+    gameOrders.setSoundMuted(sendMenuCommand, true)
   } else if (sound.pending !== null) {
     if (audioMuted === sound.pending) sound.pending = null
   } else if (typeof audioMuted === 'boolean') sound.muted = audioMuted

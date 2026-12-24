@@ -1,3 +1,4 @@
+import { campaignOrders, windowOrders } from './engine/game-orders.mjs'
 import { campaignMarkup } from './campaign-setup-markup.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { getLanguage } from './locale-state.mjs'
@@ -118,25 +119,26 @@ export function createCampaignSetup({ root, command }) {
   function click(event) {
     const button = closestTarget(event, 'button')
     if (!button || button.disabled) return
-    if (button.hasAttribute('data-campaign-back')) command(0)
-    if (button.hasAttribute('data-campaign-continue')) command(68)
+    if (button.hasAttribute('data-campaign-back')) windowOrders.cancel(command)
+    if (button.hasAttribute('data-campaign-continue'))
+      campaignOrders.skipScene(command)
     if (button.dataset.campaignBonus !== undefined)
-      command(66, Number(button.dataset.campaignBonus))
+      campaignOrders.chooseBonus(command, Number(button.dataset.campaignBonus))
     if (button.hasAttribute('data-campaign-start')) {
       starting = true
       render()
-      command(67)
+      campaignOrders.start(command)
     }
   }
   function change({ target }) {
     if (!(target instanceof HTMLSelectElement)) return
     if (target.hasAttribute('data-campaign-scenario-select')) {
       requested = Number(target.value)
-      command(65, requested)
+      campaignOrders.chooseScenario(command, requested)
       render('data-campaign-scenario-select')
     }
     if (target.hasAttribute('data-campaign-difficulty'))
-      command(69, Number(target.value))
+      campaignOrders.setDifficulty(command, Number(target.value))
   }
   function close() {
     if (!host.panel) return

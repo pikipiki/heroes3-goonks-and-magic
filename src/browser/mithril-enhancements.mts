@@ -1,3 +1,4 @@
+import { heroOrders } from './engine/hero-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { getLanguage } from './locale-state.mjs'
 import {
@@ -35,8 +36,6 @@ interface PendingPurchase {
   readonly kind: number | undefined
 }
 
-const buyAction = 1200
-const showAction = 1201
 const exploreKind = 6
 
 if (typeof document !== 'undefined') {
@@ -176,7 +175,7 @@ export function createMithrilEnhancements({ root, command }: MithrilOptions) {
     pending = null
     mount.hide()
     root.dataset['mithrilOpen'] = 'false'
-    command(showAction, 0)
+    heroOrders.showMithrilPanel(command, false)
   }
 
   function render() {
@@ -198,7 +197,7 @@ export function createMithrilEnhancements({ root, command }: MithrilOptions) {
       (row) => row.id === site && choiceOf(row) === choice,
     )
     pending = { revision, kind: offer?.kind }
-    command(buyAction, site, choice, revision)
+    heroOrders.improveArtifact(command, site, choice, revision)
     redraw()
   }
 
@@ -220,7 +219,7 @@ export function createMithrilEnhancements({ root, command }: MithrilOptions) {
     open = true
     content.invalidate()
     root.dataset['mithrilOpen'] = 'true'
-    command(showAction, 1)
+    heroOrders.showMithrilPanel(command, true)
   })
   const isPending = () => !!pending
   bindPanel(panel, content, { close, isPending, purchase, redraw })

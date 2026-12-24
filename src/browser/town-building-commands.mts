@@ -1,3 +1,4 @@
+import { townOrders } from './engine/town-orders.mjs'
 import type { PanelPress } from './town-building-panel.mjs'
 import {
   findBuilding,
@@ -63,13 +64,13 @@ function pressAction(parts: CommandParts, state: ConstructionState) {
   const building = findBuilding(state, view.selected)
   if (building?.built) {
     closeSheet()
-    command(39, building.id)
+    townOrders.openBuilding(command, building.id)
     return
   }
   if (!building?.allowed || !state.turn || view.construction !== undefined)
     return
   if (!isGrail(building)) parts.startConstruction(state, building)
-  command(8, building.id)
+  townOrders.construct(command, building.id)
   if (isGrail(building)) closeSheet()
 }
 
@@ -93,7 +94,10 @@ export function createBuildingCommands(parts: CommandParts): PanelPress {
       'data-building-grail',
       (state) => parts.showBuilding(state, state.buildings?.find(isGrail)?.id),
     ],
-    ['data-building-improve', () => command(116, view.selected)],
+    [
+      'data-building-improve',
+      () => townOrders.improveBuilding(command, view.selected),
+    ],
     ['data-building-action', (state) => pressAction(parts, state)],
   ]
   return (button) => {

@@ -1,12 +1,30 @@
+import { orderCodes } from './engine/order-codes.mjs'
 import { startWait } from './timed-wait.mjs'
-const startGame = 22
-const openTownHall = 39
 const startLimit = 90000
 const actionLimit = 15000
 const startedModes = new Set(['map', 'town', 'battle', 'dialog'])
 const slowActions = new Set([
-  5, 8, 20, 22, 23, 24, 27, 30, 32, 39, 41, 42, 47, 48, 49, 50, 51, 52, 53, 54,
-  55,
+  orderCodes.openTown,
+  orderCodes.constructBuilding,
+  orderCodes.openNewGame,
+  orderCodes.startGame,
+  orderCodes.openSavedGames,
+  orderCodes.chooseMap,
+  orderCodes.chooseSave,
+  orderCodes.openDwelling,
+  orderCodes.confirmRecruitment,
+  orderCodes.openBuilding,
+  orderCodes.inspectTroop,
+  orderCodes.inspectCreature,
+  orderCodes.openCampaigns,
+  orderCodes.setRandomMap,
+  orderCodes.selectSpell,
+  orderCodes.turnSpellPage,
+  orderCodes.chooseSpellSchool,
+  orderCodes.chooseCampaign,
+  orderCodes.recruitAll,
+  orderCodes.openFort,
+  orderCodes.openHero,
 ])
 const fingerprint = (state) =>
   JSON.stringify([
@@ -60,22 +78,26 @@ export function createActionFeedback(root) {
       queueMicrotask(() => {
         if (waiting) showBusy(waiting.button)
       })
-      const limit = startWait(action === startGame ? startLimit : actionLimit)
+      const limit = startWait(
+        action === orderCodes.startGame ? startLimit : actionLimit,
+      )
       cancelLimit = limit.cancel
       void limit.finished.then(clear)
     },
     observe(state) {
       if (!waiting) return
       const { action } = waiting
-      if (action === startGame && !startedModes.has(state.mode)) return
-      const openedTownHall = action === openTownHall && state.openTownHall
+      if (action === orderCodes.startGame && !startedModes.has(state.mode))
+        return
+      const openedTownHall =
+        action === orderCodes.openBuilding && state.openTownHall
       if (openedTownHall || fingerprint(state) !== waiting.state) clear()
     },
     paint() {
       if (waiting?.button.isConnected) showBusy(waiting.button)
     },
     get starting() {
-      return waiting?.action === startGame
+      return waiting?.action === orderCodes.startGame
     },
     clear,
   }

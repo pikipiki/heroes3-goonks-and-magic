@@ -1,3 +1,4 @@
+import { heroOrders } from './engine/hero-orders.mjs'
 const settleLimit = 6
 export function artifactReturnSlot(heroWindow, sourceSlot) {
   const source = [...heroWindow.slots, ...heroWindow.backpack].find(
@@ -47,7 +48,7 @@ export function createArtifactSwapReturn(command) {
         return false
       }
       pending = { ...pending, returning: true, updates: 0 }
-      command(62, slot)
+      heroOrders.pressArtifact(command, slot)
       return true
     },
   }

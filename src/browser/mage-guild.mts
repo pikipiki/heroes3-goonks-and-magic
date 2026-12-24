@@ -1,3 +1,4 @@
+import { windowOrders } from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { getLanguage } from './locale-state.mjs'
 import {
@@ -106,7 +107,8 @@ function inspect({ guild, level, pointer }: GuildModel, spellId: number) {
 function handleClick(model: GuildModel, event: Event) {
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
-  if (button.hasAttribute('data-guild-close')) model.command(0)
+  if (button.hasAttribute('data-guild-close'))
+    windowOrders.cancel(model.command)
   if (button.hasAttribute('data-guild-view')) switchView(model)
   const { allSpells } = model.guild
   if (button.hasAttribute('data-guild-all') && allSpells)

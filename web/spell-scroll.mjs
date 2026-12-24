@@ -1,3 +1,4 @@
+import { spellbookOrders } from './engine/battle-orders.mjs'
 export function createSpellScroll(command) {
   let key = null
   let current = {}
@@ -8,7 +9,7 @@ export function createSpellScroll(command) {
     const page = current.page ?? 0
     const next = page + (target > page ? 1 : -1)
     waiting = next
-    command(50, next > page ? 1 : -1)
+    spellbookOrders.turnPage(command, next > page ? 1 : -1)
   }
   function advance() {
     if (waiting !== null) return

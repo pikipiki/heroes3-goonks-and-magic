@@ -23,6 +23,19 @@ it('allows a single level of ternary in TypeScript', async () => {
     expect(await violations('const label = ready ? 1 : late ? 2 : 3;', extension)).toEqual(['no-nested-ternary']);
 });
 
+it.each([
+  'command(42, creature);',
+  'session.command(43);',
+  'sendMenuCommand(71);',
+  'engine?._vcmiMobileCommand?.(34, saveId);',
+])('rejects an engine order sent as a number: %s', async (source) => {
+  expect(await violations(source, 'mts')).toEqual(['no-restricted-syntax']);
+});
+
+it('allows named engine orders', async () => {
+  expect(await violations('creatureOrders.inspect(command, creature); command(orderCodes.cancel);', 'mts')).toEqual([]);
+});
+
 it('requires large files and functions to be split', async () => {
   const statements = 'total += 1;\n'.repeat(301);
   expect(await violations(`let total = 0;\n${statements}`)).toContain('max-lines');

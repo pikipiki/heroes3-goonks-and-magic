@@ -1,3 +1,4 @@
+import { battleOrders } from './engine/battle-orders.mjs'
 export function createBattleAutocombat({
   command,
   onChange = () => {},
@@ -9,7 +10,7 @@ export function createBattleAutocombat({
   let pending = null
   const send = (request) => {
     request.sent = clock()
-    command(44, request.enabled ? 1 : 0)
+    battleOrders.setAutoCombat(command, request.enabled)
   }
   const clear = () => {
     pending = null

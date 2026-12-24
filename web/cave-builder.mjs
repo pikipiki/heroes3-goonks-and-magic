@@ -1,9 +1,9 @@
+import { townOrders } from './engine/town-orders.mjs'
 import { materials } from './cave-builder-offers.mjs'
 import { chosenAction, createBuilderPage } from './cave-builder-page.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
-const builderAction = 103
 const answerLimit = 5000
 const firstExtension = 44
 const defaultResources = [...materials, 'Or']
@@ -66,12 +66,12 @@ export function createCaveBuilder({ root, command }) {
     else if (button.hasAttribute('data-builder-confirm') && progress.choice)
       confirm(progress.choice)
   }
-  function confirm({ operation, selection, option }) {
+  function confirm(choice) {
     const { hero, town, canAct } = required(context, 'cave builder').data
     if (!canAct) return
     answer.start()
     advance({ ...progress, pending: true })
-    command(builderAction, hero, town, operation, selection, option)
+    townOrders.useCaveBuilder(command, hero, town, choice)
   }
   host.addEventListener('click', (event) => {
     if (!closestTarget(event, '[data-builder-open]')) return

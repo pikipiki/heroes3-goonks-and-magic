@@ -1,3 +1,5 @@
+import { windowOrders } from './engine/game-orders.mjs'
+import { creatureOrders } from './engine/town-orders.mjs'
 import {
   sendCampaignDialogDraft,
   sendCampaignDialogReply,
@@ -89,8 +91,9 @@ function answerDialog(
   }
   if (data?.scriptDialog)
     answerScript(options, session, data.scriptDialog, cancelled)
-  else if (cancelled) options.command(0)
-  else options.command(dialogKind === 'commander' ? 43 : 1)
+  else if (cancelled) windowOrders.cancel(options.command)
+  else if (dialogKind === 'commander') creatureOrders.close(options.command)
+  else windowOrders.confirm(options.command)
 }
 
 function inspectChoice(session: DialogSession, index: number) {

@@ -1,3 +1,5 @@
+import { orderCodes } from './engine/order-codes.mjs'
+import { gameOrders, lobbyOrders, windowOrders } from './engine/game-orders.mjs'
 import { required } from './required-value.mjs'
 import {
   activePhases,
@@ -33,12 +35,12 @@ function openFromMenu(settings, progress) {
   }
   if (custom) {
     progress.enter('custom-opening')
-    command(20, custom[1])
+    gameOrders.openNewGame(command, custom[1])
     return true
   }
-  if (campaign) return dismissWith(47)
-  if (newGame) return dismissWith(20)
-  return manual && dismissWith(23)
+  if (campaign) return dismissWith(orderCodes.openCampaigns)
+  if (newGame) return dismissWith(orderCodes.openNewGame)
+  return manual && dismissWith(orderCodes.openSavedGames)
 }
 function createSaveChoice(settings, progress) {
   const { command, listSaves } = settings
@@ -57,7 +59,7 @@ function createSaveChoice(settings, progress) {
       return
     }
     progress.enter('selecting')
-    command(27, entry.index)
+    gameOrders.chooseSave(command, entry.index)
   }
   return {
     open() {
@@ -67,7 +69,7 @@ function createSaveChoice(settings, progress) {
         return
       }
       progress.enter('opening')
-      command(23)
+      gameOrders.openSavedGames(command)
     },
     advance(state) {
       if (state.mode !== 'load' || !state.lobbyReady) return
@@ -81,7 +83,7 @@ function createSaveChoice(settings, progress) {
         return
       progress.requireRestart()
       progress.enter('starting')
-      command(22)
+      gameOrders.startGame(command)
     },
   }
 }
@@ -96,7 +98,7 @@ function configureCustomGame(
     return
   }
   progress.enter('custom-configuring')
-  command(48, ...required(custom, 'custom game'))
+  lobbyOrders.setRandomMap(command, required(custom, 'custom game'))
 }
 function createReturn({ command }, progress) {
   let closingScreen
@@ -107,7 +109,7 @@ function createReturn({ command }, progress) {
     }
     if (!mode || !closableModes.includes(mode) || closingScreen === mode) return
     closingScreen = mode
-    command(0)
+    windowOrders.cancel(command)
   }
 }
 const slowMessage = (returning) =>

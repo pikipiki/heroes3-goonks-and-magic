@@ -1,0 +1,46 @@
+import { flagOf, orderCodes } from './order-codes.mjs'
+export const windowOrders = Object.freeze({
+  cancel: (send) => send(orderCodes.cancel),
+  confirm: (send) => send(orderCodes.confirm),
+})
+export const gameOrders = Object.freeze({
+  openNewGame: (send, players) => send(orderCodes.openNewGame, players),
+  startGame: (send) => send(orderCodes.startGame),
+  openSavedGames: (send) => send(orderCodes.openSavedGames),
+  chooseSave: (send, index) => send(orderCodes.chooseSave, index),
+  leaveGame: (send) => send(orderCodes.leaveGame),
+  useCheat: (send, cheatId) => send(orderCodes.useCheat, cheatId),
+  setSoundMuted: (send, muted) => send(orderCodes.setSoundMuted, flagOf(muted)),
+  playSoundSample: (send) =>
+    send(orderCodes.setSoundMuted, flagOf(false), flagOf(true)),
+  setMovementSpeed: (send, moveTime, hideEnemyMoves) =>
+    send(orderCodes.setMovementSpeed, moveTime, flagOf(hideEnemyMoves)),
+})
+export const lobbyOrders = Object.freeze({
+  chooseMap: (send, index) => send(orderCodes.chooseMap, index),
+  setRandomMap: (send, values) => send(orderCodes.setRandomMap, ...values),
+  setDifficulty: (send, difficulty) =>
+    send(orderCodes.setDifficulty, difficulty),
+  chooseTown: (send, faction) => send(orderCodes.chooseTown, faction),
+  setPlayerTown: (send, player, faction) =>
+    send(orderCodes.setPlayerTown, player, faction),
+  setPlayerIncome: (send, player, income) =>
+    send(orderCodes.setPlayerIncome, player, income),
+  setWogRule: (send, rule, value) => send(orderCodes.setWogRule, rule, value),
+})
+export const onlineOrders = Object.freeze({
+  closeLogin: (send) => send(orderCodes.closeOnlineLogin),
+  createRoom: (send) => send(orderCodes.createOnlineRoom),
+  chooseSave: (send) => send(orderCodes.chooseOnlineSave),
+  setTurnLimit: (send, minutes) => send(orderCodes.setTurnLimit, minutes),
+  allowCheats: (send, allowed) => send(orderCodes.allowCheats, flagOf(allowed)),
+})
+export const campaignOrders = Object.freeze({
+  chooseScenario: (send, scenario) =>
+    send(orderCodes.chooseCampaignScenario, scenario),
+  chooseBonus: (send, bonus) => send(orderCodes.chooseCampaignBonus, bonus),
+  setDifficulty: (send, difficulty) =>
+    send(orderCodes.setCampaignDifficulty, difficulty),
+  skipScene: (send) => send(orderCodes.skipCampaignScene),
+  start: (send) => send(orderCodes.startCampaign),
+})

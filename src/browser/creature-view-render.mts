@@ -1,3 +1,4 @@
+import { creatureOrders } from './engine/town-orders.mjs'
 import {
   creatureDetailTabsMarkup,
   mountCreatureDetailTabs,
@@ -154,7 +155,7 @@ export function renderView(
   const close = panel.querySelector<HTMLButtonElement>(
     '[data-presentation-close]',
   )
-  if (close) bindPress(close, () => session.command(43))
+  if (close) bindPress(close, () => creatureOrders.close(session.command))
   session.canvases = [
     ...panel.querySelectorAll<PreviewCanvas>('[data-preview-creature]'),
   ]

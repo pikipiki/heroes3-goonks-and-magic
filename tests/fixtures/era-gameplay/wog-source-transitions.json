@@ -281,8 +281,9 @@
     ]
   },
   "web/hero-equipment.mjs": {
-    "current": "b241590c5149468cc9c9c51c1c5b84d51eb7f14c59741b98239e22f08160f3ee",
+    "current": "5f75e5607d7dbf18274c756b383a5ae2166759dd99c90d198869ee589da9b68c",
     "previous": [
+      "b241590c5149468cc9c9c51c1c5b84d51eb7f14c59741b98239e22f08160f3ee",
       "704e0a967b3673dceb97bc0be18f16e7a76f5c8c47fe42f111b1d0983051feb8",
       "db5a89c176b375aba8f567d32274b14cf9d903dd9bb34ff4253205c2a7ed3539",
       "3f79ba89ca8d4ceb500e9af0c9643c6d29910585c24113f470e3b05e33dc3a4c",
@@ -298,8 +299,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "a5f867d8d0c96cb162d61ebd2b47490cc6736adb6f12e561cb924a6ed5fd143c",
+    "current": "351456d5642d8ea4d2e1b7e7399b155799cd164eeef980ea3a2712a8d5a5aa8a",
     "previous": [
+      "a5f867d8d0c96cb162d61ebd2b47490cc6736adb6f12e561cb924a6ed5fd143c",
       "099b954f71d35600c3e80d0506561885e0aeb14a4e17f8448c0ce0fbc7113ae2",
       "7475cc684f6bfc388c814f13427817c91a05143e96aa087dd5ebef2781623a78",
       "b7687a037f79c2fe587ffce4f7d661f1ef24b0b232a366598cfdccec55e65535",
@@ -364,8 +366,9 @@
     ]
   },
   "web/wog-options.mjs": {
-    "current": "df7270fc38b06e9eba44fc32dde07a1eee7573614b25424fd7a7bdff0258d889",
+    "current": "cefcbe92062011f6f07714b35dad54a1cdedc931f6c16c76f2a9ad9f3af64e37",
     "previous": [
+      "df7270fc38b06e9eba44fc32dde07a1eee7573614b25424fd7a7bdff0258d889",
       "6438a37db36701574815c448f6ac1249955311b2f5aa5da971e5188ecee34c20",
       "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a",
       "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
@@ -913,8 +916,9 @@
     ]
   },
   "web/dialog-presentation.mjs": {
-    "current": "e2ef2b05163482937270b5e6de7945f28c40edd44ab2dedd563f4edc2c9eba9e",
+    "current": "3b4d3f86ee99b5816afba40942fbc32ae04094deb84ef9baa6dcd733ab970e79",
     "previous": [
+      "e2ef2b05163482937270b5e6de7945f28c40edd44ab2dedd563f4edc2c9eba9e",
       "0f13cda081943a04b1c9674325b3c5cc05db4933aaf236e69f26f97e0c9991d1",
       "9f9a636f1c18c27a9317255fda66f218f6d0856a67db15b81acd601549811cec",
       "1da8318e2231b2ac8f12914cc5cc56e84381c4110f28ff6e96a1c818457dc47e"
@@ -1004,8 +1008,9 @@
     ]
   },
   "web/creature-presentation.mjs": {
-    "current": "d65320cd04dd3a9ed70b9e1fc243978ec0e64cad8d0438ddec6770d43efe37a6",
+    "current": "703b38177ed9ba7b7a652f0364ad1116c9a905f6e0cece7db9f49e9bd2ecffe8",
     "previous": [
+      "d65320cd04dd3a9ed70b9e1fc243978ec0e64cad8d0438ddec6770d43efe37a6",
       "3ff7391cd60b50f738def91e25fd651913e439588c9088dadd17b64392a1d62a",
       "e08f7704a32b340be8d29070c2cb44c2322b51681f420ae04e66140a52db29d0",
       "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
@@ -1014,8 +1019,9 @@
     ]
   },
   "web/mithril-enhancements.mjs": {
-    "current": "4a3998e227c39fee501bcd64f9edca1866ee012069b1bd1eccab9ce765ec6b24",
+    "current": "265136970cb06ddda5588a1c3b75f78f41302bc91e0e85cd9909583cdd3d5a93",
     "previous": [
+      "4a3998e227c39fee501bcd64f9edca1866ee012069b1bd1eccab9ce765ec6b24",
       "14318bfe37512bfe70c0fa44cf1fb18023321732a47c4ac534ba222e7ac97695",
       "d560dd1d24aa0e442bf27f31227be68fe9f99170aecb796879306686e4cf1739"
     ]
@@ -1079,8 +1085,9 @@
     ]
   },
   "web/online-lobby.mjs": {
-    "current": "15649f94160199ded08248494f122ce3057c41a67fcad245540560273f2c2ede",
+    "current": "da754d356728f6df62c14931a0e28688648b359a8bdf27a847d76277787d1bc8",
     "previous": [
+      "15649f94160199ded08248494f122ce3057c41a67fcad245540560273f2c2ede",
       "9df1bea8e7cdc92669851d6c0c01f3ce540e0ccd7bca5eb4c7981a77aaa6dce2",
       "024b45fef48f44081b336b697e0e08c3ba74cbdeefefc4c5faa28f96315f5c88",
       "2463172fdc0a1fab7288cf4efc31be40fd52fb59fbd363a5054371271f3104ac",
@@ -1387,16 +1394,18 @@
     ]
   },
   "web/campaign-setup.mjs": {
-    "current": "ed8729b6e73758f360c279f652857f2856f9d06d42d5aa82759f599e73253a6f",
+    "current": "ccb1121b2f35fb5339ce76f240902b6a70a0bb54e507a6d75cfc38c2fac0c3d8",
     "previous": [
+      "ed8729b6e73758f360c279f652857f2856f9d06d42d5aa82759f599e73253a6f",
       "12ba41100cfe1bfe89d038bd5f522b3e19017de8f8f62d17703d39f3a088f952",
       "520727db4d8cf7e1ef845b22ba82f611aa64a54d10887186cec656d69ca41e77",
       "6a9fb19290581a6b007101b77dc65a394054ec01b2b1812822e9ba28ab1d4714"
     ]
   },
   "web/game-menu.mjs": {
-    "current": "3d0109efdf96df8057c5aebd72d99539c2d16cfe715c242d35643ed8596e54d0",
+    "current": "394ced34fe72b3585f35b31bc3f78e0084be93531096af3eb1b35ac04130dde0",
     "previous": [
+      "3d0109efdf96df8057c5aebd72d99539c2d16cfe715c242d35643ed8596e54d0",
       "8d4039bbd058f1591fe68f8f47ccb7fc8546143be454b33e6a8bd65edc4af9da",
       "b5b677f9dad78443408801184bd4ba26d26dd9c8d00a1f2923f4651cc9c40f24"
     ]
@@ -1529,8 +1538,9 @@
     ]
   },
   "web/recruitment-families.mjs": {
-    "current": "88790579209717ab82de53ec7c4a7fb94d273f2fdc07c3c0d4e26b0e6d2c89ad",
+    "current": "8194c71a26c8d2f277f97a7c0c10bc96b358278eec813405d5f80b22155307ea",
     "previous": [
+      "88790579209717ab82de53ec7c4a7fb94d273f2fdc07c3c0d4e26b0e6d2c89ad",
       "b607f9f39d136e46d8ffd9f99059f0e9b7452a462d1fd373795d5fb2b720286e",
       "6831b801b4e37a3451f6eda9ff4d25df06e679e87fed8c062007962329097a56"
     ]

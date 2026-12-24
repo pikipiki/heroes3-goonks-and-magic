@@ -1,3 +1,5 @@
+import { battleOrders } from './engine/battle-orders.mjs'
+import { orderCodes } from './engine/order-codes.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 export const canCancelSpell = (state) =>
   state.mode === 'battle' &&
@@ -19,9 +21,10 @@ export function spellTargetCell(state, point) {
   return nearest?.spellTarget === false ? null : nearest
 }
 function actionReady(state, pending) {
-  if (pending.action === 44) return state.canAutoCombat === true
+  if (pending.action === orderCodes.setAutoCombat)
+    return state.canAutoCombat === true
   if (!battleCapabilities(state).combatReady) return false
-  if (pending.action === 38) return state.canRetreat === true
+  if (pending.action === orderCodes.retreat) return state.canRetreat === true
   return pending.actor === undefined || state.activeStack === pending.actor
 }
 export function createSpellTargetingRecovery({
@@ -45,7 +48,7 @@ export function createSpellTargetingRecovery({
         round: state.round,
         started: clock(),
       }
-      command(14, 2)
+      battleOrders.stopAiming(command)
       onChange()
       return true
     },

@@ -15,6 +15,12 @@ const explicitBinding = {
   message: 'Rename the destructured binding to an explicit name of at least three characters.',
 };
 
+const orderNames = '/^(?:command|sendMenuCommand|_vcmiMobileCommand)$/u';
+const namedOrders = ['callee.name', 'callee.property.name'].map((name) => ({
+  selector: `CallExpression[${name}=${orderNames}][arguments.0.type="Literal"]`,
+  message: 'Name the engine order: use engine/order-codes.mjs instead of a number.',
+}));
+
 const typeRestrictions = [
   {
     selector: 'TSAnyKeyword',
@@ -82,6 +88,10 @@ export default [{
   files: ['{src,web}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   rules: {'goonk/no-hidden-native-markup': 'error', 'goonk/no-hidden-native-template': 'error', 'goonk/no-hidden-native-ui': 'error'},
 }, {
+  files: ['web/**/*.mjs'],
+  ignores: ['web/troop-deployment.mjs'],
+  rules: {'no-restricted-syntax': ['error', explicitBinding, ...namedOrders]},
+}, {
   files: ['src/**/*.{jsx,tsx}'],
   rules: {'goonk/no-hidden-react-ui': 'error'},
 }, {
@@ -89,6 +99,6 @@ export default [{
   languageOptions: {parser: typescriptParser},
   rules: {
     'no-nested-ternary': 'error',
-    'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions],
+    'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders],
   },
 }, typedSources('browser'), typedSources('scripts'), ...interactionPolicy];

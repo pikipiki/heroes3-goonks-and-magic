@@ -1,3 +1,4 @@
+import { armyOrders } from './engine/army-orders.mjs'
 import { adviseCreatureExchange } from './creature-exchange-advisor.mjs'
 import {
   clearSelection,
@@ -15,7 +16,6 @@ import {
   createTransferAction,
 } from './exchange-orders.mjs'
 import { required } from './required-value.mjs'
-const showDetails = 41
 function readSlotAddress(address = '') {
   const [side = Number.NaN, slot = Number.NaN] = address.split(':').map(Number)
   return [side, slot]
@@ -149,7 +149,11 @@ export function createExchangeActions(options) {
     const { source } = session
     const troop = itemAt(session, source)
     if (source && troop?.name && showsTroops(session))
-      command(showDetails, heroAt(session, source.side).id, troop.slot)
+      armyOrders.inspectTroop(
+        command,
+        heroAt(session, source.side).id,
+        troop.slot,
+      )
   }
   const actions = [
     ['data-exchange-advice', createAdviceAction(options)],

@@ -1,3 +1,5 @@
+import { windowOrders } from './engine/game-orders.mjs'
+import { townOrders } from './engine/town-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { plainGameText } from './game-text.mjs'
 import { getLanguage } from './locale-state.mjs'
@@ -150,10 +152,13 @@ export function createTownServices({ root, command }: TownServicesOptions) {
   panel.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
-    if (button.hasAttribute('data-service-buy')) command(1)
-    else if (button.hasAttribute('data-service-fleet-buy')) command(118)
+    if (button.hasAttribute('data-service-buy')) windowOrders.confirm(command)
+    else if (button.hasAttribute('data-service-fleet-buy'))
+      townOrders.buyMachineFleet(command)
     else if (button.hasAttribute('data-service-back'))
-      command(state.dialogKind === 'thieves-guild' ? 1 : 0)
+      windowOrders[state.dialogKind === 'thieves-guild' ? 'confirm' : 'cancel'](
+        command,
+      )
   })
 
   function close() {

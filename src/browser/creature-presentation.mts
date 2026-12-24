@@ -1,3 +1,4 @@
+import { creatureOrders, recruitmentOrders } from './engine/town-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
   createAdviceAnchor,
@@ -59,7 +60,7 @@ const passive = { capture: true, passive: true }
 function requestUpgrade({ command }: ViewSession, button: HTMLButtonElement) {
   button.disabled = true
   button.setAttribute('aria-busy', 'true')
-  command(59, Number(button.dataset['upgrade']))
+  creatureOrders.upgrade(command, Number(button.dataset['upgrade']))
 }
 
 function pressControl(
@@ -75,7 +76,7 @@ function pressControl(
     root.dispatchEvent(new CustomEvent('goonk-recruit-all'))
   if (typeInfo !== undefined) {
     if (session.state.mode === 'fort') hall.rememberScroll()
-    command(42, Number(typeInfo))
+    creatureOrders.inspect(command, Number(typeInfo))
   }
   if (upgrade !== undefined) requestUpgrade(session, button)
   if (variant !== undefined) {
@@ -86,7 +87,10 @@ function pressControl(
     }
   }
   if (presentationClose !== undefined)
-    command(session.state.mode === 'recruit' ? 33 : 43)
+    (session.state.mode === 'recruit'
+      ? recruitmentOrders
+      : creatureOrders
+    ).close(command)
 }
 
 function updateHall(session: ViewSession) {

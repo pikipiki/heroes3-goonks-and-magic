@@ -1,3 +1,4 @@
+import { windowOrders } from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
   creaturePortrait,
@@ -40,7 +41,6 @@ interface ResultOptions {
   readonly command: (action: number) => void
 }
 
-const confirmAction = 1
 const captureDelay = 80
 const portraitWidth = 58
 const portraitHeight = 64
@@ -159,7 +159,7 @@ export function createBattleResult({ root, command }: ResultOptions) {
     pending = true
     button.disabled = true
     button.setAttribute('aria-busy', 'true')
-    command(confirmAction)
+    windowOrders.confirm(command)
   })
 
   function close() {

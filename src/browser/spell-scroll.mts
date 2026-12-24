@@ -1,3 +1,4 @@
+import { spellbookOrders } from './engine/battle-orders.mjs'
 import type { NativeCommand } from './battle-state.mjs'
 
 export interface NativeSpell {
@@ -47,7 +48,7 @@ export function createSpellScroll<Spell extends NativeSpell>(
     const page = current.page ?? 0
     const next = page + (target > page ? 1 : -1)
     waiting = next
-    command(50, next > page ? 1 : -1)
+    spellbookOrders.turnPage(command, next > page ? 1 : -1)
   }
   function advance(): void {
     if (waiting !== null) return

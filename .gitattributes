@@ -124,6 +124,12 @@ web/dialog-presentation.mjs linguist-generated
 web/dialog-session.mjs linguist-generated
 web/dialog-state.mjs linguist-generated
 web/download-fetch.mjs linguist-generated
+web/engine/army-orders.mjs linguist-generated
+web/engine/battle-orders.mjs linguist-generated
+web/engine/game-orders.mjs linguist-generated
+web/engine/hero-orders.mjs linguist-generated
+web/engine/order-codes.mjs linguist-generated
+web/engine/town-orders.mjs linguist-generated
 web/exchange-actions.mjs linguist-generated
 web/exchange-data.mjs linguist-generated
 web/exchange-instruction.mjs linguist-generated

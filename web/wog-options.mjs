@@ -1,7 +1,7 @@
+import { lobbyOrders } from './engine/game-orders.mjs'
 import { createTimer } from './timed-wait.mjs'
 import { unconfirmedText } from './wog-options-markup.mjs'
 import { createWogOptionsPanel } from './wog-options-panel.mjs'
-const chooseAction = 109
 const answerLimit = 10000
 const fewestRules = 6
 const isLobby = ({ mode }) => mode === 'lobby'
@@ -34,7 +34,7 @@ export function createWogOptions({ menu, command, onChange }) {
     error = ''
     answer.start()
     onChange()
-    command(chooseAction, request.index, request.value)
+    lobbyOrders.setWogRule(command, request.index, request.value)
   }
   return {
     get pending() {

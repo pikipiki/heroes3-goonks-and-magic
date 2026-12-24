@@ -1,3 +1,4 @@
+import { creatureOrders, recruitmentOrders } from './engine/town-orders.mjs'
 import { fortPreviewSources } from './creature-preview-source.mjs'
 import { bindPress } from './mobile-press.mjs'
 import { showDetail } from './recruitment-hall-detail.mjs'
@@ -82,7 +83,7 @@ function activatePurchase(session, canUnlock) {
     return
   }
   preview.cancel()
-  command(60, unit.level, unit.id)
+  recruitmentOrders.selectCreature(command, unit.level, unit.id)
   session.pending = {
     id: unit.id,
     count: unit.count,
@@ -90,7 +91,12 @@ function activatePurchase(session, canUnlock) {
     started: Date.now(),
   }
   renderSelection(session)
-  command(61, unit.level, unit.id, session.amount)
+  recruitmentOrders.recruitCreatures(
+    command,
+    unit.level,
+    unit.id,
+    session.amount,
+  )
 }
 function select(session, unitId) {
   if (session.selectedId === unitId) return
@@ -115,7 +121,7 @@ function pressForm(session, button) {
   session.lastTap = null
   session.savedScroll = readScroll(required(listOf(panel), 'families'))
   preview.cancel()
-  command(42, unitId)
+  creatureOrders.inspect(command, unitId)
 }
 function bindLayout(session) {
   const { panel, rows } = session
@@ -169,7 +175,7 @@ function showSelection(session) {
 }
 function updateHall(session, next) {
   const { panel, command } = session
-  restoreHallHeader(panel, () => command(43))
+  restoreHallHeader(panel, () => creatureOrders.close(command))
   session.state = next
   next.previewUnits = fortPreviewSources(
     next.previewUnits,

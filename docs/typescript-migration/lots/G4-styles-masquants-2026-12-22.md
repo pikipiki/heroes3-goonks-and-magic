@@ -1587,3 +1587,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Écart de `hero-exchange` :** il vient de l’essai. MUI vérifie le focus toutes les 50 ms avec `setInterval`. Cet essai laissait passer ce contrôle sur la vraie horloge, alors que les essais communs des dialogues l’arrêtent. Selon la charge, l’ancien code donne aussi les deux résultats. L’essai arrête maintenant ce minuteur : 24 passages sur 24 sont identiques sous forte charge, avec huit séries. Il en différait 4 sur 24 avant.
 - **Reste :** `source127`, le contrôle complet GitHub, puis l’iPhone simulé, qui attend une machine Mac libre chez GitHub.
 - **Prochaine action :** lancer le contrôle complet sur une branche `qualify/`.
+
+### Ordres nommés du moteur, 24 décembre 2026
+
+- **Delta :** `src/browser/engine/` contient la table des numéros et les ordres nommés, rangés par armée, combat, partie, héros et ville. 47 modules TypeScript l’utilisent, ainsi que `mobile.mjs`. Les valeurs en dur de `src` passent de 949 à moins de 860. ESLint refuse un numéro comme premier argument d’un ordre. Seule exception, `troop-deployment.mjs` et son ordre 110, jusqu’à sa conversion.
+- **Validations :** 82 tests couvrent les six fichiers à 100 %. L’un d’eux vérifie que chaque numéro est lu par `MobileBridge.cpp`. Dans `mobile.mjs`, remettre les numéros à la place des noms redonne l’ancien fichier à l’octet près. Types stricts verts, 1 080 liaisons bonnes comme sur `main`.
+- **Reste :** lire les 34 comparaisons avec `22f27cc4`, lancées sur le serveur de test, puis le contrôle complet GitHub. `hill-fort` garde sa propre fonction native.
+- **Prochaine action :** réunir la réception de l’état du jeu dans un seul module.

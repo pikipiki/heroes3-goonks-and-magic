@@ -1,3 +1,4 @@
+import { lobbyOrders } from './engine/game-orders.mjs'
 import { getLanguage } from './locale-state.mjs'
 import type { LobbyCommand } from './lobby-map-request.mjs'
 import { required } from './required-value.mjs'
@@ -67,7 +68,11 @@ function bindPlayers(towns: Element, command: LobbyCommand) {
   ))
     select.onchange = () => {
       if (select.isConnected)
-        command(57, Number(select.dataset.playerCastle), Number(select.value))
+        lobbyOrders.setPlayerTown(
+          command,
+          Number(select.dataset.playerCastle),
+          Number(select.value),
+        )
     }
   for (const select of towns.querySelectorAll<HTMLSelectElement>(
     '[data-player-income]',
@@ -77,7 +82,11 @@ function bindPlayers(towns: Element, command: LobbyCommand) {
     select.onchange = () => {
       if (!select.isConnected) return
       choice.pending = { previous: choice.native, value: select.value }
-      command(1210, Number(select.dataset.playerIncome), Number(select.value))
+      lobbyOrders.setPlayerIncome(
+        command,
+        Number(select.dataset.playerIncome),
+        Number(select.value),
+      )
     }
   }
 }

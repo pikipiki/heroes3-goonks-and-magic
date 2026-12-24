@@ -1,3 +1,4 @@
+import { heroOrders } from './engine/hero-orders.mjs'
 import { focusPart } from './hero-army-view.mjs'
 import {
   clearSelection,
@@ -13,12 +14,12 @@ const spellbookSlot = 17
 function heroActions(options) {
   const { command, notify, render, session } = options
   return [
-    ['data-hero-espionage', () => command(124, heroIdOf(session))],
+    ['data-hero-espionage', () => heroOrders.spy(command, heroIdOf(session))],
     [
       'data-war-machine',
       ({ dataset }) =>
-        command(
-          117,
+        heroOrders.setWarMachine(
+          command,
           heroIdOf(session),
           Number(dataset['warMachine']),
           Number(dataset['warMachineActive']),
@@ -33,14 +34,12 @@ function heroActions(options) {
         if (!hero?.henchman || locked || !isOwned(hero)) return
         const { revision } = hero.henchman
         session.henchmanPending = { hero: hero.id, revision }
-        command(
-          112,
-          hero.id,
-          Number(dataset['henchmanAction']),
-          Number(dataset['henchmanSlot'] ?? -1),
-          Number(dataset['henchmanCreature'] ?? -1),
+        heroOrders.commandHenchman(command, hero.id, {
+          action: Number(dataset['henchmanAction']),
+          slot: Number(dataset['henchmanSlot'] ?? -1),
+          creature: Number(dataset['henchmanCreature'] ?? -1),
           revision,
-        )
+        })
         render()
       },
     ],
@@ -51,13 +50,18 @@ function heroActions(options) {
         if (selected === null || heroOf(session).picked) return
         button.disabled = true
         const combination = Number(button.dataset['heroCombine'])
-        command(111, heroIdOf(session), selected, combination)
+        heroOrders.combineArtifact(
+          command,
+          heroIdOf(session),
+          selected,
+          combination,
+        )
       },
     ],
     [
       'data-hero-source-rebalance',
       () => {
-        command(102, heroIdOf(session))
+        heroOrders.refreshArtifacts(command, heroIdOf(session))
         notify(
           translated(
             'Artifact refresh requested.',
@@ -90,9 +94,9 @@ function sheetActions(options) {
       'data-hero-troop-equipment',
       (button) => troopEquipment.show(session.armySlot, button),
     ],
-    ['data-hero-commander', () => command(85)],
+    ['data-hero-commander', () => heroOrders.openCommander(command)],
     ['data-hero-classic', options.showClassic],
-    ['data-hero-close', () => command(63)],
+    ['data-hero-close', () => heroOrders.close(command)],
     [
       'data-hero-tab',
       ({ dataset }) => {
@@ -135,7 +139,8 @@ function artifactActions(options) {
           session.destination = slot
           render()
           focusPart(panel, '[data-hero-confirm-move]:not([disabled])')
-        } else if (isReadableSpellbook(slot)) command(62, slot)
+        } else if (isReadableSpellbook(slot))
+          heroOrders.pressArtifact(command, slot)
         else {
           session.selected = slot
           render()
@@ -148,7 +153,7 @@ function artifactActions(options) {
         const { selected } = session
         if (selected === null) return
         pickedSource = selected
-        command(62, selected)
+        heroOrders.pressArtifact(command, selected)
       },
     ],
     [
@@ -161,7 +166,7 @@ function artifactActions(options) {
         session.selected = null
         session.confirming = true
         render()
-        command(62, target.slot)
+        heroOrders.pressArtifact(command, target.slot)
       },
     ],
     [
@@ -170,7 +175,7 @@ function artifactActions(options) {
         session.destination = null
         session.selected = null
         render()
-        command(64)
+        heroOrders.returnHeldArtifact(command)
       },
     ],
   ]

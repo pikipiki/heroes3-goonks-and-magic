@@ -1,3 +1,4 @@
+import { recruitmentOrders } from './engine/town-orders.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
@@ -8,7 +9,6 @@ import {
   renderMarkup,
   useActionDock,
 } from './ui/material-components.mjs'
-const recruitAllAction = 53
 const answerLimit = 2200
 const settleDelay = 350
 const leavingModes = new Set(['menu', 'lobby', 'load'])
@@ -130,7 +130,7 @@ export function createRecruitmentBatch({
       pending = { rows: recruitRows(state) }
       view.showBusy()
       answer.start()
-      command(recruitAllAction)
+      recruitmentOrders.recruitAll(command)
     },
     update(state) {
       if (!pending) return

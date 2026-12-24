@@ -1,3 +1,4 @@
+import { progressionOrders } from './engine/hero-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
   buildShell,
@@ -11,9 +12,6 @@ import {
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-const selectAction = 98
-const confirmAction = 99
-const cancelAction = 100
 const atlasCell = 96
 const atlasColumns = 8
 const iconSize = 64
@@ -81,7 +79,7 @@ function openChoices({ root, command }, opened) {
   function select(index) {
     if (!data.choices[index]?.selectable) return
     requested = selectedIndex(data) === index ? null : index
-    command(selectAction, index, data.queryId)
+    progressionOrders.select(command, index, data.queryId)
     patch()
   }
   function changeFamily(event) {
@@ -100,14 +98,14 @@ function openChoices({ root, command }, opened) {
     const selected = selectedIndex(data)
     if (progressionChoice !== undefined) select(Number(progressionChoice))
     else if (button.hasAttribute('data-progression-cancel'))
-      command(cancelAction, 0, data.queryId)
+      progressionOrders.cancel(command, data.queryId)
     else if (
       button.hasAttribute('data-progression-confirm') &&
       selected >= 0 &&
       requested === null
     ) {
       button.disabled = true
-      command(confirmAction, selected, data.queryId)
+      progressionOrders.confirm(command, selected, data.queryId)
     }
   }
   return {

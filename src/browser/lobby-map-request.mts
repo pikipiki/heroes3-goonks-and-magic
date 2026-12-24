@@ -1,3 +1,4 @@
+import { gameOrders, lobbyOrders, windowOrders } from './engine/game-orders.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { startWait, type TimedWait } from './timed-wait.mjs'
@@ -151,7 +152,7 @@ function limitTo<State extends MapRequestState>(
 function configure(store: RequestStore<unknown>, command: LobbyCommand) {
   const request = required(store.request, 'custom map request')
   request.phase = 'configuring'
-  command(48, ...request.values)
+  lobbyOrders.setRandomMap(command, request.values)
 }
 
 function chooseScenario<State extends MapRequestState>(
@@ -165,7 +166,7 @@ function chooseScenario<State extends MapRequestState>(
   if (selectedMap) configure(store, command)
   else if (!request.mapRequested && map) {
     request.mapRequested = true
-    command(24, map.index)
+    lobbyOrders.chooseMap(command, map.index)
   }
 }
 
@@ -182,9 +183,9 @@ function applyPreferences(
     ? faction
     : null
   if (request.faction !== null && state.selectedFaction !== faction)
-    command(37, faction)
+    lobbyOrders.chooseTown(command, faction)
   if (isWhole(difficulty) && state.difficulty !== difficulty)
-    command(25, difficulty)
+    lobbyOrders.setDifficulty(command, difficulty)
 }
 
 function restoreRules(
@@ -204,7 +205,7 @@ function restoreRules(
     wogOptions?.[ruleInFlight] === wanted[ruleInFlight]
   ) {
     request.ruleInFlight = mismatch
-    command(109, mismatch, value)
+    lobbyOrders.setWogRule(command, mismatch, value)
   }
   return false
 }
@@ -224,7 +225,7 @@ function observeReopening<State extends MapRequestState>(
   if (request.phase === 'opening') chooseScenario(context, request, state)
   else if (state.mode === 'menu') {
     request.phase = 'opening'
-    context.command(20, request.values[1])
+    gameOrders.openNewGame(context.command, request.values[1])
   }
   return true
 }
@@ -236,7 +237,7 @@ function start<State extends MapRequestState>(
   request.phase = 'starting'
   context.store.limit?.cancel()
   limitTo(context, startLimit, slowLaunchError)
-  context.command(22)
+  gameOrders.startGame(context.command)
 }
 
 function observeRequest<State extends MapRequestState>(
@@ -299,7 +300,7 @@ export function createMapRequest<State extends MapRequestState>({
     store.error = ''
     onChange()
     limitTo(context, preparationLimit, preparationError)
-    if (reopening) command(0)
+    if (reopening) windowOrders.cancel(command)
     else configure(store, command)
   }
 

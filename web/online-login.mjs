@@ -1,3 +1,4 @@
+import { onlineOrders } from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { required } from './required-value.mjs'
 import { useScreenComponents, renderMarkup } from './ui/material-components.mjs'
@@ -100,7 +101,7 @@ export function createOnlineLogin(root, command) {
     if (input) draft = input.value
   }
   panel.addEventListener('click', (event) => {
-    if (closestTarget(event, '[data-close]')) command(76)
+    if (closestTarget(event, '[data-close]')) onlineOrders.closeLogin(command)
   })
   panel.addEventListener('submit', (event) => {
     event.preventDefault()

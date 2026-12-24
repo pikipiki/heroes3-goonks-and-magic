@@ -1755,6 +1755,42 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/army-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/battle-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/game-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/hero-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/order-codes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/town-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/exchange-actions.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
@@ -3907,6 +3943,11 @@
   },
   "tests/quality/engine-names.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/engine-orders.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7020,6 +7061,36 @@
   },
   "web/download-fetch.mjs": {
     "evidence": "src/browser/download-fetch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/army-orders.mjs": {
+    "evidence": "src/browser/engine/army-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/battle-orders.mjs": {
+    "evidence": "src/browser/engine/battle-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/game-orders.mjs": {
+    "evidence": "src/browser/engine/game-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/hero-orders.mjs": {
+    "evidence": "src/browser/engine/hero-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/order-codes.mjs": {
+    "evidence": "src/browser/engine/order-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/town-orders.mjs": {
+    "evidence": "src/browser/engine/town-orders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

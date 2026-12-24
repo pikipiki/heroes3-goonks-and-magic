@@ -1,3 +1,4 @@
+import { heroOrders } from './engine/hero-orders.mjs'
 import { createArtifactSwapReturn } from './artifact-swap-return.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { createArmyActions } from './hero-army-actions.mjs'
@@ -111,7 +112,7 @@ function createDeployment(
       if (mode === 'hero') dialog.show(slot)
       else if (mode === 'map') {
         requested = slot
-        command(55)
+        heroOrders.open(command)
       }
     },
     showRequested(mode: string | undefined) {

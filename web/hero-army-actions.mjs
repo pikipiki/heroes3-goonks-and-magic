@@ -1,3 +1,4 @@
+import { armyOrders } from './engine/army-orders.mjs'
 import {
   heroArmyOf,
   heroOf,
@@ -52,9 +53,12 @@ export function createArmyActions({
   render,
   session,
 }) {
-  const openDetails = (army, slot) => command(41, army.id, slot)
+  const openDetails = (army, slot) =>
+    armyOrders.inspectTroop(command, army.id, slot)
   function moveTroop(army, from, slot) {
     const { splitActive, splitAmount } = session
+    const source = { armyId: army.id, slot: from }
+    const destination = { armyId: army.id, slot }
     if (splitActive && splitAmount > 0) {
       const target = army.slots?.[slot]
       const moving = selectedTroop(session, army)
@@ -69,11 +73,11 @@ export function createArmyActions({
       }
       session.armySlot = null
       session.splitActive = false
-      command(11, army.id, from, army.id, slot, splitAmount)
+      armyOrders.splitTroop(command, source, destination, splitAmount)
     } else {
       if (showMoved(session, army, from, slot)) forgetSignature()
       session.armySlot = null
-      command(10, army.id, from, army.id, slot, 0)
+      armyOrders.moveTroop(command, source, destination)
     }
     if (session.state.mode === 'hero') render()
   }

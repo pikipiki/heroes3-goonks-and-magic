@@ -1,3 +1,4 @@
+import { windowOrders } from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
   creaturePortrait,
@@ -7,7 +8,6 @@ import { plainGameText } from './game-text.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-const confirmAction = 1
 const captureDelay = 80
 const portraitWidth = 58
 const portraitHeight = 64
@@ -104,7 +104,7 @@ export function createBattleResult({ root, command }) {
     pending = true
     button.disabled = true
     button.setAttribute('aria-busy', 'true')
-    command(confirmAction)
+    windowOrders.confirm(command)
   })
   function close() {
     if (panel.isConnected) {

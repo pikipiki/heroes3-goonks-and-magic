@@ -1,7 +1,7 @@
+import { marketOrders } from './engine/town-orders.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
-const borrowAction = 115
 const copy = {
   en: {
     title: 'Loan bank',
@@ -75,7 +75,7 @@ function bindLoanForm(form, state, resourceName, command) {
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     if (!submit.disabled)
-      command(borrowAction, Number(selector.value), amount.valueAsNumber)
+      marketOrders.borrow(command, Number(selector.value), amount.valueAsNumber)
   })
   renderTerms()
 }

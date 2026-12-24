@@ -1,3 +1,4 @@
+import { lobbyOrders } from './engine/game-orders.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
@@ -38,7 +39,11 @@ function bindPlayers(towns, command) {
   for (const select of towns.querySelectorAll('[data-player-castle]'))
     select.onchange = () => {
       if (select.isConnected)
-        command(57, Number(select.dataset.playerCastle), Number(select.value))
+        lobbyOrders.setPlayerTown(
+          command,
+          Number(select.dataset.playerCastle),
+          Number(select.value),
+        )
     }
   for (const select of towns.querySelectorAll('[data-player-income]')) {
     const choice = { native: '', pending: null }
@@ -46,7 +51,11 @@ function bindPlayers(towns, command) {
     select.onchange = () => {
       if (!select.isConnected) return
       choice.pending = { previous: choice.native, value: select.value }
-      command(1210, Number(select.dataset.playerIncome), Number(select.value))
+      lobbyOrders.setPlayerIncome(
+        command,
+        Number(select.dataset.playerIncome),
+        Number(select.value),
+      )
     }
   }
 }

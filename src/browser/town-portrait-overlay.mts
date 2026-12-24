@@ -1,3 +1,4 @@
+import { townOrders } from './engine/town-orders.mjs'
 import { required } from './required-value.mjs'
 import type { Rect } from './town-building-layout.mjs'
 import type { TownState } from './town-portrait-layout.mjs'
@@ -25,6 +26,7 @@ interface BuildingButton {
   readonly listeners: AbortController
 }
 
+const eighthDwelling = 7
 const isEighthDwelling = /^dwelling(?:Up)?Lvl8$/
 
 function placeButton(
@@ -69,8 +71,9 @@ function selectBuilding(
   )
     return
   hover.building = building.id
-  if (isEighthDwelling.test(building.key)) command(30, 7)
-  else command(39, building.id)
+  if (isEighthDwelling.test(building.key))
+    townOrders.openDwelling(command, eighthDwelling)
+  else townOrders.openBuilding(command, building.id)
 }
 
 function createButton(

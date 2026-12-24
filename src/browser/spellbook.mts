@@ -1,3 +1,5 @@
+import { spellbookOrders } from './engine/battle-orders.mjs'
+import { windowOrders } from './engine/game-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { required } from './required-value.mjs'
 import { warmSpellIcons } from './spell-icons.mjs'
@@ -58,15 +60,16 @@ function navigate(
   model.reusing = null
   if (spellContext !== undefined) {
     model.selected = null
-    command(70, Number(spellContext))
+    spellbookOrders.chooseContext(command, Number(spellContext))
     return
   }
   if (school !== undefined || page !== undefined) leaveCategory(model)
-  if (school !== undefined) command(51, Number(school))
-  if (page !== undefined) command(50, Number(page))
+  if (school !== undefined)
+    spellbookOrders.chooseSchool(command, Number(school))
+  if (page !== undefined) spellbookOrders.turnPage(command, Number(page))
   if (closeBook !== undefined) {
     model.pending = null
-    command(0)
+    windowOrders.cancel(command)
   }
 }
 
@@ -100,7 +103,7 @@ function connect(model: SpellbookModel) {
     )
       return
     leaveCategory(model)
-    command(51, Number(target.value))
+    spellbookOrders.chooseSchool(command, Number(target.value))
   })
 }
 

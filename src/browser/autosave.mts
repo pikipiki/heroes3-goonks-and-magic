@@ -1,3 +1,4 @@
+import { orderCodes } from './engine/order-codes.mjs'
 export interface AutosaveStatus {
   readonly phase: 'waiting' | 'saving' | 'saved' | 'error'
   readonly lastSaved: number | null
@@ -138,7 +139,14 @@ export function createAutosave({
 export function installAutosave(): AutosaveController {
   const controller = createAutosave({
     request: (saveId) =>
-      window.Module?._vcmiMobileCommand?.(34, saveId, 0, 0, 0, 0),
+      window.Module?._vcmiMobileCommand?.(
+        orderCodes.saveGame,
+        saveId,
+        0,
+        0,
+        0,
+        0,
+      ),
     onStatus(value) {
       window.goonkAutosaveStatus = value
       window.dispatchEvent(

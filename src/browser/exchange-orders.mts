@@ -1,3 +1,4 @@
+import { armyOrders, exchangeOrders } from './engine/army-orders.mjs'
 import {
   canDismissTroop,
   clearSelection,
@@ -25,10 +26,6 @@ export interface ActionOptions {
 }
 
 export type ButtonAction = (button: HTMLButtonElement) => void | Promise<void>
-
-const moveArtifact = 92
-const moveTroop = 94
-const dismissTroop = 113
 
 export function createDismissAction(options: ActionOptions): ButtonAction {
   const { command, receipts, root, screen, view } = options
@@ -72,7 +69,7 @@ export function createDismissAction(options: ActionOptions): ButtonAction {
         'Dismissal not confirmed. Retry.',
       ),
     )
-    command(dismissTroop, hero.id, slot, unitId, count)
+    armyOrders.dismissTroop(command, { armyId: hero.id, slot }, unitId, count)
     clearSelection(session)
     view.render()
   }
@@ -139,19 +136,18 @@ export function createTransferAction(options: ActionOptions): ButtonAction {
     const itemId = Number(item.id)
     if (!showsTroops(session)) {
       const targetId = target.id ?? -1
-      command(
-        moveArtifact,
-        source.side,
-        item.slot,
-        target.slot,
-        itemId,
-        targetId,
-      )
+      const move = {
+        side: source.side,
+        slot: item.slot,
+        targetSlot: target.slot,
+      }
+      exchangeOrders.moveArtifact(command, move, itemId, targetId)
       return
     }
     const rearranges = session.troopsOnly && source.side === destination.side
     const side = source.side + (rearranges ? 2 : 0)
-    command(moveTroop, side, item.slot, target.slot, session.quantity, itemId)
+    const move = { side, slot: item.slot, targetSlot: target.slot }
+    exchangeOrders.moveTroop(command, move, session.quantity, itemId)
   }
 
   function expectedCount(item: ExchangeItem, target: ExchangeItem) {

@@ -1,3 +1,4 @@
+import { armyOrders } from './engine/army-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { createDialogOpener } from './dialog-opener.mjs'
 import { getLanguage } from './locale-state.mjs'
@@ -11,7 +12,6 @@ import {
   useScreenComponents,
 } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-const dismissAction = 113
 const answerLimit = 5000
 const idle = { confirming: false, pending: false, message: '' }
 function loadIcon(name) {
@@ -174,7 +174,7 @@ export function createTroopActions({ root, command, onLeave }) {
   function confirmDismissal({ army, slot, id: unitId, count }) {
     progress = { ...progress, pending: true }
     answer.start()
-    command(dismissAction, army, slot, unitId, count)
+    armyOrders.dismissTroop(command, { armyId: army, slot }, unitId, count)
     if (selection) render()
   }
   function choose(action, current) {

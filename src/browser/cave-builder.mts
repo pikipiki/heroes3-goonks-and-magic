@@ -1,3 +1,4 @@
+import { townOrders } from './engine/town-orders.mjs'
 import {
   materials,
   type BuilderContext,
@@ -26,7 +27,6 @@ interface BuilderOptions {
   readonly command: (action: number, ...values: number[]) => void
 }
 
-const builderAction = 103
 const answerLimit = 5000
 const firstExtension = 44
 const defaultResources = [...materials, 'Or']
@@ -96,12 +96,12 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
       confirm(progress.choice)
   }
 
-  function confirm({ operation, selection, option }: Choice) {
+  function confirm(choice: Choice) {
     const { hero, town, canAct } = required(context, 'cave builder').data
     if (!canAct) return
     answer.start()
     advance({ ...progress, pending: true })
-    command(builderAction, hero, town, operation, selection, option)
+    townOrders.useCaveBuilder(command, hero, town, choice)
   }
 
   host.addEventListener('click', (event) => {

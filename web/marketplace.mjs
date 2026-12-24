@@ -1,3 +1,4 @@
+import { marketOrders } from './engine/town-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { getLanguage } from './locale-state.mjs'
 import {
@@ -15,8 +16,6 @@ import { required } from './required-value.mjs'
 import { resourceDescriptors, resourceIconURL } from './resources.mjs'
 import { createTimer } from './timed-wait.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
-const tradeAction = 73
-const closeAction = 74
 const answerLimit = 4000
 function createPanel() {
   const panel = document.createElement('section')
@@ -120,7 +119,7 @@ function createExchange({ command }, market, display) {
       draft.pending = expectedStock(state, quote, lots)
       draft.status = 'waiting'
       anchor.begin()
-      command(tradeAction, give, receive, lots, price, amount)
+      marketOrders.trade(command, { give, receive, lots, price, amount })
       answer.start()
       display.render()
       anchor.restore()
@@ -155,7 +154,7 @@ export function createMarketplace(options) {
   const exchange = createExchange(options, market, display)
   const { panel, render } = display
   function press(action) {
-    if (action === 'close') command(closeAction)
+    if (action === 'close') marketOrders.close(command)
     else if (action === 'trade') exchange.trade()
     else if (action === 'classic') {
       market.classic = true

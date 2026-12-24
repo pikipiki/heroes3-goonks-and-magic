@@ -1,3 +1,4 @@
+import { armyOrders } from './engine/army-orders.mjs'
 import {
   armyUpgradeAffordable,
   createUpgradePage,
@@ -23,8 +24,6 @@ interface UpgradeOptions {
   readonly portrait?: Portrait
 }
 
-const quoteAction = 121
-const upgradeAction = 122
 const answerLimit = 5000
 const untouched: UpgradeRequest = {
   quote: null,
@@ -152,7 +151,7 @@ export function createArmyUpgrades({
     Object.assign(request, { pending: true, running: false, message: '' })
     stopLimits()
     upgradeLimit.start()
-    command(upgradeAction, armyId, hash)
+    armyOrders.upgradeArmy(command, armyId, hash)
     if (army !== null) render()
   }
 
@@ -181,7 +180,7 @@ export function createArmyUpgrades({
         'upgrade cancel button',
       ).focus()
       quoteLimit.start()
-      command(quoteAction, armyId)
+      armyOrders.quoteUpgrade(command, armyId)
     },
     update(next: UpgradeState) {
       state = next

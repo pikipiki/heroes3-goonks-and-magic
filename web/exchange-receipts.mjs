@@ -1,9 +1,9 @@
+import { exchangeOrders } from './engine/army-orders.mjs'
+import { windowOrders } from './engine/game-orders.mjs'
 import { clearSelection, itemAt } from './exchange-data.mjs'
 import { startWait } from './timed-wait.mjs'
 const closeLimit = 4000
 const receiptLimit = 8000
-const arrangeDone = 1
-const exchangeDone = 93
 function startTimer(duration, action) {
   const wait = startWait(duration)
   void wait.finished.then(action)
@@ -35,7 +35,8 @@ export function createExchangeReceipts({
         session.closing = false
         renderUnlessHeld()
       })
-      command(session.troopsOnly ? arrangeDone : exchangeDone)
+      if (session.troopsOnly) windowOrders.confirm(command)
+      else exchangeOrders.finish(command)
     },
     waitFor(expected, error) {
       const cancel = startTimer(receiptLimit, () => {

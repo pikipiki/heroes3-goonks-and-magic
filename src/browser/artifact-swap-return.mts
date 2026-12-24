@@ -1,3 +1,4 @@
+import { heroOrders } from './engine/hero-orders.mjs'
 import type { NativeCommand } from './battle-state.mjs'
 
 export interface ArtifactSlot {
@@ -89,7 +90,7 @@ export function createArtifactSwapReturn(
         return false
       }
       pending = { ...pending, returning: true, updates: 0 }
-      command(62, slot)
+      heroOrders.pressArtifact(command, slot)
       return true
     },
   }

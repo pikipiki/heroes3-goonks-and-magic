@@ -1,3 +1,4 @@
+import { spellbookOrders } from './engine/battle-orders.mjs'
 import { spellOneClick } from './battle-preferences.mjs'
 import { required } from './required-value.mjs'
 import { spellSchoolIndex } from './spell-schools.mjs'
@@ -20,7 +21,7 @@ export function choose(model, spell) {
   }
   model.reusing = null
   scrollBook.choose({ ...spell, nativePage: Number(page) }, () =>
-    command(49, spell.id),
+    spellbookOrders.selectSpell(command, spell.id),
   )
 }
 const scrollList = ({ panel }, top) => {
@@ -74,16 +75,16 @@ export function advanceReuse(model) {
     typeof combatSpells === 'boolean' &&
     book.combatSpells !== combatSpells
   ) {
-    command(70, combatSpells ? 1 : 0)
+    spellbookOrders.chooseContext(command, combatSpells ? 1 : 0)
     return
   }
   if (book.school !== school) {
-    command(51, spellSchoolIndex(school))
+    spellbookOrders.chooseSchool(command, spellSchoolIndex(school))
     return
   }
   const page = Number(reusing.page)
   if (book.page !== reusing.page && page < Number(book.pages)) {
-    command(50, Number(book.page) < page ? 1 : -1)
+    spellbookOrders.turnPage(command, Number(book.page) < page ? 1 : -1)
     return
   }
   model.reusing = null

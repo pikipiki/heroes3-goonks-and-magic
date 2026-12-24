@@ -1,5 +1,7 @@
+import { townOrders } from './engine/town-orders.mjs'
 import { required } from './required-value.mjs'
 import { createUIElement } from './ui/material-components.mjs'
+const eighthDwelling = 7
 const isEighthDwelling = /^dwelling(?:Up)?Lvl8$/
 function placeButton(button, building, faction) {
   const { label: name, hit } = building
@@ -30,8 +32,9 @@ function selectBuilding(building, hover, { command, getState }) {
   )
     return
   hover.building = building.id
-  if (isEighthDwelling.test(building.key)) command(30, 7)
-  else command(39, building.id)
+  if (isEighthDwelling.test(building.key))
+    townOrders.openDwelling(command, eighthDwelling)
+  else townOrders.openBuilding(command, building.id)
 }
 function createButton(building, hover, options) {
   const listeners = new AbortController()

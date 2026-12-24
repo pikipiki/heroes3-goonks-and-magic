@@ -1,4 +1,6 @@
-export type LaunchAction = 20 | 23 | 47
+import { orderCodes } from './engine/order-codes.mjs'
+type LaunchName = 'openNewGame' | 'openSavedGames' | 'openCampaigns'
+export type LaunchAction = (typeof orderCodes)[LaunchName]
 
 export interface PendingLaunch {
   readonly action: LaunchAction
@@ -27,9 +29,9 @@ export interface MenuLaunch {
 }
 
 const destinations = new Map<unknown, string>([
-  [20, 'lobby'],
-  [23, 'load'],
-  [47, 'campaign'],
+  [orderCodes.openNewGame, 'lobby'],
+  [orderCodes.openSavedGames, 'load'],
+  [orderCodes.openCampaigns, 'campaign'],
 ])
 const isLaunchAction = (action: unknown): action is LaunchAction =>
   destinations.has(action)
@@ -55,7 +57,9 @@ export function createMenuLaunch({
     observe(state) {
       if (!pending && state.mode === 'connecting') {
         pending = {
-          action: isLaunchAction(state.launchAction) ? state.launchAction : 20,
+          action: isLaunchAction(state.launchAction)
+            ? state.launchAction
+            : orderCodes.openNewGame,
           at: clock(),
           failed: false,
         }
@@ -64,7 +68,7 @@ export function createMenuLaunch({
       if (!pending) return
       if (
         (state.mode === destinations.get(pending.action) && state.lobbyReady) ||
-        (pending.action === 47 &&
+        (pending.action === orderCodes.openCampaigns &&
           ['campaign-scenario', 'campaign-intro', 'campaign-loading'].includes(
             state.mode,
           )) ||
@@ -89,7 +93,11 @@ export function restartLaunchURL(href: string, action: number): string {
   const url = new URL(href)
   for (const key of ['new-game', 'choose-save', 'new-campaign', 'custom-game'])
     url.searchParams.delete(key)
-  const newGame = action === 47 ? 'new-campaign' : 'new-game'
-  url.searchParams.set(action === 23 ? 'choose-save' : newGame, '1')
+  const newGame =
+    action === orderCodes.openCampaigns ? 'new-campaign' : 'new-game'
+  url.searchParams.set(
+    action === orderCodes.openSavedGames ? 'choose-save' : newGame,
+    '1',
+  )
   return url.href
 }

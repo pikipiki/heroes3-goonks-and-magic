@@ -1,3 +1,4 @@
+import { heroOrders } from './engine/hero-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { createDialogOpener } from './dialog-opener.mjs'
 import { paintProgressionArtifacts } from './progression-choices.mjs'
@@ -5,7 +6,6 @@ import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 import { paintPage, plannedChange } from './troop-equipment-page.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
-const equipAction = 101
 const answerLimit = 5000
 const untouched = { picked: null, removing: false }
 const pageMarkup =
@@ -111,7 +111,8 @@ export function createTroopEquipment({ root, command }) {
     pending = { slot, expected }
     answer.stop()
     answer.start()
-    command(equipAction, heroId, slot, backpackSlot, itemId, equipped)
+    const order = { slot, backpackSlot, itemId, equipped }
+    heroOrders.equipTroop(command, heroId, order)
     if (page.panel === panel) patch()
   }
   function press(button) {

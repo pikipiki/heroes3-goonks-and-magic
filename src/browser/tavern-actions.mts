@@ -1,3 +1,4 @@
+import { tavernOrders } from './engine/town-orders.mjs'
 import { closestTarget } from './closest-target.mjs'
 import type { TavernState } from './tavern-markup.mjs'
 
@@ -9,8 +10,6 @@ export interface TavernOrders {
   ) => void
 }
 
-const actions = { close: 40, equipment: 72, recruit: 86 }
-
 function recruit(
   index: string,
   { tavernHeroes }: TavernState,
@@ -18,7 +17,7 @@ function recruit(
 ) {
   const heroId = tavernHeroes?.[index]?.id
   if (typeof heroId === 'number' && Number.isInteger(heroId))
-    command(actions.recruit, Number(index), heroId)
+    tavernOrders.recruitHero(command, Number(index), heroId)
 }
 
 function openExtra(
@@ -43,12 +42,13 @@ export function pressTavern(
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
   const { tavernEquipment, tavernRecruit, tavernExtra } = button.dataset
-  if (button.hasAttribute('data-tavern-close')) orders.command(actions.close)
+  if (button.hasAttribute('data-tavern-close'))
+    tavernOrders.close(orders.command)
   else if (
     tavernEquipment !== undefined &&
     state.tavernHeroes?.[tavernEquipment]
   )
-    orders.command(actions.equipment, Number(tavernEquipment))
+    tavernOrders.inspectHero(orders.command, Number(tavernEquipment))
   else if (
     tavernRecruit !== undefined &&
     state.turn &&

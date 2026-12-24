@@ -1,3 +1,4 @@
+import { battleOrders } from './engine/battle-orders.mjs'
 import type { BattlePhaseState, NativeCommand } from './battle-state.mjs'
 
 export interface PendingAutocombat {
@@ -33,7 +34,7 @@ export function createBattleAutocombat({
   let pending: PendingAutocombat | null = null
   const send = (request: PendingAutocombat): void => {
     request.sent = clock()
-    command(44, request.enabled ? 1 : 0)
+    battleOrders.setAutoCombat(command, request.enabled)
   }
   const clear = (): void => {
     pending = null

@@ -1,3 +1,4 @@
+import { recruitmentOrders } from './engine/town-orders.mjs'
 import { startWait } from './timed-wait.mjs'
 export function createPreview(command) {
   let wait
@@ -6,7 +7,9 @@ export function createPreview(command) {
     schedule({ level, id: unitId }) {
       cancel()
       wait = startWait(320)
-      void wait.finished.then(() => command(60, level, unitId))
+      void wait.finished.then(() =>
+        recruitmentOrders.selectCreature(command, level, unitId),
+      )
     },
     cancel,
   }

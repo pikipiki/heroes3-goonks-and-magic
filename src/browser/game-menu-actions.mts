@@ -1,3 +1,4 @@
+import { gameOrders } from './engine/game-orders.mjs'
 import type { installAudioRecovery } from './audio-recovery.mjs'
 import { cheatCodes } from './cheat-codes.mjs'
 import { newGameMarkup } from './game-menu-markup.mjs'
@@ -33,7 +34,7 @@ export interface ActionParts {
 function applyCheat({ status }: ActionParts, cheatId: number) {
   const cheat = cheatCodes.find((entry) => entry.id === cheatId)
   if (!cheat) return
-  sendMenuCommand(29, cheat.id)
+  gameOrders.useCheat(sendMenuCommand, cheat.id)
   status.textContent = `Code envoyé au moteur : ${cheat.code}`
 }
 
@@ -76,7 +77,7 @@ function startNewGame(
   progress.newGame = true
   button.disabled = true
   button.setAttribute('aria-busy', 'true')
-  sendMenuCommand(71)
+  gameOrders.leaveGame(sendMenuCommand)
 }
 
 function toggleAlerts({ status, pages, alerts }: ActionParts) {
@@ -97,7 +98,7 @@ function rememberMuted(muted: boolean) {
 async function resumeSound({ status, sound, audio }: ActionParts) {
   const running = await audio.resume({ repair: true })
   if (sound.muted) return
-  if (running) sendMenuCommand(28, 0, 1)
+  if (running) gameOrders.playSoundSample(sendMenuCommand)
   status.textContent = running
     ? 'Son réactivé.'
     : 'Coupe puis réactive le son pour relancer l’audio.'
@@ -109,7 +110,7 @@ function toggleSound(parts: ActionParts) {
   sound.muted = muted
   sound.pending = muted
   rememberMuted(muted)
-  sendMenuCommand(28, muted ? 1 : 0)
+  gameOrders.setSoundMuted(sendMenuCommand, muted)
   if (!muted) void resumeSound(parts)
   audio.observe()
   pages.render()

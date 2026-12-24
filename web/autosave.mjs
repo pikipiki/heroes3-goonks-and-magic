@@ -1,3 +1,4 @@
+import { orderCodes } from './engine/order-codes.mjs'
 const isRecord = (value) => typeof value === 'object' && value !== null
 const isAccepted = (value) =>
   isRecord(value) &&
@@ -82,7 +83,14 @@ export function createAutosave({
 export function installAutosave() {
   const controller = createAutosave({
     request: (saveId) =>
-      window.Module?._vcmiMobileCommand?.(34, saveId, 0, 0, 0, 0),
+      window.Module?._vcmiMobileCommand?.(
+        orderCodes.saveGame,
+        saveId,
+        0,
+        0,
+        0,
+        0,
+      ),
     onStatus(value) {
       window.goonkAutosaveStatus = value
       window.dispatchEvent(

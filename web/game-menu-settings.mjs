@@ -1,3 +1,4 @@
+import { gameOrders } from './engine/game-orders.mjs'
 import {
   battleLossEstimates,
   battleOneClick,
@@ -112,7 +113,7 @@ function savePreference(field) {
 export function createMenuSettings({ dialog, content, sound, alerts }) {
   const movement = createMapSettings({
     send: ({ moveTime, hideEnemyMoves }) =>
-      sendMenuCommand(46, moveTime, hideEnemyMoves ? 1 : 0),
+      gameOrders.setMovementSpeed(sendMenuCommand, moveTime, hideEnemyMoves),
   })
   const selects = createMaterialSelects(dialog)
   const shownHelp = new WeakMap()
