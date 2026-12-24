@@ -1,10 +1,10 @@
 {
-  "baseCommit": "75c99246814727142d6f5f05772fa6b2cd13837f",
+  "baseCommit": "26281594d1e4f610b2e1b88bb1a24d3b81abda93",
   "nativeCase": "rogue-ambush",
-  "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
+  "engineSha256": "d1c00d3f4e3c15fd1e669aafb1ca97013a61c1b6337255d51de1ae9771ed7ce3",
   "nativeLogSource": "browser-console",
-  "reportSha256": "11d498b4bface0255bad998e3d81443731b0b68ef7b112b9859c3e1f7ad3116c",
-  "consoleSha256": "f94d2c809dfa48d654459c21f47ec3e75656645a80def6ff73eba285cdf2927d",
+  "reportSha256": "d3c8c664d92c0c00e674879385c8a9a0e183cf69ebb3393fb4351a66688ae1c8",
+  "consoleSha256": "98b665880f92e1345be9e7342d83ba8a341a316b347e96b5bc993fcb7806408c",
   "passed": true,
   "errors": [],
   "witness": {
@@ -19,7 +19,7 @@
   "bindings": {
     "web/creature-presentation.mjs": {
       "historicalSha256": "53306f04b30df9ffd8283ca2add784ffbd70a5b832a4d0e5f33f699d06a47b3d",
-      "sha256": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003"
+      "sha256": "e08f7704a32b340be8d29070c2cb44c2322b51681f420ae04e66140a52db29d0"
     },
     "web/ui/creature-overview.css": {
       "historicalSha256": "c87be396ff5cad7c1d70e2a9b329f40df16e15cb5ce72eff27819b7d4892b028",
@@ -86,8 +86,8 @@
     "artifactId": 17487838911,
     "artifactSha256": "367b4844456e5662913838d5048face5bb24b35ade36159c3cde992046a1716e"
   },
-  "revalidationRun": 51027668351,
-  "revalidationCommit": "75c99246814727142d6f5f05772fa6b2cd13837f",
+  "revalidationRun": 51468083890,
+  "revalidationCommit": "26281594d1e4f610b2e1b88bb1a24d3b81abda93",
   "railRecruitCalendarEvidence": {
     "prior": {
       "revalidationRun": 50933157800,
@@ -130,5 +130,15 @@
       "web/ui/screen.mjs": "e9d55cd507cad1b81200098aee690884bce1b39502310bc0a4f9d41ec916601c",
       "web/ui/purchase-context.mjs": "b250b1ff1c7cd6170805008d516219024b06ec8979f305e511f3612a6f55cfc2"
     }
+  },
+  "creatureSheetEvidence": {
+    "prior": {
+      "revalidationRun": 51027668351,
+      "revalidationCommit": "75c99246814727142d6f5f05772fa6b2cd13837f",
+      "reportSha256": "11d498b4bface0255bad998e3d81443731b0b68ef7b112b9859c3e1f7ad3116c",
+      "consoleSha256": "f94d2c809dfa48d654459c21f47ec3e75656645a80def6ff73eba285cdf2927d",
+      "sourceSha256": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003"
+    },
+    "sourceSha256": "e08f7704a32b340be8d29070c2cb44c2322b51681f420ae04e66140a52db29d0"
   }
 }

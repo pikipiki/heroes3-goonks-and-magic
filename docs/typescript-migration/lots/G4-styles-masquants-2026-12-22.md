@@ -768,3 +768,5 @@ La qualification `51458973095` a refusé trois modules sans mesure complète. La
 - **Prochaine action :** relire `quality/agent-p02-20261224`, la qualifier, la publier, puis suivre l’ordre des lots P03 et P04 de la fiche.
 
 Le lien de preuve de `creature-presentation.mjs` dans `wog-source-transitions.json` suit le retrait de la garde.
+
+Le vrai moteur a rejoué l’embuscade avec cette fiche dans [`source127`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51468083890) : rapport réussi, même témoin, seule l’ancienne empreinte était refusée. La preuve reprend ce run.
