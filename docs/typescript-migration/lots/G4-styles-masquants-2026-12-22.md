@@ -1097,3 +1097,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** `ui/action-tile`, `ui/native-viewport` et `ui/data-display` viennent de TypeScript. Voir `P04-q-2026-12-24.md`.
 - **Validations :** comparaisons égales, types, lint et inventaire sans erreur.
 - **Prochaine action :** réunir les lots prêts, puis une seule qualification complète.
+
+### Menu du jeu sous l'encoche, 24 décembre 2026
+
+- **Constat :** essai du jeu publié dans Safari sur un iPhone 17 simulé. En paysage, le menu passait sous l'encoche.
+- **Cause :** la marge fixe de `mobile-compact.css` remplaçait celle de `mobile-review.css`. En portrait, le menu ouvert touchait aussi l'encoche sans barre de Safari.
+- **Delta :** les marges du menu tiennent compte de l'encoche dans les deux sens. Sans encoche, elles gardent la même valeur.
+- **Validation :** `creature-overlay-bounds-e2e.mjs` contrôle le menu. Il échoue sans la correction et passe avec elle dans Chromium et WebKit.
+- **Prochaine action :** réunir ce correctif avec les lots prêts, puis contrôler `source127` dans la qualification complète.

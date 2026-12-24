@@ -35,12 +35,14 @@ const languages = {
     upgrade: /^Améliorer en/,
     close: 'Fermer',
     commands: ['Marcher', 'Fin tour'],
+    settings: 'Réglages',
   },
   en: {
     overview: 'Creature overview',
     upgrade: /^Upgrade to/,
     close: 'Close',
     commands: ['Move', 'End turn'],
+    settings: 'Settings',
   },
 }
 const unit = {
@@ -136,6 +138,18 @@ async function checkMapCommands({ page, bridge, phone, words }) {
   }
 }
 
+async function checkMenu({ page, bridge, phone, words }) {
+  await bridge.replace(map)
+  await page.getByRole('button', { name: /^(Menu du jeu|Game menu)$/ }).tap()
+  const menu = page.getByRole('dialog', { name: /^H[eé]ro(es|s) Goonk$/ })
+  for (const name of [words.settings, words.close]) {
+    const button = menu.getByRole('button', { name, exact: true })
+    assertSafe(await visibleBox(button, name), phone, 'menu ' + name)
+  }
+  await menu.getByRole('button', { name: words.close, exact: true }).tap()
+  await menu.waitFor({ state: 'hidden' })
+}
+
 async function checkPhone(browser, phone, folder) {
   const { width, height, insets } = phone
   const overrides = phoneStyles(folder, insets)
@@ -148,6 +162,7 @@ async function checkPhone(browser, phone, folder) {
     const bridge = await openEngineBridge(page, { overrides })
     const journey = { page, bridge, phone, words }
     await checkMapCommands(journey)
+    await checkMenu(journey)
     await checkOverview({ ...journey, upgrades: [] })
     await checkOverview({ ...journey, upgrades: [upgrade] })
     await page.setViewportSize({ width: height, height: width })
