@@ -813,6 +813,6 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 ### 24 décembre 2026 : P04-g, modules autonomes
 
 - **Delta :** `root-size`, `image-outline`, `touch-geometry`, `battle-preferences`, `map-overview` et `autosave` ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
-- **Validations :** 106 029 comparaisons sans différence, couverture de 100 %. 324 défauts volontaires sur 338 sont détectés par les comparaisons, deux autres par les tests ajoutés, les douze derniers ne changent aucun résultat.
+- **Validations :** 106 029 comparaisons sans différence, couverture de 100 %. 324 défauts volontaires sur 338 sont détectés par les comparaisons, deux autres par les tests ajoutés, les douze derniers ne changent aucun résultat. 72 captures identiques sur 72 dans Chromium et WebKit.
 - **Reste :** `ui/scroll-anchor`, `hosting-bootstrap` et `download-fetch` restent en `.mjs`. Les raisons sont dans la [fiche P04-f/g](P04-fg-2026-12-24.md).
 - **Prochaine action :** relire la branche `quality/agent-p04-f-20261224`, puis la qualifier sur GitHub.

@@ -449,12 +449,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/engine-globals.d.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/browser-declarations.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/game-text.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-text.test.mjs",
