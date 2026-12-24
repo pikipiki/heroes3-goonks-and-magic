@@ -252,3 +252,56 @@ it('handles missing status/toast nodes and rejected offline refresh callbacks', 
   })
   await expect(window.goonkAssetsReady).rejects.toThrow('catalogue')
 })
+
+it.each([
+  ['an empty answer', null],
+  ['no list of files', { files: 'Data/a.lod' }],
+  ['a file without a size', { files: [{ path: 'Data/a.lod', hash: 'h1' }] }],
+])(
+  'announces a catalogue with %s and installs nothing',
+  async (_label, body) => {
+    const { syncMock } = await runInstallScenario({
+      fetch: vi.fn(async () => ({ ok: true, json: async () => body })),
+    })
+    await expect(window.goonkAssetsReady).rejects.toThrow(
+      'Le catalogue des données est invalide',
+    )
+    expect(statusLine().textContent).toContain(
+      'Le catalogue des données est invalide',
+    )
+    expect(syncMock).not.toHaveBeenCalled()
+  },
+)
+
+it('turns a silent storage refusal into the temporary mode', async () => {
+  await runInstallScenario({
+    syncAssets: async ({ opfs }) => {
+      await opfs.list('/x')
+    },
+    opfsList: () =>
+      Promise.reject({ name: 'QuotaExceededError', message: undefined }),
+  })
+  expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+  localStorage.clear()
+  sessionStorage.clear()
+
+  await runInstallScenario({
+    syncAssets: () => Promise.reject('coupure'),
+  })
+  await expect(window.goonkAssetsReady).rejects.toBe('coupure')
+})
+
+it('installs a file delivered in one piece', async () => {
+  const file = { path: 'Data/a.lod', url: 'a.lod', size: 100, hash: 'h1' }
+  const { syncMock } = await runInstallScenario({
+    fetch: vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ files: [file] }),
+    })),
+  })
+  await window.goonkAssetsReady
+  expect(syncMock).toHaveBeenCalledOnce()
+  const [located] = window.goonkAssetURLs
+  expect(located.url).toMatch(/^http.+a\.lod$/u)
+  expect(located.chunks).toBeUndefined()
+})

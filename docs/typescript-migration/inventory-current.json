@@ -104,6 +104,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/battle-vertical.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/campaign-dialog-form.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -246,6 +251,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/image-outline.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-fg-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/install.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -405,6 +415,11 @@
     "role": "historical_evidence"
   },
   "docs/typescript-migration/evidence/browser-modules/cases/spellbook.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/storage-page.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -803,6 +818,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-vertical-geometry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-vertical-geometry.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-vertical-grid.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-vertical-paint.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-vertical-marks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-vertical-paint.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-vertical.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-vertical-paint.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/campaign-dialog-form.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
@@ -1025,6 +1064,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/install.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/install-and-ui-tokens.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/lazy-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/lazy-assets.dom.test.mjs",
@@ -1244,6 +1289,12 @@
   "src/browser/spellbook.mts": {
     "control": "emitted",
     "evidence": "tests/quality/spellbook-render.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/storage-page.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-pages.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1608,6 +1659,11 @@
     "role": "active_test"
   },
   "tests/quality/battle-vertical-paint.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-vertical-stacks.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -3851,6 +3907,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/storage-page-refusal.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/stories/confirm-dialog.stories.jsx": {
     "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4694,6 +4755,26 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-vertical-geometry.mjs": {
+    "evidence": "src/browser/battle-vertical-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-vertical-grid.mjs": {
+    "evidence": "src/browser/battle-vertical-grid.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-vertical-marks.mjs": {
+    "evidence": "src/browser/battle-vertical-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-vertical.mjs": {
+    "evidence": "src/browser/battle-vertical.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/campaign-dialog-form.mjs": {
     "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4881,6 +4962,11 @@
   },
   "web/image-outline.mjs": {
     "evidence": "src/browser/image-outline.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/install.mjs": {
+    "evidence": "src/browser/install.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5072,6 +5158,11 @@
   },
   "web/spellbook.mjs": {
     "evidence": "src/browser/spellbook.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/storage-page.mjs": {
+    "evidence": "src/browser/storage-page.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -3344,14 +3344,6 @@
       "count": 12
     }
   },
-  "web/battle-vertical.mjs": {
-    "id-length": {
-      "count": 42
-    },
-    "no-restricted-syntax": {
-      "count": 8
-    }
-  },
   "web/boot-screen.mjs": {
     "goonk/no-set-timeout": {
       "count": 2
@@ -3485,11 +3477,6 @@
     }
   },
   "web/hosting-bootstrap.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/install.mjs": {
     "id-length": {
       "count": 1
     }

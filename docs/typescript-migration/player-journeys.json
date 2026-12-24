@@ -3404,6 +3404,9 @@
         "web/battle-dual-view.mjs",
         "web/battle-scene.mjs",
         "web/battle-vertical.mjs",
+        "web/battle-vertical-geometry.mjs",
+        "web/battle-vertical-grid.mjs",
+        "web/battle-vertical-marks.mjs",
         "web/battle-director.mjs",
         "web/battle-action-paint.mjs",
         "web/battle-floor.mjs"
