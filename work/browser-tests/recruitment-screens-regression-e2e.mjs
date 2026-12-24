@@ -1,32 +1,214 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';import path from 'node:path';import {silenceTestAudio} from './silent-audio.mjs';
-for(const [engineName,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
- const page=await browser.newPage({hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
- await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
- await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsFlush=async()=>{},opfsUnlink=async()=>{};'}));
- await page.route('**/recruit-regression?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
- await page.goto('http://127.0.0.1:8782/recruit-regression?mobile=1');await page.waitForSelector('#game-menu-toggle');
- await page.evaluate(()=>{window.model={mode:'fort',turn:true,day:1,resources:[400,400,400,400,400,400,399500,400],armies:[],fortFamilies:Array.from({length:8},(_,level)=>({level,count:15-level,variants:Array.from({length:3},(_,rank)=>({id:level*3+rank,level,rank,count:15-level,built:true,name:rank===2?'Suzerain hobgobelin':'Goblin',cost:[1,0,0,0,0,0,70],attack:6,defense:4,damageMin:1,damageMax:2,health:5,speed:8}))}))};window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)}));send();});
- for(const language of ['fr','en'])for(const size of [{width:320,height:568},{width:360,height:740},{width:430,height:932},{width:932,height:430},{width:716,height:279},{width:844,height:390}]){
-  await page.setViewportSize(size);await page.evaluate(async language=>{(await import('/web/i18n.mjs')).setLanguage(language);model.mode='fort';for(const family of model.fortFamilies){family.count=15-family.level;for(const u of family.variants){u.count=family.count;u.name=language==='fr'?'Suzerain hobgobelin':'Hobgoblin Overlord';}}send();},language);await page.waitForTimeout(150);
-  const layout=await page.locator('.hall-detail').evaluate(n=>{const rect=e=>e.getBoundingClientRect().toJSON();return{box:rect(n),feature:rect(n.querySelector('.hall-feature')),quantity:rect(n.querySelector('.hall-quantity')),actions:rect(n.querySelector('.hall-actions')),stats:[...n.querySelectorAll('.creature-stats>div')].map(e=>({box:rect(e),dt:rect(e.querySelector('dt')),dd:rect(e.querySelector('dd'))})),title:rect(n.querySelector('h3')),price:rect(n.querySelector('.hall-unit-price'))};});
-  assert(layout.feature.bottom<=layout.quantity.top+1,JSON.stringify({engineName,language,size,layout}));assert(layout.quantity.bottom<=layout.actions.top+1);assert(layout.actions.bottom<=size.height+1,JSON.stringify({engineName,language,size,layout}));for(const stat of layout.stats)assert(stat.dt.bottom<=stat.dd.top+1,'Stat label and number do not overlap '+JSON.stringify({size,stat}));assert(layout.price.bottom<=layout.quantity.top+1);
-  await page.screenshot({path:'/tmp/recruit-after-'+engineName+'-'+language+'-'+size.width+'.png'});
-  for(let cycle=0;cycle<3;cycle++){
-   const before=await page.evaluate(()=>calls.filter(c=>c[0]===53).length);await page.evaluate(()=>document.querySelector('#mobile-app').dispatchEvent(new CustomEvent('goonk-recruit-all')));await page.locator('[data-ui=confirm-recruit-all]').click();await page.locator('[data-ui=confirm-recruit-all]').click({force:true});assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===53).length),before+1,'One command while native purchase is pending');assert.equal(await page.locator('[data-ui=confirm-recruit-all]').getAttribute('aria-busy'),'true');
-   await page.evaluate(()=>{for(const f of model.fortFamilies){f.count=Math.max(0,f.count-1);f.variants.forEach(u=>u.count=f.count);}send();});await page.waitForFunction(()=>document.querySelector('#mobile-app').dataset.sheet==='recruitment-summary');assert(await page.locator('.recruit-all-roster article').first().evaluate(n=>n.classList.contains('MuiPaper-root')));assert.match(await page.locator('#sheet-title').textContent(),language==='fr'?/Créatures recrutées/:/Recruited creatures/);assert(await page.locator('.recruit-batch-note').isVisible());
-   await page.locator('.sheet-head [data-ui=close-sheet]').click();await page.locator('.mobile-sheet').waitFor({state:'hidden'});assert(await page.locator('.hall-layout').isVisible());assert.equal(await page.locator('.mobile-play').evaluate(n=>n.inert),false);assert.deepEqual(errors,[]);
-  }
-  // A delayed/no-op native response must not be completed by a timer from
-  // the preceding transaction; it has its own bounded fallback receipt.
-  await page.evaluate(()=>document.querySelector('#mobile-app').dispatchEvent(new CustomEvent('goonk-recruit-all')));await page.locator('[data-ui=confirm-recruit-all]').click();await page.waitForTimeout(800);assert.equal(await page.locator('#mobile-app').getAttribute('data-sheet'),'recruit-all');await page.waitForFunction(()=>document.querySelector('#mobile-app').dataset.sheet==='recruitment-summary');await page.locator('.sheet-head [data-ui=close-sheet]').click();await page.locator('.mobile-sheet').waitFor({state:'hidden'});
-  // An ordinary melee creature can have no special abilities. Keep a useful,
-  // native-trait description and a compact count instead of an empty panel.
-  await page.evaluate(()=>{model.mode='creature';model.creatureUnit={...model.fortFamilies[0].variants[0],name:'Hell Hound',count:2,shooter:false,nativeFlags:{flying:false},description:'',abilities:[]};send();});await page.locator('[data-ui-creature-overview=inspect]').waitFor();assert(await page.locator('.creature-description').isVisible());assert.match(await page.locator('.creature-description').textContent(),language==='fr'?/sol.*corps à corps/:/ground.*melee/);assert.equal(await page.locator('.creature-stack-count').textContent(),'× 2');
-  await page.evaluate(()=>{model.creatureUnit.abilities=['No enemy retaliation.','Three-headed attack.'];model.creatureUnit.description='Description complete';send();});assert.equal(await page.locator('.creature-abilities li').count(),2,'Preserve all real native special abilities');assert.match(await page.locator('.creature-description').textContent(),/Description complete/);
- }
- assert.deepEqual(errors,[]);console.log('PASS',engineName,'48 batch transactions including no-op fallback, one command per click, result closes, portrait/landscape geometry, FR/EN, native detail abilities');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { expectClass } from './engine-bridge-fixture.mjs'
+import {
+  boxOf,
+  boxesOf,
+  centre,
+  eachLanguage,
+  expectAcross,
+  sendsOnce,
+  settled,
+  show,
+} from './shell-journey.mjs'
+
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 360, height: 740 },
+  { width: 430, height: 932 },
+  { width: 932, height: 430 },
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+]
+const wording = {
+  fr: {
+    creature: 'Suzerain hobgobelin',
+    recruitAll: 'Tout recruter',
+    pending: 'Recrutement…',
+    receipt: 'Créatures recrutées',
+    question: 'Recruter toutes les créatures',
+    note: /^Consulte les créatures recrutées/,
+    traits: /sol.*corps à corps/,
+    close: 'Fermer',
+    price: /^Coût (total|unitaire)$/,
+    more: 'Augmenter la quantité',
+    empty: 'Aucune capacité spéciale.',
+  },
+  en: {
+    creature: 'Hobgoblin Overlord',
+    recruitAll: 'Recruit all',
+    pending: 'Recruiting…',
+    receipt: 'Recruited creatures',
+    question: 'Recruit all creatures',
+    note: /^Review the recruited creatures/,
+    traits: /ground.*melee/,
+    close: 'Close',
+    price: /^(Total|Unit) cost$/,
+    more: 'Increase quantity',
+    empty: 'No special abilities.',
+  },
 }
+const tiers = Array.from({ length: 8 }, (_empty, level) => level)
+const fallbackWait = 800
+
+function hallState(name, recruited = 0) {
+  const family = (level) => {
+    const count = 15 - level - recruited
+    const variant = (rank) => ({
+      id: level * 3 + rank,
+      level,
+      rank,
+      count,
+      built: true,
+      name,
+      cost: [1, 0, 0, 0, 0, 0, 70],
+      attack: 6,
+      defense: 4,
+      damageMin: 1,
+      damageMax: 2,
+      health: 5,
+      speed: 8,
+    })
+    return { level, count, variants: [0, 1, 2].map(variant) }
+  }
+  return {
+    mode: 'fort',
+    turn: true,
+    day: 1,
+    resources: [400, 400, 400, 400, 400, 400, 399500, 400],
+    armies: [],
+    fortFamilies: tiers.map(family),
+  }
+}
+
+async function checkHall(page, words, viewport, place) {
+  const detail = page.getByRole('region', { name: /recruitment|créature/i })
+  await settled(async () => {
+    const [title, price, more, action] = await boxesOf([
+      detail.getByRole('heading', { level: 3 }),
+      detail.getByLabel(words.price),
+      detail.getByRole('button', { name: words.more }),
+      detail.getByRole('button', { name: words.recruitAll }),
+    ])
+    const labels = await boxesOf(await detail.getByRole('term').all())
+    const values = await boxesOf(await detail.getByRole('definition').all())
+    expect(values).toHaveLength(5)
+    for (const [index, value] of values.entries()) {
+      expect(labels[index].bottom, place).toBeLessThanOrEqual(value.y + 1)
+      expect(value.bottom, place).toBeLessThanOrEqual(more.y + 1)
+    }
+    expect(title.bottom, place).toBeLessThanOrEqual(more.y + 1)
+    expect(price.bottom, place).toBeLessThanOrEqual(more.y + 1)
+    expect(more.bottom, place).toBeLessThanOrEqual(action.y + 1)
+    expect(action.bottom, place).toBeLessThanOrEqual(viewport.height + 1)
+    expectAcross(action, viewport, place)
+  }, place)
+}
+
+async function startBatch({ page, bridge }, words) {
+  await page.getByRole('button', { name: words.recruitAll }).tap()
+  await expect(
+    page.getByRole('heading', { name: words.question }),
+  ).toBeVisible()
+  const confirm = page.getByRole('button', { name: words.recruitAll })
+  const { left, top } = centre(await boxOf(confirm))
+  const pending = page.getByRole('button', { name: words.pending })
+  await sendsOnce(bridge, 53, async () => {
+    await confirm.tap()
+    await expect(pending).toBeDisabled()
+    await page.touchscreen.tap(left, top)
+    await page.mouse.click(left, top)
+  })
+  await expect(pending).toHaveAttribute('aria-busy', 'true')
+}
+
+async function closeReceipt({ page, bridge }, words) {
+  const receipt = page.getByRole('heading', { name: words.receipt })
+  await expect(receipt).toBeVisible()
+  await expectClass(
+    page.getByRole('article').first(),
+    'MuiPaper-root',
+    'The receipt uses the shared card',
+  )
+  await expect(page.getByText(words.note)).toBeVisible()
+  await page.getByRole('button', { name: words.close, exact: true }).tap()
+  await expect(receipt).toHaveCount(0)
+  const form = page.getByRole('button', { name: words.creature }).first()
+  await form.click({ trial: true })
+  assert.deepEqual(bridge.errors, [])
+}
+
+async function checkBatches(scene, words) {
+  for (const recruited of [1, 2, 3]) {
+    await startBatch(scene, words)
+    await scene.bridge.replace(hallState(words.creature, recruited))
+    await closeReceipt(scene, words)
+  }
+  await startBatch(scene, words)
+  await scene.page.clock.runFor(fallbackWait)
+  await expect(
+    scene.page.getByRole('heading', { name: words.question }),
+  ).toBeVisible()
+  await expect(
+    scene.page.getByRole('heading', { name: words.receipt }),
+  ).toHaveCount(0)
+  await closeReceipt(scene, words)
+}
+
+async function checkMeleeSheet(scene, words) {
+  const { page } = scene
+  const [family] = hallState(words.creature).fortFamilies
+  const creatureUnit = {
+    ...family.variants[0],
+    name: 'Hell Hound',
+    count: 2,
+    shooter: false,
+    nativeFlags: { flying: false },
+    description: '',
+    abilities: [],
+  }
+  const upgrade = {
+    id: 90,
+    name: 'Cerberus',
+    affordable: true,
+    cost: [0, 0, 0, 0, 0, 0, 90],
+  }
+  const state = {
+    ...hallState(words.creature),
+    mode: 'creature',
+    creatureUnit,
+    creatureUpgrades: [upgrade],
+  }
+  await show(scene, state)
+  await expect(page.getByText(words.traits)).toBeVisible()
+  await expect(page.getByText(words.empty)).toBeVisible()
+  await expect(page.getByText(/ × 2$/)).toBeVisible()
+  const abilities = ['No enemy retaliation.', 'Three-headed attack.']
+  const description = 'Description complete'
+  await show(scene, {
+    ...state,
+    creatureUnit: { ...creatureUnit, abilities, description },
+  })
+  const listed = page.getByRole('dialog').getByRole('listitem')
+  await expect(
+    listed.filter({ hasNot: page.getByRole('img') }).filter({
+      hasNotText: /^\d[\d\s,]*$/,
+    }),
+  ).toHaveCount(abilities.length)
+  await expect(page.getByText(description)).toHaveCount(1)
+}
+
+await eachLanguage(async (scene) => {
+  const { page, language } = scene
+  const words = wording[language]
+  await page.clock.install()
+  for (const viewport of viewports) {
+    const place = `${scene.place} ${viewport.width}x${viewport.height}`
+    await page.setViewportSize(viewport)
+    await show(scene, hallState(words.creature))
+    await checkHall(page, words, viewport, place)
+    await checkBatches(scene, words)
+    await checkMeleeSheet(scene, words)
+  }
+  console.log(`PASS ${scene.place}: 24 batch purchases and melee details`)
+})

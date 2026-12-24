@@ -1,4 +1,5 @@
-import {touchGeometry,sameTouchGeometry,isPointerClick} from './touch-geometry.mjs';
+import {touchGeometry,isPointerClick} from './touch-geometry.mjs';
+import {releasedOnSameButton} from './mobile-press.mjs';
 // Keep release and compatibility-click handling in one place for battle controls.
 // A layout change after release must never redirect the delayed click to a neighbor.
 export function protectBattleControls(root){
@@ -11,15 +12,15 @@ export function protectBattleControls(root){
   if(root.dataset.mode==='battle'&&event.isPrimary===false){cancel();consume(event);window.dispatchEvent(new Event('goonk-second-touch'));return;}
   const button=event.target.closest?.(selector);
   if(root.dataset.mode!=='battle'||!button||event.isPrimary===false||event.button>0){held=null;return;}
-  held={button,disabledAtStart:button.disabled,id:event.pointerId,x:event.clientX,y:event.clientY,context:context(),geometry:touchGeometry(button),rect:button.getBoundingClientRect()};consume(event);
+  held={button,disabledAtStart:button.disabled,id:event.pointerId,x:event.clientX,y:event.clientY,context:context(),geometry:touchGeometry(button)};consume(event);
   try{button.setPointerCapture(event.pointerId);}catch{}
  },true);
  root.addEventListener('pointerup',event=>{
   if(!held||event.pointerId!==held.id)return;
   const press=held;held=null;consume(event);
-  const b=press.button,r=b.getBoundingClientRect(),old=press.rect;
+  const b=press.button;
   try{if(b.hasPointerCapture(event.pointerId))b.releasePointerCapture(event.pointerId);}catch{}
-  if(!sameTouchGeometry(b,press.geometry)||!b.isConnected||press.disabledAtStart||b.disabled||press.context!==context()||Math.hypot(event.clientX-press.x,event.clientY-press.y)>12||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom||Math.abs(r.left-old.left)>2||Math.abs(r.top-old.top)>2)return;
+  if(press.disabledAtStart||press.context!==context()||Math.hypot(event.clientX-press.x,event.clientY-press.y)>12||!releasedOnSameButton(b,press.geometry,event))return;
   activating=true;try{b.click();}finally{activating=false;}
  },true);
  root.addEventListener('pointercancel',event=>{if(held?.id===event.pointerId){cancel();consume(event);}},true);

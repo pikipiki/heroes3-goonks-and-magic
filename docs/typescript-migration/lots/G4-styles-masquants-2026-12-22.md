@@ -772,3 +772,20 @@ Le lien de preuve de `creature-presentation.mjs` dans `wog-source-transitions.js
 Le vrai moteur a rejoué l’embuscade avec cette fiche dans [`source127`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51468083890) : rapport réussi, même témoin, seule l’ancienne empreinte était refusée. La preuve reprend ce run.
 
 GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ESLint. Le test de la règle le coupe pour relire le texte fourni ; la règle elle-même ne change pas.
+
+### 24 décembre 2026, 0 h 45 : la même tolérance pour les menus et la barre de combat
+
+- **Delta :** `web/menu-press.mjs` et `web/battle-controls.mjs` appellent `releasedOnSameButton`, exportée par `web/mobile-press.mjs`. Leurs boutons gardent l’appui s’ils bougent de 6 px au plus et sont refusés s’ils sont recouverts ou remplacés.
+- **Règle inchangée :** la carte, la vue double et les cases de combat gardent `sameTouchGeometry`.
+- **Tests :** `touch-drift.dom.test.mjs` applique les mêmes cas aux quatre protections, 75 au total ; 14 échouaient avant ce lot. Les trois modules sont à 100 %.
+- **Prochaine action :** reprendre les neuf parcours signalés dans `DEFAUTS-cartes-2026-12-23.md`.
+
+### 24 décembre 2026, matin : neuf parcours voisins repris
+
+- **Verdict :** huit essais étaient périmés, le neuvième passe avec ses arguments et tourne déjà dans la CI. Détail dans [la fiche des cartes](DEFAUTS-cartes-2026-12-23.md).
+- **Défaut corrigé :** à 320 px, l’achat d’une créature à plusieurs évolutions cachait la vitesse et presque toute la description. `web/recruitment-view.css` garde les cinq valeurs sur une ligne. L’essai échoue sans la correction.
+- **Essais :** huit parcours réécrits avec les actions du joueur, sur la base commune `shell-journey.mjs`. Trois groupes ajoutés à la CI : `creature-sheets`, `recruitment-sheets`, `battle-panels`.
+- **Références :** celles du lint, des scripts de page et des commentaires baissent.
+- **Validations locales :** les huit parcours et `stat-cards` sont verts dans Chromium et WebKit, en français et en anglais, de 35 à 165 s chacun sur Mac chargé. Vitest : 2365 réussis et les cinq échecs déjà connus sur ce Mac. Node : 982 réussis, 1 échec déjà connu (`ui-component-hook`).
+- **Reste :** la durée des trois groupes sous Linux n’est pas mesurée ; la suite visuelle `gameplay` change à 320 px.
+- **Prochaine action :** relire `quality/agent-parcours-20261224`, puis la qualifier avec le moteur 0.4.331.

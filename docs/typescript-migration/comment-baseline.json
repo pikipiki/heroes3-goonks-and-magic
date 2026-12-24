@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "0baeea77ea6d62764f62ab2c7b148685bf570d6e",
+  "sourceCommit": "5ff99e4696ebc562e03ac93c796485203039ea12",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 2373,
-    "comments": 1414,
-    "commentLines": 1628,
-    "fullCommentOnlyLines": 1605,
+    "comments": 1406,
+    "commentLines": 1620,
+    "fullCommentOnlyLines": 1597,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1605
+    "narrativeCandidateLines": 1597
   },
   "areas": {
     "docs": {
@@ -35,13 +35,13 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 24,
+      "files": 21,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 892,
+      "files": 893,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -53,10 +53,10 @@
       "narrativeCandidateLines": 393
     },
     "work/browser-tests": {
-      "files": 931,
-      "comments": 448,
-      "fullCommentOnlyLines": 477,
-      "narrativeCandidateLines": 477
+      "files": 933,
+      "comments": 440,
+      "fullCommentOnlyLines": 469,
+      "narrativeCandidateLines": 469
     }
   },
   "files": {
@@ -1919,13 +1919,6 @@
     "work/browser-tests/bank185-xp-firewall-case.mjs": {
       "b7381a6b5547ad78e7db182dc5b63a97529d19ee6b15ebc5920708883fb9b0e2": 1
     },
-    "work/browser-tests/battle-accessibility-e2e.mjs": {
-      "e2d249212fed151d37f936b0aaee719f6c2b405f13d583c4d7c90bae2aa7cb26": 1,
-      "047797ff914a5e1328433981cfeb3aeb2642e308e4400611f9338113aac7dafa": 1
-    },
-    "work/browser-tests/battle-commander-layout-e2e.mjs": {
-      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
-    },
     "work/browser-tests/battle-entry-memory-native-e2e.mjs": {
       "06ae0090db2b71269db4645d2b10b7e9cef338c7329660953f37ae4893409ec0": 1
     },
@@ -2024,9 +2017,6 @@
     },
     "work/browser-tests/construction-purchase-header-e2e.mjs": {
       "e7d3d1400d3958173b5ea180a2aed69458ddfc0a7e5eddb037837868ce972a81": 1
-    },
-    "work/browser-tests/creature-purchase-composition-e2e.mjs": {
-      "d748a295fc54c5956e5950eb0ad530be58a079eccd0afc10bfa628a2a5018968": 1
     },
     "work/browser-tests/duplicate-green-witness174-cases.mjs": {
       "8cbe0bee7fcca7317ea8cfda46437d71997734ee1779ab68f94e605d1378d18c": 1
@@ -2452,12 +2442,6 @@
       "3ba8e5b02ab5c0e3e922b1a78599d5c81ed7c7df636fada1211f867d3028cb07": 1,
       "ef358396aea0d7ff713c0f96c1fb31e486ce898acf7960046faf3f81764307ed": 1,
       "2a4f49b59ba5a5042e0e33693e39f4b194a55639985d4a135873c852b14cf13f": 1
-    },
-    "work/browser-tests/recruitment-screens-regression-e2e.mjs": {
-      "ebcbad07f5836e17a8e2daf663a39408600f1d54dfde1663dad574bce5309b43": 1,
-      "93cd6a11765896ca1a4b15a29900d0577dc0302e1005b0fb0781e58f08d0303b": 1,
-      "c60533b21aed9c305e82e4cb76334b509bcf2ea30b7864634d140e43485f9529": 1,
-      "c31060e97bdf53881011bdaa5cb796a08bb86f9be0e1014c583d2f49142733b0": 1
     },
     "work/browser-tests/registry-save-compatibility-cases.mjs": {
       "4447a8fea132271eb4b6f2824a17c8ca40d6657c3b951e62ce1d483170900958": 1

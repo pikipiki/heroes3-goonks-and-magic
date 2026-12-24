@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment online-rail choice-return tap-through offline-play)
+journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment online-rail choice-return tap-through creature-sheets recruitment-sheets battle-panels offline-play)
 
 browser() {
   node work/browser-tests/retry-browser-crash.mjs "work/browser-tests/$1.mjs"
@@ -28,6 +28,34 @@ stat_cards() {
   done
   for check in "${checks[@]}"; do wait "$check" || failed=1; done
   return "$failed"
+}
+
+creature_sheets() {
+  browser creature-upgrade-layout-e2e
+  browser creature-inspection-landscape-e2e
+  browser wog-specialist-layout-e2e
+}
+
+recruitment_sheets_in() {
+  export GOONK_UI_ENGINE="$1"
+  browser creature-purchase-composition-e2e
+  browser recruitment-screens-regression-e2e
+  browser recruitment-selection-scroll-e2e
+}
+
+recruitment_sheets() {
+  local checks=() check failed=0 engine
+  for engine in chromium webkit; do
+    recruitment_sheets_in "$engine" &
+    checks+=("$!")
+  done
+  for check in "${checks[@]}"; do wait "$check" || failed=1; done
+  return "$failed"
+}
+
+battle_panels() {
+  browser battle-accessibility-e2e
+  browser battle-commander-layout-e2e
 }
 
 run_all() {
@@ -63,6 +91,9 @@ case "$1" in
   online-rail) browser online-room-rail-e2e ;;
   choice-return) browser choice-return-e2e ;;
   tap-through) browser tap-through-e2e ;;
+  creature-sheets) creature_sheets ;;
+  recruitment-sheets) recruitment_sheets ;;
+  battle-panels) battle_panels ;;
   offline-play) offline_play ;;
   *)
     echo "Unknown journey: $1" >&2

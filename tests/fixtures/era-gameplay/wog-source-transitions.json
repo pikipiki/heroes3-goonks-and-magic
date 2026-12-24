@@ -1190,8 +1190,9 @@
     ]
   },
   "web/battle-controls.mjs": {
-    "current": "535f508fd7562b84a97e6950a65e62e4ffb520bdf09ad075e82bf37d9e30b33e",
+    "current": "d91e3c23ddb36bb871cf7b8d833a3c4e65dccb3737e6067e196b90d46721b3cb",
     "previous": [
+      "535f508fd7562b84a97e6950a65e62e4ffb520bdf09ad075e82bf37d9e30b33e",
       "aecd38714eb74f3f5cd7e47589d71fecb0cdfb88ab5d29f1449486de4ad00ee7",
       "cdb4196c976e231121b0e4e99a42a97bde69095c53a3a6a4541c70ed5f9a6bde"
     ]
@@ -1234,8 +1235,9 @@
     ]
   },
   "web/recruitment-view.css": {
-    "current": "c1a47f634224ffb619e504b6d35127fa10b906089b8d12639b2b5635fc9354ce",
+    "current": "92924a1bd0ed5756ae5b1ff29c7d56dc2b3fa0da32e2506ed4bbc8cf58993482",
     "previous": [
+      "c1a47f634224ffb619e504b6d35127fa10b906089b8d12639b2b5635fc9354ce",
       "024eb8db47273462888cd5a4ee652833c7f936cbe276ad8298b5aa1a431eb78f",
       "5570c634c1e79832c0cae9c8bbac9281018d78192554d1ee795b3b30c5074665",
       "cc97d1b4257faeb13cfc7fe9f86292797d892daf87fcc418ea6f4e4cca8ef4b6",
@@ -1402,8 +1404,9 @@
     ]
   },
   "web/mobile-press.mjs": {
-    "current": "0a497361795bd7cff7fae1915e92b2c991458c2bd2bf3a74b5598926b9fec81b",
+    "current": "f3c2fe1be2675b5d46ad81182bc5085a0c7ff9ffb446d4a6b67fb653ce1936a9",
     "previous": [
+      "0a497361795bd7cff7fae1915e92b2c991458c2bd2bf3a74b5598926b9fec81b",
       "3df3c5321b5e29b1c766c864ae0d2ae80a342189754efb234aa589b3c9d06b40",
       "485ba1a13b523a238e198362cb685e8130afed3c5000d9e925cfd447526c7ce1",
       "3ca1f2e5f3d1584bd9fc5d22cf8e36fb3fdd4b21c974ef2c0fdb9769d064f40e",
@@ -1493,6 +1496,12 @@
     "current": "b607f9f39d136e46d8ffd9f99059f0e9b7452a462d1fd373795d5fb2b720286e",
     "previous": [
       "6831b801b4e37a3451f6eda9ff4d25df06e679e87fed8c062007962329097a56"
+    ]
+  },
+  "web/menu-press.mjs": {
+    "current": "1211e3dee3901a415fe887f119eb03e30e4dfc60a567f6507ded8cad4916eb61",
+    "previous": [
+      "7e56122516a9c423e8f90d9ac31fb4632843c133b93c26e6dacb565975fadc87"
     ]
   }
 }

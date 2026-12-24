@@ -16,6 +16,7 @@ import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 afterEach(() => {
   document.body.innerHTML = ''
   document.head.innerHTML = ''
+  delete document.elementFromPoint
   delete window.Module
   delete window.goonkMobileActive
   vi.restoreAllMocks()
@@ -53,6 +54,7 @@ it('protects battle control release, guards layout shift and suppresses compatib
     throw new Error('unsupported')
   })
 
+  document.elementFromPoint = (left) => (left <= 90 ? button : document.body)
   let clicked = 0
   button.addEventListener('click', () => {
     clicked += 1
