@@ -1,8 +1,68 @@
-const masks=new WeakMap();
-// Cache a tinted alpha silhouette, then dilate it by a few screen pixels.
-export function paintBuildingOutline(ctx,picture,x,y,w,h,color='#ff453d',crop=null){
- let mask=masks.get(picture);if(!mask){mask=document.createElement('canvas');mask.width=picture.naturalWidth||picture.width;mask.height=picture.naturalHeight||picture.height;const c=mask.getContext('2d');c.drawImage(picture,0,0);c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,mask.width,mask.height);masks.set(picture,mask);}
- const draw=(image,dx=0,dy=0)=>{if(crop){const [sx,sy,sw,sh]=crop,iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;ctx.drawImage(image,sx*iw,sy*ih,sw*iw,sh*ih,x+dx,y+dy,w,h);}else ctx.drawImage(image,x+dx,y+dy,w,h);};
- for(const [dx,dy]of [[-3,0],[3,0],[0,-3],[0,3],[-2,-2],[2,-2],[-2,2],[2,2]])draw(mask,dx,dy);
- draw(picture);
+const outlineOffsets = [
+  [-3, 0],
+  [3, 0],
+  [0, -3],
+  [0, 3],
+  [-2, -2],
+  [2, -2],
+  [-2, 2],
+  [2, 2],
+]
+const masks = new WeakMap()
+function pictureSize(picture) {
+  const natural = 'naturalWidth' in picture ? picture : null
+  return [
+    natural?.naturalWidth || picture.width,
+    natural?.naturalHeight || picture.height,
+  ]
+}
+function tintedMask(picture, color) {
+  const known = masks.get(picture)
+  if (known) return known
+  const mask = document.createElement('canvas')
+  const [width, height] = pictureSize(picture)
+  mask.width = width
+  mask.height = height
+  const context = mask.getContext('2d')
+  if (!context) throw new TypeError('The outline mask has no 2D context.')
+  context.drawImage(picture, 0, 0)
+  context.globalCompositeOperation = 'source-in'
+  context.fillStyle = color
+  context.fillRect(0, 0, mask.width, mask.height)
+  masks.set(picture, mask)
+  return mask
+}
+export function paintBuildingOutline(
+  ctx,
+  picture,
+  left,
+  top,
+  width,
+  height,
+  color = '#ff453d',
+  crop = null,
+) {
+  const mask = tintedMask(picture, color)
+  const draw = (image, offsetX = 0, offsetY = 0) => {
+    const [sceneX, sceneY] = [left + offsetX, top + offsetY]
+    if (!crop) {
+      ctx.drawImage(image, sceneX, sceneY, width, height)
+      return
+    }
+    const [cropX, cropY, cropWidth, cropHeight] = crop
+    const [imageWidth, imageHeight] = pictureSize(image)
+    ctx.drawImage(
+      image,
+      cropX * imageWidth,
+      cropY * imageHeight,
+      cropWidth * imageWidth,
+      cropHeight * imageHeight,
+      sceneX,
+      sceneY,
+      width,
+      height,
+    )
+  }
+  for (const [offsetX, offsetY] of outlineOffsets) draw(mask, offsetX, offsetY)
+  draw(picture)
 }

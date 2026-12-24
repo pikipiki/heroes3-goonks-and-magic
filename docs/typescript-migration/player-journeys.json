@@ -3167,7 +3167,9 @@
       "code": [
         "web/battle-action.mjs",
         "web/battle-controls.mjs",
-        "web/battle-guidance.mjs"
+        "web/battle-guidance.mjs",
+        "web/battle-selection-marks.mjs",
+        "web/battle-target-marks.mjs"
       ],
       "success": {
         "proof": [
@@ -3322,7 +3324,7 @@
     {
       "name": "Attaquer ou défendre un château",
       "area": "Combat",
-      "code": ["web/battle-siege.mjs"],
+      "code": ["web/battle-siege.mjs", "web/battle-siege-gate.mjs"],
       "success": {
         "proof": [
           {

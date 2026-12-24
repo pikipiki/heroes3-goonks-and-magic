@@ -128,6 +128,13 @@ describe('battle-scene layout and painting', () => {
   });
 });
 
+it('refuses engine settings that are not an object', () => {
+  const writeFile = vi.fn();
+  const files = {readFile: () => 'null', writeFile};
+  expect(() => configureMobileBattle(files, true)).toThrow(TypeError);
+  expect(writeFile).not.toHaveBeenCalled();
+});
+
 describe('battle-floor occlusion and painting', () => {
   it('uses the base sprite rectangle when no tracked stack is available', () => {
     expect(battleSpriteOcclusion(undefined, [

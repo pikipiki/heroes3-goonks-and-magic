@@ -1,23 +1,54 @@
-import {paintBattleGrid,paintMovementRange} from './battle-scene.mjs';
-import {battleGuidance} from './battle-guidance.mjs';
-export function battleSpriteOcclusion(units,bounds){
- const boxes=[];
- for(const b of bounds||[]){
-  if(!(b.w>0&&b.h>0))continue;
-  const box={left:b.x-20,right:b.x+b.w+20,top:b.y-20,bottom:b.y+b.h+20};boxes.push(box);
-  const unit=(units||[]).find(u=>u.stackId===b.stackId);
-  if(unit&&Number.isFinite(b.renderX)&&Number.isFinite(b.renderY)){
-   const dx=unit.x-b.renderX,dy=unit.y-b.renderY;
-   boxes.push({left:box.left+dx,right:box.right+dx,top:box.top+dy,bottom:box.bottom+dy});
+import { paintBattleGrid, paintMovementRange } from './battle-scene.mjs'
+import { battleGuidance } from './battle-guidance.mjs'
+export function battleSpriteOcclusion(units, bounds) {
+  const boxes = []
+  for (const sprite of bounds || []) {
+    if (!(sprite.w > 0 && sprite.h > 0)) continue
+    const box = {
+      left: sprite.x - 20,
+      right: sprite.x + sprite.w + 20,
+      top: sprite.y - 20,
+      bottom: sprite.y + sprite.h + 20,
+    }
+    boxes.push(box)
+    const unit = (units || []).find(
+      (candidate) => candidate.stackId === sprite.stackId,
+    )
+    if (
+      unit &&
+      Number.isFinite(sprite.renderX) &&
+      Number.isFinite(sprite.renderY)
+    ) {
+      const offsetX = unit.x - Number(sprite.renderX)
+      const offsetY = unit.y - Number(sprite.renderY)
+      boxes.push({
+        left: box.left + offsetX,
+        right: box.right + offsetX,
+        top: box.top + offsetY,
+        bottom: box.bottom + offsetY,
+      })
+    }
   }
- }
- return boxes;
+  return boxes
 }
-export function paintBattleFloor(ctx,state,layout,bounds=globalThis.goonkBattleSpriteBounds){
- // Tactical ground marks are useful for choosing orders, not during playback.
- if(!Array.isArray(bounds)||!bounds.length||globalThis.goonkBattleSpriteBoundsComplete===false||!state.canAct||state.autoCombat||state.battleCamera?.active)return false;
- const units=state.battleUnits||[],boxes=battleSpriteOcclusion(units,bounds);
- paintBattleGrid(ctx,state.battleCells,layout,units,boxes);
- paintMovementRange(ctx,battleGuidance(state).cells,layout,units,boxes);
- return true;
+export function paintBattleFloor(
+  ctx,
+  state,
+  layout,
+  bounds = globalThis.goonkBattleSpriteBounds,
+) {
+  if (
+    !Array.isArray(bounds) ||
+    !bounds.length ||
+    globalThis.goonkBattleSpriteBoundsComplete === false ||
+    !state.canAct ||
+    state.autoCombat ||
+    state.battleCamera?.active
+  )
+    return false
+  const units = state.battleUnits || []
+  const boxes = battleSpriteOcclusion(units, bounds)
+  paintBattleGrid(ctx, state.battleCells, layout, units, boxes)
+  paintMovementRange(ctx, battleGuidance(state).cells, layout, units, boxes)
+  return true
 }

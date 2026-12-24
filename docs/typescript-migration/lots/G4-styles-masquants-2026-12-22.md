@@ -898,3 +898,24 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Échec :** « tavern army details » dans `51487333097`. Le parcours cherchait le nom seul, alors que la fiche affiche « Nom × N ».
 - **Correction :** il vérifie maintenant le nom et l’effectif. Les parcours Adibou et des améliorations gardent le nom seul, comme l’écran.
 - **Reste :** ce parcours est à confirmer par le contrôle complet, il n’a pas été rejoué sur le Mac.
+
+### 24 décembre 2026 : P04-f, dessin du combat
+
+- **Delta :** six modules ont une source `.mts`, dont `spell-targeting` et `mobile-layout`. Trois nouveaux modules servis allègent `battle-guidance` et `battle-siege`. La preuve native qui cite d’anciennes empreintes n’est lue par aucun contrôle ; elle reste inchangée, valable pour sa révision.
+- **Validations :** 319 388 comparaisons sans différence, couverture de 100 %. 1 414 défauts volontaires sur 1 419 sont détectés, les cinq autres ne changent aucun résultat. Images identiques dans Chromium et WebKit, en français et en anglais, en portrait et en paysage.
+- **Reste :** les modules autonomes (P04-g). Détails dans la [fiche P04-f/g](P04-fg-2026-12-24.md).
+- **Prochaine action :** convertir les modules autonomes sur la même branche.
+
+### 24 décembre 2026 : P04-g, modules autonomes
+
+- **Delta :** `root-size`, `image-outline`, `touch-geometry`, `battle-preferences`, `map-overview` et `autosave` ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
+- **Validations :** 106 029 comparaisons sans différence, couverture de 100 %. 324 défauts volontaires sur 338 sont détectés par les comparaisons, deux autres par les tests ajoutés, les douze derniers ne changent aucun résultat. 72 captures identiques sur 72 dans Chromium et WebKit.
+- **Reste :** `ui/scroll-anchor`, `hosting-bootstrap` et `download-fetch` restent en `.mjs`. Les raisons sont dans la [fiche P04-f/g](P04-fg-2026-12-24.md).
+- **Prochaine action :** relire la branche `quality/agent-p04-f-20261224`, puis la qualifier sur GitHub.
+
+### Quatrième lot, 24 décembre 2026
+
+- **Contenu :** P04-f et six modules autonomes, repris de `a1a88248` sur le troisième lot. 354 modules mesurés.
+- **Relecture :** anciens et nouveaux fichiers comparés, sans changement de comportement vu avec les données que le moteur et la page envoient.
+- **Laissés en `.mjs` :** `ui/scroll-anchor`, `hosting-bootstrap` et `download-fetch`, pour les raisons données dans la fiche P04-fg.
+- **Prochaine action :** contrôle complet avec le troisième lot si le deuxième passe.

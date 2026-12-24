@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "50f87257a93c4ff6dfab5df4feed37f2475deebe",
+  "sourceCommit": "0772604ab72f872e060a8daf81ed0f7a0c8353c1",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2444,
-    "comments": 1362,
-    "commentLines": 1576,
-    "fullCommentOnlyLines": 1553,
+    "files": 2476,
+    "comments": 1332,
+    "commentLines": 1546,
+    "fullCommentOnlyLines": 1523,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1553
+    "narrativeCandidateLines": 1523
   },
   "areas": {
     "docs": {
-      "files": 39,
+      "files": 52,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 58,
+      "files": 74,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 181,
-      "comments": 344,
-      "fullCommentOnlyLines": 349,
-      "narrativeCandidateLines": 349
+      "files": 184,
+      "comments": 314,
+      "fullCommentOnlyLines": 319,
+      "narrativeCandidateLines": 319
     },
     "work/browser-tests": {
       "files": 934,
@@ -1286,9 +1286,6 @@
       "3c4e48c6e10c44233f4d2f4f47789f7a419317a792c5911655ef4dcb7b8c9e53": 1,
       "fa840b762ab93fd7d98439e3ba8e3b94b704935f6268311f37cf0d897a34a264": 1
     },
-    "web/autosave.mjs": {
-      "3279ce506a5eeff37ad6cd1e9cbccc940fafd471c81f9042a3289f8de80fe46f": 1
-    },
     "web/battle-controls.mjs": {
       "d697b4cdd9aae8de53a6438b49f098a50109c046d0e7337a10c138ecba48f314": 1,
       "b2d11fe222365ec2f3816b7bb63d7e8d732ae4878f925d21014b2f3cf3465bc5": 1
@@ -1300,36 +1297,6 @@
       "3fb639a35833beda2c3e98e7e60c6faec8468a0816fed247834cbcc543ae0c91": 1,
       "22f65fe2e69968e8a30381b4bfeab44cd168ddeb1f7929e677037fd36290466a": 1,
       "72dbc8a88bbbf9cf80f34b2a9b84ee637e9bab547ccdbbb5da9c12afbccc5cb5": 1
-    },
-    "web/battle-floor.mjs": {
-      "9d61b283416c72ca2ac2db017c4e1d07aa7e982473aecf290396cd58f1202b89": 1
-    },
-    "web/battle-guidance.mjs": {
-      "2134b62c2f75c2cc37747d4dd50d4268a48b4a91c8a184f1556071e46d9a97c6": 1,
-      "c8c19f50fbf8e98e01bfb1a59e89d7b15e81331ec5bfa31e159abfe17d6c6a17": 1,
-      "18a2806131fb05e57bf5eb7058e63a977b7e0047bb4113fd5beeb9a88d4ee67c": 1
-    },
-    "web/battle-scene.mjs": {
-      "66e54fed3b0de6c5fab54a4b16743fe8bfbf1ffe1e63b011122410b6c6d9129f": 1
-    },
-    "web/battle-siege.mjs": {
-      "7779e03933901db27f27aa9d6d777ce89824737b9bea607ca533c76245602d61": 1,
-      "f5db7a60fd7d37f7879f1b7a43f37217c3f93bac72946a998439f5d53d78041a": 1,
-      "5ef0156c64edb0ac880b4e4a503ff62bcab9eff5ec3cc1577112b943f7b028dc": 1,
-      "dfc55f780d9f8c7986d9b9933bd823eb3dd9b85228b3135715f07243def11bb5": 1,
-      "520b78c4996ac4c45ae1633ff090820b72f309c373056fdcde09fe3452a92175": 1,
-      "72dc5e666a073cf9459243285011c09c31f6dd2b5f6378dadd20acba0368c1be": 1,
-      "99c4646f013a64c4bb397286adff04eceb12790ac53ec661ec4da4187fe81df9": 1,
-      "c86978eab362f9dff2d95cd6e4c2103919f741ff0bdd607d7caeda5a387a7066": 1,
-      "090aba6ab45a68d7eea0086b9665321d172a3a09b80188fe008e3f3ac0891c27": 1,
-      "ad8f2c3b4acd09183db0b361462060abca25991b01e513f031a438794525f71c": 1,
-      "1917f15d1d90ab05e2f0692d4e63bbe53d1e0a042b0484f4fd230d8ffc0dbb99": 1,
-      "b132222d56508de83c033bb32984011e0dd87ad0740a38cad132356afe83d686": 1,
-      "6817277c25362c026851da12d0c67d6e8c078dceebff3d0010117f90a56a9fc2": 1,
-      "6c656f9c4c2f005dda766eff398ea24ff1d523f591e1df5a436bf97a59570dcd": 1,
-      "48882ee1423ee8a1104d4ec7b1dbb32a618dacc5675ed4a4415116d5d40965f6": 1,
-      "d753cc33bc77975c678d644a4a044da1f286a6e0c12c2215ad253ad89551c633": 1,
-      "97891882e7912dab930c60b21f49ad785df1667fbb9b6b7bca139402390dfd91": 1
     },
     "web/battle-vertical.mjs": {
       "e4482763b985b1e7bc9d851f01d9b87d8d774eba0c53b533dcb44ba6997f3390": 1,
@@ -1485,9 +1452,6 @@
       "8929acf3526e7b819fc2d877119ab105f07b92a69aec649fdcb2d3040bd6fb76": 1,
       "650d10cbd8571d71c564315a2a922e340b6fc4ea5cead78dd68176883a54256f": 1
     },
-    "web/image-outline.mjs": {
-      "6f4c70333e171eb53deae4497cf3c0bc169bf040d791a93680700888003f9b2a": 1
-    },
     "web/install.mjs": {
       "d39c703a505627196d99367cc9c6c3e1734e5c6d7fd55f60070cbb63ad888ef8": 1
     },
@@ -1530,9 +1494,6 @@
       "3c13d92bfd1557b0d36475d88a5565d127f73db08b5ddbea45579b21b07bd7d4": 1,
       "f3f4698e5e51976a5630f1864639cfa146a33ddff8d8768a7ad20178af5a5599": 1,
       "fc365825f658d68aec3ee7c43f6a618145dc42ab960d17e119d1256475e8ea65": 1
-    },
-    "web/mobile-layout.mjs": {
-      "1ddbea848987bb6b893cad092978aad868f6e7956b6359b8466e97e7013c41da": 1
     },
     "web/mobile-press.mjs": {
       "b0f2018b94a879c1343b9ef14e02b607ac7747eaef44863ee9a45b0320b61d0a": 1,
@@ -1643,10 +1604,6 @@
       "e07f735bcde806daaad59eedb30157b1ae20d5878e414dff815ec01f8126a1cf": 1,
       "b0965628b2eb947018e21e4086e712ae36abfce5ffa393296048a84daa5009b4": 1
     },
-    "web/spell-targeting.mjs": {
-      "a9eb2e5b1519adb90198f45ea95e3e6b5e0832b46da71137efd748307b87cabc": 1,
-      "6795c5a5182eabf712c611b28c1f3ba22ea5c5aeb937b65e7e5ca531402a019e": 1
-    },
     "web/spellbook.mjs": {
       "a9c534a2d1c680a9dab180dc50c8509e880dc3c0851acd9c61edfa1030b59ec8": 1,
       "79555c678a715385cd51b427616d6234d0f9f87a33db4974179c163fe6e8744c": 1,
@@ -1671,11 +1628,6 @@
     },
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
-    },
-    "web/touch-geometry.mjs": {
-      "d13c67c964301be1d3b78a874c01fc7f6ee13ed4929371cef8bee9f6b2a24bb3": 1,
-      "0a824e3c37d5ff298cf0a8599cf9e2d7091b1341a696b9f92e99b23770d49777": 1,
-      "e260dc4f8759122b2e6f77e948a32b07f66897f336eceadcc495b2525bb35460": 1
     },
     "web/town-building-crops.mjs": {
       "eb2f9963ce95383709c4975f8a6cecc46d795a9c88bcd683bc2ff4a769daad54": 1

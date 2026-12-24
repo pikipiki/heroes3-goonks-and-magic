@@ -34,6 +34,15 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `battle-autocombat` : la commande 44 fixe un état explicite ; la répéter ne peut pas couper le combat automatique. L’intention du joueur survit à une indisponibilité passagère du moteur et à un état périmé.
 - `spell-schools` : ordre des onglets mobiles : Tous, Air, Terre, Feu, Eau. Identifiants natifs : ANY = −1, AIR = 0, FIRE = 1, EARTH = 2, WATER = 3.
 - `spell-scroll` : hors combat, le livre natif est paginé. Les pages sont réunies dans une seule liste ; la page native n’est rejointe qu’au lancement du sort.
+- `battle-scene` : l’image native du combat n’est jamais tournée, aplatie ni reconstruite à partir d’icônes de créatures.
+- `mobile-layout` : la zone de combat garde visibles la file d’initiative et toutes les rangées du terrain.
+- `battle-siege` et `battle-siege-gate` : les fortifications restent droites. L’état natif des murs décide des brèches, les tours natives gardent l’identité de la ville. Un pont détruit ou baissé se trouve du côté des assaillants.
+- `battle-guidance` : les cases accessibles viennent du moteur, qui connaît la tactique, la vitesse, les obstacles, les piles larges et les portes défendues. Le repère de la créature active reste à ses pieds.
+- `battle-floor` : les repères au sol ne servent qu’à choisir un ordre. Ils sont absents pendant une animation et en combat automatique.
+- `spell-targeting` : annuler d’abord le sort dans le combat natif, puis attendre l’état qui fait autorité. Ne jamais envoyer un ordre de créature ou d’équipe tant que le moteur vise encore un sort.
+- `image-outline` : la silhouette teintée est gardée en mémoire par image, puis étendue de quelques pixels d’écran.
+- `touch-geometry` : les mesures sont en pixels CSS. Elles ne suivent ni la résolution du canvas ni l’orientation précédente. Safari peut annoncer `detail = 0` pour un clic tactile : seule une paire d’appuis complète active un contrôle au doigt, et un clic du clavier reste valable.
+- `autosave` : la sauvegarde demandée quand la page passe en arrière-plan est faite au mieux. Le cycle de dix secondes reste la référence.
 
 ## Hors de ce lot
 

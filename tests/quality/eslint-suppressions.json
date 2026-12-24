@@ -3352,14 +3352,6 @@
       "count": 9
     }
   },
-  "web/autosave.mjs": {
-    "id-length": {
-      "count": 4
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "web/battle-controls.mjs": {
     "id-length": {
       "count": 2
@@ -3373,35 +3365,6 @@
   "web/battle-dual-view.mjs": {
     "id-length": {
       "count": 12
-    }
-  },
-  "web/battle-floor.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
-  "web/battle-guidance.mjs": {
-    "id-length": {
-      "count": 26
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 12
-    }
-  },
-  "web/battle-scene.mjs": {
-    "id-length": {
-      "count": 23
-    }
-  },
-  "web/battle-siege.mjs": {
-    "id-length": {
-      "count": 40
-    },
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "web/battle-vertical.mjs": {
@@ -3610,11 +3573,6 @@
       "count": 14
     }
   },
-  "web/image-outline.mjs": {
-    "id-length": {
-      "count": 15
-    }
-  },
   "web/install.mjs": {
     "id-length": {
       "count": 1
@@ -3659,11 +3617,6 @@
       "count": 1
     }
   },
-  "web/map-overview.mjs": {
-    "id-length": {
-      "count": 18
-    }
-  },
   "web/map-settings.mjs": {
     "id-length": {
       "count": 3
@@ -3691,11 +3644,6 @@
   "web/mithril-enhancements.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/mobile-layout.mjs": {
-    "id-length": {
-      "count": 10
     }
   },
   "web/mobile-render.mjs": {
@@ -3833,11 +3781,6 @@
   "web/thieves-guild-view.mjs": {
     "id-length": {
       "count": 4
-    }
-  },
-  "web/touch-geometry.mjs": {
-    "id-length": {
-      "count": 5
     }
   },
   "web/town-building-menu.mjs": {

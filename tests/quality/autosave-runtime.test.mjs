@@ -100,3 +100,25 @@ it('installs window, interval and visibility listeners', () => {
   expect(command).toHaveBeenCalled();
   expect(dispatched.length).toBeGreaterThan(0);
 });
+
+it.each([
+  ['goonk-autosave-accepted', {id: '1', accepted: false}],
+  ['goonk-autosave-accepted', {id: 1}],
+  ['goonk-save-persisted', null],
+  ['goonk-save-persisted', {ok: true}],
+  ['goonk-save-persisted', {path: '/goonk-auto.vsgm1'}],
+  ['goonk-save-persisted', {path: '/goonk-auto.vsgm1', ok: false, error: 5}],
+  ['goonk-save-persisted', undefined],
+])('keeps the running save after an unreadable %s answer', (type, detail) => {
+  vi.useFakeTimers();
+  const page = new EventTarget();
+  vi.stubGlobal('window', page);
+  vi.stubGlobal('document', new EventTarget());
+  installAutosave();
+  const send = (name, value) => page.dispatchEvent(new CustomEvent(name, {detail: value}));
+  send('goonk-state', {mode: 'map', autosaveAllowed: true});
+  send('goonk-save-now');
+  page.dispatchEvent(new Event(type));
+  send(type, detail);
+  expect(page.goonkAutosaveStatus.phase).toBe('saving');
+});
