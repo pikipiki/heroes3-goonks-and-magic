@@ -1020,3 +1020,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations locales :** types et inventaire verts. Vitest : 2 422 tests réussis et 2 échecs déjà connus sur ce Mac.
 - **Reste :** contrôle complet avec le vrai moteur. `web/town-building-menu.mjs` garde une attente fragile à la ligne 377 ; la corriger demande de rejouer la preuve `source127`. Les trois outils adaptés hors CI n’ont pas été rejoués.
 - **Prochaine action :** lire le contrôle complet, puis publier.
+
+### 24 décembre 2026 : P04-k, langue, appuis tactiles et vues partagées
+
+- **Delta :** `town-building-menu` garde en mémoire son attente de 1 600 ms, avec un test qui échoue sur l’ancien code.
+- **Validations :** tests du menu de construction verts.
+- **Reste :** l’empreinte de `web/town-building-menu.mjs` dans `wog-source-transitions.json`, à mettre à jour après relecture et avec le vrai moteur. Détails dans la [fiche P04-k](P04-k-2026-12-24.md).
+- **Prochaine action :** convertir les modules de langue, d’appuis et de vues partagées sur la même branche.

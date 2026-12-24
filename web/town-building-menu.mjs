@@ -7,6 +7,7 @@ import {creaturePortrait} from './creature-portraits.mjs';
 import {buildReason} from './mobile-layout.mjs';
 import {resourceDescriptors, resourceIconURL} from './resources.mjs';
 import {townBuildingCardImage} from './town-portrait.mjs';
+import {startWait} from './timed-wait.mjs';
 
 const tr=(en,fr)=>getLanguage()==='fr'?fr:en;
 const categoryLabels={Magie:'Magic','Défenses':'Defenses','Économie':'Economy','Recrutement':'Recruitment','Spéciaux':'Special'};
@@ -372,10 +373,9 @@ export function createTownBuildingMenu({body, getState, asset, canOpen, openShee
     pending = request;
     const entries = warm(state);
     if (entries.some(entry => !entry.ready)) {
-      await Promise.race([
-        Promise.all(entries.map(entry => entry.done)),
-        new Promise(resolve => AbortSignal.timeout(1600).addEventListener('abort', resolve, {once: true})),
-      ]);
+      const limit = startWait(1600);
+      await Promise.race([Promise.all(entries.map(entry => entry.done)), limit.finished]);
+      limit.cancel();
     }
     if (pending !== request) return;
     pending = null;
