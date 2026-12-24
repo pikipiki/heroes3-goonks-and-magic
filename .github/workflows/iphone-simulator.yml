@@ -16,13 +16,20 @@ jobs:
   safari:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           sparse-checkout: work/browser-tests/iphone-simulator.mjs
           sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install the system touch driver
+        run: |
+          npm install --global --ignore-scripts appium@4.1.0
+          appium driver install xcuitest@13.13.1
       - name: Start one iPhone
         run: |
           xcrun simctl list devices available | grep iPhone
@@ -32,15 +39,14 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
       - name: Play the published game in Safari
         run: |
-          sudo safaridriver --enable
-          until xcrun simctl openurl "$SIMULATOR_UDID" https://pikipiki.github.io/; do :; done
-          until xcrun simctl spawn "$SIMULATOR_UDID" launchctl list | grep -q com.apple.mobilesafari; do :; done
-          safaridriver --port 4723 &
+          appium --port 4723 --log-level error:debug --log "$RUNNER_TEMP/appium.log" &
           until curl -s http://127.0.0.1:4723/status > /dev/null; do :; done
           node work/browser-tests/iphone-simulator.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: iphone-report
-          path: iphone-report
+          path: |
+            iphone-report
+            ${{ runner.temp }}/appium.log
           retention-days: 7
