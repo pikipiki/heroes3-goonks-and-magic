@@ -2,6 +2,7 @@ import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CampaignModule } from './campaign-dialog-form.mjs'
 import type { SyncResult } from './asset-cache.mjs'
+import type { DialogRect } from './dialog-state.mjs'
 import type { FortificationPiece } from './battle-siege.mjs'
 import type { TemporaryBoot } from './boot-screen.mjs'
 import type { MenuState } from './game-menu-model.mjs'
@@ -86,6 +87,10 @@ declare global {
   var goonkAssetsReady: Promise<SyncResult | TemporaryInstall> | undefined
   var goonkCacheStats: SyncResult | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined
+  var goonkCreaturePreviewAtlas: CanvasImageSource | undefined
+  var goonkCreaturePreviewRects:
+    ReadonlyMap<string | number, DialogRect> | undefined
+  var goonkVisitedObjectAtlas: HTMLCanvasElement | undefined
   var goonkEngineProgress:
     { readonly loaded: number; readonly total: number } | undefined
   var goonkEngineStartupError: unknown

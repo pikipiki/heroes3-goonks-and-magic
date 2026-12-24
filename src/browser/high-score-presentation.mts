@@ -1,7 +1,7 @@
 export interface HighScore {
   readonly name?: string
   readonly playerName?: string
-  readonly queryId?: number
+  readonly queryId: number
   readonly won?: boolean
   readonly campaign?: boolean
   readonly unranked?: boolean
@@ -12,7 +12,7 @@ export interface HighScore {
 
 export interface HighScoreDialog {
   readonly kind: 'extended'
-  readonly queryId: number | undefined
+  readonly queryId: number
   readonly inputLabel: string
   readonly draft: { readonly text: string; readonly selection: number }
   readonly canCancel: boolean
@@ -21,7 +21,7 @@ export interface HighScoreDialog {
 
 export interface HighScorePresentation {
   readonly title: string
-  readonly queryId: number | undefined
+  readonly queryId: number
   readonly lines: readonly string[]
   readonly scriptDialog?: HighScoreDialog
 }

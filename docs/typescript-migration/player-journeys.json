@@ -950,7 +950,12 @@
     {
       "name": "Répondre aux dialogues d’une campagne",
       "area": "Campagnes",
-      "code": ["web/campaign-dialog-form.mjs", "web/dialog-presentation.mjs"],
+      "code": [
+        "web/campaign-dialog-form.mjs",
+        "web/dialog-presentation.mjs",
+        "web/dialog-session.mjs",
+        "web/dialog-panel.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1302,6 +1307,7 @@
       "area": "Menu du jeu et réglages",
       "code": [
         "web/game-menu-settings.mjs",
+        "web/game-menu-storage.mjs",
         "web/i18n.mjs",
         "web/locale-state.mjs"
       ],
@@ -1729,6 +1735,12 @@
       "area": "Carte d’aventure",
       "code": [
         "web/dialog-presentation.mjs",
+        "web/dialog-content.mjs",
+        "web/dialog-labels.mjs",
+        "web/dialog-painter.mjs",
+        "web/dialog-panel.mjs",
+        "web/dialog-session.mjs",
+        "web/dialog-state.mjs",
         "web/native-dialog.mjs",
         "web/game-text.mjs"
       ],

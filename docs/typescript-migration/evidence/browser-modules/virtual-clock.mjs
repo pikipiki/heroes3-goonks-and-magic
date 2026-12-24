@@ -22,7 +22,7 @@ export function stubGlobals(values) {
   }
 }
 
-export function createClock() {
+export function createClock({ rounds = 1 } = {}) {
   const clock = { now: 0 }
   let queue = []
   let last = 0
@@ -36,9 +36,11 @@ export function createClock() {
     plan(duration, () => controller.abort(reason))
     return controller.signal
   }
+  const isDue = (end) => queue.some(({ due }) => due <= end)
   async function runUntil(end) {
     for (;;) {
       await settle()
+      for (let round = 1; round < rounds && !isDue(end); round++) await settle()
       queue.sort((one, two) => one.due - two.due || one.order - two.order)
       if (!queue.length || queue[0].due > end) break
       const { due, action } = queue.shift()

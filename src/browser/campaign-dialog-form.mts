@@ -1,3 +1,4 @@
+import type { DialogRect } from './dialog-state.mjs'
 import {
   campaignMediaPicture,
   type CampaignPicture,
@@ -20,7 +21,7 @@ interface CampaignChoice {
 }
 
 interface FramedPicture extends CampaignPicture {
-  readonly rect?: unknown
+  readonly rect?: DialogRect
 }
 
 export interface CampaignDialogModel {
@@ -38,7 +39,7 @@ export interface CampaignDialogModel {
 
 export interface CampaignIcon {
   readonly canvas: HTMLCanvasElement
-  readonly rect: unknown
+  readonly rect: DialogRect | undefined
 }
 
 interface FormOptions {
@@ -90,7 +91,7 @@ export function campaignDialogDraft(model: CampaignDialogModel): CampaignDraft {
   }
 }
 
-function addIcon(icons: CampaignIcon[], rect: unknown) {
+function addIcon(icons: CampaignIcon[], rect: DialogRect | undefined) {
   const canvas = document.createElement('canvas')
   canvas.width = iconSize
   canvas.height = iconSize

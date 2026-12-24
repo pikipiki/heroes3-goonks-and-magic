@@ -1,0 +1,194 @@
+import {
+  cancelLabel,
+  confirmLabel,
+  dialogLines,
+  dialogTitle,
+  gameText,
+} from './dialog-labels.mjs'
+import { isCommander, isSummary, localized } from './dialog-state.mjs'
+import {
+  commanderChoiceMarkup,
+  createUIElement,
+  creatureStatsMarkup,
+  renderMarkup,
+} from './ui/material-components.mjs'
+export const showsTree = ({ treeOpen, data }) =>
+  treeOpen && !!data.commanderTree
+export const showsPicker = ({ state, data, treeOpen }) =>
+  isCommander(state) && !!data.choices?.length && !treeOpen
+function createCanvas(width, height, className) {
+  const canvas = document.createElement('canvas')
+  if (className) canvas.className = className
+  canvas.width = width
+  canvas.height = height
+  return canvas
+}
+function createParagraph(text) {
+  const paragraph = document.createElement('p')
+  paragraph.textContent = text
+  return paragraph
+}
+function createButton(note, label) {
+  const button = createUIElement('button')
+  button.type = 'button'
+  button.dataset[note] = ''
+  button.textContent = label
+  return button
+}
+function createChoice({ data, inspect }, choice, index) {
+  const summary = isSummary(data)
+  const inspectable = choice.inspectable || (summary && !!choice.description)
+  const item = createUIElement(
+    choice.selectable || inspectable ? 'button' : 'article',
+  )
+  item.className = 'dialog-choice'
+  if (item instanceof HTMLButtonElement) item.type = 'button'
+  if (choice.selectable) {
+    item.dataset['dialogChoice'] = String(index)
+    item.setAttribute('aria-pressed', String(!!choice.selected))
+  }
+  if (inspectable) {
+    item.dataset['dialogInfo'] = String(index)
+    item.setAttribute('aria-controls', 'dialog-choice-description')
+    item.title = summary
+      ? localized(
+          'Read this artifact’s effects',
+          'Lire les effets de cet artefact',
+        )
+      : localized(
+          'Read this skill description',
+          'Lire la description de cette compétence',
+        )
+    item.setAttribute('aria-pressed', String(index === inspect))
+  }
+  const canvas = createCanvas(96, 96)
+  canvas.setAttribute('aria-hidden', 'true')
+  const label = document.createElement('strong')
+  label.textContent = gameText(choice.label) || 'Reward'
+  item.append(canvas, label)
+  return { item, canvas }
+}
+export function createChoices(view, icons) {
+  const { state, data, inspect } = view
+  const { choices = [] } = data
+  const list = document.createElement('div')
+  list.className = 'dialog-choices'
+  if (showsPicker(view)) {
+    const selected =
+      state.dialogKind === 'commander'
+        ? inspect
+        : choices.findIndex((choice) => choice.selected)
+    renderMarkup(list, commanderChoiceMarkup(choices, selected))
+    return list
+  }
+  for (const [index, choice] of choices.entries()) {
+    const { item, canvas } = createChoice(view, choice, index)
+    list.append(item)
+    icons.push({ canvas, rect: choice.rect })
+  }
+  return list
+}
+export function createHeader({ state, data, treeOpen }) {
+  const header = document.createElement('header')
+  const title = document.createElement('h2')
+  title.id = 'dialog-presentation-title'
+  title.textContent = dialogTitle(state, data) ?? null
+  header.append(title)
+  if (data.commanderTree) {
+    const label = treeOpen
+      ? localized('Back', 'Retour')
+      : localized('Specialization tree', 'Arbre de spécialisation')
+    const toggle = createButton('commanderTree', label)
+    toggle.classList.add(treeOpen ? 'back-button' : 'primary')
+    toggle.setAttribute('aria-pressed', String(treeOpen))
+    header.append(toggle)
+  }
+  return header
+}
+function createSummary(unit) {
+  const summary = document.createElement('section')
+  summary.className = 'commander-summary'
+  const preview = createCanvas(192, 240, 'commander-preview')
+  preview.setAttribute('aria-label', unit.name)
+  const name = document.createElement('h3')
+  name.textContent = gameText(unit.name)
+  const speed = document.createElement('small')
+  speed.className = 'commander-speed'
+  speed.textContent = `➟ ${unit.speed}`
+  speed.setAttribute('aria-label', `Speed: ${unit.speed}`)
+  name.append(speed)
+  const stats = document.createElement('div')
+  renderMarkup(
+    stats,
+    creatureStatsMarkup(unit, {
+      fields: ['attack', 'defense', 'damage', 'health'],
+      compact: true,
+      className: 'commander-facts',
+    }),
+  )
+  stats.style.display = 'contents'
+  summary.append(preview, name, stats)
+  return summary
+}
+function createDescription(view) {
+  const { state, data, inspect } = view
+  const { choices = [] } = data
+  const inspected = state.dialogKind === 'commander' || isSummary(data)
+  const chosen = inspected
+    ? choices[inspect]
+    : choices.find(({ selected }) => selected)
+  if (!chosen?.description && !showsPicker(view)) return []
+  const description = createParagraph(
+    gameText(chosen?.description) ||
+      localized(
+        'Choose a skill to read its effects.',
+        'Choisis une compétence pour lire ses effets.',
+      ),
+  )
+  description.className = 'dialog-choice-description'
+  description.id = 'dialog-choice-description'
+  description.setAttribute('aria-live', 'polite')
+  return [description]
+}
+function createObjectPicture({ visitedObject, scriptDialog }) {
+  if (!visitedObject || scriptDialog?.kind === 'bitmap') return []
+  const picture = createCanvas(192, 160, 'visited-object-art')
+  picture.setAttribute('aria-label', visitedObject)
+  return [picture]
+}
+export function createCopy(view) {
+  const { state, data } = view
+  const content = document.createElement('div')
+  content.className = 'dialog-copy'
+  if (data.unit) content.append(createSummary(data.unit))
+  content.append(
+    ...createObjectPicture(data),
+    ...dialogLines(state, data).map(createParagraph),
+    ...createDescription(view),
+  )
+  return content
+}
+export const createMissingResources = () =>
+  createParagraph(
+    localized('Not enough resources.', 'Ressources insuffisantes.'),
+  )
+export function createActions(view) {
+  const { state, data, treeOpen } = view
+  const { dialogKind } = state
+  const commander = dialogKind === 'commander'
+  const actions = document.createElement('footer')
+  const confirm = createUIElement('button')
+  confirm.type = 'button'
+  confirm.className = 'primary'
+  confirm.dataset['dialogConfirm'] = ''
+  confirm.textContent = confirmLabel(state, data, showsTree(view))
+  confirm.disabled = dialogKind === 'shipyard' && !!data.confirmDisabled
+  actions.append(confirm)
+  if (commander && !treeOpen)
+    actions.append(createButton('dialogClassic', 'Classic view'))
+  const { scriptDialog } = data
+  const canCancel = scriptDialog ? scriptDialog.canCancel : data.cancel
+  if (canCancel && !commander)
+    actions.append(createButton('dialogCancel', cancelLabel(state, data)))
+  return actions
+}

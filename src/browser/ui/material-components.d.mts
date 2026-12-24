@@ -1,6 +1,8 @@
 import type { RadarModel } from './radar-runtime.mjs'
 
 export * from './components.mjs'
+export { commanderChoiceMarkup } from './commander-skill.mjs'
+export { creatureStatsMarkup } from './data-display.mjs'
 
 export interface MaterialField {
   readonly element: HTMLElement

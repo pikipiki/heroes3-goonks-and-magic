@@ -199,6 +199,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/dialog-presentation.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/download-fetch.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -769,6 +774,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/native-dialog-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/opfs-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
@@ -1297,9 +1307,51 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/dialog-content.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-labels.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/dialog-opener.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-panels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-painter.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-presentation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5933,8 +5985,43 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/dialog-content.mjs": {
+    "evidence": "src/browser/dialog-content.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-labels.mjs": {
+    "evidence": "src/browser/dialog-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/dialog-opener.mjs": {
     "evidence": "src/browser/dialog-opener.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-painter.mjs": {
+    "evidence": "src/browser/dialog-painter.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-panel.mjs": {
+    "evidence": "src/browser/dialog-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-presentation.mjs": {
+    "evidence": "src/browser/dialog-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-session.mjs": {
+    "evidence": "src/browser/dialog-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-state.mjs": {
+    "evidence": "src/browser/dialog-state.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -27,7 +27,7 @@ interface CommanderAbility {
   readonly selectable?: boolean
 }
 
-interface CommanderTree {
+export interface CommanderTree {
   readonly skills: readonly CommanderSkill[]
   readonly abilities: readonly CommanderAbility[]
   readonly maxRank: number

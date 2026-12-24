@@ -101,6 +101,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `battle-dual-view` : la caméra de suivi garde les dimensions natives, soit une case d’au moins 44 pixels CSS de large. Elle s’éloigne tout de suite quand un tir commence : une transition ne doit jamais couper le tireur ni la cible, même si la caméra bougeait encore. Sa place reste réservée sur une grande tablette en portrait. Une créature touchée se reconnaît au centre de son image, pas à ses pieds, pour distinguer deux rangées voisines.
 - `rail-chrome` : une seule sortie, à côté des ressources du royaume. La commande native reste sur son écran d’origine, donc reconstruire un panneau ne laisse jamais un ancien bouton actif.
 - `modal-boundary` : quand MUI déplace un panneau dans son dialogue, l’emplacement d’origine reste son parent logique. MUI seul gère le fond, le piège du focus, son retour et l’empilement des dialogues.
+- `dialog-presentation` : les décisions restent dans le moteur. Le dialogue DOM présente les composants natifs et envoie les appuis à leurs coordonnées logiques du moment. La dernière fenêtre de récompense suit le dernier paquet d’état du script : une attente de 120 ms évite de montrer la carte entre les deux. Le texte et le défilement restent en place pendant le trajet d’une réponse. MUI possède les contrôles, et la copie de l’image native garde les canvas réellement affichés. Le défilement est rendu une fois l’en-tête et les actions MUI à leur taille finale, sinon l’ancrage du navigateur le décale.
 
 ## Hors de ce lot
 
