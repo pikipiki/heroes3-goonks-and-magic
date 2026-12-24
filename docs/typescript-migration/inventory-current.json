@@ -4,6 +4,26 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/cheat-codes.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-text.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/high-score-presentation.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/menu-launch.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/native-dialog.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -11,6 +31,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/runtime-manifest.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scenario-details.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/setup-choice-icons.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -132,6 +162,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/cheat-codes.mts": {
+    "control": "emitted",
+    "evidence": "tests/cheat-codes.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-text.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-text.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/high-score-presentation.mts": {
+    "control": "emitted",
+    "evidence": "tests/high-score-presentation.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/menu-launch.mts": {
+    "control": "emitted",
+    "evidence": "tests/menu-launch.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/native-dialog.test.mjs",
@@ -141,6 +195,18 @@
   "src/browser/runtime-manifest.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-manifest.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-details.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/setup-choice-icons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/visual-helpers.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3260,6 +3326,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/cheat-codes.mjs": {
+    "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/coi-serviceworker.js": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées",
     "owner": "distribution",
@@ -3276,6 +3347,16 @@
     "evidence": "web/creature-presentation.mjs:11 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/game-text.mjs": {
+    "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/high-score-presentation.mjs": {
+    "evidence": "src/browser/high-score-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/hill-fort-bridge.mjs": {
     "control": "vitest",
@@ -3294,6 +3375,11 @@
     "evidence": "web/marketplace.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/menu-launch.mjs": {
+    "evidence": "src/browser/menu-launch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/native-dialog.mjs": {
     "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
@@ -3317,11 +3403,21 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/scenario-details.mjs": {
+    "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/scene-controls.mjs": {
     "control": "vitest",
     "evidence": "web/mobile.mjs (import); tests/quality/scene-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "web/setup-choice-icons.mjs": {
+    "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
   },
   "web/ui/components.mjs": {
     "control": "facade",

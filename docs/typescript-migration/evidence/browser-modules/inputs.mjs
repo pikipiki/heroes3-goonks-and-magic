@@ -24,7 +24,10 @@ export function createRandom(seed) {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
     return Math.floor((state / 4294967296) * limit)
   }
-  return { next, pick: (values) => values[next(values.length)] }
+  const pick = (values) => values[next(values.length)]
+  const text = (alphabet, limit) =>
+    Array.from({ length: next(limit + 1) }, () => pick(alphabet)).join('')
+  return { next, pick, text }
 }
 
 export function* combinations(fields) {
@@ -42,3 +45,33 @@ export function sample(fields, random) {
     if (random.next(5)) record[name] = random.pick(values)
   return record
 }
+
+export class StubImage {
+  static requested = []
+  static decoded = 0
+  set src(value) {
+    StubImage.requested.push(value)
+    queueMicrotask(() =>
+      StubImage.requested.length % 3
+        ? this.onload?.()
+        : this.onerror?.('failed'),
+    )
+  }
+  decode() {
+    return StubImage.decoded++ % 2
+      ? Promise.reject(new Error('decode'))
+      : Promise.resolve('decoded')
+  }
+}
+
+export const warmingCase = (name) => [
+  name,
+  async (module) => {
+    StubImage.requested = []
+    StubImage.decoded = 0
+    globalThis.Image = StubImage
+    const first = module[name]()
+    const results = await first
+    return [first === module[name](), results, StubImage.requested]
+  },
+]

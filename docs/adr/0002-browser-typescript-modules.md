@@ -17,6 +17,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `native-dialog` : la position de l’icône native est respectée, avec une zone tactile d’au moins 44 px. Les coordonnées sont des points logiques du jeu, sans lien avec la résolution de l’image.
 - `army-transfer` : un transfert groupé préserve la destination, réunit les créatures identiques et laisse une créature au héros source quand tout le reste tient.
 - `runtime-manifest` : le nom du moteur contient son empreinte. Les données doivent viser ce même moteur.
+- `cheat-codes` : les identifiants suivent, dans le même ordre, la liste autorisée par `client/MobileBridge.cpp`.
+- `game-text` : Heroes III entoure d’accolades les mots à mettre en valeur. Elles ne s’affichent pas.
+- `setup-choice-icons` : les gemmes sont intégrées au module et décodées une seule fois à l’ouverture du salon. Le bouton radio de MUI reste le vrai contrôle.
 
 ## Hors de ce lot
 

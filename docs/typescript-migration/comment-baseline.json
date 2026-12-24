@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "0baeea77ea6d62764f62ab2c7b148685bf570d6e",
+  "sourceCommit": "476d04adb26d6ac8bedd75043c98cff068fe0228",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2373,
-    "comments": 1414,
-    "commentLines": 1628,
-    "fullCommentOnlyLines": 1605,
+    "files": 2395,
+    "comments": 1410,
+    "commentLines": 1624,
+    "fullCommentOnlyLines": 1601,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1605
+    "narrativeCandidateLines": 1601
   },
   "areas": {
     "docs": {
-      "files": 12,
+      "files": 18,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 24,
+      "files": 38,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 892,
+      "files": 894,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 177,
-      "comments": 388,
-      "fullCommentOnlyLines": 393,
-      "narrativeCandidateLines": 393
+      "comments": 384,
+      "fullCommentOnlyLines": 389,
+      "narrativeCandidateLines": 389
     },
     "work/browser-tests": {
       "files": 931,
@@ -1367,9 +1367,6 @@
     "web/castle-hd-portraits-data.mjs": {
       "6dc6865c3dedbf2417d85194a2ddb0d52af062d14185a2cd8f999e0f1745ed96": 1
     },
-    "web/cheat-codes.mjs": {
-      "8e38c7b351bc0ae7d7d761947bedde2e41cf1079f55670922f40ba40b249483a": 1
-    },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
       "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
@@ -1472,9 +1469,6 @@
       "8604e7da4b3bd2270b14d033e47f60b119373ba3197c910458b08b5f632a6a3e": 1,
       "6a2f8def7511e962879d8c6150852be9bada0789cc76dfdcdd4de064f8ba6afc": 1,
       "3f978cb500b3a37cba171a3beff80e2317c6b475ec8e6f4034fd2705696ab690": 1
-    },
-    "web/game-text.mjs": {
-      "ffaa26134fabe60c485b8ecf21728d5f08caaf2f086f007c954317225c17df1c": 1
     },
     "web/goonk-hd-portraits-data.mjs": {
       "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
@@ -1681,10 +1675,6 @@
       "2a9f65453a6f98a5c9e317a68c57ffde8d0ca088ab7d0e86160b8023d3e97f04": 1,
       "46fbba31bc8cc52dc523913347e06048917fa7bc325b8a2138ba2fcfc1270e35": 1,
       "9275edd3b0ae753247dd107bd7ee1392efb117d00567e49a619811463474728d": 1
-    },
-    "web/setup-choice-icons.mjs": {
-      "7de7c7616a1c4850e17b95a3bfabefbfe435b7b72e4bb07ee3be019c50edf6dd": 1,
-      "6a81d255a4006c1d11322cebb18314f84564c2b4607f7b851538449cb2a5e88a": 1
     },
     "web/spell-icons-data.mjs": {
       "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1

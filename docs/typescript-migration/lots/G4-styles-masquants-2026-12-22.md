@@ -767,3 +767,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** le test `browser-declarations` refuse une donnée fausse et un champ que le moteur n’envoie pas. Les 44 sources de l’essai compilent avec ces déclarations.
 - **Reste :** trois constats sur le jeu sont notés, sans correction, dans la [fiche P03](P03-2026-12-24.md).
 - **Prochaine action :** convertir les menus (P04-a) et la ville (P04-b) à partir de cette branche.
+
+### 24 décembre 2026 : P04-a, modules des menus
+
+- **Delta :** six modules des menus ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
+- **Validations :** 115 937 comparaisons avec l’ancien code, sans différence de comportement. 205 défauts volontaires sur 206 sont détectés, le dernier est sans effet. Couverture de 100 %.
+- **Reste :** P04-b (ville), puis les autres lots P04. Détails dans la [fiche P04-a/b](P04-ab-2026-12-24.md).
+- **Prochaine action :** convertir les quatre modules de la ville sur la même branche.
