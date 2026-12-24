@@ -1184,3 +1184,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Essai iPhone :** le troisième passage n'a pas démarré, faute de Mac libre chez GitHub. Il est relancé.
 - **Reste :** partie A du huitième lot, dixième lot et contrôle GitHub.
 - **Prochaine action :** relire les deux modules écrits par DeepSeek, puis réunir les branches des agents.
+
+### 24 décembre 2026 : essai iPhone, attente du premier téléchargement
+
+- **Delta :** le script attend jusqu'à 15 minutes le premier écran, note la durée réelle et dit ce qu'il a trouvé en cas d'échec.
+- **Constat :** au troisième passage, l'accueil est visible sur la capture finale, mais le bouton n'a pas été trouvé en 5 minutes. La cause reste à confirmer.
+- **Validations :** `battle-controls`, `menu-press` et `mobile-press` sont identiques à `f270d99d`. Leur écart avec `aabf4236` vient de cette correction voulue des appuis.
+- **Reste :** quatrième passage iPhone, lots 8 A, 10 et 14, contrôle GitHub.
+- **Prochaine action :** lire le quatrième passage, puis relire le lot 14.

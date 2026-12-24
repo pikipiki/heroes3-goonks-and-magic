@@ -8,6 +8,7 @@ const game =
 const folder = path.resolve(process.env.IPHONE_REPORT ?? 'iphone-report')
 const elementKey = 'element-6066-11e4-a52e-4f735466cecf'
 const patience = 300_000
+const downloadPatience = 900_000
 mkdirSync(folder, { recursive: true })
 
 async function call(method, address, body) {
@@ -51,6 +52,7 @@ const cameraArea = 59
 const buttonNamed = (name) =>
   `//button[not(@disabled)][@aria-label="${name}" or starts-with(normalize-space(.), "${name}")]`
 
+let lastSeen = 'nothing looked up'
 async function shown(using) {
   const found = await session('POST', '/elements', {
     using: 'xpath',
@@ -59,12 +61,14 @@ async function shown(using) {
   for (const { [elementKey]: element } of found) {
     const { width, height } = await session('GET', `/element/${element}/rect`)
     if (width && height) return element
+    lastSeen = `${found.length} found, first hidden one ${width}×${height}`
   }
+  if (!found.length) lastSeen = 'no such element'
   return null
 }
 
-async function until(name, probe) {
-  const deadline = Date.now() + patience
+async function until(name, probe, limit = patience) {
+  const deadline = Date.now() + limit
   while (Date.now() < deadline) {
     const found = await probe().catch((error) => {
       if (!/stale element|not interactable|intercepted/.test(error.message))
@@ -72,7 +76,7 @@ async function until(name, probe) {
     })
     if (found) return found
   }
-  throw new Error('Nothing on the screen for ' + name)
+  throw new Error(`Nothing on the screen for ${name}: ${lastSeen}`)
 }
 
 let shot = 0
@@ -83,7 +87,8 @@ async function picture(name) {
   writeFileSync(path.join(folder, file), Buffer.from(image, 'base64'))
 }
 
-const button = (name) => until(name, () => shown(buttonNamed(name)))
+const button = (name, limit) =>
+  until(name, () => shown(buttonNamed(name)), limit)
 async function tap(name) {
   await until(name, async () => {
     const target = await shown(buttonNamed(name))
@@ -109,6 +114,9 @@ async function checkOrientation(orientation) {
 
 try {
   await session('POST', '/url', { url: game })
+  const opened = Date.now()
+  await button('New adventure', downloadPatience)
+  console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
   await tap('New adventure')
   await tap('Start adventure')
   await button('End turn')
