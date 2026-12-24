@@ -53,11 +53,12 @@ function styleInput(input) {
     )
 }
 function translateHeroMove(button) {
+  const move = button.hasAttribute('data-hero-move')
+    ? uiText('Move', 'Déplacer')
+    : null
   const label = button.hasAttribute('data-hero-cancel')
     ? uiText('Cancel', 'Annuler')
-    : button.hasAttribute('data-hero-move')
-      ? uiText('Move', 'Déplacer')
-      : null
+    : move
   if (label && button.textContent !== label) button.textContent = label
 }
 function styleButton(button) {

@@ -27,23 +27,25 @@ function comparisonReasons(candidate, target, french) {
     reasons.push(french ? 'plus de frappes par tour' : 'more strikes per turn')
   return reasons
 }
+function overallEffect(verdict, french) {
+  if (verdict === 'recommended')
+    return french
+      ? 'Renforce la puissance globale de votre armée.'
+      : 'Strengthens your overall army power.'
+  if (verdict === 'neutral')
+    return french
+      ? 'Puissance globale très proche de la troupe actuelle.'
+      : 'Overall power is very close to your current stack.'
+  return french
+    ? 'Réduirait la puissance globale de votre armée.'
+    : 'Would reduce your overall army power.'
+}
 export function whySummary(candidate, target, notes, verdict, french) {
   const points = target ? comparisonReasons(candidate, target, french) : []
   for (const note of notes)
     if (note.kind === 'good' || note.kind === 'warn')
       points.push(note.text.charAt(0).toLowerCase() + note.text.slice(1))
-  if (!points.length)
-    return verdict === 'recommended'
-      ? french
-        ? 'Renforce la puissance globale de votre armée.'
-        : 'Strengthens your overall army power.'
-      : verdict === 'neutral'
-        ? french
-          ? 'Puissance globale très proche de la troupe actuelle.'
-          : 'Overall power is very close to your current stack.'
-        : french
-          ? 'Réduirait la puissance globale de votre armée.'
-          : 'Would reduce your overall army power.'
+  if (!points.length) return overallEffect(verdict, french)
   const text = points.slice(0, 3).join(', ')
   return text.charAt(0).toUpperCase() + text.slice(1) + '.'
 }
@@ -146,6 +148,10 @@ function comparisonMeasures(french) {
     effectsMeasure(french),
   ]
 }
+function compareValues(own, other) {
+  if (own > other) return 'better'
+  return own < other ? 'worse' : 'equal'
+}
 export function comparisonRows(candidate, target, french) {
   return comparisonMeasures(french).map(
     ({ key, label, value, display, missing = 0 }) => {
@@ -156,7 +162,7 @@ export function comparisonRows(candidate, target, french) {
         label,
         candidateDisplay: display(candidate),
         targetDisplay: target ? display(target) : '—',
-        diff: own > other ? 'better' : own < other ? 'worse' : 'equal',
+        diff: compareValues(own, other),
         ...(key === 'score' ? { highlight: true } : {}),
       }
     },

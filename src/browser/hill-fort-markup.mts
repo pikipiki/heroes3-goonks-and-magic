@@ -86,11 +86,10 @@ function unitMarkup(
   locked: boolean,
   price: (values: readonly number[]) => string,
 ) {
-  const details = unit.available
-    ? unit.targetName
-    : unit.limited
-      ? uiText('Unavailable at this fort', 'Indisponible dans ce fort')
-      : uiText('Fully upgraded', 'Évolution maximale')
+  const refusal = unit.limited
+    ? uiText('Unavailable at this fort', 'Indisponible dans ce fort')
+    : uiText('Fully upgraded', 'Évolution maximale')
+  const details = unit.available ? unit.targetName : refusal
   return `<label data-hill-fort-row="${unit.slot}:${checked}:${locked}:${unit.available}" class="hill-fort__troop${checked ? ' hill-fort__troop--checked' : ''}">
       <input type="checkbox" data-hill-fort-slot="${unit.slot}" aria-label="${escapeUI(unit.name)}" ${checked ? 'checked' : ''} ${locked || !unit.available ? 'disabled' : ''}>
       <span class="hill-fort__card">
@@ -135,11 +134,10 @@ function actionsMarkup(
   const locked = !state.turn || pending !== null
   const count = selected.size
   const all = available > 0 && available === count
-  const secondary = confirming
-    ? uiText('Cancel', 'Annuler')
-    : all
-      ? uiText('Uncheck all', 'Tout décocher')
-      : uiText('Check all', 'Tout cocher')
+  const toggleAll = all
+    ? uiText('Uncheck all', 'Tout décocher')
+    : uiText('Check all', 'Tout cocher')
+  const secondary = confirming ? uiText('Cancel', 'Annuler') : toggleAll
   const primary = confirming
     ? uiText('Confirm', 'Confirmer')
     : uiText('Upgrade', 'Améliorer')

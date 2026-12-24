@@ -85,10 +85,10 @@ export function signalProblems(
   return problems
 }
 
-export function countedFiles(directory, count) {
+export function countedFiles(directory, count, pattern = /\.m?js$/u) {
   const files = git(['ls-files', '-z', '--', directory])
     .split('\0')
-    .filter((file) => /\.m?js$/u.test(file))
+    .filter((file) => pattern.test(file))
   const counts = files.map((file) => [
     file,
     count(readFileSync(repository + file, 'utf8'), file),

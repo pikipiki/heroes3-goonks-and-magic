@@ -28,8 +28,9 @@ function describeAction(state, point) {
     isAttack &&
     (unit.canShootAt === true ||
       (isPlaced(unit) && distance(unit, actor) > meleeDistance))
+  const weaponKind = isAttack ? 'attack' : 'move'
   return {
-    kind: state.spellTargeting ? 'spell' : isAttack ? 'attack' : 'move',
+    kind: state.spellTargeting ? 'spell' : weaponKind,
     shot,
     actor,
     targets: isAttack ? [unit] : [],
@@ -38,13 +39,13 @@ function describeAction(state, point) {
     preview: true,
   }
 }
+function resolveActor(action, state, live) {
+  if (isPlaced(action.actor)) return action.actor
+  return live && action.kind === 'spell' ? null : findActor(state)
+}
 const resolveAction = (action, state, live) => ({
   ...action,
-  actor: isPlaced(action.actor)
-    ? action.actor
-    : live && action.kind === 'spell'
-      ? null
-      : findActor(state),
+  actor: resolveActor(action, state, live),
   targets: (action.targets || []).filter(isPlaced).map((target) => ({
     ...state.battleUnits?.find((unit) => unit.stackId === target.stackId),
     ...target,
@@ -68,11 +69,8 @@ const isSameUnit = (point, actor) =>
 function findPoints(action, actor, isRanged) {
   if (!action || action.kind === 'move') return [actor]
   if (isRanged) return action.targets.length ? action.targets : [actor]
-  const points = action.targets.length
-    ? action.targets
-    : isPlaced(action.destination)
-      ? [action.destination]
-      : [actor]
+  const arrival = isPlaced(action.destination) ? action.destination : actor
+  const points = action.targets.length ? action.targets : [arrival]
   return action.kind === 'attack' &&
     isPlaced(actor) &&
     !points.some((point) => isSameUnit(point, actor))

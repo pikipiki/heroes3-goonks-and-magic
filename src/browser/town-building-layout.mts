@@ -181,14 +181,15 @@ function measureCells<Building extends PreparedSprite>(
   })
 }
 
+function cellSize(strategy: number, { h: height, w: width }: Cell<unknown>) {
+  if (strategy === 1) return width * height
+  return strategy === 2 ? height : Math.max(width, height)
+}
+
 const compareCells =
   (strategy: number) =>
   (first: Cell<unknown>, second: Cell<unknown>): number =>
-    (strategy === 1
-      ? second.w * second.h - first.w * first.h
-      : strategy === 2
-        ? second.h - first.h
-        : Math.max(second.w, second.h) - Math.max(first.w, first.h)) ||
+    cellSize(strategy, second) - cellSize(strategy, first) ||
     first.index - second.index
 
 function findPosition(

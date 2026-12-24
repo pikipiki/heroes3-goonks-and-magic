@@ -19,12 +19,10 @@ export function spellTargetCell(state, point) {
   return nearest?.spellTarget === false ? null : nearest
 }
 function actionReady(state, pending) {
-  return pending.action === 44
-    ? state.canAutoCombat === true
-    : pending.action === 38
-      ? battleCapabilities(state).combatReady && state.canRetreat === true
-      : battleCapabilities(state).combatReady &&
-        (pending.actor === undefined || state.activeStack === pending.actor)
+  if (pending.action === 44) return state.canAutoCombat === true
+  if (!battleCapabilities(state).combatReady) return false
+  if (pending.action === 38) return state.canRetreat === true
+  return pending.actor === undefined || state.activeStack === pending.actor
 }
 export function createSpellTargetingRecovery({
   command,

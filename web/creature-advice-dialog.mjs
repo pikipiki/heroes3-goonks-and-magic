@@ -21,7 +21,8 @@ function targetRole({ action }, french) {
   return french ? 'À remplacer' : 'Replace'
 }
 function noteMarkup({ kind, text }) {
-  const symbol = kind === 'good' ? '✓' : kind === 'warn' ? '⚠' : '•'
+  const cautiousSymbol = kind === 'warn' ? '⚠' : '•'
+  const symbol = kind === 'good' ? '✓' : cautiousSymbol
   return `<li class="exchange-advice-notes__item exchange-advice-notes__item--${kind}"><span aria-hidden="true">${symbol}</span><span>${escapeUI(text)}</span></li>`
 }
 function tableMarkup(unit, advice, french) {

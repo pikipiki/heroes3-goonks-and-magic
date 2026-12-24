@@ -14,7 +14,8 @@ export function paintSelection(ctx, state, selected, project) {
   ctx.strokeStyle = '#080c0f'
   ctx.lineWidth = 6
   ctx.stroke()
-  ctx.strokeStyle = target?.enemy ? '#ff5757' : target ? '#b4a3ff' : '#00f0ff'
+  const calmColor = target ? '#b4a3ff' : '#00f0ff'
+  ctx.strokeStyle = target?.enemy ? '#ff5757' : calmColor
   ctx.lineWidth = 3
   ctx.stroke()
 }

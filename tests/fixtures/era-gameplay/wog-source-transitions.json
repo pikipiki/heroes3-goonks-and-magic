@@ -354,8 +354,9 @@
     ]
   },
   "web/ui/controls.mjs": {
-    "current": "2ff04e3cd31b50ed779a08c7fa991b07edc2113122705009e5166fae0fc504f1",
+    "current": "b700ea1a22ec709484e5940421ff3fc4a0312a483ddd3c31bffba74afbd0dbc4",
     "previous": [
+      "2ff04e3cd31b50ed779a08c7fa991b07edc2113122705009e5166fae0fc504f1",
       "932ee0635b877d903b25925d8dc1c81d14f921bb4f2dba1bb16cb160682172e4",
       "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73",
       "bb2f81c1f7bcebb4f0229e7128f521fe21dcf32ddfd3a08e63d21126acc26dff",

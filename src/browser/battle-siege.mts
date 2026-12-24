@@ -46,11 +46,10 @@ export function siegePickerTargets<Unit>(
     allies || state.spellTargeting || state.creatureSpellTargeting
       ? []
       : siegeTargets(state)
-  return !walls.length
-    ? units
-    : state.activeUnit?.key === 'core:catapult'
-      ? walls
-      : [...units, ...walls]
+  if (!walls.length) return units
+  return state.activeUnit?.key === 'core:catapult'
+    ? walls
+    : [...units, ...walls]
 }
 
 export function paintSiegeTargets(

@@ -88,6 +88,7 @@ export default [{
   files: ['**/*.{ts,mts,cts,tsx}'],
   languageOptions: {parser: typescriptParser},
   rules: {
+    'no-nested-ternary': 'error',
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions],
   },
 }, typedSources('browser'), typedSources('scripts'), ...interactionPolicy];

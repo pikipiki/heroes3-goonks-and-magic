@@ -102,8 +102,8 @@ function renderAlerts(lobby) {
     : undefined
   const enabled = current?.enabled
   const text = describeAlerts(lobby, enabled, current?.checking)
-  indicator.dataset.state =
-    enabled === undefined ? 'unknown' : enabled ? 'on' : 'off'
+  const knownState = enabled ? 'on' : 'off'
+  indicator.dataset.state = enabled === undefined ? 'unknown' : knownState
   if (indicator.textContent !== text) indicator.textContent = text
   if (enabled === undefined) {
     button.removeAttribute('role')

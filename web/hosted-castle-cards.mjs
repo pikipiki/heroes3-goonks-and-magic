@@ -74,12 +74,11 @@ function createRoleToggle(color, text) {
 }
 function roleLabel(colorId, slot, text) {
   const label = document.createElement('small')
-  label.textContent =
-    colorId === 0
-      ? text('Host', 'Hôte')
-      : slot?.human === false
-        ? text('Computer', 'Ordinateur')
-        : text('Human', 'Humain')
+  const guest =
+    slot?.human === false
+      ? text('Computer', 'Ordinateur')
+      : text('Human', 'Humain')
+  label.textContent = colorId === 0 ? text('Host', 'Hôte') : guest
   return label
 }
 function createHeading(colorId, colorName) {

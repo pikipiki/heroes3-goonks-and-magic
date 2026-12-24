@@ -182,7 +182,8 @@ export function paintSpellTargets(
     ctx.strokeStyle = '#23162b'
     ctx.lineWidth = 5
     ctx.stroke()
-    ctx.strokeStyle = invalid ? '#c5c5c5' : target.enemy ? '#ffc0ff' : '#b9ff9a'
+    const sideColor = target.enemy ? '#ffc0ff' : '#b9ff9a'
+    ctx.strokeStyle = invalid ? '#c5c5c5' : sideColor
     ctx.lineWidth = 2.5
     ctx.stroke()
   }

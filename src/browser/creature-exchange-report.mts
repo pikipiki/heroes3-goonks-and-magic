@@ -62,6 +62,20 @@ function comparisonReasons(
   return reasons
 }
 
+function overallEffect(verdict: string, french: boolean): string {
+  if (verdict === 'recommended')
+    return french
+      ? 'Renforce la puissance globale de votre armée.'
+      : 'Strengthens your overall army power.'
+  if (verdict === 'neutral')
+    return french
+      ? 'Puissance globale très proche de la troupe actuelle.'
+      : 'Overall power is very close to your current stack.'
+  return french
+    ? 'Réduirait la puissance globale de votre armée.'
+    : 'Would reduce your overall army power.'
+}
+
 export function whySummary(
   candidate: ScoredStack,
   target: ScoredStack | null,
@@ -73,18 +87,7 @@ export function whySummary(
   for (const note of notes)
     if (note.kind === 'good' || note.kind === 'warn')
       points.push(note.text.charAt(0).toLowerCase() + note.text.slice(1))
-  if (!points.length)
-    return verdict === 'recommended'
-      ? french
-        ? 'Renforce la puissance globale de votre armée.'
-        : 'Strengthens your overall army power.'
-      : verdict === 'neutral'
-        ? french
-          ? 'Puissance globale très proche de la troupe actuelle.'
-          : 'Overall power is very close to your current stack.'
-        : french
-          ? 'Réduirait la puissance globale de votre armée.'
-          : 'Would reduce your overall army power.'
+  if (!points.length) return overallEffect(verdict, french)
   const text = points.slice(0, 3).join(', ')
   return text.charAt(0).toUpperCase() + text.slice(1) + '.'
 }
@@ -200,6 +203,11 @@ function comparisonMeasures(french: boolean): readonly Measure[] {
   ]
 }
 
+function compareValues(own: number, other: number): ComparisonRow['diff'] {
+  if (own > other) return 'better'
+  return own < other ? 'worse' : 'equal'
+}
+
 export function comparisonRows(
   candidate: ScoredStack,
   target: ScoredStack | null,
@@ -214,7 +222,7 @@ export function comparisonRows(
         label,
         candidateDisplay: display(candidate),
         targetDisplay: target ? display(target) : '—',
-        diff: own > other ? 'better' : own < other ? 'worse' : 'equal',
+        diff: compareValues(own, other),
         ...(key === 'score' ? { highlight: true } : {}),
       }
     },

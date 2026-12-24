@@ -10,14 +10,14 @@ import { required } from './required-value.mjs'
 import { escapeUI } from './ui/primitives.mjs'
 function namedEffect({ key, amount }, language, commander = false) {
   const french = language === 1
+  if (key === 'extraCast' && amount === 100)
+    return french
+      ? 'Un lancer supplémentaire par combat'
+      : 'One extra cast per battle'
   if (key === 'extraCast')
-    return amount === 100
-      ? french
-        ? 'Un lancer supplémentaire par combat'
-        : 'One extra cast per battle'
-      : french
-        ? '50 % de chance de gagner un lancer supplémentaire'
-        : '50% chance of one extra cast'
+    return french
+      ? '50 % de chance de gagner un lancer supplémentaire'
+      : '50% chance of one extra cast'
   if (key === 'extraAttack')
     return french
       ? '25 % de chance d’attaquer une seconde fois'
@@ -27,13 +27,9 @@ function namedEffect({ key, amount }, language, commander = false) {
   const signed = new Intl.NumberFormat(french ? 'fr-FR' : 'en-US', {
     signDisplay: 'always',
   }).format(amount)
-  const suffix =
-    flatStats.has(key) && (!commander || key === 'flatSpeed')
-      ? ''
-      : french
-        ? ' %'
-        : '%'
-  return `${label} ${signed}${suffix}`
+  if (flatStats.has(key) && (!commander || key === 'flatSpeed'))
+    return `${label} ${signed}`
+  return `${label} ${signed}${french ? ' %' : '%'}`
 }
 const effectList = (effects, language) =>
   `<ul>${effects.map((effect) => `<li>${escapeUI(namedEffect(effect, language))}</li>`).join('')}</ul>`

@@ -28,25 +28,25 @@ function rosterEntry(unit, portrait, french, ready) {
   const health = `${unit.currentHealth ?? unit.health ?? 0}/${unit.maximumHealth ?? unit.health ?? 0} ${french ? 'PV' : 'HP'}`
   return `<button type="button" data-inspect-stack="${unit.stackId}" ${ready ? '' : 'disabled'}>${portrait(unit)}<strong>${escapeText(unit.name)}</strong><span>× ${unit.count} · ${health}</span><small>${french ? 'Voir la fiche' : 'View details'}</small></button>`
 }
+const readyHelp = (french) =>
+  french
+    ? 'Choisis une créature pour ouvrir sa fiche. Cette action ne déplace aucune troupe et ne lance ni attaque ni sort.'
+    : 'Choose a creature to open its details. Inspection does not move a unit, attack or cast a spell.'
+const waitingHelp = (french) =>
+  french
+    ? 'Les fiches seront disponibles lorsque tu pourras jouer.'
+    : 'Details are available when you can act.'
+function rosterTitle(enemy, french) {
+  if (enemy) return french ? 'Ennemis' : 'Enemies'
+  return french ? 'Alliés' : 'Allies'
+}
 export function battleInspectionMarkup(state, portrait = () => '') {
   const french = getLanguage() === 'fr'
   const units = inspectionUnits(state)
   const ready = canInspectBattle(state)
-  const help = ready
-    ? french
-      ? 'Choisis une créature pour ouvrir sa fiche. Cette action ne déplace aucune troupe et ne lance ni attaque ni sort.'
-      : 'Choose a creature to open its details. Inspection does not move a unit, attack or cast a spell.'
-    : french
-      ? 'Les fiches seront disponibles lorsque tu pourras jouer.'
-      : 'Details are available when you can act.'
+  const help = ready ? readyHelp(french) : waitingHelp(french)
   const groups = [false, true].map((enemy) => {
-    const title = enemy
-      ? french
-        ? 'Ennemis'
-        : 'Enemies'
-      : french
-        ? 'Alliés'
-        : 'Allies'
+    const title = rosterTitle(enemy, french)
     const roster = units
       .filter((unit) => !!unit.enemy === enemy)
       .map((unit) => rosterEntry(unit, portrait, french, ready))

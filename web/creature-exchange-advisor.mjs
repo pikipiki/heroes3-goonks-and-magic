@@ -48,30 +48,26 @@ function mergeAdvice(candidate, target, french) {
   }
 }
 function addHeadline(verdict, french) {
-  return verdict === 'recommended'
-    ? french
+  if (verdict === 'recommended')
+    return french
       ? 'Conseillé : ajouter dans un emplacement libre'
       : 'Recommended: add to an empty slot'
-    : verdict === 'neutral'
-      ? french
-        ? 'Mitigé : emplacement libre mais impact équipe'
-        : 'Mixed: empty slot, but team trade-off'
-      : french
-        ? 'Déconseillé : pénalise trop votre équipe'
-        : 'Not recommended: hurts team synergy'
+  if (verdict === 'neutral')
+    return french
+      ? 'Mitigé : emplacement libre mais impact équipe'
+      : 'Mixed: empty slot, but team trade-off'
+  return french
+    ? 'Déconseillé : pénalise trop votre équipe'
+    : 'Not recommended: hurts team synergy'
 }
 function addBadge(verdict, french) {
-  return verdict === 'recommended'
-    ? french
-      ? 'Ajouter'
-      : 'Add'
-    : verdict === 'neutral'
-      ? french
-        ? 'Mitigé'
-        : 'Mixed'
-      : french
-        ? 'Éviter'
-        : 'Skip'
+  if (verdict === 'recommended') return french ? 'Ajouter' : 'Add'
+  if (verdict === 'neutral') return french ? 'Mitigé' : 'Mixed'
+  return french ? 'Éviter' : 'Skip'
+}
+const gradeVerdict = (recommended, acceptable) => {
+  if (recommended) return 'recommended'
+  return acceptable ? 'neutral' : 'not-recommended'
 }
 function addAdvice(candidate, occupied, targetSlot, french) {
   const weakest =
@@ -87,12 +83,7 @@ function addAdvice(candidate, occupied, targetSlot, french) {
   )
   const { total } = candidate.score
   const netDelta = total + synergyDelta
-  const verdict =
-    netDelta > 0
-      ? 'recommended'
-      : netDelta > -total * 0.15
-        ? 'neutral'
-        : 'not-recommended'
+  const verdict = gradeVerdict(netDelta > 0, netDelta > -total * 0.15)
   return {
     verdict,
     action: 'add',
@@ -112,17 +103,17 @@ function addAdvice(candidate, occupied, targetSlot, french) {
 }
 function swapHeadline({ unit }, percent, verdict, french) {
   const stack = `${unit.name} ×${unit.count}`
-  return verdict === 'recommended'
-    ? french
+  if (verdict === 'recommended')
+    return french
       ? `Conseillé : échanger contre ${stack} (${percent} %)`
       : `Recommended: swap for ${stack} (${percent}%)`
-    : verdict === 'neutral'
-      ? french
-        ? `Équilibré : proche de ${stack} (${percent} %)`
-        : `Even trade: similar to ${stack} (${percent}%)`
-      : french
-        ? `Déconseillé : plus faible que ${stack} (${percent} %)`
-        : `Not recommended: weaker than ${stack} (${percent}%)`
+  if (verdict === 'neutral')
+    return french
+      ? `Équilibré : proche de ${stack} (${percent} %)`
+      : `Even trade: similar to ${stack} (${percent}%)`
+  return french
+    ? `Déconseillé : plus faible que ${stack} (${percent} %)`
+    : `Not recommended: weaker than ${stack} (${percent}%)`
 }
 function swapAdvice(candidate, occupied, french) {
   const best = occupied
@@ -147,12 +138,10 @@ function swapAdvice(candidate, occupied, french) {
   const { notes } = compatibility
   const threshold =
     candidate.score.conditional || slot.score.conditional ? 25 : 8
-  const verdict =
-    deltaPercent >= threshold
-      ? 'recommended'
-      : deltaPercent >= -threshold
-        ? 'neutral'
-        : 'not-recommended'
+  const verdict = gradeVerdict(
+    deltaPercent >= threshold,
+    deltaPercent >= -threshold,
+  )
   const percent = `${deltaPercent > 0 ? '+' : ''}${deltaPercent}`
   return {
     verdict,
@@ -165,12 +154,7 @@ function swapAdvice(candidate, occupied, french) {
     deltaPercent,
     headline: swapHeadline(slot, percent, verdict, french),
     why: whySummary(candidate, slot, notes, verdict, french),
-    shortBadge:
-      verdict === 'recommended'
-        ? `${percent}%`
-        : verdict === 'neutral'
-          ? '≈'
-          : `${deltaPercent}%`,
+    shortBadge: verdict === 'neutral' ? '≈' : `${percent}%`,
     comparison: comparisonRows(candidate, slot, french),
     teamNotes: notes,
     reasons: detailReasons(candidate, slot, notes, french),

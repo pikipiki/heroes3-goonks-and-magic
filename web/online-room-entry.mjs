@@ -67,11 +67,10 @@ export function onlineInviteMarkup(state, query, requested, translate) {
     content: candidates
       .map((player) => {
         const pending = (requested.get(player.id) || 0) > currentTime
+        const progress = pending ? translate('Sending…', 'Envoi…') : ''
         const status = player.invited
           ? translate('Invited', 'Invité')
-          : pending
-            ? translate('Sending…', 'Envoi…')
-            : ''
+          : progress
         return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(status ? `${player.name} · ${status}` : player.name, 'send-invite', { id: player.id, disabled: player.invited || pending })}</div>`
       })
       .join(''),

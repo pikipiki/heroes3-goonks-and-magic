@@ -1541,3 +1541,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Plan :** l’ordre des travaux approuvé par Franky après l’audit est inscrit dans `MIGRATION_TYPESCRIPT.md`, avec Zod pour les données reçues et la fin des valeurs en dur. La réunion précédente, sans le lot 23, passe 2 589 tests Vitest sur 2 589.
 - **Reste :** `source127`, qui valide les deux empreintes liées, le contrôle complet GitHub et l’essai sur iPhone simulé. 80 défauts volontaires de la fiche de créature ne sont pas triés.
 - **Prochaine action :** lire le contrôle complet, publier s’il est vert, puis envoyer le lot 29.
+
+### 24 décembre 2026 : deux règles du linter demandées par Franky
+
+- **Ternaire à un seul niveau :** `no-nested-ternary` est bloquant dans tous les fichiers TypeScript. Les 50 cas existants sont réécrits dans 27 fichiers. L’ancien JavaScript y passera à sa conversion.
+- **Pas de valeur en dur :** `hard-coded-values.mjs` compte, dans les fonctions des sources TypeScript, les nombres autres que 0, 1 et 2 et les adresses web. Un nouveau fichier part de zéro. La référence compte 949 valeurs dans 141 fichiers et ne peut que baisser.
+- **Validations :** types stricts verts. Les comparaisons avec `22f27cc4` des modules réécrits, ou des modules qui les emploient, sont identiques. `hosted-lobby-render` n’a pas de comparaison propre : Vitest le vérifie. Vitest passe 2 609 tests sur 2 609.
+- **Reste :** remplacer d’abord les numéros d’ordres du moteur par des noms, puis réduire le reste par petits lots.

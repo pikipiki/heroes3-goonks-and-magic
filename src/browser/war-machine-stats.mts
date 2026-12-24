@@ -57,16 +57,24 @@ export function warMachineStatsMarkup(
         : before
       return { name, value }
     })
-  return statGridMarkup(stats, {
-    label: next
-      ? isFrench
-        ? 'Niveau actuel et niveau suivant'
-        : 'Current and next levels'
-      : isFrench
-        ? 'Statistiques de la machine'
-        : 'War machine stats',
-  })
+  const levels = isFrench
+    ? 'Niveau actuel et niveau suivant'
+    : 'Current and next levels'
+  const statistics = isFrench
+    ? 'Statistiques de la machine'
+    : 'War machine stats'
+  return statGridMarkup(stats, { label: next ? levels : statistics })
 }
+
+const activeWords = (isFrench: boolean) =>
+  isFrench
+    ? { action: 'Garder en réserve', status: 'En service' }
+    : { action: 'Hold in reserve', status: 'In service' }
+
+const reserveWords = (isFrench: boolean) =>
+  isFrench
+    ? { action: 'Remettre en service', status: 'Gardée en réserve' }
+    : { action: 'Return to service', status: 'Held in reserve' }
 
 function participationMarkup(
   machine: WarMachine,
@@ -74,25 +82,13 @@ function participationMarkup(
   canChange: unknown,
 ): string {
   const { active, artifact, fieldOnly, name } = machine
-  const status = active
-    ? isFrench
-      ? 'En service'
-      : 'In service'
-    : isFrench
-      ? 'Gardée en réserve'
-      : 'Held in reserve'
-  const action = active
-    ? isFrench
-      ? 'Garder en réserve'
-      : 'Hold in reserve'
-    : isFrench
-      ? 'Remettre en service'
-      : 'Return to service'
-  const note = fieldOnly
-    ? isFrench
-      ? 'Ce réglage concerne les combats hors siège.'
-      : 'This setting applies to field battles.'
-    : ''
+  const { action, status } = active
+    ? activeWords(isFrench)
+    : reserveWords(isFrench)
+  const fieldNote = isFrench
+    ? 'Ce réglage concerne les combats hors siège.'
+    : 'This setting applies to field battles.'
+  const note = fieldOnly ? fieldNote : ''
   const attributes = `data-war-machine="${artifact}" data-war-machine-active="${active ? 0 : 1}" aria-label="${escapeUI(`${action} · ${name}`)}"`
   return `<div class="war-machine-card__service">
     <div class="war-machine-card__status">

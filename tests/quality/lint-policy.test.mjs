@@ -17,6 +17,12 @@ it('rejects one and two character bindings in JavaScript and TypeScript', async 
   expect(await violations('const hero = {id: 2}; const {id: heroId} = hero;')).toEqual([]);
 });
 
+it('allows a single level of ternary in TypeScript', async () => {
+  expect(await violations('const label = ready ? 1 : 2;', 'mts')).toEqual([]);
+  for (const extension of ['ts', 'mts', 'cts', 'tsx'])
+    expect(await violations('const label = ready ? 1 : late ? 2 : 3;', extension)).toEqual(['no-nested-ternary']);
+});
+
 it('requires large files and functions to be split', async () => {
   const statements = 'total += 1;\n'.repeat(301);
   expect(await violations(`let total = 0;\n${statements}`)).toContain('max-lines');

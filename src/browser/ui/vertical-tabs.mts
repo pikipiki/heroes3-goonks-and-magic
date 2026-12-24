@@ -25,11 +25,10 @@ export function verticalTabsMarkup({
   horizontal = false,
 }: VerticalTabsOptions = {}): string {
   const classes = ['ui-vertical-tabs', className].filter(Boolean).join(' ')
-  const modeAttr = horizontal
-    ? ''
-    : landscapeOnly
-      ? 'data-ui-tabs-landscape'
-      : 'data-ui-tabs-vertical'
+  const verticalAttr = landscapeOnly
+    ? 'data-ui-tabs-landscape'
+    : 'data-ui-tabs-vertical'
+  const modeAttr = horizontal ? '' : verticalAttr
   const buttons = items
     .map(
       (item: VerticalTab) =>

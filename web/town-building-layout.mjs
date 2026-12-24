@@ -108,12 +108,12 @@ function measureCells(records, factor, measureText) {
     }
   })
 }
+function cellSize(strategy, { h: height, w: width }) {
+  if (strategy === 1) return width * height
+  return strategy === 2 ? height : Math.max(width, height)
+}
 const compareCells = (strategy) => (first, second) =>
-  (strategy === 1
-    ? second.w * second.h - first.w * first.h
-    : strategy === 2
-      ? second.h - first.h
-      : Math.max(second.w, second.h) - Math.max(first.w, first.h)) ||
+  cellSize(strategy, second) - cellSize(strategy, first) ||
   first.index - second.index
 function findPosition(free, item, strategy) {
   let best = null

@@ -16,6 +16,13 @@ export function playerBreakdown(humans, computers, french) {
     ? `${humans} humain${humans === 1 ? '' : 's'} · ${computers} ordinateur${computers === 1 ? '' : 's'}`
     : `${humans} human${humans === 1 ? '' : 's'} · ${computers} computer${computers === 1 ? '' : 's'}`
 }
+function factionChoice(castleChoices, humanSeats, french) {
+  if (castleChoices === 0) return french ? 'Faction imposée' : 'Fixed faction'
+  const choice = french ? 'Faction au choix' : 'Faction choice'
+  return castleChoices === humanSeats
+    ? choice
+    : `${choice} (${castleChoices}/${humanSeats})`
+}
 export function scenarioDetails(
   { width, height, players = NaN, castleChoices, humanSeats, humans = NaN },
   french,
@@ -23,26 +30,13 @@ export function scenarioDetails(
   const details = []
   const size = scenarioSize({ width, height })
   if (size) details.push(size)
-  if (players > 0)
-    details.push(
-      `${players} ${french ? (players === 1 ? 'joueur' : 'joueurs') : players === 1 ? 'player' : 'players'}`,
-    )
+  if (players > 0) {
+    const player = french ? 'joueur' : 'player'
+    details.push(`${players} ${player}${players === 1 ? '' : 's'}`)
+  }
   if (Number.isInteger(humans) && players >= humans)
     details.push(playerBreakdown(humans, players - humans, french))
-  if (Number.isInteger(castleChoices)) {
-    details.push(
-      castleChoices === 0
-        ? french
-          ? 'Faction imposée'
-          : 'Fixed faction'
-        : castleChoices === humanSeats
-          ? french
-            ? 'Faction au choix'
-            : 'Faction choice'
-          : french
-            ? `Faction au choix (${castleChoices}/${humanSeats})`
-            : `Faction choice (${castleChoices}/${humanSeats})`,
-    )
-  }
+  if (Number.isInteger(castleChoices))
+    details.push(factionChoice(castleChoices, humanSeats, french))
   return details.join(' · ')
 }

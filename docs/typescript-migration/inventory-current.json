@@ -4006,6 +4006,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hard-coded-values.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/hard-coded-values.test.mjs": {
+    "evidence": "Vitest checks the hard-coded value counter in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/harness-bound-records-contract.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
     "owner": "migration",

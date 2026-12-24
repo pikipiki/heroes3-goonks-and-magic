@@ -31,13 +31,9 @@ export function townActionIcon(key) {
 }
 export function townWarMachineIcon(machine) {
   const key = String(machine?.key || '').toLowerCase()
-  return townActionIcon(
-    /ammo|cart/.test(key)
-      ? 'ammo'
-      : /tent|firstaid|first-aid/.test(key)
-        ? 'tent'
-        : 'ballista',
-  )
+  if (/ammo|cart/.test(key)) return townActionIcon('ammo')
+  const isTent = /tent|firstaid|first-aid/.test(key)
+  return townActionIcon(isTent ? 'tent' : 'ballista')
 }
 let warmed
 export function warmTownActionIcons() {

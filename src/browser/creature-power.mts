@@ -87,15 +87,19 @@ export function attackDefenseFactor(attack: number, defense: number): number {
 
 export function moraleActionFactor(morale: unknown): number {
   const value = clamp(Math.trunc(finiteNumber(morale)), -3, 3)
-  return value > 0
-    ? 1 +
-        Number(combatRules.goodMoraleChance[value - 1]) /
-          combatRules.moraleDiceSize
-    : value < 0
-      ? 1 -
-        Number(combatRules.badMoraleChance[-value - 1]) /
-          combatRules.moraleDiceSize
-      : 1
+  if (value > 0)
+    return (
+      1 +
+      Number(combatRules.goodMoraleChance[value - 1]) /
+        combatRules.moraleDiceSize
+    )
+  if (value < 0)
+    return (
+      1 -
+      Number(combatRules.badMoraleChance[-value - 1]) /
+        combatRules.moraleDiceSize
+    )
+  return 1
 }
 
 function outgoingDamageFactor(

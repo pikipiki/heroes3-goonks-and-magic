@@ -66,14 +66,11 @@ function blacksmithDetails(data: Blacksmith | null | undefined) {
   const fleet = data?.fleet
   const french = getLanguage() === 'fr'
   if (fleet && !upgrade) {
-    const status =
-      fleet.stock <= 0
-        ? french
-          ? 'La forge est en rupture de stock.'
-          : 'The blacksmith is out of stock.'
-        : french
-          ? 'Or insuffisant.'
-          : 'Not enough gold.'
+    const outOfStock = french
+      ? 'La forge est en rupture de stock.'
+      : 'The blacksmith is out of stock.'
+    const tooExpensive = french ? 'Or insuffisant.' : 'Not enough gold.'
+    const status = fleet.stock <= 0 ? outOfStock : tooExpensive
     return {
       machine,
       description: '',

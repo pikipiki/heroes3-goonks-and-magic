@@ -16,6 +16,13 @@ function heroTabName(button: HTMLButtonElement): string {
   )
 }
 
+function tabSelector(value: string): string {
+  if (value === 'classic') return '[data-hero-classic]'
+  return value === 'rebalance'
+    ? '[data-hero-source-rebalance]'
+    : `[data-hero-tab="${value}"]`
+}
+
 function createHeroNavigationRecord(nav: HTMLElement): HeroNavigationRecord {
   const label = document.createElement('label')
   const select = document.createElement('select')
@@ -31,15 +38,7 @@ function createHeroNavigationRecord(nav: HTMLElement): HeroNavigationRecord {
   records.set(nav, record)
   select.addEventListener('change', () => {
     const value = select.value
-    nav
-      .querySelector<HTMLElement>(
-        value === 'classic'
-          ? '[data-hero-classic]'
-          : value === 'rebalance'
-            ? '[data-hero-source-rebalance]'
-            : `[data-hero-tab="${value}"]`,
-      )
-      ?.click()
+    nav.querySelector<HTMLElement>(tabSelector(value))?.click()
   })
   return record
 }

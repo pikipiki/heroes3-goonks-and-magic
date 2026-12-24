@@ -64,7 +64,8 @@ function targetRole({ action }: CreatureAdvice, french: boolean) {
 }
 
 function noteMarkup({ kind, text }: TeamNote) {
-  const symbol = kind === 'good' ? '✓' : kind === 'warn' ? '⚠' : '•'
+  const cautiousSymbol = kind === 'warn' ? '⚠' : '•'
+  const symbol = kind === 'good' ? '✓' : cautiousSymbol
   return `<li class="exchange-advice-notes__item exchange-advice-notes__item--${kind}"><span aria-hidden="true">${symbol}</span><span>${escapeUI(text)}</span></li>`
 }
 

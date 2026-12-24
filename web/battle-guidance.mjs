@@ -131,6 +131,13 @@ export function paintActiveCreature(ctx, guidance, layout) {
   ctx.stroke()
   ctx.restore()
 }
+function targetColors(isEnemy, isFriendly) {
+  if (isEnemy)
+    return { fillColor: 'rgba(235,40,40,0.55)', strokeColor: '#ff4d4d' }
+  return isFriendly
+    ? { fillColor: 'rgba(30,195,200,0.5)', strokeColor: '#50e6ff' }
+    : { fillColor: 'rgba(255,230,0,0.6)', strokeColor: '#ffffff' }
+}
 export function paintSelectedTile(ctx, selected, layout, state, isMove = true) {
   if (!selected || state.mode !== 'battle') return
   const { actor, meleeTargets, beneficialTargets } = battleGuidance(state)
@@ -145,12 +152,7 @@ export function paintSelectedTile(ctx, selected, layout, state, isMove = true) {
     x: layout.dx + (selected.x - layout.x) * layout.scale,
     y: layout.dy + (selected.y - layout.y) * layout.scale,
   }
-  const fillColor = isEnemy
-    ? 'rgba(235,40,40,0.55)'
-    : isFriendly
-      ? 'rgba(30,195,200,0.5)'
-      : 'rgba(255,230,0,0.6)'
-  const strokeColor = isEnemy ? '#ff4d4d' : isFriendly ? '#50e6ff' : '#ffffff'
+  const { fillColor, strokeColor } = targetColors(isEnemy, isFriendly)
   ctx.save()
   if (actor && ((isMove && !target) || (isMelee && target)))
     paintOrderArrow(

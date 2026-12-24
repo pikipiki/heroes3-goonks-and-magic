@@ -89,9 +89,7 @@ export function restartLaunchURL(href: string, action: number): string {
   const url = new URL(href)
   for (const key of ['new-game', 'choose-save', 'new-campaign', 'custom-game'])
     url.searchParams.delete(key)
-  url.searchParams.set(
-    action === 23 ? 'choose-save' : action === 47 ? 'new-campaign' : 'new-game',
-    '1',
-  )
+  const newGame = action === 47 ? 'new-campaign' : 'new-game'
+  url.searchParams.set(action === 23 ? 'choose-save' : newGame, '1')
   return url.href
 }

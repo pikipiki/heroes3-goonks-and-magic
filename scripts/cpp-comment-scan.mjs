@@ -66,7 +66,8 @@ export function scanCppComments(source) {
       const close = block
         ? source.indexOf('*/', index + 2)
         : lineEnd(source, index)
-      const end = block ? (close < 0 ? source.length : close + 2) : close
+      const blockEnd = close < 0 ? source.length : close + 2
+      const end = block ? blockEnd : close
       const value = source.slice(index + 2, block && close >= 0 ? close : end)
       comments.push({
         type: block ? 'block' : 'line',

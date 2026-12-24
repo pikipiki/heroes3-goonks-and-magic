@@ -97,6 +97,7 @@
   "tests/quality/g2-coverage.mjs",
   "tests/quality/g2-evidence.mjs",
   "tests/quality/git-quality.mjs",
+  "tests/quality/hard-coded-values.mjs",
   "tests/quality/lint.mjs",
   "tests/quality/no-fixed-test-wait.mjs",
   "tests/quality/no-hidden-native-markup.mjs",
