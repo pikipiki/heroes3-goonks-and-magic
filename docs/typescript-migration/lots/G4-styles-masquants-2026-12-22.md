@@ -1277,13 +1277,167 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Reste :** lots 10 A, 15, 16 et 17. Sur l'iPhone simulé de GitHub, un premier appui se perd aussi sur la version en ligne d'avant ce lot. La cause est à trouver.
 - **Prochaine action :** vérifier la publication Pages, les fichiers servis et un vrai démarrage.
 
+### 24 décembre 2026 : bouton « Copier le code »
+
+- **Delta :** le bouton copie le code affiché. Il copiait « undefined », parce qu'il lisait le cadre du champ. Sans accès au presse-papiers, le code est maintenant sélectionné, alors qu'une erreur arrêtait l'action.
+- **Validations :** les tests échouent avec l'ancien code et passent avec le nouveau.
+- **Reste :** lots 10 A, 15, 16 et 17 à relire et à réunir.
+- **Prochaine action :** contrôle complet avec ces lots.
+
+### 24 décembre 2026 : lot 17, premiers scripts de construction
+
+- **Delta :** `src/scripts/X.mts` écrit `scripts/X.mjs`, avec les types de Node 22. `copy-public-tree` sert de pilote. Les cas de comparaison de `version-runtime`, `wasm-constant` et `asset-packs` sont écrits avant l'envoi à DeepSeek.
+- **Preuve :** les quatre scripts sont identiques à `0561a1d3`. Le pilote donne le même code minifié.
+- **Validations :** types, lint et tests ciblés. Suite complète et contrôle GitHub à faire avec le lot réuni.
+- **Reste :** envoyer les trois scripts à DeepSeek, puis relire.
+- **Prochaine action :** préparer le lot `delegated/`.
+
+### 24 décembre 2026 : lot 17, trois scripts écrits par DeepSeek
+
+- **Delta :** `scripts/version-runtime`, `scripts/wasm-constant` et `scripts/asset-packs` viennent de sources TypeScript. Claude a relu les demandes, puis les réponses ligne par ligne. Aucune correction n'a été nécessaire.
+- **Validations :** référence des commentaires réduite. 25 052, 60 001 et 30 001 comparaisons identiques à la version publiée. Types, règles et tests des scripts réussis.
+- **Reste :** lots 10 A, 15 et 16 à relire et à réunir.
+- **Prochaine action :** contrôle complet avec ces lots.
+
+### 24 décembre 2026 : trois autres scripts prêts pour DeepSeek
+
+- **Delta :** cas de comparaison de `script-policy`, `cpp-comment-scan` et `mod-assets`, écrits avant l'envoi.
+- **Validations :** 20 002, 40 007 et 1 501 comparaisons identiques sur le code non converti.
+- **Prochaine action :** envoyer les trois demandes relues à DeepSeek.
+
+### 24 décembre 2026 : P04-u, pertes estimées en combat
+
+- **Delta :** `ui/battle-losses` en TypeScript strict, avec la place des étiquettes dans `ui/battle-loss-layout`. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 4 201 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `battle-dual-view`, `ui/rail-chrome` et `ui/modal-boundary` sur la même branche. Contrôle complet GitHub.
+- **Prochaine action :** convertir `battle-dual-view`, dont l’empreinte figure dans `wog-source-transitions.json`.
+
+### 24 décembre 2026 : P04-u, double vue du combat
+
+- **Delta :** `battle-dual-view` en TypeScript strict, avec ses cadrages et ses appuis dans deux modules. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 4 501 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `ui/rail-chrome`, `ui/modal-boundary`, contrôle complet GitHub. L’empreinte de `battle-dual-view` est à lier dans `wog-source-transitions.json` après `source127`.
+- **Prochaine action :** convertir `ui/rail-chrome`.
+
+### 24 décembre 2026 : P04-u, barre latérale
+
+- **Delta :** `ui/rail-chrome` en TypeScript strict. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 902 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts.
+- **Reste :** `ui/modal-boundary`, contrôle complet GitHub. Les empreintes de `battle-dual-view` et de `ui/rail-chrome` sont à lier après `source127`.
+- **Prochaine action :** convertir `ui/modal-boundary`.
+
+### 24 décembre 2026 : P04-u, dialogues
+
+- **Delta :** `ui/modal-boundary` en TypeScript strict, champs de pertes du combat vérifiés contre le moteur, test de l’appui sur le fond. Voir la [fiche P04-u](P04-u-2026-12-24.md).
+- **Validations :** 502 comparaisons identiques à `42d7beab`, 100 % de couverture, types et lint verts, 2 537 tests Vitest réussis sur le serveur.
+- **Reste :** contrôle complet GitHub, vrai moteur, vrais navigateurs et iPhone simulé. Les empreintes de `battle-dual-view` et de `ui/rail-chrome` sont à lier après `source127`.
+- **Prochaine action :** relire le quinzième lot, puis le réunir.
+
+### 24 décembre 2026 : lots 15 et 19 réunis
+
+- **Delta :** quinzième lot relu et réuni (pertes en combat, double vue, barre latérale, dialogues). Trois scripts de construction passent en TypeScript strict avec DeepSeek : `script-policy`, `cpp-comment-scan` et `mod-assets`.
+- **Validations :** comparaisons identiques à `22f27cc4` : 20 002, 40 007 et 1 501 pour les scripts ; 6 001, 4 501, 902 et 502 pour le lot 15. La réponse de DeepSeek pour `script-policy` importait `node:process` : sa preuve a été refusée, l’import est retiré à la relecture.
+- **Reste :** lots 10 A, 16 et 20 chez les agents, contrôle complet GitHub, puis publication.
+- **Prochaine action :** réunir les lots 10 A et 16.
+
+### 24 décembre 2026 : cas de comparaison du lot 21
+
+- **Delta :** cas de comparaison pour `assets`, `goonk-experience-profiles` et `boot-screen`, écrits avant l’envoi à DeepSeek. `script-policy` ne garde plus de branche impossible.
+- **Validations :** code non converti identique à `22f27cc4` : 1 509, 20 001 et 5 001 comparaisons. `script-policy` reste identique et couvert à 100 %.
+- **Reste :** réponse de DeepSeek, puis relecture.
+- **Prochaine action :** réunir les lots 10 A et 16.
+
+### 24 décembre 2026 : lot 21, trois scripts de construction
+
+- **Delta :** `assets`, `boot-screen` et `goonk-experience-profiles` en TypeScript strict, écrits par DeepSeek et relus. La réponse pour `assets` oubliait le champ `notes` : son code est repris après une preuve faite ici.
+- **Validations :** comparaisons identiques à `22f27cc4` : 1 509, 5 001 et 20 001. Types, lint, tests et couverture à 100 %.
+- **Reste :** lots 10 A, 16 et 20, contrôle complet GitHub, essai iPhone.
+- **Prochaine action :** réunir les lots 10 A et 16.
+
+### 24 décembre 2026 : contrôle des fichiers publiés
+
+- **Delta :** `verify-asset-transports` en TypeScript strict, découpé en petites fonctions.
+- **Validations :** 3 002 comparaisons identiques à `22f27cc4`, avec de vrais fichiers, 15 défauts provoqués, un fichier de plus de 4 Mio et le nombre de fichiers ouverts. Couverture à 100 %.
+- **Reste :** lots 10 A, 16 et 20, contrôle complet GitHub, essai iPhone.
+- **Prochaine action :** réunir les lots 10 A et 16.
+
+### Mithril, guilde des voleurs et troupes d'une armée, 24 décembre 2026
+
+- **Delta :** `mithril-enhancements`, `thieves-guild-view` et `army-panel` viennent de sources TypeScript, avec cinq petits modules servis en plus. 370 modules couverts attendus.
+- **Validations :** aucune différence entre l'ancien et le nouveau code sur 2 574 comparaisons, couverture de 100 %, types et règles verts. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Empreintes :** les trois fichiers sont liés par `wog-source-transitions.json`. Elles ne sont pas modifiées ici et le vrai moteur n'a pas été rejoué.
+- **Reste :** `recruitment-families`, `hero-equipment` et `hero-exchange`, déjà écrits, sont en cours de contrôle.
+- **Prochaine action :** finir ces deux groupes, relire la branche, enregistrer les empreintes, puis lancer le contrôle complet.
+
+### Recrutement et équipement des héros, 24 décembre 2026
+
+- **Delta :** `recruitment-families` et `hero-equipment` viennent de sources TypeScript, avec quatorze petits modules servis en plus. 384 modules couverts attendus.
+- **Validations :** aucune différence sur 2 723 comparaisons, couverture de 100 %, 83 tests ciblés verts, types et règles verts. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Empreintes :** les deux fichiers sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
+- **Reste :** `hero-exchange`, déjà écrit, est en cours de contrôle avec l'horloge simulée. Les parcours tactiles et la suite entière viennent ensuite.
+- **Prochaine action :** finir `hero-exchange`, puis relire la branche.
+
+### Correction du recrutement des héros, 24 décembre 2026
+
+- **Delta :** `recruitment-purchase` désélectionne de nouveau les cartes avant d'échouer quand le recrutement est déjà fermé. Les cas de comparaison du lot savent maintenant parcourir une feuille de style.
+- **Cause :** la première comparaison du recrutement s'arrêtait à l'ouverture des écrans et ne voyait pas cet écart. Voir la [fiche P04-o](P04-o-2026-12-24.md).
+- **Validations :** 2 002 comparaisons identiques pour le recrutement, 157 pour l'armée, 2 302 pour le mithril, 121 pour la guilde et 722 pour l'équipement.
+- **Prochaine action :** finir `hero-exchange`, puis les parcours tactiles et la suite entière.
+
+### Échange entre deux héros, 24 décembre 2026
+
+- **Delta :** `hero-exchange` vient de sources TypeScript, avec neuf petits modules servis en plus. 393 modules couverts attendus. L'adresse de la silhouette du héros est de nouveau écrite en toutes lettres dans `hero-equipment`, pour que l'outil de test la reconnaisse. `mobile-adibou-royal-nest` voit maintenant l'attente de 320 ms de l'aperçu et la termine lui-même.
+- **Validations :** aucune différence entre l'ancien et le nouveau code, couverture de 100 %, types et règles verts, parcours tactiles verts dans les deux navigateurs. Chiffres dans la [fiche P04-o](P04-o-2026-12-24.md).
+- **Comparaisons :** les six modules du lot sont rejoués avec l'outil corrigé de `quality/reunion-lots-8-13-20261224`, et avec des suites dirigées pour la division, les confirmations et les ordres rares.
+- **Suite entière sur le serveur de test :** 2 470 réussis, aucun échec.
+- **Empreintes :** cinq fichiers convertis sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
+- **Prochaine action :** relire la branche, enregistrer les cinq empreintes, la réunir avec les autres lots, puis lancer le contrôle complet.
+
+### Réunion du lot 10 A et comparaisons du lot 22, 24 décembre 2026
+
+- **Delta :** `mithril-enhancements`, `thieves-guild-view`, `hero-equipment` et `hero-exchange` rejoignent le lot 18, avec leurs petits modules. `army-panel` et `recruitment-families` avaient aussi été confiés au lot 16 par erreur : la version du lot 16 est gardée et arrive à la réunion suivante. Les cas de comparaison de `cpp-coverage-ratchet` et `cpp-comment-ratchet` sont écrits avant leur envoi à DeepSeek.
+- **Validations :** fichiers convertis relus contre l'ancien code, types verts. Comparaison avec `22f27cc4` rejouée après la réunion : 2 302 contrôles pour le mithril, 121 pour la guilde, 752 pour l'équipement et 168 pour l'échange, tous identiques. Trois empreintes liées dans `wog-source-transitions.json`.
+- **Reste :** le vrai moteur (`source127`) sera rejoué par le contrôle complet. Lots 16 et 20 à réunir.
+- **Prochaine action :** réunir le lot 16, rejouer dessus les cas écrits par l'agent 10 A, puis le lot 20, puis lancer le contrôle complet.
+
+### 24 décembre 2026 : P04-v, panneau des armées
+
+- **Delta :** `army-panel` en TypeScript, avec quatre modules servis de plus. Les commentaires retirés sont dans l’ADR 0002.
+- **Validations :** 201 contrôles identiques à `0561a1d3`, couverture de 100 %, types et lint des fichiers changés verts. Voir [P04-v](P04-v-2026-12-24.md).
+- **Reste :** `recruitment-families`, empreinte de `army-panel` à lier, contrôle complet GitHub.
+- **Prochaine action :** convertir `recruitment-families` sur la même branche.
+
+### 24 décembre 2026 : P04-v, écran de recrutement
+
+- **Delta :** `recruitment-families` en TypeScript, avec sept modules servis de plus. Son `setTimeout` et sa suppression ESLint disparaissent.
+- **Validations :** 203 contrôles identiques à `0561a1d3`. Couverture de 100 %, types et lint complets verts. Voir [P04-v](P04-v-2026-12-24.md).
+- **Reste :** deux empreintes à lier après revue, contrôle complet GitHub, vrai moteur et iPhone. Le nombre de modules couverts attendu est 443 sur cette branche, à recompter à la réunion.
+- **Prochaine action :** relire `quality/agent-lot16-20261224` et la réunir, puis lancer le contrôle complet avec `source127`.
+- **Complément :** la suite d’actions du recrutement est enrichie, toujours 203 contrôles identiques. L’ordre « sélection retirée, puis erreur » après fermeture est vérifié sur les deux versions.
+
+### Réunion du lot 16, 24 décembre 2026
+
+- **Delta :** `army-panel` et `recruitment-families` viennent de sources TypeScript, avec onze petits modules servis en plus. 467 modules couverts.
+- **Validations :** fichiers relus contre l'ancien code. Comparaison avec `22f27cc4` rejouée après la réunion avec les cas des deux agents, tous identiques : 201 et 157 contrôles pour l'armée, 203 et 2 002 pour le recrutement. 2 553 tests Vitest réussis sur 2 553 sur le serveur de test, types verts. Deux empreintes liées.
+- **Limite connue :** trois comportements du recrutement ne sont vérifiés par aucun essai volontairement fautif : la mémorisation du défilement, l'appel à `useScreenComponents` et une condition du bouton d'achat.
+- **Reste :** le vrai moteur (`source127`), le lot 20 et le lot 22.
+- **Prochaine action :** réunir le lot 20, relire la réponse de DeepSeek pour le lot 22, puis lancer le contrôle complet.
+
+### Publication des lots 10 A, 15, 16, 17, 19 et 21, 24 décembre 2026
+
+- **Delta :** preuves de couverture renouvelées et tableau commun mis à jour. Le code est celui de `5642cf24`.
+- **Validations :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51607929692) avec le vrai moteur et toutes les comparaisons d'écrans.
+- **Reste :** publication Pages, comparaison des fichiers servis et vrai démarrage.
+- **Prochaine action :** réunir les lots 20, 23 et 24 dans `quality/lot-20-20261224`. Le correctif moteur 0.4.334 de `qualify/flottes-machines-20261224` devra reprendre cette publication avant la sienne.
+
 ### 24 décembre 2026 : moteur 0.4.334, départ avec plusieurs machines de guerre
 
 - **Défaut :** avec l'option WoG « Plusieurs exemplaires de machines de guerre », la partie restait sur « Chargement de l'aventure… » quand la carte n'avait au départ ni ville vendant des machines, ni fabrique. C'était le cas de « Goonks — Trésors de WoG » et de « Dogs Of War ».
 - **Cause :** `refill` envoyait un état vide au premier jour. Le moteur refuse un état qui n'est pas un objet et lève une exception.
 - **Correction :** `EraWarMachineFleetRuntime.h` n'envoie rien quand il n'y a aucun stock. `stock` donne alors la valeur par défaut. Compilation native, sans Docker.
 - **Archive :** seuls `vcmiclient.wasm` et `vcmiclient.js` changent par rapport au 0.4.333.
-- **Preuves :** `war-machine-fleet-start-native-e2e.mjs` échoue avec le 0.4.333 et passe avec le 0.4.334 dans Chromium. Les deux cartes s'ouvrent aussi avec les 92 options activées. `pnpm test` : 983 réussis, 55 ignorés, aucun échec.
+- **Preuves :** `war-machine-fleet-start-native-e2e.mjs` échoue avec le 0.4.333 et passe avec le 0.4.334 dans Chromium. Il passe aussi dans WebKit. Les deux cartes s'ouvrent aussi avec les 92 options activées. `pnpm test` : 983 réussis, 55 ignorés, aucun échec.
 - **Migration :** aucun module TypeScript modifié, les lots en cours gardent leur position.
-- **Reste :** WebKit n'a pas été essayé sur ce départ.
+- **Réunion :** `c8d6ba76` fusionné, sans changement du moteur.
+- **Reste :** contrôle complet de cette révision.
 - **Prochaine action :** contrôle complet GitHub, puis publication et vérification du moteur en ligne.

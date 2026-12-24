@@ -1,7 +1,8 @@
 import { within } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import { heroExchangeState } from './hero-exchange-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 it('keeps the original exchange locked while a campaign receipt is still pending', async () => {
   const state = heroExchangeState({ troopsOnly: true })
@@ -21,7 +22,7 @@ it('keeps the original exchange locked while a campaign receipt is still pending
   exchange.showMobile()
   expect(button('close').disabled).toBe(true)
   const original = inventory(0)
-  vi.advanceTimersByTime(4_001)
+  await passTime(4_001)
 
   expect(inventory(0)).toBe(original)
   expect(panel.isConnected).toBe(true)
@@ -52,7 +53,7 @@ it('keeps the in-flight troop transfer locked until the campaign map returns', a
   const heldMap = { mode: 'map', campaignPending: true }
   expect(exchange.hold(heldMap)).toBe(true)
   const original = inventory(0)
-  vi.advanceTimersByTime(8_001)
+  await passTime(8_001)
   expect(inventory(0)).toBe(original)
   expect(button('confirm').disabled).toBe(true)
   expect(button('close').disabled).toBe(true)

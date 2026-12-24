@@ -29,11 +29,6 @@
       "count": 2
     }
   },
-  "scripts/assets.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
   "scripts/audit-ui-components.mjs": {
     "id-length": {
       "count": 18
@@ -57,11 +52,6 @@
   "scripts/base-game.mjs": {
     "id-length": {
       "count": 8
-    }
-  },
-  "scripts/boot-screen.mjs": {
-    "id-length": {
-      "count": 1
     }
   },
   "scripts/build-adibou-dwelling.mjs": {
@@ -125,11 +115,6 @@
     }
   },
   "scripts/check-ui-components.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "scripts/copy-public-tree.mjs": {
     "id-length": {
       "count": 1
     }
@@ -1582,24 +1567,9 @@
       "count": 1
     }
   },
-  "scripts/verify-asset-transports.mjs": {
-    "id-length": {
-      "count": 6
-    }
-  },
   "scripts/verify-site.mjs": {
     "id-length": {
       "count": 16
-    }
-  },
-  "scripts/version-runtime.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "scripts/wasm-constant.mjs": {
-    "id-length": {
-      "count": 9
     }
   },
   "src/ui/fitted-text.jsx": {
@@ -3323,19 +3293,6 @@
       "count": 24
     }
   },
-  "web/army-panel.mjs": {
-    "id-length": {
-      "count": 4
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "web/battle-dual-view.mjs": {
-    "id-length": {
-      "count": 12
-    }
-  },
   "web/campaign-media-data.mjs": {
     "max-lines": {
       "count": 1
@@ -3389,39 +3346,9 @@
       "count": 2
     }
   },
-  "web/hero-equipment.mjs": {
-    "id-length": {
-      "count": 24
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    }
-  },
-  "web/hero-exchange.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 14
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    }
-  },
   "web/hosting-bootstrap.mjs": {
     "id-length": {
       "count": 1
-    }
-  },
-  "web/mithril-enhancements.mjs": {
-    "id-length": {
-      "count": 3
     }
   },
   "web/mobile-tavern.mjs": {
@@ -3457,19 +3384,6 @@
       "count": 3
     }
   },
-  "web/recruitment-families.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 32
-    }
-  },
-  "web/thieves-guild-view.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
   "web/town-building-menu.mjs": {
     "goonk/no-set-timeout": {
       "count": 1
@@ -3492,20 +3406,7 @@
       "count": 22
     }
   },
-  "web/ui/battle-losses.mjs": {
-    "id-length": {
-      "count": 30
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "web/ui/controls.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "web/ui/modal-boundary.mjs": {
     "id-length": {
       "count": 2
     }

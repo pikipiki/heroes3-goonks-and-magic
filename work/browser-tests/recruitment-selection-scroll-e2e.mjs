@@ -109,11 +109,10 @@ async function checkScroll(scene, { viewport, doubleTap, rotated }) {
   await form(page, evolved).tap()
   const early = { id: 899, name: 'Earlier native preview', count: 7 }
   await bridge.replace({ ...hall, recruitUnit: early })
-  await page.clock.runFor(450)
+  await expect
+    .poll(() => bridge.commands(60).map(([, , creature]) => creature))
+    .toContain(evolved.id)
   await bridge.settle()
-  expect(bridge.commands(60).map(([, , creature]) => creature)).toContain(
-    evolved.id,
-  )
   await form(page, chosen).tap()
   await page.clock.runFor(500)
   await expect(

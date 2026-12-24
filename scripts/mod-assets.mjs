@@ -1,6 +1,5 @@
 import filesystem from 'node:fs'
 import path from 'node:path'
-
 const assetTypes = new Set([
   '.avi',
   '.bik',
@@ -17,7 +16,6 @@ const assetTypes = new Set([
   '.vcmp',
   '.wav',
 ])
-
 export function listModAssets(source) {
   const sources = []
   function visit(directory) {
@@ -38,13 +36,11 @@ export function listModAssets(source) {
       sources.push(filename)
     }
   }
-
   if (!filesystem.lstatSync(source).isDirectory())
     throw new Error('Invalid mod source: ' + source)
   visit(source)
   return sources
 }
-
 export function copyModAssets(source, destination) {
   const sources = listModAssets(source)
   const directories = new Set()
@@ -57,7 +53,6 @@ export function copyModAssets(source, destination) {
     filesystem.mkdirSync(directory, { recursive: true })
     directories.add(directory)
   }
-
   for (const filename of sources) {
     const target = path.join(destination, path.relative(source, filename))
     prepareDirectory(path.dirname(target))

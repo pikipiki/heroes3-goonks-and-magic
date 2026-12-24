@@ -22,7 +22,7 @@ interface ArtifactPiece {
   readonly owned?: boolean
 }
 
-interface ArtifactSet {
+export interface ArtifactSet {
   readonly key: string
   readonly equipped: number
   readonly pieces: readonly ArtifactPiece[]

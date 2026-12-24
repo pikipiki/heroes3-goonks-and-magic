@@ -54,6 +54,34 @@ it('transfers whole armies and stays locked until the armies are refreshed', asy
   expect(transferButton(view, 'Garrison').hasAttribute('aria-busy')).toBe(false)
 })
 
+it('explains a refused split in French', async () => {
+  localeSession.language = 'fr'
+  const view = mountArmy(renderArmyPanel)
+  await user.click(view.slot(1, 0))
+  await user.click(within(view.panel).getByRole('checkbox'))
+  await user.click(view.slot(2, 0))
+  expect(view.onMessage).toHaveBeenLastCalledWith(
+    'Choisis un emplacement libre pour scinder.',
+  )
+  await user.clear(within(view.panel).getByRole('spinbutton'))
+  await user.click(view.slot(1, 1))
+  expect(view.onMessage).toHaveBeenLastCalledWith(
+    'Choisis une quantité entre 1 et 11.',
+  )
+})
+
+it('ignores a whole army transfer while a troop is moving', async () => {
+  const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
+  await user.click(view.slot(1, 0))
+  await user.click(view.slot(2, 1))
+  const toHero = transferButton(view, 'Hero "Orrin"')
+  expect(toHero.disabled).toBe(false)
+  await user.click(toHero)
+  expect(view.onMove).toHaveBeenCalledOnce()
+  expect(view.onTransferAll).not.toHaveBeenCalled()
+  expect(view.status()).toBe('Moving…')
+})
+
 it('explains the missing visitor and disables impossible transfers, in French', async () => {
   localeSession.language = 'fr'
   const lonely = [{ id: 1, name: 'Garnison', slots: [] }]

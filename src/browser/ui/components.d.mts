@@ -56,3 +56,8 @@ export declare function refreshScreenComponents(root?: Element): void
 export declare function installScreenComponents(
   root?: Element,
 ): ScreenComponents
+export declare function dismissMithrilAction(
+  root: Element,
+  button: HTMLButtonElement,
+): void
+export { createPopupMenu } from './menu.mjs'

@@ -172,7 +172,7 @@ export function createTroopEquipment({ root, command }: EquipmentOptions) {
   }
 
   return {
-    show(selectedSlot: number, trigger?: HTMLElement | null) {
+    show(selectedSlot: number | null, trigger?: HTMLElement | null) {
       const [first] = data?.troops || []
       if (!data || !first) return
       if (!page.panel) page.mount(trigger)
@@ -201,3 +201,5 @@ export function createTroopEquipment({ root, command }: EquipmentOptions) {
     },
   }
 }
+
+export type TroopEquipment = ReturnType<typeof createTroopEquipment>

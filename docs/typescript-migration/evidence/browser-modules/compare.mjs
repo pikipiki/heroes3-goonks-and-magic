@@ -40,10 +40,19 @@ const sides = {
   after: join(workspace, 'after'),
 }
 
+const pathOf = (name) =>
+  name.startsWith('scripts/') ? `${name}.mjs` : `web/${name}.mjs`
+
 function prepareReference() {
   mkdirSync(sides.before)
   const archive = join(workspace, 'reference.tar')
-  const options = ['archive', '-o', archive, base, '--', ':(glob)web/**/*.mjs']
+  const served = [
+    ':(glob)web/**/*.mjs',
+    ':(glob)scripts/*.mjs',
+    'web/ui/tokens.css',
+    'web/boot-screen.css',
+  ]
+  const options = ['archive', '-o', archive, base, '--', ...served]
   execFileSync('git', options, { cwd: root })
   execFileSync('tar', ['-xf', archive, '-C', sides.before])
   for (const name of generated)
@@ -59,10 +68,7 @@ function prepareReference() {
 function prepareCandidate() {
   cpSync(sides.before, sides.after, { recursive: true })
   for (const name of new Set([...extended, ...names]))
-    cpSync(
-      join(candidate, 'web', `${name}.mjs`),
-      join(sides.after, 'web', `${name}.mjs`),
-    )
+    cpSync(join(candidate, pathOf(name)), join(sides.after, pathOf(name)))
   cpSync(join(candidate, 'web'), join(sides.after, 'web'), {
     recursive: true,
     force: false,
@@ -71,12 +77,12 @@ function prepareCandidate() {
 }
 
 const addressOf = (side, name) =>
-  pathToFileURL(join(sides[side], 'web', `${name}.mjs`)).href
+  pathToFileURL(join(sides[side], pathOf(name))).href
 
 const load = (side, name) => import(addressOf(side, name))
 
 const minified = (side, name) =>
-  transformSync(readFileSync(join(sides[side], 'web', `${name}.mjs`), 'utf8'), {
+  transformSync(readFileSync(join(sides[side], pathOf(name)), 'utf8'), {
     minify: true,
     format: 'esm',
     target: 'es2022',

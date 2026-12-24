@@ -12,9 +12,16 @@ import typescript from 'typescript'
 import prettierConfig from '../../prettier.config.mjs'
 import { isBrowserSource, servedModule } from './browser-module-paths.mjs'
 
+const sourceFolders = ['src/browser', 'src/scripts']
+
 export const browserSources = (root) =>
-  readdirSync(join(root, 'src/browser'), { recursive: true })
-    .map((name) => `src/browser/${name}`)
+  sourceFolders
+    .filter((folder) => existsSync(join(root, folder)))
+    .flatMap((folder) =>
+      readdirSync(join(root, folder), { recursive: true }).map(
+        (name) => `${folder}/${name}`,
+      ),
+    )
     .filter(isBrowserSource)
     .sort()
 

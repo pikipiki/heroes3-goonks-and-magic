@@ -1,0 +1,154 @@
+import {
+  canDismissTroop,
+  clearSelection,
+  heroAt,
+  isTroop,
+  itemAt,
+  selectedLimit,
+  showsTroops,
+  troopSwap,
+} from './exchange-data.mjs'
+import { translate } from './exchange-slot-markup.mjs'
+import { requestMaterialConfirmation } from './ui/material-components.mjs'
+const moveArtifact = 92
+const moveTroop = 94
+const dismissTroop = 113
+export function createDismissAction(options) {
+  const { command, receipts, root, screen, view } = options
+  const { session } = screen
+  function readTroop(selection) {
+    const hero = selection ? session.heroes[selection.side] : undefined
+    const troop = itemAt(session, selection)
+    return hero && troop && canDismissTroop(session, hero, troop)
+      ? { hero, troop, count: Number(troop.count), unitId: Number(troop.id) }
+      : null
+  }
+  return async () => {
+    const selection = session.source
+    const chosen = readTroop(selection)
+    if (!selection || !chosen) return
+    const { count, hero, troop, unitId } = chosen
+    const confirmed = await requestMaterialConfirmation({
+      container: root,
+      title: translate(screen, 'Renvoyer cette troupe ?', 'Dismiss this unit?'),
+      message: translate(
+        screen,
+        `Toutes les créatures (${troop.name} × ${count}) quitteront définitivement ton armée. Confirmer ?`,
+        `Are you sure you want to dismiss ${troop.name} × ${count}? They will leave your army permanently.`,
+      ),
+      confirmLabel: translate(screen, 'Renvoyer', 'Dismiss'),
+      cancelLabel: translate(screen, 'Annuler', 'Cancel'),
+    })
+    if (!confirmed || session.closing || session.held) return
+    if (!view.isMounted() || session.source !== selection) return
+    const current = readTroop(selection)
+    if (current?.hero.id !== hero.id || current.count !== count) return
+    const { side } = selection
+    const { slot } = troop
+    receipts.waitFor(
+      { side, slot, id: troop.id, count: 0 },
+      translate(
+        screen,
+        'Renvoi non confirmé. Réessaie.',
+        'Dismissal not confirmed. Retry.',
+      ),
+    )
+    command(dismissTroop, hero.id, slot, unitId, count)
+    clearSelection(session)
+    view.render()
+  }
+}
+export function createClosingActions(options) {
+  const { panel, receipts, root, screen, view } = options
+  const { session } = screen
+  async function skip() {
+    const offered = session.heroes
+    const confirmed = await requestMaterialConfirmation({
+      container: root,
+      title: translate(screen, 'Ne rien transférer ?', 'Transfer nothing?'),
+      message: translate(
+        screen,
+        'Les créatures en attente ne rejoindront pas ton armée. Continuer sans rien transférer ?',
+        'The waiting creatures will not join your army. Continue without transferring?',
+      ),
+      confirmLabel: translate(screen, 'Ne rien transférer', 'Transfer nothing'),
+      cancelLabel: translate(screen, 'Annuler', 'Cancel'),
+    })
+    if (!confirmed || session.heroes !== offered) return
+    if (session.held || session.closing || !view.isMounted()) return
+    receipts.beginClose()
+  }
+  function close() {
+    const { confirmFinish, joining } = session
+    if (!joining || confirmFinish || !heroAt(session, 0).roster.some(isTroop)) {
+      receipts.beginClose()
+      return
+    }
+    session.confirmFinish = true
+    view.render()
+    panel.querySelector('[data-exchange-cancel-finish]')?.focus()
+  }
+  return {
+    skip,
+    close,
+    cancel() {
+      session.confirmFinish = false
+      view.render()
+    },
+    commitJoined() {
+      if (!session.pending) receipts.beginClose()
+    },
+  }
+}
+export function createTransferAction(options) {
+  const { command, receipts, screen, view } = options
+  const { session } = screen
+  function send(source, destination, item, target) {
+    const itemId = Number(item.id)
+    if (!showsTroops(session)) {
+      const targetId = target.id ?? -1
+      command(
+        moveArtifact,
+        source.side,
+        item.slot,
+        target.slot,
+        itemId,
+        targetId,
+      )
+      return
+    }
+    const rearranges = session.troopsOnly && source.side === destination.side
+    const side = source.side + (rearranges ? 2 : 0)
+    command(moveTroop, side, item.slot, target.slot, session.quantity, itemId)
+  }
+  function expectedCount(item, target) {
+    if (!showsTroops(session)) return undefined
+    const { quantity } = session
+    return troopSwap(item, target) ? quantity : (target.count || 0) + quantity
+  }
+  return () => {
+    const { destination, joining, pending, quantity, source } = session
+    if (pending || !source || !destination) return
+    const item = itemAt(session, source)
+    const target = itemAt(session, destination)
+    if (!item || !target || quantity < 1) return
+    if (quantity > selectedLimit(session, destination.side, target)) return
+    receipts.waitFor(
+      {
+        side: destination.side,
+        slot: target.slot,
+        id: item.id,
+        count: expectedCount(item, target),
+        transferredBetweenArmies: joining && source.side !== destination.side,
+      },
+      translate(
+        screen,
+        'Transfert non confirmé. Réessaie.',
+        'Transfer not confirmed. Retry.',
+      ),
+    )
+    session.message = ''
+    send(source, destination, item, target)
+    if (session.pending) view.render()
+  }
+}

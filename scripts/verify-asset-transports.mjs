@@ -1,36 +1,157 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
-import assert from 'node:assert/strict';
-import {CHUNK_SIZE} from './assets.mjs';
-
-// Verify every native file after packing/aliasing, using at most one 4 MiB
-// scratch buffer and sixteen open descriptors. No browser work is added.
-export function verifyAssetTransports(root,files){
- root=path.resolve(root);const descriptors=new Map(),sources=new Map(),directVerified=new Map(),buffer=Buffer.allocUnsafe(CHUNK_SIZE);let logicalBytes=0;
- const open=file=>{let fd=descriptors.get(file);if(fd!==undefined){descriptors.delete(file);descriptors.set(file,fd);return fd;}if(descriptors.size>=16){const [old,handle]=descriptors.entries().next().value;fs.closeSync(handle);descriptors.delete(old);}fd=fs.openSync(file,'r');descriptors.set(file,fd);return fd;};
- try{
-  for(const file of files){
-   const full=crypto.createHash('sha256');let position=0;
-   for(const chunk of file.chunks){
-    assert.equal(chunk.offset,position,'Non-contiguous native file: '+file.path);assert(Number.isSafeInteger(chunk.size)&&chunk.size>0&&chunk.size<=CHUNK_SIZE,'Invalid chunk: '+file.path);
-    const url=chunk.url||file.url,target=path.resolve(root,decodeURIComponent(url));assert(target.startsWith(root+path.sep),'Asset escapes site root');
-    const start=chunk.packOffset??(chunk.url?0:chunk.offset),expected=chunk.packSize||(chunk.url?chunk.size:file.size),fd=open(target);
-    assert(Number.isSafeInteger(start)&&start>=0&&start+chunk.size<=expected,'Invalid transport offset: '+file.path);assert.equal(fs.fstatSync(fd).size,expected,'Transport size mismatch: '+url);sources.set(url,expected);
-    let read=0;while(read<chunk.size){const count=fs.readSync(fd,buffer,read,chunk.size-read,start+read);assert(count>0,'Truncated asset: '+url);read+=count;}
-    const part=buffer.subarray(0,read);assert.equal(crypto.createHash('sha256').update(part).digest('hex'),chunk.hash,'Native chunk changed: '+file.path);full.update(part);position+=read;
-   }
-   assert.equal(position,file.size,'Native file length changed: '+file.path);assert.equal(full.digest('hex'),file.hash,'Native file changed: '+file.path);logicalBytes+=position;
-   const directKey=file.hash+':'+file.size;if(file.url&&directVerified.has(file.url))assert.equal(directVerified.get(file.url),directKey,'Conflicting direct asset alias: '+file.path);
-   if(file.url&&file.chunks.length&&file.chunks.every(chunk=>!chunk.url))directVerified.set(file.url,directKey);
-   // Browser portraits/cards use direct URLs even when native installation
-   // reads a pack. Verify that alias independently as well.
-   if(file.url&&!directVerified.has(file.url)){
-    const target=path.resolve(root,decodeURIComponent(file.url));assert(target.startsWith(root+path.sep),'Direct asset escapes site root');const fd=open(target),hash=crypto.createHash('sha256');assert.equal(fs.fstatSync(fd).size,file.size,'Direct asset size mismatch: '+file.path);
-    let at=0;while(at<file.size){const count=fs.readSync(fd,buffer,0,Math.min(buffer.length,file.size-at),at);assert(count>0,'Truncated direct asset');hash.update(buffer.subarray(0,count));at+=count;}
-    assert.equal(hash.digest('hex'),file.hash,'Direct asset changed: '+file.path);directVerified.set(file.url,directKey);
-   }
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import filesystem from 'node:fs'
+import path from 'node:path'
+import { CHUNK_SIZE } from './assets.mjs'
+const largestOpenCount = 16
+function createOpenFiles() {
+  const descriptors = new Map()
+  const closeOldest = () => {
+    for (const [file, descriptor] of descriptors) {
+      filesystem.closeSync(descriptor)
+      descriptors.delete(file)
+      return
+    }
   }
- }finally{for(const fd of descriptors.values())fs.closeSync(fd);}
- return {files:files.length,logicalBytes,transportURLs:sources.size,transportBytes:[...sources.values()].reduce((sum,size)=>sum+size,0)};
+  return {
+    open(file) {
+      const known = descriptors.get(file)
+      if (known !== undefined) {
+        descriptors.delete(file)
+        descriptors.set(file, known)
+        return known
+      }
+      if (descriptors.size >= largestOpenCount) closeOldest()
+      const descriptor = filesystem.openSync(file, 'r')
+      descriptors.set(file, descriptor)
+      return descriptor
+    },
+    closeAll() {
+      for (const descriptor of descriptors.values())
+        filesystem.closeSync(descriptor)
+    },
+  }
+}
+const digest = (bytes) =>
+  crypto.createHash('sha256').update(bytes).digest('hex')
+function targetOf(root, url, refusal) {
+  const target = path.resolve(root, decodeURIComponent(url))
+  assert(target.startsWith(root + path.sep), refusal)
+  return target
+}
+function readChunk({ root, buffer, descriptors, transports }, file, chunk) {
+  const { size } = chunk
+  const url = String(chunk.url || file.url)
+  const target = targetOf(root, url, 'Asset escapes site root')
+  const start = chunk.packOffset ?? (chunk.url ? 0 : chunk.offset)
+  const expected = chunk.packSize || (chunk.url ? size : file.size)
+  const descriptor = descriptors.open(target)
+  assert(
+    Number.isSafeInteger(start) && start >= 0 && start + size <= expected,
+    'Invalid transport offset: ' + file.path,
+  )
+  assert.equal(
+    filesystem.fstatSync(descriptor).size,
+    expected,
+    'Transport size mismatch: ' + url,
+  )
+  transports.set(url, expected)
+  let read = 0
+  while (read < size) {
+    const count = filesystem.readSync(
+      descriptor,
+      buffer,
+      read,
+      size - read,
+      start + read,
+    )
+    assert(count > 0, 'Truncated asset: ' + url)
+    read += count
+  }
+  return buffer.subarray(0, read)
+}
+function verifyNativeFile(verification, file) {
+  const full = crypto.createHash('sha256')
+  let position = 0
+  for (const chunk of file.chunks) {
+    const { offset, size, hash } = chunk
+    assert.equal(offset, position, 'Non-contiguous native file: ' + file.path)
+    assert(
+      Number.isSafeInteger(size) && size > 0 && size <= CHUNK_SIZE,
+      'Invalid chunk: ' + file.path,
+    )
+    const part = readChunk(verification, file, chunk)
+    assert.equal(digest(part), hash, 'Native chunk changed: ' + file.path)
+    full.update(part)
+    position += part.length
+  }
+  assert.equal(position, file.size, 'Native file length changed: ' + file.path)
+  assert.equal(
+    full.digest('hex'),
+    file.hash,
+    'Native file changed: ' + file.path,
+  )
+  return position
+}
+function verifyDirectFile({ root, buffer, descriptors }, url, file) {
+  const target = targetOf(root, url, 'Direct asset escapes site root')
+  const descriptor = descriptors.open(target)
+  const hash = crypto.createHash('sha256')
+  assert.equal(
+    filesystem.fstatSync(descriptor).size,
+    file.size,
+    'Direct asset size mismatch: ' + file.path,
+  )
+  let position = 0
+  while (position < file.size) {
+    const length = Math.min(buffer.length, file.size - position)
+    const count = filesystem.readSync(descriptor, buffer, 0, length, position)
+    assert(count > 0, 'Truncated direct asset')
+    hash.update(buffer.subarray(0, count))
+    position += count
+  }
+  assert.equal(
+    hash.digest('hex'),
+    file.hash,
+    'Direct asset changed: ' + file.path,
+  )
+}
+function verifyDirectAddress(verification, file) {
+  const { url, chunks } = file
+  if (!url) return
+  const { directFiles } = verification
+  const key = file.hash + ':' + file.size
+  const known = directFiles.get(url)
+  if (known !== undefined) {
+    assert.equal(known, key, 'Conflicting direct asset alias: ' + file.path)
+    return
+  }
+  const alreadyRead = chunks.length > 0 && chunks.every((chunk) => !chunk.url)
+  if (!alreadyRead) verifyDirectFile(verification, url, file)
+  directFiles.set(url, key)
+}
+export function verifyAssetTransports(site, files) {
+  const verification = {
+    root: path.resolve(site),
+    buffer: Buffer.allocUnsafe(CHUNK_SIZE),
+    descriptors: createOpenFiles(),
+    transports: new Map(),
+    directFiles: new Map(),
+  }
+  let logicalBytes = 0
+  try {
+    for (const file of files) {
+      logicalBytes += verifyNativeFile(verification, file)
+      verifyDirectAddress(verification, file)
+    }
+  } finally {
+    verification.descriptors.closeAll()
+  }
+  const sizes = [...verification.transports.values()]
+  return {
+    files: files.length,
+    logicalBytes,
+    transportURLs: sizes.length,
+    transportBytes: sizes.reduce((sum, size) => sum + size, 0),
+  }
 }

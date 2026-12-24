@@ -15,7 +15,7 @@ export function recordedContext(canvas, journal) {
     measureText: (text) => ({ width: String(text).length * 5 }),
     getImageData: () => ({ data: new Uint8ClampedArray(4) }),
   }
-  const settings = { canvas }
+  const settings = { canvas, font: '10px sans-serif' }
   let changed = new Set()
   return new Proxy(settings, {
     get: (target, name) =>

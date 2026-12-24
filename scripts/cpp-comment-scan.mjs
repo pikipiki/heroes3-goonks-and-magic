@@ -1,13 +1,9 @@
 import { createHash } from 'node:crypto'
-
 export const cppCommentScope =
   /^work\/vcmi-wasm\/(?:lib|server|test)\/era\/.+\.(?:h|hpp|cpp|cc)$/
-
 const toolingPattern =
   /NOLINT|clang-format (?:off|on)|cppcheck-suppress|IWYU pragma|@license|copyright|SPDX-License-Identifier/i
-
 const literalStart = /(?:^|[^\w])(?:u8|[uUL])?R?$/
-
 function rawDelimiter(source, index) {
   const before = source.slice(Math.max(0, index - 3), index)
   if (!/R$/.test(before) || !literalStart.test(before)) return null
@@ -16,7 +12,6 @@ function rawDelimiter(source, index) {
     ? null
     : { delimiter: `)${source.slice(index + 1, open)}"`, open }
 }
-
 function quotedEnd(source, index, quote) {
   let cursor = index + 1
   while (
@@ -28,13 +23,11 @@ function quotedEnd(source, index, quote) {
   }
   return cursor + 1
 }
-
 function isDigitSeparator(source, index) {
   let start = index
-  while (start > 0 && /[\w.]/.test(source[start - 1])) start -= 1
-  return start < index && /\d/.test(source[start])
+  while (start > 0 && /[\w.]/.test(source.charAt(start - 1))) start -= 1
+  return start < index && /\d/.test(source.charAt(start))
 }
-
 function lineEnd(source, index) {
   let cursor = index
   while (cursor < source.length) {
@@ -43,7 +36,6 @@ function lineEnd(source, index) {
   }
   return cursor
 }
-
 function skipLiteral(source, index) {
   const char = source[index]
   if (char === '"') {
@@ -58,7 +50,6 @@ function skipLiteral(source, index) {
     return quotedEnd(source, index, "'")
   return null
 }
-
 export function scanCppComments(source) {
   const comments = []
   const lineOf = (offset) => source.slice(0, offset).split('\n').length
@@ -92,10 +83,8 @@ export function scanCppComments(source) {
   }
   return comments
 }
-
 const fingerprint = (comment) =>
   createHash('sha256').update(`${comment.type}\0${comment.value}`).digest('hex')
-
 export function analyzeCppComments(source) {
   const comments = scanCppComments(source)
   const counts = {}
@@ -115,7 +104,7 @@ export function analyzeCppComments(source) {
     }
   }
   const codeLines = masked.split('\n')
-  const fullLines = [...lines].filter((line) => !codeLines[line - 1].trim())
+  const fullLines = [...lines].filter((line) => !codeLines[line - 1]?.trim())
   return {
     counts,
     metrics: {

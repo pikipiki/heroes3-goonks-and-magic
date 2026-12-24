@@ -35,6 +35,21 @@ it('opens spy orders through the Scouting card in both languages', async () => {
   expect(view.command).toHaveBeenCalledExactlyOnceWith(124, state.heroWindow.id)
 })
 
+it('returns to the army when the hero loses the last war machine', () => {
+  const view = mountEquipment('en')
+  const machine = { name: 'Ballista', artifact: 4, active: true, discard: 4 }
+  const state = armyState([pikemen], { warMachines: [machine] })
+  delete state.heroWindow.slots
+  view.equipment.update(state)
+  view.tab('war-machines')
+  const player = playerControls(view.panel)
+  expect(player.button(actionNames[2])).toBeTruthy()
+
+  view.equipment.update(armyState([pikemen]))
+  expect(player.findButton(actionNames[2])).toBeNull()
+  expect(player.button('Pikeman × 10')).toBeTruthy()
+})
+
 it('retains the focused destroy control separately from reserve', async () => {
   const view = mountEquipment('en')
   const warMachines = [

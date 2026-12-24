@@ -15,6 +15,11 @@ export interface BattleCell extends BattlePoint {
   readonly wallState?: number
 }
 
+export interface BattleBox extends BattlePoint {
+  readonly w: number
+  readonly h: number
+}
+
 export interface BattleUnit extends BattlePoint {
   readonly id?: number
   readonly stackId?: number
@@ -27,6 +32,17 @@ export interface BattleUnit extends BattlePoint {
   readonly maximumHealth?: number
   readonly canShootAt?: boolean
   readonly canMeleeAt?: boolean
+  readonly attackLosses?: {
+    readonly actor: number
+    readonly min: number
+    readonly max: number
+  }
+  readonly spellEstimate?: {
+    readonly spellId: number
+    readonly unitsDelta: number
+    readonly hpDelta: number
+  }
+  readonly countBounds?: BattleBox
 }
 
 export interface BattleTarget extends BattleUnit {
@@ -75,6 +91,7 @@ export interface BattleState extends BattlePhaseState {
   readonly activeStack?: number
   readonly activeUnit?: ActiveBattleUnit
   readonly selectedSpell?: string
+  readonly selectedSpellId?: number
   readonly creatureCanCast?: boolean
   readonly creatureSpellName?: string
   readonly creatureSpellTargeting?: boolean
