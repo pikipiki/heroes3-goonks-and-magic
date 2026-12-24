@@ -1023,7 +1023,7 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 ### 24 décembre 2026 : P04-j, fenêtres, chargement et noms des bâtiments
 
-- **Delta :** deuxième commit, onze modules sur quatorze, avec cinq petits modules partagés à la fin du lot. `recruitment-batch` attend avec `timed-wait` au lieu de `setTimeout`.
+- **Delta :** les quatorze modules, avec cinq petits modules partagés à la fin du lot. `recruitment-batch` attend avec `timed-wait` au lieu de `setTimeout`.
 - **Validations :** aucune différence entre l’ancien et le nouveau code, couverture de 100 %, écrans comparés dans Chromium et WebKit. Les chiffres et les défauts non détectés sont dans la [fiche P04-j](P04-j-2026-12-24.md).
 - **Reste :** contrôle complet GitHub et vrai moteur. Si `game-calendar` est converti dans une autre branche, supprimer `src/browser/game-calendar.d.mts` à la réunion.
 - **Prochaine action :** relire `quality/agent-lot7-a-20261224`, la réunir avec l’autre partie du lot, puis lancer le contrôle complet.

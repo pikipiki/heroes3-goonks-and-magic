@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "876e2243f29339f62e6c52ae1c5fccb243d397f2",
+  "sourceCommit": "9827f1bb4206cfb4da5e44fc9acea97136396e9a",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2545,
-    "comments": 1272,
-    "commentLines": 1486,
-    "fullCommentOnlyLines": 1464,
+    "files": 2592,
+    "comments": 1261,
+    "commentLines": 1475,
+    "fullCommentOnlyLines": 1453,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1464
+    "narrativeCandidateLines": 1453
   },
   "areas": {
     "docs": {
-      "files": 74,
+      "files": 90,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 108,
+      "files": 132,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 901,
+      "files": 903,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 189,
-      "comments": 254,
-      "fullCommentOnlyLines": 260,
-      "narrativeCandidateLines": 260
+      "files": 194,
+      "comments": 243,
+      "fullCommentOnlyLines": 249,
+      "narrativeCandidateLines": 249
     },
     "work/browser-tests": {
       "files": 936,
@@ -1407,12 +1407,6 @@
     "web/install.mjs": {
       "d39c703a505627196d99367cc9c6c3e1734e5c6d7fd55f60070cbb63ad888ef8": 1
     },
-    "web/loading-state.mjs": {
-      "771f43564509b12d4c696e8d79932ec457bcdabf26e4a41b31d6f3170f7d001e": 1,
-      "e538d2885b742fcdc2d3888df8f0983d7866410666c72dceb69e7114371d9a4f": 1,
-      "ccbe604589d829297aa0f166769a4a24c83b73e02826d7aacfe18643b0460ecb": 1,
-      "1d82f240c207d8119c0a6eaa34fe2ac0c46815e1196589a2f3bf5147bf0a1430": 1
-    },
     "web/lobby-choices.mjs": {
       "6d3a5f45d952efd0ab6f49b24543dfad1695376dc63fbb3aa3255578469cf130": 1,
       "121accf473d9be9117ffe49998a8fbe4dad736ecebd1b1b6ee18889448ecd500": 1
@@ -1493,12 +1487,6 @@
     "web/online-login.mjs": {
       "cc106c5d9df752bd4d9d3c9da86ed93acc5d2100deb9ea6f17e0ed28d7fe5616": 1
     },
-    "web/recruitment-batch.mjs": {
-      "36a2e6edf1ad47682302cd2fbda6159f862a537c8ade79b116fd01830763ef9c": 1,
-      "b064edd3ecccbd631f9390d4bd9a1e258bb5219eb095d981b7ec311e6976de6b": 1,
-      "93485c2b47d0ffe4cb16e4152d961412e69ebb03ebe696875ab81b01694b89a0": 1,
-      "3b53c75e1857b5906608d60c0ee269af7e1ab6fd27b130b42958168992bba906": 1
-    },
     "web/recruitment-families.mjs": {
       "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
@@ -1534,13 +1522,6 @@
     },
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
-    },
-    "web/town-building-crops.mjs": {
-      "eb2f9963ce95383709c4975f8a6cecc46d795a9c88bcd683bc2ff4a769daad54": 1
-    },
-    "web/town-building-names.mjs": {
-      "f23667601f659a21c66acac6f0b43343b2da6b2729cce4a0bcd4bc058258ee75": 1,
-      "f5b17f2d5627e2967e7c24c3bf9beaff07d23a6e6c2b1c764684e90d8cdf9b5b": 1
     },
     "web/town-building-summary.mjs": {
       "6ca8ba7eee277f4549342988eda4ce0819c89d34c1ad20c8a57fe325f74efb4f": 1

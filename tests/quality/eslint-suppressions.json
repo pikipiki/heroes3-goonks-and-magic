@@ -3621,14 +3621,6 @@
       "count": 9
     }
   },
-  "web/recruitment-batch.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 7
-    }
-  },
   "web/recruitment-families.mjs": {
     "goonk/no-set-timeout": {
       "count": 1

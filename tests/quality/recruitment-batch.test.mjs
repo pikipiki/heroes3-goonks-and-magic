@@ -1,13 +1,14 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {createRecruitmentBatch} from '../../web/recruitment-batch.mjs';
 import {localeSession} from '../../web/locale-state.mjs';
+import {controlNetworkLimits, reachLimit} from './network-limit-fixture.mjs';
 
 const uiMocks = vi.hoisted(() => ({
   useActionDock: vi.fn(),
   buttonMarkup: vi.fn(({label, attributes = ''}) => `<button ${attributes}>${label}</button>`),
 }));
 
-vi.mock('../../web/ui/material-components.mjs', () => ({
+vi.mock('../../web/ui/material-components.mjs', async () => ({
   renderMarkup(target, markup) {
     target.innerHTML = markup;
   },
@@ -15,6 +16,7 @@ vi.mock('../../web/ui/material-components.mjs', () => ({
     return createMockNode(tagName);
   },
   buttonMarkup: uiMocks.buttonMarkup,
+  escapeUI: (await vi.importActual('../../web/ui/primitives.mjs')).escapeUI,
   useActionDock: uiMocks.useActionDock,
 }));
 
@@ -130,14 +132,16 @@ function createHarness(initialState, language = 'fr') {
   };
 }
 
+let limits;
+
 beforeEach(() => {
-  vi.useFakeTimers();
+  limits = controlNetworkLimits();
   uiMocks.useActionDock.mockClear();
   uiMocks.buttonMarkup.mockClear();
 });
 
 afterEach(() => {
-  vi.useRealTimers();
+  vi.restoreAllMocks();
   localeSession.language = 'fr';
 });
 
@@ -163,7 +167,7 @@ describe('createRecruitmentBatch', () => {
     harness.batch.close();
   });
 
-  it('settles partial recruitment bursts after 350ms and renders singular/plural results in FR and EN', () => {
+  it('settles partial recruitment bursts after 350ms and renders singular/plural results in FR and EN', async () => {
     const harness = createHarness({turn: true, mode: 'fort', fortFamilies: makeFamilies([5, 1])}, 'fr');
     harness.batch.update({mode: 'fort', fortFamilies: makeFamilies([5, 1])});
     harness.batch.confirm();
@@ -180,13 +184,17 @@ describe('createRecruitmentBatch', () => {
     harness.setState(partialOne);
     harness.batch.update(partialOne);
     harness.batch.update(partialOne);
-    vi.advanceTimersByTime(200);
+    const [firstSettle] = limits.slice(1);
     expect(harness.root.dataset.sheet).toBe('recruit-all');
 
     const partialTwo = {turn: true, mode: 'fort', fortFamilies: makeFamilies([2, 0])};
     harness.setState(partialTwo);
     harness.batch.update(partialTwo);
-    vi.advanceTimersByTime(350);
+    expect(limits.map(({duration}) => duration)).toEqual([2200, 350, 350]);
+    firstSettle.expire();
+    await Promise.resolve();
+    expect(harness.root.dataset.sheet).toBe('recruit-all');
+    await reachLimit(limits, 350);
     expect(harness.root.dataset.sheet).toBe('recruitment-summary');
     expect(harness.openedSheets.at(-1)).toEqual({sheetName: 'recruitment-summary', title: 'Créatures recrutées'});
     expect(harness.body.innerHTML).toContain('3 recrutées · 2 disponibles');
@@ -201,22 +209,22 @@ describe('createRecruitmentBatch', () => {
     english.batch.confirm();
     english.setState({turn: true, mode: 'fort', fortFamilies: [{level: 0, count: 1, variants: [{id: 9, key: 'k', name: null, icon: 'i', built: true}]}]});
     english.batch.update(english.root.dataset.sheet ? {mode: 'fort', fortFamilies: [{level: 0, count: 1}]} : {});
-    vi.advanceTimersByTime(350);
+    await reachLimit(limits, 350);
     expect(english.openedSheets.at(-1)).toEqual({sheetName: 'recruitment-summary', title: 'Recruited creatures'});
     expect(english.body.innerHTML).toContain('1 recruited · 1 available');
   });
 });
 
 describe('createRecruitmentBatch fallbacks and aborts', () => {
-  it('falls back to the 2200ms timer when stock is unchanged or after leaving fort temporarily', () => {
+  it('falls back to the 2200ms timer when stock is unchanged or after leaving fort temporarily', async () => {
     const unchanged = createHarness({turn: true, mode: 'fort', fortFamilies: makeFamilies([4, 2])});
     unchanged.root.dispatchEvent(new Event('goonk-recruit-all'));
     unchanged.batch.confirm();
     unchanged.batch.update({mode: 'fort', fortFamilies: makeFamilies([4, 2])});
-    vi.advanceTimersByTime(500);
+    expect(limits.map(({duration}) => duration)).toEqual([2200]);
     expect(unchanged.root.dataset.sheet).toBe('recruit-all');
     unchanged.setState({turn: true, mode: 'fort'});
-    vi.advanceTimersByTime(1700);
+    await reachLimit(limits, 2200);
     expect(unchanged.root.dataset.sheet).toBe('recruitment-summary');
     expect(unchanged.body.innerHTML).toContain('0 recrutées · 4 disponibles');
 
@@ -226,28 +234,28 @@ describe('createRecruitmentBatch fallbacks and aborts', () => {
     deferred.batch.confirm();
     deferred.setState({turn: true, mode: 'town', fortFamilies: makeFamilies([3, 1])});
     deferred.batch.update({mode: 'town'});
-    vi.advanceTimersByTime(2200);
+    await reachLimit(limits, 2200);
     expect(deferred.root.dataset.sheet).toBe('recruit-all');
 
     deferred.setState({turn: true, mode: 'fort', fortFamilies: []});
     deferred.batch.update({mode: 'fort'});
-    vi.advanceTimersByTime(2200);
+    await reachLimit(limits, 2200);
     expect(deferred.root.dataset.sheet).toBe('recruitment-summary');
   });
 
-  it('aborts pending batches on menu/lobby/load transitions or if the sheet closes early', () => {
+  it('aborts pending batches on menu/lobby/load transitions or if the sheet closes early', async () => {
     const aborted = createHarness({turn: true, mode: 'fort', fortFamilies: makeFamilies([2, 1])});
     aborted.root.dispatchEvent(new Event('goonk-recruit-all'));
     aborted.batch.confirm();
     aborted.batch.update({mode: 'menu'});
-    vi.advanceTimersByTime(2500);
+    await reachLimit(limits, 2200);
     expect(aborted.root.dataset.sheet).toBe('recruit-all');
 
     const closedEarly = createHarness({turn: true, mode: 'fort', fortFamilies: makeFamilies([2, 1])});
     closedEarly.root.dispatchEvent(new Event('goonk-recruit-all'));
     closedEarly.batch.confirm();
     closedEarly.root.dataset.sheet = '';
-    vi.advanceTimersByTime(2200);
+    await reachLimit(limits, 2200);
     expect(closedEarly.openedSheets).toHaveLength(1);
 
     const noFamilies = createHarness({turn: true, mode: 'fort'});

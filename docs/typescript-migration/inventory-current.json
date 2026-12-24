@@ -259,6 +259,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/recruitment-batch.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/recruitment-summary.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -334,8 +339,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/town-building-crops.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/town-building-layout.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-ab-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/town-building-names.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -873,6 +888,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-batch.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-batch.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-summary.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-summary.test.mjs",
@@ -981,9 +1002,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-crops.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-layout.mts": {
     "control": "emitted",
     "evidence": "tests/quality/commander-and-town-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -996,6 +1029,24 @@
   "src/browser/town/eighth/building-art.mts": {
     "control": "emitted",
     "evidence": "tests/eighth-town-widget.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town/evil-building-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town/later-building-crops.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town/neutral-building-names.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/browser-declarations.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4494,6 +4545,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/recruitment-batch.mjs": {
+    "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-summary.mjs": {
     "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4584,8 +4640,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/town-building-crops.mjs": {
+    "evidence": "src/browser/town-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-building-layout.mjs": {
     "evidence": "src/browser/town-building-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-names.mjs": {
+    "evidence": "src/browser/town-building-names.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4596,6 +4662,21 @@
   },
   "web/town/eighth/building-art.mjs": {
     "evidence": "src/browser/town/eighth/building-art.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town/evil-building-names.mjs": {
+    "evidence": "src/browser/town/evil-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town/later-building-crops.mjs": {
+    "evidence": "src/browser/town/later-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town/neutral-building-names.mjs": {
+    "evidence": "src/browser/town/neutral-building-names.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
