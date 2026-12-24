@@ -74,7 +74,30 @@ Dix-huit parcours voisins ont été lancés sur les deux versions quand ils éch
 ## Limites
 
 - L’essai et les captures utilisent l’interface sans le moteur, sur Mac. La comparaison sous Linux revient à la CI.
-- Les deux essais ne sont pas encore appelés par `pages.yml`.
 - Avec cinq chiffres, une carte de troupe prend trois lignes et devient plus haute que ses voisines.
+
+## Reprise des neuf parcours, 24 décembre 2026
+
+| Parcours | Verdict | Ce qui avait changé |
+| --- | --- | --- |
+| `creature-upgrade-layout` | essai périmé | le second bouton « Retour » a été retiré ; en paysage, les améliorations sont dans la colonne de droite, une par ligne |
+| `creature-inspection-landscape` | essai périmé | animation sur toute la hauteur à gauche, valeurs et capacités au milieu, nom et commandes à droite |
+| `creature-purchase-composition` | essai périmé, et un défaut du jeu | même disposition ; défaut décrit ci-dessous |
+| `recruitment-screens-regression` | essai périmé | l’effectif n’est plus écrit sur la fiche seule ; il reste sur la carte d’amélioration (« × 2 ») |
+| `recruitment-selection-scroll` | essai périmé | les créatures sont lues par leur clé, car la faction en compte davantage ; bordure dorée fine au lieu de l’ancien cadre |
+| `battle-commander-layout` | essai périmé | le panneau de combat a une autre structure ; les quatre valeurs restent deux par deux |
+| `battle-accessibility` | essai périmé | « Retraite », « Cibles » et « Attendre » sont dans les menus ; les boutons font 48 px |
+| `wog-specialist-layout` | essai périmé | les onglets du héros sont devenus une liste |
+| `hero-exchange-lifecycle` | aucun défaut | il demande trois arguments, et `test:lifecycle` le lance déjà avec eux dans la CI ; il passe ainsi |
+
+Défaut corrigé : à 320 px de large, avec plusieurs évolutions, la vitesse passait sur une seconde ligne, sous la description, qui ne gardait que 26 px de haut. Il venait des cartes élargies de ce lot. Les cinq valeurs habituelles tiennent de nouveau sur une ligne et la description a 59 px (38 px avant ce lot).
+
+Les huit essais sont réécrits avec les actions du joueur. Chaque vérification est gardée, ou remplacée par son équivalent dans la disposition actuelle. Deux contrôles techniques restent dans la page : le clic tardif de Safari, que seul un script peut produire, et le compte des pixels du sol de combat (`battle-press-probe.mjs`). Ils passent dans la CI en trois groupes : `creature-sheets`, `recruitment-sheets` et `battle-panels`.
+
+Remarques sans correction :
+
+- la fiche d’une troupe n’affiche plus son effectif quand aucune amélioration n’est proposée ; ce retrait date du 24 novembre et reste un choix du propriétaire ;
+- en paysage large, la fiche sans amélioration laisse environ 60 px vides au-dessus des valeurs ; la feuille de style est liée à une preuve native ;
+- en combat, en portrait, il faut faire défiler la liste pour lire les dernières valeurs.
 
 Prochaine commande : `node work/browser-tests/stat-cards-e2e.mjs`.

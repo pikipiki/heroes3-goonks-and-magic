@@ -4339,23 +4339,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/battle-accessibility-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 15
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/battle-camera-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 5
@@ -4379,19 +4362,7 @@
     }
   },
   "work/browser-tests/battle-commander-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
     "id-length": {
-      "count": 15
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    },
-    "playwright/no-wait-for-selector": {
       "count": 1
     }
   },
@@ -5021,42 +4992,8 @@
       "count": 8
     }
   },
-  "work/browser-tests/creature-inspection-landscape-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 15
-    },
-    "playwright/no-raw-locators": {
-      "count": 12
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/creature-power-e2e.mjs": {
     "id-length": {
-      "count": 2
-    }
-  },
-  "work/browser-tests/creature-purchase-composition-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 17
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 18
-    },
-    "playwright/no-raw-locators": {
-      "count": 12
-    },
-    "playwright/no-wait-for-selector": {
       "count": 2
     }
   },
@@ -5069,20 +5006,6 @@
     },
     "id-length": {
       "count": 13
-    }
-  },
-  "work/browser-tests/creature-upgrade-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 15
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 26
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
     }
   },
   "work/browser-tests/creature-upgrades-native-e2e.mjs": {
@@ -7700,26 +7623,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/recruitment-screens-regression-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 16
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 15
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 21
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/recruitment-scroll-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 4
@@ -7746,17 +7649,8 @@
     }
   },
   "work/browser-tests/recruitment-selection-scroll-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 16
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 6
-    },
     "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
+      "count": 2
     }
   },
   "work/browser-tests/registry-save-compatibility-cases.mjs": {
@@ -11796,20 +11690,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 5
-    }
-  },
-  "work/browser-tests/wog-specialist-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 14
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
     }
   },
   "work/browser-tests/wog-spell-training-cases.mjs": {

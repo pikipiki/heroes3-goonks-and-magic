@@ -1,32 +1,217 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import {execFileSync} from 'node:child_process';
-import {silenceTestAudio} from './silent-audio.mjs';
-const reference=process.env.CREATURE_COMPARE_REF,out=process.env.REVIEW_OUTPUT||'/tmp/goonk-creature-inspection-312';fs.mkdirSync(out,{recursive:true});
-const owned=new Set(['web/creature-presentation.mjs','web/ui/creature-overview.css','web/ui/creature-overview.mjs','web/ui/data-display.mjs']);
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
- const page=await browser.newPage({hasTouch:true,serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
- await page.route('**/web/**',route=>{const name='web/'+new URL(route.request().url()).pathname.split('/web/')[1],file=path.resolve(name);if(reference&&owned.has(name))return route.fulfill({body:execFileSync('git',['show',reference+':'+name]),contentType:name.endsWith('.css')?'text/css':'text/javascript'});return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
- await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsFlush=async()=>{},opfsUnlink=async()=>{};'}));
- await page.route('**/creature-inspect?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));
- for(const language of['fr','en'])for(const size of[{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:716,height:279},{width:844,height:390}])for(const combat of[false,true]){
-  await page.setViewportSize(size);await page.goto('http://goonk.test/creature-inspect?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(async({language,combat})=>{(await import('/web/i18n.mjs')).setLanguage(language);const unit={id:45,name:combat?'Magog':language==='fr'?'Cerbère astral':'Astral Cerberus',count:23,attack:12,defense:8,damageMin:45,damageMax:90,health:40,speed:8,experienceRank:2,nativeFlags:{flying:true},shooter:true,inCombat:combat,currentHealth:35,remainingShots:11,remainingRetaliations:1,abilities:Array.from({length:12},(_,i)=>(language==='fr'?'Capacité native ':'Native ability ')+(i+1)+' : '+('Description complète. '.repeat(6)))};dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'creature',turn:true,resources:[100,100,100,100,100,100,87830],creatureUnit:unit,creatureUpgrades:combat?[]:[{id:46,name:language==='fr'?'Magog amélioré':'Upgraded Magog',affordable:true,cost:[0,0,0,0,0,0,300]}]}}));},{language,combat});
-  const panel=page.locator('[data-ui-creature-overview=inspect]');await panel.waitFor();await page.waitForTimeout(100);
-  if(!reference){
-   assert.equal(await panel.locator('.ranged-indicator').count(),0,'No repeated blue ranged description under the name');assert.equal(await panel.locator('.creature-facts>h3').count(),0,'Name is not repeated below its header');
-   const narrative=await panel.locator('.creature-description').innerText();assert(narrative.includes(language==='fr'?'Cette créature peut voler.':'This creature can fly.'));assert(narrative.includes(language==='fr'?'Elle peut attaquer à distance.':'It can attack at range.'));
-   const geometry=await panel.evaluate(n=>{const box=s=>n.querySelector(s).getBoundingClientRect().toJSON(),stats=n.querySelector('.creature-facts');return{art:box('.creature-stage'),stats:box('.creature-facts'),text:box('.creature-narrative'),header:box('.creature-view-head'),title:box('.creature-view-head h2'),description:box('.creature-description'),abilities:box('.creature-narrative>.creature-abilities'),scroll:stats.scrollHeight,client:stats.clientHeight,rows:[...n.querySelectorAll('.creature-stats>div')].map(r=>({box:r.getBoundingClientRect().toJSON(),label:r.querySelector('dt').getBoundingClientRect().toJSON(),value:r.querySelector('dd').getBoundingClientRect().toJSON()}))}});
-   if(size.width>size.height){assert(geometry.description.y>=geometry.title.bottom-1&&geometry.description.x>=geometry.header.x&&geometry.description.right<=geometry.header.right+1,'Creature description is directly below the name in the command rail '+JSON.stringify(geometry));assert(geometry.abilities.x>=geometry.text.x&&geometry.abilities.right<=geometry.text.right+1&&geometry.text.right<=geometry.description.x+1,'Special abilities stay in their middle column '+JSON.stringify(geometry));assert.equal(await panel.locator('.creature-narrative>.creature-description').count(),0);assert(geometry.art.height>=64,'Animated creature retains useful height '+JSON.stringify(geometry));assert(geometry.stats.y>=geometry.art.bottom-1&&Math.abs(geometry.stats.x-geometry.art.x)<1&&Math.abs(geometry.stats.width-geometry.art.width)<1,'Shared stats are directly below the animation '+JSON.stringify(geometry));assert(geometry.stats.right<=geometry.text.x+1&&geometry.text.right<=geometry.header.x+1,'Narrative and action rail remain separate '+JSON.stringify(geometry));assert(geometry.scroll<=geometry.client+1,'All stats fit without scrolling '+JSON.stringify(geometry));assert(geometry.rows.every(r=>r.value.y>=r.label.bottom-1&&r.value.bottom<=r.box.bottom+1&&r.value.right<=r.box.right+1),'Stat labels and long damage values remain readable '+JSON.stringify(geometry));assert.equal(await panel.locator('.ui-stat-short:visible').count(),combat?8:5);assert(await panel.locator('.ui-stat-short:visible').evaluateAll(nodes=>nodes.every(e=>parseFloat(getComputedStyle(e).fontSize)>=12)),'Compact attribute labels retain the shared readable text role');if(!combat){const upgrade=panel.locator('[data-upgrade]');await upgrade.scrollIntoViewIfNeeded();assert(await upgrade.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.width>=48&&r.height>=48&&(e===hit||e.contains(hit));}),'Upgrade action remains reachable in the rail');}}
-   if(size.width<size.height)assert.equal(await panel.locator('.creature-narrative>.creature-description').count(),1,'Portrait keeps its original narrative order');
-   if(language==='fr'&&size.width===716&&!combat){await page.setViewportSize({width:390,height:844});await page.waitForTimeout(100);assert.equal(await panel.locator('.creature-narrative>.creature-description').count(),1,'Rotation restores portrait description order without rebuilding');await page.setViewportSize(size);await page.waitForTimeout(100);assert.equal(await panel.locator('.creature-view-head>.creature-description').count(),1,'Rotation restores description below the name');}
-   const close=page.getByRole('button',{name:language==='fr'?'Fermer':'Close',exact:true});assert(await close.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e===hit||e.contains(hit)}),'Close command remains reachable');
-  }
-  if(language==='fr'&&[390,716,844].includes(size.width))await page.screenshot({path:path.join(out,`${name}-${size.width}-${combat?'combat':'upgrade'}.png`)});
-  if(!reference){if(!combat&&size.width>size.height){await panel.locator('[data-upgrade]').tap();assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===59).length),1,'One native upgrade request');}await page.getByRole('button',{name:language==='fr'?'Fermer':'Close',exact:true}).tap();assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===43).length),1,'One native close');}
- }
- assert.deepEqual(errors,[]);console.log('PASS',name,reference?'baseline capture':'shared inspection composition, stats below animation, description under name, unchanged special-ability column, no repeated blue words, native close, FR/EN portrait/landscape');
- }finally{await browser.close();}
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import {
+  atRest,
+  boxesOf,
+  boxOf,
+  eachLanguage,
+  isPortrait,
+  readableStats,
+  readsLastItem,
+  resize,
+  sendsOnce,
+  settled,
+  show,
+} from './shell-journey.mjs'
+
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 568, height: 320 },
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+]
+const wording = {
+  fr: {
+    creature: 'Cerbère astral',
+    traits: 'Cette créature peut voler. Elle peut attaquer à distance.',
+    ability: 'Capacité native',
+    upgrade: 'Magog amélioré',
+    improve: 'Améliorer en Magog amélioré',
+    close: 'Fermer',
+    abilities: 'Capacités spéciales',
+  },
+  en: {
+    creature: 'Astral Cerberus',
+    traits: 'This creature can fly. It can attack at range.',
+    ability: 'Native ability',
+    upgrade: 'Upgraded Magog',
+    improve: 'Upgrade to Upgraded Magog',
+    close: 'Close',
+    abilities: 'Special abilities',
+  },
 }
+const widestSharedColumn = 800
+const detail = 'Description complète. '.repeat(6)
+
+function inspectionState(words, combat) {
+  const upgrade = {
+    id: 46,
+    name: words.upgrade,
+    affordable: true,
+    cost: [0, 0, 0, 0, 0, 0, 300],
+  }
+  return {
+    mode: 'creature',
+    turn: true,
+    resources: [100, 100, 100, 100, 100, 100, 87830],
+    creatureUnit: {
+      id: 45,
+      name: combat ? 'Magog' : words.creature,
+      count: 23,
+      attack: 12,
+      defense: 8,
+      damageMin: 45,
+      damageMax: 90,
+      health: 40,
+      speed: 8,
+      experienceRank: 2,
+      nativeFlags: { flying: true },
+      shooter: true,
+      inCombat: combat,
+      currentHealth: 35,
+      remainingShots: 11,
+      remainingRetaliations: 1,
+      abilities: Array.from(
+        { length: 12 },
+        (_empty, index) => `${words.ability} ${index + 1} : ${detail}`,
+      ),
+    },
+    creatureUpgrades: combat ? [] : [upgrade],
+  }
+}
+
+const parts = (page, words) => ({
+  art: page.getByLabel(/^(Animated|Animation de) /),
+  title: page.getByRole('heading', { level: 2 }),
+  traits: page.getByText(words.traits, { exact: true }),
+  heading: page.getByRole('heading', { name: words.abilities }),
+  close: page.getByRole('button', { name: words.close, exact: true }),
+  upgrade: page.getByRole('button', { name: words.improve }),
+})
+
+async function checkText(page, words, combat, place) {
+  const { title, traits } = parts(page, words)
+  const name = combat ? 'Magog' : words.creature
+  await expect(title, place).toHaveText(name)
+  await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(1)
+  await expect(page.getByText(name, { exact: true }), place).toHaveCount(1)
+  await expect(traits, place).toHaveCount(1)
+  await expect(page.getByText(/distance|at range/), place).toHaveCount(1)
+}
+
+async function checkPortrait(page, words, place) {
+  const shown = parts(page, words)
+  const [title, art, traits, heading] = await boxesOf([
+    shown.title,
+    shown.art,
+    shown.traits,
+    shown.heading,
+  ])
+  const { values } = await readableStats(page, place)
+  expect(art.y, place).toBeGreaterThanOrEqual(title.bottom)
+  expect(traits.y, place).toBeGreaterThanOrEqual(art.bottom)
+  expect(heading.y, place).toBeGreaterThanOrEqual(traits.bottom)
+  for (const value of values)
+    expect(value.x, place).toBeGreaterThanOrEqual(art.right)
+}
+
+async function checkColumns(page, words, combat, viewport) {
+  const shown = parts(page, words)
+  const [title, art, traits, heading, close] = await boxesOf([
+    shown.title,
+    shown.art,
+    shown.traits,
+    shown.heading,
+    shown.close,
+  ])
+  const { labels, values } = await readableStats(page, 'Statistics')
+  const last = Math.max(...values.map(({ bottom }) => bottom))
+  expect(art.height, 'Useful artwork').toBeGreaterThanOrEqual(64)
+  expect(title.y, 'Name below commands').toBeGreaterThanOrEqual(
+    close.bottom - 1,
+  )
+  expect(heading.y, 'Abilities below values').toBeGreaterThanOrEqual(last)
+  for (const box of [...labels, ...values, traits, heading, title])
+    expect(box.x, 'Text beside artwork').toBeGreaterThanOrEqual(art.right)
+  const underName = combat && viewport.width >= widestSharedColumn
+  if (underName) {
+    expect(traits.x, 'Traits under the name').toBeGreaterThanOrEqual(
+      title.x - 5,
+    )
+    expect(traits.y, 'Traits under the name').toBeGreaterThanOrEqual(
+      title.bottom - 1,
+    )
+    for (const box of [...values, heading])
+      expect(box.right, 'Middle column').toBeLessThanOrEqual(traits.x)
+  } else {
+    expect(traits.y, 'Traits below values').toBeGreaterThanOrEqual(last)
+    expect(heading.y, 'Abilities last').toBeGreaterThanOrEqual(traits.bottom)
+  }
+  if (combat) return
+  const upgrade = await boxOf(shown.upgrade)
+  for (const box of [...values, traits, heading])
+    expect(box.right, 'Middle column').toBeLessThanOrEqual(upgrade.x)
+  expect(title.right, 'Name in the rail').toBeGreaterThan(upgrade.x)
+}
+
+async function checkStats(page, combat, place) {
+  const values = page.getByRole('definition')
+  await expect(values, place).toHaveCount(combat ? 8 : 5)
+  for (const value of await values.all()) {
+    await value.scrollIntoViewIfNeeded()
+    await expect(value, place).toBeInViewport({ ratio: 0.99 })
+  }
+}
+
+async function checkCommands({ page, bridge }, words, combat, viewport) {
+  const { close, upgrade } = parts(page, words)
+  if (!combat) {
+    await upgrade.click({ trial: true })
+    if (!isPortrait(viewport)) {
+      const box = await boxOf(upgrade)
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48)
+      await sendsOnce(bridge, 59, () => upgrade.tap())
+    }
+  }
+  await sendsOnce(bridge, 43, () => close.tap())
+}
+
+async function checkSheet(scene, combat, viewport) {
+  const { page, language } = scene
+  const words = wording[language]
+  const place = `${scene.place} ${combat ? 'combat' : 'upgrade'} ${viewport.width}`
+  const check = async (portrait) =>
+    settled(
+      () =>
+        portrait
+          ? checkPortrait(page, words, place)
+          : checkColumns(page, words, combat, viewport),
+      place,
+    )
+  await page.setViewportSize(viewport)
+  await show(scene, { mode: 'map', turn: true })
+  await show(scene, inspectionState(words, combat))
+  await checkText(page, words, combat, place)
+  await check(isPortrait(viewport))
+  if (!isPortrait(viewport))
+    for (const value of await page.getByRole('definition').all())
+      await expect(value, place).toBeInViewport({ ratio: 0.99 })
+  await checkStats(page, combat, place)
+  await readsLastItem(page.getByRole('listitem').getByText(/ 12 : /), place)
+  if (viewport.width === 716) {
+    await resize(scene, { width: 390, height: 844 })
+    await check(true)
+    await resize(scene, viewport)
+    await parts(page, words).traits.scrollIntoViewIfNeeded()
+    await atRest(scene)
+    await check(false)
+  }
+  await checkCommands(scene, words, combat, viewport)
+}
+
+await eachLanguage(async (scene) => {
+  for (const viewport of viewports)
+    for (const combat of [false, true])
+      await checkSheet(scene, combat, viewport)
+  console.log(`PASS ${scene.place}: inspection at five sizes`)
+})

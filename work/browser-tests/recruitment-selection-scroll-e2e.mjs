@@ -1,32 +1,194 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-const creatures=Object.values(JSON.parse(fs.readFileSync('mod/goonk/Content/config/creatures.json'))),roster=JSON.parse(fs.readFileSync('mod/goonk/Content/config/faction.json')).goonk.town.creatures;
-const formCount=roster.flat().length;
-for(const kind of ['chromium','webkit']){const b=await(kind==='webkit'?webkit.launch({headless:true,executablePath:process.env.WEBKIT_PATH}):chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--no-sandbox']})),c=await b.newContext({viewport:{width:430,height:873},hasTouch:true}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));try{
- await p.route('**/web/**',async r=>{const file=path.resolve(process.env.GOONK_TEST_WEB_ROOT||'web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});
- await p.route('**/opfs-worker.js',r=>r.fulfill({path:path.resolve('work/vcmi-wasm/lib/html5/opfs-worker.js')}));
- await p.route('**/family-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>`}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8782/family-test?mobile=1');await p.waitForSelector('#mobile-app');
- await p.evaluate(({creatures,roster})=>{const menu=document.createElement('button');
- menu.id='game-menu-toggle';
- menu.textContent='☰';
- document.querySelector('.mobile-brand').replaceWith(menu);
- const base={mode:'fort',dialogTitle:'Town creatures',day:1,turn:true,resources:[50,50,50,50,50,50,118300,50],armies:[],fortRows:[],previewUnits:[],fortFamilies:roster.map((ids,level)=>({level,count:12,variants:ids.map((key,rank)=>{const u=creatures.find(x=>x.graphics.animation==='goonk/'+['pink','lancer','archer','fart','vomit','blue','fire'][level]+(rank===0?'':rank===1?'-evo':'-exalted'));return{id:level*3+rank,level,rank,count:12,built:rank<2,requiredBuilding:'{Final sanctuary}',name:u.name.singular,cost:[0,0,0,0,0,0,rank===2?300:90,0],attack:u.attack,defense:u.defense,health:u.hitPoints,speed:u.speed,damageMin:u.damage.min,damageMax:u.damage.max};})}))};window.familyState=base;window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(familyState)}));send();},{creatures,roster});
- const send=s=>p.evaluate(s=>dispatchEvent(new CustomEvent('goonk-state',{detail:s})),s),list=p.locator('.hall-families');
- const position=()=>list.evaluate(e=>({top:e.scrollTop,step:e.firstElementChild.getBoundingClientRect().height+parseFloat(getComputedStyle(e).rowGap)}));
- for(const [size,doubleTap,rotate] of [[{width:430,height:873},false,false],[{width:932,height:430},true,false],[{width:768,height:1024},false,true]]){
-  await p.setViewportSize(size);await p.waitForTimeout(100);await p.locator('[data-family-select="12"]').scrollIntoViewIfNeeded();await p.locator('[data-family-select="12"]').tap();await p.waitForTimeout(500);
-  await p.evaluate(()=>calls=[]);await p.locator('[data-family-select="13"]').tap();await p.evaluate(()=>{familyState.recruitUnit={id:899,name:'Earlier native preview',count:7};send();});await p.waitForTimeout(450);assert((await p.evaluate(()=>calls)).some(c=>c[0]===60&&c[2]===13),'Saving scroll does not cancel the newly selected creature animation');await p.locator('[data-family-select="12"]').tap();await p.waitForTimeout(500);
-  const before=await position();assert(before.top>0);
-  for(let id=900;id<902;id++){await p.evaluate(id=>{familyState.recruitUnit={id,name:'Native preview',count:id};send();},id);await p.waitForTimeout(80);const rebuilt=await position();assert(Math.abs(rebuilt.top-before.top*rebuilt.step/before.step)<2,'Native preview snapshots preserve deep roster scroll '+JSON.stringify({size,before,rebuilt}));}
-  await p.evaluate(()=>calls=[]);
-  if(doubleTap){await p.locator('[data-family-select="12"]').tap();await p.waitForTimeout(60);await p.locator('[data-family-select="12"]').tap();}else{await p.locator('.hall-actions .ui-overflow-trigger').tap();await p.locator('[data-type-info="12"]').tap();}
-  assert((await p.evaluate(()=>calls)).some(c=>c[0]===42&&c[1]===12));await p.evaluate(()=>{familyState.mode='creature';familyState.creatureUnit=familyState.fortFamilies[4].variants[0];send();});await list.waitFor({state:'detached'});
-  if(rotate)await p.setViewportSize({width:1024,height:768});await p.locator('[data-presentation-close]').tap();await p.evaluate(()=>{familyState.mode='fort';send();});await list.waitFor();const after=await position();assert(Math.abs(after.top-before.top*after.step/before.step)<2,'Details return restores the same tier and offset');assert.equal(await p.locator('[data-family-select="12"]').getAttribute('aria-pressed'),'true');
- }
- const gold=async selector=>{const value=await p.locator(selector).evaluate(e=>{const s=getComputedStyle(e);return{width:s.borderTopWidth,source:s.borderImageSource};});assert.equal(value.width,'4px');assert(value.source.includes('button-frame.png'),'Shared MUI theme retains the Heroes III frame');};
- const base=await p.evaluate(()=>structuredClone(familyState));
- for(const size of [{width:430,height:873},{width:932,height:430},{width:1024,height:768}]){
-  await p.setViewportSize(size);await send({...base,mode:'mage-guild',mageGuild:{town:1,levels:5,built:5,spells:[{id:1,level:1,name:'Magic Arrow',description:'Arrow'},{id:2,level:1,name:'Haste',description:'Haste'}]}});await p.locator('[data-guild-spell="2"]').tap();await gold('[data-guild-spell="2"]');assert.equal(await p.locator('[data-guild-spell="1"]').getAttribute('aria-pressed'),'false');
-  const variants=base.fortFamilies[4].variants.map((u,i)=>({...u,upgradeRank:i+1,preview:{x:i*60,y:0,w:50,h:50}}));await send({...base,mode:'recruit',turn:false,recruitUnit:variants[1],recruitAmount:0,recruitMaximum:0,previewUnits:variants});await gold('[data-variant="1"]');assert.equal(await p.locator('[data-variant="0"]').getAttribute('aria-pressed'),'false');
- }
- assert.deepEqual(errors,[]);console.log('PASS',kind,'gold spell/evolution selections; details and double tap preserve scroll through native preview updates and rotation');
- }finally{await b.close();}}
+import { readFileSync } from 'node:fs'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import {
+  boxOf,
+  eachLanguage,
+  resize,
+  sendsOnce,
+  settled,
+  show,
+} from './shell-journey.mjs'
+
+const portrait = { width: 430, height: 873 }
+const landscape = { width: 932, height: 430 }
+const tablet = { width: 1024, height: 768 }
+const content = new URL('../../mod/goonk/Content/config/', import.meta.url)
+const readConfig = (name) =>
+  JSON.parse(readFileSync(new URL(name, content), 'utf8'))
+const creatures = readConfig('creatures.json')
+const roster = readConfig('faction.json').goonk.town.creatures
+const wording = {
+  fr: { details: 'Fiche', close: 'Fermer' },
+  en: { details: 'Details', close: 'Close' },
+}
+const gold = /^rgb\((237, 202, 132|255, 225, 138)\)$/
+
+function creatureEntry(key, level, rank) {
+  const source = creatures[key]
+  return {
+    id: level * 4 + rank,
+    level,
+    rank,
+    count: 12,
+    built: rank < 2,
+    requiredBuilding: '{Final sanctuary}',
+    name: source.name.singular,
+    cost: [0, 0, 0, 0, 0, 0, rank === 2 ? 300 : 90, 0],
+    attack: source.attack,
+    defense: source.defense,
+    health: source.hitPoints,
+    speed: source.speed,
+    damageMin: source.damage.min,
+    damageMax: source.damage.max,
+  }
+}
+
+const hall = {
+  mode: 'fort',
+  dialogTitle: 'Town creatures',
+  day: 1,
+  turn: true,
+  resources: [50, 50, 50, 50, 50, 50, 118300, 50],
+  armies: [],
+  fortRows: [],
+  previewUnits: [],
+  fortFamilies: roster.map((keys, level) => ({
+    level,
+    count: 12,
+    variants: keys.map((key, rank) => creatureEntry(key, level, rank)),
+  })),
+}
+const tier = 4
+const [chosen, evolved] = hall.fortFamilies[tier].variants
+const form = (page, { rank }) =>
+  page.getByRole('button', { name: new RegExp(`^${chosen.name}, `) }).nth(rank)
+
+async function tierOffset(page) {
+  const title = page.getByRole('heading', { name: new RegExp(`${tier + 1}$`) })
+  const list = page.getByLabel(
+    /^(Creature evolution families|Formes de créatures)$/,
+  )
+  const next = page.getByRole('heading', { name: new RegExp(`${tier + 2}$`) })
+  const [heading, frame, following] = [
+    await boxOf(title),
+    await boxOf(list),
+    await boxOf(next),
+  ]
+  return (heading.y - frame.y) / (following.y - heading.y)
+}
+
+const keepsOffset = (page, before, place) =>
+  settled(async () => {
+    const drift = Math.abs((await tierOffset(page)) - before)
+    expect(drift, place).toBeLessThan(0.02)
+  }, place)
+
+async function openDetails(scene, words, doubleTap) {
+  const { page, bridge } = scene
+  const [, creature] = await sendsOnce(bridge, 42, async () => {
+    if (doubleTap) {
+      await form(page, chosen).tap()
+      return form(page, chosen).tap()
+    }
+    return page.getByRole('button', { name: words.details }).tap()
+  })
+  expect(creature).toBe(chosen.id)
+}
+
+async function checkScroll(scene, { viewport, doubleTap, rotated }) {
+  const { page, bridge, language } = scene
+  const place = `${scene.place} ${viewport.width}`
+  const words = wording[language]
+  await page.setViewportSize(viewport)
+  await show(scene, { mode: 'map', turn: true })
+  await show(scene, hall)
+  await form(page, chosen).scrollIntoViewIfNeeded()
+  await form(page, chosen).tap()
+  await page.clock.runFor(500)
+  await bridge.clear()
+  await form(page, evolved).tap()
+  const early = { id: 899, name: 'Earlier native preview', count: 7 }
+  await bridge.replace({ ...hall, recruitUnit: early })
+  await page.clock.runFor(450)
+  await bridge.settle()
+  expect(bridge.commands(60).map(([, , creature]) => creature)).toContain(
+    evolved.id,
+  )
+  await form(page, chosen).tap()
+  await page.clock.runFor(500)
+  await expect(
+    page.getByRole('heading', { name: / 1$/, level: 3 }),
+    `${place}: the roster is scrolled`,
+  ).not.toBeInViewport()
+  const before = await tierOffset(page)
+  for (const id of [900, 901]) {
+    const recruitUnit = { id, name: 'Native preview', count: id }
+    await show(scene, { ...hall, recruitUnit })
+    await keepsOffset(page, before, `${place}: a preview keeps the scroll`)
+  }
+  await openDetails(scene, words, doubleTap)
+  await show(scene, { ...hall, mode: 'creature', creatureUnit: chosen })
+  await expect(form(page, chosen)).toHaveCount(0)
+  if (rotated) await resize(scene, rotated)
+  const close = page.getByRole('button', { name: words.close, exact: true })
+  await sendsOnce(bridge, 43, () => close.tap())
+  await show(scene, hall)
+  await keepsOffset(page, before, `${place}: closing restores the tier`)
+  await expect(form(page, chosen)).toHaveAttribute('aria-pressed', 'true')
+}
+
+async function expectGoldSelection(selected, other) {
+  await expect(selected).toHaveAttribute('aria-pressed', 'true')
+  await expect(other).toHaveAttribute('aria-pressed', 'false')
+  await expect(selected).toHaveCSS('border-top-color', gold)
+  await expect(selected).toHaveCSS('border-image-source', 'none')
+  await expect(selected).toHaveCSS('box-shadow', /inset/)
+  await expect(other).not.toHaveCSS('box-shadow', /inset/)
+}
+
+async function checkSelections(scene) {
+  const { page } = scene
+  const spell = (id, name) => ({ id, level: 1, name, description: name })
+  const spells = [spell(1, 'Magic Arrow'), spell(2, 'Haste')]
+  const mageGuild = { town: 1, levels: 5, built: 5, spells }
+  await show(scene, { ...hall, mode: 'mage-guild', mageGuild })
+  const choices = page.getByRole('region', { name: / 1$/ }).getByRole('button')
+  await choices.nth(1).tap()
+  await expectGoldSelection(choices.nth(1), choices.nth(0))
+  const previewUnits = hall.fortFamilies[tier].variants.map((unit, index) => ({
+    ...unit,
+    upgradeRank: index + 1,
+    preview: { x: index * 60, y: 0, w: 50, h: 50 },
+  }))
+  await show(scene, {
+    ...hall,
+    mode: 'recruit',
+    turn: false,
+    recruitUnit: previewUnits[1],
+    recruitAmount: 0,
+    recruitMaximum: 0,
+    previewUnits,
+  })
+  const variants = page
+    .getByRole('group', {
+      name: /^(Creatures and evolutions|Créatures et évolutions)$/,
+    })
+    .getByRole('button')
+  await expect(variants).toHaveCount(3)
+  await expectGoldSelection(variants.nth(1), variants.nth(0))
+}
+
+await eachLanguage(async (scene) => {
+  await scene.page.clock.install()
+  await checkScroll(scene, { viewport: portrait })
+  await checkScroll(scene, { viewport: landscape, doubleTap: true })
+  await checkScroll(scene, {
+    viewport: { width: 768, height: 1024 },
+    rotated: tablet,
+  })
+  for (const viewport of [portrait, landscape, tablet]) {
+    await scene.page.setViewportSize(viewport)
+    await checkSelections(scene)
+  }
+  console.log(`PASS ${scene.place}: kept scroll and gold selections`)
+})

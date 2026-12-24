@@ -1,60 +1,221 @@
-import {chromium,webkit} from 'playwright-core';
-import {fileURLToPath} from 'node:url';
-import fs from 'node:fs';
-import http from 'node:http';
-const repo=fileURLToPath(new URL('../..',import.meta.url));
-const server=http.createServer((req,res)=>{let file=repo+new URL(req.url,'http://localhost').pathname;try{res.setHeader('Content-Type',file.endsWith('.css')?'text/css':file.endsWith('.mjs')?'text/javascript':'image/png');res.end(fs.readFileSync(file));}catch{res.statusCode=404;res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin='http://127.0.0.1:'+server.address().port;
-try{for(const kind of ['chromium','webkit']){
- let browser;try{browser=await(kind==='chromium'?chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})}):webkit.launch({headless:true,...(process.env.WEBKIT_PATH?{executablePath:process.env.WEBKIT_PATH}:{})}));}catch(e){throw new Error(kind+': '+e.message);}
- const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:3});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/touchfixture?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css"><link rel="stylesheet" href="/web/mobile-upgrade.css"><canvas id="canvas" width="1600" height="1200"></canvas><script>window.calls=[];window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(["command",...a])},_vcmiMobilePointer(...a){calls.push(["pointer",...a])}};const ctx=document.querySelector("canvas").getContext("2d");ctx.fillStyle="#456734";ctx.fillRect(0,0,1600,1200);</script><script type="module" src="/web/mobile.mjs"></script>'}));
- await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto(origin+'/touchfixture?mobile=1');await page.waitForSelector('#mobile-app');
- await page.evaluate(()=>{const cells=[];for(let r=0;r<11;r++)for(let c=1;c<16;c++)cells.push({hex:r*17+c,x:36+(r%2===0?22:0)+44*c,y:112+42*r,reachable:true});window.dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'battle',round:1,canAct:true,canRetreat:true,canAutoCombat:true,activeStack:1,activeUnit:{id:1,name:'Bobope',count:4},focus:{x:102,y:490},battleUnits:[{stackId:1,id:1,name:'Bobope',count:4,x:102,y:490,occupied:[154],enemy:false}],battleCells:cells}}));});
- await page.waitForTimeout(150);await page.locator('[data-ui=battle-view]').tap();await page.waitForTimeout(250);
- const update=patch=>page.evaluate(patch=>window.dispatchEvent(new CustomEvent('goonk-state',{detail:{...goonkMobileState,...patch}})),patch);
+import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { battleCells } from './battle-controls-fixture.mjs'
+import { boxesOverlap } from './engine-bridge-fixture.mjs'
+import {
+  boxOf,
+  boxesOf,
+  centre,
+  eachLanguage,
+  expectOnScreen,
+  resize,
+  sendsOnce,
+  settled,
+  show,
+} from './shell-journey.mjs'
 
- const auto=page.locator('[data-ui=battle-auto]'),view=page.locator('[data-ui=battle-view]');
- const countAuto=()=>page.evaluate(()=>calls.filter(c=>c[0]==='command'&&c[1]===44).length);
- // Safari's delayed click can land on a neighbor after a view/layout change.
- await auto.evaluate(b=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1})));
- if(await countAuto()!==0)throw Error('View touch leaked into autocombat');
- await auto.tap();if(await countAuto()!==1)throw Error('Autocombat must activate exactly once');
- await view.evaluate(b=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1})));
- if(await page.locator('#mobile-app').getAttribute('data-battle-camera')!=='close')throw Error('Auto touch changed view');
- await update({autoCombat:true});await auto.tap();if(await countAuto()!==2)throw Error('Stop auto must activate exactly once');await update({autoCombat:false});
- let v=await view.boundingBox(),a=await auto.boundingBox();await page.mouse.move(v.x+v.width/2,v.y+v.height/2);await page.mouse.down();await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.up();
- if(await countAuto()!==2)throw Error('Sliding between buttons must cancel');
- for(const [width,height]of [[390,844],[320,568],[568,320],[844,390],[390,844]]){
-  await page.setViewportSize({width,height});await page.waitForTimeout(180);
-  const min=height>width&&height<650?48:52;
-  for(const ui of ['battle-view','battle-auto','battle-retreat','target','targets','wait','defend']){
-   const b=page.locator('[data-ui='+ui+']'),r=await b.boundingBox();if(!r||r.height<min||r.width<44||r.x<0||r.y<0||r.x+r.width>width+1||r.y+r.height>height+1)throw Error(ui+' has inaccessible bounds '+JSON.stringify(r));
-   if(!await b.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}))throw Error(ui+' has an overlapping hit target');
-  }
-  const root=await page.locator('#mobile-app').evaluate(e=>({width:e.clientWidth,scroll:e.scrollWidth,height:e.clientHeight,scrollHeight:e.scrollHeight}));if(root.scroll>root.width+1||root.scrollHeight>root.height+1)throw Error('Overflow '+JSON.stringify(root));
-  v=await view.boundingBox();a=await auto.boundingBox();if(v.x<a.x+a.width&&v.x+v.width>a.x&&v.y<a.y+a.height&&v.y+v.height>a.y)throw Error('View and auto overlap');
-  await view.tap();const expected=await page.locator('#mobile-app').getAttribute('data-battle-camera');await auto.evaluate(b=>b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1})));if(await countAuto()!==2)throw Error('Rotation/view retargeted click');
- }
- await view.focus();await page.keyboard.press('Enter');if(await countAuto()!==2)throw Error('Keyboard view activated auto');
- const pixel=await page.evaluate(async()=>{
-  const {paintBattleFloor}=await import('/web/battle-floor.mjs'),c=document.createElement('canvas');c.width=800;c.height=555;const ctx=c.getContext('2d');ctx.fillStyle='rgb(20,30,40)';ctx.fillRect(0,0,800,555);ctx.fillStyle='rgb(20,50,220)';ctx.fillRect(280,210,40,90);
-  const actor={stackId:1,x:102,y:112,enemy:false,occupied:[18]},state={mode:'battle',round:1,canAct:true,activeStack:1,battleUnits:[actor],battleCells:[{hex:54,x:300,y:280,reachable:true},{hex:55,x:420,y:280,reachable:true}]},layout={x:0,y:0,w:800,h:555,dx:0,dy:0,scale:1};
-  paintBattleFloor(ctx,state,layout,[{stackId:9,x:280,y:210,w:40,h:90,renderX:300,renderY:280}]);
-  const body=ctx.getImageData(280,210,40,90).data;let changed=0;for(let i=0;i<body.length;i+=4)if(body[i]!==20||body[i+1]!==50||body[i+2]!==220)changed++;
-  const all=ctx.getImageData(380,245,80,75).data;let gold=0;for(let i=0;i<all.length;i+=4)if(all[i]>200&&all[i+1]>160&&all[i+2]<180)gold++;
-  return{changed,gold};
- });if(pixel.changed!==0||!pixel.gold)throw Error('Grid body occlusion failed '+JSON.stringify(pixel));
- // A request sent just before a native transition must not need a second tap.
- await update({mode:'battle',round:1,autoCombat:false,canAutoCombat:true,canAct:true});
- const beforeRetry=await countAuto();await auto.tap();await update({canAutoCombat:false});
- if(await auto.getAttribute('aria-busy')!=='true'||!await auto.isDisabled())throw Error('Native transition discarded the first autocombat press');
- await page.waitForTimeout(600);if(await countAuto()!==beforeRetry+1)throw Error('Unavailable engine must not receive retries');
- await update({canAutoCombat:true});await page.waitForFunction(n=>calls.filter(c=>c[0]==='command'&&c[1]===44).length>=n,beforeRetry+2);
- await update({autoCombat:true});if(await auto.getAttribute('aria-busy')!=='false'||!await auto.isEnabled())throw Error('Autocombat acknowledgement must release the control');
- if(errors.length)throw Error(errors.join(';'));
- console.log(kind,'PASS: no retargeted clicks, auto once, drag cancellation, keyboard, large hit targets, rotations, zero grid pixels over corpse',pixel);
- await browser.close();
+const viewports = [
+  { width: 390, height: 844 },
+  { width: 320, height: 568 },
+  { width: 568, height: 320 },
+  { width: 844, height: 390 },
+  { width: 390, height: 844 },
+]
+const autoCommand = 44
+const touchTarget = 47.9
+const active = {
+  stackId: 1,
+  id: 1,
+  name: 'Bobope',
+  count: 4,
+  x: 102,
+  y: 490,
+  occupied: [154],
+  enemy: false,
 }
-}finally{server.close();}
+const battle = {
+  mode: 'battle',
+  round: 1,
+  canAct: true,
+  canRetreat: true,
+  canAutoCombat: true,
+  activeStack: 1,
+  activeUnit: { id: 1, name: 'Bobope', count: 4 },
+  focus: { x: 102, y: 490 },
+  battleUnits: [active],
+  battleCells,
+}
+const wording = {
+  fr: {
+    more: 'Autres actions',
+    team: ['Retraite'],
+    actions: ['Cibles', 'Attendre'],
+    defend: /Défendre$/,
+  },
+  en: {
+    more: 'More actions',
+    team: ['Retreat'],
+    actions: ['Targets', 'Wait'],
+    defend: /Defend$/,
+  },
+}
+
+const controlsOf = (page) => ({
+  view: page.getByRole('button', {
+    name: /^(Changer la vue du combat|Change battle view)$/,
+  }),
+  auto: page.getByRole('button', { name: /auto.?combat$/i }),
+  team: page.getByRole('group', {
+    name: /^(Commandes de l’équipe|Army controls)$/,
+  }),
+  navigation: page.getByRole('navigation'),
+})
+const lateClickScript = `<script>addEventListener('late-click',({detail})=>
+  document.activeElement.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail}))
+)</script>`
+const lateClick = 1
+const assistiveClick = 0
+
+async function clickAfterTouch(bridge, control, kind = lateClick) {
+  await control.focus()
+  await bridge.emit('late-click', kind)
+  await bridge.settle()
+}
+
+const autoCount = (bridge) => bridge.commands(autoCommand).length
+
+async function checkLateClicks({ page, bridge }) {
+  const { view, auto } = controlsOf(page)
+  await view.tap()
+  await clickAfterTouch(bridge, auto)
+  assert.equal(autoCount(bridge), 0, 'A view touch never starts auto combat')
+  const shownView = await view.innerText()
+  await sendsOnce(bridge, autoCommand, () => auto.tap())
+  await clickAfterTouch(bridge, view)
+  await expect(view, 'An auto touch keeps the view').toHaveText(shownView)
+  await bridge.patch({ autoCombat: true })
+  await sendsOnce(bridge, autoCommand, () =>
+    clickAfterTouch(bridge, auto, assistiveClick),
+  )
+  await bridge.patch({ autoCombat: false })
+  const [from, target] = (await boxesOf([view, auto])).map(centre)
+  const before = autoCount(bridge)
+  await page.mouse.move(from.left, from.top)
+  await page.mouse.down()
+  await page.mouse.move(target.left, target.top)
+  await page.mouse.up()
+  await bridge.settle()
+  assert.equal(autoCount(bridge), before, 'Sliding between buttons cancels')
+  await expect(view).toHaveText(shownView)
+}
+
+async function checkMenu(page, trigger, names, viewport, place) {
+  await trigger.tap()
+  const items = page.getByRole('menuitem')
+  await expect(items.first(), place).toBeVisible()
+  for (const name of names) {
+    const item = items.filter({ hasText: name })
+    await expect(item, `${place} ${name}`).toHaveCount(1)
+    await settled(async () => {
+      const box = await boxOf(item)
+      expect(Math.min(box.width, box.height)).toBeGreaterThan(touchTarget)
+      expectOnScreen(box, viewport, place)
+    }, `${place} ${name}`)
+    await item.click({ trial: true })
+  }
+  await page.keyboard.press('Escape')
+  await expect(items, place).toHaveCount(0)
+}
+
+async function checkTargets(scene, viewport, place) {
+  const { page, bridge, language } = scene
+  const words = wording[language]
+  const { view, auto, team, navigation } = controlsOf(page)
+  const teamMenu = team.getByRole('button', { name: words.more })
+  const actionMenu = navigation.getByRole('button', { name: words.more })
+  const defend = navigation.getByRole('button', { name: words.defend })
+  const direct = [view, auto, teamMenu, actionMenu, defend]
+  await settled(async () => {
+    const boxes = await boxesOf(direct)
+    for (const [index, box] of boxes.entries()) {
+      expect(Math.min(box.width, box.height)).toBeGreaterThan(touchTarget)
+      expectOnScreen(box, viewport, `${place} control ${index}`)
+      for (const other of boxes.slice(index + 1))
+        expect(boxesOverlap(box, other), place).toBe(false)
+    }
+    const shell = await boxOf(page.getByRole('region').first())
+    expect(shell.width, place).toBeLessThanOrEqual(viewport.width + 1)
+    expect(shell.height, place).toBeLessThanOrEqual(viewport.height + 1)
+  }, place)
+  for (const control of direct) await control.click({ trial: true })
+  await checkMenu(page, teamMenu, words.team, viewport, place)
+  await checkMenu(page, actionMenu, words.actions, viewport, place)
+  const before = autoCount(bridge)
+  await view.tap()
+  const shownView = await view.innerText()
+  await clickAfterTouch(bridge, auto)
+  assert.equal(autoCount(bridge), before, `${place}: a view touch stays there`)
+  await expect(view, place).toHaveText(shownView)
+}
+
+async function checkKeyboard({ page, bridge }) {
+  const { view } = controlsOf(page)
+  const before = autoCount(bridge)
+  const shownView = await view.innerText()
+  await view.focus()
+  await page.keyboard.press('Enter')
+  await expect(view, 'The keyboard changes the view').not.toHaveText(shownView)
+  assert.equal(autoCount(bridge), before)
+}
+
+async function checkPendingAuto({ page, bridge }) {
+  const { auto } = controlsOf(page)
+  await bridge.patch({ autoCombat: false, canAutoCombat: true, canAct: true })
+  const before = autoCount(bridge)
+  await auto.tap()
+  await bridge.patch({ canAutoCombat: false })
+  await expect(auto).toHaveAttribute('aria-busy', 'true')
+  await expect(auto).toBeDisabled()
+  await page.clock.runFor(600)
+  await bridge.settle()
+  assert.equal(autoCount(bridge), before + 1, 'A busy engine gets no retry')
+  await bridge.patch({ canAutoCombat: true })
+  await expect
+    .poll(() => autoCount(bridge), 'The press is sent again')
+    .toBeGreaterThanOrEqual(before + 2)
+  await bridge.patch({ autoCombat: true })
+  await expect(auto).toHaveAttribute('aria-busy', 'false')
+  await expect(auto).toBeEnabled()
+}
+
+async function checkFloor({ bridge }) {
+  await bridge.emit('paint-floor')
+  await bridge.settle()
+  const [{ changed, gold }] = bridge.recorded('floor').at(-1)
+  assert.equal(changed, 0, 'The grid never covers a body')
+  assert(gold > 0, 'The free cell keeps its grid')
+}
+
+const modules = [
+  '/web/mobile.mjs',
+  '/web/game-menu.mjs',
+  '/fixtures/battle-press-probe.mjs',
+]
+await eachLanguage(
+  async (scene) => {
+    await scene.page.clock.install()
+    await scene.page.setViewportSize(viewports[0])
+    await show(scene, battle)
+    await checkLateClicks(scene)
+    for (const viewport of viewports) {
+      await resize(scene, viewport)
+      const place = `${scene.place} ${viewport.width}x${viewport.height}`
+      await checkTargets(scene, viewport, place)
+    }
+    await checkKeyboard(scene)
+    await checkPendingAuto(scene)
+    await checkFloor(scene)
+    console.log(`PASS ${scene.place}: battle presses, targets and grid`)
+  },
+  { modules, markup: lateClickScript },
+)

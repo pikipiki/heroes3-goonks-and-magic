@@ -3333,6 +3333,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/battle-press-probe.mjs": {
+    "evidence": "work/browser-tests/battle-accessibility-e2e.mjs (page module); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/battle-result-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:82 (import); work/browser-tests/material-screen-matrix-e2e.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4198,6 +4203,11 @@
   },
   "work/browser-tests/shell-fixture.mjs": {
     "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-journey.mjs": {
+    "evidence": "work/browser-tests/creature-purchase-composition-e2e.mjs, work/browser-tests/battle-accessibility-e2e.mjs (imports); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

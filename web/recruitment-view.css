@@ -377,6 +377,14 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
    box-sizing: border-box;
   }
  }
+ @container goonk-viewport (orientation:portrait) and (max-width:340px) {
+  #mobile-app .recruitment-view:not([data-variant-count='1']) .creature-stats dd {
+   font: var(--ui-font-body-medium);
+  }
+  #mobile-app .recruitment-view:not([data-variant-count='1']) .creature-stats > div:nth-child(3) dd {
+   padding-inline-end: 2px;
+  }
+ }
  @container goonk-viewport (orientation:portrait) and (max-height:640px) {
   #mobile-app .recruitment-view .mobile-recruit-amount label {
    grid-row: 2 / span 2;

@@ -1,41 +1,213 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import {silenceTestAudio} from './silent-audio.mjs';
-const sizes=[{width:320,height:568},{width:360,height:659},{width:430,height:932},{width:716,height:279},{width:568,height:320},{width:844,height:390}];
-for(const [name,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
- const page=await browser.newPage({hasTouch:true}),errors=[];page.on('pageerror',error=>{errors.push(error.message);console.error('PAGE ERROR',error.message)});await silenceTestAudio(page);
- await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
- await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsFlush=async()=>{},opfsUnlink=async()=>{};'}));
- await page.route('**/creature-purchase?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
- await page.goto('http://127.0.0.1:8782/creature-purchase?mobile=1');await page.waitForSelector('#game-menu-toggle');
- for(const language of ['fr','en'])for(const size of sizes)for(const variantCount of [1,3]){
-  await page.setViewportSize(size);await page.goto('http://127.0.0.1:8782/creature-purchase?mobile=1');await page.waitForSelector('#game-menu-toggle');await page.evaluate(async language=>{(await import('/web/i18n.mjs')).setLanguage(language);window.unit={id:127,name:language==='fr'?"Élémentaire de l’Air":'Air Elemental',count:6,attack:9,defense:9,damageMin:45,damageMax:90,health:25,speed:7,cost:[0,0,0,0,0,0,250],nativeFlags:{flying:false},abilities:Array.from({length:14},(_,i)=>(language==='fr'?'Capacité spéciale ':'Special ability ')+(i+1)+' : '+(language==='fr'?'Description de la capacité complète.':'Complete ability description.'))};window.model={mode:'recruit',turn:true,day:1,resources:[9999,9999,9999,9999,9999,9999,9999999],recruitUnit:unit,recruitAmount:6,recruitMaximum:6,previewUnits:[unit]};window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)}));send();},language);
-  await page.evaluate(variantCount=>{model.previewUnits=Array.from({length:variantCount},(_,i)=>({...unit,id:127+i,upgradeRank:i+1}));send();},variantCount);
-  await page.locator('.recruitment-view').waitFor();await page.waitForTimeout(100);
-  const boxes=await page.evaluate(()=>{const box=selector=>{const n=document.querySelector(selector),r=n.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height,sh:n.scrollHeight,ch:n.clientHeight,sw:n.scrollWidth,cw:n.clientWidth}};return{viewport:[innerWidth,innerHeight],art:box('.creature-stage'),price:box('.recruit-economy'),quantity:box('.mobile-recruit-amount'),description:box('.recruit-description'),slider:box('.MuiSlider-root'),nav:box('.mobile-nav'),context:box('.recruit-context'),heading:box('.creature-view-head'),chrome:box('.mobile-top')};});
-  for(const key of ['price','quantity','slider']){const b=boxes[key];assert(b.w>70&&b.x>=-1&&b.right<=size.width+1&&b.y>=-1&&b.bottom<=size.height+1,JSON.stringify({name,language,size,key,boxes}));if(key!=='slider')assert(b.sw<=b.cw+2,JSON.stringify({key,boxes}));}
-  assert(boxes.price.bottom<=boxes.nav.y+1&&boxes.quantity.bottom<=boxes.nav.y+1,'Purchase context stays above commands '+JSON.stringify(boxes));
-  if(size.height>size.width){assert(boxes.price.w>size.width*.8);assert(boxes.quantity.w>size.width*.8);assert(boxes.art.h>=128,'Native animation retains its allocated height');}
-  else {assert(boxes.context.sh<=boxes.context.ch+2,'Unit price needs no scrolling '+JSON.stringify({size,boxes}));assert(boxes.heading.y>=boxes.chrome.bottom-1,'Title stays below resources/menu');}
-  assert(await page.locator('.recruit-stock').evaluate(n=>n.classList.contains('MuiPaper-root')));assert(await page.locator('.featured-price').evaluate(n=>n.classList.contains('MuiPaper-root')));
-  assert(boxes.description.sh>boxes.description.ch,'Long abilities scroll in their own region');
-  if(language==='fr'&&[360,716].includes(size.width))await page.screenshot({path:'/tmp/purchase-composition-'+name+'-'+size.width+'.png'});
-  assert.equal(await page.locator('.recruitment-view>.mobile-nav>button:visible').count(),3);
-  assert(await page.locator('.recruitment-view>.mobile-nav>button:visible').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return n.contains(hit);})), 'Native actions remain unobstructed inside the MUI dialog');
-  await page.evaluate(()=>{model.recruitAmount=0;model.recruitMaximum=0;send();});await page.waitForTimeout(220);
-  const zero=await page.locator('.mobile-recruit-amount').evaluate(n=>{const thumb=n.querySelector('.MuiSlider-thumb').getBoundingClientRect(),input=n.querySelector('input[type=number]').getBoundingClientRect(),slider=n.querySelector('.MuiSlider-root').getBoundingClientRect();return {gap:thumb.x-input.right,left:thumb.x+thumb.width/2-slider.x,max:n.querySelector('input[type=range]').max,value:n.querySelector('input[type=range]').value,style:n.querySelector('.MuiSlider-thumb').style.left};});
-  assert(Math.abs(zero.left)<1,'Empty quantity rests at the start '+JSON.stringify(zero));assert(zero.gap>=8,'Thumb clears the quantity input '+JSON.stringify(zero));
-  if(size.width>size.height&&variantCount===3){const facts=await page.locator('.creature-facts').evaluate(n=>({sh:n.scrollHeight,ch:n.clientHeight,items:[...n.querySelectorAll('.creature-stats>div')].map(row=>({label:row.querySelector('dt').getBoundingClientRect().bottom,value:row.querySelector('dd').getBoundingClientRect().top,bottom:row.querySelector('dd').getBoundingClientRect().bottom,cell:row.getBoundingClientRect().bottom}))}));assert(facts.sh<=facts.ch+1,'All characteristics fit without scrolling '+JSON.stringify(facts));assert(facts.items.every(row=>row.value>=row.label-1&&row.bottom<=row.cell+1),'Stat labels and values never overlap '+JSON.stringify(facts));}
-  if(variantCount===3){const selected=page.locator('.recruit-variants [aria-pressed=true]');assert.equal(await selected.count(),1);assert(['none','normal'].includes(await selected.evaluate(n=>getComputedStyle(n,'::after').content)),'Selection uses its common border/background without a check');}
-  await page.evaluate(()=>{model.recruitUnit={...model.recruitUnit,abilities:[],description:''};send();});assert.equal(await page.locator('.creature-no-abilities:visible').count(),1,'Missing native abilities have an explicit empty state');
-  const backBefore=await page.evaluate(()=>calls.filter(c=>c[0]===33).length);await page.locator('.ui-recruit-actions [data-ui=cancel-recruit]').tap();assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===33).length),backBefore+1);
-  // Inspection consumes the same regions without any purchase controls.
-  await page.evaluate(()=>{model={...model,mode:'creature',creatureUnit:unit,creatureUpgrades:[]};send();});await page.locator('[data-ui-creature-overview=inspect]').waitFor();assert.equal(await page.locator('#mobile-app>.mobile-nav').count(),1,'Commands return to the app on leaving recruitment');
-  if(size.width>size.height){const layout=await page.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect().toJSON();return {art:box('.creature-stage'),stats:box('.creature-facts'),description:box('.creature-narrative'),title:box('.creature-view-head'),chrome:box('.mobile-top')};});assert(layout.art.bottom<=layout.stats.y+1&&Math.abs(layout.art.x-layout.stats.x)<1&&Math.abs(layout.art.width-layout.stats.width)<1&&layout.stats.right<=layout.description.x+1&&layout.description.right<=layout.title.x+1,JSON.stringify({size,layout}));assert(layout.title.y>=layout.chrome.bottom-1);}
- }
- assert.deepEqual(errors,[]);console.log('PASS',name,'shared purchase/inspection regions, unit price always visible, native art retained, 6 sizes FR/EN');
- }finally{await browser.close();}
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { expectClass } from './engine-bridge-fixture.mjs'
+import {
+  boxOf,
+  boxesOf,
+  eachLanguage,
+  expectOnScreen,
+  isPortrait,
+  readableStats,
+  readsLastItem,
+  sendsOnce,
+  settled,
+  show,
+} from './shell-journey.mjs'
+
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 360, height: 659 },
+  { width: 430, height: 932 },
+  { width: 716, height: 279 },
+  { width: 568, height: 320 },
+  { width: 844, height: 390 },
+]
+const wording = {
+  fr: {
+    creature: 'Élémentaire de l’Air',
+    ability: 'Capacité spéciale',
+    detail: 'Description de la capacité complète.',
+    empty: 'Aucune capacité spéciale.',
+    back: 'Retour',
+    close: 'Fermer',
+  },
+  en: {
+    creature: 'Air Elemental',
+    ability: 'Special ability',
+    detail: 'Complete ability description.',
+    empty: 'No special abilities.',
+    back: 'Back',
+    close: 'Close',
+  },
 }
+
+const unitFor = (words) => ({
+  id: 127,
+  name: words.creature,
+  count: 6,
+  attack: 9,
+  defense: 9,
+  damageMin: 45,
+  damageMax: 90,
+  health: 25,
+  speed: 7,
+  cost: [0, 0, 0, 0, 0, 0, 250],
+  nativeFlags: { flying: false },
+  abilities: Array.from(
+    { length: 14 },
+    (_empty, index) => `${words.ability} ${index + 1} : ${words.detail}`,
+  ),
+})
+
+const purchaseState = (unit, variantCount) => ({
+  mode: 'recruit',
+  turn: true,
+  day: 1,
+  resources: [9999, 9999, 9999, 9999, 9999, 9999, 9999999],
+  recruitUnit: unit,
+  recruitAmount: 6,
+  recruitMaximum: 6,
+  previewUnits: Array.from({ length: variantCount }, (_empty, index) => ({
+    ...unit,
+    id: 127 + index,
+    upgradeRank: index + 1,
+  })),
+})
+
+const parts = (page, words) => ({
+  art: page.getByLabel(/^(Animated|Animation de) /),
+  title: page.getByRole('heading', { level: 2 }),
+  stock: page.getByRole('article').nth(0),
+  price: page.getByRole('article').nth(1),
+  gold: page.getByRole('article').nth(1).getByText('250', { exact: true }),
+  quantity: page.getByRole('spinbutton'),
+  slider: page.getByRole('slider'),
+  total: page.getByRole('paragraph').filter({ hasText: /^Total/ }),
+  actions: page.getByRole('navigation').getByRole('button'),
+  close: page.getByRole('button', { name: words.close, exact: true }),
+})
+
+async function checkPrices(page, words, viewport, place) {
+  const shown = parts(page, words)
+  const { art, title, stock, price, gold, quantity, slider, total } = shown
+  await settled(async () => {
+    const [stockBox, priceBox, goldBox, quantityBox, thumb, totalBox] =
+      await boxesOf([stock, price, gold, quantity, slider, total])
+    const [action] = await boxesOf(await shown.actions.all())
+    for (const box of [stockBox, priceBox, goldBox, quantityBox, thumb])
+      expectOnScreen(box, viewport, place)
+    expectOnScreen(totalBox, viewport, place)
+    expect(goldBox.right, place).toBeLessThanOrEqual(priceBox.right + 1)
+    expect(goldBox.x, place).toBeGreaterThanOrEqual(priceBox.x)
+    expect(thumb.x - quantityBox.right, place).toBeGreaterThan(8)
+    const region = priceBox.right - stockBox.x
+    expect(region, place).toBeGreaterThan(70)
+    for (const box of [stockBox, priceBox, quantityBox, thumb, totalBox])
+      expect(box.bottom, place).toBeLessThanOrEqual(action.y + 1)
+    if (isPortrait(viewport)) {
+      const artBox = await boxOf(art)
+      expect(region, place).toBeGreaterThan(viewport.width * 0.8)
+      expect(thumb.right - quantityBox.x).toBeGreaterThan(viewport.width * 0.8)
+      expect(artBox.height, place).toBeGreaterThanOrEqual(128)
+    } else {
+      const titleBox = await boxOf(title)
+      const menu = await boxOf(
+        page.getByRole('button', { name: 'Menu' }).last(),
+      )
+      expect(titleBox.y, place).toBeGreaterThanOrEqual(menu.bottom - 1)
+      expect(titleBox.bottom, place).toBeLessThanOrEqual(stockBox.y + 1)
+    }
+  }, place)
+  for (const locator of [stock, price]) {
+    await expectClass(locator, 'MuiPaper-root', place)
+    await locator.click({ trial: true })
+  }
+  await gold.click({ trial: true })
+  await expect(shown.actions, place).toHaveCount(3)
+  for (const action of await shown.actions.all())
+    await action.click({ trial: true })
+}
+
+async function checkEmptyQuantity(scene, words, state, place) {
+  const { quantity, slider } = parts(scene.page, words)
+  const full = await boxOf(slider)
+  await show(scene, { ...state, recruitAmount: 0, recruitMaximum: 0 })
+  await expect(slider, place).toHaveValue('0')
+  await expect(slider, place).toHaveAttribute('max', '0')
+  await settled(async () => {
+    const [input, thumb] = await boxesOf([quantity, slider])
+    expect(thumb.x, place).toBeLessThan(full.x)
+    expect(thumb.x - input.right, place).toBeGreaterThanOrEqual(8)
+    expect(thumb.x - input.right, place).toBeLessThan(thumb.width * 2)
+  }, place)
+}
+
+async function checkVariants(page, place) {
+  await settled(() => readableStats(page, place), place)
+  for (const value of await page.getByRole('definition').all()) {
+    await expect(value, place).toBeInViewport({ ratio: 0.99 })
+    await value.click({ trial: true, timeout: 4000 })
+  }
+  const selected = page
+    .getByRole('group')
+    .getByRole('button', { pressed: true })
+  await expect(selected, place).toHaveCount(1)
+  await expect(selected, place).toHaveAccessibleName(/^[\p{L}’ ]+ I$/u)
+}
+
+async function checkInspection(scene, words, unit, viewport, place) {
+  const { page } = scene
+  await show(scene, {
+    ...purchaseState(unit, 1),
+    mode: 'creature',
+    creatureUnit: unit,
+    creatureUpgrades: [],
+  })
+  const { art, title, close, quantity, slider } = parts(page, words)
+  await expect(quantity, place).toHaveCount(0)
+  await expect(slider, place).toHaveCount(0)
+  await expect(
+    page.getByRole('navigation', { includeHidden: true }),
+    `${place}: the commands return to the shell`,
+  ).toHaveCount(1)
+  await expect(page.getByRole('dialog').getByRole('navigation')).toHaveCount(0)
+  if (isPortrait(viewport)) return
+  await settled(async () => {
+    const [artBox, titleBox, closeBox] = await boxesOf([art, title, close])
+    const { values } = await readableStats(page, place)
+    const heading = await boxOf(page.getByRole('heading', { level: 4 }))
+    for (const box of [...values, heading, titleBox])
+      expect(box.x, place).toBeGreaterThanOrEqual(artBox.right)
+    for (const value of values)
+      expect(value.bottom, place).toBeLessThanOrEqual(heading.y)
+    expect(titleBox.y, place).toBeGreaterThanOrEqual(closeBox.bottom - 1)
+  }, place)
+}
+
+async function checkPurchase(scene, viewport, variantCount) {
+  const { page, bridge, language } = scene
+  const words = wording[language]
+  const unit = unitFor(words)
+  const state = purchaseState(unit, variantCount)
+  const place = `${scene.place} ${viewport.width} variants ${variantCount}`
+  await page.setViewportSize(viewport)
+  await show(scene, { mode: 'map', turn: true })
+  await show(scene, state)
+  await checkPrices(page, words, viewport, place)
+  await readsLastItem(page.getByText(words.detail), place)
+  await checkEmptyQuantity(scene, words, state, place)
+  if (variantCount === 3) await checkVariants(page, place)
+  const plain = { ...unit, abilities: [], description: '' }
+  await show(scene, { ...state, recruitUnit: plain })
+  await expect(page.getByText(words.empty), place).toHaveCount(1)
+  await expect(page.getByText(words.empty), place).toBeVisible()
+  const back = page.getByRole('button', { name: words.back, exact: true })
+  await sendsOnce(bridge, 33, () => back.tap())
+  await checkInspection(scene, words, unit, viewport, place)
+}
+
+await eachLanguage(async (scene) => {
+  for (const viewport of viewports)
+    for (const variantCount of [1, 3])
+      await checkPurchase(scene, viewport, variantCount)
+  console.log(`PASS ${scene.place}: purchase and inspection at six sizes`)
+})

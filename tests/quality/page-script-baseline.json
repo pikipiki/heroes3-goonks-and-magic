@@ -8,7 +8,6 @@
   "work/browser-tests/autocombat-magic-e2e.mjs": 3,
   "work/browser-tests/battle-accessibility-e2e.mjs": 3,
   "work/browser-tests/battle-action-proof-fixture.mjs": 5,
-  "work/browser-tests/battle-commander-layout-e2e.mjs": 3,
   "work/browser-tests/battle-director-e2e.mjs": 5,
   "work/browser-tests/battle-last-spell-e2e.mjs": 1,
   "work/browser-tests/battle-loss-settings-e2e.mjs": 3,
@@ -24,10 +23,7 @@
   "work/browser-tests/construction-menu-fixture.mjs": 20,
   "work/browser-tests/construction-purchase-header-e2e.mjs": 1,
   "work/browser-tests/creature-family-e2e.mjs": 1,
-  "work/browser-tests/creature-inspection-landscape-e2e.mjs": 1,
   "work/browser-tests/creature-power-e2e.mjs": 6,
-  "work/browser-tests/creature-purchase-composition-e2e.mjs": 1,
-  "work/browser-tests/creature-upgrade-layout-e2e.mjs": 1,
   "work/browser-tests/eighth-town-widget-e2e.mjs": 6,
   "work/browser-tests/engine-bridge-fixture.mjs": 3,
   "work/browser-tests/game-menu-ownership-fixture.mjs": 4,
@@ -99,8 +95,6 @@
   "work/browser-tests/qualify-town-transfer.mjs": 3,
   "work/browser-tests/recruitment-hall-fixture.mjs": 4,
   "work/browser-tests/recruitment-locale-e2e.mjs": 1,
-  "work/browser-tests/recruitment-screens-regression-e2e.mjs": 1,
-  "work/browser-tests/recruitment-selection-scroll-e2e.mjs": 1,
   "work/browser-tests/recruitment-states-compare.mjs": 5,
   "work/browser-tests/remaining-g2-compare.mjs": 3,
   "work/browser-tests/resource-rows-compare.mjs": 11,
@@ -132,6 +126,5 @@
   "work/browser-tests/wog-artifact-rebalance-layout-e2e.mjs": 2,
   "work/browser-tests/wog-campaign-media-layout-e2e.mjs": 3,
   "work/browser-tests/wog-options-compare.mjs": 3,
-  "work/browser-tests/wog-options-components-e2e.mjs": 14,
-  "work/browser-tests/wog-specialist-layout-e2e.mjs": 2
+  "work/browser-tests/wog-options-components-e2e.mjs": 14
 }
