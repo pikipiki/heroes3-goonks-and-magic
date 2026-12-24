@@ -12,6 +12,7 @@ import {
   mountHosted,
   shortCode,
   storageKey,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import {
   enterCode,
@@ -36,7 +37,7 @@ afterEach(() => {
 })
 
 it('keeps a confirmed hosted session when stale socket callbacks arrive', async () => {
-  vi.useFakeTimers()
+  simulateClock()
   installDomStubs()
   const endpoint = 'http://127.0.0.1:8780/relay'
   localStorage.setItem(
@@ -91,7 +92,7 @@ it('keeps a confirmed hosted session when stale socket callbacks arrive', async 
 it.each(['ready', 'rejected'])(
   'ignores a %s hosted lookup after the menu is removed',
   async (result) => {
-    vi.useFakeTimers()
+    simulateClock()
     installDomStubs()
     const lookup = Promise.withResolvers()
     const request = vi.fn(() => lookup.promise)
@@ -125,7 +126,7 @@ it.each(['ready', 'rejected'])(
 )
 
 it('ignores a socket opening after the loading screen is disposed and cancels retry on disconnect', async () => {
-  vi.useFakeTimers()
+  simulateClock()
   installDomStubs()
   const fetchMatch = vi.fn(async () =>
     jsonResponse({ matchId, playable: true }),

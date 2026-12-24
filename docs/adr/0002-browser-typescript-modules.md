@@ -76,6 +76,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `lobby-choices` : les contrôles restent montés entre le choix du joueur et la réponse du moteur. Seuls la liste et le texte des options changent leur composition, jamais l’état coché ou occupé.
 - `online-lobby` : ce panneau écrit lui-même le français et l’anglais. Les noms de joueurs et de scénarios ne passent pas par la traduction automatique.
 - `hosted-match-create` : une création relancée garde le même tirage et le même identifiant de demande, pour ne pas créer deux parties.
+- `hosted-join` : Safari peut refuser l’ouverture d’une WebSocket pendant qu’une autre demande HTTP vers le même serveur est en cours. Les lectures en arrière-plan sont donc annulées avant de demander l’accès. Après un échec, le bouton reste inactif le temps que le moteur publie sa déconnexion.
+- `hosted-alerts` : l’autorisation des notifications est demandée pendant l’appui du joueur. Une lecture qui échoue laisse l’état des alertes inconnu, et le joueur peut réessayer.
+- `hosted-join-field` : le navigateur livre lui-même l’appui, même si le clavier change la taille de l’écran.
 
 ## Hors de ce lot
 

@@ -13,6 +13,7 @@ import {
   secondMatchId,
   shortCode,
   storageKey,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import { emptyLibrary, savedGameButton } from './hosted-player-fixtures.mjs'
 
@@ -28,7 +29,7 @@ const savedGames = [
 ]
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   installDomStubs()
   localStorage.setItem(storageKey, JSON.stringify(savedGames))
 })

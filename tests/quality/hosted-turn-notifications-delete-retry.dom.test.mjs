@@ -11,6 +11,7 @@ import {
   secondMatchId,
   shortCode,
   storageKey,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import { requestDialogCancel } from './browser-signal-fixtures.mjs'
 import { deletionDialog } from './hosted-player-fixtures.mjs'
@@ -37,7 +38,7 @@ function deletableMatchPreview(identifier) {
 }
 
 it('preserves both saved games while deletion is retried and removes only the acknowledged game', async () => {
-  vi.useFakeTimers()
+  simulateClock()
   installDomStubs()
   const requested = {
     endpoint: defaultPool,
@@ -117,7 +118,7 @@ it('preserves both saved games while deletion is retried and removes only the ac
 })
 
 it('removes the saved code after a late deletion receipt without updating the detached menu', async () => {
-  vi.useFakeTimers()
+  simulateClock()
   installDomStubs()
   const savedGame = {
     endpoint: defaultPool,

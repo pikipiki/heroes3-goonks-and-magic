@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "e896d74be64239b147047e9d681882f2de88c750",
+  "sourceCommit": "6d5961c181be55c3f30eb3a588c487f447bc59b0",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2663,
-    "comments": 1215,
-    "commentLines": 1424,
-    "fullCommentOnlyLines": 1402,
+    "files": 2680,
+    "comments": 1209,
+    "commentLines": 1418,
+    "fullCommentOnlyLines": 1396,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1402
+    "narrativeCandidateLines": 1396
   },
   "areas": {
     "docs": {
-      "files": 110,
+      "files": 111,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 163,
+      "files": 172,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 208,
-      "comments": 197,
-      "fullCommentOnlyLines": 198,
-      "narrativeCandidateLines": 198
+      "files": 215,
+      "comments": 191,
+      "fullCommentOnlyLines": 192,
+      "narrativeCandidateLines": 192
     },
     "work/browser-tests": {
       "files": 936,
@@ -1372,14 +1372,6 @@
       "008c671761be1bd49dd841ae2a74fd43ed14cea78813146a88779d98e9b09fa6": 1,
       "c2826e5c2cc2965872e888741be4b7b6a46e41ca8329858683012c3b36eff11f": 1,
       "3d79e970c9f7294a6d6e2957497f249790cbe61963c817344e545abd9e4e45b8": 1
-    },
-    "web/hosted-turn-notifications.mjs": {
-      "8defa0a40d0054f4ea4143bd07914e6a1cbeb4c61fbb843653fab0374d53bbba": 1,
-      "5a712c660f86c17f84d36bfacd7ea6142d43e880aec0f49c218e158e2568781f": 1,
-      "8347b402f24a1bcae7ae53706411bcc55e405760e3d0b5e7f739659bd1ec76de": 1,
-      "127673ffb31c95241e07ebcbc243176f79dcaf122f742fc038bd594471e36984": 1,
-      "02dd5c4828ba1d9e7ffdd34f2c8e5579fcd7ed6a5a65fe33d3fec43001226673": 1,
-      "5ca15342cd9beaedb03e4f38cc6aea6a73c3b8c9737f9203c4c93459eea63396": 1
     },
     "web/hosting-bootstrap.mjs": {
       "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1

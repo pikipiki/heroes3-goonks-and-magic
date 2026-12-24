@@ -224,6 +224,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-turn-notifications.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-p-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/i18n.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -490,6 +495,11 @@
     "role": "historical_evidence"
   },
   "docs/typescript-migration/evidence/browser-modules/dom-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hosted-answers.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -939,15 +949,93 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-alerts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-claim.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-code-copy.mts": {
     "control": "emitted",
     "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-connection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-delete-dialog.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-deletion.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-invitation-codes.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-access.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-field.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-trial.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby-render.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby-views.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-lobby.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -996,6 +1084,48 @@
   "src/browser/hosted-match-view.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-mode-buttons.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-presence.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-requests.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-saved-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-scenario-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-seats.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-turn-notifications.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2409,6 +2539,11 @@
     "role": "active_test"
   },
   "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -4869,13 +5004,78 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/hosted-alerts.mjs": {
+    "evidence": "src/browser/hosted-alerts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-claim.mjs": {
+    "evidence": "src/browser/hosted-claim.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-code-copy.mjs": {
     "evidence": "src/browser/hosted-code-copy.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/hosted-connection.mjs": {
+    "evidence": "src/browser/hosted-connection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-delete-dialog.mjs": {
+    "evidence": "src/browser/hosted-delete-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-deletion.mjs": {
+    "evidence": "src/browser/hosted-deletion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-invitation-codes.mjs": {
     "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join-access.mjs": {
+    "evidence": "src/browser/hosted-join-access.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join-field.mjs": {
+    "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join-trial.mjs": {
+    "evidence": "src/browser/hosted-join-trial.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-join.mjs": {
+    "evidence": "src/browser/hosted-join.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby-actions.mjs": {
+    "evidence": "src/browser/hosted-lobby-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby-render.mjs": {
+    "evidence": "src/browser/hosted-lobby-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby-views.mjs": {
+    "evidence": "src/browser/hosted-lobby-views.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-lobby.mjs": {
+    "evidence": "src/browser/hosted-lobby.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4916,6 +5116,41 @@
   },
   "web/hosted-match-view.mjs": {
     "evidence": "src/browser/hosted-match-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-mode-buttons.mjs": {
+    "evidence": "src/browser/hosted-mode-buttons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-presence.mjs": {
+    "evidence": "src/browser/hosted-presence.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-requests.mjs": {
+    "evidence": "src/browser/hosted-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-saved-actions.mjs": {
+    "evidence": "src/browser/hosted-saved-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-scenario-controls.mjs": {
+    "evidence": "src/browser/hosted-scenario-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-seats.mjs": {
+    "evidence": "src/browser/hosted-seats.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hosted-turn-notifications.mjs": {
+    "evidence": "src/browser/hosted-turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

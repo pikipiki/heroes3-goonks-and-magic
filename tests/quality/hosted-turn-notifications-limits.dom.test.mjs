@@ -13,17 +13,18 @@ import {
   mountHosted,
   shortCode,
   storageKey,
+  holdConnectionLimits,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 let limits
 let mounted
 let reports
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   installDomStubs()
-  limits = controlNetworkLimits()
+  limits = holdConnectionLimits()
   reports = []
   localStorage.setItem(
     storageKey,

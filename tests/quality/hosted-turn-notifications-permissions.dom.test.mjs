@@ -10,10 +10,11 @@ import {
   mountHosted,
   shortCode,
   storageKey,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   localStorage.clear()
   sessionStorage.clear()
   installDomStubs()

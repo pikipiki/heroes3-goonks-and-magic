@@ -13,12 +13,13 @@ import {
   secondMatchId,
   shortCode,
   storageKey,
+  holdConnectionLimits,
+  simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
 import { deletionDialog, enterCode } from './hosted-player-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 beforeEach(() => {
-  vi.useFakeTimers()
+  simulateClock()
   localStorage.clear()
   sessionStorage.clear()
   installDomStubs()
@@ -117,7 +118,7 @@ it('keeps the previous occupancy when a refreshed summary does not match the sav
 
 it('handles connectHostedMatch socket-close, engine-ended, load-timeout and report rejection', async () => {
   localStorage.setItem(storageKey, '{corrupt')
-  const limits = controlNetworkLimits()
+  const limits = holdConnectionLimits()
   let attemptCount = 0
   const { runtime } = createMockRuntime((listeners) => {
     attemptCount++

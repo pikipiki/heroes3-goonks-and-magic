@@ -3745,7 +3745,28 @@
     {
       "name": "Rejoindre ou reprendre une partie hébergée",
       "area": "Multijoueur en ligne",
-      "code": ["web/hosted-turn-notifications.mjs"],
+      "code": [
+        "web/hosted-turn-notifications.mjs",
+        "web/hosted-seats.mjs",
+        "web/hosted-scenario-controls.mjs",
+        "web/hosted-saved-actions.mjs",
+        "web/hosted-requests.mjs",
+        "web/hosted-presence.mjs",
+        "web/hosted-mode-buttons.mjs",
+        "web/hosted-lobby.mjs",
+        "web/hosted-lobby-actions.mjs",
+        "web/hosted-lobby-views.mjs",
+        "web/hosted-lobby-render.mjs",
+        "web/hosted-join.mjs",
+        "web/hosted-join-trial.mjs",
+        "web/hosted-join-field.mjs",
+        "web/hosted-join-access.mjs",
+        "web/hosted-deletion.mjs",
+        "web/hosted-delete-dialog.mjs",
+        "web/hosted-connection.mjs",
+        "web/hosted-claim.mjs",
+        "web/hosted-alerts.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3799,7 +3820,28 @@
     {
       "name": "Quitter ou supprimer une partie hébergée",
       "area": "Multijoueur en ligne",
-      "code": ["web/hosted-turn-notifications.mjs"],
+      "code": [
+        "web/hosted-turn-notifications.mjs",
+        "web/hosted-seats.mjs",
+        "web/hosted-scenario-controls.mjs",
+        "web/hosted-saved-actions.mjs",
+        "web/hosted-requests.mjs",
+        "web/hosted-presence.mjs",
+        "web/hosted-mode-buttons.mjs",
+        "web/hosted-lobby.mjs",
+        "web/hosted-lobby-actions.mjs",
+        "web/hosted-lobby-views.mjs",
+        "web/hosted-lobby-render.mjs",
+        "web/hosted-join.mjs",
+        "web/hosted-join-trial.mjs",
+        "web/hosted-join-field.mjs",
+        "web/hosted-join-access.mjs",
+        "web/hosted-deletion.mjs",
+        "web/hosted-delete-dialog.mjs",
+        "web/hosted-connection.mjs",
+        "web/hosted-claim.mjs",
+        "web/hosted-alerts.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3845,7 +3887,26 @@
       "area": "Multijoueur en ligne",
       "code": [
         "web/turn-notifications.mjs",
-        "web/hosted-turn-notifications.mjs"
+        "web/hosted-turn-notifications.mjs",
+        "web/hosted-seats.mjs",
+        "web/hosted-scenario-controls.mjs",
+        "web/hosted-saved-actions.mjs",
+        "web/hosted-requests.mjs",
+        "web/hosted-presence.mjs",
+        "web/hosted-mode-buttons.mjs",
+        "web/hosted-lobby.mjs",
+        "web/hosted-lobby-actions.mjs",
+        "web/hosted-lobby-views.mjs",
+        "web/hosted-lobby-render.mjs",
+        "web/hosted-join.mjs",
+        "web/hosted-join-trial.mjs",
+        "web/hosted-join-field.mjs",
+        "web/hosted-join-access.mjs",
+        "web/hosted-deletion.mjs",
+        "web/hosted-delete-dialog.mjs",
+        "web/hosted-connection.mjs",
+        "web/hosted-claim.mjs",
+        "web/hosted-alerts.mjs"
       ],
       "success": {
         "proof": [

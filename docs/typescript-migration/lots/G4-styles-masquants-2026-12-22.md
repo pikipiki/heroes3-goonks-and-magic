@@ -1089,3 +1089,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaison identique, couverture à 100 %, types et lint verts.
 - **Reste :** aucune empreinte à changer pour ce module.
 - **Prochaine action :** convertir `hosted-turn-notifications`, sans changer l’ordre des requêtes ni de la connexion.
+
+### Dixième lot, parties en ligne, 24 décembre 2026
+
+- **Delta :** `hosted-turn-notifications` vient d’une source TypeScript, découpée en vingt fichiers servis. 404 modules couverts attendus. Voir `P04-p-2026-12-24.md`.
+- **Tests :** l’horloge simulée de ces tests règle aussi les limites de temps du navigateur. Les durées et les vérifications ne changent pas.
+- **Validations :** comparaison identique, couverture à 100 %, types et lint complet verts.
+- **Reste :** six empreintes à mettre à jour après relecture, puis le vrai moteur à rejouer sur GitHub.
+- **Prochaine action :** relire la branche `quality/agent-lot10-b-20261224` et la réunir avec les autres parties du lot.
