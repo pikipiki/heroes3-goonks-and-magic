@@ -1595,6 +1595,13 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** relancer le contrôle complet, puis publier.
 - **Prochaine action :** lire le nouveau contrôle de `qualify/lot-20-20261224`.
 
+### Publication des lots 20 et 22 à 29, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `4c716c7e`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51646803744), dont `source127`. Un parcours hors ligne sous WebKit avait échoué au premier passage, car une page ne s’était pas ouverte en 30 secondes. Il est vert au second, sans changement du code, et réussit 113 fois sur 113 en local.
+- **Reste :** la publication Pages, les fichiers servis, un vrai démarrage, puis l’essai sur iPhone simulé.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit.
+
 ### Ordres nommés du moteur, 24 décembre 2026
 
 - **Delta :** `src/browser/engine/` contient la table des numéros et les ordres nommés, rangés par armée, combat, partie, héros et ville. 47 modules TypeScript l’utilisent, ainsi que `mobile.mjs`. Les valeurs en dur de `src` passent de 949 à moins de 860. ESLint refuse un numéro comme premier argument d’un ordre. Seule exception, `troop-deployment.mjs` et son ordre 110, jusqu’à sa conversion.
