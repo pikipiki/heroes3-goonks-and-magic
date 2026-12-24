@@ -844,6 +844,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/purchase-context.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-z-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/rail-chrome.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
     "owner": "migration",
@@ -2935,6 +2940,12 @@
   "src/browser/ui/primitives.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/purchase-context.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/purchase-context-screens.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5037,6 +5048,11 @@
     "role": "active_test"
   },
   "tests/quality/progression-choices.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/purchase-context-screens.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -7844,6 +7860,11 @@
   },
   "web/ui/primitives.mjs": {
     "evidence": "src/browser/ui/primitives.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/purchase-context.mjs": {
+    "evidence": "src/browser/ui/purchase-context.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

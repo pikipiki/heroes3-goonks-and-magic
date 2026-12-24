@@ -1518,3 +1518,10 @@ Lot 27 : `scripts/era-bridge/resources`, `def-frame` et `objects/bank-guard-slot
 - **Prochaine action :** vérifier le moteur servi, puis reprendre les lots 20, 23 et 24.
 
 Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 20, 24 et 27. Le comparateur copie aussi les modules nés d’un découpage dans `scripts/era-bridge`.
+
+### Ressources des écrans d’achat, lot 28, 24 décembre 2026
+
+- **Delta :** `ui/purchase-context` vient d’une source TypeScript. Sa déclaration provisoire est supprimée. Nouveau test : `purchase-context-screens.dom.test.mjs`.
+- **Validations :** 802 comparaisons identiques à `22f27cc4`, couverture à 100 %, types et règles verts. Voir la [fiche P04-z](P04-z-2026-12-24.md).
+- **Reste :** `wog-options`. `troop-deployment` reste en `.mjs` en attendant le choix de Franky.
+- **Prochaine action :** convertir `wog-options`, puis lier les empreintes.
