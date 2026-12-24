@@ -1,13 +1,32 @@
 import { createPanelMount } from './ui/material-components.mjs'
-
-const classic = (state, root, mode, view) =>
+const controlSelectors = {
+  title: '.mobile-title',
+  heroSwitch: '.hero-mobile-switch',
+  zoomOut: '.scene-tools [data-ui=zoom-out]',
+  zoomIn: '.scene-tools [data-ui=zoom-in]',
+  center: '.map-center',
+  castle: '.map-castle',
+  tools: '.scene-tools',
+  hint: '.scene-hint',
+}
+const controlNames = [
+  'title',
+  'heroSwitch',
+  'zoomOut',
+  'zoomIn',
+  'center',
+  'castle',
+  'tools',
+  'hint',
+]
+const untitledModes = new Set(['battle', 'map', 'fort'])
+const isClassic = (state, root, mode, view) =>
   state.mode === mode && root.dataset[view] === 'classic'
-
 export function sceneControlVisibility(root, state, { portrait, resources }) {
   const { mode } = state
   const nativeLobby =
     mode === 'online-lobby' && root.dataset.mobileOnline === undefined
-  const nativeMarket = classic(state, root, 'market', 'marketView')
+  const nativeMarket = isClassic(state, root, 'market', 'marketView')
   const nativeExchange =
     mode === 'hero-exchange' && root.dataset.exchangeView !== 'mobile'
   const plainDialog =
@@ -16,10 +35,8 @@ export function sceneControlVisibility(root, state, { portrait, resources }) {
     root.dataset.mobileTavern === undefined
   return {
     title:
-      !resources &&
-      !['battle', 'map', 'fort'].includes(mode) &&
-      (portrait || mode !== 'town'),
-    heroSwitch: classic(state, root, 'hero', 'heroView'),
+      !resources && !untitledModes.has(mode) && (portrait || mode !== 'town'),
+    heroSwitch: isClassic(state, root, 'hero', 'heroView'),
     zoomOut: mode !== 'map',
     zoomIn: mode !== 'map',
     center: mode === 'map',
@@ -31,20 +48,11 @@ export function sceneControlVisibility(root, state, { portrait, resources }) {
       (portrait && (mode === 'map' || plainDialog)),
   }
 }
-
 export function createSceneControls({ root, rootSize }) {
-  const mountPanel = (selector) =>
-    createPanelMount(root.querySelector(selector), root)
-  const mounts = {
-    title: mountPanel('.mobile-title'),
-    heroSwitch: mountPanel('.hero-mobile-switch'),
-    zoomOut: mountPanel('.scene-tools [data-ui=zoom-out]'),
-    zoomIn: mountPanel('.scene-tools [data-ui=zoom-in]'),
-    center: mountPanel('.map-center'),
-    castle: mountPanel('.map-castle'),
-    tools: mountPanel('.scene-tools'),
-    hint: mountPanel('.scene-hint'),
-  }
+  const mounts = controlNames.map((name) => ({
+    name,
+    mount: createPanelMount(root.querySelector(controlSelectors[name]), root),
+  }))
   let resources = false
   return {
     setResources(value) {
@@ -56,8 +64,7 @@ export function createSceneControls({ root, rootSize }) {
         portrait,
         resources,
       })
-      for (const [name, mount] of Object.entries(mounts))
-        mount.toggle(visible[name])
+      for (const { name, mount } of mounts) mount.toggle(visible[name])
     },
   }
 }

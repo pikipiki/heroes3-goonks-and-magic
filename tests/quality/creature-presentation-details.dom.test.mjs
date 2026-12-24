@@ -84,9 +84,11 @@ it('explains stack experience and refreshes it even when the rank stays the same
   view.presentation.update(creatureState(unit))
   expect(experience()).toBeNull()
   expect(narrative(view)).toBe('The attributes above describe this creature.')
-  await userEvent.click(
-    area(view).getByRole('tab', { name: 'Troop experience' }),
-  )
+  const experienceTab = area(view).getByRole('tab', {
+    name: 'Troop experience',
+  })
+  await userEvent.click(experienceTab)
+  await userEvent.click(experienceTab)
   expect(area(view).queryByText(/describe this creature/u)).toBeNull()
   expect(experience().textContent).toContain('Rank 4 / 10')
   expect(experience().textContent).toContain('80 / 110 XP')

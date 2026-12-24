@@ -53,6 +53,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `asset-cache` : tout le catalogue est vérifié avant la première écriture. Les écritures en cours se terminent avant l’enregistrement des fichiers vérifiés, même après un échec.
 - `castle-hd-portraits-data` et `faction-hd-portraits-data` : dans chaque planche, les créatures suivent l’ordre du recrutement, évolutions comprises. Les planches de faction ont trois colonnes. Celles du huitième niveau montrent la créature puis son évolution.
 - `goonk-hd-portraits` : les planches Goonk sont chargées au démarrage. Celles des autres factions le sont à la demande.
+- `loading-state` : l’écran de chargement dessiné par le moteur reste visible. Seule sa zone d’état, qui ne réagit pas au toucher, est couverte. Les commandes de secours ne s’affichent jamais au-dessus d’un chargement. `GAMEPLAY` peut précéder la première fenêtre utilisable : les commandes restent absentes jusque-là, puis une vraie fenêtre d’information ou de tour redevient utilisable.
 - `spell-icons` : les icônes décodées restent en mémoire entre deux ouvertures du livre.
 - `scenario-title` : d’anciennes cartes ont un titre russe en Windows-1251, sans le signaler. Le moteur le transmet en Latin-1.
 - `creature-portraits` : les créatures sans planche détaillée utilisent l’atlas natif. La taille affichée est gardée en mémoire, car la mesurer à chaque image force un calcul de mise en page.

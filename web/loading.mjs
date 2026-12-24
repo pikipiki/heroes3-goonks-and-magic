@@ -1,9 +1,74 @@
-import {renderMarkup,escapeUI} from './ui/material-components.mjs';
-export const formatBytes=value=>value>=1048576?(value/1048576).toFixed(1)+' Mo':Math.round(value/1024)+' Ko';
-export function createLoadingView(status){
- const view=document.createElement('section');view.id='asset-loading';view.setAttribute('aria-label','Chargement du jeu');
- renderMarkup(view,'<h2></h2><p data-loading-summary></p><progress max="100" value="0" aria-label="Progression totale"></progress><p data-loading-detail></p><ul></ul>');const title=view.querySelector('h2'),summary=view.querySelector('[data-loading-summary]'),bar=view.querySelector('[role=progressbar]'),details=view.querySelector('[data-loading-detail]'),list=view.querySelector('ul');status.replaceChildren(view);
- let latest,frame;
- const render=()=>{frame=0;const p=latest;title.textContent=p.phase==='ready'?'Données prêtes':p.phase==='save'?'Enregistrement sur cet appareil':'Téléchargement du jeu';summary.textContent=p.percent.toFixed(1)+' % · '+formatBytes(p.loaded)+' / '+formatBytes(p.totalBytes);bar.value=p.percent;details.textContent=formatBytes(p.speed)+'/s · '+p.remaining.toLocaleString('fr-FR')+' fichiers restants sur '+p.total.toLocaleString('fr-FR')+(p.reused?' · '+p.reused.toLocaleString('fr-FR')+' déjà présents':'');details.textContent+=(p.active.length?' · '+p.active.length+' en cours':p.phase==='ready'?' · Démarrage du moteur…':'');const rows=[];for(const f of p.active){const info=(f.size?Math.min(100,f.loaded/f.size*100).toFixed(0):100)+' % · '+formatBytes(f.loaded)+' / '+formatBytes(f.size)+' · '+(f.state==='verify'?'Vérification':f.state==='write'?'Enregistrement':f.state==='unpack'?'Extraction du lot':formatBytes(f.speed)+'/s');rows.push('<li><span title="'+escapeUI(f.file)+'" aria-label="'+escapeUI(f.file)+'">'+escapeUI(f.file.split('/').at(-1))+'</span><small>'+escapeUI(info)+'</small></li>');}renderMarkup(list,rows.join(''));};
- return p=>{latest=p;if(!frame)frame=requestAnimationFrame(render);};
+import { required } from './required-value.mjs'
+import { escapeUI, renderMarkup } from './ui/material-components.mjs'
+const megabyte = 1048576
+export const formatBytes = (value) =>
+  value >= megabyte
+    ? (value / megabyte).toFixed(1) + ' Mo'
+    : Math.round(value / 1024) + ' Ko'
+const formatCount = (value) => value.toLocaleString('fr-FR')
+function titleOf(phase) {
+  if (phase === 'ready') return 'Données prêtes'
+  if (phase === 'save') return 'Enregistrement sur cet appareil'
+  return 'Téléchargement du jeu'
+}
+function fileActivity(file) {
+  if (file.state === 'verify') return 'Vérification'
+  if (file.state === 'write') return 'Enregistrement'
+  if (file.state === 'unpack') return 'Extraction du lot'
+  return `${formatBytes(file.speed)}/s`
+}
+function fileMarkup(file) {
+  const percent = file.size
+    ? Math.min(100, (file.loaded / file.size) * 100).toFixed(0)
+    : 100
+  const info = `${percent} % · ${formatBytes(file.loaded)} / ${formatBytes(file.size)} · ${fileActivity(file)}`
+  const path = escapeUI(file.file)
+  const name = escapeUI(file.file.split('/').at(-1))
+  return `<li><span title="${path}" aria-label="${path}">${name}</span><small>${escapeUI(info)}</small></li>`
+}
+function currentStep({ active, phase }) {
+  if (active.length) return ` · ${active.length} en cours`
+  return phase === 'ready' ? ' · Démarrage du moteur…' : ''
+}
+function detailText(progress) {
+  const { speed, remaining, total, reused } = progress
+  const present = reused ? ` · ${formatCount(reused)} déjà présents` : ''
+  return `${formatBytes(speed)}/s · ${formatCount(remaining)} fichiers restants sur ${formatCount(total)}${present}${currentStep(progress)}`
+}
+function createView() {
+  const view = document.createElement('section')
+  view.id = 'asset-loading'
+  view.setAttribute('aria-label', 'Chargement du jeu')
+  renderMarkup(
+    view,
+    '<h2></h2><p data-loading-summary></p><progress max="100" value="0" aria-label="Progression totale"></progress><p data-loading-detail></p><ul></ul>',
+  )
+  const part = (selector) =>
+    required(view.querySelector(selector), `loading view ${selector}`)
+  return {
+    view,
+    title: part('h2'),
+    summary: part('[data-loading-summary]'),
+    bar: part('[role=progressbar]'),
+    details: part('[data-loading-detail]'),
+    list: part('ul'),
+  }
+}
+export function createLoadingView(status) {
+  const { view, title, summary, bar, details, list } = createView()
+  status.replaceChildren(view)
+  let latest
+  let frame = 0
+  const render = () => {
+    frame = 0
+    title.textContent = titleOf(latest.phase)
+    summary.textContent = `${latest.percent.toFixed(1)} % · ${formatBytes(latest.loaded)} / ${formatBytes(latest.totalBytes)}`
+    bar.value = latest.percent
+    details.textContent = detailText(latest)
+    renderMarkup(list, latest.active.map(fileMarkup).join(''))
+  }
+  return (progress) => {
+    latest = progress
+    if (!frame) frame = requestAnimationFrame(render)
+  }
 }

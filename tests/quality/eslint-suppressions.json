@@ -3527,16 +3527,6 @@
       "count": 1
     }
   },
-  "web/loading-state.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/loading.mjs": {
-    "id-length": {
-      "count": 3
-    }
-  },
   "web/lobby-choices.mjs": {
     "id-length": {
       "count": 37

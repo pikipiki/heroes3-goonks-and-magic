@@ -1,40 +1,83 @@
-import {renderMarkup} from './ui/material-components.mjs';
-import {getLanguage} from './locale-state.mjs';
-const closedSessions=new Set([0,2,7]);
-const lobbySession=3;
-// Keep the engine's real loading artwork and cover only its non-interactive
-// status area. Generic fallback actions must never be shown over a loader.
-export function createLoadingState(root){
- let waiting=false,status=null,menuWindow,loadingWindow;
- function returnedToMenu(state){
-  if(state.mode!=='menu'||state.dialogKind)return false;
-  if(closedSessions.has(state.sessionState))return true;
-  if(state.sessionState!==lobbySession||state.windowToken===undefined)return false;
-  if(state.windowToken===menuWindow)return true;
-  loadingWindow??=state.windowToken;
-  return state.windowToken!==loadingWindow;
- }
- return {update(state,{starting=false}={}){
-  if(starting||state.sessionState===5)waiting=true;
-  const ready=['map','town','battle'].includes(state.mode)||(state.mode==='dialog'&&!!state.dialogPresentation);
-  if(ready||!starting&&state.mode==='lobby'&&state.sessionState!==5)waiting=false;
-  const failed=waiting&&returnedToMenu(state);
-  if(failed)waiting=false;
-  if(!waiting){
-   loadingWindow=undefined;
-   if(state.mode==='menu'&&closedSessions.has(state.sessionState))menuWindow=state.windowToken;
+import { getLanguage } from './locale-state.mjs'
+import { renderMarkup } from './ui/material-components.mjs'
+const closedSessions = new Set([0, 2, 7])
+const lobbySession = 3
+const startingSession = 5
+const readyModes = new Set(['map', 'town', 'battle'])
+const loadingModes = new Set(['loading', 'campaign-loading'])
+const waitingModes = new Set(['menu', 'dialog'])
+const isReady = ({ mode, dialogPresentation }) =>
+  readyModes.has(mode) || (mode === 'dialog' && Boolean(dialogPresentation))
+function createStatus(root) {
+  const status = document.createElement('section')
+  status.className = 'mobile-loading-status'
+  status.setAttribute('role', 'status')
+  status.setAttribute('aria-live', 'polite')
+  root.append(status)
+  return status
+}
+function showMessage(status) {
+  const language = getLanguage() === 'fr' ? 'fr' : 'en'
+  if (status.dataset.language === language) return
+  const message =
+    language === 'fr' ? 'Chargement de l’aventure…' : 'Loading adventure…'
+  status.dataset.language = language
+  renderMarkup(
+    status,
+    `<p>${message}</p><progress aria-label="${message}"></progress>`,
+  )
+}
+function createReturnWatcher() {
+  let menuWindow
+  let loadingWindow
+  return {
+    returned(state) {
+      if (state.mode !== 'menu' || state.dialogKind) return false
+      if (closedSessions.has(state.sessionState)) return true
+      if (state.sessionState !== lobbySession) return false
+      if (state.windowToken === undefined) return false
+      if (state.windowToken === menuWindow) return true
+      loadingWindow ??= state.windowToken
+      return state.windowToken !== loadingWindow
+    },
+    rest(state) {
+      loadingWindow = undefined
+      if (state.mode === 'menu' && closedSessions.has(state.sessionState))
+        menuWindow = state.windowToken
+    },
   }
-  // GAMEPLAY can precede the first interactive window. Keep hiding fallback
-  // commands through that gap; a real info/turn dialog is interactive again.
-  const active=state.sessionState===5||['loading','campaign-loading'].includes(state.mode)||(waiting&&['menu','dialog'].includes(state.mode)&&!state.dialogKind);
-  root.dataset.uiLoading=String(active);
-  if(!active){status?.remove();status=null;return failed;}
-  if(!status){
-   status=document.createElement('section');status.className='mobile-loading-status';
-   status.setAttribute('role','status');status.setAttribute('aria-live','polite');root.append(status);
+}
+export function createLoadingState(root) {
+  const watcher = createReturnWatcher()
+  let waiting = false
+  let status = null
+  function followLaunch(state, starting) {
+    const connecting = state.sessionState === startingSession
+    if (starting || connecting) waiting = true
+    const backInLobby = !starting && state.mode === 'lobby' && !connecting
+    if (isReady(state) || backInLobby) waiting = false
+    const failed = waiting && watcher.returned(state)
+    if (failed) waiting = false
+    if (!waiting) watcher.rest(state)
+    return failed
   }
-  const fr=getLanguage()==='fr',message=fr?'Chargement de l’aventure…':'Loading adventure…';
-  if(status.dataset.language!==(fr?'fr':'en')){status.dataset.language=fr?'fr':'en';renderMarkup(status,`<p>${message}</p><progress aria-label="${message}"></progress>`);}
-  return failed;
- }};
+  const isActive = (state) =>
+    state.sessionState === startingSession ||
+    loadingModes.has(state.mode) ||
+    (waiting && waitingModes.has(state.mode) && !state.dialogKind)
+  return {
+    update(state, { starting = false } = {}) {
+      const failed = followLaunch(state, starting)
+      const active = isActive(state)
+      root.dataset.uiLoading = String(active)
+      if (active) {
+        status ??= createStatus(root)
+        showMessage(status)
+      } else {
+        status?.remove()
+        status = null
+      }
+      return failed
+    },
+  }
 }

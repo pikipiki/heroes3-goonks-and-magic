@@ -99,6 +99,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/creature-detail-tabs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/creature-exchange-advisor.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
     "owner": "migration",
@@ -159,6 +164,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosted-code-copy.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hosted-match-request.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
@@ -171,6 +181,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/lazy-assets.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/loading-state.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/loading.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -241,6 +261,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scenario-title.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scene-controls.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -316,6 +341,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/creature-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-cde-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/dom-environment.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/dom-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -586,9 +621,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/closest-target.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/required-and-closest.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-combat-traits.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-detail-tabs.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -682,6 +729,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-code-copy.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-match-request.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-controls.test.mjs",
@@ -697,6 +750,18 @@
   "src/browser/lazy-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/lazy-assets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/loading-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/loading-runtime.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/loading.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/loading-runtime.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -754,6 +819,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/required-value.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/required-and-closest.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/root-size.mts": {
     "control": "emitted",
     "evidence": "tests/quality/root-size.dom.test.mjs",
@@ -781,6 +852,12 @@
   "src/browser/scenario-title.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-title.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2821,6 +2898,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/required-and-closest.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/resources.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -4133,6 +4215,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/closest-target.mjs": {
+    "evidence": "src/browser/closest-target.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/coi-serviceworker.js": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées",
     "owner": "distribution",
@@ -4144,10 +4231,9 @@
     "role": "generated_reproducible"
   },
   "web/creature-detail-tabs.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "evidence": "src/browser/creature-detail-tabs.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/creature-exchange-advisor.mjs": {
     "evidence": "src/browser/creature-exchange-advisor.mts (pnpm --dir tests/quality run build:browser)",
@@ -4242,6 +4328,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/hosted-code-copy.mjs": {
+    "evidence": "src/browser/hosted-code-copy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-match-request.mjs": {
     "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4254,6 +4345,16 @@
   },
   "web/lazy-assets.mjs": {
     "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/loading-state.mjs": {
+    "evidence": "src/browser/loading-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/loading.mjs": {
+    "evidence": "src/browser/loading.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4314,6 +4415,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/required-value.mjs": {
+    "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/root-size.mjs": {
     "evidence": "src/browser/root-size.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4340,10 +4446,9 @@
     "role": "generated_reproducible"
   },
   "web/scene-controls.mjs": {
-    "control": "vitest",
-    "evidence": "web/mobile.mjs (import); tests/quality/scene-controls.dom.test.mjs",
+    "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "generated_reproducible"
   },
   "web/setup-choice-icons.mjs": {
     "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
