@@ -1748,3 +1748,11 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Seconde :** `qualify/decoupage-mobile-20261224` vers la première, avec les gestes, la caméra, les boutons et les armées. Le contrôle complet porte sur elle.
 - **Limite mesurée :** GitHub déplie environ 5 000 lignes par pull request. Rester sous 4 000 lignes modifiées.
 
+### Publication du découpage de `mobile.mjs`, 24 décembre 2026
+
+- **Delta :** preuve de couverture épinglée sur 51666924929 (`5e1792de`, 556 modules couverts). Aucun autre changement de code.
+- **Porte unique, `dc3252de` :** publication 51664489577 verte, 333 fichiers servis identiques, vrai démarrage vérifié.
+- **iPhone simulé :** exécution 51661617521 réussie avec de vrais appuis, sur la version en ligne à 22 h : nouvelle partie, ville, fin de tour et menus.
+- **Échec rare :** dans 51662791758, « town army transfer » sous WebKit a attendu 120 secondes le bouton « Towns » après « Start adventure ». Le même parcours est rejoué en boucle : 480 parties réussies sur 480 sous macOS. La cause n’est pas trouvée.
+- **Prochaine action :** vérifier Pages après la fusion, puis écrire la liste des campagnes en React.
+
