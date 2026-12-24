@@ -1429,6 +1429,7 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51607929692) avec le vrai moteur et toutes les comparaisons d'écrans.
 - **Reste :** publication Pages, comparaison des fichiers servis et vrai démarrage.
 - **Prochaine action :** réunir les lots 20, 23 et 24 dans `quality/lot-20-20261224`. Le correctif moteur 0.4.334 de `qualify/flottes-machines-20261224` devra reprendre cette publication avant la sienne.
+- **Correction :** la [première publication](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51614292896) a été refusée. `pages.yml` attendait 456 modules couverts au lieu de 467. Le nombre se recalcule à chaque renouvellement des preuves.
 
 ### 24 décembre 2026 : moteur 0.4.334, départ avec plusieurs machines de guerre
 
@@ -1438,6 +1439,7 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Archive :** seuls `vcmiclient.wasm` et `vcmiclient.js` changent par rapport au 0.4.333.
 - **Preuves :** `war-machine-fleet-start-native-e2e.mjs` échoue avec le 0.4.333 et passe avec le 0.4.334 dans Chromium. Il passe aussi dans WebKit. Les deux cartes s'ouvrent aussi avec les 92 options activées. `pnpm test` : 983 réussis, 55 ignorés, aucun échec.
 - **Migration :** aucun module TypeScript modifié, les lots en cours gardent leur position.
-- **Réunion :** `c8d6ba76` fusionné, sans changement du moteur.
-- **Reste :** contrôle complet de cette révision.
-- **Prochaine action :** contrôle complet GitHub, puis publication et vérification du moteur en ligne.
+- **Réunion :** `c8d6ba76` puis `21b14daa` fusionnés, sans changement du moteur.
+- **Validations :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51616271914) sur `87e5d638`.
+- **Reste :** publication Pages et vrai démarrage en ligne.
+- **Prochaine action :** vérifier le moteur servi, puis reprendre les lots 20, 23 et 24.
