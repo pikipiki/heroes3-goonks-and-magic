@@ -12,9 +12,10 @@ const decodes = vi.hoisted(() => {
 })
 import { createTroopActions } from '../../web/troop-actions.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 afterEach(() => {
-  vi.useRealTimers()
+  vi.restoreAllMocks()
   installScreenComponents().dispose()
   document.body.innerHTML = ''
 })
@@ -67,7 +68,7 @@ it('keeps an unchanged panel, ignores stray clicks and closes on turn end', asyn
 })
 
 it('ends dismissal on a synchronous engine receipt before opening the next confirmation', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   const root = document.createElement('div')
   document.body.append(root)
   let latest = state()
@@ -81,7 +82,7 @@ it('ends dismissal on a synchronous engine receipt before opening the next confi
   const actions = createTroopActions({ root, command, onLeave: vi.fn() })
   actions.update(latest)
 
-  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  const user = userEvent.setup()
   const confirmDismissal = async (slot) => {
     actions.show(4, slot)
     const [panel] = troopDialogs()
@@ -95,16 +96,16 @@ it('ends dismissal on a synchronous engine receipt before opening the next confi
   expect(firstPanel.isConnected).toBe(false)
   expect(command).toHaveBeenCalledExactlyOnceWith(113, 4, 0, 1, 5)
 
-  vi.advanceTimersByTime(2000)
   const panel = await confirmDismissal(1)
-  vi.advanceTimersByTime(3000)
+  expect(limits.map(({ duration }) => duration)).toEqual([5000, 5000])
+  await passLimits(limits.slice(0, 1))
   expect(within(panel).getByRole('status').textContent).toBe(
     'Waiting for the game…',
   )
   expect(
     within(panel).getByRole('button', { name: 'Dismiss permanently' }).disabled,
   ).toBe(true)
-  vi.advanceTimersByTime(2000)
+  await passLimits(limits)
   expect(within(panel).getByRole('status').textContent).toContain(
     'Dismissal not confirmed',
   )

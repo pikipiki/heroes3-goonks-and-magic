@@ -3331,14 +3331,6 @@
       "count": 1
     }
   },
-  "web/army-upgrades.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 11
-    }
-  },
   "web/battle-dual-view.mjs": {
     "id-length": {
       "count": 12
@@ -3365,17 +3357,6 @@
   "web/campaign-setup.mjs": {
     "id-length": {
       "count": 4
-    }
-  },
-  "web/cave-builder.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 20
-    },
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "web/coi-serviceworker.js": {
@@ -3591,11 +3572,6 @@
       "count": 1
     }
   },
-  "web/progression-choices.mjs": {
-    "id-length": {
-      "count": 9
-    }
-  },
   "web/recruitment-families.mjs": {
     "goonk/no-set-timeout": {
       "count": 1
@@ -3646,28 +3622,12 @@
       "count": 5
     }
   },
-  "web/troop-actions.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 10
-    }
-  },
   "web/troop-deployment.mjs": {
     "goonk/no-set-timeout": {
       "count": 1
     },
     "id-length": {
       "count": 22
-    }
-  },
-  "web/troop-equipment.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 19
     }
   },
   "web/ui/battle-losses.mjs": {

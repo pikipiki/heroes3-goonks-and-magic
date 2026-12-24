@@ -72,6 +72,8 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `menu-press` : le clic tardif de l’ouverture peut viser le dialogue qui vient d’apparaître. Un bouclier de 900 ms l’arrête, et le prochain appui le lève. Les champs de formulaire gardent leur comportement normal, sans laisser sortir leurs événements du menu.
 - `runtime-scheduling` : les sauvegardes sont regroupées et écrites l’une après l’autre, sans bloquer le moteur. Une sauvegarde automatique n’écrit que son propre fichier. La suppression ne touche que la sauvegarde automatique solo, pour qu’un onglet ancien ne remplace pas les autres. La copie en ligne n’a lieu que si elle est configurée.
 - `hero-movement` : les points de déplacement sont ceux du moteur, pas une estimation en cases. Un seul observateur suit la navigation, au lieu d’un par état reçu.
+- `troop-deployment` reste en `.mjs` : le contrôle de la bibliothèque commune refuse son bouton natif, et la fabrique commune changerait l’apparence des cases. Le propriétaire doit choisir.
+- `dialog-opener` : un panneau rend le focus au bouton qui l’a ouvert, seulement si ce bouton est encore dans la page.
 - `online-login` : ses écouteurs sont posés avant ceux de SDL, qui annuleraient la saisie de texte.
 - `session-recovery` : la reprise n’a lieu qu’au démarrage. Revenir sur une partie en cours n’envoie jamais d’ordre de chargement. Elle passe avant la sélection par défaut du salon. La liste native a déjà lu les en-têtes : une sauvegarde illisible ou incompatible est ignorée. Une erreur de chargement peut être une fenêtre native ; seul un vrai état de partie termine la reprise.
 

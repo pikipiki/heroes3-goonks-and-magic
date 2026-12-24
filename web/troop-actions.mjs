@@ -1,57 +1,218 @@
-import {useScreenComponents,screenHeaderMarkup,renderMarkup} from './ui/material-components.mjs';
-import {useModalBoundary} from './ui/modal-boundary.mjs';
-import {getLanguage} from './locale-state.mjs';
-const tr=(en,fr)=>getLanguage()==='fr'?fr:en;
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(typeof Image!=='undefined')for(const name of ['troop-leave','troop-dismiss']){const icon=new Image();icon.src=new URL('./h3-theme/'+name+'.svg',import.meta.url).href;icon.decode?.().catch(()=>{});}
-export function troopActionCapabilities(state,armyId,slot){
- const army=state.armies?.find(a=>a.id===armyId),unit=army?.slots?.[slot];
- const owned=state.heroWindow?.owned!==false&&!!state.turn;
- const dismiss=owned&&!!unit&&(unit.canDismiss??(!army.needsLastStack||army.slots.filter(Boolean).length>1));
- const deploy=state.troopDeployment;
- const leave=owned&&!!unit&&deploy?.heroId===armyId&&deploy.troops.some(t=>t.slot===slot&&t.maximum>0)&&deploy.targets.some(t=>t.available);
- return{army,unit,dismiss,leave:!!leave};
+import { closestTarget } from './closest-target.mjs'
+import { createDialogOpener } from './dialog-opener.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { required } from './required-value.mjs'
+import { createTimer } from './timed-wait.mjs'
+import {
+  escapeUI,
+  renderMarkup,
+  screenHeaderMarkup,
+  uiText,
+  useScreenComponents,
+} from './ui/material-components.mjs'
+import { useModalBoundary } from './ui/modal-boundary.mjs'
+const dismissAction = 113
+const answerLimit = 5000
+const idle = { confirming: false, pending: false, message: '' }
+function loadIcon(name) {
+  const icon = new Image()
+  const address = `./h3-theme/${name}.svg`
+  icon.src = new URL(address, import.meta.url).href
+  icon.decode?.().catch(() => {})
 }
-export function createTroopActions({root,command,onLeave}){
- const panel=document.createElement('section');panel.className='progression-page troop-actions-page';useScreenComponents(panel);panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','troop-actions-title');
- let state={},selection=null,confirming=false,pending=false,timer,opener,message='',signature='';
- const close=()=>{
-  if(!selection)return;
-  signature='';selection=null;pending=false;clearTimeout(timer);
-  root.removeAttribute('data-troop-actions');
-  panel.remove();useModalBoundary(panel);
-  if(opener?.isConnected)opener.focus({preventScroll:true});
-  opener=null;
- };
- function render(){
-  const cap=troopActionCapabilities(state,selection.army,selection.slot);
-  const key=JSON.stringify([selection,cap,state.turn,confirming,pending,message,getLanguage()]);if(key===signature)return;signature=key;
-  root.setAttribute('data-troop-actions','');
-  const keep=cap.army.needsLastStack&&cap.army.slots.filter(Boolean).length===1;
-  const leaveReason=state.mode==='town'?tr('Close the town and open the hero army to leave troops on the map.','Ferme le château et ouvre l’armée du héros pour laisser une troupe sur la carte.'):tr('Leaving troops requires a hero on land, an eligible troop and an empty adjacent tile.','Pour laisser une troupe : un héros à terre, une troupe autorisée et une case adjacente libre.');
-  renderMarkup(panel,`${screenHeaderMarkup({title:tr('Manage troop','Gérer la troupe'),titleId:'troop-actions-title'})}<div class="progression-scroll">
-   <article class="troop-action-unit"><div><h3>${esc(cap.unit.name)} × ${cap.unit.count}</h3><p>${esc(cap.army.name)}</p></div></article>
-   ${confirming?`<h3>${tr('Dismiss this troop?','Renvoyer cette troupe ?')}</h3><p>${tr('All creatures in this stack will leave your army permanently. They will not remain on the map.','Toutes les créatures de cette troupe quitteront définitivement ton armée. Elles ne resteront pas sur la carte.')}</p>`:
-   `<div class="troop-action-choices"><button data-troop-action="leave" ${cap.leave?'':'disabled'}><img src="./web/h3-theme/troop-leave.svg" alt=""><strong>${tr('Leave on the map','Laisser sur la carte')}</strong><span>${tr('Choose the quantity and an adjacent tile.','Choisis la quantité et une case adjacente.')}</span></button><button data-troop-action="dismiss" ${cap.dismiss?'':'disabled'}><img src="./web/h3-theme/troop-dismiss.svg" alt=""><strong>${tr('Dismiss','Renvoyer')}</strong><span>${tr('The troop leaves permanently. Confirmation required.','La troupe part définitivement. Confirmation requise.')}</span></button></div>
-   ${keep?`<p>${(cap.unit.count>1?tr('The hero must keep at least one creature. Split this stack first to keep some of them.','Le héros doit garder au moins une créature. Scinde cette troupe pour en garder une partie.'):tr('The hero must keep their last creature.','Le héros doit garder sa dernière créature.'))}</p>`:''}${!cap.leave?`<p>${leaveReason}</p>`:''}`}
-   </div><footer><p role="status">${esc(pending?tr('Waiting for the game…','En attente du jeu…'):message)}</p>${confirming?`<button class="primary" data-troop-action="confirm" ${pending||!cap.dismiss?'disabled':''}>${tr('Dismiss permanently','Renvoyer définitivement')}</button>`:''}<button data-troop-action="back" ${pending?'disabled':''}>${confirming?tr('Cancel','Annuler'):tr('Back','Retour')}</button></footer>`);
- }
- panel.addEventListener('click',e=>{const b=e.target.closest('[data-troop-action]');if(!b||b.disabled||pending||!selection)return;const cap=troopActionCapabilities(state,selection.army,selection.slot);
-  switch(b.dataset.troopAction){
-   case 'back':if(confirming){confirming=false;render();}else close();break;
-   case 'leave':{const slot=selection.slot;close();onLeave(slot);}break;
-   case 'dismiss':confirming=true;render();panel.querySelector('[data-troop-action=back]').focus();break;
-   case 'confirm':
-    pending=true;
-    timer=setTimeout(()=>{pending=false;message=tr('Dismissal not confirmed. Check the troop and try again.','Renvoi non confirmé. Vérifie la troupe puis réessaie.');render();},5000);
-    command(113,selection.army,selection.slot,cap.unit.id,cap.unit.count);
-    if(selection)render();
-    break;
+if (typeof Image !== 'undefined')
+  for (const name of ['troop-leave', 'troop-dismiss']) loadIcon(name)
+const stackCount = ({ slots }) => [slots].flat().filter(Boolean).length
+export function troopActionCapabilities(state, armyId, slot) {
+  const army = state.armies?.find((candidate) => candidate.id === armyId)
+  const unit = army?.slots?.[slot]
+  const owned = state.heroWindow?.owned !== false && Boolean(state.turn)
+  const deploy = state.troopDeployment
+  const dismiss =
+    owned &&
+    Boolean(army && unit) &&
+    (unit?.canDismiss ?? (!army?.needsLastStack || stackCount(army) > 1))
+  const leave =
+    owned &&
+    Boolean(unit) &&
+    deploy?.heroId === armyId &&
+    deploy.troops.some((troop) => troop.slot === slot && troop.maximum > 0) &&
+    deploy.targets.some((target) => target.available)
+  return { army, unit, dismiss, leave }
+}
+const confirmationMarkup = () =>
+  `<h3>${uiText('Dismiss this troop?', 'Renvoyer cette troupe ?')}</h3><p>${uiText('All creatures in this stack will leave your army permanently. They will not remain on the map.', 'Toutes les créatures de cette troupe quitteront définitivement ton armée. Elles ne resteront pas sur la carte.')}</p>`
+function lastStackNote({ army, unit }) {
+  if (!army.needsLastStack || stackCount(army) !== 1) return ''
+  const reason =
+    unit.count > 1
+      ? uiText(
+          'The hero must keep at least one creature. Split this stack first to keep some of them.',
+          'Le héros doit garder au moins une créature. Scinde cette troupe pour en garder une partie.',
+        )
+      : uiText(
+          'The hero must keep their last creature.',
+          'Le héros doit garder sa dernière créature.',
+        )
+  return `<p>${reason}</p>`
+}
+function leaveNote({ leave, inTown }) {
+  if (leave) return ''
+  const reason = inTown
+    ? uiText(
+        'Close the town and open the hero army to leave troops on the map.',
+        'Ferme le château et ouvre l’armée du héros pour laisser une troupe sur la carte.',
+      )
+    : uiText(
+        'Leaving troops requires a hero on land, an eligible troop and an empty adjacent tile.',
+        'Pour laisser une troupe : un héros à terre, une troupe autorisée et une case adjacente libre.',
+      )
+  return `<p>${reason}</p>`
+}
+const choiceMarkup = (
+  view,
+) => `<div class="troop-action-choices"><button data-troop-action="leave" ${view.leave ? '' : 'disabled'}><img src="./web/h3-theme/troop-leave.svg" alt=""><strong>${uiText('Leave on the map', 'Laisser sur la carte')}</strong><span>${uiText('Choose the quantity and an adjacent tile.', 'Choisis la quantité et une case adjacente.')}</span></button><button data-troop-action="dismiss" ${view.dismiss ? '' : 'disabled'}><img src="./web/h3-theme/troop-dismiss.svg" alt=""><strong>${uiText('Dismiss', 'Renvoyer')}</strong><span>${uiText('The troop leaves permanently. Confirmation required.', 'La troupe part définitivement. Confirmation requise.')}</span></button></div>
+   ${lastStackNote(view)}${leaveNote(view)}`
+function footerMarkup({ confirming, pending, dismiss, message }) {
+  const status = pending
+    ? uiText('Waiting for the game…', 'En attente du jeu…')
+    : message
+  const confirm = confirming
+    ? `<button class="primary" data-troop-action="confirm" ${pending || !dismiss ? 'disabled' : ''}>${uiText('Dismiss permanently', 'Renvoyer définitivement')}</button>`
+    : ''
+  const back = confirming
+    ? uiText('Cancel', 'Annuler')
+    : uiText('Back', 'Retour')
+  return `<footer><p role="status">${escapeUI(status)}</p>${confirm}<button data-troop-action="back" ${pending ? 'disabled' : ''}>${back}</button></footer>`
+}
+function panelMarkup(view) {
+  const { army, unit, confirming } = view
+  const header = screenHeaderMarkup({
+    title: uiText('Manage troop', 'Gérer la troupe'),
+    titleId: 'troop-actions-title',
+  })
+  return `${header}<div class="progression-scroll">
+   <article class="troop-action-unit"><div><h3>${escapeUI(unit.name)} × ${unit.count}</h3><p>${escapeUI(army.name)}</p></div></article>
+   ${confirming ? confirmationMarkup() : choiceMarkup(view)}
+   </div>${footerMarkup(view)}`
+}
+function createTroopPanel(root) {
+  const panel = document.createElement('section')
+  const opener = createDialogOpener()
+  let signature = ''
+  panel.className = 'progression-page troop-actions-page'
+  useScreenComponents(panel)
+  panel.setAttribute('role', 'dialog')
+  panel.setAttribute('aria-modal', 'true')
+  panel.setAttribute('aria-labelledby', 'troop-actions-title')
+  return {
+    element: panel,
+    mount() {
+      opener.remember()
+      root.append(panel)
+    },
+    unmount() {
+      signature = ''
+      root.removeAttribute('data-troop-actions')
+      panel.remove()
+      useModalBoundary(panel)
+      opener.restore()
+    },
+    paint(view, context) {
+      const key = JSON.stringify([view, context, getLanguage()])
+      if (key === signature) return
+      signature = key
+      root.setAttribute('data-troop-actions', '')
+      renderMarkup(panel, panelMarkup(view))
+    },
+    focusFirst: (selector) => panel.querySelector(selector)?.focus(),
   }
- });
- return{show(army,slot){const cap=troopActionCapabilities(state,army,slot);if(!cap.unit)return;
-  if(!selection){opener=document.activeElement;root.append(panel);}
-  selection={army,slot,id:cap.unit.id,count:cap.unit.count,mode:state.mode};confirming=false;pending=false;message='';
-  render();useModalBoundary(panel);panel.querySelector('button:not(:disabled)')?.focus();
- },update(next){state=next;if(!selection)return;const current=troopActionCapabilities(state,selection.army,selection.slot).unit;if(state.mode!==selection.mode||!current||current.id!==selection.id||current.count!==selection.count||!state.turn){close();return;}render();},close};
+}
+function viewOf(state, selection, progress) {
+  const { army, slot } = selection
+  const current = troopActionCapabilities(state, army, slot)
+  return {
+    ...current,
+    ...progress,
+    army: required(current.army, 'army'),
+    unit: required(current.unit, 'troop'),
+    inTown: state.mode === 'town',
+  }
+}
+const isSelected = ({ mode, turn }, unit, selection) =>
+  Boolean(turn) &&
+  mode === selection.mode &&
+  unit?.id === selection.id &&
+  unit.count === selection.count
+export function createTroopActions({ root, command, onLeave }) {
+  const panel = createTroopPanel(root)
+  const answer = createTimer(answerLimit, reportSilence)
+  let state = {}
+  let selection = null
+  let progress = idle
+  function close() {
+    if (!selection) return
+    selection = null
+    answer.stop()
+    panel.unmount()
+  }
+  function render() {
+    const current = required(selection, 'troop selection')
+    panel.paint(viewOf(state, current, progress), [current, state.turn])
+  }
+  function advance(change) {
+    progress = { ...progress, ...change }
+    render()
+  }
+  function reportSilence() {
+    const message = uiText(
+      'Dismissal not confirmed. Check the troop and try again.',
+      'Renvoi non confirmé. Vérifie la troupe puis réessaie.',
+    )
+    advance({ pending: false, message })
+  }
+  function confirmDismissal({ army, slot, id: unitId, count }) {
+    progress = { ...progress, pending: true }
+    answer.start()
+    command(dismissAction, army, slot, unitId, count)
+    if (selection) render()
+  }
+  function choose(action, current) {
+    if (action === 'confirm') confirmDismissal(current)
+    else if (action === 'dismiss') {
+      advance({ confirming: true })
+      panel.focusFirst('[data-troop-action=back]')
+    } else if (progress.confirming) advance({ confirming: false })
+    else {
+      close()
+      if (action === 'leave') onLeave(current.slot)
+    }
+  }
+  panel.element.addEventListener('click', (event) => {
+    const button = closestTarget(event, '[data-troop-action]')
+    if (button && !button.disabled && !progress.pending && selection)
+      choose(button.dataset['troopAction'], selection)
+  })
+  return {
+    show(army, slot) {
+      const { unit } = troopActionCapabilities(state, army, slot)
+      if (!unit) return
+      if (!selection) panel.mount()
+      const { id: unitId, count } = unit
+      selection = { army, slot, id: unitId, count, mode: state.mode }
+      progress = idle
+      render()
+      useModalBoundary(panel.element)
+      panel.focusFirst('button:not(:disabled)')
+    },
+    update(next) {
+      state = next
+      if (!selection) return
+      const { army, slot } = selection
+      const { unit } = troopActionCapabilities(state, army, slot)
+      if (isSelected(state, unit, selection)) render()
+      else close()
+    },
+    close,
+  }
 }

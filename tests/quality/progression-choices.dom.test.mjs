@@ -232,6 +232,10 @@ it('handles invalid family selection and focused select in progression choices',
   await player.user.selectOptions(famSel, withdrawn)
   expect(famSel.value).toBe('')
   await editUnrelatedField(player.user, page())
+  const unrelated = document.createElement('button')
+  page().append(unrelated)
+  await player.user.click(unrelated)
+  unrelated.remove()
   expect(commands).toEqual([])
 })
 

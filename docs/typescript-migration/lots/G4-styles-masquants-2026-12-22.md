@@ -1062,3 +1062,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
 - **Reste :** contrôle complet GitHub et vrai moteur.
 - **Prochaine action :** convertir les panneaux d’armée, puis le marché et le démarrage.
+
+### 24 décembre 2026 : P04-m, armée, bâtisseur et progression
+
+- **Delta :** `troop-actions`, `army-upgrades`, `troop-equipment`, `cave-builder` et `progression-choices` sont en TypeScript, avec six petits modules servis. `troop-deployment` reste en `.mjs`, sans changement : le convertir demande un choix sur ses boutons. Leurs minuteries passent par `createTimer`, avec les mêmes durées.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur.
+- **Prochaine action :** convertir le marché, le démarrage, les listes et l’arbre du commandant.
