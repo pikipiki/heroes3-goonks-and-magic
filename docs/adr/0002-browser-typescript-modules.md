@@ -93,6 +93,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `creature-advice-dialog` : l’échange de héros et les écrans de recrutement partagent ce dialogue. Un appui à côté ne le ferme que si le geste a commencé après l’ouverture ; `closedby="any"` le fermerait avec l’appui qui l’a ouvert.
 - `install` : le worker OPFS transmet le message du navigateur sans le nom de son `DOMException`. Le message sert donc aussi à reconnaître un stockage indisponible.
 - `battle-vertical` : le plateau natif est projeté, avec ses règles et des images droites. La marge d’herbe du bas est réservée au compteur de la dernière pile. Seules les positions d’animation sont interpolées, jamais l’état du jeu ni les cibles. La grille dessinée est gardée tant que les cases et leur occupation ne changent pas. Un nouveau combat efface les poses.
+- `army-panel` : choisir ou scinder une troupe ne change jamais la taille ni la place des cases.
 
 ## Hors de ce lot
 

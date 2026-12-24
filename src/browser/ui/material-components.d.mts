@@ -10,7 +10,9 @@ export interface MaterialField {
 export interface FieldOptions {
   readonly type?: string
   readonly name?: string
-  readonly value?: string
+  readonly value?: string | number
+  readonly min?: number
+  readonly disabled?: boolean
   readonly defaultChecked?: boolean
 }
 

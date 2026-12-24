@@ -19,6 +19,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/army-panel.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/army-transfer.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
     "owner": "migration",
@@ -729,6 +734,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/steady-screen.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/virtual-clock.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-i-2026-12-24.md",
     "owner": "migration",
@@ -857,6 +867,36 @@
   "src/browser/advanced-classes-names.mts": {
     "control": "emitted",
     "evidence": "tests/quality/advanced-classes-details.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-dock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel-texts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-roster.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/army-slot.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5367,6 +5407,31 @@
   },
   "web/advanced-classes-names.mjs": {
     "evidence": "src/browser/advanced-classes-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel-dock.mjs": {
+    "evidence": "src/browser/army-panel-dock.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel-texts.mjs": {
+    "evidence": "src/browser/army-panel-texts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-panel.mjs": {
+    "evidence": "src/browser/army-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-roster.mjs": {
+    "evidence": "src/browser/army-roster.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/army-slot.mjs": {
+    "evidence": "src/browser/army-slot.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

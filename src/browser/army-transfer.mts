@@ -1,5 +1,5 @@
 export interface TransferStack {
-  readonly id: number
+  readonly id?: number | undefined
   readonly count: number
 }
 
@@ -21,7 +21,7 @@ export function bulkTransferSummary(
 ): BulkTransferSummary {
   if (!from || !destination || from.id === destination.id)
     return { count: 0, blocked: false, keepsOne: false }
-  const groups = new Map<number, number>()
+  const groups = new Map<number | undefined, number>()
   for (const unit of destination.slots || [])
     if (unit && unit.count > 0)
       groups.set(unit.id, (groups.get(unit.id) || 0) + unit.count)

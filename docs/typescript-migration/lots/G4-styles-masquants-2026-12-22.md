@@ -1269,3 +1269,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** suite complète de 2 532 tests verte juste avant cette correction, 63 tests du salon verts après. Les autres modules comparés sont identiques.
 - **Délais iPhone :** le script attend que le simulateur accepte d'ouvrir une adresse.
 - **Prochaine action :** contrôle complet GitHub de cette révision, puis publication.
+
+### 24 décembre 2026 : P04-v, panneau des armées
+
+- **Delta :** `army-panel` en TypeScript, avec quatre modules servis de plus. Les commentaires retirés sont dans l’ADR 0002.
+- **Validations :** 201 contrôles identiques à `0561a1d3`, couverture de 100 %, types et lint des fichiers changés verts. Voir [P04-v](P04-v-2026-12-24.md).
+- **Reste :** `recruitment-families`, empreinte de `army-panel` à lier, contrôle complet GitHub.
+- **Prochaine action :** convertir `recruitment-families` sur la même branche.

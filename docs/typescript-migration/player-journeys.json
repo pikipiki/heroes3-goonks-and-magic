@@ -300,7 +300,12 @@
     {
       "name": "Reprendre automatiquement la dernière partie",
       "area": "Démarrage et stockage",
-      "code": ["web/session-recovery.mjs", "web/recovery-session.mjs", "web/recovery-saves.mjs", "web/recovery-progress.mjs"],
+      "code": [
+        "web/session-recovery.mjs",
+        "web/recovery-session.mjs",
+        "web/recovery-saves.mjs",
+        "web/recovery-progress.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1917,6 +1922,10 @@
       "area": "Héros et armées",
       "code": [
         "web/army-panel.mjs",
+        "web/army-slot.mjs",
+        "web/army-roster.mjs",
+        "web/army-panel-texts.mjs",
+        "web/army-panel-dock.mjs",
         "web/army-transfer.mjs",
         "web/troop-actions.mjs",
         "web/hero-equipment.mjs"
@@ -2273,7 +2282,11 @@
     {
       "name": "Choisir une compétence au passage de niveau",
       "area": "Héros et armées",
-      "code": ["web/progression-choices.mjs", "web/progression-page.mjs", "web/commander-tree.mjs"],
+      "code": [
+        "web/progression-choices.mjs",
+        "web/progression-page.mjs",
+        "web/commander-tree.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2777,7 +2790,14 @@
     {
       "name": "Commercer au marché et emprunter",
       "area": "Ville",
-      "code": ["web/marketplace.mjs", "web/market-view.mjs", "web/market-total.mjs", "web/market-labels.mjs", "web/market-exchange.mjs", "web/market-loan-bank.mjs"],
+      "code": [
+        "web/marketplace.mjs",
+        "web/market-view.mjs",
+        "web/market-total.mjs",
+        "web/market-labels.mjs",
+        "web/market-exchange.mjs",
+        "web/market-loan-bank.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2934,7 +2954,11 @@
     {
       "name": "Utiliser le bâtisseur",
       "area": "Ville",
-      "code": ["web/cave-builder.mjs", "web/cave-builder-page.mjs", "web/cave-builder-offers.mjs"],
+      "code": [
+        "web/cave-builder.mjs",
+        "web/cave-builder-page.mjs",
+        "web/cave-builder-offers.mjs"
+      ],
       "success": {
         "proof": [
           {
