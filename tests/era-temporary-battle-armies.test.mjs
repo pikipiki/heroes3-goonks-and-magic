@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file));
 test('source127 reference distinguishes static contracts from playable admission',()=>{
@@ -32,7 +31,7 @@ test('native off-map armies survive queries and release before the original visi
  for(const r of Object.values(p.regressions)){assert(r.passed);assert.equal(r.engineSha256,p.engineSha256);assert.deepEqual(r.errors,[]);}
  assert.equal(p.uiRebuild.stability.caseCount,48);assert(p.uiRebuild.stability.passed);
  for(const r of Object.values(p.uiRebuild.nativeReports)){assert(r.passed);assert.equal(r.engineSha256,p.engineSha256);}
- for(const[file,sha]of Object.entries(p.uiRebuild.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(p.uiRebuild.sourceBindings);
  assert.equal(p.privateFixtureScope.productionDiagnosticExportInstalled,false);
  assert.equal(p.catalogue.choiceCount,31);assert.equal(p.catalogue.source127Admitted,false);
 });

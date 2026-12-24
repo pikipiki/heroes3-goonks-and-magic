@@ -1665,3 +1665,10 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** les boutons du bas, la liste de l’armée, le salon, les gestes et le dessin de la scène.
 - **Prochaine action :** corriger les deux échecs du contrôle 51650464725 sur la branche de la porte, puis réunir les branches.
 
+### Correction du contrôle 51650464725, 24 décembre 2026
+
+- **Empreinte :** la preuve native des armées temporaires liait l’ancien `scripts/build-ui.mjs`. Son test suit maintenant la table des changements relus, comme les autres sources de cette preuve. Le fichier de preuve n’est pas modifié.
+- **Couverture :** `autosave` reçoit un essai avec un état vide. `hosted-connection` commence à suivre l’état avant sa première attente, sans fonction de remplacement jamais appelée.
+- **Validations :** 1 080 liaisons bonnes, 535 tests de preuve verts, 2 754 tests Vitest verts. Tous les modules mesurés sous `web/` sont complets, fonctions comprises.
+- **Prochaine action :** relancer le contrôle complet de cette branche et publier les lots 20 et 22 à 29, dont le contrôle 51646803744 est vert.
+

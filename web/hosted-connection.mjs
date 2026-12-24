@@ -28,7 +28,6 @@ function openConnection(
   let started = false
   let opened = false
   let finished = false
-  let stopWatching = () => {}
   const limit = createTimeLimit(() =>
     fail(opened ? 'load-timeout' : 'socket-timeout'),
   )
@@ -66,9 +65,9 @@ function openConnection(
     limit.start(loadingPatience)
     onLoading()
   }
+  const stopWatching = watchState(update)
   limit.start(socketPatience)
   try {
-    stopWatching = watchState(update)
     sockets.on('open', open)
     sockets.on('close', () => fail('socket-closed'))
     sockets.on('error', () => fail('socket-error'))

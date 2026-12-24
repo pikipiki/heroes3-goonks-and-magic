@@ -92,6 +92,7 @@ it('installs window, interval and visibility listeners', () => {
 
   const controller = installAutosave();
   expect(controller).toBeDefined();
+  expect(() => winListeners.get('goonk-state')({detail: null})).not.toThrow();
   winListeners.get('goonk-state')({detail: {mode: 'map', autosaveAllowed: true}});
   winListeners.get('goonk-save-now')();
   winListeners.get('goonk-autosave-accepted')({detail: {id: 1, accepted: false}});
