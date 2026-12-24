@@ -3336,14 +3336,6 @@
       "count": 12
     }
   },
-  "web/battle-vertical.mjs": {
-    "id-length": {
-      "count": 42
-    },
-    "no-restricted-syntax": {
-      "count": 8
-    }
-  },
   "web/campaign-media-data.mjs": {
     "max-lines": {
       "count": 1
@@ -3354,11 +3346,6 @@
       "count": 1
     },
     "id-length": {
-      "count": 1
-    }
-  },
-  "web/creature-advice-dialog.mjs": {
-    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -3427,29 +3414,8 @@
       "count": 3
     }
   },
-  "web/hosted-castles.mjs": {
-    "id-length": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/hosting-bootstrap.mjs": {
     "id-length": {
-      "count": 1
-    }
-  },
-  "web/install.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "web/mage-guild.mjs": {
-    "id-length": {
-      "count": 4
-    },
-    "max-lines-per-function": {
       "count": 1
     }
   },
@@ -3499,11 +3465,6 @@
       "count": 32
     }
   },
-  "web/spellbook.mjs": {
-    "id-length": {
-      "count": 9
-    }
-  },
   "web/thieves-guild-view.mjs": {
     "id-length": {
       "count": 4
@@ -3521,19 +3482,6 @@
     },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "web/town-portrait.mjs": {
-    "id-length": {
-      "count": 53
-    },
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "web/town-recruitment.mjs": {
-    "id-length": {
-      "count": 5
     }
   },
   "web/troop-deployment.mjs": {

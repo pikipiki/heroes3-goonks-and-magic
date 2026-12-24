@@ -1,178 +1,140 @@
-import {createUIElement} from './ui/material-components.mjs';
-import {renderMarkup,useScreenComponents} from './ui/material-components.mjs';
-import {factionArt, factionArtPaths} from './faction-art.mjs';
-
-export function mountHostedCastles(root, fr, onRosterChange) {
-  const t = (en, french) => fr ? french : en;
-  const colors = fr ? ['Rouge', 'Bleu', 'Beige', 'Vert', 'Orange', 'Violet', 'Turquoise', 'Rose'] :
-    ['Red', 'Blue', 'Tan', 'Green', 'Orange', 'Purple', 'Teal', 'Pink'];
-  const random = {id: -1, name: t('Random castle', 'Château aléatoire')};
-  const list = document.createElement('div');
-  list.className = 'hosted-castle-list';
-  const picker = document.createElement('dialog');
-  picker.id = 'hosted-castle-picker';
-  picker.className = 'lobby-picker';
-  picker.dataset.kind = 'castle';
-  picker.setAttribute('aria-labelledby', 'hosted-castle-title');
-  renderMarkup(picker,'<header><h2 id="hosted-castle-title" tabindex="-1" autofocus></h2><button type="button" data-castle-close data-native-click>✕</button></header><div class="lobby-picker-content"><div class="lobby-picker-grid" role="group" aria-labelledby="hosted-castle-title"></div></div>');
-  picker.querySelector('header button').setAttribute('aria-label', t('Close castle picker', 'Fermer le choix du château'));
-  root.replaceChildren(list, picker);
-  useScreenComponents(picker);
-  let records = [], activeSeat;
-  const artwork = new Map();
-
-  function warm(faction) {
+import { factionArtPaths } from './faction-art.mjs'
+import {
+  castleTexts,
+  createChoice,
+  createPicker,
+  createRecord,
+  elementIn,
+  renderCard,
+  setRole,
+} from './hosted-castle-cards.mjs'
+import { required } from './required-value.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
+function createArtworkCache() {
+  const artwork = new Map()
+  return (faction) => {
     for (const url of factionArtPaths(faction)) {
-      if (artwork.has(url)) continue;
-      const image = new Image();
-      image.src = url;
-      artwork.set(url, image);
-      void image.decode().catch(() => {});
+      if (artwork.has(url)) continue
+      const image = new Image()
+      image.src = url
+      artwork.set(url, image)
+      void image.decode().catch(() => {})
     }
   }
-
-  function setRole(group, value) {
-    group.dataset.role = value;
-    for (const button of group.children) {
-      button.setAttribute('aria-pressed', String(button.dataset.castleRole === value));
-    }
-  }
-
-  function renderCard(record) {
-    const selected = record.choices.length ? record.choices.find(item => item.id === record.value) ?? random :
-      record.fixed ?? {name: t('Map faction', 'Faction de la carte')};
-    const faction = selected.id === -1 ? random : selected;
-    renderMarkup(record.card,factionArt(faction) + '<span><small></small><strong></strong><em></em></span>');
-    record.card.querySelector('small').textContent = t('Starting faction', 'Faction de départ');
-    record.card.querySelector('strong').textContent = faction.name;
-    record.card.querySelector('em').textContent = record.choices.length ?
-      t('Choose castle ›', 'Choisir le château ›') : t('🔒 Fixed by the map', '🔒 Imposée par la carte');
-    warm(faction);
-  }
-
-  function open(seat) {
-    const record = records[seat];
-    if (!record?.choices.length || record.card.disabled) return;
-    activeSeat = seat;
-    picker.querySelector('h2').textContent = t('Choose castle', 'Choisir le château') + ' · ' + colors[record.color];
-    const buttons = [random, ...record.choices].map(faction => {
-      const button = createUIElement('button');
-      button.type = 'button';
-      button.dataset.castleChoice = faction.id === -1 ? '' : faction.id;
-      button.dataset.nativeClick = '';
-      const selected = record.value === (faction.id === -1 ? null : faction.id);
-      button.setAttribute('aria-pressed', String(selected));
-      renderMarkup(button,factionArt(faction) + '<span class="lobby-choice-name"></span><span class="lobby-choice-check" aria-hidden="true"></span>');
-      button.querySelector('.lobby-choice-name').textContent = faction.name;
-      if (selected) button.querySelector('.lobby-choice-check').textContent = '✓';
-      return button;
-    });
-    picker.querySelector('.lobby-picker-grid').replaceChildren(...buttons);
-    picker.showModal();
-    picker.querySelector('.lobby-picker-content').scrollTop = 0;
-  }
+}
+function createCastleChoice(picker, texts, warm) {
+  let active
   picker.addEventListener('close', () => {
-    const card = records[activeSeat]?.card;
-    if (card?.isConnected) card.focus({preventScroll: true});
-  });
-
+    if (active?.card.isConnected) active.card.focus({ preventScroll: true })
+  })
+  return {
+    reset() {
+      if (picker.open) picker.close()
+      active = undefined
+    },
+    open(record) {
+      if (!record?.button || record.button.disabled) return
+      active = record
+      elementIn(picker, 'h2').textContent =
+        `${texts.text('Choose castle', 'Choisir le château')} · ${texts.colors[record.color]}`
+      const buttons = [texts.random, ...record.choices].map((faction) =>
+        createChoice(record, faction),
+      )
+      elementIn(picker, '.lobby-picker-grid').replaceChildren(...buttons)
+      picker.showModal()
+      elementIn(picker, '.lobby-picker-content').scrollTop = 0
+    },
+    choose(value) {
+      const record = required(active, 'castle seat')
+      if (
+        value !== null &&
+        !record.choices.some((choice) => choice.id === value)
+      )
+        return
+      record.value = value
+      warm(renderCard(record, texts))
+      picker.close()
+    },
+  }
+}
+const humanSeats = (records) =>
+  records
+    .filter(
+      (record) => record.canBeHuman && record.role?.dataset.role !== 'computer',
+    )
+    .map((record) => record.color)
+function assignHumans(records, count) {
+  if (humanSeats(records).length === count) return
+  let remaining =
+    count - records.filter((record) => record.canBeHuman && !record.role).length
+  for (const { role } of records) {
+    if (!role) continue
+    setRole(role, remaining > 0 ? 'human' : 'computer')
+    remaining--
+  }
+}
+function disableRecords(records, pending) {
+  for (const { role, button } of records) {
+    if (role)
+      for (const choice of role.querySelectorAll('button'))
+        choice.disabled = pending
+    if (button) button.disabled = pending
+  }
+}
+function changeRole(button, value) {
+  const group = required(button.parentElement, 'player type group')
+  if (button.disabled || group.dataset.role === value) return false
+  setRole(group, value)
+  return true
+}
+export function mountHostedCastles(root, isFrench, onRosterChange) {
+  const texts = castleTexts(isFrench)
+  const list = document.createElement('div')
+  list.className = 'hosted-castle-list'
+  const picker = createPicker(texts.text)
+  root.replaceChildren(list, picker)
+  useScreenComponents(picker)
+  const warm = createArtworkCache()
+  const selection = createCastleChoice(picker, texts, warm)
+  let records = []
   return {
     update(scenario) {
-      if (picker.open) picker.close();
-      activeSeat = undefined;
-      records = (scenario?.castles ?? []).map((choices, seat) => {
-        const slot = scenario.seats?.[seat];
-        const colorId = slot?.color ?? seat;
-        const container = document.createElement('section');
-        const header = document.createElement('div');
-        header.className = 'hosted-castle-heading';
-        const heading = document.createElement('h3');
-        const color = document.createElement('i');
-        color.className = 'lobby-player-colour';
-        color.dataset.playerColour = colorId;
-        color.setAttribute('aria-hidden', 'true');
-        heading.append(color, colors[colorId]);
-        header.append(heading);
-        let role;
-        if (slot?.human && slot.computer && colorId !== 0) {
-          role = document.createElement('div');
-          role.className = 'hosted-role-toggle';
-          role.setAttribute('role', 'group');
-          role.setAttribute('aria-label', t('Player type', 'Type de joueur') + ' · ' + colors[colorId]);
-          for (const [value, label] of [['human', t('Human', 'Humain')], ['computer', t('Computer', 'Ordinateur')]]) {
-            const button = createUIElement('button');
-            button.type = 'button';
-            button.dataset.castleRole = value;
-            button.dataset.nativeClick = '';
-            const check = document.createElement('span');
-            check.setAttribute('aria-hidden', 'true');
-            check.textContent = '✓';
-            button.append(check, label);
-            role.append(button);
-          }
-          setRole(role, 'human');
-          header.append(role);
-        } else {
-          const label = document.createElement('small');
-          label.textContent = colorId === 0 ? t('Host', 'Hôte') : slot?.human === false ? t('Computer', 'Ordinateur') : t('Human', 'Humain');
-          header.append(label);
-        }
-        const card = document.createElement(choices?.length ? 'button' : 'div');
-        card.className = 'lobby-choice-card';
-        if (choices?.length) {
-          card.type = 'button';
-          card.dataset.castleSeat = seat;
-          card.dataset.nativeClick = '';
-          card.setAttribute('aria-haspopup', 'dialog');
-          card.setAttribute('aria-controls', picker.id);
-        }
-        container.append(header, card);
-        const record = {container, card, color: colorId, role, canBeHuman: slot?.human !== false,
-          choices: choices ?? [], fixed: scenario.fixedCastles?.[seat], value: null};
-        for (const faction of record.choices) warm(faction);
-        renderCard(record);
-        return record;
-      });
-      list.replaceChildren(...records.map(record => record.container));
+      selection.reset()
+      const current = scenario ?? {}
+      records = (current.castles ?? []).map((_choices, seat) => {
+        const record = createRecord(current, seat, picker, texts)
+        for (const faction of record.choices) warm(faction)
+        warm(renderCard(record, texts))
+        return record
+      })
+      list.replaceChildren(...records.map((record) => record.container))
     },
-    setPending(pending) {
-      for (const record of records) {
-        if (record.role) for (const button of record.role.children) button.disabled = pending;
-        if (record.choices.length) record.card.disabled = pending;
-      }
-    },
-    setHumanCount(count) {
-      if (this.humanSeats.length === count) return;
-      let remaining = count - records.filter(record => record.canBeHuman && !record.role).length;
-      for (const record of records) {
-        if (!record.role) continue;
-        setRole(record.role, remaining > 0 ? 'human' : 'computer');
-        remaining--;
-      }
-    },
+    setPending: (pending) => disableRecords(records, pending),
+    setHumanCount: (count) => assignHumans(records, count),
     get humanSeats() {
-      return records.filter(record => record.canBeHuman && record.role?.dataset.role !== 'computer').map(record => record.color);
+      return humanSeats(records)
     },
-    get factions() { return records.map(record => record.value); },
+    get factions() {
+      return records.map((record) => record.value)
+    },
     activate(button) {
-      if (button.hasAttribute('data-castle-role')) {
-        const group = button.parentElement;
-        if (!button.disabled && group.dataset.role !== button.dataset.castleRole) {
-          setRole(group, button.dataset.castleRole);
-          onRosterChange();
-        }
-        return true;
+      const role = button.getAttribute('data-castle-role')
+      if (role !== null) {
+        if (changeRole(button, role)) onRosterChange()
+        return true
       }
-      if (button.hasAttribute('data-castle-seat')) { open(Number(button.dataset.castleSeat)); return true; }
-      if (button.hasAttribute('data-castle-close')) { picker.close(); return true; }
-      if (!button.hasAttribute('data-castle-choice') || !picker.open) return false;
-      const record = records[activeSeat];
-      const value = button.dataset.castleChoice === '' ? null : Number(button.dataset.castleChoice);
-      if (value !== null && !record.choices.some(choice => choice.id === value)) return true;
-      record.value = value;
-      renderCard(record);
-      picker.close();
-      return true;
+      if (button.hasAttribute('data-castle-seat')) {
+        selection.open(records[Number(button.dataset.castleSeat)])
+        return true
+      }
+      if (button.hasAttribute('data-castle-close')) {
+        picker.close()
+        return true
+      }
+      const choice = button.getAttribute('data-castle-choice')
+      if (choice === null || !picker.open) return false
+      selection.choose(choice === '' ? null : Number(choice))
+      return true
     },
-  };
+  }
 }

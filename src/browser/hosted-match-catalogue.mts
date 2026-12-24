@@ -1,4 +1,5 @@
 import type { CastleScenario } from './hosted-castles.mjs'
+import { required } from './required-value.mjs'
 
 export interface HostedScenario extends CastleScenario {
   readonly id: string
@@ -27,9 +28,10 @@ const isCatalogue = (value: unknown): value is HostedCatalogue =>
 
 export function scenarioMetadata(item: HostedScenario, humans?: number) {
   const { players, seats, castles } = item
-  const humanSeats = seats?.filter((slot) => slot.human).length ?? players
+  const slots = seats?.map((slot) => required(slot, 'player slot'))
+  const humanSeats = slots?.filter((slot) => slot.human).length ?? players
   const minimum =
-    seats?.filter((slot) => slot.color === 0 || !slot.computer).length ??
+    slots?.filter((slot) => slot.color === 0 || !slot.computer).length ??
     players
   return {
     ...item,

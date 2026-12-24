@@ -200,3 +200,10 @@ it('uses French labels and colours', () => {
   announceDialogClosed(view.picker)
   expect(focus).toHaveBeenCalledWith({ preventScroll: true })
 })
+
+it('shows no seat for a scenario without castles', () => {
+  const view = mountCastles()
+  view.castles.update({ seats: [{ color: 0, human: true }] })
+  expect(view.castles.factions).toEqual([])
+  expect(view.castles.humanSeats).toEqual([])
+})

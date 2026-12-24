@@ -25,7 +25,7 @@ export interface HeaderOptions {
 
 export interface ResourceCostOptions {
   readonly values: readonly number[]
-  readonly resourceTypes?: readonly unknown[] | undefined
+  readonly resourceTypes?: unknown
   readonly assets?: readonly AssetLocation[]
 }
 
@@ -34,15 +34,16 @@ export declare const uiText: <Text>(english: Text, french: Text) => Text
 export declare function screenHeaderMarkup(options: HeaderOptions): string
 export declare function resourceCostMarkup(options: ResourceCostOptions): string
 export declare function useScreenControls(root: Element): void
+export declare const actionDockMarkup: (content: string) => string
 export declare function buttonMarkup(options: ButtonOptions): string
 export declare function statGridMarkup(
   stats: readonly StatEntry[],
   options?: { readonly label?: string },
 ): string
-export declare function decorateButton(
-  button: HTMLButtonElement,
+export declare function decorateButton<Control extends HTMLElement>(
+  button: Control,
   options?: { readonly icon?: boolean; readonly variant?: string },
-): HTMLButtonElement
+): Control
 export declare function useScreenComponents(root: Element): void
 export declare function useActionDock(
   dock: Element,

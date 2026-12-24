@@ -1,6 +1,9 @@
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CampaignModule } from './campaign-dialog-form.mjs'
+import type { SyncResult } from './asset-cache.mjs'
+import type { FortificationPiece } from './battle-siege.mjs'
+import type { TemporaryBoot } from './boot-screen.mjs'
 import type { HillFortCommand } from './hill-fort.mjs'
 import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
 import type { SaveFiles } from './recovery-saves.mjs'
@@ -40,6 +43,10 @@ interface MapPreviewTools {
   readonly stringToUTF8: (text: string, pointer: number, size: number) => void
 }
 
+interface TemporaryInstall {
+  readonly temporary: true
+}
+
 declare global {
   interface Navigator {
     readonly audioSession?: { type: string }
@@ -68,11 +75,15 @@ declare global {
   var goonkArtifactAtlas: CanvasImageSource | undefined
   var goonkArtifactIds: ReadonlyMap<number, number> | undefined
   var goonkAssetURLs: readonly AssetLocation[] | undefined
+  var VCMI_WASM_URL: unknown
+  var goonkAssetsReady: Promise<SyncResult | TemporaryInstall> | undefined
+  var goonkCacheStats: SyncResult | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined
   var goonkEngineProgress:
     { readonly loaded: number; readonly total: number } | undefined
   var goonkEngineStartupError: unknown
   var goonkHostedAlerts: unknown
+  var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined
   var goonkMobileActive: boolean | undefined
@@ -80,6 +91,8 @@ declare global {
   var goonkPortraitIds: ReadonlyMap<number, number> | undefined
   var goonkPortraitVersion: number | undefined
   var goonkSessionRecovery: RecoveryInfo | undefined
-  var goonkTemporaryBoot: { readonly ready: () => void } | undefined
   var goonkPrefetchLazyAsset: ((path: string) => Promise<void>) | undefined
+  var goonkSiegeAtlas: HTMLCanvasElement | undefined
+  var goonkSiegePieces: readonly FortificationPiece[] | undefined
+  var goonkTemporaryBoot: TemporaryBoot | undefined
 }

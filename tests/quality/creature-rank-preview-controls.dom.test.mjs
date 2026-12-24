@@ -116,3 +116,10 @@ it('returns harmless disposers without a host or a radar', () => {
   expect(mountRankPreview(null, { ranks: ladder })()).toBeUndefined()
   expect(mountLadder(1).dispose()).toBeUndefined()
 })
+
+it('shows nothing for a rank outside the ladder', () => {
+  expect(mountLadder(12).host.childElementCount).toBe(0)
+  const host = document.createElement('div')
+  mountRankPreview(host, { ranks: ladder.slice(1), currentRank: 1 })
+  expect(host.childElementCount).toBe(0)
+})

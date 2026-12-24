@@ -186,6 +186,8 @@ export function createTemporaryBoot(status: Element) {
 const isVisible = (state: NativeWindow | null | undefined) =>
   Boolean(state?.mode && state.rect && state.rect.w > 0 && state.rect.h > 0)
 
+export type TemporaryBoot = ReturnType<typeof createTemporaryBoot>
+
 export function createBootHandoff({
   finish,
   schedule = nextFrame,

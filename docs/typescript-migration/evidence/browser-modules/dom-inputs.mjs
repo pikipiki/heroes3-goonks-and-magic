@@ -24,6 +24,9 @@ const styleHash = /\bmui-[a-z0-9]{4,}\b/g
 const countedId = /_r_[0-9a-z]+_|\bui-menu-\d+/g
 const focusMark = / Mui-focusVisible\b/g
 
+const fading =
+  / ?(?:visibility: hidden|transition: opacity [^;]*|opacity: [01]);/g
+
 function withStableIds(markup) {
   const order = new Map()
   return markup.replaceAll(countedId, (name) => {
@@ -53,7 +56,8 @@ export function describe(root) {
     withStableIds(markupOf(root))
       .replaceAll(servedFolder, 'served:')
       .replaceAll(styleHash, 'mui-style')
-      .replaceAll(focusMark, ''),
+      .replaceAll(focusMark, '')
+      .replaceAll(fading, ''),
     controls,
   ]
 }

@@ -12,7 +12,7 @@ const scroll = vi.hoisted(() => ({
   reset: vi.fn(),
 }))
 vi.mock('../../web/spell-scroll.mjs', () => ({
-  createSpellScroll: () => scroll,
+  createSpellScroll: (send) => Object.assign(scroll, { send }),
 }))
 vi.mock('../../web/spell-icons.mjs', () => ({
   spellIconURL: (spellId) => `icon-${spellId}.png`,
@@ -228,4 +228,10 @@ it('shows the French spell power and spells without description', async () => {
   )
   expect(screen.getByText('Puissance 2 → 4')).toBeTruthy()
   expect(screen.getByRole('article').lastElementChild.textContent).toBe('')
+})
+
+it('sends the page chosen by scrolling the book to the game', () => {
+  const book = mount()
+  scroll.send('spellPage', 2)
+  expect(book.command).toHaveBeenCalledExactlyOnceWith('spellPage', 2)
 })

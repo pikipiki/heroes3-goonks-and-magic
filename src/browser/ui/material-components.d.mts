@@ -1,3 +1,5 @@
+import type { RadarModel } from './radar-runtime.mjs'
+
 export * from './components.mjs'
 
 export interface MaterialField {
@@ -37,10 +39,6 @@ export declare function createAccordion(
 ): HTMLDetailsElement
 export declare const commanderSkillArt: (skillId: number) => string
 export declare function ratingMarkup(options: RatingOptions): string
-export declare function chipMarkup(options: {
-  readonly label: string
-  readonly tone?: string
-}): string
 export interface MaterialSelects {
   readonly update: () => void
   readonly close: () => void
@@ -53,6 +51,23 @@ export interface RadioChoice {
   readonly attributes?: string
   readonly disabled?: boolean
   readonly checked?: boolean
+}
+
+export interface Chip {
+  readonly label: string
+  readonly tone?: string
+}
+
+export interface StatComparisonRow {
+  readonly name: string
+  readonly short: string
+  readonly value: string | number
+  readonly gain?: Chip | null
+  readonly progress?: {
+    readonly value: number
+    readonly buffer: number
+    readonly label: string
+  }
 }
 
 export declare function renderMarkup(
@@ -73,6 +88,15 @@ export declare function radioChoicesMarkup(options: {
   readonly choices?: readonly RadioChoice[]
 }): string
 export declare function createMaterialSelects(root: Element): MaterialSelects
+export declare function chipMarkup(chip: Chip): string
+export declare function statComparisonMarkup(options: {
+  readonly rows: readonly StatComparisonRow[]
+  readonly label?: string
+}): string
+export declare function useRadarChart(
+  host: Element,
+  model: RadarModel,
+): () => void
 export declare function createUIElement<
   Tag extends keyof HTMLElementTagNameMap,
 >(tag: Tag): HTMLElementTagNameMap[Tag]

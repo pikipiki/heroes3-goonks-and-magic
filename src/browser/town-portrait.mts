@@ -1,0 +1,234 @@
+import { getLanguage } from './i18n.mjs'
+import { paintBuildingOutline } from './image-outline.mjs'
+import { createLayout } from './town-portrait-labels.mjs'
+import { localKey } from './town-portrait-layout.mjs'
+import type { TownState } from './town-portrait-layout.mjs'
+import { createTownOverlay } from './town-portrait-overlay.mjs'
+import {
+  createPictures,
+  drawBackground,
+  drawTownBuilding,
+} from './town-portrait-pictures.mjs'
+import { townBuildingArt } from './town/building-art.mjs'
+import { eighthTownArt } from './town/eighth/building-art.mjs'
+
+export { eighthTownRecruitment } from './town-portrait-labels.mjs'
+export {
+  factionPortraitBuildings,
+  townPortraitBuildings,
+} from './town-portrait-layout.mjs'
+export { TOWN_SITES } from './town-portrait-sites.mjs'
+
+export type TownAsset = (path: string) => string | undefined
+
+interface TownPortraitOptions {
+  readonly root: HTMLElement
+  readonly scene: Element
+  readonly asset: TownAsset
+  readonly command: (action: number, value: number) => void
+  readonly getState: () => TownState
+}
+
+const isEighthDwelling = /^dwelling(?:Up)?Lvl8$/
+
+export function isGoonkTown(state: TownState) {
+  return (
+    state.townFaction === 'goonk:goonk' ||
+    (state.buildings || []).some(({ key }) => String(key).startsWith('goonk:'))
+  )
+}
+
+export function portraitTownFaction(state: TownState) {
+  if (isGoonkTown(state)) return 'goonk'
+  const key = localKey({ key: state.townFaction })
+  return townBuildingArt[key] ? key : null
+}
+
+export const supportsTownPortrait = (state: TownState) =>
+  !!portraitTownFaction(state)
+
+const townFile = (path: string) => {
+  const address = `./town/${path}`
+  return new URL(address, import.meta.url).href
+}
+
+function buildingSprite(faction: string, key: string) {
+  const eighth = isEighthDwelling.test(key) ? eighthTownArt[faction] : undefined
+  return townFile(
+    eighth ? `eighth/${eighth.file}` : `${faction}/structures/${key}.webp`,
+  )
+}
+
+export function townBuildingCardImage(
+  state: TownState,
+  building: { readonly key?: string },
+  asset: TownAsset,
+) {
+  const key = localKey(building)
+  const faction = portraitTownFaction(state)
+  if (faction === 'goonk')
+    return asset(`goonk/card-${key}.png`) || asset(`goonk/structure-${key}.png`)
+  const town = String(faction)
+  return townBuildingArt[town]?.[key] || isEighthDwelling.test(key)
+    ? buildingSprite(town, key)
+    : ''
+}
+
+export function eighthTownViewport(width: number, height: number) {
+  return { x: 0, y: 0, width, height, badgeWidth: 0 }
+}
+
+interface Artwork {
+  readonly building: ReturnType<ReturnType<typeof createLayout>>[number]
+  readonly picture: HTMLImageElement | null
+  readonly outline: HTMLImageElement | null
+}
+
+function createArtwork(
+  asset: TownAsset,
+  pictures: ReturnType<typeof createPictures>,
+) {
+  const layoutFor = createLayout()
+  return (state: TownState, width: number, height: number, faction: string) => {
+    const goonk = faction === 'goonk'
+    const background = pictures.load(
+      townFile(goonk ? 'portrait-v2.webp' : `${faction}/portrait-v1.webp`),
+    )
+    const buildings = layoutFor(state, width, height, faction)
+    const artwork = buildings.map((building): Artwork => {
+      const { artKey } = building
+      return {
+        building,
+        picture: pictures.find(
+          goonk
+            ? asset(`goonk/structure-${artKey}.png`)
+            : buildingSprite(faction, artKey),
+        ),
+        outline: goonk
+          ? pictures.find(asset(`goonk/outline-${artKey}.png`))
+          : null,
+      }
+    })
+    return { background, buildings, artwork }
+  }
+}
+
+function drawHovered(
+  ctx: CanvasRenderingContext2D,
+  picture: HTMLImageElement,
+  building: Artwork['building'],
+  outline: HTMLImageElement | null,
+) {
+  if (outline) {
+    drawTownBuilding(ctx, outline, building)
+    return
+  }
+  ctx.save()
+  ctx.shadowColor = '#ffe78a'
+  ctx.shadowBlur = 8
+  drawTownBuilding(ctx, picture, building)
+  ctx.restore()
+}
+
+const paintNewOutline = (
+  ctx: CanvasRenderingContext2D,
+  picture: HTMLImageElement,
+  { x: left, y: top, w: width, h: height, crop }: Artwork['building'],
+) =>
+  paintBuildingOutline(ctx, picture, left, top, width, height, undefined, crop)
+
+const overlayKey = (
+  buildings: readonly Artwork['building'][],
+  faction: string,
+  width: number,
+  height: number,
+) =>
+  JSON.stringify([
+    faction,
+    width,
+    height,
+    getLanguage(),
+    buildings.map((item) => [item.id, item.name, item.hit]),
+  ])
+
+export function createTownPortrait(options: TownPortraitOptions) {
+  const { root, scene } = options
+  const overlay = createTownOverlay(options)
+  const pictures = createPictures()
+  const artworkFor = createArtwork(options.asset, pictures)
+  let activeFaction: string | undefined
+  let newBuilding: number | null | undefined = null
+  pictures.load(townFile('portrait-v2.webp'))
+  pictures.load(townFile('castle/portrait-v1.webp'))
+
+  function assets(
+    state: TownState,
+    width: number,
+    height: number,
+    faction: string,
+  ) {
+    if (activeFaction !== faction) {
+      activeFaction = faction
+      overlay.clear()
+    }
+    return artworkFor(state, width, height, faction)
+  }
+
+  function drawArtwork(
+    ctx: CanvasRenderingContext2D,
+    { building, picture, outline }: Artwork,
+  ) {
+    const image = pictures.ready(picture)
+    if (!image) return
+    drawTownBuilding(ctx, image, building)
+    if (newBuilding === building.id) paintNewOutline(ctx, image, building)
+    if (overlay.hovered === building.id)
+      drawHovered(ctx, image, building, pictures.ready(outline))
+  }
+
+  return {
+    prepare(state: TownState, enabled = true) {
+      const faction = portraitTownFaction(state)
+      if (!enabled || state.mode !== 'town' || !faction) return true
+      const width = scene.clientWidth || root.clientWidth
+      const height = scene.clientHeight || root.clientHeight
+      const { background, artwork } = assets(state, width, height, faction)
+      return (
+        pictures.settled(background) &&
+        artwork.every(({ picture }) => pictures.settled(picture))
+      )
+    },
+    highlight(buildingId?: number | null) {
+      newBuilding = buildingId
+    },
+    paint(
+      ctx: CanvasRenderingContext2D,
+      width: number,
+      height: number,
+      state: TownState,
+      enabled: unknown,
+    ) {
+      const faction = portraitTownFaction(state)
+      if (!enabled || state.mode !== 'town' || !faction) {
+        overlay.release()
+        delete root.dataset.townLayout
+        return false
+      }
+      const shown = assets(state, width, height, faction)
+      if (!pictures.settled(shown.background)) {
+        overlay.release()
+        return true
+      }
+      overlay.show(faction, width, height)
+      const background = pictures.ready(shown.background)
+      if (background) drawBackground(ctx, background, width, height)
+      for (const item of shown.artwork) drawArtwork(ctx, item)
+      overlay.sync(
+        overlayKey(shown.buildings, faction, width, height),
+        shown.buildings,
+        faction,
+      )
+      return true
+    },
+  }
+}

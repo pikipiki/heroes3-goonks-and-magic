@@ -151,3 +151,85 @@ it('waits for a late answer and gives the choice back after an interruption', as
   await player.user.click(troop(fort, 'Pikeman'))
   expect(player.button('Upgrade').disabled).toBe(false)
 })
+
+it('refuses a quote whose content is not usable', () => {
+  const { hash } = quote
+  const [troopQuote] = quote.units
+  for (const hillFort of [
+    'closed',
+    { hash: 'late', units: [] },
+    { hash },
+    { hash, units: [null] },
+    { hash, units: [{ ...troopQuote, slot: 'first' }] },
+    { hash, units: [{ ...troopQuote, cost: 100 }] },
+  ])
+    expect(() => view.update({ ...game, hillFort })).toThrow(
+      'Invalid hill fort quote',
+    )
+  expect(screen.queryByRole('region', { name: 'Hill Fort' })).toBeNull()
+})
+
+it('needs the window of the game to send an order', () => {
+  expect(() =>
+    view.update({ ...game, windowToken: undefined, hillFort: quote }),
+  ).toThrow('Missing hill fort window')
+})
+
+it('describes limited troops and pictures without a place', async () => {
+  const hillFort = {
+    ...quote,
+    units: [
+      unit(0, 'Pikeman', 0, { limited: true }),
+      unit(1, 'Archer', 0, { rect: undefined }),
+      unit(2, 'Angel', 0, { rect: { x: 1, y: 1, w: 5, h: 0 } }),
+      unit(3, 'Monk', 0, { available: false, limited: true }),
+    ],
+  }
+  answer({ hillFort })
+  answer({ hillFort })
+  expect(drawImage).toHaveBeenCalledTimes(4)
+  const fort = screen.getByRole('region', { name: 'Hill Fort' })
+  const player = playerControls(fort)
+  await player.press('Check all')
+  expect(troop(fort, 'Monk').checked).toBe(false)
+  await player.user.click(troop(fort, 'Pikeman'))
+  await player.user.click(troop(fort, 'Pikeman'))
+  expect(troop(fort, 'Pikeman').checked).toBe(true)
+  await player.press('Uncheck all')
+  expect(troop(fort, 'Pikeman').checked).toBe(false)
+})
+
+it.each([
+  ['changed', 'The quote changed. Review the current selection.'],
+  ['done', 'Stacks upgraded: 0'],
+])('announces an order that ended as %s', async (status, receipt) => {
+  const { fort, player } = openFort()
+  await player.press('Check all')
+  await player.press('Upgrade')
+  await player.press('Confirm')
+  const { hash, armyId } = quote
+  answer({ operation: { hash, armyId, status } })
+  expect(within(fort).getByText(receipt)).toBeTruthy()
+})
+
+it('ignores foreign buttons and everything pressed after leaving', async () => {
+  const { fort, player } = openFort()
+  const extra = document.createElement('button')
+  extra.textContent = 'Foreign'
+  fort.append(extra)
+  extra.click()
+  const close = player.button(/^Close/u)
+  troop(fort, 'Archer').click()
+  view.update({})
+  close.click()
+  expect(engine).not.toHaveBeenCalled()
+  expect(view.paint(source)).toBe(false)
+  expect(fort.isConnected).toBe(false)
+})
+
+it('waits when another player is active', () => {
+  game.turn = false
+  answer({ hillFort: { ...quote, units: [] } })
+  const fort = screen.getByRole('region', { name: 'Hill Fort' })
+  expect(playerControls(fort).button('Upgrade').disabled).toBe(true)
+})

@@ -202,7 +202,7 @@ function startLaunch(launch: HTMLButtonElement, onLaunch: Launch) {
 
 function activate(
   context: CreationContext,
-  button: HTMLElement,
+  button: HTMLButtonElement,
   onLaunch: Launch,
 ) {
   const { session, form, castles, picker, personalCode, launch } = context
@@ -297,7 +297,7 @@ export function mountHostedMatchCreation(
     detachUIPanel(inactive, form.section)
   form.players.addEventListener('change', () => void listMaps(context))
 
-  return (button: HTMLElement) => {
+  return (button: HTMLButtonElement) => {
     if (button !== open) return activate(context, button, onLaunch)
     if (session.stage !== form.codes && !session.scenarios.length)
       void listMaps(context)

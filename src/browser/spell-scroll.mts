@@ -28,7 +28,10 @@ interface PendingCast {
 
 export interface SpellScroll<Spell extends NativeSpell> {
   reset(): void
-  accept(book: SpellBookPage<Spell>, identity: unknown): SpellBookScroll<Spell>
+  accept<Book extends SpellBookPage<Spell>>(
+    book: Book,
+    identity: unknown,
+  ): Book & SpellBookScroll<Spell>
   choose(spell: PendingCast['spell'], run: PendingCast['run']): void
 }
 

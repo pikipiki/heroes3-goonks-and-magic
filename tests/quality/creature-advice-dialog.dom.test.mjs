@@ -197,3 +197,34 @@ it('dismisses creature advice dialogs on outside pointer clicks and replaces pri
   expect(dlgRecEn.isConnected).toBe(true)
   dlgRecEn.close()
 })
+
+it.each([
+  ['merge', 'Votre pile', 'Your stack'],
+  ['add', 'Votre plus faible', 'Your weakest'],
+  ['swap', 'À remplacer', 'Replace'],
+])('names the compared stack for the action %s', (action, french, english) => {
+  installDialogPolyfill()
+  const container = document.createElement('div')
+  document.body.append(container)
+  const unit = { name: 'Angel', count: 4 }
+  const advice = {
+    verdict: 'neutral',
+    action,
+    headline: 'Mix',
+    targetUnit: { name: 'Pikeman', count: 1 },
+    comparison: [],
+  }
+  for (const [isFrench, role] of [
+    [true, french],
+    [false, english],
+  ]) {
+    const dialog = openCreatureAdviceDialog({
+      container,
+      unit,
+      advice,
+      fr: isFrench,
+    })
+    expect(within(dialog).getByText(role)).toBeTruthy()
+    dialog.close()
+  }
+})

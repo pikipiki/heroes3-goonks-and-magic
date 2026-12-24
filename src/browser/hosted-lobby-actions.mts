@@ -8,7 +8,7 @@ import { joinMatch } from './hosted-join.mjs'
 import { seatCode, type HostedLobby } from './hosted-lobby.mjs'
 import { removeScenarioControls } from './hosted-scenario-controls.mjs'
 
-type CreationAction = (button: HTMLElement) => boolean
+type CreationAction = (button: HTMLButtonElement) => boolean
 
 export function changeCode(lobby: HostedLobby) {
   removeScenarioControls(lobby)
@@ -76,7 +76,7 @@ export function createActivation(
 ) {
   const { session, modes, join } = lobby
   const commands = createCommands(lobby, device)
-  return (button: HTMLElement) => {
+  return (button: HTMLButtonElement) => {
     if (button === modes.libraryMode) {
       lobby.showMode('saved-list')
       return true

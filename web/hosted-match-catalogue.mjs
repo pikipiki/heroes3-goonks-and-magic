@@ -1,3 +1,4 @@
+import { required } from './required-value.mjs'
 const isCatalogue = (value) =>
   typeof value === 'object' &&
   value !== null &&
@@ -5,9 +6,10 @@ const isCatalogue = (value) =>
   Array.isArray(value.scenarios)
 export function scenarioMetadata(item, humans) {
   const { players, seats, castles } = item
-  const humanSeats = seats?.filter((slot) => slot.human).length ?? players
+  const slots = seats?.map((slot) => required(slot, 'player slot'))
+  const humanSeats = slots?.filter((slot) => slot.human).length ?? players
   const minimum =
-    seats?.filter((slot) => slot.color === 0 || !slot.computer).length ??
+    slots?.filter((slot) => slot.color === 0 || !slot.computer).length ??
     players
   return {
     ...item,
