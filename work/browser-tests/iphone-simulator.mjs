@@ -99,10 +99,37 @@ async function tap(name) {
   console.log('tapped', name)
 }
 
+const watching = `
+window.pressLog = [];
+const began = performance.now();
+const kinds = ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','mouseover','mousemove','mousedown','mouseup','click'];
+for (const kind of kinds) window.addEventListener(kind, (event) => {
+  const button = event.target.closest?.('button');
+  window.pressLog.push([Math.round(performance.now() - began), kind, event.target.tagName, button?.textContent.trim().slice(0, 20), event.isTrusted]);
+}, true);
+new MutationObserver((records) => {
+  const names = records.slice(0, 4).map(({ type, target, attributeName, addedNodes }) => [type, target.nodeName + '.' + (target.className || ''), attributeName, addedNodes.length].join(' '));
+  window.pressLog.push([Math.round(performance.now() - began), 'changed', records.length, names.join(' | ').slice(0, 240)]);
+}).observe(document.body, { subtree: true, childList: true, attributes: true });
+return true`
+const execute = (script) =>
+  session('POST', '/execute/sync', { script, args: [] })
+
+async function readPress(name) {
+  const lines = await execute(
+    'const log = window.pressLog; window.pressLog = []; return log',
+  )
+  const first = lines.findIndex(([, kind]) => /touch|pointer|mouse/.test(kind))
+  console.log(`press ${name}: ${lines.length} records, first event ${first}`)
+  for (const line of lines.slice(Math.max(0, first - 6), first + 60))
+    console.log('  ', JSON.stringify(line))
+}
+
 async function openLobby() {
   for (let presses = 1; presses <= 3; presses++) {
     await tap('New adventure')
-    const opened = await button('Start adventure').catch(() => null)
+    const opened = await button('Start adventure', 90_000).catch(() => null)
+    await readPress('New adventure ' + presses)
     await picture(`lobby-${presses}`)
     if (opened) {
       console.log('lobby opened after presses:', presses)
@@ -130,8 +157,14 @@ try {
   const opened = Date.now()
   await button('New adventure', downloadPatience)
   console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
+  await execute(watching)
   await openLobby()
-  await tap('Start adventure')
+  for (let presses = 1; presses <= 3; presses++) {
+    await tap('Start adventure')
+    const started = await button('End turn', 120_000).catch(() => null)
+    await readPress('Start adventure ' + presses)
+    if (started) break
+  }
   await button('End turn')
   await picture('map')
   await tap('Towns')

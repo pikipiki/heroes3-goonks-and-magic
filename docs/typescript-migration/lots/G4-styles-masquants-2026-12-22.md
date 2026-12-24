@@ -1269,3 +1269,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** suite complète de 2 532 tests verte juste avant cette correction, 63 tests du salon verts après. Les autres modules comparés sont identiques.
 - **Délais iPhone :** le script attend que le simulateur accepte d'ouvrir une adresse.
 - **Prochaine action :** contrôle complet GitHub de cette révision, puis publication.
+
+### 24 décembre 2026 : premier appui perdu sur l'iPhone simulé
+
+- **Constat :** sur la version en ligne, le premier appui sur « New adventure » n'a rien ouvert en 5 minutes. Le second a ouvert le salon en 9 secondes. Un seul appui sur « Start adventure » n'a rien lancé non plus.
+- **Delta :** branche de diagnostic seulement. L'essai relève les événements reçus par la page à chaque appui.
+- **Cause :** pas encore établie.
+- **Prochaine action :** lire le relevé, puis corriger le jeu ou l'essai.
