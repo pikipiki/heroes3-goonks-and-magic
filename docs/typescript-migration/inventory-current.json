@@ -429,6 +429,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/recruitment-families.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/recruitment-summary.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -721,6 +726,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/progression-inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-m-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/recruitment-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-v-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1797,6 +1807,54 @@
   "src/browser/recruitment-batch.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-batch.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-families.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-detail.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-forms.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-layout.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-preview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-rows.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-stock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6187,6 +6245,46 @@
   },
   "web/recruitment-batch.mjs": {
     "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-families.mjs": {
+    "evidence": "src/browser/recruitment-families.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-detail.mjs": {
+    "evidence": "src/browser/recruitment-hall-detail.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-forms.mjs": {
+    "evidence": "src/browser/recruitment-hall-forms.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-layout.mjs": {
+    "evidence": "src/browser/recruitment-hall-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-markup.mjs": {
+    "evidence": "src/browser/recruitment-hall-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-preview.mjs": {
+    "evidence": "src/browser/recruitment-hall-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-rows.mjs": {
+    "evidence": "src/browser/recruitment-hall-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-stock.mjs": {
+    "evidence": "src/browser/recruitment-stock.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -2525,6 +2525,13 @@
       "code": [
         "web/town-recruitment.mjs",
         "web/recruitment-families.mjs",
+        "web/recruitment-stock.mjs",
+        "web/recruitment-hall-rows.mjs",
+        "web/recruitment-hall-preview.mjs",
+        "web/recruitment-hall-markup.mjs",
+        "web/recruitment-hall-layout.mjs",
+        "web/recruitment-hall-forms.mjs",
+        "web/recruitment-hall-detail.mjs",
         "web/recruitment-summary.mjs",
         "web/resources.mjs"
       ],

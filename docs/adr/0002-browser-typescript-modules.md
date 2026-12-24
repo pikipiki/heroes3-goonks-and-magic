@@ -94,6 +94,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `install` : le worker OPFS transmet le message du navigateur sans le nom de son `DOMException`. Le message sert donc aussi à reconnaître un stockage indisponible.
 - `battle-vertical` : le plateau natif est projeté, avec ses règles et des images droites. La marge d’herbe du bas est réservée au compteur de la dernière pile. Seules les positions d’animation sont interpolées, jamais l’état du jeu ni les cibles. La grille dessinée est gardée tant que les cases et leur occupation ne changent pas. Un nouveau combat efface les poses.
 - `army-panel` : choisir ou scinder une troupe ne change jamais la taille ni la place des cases.
+- `recruitment-families` : le point de la liste reste le même quand une rotation change la hauteur des lignes. En portrait, deux familles entières restent visibles, quelles que soient la faction et la barre du navigateur. Le portrait s’adapte à la place restante.
 
 ## Hors de ce lot
 

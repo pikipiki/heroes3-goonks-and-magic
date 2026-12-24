@@ -1276,3 +1276,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 201 contrôles identiques à `0561a1d3`, couverture de 100 %, types et lint des fichiers changés verts. Voir [P04-v](P04-v-2026-12-24.md).
 - **Reste :** `recruitment-families`, empreinte de `army-panel` à lier, contrôle complet GitHub.
 - **Prochaine action :** convertir `recruitment-families` sur la même branche.
+
+### 24 décembre 2026 : P04-v, écran de recrutement
+
+- **Delta :** `recruitment-families` en TypeScript, avec sept modules servis de plus. Son `setTimeout` et sa suppression ESLint disparaissent.
+- **Validations :** 203 contrôles identiques à `0561a1d3`. Couverture de 100 %, types et lint complets verts. Voir [P04-v](P04-v-2026-12-24.md).
+- **Reste :** deux empreintes à lier après revue, contrôle complet GitHub, vrai moteur et iPhone. Le nombre de modules couverts attendu est 443 sur cette branche, à recompter à la réunion.
+- **Prochaine action :** relire `quality/agent-lot16-20261224` et la réunir, puis lancer le contrôle complet avec `source127`.

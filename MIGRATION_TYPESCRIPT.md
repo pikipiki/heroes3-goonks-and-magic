@@ -19,7 +19,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Validé localement | Onzième lot : trois petits modules d’interface écrits par DeepSeek et relus, branche `quality/lot-11-20261224`. | À réunir, voir [P04-q](docs/typescript-migration/lots/P04-q-2026-12-24.md). |
 | Validé localement | Douzième lot : trois petits modules d’interface écrits par DeepSeek et relus, branche `quality/lot-12-20261224`. | À réunir avec les huitième et dixième lots, voir [P04-r](docs/typescript-migration/lots/P04-r-2026-12-24.md). |
 | Validé localement | Treizième lot : boutons de retour, dialogue natif et montage des panneaux, écrits par DeepSeek, relus et corrigés, réunis dans `quality/reunion-lots-8-13-20261224`. | Contrôle complet avec les lots 8 à 12, voir [P04-s](docs/typescript-migration/lots/P04-s-2026-12-24.md). |
-| En cours | Seizième lot, branche `quality/agent-lot16-20261224` : `army-panel` converti, puis `recruitment-families`. | Voir [P04-v](docs/typescript-migration/lots/P04-v-2026-12-24.md). |
+| Validé localement | Seizième lot, branche `quality/agent-lot16-20261224` : `army-panel` et `recruitment-families`. | À relire et à réunir, voir [P04-v](docs/typescript-migration/lots/P04-v-2026-12-24.md). |
 | Terminé | Fichiers heroes dans Docker : 10 conteneurs et 15 volumes supprimés le 24 décembre avec l’accord de Franky. `heroes-goonk-era-oracle` et les images heroes sont conservés. | 2 362 fichiers absents de Git sauvegardés sur le Mac de Franky (privé, ne pas publier), relus sans erreur juste avant la suppression. |
 
 Les chiffres de l’inventaire local sont des estimations signalées. La sauvegarde est vérifiée.

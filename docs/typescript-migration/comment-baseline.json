@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "0561a1d39dcc5e17779f02912cf876e12b0a5c29",
+  "sourceCommit": "b422e9581969a5b6b1a280e693d4684dca013ad3",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2866,
-    "comments": 1151,
-    "commentLines": 1358,
-    "fullCommentOnlyLines": 1336,
+    "files": 2877,
+    "comments": 1148,
+    "commentLines": 1355,
+    "fullCommentOnlyLines": 1333,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1336
+    "narrativeCandidateLines": 1333
   },
   "areas": {
     "docs": {
-      "files": 154,
+      "files": 156,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 257,
+      "files": 262,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 262,
-      "comments": 133,
-      "fullCommentOnlyLines": 132,
-      "narrativeCandidateLines": 132
+      "files": 266,
+      "comments": 130,
+      "fullCommentOnlyLines": 129,
+      "narrativeCandidateLines": 129
     },
     "work/browser-tests": {
       "files": 937,
@@ -1380,11 +1380,6 @@
       "276d51303140d3995b7a77410b0ca5d76f524eedaffe9b29aba0bfd19fa50711": 1,
       "004fc1fe03f3003e044dd17c5293b99f7d0446fb779598421cb2e601cc8e1b2d": 1,
       "db74b3bcebc07cc845a0e94e4121041574c2b64b2f85d8d477452d16ea4dadfc": 1
-    },
-    "web/recruitment-families.mjs": {
-      "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
-      "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
-      "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
     },
     "web/spell-icons-data.mjs": {
       "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1
