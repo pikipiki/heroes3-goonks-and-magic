@@ -1,0 +1,50 @@
+import { showsPicker, showsTree } from './dialog-content.mjs'
+import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
+const controlsOf = (panel) => panel.querySelectorAll('button,input')
+export function holdPanel(panel) {
+  panel.dataset['waiting'] = 'true'
+  for (const control of controlsOf(panel)) control.disabled = true
+}
+export function releasePanel(panel) {
+  delete panel.dataset['waiting']
+  for (const control of controlsOf(panel)) control.disabled = false
+}
+export function rememberPanel(panel, keepInspection) {
+  const tree = panel.querySelector('.commander-tree')
+  const choices = panel.querySelector('.dialog-choices')
+  const focused = panel.querySelector('[data-dialog-choice]:focus')
+  const opened = tree?.querySelectorAll(
+    '[data-tree-ability][data-expanded=true]',
+  )
+  const mastery = tree?.querySelector('.tree-mastery')
+  const memory = {
+    expanded: opened
+      ? [...opened].map(({ dataset }) => Number(dataset['treeAbility']))
+      : null,
+    masteryOpen: mastery?.open ?? false,
+    treeScroll: tree?.scrollTop || 0,
+    choiceScroll: keepInspection ? choices?.scrollTop || 0 : 0,
+    focusedChoice: focused?.dataset['dialogChoice'],
+  }
+  if (choices) disposeMaterialRoot(choices, false)
+  return memory
+}
+export function describePanel({ dataset }, view) {
+  const { state, data } = view
+  const { choices = [], artifactGrantPhase = '' } = data
+  dataset['kind'] = state.dialogKind || 'message'
+  dataset['commanderPicker'] = String(showsPicker(view))
+  dataset['nativeRewards'] = String(
+    ['summary', 'assembly'].includes(artifactGrantPhase),
+  )
+  dataset['tree'] = String(showsTree(view))
+  dataset['selectable'] = String(
+    choices.some(({ selectable, inspectable }) => selectable || inspectable),
+  )
+  dataset['choices'] = String(choices.length)
+  dataset['detailed'] = String(
+    choices.some(
+      ({ selectable, label }) => selectable && label && label.length > 35,
+    ),
+  )
+}

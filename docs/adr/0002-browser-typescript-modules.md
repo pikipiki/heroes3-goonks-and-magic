@@ -115,6 +115,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `ui/battle-controls` : les commandes gardent leurs gestionnaires natifs. Les actions secondaires utilisent le même menu « Plus » que les autres barres compactes.
 - `town-building-summary` : les cartes de bâtiments partagent des libellés de fonction, jamais des extraits de description.
 - `tavern-portraits` : la boîte CSS du portrait ne change pas. Seule la surface de dessin suit la densité de l’écran.
+- `dialog-presentation` : les décisions restent dans le moteur. Le dialogue DOM présente les composants natifs et envoie les appuis à leurs coordonnées logiques du moment. La dernière fenêtre de récompense suit le dernier paquet d’état du script : une attente de 120 ms évite de montrer la carte entre les deux. Le texte et le défilement restent en place pendant le trajet d’une réponse. MUI possède les contrôles, et la copie de l’image native garde les canvas réellement affichés. Le défilement est rendu une fois l’en-tête et les actions MUI à leur taille finale, sinon l’ancrage du navigateur le décale.
 
 ## Hors de ce lot
 

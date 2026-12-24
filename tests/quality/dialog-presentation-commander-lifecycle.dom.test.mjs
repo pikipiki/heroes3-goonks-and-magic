@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createDialogPresentation } from '../../web/dialog-presentation.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 import {
   mountDialog,
   stubCanvasContext,
@@ -68,4 +69,57 @@ it('removes the skill chooser in the tree and remounts it on return', async () =
     ).toBeNull()
   }
   expect(view.command).not.toHaveBeenCalled()
+})
+
+it('keeps the scroll position of the tree when the engine updates the commander', async () => {
+  const view = mountDialog(createDialogPresentation)
+  const state = (health) => ({
+    mode: 'dialog',
+    dialogKind: 'commander',
+    windowToken: 4,
+    dialogPresentation: {
+      title: 'Commander',
+      queryId: 1,
+      choices: [{ label: 'Attack', inspectable: true, skillId: 0 }],
+      unit: { name: 'Paladin', health, speed: 6 },
+      commanderTree: { abilities: [], skills: [], masterRank: 4, maxRank: 5 },
+    },
+  })
+  const screen = within(view.root)
+  const tree = () =>
+    screen.getByRole('region', { name: 'Commander specialization tree' })
+  view.dialog.update(state(30))
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Specialization tree', exact: true }),
+  )
+  const drawn = tree()
+  drawn.scrollTop = 40
+  view.dialog.update(state(31))
+  expect(tree()).not.toBe(drawn)
+  expect(tree().scrollTop).toBe(40)
+})
+
+it('shows the description of the skill that the player chooses', async () => {
+  const view = mountDialog(createDialogPresentation)
+  const skill = (label, skillId) => ({
+    label,
+    description: `More ${label}`,
+    inspectable: true,
+    skillId,
+  })
+  view.dialog.update({
+    mode: 'dialog',
+    dialogKind: 'commander',
+    windowToken: 4,
+    dialogPresentation: {
+      title: 'Commander',
+      queryId: 1,
+      choices: [skill('Attack', 0), skill('Defense', 1)],
+    },
+  })
+  const screen = within(view.root)
+  expect(screen.getByText('More Attack')).toBeTruthy()
+  await chooseOption(await materialField('Commander skill'), 'Defense')
+  expect(await screen.findByText('More Defense')).toBeTruthy()
+  expect(screen.queryByText('More Attack')).toBeNull()
 })

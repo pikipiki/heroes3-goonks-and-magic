@@ -59,6 +59,13 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+it('leaves the title empty when the engine sends none', () => {
+  const view = mount()
+  view.dialog.update(messageState({ title: undefined }))
+  expect(title(view)).toBe('')
+  expect(paragraphs(view)).toEqual(['Hello'])
+})
+
 it('renders a native message with unique lines, heading and default actions', async () => {
   const view = mount()
   view.dialog.update({ mode: 'map' })

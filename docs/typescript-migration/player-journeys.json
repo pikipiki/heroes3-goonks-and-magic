@@ -783,7 +783,11 @@
     {
       "name": "Commencer une autre partie sans recharger",
       "area": "Menu principal et préparation",
-      "code": ["web/game-menu.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-actions.mjs",
+        "web/game-menu-pages.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -946,7 +950,12 @@
     {
       "name": "Répondre aux dialogues d’une campagne",
       "area": "Campagnes",
-      "code": ["web/campaign-dialog-form.mjs", "web/dialog-presentation.mjs"],
+      "code": [
+        "web/campaign-dialog-form.mjs",
+        "web/dialog-presentation.mjs",
+        "web/dialog-session.mjs",
+        "web/dialog-panel.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1037,7 +1046,12 @@
     {
       "name": "Enregistrer la partie à la demande",
       "area": "Sauvegardes",
-      "code": ["web/game-menu.mjs", "web/runtime-scheduling.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-actions.mjs",
+        "web/game-menu-messages.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1236,7 +1250,13 @@
     {
       "name": "Ouvrir et fermer le menu du jeu",
       "area": "Menu du jeu et réglages",
-      "code": ["web/game-menu.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-chrome.mjs",
+        "web/game-menu-markup.mjs",
+        "web/game-menu-model.mjs",
+        "web/game-menu-pages.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1285,7 +1305,12 @@
     {
       "name": "Changer la langue",
       "area": "Menu du jeu et réglages",
-      "code": ["web/i18n.mjs", "web/locale-state.mjs"],
+      "code": [
+        "web/game-menu-settings.mjs",
+        "web/game-menu-storage.mjs",
+        "web/i18n.mjs",
+        "web/locale-state.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1332,7 +1357,13 @@
     {
       "name": "Couper et rétablir le son",
       "area": "Menu du jeu et réglages",
-      "code": ["web/game-menu.mjs", "web/audio-recovery.mjs"],
+      "code": [
+        "web/game-menu.mjs",
+        "web/game-menu-actions.mjs",
+        "web/game-menu-settings.mjs",
+        "web/game-menu-messages.mjs",
+        "web/audio-recovery.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1704,6 +1735,12 @@
       "area": "Carte d’aventure",
       "code": [
         "web/dialog-presentation.mjs",
+        "web/dialog-content.mjs",
+        "web/dialog-labels.mjs",
+        "web/dialog-painter.mjs",
+        "web/dialog-panel.mjs",
+        "web/dialog-session.mjs",
+        "web/dialog-state.mjs",
         "web/native-dialog.mjs",
         "web/game-text.mjs"
       ],
@@ -1712,7 +1749,7 @@
           {
             "job": "vitest",
             "file": "tests/quality/dialog-presentation-paint.dom.test.mjs",
-            "test": "lists choices, inspects received artifacts and restores the focused choice"
+            "test": "lists choices, inspects received artifacts and keeps the scroll position"
           },
           {
             "job": "packaged",
@@ -2478,6 +2515,13 @@
       "area": "Ville",
       "code": [
         "web/town-building-menu.mjs",
+        "web/town-building-artwork.mjs",
+        "web/town-building-commands.mjs",
+        "web/town-building-detail.mjs",
+        "web/town-building-list.mjs",
+        "web/town-building-model.mjs",
+        "web/town-building-panel.mjs",
+        "web/town-building-session.mjs",
         "web/town-building-layout.mjs",
         "web/town-building-names.mjs",
         "web/town-building-summary.mjs",

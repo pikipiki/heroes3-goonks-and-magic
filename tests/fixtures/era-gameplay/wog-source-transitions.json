@@ -336,8 +336,9 @@
     ]
   },
   "web/town-building-menu.mjs": {
-    "current": "1d53db15cf0f879d72b31cd8f88584cbf08f83470d5d043a8257a5ee7123cc8a",
+    "current": "c2ff25ecfe3355531f01ddc757b81d6204f544ba9b315d237ee46aea701e375f",
     "previous": [
+      "1d53db15cf0f879d72b31cd8f88584cbf08f83470d5d043a8257a5ee7123cc8a",
       "3693653421c88bf2dc6d2bdf575f962c83dc940b59fb0e0e81e000a8374ffcb7",
       "a85fcdb061bb77e0b00b5c723a24950d285fd94708be5b9155fcbd3f7562122a",
       "8b436e2e3f9db8e116447ed722a6e50c6c31d668cf901327984449722e6f4bc7",
@@ -910,8 +911,9 @@
     ]
   },
   "web/dialog-presentation.mjs": {
-    "current": "0f13cda081943a04b1c9674325b3c5cc05db4933aaf236e69f26f97e0c9991d1",
+    "current": "e2ef2b05163482937270b5e6de7945f28c40edd44ab2dedd563f4edc2c9eba9e",
     "previous": [
+      "0f13cda081943a04b1c9674325b3c5cc05db4933aaf236e69f26f97e0c9991d1",
       "9f9a636f1c18c27a9317255fda66f218f6d0856a67db15b81acd601549811cec",
       "1da8318e2231b2ac8f12914cc5cc56e84381c4110f28ff6e96a1c818457dc47e"
     ]
@@ -1389,8 +1391,9 @@
     ]
   },
   "web/game-menu.mjs": {
-    "current": "8d4039bbd058f1591fe68f8f47ccb7fc8546143be454b33e6a8bd65edc4af9da",
+    "current": "3d0109efdf96df8057c5aebd72d99539c2d16cfe715c242d35643ed8596e54d0",
     "previous": [
+      "8d4039bbd058f1591fe68f8f47ccb7fc8546143be454b33e6a8bd65edc4af9da",
       "b5b677f9dad78443408801184bd4ba26d26dd9c8d00a1f2923f4651cc9c40f24"
     ]
   },

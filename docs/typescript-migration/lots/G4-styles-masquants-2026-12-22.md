@@ -1471,3 +1471,33 @@ Le lot 24 (contrôles communs, taverne, bandeau du royaume) est relu contre l’
 Le lot 26 est intégré. DeepSeek avait mal recopié la règle qui reconnaît les fichiers du moteur (`vcmiclient.data.<empreinte>`) et modifié les types par des conversions interdites. La comparaison a refusé la réponse. Après correction, 22 001 et 5 002 comparaisons sont identiques à l’ancien code et les deux scripts sont couverts à 100 %.
 
 Lot 27 préparé pour DeepSeek : `scripts/era-bridge/resources`, `def-frame` et `objects/bank-guard-slots`. Les comparaisons (18 015, 19 949 et 25 006) couvrent les réussites et chaque refus. Elles sont égales sur l’ancien code avant l’envoi. Le comparateur lit aussi `scripts/era-bridge/**`.
+
+### 24 décembre 2026 : P04-w, menu du jeu
+
+- **Delta :** `game-menu` en TypeScript strict, découpé en neuf modules. Voir la [fiche P04-w](P04-w-2026-12-24.md).
+- **Validations :** 101 séries identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
+- **Reste :** `town-building-menu` et `dialog-presentation` sur la même branche, défauts volontaires, contrôle complet GitHub. L’empreinte de `game-menu` est à lier après `source127`.
+- **Prochaine action :** convertir `town-building-menu`.
+
+### 24 décembre 2026 : P04-w, construction en ville
+
+- **Delta :** `town-building-menu` en TypeScript strict, découpé en huit modules. Voir la [fiche P04-w](P04-w-2026-12-24.md).
+- **Validations :** 501 comparaisons identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
+- **Reste :** `dialog-presentation`, défauts volontaires, contrôle complet GitHub. Les empreintes de `game-menu` et de `town-building-menu` sont à lier après `source127`.
+- **Prochaine action :** convertir `dialog-presentation`.
+
+### 24 décembre 2026 : P04-w, dialogues natifs
+
+- **Delta :** `dialog-presentation` en TypeScript strict, découpé en sept modules. Voir la [fiche P04-w](P04-w-2026-12-24.md).
+- **Validations :** 201 comparaisons identiques à `22f27cc4`, 100 % de couverture, types et lint verts.
+- **Reste :** bilan des défauts volontaires, contrôle complet GitHub. Les empreintes des trois modules sont à lier après `source127`.
+- **Prochaine action :** relire la branche, puis la réunir.
+
+### 24 décembre 2026 : P04-w, bilan des défauts volontaires
+
+- **Delta :** deux fichiers de test nouveaux et trois tests de dialogue plus stricts. Aucun module servi ne change.
+- **Validations :** tests ciblés, types et lint verts. Bilan dans la [fiche P04-w](P04-w-2026-12-24.md).
+- **Reste :** contrôle complet GitHub, `source127`, vrais navigateurs et iPhone simulé. Le focus perdu dans la liste d’artefacts est un défaut ancien à corriger à part.
+- **Prochaine action :** relire la branche, puis la réunir.
+
+Lot 20 réuni (`game-menu`, `town-building-menu`, `dialog-presentation`, 24 fichiers servis). Les types décrits par deux agents sont accordés sur les modules convertis. Dix-huit comparaisons avec `22f27cc4` rejouées après la fusion, toutes égales, dont les cas qui partagent l’horloge des dialogues.

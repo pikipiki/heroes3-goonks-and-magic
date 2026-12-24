@@ -4,6 +4,9 @@ export * from './components.mjs'
 export { useBattleControls } from './battle-controls.mjs'
 export { setClickHandler } from './controls.mjs'
 export { useKingdomChrome } from './kingdom-chrome.mjs'
+export { commanderChoiceMarkup } from './commander-skill.mjs'
+export { creatureStatsMarkup } from './data-display.mjs'
+export type { CreatureStatsUnit } from './data-display.mjs'
 
 export interface MaterialField {
   readonly element: HTMLElement
@@ -89,15 +92,6 @@ export declare function createUIElement<
   tag: Tag,
   options?: { readonly className?: string },
 ): HTMLElementTagNameMap[Tag]
-export interface CreatureStatsUnit {
-  readonly attack?: number | null
-  readonly defense?: number | null
-  readonly damageMin?: number | null
-  readonly damageMax?: number | null
-  readonly health?: number | null
-  readonly speed?: number | null
-}
-
 export interface ConfirmationOptions {
   readonly container: Element
   readonly title: string
@@ -106,10 +100,6 @@ export interface ConfirmationOptions {
   readonly cancelLabel?: string
 }
 
-export declare function creatureStatsMarkup(
-  unit: CreatureStatsUnit,
-  options?: { readonly compact?: boolean },
-): string
 export declare function requestMaterialConfirmation(
   options: ConfirmationOptions,
 ): Promise<boolean>

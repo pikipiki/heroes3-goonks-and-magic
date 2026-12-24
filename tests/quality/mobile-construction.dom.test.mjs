@@ -122,6 +122,8 @@ it('emphasizes a newly confirmed building only in the town that sent the command
 it('leaves the construction list usable when the confirmation arrives after expiry', async () => {
   const town = await openConstruction(24)
   await vi.advanceTimersByTimeAsync(10001)
+  await reachLimit(limits, 8000)
+  await vi.advanceTimersByTimeAsync(0)
   expect(screen.getByText('Construction non confirmée.')).toBeTruthy()
 
   sendState({ ...town, buildings: [built] }, env)

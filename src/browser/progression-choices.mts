@@ -13,7 +13,7 @@ import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 
-type DialogPresentation =
+export type DialogPresentation =
   ProgressionData | { readonly progression?: '' | null | undefined }
 
 interface DialogState {

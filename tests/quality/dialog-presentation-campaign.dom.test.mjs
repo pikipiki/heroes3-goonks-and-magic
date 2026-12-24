@@ -8,6 +8,11 @@ import {
   stubCanvasContext,
 } from './dialog-presentation-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
+import {
+  controlNetworkLimits,
+  passLimits,
+  reachLimit,
+} from './network-limit-fixture.mjs'
 
 const form = vi.hoisted(() => ({
   draft: vi.fn((model) => ({
@@ -40,7 +45,6 @@ const { createDialogPresentation } =
 
 beforeEach(() => stubCanvasContext())
 afterEach(() => {
-  vi.useRealTimers()
   vi.restoreAllMocks()
   localeSession.language = 'en'
   installScreenComponents().dispose()
@@ -129,7 +133,7 @@ it('labels henchman actions in French', () => {
 })
 
 it('keeps a campaign quest on screen while the reply travels and before the reward window', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   const view = mountDialog(createDialogPresentation)
   const quest = messageState(
     { title: 'Quest', queryId: 3, cancel: true },
@@ -145,7 +149,8 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
   view.dialog.update({ mode: 'map' })
   view.dialog.update({ mode: 'map' })
   expect(view.panel.isConnected).toBe(true)
-  vi.advanceTimersByTime(120)
+  expect(limits).toHaveLength(1)
+  await reachLimit(limits, 120)
   expect(view.panel.isConnected).toBe(false)
   view.dialog.update(quest)
   view.dialog.update({ mode: 'map' })
@@ -154,7 +159,9 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
     dialogKind: 'message',
     dialogPresentation: { title: 'Reward' },
   })
-  vi.advanceTimersByTime(200)
+  await passLimits(limits)
+  await Promise.resolve()
+  expect(view.panel.isConnected).toBe(true)
   expect(title(view)).toBe('Reward')
   const score = {
     mode: 'dialog',

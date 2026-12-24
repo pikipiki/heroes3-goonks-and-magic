@@ -68,7 +68,7 @@ const rewards = [
   { label: 'Gem', selectable: true, rect: { x: 50, y: 60, w: 30, h: 30 } },
 ]
 
-it('lists choices, inspects received artifacts and restores the focused choice', async () => {
+it('lists choices, inspects received artifacts and keeps the scroll position', async () => {
   const view = mountDialog(createDialogPresentation)
   const summary = messageState({
     title: 'Loot',
@@ -87,10 +87,12 @@ it('lists choices, inspects received artifacts and restores the focused choice',
   await userEvent.click(choice(view, /Gem/u))
   expect(view.pointer).toHaveBeenLastCalledWith({ x: 65, y: 75 }, 1)
   choice(view, /Gem/u).focus()
+  view.scrollChoices(25)
   view.dialog.update({
     ...summary,
     dialogPresentation: { ...summary.dialogPresentation, title: 'Loot 2' },
   })
+  expect(view.choicesScroll()).toBe(25)
   expect(described(view, 'Gold')).toBe(true)
   localeSession.language = 'fr'
   view.dialog.update(

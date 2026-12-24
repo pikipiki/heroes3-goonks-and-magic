@@ -50,7 +50,7 @@ function changeField({ next, pick }) {
 export async function playDialog(module, seed, address, scenario) {
   const random = createRandom(seed)
   const { next, pick } = random
-  const clock = createClock()
+  const clock = createClock({ rounds: 6 })
   const journal = []
   const restore = clock.install({
     setInterval: () => 0,

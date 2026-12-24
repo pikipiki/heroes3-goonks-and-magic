@@ -16,7 +16,22 @@ export function mountDialog(createDialogPresentation, options = {}) {
   })
   const panel = firstPanel(dialog, root, '.dialog-presentation', messageState())
   const click = (selector) => panel.querySelector(selector).click()
-  return { root, command, pointer, refresh, dialog, panel, click }
+  const choices = () => panel.querySelector('.dialog-choices')
+  const choicesScroll = () => choices().scrollTop
+  const scrollChoices = (top) => {
+    choices().scrollTop = top
+  }
+  return {
+    root,
+    command,
+    pointer,
+    refresh,
+    dialog,
+    panel,
+    click,
+    choicesScroll,
+    scrollChoices,
+  }
 }
 
 export function messageState(presentation = {}, extra = {}) {

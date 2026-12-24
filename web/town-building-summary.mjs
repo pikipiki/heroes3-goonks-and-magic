@@ -89,5 +89,5 @@ export function buildingFunctionSummary(building, faction, language = 'en') {
       .split(':')
       .at(-1),
   )
-  return effects[effectOf(key, faction)][language === 'fr' ? 1 : 0]
+  return effects[effectOf(key, faction ?? '')][language === 'fr' ? 1 : 0]
 }

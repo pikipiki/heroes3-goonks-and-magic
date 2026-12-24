@@ -95,7 +95,7 @@ function effectOf(key: string, faction: string): Effect {
 
 export function buildingFunctionSummary(
   building: SummarizedBuilding,
-  faction: string,
+  faction: string | undefined,
   language = 'en',
 ): string {
   const key = String(
@@ -103,5 +103,5 @@ export function buildingFunctionSummary(
       .split(':')
       .at(-1),
   )
-  return effects[effectOf(key, faction)][language === 'fr' ? 1 : 0]
+  return effects[effectOf(key, faction ?? '')][language === 'fr' ? 1 : 0]
 }

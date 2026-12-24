@@ -204,6 +204,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/dialog-presentation.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/download-fetch.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-h-2026-12-24.md",
     "owner": "migration",
@@ -221,6 +226,11 @@
   },
   "docs/typescript-migration/evidence/browser-modules/cases/game-calendar.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/game-menu.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -689,6 +699,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/town-building-menu.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/town-building-names.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-j-2026-12-24.md",
     "owner": "migration",
@@ -864,6 +879,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/construction-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/control-pages.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-y-2026-12-24.md",
     "owner": "migration",
@@ -916,6 +936,16 @@
   },
   "docs/typescript-migration/evidence/browser-modules/inputs.mjs": {
     "evidence": "docs/typescript-migration/lots/P02-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/menu-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/native-dialog-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-l-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
@@ -1527,9 +1557,51 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/dialog-content.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-labels.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/dialog-opener.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-panels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-painter.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-presentation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/dialog-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/dialog-presentation-message.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1608,6 +1680,60 @@
   "src/browser/game-calendar.mts": {
     "control": "emitted",
     "evidence": "tests/quality/game-calendar.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-chrome.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-messages.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-pages.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-settings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu-storage.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/game-menu.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/game-menu.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2481,9 +2607,27 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-artwork.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-commands.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-crops.mts": {
     "control": "emitted",
     "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-detail.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2493,9 +2637,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-list.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-menu.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-names.mts": {
     "control": "emitted",
     "evidence": "tests/quality/browser-declarations.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3568,6 +3742,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/game-menu-actions.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/game-menu-fixtures.mjs": {
     "evidence": "tests/quality/game-menu-online.dom.test.mjs:2 (import); tests/quality/game-menu-session.dom.test.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3591,6 +3770,11 @@
   "tests/quality/game-menu-player-fixtures.mjs": {
     "evidence": "tests/quality/game-menu-settings.dom.test.mjs:8 (import); tests/quality/game-menu-transitions.dom.test.mjs:8 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/game-menu-refresh.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/game-menu-session.dom.test.mjs": {
@@ -5516,6 +5700,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/town-building-menu-refresh.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/town-buildings.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -6462,8 +6651,43 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/dialog-content.mjs": {
+    "evidence": "src/browser/dialog-content.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-labels.mjs": {
+    "evidence": "src/browser/dialog-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/dialog-opener.mjs": {
     "evidence": "src/browser/dialog-opener.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-painter.mjs": {
+    "evidence": "src/browser/dialog-painter.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-panel.mjs": {
+    "evidence": "src/browser/dialog-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-presentation.mjs": {
+    "evidence": "src/browser/dialog-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-session.mjs": {
+    "evidence": "src/browser/dialog-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/dialog-state.mjs": {
+    "evidence": "src/browser/dialog-state.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6529,6 +6753,51 @@
   },
   "web/game-calendar.mjs": {
     "evidence": "src/browser/game-calendar.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-actions.mjs": {
+    "evidence": "src/browser/game-menu-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-chrome.mjs": {
+    "evidence": "src/browser/game-menu-chrome.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-markup.mjs": {
+    "evidence": "src/browser/game-menu-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-messages.mjs": {
+    "evidence": "src/browser/game-menu-messages.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-model.mjs": {
+    "evidence": "src/browser/game-menu-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-pages.mjs": {
+    "evidence": "src/browser/game-menu-pages.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-settings.mjs": {
+    "evidence": "src/browser/game-menu-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu-storage.mjs": {
+    "evidence": "src/browser/game-menu-storage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/game-menu.mjs": {
+    "evidence": "src/browser/game-menu.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -7257,8 +7526,23 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/town-building-artwork.mjs": {
+    "evidence": "src/browser/town-building-artwork.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-commands.mjs": {
+    "evidence": "src/browser/town-building-commands.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-building-crops.mjs": {
     "evidence": "src/browser/town-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-detail.mjs": {
+    "evidence": "src/browser/town-building-detail.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -7267,8 +7551,33 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/town-building-list.mjs": {
+    "evidence": "src/browser/town-building-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-menu.mjs": {
+    "evidence": "src/browser/town-building-menu.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-model.mjs": {
+    "evidence": "src/browser/town-building-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/town-building-names.mjs": {
     "evidence": "src/browser/town-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-panel.mjs": {
+    "evidence": "src/browser/town-building-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/town-building-session.mjs": {
+    "evidence": "src/browser/town-building-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
