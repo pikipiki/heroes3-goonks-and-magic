@@ -1,4 +1,5 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
+import { once } from 'node:events'
 import {
   cpSync,
   existsSync,
@@ -10,13 +11,14 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
+import { availableParallelism, tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { inspect } from 'node:util'
 
 const root = resolve(import.meta.dirname, '../../../..')
 const { transformSync } = createRequire(join(root, 'package.json'))('esbuild')
+const playerFlag = '--in-workspace'
 const [base, candidate, ...selection] = process.argv.slice(2)
 if (!base || !candidate)
   throw new Error('Usage: compare.mjs <reference SHA> <candidate> [module…]')
@@ -29,7 +31,10 @@ const available = readdirSync(join(import.meta.dirname, 'cases'), {
 const names = selection.length ? selection : available
 const extended = ['timed-wait']
 const generated = ['ui/mui-runtime.mjs', 'ui/radar-runtime.mjs']
-const workspace = mkdtempSync(join(tmpdir(), 'browser-modules-'))
+const playing = base === playerFlag
+const workspace = playing
+  ? candidate
+  : mkdtempSync(join(tmpdir(), 'browser-modules-'))
 const sides = {
   before: join(workspace, 'before'),
   after: join(workspace, 'after'),
@@ -80,11 +85,16 @@ const show = (value) =>
     breakLength: Infinity,
   })
 
+const withoutFolders = (text) =>
+  text.replaceAll(sides.before, 'served').replaceAll(sides.after, 'served')
+
 async function outcome(action, module, address) {
   try {
-    return show(await action(module, address))
+    return withoutFolders(show(await action(module, address)))
   } catch (error) {
-    return `throws ${error.name}: ${error.message} ${error.code}`
+    return withoutFolders(
+      `throws ${error.name}: ${error.message} ${error.code}`,
+    )
   }
 }
 
@@ -125,37 +135,68 @@ const shape = (module) =>
   )
 
 async function compare(name) {
+  const { default: cases } = await import(`./cases/${name}.mjs`)
   const [before, after] = [
     await load('before', name),
     await load('after', name),
   ]
-  const { default: cases } = await import(`./cases/${name}.mjs`)
   const differences = shape(before) === shape(after) ? [] : ['exports']
-  const sides = [
+  const players = [
     { module: before, address: addressOf('before', name) },
     { module: after, address: addressOf('after', name) },
   ]
   const play = cases.apart ? playApart : playInTurn
-  const results = await play(cases, sides)
+  const results = await play(cases, players)
   for (const { difference } of results)
     if (difference) differences.push(difference)
   const refused = results.filter((result) => result.refused).length
-  const checked = results.length + 1
-  return { checked, refused, differences }
+  if (refused > 0 && refused === results.length)
+    differences.push('Every check failed, so nothing was compared')
+  return { checked: results.length + 1, refused, differences }
 }
 
-try {
-  prepareReference()
-  prepareCandidate()
-  for (const name of names) {
-    const { checked, refused, differences } = await compare(name)
-    const same = minified('before', name) === minified('after', name)
-    console.log(
-      `${differences.length ? 'DIFFERENT' : 'equal'} ${name}: ${checked} checks, ${refused} errors expected, ${same ? 'same minified code' : 'restructured code'}`,
-    )
-    for (const difference of differences.slice(0, 3)) console.log(difference)
-    if (differences.length) process.exitCode = 1
-  }
-} finally {
-  rmSync(workspace, { recursive: true, force: true })
+async function report(name) {
+  const { checked, refused, differences } = await compare(name)
+  const same = minified('before', name) === minified('after', name)
+  console.log(
+    `${differences.length ? 'DIFFERENT' : 'equal'} ${name}: ${checked} checks, ${refused} errors expected, ${same ? 'same minified code' : 'restructured code'}`,
+  )
+  for (const difference of differences.slice(0, 3)) console.log(difference)
+  process.exit(differences.length ? 1 : 0)
 }
+
+async function playInOwnProcess(name) {
+  const player = spawn(
+    process.execPath,
+    [import.meta.filename, playerFlag, workspace, name],
+    { stdio: ['ignore', 'pipe', 'pipe'] },
+  )
+  const written = []
+  player.stdout.on('data', (part) => written.push(part))
+  player.stderr.on('data', (part) => written.push(part))
+  const [status] = await once(player, 'close')
+  process.stdout.write(Buffer.concat(written))
+  if (status === 0) return
+  console.log(`FAILED ${name}`)
+  process.exitCode = 1
+}
+
+async function playEveryModule() {
+  const waiting = [...names]
+  const players = Math.max(1, Math.floor(availableParallelism() / 2))
+  await Promise.all(
+    Array.from({ length: players }, async () => {
+      while (waiting.length) await playInOwnProcess(waiting.shift())
+    }),
+  )
+}
+
+if (playing) await report(selection[0])
+else
+  try {
+    prepareReference()
+    prepareCandidate()
+    await playEveryModule()
+  } finally {
+    rmSync(workspace, { recursive: true, force: true })
+  }

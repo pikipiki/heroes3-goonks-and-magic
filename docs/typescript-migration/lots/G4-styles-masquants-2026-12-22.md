@@ -1176,3 +1176,11 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** comparaisons identiques à l'ancien code, 31 tests ciblés, types et lint verts. Détails dans la [fiche P04-s](P04-s-2026-12-24.md).
 - **Reste :** partie A du huitième lot, dixième lot et contrôle GitHub.
 - **Prochaine action :** lire le troisième essai iPhone, puis réunir les branches des agents.
+
+### 24 décembre 2026 : outil de comparaison et quatorzième lot
+
+- **Delta :** l'outil de comparaison comptait comme identiques des séries qui échouaient des deux côtés. Il joue chaque module à part et refuse une série où tout échoue. Les cas de `ui/menu` et `ui/hero-navigation` sont prêts.
+- **Validations :** 110 modules rejoués contre la version publiée, tous identiques. Détails dans la [fiche P04-t](P04-t-2026-12-24.md).
+- **Essai iPhone :** le troisième passage n'a pas démarré, faute de Mac libre chez GitHub. Il est relancé.
+- **Reste :** partie A du huitième lot, dixième lot et contrôle GitHub.
+- **Prochaine action :** relire les deux modules écrits par DeepSeek, puis réunir les branches des agents.

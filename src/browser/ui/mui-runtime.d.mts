@@ -30,3 +30,25 @@ export declare function renderMaterialSelect(
   host: Element,
   options: MaterialSelectOptions,
 ): void
+
+export interface MaterialMenuOptions {
+  readonly anchor: HTMLButtonElement
+  readonly container: Element | null
+  readonly role: string
+  readonly label: string | null | (() => string | null)
+  readonly className: string
+  readonly placement: string | undefined
+  readonly onClose: () => void
+}
+
+export interface MaterialMenu {
+  readonly list: HTMLElement
+  readonly show: () => void
+  readonly close: () => void
+  readonly dispose: () => void
+}
+
+export declare function createMaterialMenu(
+  host: Element,
+  options: MaterialMenuOptions,
+): MaterialMenu

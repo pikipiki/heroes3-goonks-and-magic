@@ -1,3 +1,4 @@
+import './dom-environment.mjs'
 import { localeSession } from '../../../../web/locale-state.mjs'
 
 const properties = [
@@ -78,7 +79,8 @@ export const speak = (random) =>
   (localeSession.language = random.pick(['fr', 'en']))
 
 export async function releaseScreen(address) {
-  const components = await import(new URL('./ui/components.mjs', address))
+  const [folder] = String(address).split(/(?<=\/web\/)/)
+  const components = await import(new URL('./ui/components.mjs', folder))
   components.installScreenComponents().dispose()
 }
 

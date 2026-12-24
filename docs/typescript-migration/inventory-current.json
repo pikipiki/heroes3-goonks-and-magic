@@ -509,8 +509,18 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/hero-navigation.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/hero-summary.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/menu.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-t-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
   },
