@@ -2,7 +2,33 @@ import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CampaignModule } from './campaign-dialog-form.mjs'
 import type { HillFortCommand } from './hill-fort.mjs'
+import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
+import type { SaveFiles } from './recovery-saves.mjs'
 import type { AssetLocation } from './resources.mjs'
+
+interface NativeWindow extends NativeState {
+  readonly rect?: { readonly w: number; readonly h: number }
+}
+
+interface EngineMemory {
+  readonly HEAPU8: Uint8Array
+  readonly _malloc: (size: number) => number
+  readonly _free: (pointer: number) => void
+}
+
+interface OnlineTools extends EngineMemory {
+  readonly _vcmiOnlineLogin?: (pointer: number, length: number) => void
+  readonly _vcmiOnlineRoomAction?: (
+    action: number,
+    pointer: number,
+    length: number,
+  ) => void
+}
+
+interface MissingOnlineTools {
+  readonly _vcmiOnlineLogin?: undefined
+  readonly _vcmiOnlineRoomAction?: undefined
+}
 
 interface MapPreviewTools {
   readonly _vcmiMobilePreviewMap: (path: number) => void
@@ -16,6 +42,9 @@ declare global {
   interface Navigator {
     readonly audioSession?: { type: string }
   }
+  interface WindowEventMap {
+    readonly 'goonk-state': CustomEvent<NativeWindow | null>
+  }
   var Module:
     | (AudioModule & {
         readonly _vcmiMobileCommand?: (
@@ -27,17 +56,27 @@ declare global {
           fifth: number,
         ) => void
         readonly _vcmiMobileHillFort?: HillFortCommand
+        readonly FS?: SaveFiles
         readonly _vcmiOnCanvasResize?: () => void
       } & CampaignModule &
-        (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }))
+        (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }) &
+        (OnlineTools | MissingOnlineTools))
     | undefined
+  var goonkArtifactAtlas: CanvasImageSource | undefined
+  var goonkArtifactIds: ReadonlyMap<number, number> | undefined
   var goonkAssetURLs: readonly AssetLocation[] | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined
+  var goonkEngineProgress:
+    { readonly loaded: number; readonly total: number } | undefined
+  var goonkEngineStartupError: unknown
+  var goonkHostedAlerts: unknown
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined
   var goonkMobileActive: boolean | undefined
   var goonkPortraitAtlas: HTMLCanvasElement | undefined
   var goonkPortraitIds: ReadonlyMap<number, number> | undefined
   var goonkPortraitVersion: number | undefined
+  var goonkSessionRecovery: RecoveryInfo | undefined
+  var goonkTemporaryBoot: { readonly ready: () => void } | undefined
   var goonkPrefetchLazyAsset: ((path: string) => Promise<void>) | undefined
 }

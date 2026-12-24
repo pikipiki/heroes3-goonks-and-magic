@@ -1,6 +1,6 @@
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
-import { startWait } from './timed-wait.mjs'
+import { createTimer } from './timed-wait.mjs'
 import {
   buttonMarkup,
   createUIElement,
@@ -60,24 +60,6 @@ const leavingModes = new Set<unknown>(['menu', 'lobby', 'load'])
 
 const translated = (english: string, french: string) =>
   getLanguage() === 'fr' ? french : english
-
-function createTimer(duration: number, action: () => void) {
-  let cancel: (() => void) | undefined
-  return {
-    get running() {
-      return cancel !== undefined
-    },
-    start() {
-      const wait = startWait(duration)
-      cancel = wait.cancel
-      void wait.finished.then(action)
-    },
-    stop() {
-      cancel?.()
-      cancel = undefined
-    },
-  }
-}
 
 function recruitRows({ fortFamilies }: FortState) {
   const rows: RecruitRow[] = []

@@ -1,88 +1,188 @@
-import {renderMarkup,createUIElement,escapeUI} from './ui/material-components.mjs';
-import {formatBytes} from './loading.mjs';
-// Fallback scale when no startup download plan is known. The bar never
-// reports 100 % before the native menu is actually shown.
-export const TEMPORARY_STARTUP_BYTES=405*1024*1024;
-export const temporaryProgress=(bytes,expected=TEMPORARY_STARTUP_BYTES)=>Math.min(99,Math.floor(bytes/expected*100));
-export function createTemporaryBoot(status){
- status.setAttribute('data-temporary-boot','');
- let failed=false,finished=false,bar=null,detail=null,loaded=0,expected=TEMPORARY_STARTUP_BYTES;
- let stageOne=true;
- const monitor=setInterval(()=>{if(stageOne){const download=globalThis.goonkEngineProgress;detail.textContent=download?formatBytes(download.loaded)+' / '+formatBytes(download.total)+' · Engine data':'Downloading and compiling the engine…';}},500);
- const watchdog=setTimeout(()=>api.fail(Error('Engine initialization timed out.')),180000);
- const loading=(step,label,determinate=false)=>{
-  if(failed)return;
-  renderMarkup(status,`<small class="temporary-boot-step">Étape ${step} sur 2</small><p>${escapeUI(label)}</p><progress aria-label="${escapeUI(label)}" ${determinate?'max="100" value="0"':''}></progress><p class="temporary-boot-detail" aria-live="polite"></p><small>Ce premier chargement peut prendre un moment.</small>`);
-  bar=determinate?status.querySelector('[role=progressbar]'):null;detail=status.querySelector('.temporary-boot-detail');
- };
- const render=()=>{
-  if(!bar)return;
-  const percent=temporaryProgress(loaded,expected);
-  bar.value=percent;
-  detail.textContent=percent+' % · '+formatBytes(loaded)+' téléchargés';
- };
- loading(1,'Chargement du moteur en mode temporaire…');
- const api={
-  start(){
-   stageOne=false;clearTimeout(watchdog);
-   loading(2,'Chargement des données du jeu en mode temporaire…',true);
-   render();
-   return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  },
-  plan(bytes){
-   if(bytes>0)expected=bytes;
-   render();
-  },
-  launching(){
-   if(!bar)return Promise.resolve();
-   status.querySelector('p').textContent='Démarrage du jeu…';
-   render();
-   return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  },
-  progress(bytes){
-   if(finished)return;
-   loaded+=bytes;
-   render();
-  },
-  ready(){
-   if(finished)return;
-   finished=true;clearInterval(monitor);clearTimeout(watchdog);
-   if(bar){bar.value=100;detail.textContent='100 % · '+formatBytes(loaded)+' téléchargés';}
-   const readyStatus=createUIElement('div');
-   readyStatus.className='temporary-boot-ready';
-   readyStatus.setAttribute('role','status');
-   readyStatus.textContent='✓ Jeu chargé — prêt à jouer';
-   document.body.append(readyStatus);
-   // Startup feedback must not cover the controls once play has begun.
-   const dismiss=()=>{clearTimeout(timer);globalThis.removeEventListener?.('goonk-state',playing);readyStatus.remove();};
-   const playing=event=>{if(event.detail?.mode&&!['menu','lobby'].includes(event.detail.mode))dismiss();};
-   const timer=setTimeout(dismiss,6000);
-   globalThis.addEventListener?.('goonk-state',playing);
-  },
-  fail(error){
-   if(failed||!document.body.hasAttribute('data-goonk-boot'))return;
-   failed=true;clearInterval(monitor);clearTimeout(watchdog);
-   console.error('Temporary game startup failed',error);
-   renderMarkup(status,'<p>The engine could not finish loading. Check your connection, then retry.</p><button type="button">Réessayer</button>');
-   status.querySelector('button').addEventListener('click',()=>location.reload());
-  },
- };
- if(globalThis.goonkEngineStartupError)queueMicrotask(()=>api.fail(globalThis.goonkEngineStartupError));
- return api;
+import { formatBytes } from './loading.mjs'
+import { required } from './required-value.mjs'
+import { createTimer } from './timed-wait.mjs'
+import {
+  createUIElement,
+  escapeUI,
+  renderMarkup,
+} from './ui/material-components.mjs'
+export const TEMPORARY_STARTUP_BYTES = 405 * 1024 * 1024
+const engineLimit = 180000
+const readyDuration = 6000
+const monitorPeriod = 500
+const menuModes = ['menu', 'lobby']
+export const temporaryProgress = (bytes, expected = TEMPORARY_STARTUP_BYTES) =>
+  Math.min(99, Math.floor((bytes / expected) * 100))
+const nextFrame = (callback) => requestAnimationFrame(callback)
+const twoFrames = () =>
+  new Promise((resolve) => {
+    nextFrame(() => nextFrame(resolve))
+  })
+const engineProgressText = () => {
+  const download = globalThis.goonkEngineProgress
+  return download
+    ? `${formatBytes(download.loaded)} / ${formatBytes(download.total)} · Engine data`
+    : 'Downloading and compiling the engine…'
 }
-
-// Native initialization is not presentation: reveal only after a valid native
-// window and two browser frames, so the mobile renderer can finish its handoff.
-export function createBootHandoff({finish,schedule=callback=>requestAnimationFrame(callback)}){let queued=false,done=false;return{
- receive(state){if(queued||done||!state?.mode||!(state.rect?.w>0&&state.rect?.h>0))return;queued=true;schedule(()=>schedule(()=>{done=true;finish();}));},
- get done(){return done;}
-};}
-if(typeof window!=='undefined'&&document.body?.hasAttribute('data-goonk-boot')){
- const handoff=createBootHandoff({finish:()=>{
-  document.body.removeAttribute('data-goonk-boot');
-  document.querySelector('#spinner')?.remove();
-  window.removeEventListener('goonk-state',receive);
-  window.goonkTemporaryBoot?.ready();
- }});
- const receive=event=>handoff.receive(event.detail);window.addEventListener('goonk-state',receive);
+const downloadedText = (percent, loaded) =>
+  `${percent} % · ${formatBytes(loaded)} téléchargés`
+const stageMarkup = (step, label, determinate) =>
+  `<small class="temporary-boot-step">Étape ${step} sur 2</small><p>${escapeUI(label)}</p><progress aria-label="${escapeUI(label)}" ${determinate ? 'max="100" value="0"' : ''}></progress><p class="temporary-boot-detail" aria-live="polite"></p><small>Ce premier chargement peut prendre un moment.</small>`
+function announceReady() {
+  const notice = createUIElement('div')
+  const dismissal = createTimer(readyDuration, dismiss)
+  function dismiss() {
+    dismissal.stop()
+    globalThis.removeEventListener('goonk-state', followGame)
+    notice.remove()
+  }
+  function followGame({ detail }) {
+    if (detail?.mode && !menuModes.includes(detail.mode)) dismiss()
+  }
+  notice.className = 'temporary-boot-ready'
+  notice.setAttribute('role', 'status')
+  notice.textContent = '✓ Jeu chargé — prêt à jouer'
+  document.body.append(notice)
+  dismissal.start()
+  globalThis.addEventListener('goonk-state', followGame)
+}
+function showFailure(status, error) {
+  console.error('Temporary game startup failed', error)
+  renderMarkup(
+    status,
+    '<p>The engine could not finish loading. Check your connection, then retry.</p><button type="button">Réessayer</button>',
+  )
+  required(status.querySelector('button'), 'retry button').addEventListener(
+    'click',
+    () => location.reload(),
+  )
+}
+function createStage(status) {
+  const partOf = (selector) =>
+    required(status.querySelector(selector), `boot ${selector}`)
+  let bar = null
+  let detail = null
+  return {
+    get determinate() {
+      return bar !== null
+    },
+    show(step, label, determinate) {
+      renderMarkup(status, stageMarkup(step, label, determinate))
+      bar = determinate ? status.querySelector('[role=progressbar]') : null
+      detail = partOf('.temporary-boot-detail')
+    },
+    rename(label) {
+      partOf('p').textContent = label
+    },
+    describe(text) {
+      required(detail, 'boot detail').textContent = text
+    },
+    paint(percent, loaded) {
+      if (!bar) return
+      bar.value = percent
+      required(detail, 'boot detail').textContent = downloadedText(
+        percent,
+        loaded,
+      )
+    },
+  }
+}
+export function createTemporaryBoot(status) {
+  const stage = createStage(status)
+  const watchdog = createTimer(engineLimit, () =>
+    api.fail(Error('Engine initialization timed out.')),
+  )
+  const monitor = setInterval(() => {
+    if (stageOne) stage.describe(engineProgressText())
+  }, monitorPeriod)
+  let failed = false
+  let finished = false
+  let stageOne = true
+  let loaded = 0
+  let expected = TEMPORARY_STARTUP_BYTES
+  const paint = () => stage.paint(temporaryProgress(loaded, expected), loaded)
+  function stopWaiting() {
+    clearInterval(monitor)
+    watchdog.stop()
+  }
+  const api = {
+    start() {
+      stageOne = false
+      watchdog.stop()
+      if (!failed)
+        stage.show(2, 'Chargement des données du jeu en mode temporaire…', true)
+      paint()
+      return twoFrames()
+    },
+    plan(bytes) {
+      if (bytes > 0) expected = bytes
+      paint()
+    },
+    launching() {
+      if (!stage.determinate) return Promise.resolve()
+      stage.rename('Démarrage du jeu…')
+      paint()
+      return twoFrames()
+    },
+    progress(bytes) {
+      if (finished) return
+      loaded += bytes
+      paint()
+    },
+    ready() {
+      if (finished) return
+      finished = true
+      stopWaiting()
+      stage.paint(100, loaded)
+      announceReady()
+    },
+    fail(error) {
+      if (failed || !document.body.hasAttribute('data-goonk-boot')) return
+      failed = true
+      stopWaiting()
+      showFailure(status, error)
+    },
+  }
+  status.setAttribute('data-temporary-boot', '')
+  watchdog.start()
+  stage.show(1, 'Chargement du moteur en mode temporaire…', false)
+  if (globalThis.goonkEngineStartupError)
+    queueMicrotask(() => api.fail(globalThis.goonkEngineStartupError))
+  return api
+}
+const isVisible = (state) =>
+  Boolean(state?.mode && state.rect && state.rect.w > 0 && state.rect.h > 0)
+export function createBootHandoff({ finish, schedule = nextFrame }) {
+  let queued = false
+  let done = false
+  return {
+    receive(state) {
+      if (queued || done || !isVisible(state)) return
+      queued = true
+      schedule(() =>
+        schedule(() => {
+          done = true
+          finish()
+        }),
+      )
+    },
+    get done() {
+      return done
+    },
+  }
+}
+if (
+  typeof window !== 'undefined' &&
+  document.body?.hasAttribute('data-goonk-boot')
+) {
+  const handoff = createBootHandoff({
+    finish: () => {
+      document.body.removeAttribute('data-goonk-boot')
+      document.querySelector('#spinner')?.remove()
+      window.removeEventListener('goonk-state', receive)
+      window.goonkTemporaryBoot?.ready()
+    },
+  })
+  const receive = ({ detail }) => handoff.receive(detail)
+  window.addEventListener('goonk-state', receive)
 }

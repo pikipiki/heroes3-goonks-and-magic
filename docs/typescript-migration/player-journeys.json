@@ -19,6 +19,7 @@
   "sharedModules": {
     "web/castle-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/closest-target.mjs": "Recherche du contrôle touché, partagée par plusieurs écrans.",
+    "web/dialog-opener.mjs": "Retour au bouton d’origine, partagé par plusieurs panneaux.",
     "web/faction-art.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/faction-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
     "web/goonk-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
@@ -299,7 +300,7 @@
     {
       "name": "Reprendre automatiquement la dernière partie",
       "area": "Démarrage et stockage",
-      "code": ["web/session-recovery.mjs"],
+      "code": ["web/session-recovery.mjs", "web/recovery-session.mjs", "web/recovery-saves.mjs", "web/recovery-progress.mjs"],
       "success": {
         "proof": [
           {
@@ -2061,7 +2062,7 @@
     {
       "name": "Équiper une troupe",
       "area": "Héros et armées",
-      "code": ["web/troop-equipment.mjs"],
+      "code": ["web/troop-equipment.mjs", "web/troop-equipment-page.mjs"],
       "success": {
         "proof": [
           {
@@ -2113,7 +2114,7 @@
     {
       "name": "Faire évoluer ses troupes en ville",
       "area": "Héros et armées",
-      "code": ["web/army-upgrades.mjs"],
+      "code": ["web/army-upgrades.mjs", "web/army-upgrade-page.mjs"],
       "success": {
         "proof": [
           {
@@ -2240,7 +2241,7 @@
     {
       "name": "Choisir une compétence au passage de niveau",
       "area": "Héros et armées",
-      "code": ["web/progression-choices.mjs", "web/commander-tree.mjs"],
+      "code": ["web/progression-choices.mjs", "web/progression-page.mjs", "web/commander-tree.mjs"],
       "success": {
         "proof": [
           {
@@ -2739,7 +2740,7 @@
     {
       "name": "Commercer au marché et emprunter",
       "area": "Ville",
-      "code": ["web/marketplace.mjs", "web/market-loan-bank.mjs"],
+      "code": ["web/marketplace.mjs", "web/market-view.mjs", "web/market-total.mjs", "web/market-labels.mjs", "web/market-exchange.mjs", "web/market-loan-bank.mjs"],
       "success": {
         "proof": [
           {
@@ -2896,7 +2897,7 @@
     {
       "name": "Utiliser le bâtisseur",
       "area": "Ville",
-      "code": ["web/cave-builder.mjs"],
+      "code": ["web/cave-builder.mjs", "web/cave-builder-page.mjs", "web/cave-builder-offers.mjs"],
       "success": {
         "proof": [
           {

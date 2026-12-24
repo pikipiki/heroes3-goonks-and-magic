@@ -54,6 +54,7 @@ it('shows progress, closes when done and cleans its timer', () => {
   expect(listener).not.toHaveBeenCalled()
   expect(command).toHaveBeenCalledWith(23, 0, 0, 0, 0, 0)
   expect(dialog.open).toBe(true)
+  expect(screen.getByRole('dialog', { name: 'Resume your game' })).toBe(dialog)
   expect(choice()).not.toBeNull()
   expect(dialog.dataset.busy).toBe('true')
   expect(message()).toBe('Looking for the latest save on this device…')

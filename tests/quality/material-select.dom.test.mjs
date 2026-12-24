@@ -34,11 +34,13 @@ it('names each list from its own label', async () => {
   show(`<select aria-label="Map size" name="size">${options}</select>
     <label>Difficulty<select name="level">${options}</select></label>
     <select name="players">${options}</select>
+    <label><select name="colour">${options}</select></label>
     <select data-testid="nameless">${options}</select>`)
   await field('Map size')
   await field('Difficulty')
   await field('players')
-  expect(screen.getAllByRole('combobox')).toHaveLength(4)
+  await field('colour')
+  expect(screen.getAllByRole('combobox')).toHaveLength(5)
   expect(native('nameless').getAttribute('aria-hidden')).toBe('true')
 })
 

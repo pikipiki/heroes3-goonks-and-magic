@@ -1,10 +1,11 @@
+import { closestTarget } from './closest-target.mjs'
+import { required } from './required-value.mjs'
 import { useScreenComponents, renderMarkup } from './ui/material-components.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { notifyProtectedKeyboardActivation } from './mobile-press.mjs'
 import { releasePopupClickShield } from './ui/menu.mjs'
-
+const keyboardEvents = ['keydown', 'keypress', 'keyup']
 export function guardOnlineNameKeyboard(window) {
-  // Register before SDL so its capture listeners cannot cancel native text input.
   const intercept = (event) => {
     const deployment = window.document.querySelector(
       '.troop-deployment-page:not([hidden])',
@@ -16,7 +17,10 @@ export function guardOnlineNameKeyboard(window) {
     if (deployment || armyAction) {
       if (event.type === 'keydown' && activation) {
         notifyProtectedKeyboardActivation(
-          window.document.getElementById('mobile-app'),
+          required(
+            window.document.getElementById('mobile-app'),
+            'mobile application',
+          ),
           event,
         )
         releasePopupClickShield()
@@ -38,11 +42,10 @@ export function guardOnlineNameKeyboard(window) {
       event.stopImmediatePropagation()
     }
   }
-  for (const type of ['keydown', 'keypress', 'keyup']) {
+  for (const type of keyboardEvents) {
     window.addEventListener(type, intercept, { capture: true })
   }
 }
-
 function loginMarkup(asksName) {
   const nameMarkup = asksName
     ? '<label><span></span><input name="player-name" data-online-name type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="online-name-help" minlength="4" maxlength="20" pattern="[A-Za-z0-9]+" required><small id="online-name-help"></small></label>'
@@ -51,59 +54,60 @@ function loginMarkup(asksName) {
     <div class="ui-screen-content online-login-content"><p>L’hôte doit garder le jeu ouvert pendant la partie.</p>
     ${nameMarkup}<p role="status" aria-live="polite"></p></div><footer class="ui-action-dock"><button type="submit" class="primary"></button></footer></form>`
 }
-
+const elementIn = (panel, selector) =>
+  required(panel.querySelector(selector), `online ${selector}`)
+function writeText(element, text) {
+  if (element.textContent !== text) element.textContent = text
+}
+function renderNameField(panel, french, pending) {
+  const input = panel.querySelector('[data-online-name]')
+  if (!input) return
+  const label = required(input.closest('label'), 'player name label')
+  writeText(elementIn(label, 'span'), french ? 'Nom de joueur' : 'Player name')
+  writeText(
+    elementIn(panel, '#online-name-help'),
+    french
+      ? '4 à 20 lettres (A–Z) ou chiffres, sans espaces.'
+      : '4–20 letters (A–Z) or digits, no spaces.',
+  )
+  input.disabled = pending
+}
 function renderOnlineLogin(panel, state, submitting) {
   const french = getLanguage() === 'fr'
-  panel.querySelector('h2').textContent = french ? 'Connexion' : 'Sign in'
   const pending = Boolean(submitting || state.onlinePending)
-  const input = panel.querySelector('[data-online-name]')
-  if (input) {
-    const caption = input.closest('label').querySelector('span')
-    const help = panel.querySelector('#online-name-help')
-    const labelText = french ? 'Nom de joueur' : 'Player name'
-    const helpText = french
-      ? '4 à 20 lettres (A–Z) ou chiffres, sans espaces.'
-      : '4–20 letters (A–Z) or digits, no spaces.'
-    if (caption.textContent !== labelText) caption.textContent = labelText
-    if (help.textContent !== helpText) help.textContent = helpText
-    input.disabled = pending
-  }
-  const submit = panel.querySelector('[type=submit]')
-  panel.querySelector('[data-close]').disabled = pending
+  const submit = elementIn(panel, '[type=submit]')
+  const waiting = french ? 'Connexion…' : 'Connecting…'
+  const ready = french ? 'Se connecter' : 'Connect'
+  elementIn(panel, 'h2').textContent = french ? 'Connexion' : 'Sign in'
+  renderNameField(panel, french, pending)
+  elementIn(panel, '[data-close]').disabled = pending
   submit.disabled = pending
-  submit.textContent = pending
-    ? french
-      ? 'Connexion…'
-      : 'Connecting…'
-    : french
-      ? 'Se connecter'
-      : 'Connect'
+  submit.textContent = pending ? waiting : ready
   submit.setAttribute('aria-busy', String(pending))
-  panel.querySelector('[role=status]').textContent = state.onlineStatus || ''
+  elementIn(panel, '[role=status]').textContent = state.onlineStatus || ''
 }
-
 export function createOnlineLogin(root, command) {
   const playArea = root.querySelector('.mobile-play')
   const panel = document.createElement('section')
   panel.className = 'online-login'
-  let state = {},
-    submitting = false,
-    draft = ''
-
+  let state = {}
+  let submitting = false
+  let draft = ''
   const nameInput = () => panel.querySelector('[data-online-name]')
   const render = () => renderOnlineLogin(panel, state, submitting)
   const rememberDraft = () => {
     const input = nameInput()
     if (input) draft = input.value
   }
-
   panel.addEventListener('click', (event) => {
-    if (event.target.closest('[data-close]')) command(76)
+    if (closestTarget(event, '[data-close]')) command(76)
   })
   panel.addEventListener('submit', (event) => {
     event.preventDefault()
     if (submitting || state.onlinePending) return
-    const name = state.onlineHasAccount ? '' : nameInput().value.trim()
+    const name = state.onlineHasAccount
+      ? ''
+      : required(nameInput(), 'player name').value.trim()
     if (!state.onlineHasAccount && !/^[A-Za-z0-9]{4,20}$/u.test(name)) return
     const bytes = new TextEncoder().encode(name)
     const module = window.Module
@@ -146,7 +150,8 @@ export function createOnlineLogin(root, command) {
       }
       if (!panel.isConnected || accountChanged) {
         rememberDraft()
-        if (!panel.isConnected) playArea.append(panel)
+        if (!panel.isConnected)
+          required(playArea, 'online play area').append(panel)
         renderMarkup(panel, loginMarkup(!state.onlineHasAccount))
         const input = nameInput()
         if (input) input.value = draft

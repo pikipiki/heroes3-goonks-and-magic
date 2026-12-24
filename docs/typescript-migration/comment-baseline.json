@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "f783ef84f317c4ca25f67bb830ed33a4156fc267",
+  "sourceCommit": "a9c9bc63fdc19028a972506bd0c364c4c8803a9f",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2639,
-    "comments": 1212,
-    "commentLines": 1419,
-    "fullCommentOnlyLines": 1397,
+    "files": 2700,
+    "comments": 1198,
+    "commentLines": 1405,
+    "fullCommentOnlyLines": 1383,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1397
+    "narrativeCandidateLines": 1383
   },
   "areas": {
     "docs": {
-      "files": 111,
+      "files": 128,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 150,
+      "files": 179,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 909,
+      "files": 911,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 195,
-      "comments": 194,
-      "fullCommentOnlyLines": 193,
-      "narrativeCandidateLines": 193
+      "files": 208,
+      "comments": 180,
+      "fullCommentOnlyLines": 179,
+      "narrativeCandidateLines": 179
     },
     "work/browser-tests": {
       "files": 937,
@@ -1292,13 +1292,6 @@
       "948effbed56b0f2c742f173fa2116c7607512da6f19f9fcebd35890ddde2256c": 1,
       "f392d3ba5a16d792561de9382821788918e037c49c9c36efa1920983d2c341d1": 1
     },
-    "web/boot-screen.mjs": {
-      "0aa4c78b4a22e1fb5ac65d665ecb102529859a8c9402ffa72eb4351dbbf98fd5": 1,
-      "329823d4fc0c45c5a049c27fd1304cb6678fb2f599480d08bb68713a85027877": 1,
-      "30593b475255325c2e945f8f2b6cfceb93ee4ac05904a1c04baf4bad3775279a": 1,
-      "5c18edac1ee970d99b90e04640c8da505201e1910ed9167029b4df5b31cd1e24": 1,
-      "fe110bb80592628b3e72185f8d5a6d1f23a21bff4bb215c725597c21227ebd76": 1
-    },
     "web/campaign-media-data.mjs": {
       "18c647bdb334d75a30aec75b4f274a5836724607a2d2e2fe2d9e1c200c52a471": 1
     },
@@ -1317,10 +1310,6 @@
       "8bd0ca776dc4e8b106c13ef66915ceb60bdf7f07fdb895b8635ae770fbb8663e": 1,
       "f5ddc5fbfd40153e060b959135318cfc90d07ee13846f05f4e037a269c05f14f": 1,
       "2cdf46424ab780482c12109b839306b27b2963fee5982513c56ebc08c1cf3ca0": 1
-    },
-    "web/commander-tree.mjs": {
-      "be6ba8b5981859b3f6686d974916c7b185936a85453dfae78206cf11a94583f8": 1,
-      "7dd1f05d8dc8c76221bf0fdb9f0a2fee3854d7115281c4bea9efb15379d7f38c": 1
     },
     "web/creature-advice-dialog.mjs": {
       "006f090e5b13f84392253afeb056c3854375c76fa6e10c757471345571298bd8": 1,
@@ -1400,10 +1389,6 @@
       "5dcf3e3911a915af895b202bcfa0e79279cf5fa5845c238e5b96c6caf81fbec2": 1,
       "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1
     },
-    "web/material-select.mjs": {
-      "090c8abf07c18af6095538dd708f8ffc0cc0d578ad4ee9d787a84dcb592537b6": 1,
-      "5e3d77b5bc49d2bc3625d912c3a114d00aa2ce643bf2523fb26dcc96583620d3": 1
-    },
     "web/mobile-tavern.mjs": {
       "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1
     },
@@ -1447,19 +1432,10 @@
     "web/online-lobby.mjs": {
       "65cea692becbcbafc801660decc7925135b55f2ab16252721d4932a7d53856ae": 1
     },
-    "web/online-login.mjs": {
-      "cc106c5d9df752bd4d9d3c9da86ed93acc5d2100deb9ea6f17e0ed28d7fe5616": 1
-    },
     "web/recruitment-families.mjs": {
       "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
       "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
-    },
-    "web/session-recovery.mjs": {
-      "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,
-      "2a9f65453a6f98a5c9e317a68c57ffde8d0ca088ab7d0e86160b8023d3e97f04": 1,
-      "46fbba31bc8cc52dc523913347e06048917fa7bc325b8a2138ba2fcfc1270e35": 1,
-      "9275edd3b0ae753247dd107bd7ee1392efb117d00567e49a619811463474728d": 1
     },
     "web/spell-icons-data.mjs": {
       "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1

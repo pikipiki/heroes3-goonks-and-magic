@@ -4,13 +4,13 @@ import { createTroopEquipment } from '../../web/troop-equipment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
-  vi.useRealTimers()
   installScreenComponents().dispose()
   localeSession.language = defaultLanguage
   document.body.innerHTML = ''
@@ -99,7 +99,7 @@ function mountEquipment(command) {
 }
 
 it('manages troop equipment inspection, equipping, replacing, removing and timers', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   const commands = []
   const { root, equipment, press, confirm } = mountEquipment((...args) =>
     commands.push(args),
@@ -122,7 +122,8 @@ it('manages troop equipment inspection, equipping, replacing, removing and timer
   expect(commands.at(-1)).toEqual([101, 12, 0, 2, 51, 50])
   equipment.update(sampleEquipmentState())
 
-  vi.advanceTimersByTime(5000)
+  expect(limits.map(({ duration }) => duration)).toEqual([5000])
+  await passLimits(limits)
   await press('Remettre dans le sac')
   await confirm()
   expect(commands.at(-1)).toEqual([101, 12, 0, -1, 50, 50])
@@ -181,7 +182,7 @@ it('explains why equipment cannot be confirmed and enables it after selection', 
 it('handles troop equipment slot changes, invalid confirms, hero changes and missing document', async () => {
   localeSession.language = 'en'
   const command = vi.fn()
-  const { root, equipment, user, press } = mountEquipment(command)
+  const { root, equipment, user } = mountEquipment(command)
 
   const baseState = sampleEquipmentState()
   baseState.troopEquipment.troops[1].inventory = undefined
@@ -206,8 +207,11 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   await user.click(extraBtn)
   extraBtn.remove()
   expect(command).not.toHaveBeenCalled()
-  await press('← Back to hero')
+  const back = button('← Back to hero')
+  await user.click(back)
   expect(panel.isConnected).toBe(false)
+  await user.click(back)
+  expect(page()).toBeNull()
 
   const removedOpener = document.createElement('button')
   root.append(removedOpener)
@@ -239,7 +243,7 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
 })
 
 it('keeps the selection stable and clears waiting on a synchronous equipment receipt', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   localeSession.language = 'en'
   const initial = sampleEquipmentState()
   const accepted = structuredClone(initial)
@@ -264,7 +268,25 @@ it('keeps the selection stable and clears waiting on a synchronous equipment rec
   await press('← Back to hero')
   expect(panel.isConnected).toBe(false)
   trigger.click()
-  vi.advanceTimersByTime(6000)
+  await passLimits(limits)
   expect(page()).toBeNull()
   expect(command).toHaveBeenCalledOnce()
+})
+
+it.each([
+  ['nothing is equipped any more', { equipped: null }],
+  ['the item can no longer be removed', { canRemove: false }],
+])('stops a removal once %s', async (reason, change) => {
+  localeSession.language = 'en'
+  const command = vi.fn()
+  const { equipment, press } = mountEquipment(command)
+  const state = sampleEquipmentState()
+  equipment.update(state)
+  equipment.show(0)
+  await press('Return to backpack')
+  expect(confirmButton().disabled).toBe(false)
+  Object.assign(state.troopEquipment.troops[0], change)
+  equipment.update(state)
+  expect(confirmButton().disabled).toBe(true)
+  expect(command).not.toHaveBeenCalled()
 })

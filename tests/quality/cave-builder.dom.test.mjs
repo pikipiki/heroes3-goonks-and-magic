@@ -3,11 +3,11 @@ import { screen, within } from 'storybook/test'
 import { createCaveBuilder } from '../../web/cave-builder.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 afterEach(() => {
   installScreenComponents().dispose()
   document.body.innerHTML = ''
-  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -74,7 +74,7 @@ function mountBuilder(root, command) {
 }
 
 it('renders demolition choices, confirms action and handles timeout', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   const root = document.createElement('div')
   const commands = []
   const { builder, player, open, close } = mountBuilder(root, (...args) =>
@@ -109,7 +109,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
       name: 'Combattre les occupants puis démolir',
     })[0],
   )
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(builderStatus()).toContain('Aucun changement reçu')
 
   builder.update({
@@ -128,7 +128,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
 })
 
 it('keeps one pending command through reopening and removes the builder on leaving town', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   const root = document.createElement('main')
   const command = vi.fn()
   const { builder, player, open, close } = mountBuilder(root, command)
@@ -147,7 +147,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
 
   builder.update({ mode: 'map' })
   expect(root.childElementCount).toBe(0)
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   builder.update(sampleTownState)
   await open()
   expect(builderStatus()).toBe('Choisis une action.')
@@ -231,7 +231,7 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
 })
 
 it('keeps native acknowledgement and cleanup working inside the Material dialog', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([
     new DOMRect(0, 0, 320, 400),
   ])
@@ -249,7 +249,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
   await player.user.click(evacuateHall())
   await player.press('Confirmer')
   expect(command).toHaveBeenCalledExactlyOnceWith(103, 7, 3, 0, 10, 1)
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(builderStatus()).toBe('Choisis une action.')
 
   await close()
@@ -276,4 +276,20 @@ it('keeps the launcher in the town scene, away from the action dock', async () =
   await player.pressKey(sceneLauncher())
   await player.pressKey(control(closeName))
   expect(sceneLauncher()).toBeTruthy()
+})
+
+it('sends nothing when the turn ends between the choice and its confirmation', async () => {
+  const command = vi.fn()
+  const { builder, player, open } = mountBuilder(
+    document.createElement('main'),
+    command,
+  )
+  const state = structuredClone(sampleTownState)
+  builder.update(state)
+  await open()
+  await player.user.click(evacuateHall())
+  state.caveBuilder.canAct = false
+  await player.press('Confirmer')
+  expect(command).not.toHaveBeenCalled()
+  expect(builderStatus()).not.toBe('En attente du jeu…')
 })

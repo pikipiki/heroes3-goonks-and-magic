@@ -93,6 +93,47 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
   expect(idleEvt.stopImmediatePropagation).not.toHaveBeenCalled()
 })
 
+it.each(['Enter', ' '])(
+  'announces the key %j on the army dock without letting the game read it',
+  async (key) => {
+    const listeners = {}
+    const announced = vi.fn()
+    vi.resetModules()
+    vi.doMock('../../web/mobile-press.mjs', async (load) => ({
+      ...(await load()),
+      notifyProtectedKeyboardActivation: announced,
+    }))
+    const login = await import('../../web/online-login.mjs')
+    vi.doUnmock('../../web/mobile-press.mjs')
+    login.guardOnlineNameKeyboard({
+      document,
+      addEventListener: (type, handler) => {
+        listeners[type] = handler
+      },
+    })
+    const app = document.createElement('main')
+    app.id = 'mobile-app'
+    app.innerHTML =
+      '<div class="hero-army-dock-tools"><button>Armée</button></div>'
+    document.body.append(app)
+    const button = screen.getByRole('button', { name: 'Armée' })
+    button.focus()
+    const received = {
+      key,
+      target: button,
+      preventDefault: vi.fn(),
+      stopImmediatePropagation: vi.fn(),
+    }
+    listeners.keydown({ ...received, type: 'keydown' })
+    expect(announced.mock.calls.map(([root]) => root)).toEqual([app])
+    announced.mockClear()
+    listeners.keyup({ ...received, type: 'keyup' })
+    expect(announced).not.toHaveBeenCalled()
+    expect(received.stopImmediatePropagation).toHaveBeenCalledTimes(2)
+    expect(received.preventDefault).not.toHaveBeenCalled()
+  },
+)
+
 it('translates phrases, protects localized names, swaps HP/PV and observes DOM mutations', async () => {
   const translatePhrase = createTranslator(
     { Attaque: 'Attack', 'Points de vie': 'Health' },

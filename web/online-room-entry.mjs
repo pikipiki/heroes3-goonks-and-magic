@@ -1,5 +1,4 @@
 import { escapeUI } from './ui/primitives.mjs'
-
 export function onlineRoomTitle(view, translate) {
   return {
     browser: translate('Rooms and invitations', 'Salons et invitations'),
@@ -10,7 +9,6 @@ export function onlineRoomTitle(view, translate) {
     scenario: translate('Choose a scenario', 'Choisir un scénario'),
   }[view]
 }
-
 export function onlineUnconfirmedMessage(choosingScenario, translate) {
   return choosingScenario
     ? translate(
@@ -22,7 +20,6 @@ export function onlineUnconfirmedMessage(choosingScenario, translate) {
         'Le jeu n’a pas encore répondu. Patiente un instant ou réessaie.',
       )
 }
-
 export function sendOnlineRoomAction(action, targetId) {
   const module = window.Module
   if (!module?._vcmiOnlineRoomAction) return
@@ -36,7 +33,6 @@ export function sendOnlineRoomAction(action, targetId) {
     module._free(pointer)
   }
 }
-
 export function onlineRoomButton(
   label,
   action,
@@ -44,7 +40,6 @@ export function onlineRoomButton(
 ) {
   return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${details ? `<span class="lobby-choice-name">${escapeUI(label)}</span><small class="online-scenario-details">${escapeUI(details)}</small>` : escapeUI(label)}</button>`
 }
-
 function roomList(rooms, invited, translate) {
   return rooms
     .map((room) =>
@@ -56,7 +51,6 @@ function roomList(rooms, invited, translate) {
     )
     .join('')
 }
-
 export function onlineInviteMarkup(state, query, requested, translate) {
   const search = query.trim().toLocaleLowerCase()
   const candidates = (state.onlineInviteCandidates || []).filter(
@@ -77,57 +71,49 @@ export function onlineInviteMarkup(state, query, requested, translate) {
           : pending
             ? translate('Sending…', 'Envoi…')
             : ''
-        return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(
-          status ? `${player.name} · ${status}` : player.name,
-          'send-invite',
-          { id: player.id, disabled: player.invited || pending },
-        )}</div>`
+        return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(status ? `${player.name} · ${status}` : player.name, 'send-invite', { id: player.id, disabled: player.invited || pending })}</div>`
       })
       .join(''),
   }
 }
-
-export function onlineRoomEntryMarkup(
-  view,
-  { state, translate, sending, limit, privateRoom, loadGame },
-) {
-  if (view === 'browser') {
-    const invitations = roomList(state.onlineInvites || [], true, translate)
-    const rooms = roomList(state.onlineRooms || [], false, translate)
-    return {
-      body: `<section><h3>${translate('Invitations', 'Invitations')}</h3><div class="online-list">${invitations || `<p>${translate('Invitations from your friends will appear here.', 'Les invitations de tes amis apparaîtront ici.')}</p>`}</div></section>
+function browserMarkup({ state, translate }) {
+  const invitations = roomList(state.onlineInvites || [], true, translate)
+  const rooms = roomList(state.onlineRooms || [], false, translate)
+  return {
+    body: `<section><h3>${translate('Invitations', 'Invitations')}</h3><div class="online-list">${invitations || `<p>${translate('Invitations from your friends will appear here.', 'Les invitations de tes amis apparaîtront ici.')}</p>`}</div></section>
         <section><h3>${translate('Public rooms', 'Salons publics')}</h3><div class="online-list">${rooms || `<p>${translate('No public rooms available.', 'Aucun salon public disponible.')}</p>`}</div></section>`,
-      footer: onlineRoomButton(
-        translate('Create game', 'Créer une partie'),
-        'create',
-        { primary: true },
-      ),
-    }
+    footer: onlineRoomButton(
+      translate('Create game', 'Créer une partie'),
+      'create',
+      { primary: true },
+    ),
   }
-  if (view === 'create') {
-    const busy = state.onlineCreating || Boolean(sending)
-    const seats = Array.from({ length: 7 }, (_unused, index) => {
-      const count = index + 2
-      return onlineRoomButton(count, 'limit', {
-        pressed: limit === count,
-        disabled: busy,
-        id: String(count),
-      })
-    }).join('')
-    return {
-      body: `<section><h3>${translate('Players, including you', 'Joueurs, toi compris')}</h3><div class="online-player-count">${seats}</div></section>
+}
+function creationMarkup(entry) {
+  const { state, translate, sending, limit, privateRoom, loadGame } = entry
+  const busy = state.onlineCreating || Boolean(sending)
+  const seats = Array.from({ length: 7 }, (_unused, index) => {
+    const count = index + 2
+    return onlineRoomButton(count, 'limit', {
+      pressed: limit === count,
+      disabled: busy,
+      id: String(count),
+    })
+  }).join('')
+  return {
+    body: `<section><h3>${translate('Players, including you', 'Joueurs, toi compris')}</h3><div class="online-player-count">${seats}</div></section>
         <section><h3>${translate('Room access', 'Accès au salon')}</h3><div class="online-pair">${onlineRoomButton(translate('Private', 'Privé'), 'private', { pressed: privateRoom, disabled: busy })}${onlineRoomButton(translate('Public', 'Public'), 'public', { pressed: !privateRoom, disabled: busy })}</div></section>
         <section><h3>${translate('Game mode', 'Mode de jeu')}</h3><div class="online-pair">${onlineRoomButton(translate('New game', 'Nouvelle partie'), 'new', { pressed: !loadGame, disabled: busy })}${onlineRoomButton(translate('Load game', 'Charger une partie'), 'load', { pressed: loadGame, disabled: busy })}</div></section>`,
-      footer: onlineRoomButton(
-        busy
-          ? translate('Creating room…', 'Création du salon…')
-          : translate('Create room', 'Créer le salon'),
-        'confirm-room',
-        { primary: true, disabled: busy },
-      ),
-    }
+    footer: onlineRoomButton(
+      busy
+        ? translate('Creating room…', 'Création du salon…')
+        : translate('Create room', 'Créer le salon'),
+      'confirm-room',
+      { primary: true, disabled: busy },
+    ),
   }
-
+}
+function previewMarkup({ state, translate, sending }) {
   const room = state.onlinePreview
   return {
     body: `<section><h3>${escapeUI(room?.name || room?.host || '')}</h3><p>${escapeUI(room ? `${room.host} · ${room.size}/${room.limit}` : '')}</p><p role="status">${escapeUI(state.onlineJoinError || translate('Ready to join.', 'Tu peux rejoindre le salon.'))}</p></section>`,
@@ -142,4 +128,9 @@ export function onlineRoomEntryMarkup(
       },
     ),
   }
+}
+export function onlineRoomEntryMarkup(view, entry) {
+  if (view === 'browser') return browserMarkup(entry)
+  if (view === 'create') return creationMarkup(entry)
+  return previewMarkup(entry)
 }

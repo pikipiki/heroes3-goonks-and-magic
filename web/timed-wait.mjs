@@ -18,3 +18,20 @@ export function startWait(duration) {
     },
   }
 }
+export function createTimer(duration, action) {
+  let cancel
+  return {
+    get running() {
+      return cancel !== undefined
+    },
+    start() {
+      const wait = startWait(duration)
+      cancel = wait.cancel
+      void wait.finished.then(action)
+    },
+    stop() {
+      cancel?.()
+      cancel = undefined
+    },
+  }
+}

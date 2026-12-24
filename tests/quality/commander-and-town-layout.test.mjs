@@ -76,6 +76,11 @@ function createMockDom(tagName) {
   };
 }
 
+function chooseFilter(root, value) {
+  root.filterSelect.value = value;
+  root.filterSelect.listeners.get('change')();
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
   localeSession.language = 'en';
@@ -144,8 +149,8 @@ describe('commander-tree', () => {
       onFilter: (value) => filters.push(value),
       onSelect: (value) => selections.push(value),
     });
-    rootEn.filterSelect.listeners.get('change')({target: {value: '0'}});
-    rootEn.filterSelect.listeners.get('change')({target: {value: 'all'}});
+    chooseFilter(rootEn, '0');
+    chooseFilter(rootEn, 'all');
     expect(filters).toEqual([0, null]);
 
     const masteryAccordion = rootEn.children[0];
@@ -163,7 +168,7 @@ describe('commander-tree', () => {
     localeSession.language = 'fr';
     const rootFr = renderCommanderTree({...tree, selectedSkill: 0}, [], {filter: 0});
     expect(rootFr.getAttribute('aria-label')).toBe('Arbre de spécialisation du commandant');
-    rootFr.filterSelect.listeners.get('change')({target: {value: 'all'}});
+    chooseFilter(rootFr, 'all');
     rootFr.children[0].chooseButtons[0].onClick();
     rootFr.children[1].children[0].chooseButtons[0].onClick();
   });

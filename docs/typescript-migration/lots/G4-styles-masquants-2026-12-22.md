@@ -1140,3 +1140,32 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Résultat :** exécution 51569769996 rouge avant le jeu. `safaridriver` a dépassé son délai en ouvrant Safari sur un simulateur tout juste démarré.
 - **Delta :** ouvrir Safari avant la session, puis accepter jusqu'à quatre essais de connexion. Le parcours lui-même n'est jamais rejoué.
 - **Prochaine action :** lire le deuxième passage.
+
+### 24 décembre 2026 : P04-m, connexion et reprise de partie
+
+- **Delta :** `online-login`, `online-room-entry` et `session-recovery` sont en TypeScript, avec trois petits modules servis. `timed-wait` fournit `createTimer`. L’outil de comparaison tire maintenant aussi l’anglais dès le premier état.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur.
+- **Prochaine action :** convertir les panneaux d’armée, puis le marché et le démarrage.
+
+### 24 décembre 2026 : P04-m, armée, bâtisseur et progression
+
+- **Delta :** `troop-actions`, `army-upgrades`, `troop-equipment`, `cave-builder` et `progression-choices` sont en TypeScript, avec six petits modules servis. `troop-deployment` reste en `.mjs`, sans changement : le convertir demande un choix sur ses boutons. Leurs minuteries passent par `createTimer`, avec les mêmes durées.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur.
+- **Prochaine action :** convertir le marché, le démarrage, les listes et l’arbre du commandant.
+
+### 24 décembre 2026 : P04-m, marché, démarrage et listes
+
+- **Delta :** `marketplace`, `boot-screen`, `material-select` et `commander-tree` sont en TypeScript, avec quatre petits modules servis. Douze des treize modules du lot sont convertis.
+- **Validations :** comparaisons identiques, couverture à 100 %, types et lint verts. Chiffres et défauts non détectés dans la [fiche P04-m](P04-m-2026-12-24.md).
+- **Reste :** contrôle complet GitHub et vrai moteur.
+- **Prochaine action :** relire `quality/agent-lot8-b-20261224`, la réunir avec l’autre moitié du huitième lot, puis lancer le contrôle complet.
+
+### 24 décembre 2026 : réunion du huitième lot, partie B
+
+- **Delta :** `quality/agent-lot8-b-20261224` rejoint les lots 9, 11, 12 et 13 dans `quality/reunion-lots-8-13-20261224`. Les déclarations de `mui-runtime` et de `primitives` ont été réunies.
+- **Relecture :** les douze modules ont été lus en face de l'ancien code. Aucune régression trouvée. Défaut ancien conservé : le marché peut afficher « sans réponse » si le moteur répond pendant l'envoi.
+- **Validations :** types, lint, commentaires et inventaire verts après réunion. Les douze fichiers de tests en échec sur un serveur chargé passent une fois rejoués, 80 tests sur 80.
+- **Reste :** partie A du huitième lot, dixième lot, tests complets et contrôle GitHub.
+- **Prochaine action :** relire puis réunir les branches des trois agents encore actifs.

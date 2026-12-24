@@ -5,6 +5,7 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 class QuietImage {
   set src(value) {
@@ -22,7 +23,6 @@ beforeEach(() => {
   vi.stubGlobal('Image', QuietImage)
 })
 afterEach(() => {
-  vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   localeSession.language = 'en'
@@ -106,7 +106,7 @@ const marketState = (extra = {}) => ({
 })
 
 it('trades between two resources and confirms when the stock changes', async () => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  const limits = controlNetworkLimits()
   const view = mountMarket()
   view.market.update({ mode: 'map' })
   expect(marketPage()).toBeNull()
@@ -139,6 +139,8 @@ it('trades between two resources and confirms when the stock changes', async () 
   expect(view.control('trade').getAttribute('aria-busy')).toBe('true')
   view.market.update(marketState({ resources: [0, 0, 10, 0, 0, 0, 25250, 3] }))
   expect(total().textContent).toBe('Exchange completed.')
+  expect(limits.map(({ duration }) => duration)).toEqual([4000])
+  await passLimits(limits)
   view.market.update(marketState({ resources: [0, 0, 10, 0, 0, 0, 25250, 3] }))
   expect(total().textContent).toBe('Exchange completed.')
 })
@@ -159,7 +161,7 @@ it.each(['fr', 'en'])(
 )
 
 it('reports shortages, timeouts and off-turn trades, and uses fallback names', async () => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  const limits = controlNetworkLimits()
   const view = mountMarket()
   view.market.update(marketState({ resources: [1, 0, 10, 0, 0, 0, 500, 3] }))
   await view.pick('give', 'Wood')
@@ -175,13 +177,13 @@ it('reports shortages, timeouts and off-turn trades, and uses fallback names', a
   expect(within(resource('give', 'Gold')).getByText('500')).toBeTruthy()
   await view.pick('give', 'Mithril')
   await view.press('trade')
-  vi.advanceTimersByTime(4000)
+  await passLimits(limits)
   expect(total().textContent).toBe('Exchange could not be confirmed.')
   expect(view.control('trade').disabled).toBe(false)
   await view.press('trade')
   expect(view.command).toHaveBeenCalledTimes(2)
   expect(total().textContent).toBe('Exchanging…')
-  vi.advanceTimersByTime(4000)
+  await passLimits(limits)
   view.market.update(marketState({ turn: false }))
   expect(view.control('trade').textContent).toBe('Available on your turn')
   view.control('trade').disabled = false
@@ -221,6 +223,7 @@ it('switches to the classic screen, closes and follows the language', async () =
   const staleAmount = amount()
   await view.press('classic')
   expect(marketPage()).toBeNull()
+  expect(view.market.classic).toBe(true)
   expect(view.root.dataset.marketView).toBe('classic')
   expect(view.refresh).toHaveBeenCalledOnce()
   staleTrade.click()
@@ -233,6 +236,7 @@ it('switches to the classic screen, closes and follows the language', async () =
   expect(view.command).not.toHaveBeenCalled()
   view.market.showMobile()
   expect(marketPage()).toBe(view.panel)
+  expect(view.market.classic).toBe(false)
   expect(amount()).not.toBe(staleAmount)
   expect(amount().value).toBe('1')
   await view.press('close')

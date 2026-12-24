@@ -17,6 +17,7 @@ import {
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls, statusMatching } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 const troopDialogs = () => screen.queryAllByRole('dialog')
 const defaultLanguage = localeSession.language
@@ -25,7 +26,7 @@ afterEach(() => {
   installScreenComponents().dispose()
   localeSession.language = defaultLanguage
   document.body.innerHTML = ''
-  vi.useRealTimers()
+  vi.restoreAllMocks()
   vi.restoreAllMocks()
 })
 
@@ -51,7 +52,7 @@ const sampleHeroArmyState = {
 }
 
 it('evaluates troop action capabilities and handles leave, dismiss and timeout flows', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   const baseState = sampleHeroArmyState
   expect(troopActionCapabilities(baseState, 10, 0)).toMatchObject({
     dismiss: true,
@@ -98,7 +99,7 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
   await player.press('Renvoyer définitivement')
   expect(commands).toEqual([[113, 10, 0, 1, 5]])
 
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(statusMatching(panel, /./u).textContent).toContain(
     'Renvoi non confirmé',
   )

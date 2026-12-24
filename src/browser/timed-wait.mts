@@ -24,3 +24,21 @@ export function startWait(duration: number): TimedWait {
     },
   }
 }
+
+export function createTimer(duration: number, action: () => void) {
+  let cancel: (() => void) | undefined
+  return {
+    get running() {
+      return cancel !== undefined
+    },
+    start() {
+      const wait = startWait(duration)
+      cancel = wait.cancel
+      void wait.finished.then(action)
+    },
+    stop() {
+      cancel?.()
+      cancel = undefined
+    },
+  }
+}

@@ -18,6 +18,7 @@ import {
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 
 const player = playerControls(document.body)
 const quotePage = () => screen.queryByRole('dialog')
@@ -31,7 +32,6 @@ afterEach(() => {
   installScreenComponents().dispose()
   localeSession.language = defaultLanguage
   document.body.innerHTML = ''
-  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -73,7 +73,7 @@ it('checks army upgrade affordability and unavailable messages', () => {
 })
 
 it('handles army upgrade dialog lifecycle and timers', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
 
   const root = document.createElement('div')
   const opener = document.createElement('button')
@@ -113,7 +113,7 @@ it('handles army upgrade dialog lifecycle and timers', async () => {
   upgrades.show(4)
   const firstPanel = quotePage()
   expect(commands).toEqual([[121, 4]])
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(firstPanel.textContent).toContain('Devis non reçu')
   upgrades.close()
   expect(quotePage()).toBeNull()
@@ -131,7 +131,7 @@ it('handles army upgrade dialog lifecycle and timers', async () => {
     resources: [0, 0, 0, 0, 0, 0, 100],
     armyUpgradeQuote: readyUpgradeQuote,
   })
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(panel.textContent).toContain('Ressources insuffisantes')
 
   upgrades.update({
@@ -141,14 +141,14 @@ it('handles army upgrade dialog lifecycle and timers', async () => {
   })
   await confirmUpgrades()
   expect(commands.at(-1)).toEqual([122, 4, 88])
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(panel.textContent).toContain('Amélioration non acceptée')
 
   opener.remove()
   acknowledgeUpgrade = true
   await confirmUpgrades()
   expect(panel.isConnected).toBe(false)
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(quotePage()).toBeNull()
 })
 
@@ -164,7 +164,7 @@ function makeUpgradeQuote(hash, overrides = {}) {
 }
 
 it('gives a new upgrade its own acknowledgement deadline after a synchronous receipt', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   localeSession.language = 'en'
   const root = document.createElement('div')
   document.body.append(root)
@@ -188,22 +188,22 @@ it('gives a new upgrade its own acknowledgement deadline after a synchronous rec
 
   await showQuote(41)
   expect(quotePage()).toBeNull()
-  vi.advanceTimersByTime(1000)
+  const earlier = limits.length
   await showQuote(42)
   const panel = quotePage()
   expect(command).toHaveBeenLastCalledWith(122, 7, 42)
   expect(confirmButton().disabled).toBe(true)
-  vi.advanceTimersByTime(4000)
+  await passLimits(limits.slice(0, earlier + 1))
   expect(panel.textContent).toContain('Upgrading…')
   expect(confirmButton().disabled).toBe(true)
-  vi.advanceTimersByTime(1000)
+  await passLimits(limits)
   expect(panel.textContent).toContain('Upgrade not accepted.')
   expect(confirmButton().disabled).toBe(false)
   upgrades.close()
 })
 
-it('gives a reopened quote its own deadline after a synchronous turn change', () => {
-  vi.useFakeTimers()
+it('gives a reopened quote its own deadline after a synchronous turn change', async () => {
+  const limits = controlNetworkLimits()
   localeSession.language = 'en'
   const root = document.createElement('div')
   document.body.append(root)
@@ -214,21 +214,20 @@ it('gives a reopened quote its own deadline after a synchronous turn change', ()
   expect(quotePage()).toBeNull()
   expect(changeTurn).toHaveBeenLastCalledWith(121, 7)
 
-  vi.advanceTimersByTime(1000)
   changeTurn.mockImplementation(() => {})
   upgrades.update({ turn: true })
   upgrades.show(8)
   const panel = quotePage()
   expect(changeTurn).toHaveBeenLastCalledWith(121, 8)
-  vi.advanceTimersByTime(4000)
+  await passLimits(limits.slice(0, 1))
   expect(panel.textContent).toContain('Calculating the maximum')
-  vi.advanceTimersByTime(1000)
+  await passLimits(limits)
   expect(panel.textContent).toContain('No quote received.')
   upgrades.close()
 })
 
 it('handles army upgrade failures, stale quotes, unavailable status and error quotes', async () => {
-  vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   localeSession.language = 'en'
   const root = document.createElement('div')
   document.body.append(root)
@@ -271,7 +270,7 @@ it('handles army upgrade failures, stale quotes, unavailable status and error qu
     armyUpgradeQuote: makeUpgradeQuote(3, { status: 'stale', units: [] }),
   })
   expect(panel.textContent).toContain('army or cost changed')
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(panel.textContent).toContain('army or cost changed')
 
   upgrades.update({ ...richState, armyUpgradeQuote: makeUpgradeQuote(4) })
@@ -288,7 +287,7 @@ it('handles army upgrade failures, stale quotes, unavailable status and error qu
     ...richState,
     armyUpgradeOperation: { armyId: 7, hash: 5, status: 'running' },
   })
-  vi.advanceTimersByTime(5000)
+  await passLimits(limits)
   expect(panel.textContent).toContain('Upgrading…')
   upgrades.close()
   upgrades.update({

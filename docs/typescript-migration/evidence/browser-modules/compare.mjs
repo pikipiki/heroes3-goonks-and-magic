@@ -27,6 +27,7 @@ const available = readdirSync(join(import.meta.dirname, 'cases'), {
   .map((name) => name.slice(0, -'.mjs'.length))
   .sort()
 const names = selection.length ? selection : available
+const extended = ['timed-wait']
 const generated = ['ui/mui-runtime.mjs', 'ui/radar-runtime.mjs']
 const workspace = mkdtempSync(join(tmpdir(), 'browser-modules-'))
 const sides = {
@@ -47,7 +48,7 @@ function prepareReference() {
 
 function prepareCandidate() {
   cpSync(sides.before, sides.after, { recursive: true })
-  for (const name of names)
+  for (const name of new Set([...extended, ...names]))
     cpSync(
       join(candidate, 'web', `${name}.mjs`),
       join(sides.after, 'web', `${name}.mjs`),
@@ -87,6 +88,33 @@ async function outcome(action, module, address) {
   }
 }
 
+const judge = (label, expected, actual) => ({
+  refused: expected.startsWith('throws '),
+  difference: expected === actual ? null : { label, expected, actual },
+})
+
+async function playInTurn(cases, [before, after]) {
+  const results = []
+  for (const [label, action] of cases()) {
+    const expected = await outcome(action, before.module, before.address)
+    const actual = await outcome(action, after.module, after.address)
+    results.push(judge(label, expected, actual))
+  }
+  return results
+}
+
+async function playApart(cases, [before, after]) {
+  const texts = []
+  for (const [, action] of cases())
+    texts.push(await outcome(action, before.module, before.address))
+  const results = []
+  for (const [label, action] of cases()) {
+    const actual = await outcome(action, after.module, after.address)
+    results.push(judge(label, texts[results.length], actual))
+  }
+  return results
+}
+
 const shape = (module) =>
   show(
     Object.entries(module).map(([name, value]) => [
@@ -103,15 +131,16 @@ async function compare(name) {
   ]
   const { default: cases } = await import(`./cases/${name}.mjs`)
   const differences = shape(before) === shape(after) ? [] : ['exports']
-  let checked = 1
-  let refused = 0
-  for (const [label, action] of cases()) {
-    checked++
-    const expected = await outcome(action, before, addressOf('before', name))
-    const actual = await outcome(action, after, addressOf('after', name))
-    if (expected.startsWith('throws ')) refused++
-    if (expected !== actual) differences.push({ label, expected, actual })
-  }
+  const sides = [
+    { module: before, address: addressOf('before', name) },
+    { module: after, address: addressOf('after', name) },
+  ]
+  const play = cases.apart ? playApart : playInTurn
+  const results = await play(cases, sides)
+  for (const { difference } of results)
+    if (difference) differences.push(difference)
+  const refused = results.filter((result) => result.refused).length
+  const checked = results.length + 1
   return { checked, refused, differences }
 }
 
