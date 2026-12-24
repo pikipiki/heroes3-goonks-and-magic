@@ -93,8 +93,15 @@ const execute = (script) =>
   session('POST', '/execute/sync', { script, args: [] })
 const watchPresses = `
 window.presses = [];
-for (const kind of ['pointerdown', 'pointerup', 'pointercancel', 'touchend', 'click'])
-  window.addEventListener(kind, () => window.presses.push(kind), true);
+const near = (value) => Math.round(value * 10) / 10;
+const place = () => {
+  const view = window.visualViewport;
+  const button = [...document.querySelectorAll('button')].find((node) => /New adventure|Start adventure/.test(node.textContent) && node.getClientRects().length);
+  const box = button?.getBoundingClientRect();
+  return [innerWidth, innerHeight, view.width, view.height, view.offsetTop, view.scale, box?.left, box?.top, box?.width, box?.height].map(near).join(',');
+};
+for (const kind of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchend', 'click'])
+  window.addEventListener(kind, (event) => window.presses.push([kind, near(performance.now()), near(event.clientX), near(event.clientY), event.isPrimary, event.button, event.detail, event.target.tagName, event.target.textContent.slice(0, 20).trim(), place()].join(' ')), true);
 return true`
 const readPresses = () =>
   execute('return window.presses ? window.presses.splice(0) : []')
@@ -120,11 +127,16 @@ async function press(element) {
   await session('DELETE', '/actions')
 }
 
-async function tap(name) {
+async function clickThenLift(element) {
+  await session('POST', `/element/${element}/click`, {})
+  await session('DELETE', '/actions')
+}
+
+async function tap(name, touch = press) {
   await until(name, async () => {
     const target = await shown(buttonNamed(name))
     if (!target) return false
-    await press(target)
+    await touch(target)
     return true
   })
   console.log('tapped', name)
@@ -132,9 +144,14 @@ async function tap(name) {
 
 async function tapFor(name, next) {
   for (let presses = 1; presses <= 4; presses++) {
-    await tap(name)
+    await tap(name, presses % 2 ? press : clickThenLift)
     const opened = await button(next, 60_000).catch(() => null)
-    console.log(name, presses, 'received:', (await readPresses()).join(' '))
+    console.log(
+      name,
+      presses,
+      opened ? 'opened' : 'nothing',
+      (await readPresses()).join('\n  '),
+    )
     if (opened) return
     if (!(await shown(buttonNamed(name)))) break
   }

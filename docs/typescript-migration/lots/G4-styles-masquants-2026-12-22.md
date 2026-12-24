@@ -1283,3 +1283,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** l'essai pose puis lève le doigt lui-même. Il note ce que la page a reçu.
 - **Reste :** un essai entier, puis un combat.
 - **Prochaine action :** lire ce nouvel essai.
+
+### 24 décembre 2026 : essai iPhone, détail des appuis
+
+- **Delta :** l’essai note la position, l’heure et le cadre du bouton pour chaque appui, et alterne deux façons d’appuyer.
+- **Validations :** aucune réussite pour l’instant. Dans l’exécution 51596711959, Safari reçoit quatre appuis complets sur « New adventure » mais le salon ne s’ouvre pas.
+- **Reste :** trouver si la cause vient de l’outil ou du jeu.
+- **Prochaine action :** lire la nouvelle exécution.
