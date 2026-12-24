@@ -840,3 +840,13 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Contenu :** trois modules TypeScript, moteur 0.4.331, neuf parcours réparés.
 - **Réserve :** un sort refusé une seule fois dans `hosted-battle-orders` au contrôle précédent, sans cause trouvée.
 - **Suite :** branche `quality/lot-suivant-20261224`, à contrôler après cette publication.
+
+### 24 décembre 2026 : moteur 0.4.332, plus de « Recommencer le combat » en ligne
+
+- **Demande du propriétaire :** ce bouton disparaît des parties en ligne et reste dans les parties locales.
+- **Où il existe :** seulement dans la fenêtre native de résultat, après un combat rapide. Ni le menu de combat ni l’écran de résultat de la page ne le proposent. Sur mobile il n’est pas dessiné, mais la commande d’annulation du moteur ou un appui natif à sa place relançait le combat en ligne avec le 0.4.331. La touche Échap de la page ne le déclenchait pas.
+- **Correction :** `BattleResultWindow.cpp` ne crée plus le bouton quand `inLobbyRoom()` est vrai. C’est le seul changement du moteur 0.4.332, compilé en natif.
+- **Règle vérifiée :** la partie est « en ligne » à la première connexion et après un rechargement, puis « locale » pour une aventure lancée dans la même page après avoir quitté une partie en ligne.
+- **Preuves :** `battle-replay-native-e2e.mjs` passe avec le 0.4.332 dans Chromium et WebKit et échoue avec le 0.4.331. En ligne, Échap, la commande d’annulation et un appui à la place du bouton laissent le résultat ouvert. En local, le combat recommence. Confirmer revient à la carte dans les deux cas.
+- **Défaut existant, non corrigé :** après un combat en ligne, revenir au menu puis lancer une aventure locale sans recharger la page reste bloqué sur « Preparing your game ». Observé aussi avec le 0.4.331, cause non établie. Recharger la page suffit.
+- **Prochaine action :** relire `quality/agent-reglages-20261224`, puis la qualifier avec le moteur 0.4.332.

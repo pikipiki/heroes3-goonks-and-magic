@@ -57,7 +57,8 @@ BattleResultWindow::BattleResultWindow(const BattleResult & br, CPlayerInterface
 	bool isDefenderHuman = defenderPlayer && defenderPlayer->isHuman();
 	bool onlyOnePlayerHuman = isAttackerHuman != isDefenderHuman;
 
-	if((allowReplay || owner.cb->getStartInfo()->extraOptionsInfo.unlimitedReplay) && onlyOnePlayerHuman)
+	const bool replayOffered = allowReplay || owner.cb->getStartInfo()->extraOptionsInfo.unlimitedReplay;
+	if(replayOffered && onlyOnePlayerHuman && !GAME->server().inLobbyRoom())
 	{
 		repeat = std::make_shared<CButton>(Point(24, 505), AnimationPath::builtin("icn6432.def"), std::make_pair("", ""), [this](){ bRepeatf();}, EShortcut::GLOBAL_CANCEL);
 		repeat->setBorderColor(Colors::METALLIC_GOLD);

@@ -3603,6 +3603,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/battle-replay-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/battle-result-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:82 (import); work/browser-tests/material-screen-matrix-e2e.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
