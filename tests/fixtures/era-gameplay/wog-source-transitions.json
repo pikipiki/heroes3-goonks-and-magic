@@ -1606,5 +1606,11 @@
     "previous": [
       "6eb2e0fe30730aede9fd3f4e0335b4bf97b7bc80c385381ff52cb0bbf3ecf9b9"
     ]
+  },
+  "scripts/build-ui.mjs": {
+    "current": "0d5cf9728d5e3da524d0472b76284865bbb224e51f193a8702e19eda04c23e8f",
+    "previous": [
+      "4aec9e826e99f4b17f2eba3195832bea3c2ac614ace6676ed8a7be947c2f0f5e"
+    ]
   }
 }

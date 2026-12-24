@@ -68,7 +68,7 @@ const revalidatedTests = new Map([
     'tests/era-temporary-battle-armies.test.mjs',
     [
       'ad5f36eb5d24b205573d849bcdda0709f262ea5168159b9682220054d00ae098',
-      'a601cc25eb671d53953a79718e946e3c784b23ec79aa27752d7540c7e53e436d',
+      '5e2a9fb4882543d6d4837592b04414777dfc1d8e039df088a4c1fb5c90aff697',
     ],
   ],
   [
