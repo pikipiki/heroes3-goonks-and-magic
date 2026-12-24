@@ -147,7 +147,10 @@ it('renders every recruit trait combination and drops stale advice in place', as
     screen.getByLabelText(/^Animated\s*$/u).getAttribute('aria-label'),
   ).toBe('Animated ')
   await user.click(trigger)
+  view.panel.append(trigger)
+  await user.click(trigger)
   expect(doubles.dialog).not.toHaveBeenCalled()
+  trigger.remove()
   view.presentation.update({
     mode: 'creature',
     creatureUnit: pikeman,
