@@ -1,6 +1,6 @@
 import {fileURLToPath} from 'node:url';
 import {ESLint} from 'eslint';
-import {expect, it} from 'vitest';
+import {expect, it, vi} from 'vitest';
 
 const repository = fileURLToPath(new URL('../..', import.meta.url));
 const eslint = new ESLint({cwd: repository, overrideConfigFile: 'tests/quality/eslint.config.mjs'});
@@ -208,6 +208,7 @@ it('allows user-facing actions and retried assertions in browser and component t
 });
 
 const typedViolations = async source => {
+  vi.stubEnv('TSESTREE_SINGLE_RUN', 'false');
   const [report] = await eslint.lintText(source, {filePath: 'src/browser/native-dialog.mts'});
   return report.messages.map(message => message.ruleId);
 };

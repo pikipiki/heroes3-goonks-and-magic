@@ -770,3 +770,5 @@ La qualification `51458973095` a refusé trois modules sans mesure complète. La
 Le lien de preuve de `creature-presentation.mjs` dans `wog-source-transitions.json` suit le retrait de la garde.
 
 Le vrai moteur a rejoué l’embuscade avec cette fiche dans [`source127`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51468083890) : rapport réussi, même témoin, seule l’ancienne empreinte était refusée. La preuve reprend ce run.
+
+GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ESLint. Le test de la règle le coupe pour relire le texte fourni ; la règle elle-même ne change pas.
