@@ -826,8 +826,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Reste :** le module est lié au témoin `source127`. Son empreinte dans `rogue-ambush-frontend-revalidation.json` est à mettre à jour depuis un nouveau passage du témoin ; d’ici là, le contrôle de cette preuve échoue.
 - **Prochaine action :** retirer « Recommencer le combat » des parties en ligne dans le moteur.
 
-### Lot suivant, 24 décembre 2026 à 2 h 45
+### Lot suivant, 24 décembre 2026 à 2 h 20
 
 - **Fusionnés :** déclarations P03, modules P04-a et P04-b, nombre de créatures sur la fiche.
 - **Sort refusé une fois dans `hosted-battle-orders` :** 149 essais sur le Mac passent, la cause reste inconnue. Le parcours affiche désormais la fin du journal du serveur quand il échoue.
 - **Reste :** rejouer la récompense `source127`, car `creature-presentation.mjs` a changé, puis lancer le contrôle complet. Le test de liaison `source127` est rouge jusque-là.
+- **Essai DeepSeek préparé :** comparaisons pour `map-click-preferences` (306), `map-settings` (4 114) et `turn-notifications` (4 018), stables sur le code actuel. Conversion à relire avant toute intégration.
