@@ -1,4 +1,3 @@
-import '../style-iterator.mjs'
 import {
   describe,
   onStage,
@@ -7,7 +6,13 @@ import {
   series,
   speak,
 } from '../dom-inputs.mjs'
-import { createSlots, createState } from '../hero-equipment-inputs.mjs'
+import { commandScenes } from '../hero-command-scenes.mjs'
+import {
+  createSlots,
+  createState,
+  slotFields,
+} from '../hero-equipment-inputs.mjs'
+import { equipmentScenes, playScenes } from '../hero-scenes.mjs'
 import { createRandom, sample } from '../inputs.mjs'
 import { createClock, settle } from '../virtual-clock.mjs'
 
@@ -211,7 +216,7 @@ function record(journal) {
   }
 }
 
-async function play(module, seed, address) {
+async function play(module, seed, address, scene) {
   const random = createRandom(seed * 7919)
   const journal = []
   const clock = createClock()
@@ -240,15 +245,16 @@ async function play(module, seed, address) {
         options.portrait = (unit) =>
           `<canvas data-creature-portrait="${unit.id}"></canvas>`
       const equipment = module.createHeroEquipment(options)
-      const view = { state: createState(random) }
-      if (random.next(2)) equipment.showArmy()
+      const view = { state: scene?.state ?? createState(random) }
+      if (random.next(2) || scene) equipment.showArmy()
       equipment.update(view.state)
       const panel = stage.querySelector('.hero-equipment-page') ?? stage
       const parts = { clock, equipment, journal, panel, stage, view }
-      const steps = createSteps(random, parts)
-      for (let step = 0; step < 24; step++) {
+      const steps = scene?.steps(parts) ?? createSteps(random, parts)
+      const length = scene ? steps.length : 24
+      for (let step = 0; step < length; step++) {
         try {
-          await random.pick(steps)()
+          await (scene ? steps[step] : random.pick(steps))()
         } catch (error) {
           journal.push(error.name)
         }
@@ -272,17 +278,6 @@ async function play(module, seed, address) {
   }
 }
 
-const slotFields = {
-  selected: [undefined, true, false],
-  target: [undefined, true, false],
-  disabled: [undefined, true, false],
-  extraClass: [undefined, '', 'extra'],
-  attrs: [undefined, 'data-x="1"'],
-  ariaLabel: [undefined, '', 'Troop'],
-  portrait: [undefined, (unit) => `<i>${unit.id}</i>`],
-  fr: [undefined, true, false],
-}
-
 function slotMarkup(module, seed) {
   const random = createRandom(seed * 7919)
   speak(random)
@@ -302,6 +297,8 @@ export default function* equipmentCases() {
     },
   ]
   yield* series(120, play)
+  yield* playScenes('split', equipmentScenes, play)
+  yield* playScenes('command', commandScenes, play)
   for (const [label, action] of series(600, slotMarkup))
     yield [`slot ${label}`, action]
 }

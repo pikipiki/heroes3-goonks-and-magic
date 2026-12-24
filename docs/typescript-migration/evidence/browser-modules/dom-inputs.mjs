@@ -1,3 +1,4 @@
+import './dom-environment.mjs'
 import { localeSession } from '../../../../web/locale-state.mjs'
 
 const properties = [
@@ -19,8 +20,24 @@ const properties = [
   'selectionEnd',
 ]
 const servedFolder = /file:\S*?\/web\//g
-const styleHash = /\bmui-[a-z0-9]{5,}\b/g
-const ripple = /<span class="MuiTouchRipple-root[^"]*"><\/span>/g
+const styleHash = /\bmui-[a-z0-9]{4,}\b/g
+const countedId = /_r_[0-9a-z]+_|\bui-menu-\d+/g
+const focusMark = / Mui-focusVisible\b/g
+
+function withStableIds(markup) {
+  const order = new Map()
+  return markup.replaceAll(countedId, (name) => {
+    if (!order.has(name)) order.set(name, order.size)
+    return `counted-${order.get(name)}`
+  })
+}
+
+function markupOf(root) {
+  const copy = root.cloneNode(true)
+  for (const ripple of copy.querySelectorAll('.MuiTouchRipple-root'))
+    ripple.remove()
+  return copy.outerHTML
+}
 
 export function describe(root) {
   const controls = [
@@ -33,10 +50,10 @@ export function describe(root) {
     element === document.activeElement,
   ])
   return [
-    root.outerHTML
+    withStableIds(markupOf(root))
       .replaceAll(servedFolder, 'served:')
       .replaceAll(styleHash, 'mui-style')
-      .replaceAll(ripple, ''),
+      .replaceAll(focusMark, ''),
     controls,
   ]
 }
@@ -44,6 +61,7 @@ export function describe(root) {
 export function onStage(markup, action) {
   const stage = document.createElement('main')
   stage.innerHTML = markup
+  document.body.removeAttribute('style')
   document.body.replaceChildren(stage)
   const clean = () => document.body.replaceChildren()
   let result
@@ -67,7 +85,8 @@ export const speak = (random) =>
   (localeSession.language = random.pick(['fr', 'en']))
 
 export async function releaseScreen(address) {
-  const components = await import(new URL('./ui/components.mjs', address))
+  const [folder] = String(address).split(/(?<=\/web\/)/)
+  const components = await import(new URL('./ui/components.mjs', folder))
   components.installScreenComponents().dispose()
 }
 

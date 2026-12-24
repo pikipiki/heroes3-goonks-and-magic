@@ -75,6 +75,7 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `army-panel` : la liste des troupes garde la même forme quand une troupe est choisie ou séparée.
 - `recruitment-hall-rows` : en portrait, la salle montre toujours deux familles complètes, quelle que soit la faction ou la barre du navigateur. Une rotation change la hauteur des lignes ; la liste revient au même endroit.
 - `hero-equipment` : la silhouette est décodée pendant le démarrage, avant la première ouverture de l’équipement.
+- `exchange-receipts` : une fenêtre de garnison répond à une question du serveur par son bouton OK. L’action 1 appuie dessus et envoie la réponse. L’action 93 ferme la fenêtre sans répondre, et le joueur reste bloqué.
 
 ## Hors de ce lot
 

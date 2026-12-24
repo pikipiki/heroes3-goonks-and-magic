@@ -1966,6 +1966,15 @@
       "area": "Héros et armées",
       "code": [
         "web/hero-exchange.mjs",
+        "web/exchange-actions.mjs",
+        "web/exchange-data.mjs",
+        "web/exchange-instruction.mjs",
+        "web/exchange-orders.mjs",
+        "web/exchange-receipts.mjs",
+        "web/exchange-sheet-markup.mjs",
+        "web/exchange-slot-markup.mjs",
+        "web/exchange-state.mjs",
+        "web/exchange-view.mjs",
         "web/creature-exchange-advisor.mjs",
         "web/creature-exchange-report.mjs",
         "web/creature-team-compatibility.mjs"

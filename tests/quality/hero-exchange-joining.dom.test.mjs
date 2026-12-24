@@ -1,5 +1,5 @@
 import { within } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import {
   adviceSelection,
   answerPrompt,
@@ -14,6 +14,7 @@ import {
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 function joiningExchange(language = 'fr') {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
@@ -44,17 +45,17 @@ it('allows retrying a hero exchange close after the engine fails to answer', asy
   const { command, exchange, panel } = mountExchange(state, 'fr')
   const player = exchangePlayer(panel)
   await player.leave()
-  vi.advanceTimersByTime(3999)
+  await passTime(3999)
   expect(player.close().disabled).toBe(true)
   await player.leave()
   expect(command).toHaveBeenCalledExactlyOnceWith(93)
 
-  vi.advanceTimersByTime(1)
+  await passTime(1)
   expect(player.close().disabled).toBe(false)
   await player.leave()
   expect(command.mock.calls).toEqual([[93], [93]])
   exchange.update({ mode: 'map' })
-  vi.advanceTimersByTime(4000)
+  await passTime(4000)
   expect(panel.isConnected).toBe(false)
   exchange.update(state)
   expect(player.close().disabled).toBe(false)
@@ -155,7 +156,7 @@ it.each([
     expect(menu.command).toHaveBeenCalledTimes(2)
     expect(menu.command).toHaveBeenNthCalledWith(2, 1)
 
-    vi.advanceTimersByTime(4000)
+    await passTime(4000)
     expect(player.close().disabled).toBe(false)
     expect(player.summary()).toContain(finishMessage)
     await player.confirm()
@@ -208,7 +209,7 @@ it('allows retrying the close action if the native garrison reply is delayed', a
   const player = exchangePlayer(menu.panel)
   await player.leave()
   expect(player.close().disabled).toBe(true)
-  await vi.advanceTimersByTimeAsync(4000)
+  await passTime(4000)
   expect(player.close().disabled).toBe(false)
   await player.leave()
   expect(menu.command.mock.calls).toEqual([[1], [1]])
@@ -225,7 +226,7 @@ it('keeps waiting creatures on cancellation and explicitly confirms skipping the
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(1)
   expect(player.stack(0, 0).disabled).toBe(true)
 
-  vi.advanceTimersByTime(4000)
+  await passTime(4000)
   expect(player.stack(0, 0).disabled).toBe(false)
   await player.press('Ne rien transférer')
   await answerPrompt('Ne rien transférer')

@@ -36,10 +36,9 @@ interface HeroEquipmentOptions {
 const heroModes = new Set<unknown>(['hero', 'creature'])
 
 if (typeof Image !== 'undefined') {
-  const silhouette = new Image()
-  const address = './h3-theme/hero-silhouette.svg'
-  silhouette.src = new URL(address, import.meta.url).href
-  silhouette.decode?.().catch(() => {})
+  const image = new Image()
+  image.src = new URL('./h3-theme/hero-silhouette.svg', import.meta.url).href
+  image.decode?.().catch(() => {})
 }
 
 function createPanel() {

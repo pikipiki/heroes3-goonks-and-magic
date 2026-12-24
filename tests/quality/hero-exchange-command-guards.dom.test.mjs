@@ -104,3 +104,35 @@ it('preserves the current selection when ancillary controls bubble to the exchan
   expect(selection().textContent).toContain('Piquiers')
   expect(slot(0, 0).ariaPressed).toBe('true')
 })
+
+it.each(['0', '99'])(
+  'refuses a deferred transfer of %s creatures',
+  async (amount) => {
+    const { button, pick, act, quantity, command, panel, user } = playExchange(
+      heroExchangeState({ troopsOnly: true }),
+      'en',
+    )
+    await pick(0, 0)
+    await act('split')
+    await pick(0, 1)
+    const confirm = button('confirm')
+    expect(confirm.disabled).toBe(false)
+    await user.clear(quantity())
+    await user.type(quantity(), amount)
+    expect(confirm.disabled).toBe(true)
+
+    deliverDeferredControl(panel, confirm)
+    expect(command).not.toHaveBeenCalled()
+  },
+)
+
+it('leaves an exchange reserved for the classic screen unopened', () => {
+  const { exchange, panel, root } = playExchange(
+    heroExchangeState({ classicOnly: true }),
+    'en',
+  )
+  expect(panel).toBeNull()
+  expect(root.dataset.exchangeView).toBe('classic')
+  exchange.showMobile()
+  expect(exchange.classic).toBe(true)
+})

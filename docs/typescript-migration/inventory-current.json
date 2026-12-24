@@ -194,6 +194,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hero-exchange.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/hero-movement.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -489,7 +494,22 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/hero-command-scenes.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/evidence/browser-modules/hero-equipment-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hero-exchange-inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/hero-scenes.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-o-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
@@ -891,6 +911,60 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/exchange-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-instruction.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-orders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-receipts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-sheet-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-slot-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/faction-art.mts": {
     "control": "emitted",
     "evidence": "tests/quality/faction-art.test.mjs",
@@ -972,6 +1046,12 @@
   "src/browser/hero-equipment.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-exchange.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4816,6 +4896,51 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/exchange-actions.mjs": {
+    "evidence": "src/browser/exchange-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-data.mjs": {
+    "evidence": "src/browser/exchange-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-instruction.mjs": {
+    "evidence": "src/browser/exchange-instruction.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-orders.mjs": {
+    "evidence": "src/browser/exchange-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-receipts.mjs": {
+    "evidence": "src/browser/exchange-receipts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-sheet-markup.mjs": {
+    "evidence": "src/browser/exchange-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-slot-markup.mjs": {
+    "evidence": "src/browser/exchange-slot-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-state.mjs": {
+    "evidence": "src/browser/exchange-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/exchange-view.mjs": {
+    "evidence": "src/browser/exchange-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/faction-art.mjs": {
     "evidence": "src/browser/faction-art.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4883,6 +5008,11 @@
   },
   "web/hero-equipment.mjs": {
     "evidence": "src/browser/hero-equipment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/hero-exchange.mjs": {
+    "evidence": "src/browser/hero-exchange.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

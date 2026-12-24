@@ -1094,7 +1094,16 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 ### Correction du recrutement des héros, 24 décembre 2026
 
-- **Delta :** `recruitment-purchase` désélectionne de nouveau les cartes avant d'échouer quand le recrutement est déjà fermé. Les cas de comparaison du lot utilisent `style-iterator.mjs`.
+- **Delta :** `recruitment-purchase` désélectionne de nouveau les cartes avant d'échouer quand le recrutement est déjà fermé. Les cas de comparaison du lot savent maintenant parcourir une feuille de style.
 - **Cause :** la première comparaison du recrutement s'arrêtait à l'ouverture des écrans et ne voyait pas cet écart. Voir la [fiche P04-o](P04-o-2026-12-24.md).
 - **Validations :** 2 002 comparaisons identiques pour le recrutement, 157 pour l'armée, 2 302 pour le mithril, 121 pour la guilde et 722 pour l'équipement.
 - **Prochaine action :** finir `hero-exchange`, puis les parcours tactiles et la suite entière.
+
+### Échange entre deux héros, 24 décembre 2026
+
+- **Delta :** `hero-exchange` vient de sources TypeScript, avec neuf petits modules servis en plus. 393 modules couverts attendus. L'adresse de la silhouette du héros est de nouveau écrite en toutes lettres dans `hero-equipment`, pour que l'outil de test la reconnaisse. `mobile-adibou-royal-nest` voit maintenant l'attente de 320 ms de l'aperçu et la termine lui-même.
+- **Validations :** aucune différence entre l'ancien et le nouveau code, couverture de 100 %, types et règles verts, parcours tactiles verts dans les deux navigateurs. Chiffres dans la [fiche P04-o](P04-o-2026-12-24.md).
+- **Comparaisons :** les six modules du lot sont rejoués avec l'outil corrigé de `quality/reunion-lots-8-13-20261224`, et avec des suites dirigées pour la division, les confirmations et les ordres rares.
+- **Suite entière sur le serveur de test :** 2 470 réussis, aucun échec.
+- **Empreintes :** cinq fichiers convertis sont liés par `wog-source-transitions.json`, non modifié ici. Le vrai moteur n'a pas été rejoué.
+- **Prochaine action :** relire la branche, enregistrer les cinq empreintes, la réunir avec les autres lots, puis lancer le contrôle complet.

@@ -1,4 +1,3 @@
-import '../style-iterator.mjs'
 import { writeFileSync } from 'node:fs'
 import {
   describe,

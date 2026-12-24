@@ -182,3 +182,14 @@ export function createState(random) {
     troopDeployment: pick([undefined, undefined, { heroId: 5, troops: [] }]),
   }
 }
+
+export const slotFields = {
+  selected: [undefined, true, false],
+  target: [undefined, true, false],
+  disabled: [undefined, true, false],
+  extraClass: [undefined, '', 'extra'],
+  attrs: [undefined, 'data-x="1"'],
+  ariaLabel: [undefined, '', 'Troop'],
+  portrait: [undefined, (unit) => `<i>${unit.id}</i>`],
+  fr: [undefined, true, false],
+}

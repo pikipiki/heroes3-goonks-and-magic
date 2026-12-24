@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "9d9cc05803c29bbea6dc70e6237fcb303568b2b6",
+  "sourceCommit": "3c3e54328ba0287f67155582ee6d5f4ddf51d40c",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2683,
-    "comments": 1218,
-    "commentLines": 1427,
-    "fullCommentOnlyLines": 1405,
+    "files": 2704,
+    "comments": 1215,
+    "commentLines": 1424,
+    "fullCommentOnlyLines": 1402,
     "mixedLines": 22,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1405
+    "narrativeCandidateLines": 1402
   },
   "areas": {
     "docs": {
-      "files": 111,
+      "files": 113,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 175,
+      "files": 185,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 214,
-      "comments": 200,
-      "fullCommentOnlyLines": 201,
-      "narrativeCandidateLines": 201
+      "files": 223,
+      "comments": 197,
+      "fullCommentOnlyLines": 198,
+      "narrativeCandidateLines": 198
     },
     "work/browser-tests": {
       "files": 936,
@@ -1361,11 +1361,6 @@
     },
     "web/goonk-hero-portraits-data.mjs": {
       "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
-    },
-    "web/hero-exchange.mjs": {
-      "008c671761be1bd49dd841ae2a74fd43ed14cea78813146a88779d98e9b09fa6": 1,
-      "c2826e5c2cc2965872e888741be4b7b6a46e41ca8329858683012c3b36eff11f": 1,
-      "3d79e970c9f7294a6d6e2957497f249790cbe61963c817344e545abd9e4e45b8": 1
     },
     "web/hosted-match-create.mjs": {
       "94447055460049f203419bce54e55f2ff858eea40639e8c65ec923358e2d2907": 1

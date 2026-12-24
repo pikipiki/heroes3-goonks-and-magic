@@ -11,6 +11,8 @@ const { window } = new JSDOM('<!doctype html><body></body>', {
   virtualConsole: new VirtualConsole(),
 })
 const replaced = new Set([
+  'AbortController',
+  'AbortSignal',
   'CustomEvent',
   'Event',
   'EventTarget',
@@ -43,3 +45,12 @@ window.Element.prototype.getClientRects = function getClientRects() {
   return this.isConnected ? [this.getBoundingClientRect()] : []
 }
 window.HTMLImageElement.prototype.decode = () => Promise.resolve()
+
+const firstFocus = document.createElement('button')
+document.body.append(firstFocus)
+firstFocus.focus()
+firstFocus.matches(':focus-visible')
+firstFocus.remove()
+window.CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
+  for (let index = 0; index < this.length; index++) yield this[index]
+}

@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import {
   emptyStack,
   guardedGarrisonExchange,
@@ -6,6 +6,7 @@ import {
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { passTime } from './simulated-time-fixture.mjs'
 
 it.each([
   {
@@ -26,7 +27,7 @@ it.each([
     transferMessage: 'L’objet va rejoindre l’autre héros.',
     timeoutMessage: 'Transfert non confirmé. Réessaie.',
   },
-])('swaps and transfers artifacts in $language', (scenario) => {
+])('swaps and transfers artifacts in $language', async (scenario) => {
   const state = heroExchangeState({
     heroes: [
       {
@@ -66,10 +67,8 @@ it.each([
       },
     ],
   })
-  const { select, slot, click, command } = mountExchange(
-    state,
-    scenario.language,
-  )
+  const menu = mountExchange(state, scenario.language)
+  const { select, slot, click, command } = menu
 
   expect(select('.exchange-summary').textContent).toContain(scenario.chooseItem)
   slot(0, 999).click()
@@ -86,7 +85,7 @@ it.each([
   )
   click('[data-exchange-confirm]')
   expect(command).toHaveBeenCalledWith(92, 0, 999, 19, 30, -1)
-  vi.advanceTimersByTime(8000)
+  await passTime(8000)
   expect(select('.exchange-summary').textContent).toContain(
     scenario.timeoutMessage,
   )

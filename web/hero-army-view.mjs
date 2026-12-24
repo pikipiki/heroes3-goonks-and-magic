@@ -24,8 +24,8 @@ function createSplitEditor(panel, { splitAmount }) {
   renderMarkup(
     editor,
     `<button type="button" data-hero-split-delta="-1" aria-label="${translated('Decrease quantity', 'Diminuer la quantité')}">−</button>
-  <input type="number" id="hero-army-split-num" aria-label="${translated('Split quantity', 'Quantité à scinder')}" min="1" value="${splitAmount}">
-  <button type="button" data-hero-split-delta="1" aria-label="${translated('Increase quantity', 'Augmenter la quantité')}">+</button>`,
+    <input type="number" id="hero-army-split-num" aria-label="${translated('Split quantity', 'Quantité à scinder')}" min="1" value="${splitAmount}">
+    <button type="button" data-hero-split-delta="1" aria-label="${translated('Increase quantity', 'Augmenter la quantité')}">+</button>`,
   )
   return editor
 }
