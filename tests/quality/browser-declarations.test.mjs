@@ -13,12 +13,18 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 
 const root = resolve(import.meta.dirname, '../..')
 const sources = join(root, 'src/browser')
-const recorded = JSON.parse(
-  readFileSync(
-    join(root, 'tests/fixtures/browser-declarations/native-battle.json'),
-    'utf8',
-  ),
-)
+const readBattles = (name) =>
+  JSON.parse(
+    readFileSync(
+      join(root, 'tests/fixtures/browser-declarations', `${name}.json`),
+      'utf8',
+    ),
+  )
+const recorded = readBattles('native-battle')
+const recordedStates = [
+  ...recorded.states,
+  ...readBattles('native-battle-units').states,
+]
 const catalogues = {
   'campaign-media-data': ['campaignMedia'],
   'campaign-movie-data': ['campaignMovieMedia'],
@@ -72,7 +78,7 @@ export const sample: typeof declared.${key} = ${JSON.stringify(data[key])}
 
 const engineSample = `import type { SpriteBounds } from '${sources}/battle-sprite-bounds.mjs'
 import type { BattleState } from '${sources}/battle-state.mjs'
-const states = ${JSON.stringify(recorded.states)}
+const states = ${JSON.stringify(recordedStates)}
 export const battles: readonly BattleState[] = states
 export const bounds: readonly SpriteBounds[] = ${JSON.stringify(recorded.bounds)}
 `
@@ -158,7 +164,8 @@ it('describes the battles published by the native engine', () => {
 })
 
 it('declares only battle fields that the native engine publishes', () => {
-  const { states, bounds } = recorded
+  const { bounds } = recorded
+  const states = recordedStates
   const publishers = {
     BattleState: states,
     BattleCell: states.flatMap(({ battleCells }) => battleCells),
@@ -175,7 +182,6 @@ it('declares only battle fields that the native engine publishes', () => {
     'BattleUnit.attackLosses',
     'BattleUnit.spellEstimate',
     'BattleUnit.countBounds',
-    'ActiveBattleUnit.name',
     'ActiveBattleUnit.canHealOrBuff',
   ])
   expect(declaredFields('battle-sprite-bounds', 'SpriteBounds')).toEqual(

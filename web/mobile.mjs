@@ -7,20 +7,22 @@ import {watchState} from './engine/engine-state.mjs';
 import {createConstructionWait,createDifficultyWait,createFactionWait,createHeroMoveWait,createRecruitmentWait,finishedBuilding,troopCount} from './screen-orders.mjs';
 import {orderCodes} from './engine/order-codes.mjs';
 import {checkBattleState} from './engine/state-check.mjs';
-import {buttonContentMarkup} from './ui/primitives.mjs';
+import {buttonContentMarkup,escapeUI as escape} from './ui/primitives.mjs';
 import {createRootSize} from './root-size.mjs';
 import {createSceneControls} from './scene-controls.mjs';
-import {paintEnemyLosses,enemyLossDescription} from './ui/battle-losses.mjs';
+import {paintEnemyLosses} from './ui/battle-losses.mjs';
 import {createPanelMount,createUIElement,requestMaterialConfirmation,requestMaterialNotice} from './ui/material-components.mjs';
 import {createLoadingState} from './loading-state.mjs';
 import {useNavigation,placeMithrilAction,useKingdomChrome,renderMarkup,setClickHandler} from './ui/material-components.mjs';
-import {splitButtonMarkup} from './ui/split-button.mjs';
+import {createBattlePanel} from './battle-panel.mjs';
+import {isSelectedUnit} from './battle-shown-unit.mjs';
+import {chooseTarget,targetPickerMarkup} from './battle-target-picker.mjs';
 import{townActionIcon,townWarMachineIcon,warmTownActionIcons}from'./town-action-icons.mjs';
 import {canInspectBattle,inspectionUnits,battleInspectionMarkup} from './battle-inspection.mjs';
 import {mapTwoClicks} from './map-click-preferences.mjs';
 import {createCaveBuilder} from './cave-builder.mjs';
 import {defaultBattleView,battleOneClick} from './battle-preferences.mjs';
-import {siegeTargets,siegePickerTargets,paintSiegeTargets} from './battle-siege.mjs';
+import {paintSiegeTargets} from './battle-siege.mjs';
 import {createBattleResult} from './battle-result.mjs';
 import {contextualBattleAction} from './battle-action.mjs';
 import {paintVerticalBattle,resetVerticalBattle} from './battle-vertical.mjs';
@@ -82,7 +84,6 @@ import {installAutosave} from './autosave.mjs';
 import {fitRegion,fitTown,scenePoint,mapDrag,battleHex} from './mobile-layout.mjs';
 import {isMobileLayout} from './mobile-render.mjs';
 isMobileLayout();
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const homeMenu = '<h1>Le royaume des Goonks</h1><p>Une aventure au bout des doigts.<br>Explore, construis et mène tes peluches au combat.</p><button class="primary" data-action="'+orderCodes.openNewGame+'">Nouvelle aventure</button><button data-action="'+orderCodes.openSavedGames+'">Charger une partie</button><button data-action="'+orderCodes.openCampaigns+'">Mode campagne</button>';
 // Decode the magic-book shortcut while the game starts, before the town opens.
 const spellShortcut=new Image();spellShortcut.src=new URL('./h3-theme/commander/magic.svg',import.meta.url).href;spellShortcut.decode?.().catch(()=>{});
@@ -144,6 +145,7 @@ function mount(){
  const lobbyChoices=createLobbyChoices({menu,getState:()=>state,isScenarioPending:()=>!!requestedMapName});
  const battleControls=protectBattleControls(root);
  let pendingAuto=null,deletingSoloAutosave=false;
+ const battlePanelView=createBattlePanel({panel:battlePanel,team:battleTeamActions,scene,selection:battleSelection,subtitle:unitSub,subtitleMount:unitSubMount,stats:unitStats,statsMount:unitStatsMount});
  let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,region,lastFrame=0,selectedPoint=null,gesture=null,initialDistance=0,sheetKind='',armySelection=null,armySignature='',armyReceipt=null,armyFocus=null,splitAmount=0,pointers=new Map(),previousFocus,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,townWhole=false,townPortraitEnabled=true,detailReturn='';
  const effectiveBattle=()=>pendingAuto===true?{...state,autoCombat:true}:state;
  const feedback=createActionFeedback(root);
@@ -288,7 +290,11 @@ function mount(){
   if(m==='dialog'&&state.dialogKind==='commander'&&dialogPresentation.classic)items.push(btn('Mobile view','commander-mobile'));
   if(m==='online-lobby'&&onlineLobby.classic)(items ||= []).push(btn(fr?'Vue mobile':'Mobile view','online-mobile'));
   if(['menu','lobby','load','campaign','spellbook','mage-guild','connecting','online-login'].includes(m))items=[];
-  if(m==='battle'&&battleTargetPicker){const guidance=battleGuidance(effectiveBattle());const targets=siegePickerTargets(state,(state.battleUnits||[]).filter(u=>state.spellTargeting||(battleTab==='allies'?!u.enemy:u.enemy)),{allies:battleTab==='allies'});const picked=(selectedPoint&&targets.find(u=>Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16))||targets.find(u=>!guidance.invalidSpellTargets.includes(u))||targets[0]||null;if(picked&&(!selectedPoint||Math.hypot(picked.x-selectedPoint.x,picked.y-selectedPoint.y)>=16))previewBattleTarget(picked);const canConfirm=!!picked&&!guidance.invalidSpellTargets.includes(picked);const actionLabel=fr?(state.spellTargeting?'Lancer':picked?.enemy?'Attaquer':'Cibler'):(state.spellTargeting?'Cast':picked?.enemy?'Attack':'Target');const pickedIndex=picked?targets.indexOf(picked)+1:0;const dmgMin=picked?.damageMin??picked?.minDamage,dmgMax=picked?.damageMax??picked?.maxDamage,dmgText=dmgMin!==undefined?(dmgMin===dmgMax||dmgMax===undefined?`${dmgMin}`:`${dmgMin}–${dmgMax}`):'—';const pickedStats=picked&&!picked.siege&&picked.attack!==undefined?`⚔️ ${picked.attack} 🛡️ ${picked.defense} 💥 ${dmgText} 💨 ${picked.speed}`:'';const pickedBadge=picked?battleTargetBadge(picked,guidance):'';const confirmHtml=picked?`${picked.siege?'<span class="siege-target-icon" aria-hidden="true">◎</span>':`<canvas class="target-split-art" width="90" height="90" data-unit-preview="${picked.x},${picked.y}" aria-hidden="true"></canvas>`}<span class="target-split-copy"><strong>${actionLabel} · ${pickedIndex}. ${escape(picked.name)} ${picked.siege?'':'× '+picked.count}</strong>${pickedStats?`<small class="target-split-stats">${pickedStats}</small>`:''}${pickedBadge}</span>`:`<span>${fr?'Aucune cible':'No target'}</span>`;const options=targets.map((u,index)=>{const badge=battleTargetBadge(u,guidance).replace(/<[^>]+>/g,'').trim();const countText=u.siege?(fr?'Rempart':'Wall'):'× '+u.count;return {value:`${u.x},${u.y}`,label:`${index+1}. ${u.name} ${countText}${badge?' · '+badge:''}`,selected:picked===u,disabled:guidance.invalidSpellTargets.includes(u)};});items=['<div class="target-picker-head">'+btn('Enemies','battle-enemies')+btn('Allies','battle-allies')+btn('Back','target-picker-back')+'</div>'+splitButtonMarkup({className:'target-picker-split',confirmHtml,confirmAttributes:'data-ui="target-picker-confirm"',selectAttributes:'data-target-select',menuLabel:fr?'Choisir la cible':'Choose target',options,disabled:!canConfirm})];}
+  if(m==='battle'&&battleTargetPicker){
+   const guidance=battleGuidance(effectiveBattle()),choice=chooseTarget(state,guidance,battleTab,selectedPoint);
+   if(choice.picked&&!isSelectedUnit(choice.picked,selectedPoint))previewBattleTarget(choice.picked);
+   items=[targetPickerMarkup({...choice,guidance,casting:!!state.spellTargeting,french:fr,button:btn})];
+  }
   const heroScroll=nav.querySelector('.hero-movement-list')?.scrollLeft||0;
   const html=items.join(''),layout=rootSize.width>rootSize.height&&rootSize.height<600?'compact':'regular';if(navHTML!==html||nav.dataset.uiLayout!==layout){renderMarkup(nav,html,{stable:true});navHTML=html;nav.dataset.uiLayout=layout;if(battleTargetPicker){for(const b of nav.querySelectorAll('.target-picker-head button'))b.setAttribute('aria-pressed',String(b.dataset.ui==='battle-'+battleTab));}
   }placeMithrilAction(root);useNavigation(nav);useKingdomChrome(root);const presentationBack=nav.querySelector('[data-ui=presentation-back]');if(presentationBack&&!presentationBack.dataset.directPress)bindPress(presentationBack,()=>command(orderCodes.closeCreature));feedback.paint();const heroList=nav.querySelector('.hero-movement-list');if(heroList)heroList.scrollLeft=heroScroll;paintHeroMovement();
@@ -522,71 +528,10 @@ function mount(){
  }
  for(const input of amountBox.querySelectorAll('input'))input.addEventListener('input',()=>{const value=Number(input.value);if(Number.isInteger(value)&&value>=0&&value<=state.recruitMaximum){for(const other of amountBox.querySelectorAll('input'))if(other!==input)other.value=value;command(orderCodes.setRecruitAmount,value);}});
  function renderBattlePanel(){
-  const fr=getLanguage()==='fr';
-  const inBattle=state.mode==='battle',showBattlePanel=inBattle&&!battleTargetPicker;battlePanelMount.toggle(showBattlePanel);if(showBattlePanel)syncBattleSelection();const panel=battlePanel,team=battleTeamActions;
-  if(!inBattle){
-   const sceneLabel=fr?'Scène de jeu tactile':'Touch game scene';
-   if(scene.getAttribute('aria-label')!==sceneLabel)scene.setAttribute('aria-label',sceneLabel);
-   return;
-  }
-  const teamCap=battleTeamCapabilities(state),auto=team.querySelector('[data-ui=battle-auto]');team.querySelector('[data-ui=battle-retreat]').disabled=!teamCap.retreat||pendingAuto!==null||!!spellRecovery.pending;auto.disabled=!teamCap.auto||pendingAuto!==null||!!spellRecovery.pending;auto.setAttribute('aria-pressed',String(!!state.autoCombat));auto.setAttribute('aria-busy',String(pendingAuto!==null||spellRecovery.pending?.action===orderCodes.setAutoCombat));auto.setAttribute('aria-label',state.autoCombat?(fr?'Arrêter l’autocombat':'Stop auto combat'):(fr?'Activer l’autocombat':'Start auto combat'));auto.textContent=spellRecovery.pending?.action===orderCodes.setAutoCombat||pendingAuto!==null?'…':state.autoCombat?'■':'▶';
-  const cap=battleCapabilities(effectiveBattle()),guidance=battleGuidance(effectiveBattle()),range=guidance.ready?guidance.cells.length+' case'+(guidance.cells.length===1?'':'s')+' accessible'+(guidance.cells.length===1?'':'s')+'. ':'',target=(state.battleUnits||[]).find(u=>selectedPoint&&Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16),shown=target||state.activeUnit;
-  const cardKey=[shown?.stackId,shown?.id,shown?.name,state.autoCombat,cap.tactics].join(':');if(panel._cardKey!==cardKey){panel._cardKey=cardKey;panel.scrollTop=0;panel.scrollLeft=0;}
-  const unitData=(state.battleUnits||[]).find(u=>shown?.stackId!==undefined?u.stackId===shown.stackId:shown?.id!==undefined&&u.id===shown.id&&!u.enemy)||shown?.creature||shown;
-  const inspect=panel.querySelector('[data-ui=battle-inspect-current]');
-  inspect.disabled=!canInspectBattle(state)||!Number.isInteger(unitData?.stackId);inspect.dataset.inspectStack=String(unitData?.stackId??-1);inspect.setAttribute('aria-label',unitData?.name?(fr?'Voir la fiche de ':'View details: ')+unitData.name:fr?'Voir la fiche':'View details');
-  const atk=unitData?.attack??shown?.attack;
-  const def=unitData?.defense??shown?.defense;
-  const minDmg=unitData?.damageMin??unitData?.minDamage;
-  const maxDmg=unitData?.damageMax??unitData?.maxDamage;
-  const dmg=(minDmg!==undefined&&maxDmg!==undefined)?(minDmg===maxDmg?String(minDmg):`${minDmg}-${maxDmg}`):(unitData?.damage!==undefined?String(unitData.damage):null);
-  const spd=unitData?.speed??shown?.speed;
-  const curHp=unitData?.currentHealth??unitData?.health;
-  const maxHp=unitData?.maximumHealth??unitData?.health??curHp;
-  const hpLabel=fr?'PV':'HP',hpStr=curHp?`${curHp}/${maxHp} ${hpLabel}`:(unitData?.health?`${unitData.health} ${hpLabel}`:'');
-  const countStr=shown?.count?`× ${shown.count}`:'';
-  const subText=cap.tactics?(hpStr||''):shown?(countStr+(hpStr?(countStr?' · ':'')+hpStr:'')):'' ;
-  unitSub.textContent=subText;
-  unitSubMount.toggle(!!subText);
-  const isCommander=shown?.commander===true;
-  const displayName=shown?(isCommander?`👑 ${shown.name||(fr?'Commandant':'Commander')}`:shown.name):'';
-  panel.querySelector('.battle-turn').textContent=state.autoCombat?(fr?'Autocombat':'Auto combat'):cap.tactics?(shown?(fr?'À placer · ':'To place · ')+displayName:(fr?'Placement des troupes':'Placing army')):displayName||((state.round??0)>0?(fr?'Combat en cours':'Battle in progress'):(fr?'Préparation du combat':'Combat preparation'));
-  const hasStats=!!shown&&atk!==undefined&&def!==undefined;
-  unitStatsMount.toggle(hasStats);
-  if(hasStats){
-    const statsHtml=`<span class="battle-stat-pill" title="${fr?'Attaque':'Attack'}">⚔️ ${atk}</span><span class="battle-stat-pill" title="${fr?'Défense':'Defense'}">🛡️ ${def}</span><span class="battle-stat-pill" title="${fr?'Dégâts':'Damage'}">💥 ${dmg??'—'}</span><span class="battle-stat-pill" title="${fr?'Vitesse':'Speed'}">💨 ${spd??'—'}</span>`;
-    if(unitStats._sourceMarkup!==statsHtml){unitStats._sourceMarkup=statsHtml;renderMarkup(unitStats,statsHtml);}
-  }
-  let effectsLine=panel.querySelector('.battle-spell-effects');
-  const effectsText=state.autoCombat?'':(unitData?.spellEffects||[]).map(effect=>`${effect.name} · ${effect.turns<=0?'permanent':`${effect.turns} ${fr?'tours':'rounds'}`}`).join(' • ');
-  if(!effectsText)effectsLine?.remove();
-  else{
-   if(!effectsLine){effectsLine=document.createElement('p');effectsLine.className='battle-spell-effects';panel.querySelector('.battle-panel-card').append(effectsLine);}
-   if(effectsLine.textContent!==effectsText)effectsLine.textContent=effectsText;
-  }
-  const shotHint=guidance.shotTargets.length?'Viseur bleu : touche l’ennemi pour tirer. ':'';
-  const meleeHint=guidance.meleeTargets?.length?'Épées dorées : ennemis à portée de frappe. ':'';
-  const healHint=guidance.beneficialTargets?.length?'Croix verte : alliés pouvant recevoir un soin ou sort bénéfique. ':'';
-  const spellSides=[];
-  if(guidance.spellTargets.some(u=>!u.enemy)||guidance.beneficialTargets?.length)spellSides.push('+ Alliés');
-  if(guidance.spellTargets.some(u=>u.enemy))spellSides.push('◇ Ennemis');
-  const spellHint=(state.selectedSpell||'Spell')+' · '+(spellSides.length?spellSides.join(' · '):
-   (state.battleCells||[]).every(c=>c.spellTarget===false)?'No valid target.':'Choose a valid target, then confirm.');
-  const spellLegend=fr?' · Touche une cible valide pour lancer · + Allié · ◇ Ennemi · ⊘ Impossible':' · Tap a valid target to cast · + Ally · ◇ Enemy · ⊘ Invalid';
-  battleSelection.textContent=siegeTargets(state).length?(state.activeUnit?.key==='core:catapult'?(getLanguage()==='fr'?'Choisis une section de rempart marquée en rouge, puis confirme le tir.':'Choose a red wall target, then confirm the shot.'):(getLanguage()==='fr'?'Choisis un ennemi ou un rempart marqué en rouge, puis confirme.':'Choose an enemy or a red wall target, then confirm.')):pendingAuto===true&&!state.autoCombat?'Autocombat dès que ta troupe peut jouer.':spellRecovery.pending?'Cancelling spell…':state.spellTargeting?spellHint+spellLegend :state.autoCombat?'L’ordinateur joue pour ton équipe. Arrête l’auto en haut pour reprendre la main.':state.manualControl===false?(fr?'Autocombat arrêté · Attente de ton prochain tour…':'Autocombat stopped · Waiting for your next turn…'):cap.tactics?(cap.endTactics?range+'Touche une case dorée, puis « Placer ». La troupe reste sélectionnée.':'Placement en cours de validation ou de préparation…'):!cap.combatReady?'Tour '+(state.round??1)+' · Animation ou tour adverse…':target?.enemy?(guidance.shotTargets.includes(target)?'Double touche l’ennemi pour tirer.':state.activeUnit?.shooter?'Melee attack · Target cannot be shot from here.':'Melee attack · Confirm to strike.'):selectedPoint&&battleMove?'Trajet affiché · Touche à nouveau la même case pour marcher.':shotHint+meleeHint+healHint+'Tour '+state.round+' · '+range+(battleOneClick()?'Touche une case accessible pour y déplacer la troupe.':'Touche une case dorée pour voir le trajet, puis retouche-la pour marcher.')+(state.heroSpellCastLimitReached?' Hero magic returns next round.':'');
-  
-  const description=guidance.ready?`Créature active : ${guidance.actor.name} × ${guidance.actor.count}. ${guidance.cells.length} cases accessibles. ${shotHint}${meleeHint}${healHint}`.trim():state.spellTargeting?spellHint:'Champ de bataille';const accessibleDescription=[description,enemyLossDescription(effectiveBattle())].filter(Boolean).join('. ');if(scene.getAttribute('aria-label')!==accessibleDescription)scene.setAttribute('aria-label',accessibleDescription);
- }
- function battleTargetBadge(unit,guidance){
-  const fr=getLanguage()==='fr';
-  if(guidance.invalidSpellTargets.includes(unit))return fr?'<small>⊘ Sort impossible</small>':'<small>⊘ Cannot target</small>';
-  if(guidance.spellTargets.includes(unit))return unit.enemy
-   ?(fr?'<small class="spell-enemy-indicator">◇ Sort · Ennemi</small>':'<small class="spell-enemy-indicator">◇ Spell · Enemy</small>')
-   :(fr?'<small class="spell-ally-indicator">+ Sort · Allié</small>':'<small class="spell-ally-indicator">+ Spell · Ally</small>');
-  if(guidance.beneficialTargets?.includes(unit))return fr?'<small class="spell-ally-indicator">+ Soin / Bénéfique</small>':'<small class="spell-ally-indicator">+ Heal / Buff</small>';
-  if(guidance.shotTargets.includes(unit))return fr?'<small class="ranged-indicator">◎ Tir sans déplacement</small>':'<small class="ranged-indicator">◎ Shoot without moving</small>';
-  if(guidance.meleeTargets?.includes(unit))return fr?'<small class="melee-indicator">⚔ À portée d’épée</small>':'<small class="melee-indicator">⚔ Within sword range</small>';
-  return '';
+  const french=getLanguage()==='fr',inBattle=state.mode==='battle',visible=inBattle&&!battleTargetPicker;
+  battlePanelMount.toggle(visible);if(visible)syncBattleSelection();
+  if(!inBattle){battlePanelView.leave(french);return;}
+  battlePanelView.render({state,effective:effectiveBattle(),selected:selectedPoint,moving:battleMove,oneClick:battleOneClick(),french,pendingAuto,pendingSpell:spellRecovery.pending});
  }
  function previewBattleTarget(target){
   selectedPoint={x:target.x,y:target.y};focus={x:target.x,y:target.y};battleMove=false;pointer(selectedPoint,0);

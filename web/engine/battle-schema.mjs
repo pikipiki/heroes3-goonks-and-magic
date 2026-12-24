@@ -25,15 +25,25 @@ export const cellSchema = object({
   wallPart: amount,
   wallState: amount,
 })
-const unitShape = {
-  ...pointShape,
+const statsShape = {
   id: amount,
   stackId: amount,
-  enemy: flag,
-  occupied: exactOptional(array(number())),
   name: text,
   count: amount,
   health: amount,
+  attack: amount,
+  defense: amount,
+  damageMin: amount,
+  damageMax: amount,
+  speed: amount,
+}
+export const spellEffectSchema = object({ name: string(), turns: number() })
+const unitShape = {
+  ...pointShape,
+  ...statsShape,
+  enemy: flag,
+  occupied: exactOptional(array(number())),
+  spellEffects: exactOptional(array(spellEffectSchema)),
   currentHealth: amount,
   maximumHealth: amount,
   canShootAt: flag,
@@ -63,9 +73,10 @@ export const cameraSchema = object({
   previewPath: exactOptional(array(pointSchema)),
 })
 export const activeUnitSchema = object({
-  id: amount,
-  name: text,
+  ...statsShape,
   key: text,
+  commander: flag,
+  shooter: flag,
   controlled: flag,
   canHealOrBuff: flag,
   abilities: exactOptional(array(string())),
@@ -93,6 +104,7 @@ export const battleSchema = object({
   activeUnit: exactOptional(activeUnitSchema),
   selectedSpell: text,
   selectedSpellId: amount,
+  heroSpellCastLimitReached: flag,
   creatureCanCast: flag,
   creatureSpellName: text,
   creatureSpellTargeting: flag,

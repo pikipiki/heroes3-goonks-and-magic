@@ -1656,3 +1656,12 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Parcours hors ligne :** l’exécution 51646803744 a échoué parce qu’une page n’a pas fini de s’ouvrir en 30 secondes sous WebKit. Le même essai réussit 113 fois sur 113 en local. La partie est relancée sans modifier le test.
 - **Reste :** l’aide au combat, la liste de l’armée, le salon, le dessin de la scène et les boutons.
 - **Prochaine action :** sortir le choix d’une cible de combat, puis le panneau de combat.
+
+### Découpage de `mobile.mjs`, deuxième lot, 24 décembre 2026
+
+- **Delta :** le panneau de combat et le choix d’une cible quittent `mobile.mjs`, qui passe de 91 à 81 Ko. `battle-shown-unit` décrit la troupe affichée, `battle-instruction` écrit la consigne, `battle-panel` met la page à jour et `battle-target-picker` prépare les cibles. Les trois premiers ne contiennent aucun HTML en texte.
+- **Contrat :** le schéma du combat décrit aussi l’attaque, la défense, les dégâts, la vitesse, le commandant et les effets de sort. Un second relevé du moteur 0.4.331 le prouve. Les champs `minDamage`, `maxDamage`, `damage` et `creature`, que le moteur n’envoie jamais, ne sont plus lus.
+- **Validations :** 90 000 comparaisons identiques avec l’ancien code, quatre modules couverts à 100 %.
+- **Reste :** les boutons du bas, la liste de l’armée, le salon, les gestes et le dessin de la scène.
+- **Prochaine action :** corriger les deux échecs du contrôle 51650464725 sur la branche de la porte, puis réunir les branches.
+

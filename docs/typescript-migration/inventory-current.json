@@ -1419,6 +1419,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-instruction.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-shown-unit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-shown-unit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-phase.mts": {
     "control": "emitted",
     "evidence": "tests/battle-phase.test.mjs",
@@ -1449,6 +1461,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-shown-unit.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-shown-unit.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-siege-gate.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-siege.test.mjs",
@@ -1464,6 +1482,12 @@
   "src/browser/battle-target-marks.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-guidance.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-target-picker.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-shown-unit.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3635,6 +3659,11 @@
     "role": "active_test"
   },
   "tests/quality/battle-schema.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-shown-unit.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -6898,6 +6927,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-instruction.mjs": {
+    "evidence": "src/browser/battle-instruction.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-panel.mjs": {
+    "evidence": "src/browser/battle-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-phase.mjs": {
     "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6923,6 +6962,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/battle-shown-unit.mjs": {
+    "evidence": "src/browser/battle-shown-unit.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/battle-siege-gate.mjs": {
     "evidence": "src/browser/battle-siege-gate.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6935,6 +6979,11 @@
   },
   "web/battle-target-marks.mjs": {
     "evidence": "src/browser/battle-target-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/battle-target-picker.mjs": {
+    "evidence": "src/browser/battle-target-picker.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

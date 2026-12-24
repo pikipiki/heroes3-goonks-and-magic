@@ -1,0 +1,149 @@
+{
+  "engine": "0.4.331",
+  "states": [
+    {
+      "mode": "battle",
+      "round": 1,
+      "canAct": true,
+      "manualControl": true,
+      "autoCombat": false,
+      "canAutoCombat": true,
+      "canQueueAutoCombat": false,
+      "tacticsMode": false,
+      "canEndTactics": false,
+      "canUseMagic": true,
+      "canRetreat": true,
+      "spellTargeting": false,
+      "activeStack": 1,
+      "creatureCanCast": false,
+      "creatureSpellTargeting": false,
+      "heroSpellCastLimitReached": true,
+      "focus": {
+        "x": 124,
+        "y": 238
+      },
+      "activeUnit": {
+        "id": 328,
+        "stackId": 1,
+        "name": "Baba Yaga",
+        "count": 50,
+        "health": 1000,
+        "attack": 0,
+        "defense": 0,
+        "damageMin": 1,
+        "damageMax": 1,
+        "speed": 100,
+        "key": "tum-era:eraCreature316",
+        "commander": false,
+        "shooter": true,
+        "controlled": true
+      },
+      "battleUnits": [
+        {
+          "x": 432,
+          "y": 322,
+          "id": 296,
+          "stackId": 7,
+          "name": "Lilim",
+          "count": 5,
+          "health": 1000000,
+          "attack": 0,
+          "defense": 0,
+          "damageMin": 10,
+          "damageMax": 10,
+          "speed": 1,
+          "enemy": true,
+          "occupied": [
+            94
+          ],
+          "spellEffects": [
+            {
+              "name": "Forgetfulness",
+              "turns": 50
+            }
+          ],
+          "key": "tum-era:eraCreature281",
+          "currentHealth": 999950,
+          "maximumHealth": 1000000,
+          "canShootAt": true,
+          "canMeleeAt": true
+        },
+        {
+          "x": 102,
+          "y": 448,
+          "id": 240,
+          "stackId": 13,
+          "name": "Paladin",
+          "count": 1,
+          "health": 40,
+          "attack": 6,
+          "defense": 6,
+          "damageMin": 6,
+          "damageMax": 12,
+          "speed": 5,
+          "enemy": false,
+          "occupied": [
+            137
+          ],
+          "spellEffects": [],
+          "key": "wake-of-gods.commanders:paladin1",
+          "currentHealth": 40,
+          "maximumHealth": 40,
+          "canShootAt": false,
+          "canMeleeAt": true
+        },
+        {
+          "x": 124,
+          "y": 154,
+          "id": 328,
+          "stackId": 0,
+          "name": "Baba Yaga",
+          "count": 50,
+          "health": 1000,
+          "attack": 0,
+          "defense": 0,
+          "damageMin": 1,
+          "damageMax": 1,
+          "speed": 100,
+          "enemy": false,
+          "occupied": [
+            19,
+            18
+          ],
+          "spellEffects": [],
+          "key": "tum-era:eraCreature316",
+          "currentHealth": 975,
+          "maximumHealth": 1000,
+          "canShootAt": false,
+          "canMeleeAt": true
+        }
+      ],
+      "battleCells": [
+        {
+          "actionLabel": "Move",
+          "hex": 1,
+          "kind": 0,
+          "reachable": false,
+          "x": 102,
+          "y": 112
+        },
+        {
+          "actionLabel": "Move",
+          "hex": 2,
+          "kind": 0,
+          "reachable": true,
+          "x": 146,
+          "y": 112
+        },
+        {
+          "actionLabel": "Move",
+          "hex": 3,
+          "kind": 0,
+          "reachable": true,
+          "x": 190,
+          "y": 112
+        }
+      ]
+    }
+  ]
+}
