@@ -1283,3 +1283,4 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations :** 203 contrôles identiques à `0561a1d3`. Couverture de 100 %, types et lint complets verts. Voir [P04-v](P04-v-2026-12-24.md).
 - **Reste :** deux empreintes à lier après revue, contrôle complet GitHub, vrai moteur et iPhone. Le nombre de modules couverts attendu est 443 sur cette branche, à recompter à la réunion.
 - **Prochaine action :** relire `quality/agent-lot16-20261224` et la réunir, puis lancer le contrôle complet avec `source127`.
+- **Complément :** la suite d’actions du recrutement est enrichie, toujours 203 contrôles identiques. L’ordre « sélection retirée, puis erreur » après fermeture est vérifié sur les deux versions.

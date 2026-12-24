@@ -1,7 +1,7 @@
 import { createClock, stubGlobals } from './virtual-clock.mjs'
 
 const names = ['Imp & <b>', 'Pikeman', '"Archer"', null, undefined]
-const amounts = [undefined, 0, 1, 1, 2, 5, 5, 12]
+const amounts = [undefined, 0, 1, 1, 2, 5, 5, 12, -1]
 
 export const createUnit = ({ next, pick }, unitId, level, rank) => ({
   id: unitId,
@@ -10,7 +10,7 @@ export const createUnit = ({ next, pick }, unitId, level, rank) => ({
   name: pick(names),
   built: pick([true, true, false, undefined]),
   count: pick(amounts),
-  cost: pick([[0, 100], [0, 100], [2, 0, 50], [], undefined]),
+  cost: pick([[0, 100], [0, 100], [2, 0, 50], [0, 1], [], undefined]),
   requiredBuildingId: pick([30, 30, 31, undefined]),
 })
 
@@ -21,7 +21,12 @@ function createFamilies(random) {
     label: pick([undefined, '', '{Fire} & <i>']),
     count: pick(amounts),
     variants: Array.from({ length: 1 + next(3) }, (_unit, rank) =>
-      createUnit(random, 10 * level + rank + 1, level, pick([rank, 7])),
+      createUnit(
+        random,
+        10 * level + rank + 1,
+        level,
+        pick([rank, rank, 3 + next(5)]),
+      ),
     ),
   }))
 }
@@ -146,7 +151,7 @@ export const createScreen = ({ pick }) => ({
     { width: 390, height: 844 },
     { width: 844, height: 390 },
   ]),
-  height: pick([400, 700, 300, 0]),
+  height: pick([400, 700, 300, 120, 0]),
   row: pick([50, 0]),
   style: pick([
     { rowGap: '8px', paddingTop: '4px', paddingBottom: '6px' },

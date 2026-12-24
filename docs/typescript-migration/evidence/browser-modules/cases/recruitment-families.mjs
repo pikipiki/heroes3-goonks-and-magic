@@ -17,6 +17,13 @@ import {
 import { settleScreen } from '../screen-play.mjs'
 import { withoutFocusRing } from '../steady-screen.mjs'
 
+const statTitles = [
+  ...['Attack', 'Defense', 'Damage', 'Health', 'Speed', 'Other'],
+  ...['Attaque', 'Défense', 'Dégâts', 'Points de vie', 'Vitesse'],
+]
+  .map((title) => `<dt>${title}</dt>`)
+  .join('')
+
 function playerSteps({ next, pick }, stage, pass) {
   const anyOf = (selector) => {
     const found = [...stage.querySelectorAll(selector)]
@@ -72,11 +79,25 @@ function playerSteps({ next, pick }, stage, pass) {
 function hallSteps(random, { stage, hall, panel, screen, engine, journal }) {
   const { next, pick } = random
   const { update } = engine
+  const replace = (state) => {
+    const canvas = stage.querySelector('canvas')
+    update(state)
+    journal.push(['old canvas', canvas?.width, canvas?.height])
+  }
+  const scrollThenReturn = () => {
+    const list = stage.querySelector('.hall-families')
+    if (!list) return
+    list.scrollTop = pick([60, 130])
+    if (next(4)) send(list, 'scroll')
+    panel.innerHTML = ''
+    update(structuredClone(engine.state))
+  }
   return [
     () => update(structuredClone(engine.state)),
     () => update(changeState(random, engine.state)),
     () => update(changeState(random, engine.state)),
-    () => update(createState(random)),
+    () => replace(createState(random)),
+    scrollThenReturn,
     () => {
       speak(random)
       update(structuredClone(engine.state))
@@ -136,7 +157,7 @@ async function playHall(module, random, stage, journal) {
       prices: (unit, amount, types) =>
         `<span>${(unit.cost ?? []).map((cost) => cost * amount)} ${types}</span>`,
       stats: ({ level }) =>
-        `<dl><dt>Attack</dt><dd>${level}<span class="ui-stat-full">full</span></dd><dt>Points de vie</dt><dd>1</dd><dt>Other</dt><dt>Vitesse</dt></dl>`,
+        `<dl><dt>Attack</dt><dd>${level}<span class="ui-stat-full">full</span></dd>${statTitles}</dl>`,
       ...(next(5)
         ? { openBuildings: (...request) => journal.push(['open', ...request]) }
         : { openBuildings: pick([null, undefined]) }),
