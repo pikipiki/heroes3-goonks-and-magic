@@ -1588,6 +1588,13 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** `source127`, le contrôle complet GitHub, puis l’iPhone simulé, qui attend une machine Mac libre chez GitHub.
 - **Prochaine action :** lancer le contrôle complet sur une branche `qualify/`.
 
+### Fuite pendant l’annulation d’un sort, 24 décembre 2026
+
+- **Delta :** un test vérifie que la fuite demandée pendant la visée d’un sort attend l’accord du moteur. La mesure du [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51642871910) signalait ce cas non testé dans `spell-targeting`, réécrit pour respecter la règle du ternaire à un niveau.
+- **Validations :** 51 instructions sur 51 et 47 branches sur 47 dans ce fichier. 360 tests verts parmi ceux du combat, des sorts et du mobile.
+- **Reste :** relancer le contrôle complet, puis publier.
+- **Prochaine action :** lire le nouveau contrôle de `qualify/lot-20-20261224`.
+
 ### Ordres nommés du moteur, 24 décembre 2026
 
 - **Delta :** `src/browser/engine/` contient la table des numéros et les ordres nommés, rangés par armée, combat, partie, héros et ville. 47 modules TypeScript l’utilisent, ainsi que `mobile.mjs`. Les valeurs en dur de `src` passent de 949 à moins de 860. ESLint refuse un numéro comme premier argument d’un ordre. Seule exception, `troop-deployment.mjs` et son ordre 110, jusqu’à sa conversion.
