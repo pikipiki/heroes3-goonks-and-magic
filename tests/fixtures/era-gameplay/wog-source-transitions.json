@@ -915,8 +915,9 @@
     ]
   },
   "web/ui/accordion.mjs": {
-    "current": "0a4e76ad21891c721f40d17e00f63b605ccbdd74ed1cf97e6ead47fdee3c4e22",
+    "current": "ae4d6f3a9d44b00da0514c8dd2b11a7e3955772b04bc850aa51e86bd7f98b5e5",
     "previous": [
+      "0a4e76ad21891c721f40d17e00f63b605ccbdd74ed1cf97e6ead47fdee3c4e22",
       "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d"
     ]
   },

@@ -1227,7 +1227,19 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/accordion.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/action-tile.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/battle-last-spell.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-widgets.dom.test.mjs",
     "owner": "frontend",
@@ -1258,6 +1270,12 @@
     "role": "active_source"
   },
   "src/browser/ui/split-button.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/vertical-tabs.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
     "owner": "frontend",
@@ -4977,8 +4995,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/ui/accordion.mjs": {
+    "evidence": "src/browser/ui/accordion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/ui/action-tile.mjs": {
     "evidence": "src/browser/ui/action-tile.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/battle-last-spell.mjs": {
+    "evidence": "src/browser/ui/battle-last-spell.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5022,6 +5050,11 @@
   },
   "web/ui/split-button.mjs": {
     "evidence": "src/browser/ui/split-button.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/ui/vertical-tabs.mjs": {
+    "evidence": "src/browser/ui/vertical-tabs.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

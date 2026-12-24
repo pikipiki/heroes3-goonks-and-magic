@@ -1123,3 +1123,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 
 - **Delta :** `MIGRATION_TYPESCRIPT.md` et `coordination.md` décrivent le travail en parallèle, le rôle de DeepSeek et l'essai sur iPhone simulé sans son. La consigne vaut pour Claude Code, Codex et Antigravity.
 - **Prochaine action :** qualifier le premier passage de `iphone-simulator.yml`.
+
+### Conversion du douzième lot, 24 décembre 2026
+
+- **Delta :** onglets, accordéon et dernier sort écrits par DeepSeek, relus en entier, puis servis depuis TypeScript.
+- **Validations :** 204, 203 et 1 504 cas égaux, 378 cas égaux pour les onglets de créature qui en dépendent. Types et lint verts.
+- **Prochaine action :** série Vitest complète, puis réunion des lots.
