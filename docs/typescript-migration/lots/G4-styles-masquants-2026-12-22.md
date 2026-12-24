@@ -1055,3 +1055,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations locales :** types verts, Vitest 2 460 réussis et les deux échecs déjà connus sur ce Mac.
 - **Non vérifié :** l'écran de chargement n'a pas de comparaison en vrai navigateur hors du contrôle complet.
 - **Prochaine action :** lire le contrôle complet, dont `source127`, puis publier.
+
+### Publication du septième lot, 24 décembre 2026
+
+- **Preuve :** contrôle complet `51534564318` vert au premier essai sur `7249b47d`. `source127` a rejoué le vrai moteur avec les onze empreintes enregistrées.
+- **Correction de compte :** 73 modules étaient en ligne avant ce lot, et non 72. Un module d'un sous-dossier manquait au décompte.
+- **Reste :** huitième lot confié à deux agents Claude, sur des fichiers séparés.
+- **Prochaine action :** vérifier Pages et un vrai démarrage, puis relire le huitième lot.
