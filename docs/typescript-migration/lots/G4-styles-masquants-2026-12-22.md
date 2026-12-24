@@ -849,9 +849,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Règle vérifiée :** la partie est « en ligne » à la première connexion et après un rechargement, puis « locale » pour une aventure lancée dans la même page après avoir quitté une partie en ligne.
 - **Preuves :** `battle-replay-native-e2e.mjs` passe avec le 0.4.332 dans Chromium et WebKit et échoue avec le 0.4.331. En ligne, Échap, la commande d’annulation et un appui à la place du bouton laissent le résultat ouvert. En local, le combat recommence. Confirmer revient à la carte dans les deux cas.
 - **Défaut existant, non corrigé :** après un combat en ligne, revenir au menu puis lancer une aventure locale sans recharger la page reste bloqué sur « Preparing your game ». Observé aussi avec le 0.4.331, cause non établie. Recharger la page suffit.
+- **Validations locales :** Vitest 2368 réussis et les cinq échecs déjà connus sur ce Mac. Node 981 réussis et 2 échecs : `ui-component-hook`, déjà connu, et le témoin `source127`, en attente de son empreinte. Un cas du conseil de recrutement n’était plus mesuré depuis la tolérance des appuis ; son essai est complété et `web/creature-presentation.mjs` est à 100 %.
 - **Prochaine action :** relire `quality/agent-reglages-20261224`, puis la qualifier avec le moteur 0.4.332.
 
-### Deuxième lot, 24 décembre 2026 à 3 h 15
+### Deuxième lot, 24 décembre 2026 à 2 h 53
 
 - **Contenu :** P03, P04-a, P04-b, nombre de créatures sur la fiche, moteur 0.4.332.
 - **Récompense `source127` :** rejouée par le vrai moteur 0.4.332 dans l’exécution `51485602420` sur `022fba0e`, même témoin. La preuve est mise à jour depuis ce rejeu, puis l’exécution a été arrêtée pour repartir de la version corrigée.
