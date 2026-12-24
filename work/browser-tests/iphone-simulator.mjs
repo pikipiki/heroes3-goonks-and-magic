@@ -56,7 +56,7 @@ const session = (method, address, body) =>
   call(method, `/session/${sessionId}${address}`, body)
 const cameraArea = 59
 const buttonNamed = (name) =>
-  `//button[not(@disabled)][@aria-label="${name}" or starts-with(normalize-space(.), "${name}")]`
+  `//button[not(@disabled)][@aria-label="${name}" or starts-with(normalize-space(.), "${name}") or .//*[normalize-space(.)="${name}"]]`
 
 let lastSeen = 'nothing looked up'
 async function shown(using) {

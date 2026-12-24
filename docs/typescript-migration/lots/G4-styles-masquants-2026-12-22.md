@@ -1296,3 +1296,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 L’exécution 51599554151 a enregistré quatre appuis sur « New adventure ». Le doigt se pose sur le bouton, au point 201,253. L’outil `safaridriver` annonce ensuite un relâchement au point 0,0. Le jeu refuse cet appui, car le doigt semble avoir quitté le bouton. Cette protection est voulue et le jeu n’est pas modifié. L’essai utilise maintenant Appium, qui envoie de vrais appuis du système au simulateur. Résultat à lire sur la branche `iphone/essai-20261224`.
 
 Essai iPhone 51618548030 : pendant le démarrage, le jeu recharge la page et compile le moteur. Safari ne répond pas à l’outil pendant plus de deux minutes. Le script attend désormais la réponse suivante, avec la même limite totale.
+
+### 24 décembre 2026 : essai iPhone, boutons avec icône
+
+- **Delta :** `iphone-simulator.mjs` reconnaît aussi un bouton dont le texte suit une icône, comme « End turn ».
+- **Validations :** exécution 51623999138, version publiée ouverte dans Safari, iOS 26.2. Le téléchargement a duré 479 secondes, puis la partie a démarré : la capture montre la carte. L’essai s’est arrêté là, car il cherchait un texte placé au début du bouton.
+- **Reste :** bâtiments, fin du tour, portrait, paysage, puis un combat.
+- **Prochaine action :** lire la nouvelle exécution.
