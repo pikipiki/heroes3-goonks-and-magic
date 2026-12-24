@@ -102,3 +102,36 @@ it('updates the lasting effects of the shown troop in place', () => {
   render(null)
   expect(line.isConnected).toBe(false)
 })
+
+it('blocks the team orders while a spell is being cancelled', () => {
+  const battlePanel = createBattlePanel(battleParts())
+  const state = {
+    mode: 'battle',
+    canAct: true,
+    manualControl: true,
+    activeStack: 7,
+    round: 1,
+    canAutoCombat: true,
+    canRetreat: true,
+    battleUnits: [guard],
+    activeUnit: guard,
+  }
+  const renderWith = (pendingSpell) => {
+    battlePanel.render({
+      state,
+      effective: state,
+      selected: null,
+      moving: false,
+      oneClick: false,
+      french: false,
+      pendingAuto: null,
+      pendingSpell,
+    })
+    return screen
+      .getAllByRole('button')
+      .slice(1)
+      .map(({ disabled }) => disabled)
+  }
+  expect(renderWith(null)).toEqual([false, false])
+  expect(renderWith({ action: null })).toEqual([true, true])
+})

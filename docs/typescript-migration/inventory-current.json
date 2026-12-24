@@ -2583,6 +2583,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/new-building.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/new-building.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/offline-release.mts": {
     "control": "emitted",
     "evidence": "tests/quality/offline-release-refresh.test.mjs",
@@ -2739,6 +2745,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/release-styles.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-labels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/required-value.mts": {
     "control": "emitted",
     "evidence": "tests/quality/required-and-closest.dom.test.mjs",
@@ -2826,6 +2838,12 @@
   "src/browser/scene-gestures.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scene-gestures.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scene-labels.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scene-labels.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5365,6 +5383,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/new-building.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/no-fixed-test-wait.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/eslint.config.mjs:6 (import); classification evidence, execution proof separate",
@@ -5733,6 +5756,11 @@
     "role": "active_test"
   },
   "tests/quality/scene-gestures.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scene-labels.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8038,6 +8066,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/new-building.mjs": {
+    "evidence": "src/browser/new-building.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/offline-release.mjs": {
     "evidence": "src/browser/offline-release.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8168,6 +8201,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/release-styles.mjs": {
+    "evidence": "src/browser/release-styles.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/required-value.mjs": {
     "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8240,6 +8278,11 @@
   },
   "web/scene-gestures.mjs": {
     "evidence": "src/browser/scene-gestures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scene-labels.mjs": {
+    "evidence": "src/browser/scene-labels.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -1703,3 +1703,11 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** `controls`, `update`, l’état de lancement et le montage dans `mobile.mjs`. Le salon et la campagne s’écriront directement en React.
 - **Prochaine action :** lancer le contrôle complet de cette branche, puis publier la porte et le découpage.
 
+### Découpage de `mobile.mjs`, sixième lot, 24 décembre 2026
+
+- **Delta :** `scene-labels` nomme le bouton de recentrage, la vue d’ensemble et le zoom de la ville. `new-building` met en valeur le bâtiment qui vient d’être construit jusqu’à l’appui du joueur. `release-styles` charge les feuilles tardives de la même version. `mobile.mjs` passe de 61 à 60 Ko.
+- **Validations :** 20 000 états tirés au sort identiques à l’ancien code dans les deux langues. 21 tests ajoutés, trois modules couverts à 100 %.
+- **Gardé pour React :** l’état de lancement, le salon, le menu d’accueil et la liste des campagnes. Un essai de sortie de l’état de lancement a changé le style du titre et du texte. Il a été retiré avant l’enregistrement.
+- **Contrôle complet du découpage :** l’exécution 51662791758 sur `a13314ab` est rouge dans « suites ». `tests/native-battle.test.mjs` cherchait cinq lignes de code dans le texte de `mobile.mjs`, déplacées par le découpage. Ces lectures sont retirées. Les comportements sont testés sur les modules : ordres bloqués pendant l’annulation d’un sort, case choisie, commandant affiché.
+- **Prochaine action :** relancer le contrôle complet avec les lots 1 à 6, réunis avec la porte publiée.
+

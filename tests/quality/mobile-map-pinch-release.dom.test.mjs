@@ -20,7 +20,7 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-it('waits for separated pinch points and requires a fresh map tap after release', async () => {
+it('waits for separated pinch points and sends each fresh tap to the open screen', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
@@ -62,5 +62,14 @@ it('waits for separated pinch points and requires a fresh map tap after release'
     expect.any(Number),
     expect.any(Number),
     4,
+  )
+
+  sendState({ mode: 'dialog', dialogKind: 'other' }, environment)
+  drawAt(1200)
+  await tapAt(scene, 200, 224)
+  expect(pointer).toHaveBeenLastCalledWith(
+    expect.any(Number),
+    expect.any(Number),
+    1,
   )
 })

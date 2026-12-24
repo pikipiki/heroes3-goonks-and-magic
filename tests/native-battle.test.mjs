@@ -19,11 +19,6 @@ test('Mobile landscape battle controls move menu, stats and actions to the right
  assert.match(css,/@container goonk-viewport \(orientation:portrait\)\s+and\s+\(min-width:768px\)/);
  assert.doesNotMatch(h3css,/#mobile-app\[data-mode=battle\]\[data-battle-view=native\]\s*\.battle-panel\{\s*display:\s*none\s*\}/);
  assert.match(js,/<\/main><section class="battle-panel"/);
- assert.match(js,/function renderBattlePanel\(\)\{\s*const fr=getLanguage\(\)==='fr';/);
- assert.match(js,/const magicDisabled=!!spellRecovery\.pending/);
- assert.match(js,/shown\?\.commander===true/);
- assert.match(js,/paintSelectedTile\(ctx,selectedPoint,layout,state/);
- assert.match(js,/const landscapeMap=matchMedia\('\(orientation:landscape\)'\);/);
  const {battleOverviewPoint}=await import('../web/battle-dual-view.mjs');
  const pt=battleOverviewPoint(200,100,400,300);
  assert(pt&&pt.x>=0&&pt.y>=0);

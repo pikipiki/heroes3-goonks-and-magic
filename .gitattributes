@@ -262,6 +262,7 @@ web/mobile-press.mjs linguist-generated
 web/mobile-render.mjs linguist-generated
 web/mobile-tavern.mjs linguist-generated
 web/native-dialog.mjs linguist-generated
+web/new-building.mjs linguist-generated
 web/offline-release.mjs linguist-generated
 web/online-lobby-panel.mjs linguist-generated
 web/online-lobby-state.mjs linguist-generated
@@ -288,6 +289,7 @@ web/recruitment-hall-preview.mjs linguist-generated
 web/recruitment-hall-rows.mjs linguist-generated
 web/recruitment-stock.mjs linguist-generated
 web/recruitment-summary.mjs linguist-generated
+web/release-styles.mjs linguist-generated
 web/required-value.mjs linguist-generated
 web/resources.mjs linguist-generated
 web/root-size.mjs linguist-generated
@@ -303,6 +305,7 @@ web/scene-actions.mjs linguist-generated
 web/scene-camera.mjs linguist-generated
 web/scene-controls.mjs linguist-generated
 web/scene-gestures.mjs linguist-generated
+web/scene-labels.mjs linguist-generated
 web/scene-overview.mjs linguist-generated
 web/scene-region.mjs linguist-generated
 web/scene-texts.mjs linguist-generated
