@@ -16,7 +16,7 @@ Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protoc
 | Délimiter le lot, examiner le diff, suivre la CI | Codex avec Sol Medium | High si plusieurs chemins dépendent d’un même contrat |
 | Tests de cas connus, tableaux de données et erreurs répétitives | OpenCode avec DeepSeek Flash `low` si disponible | `high` si les branches ont des effets différents. En cas d’ambiguïté sur le comportement attendu, rendre la main |
 | Registre de couverture, dépendances de build et pilote ESM | Codex High | Astra si disponible pour isoler un problème transversal |
-| Revue indépendante de contrats natifs, OPFS, reprise et état React | Claude Code avec Opus 5.5 `high` | `medium` suffit pour un diff local. `xhigh` seulement sur un cas réduit encore inexpliqué |
+| Revue indépendante de contrats natifs, OPFS, reprise et état React | Claude Code avec Opus 5.6 `high` | `medium` suffit pour un diff local. `xhigh` seulement sur un cas réduit encore inexpliqué |
 | Après G0 à G5, fonctions pures déjà caractérisées | DeepSeek Flash ou Sol Medium, un seul des deux | Changer d’outil si les corrections coûtent plus que la première passe |
 
 Commencer avec les abonnements disponibles. Une tâche déjà terminée dans un quota inclus ne justifie pas un second appel payant. Réserver un budget API d’essai, par exemple 5 USD sur trois lots, uniquement après décision du propriétaire. C’est une recommandation de suivi, sans plafond technique installé.

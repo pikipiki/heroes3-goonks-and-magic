@@ -1075,3 +1075,8 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Delta :** `ui/split-button`, `ui/commander-skill` et `ui/hero-summary` viennent de sources TypeScript. Comparaison identique, types et règles verts.
 - **Vitest entier local :** 2 459 réussis, 3 échecs. L'un est connu sur ce Mac (`visual-workspace-reference`). Le nom des deux autres n'a pas été conservé : les relever à la prochaine suite entière. 135 tests ciblés sont verts.
 - **Prochaine action :** réunir avec le huitième lot, relancer la suite entière en gardant son journal, puis le contrôle complet.
+
+### Modèle conseillé pour les relectures difficiles, 24 décembre 2026
+
+- **Delta :** le guide de coordination conseille Opus 5.6 au lieu d'Opus 5.5, à la demande de Franky. Aucun code ne change.
+- **Prochaine action :** inchangée, réunir avec le huitième lot.
