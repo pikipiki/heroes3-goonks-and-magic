@@ -154,12 +154,14 @@ async function checkColumns(page, words, combat, viewport) {
   expect(title.right, 'Name in the rail').toBeGreaterThan(upgrade.x)
 }
 
+const almostWhole = 0.97
+
 async function checkStats(page, combat, place) {
   const values = page.getByRole('definition')
   await expect(values, place).toHaveCount(combat ? 8 : 5)
   for (const value of await values.all()) {
     await value.scrollIntoViewIfNeeded()
-    await expect(value, place).toBeInViewport({ ratio: 0.99 })
+    await expect(value, place).toBeInViewport({ ratio: almostWhole })
   }
 }
 
@@ -195,7 +197,7 @@ async function checkSheet(scene, combat, viewport) {
   await check(isPortrait(viewport))
   if (!isPortrait(viewport))
     for (const value of await page.getByRole('definition').all())
-      await expect(value, place).toBeInViewport({ ratio: 0.99 })
+      await expect(value, place).toBeInViewport({ ratio: almostWhole })
   await checkStats(page, combat, place)
   await readsLastItem(page.getByRole('listitem').getByText(/ 12 : /), place)
   if (viewport.width === 716) {

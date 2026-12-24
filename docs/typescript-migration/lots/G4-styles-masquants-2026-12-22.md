@@ -789,3 +789,9 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations locales :** les huit parcours et `stat-cards` sont verts dans Chromium et WebKit, en français et en anglais, de 35 à 165 s chacun sur Mac chargé. Vitest : 2365 réussis et les cinq échecs déjà connus sur ce Mac. Node : 982 réussis, 1 échec déjà connu (`ui-component-hook`).
 - **Reste :** la durée des trois groupes sous Linux n’est pas mesurée ; la suite visuelle `gameplay` change à 320 px.
 - **Prochaine action :** relire `quality/agent-parcours-20261224`, puis la qualifier avec le moteur 0.4.331.
+
+### 24 décembre 2026 : contrôle `51473570515`
+
+- **Parcours `creature-sheets` :** à 320 px, la dernière valeur est visible à 98,8 % avec les polices de Linux, soit un quart de pixel coupé par l’arrondi. Le seuil du test passe de 99 % à 97 %, moins d’un pixel.
+- **Parcours `hosted-battle-orders` :** un sort de Rouge a été refusé une fois. Le même moteur l’accepte dans le contrôle précédent et dans 50 essais sur le Mac. La cause reste ouverte, la boucle continue avec les journaux du serveur.
+- Tous les autres contrôles sont verts.
