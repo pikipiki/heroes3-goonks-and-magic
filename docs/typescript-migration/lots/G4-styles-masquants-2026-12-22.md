@@ -809,3 +809,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** 319 388 comparaisons sans différence, couverture de 100 %. 1 414 défauts volontaires sur 1 419 sont détectés, les cinq autres ne changent aucun résultat. Images identiques dans Chromium et WebKit, en français et en anglais, en portrait et en paysage.
 - **Reste :** les modules autonomes (P04-g). Détails dans la [fiche P04-f/g](P04-fg-2026-12-24.md).
 - **Prochaine action :** convertir les modules autonomes sur la même branche.
+
+### 24 décembre 2026 : P04-g, modules autonomes
+
+- **Delta :** `root-size`, `image-outline`, `touch-geometry`, `battle-preferences`, `map-overview` et `autosave` ont une source `.mts`. Leurs adresses et leurs exports ne changent pas.
+- **Validations :** 106 029 comparaisons sans différence, couverture de 100 %. 324 défauts volontaires sur 338 sont détectés par les comparaisons, deux autres par les tests ajoutés, les douze derniers ne changent aucun résultat.
+- **Reste :** `ui/scroll-anchor`, `hosting-bootstrap` et `download-fetch` restent en `.mjs`. Les raisons sont dans la [fiche P04-f/g](P04-fg-2026-12-24.md).
+- **Prochaine action :** relire la branche `quality/agent-p04-f-20261224`, puis la qualifier sur GitHub.

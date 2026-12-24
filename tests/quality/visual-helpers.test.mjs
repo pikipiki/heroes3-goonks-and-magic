@@ -63,6 +63,22 @@ describe('paintBuildingOutline', () => {
   });
 });
 
+it('refuses an outline when the browser gives no drawing context', () => {
+  const createElement = () => ({getContext: () => null});
+  vi.stubGlobal('document', {createElement});
+  const {calls, context} = createRecordingCanvas();
+  expect(() =>
+    paintBuildingOutline(context, {width: 24, height: 16}, 0, 0, 24, 16),
+  ).toThrow(TypeError);
+  expect(calls).toEqual([]);
+});
+
+it('shows no camera frame when the adventure view has no surface', () => {
+  const region = {x: 0, y: 0, w: 100, h: 100};
+  const map = {rect: region, view: {...region, w: 0}, viewport: region, width: 100, height: 100};
+  expect(mapOverviewViewport(map, region, 200, 200)).toBeNull();
+});
+
 describe('setup choice icons and spell icons', () => {
   it('clamps difficulty icons and warms setup choice icons once', async () => {
     const lowest = difficultyIcon(-2);

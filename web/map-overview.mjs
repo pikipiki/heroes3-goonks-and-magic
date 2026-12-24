@@ -1,23 +1,111 @@
-export function mapOverviewGeometry(map,width,height){
- const r=map?.rect;if(!r||!(r.w>0)||!(r.h>0)||!(width>0)||!(height>0))return null;
- const scale=Math.min(width/r.w,height/r.h);return{x:(width-r.w*scale)/2,y:(height-r.h*scale)/2,w:r.w*scale,h:r.h*scale};
+const clamp = (value, limit) => Math.max(0, Math.min(limit, value))
+function overlap(first, second) {
+  const left = Math.max(first.x, second.x)
+  const top = Math.max(first.y, second.y)
+  const right = Math.min(first.x + first.w, second.x + second.w)
+  const bottom = Math.min(first.y + first.h, second.y + second.h)
+  return right <= left || bottom <= top ? null : { left, top, right, bottom }
 }
-export function mapOverviewTarget(map,x,y,width,height){
- const g=mapOverviewGeometry(map,width,height);if(!g||!Number.isFinite(x)||!Number.isFinite(y)||x<g.x||y<g.y||x>g.x+g.w||y>g.y+g.h)return null;
- return{x:map.rect.x+Math.min(map.rect.w-1,Math.floor((x-g.x)/g.w*map.rect.w)),y:map.rect.y+Math.min(map.rect.h-1,Math.floor((y-g.y)/g.h*map.rect.h))};
+export function mapOverviewGeometry(map, width, height) {
+  const rect = map?.rect
+  if (!rect || !(rect.w > 0) || !(rect.h > 0) || !(width > 0) || !(height > 0))
+    return null
+  const scale = Math.min(width / rect.w, height / rect.h)
+  return {
+    x: (width - rect.w * scale) / 2,
+    y: (height - rect.h * scale) / 2,
+    w: rect.w * scale,
+    h: rect.h * scale,
+  }
 }
-export function mapOverviewViewport(map,layout,width,height){
- const g=mapOverviewGeometry(map,width,height),v=map?.view,a=map?.viewport;if(!g||!(v?.w>0)||!(v?.h>0)||!a||!layout||!(map.width>0)||!(map.height>0))return null;
- const left=Math.max(layout.x,v.x),top=Math.max(layout.y,v.y),right=Math.min(layout.x+layout.w,v.x+v.w),bottom=Math.min(layout.y+layout.h,v.y+v.h);if(right<=left||bottom<=top)return null;
- const clamp=(n,max)=>Math.max(0,Math.min(max,n));
- const x=clamp(a.x+(left-v.x)/v.w*a.w,map.width),y=clamp(a.y+(top-v.y)/v.h*a.h,map.height),x2=clamp(a.x+(right-v.x)/v.w*a.w,map.width),y2=clamp(a.y+(bottom-v.y)/v.h*a.h,map.height);if(x2<=x||y2<=y)return null;
- return{x:g.x+x/map.width*g.w,y:g.y+y/map.height*g.h,w:Math.max(1,(x2-x)/map.width*g.w),h:Math.max(1,(y2-y)/map.height*g.h)};
+export function mapOverviewTarget(map, pointX, pointY, width, height) {
+  const rect = map?.rect
+  const drawn = mapOverviewGeometry(map, width, height)
+  if (
+    !rect ||
+    !drawn ||
+    !Number.isFinite(pointX) ||
+    !Number.isFinite(pointY) ||
+    pointX < drawn.x ||
+    pointY < drawn.y ||
+    pointX > drawn.x + drawn.w ||
+    pointY > drawn.y + drawn.h
+  )
+    return null
+  const column = Math.floor(((pointX - drawn.x) / drawn.w) * rect.w)
+  const row = Math.floor(((pointY - drawn.y) / drawn.h) * rect.h)
+  return {
+    x: rect.x + Math.min(rect.w - 1, column),
+    y: rect.y + Math.min(rect.h - 1, row),
+  }
 }
-export function paintMapOverview(ctx,source,map,layout){
- const w=ctx.canvas.width,h=ctx.canvas.height,g=mapOverviewGeometry(map,w,h);if(!g)return;
- const r=map.rect,sx=source.width/800,sy=source.height/600;ctx.save();ctx.fillStyle='#080906';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
- const atlas=typeof window!=='undefined'&&window.goonkMinimapLevel===map.level?window.goonkMinimapAtlas:null;
- if(atlas)ctx.drawImage(atlas,0,0,atlas.width,atlas.height,g.x,g.y,g.w,g.h);
- else ctx.drawImage(source,r.x*sx,r.y*sy,r.w*sx,r.h*sy,g.x,g.y,g.w,g.h);
- const area=mapOverviewViewport(map,layout,w,h);if(area){ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.strokeRect(area.x,area.y,area.w,area.h);ctx.strokeStyle='#ffe894';ctx.lineWidth=2;ctx.strokeRect(area.x,area.y,area.w,area.h);}ctx.restore();
+export function mapOverviewViewport(map, layout, width, height) {
+  const drawn = mapOverviewGeometry(map, width, height)
+  const view = map?.view
+  const area = map?.viewport
+  if (!map || !drawn || !view || !area || !layout) return null
+  if (!(view.w > 0) || !(view.h > 0) || !(map.width > 0) || !(map.height > 0))
+    return null
+  const visible = overlap(layout, view)
+  if (!visible) return null
+  const column = (sceneX) =>
+    clamp(area.x + ((sceneX - view.x) / view.w) * area.w, map.width)
+  const row = (sceneY) =>
+    clamp(area.y + ((sceneY - view.y) / view.h) * area.h, map.height)
+  const [left, right] = [column(visible.left), column(visible.right)]
+  const [top, bottom] = [row(visible.top), row(visible.bottom)]
+  if (right <= left || bottom <= top) return null
+  return {
+    x: drawn.x + (left / map.width) * drawn.w,
+    y: drawn.y + (top / map.height) * drawn.h,
+    w: Math.max(1, ((right - left) / map.width) * drawn.w),
+    h: Math.max(1, ((bottom - top) / map.height) * drawn.h),
+  }
+}
+function paintCamera(ctx, area) {
+  ctx.strokeStyle = '#000'
+  ctx.lineWidth = 5
+  ctx.strokeRect(area.x, area.y, area.w, area.h)
+  ctx.strokeStyle = '#ffe894'
+  ctx.lineWidth = 2
+  ctx.strokeRect(area.x, area.y, area.w, area.h)
+}
+export function paintMapOverview(ctx, source, map, layout) {
+  const { width, height } = ctx.canvas
+  const drawn = mapOverviewGeometry(map, width, height)
+  const rect = map?.rect
+  if (!drawn || !rect) return
+  const scaleX = source.width / 800
+  const scaleY = source.height / 600
+  ctx.save()
+  ctx.fillStyle = '#080906'
+  ctx.fillRect(0, 0, width, height)
+  ctx.imageSmoothingEnabled = false
+  const atlas =
+    typeof window !== 'undefined' && window.goonkMinimapLevel === map.level
+      ? window.goonkMinimapAtlas
+      : null
+  const [image, left, top, wide, tall] = atlas
+    ? [atlas, 0, 0, atlas.width, atlas.height]
+    : [
+        source,
+        rect.x * scaleX,
+        rect.y * scaleY,
+        rect.w * scaleX,
+        rect.h * scaleY,
+      ]
+  ctx.drawImage(
+    image,
+    left,
+    top,
+    wide,
+    tall,
+    drawn.x,
+    drawn.y,
+    drawn.w,
+    drawn.h,
+  )
+  const area = mapOverviewViewport(map, layout, width, height)
+  if (area) paintCamera(ctx, area)
+  ctx.restore()
 }

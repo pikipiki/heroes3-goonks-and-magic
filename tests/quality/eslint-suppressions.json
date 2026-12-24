@@ -3352,14 +3352,6 @@
       "count": 9
     }
   },
-  "web/autosave.mjs": {
-    "id-length": {
-      "count": 4
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "web/battle-controls.mjs": {
     "id-length": {
       "count": 3
@@ -3581,11 +3573,6 @@
       "count": 14
     }
   },
-  "web/image-outline.mjs": {
-    "id-length": {
-      "count": 15
-    }
-  },
   "web/install.mjs": {
     "id-length": {
       "count": 1
@@ -3628,11 +3615,6 @@
     },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "web/map-overview.mjs": {
-    "id-length": {
-      "count": 18
     }
   },
   "web/map-settings.mjs": {
@@ -3799,11 +3781,6 @@
   "web/thieves-guild-view.mjs": {
     "id-length": {
       "count": 4
-    }
-  },
-  "web/touch-geometry.mjs": {
-    "id-length": {
-      "count": 5
     }
   },
   "web/town-building-menu.mjs": {

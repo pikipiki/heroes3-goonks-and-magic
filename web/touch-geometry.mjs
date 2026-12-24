@@ -1,15 +1,69 @@
-// CSS pixels, not the canvas backing resolution or the previous orientation.
-const viewports=new WeakMap();
-function revision(win){
- if(!win)return 0;
- let state=viewports.get(win);
- const key=()=>{const v=win.visualViewport;return [win.innerWidth,win.innerHeight,v?.width,v?.height,v?.offsetLeft,v?.offsetTop,v?.scale].join(':');};
- if(!state){state={key:key(),value:0};viewports.set(win,state);const changed=()=>{const next=key();if(next!==state.key){state.key=next;state.value++;}};win.addEventListener('resize',changed);win.addEventListener('orientationchange',()=>{state.value++;changed();});win.visualViewport?.addEventListener('resize',changed);win.visualViewport?.addEventListener('scroll',changed);}
- const next=key();if(next!==state.key){state.key=next;state.value++;}return state.value;
+const viewports = new WeakMap()
+const comparedEdges = ['left', 'top', 'width', 'height']
+function viewportKey(view) {
+  const visual = view.visualViewport
+  return [
+    view.innerWidth,
+    view.innerHeight,
+    visual?.width,
+    visual?.height,
+    visual?.offsetLeft,
+    visual?.offsetTop,
+    visual?.scale,
+  ].join(':')
 }
-export function touchGeometry(element){const r=element.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width??r.right-r.left,height:r.height??r.bottom-r.top,revision:revision(element.ownerDocument?.defaultView)};}
-export function sameTouchGeometry(element,before){if(!before)return false;const now=touchGeometry(element);return now.revision===before.revision&&['left','top','width','height'].every(k=>Math.abs(now[k]-before[k])<1);}
-export function localPointer(element,event){const r=element.getBoundingClientRect();if(!r.width||!r.height)return null;return {x:(event.clientX-r.left)*(element.clientWidth/r.width),y:(event.clientY-r.top)*(element.clientHeight/r.height)};}
-// Safari can report detail=0 on touch-generated clicks. Only a completed
-// pointer pair may activate pointer controls; detail=0 keyboard clicks stay valid.
-export const isPointerClick=e=>e.detail>0||!!e.pointerType||!!e.sourceCapabilities?.firesTouchEvents;
+function refresh(view, state) {
+  const next = viewportKey(view)
+  if (next === state.key) return
+  state.key = next
+  state.value++
+}
+function watchViewport(view) {
+  const state = { key: viewportKey(view), value: 0 }
+  const changed = () => refresh(view, state)
+  viewports.set(view, state)
+  view.addEventListener('resize', changed)
+  view.addEventListener('orientationchange', () => {
+    state.value++
+    changed()
+  })
+  view.visualViewport?.addEventListener('resize', changed)
+  view.visualViewport?.addEventListener('scroll', changed)
+  return state
+}
+function revision(view) {
+  if (!view) return 0
+  const state = viewports.get(view) ?? watchViewport(view)
+  refresh(view, state)
+  return state.value
+}
+export function touchGeometry(element) {
+  const bounds = element.getBoundingClientRect()
+  return {
+    left: bounds.left,
+    top: bounds.top,
+    width: bounds.width ?? bounds.right - bounds.left,
+    height: bounds.height ?? bounds.bottom - bounds.top,
+    revision: revision(element.ownerDocument?.defaultView),
+  }
+}
+export function sameTouchGeometry(element, before) {
+  if (!before) return false
+  const now = touchGeometry(element)
+  return (
+    now.revision === before.revision &&
+    comparedEdges.every((edge) => Math.abs(now[edge] - before[edge]) < 1)
+  )
+}
+export function localPointer(element, event) {
+  const bounds = element.getBoundingClientRect()
+  if (!bounds.width || !bounds.height) return null
+  return {
+    x: (event.clientX - bounds.left) * (element.clientWidth / bounds.width),
+    y: (event.clientY - bounds.top) * (element.clientHeight / bounds.height),
+  }
+}
+export const isPointerClick = (event) =>
+  event.detail > 0 ||
+  !!event.pointerType ||
+  !!event.sourceCapabilities?.firesTouchEvents

@@ -40,6 +40,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `battle-guidance` : les cases accessibles viennent du moteur, qui connaît la tactique, la vitesse, les obstacles, les piles larges et les portes défendues. Le repère de la créature active reste à ses pieds.
 - `battle-floor` : les repères au sol ne servent qu’à choisir un ordre. Ils sont absents pendant une animation et en combat automatique.
 - `spell-targeting` : annuler d’abord le sort dans le combat natif, puis attendre l’état qui fait autorité. Ne jamais envoyer un ordre de créature ou d’équipe tant que le moteur vise encore un sort.
+- `image-outline` : la silhouette teintée est gardée en mémoire par image, puis étendue de quelques pixels d’écran.
+- `touch-geometry` : les mesures sont en pixels CSS. Elles ne suivent ni la résolution du canvas ni l’orientation précédente. Safari peut annoncer `detail = 0` pour un clic tactile : seule une paire d’appuis complète active un contrôle au doigt, et un clic du clavier reste valable.
+- `autosave` : la sauvegarde demandée quand la page passe en arrière-plan est faite au mieux. Le cycle de dix secondes reste la référence.
 
 ## Hors de ce lot
 
