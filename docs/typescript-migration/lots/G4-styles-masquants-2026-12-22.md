@@ -1679,3 +1679,25 @@ Le moteur 0.4.334, publié sur `e1a2e0a5`, est repris dans la branche des lots 2
 - **Reste :** le salon, la liste de l’armée, les gestes et le dessin de la scène.
 - **Prochaine action :** lire le contrôle complet de la porte, puis réunir ce découpage pour la publication suivante.
 
+### Publication des lots 20 et 22 à 29, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `4c716c7e`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51646803744), dont `source127`. Un parcours hors ligne sous WebKit avait échoué au premier passage, car une page ne s’était pas ouverte en 30 secondes. Il est vert au second, sans changement du code, et réussit 113 fois sur 113 en local.
+- **Reste :** la publication Pages, les fichiers servis, un vrai démarrage, puis l’essai sur iPhone simulé.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit.
+
+### Publication de la porte du moteur, 24 décembre 2026
+
+- **Delta :** seuls les numéros des preuves de couverture de `pages.yml` et ces fiches changent depuis `78ec96cb`.
+- **Validations :** 43 parties vertes dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51655524529). « part 3 classic » avait échoué au premier passage sur un message de l’ordinateur adverse, qui abandonnait un trajet impossible. Elle est verte au second, sans changement du code.
+- **Essai iPhone :** l’exécution 51661617521 n’a pas démarré, faute de machine Mac libre chez GitHub. Elle est relancée. Cette publication apporte l’outil d’essai corrigé.
+- **Reste :** la publication Pages, les fichiers servis et un vrai démarrage.
+- **Prochaine action :** lire le résultat de `pages.yml` pour ce commit, puis réunir le découpage de `mobile.mjs`.
+
+
+### Première pull request du découpage, 24 décembre 2026
+
+- **Delta :** ordres en attente, textes, panneau de combat et boutons des écrans, réunis avec la version publiée. `.gitattributes` ne replie plus le code.
+- **Validations :** celles des lots 1 à 3, décrites plus haut. Le contrôle complet porte sur la seconde pull request, qui contient aussi celle-ci.
+- **Reste :** la seconde pull request, avec les gestes, la caméra, les boutons et les armées.
+- **Prochaine action :** lire le contrôle complet, puis fusionner les deux pull requests ensemble.
