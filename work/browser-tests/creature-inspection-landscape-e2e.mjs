@@ -41,6 +41,7 @@ const wording = {
   },
 }
 const widestSharedColumn = 800
+const fighters = 123456
 const detail = 'Description complète. '.repeat(6)
 
 function inspectionState(words, combat) {
@@ -57,7 +58,7 @@ function inspectionState(words, combat) {
     creatureUnit: {
       id: 45,
       name: combat ? 'Magog' : words.creature,
-      count: 23,
+      count: combat ? fighters : 23,
       attack: 12,
       defense: 8,
       damageMin: 45,
@@ -89,12 +90,28 @@ const parts = (page, words) => ({
   upgrade: page.getByRole('button', { name: words.improve }),
 })
 
+async function checkCount(page, place) {
+  const count = page.getByText(`× ${fighters}`, { exact: true })
+  await expect(count, place).toBeInViewport({ ratio: 0.99 })
+  const [number, title, close] = await boxesOf([
+    count,
+    page.getByRole('heading', { level: 2 }),
+    page.getByRole('button', { name: /^(Fermer|Close)$/ }),
+  ])
+  expect(number.right, place).toBeLessThanOrEqual(title.right + 1)
+  expect(number.bottom, place).toBeLessThanOrEqual(title.bottom + 1)
+  const clear = number.right <= close.x || number.y >= close.bottom - 1
+  expect(clear, `${place}: the count is clear of the close button`).toBe(true)
+}
+
 async function checkText(page, words, combat, place) {
   const { title, traits } = parts(page, words)
-  const name = combat ? 'Magog' : words.creature
+  const name = combat ? `Magog × ${fighters}` : words.creature
   await expect(title, place).toHaveText(name)
+  await expect(page.getByText(/ × 23$/), place).toHaveCount(combat ? 0 : 1)
   await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(1)
   await expect(page.getByText(name, { exact: true }), place).toHaveCount(1)
+  if (combat) await checkCount(page, place)
   await expect(traits, place).toHaveCount(1)
   await expect(page.getByText(/distance|at range/), place).toHaveCount(1)
 }

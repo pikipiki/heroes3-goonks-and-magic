@@ -994,8 +994,9 @@
     ]
   },
   "web/creature-presentation.mjs": {
-    "current": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
+    "current": "2d8f88c8ff8133ea0727be24f94e303ca3561fbe7764b66adfd928ebe2aee256",
     "previous": [
+      "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
       "431863ef2c0405694d2a0b53ea67552c29035fa32c063aeb4ab19bcfd8d210d1",
       "0449eef735e05bb96adac5432687bc92bdd9cdc6d3b25df91b5c00de5e1e6eab"
     ]

@@ -770,3 +770,12 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations locales :** les huit parcours et `stat-cards` sont verts dans Chromium et WebKit, en français et en anglais, de 35 à 165 s chacun sur Mac chargé. Vitest : 2365 réussis et les cinq échecs déjà connus sur ce Mac. Node : 982 réussis, 1 échec déjà connu (`ui-component-hook`).
 - **Reste :** la durée des trois groupes sous Linux n’est pas mesurée ; la suite visuelle `gameplay` change à 320 px.
 - **Prochaine action :** relire `quality/agent-parcours-20261224`, puis la qualifier avec le moteur 0.4.331.
+
+### 24 décembre 2026 : effectif sur la fiche d’une troupe
+
+- **Demande du propriétaire :** la fiche affiche de nouveau le nombre de créatures quand aucune amélioration n’est proposée, par exemple « Cerbère astral × 23 ».
+- **Origine du retrait :** `5cda5fab` (24 novembre) l’a masqué parmi des corrections de disposition, sans raison écrite. Le reste de ce changement est conservé.
+- **Correction :** `web/creature-presentation.mjs` écrit l’effectif dans le titre. Aucun style ne change et aucune ligne n’est prise à la description. Avec une amélioration, l’effectif reste sur sa carte ; une créature du catalogue, sans troupe, garde son nom seul.
+- **Preuves :** le parcours `creature-inspection-landscape` vérifie cinq tailles dès 320 px, un effectif de 123 456 et la croix dégagée, en français et en anglais, dans Chromium et WebKit.
+- **Reste :** le module est lié au témoin `source127`. Son empreinte dans `rogue-ambush-frontend-revalidation.json` est à mettre à jour depuis un nouveau passage du témoin ; d’ici là, le contrôle de cette preuve échoue.
+- **Prochaine action :** retirer « Recommencer le combat » des parties en ligne dans le moteur.

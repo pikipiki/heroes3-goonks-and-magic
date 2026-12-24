@@ -149,7 +149,7 @@ it('describes a creature from its flags, abilities and active spells', () => {
     }),
   )
   expect(view.root.dataset.creatureView).toBe('creature')
-  expect(title(view).textContent).toBe('Pikeman <A>')
+  expect(title(view).textContent).toBe('Pikeman <A> × 12')
   expect(narrative(view)).toBe(
     'This creature can fly. It can attack at range. Undead creature. Non-living creature.',
   )

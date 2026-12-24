@@ -96,7 +96,7 @@ Les huit essais sont réécrits avec les actions du joueur. Chaque vérification
 
 Remarques sans correction :
 
-- la fiche d’une troupe n’affiche plus son effectif quand aucune amélioration n’est proposée ; ce retrait date du 24 novembre et reste un choix du propriétaire ;
+- la fiche d’une troupe n’affiche plus son effectif quand aucune amélioration n’est proposée ; ce retrait date du 24 novembre. Le propriétaire a demandé son retour : il est de nouveau affiché après le nom (24 décembre) ;
 - en paysage large, la fiche sans amélioration laisse environ 60 px vides au-dessus des valeurs ; la feuille de style est liée à une preuve native ;
 - en combat, en portrait, il faut faire défiler la liste pour lire les dernières valeurs.
 
