@@ -1,3 +1,4 @@
+#include "RuntimeTestInput.h"
 #include "era/EraPlayerRequests.h"
 
 #include <cstdint>
@@ -20,11 +21,15 @@ bool checksTrades()
 		&& !tradeIsComplete({.amounts = true}, 1, 0, none) && !tradeIsComplete({.amounts = true}, 1, 0, oversized);
 }
 
+bool allows(const char * name)
+{
+	return staysInFolder(runtimeInput(name));
+}
+
 bool keepsFilesInFolder()
 {
-	return staysInFolder("Saves/Goonk-auto.vsgm1") && staysInFolder("Saves/one..two.vsgm1") && staysInFolder("config/settings.json") && !staysInFolder("")
-		&& !staysInFolder("/Saves/one") && !staysInFolder("Saves/../one") && !staysInFolder("Saves\\..\\one") && !staysInFolder("..")
-		&& !staysInFolder("C:/one");
+	return allows("Saves/Goonk-auto.vsgm1") && allows("Saves/one..two.vsgm1") && allows("config/settings.json") && !allows("") && !allows("/Saves/one")
+		&& !allows("Saves/../one") && !allows("Saves\\..\\one") && !allows("..") && !allows("C:/one");
 }
 }
 

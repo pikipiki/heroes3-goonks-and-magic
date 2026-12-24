@@ -991,3 +991,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Validations locales :** types verts. Vitest : 2 409 tests réussis et 2 échecs déjà connus sur ce Mac (`git-quality-native-contract`, `visual-workspace-reference`).
 - **Reste :** contrôle complet GitHub. `web/offline-release.mjs` et `web/town-building-menu.mjs` attendent un `AbortSignal` sans le garder ; il pourrait être perdu dans WebKit.
 - **Prochaine action :** lancer le contrôle complet, puis corriger ces deux attentes.
+
+### Contrôle C++ remis au vert, 24 décembre 2026
+
+- **Constat :** « C++ Quality Gate » échouait sur `main` depuis `f872e501`, soit quatre publications. `EraPlayerRequests.h` était mesuré à 64,29 % pour un minimum de 80 %.
+- **Cause :** le compilateur calculait `staysInFolder` d’avance sur des textes constants. Le code était vérifié sans être exécuté pendant la mesure.
+- **Delta :** le test transmet ses textes à l’exécution par `RuntimeTestInput.h`. Mesure locale : 100 % des lignes, fonctions et branches. Aucun changement du moteur.
+- **Reste :** vérifier ce contrôle, en plus de Pages, après chaque publication.
