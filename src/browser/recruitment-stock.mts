@@ -4,7 +4,14 @@ export interface HallUnit {
   readonly id: number
   readonly level: number
   readonly rank?: number
+  readonly key?: string
   readonly name?: string | null
+  readonly attack?: number
+  readonly defense?: number
+  readonly damageMin?: number
+  readonly damageMax?: number
+  readonly health?: number
+  readonly speed?: number
   readonly built?: boolean
   readonly count?: number
   readonly cost?: readonly number[]

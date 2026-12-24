@@ -112,6 +112,9 @@ export interface CreatureStatsUnit {
   readonly damageMax?: number | null
   readonly health?: number | null
   readonly speed?: number | null
+  readonly currentHealth?: number | null
+  readonly remainingShots?: number | null
+  readonly remainingRetaliations?: number | null
 }
 
 export interface ConfirmationOptions {
@@ -124,8 +127,15 @@ export interface ConfirmationOptions {
 
 export declare function creatureStatsMarkup(
   unit: CreatureStatsUnit,
-  options?: { readonly compact?: boolean },
+  options?: {
+    readonly fields?: readonly string[] | null
+    readonly compact?: boolean
+  },
 ): string
+export declare function useCreatureOverview(
+  panel: HTMLElement,
+  options: { readonly mode?: string | undefined },
+): void
 export declare function requestMaterialConfirmation(
   options: ConfirmationOptions,
 ): Promise<boolean>

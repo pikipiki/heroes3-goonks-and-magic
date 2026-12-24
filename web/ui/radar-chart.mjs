@@ -1,10 +1,29 @@
-let runtime;
-const load=()=>runtime ||= import('./radar-runtime.mjs');
-const charts=new WeakMap();
-export function useRadarChart(host,model){
- let record=charts.get(host);if(!record){record={model,disposed:false};record.observer=new ResizeObserver(()=>paint());charts.set(host,record);record.observer.observe(host);}
- record.model=model;
- function paint(){if(!host.isConnected||!host.clientWidth||!host.clientHeight)return;const current=record.model;void load().then(module=>{if(record.disposed||!host.isConnected||record.model!==current)return;module.renderRadar(host,{...current,height:host.clientHeight});});}
- paint();
- return()=>{record.disposed=true;record.observer.disconnect();void runtime?.then(module=>module.disposeRadar(host));charts.delete(host);};
+let runtime
+const loadRuntime = () => (runtime ??= import('./radar-runtime.mjs'))
+const charts = new WeakMap()
+function paint(host, record) {
+  if (!host.isConnected || !host.clientWidth || !host.clientHeight) return
+  const { model } = record
+  void loadRuntime().then((module) => {
+    if (record.disposed || !host.isConnected || record.model !== model) return
+    module.renderRadar(host, { ...model, height: host.clientHeight })
+  })
+}
+function createRecord(host, model) {
+  const observer = new ResizeObserver(() => paint(host, record))
+  const record = { model, disposed: false, observer }
+  charts.set(host, record)
+  observer.observe(host)
+  return record
+}
+export function useRadarChart(host, model) {
+  const record = charts.get(host) ?? createRecord(host, model)
+  record.model = model
+  paint(host, record)
+  return () => {
+    record.disposed = true
+    record.observer.disconnect()
+    void runtime?.then((module) => module.disposeRadar(host))
+    charts.delete(host)
+  }
 }

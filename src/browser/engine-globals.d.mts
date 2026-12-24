@@ -4,6 +4,7 @@ import type { CampaignModule } from './campaign-dialog-form.mjs'
 import type { SyncResult } from './asset-cache.mjs'
 import type { FortificationPiece } from './battle-siege.mjs'
 import type { TemporaryBoot } from './boot-screen.mjs'
+import type { PreviewRect } from './creature-view-state.mjs'
 import type { HillFortCommand } from './hill-fort.mjs'
 import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
 import type { SaveFiles } from './recovery-saves.mjs'
@@ -83,8 +84,9 @@ declare global {
     { readonly loaded: number; readonly total: number } | undefined
   var goonkEngineStartupError: unknown
   var goonkHostedAlerts: unknown
-  var goonkCreaturePreviewRects:
-    { readonly has: (key: unknown) => boolean } | undefined
+  var goonkCreaturePreviewAtlas: CanvasImageSource | undefined
+  var goonkCreaturePreviewRects: ReadonlyMap<unknown, PreviewRect> | undefined
+  var goonkCreaturePreviewVersion: number | undefined
   var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined

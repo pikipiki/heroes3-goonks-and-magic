@@ -109,6 +109,9 @@ esbuild ne vérifie pas les types. Le compilateur TypeScript fait les deux trava
 - `exchange-receipts` : une fenêtre de garnison répond à une question du serveur par son bouton OK. L’action 1 appuie dessus et envoie la réponse. L’action 93 ferme la fenêtre sans répondre, et le joueur reste bloqué.
 - `army-panel` : choisir ou scinder une troupe ne change jamais la taille ni la place des cases.
 - `recruitment-families` : le point de la liste reste le même quand une rotation change la hauteur des lignes. En portrait, deux familles entières restent visibles, quelles que soient la faction et la barre du navigateur. Le portrait s’adapte à la place restante.
+- `creature-recruit-advice` : le conseil concerne une créature qui n’est pas encore dans l’armée du héros en visite. Une troupe déjà présente ne reçoit jamais cette comparaison.
+- `creature-presentation` : l’animation, le choix de créature, le focus et la quantité restent en place pendant une mise à jour du moteur. Remplacer le panneau viderait les images pendant une trame et ferait clignoter l’écran sur mobile. La galerie des familles garde sa liste et sa sélection.
+- `ui/creature-overview` : une seule composition sert à l’inspection et à l’achat. Le canvas natif et les commandes gardent leur propriétaire quand la disposition change.
 
 ## Hors de ce lot
 

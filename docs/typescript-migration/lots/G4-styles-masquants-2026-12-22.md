@@ -1422,3 +1422,10 @@ GitHub active un mode de lecture depuis le disque dans l’analyse typée d’ES
 - **Limite connue :** trois comportements du recrutement ne sont vérifiés par aucun essai volontairement fautif : la mémorisation du défilement, l'appel à `useScreenComponents` et une condition du bouton d'achat.
 - **Reste :** le vrai moteur (`source127`), le lot 20 et le lot 22.
 - **Prochaine action :** réunir le lot 20, relire la réponse de DeepSeek pour le lot 22, puis lancer le contrôle complet.
+
+### 24 décembre 2026 : P04-x, fiche de créature et compagnon
+
+- **Delta :** `creature-presentation`, `ui/creature-overview`, `ui/radar-chart` et `henchman-sheet` en TypeScript, avec dix petits modules servis de plus. Les raisons des commentaires retirés sont dans l’ADR 0002.
+- **Validations :** 1 018 contrôles identiques à `22f27cc4`, couverture de 100 %, types et lint verts. Parcours Chromium et WebKit verts, 32 captures sans pixel différent. Voir [P04-x](P04-x-2026-12-24.md).
+- **Reste :** défauts volontaires de `creature-presentation`, quatre empreintes à lier, contrôle complet GitHub, vrai moteur et iPhone.
+- **Prochaine action :** relire `quality/agent-lot23-20261224`, lier les empreintes, la réunir, puis lancer le contrôle complet avec `source127`.
