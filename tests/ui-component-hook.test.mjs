@@ -15,6 +15,12 @@ test('UI guard covers new screens and leaves logic and library internals alone',
  assert(importsUiLibrary("import {ScreenShell} from '../ui/heroes-kit.mjs';"));
  assert(importsUiLibrary("import {ArmyGrid} from '../ui/game-components.mjs';"));
  assert(importsUiLibrary("import {renderMarkup} from './ui/material-components.mjs';"));
+ assert(requiresUiLibrary('src/components/Army.tsx',"import Button from '@mui/material/Button';export const Army=()=> <Button>Recruit</Button>;"));
+ assert(!requiresUiLibrary('src/pages/ArmyPage.tsx',"import {ArmyContainer} from '../containers/ArmyContainer';export const ArmyPage=()=> <ArmyContainer/>;"));
+ assert(requiresUiLibrary('src/pages/ArmyPage.tsx',"import {ArmyContainer} from '../containers/ArmyContainer';export const ArmyPage=()=> <div><ArmyContainer/></div>;"));
+ assert(!requiresUiLibrary('src/pages/ArmyPage.test.tsx','export const Probe=()=> <p>Army</p>;'));
+ assert(!requiresUiLibrary('src/providers/ArmyProvider.tsx','export const ArmyProvider=()=> <ArmyContext value={army}/>;'));
+ assert(requiresUiLibrary('src/providers/ArmyProvider.tsx','export const ArmyProvider=()=> <button>Army</button>;'));
  assert(!requiresUiLibrary('src/ui/Army.tsx','export const Army=()=> <Button>Recruit</Button>;'));
 });
 test('game compositions render through MUI, including content surfaces',()=>{

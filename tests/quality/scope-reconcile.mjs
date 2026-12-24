@@ -19,7 +19,8 @@ const controls = new Set(['vitest', 'facade', 'native', 'emitted'])
 const metrics = ['lines', 'statements', 'functions', 'branches']
 const active = (role) => role === 'active_source' || role === 'active_tool'
 const unique = (values) => [...new Set(values)].sort()
-const trackedExtension = /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d)\.mts)$/u
+const trackedExtension =
+  /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d)\.mts|^src\/.+(?<!\.d)\.tsx?)$/u
 
 export function baselineEntries(csv) {
   const [header, ...lines] = csv.trimEnd().split(/\r?\n/u)
@@ -232,7 +233,7 @@ if (
     )
   const tracked = execFileSync(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts'],
+    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts', 'src/*.ts*'],
     { cwd: root, encoding: 'utf8' },
   )
     .split('\0')

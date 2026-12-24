@@ -1,0 +1,54 @@
+@layer legacy-screen {
+  #mobile-app[data-mode='campaign'] .mobile-play {
+    grid-column: 1/-1;
+    touch-action: pan-y;
+  }
+  #mobile-app[data-mode='campaign'] .mobile-menu[data-kind='campaign'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    inset: 0;
+    margin: 0;
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    gap: 12px;
+  }
+  #mobile-app[data-mode='campaign'] .campaign-catalogue-controls {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    text-align: start;
+  }
+  #mobile-app[data-mode='campaign'] .campaign-list {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  @container goonk-viewport (orientation:landscape) {
+    #mobile-app[data-mode='campaign'] .mobile-menu[data-kind='campaign'] {
+      grid-template-columns: minmax(0, 1fr) var(--control-rail, 160px);
+      grid-template-rows: minmax(0, 1fr);
+      padding: 8px;
+    }
+    #mobile-app[data-mode='campaign'] .campaign-catalogue-controls {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      min-height: 0;
+    }
+    #mobile-app[data-mode='campaign'] .campaign-list {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+}
+
+@layer ui-composition {
+  @container goonk-viewport (orientation:landscape) {
+    #mobile-app[data-mode='campaign'] .campaign-catalogue-controls {
+      margin-block-start: var(--mobile-top-height, 56px);
+    }
+  }
+}

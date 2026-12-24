@@ -1,7 +1,6 @@
 import React,{createElement as h,useState,useRef,useCallback,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
-import {StyledEngineProvider,ThemeProvider} from '@mui/material/styles';
 import {setRef} from '@mui/material/utils';
 import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
@@ -47,6 +46,7 @@ import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from './theme.mjs';
+import {Themed} from './themed.mjs';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
 import {optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
 import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
@@ -56,8 +56,8 @@ const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new Weak
 function remember(root){snapshots.set(root,[root,...root.querySelectorAll('*')].map(parent=>({parent,children:[...parent.childNodes].filter(child=>{const owner=owners.get(child);if(owner&&owner!==root)return false;owners.set(child,root);return true;})})));}
 function restore(root){for(const {parent,children}of snapshots.get(root))for(const child of children)parent.append(child);}
 function watch(){if(cleanup)return;cleanup=new MutationObserver(records=>{for(const change of records)if(change.type==='attributes'&&change.target.matches('button[data-mui-component]'))change.target.classList.toggle('Mui-disabled',change.target.disabled);for(const root of roots.keys())if(!isMaterialNodeAlive(root))disposeMaterialRoot(root);forgetDetachedPanels();});cleanup.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});}
-const Themed=({children})=>h(StyledEngineProvider,{enableCssLayer:true},h(ThemeProvider,{theme:heroesTheme},children));
 function render(root,element){watch();let react=roots.get(root);if(react)restoreReplacedText(snapshots.get(root));else{react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
+export function renderScreen(root,screen){render(root,screen);snapshots.set(root,[]);}
 const fields=new WeakMap();
 export function syncMaterialFields(root){for(const node of root.querySelectorAll('input[data-mui-field]'))fields.get(node)?.();}
 function ChoiceField({input,label=[],labelProps,standalone=false}){

@@ -57,6 +57,7 @@ const orders = [
   ['online save', onlineOrders.chooseSave, [], [80]],
   ['turn limit', onlineOrders.setTurnLimit, [10], [79, 10]],
   ['cheats', onlineOrders.allowCheats, [true], [97, 1]],
+  ['campaign', campaignOrders.choose, [3], [52, 3]],
   ['scenario', campaignOrders.chooseScenario, [2], [65, 2]],
   ['bonus', campaignOrders.chooseBonus, [1], [66, 1]],
   ['campaign difficulty', campaignOrders.setDifficulty, [4], [69, 4]],

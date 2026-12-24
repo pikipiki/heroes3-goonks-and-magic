@@ -106,7 +106,11 @@ export const testInteractionRules = {
 const extensions = '{js,mjs,cjs,jsx,ts,mts,cts,tsx}'
 export const interactionPolicy = [
   {
-    files: [`tests/**/*.${extensions}`, `**/*.stories.${extensions}`],
+    files: [
+      `tests/**/*.${extensions}`,
+      `src/**/*.test.${extensions}`,
+      `**/*.stories.${extensions}`,
+    ],
     plugins: { 'testing-library': testingLibrary },
     rules: {
       ...blocking(testingLibrary.configs['flat/react'].rules),
@@ -115,7 +119,11 @@ export const interactionPolicy = [
     },
   },
   {
-    files: [`tests/**/*.dom.test.${extensions}`, `**/*.stories.${extensions}`],
+    files: [
+      `tests/**/*.dom.test.${extensions}`,
+      `src/**/*.test.${extensions}`,
+      `**/*.stories.${extensions}`,
+    ],
     rules: { 'goonk/no-dom-test-bypass': 'error' },
   },
   {

@@ -49,8 +49,9 @@ const typeRestrictions = [
   },
 ];
 
-const typedSources = (family) => ({
-  files: [`src/${family}/**/*.mts`],
+const typedSources = (family, files = `src/${family}/**/*.mts`) => ({
+  files: [files],
+  ignores: ['**/*.{test,stories}.{ts,tsx}'],
   languageOptions: {
     parserOptions: {project: `tsconfig.${family}.json`, tsconfigRootDir: fileURLToPath(new URL('../..', import.meta.url))},
   },
@@ -118,4 +119,4 @@ export default [{
   files: ['src/browser/**/*.mts'],
   ignores: ['src/browser/engine/**'],
   rules: {'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders, ...engineAccess]},
-}, typedSources('browser'), typedSources('scripts'), ...interactionPolicy];
+}, typedSources('browser'), typedSources('scripts'), typedSources('ui', 'src/{main,{components,containers,hooks,i18n,pages,providers}/**/*}.{ts,tsx}'), ...interactionPolicy];

@@ -56,6 +56,8 @@ export const onlineOrders = Object.freeze({
 })
 
 export const campaignOrders = Object.freeze({
+  choose: (send: SendOrder, index: number) =>
+    send(orderCodes.chooseCampaign, index),
   chooseScenario: (send: SendOrder, scenario: number) =>
     send(orderCodes.chooseCampaignScenario, scenario),
   chooseBonus: (send: SendOrder, bonus: number) =>

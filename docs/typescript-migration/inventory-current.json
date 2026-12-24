@@ -1557,6 +1557,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/campaign-catalogue.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/campaign-dialog-form.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-dialog-and-guild.dom.test.mjs",
@@ -1839,6 +1845,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/campaign-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/engine-gate.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-gate.dom.test.mjs",
@@ -1896,6 +1908,12 @@
   "src/browser/engine/state-check.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-schema.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/state-store.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2871,6 +2889,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/screen-services.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/session-recovery.mts": {
     "control": "emitted",
     "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
@@ -3405,6 +3429,90 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/campaign/CampaignList/CampaignList.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/campaign/CampaignList/CampaignList.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/campaign/CampaignList/CampaignList.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/layout/ScreenHeader/ScreenHeader.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/ScreenHeader/ScreenHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useGameState.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useTranslation.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/i18n/messages.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/i18n/messages.ts": {
+    "control": "vitest",
+    "evidence": "src/i18n/messages.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/main.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/CampaignCataloguePage/CampaignCataloguePage.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/ScreenServicesProvider/ScreenServicesProvider.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/scripts/asset-packs.mts": {
     "control": "emitted",
     "evidence": "tests/asset-packs.test.mjs",
@@ -3582,6 +3690,12 @@
   "src/ui/rendered-nodes.mjs": {
     "control": "vitest",
     "evidence": "src/ui/runtime.mjs (import); tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/ui/themed.mjs": {
+    "control": "vitest",
+    "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3867,6 +3981,11 @@
   },
   "tests/quality/browser-signals.test.mjs": {
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/campaign-catalogue.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -5802,6 +5921,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/screen-fixture.mjs": {
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/screen-orders.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -7229,6 +7353,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/campaign-catalogue.mjs": {
+    "evidence": "src/browser/campaign-catalogue.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/campaign-dialog-form.mjs": {
     "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7469,6 +7598,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/campaign-schema.mjs": {
+    "evidence": "src/browser/engine/campaign-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/engine-gate.mjs": {
     "evidence": "src/browser/engine/engine-gate.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7516,6 +7650,11 @@
   },
   "web/engine/state-check.mjs": {
     "evidence": "src/browser/engine/state-check.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/state-store.mjs": {
+    "evidence": "src/browser/engine/state-store.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8326,6 +8465,11 @@
   },
   "web/screen-orders.mjs": {
     "evidence": "src/browser/screen-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/screen-services.mjs": {
+    "evidence": "src/browser/screen-services.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

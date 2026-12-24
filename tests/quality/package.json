@@ -19,7 +19,7 @@
     "check:format": "node check-format.mjs",
     "check:dom": "node check-dom-css.mjs && node check-concealment.mjs",
     "build:browser": "node browser-modules.mjs",
-    "check:types": "tsc -p ../../tsconfig.browser.json && tsc -p ../../tsconfig.scripts.json && node browser-modules.mjs --check",
+    "check:types": "tsc -p ../../tsconfig.browser.json && tsc -p ../../tsconfig.scripts.json && tsc -p ../../tsconfig.ui.json && node browser-modules.mjs --check",
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
     "test:lifecycle": "vitest run --maxWorkers=2 lifecycle lint-policy src-ui-runtime src-ui-kit-and-fitted ui-panel-mount ui-detached-panels scene-controls no-hidden hidden-rules react-hidden dom-visibility && node ../../work/browser-tests/lifecycle-suite.mjs",

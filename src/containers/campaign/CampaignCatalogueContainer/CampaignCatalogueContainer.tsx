@@ -1,0 +1,33 @@
+import {
+  campaignOrders,
+  windowOrders,
+} from '../../../browser/engine/game-orders.mjs'
+import { CampaignList } from '../../../components/campaign/CampaignList/CampaignList'
+import { ScreenHeader } from '../../../components/layout/ScreenHeader/ScreenHeader'
+import { useGameState } from '../../../hooks/useGameState'
+import { useTranslation } from '../../../hooks/useTranslation'
+import { useScreenServices } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
+import type { ReactNode } from 'react'
+
+export function CampaignCatalogueContainer(): ReactNode {
+  const { campaigns = [] } = useGameState()
+  const { send } = useScreenServices()
+  const translate = useTranslation()
+  return (
+    <>
+      <ScreenHeader
+        className="campaign-catalogue-controls"
+        title={translate('campaign.title')}
+        hint={translate('campaign.choose')}
+        closeLabel={translate('common.close')}
+        onClose={() => windowOrders.cancel(send)}
+      />
+      <CampaignList
+        label={translate('campaign.available')}
+        emptyMessage={translate('campaign.none')}
+        campaigns={campaigns}
+        onChoose={({ index }) => campaignOrders.choose(send, index)}
+      />
+    </>
+  )
+}

@@ -1,5 +1,12 @@
 import { battleSchema } from './battle-schema.mjs'
+import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { safeParse } from './schema.mjs'
+import type { CampaignCatalogueState } from './campaign-schema.mjs'
+
+interface Issue {
+  readonly path: readonly PropertyKey[]
+  readonly code?: string | undefined
+}
 
 const reported = new Set<string>()
 
@@ -12,8 +19,20 @@ function report(problem: string) {
   reportError(new TypeError(`Unexpected engine state: ${problem}`))
 }
 
+function reportIssues(issues: readonly Issue[] = []): void {
+  for (const { path, code } of issues) {
+    report(`${placeOf(path)} (${code})`)
+  }
+}
+
 export function checkBattleState(state: unknown): void {
-  const { error } = safeParse(battleSchema, state)
-  for (const issue of error?.issues ?? [])
-    report(`${placeOf(issue.path)} (${issue.code})`)
+  reportIssues(safeParse(battleSchema, state).error?.issues)
+}
+
+export function readCampaignCatalogue(
+  state: unknown,
+): CampaignCatalogueState | null {
+  const { data, error } = safeParse(campaignCatalogueSchema, state)
+  reportIssues(error?.issues)
+  return data ?? null
 }

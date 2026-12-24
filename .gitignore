@@ -39,6 +39,7 @@ outputs/heroes-goonk-netlify-pages.zip
 # Generated from pinned React / Material UI dependencies.
 /node_modules/
 /web/ui/mui-runtime.mjs
+/web/ui/mui-runtime.css
 
 /web/ui/radar-runtime.mjs
 /web/engine/schema-runtime.mjs

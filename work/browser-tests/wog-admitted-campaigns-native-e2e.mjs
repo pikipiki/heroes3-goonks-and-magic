@@ -32,7 +32,7 @@ try{
   const entry=catalogue.find(c=>c.name===campaigns[id].header.name),seenLayouts=[];
   for(const[width,height]of layouts){
    await page.setViewportSize({width,height});await page.waitForTimeout(300);const button=page.locator(`[data-campaign="${entry.index}"]`);await button.scrollIntoViewIfNeeded();
-   const exit=page.locator('.campaign-catalogue-controls [data-action="0"]:visible');assert.equal(await exit.count(),1);const box=await exit.boundingBox();assert(box&&box.height>=44&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);
+   const exit=page.getByRole('button',{name:/^(?:Fermer|Close)$/u});assert.equal(await exit.count(),1);const box=await exit.boundingBox();assert(box&&box.height>=44&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);
    assert(await button.evaluate(async node=>{const panel=document.querySelector('.campaign-list'),scroll=panel.scrollTop;for(let p=panel;p;p=p.parentElement)if(getComputedStyle(p).touchAction==='none')return false;await new Promise(r=>setTimeout(r,500));return node===document.querySelector(`[data-campaign="${node.dataset.campaign}"]`)&&panel===document.querySelector('.campaign-list')&&panel.scrollTop===scroll;}));
    seenLayouts.push({width,height,singleExit:true,stableControls:true,scrollAllowed:true});
   }

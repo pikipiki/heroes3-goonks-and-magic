@@ -314,7 +314,7 @@
   "src/browser/engine/order-codes.mts @typescript-eslint/explicit-function-return-type": 1,
   "src/browser/engine/order-wait.mts curly": 4,
   "src/browser/engine/state-check.mts @typescript-eslint/explicit-function-return-type": 2,
-  "src/browser/engine/state-check.mts curly": 2,
+  "src/browser/engine/state-check.mts curly": 1,
   "src/browser/exchange-actions.mts goonk/groupedTypeImports": 2,
   "src/browser/exchange-actions.mts @typescript-eslint/explicit-function-return-type": 7,
   "src/browser/exchange-actions.mts curly": 13,

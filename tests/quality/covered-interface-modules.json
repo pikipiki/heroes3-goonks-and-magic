@@ -1,0 +1,11 @@
+[
+  "src/components/campaign/CampaignList/CampaignList.tsx",
+  "src/components/layout/ScreenHeader/ScreenHeader.tsx",
+  "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx",
+  "src/hooks/useGameState.ts",
+  "src/hooks/useTranslation.ts",
+  "src/i18n/messages.ts",
+  "src/main.tsx",
+  "src/pages/CampaignCataloguePage/CampaignCataloguePage.tsx",
+  "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx"
+]

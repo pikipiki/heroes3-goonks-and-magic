@@ -107,7 +107,7 @@ it('rejects new timers in staged React components and Node scripts', () => {
     'tests/quality/eslint.config.mjs',
     `export { default } from ${JSON.stringify(config.href)}\n`,
   )
-  const component = 'src/components/TimerProbe.tsx'
+  const component = 'src/TimerProbe.tsx'
   const script = 'scripts/timer-probe.mts'
   write(component, 'globalThis["set" + "Timeout"](reportReady, 50)\n')
   write(script, 'import { setTimeout as delay } from "node:timers/promises"\n')

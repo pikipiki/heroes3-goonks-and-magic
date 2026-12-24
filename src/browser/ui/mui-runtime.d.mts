@@ -1,3 +1,5 @@
+import type { ScreenServices } from '../screen-services.mjs'
+
 export declare function renderMarkup(
   target: Element,
   markup: string,
@@ -77,3 +79,8 @@ export declare function createMaterialDialogBoundary(
   options?: MaterialDialogOptions,
 ): MaterialDialogBoundary
 export declare function isMaterialNodeAlive(node: Node): boolean
+
+export declare function showCampaignCatalogue(
+  host: Element,
+  services: ScreenServices,
+): void

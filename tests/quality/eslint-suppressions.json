@@ -3284,7 +3284,7 @@
   },
   "web/mobile.mjs": {
     "id-length": {
-      "count": 35
+      "count": 34
     },
     "max-lines": {
       "count": 1
@@ -7749,7 +7749,7 @@
       "count": 21
     },
     "playwright/no-raw-locators": {
-      "count": 6
+      "count": 5
     }
   },
   "work/browser-tests/wog-advanced-artifacts-native-e2e.mjs": {

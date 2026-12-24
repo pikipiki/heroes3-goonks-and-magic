@@ -43,6 +43,7 @@ import{createLobbyChoices}from'./lobby-choices.mjs';
 import{createHeroTransition,opensMobileWindow,creaturePreviewsReady}from'./hero-transition.mjs';
 import{hasHDCreaturePortrait}from'./goonk-hd-portraits.mjs';
 import {createBattleAutocombat} from './battle-autocombat.mjs';
+import {createCampaignCatalogue} from './campaign-catalogue.mjs';
 import {createCampaignSetup} from './campaign-setup.mjs';
 import {createTroopActions} from './troop-actions.mjs';
 import {createArmyUpgrades} from './army-upgrades.mjs';
@@ -120,8 +121,8 @@ function mount(){
  const sceneLabels=createSceneLabels({center:centerButton,castle:castleButton,overview,townZoom});sceneLabels.labelTownZoom(true);
  const sceneSize=createCanvasSizer();
  const nav=root.querySelector('.mobile-nav'),battlePanel=root.querySelector('.battle-panel'),battleSelection=battlePanel.querySelector('.battle-selection'),menu=root.querySelector('.mobile-menu'),unitSub=root.querySelector('.battle-unit-sub'),unitStats=root.querySelector('.battle-unit-stats');
- const unitSubMount=mountPanel('.battle-unit-sub'),unitStatsMount=mountPanel('.battle-unit-stats'),battlePanelMount=mountPanel('.battle-panel'),resourcesMount=mountPanel('.mobile-resources'),teamMount=mountPanel('.battle-team-actions'),overviewMount=mountPanel('#mobile-overview'),townZoomMount=createPanelMount(townZoom,root),toastMount=mountPanel('.toast-mobile'),menuMount=mountPanel('.mobile-menu');
- menuMount.show();
+ const unitSubMount=mountPanel('.battle-unit-sub'),unitStatsMount=mountPanel('.battle-unit-stats'),battlePanelMount=mountPanel('.battle-panel'),resourcesMount=mountPanel('.mobile-resources'),teamMount=mountPanel('.battle-team-actions'),overviewMount=mountPanel('#mobile-overview'),townZoomMount=createPanelMount(townZoom,root),toastMount=mountPanel('.toast-mobile'),menuMount=mountPanel('.mobile-menu'),navMount=mountPanel('.mobile-nav');
+ menuMount.show();navMount.show();
  let factionMount,factionSelect,difficultySelect;
  const syncBattleSelection=()=>{const landscape=rootSize.width>rootSize.height;if(landscape){if(!battleSelection.isConnected)battlePanel.append(battleSelection);}else if(battleSelection.isConnected)battleSelection.remove();};
  const weeklyRecruits=createWeeklyRecruits(body);
@@ -216,6 +217,7 @@ function mount(){
  const creatureView=createCreaturePresentation({root,command,pointer,openBuildings:(id,name,unitId)=>townBuildings.open({id,name,unitId})});
  const spellbook=createMobileSpellbook({root,command});
  const mageGuild=createMageGuild({root,command,pointer,asset,resetView:()=>{zoom=1;focus=null;resetGestures();}});
+ const campaignCatalogue=createCampaignCatalogue(menu,command);
  const campaignSetup=createCampaignSetup({root,command});
  const troopActions=createTroopActions({root,command,onLeave:slot=>heroEquipment.showDeployment(slot)});
  const armyUpgrades=createArmyUpgrades({root,command,portrait:u=>portrait(u)});
@@ -272,7 +274,7 @@ function mount(){
   screenTitle.textContent=sceneTitle(state);
   const hasResources=renderResources(resources,state.resources,state.resourceTypes);resourcesMount.toggle(hasResources);sceneControls.setResources(hasResources);sceneControls.update(state);root.dataset.hasResources=String(hasResources&&!['battle','hero','hero-exchange'].includes(state.mode));updateCalendar(state,sheetKind==='weekly-recruits');
   const menuVisible=['menu','lobby','load','campaign','connecting'].includes(state.mode);
-  if(menuVisible)menuMount.show();
+  navMount.toggle(state.mode!=='campaign');if(menuVisible)menuMount.show();
   if(!menuVisible&&menuMount.mounted){
    for(const select of menu.querySelectorAll('select'))select.onchange=null;
    renderMarkup(menu,'');delete menu.dataset.kind;menuMount.hide();
@@ -333,7 +335,7 @@ function mount(){
     if(preferred||!state.mapsLoading){lobbyDefaultRequested=true;const map=(!state.selectedMap||hiddenSelection)&&(preferred||maps[0]);if(map&&map.name!==state.selectedMap){requestedMapName=map.name;command(orderCodes.chooseMap,map.index);}}
    }
    if(requestedMapName===state.selectedMap)requestedMapName=null;if(state.mode==='lobby')factionSelect.disabled ||= !!requestedMapName;select.disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!!requestedMapName||!!factionChoice.pending||!state.lobbyReady;select.dataset.updating=String(!!requestedMapName||!state.lobbyReady||(!state.selectedMap&&state.mapsLoading));menu.querySelector('[data-ui=begin]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!state.lobbyReady||!state.selectedMap||hiddenSelection||!!requestedMapName||!!factionChoice.pending||!!difficultyChoice.pending;const start=menu.querySelector('[data-ui=begin]');start.textContent=state.mode==='load'?'Load game':'Start adventure';const status=menu.querySelector('.lobby-status'),readySuffix=' · Ready to play',statusText=(lobbyOptions.pending||wogOptions.pending)?'Preparing custom map…':lobbyOptions.error||(!state.lobbyReady||state.mapsLoading&&!state.selectedMap?'Loading scenarios…':requestedMapName?'Selecting your scenario…':!state.selectedMap?(state.mode==='load'?'Choose save':'Choose a scenario above to start.'):start.disabled?'Applying game settings…':mapLabel+readySuffix);if(status._sourceText!==statusText){status._sourceText=statusText;if(statusText===mapLabel+readySuffix)writeSelectionTitle(status,selection,readySuffix);else status.textContent=statusText;}menu.querySelector('[data-ui=back]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending);const adventureTitle=translate(state.mode==='load'?'Saved game':'Adventure settings');if(menu.querySelector('.lobby-adventure h2').textContent!==adventureTitle)menu.querySelector('.lobby-adventure h2').textContent=adventureTitle;}
-  if(state.mode==='campaign'){if(menu.dataset.kind!=='campaign'){menu.dataset.kind='campaign';renderMarkup(menu,'<header class=campaign-catalogue-controls><div class=ui-heading><h1>Campagnes</h1><p>Choisis une campagne.</p></div><button data-action="'+orderCodes.cancel+'" aria-label="Retour au menu">← Retour</button></header><div class=campaign-list aria-label="Campagnes disponibles"></div>');}const list=menu.querySelector('.campaign-list'),key=JSON.stringify(state.campaigns||[]);if(list._key!==key){list._key=key;renderMarkup(list,(state.campaigns||[]).map(c=>`<button data-campaign="${c.index}"><bdi translate="no">${escape(c.name)}</bdi></button>`).join('')||'<p>No compatible campaigns are installed.</p>');}}
+  if(state.mode==='campaign')campaignCatalogue.update(state);
   wogOptions.update(state,!!requestedMapName||!!factionChoice.pending||lobbyOptions.pending);lobbyOptions.update(state,!!requestedMapName||!!factionChoice.pending);lobbyChoices.update(state);renderLaunch(launch.pending);
   if(state.mode==='menu'&&!['menu','multiplayer'].includes(menu.dataset.kind))showHomeMenu();
   if(state.mode==='menu'&&menu.dataset.kind==='menu'&&multiplayerAvailable()!==!!menu.querySelector('[data-open-multiplayer]'))showHomeMenu();
@@ -471,7 +473,6 @@ function mount(){
  connectButtonPresses({root,data:[
   ['heroIndex',value=>{selectedPoint=null;focus=null;resetGestures();mapOrders.selectHero(command,Number(value));}],
   ['heroScroll',value=>{const list=nav.querySelector('.hero-movement-list');list?.scrollBy({left:Number(value)*list.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}],
-  ['campaign',value=>command(orderCodes.chooseCampaign,Number(value))],
   ['action',value=>command(Number(value))],
   inspectStackPress(fightButtons),
  ],named:[

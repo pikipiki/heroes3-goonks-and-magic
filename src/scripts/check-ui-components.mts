@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 type ReadSource = (file: string) => string
 
 const uiModulePattern = /^web\/.*\.mjs$/
+const srcTestPattern = /\.test\.[jt]sx?$/u
 const srcModulePattern = /^src\/.*\.[cm]?[jt]sx?$/
 const markupPattern = /(?:createElement\(|innerHTML\s*=|insertAdjacentHTML\()/u
 const elementPattern =
@@ -12,6 +13,9 @@ const elementPattern =
 const jsxFilePattern = /\.[jt]sx$/
 const jsxElementPattern =
   /<(?:[A-Z][\w.]*|button|header|footer|dialog|form|section|main|div)\b/u
+const directMarkupPattern = /(?<!\w)<[a-z][\w-]*(?=[\s/>])|from\s*['"]@mui\//u
+const projectComponentPattern =
+  /from\s*['"](?:\.\/|(?:\.\.\/)+(?:components|containers|pages|providers)\/)[^'"]*\/?[A-Z]\w*(?:\.tsx)?['"]/u
 const uiImportPattern =
   /from\s*['"][^'"]*\/ui\/(?:material-components|components|primitives|screen|action-dock|menu|heroes-kit|game-components)(?:\.[cm]?[jt]sx?)?['"]/u
 const muiFilePattern =
@@ -27,7 +31,18 @@ const webFilePattern = /^web\//
 function isUiModule(path: string): boolean {
   return (
     (uiModulePattern.test(path) && !path.startsWith('web/ui/')) ||
-    (srcModulePattern.test(path) && !path.startsWith('src/ui/'))
+    (srcModulePattern.test(path) &&
+      !srcTestPattern.test(path) &&
+      !path.startsWith('src/ui/'))
+  )
+}
+
+function composesProjectComponents(path: string, source: string): boolean {
+  return (
+    path.startsWith('src/') &&
+    (path.startsWith('src/providers/') ||
+      projectComponentPattern.test(source)) &&
+    !directMarkupPattern.test(source)
   )
 }
 
@@ -35,7 +50,9 @@ export function requiresUiLibrary(path: string, source: string): boolean {
   return (
     isUiModule(path) &&
     ((markupPattern.test(source) && elementPattern.test(source)) ||
-      (jsxFilePattern.test(path) && jsxElementPattern.test(source)))
+      (jsxFilePattern.test(path) &&
+        jsxElementPattern.test(source) &&
+        !composesProjectComponents(path, source)))
   )
 }
 

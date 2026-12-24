@@ -1,5 +1,6 @@
 import battleModules from './covered-battle-modules.json' with { type: 'json' }
 import engineModules from './covered-engine-modules.json' with { type: 'json' }
+import interfaceModules from './covered-interface-modules.json' with { type: 'json' }
 import lobbyModules from './covered-lobby-modules.json' with { type: 'json' }
 import toolingModules from './covered-tooling-modules.json' with { type: 'json' }
 
@@ -18,6 +19,7 @@ export const coveredModules = [
   'src/ui/runtime.mjs',
   'src/ui/split-button.mjs',
   'src/ui/theme.mjs',
+  'src/ui/themed.mjs',
   'src/ui/upward-select.mjs',
   'src/ui/vertical-tabs.mjs',
   'tests/quality/vitest.config.mjs',
@@ -45,6 +47,7 @@ export const coveredModules = [
   'web/battle-presses.mjs',
   'web/boot-screen.mjs',
   'web/button-presses.mjs',
+  'web/campaign-catalogue.mjs',
   'web/campaign-dialog-form.mjs',
   'web/campaign-media-data.mjs',
   'web/campaign-media.mjs',
@@ -197,6 +200,7 @@ export const coveredModules = [
   'web/scene-region.mjs',
   'web/scene-texts.mjs',
   'web/screen-orders.mjs',
+  'web/screen-services.mjs',
   'web/session-recovery.mjs',
   'web/setup-choice-icons.mjs',
   'web/spell-icons.mjs',
@@ -286,6 +290,7 @@ export const coveredModules = [
   'tests/quality/eslint.config.mjs',
   ...battleModules,
   ...engineModules,
+  ...interfaceModules,
   ...lobbyModules,
   ...toolingModules,
 ]

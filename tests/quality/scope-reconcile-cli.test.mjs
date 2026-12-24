@@ -33,7 +33,7 @@ async function runCli(args, tracked = [modulePath]) {
   await import('./scope-reconcile.mjs')
   expect(git).toHaveBeenCalledWith(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts'],
+    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts', 'src/*.ts*'],
     { cwd: expect.any(String), encoding: 'utf8' },
   )
   expect(output).toHaveBeenCalledTimes(1)

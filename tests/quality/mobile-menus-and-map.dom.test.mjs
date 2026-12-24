@@ -122,7 +122,7 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
 
   sendState({ mode: 'campaign' })
   const campaignList = within(screen.getByLabelText('Campagnes disponibles'))
-  const noCampaign = 'No compatible campaigns are installed.'
+  const noCampaign = 'Aucune campagne compatible n’est installée.'
   expect(campaignList.queryByRole('button')).toBeNull()
   expect(campaignList.getByText(noCampaign)).toBeTruthy()
   command.mockClear()
@@ -132,7 +132,7 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
     campaigns: [{ index: 0, name: 'Long Live the Queen' }],
   }
   sendState(campaigns)
-  const campaign = campaignList.getByRole('button', {
+  const campaign = await campaignList.findByRole('button', {
     name: 'Long Live the Queen',
   })
   expect(campaignList.queryByText(noCampaign)).toBeNull()

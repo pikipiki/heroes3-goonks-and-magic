@@ -67,6 +67,24 @@ Utiliser `renderMarkup` pour rafraîchir une fabrique. Lorsqu’une galerie nati
 
 Les champs de formulaire natifs dont le protocole reste impératif, les zones tactiles superposées au canvas et l’amorçage avant le chargement de React sont des adaptations particulières. Ils utilisent les tokens générés et restent dans l’audit de tailles, contrastes, défilement et appuis. Ne jamais annoncer qu’un champ natif est un composant MUI.
 
+## Écrire un écran en React TypeScript
+
+La liste des campagnes sert de modèle. Un écran est entièrement en HTML ou entièrement en React.
+
+| Rôle | Exemple |
+| --- | --- |
+| Composant de présentation : reçoit textes, données et actions par ses propriétés | `src/components/campaign/CampaignList/` |
+| Conteneur : lit l’état, traduit et envoie les ordres nommés | `src/containers/campaign/CampaignCatalogueContainer/` |
+| Page : assemble l’écran et sa mise en page | `src/pages/CampaignCataloguePage/` |
+| État du moteur et langue, lus avec `useSyncExternalStore` | `src/hooks/`, `src/providers/ScreenServicesProvider/` |
+| Schéma Zod de l’état de l’écran, dont le type est déduit | `src/browser/engine/campaign-schema.mts` |
+| Montage depuis l’interface existante | `src/browser/campaign-catalogue.mts`, `src/main.tsx` |
+
+- `src/main.tsx` est l’entrée du paquet commun `web/ui/mui-runtime.mjs`. React n’est chargé qu’une fois. Les feuilles importées par les composants sont réunies dans `web/ui/mui-runtime.css`.
+- Les textes sont dans `src/i18n/fr.json` et `src/i18n/en.json`, avec les mêmes clés. Un composant les lit au rendu avec `useTranslation`, par exemple `translate('campaign.title')`. TypeScript refuse une clé inconnue.
+- React affiche un nouvel état juste après sa publication. Un test attend l’élément avec `findByRole`.
+- Les tests `.test.tsx` et les stories sont dans le dossier du composant. Ils montent l’écran avec `tests/quality/screen-fixture.mjs`, qui le démonte après chaque test.
+
 ## Structure et règles
 
 - En portrait, titre et croix en haut ; actions globales en bas. « Retour » n’est jamais dans l’en-tête.

@@ -241,7 +241,7 @@ it('covers build-ui export and both CLI entrypoint path formats', async () => {
     'export const radar = 1\n',
   )
   nodeFs.writeFileSync(
-    path.join(tmp, 'src/ui/runtime.mjs'),
+    path.join(tmp, 'src/main.tsx'),
     'export const runtime = 1\n',
   )
   nodeFs.mkdirSync(path.join(tmp, 'src/browser/engine'), { recursive: true })

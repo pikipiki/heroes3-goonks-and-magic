@@ -55,6 +55,7 @@ export default defineConfig({
   root: repoRoot,
   resolve: {
     alias: {
+      'storybook/test': fileURLToPath(import.meta.resolve('storybook/test')),
       react: fileURLToPath(
         new URL('../../node_modules/react', import.meta.url),
       ),
@@ -88,6 +89,7 @@ export default defineConfig({
           include: [
             'tests/quality/loading-runtime.test.mjs',
             'tests/quality/*.dom.test.mjs',
+            'src/**/*.test.{ts,tsx}',
           ],
         },
       },

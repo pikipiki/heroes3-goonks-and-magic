@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.browser.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "vitest": ["./tests/quality/node_modules/vitest"],
+      "storybook/test": ["./tests/quality/node_modules/storybook/dist/test"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/**/*.d.mts"],
+  "exclude": ["src/browser", "src/scripts"]
+}
