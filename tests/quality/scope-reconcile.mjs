@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { isBrowserSource, servedModule } from './browser-module-paths.mjs'
+import { isBrowserSource, storedModule } from './browser-module-paths.mts'
 import { coveredModules } from './covered-modules.mjs'
 
 const roles = new Set([
@@ -95,10 +95,10 @@ const otherProofs = (entries, trackedSet) =>
     )
     .map(([path, entry]) => ({ path, control: entry.control }))
 
-const unservedSources = (entries, selectedSet) =>
+const unservedSources = (entries, selectedSet, generatedWeb) =>
   [...entries]
     .filter(([path, { control }]) => {
-      const target = servedModule(path)
+      const target = storedModule(path, generatedWeb)
       return (
         control === 'emitted' &&
         (entries.get(target)?.role !== 'generated_reproducible' ||
@@ -156,6 +156,7 @@ export function reconcileScope({
     tracked.filter((path) => trackedExtension.test(path)),
   )
   const selectedSet = new Set(selected)
+  const generatedWeb = tracked.some((path) => path.startsWith('generated/web/'))
   const { entries, invalidCurrent } = mergeRegistry(
     historical,
     current,
@@ -206,7 +207,9 @@ export function reconcileScope({
     staleSelection: unique(staleSelection),
     missingSelection: unique(missingSelection),
     selectedForReview: unique(selectedForReview),
-    unservedSources: unique(unservedSources(entries, selectedSet)),
+    unservedSources: unique(
+      unservedSources(entries, selectedSet, generatedWeb),
+    ),
     ...measurements,
   }
   return {

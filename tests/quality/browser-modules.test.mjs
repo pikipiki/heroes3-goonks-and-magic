@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { isBrowserSource, servedModule } from './browser-module-paths.mjs'
+import { isBrowserSource, servedModule } from './browser-module-paths.mts'
 import {
   browserSources,
   emitBrowserModule,
@@ -170,4 +170,22 @@ export const { count } = bulkTransferSummary(null, null)
     )
 
   expect(lines).toEqual([4, 5, 6])
+})
+
+it('emits into generated/web before the site copies to the public path', async () => {
+  const generated = join(root, 'generated/web')
+  mkdirSync(generated, { recursive: true })
+  mkdirSync(join(root, 'src/scripts'))
+  writeFileSync(join(root, 'src/scripts/example.mts'), 'export {}\n')
+
+  expect(await main([], output)).toBe(0)
+  expect(readFileSync(join(generated, 'double.mjs'), 'utf8')).toBe(
+    'export const double = (value) => value * 2\n',
+  )
+  expect(readFileSync(join(root, 'web/double.mjs'), 'utf8')).toContain(
+    'outdated',
+  )
+  expect(readFileSync(join(root, 'scripts/example.mjs'), 'utf8')).toBe(
+    'export {}\n',
+  )
 })

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { format } from 'prettier'
 import typescript from 'typescript'
 import prettierConfig from '../../prettier.config.mjs'
-import { isBrowserSource, servedModule } from './browser-module-paths.mjs'
+import { isBrowserSource, storedModule } from './browser-module-paths.mts'
 
 const sourceFolders = ['src/browser', 'src/scripts']
 
@@ -38,8 +38,10 @@ export async function emitBrowserModule(source) {
 
 export async function syncBrowserModules(root, { check }) {
   const stale = []
+  const generatedWeb = existsSync(join(root, 'generated', 'web'))
+
   for (const source of browserSources(root)) {
-    const target = servedModule(source)
+    const target = storedModule(source, generatedWeb)
     const path = join(root, target)
     const emitted = await emitBrowserModule(
       readFileSync(join(root, source), 'utf8'),

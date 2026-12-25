@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { servedModule } from './browser-module-paths.mjs'
+import { storedModule } from './browser-module-paths.mts'
 import { browserSources } from './browser-modules.mjs'
 import { reportCounts } from './browser-signals.mjs'
 import { git } from './git-quality.mjs'
@@ -24,25 +24,79 @@ export function countByFolder(
   return Object.fromEntries(counts)
 }
 
-export function handwrittenJavascript(): string[] {
-  const emitted = new Set(browserSources(repositoryRoot).map(servedModule))
-
+function trackedFiles(): string[] {
   return git(['ls-files', '-z'])
     .split('\0')
-    .filter((file) => JAVASCRIPT.test(file) && !emitted.has(file))
+    .filter((file) => file !== '')
+}
+
+function generatedPaths(sources: readonly string[]): Set<string> {
+  const destinations = sources.map((source) => storedModule(source, true))
+
+  return new Set(destinations.filter((file) => file.startsWith('generated/')))
+}
+
+function checkGeneratedFiles(
+  files: readonly string[],
+  sources: readonly string[],
+): number {
+  const generated = files.filter((file) => file.startsWith('generated/'))
+
+  if (generated.length === 0) {
+    return 0
+  }
+
+  const expected = generatedPaths(sources)
+  const tracked = new Set(files)
+  let violations = 0
+
+  for (const file of generated) {
+    if (!expected.has(file)) {
+      console.error(`${file} has no browser TypeScript source.`)
+      violations++
+    }
+  }
+
+  for (const file of expected) {
+    const served = file.replace(/^generated\//u, '')
+
+    if (!tracked.has(file) || tracked.has(served)) {
+      console.error(`Store the browser output only at ${file}.`)
+      violations++
+    }
+  }
+
+  return violations
+}
+
+function handwrittenJavascript(
+  files: readonly string[],
+  sources: readonly string[],
+): string[] {
+  const generatedWeb = files.some((file) => file.startsWith('generated/'))
+  const emitted = new Set(
+    sources.map((source) => storedModule(source, generatedWeb)),
+  )
+
+  return files.filter((file) => JAVASCRIPT.test(file) && !emitted.has(file))
 }
 
 export function reportHandwrittenJavascript(
   options: readonly string[],
   base: string | undefined,
 ): number {
-  return reportCounts(
+  const files = trackedFiles()
+  const sources = browserSources(repositoryRoot)
+  const layout = checkGeneratedFiles(files, sources)
+  const status = reportCounts(
     {
       baseline: JAVASCRIPT_BASELINE,
       label: 'hand-written JavaScript files',
-      current: countByFolder(handwrittenJavascript()),
+      current: countByFolder(handwrittenJavascript(files, sources)),
     },
     options,
     base,
   )
+
+  return Math.max(status, Number(layout > 0))
 }

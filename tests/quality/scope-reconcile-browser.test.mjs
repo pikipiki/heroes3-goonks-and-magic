@@ -34,6 +34,22 @@ describe('typed browser sources', () => {
     expect(result.otherProof).toEqual([{ path: source, control: 'emitted' }])
   })
 
+  it('requires coverage at the tracked generated path once it moves', () => {
+    const generated = 'generated/web/new.mjs'
+    const relocated = {
+      ...typed,
+      tracked: ['web/old.mjs', generated, source],
+      selected: ['web/old.mjs', generated],
+      current: { [source]: typed.current[source], [generated]: served },
+    }
+
+    expect(reconcileScope(relocated).ok).toBe(true)
+    expect(
+      reconcileScope({ ...relocated, selected: typed.selected })
+        .unservedSources,
+    ).toEqual([source])
+  })
+
   it('requires each source in the registry and only there as emitted', () => {
     expect(
       reconcileScope({ ...typed, current: { 'web/new.mjs': served } })

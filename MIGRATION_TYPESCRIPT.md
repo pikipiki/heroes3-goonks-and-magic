@@ -69,7 +69,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
 | Lot en cours | Rangement des 390 modules navigateur dans `generated/`. Copie vers le site vérifiée localement dans la [PR 63](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/63). |
 | Responsable actif | Codex sur `quality/generated-20261225`. |
-| Prochaine action | Valider la copie de `generated/web` vers `dist/web`, puis déplacer les fichiers suivis et adapter les consommateurs locaux. |
+| Prochaine action | Adapter les consommateurs locaux et déplacer les 390 fichiers suivis après avoir distingué leur chemin stocké de leur adresse publique. |
 | Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | 815 modules à 100 % sur les quatre mesures, dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51787817962) de `62429f063`. |

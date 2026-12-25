@@ -6116,7 +6116,7 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/browser-module-paths.mjs": {
+  "tests/quality/browser-module-paths.mts": {
     "control": "vitest",
     "evidence": "tests/quality/scope-reconcile.mjs (import)",
     "owner": "quality",
