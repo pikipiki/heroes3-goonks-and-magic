@@ -180,6 +180,42 @@ it('ignores a queued resume action after the saved seat expires', async () => {
   expect(onJoining).not.toHaveBeenCalled()
 })
 
+it('refuses to launch when creation returns an invalid personal code', async () => {
+  const catalogue = {
+    scenarios: [{ id: 'duel', name: 'Duel', width: 36, castles: [[], []] }],
+    turnMinutes: [0],
+  }
+  const created = { matchId, hostToken: 'ABCD', roomCode: 'DUEL' }
+  const fetchMatch = vi
+    .fn()
+    .mockResolvedValueOnce(jsonResponse(catalogue))
+    .mockResolvedValueOnce(jsonResponse(created, 201))
+  const { runtime } = createMockRuntime()
+
+  vi.stubGlobal('fetch', fetchMatch)
+  window.Module = runtime
+  mounted = mountHosted({ language: 'en' })
+  const { controller, onJoining } = mounted
+  controller.activate(screen.getByRole('button', { name: 'Create new game' }))
+  await flushAsync()
+  controller.activate(
+    screen.getByRole('button', { name: 'Create match and get code' }),
+  )
+  await flushAsync()
+  expect(fetchMatch).toHaveBeenCalledTimes(2)
+  fetchMatch.mockClear()
+
+  controller.activate(screen.getByRole('button', { name: 'Launch game' }))
+  await flushAsync()
+
+  expect(
+    screen.getByText('Enter the four-letter invitation code.'),
+  ).toBeTruthy()
+  expect(fetchMatch).not.toHaveBeenCalled()
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
+})
+
 it('retains a newly created game when the engine is still starting', async () => {
   const fetchMatch = vi.fn(async (url, options = {}) => {
     const request = new URL(url)

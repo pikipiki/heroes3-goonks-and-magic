@@ -4341,7 +4341,7 @@
   },
   "src/browser/hosted-join.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs and tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7227,7 +7227,7 @@
   },
   "src/main.tsx": {
     "control": "vitest",
-    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "evidence": "tests/quality/react-entry-adventure.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
