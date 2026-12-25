@@ -1,13 +1,21 @@
 import { flagOf, orderCodes } from './order-codes.mjs'
 const STANDARD_GAME = 0
+function openNewGame(send, players = STANDARD_GAME) {
+  send(orderCodes.openNewGame, players)
+}
+function openCampaigns(send) {
+  send(orderCodes.openCampaigns)
+}
+function openOnlineLobby(send) {
+  send(orderCodes.openOnlineLobby)
+}
 export const windowOrders = Object.freeze({
   cancel: (send) => send(orderCodes.cancel),
   confirm: (send) => send(orderCodes.confirm),
 })
 export const gameOrders = Object.freeze({
-  openNewGame: (send, players = STANDARD_GAME) =>
-    send(orderCodes.openNewGame, players),
-  openCampaigns: (send) => send(orderCodes.openCampaigns),
+  openNewGame,
+  openCampaigns,
   startGame: (send) => send(orderCodes.startGame),
   openSavedGames: (send) => send(orderCodes.openSavedGames),
   chooseSave: (send, index) => send(orderCodes.chooseSave, index),
@@ -33,7 +41,7 @@ export const lobbyOrders = Object.freeze({
   setWogRule: (send, rule, value) => send(orderCodes.setWogRule, rule, value),
 })
 export const onlineOrders = Object.freeze({
-  open: (send) => send(orderCodes.openOnlineLobby),
+  open: openOnlineLobby,
   closeLogin: (send) => send(orderCodes.closeOnlineLogin),
   createRoom: (send) => send(orderCodes.createOnlineRoom),
   chooseSave: (send) => send(orderCodes.chooseOnlineSave),

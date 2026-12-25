@@ -16,6 +16,7 @@ export function HomeChoicesContainer({
 }: HomeChoicesContainerProps): ReactNode {
   const { send } = useScreenServices()
   const translate = useTranslation()
+  const held = launch !== null
   const opening = launch && !launch.failed ? launch.action : null
 
   function openNewGame(): void {
@@ -36,18 +37,21 @@ export function HomeChoicesContainer({
       label: translate('home.newGame'),
       tone: 'primary',
       busy: opening === orderCodes.openNewGame,
+      disabled: held,
       onChoose: openNewGame,
     },
     {
       name: 'saves',
       label: translate('home.savedGames'),
       busy: opening === orderCodes.openSavedGames,
+      disabled: held,
       onChoose: openSavedGames,
     },
     {
       name: 'campaigns',
       label: translate('home.campaigns'),
       busy: opening === orderCodes.openCampaigns,
+      disabled: held,
       onChoose: openCampaigns,
     },
   ]
@@ -63,7 +67,6 @@ export function HomeChoicesContainer({
     <MenuActions
       title={translate('home.title')}
       hints={[translate('home.tagline'), translate('home.invitation')]}
-      disabled={launch !== null}
       actions={
         online.device || online.hosted ? [...choices, onlineChoice] : choices
       }
