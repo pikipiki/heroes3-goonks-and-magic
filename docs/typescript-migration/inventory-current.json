@@ -6285,6 +6285,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/CheckboxSetting/CheckboxSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/setup/CheckboxSetting/CheckboxSetting.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
@@ -6339,6 +6344,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/RadioChoices/RadioChoices.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/setup/RadioChoices/RadioChoices.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -6366,6 +6376,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/SearchField/SearchField.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/setup/SearchField/SearchField.tsx": {
     "control": "vitest",
     "evidence": "src/components/setup/ChoicePicker/ChoicePicker.test.tsx",
@@ -6382,6 +6397,11 @@
     "evidence": "src/pages/MageGuildPage/MageGuildPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/setup/SelectSetting/SelectSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/setup/SelectSetting/SelectSetting.tsx": {
     "control": "vitest",
@@ -6404,6 +6424,11 @@
     "evidence": "src/components/setup/SetupChoiceCard/SetupChoiceCard.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/setup/SetupDisclosure/SetupDisclosure.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/setup/SetupDisclosure/SetupDisclosure.tsx": {
     "control": "vitest",
@@ -6458,6 +6483,11 @@
     "evidence": "src/components/setup/SetupPanel/SetupPanel.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/setup/SetupSetting/SetupSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/setup/SetupSetting/SetupSetting.tsx": {
     "control": "vitest",
