@@ -1559,7 +1559,7 @@
   },
   "src/browser/campaign-catalogue.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1847,7 +1847,7 @@
   },
   "src/browser/engine/campaign-schema.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -1913,7 +1913,7 @@
   },
   "src/browser/engine/state-store.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
+    "evidence": "tests/quality/campaign-catalogue.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3698,7 +3698,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/ui/themed.mjs": {
+  "src/ui/themed.mts": {
     "control": "vitest",
     "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
     "owner": "frontend",
@@ -3936,13 +3936,13 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/blank-lines.mjs": {
+  "tests/quality/blank-lines.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/code-structure.mjs:3 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/code-structure.mts:3 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/blank-lines.test.mjs": {
+  "tests/quality/blank-lines.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -4000,7 +4000,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/campaign-catalogue.dom.test.mjs": {
+  "tests/quality/campaign-catalogue.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -4076,13 +4076,13 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/code-structure.mjs": {
+  "tests/quality/code-structure.mts": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/code-structure.test.mjs": {
+  "tests/quality/code-structure.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -4514,6 +4514,17 @@
   },
   "tests/quality/guild-empty-radar.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/handwritten-javascript.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/handwritten-javascript.test.mts": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },
@@ -5770,7 +5781,7 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/react-entry.dom.test.mjs": {
+  "tests/quality/react-entry.dom.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -5785,13 +5796,13 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/react-test-policy.test.mjs": {
+  "tests/quality/react-test-policy.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/react-testing-setup.mjs": {
-    "evidence": "tests/quality/vitest-settings.mjs : project react, setup file; execution proof separate",
+  "tests/quality/react-testing-setup.mts": {
+    "evidence": "tests/quality/vitest-settings.mts : project react, setup file; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -6395,13 +6406,13 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/structure-rules.mjs": {
+  "tests/quality/structure-rules.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/code-structure.mjs:5 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/code-structure.mts:5 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/structure-rules.test.mjs": {
+  "tests/quality/structure-rules.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -6931,13 +6942,13 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/vitest-settings.mjs": {
+  "tests/quality/vitest-settings.mts": {
     "control": "vitest",
     "evidence": "tests/quality/vitest.config.mjs:1 (export); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/vitest-settings.test.mjs": {
+  "tests/quality/vitest-settings.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -6964,7 +6975,7 @@
   },
   "tests/quality/vitest.config.mjs": {
     "control": "facade",
-    "evidence": "tests/quality/vitest-settings.test.mjs",
+    "evidence": "tests/quality/vitest-settings.test.mts",
     "owner": "quality",
     "role": "active_tool"
   },
