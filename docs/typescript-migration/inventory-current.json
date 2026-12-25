@@ -219,6 +219,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/engine-startup.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (read-only engine loader comparison)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/faction-art.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
