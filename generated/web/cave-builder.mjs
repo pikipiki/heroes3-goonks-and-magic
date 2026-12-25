@@ -28,7 +28,7 @@ function contextOf(state) {
     resourceTypes?.map(({ name }) => name) ?? defaultResources
   const extensionIds = extensions.map(({ id: buildingId }) => buildingId)
   const revision = JSON.stringify([state.caveBuilder, extensionIds])
-  return { data: builder, revision, extensions, resourceNames }
+  return { snapshot: builder, revision, extensions, resourceNames }
 }
 function confirmationTarget(snapshot) {
   const builder = readBuilderTown(snapshot)?.caveBuilder
@@ -77,7 +77,7 @@ export function createCaveBuilder({ root, command }) {
       return
     }
     if (page.show(context)) reset()
-    page.paint(progress, context.data)
+    page.paint(progress, context.snapshot)
   }
   function advance(event) {
     progress = advanceBuilderProgress(progress, event)

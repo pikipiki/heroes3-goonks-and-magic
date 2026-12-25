@@ -1384,6 +1384,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/cave-builder-ruin-view.mjs": {
+    "evidence": "src/browser/cave-builder-ruin-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/cave-builder-session.mjs": {
     "evidence": "src/browser/cave-builder-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3619,6 +3624,12 @@
   "src/browser/cave-builder-ruin-offers.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-ruin-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder-schema.test.mts et tests/quality/cave-builder.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6566,22 +6577,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.test.tsx": {
-    "evidence": "tests/quality/vitest-settings.mts (projet React)",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.tsx": {
-    "control": "vitest",
-    "evidence": "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.test.tsx",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6595,6 +6590,22 @@
   "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.tsx": {
     "control": "vitest",
     "evidence": "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/CaveBuilderOffers/CaveBuilderOffers.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderOffers/CaveBuilderOffers.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderOffers/CaveBuilderOffers.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/CaveBuilderOffers/CaveBuilderOffers.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
