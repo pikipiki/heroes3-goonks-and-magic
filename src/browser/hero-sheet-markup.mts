@@ -1,7 +1,6 @@
 import { artifactSetsMarkup } from './advanced-classes-details.mjs'
 import { renderHenchmanSheet } from './henchman-sheet.mjs'
 import type { HenchmanUnit } from './henchman-sheet.mjs'
-import { armyDockMarkup } from './hero-army-markup.mjs'
 import {
   artifactMarkup,
   backpackMarkup,
@@ -13,7 +12,6 @@ import {
   isFrench,
   isOwned,
   listedArtifacts,
-  selectedTroop,
   heroArmyOf,
   translated,
 } from './hero-sheet-data.mjs'
@@ -134,11 +132,10 @@ function contentMarkup(session: HeroSession, portrait: HeroPortrait) {
 
 function dockMarkup(session: HeroSession) {
   const hero = heroOf(session)
-  if (['skills', 'henchman', 'war-machines', 'sets'].includes(session.tab))
+  if (
+    ['army', 'skills', 'henchman', 'war-machines', 'sets'].includes(session.tab)
+  )
     return ''
-
-  if (session.tab === 'army')
-    return armyDockMarkup(session, selectedTroop(session, heroArmyOf(session)))
 
   if (hero.picked && isOwned(hero)) return moveMarkup(session, hero.picked.name)
 

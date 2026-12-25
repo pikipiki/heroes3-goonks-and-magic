@@ -18,6 +18,7 @@ import { heroIcon } from './hero-skills-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup, renderMaterialNodes } from './ui/material-components.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
+import type { HeroArmyDockActions } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
 
 interface ViewOptions {
   readonly panel: HTMLElement
@@ -25,6 +26,7 @@ interface ViewOptions {
   readonly session: HeroSession
   readonly portrait: HeroPortrait
   readonly portraitSource: TroopPortraitSource
+  readonly dockActions: HeroArmyDockActions
 }
 
 const gameWidth = 800
@@ -206,14 +208,13 @@ export function createHeroView(options: ViewOptions) {
     }
 
     settleHenchman(session)
-    army.removeSplitEditor()
     renderMarkup(panel, heroSheetMarkup(session, portrait))
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
     if (tab === 'army') {
       renderMaterialNodes(grid, [createHeroArmyPanel(session)])
       army.mountSlots()
-      army.updateSplitEditor(unit)
+      army.mountDock(grid, unit)
       paintCreaturePortraits(panel)
     }
 
@@ -224,9 +225,9 @@ export function createHeroView(options: ViewOptions) {
 
   return {
     render,
-    refreshSplit() {
+    refreshDock() {
       if (session.tab === 'army')
-        army.updateSplitEditor(selectedTroop(session, heroArmyOf(session)))
+        army.refreshDock(selectedTroop(session, heroArmyOf(session)))
     },
     forgetScroll() {
       for (const tab of ['worn', 'backpack', 'skills', 'army'])
@@ -234,7 +235,6 @@ export function createHeroView(options: ViewOptions) {
     },
     release() {
       session.destination = null
-      army.removeSplitEditor()
       if (panel.firstChild) {
         saveScroll()
         renderMarkup(panel, '')
