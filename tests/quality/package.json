@@ -19,6 +19,7 @@
     "check:format": "node check-format.mjs",
     "check:dom": "node check-dom-css.mjs && node check-concealment.mjs",
     "build:browser": "node browser-modules.mjs",
+    "precheck:types": "pnpm --dir ../.. run build:ui",
     "check:types": "tsc -p ../../tsconfig.browser.json && tsc -p ../../tsconfig.scripts.json && tsc -p ../../tsconfig.quality.json && tsc -p ../../tsconfig.ui.json && node browser-modules.mjs --check",
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
