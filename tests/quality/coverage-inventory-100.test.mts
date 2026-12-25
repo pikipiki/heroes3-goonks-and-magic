@@ -5,7 +5,10 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const OUTPUT = join(tmpdir(), 'goonk-coverage-inventory-fixture')
-const CSV = join(ROOT, 'docs/typescript-migration/inventory-baseline.csv')
+const INVENTORY_FILE = join(
+  ROOT,
+  'docs/typescript-migration/inventory-baseline.csv',
+)
 const COVERAGE = join(OUTPUT, 'coverage-summary.json')
 const HEADER = 'path,extension,area,sha256,bytes,disposition\n'
 const RECORDS = [
@@ -43,7 +46,7 @@ const WRITE_OUTPUT = vi.fn<(target: string, content: string) => void>()
 
 async function measure(inventory: string, report: object): Promise<void> {
   const fixture = new Map([
-    [CSV, inventory],
+    [INVENTORY_FILE, inventory],
     [COVERAGE, JSON.stringify(report)],
   ])
 
