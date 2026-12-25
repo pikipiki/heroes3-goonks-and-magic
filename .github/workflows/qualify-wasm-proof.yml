@@ -69,14 +69,13 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
-      - name: Check TypeScript and install Chromium
-        run: |
-          pnpm --dir tests/quality exec tsc -p ../../tsconfig.quality.json
-          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Install Chromium
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Assemble and verify the site with the downloaded engine
         run: |
           pnpm run prepare:web
           pnpm run build:web
+          pnpm --dir tests/quality exec tsc -p ../../tsconfig.quality.json
           pnpm run verify:web
           jq -e --arg sha "$GOONK_EXPECT_ENGINE_SHA" '.sha256 == $sha' dist/engine-build.json
           wasm="$(jq -er '.wasm | select(test("^vcmiclient\\.[0-9a-f]{16}\\.wasm$"))' dist/engine-build.json)"
