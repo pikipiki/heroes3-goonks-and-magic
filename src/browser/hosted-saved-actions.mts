@@ -9,6 +9,7 @@ function createSection(parent: Element, summary: string) {
     className: 'hosted-game-options',
     markup: `<summary>${summary}</summary>`,
   })
+
   return elementIn(accordion, '[data-ui-accordion-content]')
 }
 
@@ -16,6 +17,7 @@ function createButton(label: string) {
   const button = createUIElement('button')
   button.type = 'button'
   button.textContent = label
+
   return button
 }
 
@@ -36,6 +38,7 @@ function createAlerts(
   help.id = 'hosted-turn-alerts-help'
   alerts.setAttribute('aria-describedby', `${status.id} ${help.id}`)
   content.append(alerts, status, help)
+
   return { button: alerts, status, indicator, help }
 }
 
@@ -61,6 +64,7 @@ function createManagement(parent: Element, translate: HostTranslate) {
   )
   forget.setAttribute('aria-describedby', codeHelp.id)
   content.append(remove, removeHelp, forget, codeHelp)
+
   return { remove, removeHelp, forget }
 }
 
@@ -87,6 +91,7 @@ export function createSavedActions(
   const occupancy = document.createElement('p')
   actions.prepend(title, occupancy, resume)
   const alerts = createAlerts(extras, alertsButton, translate)
+
   return {
     panel,
     actions,

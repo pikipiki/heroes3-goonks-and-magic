@@ -51,6 +51,7 @@ export const slotName = (
 function emptyLabel(screen: ExchangeScreen, item: ExchangeItem) {
   if (showsTroops(screen.session))
     return translate(screen, 'Emplacement vide', 'Empty slot')
+
   return item.backpack
     ? translate(screen, 'Déposer dans le sac', 'Place in backpack')
     : slotName(screen, item)
@@ -69,6 +70,7 @@ function readSlot(
   const compatible = !blockedSelfSwap && selectedLimit(session, side, slot) > 0
   const unreachable = !!item && source?.side !== side && !compatible
   const foreign = showsTroops(session) && !item && !heroAt(session, side).owned
+
   return {
     side,
     compatible,
@@ -97,6 +99,7 @@ function joinedMarkup(
         'La troupe va rejoindre votre armée',
         'Unit will join your army',
       )
+
   return `<button type="button" aria-label="${escapeUI(heroAt(screen.session, side).name)}, ${joined}" class="exchange-slot hero-army-slot exchange-joining-card exchange-joining-done${compatible ? ' can-receive can-target' : ''}" data-exchange-slot="${side}:${slot.slot}" aria-pressed="${current}"${pending ? ' disabled' : ''}>
       <div class="exchange-joining-done-body">
        <span class="exchange-joining-done-icon" aria-hidden="true">✓</span>
@@ -127,13 +130,16 @@ function troopMarkup(
     fr: french,
   })
   if (side !== 0 || !isTroop(slot)) return card
+
   const advice = adviseCreatureExchange(
     slot,
     heroAt(session, 1).roster,
     french ? 'fr' : 'en',
   )
   if (!advice) return card
+
   const attrs = `data-exchange-advice="${side}:${slot.slot}"`
+
   return `<div class="exchange-slot-cell">${card}${adviceTriggerMarkup({ unit: slot, advice, attrs })}</div>`
 }
 
@@ -143,6 +149,7 @@ function artifactMarkup(
   { compatible, current, disabled, label, side }: SlotState,
 ) {
   const worn = !slot.backpack && slot.name
+
   return `<button type="button" aria-label="${escapeUI(heroAt(screen.session, side).name)}, ${escapeUI(label)}" class="exchange-slot${compatible ? ' can-receive' : ''}" data-exchange-slot="${side}:${slot.slot}"
     aria-pressed="${current}" ${disabled ? 'disabled' : ''}>
     ${slot.name ? `<canvas width="64" height="64" data-artifact-icon="${slot.icon}" aria-hidden="true"></canvas>` : '<span aria-hidden="true">＋</span>'}
@@ -155,6 +162,7 @@ function slotMarkup(screen: DrawnExchange, slot: ExchangeItem, side: number) {
   const { session } = screen
   const state = readSlot(screen, slot, side)
   if (!showsTroops(session)) return artifactMarkup(screen, slot, state)
+
   return session.joining && side === 0 && !slot.name
     ? joinedMarkup(screen, slot, state)
     : troopMarkup(screen, slot, state)
@@ -177,6 +185,7 @@ function artifactGroup(
   const content = visible.length
     ? visible.map((slot) => slotMarkup(screen, slot, side)).join('')
     : `<p class="exchange-empty">${translate(screen, 'Aucun objet', 'No items')}</p>`
+
   return `<h4>${label}</h4>${content}`
 }
 
@@ -188,16 +197,22 @@ function badgeMarkup(
 ) {
   const { session } = screen
   if (!showsTroops(session)) return ''
+
   if (session.joining && side === 0)
     return occupied
       ? ''
       : chipMarkup({ label: translate(screen, 'Accueillie', 'Joined') })
+
   if (session.joining) {
     const full = occupied >= 7 ? translate(screen, ' pleins', ' full') : ''
+
     return chipMarkup({ label: `${occupied}/7${full}` })
   }
+
   if (withdrawAllowed !== false) return ''
+
   const label = translate(screen, 'Retrait verrouillé', 'Withdrawal locked')
+
   return chipMarkup({ label })
 }
 
@@ -222,6 +237,7 @@ export function sideMarkup(
     ? `<div class="${pool ? 'exchange-joining-list' : 'exchange-troop-grid hero-army-slots'}">${roster.map((slot) => slotMarkup(screen, slot, side)).join('')}</div>`
     : artifactGroup(screen, hero, side, false) +
       artifactGroup(screen, hero, side, true)
+
   return `<section class="exchange-inventory${pool ? ' exchange-joining-pool' : ''}" aria-label="${escapeUI(hero.name)}">
     <header>${face}
     <h3>${escapeUI(title)}</h3>${badgeMarkup(screen, hero, side, occupied.length)}</header>

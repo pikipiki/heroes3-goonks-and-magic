@@ -107,6 +107,7 @@ export const slotsOf = (
   side: number,
 ): readonly ExchangeItem[] | undefined => {
   const hero = session.heroes[side]
+
   return showsTroops(session) ? hero?.roster : hero?.slots
 }
 
@@ -138,6 +139,7 @@ export function canDismissTroop(
   const { pending, turn } = session
   const available = showsTroops(session) && !!turn && !pending
   if (!available || !item?.name || !hero?.owned) return false
+
   return hero.withdrawAllowed !== false && !mustKeepOne(hero)
 }
 
@@ -150,17 +152,24 @@ export function transferLimit(
 ): number {
   const troops = showsTroops(session)
   if (!session.turn) return 0
+
   const rearranges = session.troopsOnly && troops && item.slot !== target.slot
   if (from === side && !rearranges) return 0
+
   if (!troops) return item.destinations?.includes(target.slot) ? 1 : 0
+
   const hero = heroAt(session, from)
   const other = heroAt(session, side)
   const swap = troopSwap(item, target)
   if (!hero.owned || (swap && !other.owned)) return 0
+
   const leaves = from !== side
   if (leaves && hero.withdrawAllowed === false) return 0
+
   if (leaves && swap && other.withdrawAllowed === false) return 0
+
   const keepOne = leaves && !swap && mustKeepOne(hero)
+
   return Number(item.count) - (keepOne ? 1 : 0)
 }
 
@@ -170,6 +179,7 @@ export function selectedLimit(
   target: ExchangeItem,
 ): number {
   const item = itemAt(session, session.source)
+
   return item && session.source
     ? transferLimit(session, item, session.source.side, side, target)
     : 0
@@ -185,6 +195,7 @@ export function splitLimit(session: ExchangeSession): number {
     !!item &&
     !!session.source &&
     mustKeepOne(heroAt(session, session.source.side))
+
   return Math.max(1, (item?.count || 1) - (keepOne ? 1 : 0))
 }
 
@@ -205,6 +216,7 @@ export function readChoice(session: ExchangeSession): ExchangeChoice {
     !!target?.name &&
     (!showsTroops(session) ||
       troopSwap(required(item, 'selected unit'), target))
+
   return { item, target, swap, limit }
 }
 
@@ -216,7 +228,10 @@ export function canSplit(
   const available = showsTroops(session) && !!turn && !pending
   const replaces = !!target && swap
   if (!available || !source || replaces) return false
+
   if (!item?.name || Number(item.count) <= 1) return false
+
   const hero = heroAt(session, source.side)
+
   return !!hero.owned && hero.withdrawAllowed !== false
 }

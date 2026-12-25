@@ -73,17 +73,20 @@ function createMapForm(menu: Element) {
         'null'
       const draft = listOf(JSON.parse(saved))
       if (draft.length < 4) return
+
       const count = between(2, Number(draft[0]) || 2, 8)
       players.value = String(count)
       fillHumans()
       humans.value = String(between(1, Number(draft[1]) || 1, count))
       if (mapSizes.includes(Number(draft[2]))) size.value = String(draft[2])
+
       underground.checked = Number(draft[3]) === 1
     } catch {}
   }
 
   players.onchange = fillHumans
   restoreDraft()
+
   return {
     form,
     generate: elementIn<HTMLButtonElement>(form, '[data-custom-generate]'),
@@ -102,6 +105,7 @@ function translateForm({ form, generate }: MapForm) {
   const french = getLanguage() === 'fr'
   const label = french ? 'Générer et commencer' : 'Generate and start'
   if (generate.textContent !== label) generate.textContent = label
+
   elementIn(form, '.lobby-panel-body > .lobby-help').textContent = french
     ? 'Choisis les options ci-dessus, puis génère une carte et commence une nouvelle aventure.'
     : 'Choose your options above, then generate and start a new adventure.'
@@ -119,6 +123,7 @@ export function createLobbyOptions<State extends LobbyState>({
 }: LobbyOptions<State>) {
   const isBlocked = () =>
     elementIn<HTMLButtonElement>(menu, '[data-ui=begin]').disabled
+
   const request = createMapRequest({ getState, isBlocked, command, onChange })
   let mapForm: MapForm | null = null
 
@@ -130,6 +135,7 @@ export function createLobbyOptions<State extends LobbyState>({
       )
       request.generate([...mounted.values(), Number(faction?.value || -1)])
     })
+
     return mounted
   }
 
@@ -147,6 +153,7 @@ export function createLobbyOptions<State extends LobbyState>({
     },
     update(state: State, changingScenario = false) {
       if (state.mode !== 'lobby') return
+
       const current = mapForm?.form.isConnected ? mapForm : mountForm()
       mapForm = current
       const { form, generate } = current
@@ -158,6 +165,7 @@ export function createLobbyOptions<State extends LobbyState>({
         HTMLSelectElement | HTMLInputElement
       >('select,input'))
         input.disabled = pending
+
       updatePlayerOptions(
         menu,
         state.players,

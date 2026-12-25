@@ -32,11 +32,13 @@ export const isMatchId = (value: unknown): value is string =>
 export function normalizeSeatCode(value: string) {
   const compact = value.replace(/\s/g, '')
   if (legacySeatCodePattern.test(compact)) return compact
+
   const short = compact
     .replace(/-/g, '')
     .toUpperCase()
     .replace(/O/g, '0')
     .replace(/[IL]/g, '1')
+
   return shortSeatCodePattern.test(short) ? short : ''
 }
 
@@ -45,6 +47,7 @@ export const isPoolToken = (token: string) =>
 
 export function requestedHostedMatch(search = location.search) {
   const match = new URLSearchParams(search).get('match')
+
   return isMatchId(match) ? match : null
 }
 
@@ -74,6 +77,7 @@ export function createSeatStore({ endpoint, poolEndpoint }: HostedEndpoints) {
         localStorage.getItem(rememberedSeatKey) ?? 'null',
       )
       const seats: readonly unknown[] = Array.isArray(value) ? value : [value]
+
       return seats.filter(isSeat).filter(isKnown)
     } catch {
       return []
@@ -108,6 +112,7 @@ export function createSeatStore({ endpoint, poolEndpoint }: HostedEndpoints) {
       }
       const others = seats.filter((item) => !sameMatch(item, seat))
       write([seat, ...others].slice(0, rememberedLimit))
+
       return seat
     },
   }

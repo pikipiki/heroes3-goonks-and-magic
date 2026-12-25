@@ -9,6 +9,7 @@ export interface OfferedScenario {
 
 export function removeScenarioControls({ session }: HostedLobby) {
   if (!session.scenario) return
+
   session.scenario.chooser.remove()
   session.scenario.start.remove()
   session.scenario = undefined
@@ -33,6 +34,7 @@ function createControls({
   )
   select.addEventListener('change', render)
   join.status.before(chooser, start)
+
   return { chooser, select, start }
 }
 

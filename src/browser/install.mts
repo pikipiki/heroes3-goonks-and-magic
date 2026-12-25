@@ -62,6 +62,7 @@ const useGameStorage =
         throw new GameStorageUnavailable(String(reason.message ?? ''), {
           cause: error,
         })
+
       throw error
     }
   }
@@ -75,12 +76,15 @@ async function readManifest(): Promise<GameManifest> {
   const manifestURL = new URL('../asset-manifest.json', import.meta.url)
   const response = await fetch(manifestURL, { cache: 'no-store' })
   if (!response.ok) throw Error('Le catalogue des données est indisponible')
+
   const manifest: unknown = await response.json()
   assertRuntimeManifest(manifest, globalThis.VCMI_WASM_URL, location.href)
   if (!isGameManifest(manifest))
     throw Error('Le catalogue des données est invalide')
+
   const files = manifest.files.map((file) => {
     const located = locate(file, manifestURL)
+
     return file.chunks
       ? {
           ...located,
@@ -88,6 +92,7 @@ async function readManifest(): Promise<GameManifest> {
         }
       : located
   })
+
   return { ...manifest, files }
 }
 
@@ -101,6 +106,7 @@ function startTemporary(): TemporaryInstall {
   globalThis.goonkTemporaryBoot = createTemporaryBoot(
     required(document.querySelector('#status'), 'install status'),
   )
+
   return { temporary: true }
 }
 
@@ -109,12 +115,15 @@ async function abandonStorage() {
   await removeGameData({ opfs: gameFiles, storage: localStorage }).catch(
     () => {},
   )
+
   return startTemporary()
 }
 
 async function hasRoomFor(neededBytes: number) {
   if (neededBytes <= 0) return true
+
   const estimate = await navigator.storage.estimate?.().catch(() => null)
+
   return hasStorageQuota(estimate, neededBytes)
 }
 
@@ -126,9 +135,11 @@ async function prepare() {
     !navigator.storage?.getDirectory
   )
     return startTemporary()
+
   await navigator.storage.persist?.().catch(() => {})
   if (!(await hasRoomFor(missingManifestBytes(manifest, localStorage))))
     return abandonStorage()
+
   const onProgress = createLoadingView(
     required(document.querySelector('#status'), 'installation status'),
   )
@@ -146,6 +157,7 @@ async function prepare() {
       onProgress,
     })
     globalThis.goonkCacheStats = result
+
     return result
   } catch (error) {
     if (
@@ -153,6 +165,7 @@ async function prepare() {
       !isStorageUnavailable(reasonOf(error))
     )
       throw error
+
     return abandonStorage()
   }
 }
@@ -161,8 +174,10 @@ function announceRelease() {
   const app = document.querySelector<HTMLElement>('#mobile-app')
   if (!app || app.dataset.mode === 'menu') {
     refreshOfflineRelease(showStatus).catch(() => {})
+
     return
   }
+
   window.dispatchEvent(
     new CustomEvent('goonk-notice', {
       detail: 'Mise à jour prête — recharge la page pour l’appliquer.',
@@ -173,8 +188,10 @@ function announceRelease() {
 async function installGame() {
   if (await refreshOfflineRelease(showStatus))
     return new Promise<never>(() => {})
+
   void watchOfflineRelease(announceRelease)
   await holdGameStorage()
+
   return navigator.locks
     ? navigator.locks.request('heroes-goonk-install', prepare)
     : prepare()

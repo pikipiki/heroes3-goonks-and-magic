@@ -42,6 +42,7 @@ function showStorageHelp(content: HTMLElement) {
   const { dataset } = content
   delete dataset['storage']
   if (dataset['view'] === 'storage-help') return
+
   dataset['view'] = 'storage-help'
   renderMarkup(content, storageHelp())
 }
@@ -59,6 +60,7 @@ export function createMenuPages(parts: PageParts): MenuPages {
 
   function showHosted() {
     if (dataset['view'] === 'hosted-match') return
+
     dataset['view'] = 'hosted-match'
     delete dataset['storage']
     disposeMaterialRoot(content)
@@ -76,6 +78,7 @@ export function createMenuPages(parts: PageParts): MenuPages {
     delete dataset['storage']
     const markup = cheatsMarkup(getState())
     if (dataset['view'] === 'cheats' && cheats === markup) return
+
     dataset['view'] = 'cheats'
     cheats = markup
     renderMarkup(content, markup)
@@ -102,8 +105,10 @@ export function createMenuPages(parts: PageParts): MenuPages {
     },
     render(opening = false) {
       if (!opening && !dialog.open) return
+
       const { page } = pages
       if (page !== 'hosted-match') disposeHosted()
+
       dialog.dataset['page'] = page
       title.textContent = pageTitles[page]
       chrome.render(page)
@@ -120,5 +125,6 @@ export function createMenuPages(parts: PageParts): MenuPages {
       settings.refreshSelects()
     },
   }
+
   return pages
 }

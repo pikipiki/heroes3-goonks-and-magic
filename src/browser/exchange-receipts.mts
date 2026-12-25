@@ -27,6 +27,7 @@ const receiptLimit = 8000
 function startTimer(duration: number, action: () => void) {
   const wait = startWait(duration)
   void wait.finished.then(action)
+
   return wait.cancel
 }
 
@@ -73,14 +74,20 @@ export function createExchangeReceipts({
     settle() {
       const { pending } = session
       if (!pending) return
+
       const receipt = itemAt(session, pending)
       if (pending.count === 0 && !receipt?.name) {
         finish(french ? 'Troupe renvoyée.' : 'Unit dismissed.')
+
         return
       }
+
       if (!receipt) return
+
       if (pending.count !== undefined && receipt.count !== pending.count) return
+
       if (pending.transferredBetweenArmies) session.joinExchanged = true
+
       finish(french ? 'Transfert terminé.' : 'Transfer complete.')
     },
     reset() {

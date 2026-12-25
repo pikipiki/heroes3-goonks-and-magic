@@ -51,6 +51,7 @@ function mountToggle() {
   const brand = document.querySelector('#mobile-app .mobile-brand')
   if (brand) brand.replaceWith(toggle)
   else document.body.append(toggle)
+
   return toggle
 }
 
@@ -62,8 +63,10 @@ function mountDialog() {
   renderMarkup(dialog, menuMarkup)
   const viewport = document.querySelector('#mobile-viewport') ?? document.body
   viewport.append(dialog)
+
   const part = (selector: string) =>
     required(dialog.querySelector<HTMLElement>(selector), selector)
+
   return {
     dialog,
     title: part('#game-menu-title'),
@@ -84,13 +87,17 @@ function createOnlineTurn() {
   const notice = document.createElement('p')
   notice.className = 'desktop-online-turn'
   notice.setAttribute('role', 'status')
+
   return ({ onlineGame, mode, turn }: MenuState) => {
     if (isMobileLayout() || !onlineGame || mode !== 'map' || turn) {
       notice.remove()
       notice.textContent = ''
+
       return
     }
+
     if (!notice.isConnected) document.body.append(notice)
+
     const text = uiText(
       'Waiting for the other player’s turn…',
       'Tour de l’autre joueur…',
@@ -103,6 +110,7 @@ function observeSound(sound: MenuSound, { audioMuted }: MenuState) {
   if (!sound.ready) {
     sound.ready = true
     if (!sound.muted) return
+
     sound.pending = true
     gameOrders.setSoundMuted(sendOrder, true)
   } else if (sound.pending !== null) {
@@ -113,7 +121,9 @@ function observeSound(sound: MenuSound, { audioMuted }: MenuState) {
 function createMenuParts() {
   const view = mountDialog()
   const menu: { state: MenuState } = { state: {} }
+
   const getState = () => menu.state
+
   const sound: MenuSound = {
     muted: startsMuted(),
     pending: null,
@@ -138,6 +148,7 @@ function createMenuParts() {
     },
   })
   const progress: MenuProgress = { newGame: false, saving: false }
+
   return {
     ...view,
     menu,
@@ -159,6 +170,7 @@ function openHosted(
   requested: string | null = null,
 ) {
   if (!window.goonkHostedAlerts || getState().mode !== 'menu') return
+
   pages.page = 'hosted-match'
   pages.requested = requested
   status.textContent = ''
@@ -181,6 +193,7 @@ function observeGame(parts: MenuParts) {
       progress.newGame = false
       dialog.close()
     }
+
     observeSound(sound, state)
     audio.observe()
     if (
@@ -192,6 +205,7 @@ function observeGame(parts: MenuParts) {
       openHosted(parts, requested)
       requested = null
     }
+
     pages.render()
     window.goonkGameMenuState = {
       muted: sound.muted,
@@ -207,9 +221,11 @@ function observeSaves({ autosave, status, chrome, progress }: MenuParts) {
     const saving = result.phase === 'saving'
     chrome.setSaving(saving)
     if (!progress.saving || saving) return
+
     progress.saving = false
     status.textContent = savedMessage(result)
   }
+
   window.addEventListener('goonk-autosave-status', ({ detail }) => show(detail))
 }
 
@@ -221,6 +237,7 @@ function bindDialog(
   dialog.addEventListener('change', ({ target }) => {
     const stored = settings.change(target)
     if (stored === null) return
+
     pages.render()
     status.textContent = stored
       ? 'Réglages de déplacement mis à jour.'
@@ -238,9 +255,12 @@ function mountGameMenu() {
     window.addEventListener('goonk-mobile-mounted', mountGameMenu, {
       once: true,
     })
+
     return
   }
+
   if (document.querySelector('#game-menu-toggle')) return
+
   const toggle = mountToggle()
   const parts = createMenuParts()
   const { dialog, status, pages, chrome, settings } = parts

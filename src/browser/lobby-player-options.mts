@@ -41,6 +41,7 @@ function mountPlayerPanel(menu: Element) {
     panel,
     '<h2><span>Players and castles on the selected map</span><strong data-scenario-player-count></strong></h2><div class="lobby-panel-body"><p class="lobby-help">Choose the starting castle for each player on the selected map.</p><div class=custom-player-towns></div></div>',
   )
+
   return panel
 }
 
@@ -49,6 +50,7 @@ function castleMarkup({ color, name, faction, factions }: LobbyPlayer) {
     (choice) =>
       `<option value="${choice.id}" ${choice.id === faction ? 'selected' : ''}>${withoutMarkup(choice.name)}</option>`,
   )
+
   return `<label><span class="lobby-player-label"><i class="lobby-player-colour" data-player-colour="${Number(color)}" aria-hidden="true"></i>${withoutMarkup(name)}</span><select data-player-castle="${color}"><option value=-1>Random castle</option>${options.join('')}</select></label>`
 }
 
@@ -59,6 +61,7 @@ function incomeMarkup({ color, name, incomePercent }: LobbyPlayer) {
     (value) =>
       `<option value="${value}" ${value === income ? 'selected' : ''}>${value} %</option>`,
   )
+
   return `<label>${label}<select data-player-income="${Number(color)}" aria-label="${label}">${options.join('')}</select></label>`
 }
 
@@ -74,6 +77,7 @@ function bindPlayers(towns: Element, command: LobbyCommand) {
           Number(select.value),
         )
     }
+
   for (const select of towns.querySelectorAll<HTMLSelectElement>(
     '[data-player-income]',
   )) {
@@ -81,6 +85,7 @@ function bindPlayers(towns: Element, command: LobbyCommand) {
     incomeChoices.set(select, choice)
     select.onchange = () => {
       if (!select.isConnected) return
+
       choice.pending = { previous: choice.native, value: select.value }
       lobbyOrders.setPlayerIncome(
         command,
@@ -95,6 +100,7 @@ function showIncome(select: HTMLSelectElement, incomePercent: number) {
   const choice = required(incomeChoices.get(select), 'player income')
   const native = String(incomePercent)
   if (choice.pending?.previous !== native) choice.pending = null
+
   choice.native = native
   const value = choice.pending?.value ?? native
   if (![...select.options].some((option) => option.value === value)) {
@@ -103,6 +109,7 @@ function showIncome(select: HTMLSelectElement, incomePercent: number) {
     option.textContent = `${value} %`
     select.append(option)
   }
+
   select.value = value
 }
 
@@ -112,9 +119,11 @@ function showPlayer(
 ) {
   const find = (name: string) =>
     towns.querySelector<HTMLSelectElement>(`[${name}="${Number(color)}"]`)
+
   const castle = find('data-player-castle')
   const income = find('data-player-income')
   if (castle) castle.value = String(faction)
+
   if (income) showIncome(income, incomePercent ?? 100)
 }
 
@@ -130,8 +139,10 @@ export function updatePlayerOptions(
       renderMarkup(mounted, '')
       mounted.remove()
     }
+
     return
   }
+
   const panel = mounted ?? mountPlayerPanel(menu)
   const towns = elementIn(panel, '.custom-player-towns')
   const count = elementIn(panel, '[data-scenario-player-count]')
@@ -141,6 +152,7 @@ export function updatePlayerOptions(
   ])
   if (count.textContent !== String(players.length))
     count.textContent = String(players.length)
+
   if (renderedKeys.get(towns) !== key) {
     renderedKeys.set(towns, key)
     renderMarkup(
@@ -151,7 +163,9 @@ export function updatePlayerOptions(
     )
     bindPlayers(towns, command)
   }
+
   for (const player of players) showPlayer(towns, player)
+
   for (const select of towns.querySelectorAll('select'))
     select.disabled = disabled
 }

@@ -85,13 +85,17 @@ export function creaturePreviewsReady(
   rects: { has(key: string | number): boolean } | null | undefined,
 ): boolean {
   if (!['creature', 'recruit', 'fort'].includes(state.mode)) return true
+
   let units = state.previewUnits || []
   if (state.mode === 'fort') {
     if (!Number.isInteger(state.fortSelectedId)) return true
+
     const selected = units.findLast((unit) => unit.id === state.fortSelectedId)
     if (!selected) return false
+
     units = [selected]
   }
+
   return units.every(
     (unit) => !unit.previewAtlas || rects?.has(unit.previewKey ?? unit.id),
   )
@@ -109,6 +113,7 @@ export function createHeroTransition<State extends WindowState>(
   let frames = 0
   let waiting: WaitingWindow | null = null
   let pendingUntil = 0
+
   return {
     begin(currentMode) {
       if (!waiting) waiting = { mode: currentMode, until: now() + timeout }
@@ -121,6 +126,7 @@ export function createHeroTransition<State extends WindowState>(
         now() < waiting.until
       )
         return
+
       waiting = null
       if (
         !next.openTownHall &&
@@ -131,9 +137,12 @@ export function createHeroTransition<State extends WindowState>(
           frames = 0
           pendingUntil = now() + Math.min(timeout, 350)
         }
+
         pending = next
+
         return
       }
+
       pending = null
       frames = 0
       apply(next)
@@ -141,19 +150,26 @@ export function createHeroTransition<State extends WindowState>(
     frame() {
       if (waiting) {
         if (now() < waiting.until) return true
+
         waiting = null
       }
+
       if (!pending) return false
+
       const timedOut = now() >= pendingUntil
       if (!timedOut && !ready(pending)) {
         frames = 0
+
         return true
       }
+
       if (++frames < 2 && !timedOut) return true
+
       const next = pending
       pending = null
       frames = 0
       apply(next)
+
       return false
     },
     get pending() {

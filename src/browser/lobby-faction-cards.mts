@@ -42,10 +42,13 @@ export function createFactionArtwork(getState: () => LobbyChoiceState) {
     const player = players?.find(
       ({ color }) => String(color) === select.dataset.playerCastle,
     )
+
     const isChosen = (faction: { readonly id: number }) =>
       String(faction.id) === value
+
     const key =
       player?.factions?.find(isChosen)?.key ?? factions?.find(isChosen)?.key
+
     return { id: value, key: key?.split(':').at(-1) ?? null }
   }
 
@@ -70,12 +73,14 @@ export function createFactionArtwork(getState: () => LobbyChoiceState) {
     async decode(host: Element) {
       const known = missing.size
       await Promise.all([...host.querySelectorAll('img')].map(decodeImage))
+
       return missing.size === known
     },
     preload(select: HTMLSelectElement, options: readonly LobbyOption[]) {
       for (const { value } of options)
         for (const url of pathsOf(select, value)) {
           if (images.has(url)) continue
+
           const image = new Image()
           image.src = url
           images.set(url, image)
@@ -97,6 +102,7 @@ function showHeading(
     playerCastle === undefined
   )
     return
+
   const colour = document.createElement('i')
   colour.className = 'lobby-player-colour'
   colour.dataset.playerColour = playerCastle
@@ -115,6 +121,7 @@ export function createFactionCards({
 
   function mount(host: HTMLElement, select: HTMLSelectElement) {
     if (host.dataset.control === 'castle') return
+
     host.dataset.control = 'castle'
     renderMarkup(host, cardMarkup)
     setClickHandler(elementIn(host, 'button'), () => open(select))
@@ -125,6 +132,7 @@ export function createFactionCards({
     choice: LobbyOption | undefined,
   ) {
     if (!choice || isScenarioPending()) return null
+
     return `art:${artwork.pathsOf(select, choice.value).join('|')}`
   }
 
@@ -140,10 +148,13 @@ export function createFactionCards({
     const figure = elementIn(illustration, 'figure')
     const complete = await artwork.decode(figure)
     if (controls.get(select) !== control || record.key !== key) return
+
     if (!complete) {
       update(select, control, optionsOf(select))
+
       return
     }
+
     elementIn(button, 'figure').replaceWith(figure)
     record.shownKey = key
     replaceText(elementIn(button, 'strong'), record.label)
@@ -164,9 +175,12 @@ export function createFactionCards({
     const record = records.get(button) ?? { label: '' }
     records.set(button, record)
     if (choice) record.label = choice.label
+
     if (choice && key && record.shownKey === key)
       writeText(elementIn(button, 'strong'), choice.label)
+
     if (record.key === key) return
+
     record.key = key
     if (key && record.shownKey !== key)
       void loadArt(select, control, record, key)

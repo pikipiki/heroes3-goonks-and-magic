@@ -52,18 +52,22 @@ async function loadCatalogue(file: string): Promise<Phrases> {
   const address = `./${file}`
   const response = await fetch(new URL(address, import.meta.url))
   if (!response.ok) throw Error(`Translation catalogue unavailable: ${file}`)
+
   const catalogue: unknown = await response.json()
   if (!isPhrases(catalogue))
     throw Error(`Translation catalogue invalid: ${file}`)
+
   return catalogue
 }
 
 async function loadCatalogues(): Promise<readonly Phrases[]> {
   if (typeof window === 'undefined') return []
+
   try {
     return await Promise.all(catalogueFiles.map(loadCatalogue))
   } catch (error) {
     console.error('Translation catalogue unavailable', error)
+
     return []
   }
 }
@@ -72,8 +76,10 @@ function reversePhrases(catalogue: Phrases, englishAliases: Phrases): Phrases {
   const reverse: Record<string, string> = {}
   for (const [french, english] of Object.entries(catalogue))
     reverse[english] ??= french
+
   for (const [english, french] of Object.entries(englishAliases))
     reverse[english] ??= french
+
   return reverse
 }
 
@@ -83,6 +89,7 @@ function compileRules(
 ): TranslationRules {
   const values = new Map(Object.entries(source))
   for (const target of targets) values.set(target, target)
+
   return {
     source,
     protectedText: new Set(targets),
@@ -112,9 +119,11 @@ function findPhrases(text: string, { phrases }: TranslationRules) {
         !matches.some((match) => start < match.end && end > match.offset)
       )
         matches.push({ offset, end, value })
+
       offset = text.indexOf(phrase, end)
     }
   }
+
   return matches.sort((one, two) => one.offset - two.offset)
 }
 
@@ -125,11 +134,13 @@ function replacePhrases(text: string, rules: TranslationRules) {
     result += text.slice(cursor, offset) + value
     cursor = end
   }
+
   return result + text.slice(cursor)
 }
 
 function translateHealthLabel(text: string, french: boolean) {
   const [source, target] = french ? ['HP', 'PV'] : ['PV', 'HP']
+
   return text.replace(
     new RegExp(`(^|[^\\p{L}\\p{N}_])${source}(?=$|[^\\p{L}\\p{N}_])`, 'gu'),
     (_match, prefix: string) => prefix + target,
@@ -152,11 +163,13 @@ export function createTranslator(
     ...Object.values(englishAliases),
     ...literalNames.fr,
   ])
+
   return (value: unknown, language = 'en'): string => {
     const text = String(value ?? '')
     const toFrench = language === 'fr'
     const rules = toFrench ? french : english
     if (rules.protectedText.has(text)) return text
+
     return (
       rules.source[text] ||
       translateHealthLabel(replacePhrases(text, rules), toFrench)
@@ -176,6 +189,7 @@ export function translate(
     language === localeSession.engineLanguage
       ? translateEngineText
       : translateText
+
   return translator(value, language)
 }
 
@@ -190,6 +204,7 @@ export function setLanguage(value: unknown): Language {
   try {
     localStorage.setItem('heroes-goonk.language', language)
   } catch {}
+
   if (typeof document !== 'undefined') {
     document.documentElement.lang = language
     localeSession.redraw()
@@ -197,10 +212,12 @@ export function setLanguage(value: unknown): Language {
       new CustomEvent('goonk-language', { detail: { language } }),
     )
   }
+
   return language
 }
 
 const isText = (node: Node): node is Text => node.nodeType === 3
+
 const isElement = (node: Node): node is Element => node.nodeType === 1
 
 const originalText = (
@@ -210,22 +227,29 @@ const originalText = (
 
 function createTextLookup() {
   const cache = new Map<string, string>()
+
   const lookup: TextLookup = (value) => {
     const key = `${getLanguage()}:${value}`
     const known = cache.get(key)
     if (known !== undefined) return known
+
     if (cache.size > largestCache) cache.clear()
+
     const translated = translate(value)
     cache.set(key, translated)
+
     return translated
   }
+
   return { lookup, forget: () => cache.clear() }
 }
 
 function createTextPainter(lookup: TextLookup) {
   const originals = new WeakMap<Text, TranslatedText>()
+
   return (node: Text) => {
     if (node.parentElement?.closest(untranslated)) return
+
     const raw = originalText(originals.get(node), node.nodeValue)
     const next = lookup(raw)
     originals.set(node, { raw, last: next })
@@ -235,9 +259,11 @@ function createTextPainter(lookup: TextLookup) {
 
 function createAttributePainter(lookup: TextLookup) {
   const attributes = new WeakMap<Element, Map<string, TranslatedText>>()
+
   return (element: Element) => {
     for (const name of translatedAttributes) {
       if (!element.hasAttribute(name)) continue
+
       const records =
         attributes.get(element) ?? new Map<string, TranslatedText>()
       attributes.set(element, records)
@@ -253,20 +279,24 @@ function createAttributePainter(lookup: TextLookup) {
 function createPagePainter(lookup: TextLookup) {
   const paintText = createTextPainter(lookup)
   const paintAttributes = createAttributePainter(lookup)
+
   const visit = (node: Node) => {
     if (isText(node)) paintText(node)
     else if (isElement(node)) {
       if (node.matches(untranslated)) return
+
       paintAttributes(node)
       for (const child of node.childNodes) visit(child)
     }
   }
+
   return visit
 }
 
 function observePage(visit: (node: Node) => void) {
   localeSession.pendingStart = false
   if (localeSession.observer) return
+
   visit(document.body)
   localeSession.observer = new MutationObserver((records) => {
     for (const { type, target, addedNodes } of records)
@@ -291,7 +321,9 @@ function translatePage() {
     forget()
     visit(document.body)
   }
+
   const start = () => observePage(visit)
+
   if (document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', start)
   else start()

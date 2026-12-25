@@ -44,6 +44,7 @@ function heroName(
 ) {
   const { garrison, joining, troopsOnly } = screen.session
   if (!troopsOnly || side !== 0 || garrison) return name
+
   return joining
     ? translate(screen, 'Créatures à accueillir', 'Joining creatures')
     : translate(screen, 'Créatures proposées', 'Available creatures')
@@ -57,12 +58,15 @@ function readHeroes(
   session.heroes = heroes.map((hero, side) => {
     const name = heroName(screen, hero, side)
     const roster = hero.army.slots.map((unit, slot) => ({ ...unit, slot }))
+
     return { ...hero, ...(name === undefined ? {} : { name }), roster }
   })
   if (!session.joining) {
     session.lastJoiningName = ''
+
     return
   }
+
   const waiting = session.heroes[0]?.roster.find(isTroop)
   if (waiting?.name) session.lastJoiningName = waiting.name
 }
@@ -72,8 +76,10 @@ export function keepSelection(session: ExchangeSession) {
   const target = itemAt(session, destination)
   if (!itemAt(session, session.source)) {
     clearSelection(session)
+
     return
   }
+
   const limit =
     target && destination ? selectedLimit(session, destination.side, target) : 0
   if (limit) session.quantity = Math.min(session.quantity, limit)
@@ -91,6 +97,7 @@ export function readExchange(
   session.confirmFinish = false
   session.troopsOnly = exchange.troopsOnly === true
   if (session.troopsOnly) session.tab = 'troops'
+
   panel.dataset['troopsOnly'] = String(session.troopsOnly)
   panel.dataset['armyView'] = String(showsTroops(session))
   session.garrison = exchange.garrison === true
@@ -99,6 +106,7 @@ export function readExchange(
     (hero, side) => hero.id !== heroes[side]?.id,
   )
   if (changed) receipts.reset()
+
   readHeroes(screen, heroes)
   session.turn = turn
   receipts.settle()

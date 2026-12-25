@@ -25,6 +25,7 @@ async function measure(sizes: Element, listFiles: ListFiles) {
   try {
     const summary = storageSummary(await listFiles(ROOT))
     if (!sizes.isConnected) return
+
     const files = formatStorageFiles(summary.saveFiles)
     find(sizes, '[data-storage-game]').textContent = formatStorage(
       summary.gameBytes,
@@ -33,6 +34,7 @@ async function measure(sizes: Element, listFiles: ListFiles) {
       `${formatStorage(summary.saveBytes)} · ${files}`
   } catch {
     if (!sizes.isConnected) return
+
     for (const entry of sizes.querySelectorAll('dd'))
       entry.textContent = 'Mesure indisponible'
   }
@@ -49,12 +51,15 @@ export function renderMenuStorage(
   content.dataset['storage'] = kind
   if (kind === 'temporary') {
     if (!drawn) renderMarkup(content, temporaryNotice)
+
     return
   }
+
   if (!drawn) {
     renderMarkup(content, storageMarkup(location.hostname))
     void measure(find(content, '.storage-sizes'), listFiles)
   }
+
   const blocked = blocksStorage(state)
   const manage = '[data-menu=manage-storage]'
   find<HTMLButtonElement>(content, manage).disabled = blocked

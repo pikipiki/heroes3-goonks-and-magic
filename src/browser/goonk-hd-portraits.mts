@@ -17,13 +17,16 @@ function portraitRect(unit?: PortraitUnit | null): PortraitCrop | undefined {
   const key = String(unit?.key || '').toLowerCase()
   if (key.startsWith('goonk:') || !key.includes(':'))
     return portraits[key.slice(key.lastIndexOf(':') + 1)]
+
   return castlePortraits[key] || factionPortraits[key]
 }
 
 function loadSheet(file: string) {
   const known = images.get(file)
   if (known) return known
+
   if (typeof Image === 'undefined') return null
+
   const image = new Image()
   images.set(file, image)
   image.src = new URL('./' + file, import.meta.url).href
@@ -34,6 +37,7 @@ function loadSheet(file: string) {
       window.dispatchEvent(new Event('goonk-hd-portraits'))
     })
     .catch(() => {})
+
   return image
 }
 
@@ -45,7 +49,9 @@ export function hdCreaturePortrait(
 ): CreaturePortrait | null {
   const rect = portraitRect(unit)
   if (!rect) return null
+
   const image = loadSheet(rect.file)
+
   return image?.complete && image.naturalWidth ? { image, ...rect } : null
 }
 

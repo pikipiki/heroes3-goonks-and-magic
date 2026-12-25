@@ -61,9 +61,11 @@ function selectedCost(
   const total: number[] = []
   for (const unit of units) {
     if (!selected.has(unit.slot)) continue
+
     for (const [index, value] of unit.cost.entries())
       total[index] = (total[index] || 0) + value
   }
+
   return total
 }
 
@@ -77,6 +79,7 @@ export function quoteSelection({
   const affordable = total.every(
     (value, index) => value >= 0 && value <= (state.resources?.[index] || 0),
   )
+
   return { units, available, total, affordable }
 }
 
@@ -90,6 +93,7 @@ function unitMarkup(
     ? uiText('Unavailable at this fort', 'Indisponible dans ce fort')
     : uiText('Fully upgraded', 'Évolution maximale')
   const details = unit.available ? unit.targetName : refusal
+
   return `<label data-hill-fort-row="${unit.slot}:${checked}:${locked}:${unit.available}" class="hill-fort__troop${checked ? ' hill-fort__troop--checked' : ''}">
       <input type="checkbox" data-hill-fort-slot="${unit.slot}" aria-label="${escapeUI(unit.name)}" ${checked ? 'checked' : ''} ${locked || !unit.available ? 'disabled' : ''}>
       <span class="hill-fort__card">
@@ -107,7 +111,9 @@ export function operationStatus(operation: FortOperation) {
       'Le devis a changé. Vérifie la sélection.',
     )
   }
+
   const upgraded = Number(operation.completedSteps) || 0
+
   return operation.status === 'done'
     ? uiText(`Stacks upgraded: ${upgraded}`, `Troupes améliorées · ${upgraded}`)
     : uiText(
@@ -121,6 +127,7 @@ function statusText(
   affordable: boolean,
 ) {
   if (pending !== null) return uiText('Upgrading…', 'Amélioration en cours…')
+
   return selected.size && !affordable
     ? uiText('Not enough resources', 'Ressources insuffisantes')
     : receipt
@@ -141,6 +148,7 @@ function actionsMarkup(
   const primary = confirming
     ? uiText('Confirm', 'Confirmer')
     : uiText('Upgrade', 'Améliorer')
+
   return actionDockMarkup(`
         <button type="button" data-hill-fort-secondary ${locked || !available ? 'disabled' : ''}>${secondary}</button>
         <button type="button" class="primary" data-hill-fort-upgrade ${locked || !count || !affordable ? 'disabled' : ''}>${primary}</button>
@@ -158,6 +166,7 @@ function summaryMarkup(
     ? uiText('Confirm upgrades', 'Confirmer les améliorations')
     : uiText(`Stacks selected: ${count}`, `Troupes sélectionnées · ${count}`)
   const status = statusText(selection, affordable)
+
   return `<div class="hill-fort__quote" aria-live="polite">
         <div class="hill-fort__total"><span>${heading}</span><span>${count ? price(total) : '—'}</span></div>
         ${status ? `<p>${escapeUI(status)}</p>` : ''}
@@ -168,9 +177,11 @@ export function hillFortMarkup(selection: FortSelection) {
   const { state, selected, confirming, pending } = selection
   const { units, available, total, affordable } = quoteSelection(selection)
   const locked = !state.turn || pending !== null || confirming
+
   const price = (values: readonly number[]) =>
     resourceCostMarkup({ values, resourceTypes: state.resourceTypes }) ||
     uiText('Free', 'Gratuit')
+
   const rows = units.map((unit) =>
     unitMarkup(unit, selected.has(unit.slot), locked, price),
   )
@@ -183,6 +194,7 @@ export function hillFortMarkup(selection: FortSelection) {
         'No upgrades are available here.',
         'Aucune amélioration disponible ici.',
       )
+
   return `
     ${screenHeaderMarkup({
       title: state.hillFort.title,

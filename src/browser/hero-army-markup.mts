@@ -50,6 +50,7 @@ export function armySlotMarkup<Unit extends ArmySlotUnit>(
     const label =
       ariaLabel ||
       (french ? `Emplacement libre #${place}` : `Empty slot #${place}`)
+
     return `<button type="button" class="hero-army-slot hero-army-empty${state}" ${attrs} aria-pressed="false" aria-label="${label}"${locked}>
    <span class="hero-army-slot-num">#${place}</span>
    <div class="hero-army-empty-content">
@@ -58,7 +59,9 @@ export function armySlotMarkup<Unit extends ArmySlotUnit>(
    </div>
   </button>`
   }
+
   const label = ariaLabel || escapeUI(`${unit.name} × ${unit.count}`)
+
   return `<button type="button" class="hero-army-slot${selected ? ' selected' : ''}${state}" ${attrs} aria-pressed="${selected}" aria-label="${label}"${locked}>
   <span class="hero-army-slot-num">#${place}</span>
   <div class="hero-army-slot-content">
@@ -79,6 +82,7 @@ export function armySlotMarkup<Unit extends ArmySlotUnit>(
 
 export const troopsOf = (session: HeroSession) => {
   const slots = heroArmyOf(session)?.slots || []
+
   return armySlotNumbers.map((slot) => slots[slot] || null)
 }
 
@@ -120,6 +124,7 @@ export function armyMarkup(
   const slots = troopsOf(session).map((unit, slot) =>
     heroSlotMarkup(session, slot, unit, portrait),
   )
+
   return `<div class="hero-army-panel">
    <div class="hero-army-slots">
     ${slots.join('')}
@@ -139,6 +144,7 @@ export function armyDockMarkup(
   const manage = isOwned(heroOf(session))
     ? `<button type="button" data-hero-manage-troops ${!unit || !state.turn ? 'disabled' : ''}>${translated('Manage troop', 'Gérer la troupe')}</button>`
     : ''
+
   return `
     <div class="hero-army-dock-tools">
      ${equipment}

@@ -25,12 +25,14 @@ function createStatus(root: HTMLElement) {
   status.setAttribute('role', 'status')
   status.setAttribute('aria-live', 'polite')
   root.append(status)
+
   return status
 }
 
 function showMessage(status: HTMLElement) {
   const language = getLanguage() === 'fr' ? 'fr' : 'en'
   if (status.dataset.language === language) return
+
   const message =
     language === 'fr' ? 'Chargement de l’aventure…' : 'Loading adventure…'
   status.dataset.language = language
@@ -43,14 +45,21 @@ function showMessage(status: HTMLElement) {
 function createReturnWatcher() {
   let menuWindow: number | undefined
   let loadingWindow: number | undefined
+
   return {
     returned(state: LoadingSource) {
       if (state.mode !== 'menu' || state.dialogKind) return false
+
       if (closedSessions.has(state.sessionState)) return true
+
       if (state.sessionState !== lobbySession) return false
+
       if (state.windowToken === undefined) return false
+
       if (state.windowToken === menuWindow) return true
+
       loadingWindow ??= state.windowToken
+
       return state.windowToken !== loadingWindow
     },
     rest(state: LoadingSource) {
@@ -69,11 +78,15 @@ export function createLoadingState(root: HTMLElement) {
   function followLaunch(state: LoadingSource, starting: boolean) {
     const connecting = state.sessionState === startingSession
     if (starting || connecting) waiting = true
+
     const backInLobby = !starting && state.mode === 'lobby' && !connecting
     if (isReady(state) || backInLobby) waiting = false
+
     const failed = waiting && watcher.returned(state)
     if (failed) waiting = false
+
     if (!waiting) watcher.rest(state)
+
     return failed
   }
 
@@ -94,6 +107,7 @@ export function createLoadingState(root: HTMLElement) {
         status?.remove()
         status = null
       }
+
       return failed
     },
   }

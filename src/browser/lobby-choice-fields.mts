@@ -56,18 +56,24 @@ function mapSummary(
   const french = getLanguage() === 'fr'
   if (!state.customMap)
     return map ? scenarioDetails(soloMapMetadata(map, state), french) : ''
+
   const { customMapOptions: custom } = state
   if (!custom) return ''
+
   const { size } = custom
+
   return scenarioDetails({ ...custom, width: size, height: size }, french)
 }
 
 function mapStatus(name: string, busy: boolean, load: boolean) {
   if (busy) {
     const status = name ? 'Selecting scenario…' : 'Loading scenarios…'
+
     return { status, action: 'Please wait…' }
   }
+
   if (load) return { status: name || 'Choose save', action: 'Choose save ›' }
+
   return { status: name || 'Choose a scenario', action: 'Browse maps ›' }
 }
 
@@ -83,6 +89,7 @@ export function updateMapCard(
     renderMarkup(host, mapCardMarkup)
     setClickHandler(elementIn(host, 'button'), () => open(select))
   }
+
   const load = state.mode === 'load'
   const map = state.maps?.find(({ index }) => String(index) === select.value)
   const fallback = state.customMap
@@ -103,6 +110,7 @@ export function updateMapCard(
   if (name && status === name)
     writeText(heading, status, () => writeSelectionTitle(heading, selection))
   else writeText(heading, status)
+
   writeText(elementIn(host, 'em'), action)
   elementIn<HTMLButtonElement>(host, 'button').disabled =
     select.disabled || !select.options.length
@@ -110,6 +118,7 @@ export function updateMapCard(
 
 function radioIcon(select: Element, index: number) {
   if (select.id === 'mobile-difficulty') return difficultyIcon(index)
+
   return select.hasAttribute('data-custom-size')
     ? './web/h3-theme/adventure-map.svg'
     : './web/h3-theme/resource-gold.png'
@@ -145,6 +154,7 @@ function listenToRadios(
   change: ChangeChoice,
 ) {
   if (control.listening) return
+
   control.listening = true
   control.host.addEventListener('change', (event) => {
     const input = closestTarget<HTMLInputElement>(event, '[data-setup-choice]')
@@ -189,6 +199,7 @@ function updateRadios(
     input.checked = select.value === input.value
     input.disabled = select.disabled || Boolean(option?.disabled)
   }
+
   const help = host.querySelector('.lobby-choice-help')
   if (help)
     writeText(help, difficultyHelp[getLanguage()][Number(select.value)] || '')
@@ -196,6 +207,7 @@ function updateRadios(
 
 function counterAction(select: Element, less: boolean, title: string) {
   const humans = select.hasAttribute('data-custom-humans') ? ' humains' : ''
+
   return translated(
     `${less ? 'Decrease' : 'Increase'} ${title}`,
     `${less ? 'Diminuer' : 'Augmenter'} le nombre de joueurs${humans}`,
@@ -217,6 +229,7 @@ function updateCounter(
       select.disabled || (less ? index <= 0 : index >= options.length - 1)
     button.setAttribute('aria-label', counterAction(select, less, title))
   }
+
   elementIn(host, 'output span').textContent = select.hasAttribute(
     'data-custom-humans',
   )
@@ -243,6 +256,7 @@ export function updateChoiceField(
       listenToRadios(control, select, change)
     } else mountCounter(host, select, title, change)
   }
+
   writeText(elementIn(host, 'h3'), title)
   if (radio) updateRadios(host, select, options, title)
   else updateCounter(host, select, options, title)

@@ -7,6 +7,7 @@ function createModeButton(label: string | Text) {
   button.type = 'button'
   button.dataset.nativeClick = ''
   button.append(label)
+
   return button
 }
 
@@ -18,6 +19,7 @@ function createCreation(modes: Element, translate: HostTranslate) {
   panel.id = 'hosted-create-panel'
   button.setAttribute('aria-controls', panel.id)
   modes.append(button)
+
   return { button, panel }
 }
 
@@ -34,6 +36,7 @@ export function createModes(translate: HostTranslate, canCreate: boolean) {
   joinMode.setAttribute('aria-controls', 'hosted-join-panel')
   modes.append(libraryMode, joinMode)
   const creation = canCreate ? createCreation(modes, translate) : null
+
   return { modes, libraryTitle, libraryLabel, libraryMode, joinMode, creation }
 }
 
@@ -46,6 +49,7 @@ export function createLibrary(translate: HostTranslate, title: string) {
   heading.textContent = title
   const emptySlot = document.createElement('div')
   emptySlot.className = 'hosted-status-slot'
+
   return {
     library,
     heading,
@@ -53,9 +57,12 @@ export function createLibrary(translate: HostTranslate, title: string) {
     showEmpty(empty: boolean) {
       if (!empty) {
         emptySlot.remove()
+
         return
       }
+
       if (emptySlot.parentNode) return
+
       library.append(emptySlot)
       renderMarkup(emptySlot, '<p data-library-empty></p>')
       elementIn(emptySlot, 'p').textContent = translate(

@@ -60,6 +60,7 @@ const isFortQuote = (value: unknown): value is FortQuote =>
 
 function quoteOf(value: unknown): FortQuote {
   if (!isFortQuote(value)) throw new TypeError('Invalid hill fort quote')
+
   return value
 }
 
@@ -91,9 +92,11 @@ function toggleTroop(model: FortModel, event: Event) {
     checkbox.disabled
   )
     return
+
   const slot = Number(checkbox.dataset.hillFortSlot)
   if (checkbox.checked) selected.add(slot)
   else selected.delete(slot)
+
   model.receipt = ''
   queueMicrotask(() => {
     if (panel.isConnected && isOpen(model)) render(model)
@@ -108,8 +111,10 @@ function toggleAll({ selected }: FortModel, available: readonly FortUnit[]) {
 function upgrade(model: OpenModel, command: HillFortCommand) {
   if (!model.confirming) {
     model.confirming = true
+
     return
   }
+
   const { hillFort, windowToken } = model.state
   const mask = [...model.selected].reduce((bits, slot) => bits | (1 << slot), 0)
   model.pending = hillFort.hash
@@ -119,10 +124,13 @@ function upgrade(model: OpenModel, command: HillFortCommand) {
 function press(model: OpenModel, command: HillFortCommand, event: Event) {
   const button = closestTarget(event, 'button:not(:disabled)')
   if (!button || model.pending !== null) return
+
   if (button.hasAttribute('data-hill-fort-close')) {
     command(closeAction, 0, 0, model.state.windowToken)
+
     return
   }
+
   const { available, affordable } = quoteSelection(model)
   model.receipt = ''
   if (button.hasAttribute('data-hill-fort-secondary')) {
@@ -134,6 +142,7 @@ function press(model: OpenModel, command: HillFortCommand, event: Event) {
     model.selected.size
   )
     upgrade(model, command)
+
   render(model)
 }
 
@@ -143,6 +152,7 @@ function close(model: FortModel, root: HTMLElement) {
     panel.remove()
     useModalBoundary(panel, modal)
   }
+
   delete root.dataset.hillFort
   model.state = undefined
   model.signature = undefined
@@ -167,9 +177,11 @@ function acceptAnswer(
       operation.status === 'running'
     )
       return
+
     model.receipt = operationStatus(operation)
     model.pending = null
   }
+
   model.confirming = false
   selected.clear()
 }
@@ -178,8 +190,10 @@ function update(model: FortModel, root: HTMLElement, next: HillFortUpdate) {
   const { panel } = model
   if (!next.hillFort) {
     close(model, root)
+
     return
   }
+
   const hillFort = quoteOf(next.hillFort)
   const operation = next.hillFortOperation
   acceptAnswer(model, hillFort, isRecord(operation) ? operation : {})
@@ -197,6 +211,7 @@ function update(model: FortModel, root: HTMLElement, next: HillFortUpdate) {
     model.receipt,
   ])
   if (model.signature === key) return
+
   model.signature = key
   root.dataset.hillFort = 'true'
   render(Object.assign(model, { state }))
@@ -208,10 +223,12 @@ function update(model: FortModel, root: HTMLElement, next: HillFortUpdate) {
 
 function paint({ panel, state }: FortModel, source: HTMLCanvasElement) {
   if (!panel.isConnected || !state) return false
+
   const scaleX = source.width / 800
   const scaleY = source.height / 600
   for (const { slot, rect } of state.hillFort.units) {
     if (!rect?.w || !rect.h) continue
+
     panel
       .querySelector<HTMLCanvasElement>(`[data-hill-fort-art="${slot}"]`)
       ?.getContext('2d')
@@ -227,6 +244,7 @@ function paint({ panel, state }: FortModel, source: HTMLCanvasElement) {
         64,
       )
   }
+
   return true
 }
 
@@ -255,6 +273,7 @@ export function createHillFort({
   panel.addEventListener('click', (event) => {
     if (isOpen(model)) press(model, command, event)
   })
+
   return {
     update: (next: HillFortUpdate) => update(model, root, next),
     paint: (source: HTMLCanvasElement) => paint(model, source),

@@ -55,6 +55,7 @@ function createRequest(endpoint: string, showServerWait: () => void) {
       { credentials: 'omit', redirect: 'error', ...options },
       onWait,
     )
+
   return request
 }
 
@@ -82,6 +83,7 @@ function offerMaps(
   const durations = Array.isArray(turnMinutes) ? turnMinutes : undefined
   if (durations) map.after(timerField)
   else detachUIPanel(timerField, form.form)
+
   fillTimer(timer, durations ?? [], translate)
   session.selected = scenarios.find(isPreferred) ?? scenarios[0]
   status.textContent = scenarios.length
@@ -95,6 +97,7 @@ function offerMaps(
 async function listMaps(context: CreationContext) {
   const { session, form, picker, loader, translate } = context
   if (session.pending) return
+
   session.pending = true
   showStage(context, form.form)
   session.retry?.remove()
@@ -147,6 +150,7 @@ async function createMatch(context: CreationContext) {
   const { session, form, castles, loader, settings, translate } = context
   const { selected } = session
   if (session.pending || !selected) return
+
   const { body, humans } = settings.prepare(form, castles, selected)
   session.pending = true
   form.status.textContent = ''
@@ -161,8 +165,10 @@ async function createMatch(context: CreationContext) {
     const answer = await readMatchAnswer(response)
     if (!response.ok) {
       form.status.textContent = refusalMessage(answer, translate)
+
       return
     }
+
     showCodes(context, answer, humans)
     settings.forget()
   } catch {
@@ -178,6 +184,7 @@ function chooseMap(context: CreationContext, button: HTMLElement) {
   const { session, form, castles, catalogues, picker } = context
   const chosen = picker.choose(button)
   if (!chosen) return
+
   const { choice, humans } = chosen
   if (choice !== session.selected) {
     session.selected = choice
@@ -188,7 +195,9 @@ function chooseMap(context: CreationContext, button: HTMLElement) {
     ).scenarios
     showCastles(context)
   }
+
   if (humans !== undefined) castles.setHumanCount(humans)
+
   form.status.textContent = ''
   render(context)
 }
@@ -207,18 +216,29 @@ function activate(
 ) {
   const { session, form, castles, picker, personalCode, launch } = context
   if (!form.section.contains(button)) return false
+
   if (castles.activate(button)) return true
+
   if (button === form.map && !form.map.disabled) void picker.show()
+
   if (button.hasAttribute('data-picker-close')) form.picker.close()
+
   if (button.hasAttribute('data-filter-reset')) picker.filters.reset()
+
   if (button.hasAttribute('data-choice-value') && form.picker.open)
     chooseMap(context, button)
+
   if (button === form.submit) void createMatch(context)
+
   if (button === session.retry) void listMaps(context)
+
   if (button === launch) startLaunch(launch, onLaunch)
+
   if (button === personalCode.button) void personalCode.copy()
+
   if (button.dataset.createMatch === 'copy')
     copyInvitation(button, context.translate)
+
   return true
 }
 
@@ -229,6 +249,7 @@ function createContext(
 ): CreationContext {
   const translate: HostTranslate = (english, frenchText) =>
     french ? frenchText : english
+
   const form = mountForm()
   const session: CreationSession = {
     scenarios: [],
@@ -236,6 +257,7 @@ function createContext(
     pending: false,
   }
   const loader = createLoader(form.section)
+
   const showServerWait = () =>
     loader.show(
       translate(
@@ -243,6 +265,7 @@ function createContext(
         'En attente du serveur dédié…',
       ),
     )
+
   const request = createRequest(endpoint, showServerWait)
   const catalogues = createCatalogues(request)
   const picker = createMapPicker({
@@ -274,6 +297,7 @@ function createContext(
     settings: createMatchSettings(),
     onCreated,
   }
+
   return context
 }
 
@@ -286,6 +310,7 @@ export function mountHostedMatchCreation(
   onLaunch: Launch,
 ) {
   if (!endpoint) return undefined
+
   const context = createContext(endpoint, french, onCreated)
   const { session, form, translate } = context
   labelForm(form, translate)
@@ -293,14 +318,18 @@ export function mountHostedMatchCreation(
   useScreenComponents(form.picker)
   for (const inactive of [form.timerField, form.roster])
     detachUIPanel(inactive, form.form)
+
   for (const inactive of [form.form, form.codes])
     detachUIPanel(inactive, form.section)
+
   form.players.addEventListener('change', () => void listMaps(context))
 
   return (button: HTMLButtonElement) => {
     if (button !== open) return activate(context, button, onLaunch)
+
     if (session.stage !== form.codes && !session.scenarios.length)
       void listMaps(context)
+
     return true
   }
 }

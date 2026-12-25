@@ -161,6 +161,7 @@ function chooseScenario<State extends MapRequestState>(
   { mode, lobbyReady, maps, selectedMap }: State,
 ) {
   if (mode !== 'lobby' || !lobbyReady) return
+
   const map =
     maps?.find(({ name }) => name === request.previousMap) ?? maps?.[0]
   if (selectedMap) configure(store, command)
@@ -184,6 +185,7 @@ function applyPreferences(
     : null
   if (request.faction !== null && state.selectedFaction !== faction)
     lobbyOrders.chooseTown(command, faction)
+
   if (isWhole(difficulty) && state.difficulty !== difficulty)
     lobbyOrders.setDifficulty(command, difficulty)
 }
@@ -200,6 +202,7 @@ function restoreRules(
   )
   const value = wanted[mismatch]
   if (value === undefined) return true
+
   if (
     ruleInFlight === undefined ||
     wogOptions?.[ruleInFlight] === wanted[ruleInFlight]
@@ -207,6 +210,7 @@ function restoreRules(
     request.ruleInFlight = mismatch
     lobbyOrders.setWogRule(command, mismatch, value)
   }
+
   return false
 }
 
@@ -214,6 +218,7 @@ function observeStart(store: RequestStore<unknown>, state: MapRequestState) {
   if (hasStarted(state)) finish(store)
   else if (state.mode === 'dialog' && state.sessionState !== 5)
     finish(store, launchError())
+
   return false
 }
 
@@ -227,6 +232,7 @@ function observeReopening<State extends MapRequestState>(
     request.phase = 'opening'
     gameOrders.openNewGame(context.command, request.values[1])
   }
+
   return true
 }
 
@@ -247,25 +253,35 @@ function observeRequest<State extends MapRequestState>(
   const { store, command } = context
   store.lastState = state
   if (!store.request) return false
+
   const { phase, values, reopening } = store.request
   if (phase === 'starting') return observeStart(store, state)
+
   if (state.mode === 'dialog') {
     finish(store, preparationError())
+
     return false
   }
+
   if (phase === 'closing' || phase === 'opening')
     return observeReopening(context, store.request, state)
+
   if (state.mode !== 'lobby') {
     finish(store)
+
     return false
   }
+
   if (phase === 'configuring') {
     if (!isConfigured(state, values)) return reopening
+
     applyPreferences(store.request, state, command)
   }
+
   const request = required(store.request, 'custom map request')
   if (restoreRules(request, state, command) && hasPreferences(state, request))
     start(context, request)
+
   return false
 }
 
@@ -285,9 +301,11 @@ export function createMapRequest<State extends MapRequestState>({
   function generate(values: MapValues) {
     const state = getState()
     if (store.request || !state.lobbyReady || isBlocked()) return
+
     try {
       sessionStorage.setItem('heroes-goonk.lobby-draft', JSON.stringify(values))
     } catch {}
+
     const reopening = values[1] !== state.lobbyHumanCount
     store.request = {
       values,

@@ -99,12 +99,15 @@ export function inviteCode({ join, session, endpoints }: HostedLobby) {
     endpoints.poolEndpoint &&
     invitationPattern.test(code) &&
     new Set(code).size === 4
+
   return usable ? code : ''
 }
 
 export function alertSeat(lobby: HostedLobby): AlertSeat & { token: string } {
   if (lobby.join.input.value.trim()) return { token: seatCode(lobby) }
+
   const { saved } = lobby.session
+
   return {
     token: normalizeSeatCode(saved?.token ?? ''),
     endpoint: saved?.endpoint,
@@ -133,6 +136,7 @@ export function codeHint({ join, session, translate }: HostedLobby) {
       'This is the match number. Ask the host for the invitation code.',
       'Ceci est le numéro de la partie. Demande à l’hôte son code d’invitation.',
     )
+
   return session.codeKind === 'personal'
     ? translate(
         'Paste your personal code to resume your seat.',

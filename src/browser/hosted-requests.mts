@@ -38,11 +38,13 @@ export function createSeatRequests({
     }
     if (attempt && pooled && onWait)
       return requestHostedMatch(url, init, onWait)
+
     const timeout = AbortSignal.timeout(pooled ? poolPatience : seatPatience)
     const signal =
       init.signal && AbortSignal.any
         ? AbortSignal.any([timeout, init.signal])
         : timeout
+
     return fetch(url, { ...init, signal })
   }
 
@@ -55,6 +57,7 @@ export function createSeatRequests({
       target = target === endpoint ? poolEndpoint : endpoint
       response = await send(target, request)
     }
+
     return { response, target }
   }
 }

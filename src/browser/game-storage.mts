@@ -79,6 +79,7 @@ export function isStorageUnavailable(
   error?: { readonly name?: unknown; readonly message?: unknown } | null,
 ) {
   const text = `${String(error?.name || '')} ${String(error?.message || '')}`
+
   return /unknown transient reason|quota|space|storage|disk|full|notreadable|nomodification|no modification|file_error_no_space/i.test(
     text,
   )
@@ -91,7 +92,9 @@ function installedFiles(storage: ReadableStorage | null | undefined) {
   } catch {
     index = {}
   }
+
   if (index === null) throw new TypeError('The installed file index is null')
+
   return new Map<string, unknown>(
     typeof index === 'object' ? Object.entries(index) : [],
   )
@@ -100,6 +103,7 @@ function installedFiles(storage: ReadableStorage | null | undefined) {
 function isInstalled(file: ManifestFile, known: unknown) {
   const { hash, size }: { hash?: unknown; size?: unknown } =
     typeof known === 'object' && known ? known : {}
+
   return hash === file.hash && size === file.size
 }
 
@@ -109,7 +113,9 @@ export function missingManifestBytes(
 ) {
   const files = manifest?.files || []
   if (!files.length) return 0
+
   const installed = installedFiles(storage)
+
   return files
     .filter((file) => !isInstalled(file, installed.get(file.path)))
     .reduce((missing, file) => missing + (file.size || 0), 0)
@@ -121,20 +127,25 @@ export function hasStorageQuota(
   reserveBytes = defaultReserveBytes(),
 ) {
   if (!(neededBytes > 0)) return true
+
   const quota = estimate?.quota
   if (quota === undefined || !Number.isFinite(quota)) return false
+
   const usage = Math.max(0, Number(estimate?.usage) || 0)
+
   return quota - usage >= neededBytes + reserveBytes
 }
 
 export function formatStorage(bytes: number, language: string = getLanguage()) {
   const french = language === 'fr'
   if (!Number.isFinite(bytes)) return french ? 'Indisponible' : 'Unavailable'
+
   const small = bytes < mebibyte
   const size = new Intl.NumberFormat(french ? 'fr-FR' : 'en', {
     maximumFractionDigits: 1,
   }).format(bytes / (small ? 1024 : mebibyte))
   if (small) return size + (french ? ' Ko' : ' KB')
+
   return size + (french ? ' Mo' : ' MB')
 }
 
@@ -145,6 +156,7 @@ export function formatStorageFiles(
   const french = language === 'fr'
   const total = new Intl.NumberFormat(french ? 'fr-FR' : 'en').format(count)
   if (french) return `${total} ${count === 1 ? 'fichier' : 'fichiers'}`
+
   return `${total} ${count === 1 ? 'file' : 'files'}`
 }
 
@@ -153,6 +165,7 @@ const relativePath = (path: string) =>
 
 export function isGameData(path: string) {
   const relative = relativePath(path)
+
   return (
     /^(Data|Maps|Mp3|Mods)\//.test(relative) &&
     relative.split('/').every((part) => part && part !== '.' && part !== '..')
@@ -171,6 +184,7 @@ export function storageSummary(entries: StoredEntries) {
   }
   for (const [path, file] of Object.entries(entries)) {
     if (file.isDir) continue
+
     const bytes = storedBytes(file)
     if (isGameData(path)) {
       summary.gameBytes += bytes
@@ -180,6 +194,7 @@ export function storageSummary(entries: StoredEntries) {
       summary.saveFiles++
     } else summary.otherBytes += bytes
   }
+
   return summary
 }
 
@@ -205,6 +220,7 @@ export async function removeGameData({
     await opfs.flush(ROOT)
     storage.removeItem(ASSET_INDEX)
   }
+
   return { removedBytes, count }
 }
 
@@ -214,6 +230,7 @@ export async function offlineShellCaches({
 }: ShellOptions = {}) {
   const prefix = `heroes-goonk-shell:${scope.pathname}:`
   const names = (await cacheStorage?.keys()) || []
+
   return names.filter((name) => name.startsWith(prefix))
 }
 
@@ -224,8 +241,10 @@ export async function removeOfflineShell({
 }: ShellRemovalOptions = {}) {
   const registration = await serviceWorker?.getRegistration(scope.href)
   if (registration?.scope === scope.href) await registration.unregister()
+
   const names = await offlineShellCaches({ cacheStorage, scope })
   await Promise.all(names.map((name) => cacheStorage.delete(name)))
+
   return names.length
 }
 
@@ -234,6 +253,7 @@ export function holdGameStorage({
   target = window,
 }: HoldOptions = {}) {
   if (!locks) return Promise.resolve(false)
+
   let release: (() => void) | null = null
   let held = false
   let hiddenIndex: string | null | undefined
@@ -245,6 +265,7 @@ export function holdGameStorage({
       return undefined
     }
   }
+
   const acquire = (restored: boolean) =>
     new Promise<boolean>((resolve) => {
       const hold = () =>
@@ -259,15 +280,19 @@ export function holdGameStorage({
             target.location.reload()
             done()
           }
+
           resolve(true)
         })
+
       locks
         .request(STORAGE_LOCK, { mode: 'shared' }, hold)
         .catch(() => resolve(false))
     })
+
   target.addEventListener('pagehide', () => {
     hiddenIndex = currentIndex()
     if (!held) return
+
     held = false
     release?.()
     release = null
@@ -275,6 +300,7 @@ export function holdGameStorage({
   target.addEventListener('pageshow', (event) => {
     if (event.persisted && !held) void acquire(true)
   })
+
   return acquire(false)
 }
 
@@ -286,12 +312,14 @@ export async function withStorageMaintenance<Result>(
     throw Error(
       'La suppression intégrée n’est pas disponible ici. Utilise les réglages du navigateur indiqués ci-dessous.',
     )
+
   return locks.request(
     STORAGE_LOCK,
     { mode: 'exclusive', ifAvailable: true },
     (lock) => {
       if (!lock)
         throw Error('Ferme les autres onglets Heroes Goonk, puis réessaie.')
+
       return action()
     },
   )

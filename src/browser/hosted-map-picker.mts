@@ -42,11 +42,13 @@ function createRow(item: HostedScenario, selected: boolean) {
   })
   elementIn(row, '.lobby-choice-name').textContent = scenarioTitle(item.name)
   if (selected) elementIn(row, '.lobby-choice-check').textContent = '✓'
+
   return row
 }
 
 function createLoadingNotice(grid: Element, translate: HostTranslate) {
   const slot = createStatusSlot()
+
   return {
     show() {
       grid.before(slot)
@@ -59,11 +61,14 @@ function createLoadingNotice(grid: Element, translate: HostTranslate) {
         'Loading more maps…',
         'Chargement des autres cartes…',
       )
+
       return (complete: boolean) => {
         if (complete) {
           slot.remove()
+
           return
         }
+
         notice.classList.remove('hosted-match-loading')
         notice.textContent = translate(
           'Some maps could not be loaded.',
@@ -99,11 +104,14 @@ export function createMapPicker(context: PickerContext) {
 
   function createEntry(item: HostedScenario) {
     const isSelected = () => item === context.getSelected()
+
     const row = createRow(item, isSelected())
     const details = elementIn(row, '.lobby-map-meta')
     const metadata = scenarioMetadata(item)
+
     const usualHumans = () =>
       isSelected() ? context.getCastles().humanSeats.length : metadata.humans
+
     return {
       row,
       name: scenarioTitle(item.name),
@@ -133,6 +141,7 @@ export function createMapPicker(context: PickerContext) {
       .map(({ value }) => Number(value))
       .filter((total) => !catalogues.has(total))
     if (!missing.length || loading) return
+
     loading = true
     const finish = loadingNotice.show()
     const results = await Promise.allSettled(
@@ -162,6 +171,7 @@ export function createMapPicker(context: PickerContext) {
           ? filters.matchingHumans(scenarioMetadata(choice))
           : undefined
       picker.close()
+
       return choice ? { choice, humans } : undefined
     },
   }

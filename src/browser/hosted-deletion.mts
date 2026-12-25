@@ -30,6 +30,7 @@ function refusal({ translate }: HostedLobby, error: unknown, status: number) {
       'A player is connected. The game has been kept.',
       'Un joueur est connecté. La partie a été conservée.',
     )
+
   return status === 403
     ? translate(
         'Only the creator can delete this game.',
@@ -44,6 +45,7 @@ function refusal({ translate }: HostedLobby, error: unknown, status: number) {
 export function askDeletion({ session, actions, deletion }: HostedLobby) {
   const { saved } = session
   if (actions.remove.disabled || !saved) return
+
   session.deleteTarget = { ...saved }
   deletion.name.textContent = saved.name || `#${saved.matchId.slice(0, 6)}`
   deletion.dialog.showModal()
@@ -53,6 +55,7 @@ export async function deleteSelected(lobby: HostedLobby) {
   const { session, deletion, join, translate } = lobby
   const target = session.deleteTarget
   if (session.pending || !target) return
+
   setPending(lobby, true)
   session.presenceWait?.cancel()
   restartBackground(lobby)
@@ -69,6 +72,7 @@ export async function deleteSelected(lobby: HostedLobby) {
       ? {}
       : await response.json().catch(() => ({}))
     if (!hasError(result)) throw new TypeError('Missing deletion response')
+
     const missing =
       response.status === 404 && result.error === 'match-not-found'
     if (response.ok || missing) confirmDeletion(lobby, target)
@@ -87,6 +91,7 @@ export async function deleteSelected(lobby: HostedLobby) {
     lobby.render()
     if (join.status.textContent && join.status.isConnected)
       join.status.scrollIntoView({ block: 'nearest' })
+
     void updateOccupancy(lobby)
   }
 }

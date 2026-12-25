@@ -14,6 +14,7 @@ export function changeCode(lobby: HostedLobby) {
   removeScenarioControls(lobby)
   lobby.join.status.textContent = ''
   if (seatCode(lobby)) lobby.session.codeKind = 'personal'
+
   lobby.render()
 }
 
@@ -24,12 +25,16 @@ function chooseContent(lobby: HostedLobby, { dataset }: HTMLElement) {
     session.saved = seats.list().find(({ matchId }) => matchId === savedId)
     join.input.value = ''
     if (session.saved) lobby.showMode('saved')
+
     return true
   }
+
   if (!codeKind) return false
+
   session.codeKind = codeKind === 'invite' ? 'invite' : 'personal'
   join.input.value = ''
   changeCode(lobby)
+
   return true
 }
 
@@ -47,6 +52,7 @@ function forgetSaved(lobby: HostedLobby) {
 
 function createCommands(lobby: HostedLobby, device: AlertDevice) {
   const { session, actions, deletion, join } = lobby
+
   return new Map<HTMLElement, () => void>([
     [actions.remove, () => askDeletion(lobby)],
     [
@@ -76,27 +82,38 @@ export function createActivation(
 ) {
   const { session, modes, join } = lobby
   const commands = createCommands(lobby, device)
+
   return (button: HTMLButtonElement) => {
     if (button === modes.libraryMode) {
       lobby.showMode('saved-list')
+
       return true
     }
+
     if (button === modes.joinMode) {
       join.input.value = ''
       lobby.showMode('join')
+
       return true
     }
+
     if (chooseContent(lobby, button)) return true
+
     if (button === modes.creation?.button) lobby.showMode('create')
+
     if (create?.(button)) return true
+
     const { scenario } = session
     if (scenario && button === scenario.start) {
       const { select, remembered } = scenario
       void joinMatch(lobby, { scenario: select.value, remembered })
+
       return true
     }
+
     const command = commands.get(button)
     command?.()
+
     return Boolean(command)
   }
 }

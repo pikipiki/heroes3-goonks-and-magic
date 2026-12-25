@@ -27,6 +27,7 @@ function createSeatButton(lobby: HostedLobby, seat: SavedSeat) {
   elementIn(button, 'strong').textContent = seatName(lobby, seat)
   elementIn(button, 'small').textContent = `#${seat.matchId.slice(0, 6)}`
   elementIn(button, 'span').textContent = presenceText(lobby, seat)
+
   return button
 }
 
@@ -51,6 +52,7 @@ function renderLibrary(lobby: HostedLobby) {
       ...seats.map((seat) => createSeatButton(lobby, seat)),
     )
   }
+
   for (const button of gameList.querySelectorAll('button'))
     button.disabled = session.pending
 }
@@ -63,6 +65,7 @@ function removalHelp(lobby: HostedLobby) {
       'Only the creator can delete this game from the server.',
       'Seul le créateur peut supprimer la partie du serveur.',
     )
+
   return summary && summary.connectedPlayers > 0
     ? translate(
         'Available when all players are disconnected.',
@@ -79,6 +82,7 @@ function renderSaved(lobby: HostedLobby) {
   const { saved, pending } = session
   if (!saved) detachUIPanel(actions.actions, layout)
   else if (!actions.actions.parentNode) actions.panel.append(actions.actions)
+
   actions.title.textContent = saved
     ? `${seatName(lobby, saved)} · #${saved.matchId.slice(0, 6)}`
     : ''
@@ -101,6 +105,7 @@ function describeAlerts(
     return enabled
       ? translate('On', 'Activées')
       : translate('Off', 'Désactivées')
+
   return checking
     ? translate('Checking…', 'Vérification…')
     : translate('Unverified', 'Non vérifiées')
@@ -118,6 +123,7 @@ function renderAlerts(lobby: HostedLobby) {
   const knownState = enabled ? 'on' : 'off'
   indicator.dataset.state = enabled === undefined ? 'unknown' : knownState
   if (indicator.textContent !== text) indicator.textContent = text
+
   if (enabled === undefined) {
     button.removeAttribute('role')
     button.removeAttribute('aria-checked')
@@ -125,6 +131,7 @@ function renderAlerts(lobby: HostedLobby) {
     button.setAttribute('role', 'switch')
     button.setAttribute('aria-checked', String(enabled))
   }
+
   help.textContent = seat.token
     ? translate(
         'Alert status for this seat. Switch on to receive alerts on this device. Switching off stops them on all devices.',
@@ -145,6 +152,7 @@ function renderControls(lobby: HostedLobby) {
       !(valid || scenario.remembered) || !scenario.select.value || pending
     scenario.select.disabled = pending
   }
+
   for (const control of [
     join.join,
     join.input,
@@ -152,7 +160,9 @@ function renderControls(lobby: HostedLobby) {
     modes.libraryMode,
   ])
     control.disabled = pending
+
   if (modes.creation) modes.creation.button.disabled = pending
+
   for (const button of join.kinds) {
     button.disabled = pending
     button.setAttribute(
@@ -160,11 +170,13 @@ function renderControls(lobby: HostedLobby) {
       String(button.dataset.codeKind === codeKind),
     )
   }
+
   join.describe(codeKind)
 }
 
 export function renderLobby(lobby: HostedLobby) {
   if (lobby.session.disposed || !lobby.layout.isConnected) return
+
   renderLibrary(lobby)
   renderSaved(lobby)
   renderAlerts(lobby)

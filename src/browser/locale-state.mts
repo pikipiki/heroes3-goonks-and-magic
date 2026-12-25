@@ -20,12 +20,14 @@ const isLocaleSession = (value: unknown): value is LocaleSession =>
 function sharedSession(): LocaleSession {
   const existing: unknown = Reflect.get(globalThis, localeKey)
   if (isLocaleSession(existing)) return existing
+
   const created: LocaleSession = {
     language: 'en',
     initialized: false,
     redraw: () => {},
   }
   Reflect.set(globalThis, localeKey, created)
+
   return created
 }
 
@@ -37,6 +39,7 @@ if (!localeSession.initialized) {
     localeSession.language =
       localStorage.getItem('heroes-goonk.language') === 'fr' ? 'fr' : 'en'
   } catch {}
+
   localeSession.engineLanguage = localeSession.language
 }
 

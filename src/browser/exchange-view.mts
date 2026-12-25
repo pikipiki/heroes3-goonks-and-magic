@@ -71,8 +71,10 @@ function restorePosition(panel: HTMLElement, position: ViewPosition) {
 function focusedSelector(panel: HTMLElement) {
   const active = document.activeElement
   if (!(active instanceof HTMLElement) || !panel.contains(active)) return null
+
   const { exchangeFocus, exchangeSlot } = active.dataset
   if (exchangeFocus) return `[data-exchange-focus="${exchangeFocus}"]`
+
   return exchangeSlot ? `[data-exchange-slot="${exchangeSlot}"]` : null
 }
 
@@ -88,6 +90,7 @@ function menuItem(
   button.setAttribute(`data-exchange-${name}`, '')
   button.setAttribute('data-exchange-focus', name)
   if (disabled) button.disabled = true
+
   return button
 }
 
@@ -102,11 +105,13 @@ function menuItems(screen: DrawnExchange) {
   ]
   if (canSplit(session, choice))
     items.push(menuItem(translate(screen, 'Scinder', 'Split'), 'split', busy))
+
   if (hero?.owned) {
     const label = translate(screen, 'Faire partir', 'Dismiss')
     const refused = !canDismissTroop(session, hero, choice.item)
     items.push(menuItem(label, 'dismiss', refused, 'danger'))
   }
+
   return items
 }
 
@@ -119,6 +124,7 @@ function openActions(
     '[data-exchange-actions]',
   )
   if (!anchor) return null
+
   const menu = createPopupMenu({
     anchor,
     container: panel,
@@ -130,9 +136,11 @@ function openActions(
   menu.list.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button) return
+
     event.stopPropagation()
     onButton(button)
   })
+
   return menu
 }
 
@@ -220,6 +228,7 @@ export function createExchangeView({
   let actionsMenu: ReturnType<typeof createPopupMenu> | null = null
   let savedPosition: ViewPosition | null = null
   const advice = createAdvice(panel, screen)
+
   const isMounted = () => panel.isConnected
 
   function disposeActions() {
@@ -245,6 +254,7 @@ export function createExchangeView({
       advice.dispose()
       disposeActions()
       if (panel.firstChild) renderMarkup(panel, '')
+
       panel.remove()
     },
     savePosition() {
@@ -256,6 +266,7 @@ export function createExchangeView({
     showAdvice: advice.show,
     render() {
       if (!isMounted()) return
+
       advice.dispose()
       const drawn = { ...screen, choice: readChoice(session) }
       panel.dataset['armyView'] = String(showsTroops(session))
@@ -272,6 +283,7 @@ export function createExchangeView({
         : null
       if (previous && !previous.disabled)
         previous.focus({ preventScroll: true })
+
       if (session.closing || session.held) lockControls()
     },
   }

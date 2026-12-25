@@ -25,6 +25,7 @@ import { warMachinesMarkup } from './war-machine-stats.mjs'
 export type HeroPortrait = (unit: TroopUnit | HenchmanUnit) => string
 
 const setsLabel = () => translated('Artifact sets', 'Ensembles d’artefacts')
+
 const machinesLabel = () => translated('War machines', 'Machines de guerre')
 
 function vitalsMarkup(hero: HeroSheet) {
@@ -33,6 +34,7 @@ function vitalsMarkup(hero: HeroSheet) {
     experience === undefined
       ? ''
       : `<span>${heroIcon(experienceIcon)}${experience.toLocaleString()} XP</span>`
+
   return `<div class="hero-vitals"><span>${heroIcon(manaIcon)}${mana ?? 0} / ${manaLimit ?? 0} mana</span>
      ${learned}</div>`
 }
@@ -51,6 +53,7 @@ function primaryMarkup({ primaryIcons, primarySkills }: HeroSheet) {
     (name, index) =>
       `<div><dt><span class="hero-stat-label-full">${name}</span><abbr class="hero-stat-label-short" title="${name}">${shortNames[index]}</abbr></dt><dd>${heroIcon(primaryIcons?.[index])}${primarySkills?.[index] ?? 0}</dd></div>`,
   )
+
   return `<dl class="hero-primary" translate="no" aria-label="${translated('Primary stats', 'Statistiques principales')}">${stats.join('')}</dl>`
 }
 
@@ -76,6 +79,7 @@ function optionalTabs({ state, tab }: HeroSession, hero: HeroSheet) {
   const commander = Number.isInteger(hero.commanderIcon)
     ? `<button data-hero-commander aria-label="${translated('Open commander', 'Ouvrir le commandant')}" ${locked}><span class="hero-commander-art" aria-hidden="true"></span><span>${translated('Commander', 'Commandant')}</span></button>`
     : ''
+
   return { sets, rebalance, machines, companion, commander, locked }
 }
 
@@ -86,6 +90,7 @@ function tabsMarkup(session: HeroSession, hero: HeroSheet) {
   const carried = hero.backpack?.filter(({ name }) => name).length || 0
   const optional = optionalTabs(session, hero)
   const { commander, companion, locked, machines, rebalance, sets } = optional
+
   return `<nav class="hero-bag-tabs" aria-label="Hero sheet">
    <button data-hero-tab="army" aria-pressed="${tab === 'army'}" ${locked}>${translated('Army', 'Armée')} · ${armyCount}</button>
    <button data-hero-tab="worn" aria-pressed="${tab === 'worn'}">${translated('Equipment', 'Équipement')}</button>
@@ -106,19 +111,24 @@ function contentMarkup(session: HeroSession, portrait: HeroPortrait) {
   const canAct = !!state.turn && isOwned(hero)
   if (tab === 'sets' && hero.artifactSets)
     return artifactSetsMarkup(hero.artifactSets, isFrench())
+
   if (tab === 'war-machines' && hero.warMachines)
     return warMachinesMarkup(hero.warMachines, {
       canChange: canAct && !hero.picked,
       equipped: hero.slots ?? [],
     })
+
   if (tab === 'henchman')
     return renderHenchmanSheet(hero, {
       portrait,
       canAct,
       pending: !!henchmanPending,
     })
+
   if (tab === 'army') return armyMarkup(session, portrait)
+
   if (tab === 'skills') return skillsMarkup(hero, state.turn)
+
   return tab === 'backpack' ? backpackMarkup(session) : wornMarkup(session)
 }
 
@@ -126,12 +136,16 @@ function dockMarkup(session: HeroSession) {
   const hero = heroOf(session)
   if (['skills', 'henchman', 'war-machines', 'sets'].includes(session.tab))
     return ''
+
   if (session.tab === 'army')
     return armyDockMarkup(session, selectedTroop(session, heroArmyOf(session)))
+
   if (hero.picked && isOwned(hero)) return moveMarkup(session, hero.picked.name)
+
   const item = listedArtifacts(session).find(
     ({ slot }) => slot === session.selected,
   )
+
   return artifactMarkup(session, item)
 }
 
@@ -149,6 +163,7 @@ export function heroSheetMarkup(
 ): string {
   const hero = heroOf(session)
   const label = gridLabels[session.tab]?.() ?? 'Worn artefacts'
+
   return `<header class="hero-card-head">
    <canvas class="hero-face" width="58" height="64" aria-hidden="true"></canvas>
    <div><h2>${escapeUI(hero.name)}</h2><p>${translated('Level', 'Niveau')} ${hero.level ?? 1} ${escapeUI(hero.className)}</p>

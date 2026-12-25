@@ -28,6 +28,7 @@ function createCodeField(label: string) {
   input.autocomplete = 'off'
   input.dir = 'ltr'
   input.setAttribute('aria-label', label)
+
   return field
 }
 
@@ -43,6 +44,7 @@ function createWidget(text: typeof french) {
   const status = document.createElement('small')
   status.setAttribute('role', 'status')
   element.append(button, help, status)
+
   return { element, button, status }
 }
 
@@ -55,6 +57,7 @@ export function createHostedCodeCopy(useFrench: boolean) {
 
   function removeFallback() {
     if (!fallback) return
+
     fallback.input.value = ''
     fallback.element.remove()
     fallback = undefined
@@ -65,6 +68,7 @@ export function createHostedCodeCopy(useFrench: boolean) {
       fallback = createCodeField(text.field)
       element.insertBefore(fallback.element, status)
     }
+
     fallback.input.value = code
     fallback.input.focus()
     fallback.input.select()
@@ -72,6 +76,7 @@ export function createHostedCodeCopy(useFrench: boolean) {
 
   function setCode(value = '') {
     if (value === code) return
+
     code = value
     revision++
     status.textContent = ''
@@ -80,14 +85,17 @@ export function createHostedCodeCopy(useFrench: boolean) {
 
   async function copy() {
     if (!code) return
+
     const attempt = ++revision
     try {
       await navigator.clipboard.writeText(code)
       if (attempt !== revision) return
+
       removeFallback()
       status.textContent = text.copied
     } catch {
       if (attempt !== revision || !element.isConnected) return
+
       showFallback()
       status.textContent = text.selected
     }

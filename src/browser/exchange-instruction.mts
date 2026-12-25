@@ -16,6 +16,7 @@ function joiningText(screen: DrawnExchange) {
       'Troupe prête ! Ferme (✕) pour continuer l’aventure.',
       'Unit ready! Close (✕) to continue.',
     )
+
   return screen.session.joinExchanged
     ? translate(
         screen,
@@ -32,12 +33,14 @@ function joiningText(screen: DrawnExchange) {
 function firstChoiceText(screen: DrawnExchange) {
   const { session } = screen
   if (session.joining) return joiningText(screen)
+
   if (!showsTroops(session))
     return translate(
       screen,
       'Choisis un objet à transférer.',
       'Choose an item to transfer.',
     )
+
   return session.heroes.every(({ owned }) => owned)
     ? translate(
         screen,
@@ -87,6 +90,7 @@ function swapText(screen: DrawnExchange) {
       'Les deux objets vont changer de héros.',
       'Both items will swap heroes.',
     )
+
   return screen.session.troopsOnly
     ? translate(
         screen,
@@ -107,6 +111,7 @@ function transferText(screen: DrawnExchange) {
       'L’objet va rejoindre l’autre héros.',
       'The item will join the other hero.',
     )
+
   return screen.session.troopsOnly
     ? translate(
         screen,
@@ -126,7 +131,9 @@ export function instructionText(screen: DrawnExchange): string {
   const { destination, quantity, source } = session
   if (!session.turn)
     return translate(screen, 'Disponible à ton tour', 'Available on your turn')
+
   if (!item || !source) return firstChoiceText(screen)
+
   const troops = showsTroops(session)
   const hero = heroAt(session, source.side)
   if (troops && hero.withdrawAllowed === false && !target)
@@ -135,6 +142,7 @@ export function instructionText(screen: DrawnExchange): string {
       'Réorganise cette garnison ; ses troupes ne peuvent pas sortir.',
       'Rearrange this garrison; its units cannot leave.',
     )
+
   const keepsOne =
     troops && mustKeepOne(hero) && destination?.side !== source.side
   const hasDestination = [0, 1].some((side) =>
@@ -144,8 +152,11 @@ export function instructionText(screen: DrawnExchange): string {
   )
   if (!hasDestination)
     return keepsOne ? keepOneText(screen) : noDestinationText(screen)
+
   if (!target) return destinationText(screen)
+
   if (swap) return swapText(screen)
+
   return keepsOne && quantity >= limit
     ? keepOneText(screen)
     : transferText(screen)

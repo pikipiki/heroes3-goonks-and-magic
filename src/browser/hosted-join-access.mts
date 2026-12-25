@@ -25,6 +25,7 @@ const isAccess = (value: unknown): value is MatchAccess =>
 
 export function readAccess(answer: unknown) {
   if (isAccess(answer)) return answer
+
   return answer ? {} : null
 }
 
@@ -61,8 +62,10 @@ function offerScenarios(
       'Choose the map for the server to start.',
       'Choisis la carte que le serveur doit démarrer.',
     )
+
     return
   }
+
   removeScenarioControls(lobby)
   join.status.textContent =
     scenarioStatus === 'choose'
@@ -88,23 +91,31 @@ export function acceptAccess(
     (access && access.matchId !== remembered?.matchId)
   if (remembered && isStale) {
     expireSeat(lobby, trial)
+
     return
   }
+
   const { matchId, name, players, playable, scenarioStatus } = access ?? {}
   if (!access || !isMatchId(matchId))
     throw new Error('Wrong or unavailable match.')
+
   if (playable !== true && scenarioStatus) {
     offerScenarios(lobby, trial, access)
+
     return
   }
+
   if (access.poolStatus === 'busy') {
     trial.outcome = 'busy'
     lobby.join.status.textContent = lobby.translate(
       'Another match is using the server. Try again when its players are disconnected.',
       'Une autre partie utilise le serveur. Réessaie quand ses joueurs sont déconnectés.',
     )
+
     return
   }
+
   if (playable !== true) throw new Error('Match unavailable.')
+
   return { endpoint: target, matchId, token: trial.token, name, players }
 }

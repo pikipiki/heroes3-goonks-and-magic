@@ -47,7 +47,9 @@ const cueMarkup =
 
 export function gameDate(day: unknown): GameDate | null {
   if (typeof day !== 'number' || !Number.isInteger(day) || day < 1) return null
+
   const weekday = ((day - 1) % 7) + 1
+
   return {
     weekday,
     week: (Math.floor((day - 1) / 7) % 4) + 1,
@@ -67,6 +69,7 @@ const showsCalendar = ({ mode, resources }: CalendarState) =>
 
 function requirePart(part: Element | null, name: string) {
   if (!part) throw new TypeError(`Calendar part is missing: ${name}`)
+
   return part
 }
 
@@ -83,6 +86,7 @@ function mountCalendar(header: Element | null): MountedCalendar {
   const cueDays = cue.querySelector('[data-recruit-days]')
   calendar.append(date, cue)
   requirePart(header, 'header').append(calendar)
+
   return {
     calendar,
     date,
@@ -94,6 +98,7 @@ function mountCalendar(header: Element | null): MountedCalendar {
 export function createGameCalendar(root: HTMLElement) {
   const header = root.querySelector('.mobile-top')
   let mounted: MountedCalendar | undefined
+
   return (state: CalendarState, expanded = false): void => {
     const value = gameDate(state.day)
     const visible = value !== null && showsCalendar(state)
@@ -101,8 +106,10 @@ export function createGameCalendar(root: HTMLElement) {
     if (!visible) {
       mounted?.calendar.remove()
       mounted = undefined
+
       return
     }
+
     mounted ??= mountCalendar(header)
     updateCalendar(mounted, state, value, expanded)
   }
@@ -113,6 +120,7 @@ function englishText(value: GameDate, day: unknown): CalendarText {
   const label = `Day ${weekday} · Week ${week} · Month ${month}`
   const daysLeft = 7 - weekday
   const left = daysLeft === 1 ? '1 day left' : `${daysLeft} days left`
+
   return {
     label,
     remaining: daysLeft ? `${left} this week` : 'Last day of the week',
@@ -128,6 +136,7 @@ function frenchText(value: GameDate, day: unknown): CalendarText {
   const { weekday, week, month, untilNextWeek: days } = value
   const label = `Jour ${weekday} · Semaine ${week} · Mois ${month}`
   const daysLeft = 7 - weekday
+
   return {
     label,
     remaining: daysLeft
@@ -191,6 +200,7 @@ function updateCalendar(
       `${place}${text.label}. ${text.recruits}`,
     )
   else calendar.removeAttribute('aria-label')
+
   setText(cueLabel, text.shortLabel)
   setText(cueDays, text.shortDays)
   setText(date, text.compact)

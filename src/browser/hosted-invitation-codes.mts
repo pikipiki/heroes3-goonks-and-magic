@@ -42,6 +42,7 @@ export function createCodeRow(
   copy.dataset.createMatch = 'copy'
   copy.textContent = translate('Copy code', 'Copier le code')
   row.append(codeLabel(seat, translate), element, copy)
+
   return row
 }
 
@@ -50,14 +51,18 @@ export function copyInvitation(button: Element, translate: HostTranslate) {
     button.parentElement?.querySelector('input'),
     'invitation code',
   )
+
   const selectCode = () => {
     field.focus()
     field.select()
   }
+
   if (!navigator.clipboard?.writeText) {
     selectCode()
+
     return
   }
+
   navigator.clipboard.writeText(field.value).then(() => {
     button.textContent = translate('Copied', 'Copié')
   }, selectCode)

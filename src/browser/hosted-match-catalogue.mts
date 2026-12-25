@@ -33,6 +33,7 @@ export function scenarioMetadata(item: HostedScenario, humans?: number) {
   const minimum =
     slots?.filter((slot) => slot.color === 0 || !slot.computer).length ??
     players
+
   return {
     ...item,
     height: item.height ?? item.width,
@@ -56,13 +57,16 @@ export function createCatalogues(request: RequestCatalogue) {
   async function fetchCatalogue(total: number, onWait?: () => void) {
     const result = await request(`?players=${total}&mixed=1`, undefined, onWait)
     if (!result.ok) throw new Error('Catalogue unavailable.')
+
     const answer: unknown = await result.json()
     if (!isCatalogue(answer)) throw new Error('Invalid catalogue.')
+
     const catalogue = {
       ...answer,
       scenarios: answer.scenarios.map((item) => ({ ...item, players: total })),
     }
     catalogues.set(total, catalogue)
+
     return catalogue
   }
 
@@ -73,10 +77,12 @@ export function createCatalogues(request: RequestCatalogue) {
     async load(total: number, onWait?: () => void) {
       const known = catalogues.get(total) ?? loading.get(total)
       if (known) return known
+
       const started = fetchCatalogue(total, onWait).finally(() =>
         loading.delete(total),
       )
       loading.set(total, started)
+
       return started
     },
   }

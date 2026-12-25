@@ -62,6 +62,7 @@ function pressedArtifact(
   { allowed, slot }: HeroArtifact,
 ) {
   if (!heroOf(session).picked) return slot === session.selected
+
   return slot === session.destination && allowed && canPlaceArtifact(session)
 }
 
@@ -79,6 +80,7 @@ function artifactSlotMarkup(session: HeroSession, artifact: HeroArtifact) {
   const content = name
     ? `<canvas width="64" height="64" data-artifact-icon="${icon}" aria-hidden="true"></canvas><strong>${escapeUI(name)}</strong>`
     : '<span class="hero-empty" aria-hidden="true">＋</span><strong>Empty</strong>'
+
   return `<button class="hero-artifact-slot${picked && allowed ? ' can-receive' : ''}" data-hero-slot="${slot}" aria-pressed="${pressedArtifact(session, artifact)}" ${blocked ? 'disabled' : ''} aria-label="${title}" title="${title}"><small>${caption}${locked ? ' · Locked' : ''}</small>${content}</button>`
 }
 
@@ -98,6 +100,7 @@ export function wornMarkup(session: HeroSession): string {
   const extra = extraSlots.flatMap((place) =>
     artifacts.filter(({ slot }) => slot === place),
   )
+
   return `<div class="hero-body-layout">
     <div class="hero-body-stage" aria-label="Equipment on the hero’s body">
      <img class="hero-body-figure" src="./web/h3-theme/hero-silhouette.svg" alt="">${slotsMarkup(session, body)}
@@ -109,6 +112,7 @@ export function wornMarkup(session: HeroSession): string {
 function moveDetails(session: HeroSession, target: HeroArtifact | undefined) {
   if (session.confirming)
     return translated('Moving artefact…', 'Déplacement en cours…')
+
   const names = isFrench() ? frenchSlotNames : equipmentSlotNames
   const place =
     target &&
@@ -120,7 +124,9 @@ function moveDetails(session: HeroSession, target: HeroArtifact | undefined) {
       'Choose a highlighted slot, then confirm the move.',
       'Choisis un emplacement en surbrillance, puis valide le déplacement.',
     )
+
   const occupant = target.name ? ` · ${target.name}` : ''
+
   return `${translated('Destination: ', 'Destination : ')}${place}${occupant}`
 }
 
@@ -139,6 +145,7 @@ export function moveMarkup(
     <button type="button" class="primary" data-hero-confirm-move ${target ? '' : 'disabled'}>${translated('Confirm', 'Valider')}</button>
     ${cancel}
    </div>`
+
   return `<section class="hero-artifact-detail" aria-live="polite">
    <h3>${escapeUI(`${translated('Moving: ', 'Déplacement : ')}${name}`)}</h3>
    <p class="hero-artifact-description">${escapeUI(moveDetails(session, target))}</p>
@@ -153,6 +160,7 @@ function combineMarkup(
   const disabled = turn ? '' : 'disabled'
   if (canDisassemble)
     return `<button data-hero-combine="1" ${disabled}>${translated('Disassemble', 'Démonter')}</button>`
+
   return canAssemble
     ? `<button data-hero-combine="0" ${disabled}>${translated('Assemble', 'Assembler')}</button>`
     : ''
@@ -165,7 +173,9 @@ function hintText(session: HeroSession, item: HeroArtifact | undefined) {
       'Choose an item to read its effects.',
       'Choisis un objet pour lire ses effets.',
     )
+
   if (!isOwned(hero)) return 'Select an item to read its effects.'
+
   return session.tab === 'backpack'
     ? 'Select an item to read its effects or move it.'
     : 'Five slots hold accessories. Ballista, ammo cart, first aid tent and catapult have one slot each. The spellbook has its own slot.'
@@ -183,6 +193,7 @@ export function artifactMarkup(
      ${combineMarkup(item, turn)}
     </div>`
       : ''
+
   return `<section class="hero-artifact-detail" aria-live="polite">
     <h3>${escapeUI(item?.name || 'Choose an artefact')}</h3>
     <p class="hero-artifact-description">${escapeUI(item?.description?.replace(/[{}]/g, '') || hintText(session, item))}</p>

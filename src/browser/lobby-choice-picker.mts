@@ -65,11 +65,13 @@ function mapRow({ option, map }: PickerEntry, french: boolean) {
   const metadata = details
     ? `<small class="lobby-map-meta">${escapeUI(details)}</small>`
     : ''
+
   return `${rowStart(option, ` ${option.disabled ? 'disabled' : ''}`)}<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name" translate="no">${escapeUI(option.label)}</span>${metadata}</span></button>`
 }
 
 function factionRow(option: LobbyOption, selected: boolean, art: string) {
   const attributes = `aria-pressed="${selected}" ${option.disabled ? 'disabled' : ''}`
+
   return `${rowStart(option, attributes)}${art}<span class="lobby-choice-name">${escapeUI(option.label)}</span><span class="lobby-choice-check" aria-hidden="true">${selected ? '✓' : ''}</span></button>`
 }
 
@@ -84,6 +86,7 @@ function entriesOf(
       soloMapMetadata(map, state),
     ]),
   )
+
   return optionsOf(select).map((option): PickerEntry => ({
     option,
     name: option.label,
@@ -93,10 +96,12 @@ function entriesOf(
 
 function createRowList(grid: Element, rowMarkup: RowMarkup, isMap: boolean) {
   let stable = false
+
   return (matches: readonly PickerEntry[]) => {
     renderMarkup(grid, matches.map(rowMarkup).join(''), { stable })
     stable = true
     if (!isMap) return
+
     matches.forEach(({ map }, index) =>
       showScenarioPreview(
         grid.children[index]?.querySelector('img'),
@@ -135,6 +140,7 @@ function mountDialog(menu: Element, { close, choose, forgetSource }: Actions) {
     const value = button?.dataset.choiceValue
     if (value !== undefined && !button?.disabled) choose(value)
   })
+
   return { dialog, search, content, grid, filters }
 }
 
@@ -158,8 +164,10 @@ function showDialog({ dialog, content, grid }: PickerDialog, isMap: boolean) {
   content.scrollTop = 0
   if (isMap) {
     elementIn<HTMLElement>(dialog, 'h2').focus({ preventScroll: true })
+
     return
   }
+
   const active = grid.querySelector<HTMLElement>(
     '[data-choice-value][aria-pressed=true]',
   )
@@ -175,6 +183,7 @@ function fillDialog(
 ) {
   const isMap = !isFaction(select) && state.mode === 'lobby'
   const french = getLanguage() === 'fr'
+
   const rowMarkup: RowMarkup = (entry) =>
     isFaction(select)
       ? factionRow(
@@ -183,14 +192,17 @@ function fillDialog(
           artwork.markup(select, entry.option.value),
         )
       : mapRow(entry, french)
+
   const show = createRowList(grid, rowMarkup, isMap)
   const entries = entriesOf(select, state, isMap)
   filters.update(entries, { french, enabled: isMap, show })
+
   return { isMap, redraw: () => show(entries) }
 }
 
 function createOpening() {
   let pending: PendingOpening | null = null
+
   return {
     isFor: (select: Element) => pending?.select === select,
     isCurrent: (opening: PendingOpening) => pending === opening,
@@ -227,6 +239,7 @@ export function createChoicePicker({
 
   function choose(value: string) {
     if (!source) return
+
     const selected = source
     close()
     change(selected, value)
@@ -239,6 +252,7 @@ export function createChoicePicker({
     picker = current
     labelDialog(current, select, getState().mode)
     artwork.forgetMissing()
+
     return { current, ...fillDialog(current, select, getState(), artwork) }
   }
 
@@ -252,11 +266,15 @@ export function createChoicePicker({
     const { current, redraw } = preparePicker(select)
     const complete = await artwork.decode(current.grid)
     if (!opening.isCurrent(attempt)) return
+
     if (!complete) redraw()
+
     opening.cancel()
     const { mode } = getState()
     if (!select.isConnected || !button.isConnected) return
+
     if (select.disabled || mode !== 'lobby') return
+
     source = select
     showDialog(current, false)
   }
@@ -269,15 +287,19 @@ export function createChoicePicker({
     },
     forget(select: HTMLSelectElement) {
       if (source === select) close()
+
       if (opening.isFor(select)) opening.cancel()
     },
     open(select: HTMLSelectElement) {
       if (select.disabled || opening.isFor(select)) return
+
       opening.cancel()
       if (isFaction(select)) {
         void openFaction(select)
+
         return
       }
+
       const { current, isMap } = preparePicker(select)
       source = select
       showDialog(current, isMap)

@@ -26,9 +26,13 @@ const choiceModes = new Set<unknown>(['lobby', 'load'])
 function settingName(select: HTMLSelectElement) {
   const { playerIncome, playerCastle } = select.dataset
   if (select.id) return select.id
+
   if (playerIncome !== undefined) return `income-${playerIncome}`
+
   if (playerCastle !== undefined) return `player-${playerCastle}`
+
   if (select.hasAttribute('data-custom-players')) return 'players'
+
   return select.hasAttribute('data-custom-humans') ? 'humans' : 'size'
 }
 
@@ -38,6 +42,7 @@ function mountControl(select: HTMLSelectElement) {
   host.tabIndex = -1
   host.dataset.setting = settingName(select)
   labelOf(select).classList.add('lobby-native-label')
+
   return { host }
 }
 
@@ -45,6 +50,7 @@ function placeControl(host: Element, select: HTMLSelectElement) {
   const label = labelOf(select)
   if (label.hidden) detachUIPanel(host, label)
   else if (!host.isConnected) label.after(host)
+
   host.setAttribute('aria-busy', String(select.dataset.updating === 'true'))
 }
 
@@ -88,6 +94,7 @@ export function createLobbyChoices({
 
   function change(select: HTMLSelectElement, value: string) {
     if (select.disabled || select.value === value) return
+
     const counter =
       document.activeElement?.closest<HTMLElement>('[data-counter]')?.dataset
         .counter
@@ -100,6 +107,7 @@ export function createLobbyChoices({
   function removeLeftControls(forget: (select: HTMLSelectElement) => void) {
     for (const [select, { host }] of controls) {
       if (select.isConnected) continue
+
       host.remove()
       controls.delete(select)
       forget(select)
@@ -124,9 +132,12 @@ export function createLobbyChoices({
     if (!choiceModes.has(state.mode)) {
       picker.cancelOpening()
       if (picker.isOpen) picker.close()
+
       removeLeftControls(() => {})
+
       return
     }
+
     removeLeftControls(picker.forget)
     for (const select of menu.querySelectorAll<HTMLSelectElement>(
       'select:not(.lobby-picker select)',
@@ -137,5 +148,6 @@ export function createLobbyChoices({
   menu.addEventListener('change', () =>
     queueMicrotask(() => update(getState())),
   )
+
   return { update }
 }

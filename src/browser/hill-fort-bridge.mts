@@ -29,6 +29,7 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 function detailOf(event: Event) {
   const detail: unknown = Reflect.get(event, 'detail')
   const [found] = [detail].filter(isRecord)
+
   return required(found, `${event.type} details`)
 }
 
@@ -41,6 +42,7 @@ const waitsForFort = (state: FortSource) =>
 function createNavigationSlot(root: HTMLElement) {
   const navigation = root.querySelector('.mobile-nav')
   let release: (() => void) | undefined
+
   return {
     get detached() {
       return release !== undefined
@@ -51,6 +53,7 @@ function createNavigationSlot(root: HTMLElement) {
     },
     detach() {
       if (release) return
+
       const anchor = root.ownerDocument.createComment('')
       const shown = required(navigation, 'game navigation')
       shown.replaceWith(anchor)
@@ -69,6 +72,7 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
     command(action, mask, hash, token) {
       awaitingCommand = action
       if (snapshot) snapshot = { ...snapshot, operation: undefined }
+
       sendHillFortOrder(action, mask, hash, token)
     },
   })
@@ -86,13 +90,16 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
   window.addEventListener('goonk-hill-fort', (event) => {
     const data = detailOf(event)
     if (data.windowToken !== windowToken) return
+
     if (awaitingCommand !== undefined && data.action !== awaitingCommand) return
+
     awaitingCommand = undefined
     snapshot = data
   })
 
   watchState((state) => {
     if (windowToken === undefined) return
+
     const shown = required(state, 'goonk-state details')
     if (shown.windowToken !== windowToken) clear()
   })
@@ -100,7 +107,9 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
   function requestSnapshot(token: number) {
     const now = performance.now()
     if (awaitingCommand !== undefined || (snapshot && !snapshot.quote)) return
+
     if (now - lastRequest < requestInterval) return
+
     lastRequest = now
     sendHillFortOrder(snapshotAction, 0, 0, token)
   }
@@ -114,23 +123,29 @@ export function createHillFortBridge({ root, getState }: HillFortOptions) {
         !canUseHillFort()
       ) {
         if (windowToken !== undefined) clear()
+
         return false
       }
+
       if (current.windowToken !== windowToken) {
         clear()
         windowToken = current.windowToken
       }
+
       requestSnapshot(current.windowToken)
       if (!snapshot?.quote) {
         if (navigation.detached) clear()
+
         return false
       }
+
       navigation.detach()
       view.update({
         ...current,
         hillFort: snapshot.quote,
         hillFortOperation: snapshot.operation,
       })
+
       return view.paint(source)
     },
   }

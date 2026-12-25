@@ -51,6 +51,7 @@ export const elementIn = <Kind extends Element>(
 
 export function castleTexts(isFrench: unknown): CastleTexts {
   const text: Translator = (english, french) => (isFrench ? french : english)
+
   return {
     text,
     colors: isFrench
@@ -83,6 +84,7 @@ export function createPicker(text: Translator) {
     'aria-label',
     text('Close castle picker', 'Fermer le choix du château'),
   )
+
   return picker
 }
 
@@ -118,7 +120,9 @@ function createRoleToggle(color: string, text: Translator) {
     button.append(check, label)
     role.append(button)
   }
+
   setRole(role, 'human')
+
   return role
 }
 
@@ -133,6 +137,7 @@ function roleLabel(
       ? text('Computer', 'Ordinateur')
       : text('Human', 'Humain')
   label.textContent = colorId === 0 ? text('Host', 'Hôte') : guest
+
   return label
 }
 
@@ -146,6 +151,7 @@ function createHeading(colorId: number, colorName: string) {
   color.setAttribute('aria-hidden', 'true')
   heading.append(color, colorName)
   header.append(heading)
+
   return header
 }
 
@@ -153,11 +159,13 @@ function createCard(seat: number, picker: HTMLElement, isChoice: boolean) {
   const card = document.createElement(isChoice ? 'button' : 'div')
   card.className = 'lobby-choice-card'
   if (!(card instanceof HTMLButtonElement)) return { card, button: undefined }
+
   card.type = 'button'
   card.dataset.castleSeat = String(seat)
   card.dataset.nativeClick = ''
   card.setAttribute('aria-haspopup', 'dialog')
   card.setAttribute('aria-controls', picker.id)
+
   return { card, button: card }
 }
 
@@ -178,6 +186,7 @@ export function createChoice(
   )
   elementIn(button, '.lobby-choice-name').textContent = faction.name
   if (selected) elementIn(button, '.lobby-choice-check').textContent = '✓'
+
   return button
 }
 
@@ -186,6 +195,7 @@ function selectedFaction(
   { text, random }: CastleTexts,
 ): Faction {
   if (choices.length) return choices.find((item) => item.id === value) ?? random
+
   return fixed ?? { name: text('Map faction', 'Faction de la carte') }
 }
 
@@ -205,6 +215,7 @@ export function renderCard(record: CastleRecord, texts: CastleTexts) {
   elementIn(record.card, 'em').textContent = record.choices.length
     ? text('Choose castle ›', 'Choisir le château ›')
     : text('🔒 Fixed by the map', '🔒 Imposée par la carte')
+
   return faction
 }
 
@@ -227,6 +238,7 @@ export function createRecord(
   header.append(role ?? roleLabel(color, slot, text))
   const { card, button } = createCard(seat, picker, choices.length > 0)
   container.append(header, card)
+
   return {
     container,
     card,

@@ -29,6 +29,7 @@ function createPanel(label: string) {
   panel.className = 'hero-exchange-page'
   useScreenComponents(panel)
   panel.setAttribute('aria-label', label)
+
   return panel
 }
 
@@ -41,6 +42,7 @@ function bindPanel(
     const quantity = '[data-exchange-quantity]'
     if (!(target instanceof HTMLInputElement) || !target.matches(quantity))
       return
+
     const { validity, valueAsNumber } = target
     session.quantity = Number.isInteger(valueAsNumber) ? valueAsNumber : 0
     const confirm = panel.querySelector<HTMLButtonElement>(
@@ -53,6 +55,7 @@ function bindPanel(
   panel.addEventListener('click', (event) => {
     const dialog = '[data-ui-material-prompt],dialog.exchange-advice-dialog'
     if (closestTarget(event, dialog)) return
+
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (button) onButton(button)
   })
@@ -64,7 +67,9 @@ function createParts({ command, portrait, root }: HeroExchangeOptions) {
   const screen = { session, french, portrait }
   const play = required(root.querySelector('.mobile-play'), 'game area')
   const panel = createPanel(panelLabel(screen))
+
   const onButton = (button: HTMLButtonElement) => void handleButton(button)
+
   const view = createExchangeView({ panel, play, screen, onButton })
   const { lockControls, render } = view
   const receipts = createExchangeReceipts({
@@ -77,6 +82,7 @@ function createParts({ command, portrait, root }: HeroExchangeOptions) {
   const parts = { panel, screen, view, receipts }
   const handleButton = createExchangeActions({ ...parts, root, command })
   bindPanel(panel, session, onButton)
+
   return { ...parts, session }
 }
 
@@ -104,6 +110,7 @@ export function createHeroExchange(options: HeroExchangeOptions) {
       view.savePosition()
       view.unmount()
     } else view.mount()
+
     markView()
     options.refresh()
   }
@@ -122,8 +129,11 @@ export function createHeroExchange(options: HeroExchangeOptions) {
   return {
     hold({ campaignPending, mode }: ExchangeState) {
       if (!session.troopsOnly || !isMounted()) return false
+
       if (mode !== 'map' || !campaignPending) return false
+
       holdExchange(session, view)
+
       return true
     },
     get classic() {
@@ -131,6 +141,7 @@ export function createHeroExchange(options: HeroExchangeOptions) {
     },
     showMobile() {
       if (classicOnly || session.heroes.length !== 2) return
+
       setView(false)
       render()
     },
@@ -138,34 +149,44 @@ export function createHeroExchange(options: HeroExchangeOptions) {
       const heroes = heroExchange?.heroes
       if (mode !== 'hero-exchange' || !heroExchange || heroes?.length !== 2) {
         leave()
+
         return
       }
+
       const next = JSON.stringify([turn, heroExchange])
       const { held } = session
       session.held = false
       if (signature === next) {
         if (held) render()
+
         return
       }
+
       signature = next
       readExchange(parts, heroExchange, heroes, !!turn)
       classicOnly = !!heroExchange.classicOnly
       if (classicOnly) {
         clearSelection(session)
         setView(true)
+
         return
       }
+
       keepSelection(session)
       markView()
       if (classic) return
+
       view.mount()
       render()
     },
     paint(source: HTMLCanvasElement) {
       if (!isMounted()) return false
+
       if (session.held) return true
+
       paintFaces(panel, session, source)
       paintArtifactIcons(panel)
+
       return true
     },
   }

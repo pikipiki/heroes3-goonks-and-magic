@@ -25,7 +25,9 @@ function mountCreation(lobby: HostedLobby) {
   const { session, endpoints, modes, french } = lobby
   const { poolEndpoint } = endpoints
   if (!modes.creation || !poolEndpoint) return
+
   const { panel, button } = modes.creation
+
   return mountHostedMatchCreation(
     panel,
     button,
@@ -41,6 +43,7 @@ function mountCreation(lobby: HostedLobby) {
       })
       session.created = session.saved
       if (session.view !== 'saved') return
+
       void refreshAlerts(lobby)
       void updateOccupancy(lobby)
     },
@@ -63,7 +66,9 @@ function listen(lobby: HostedLobby) {
 
 function goBack({ session, showMode }: HostedLobby) {
   if (!session.view) return false
+
   if (!session.pending) showMode(session.view === 'saved' ? 'saved-list' : null)
+
   return true
 }
 
@@ -75,6 +80,7 @@ export function mountHostedTurnNotifications(
   requested: string | null = null,
 ) {
   if (!endpoint || !publicKey) return
+
   const french = language() === 'fr'
   const device: AlertDevice = { key: decodeKey(publicKey), language }
   const lobby = createLobby({
@@ -90,6 +96,7 @@ export function mountHostedTurnNotifications(
   watchDevice(device)
   const initialView = session.saved ? 'saved' : 'join'
   lobby.showMode(requested ? initialView : null)
+
   return {
     activate: createActivation(lobby, device, create),
     dispose() {

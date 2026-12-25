@@ -58,7 +58,9 @@ function confirmScenario(lobby: HostedLobby) {
   status.textContent = receipt
   requestAnimationFrame(() => {
     if (session.disposed || !status.isConnected) return
+
     if (!status.textContent.startsWith(receipt)) return
+
     const overflow =
       status.getBoundingClientRect().bottom -
       container.getBoundingClientRect().bottom
@@ -82,11 +84,14 @@ function prepareConnection(
   const destination = new URL(`/hosted/game/${matchId}`, endpoint)
   destination.protocol = destination.protocol === 'https:' ? 'wss:' : 'ws:'
   if (trial.pooled) destination.searchParams.set('attempt', trial.attempt)
+
   trial.opening = true
   showLoading(lobby, 'Connecting to the match…', 'Connexion à la partie…')
+
   return () => {
     trial.sockets++
     trial.trace.engineState = readEngineState()
+
     return connectHostedMatch({
       runtime: trial.runtime,
       destination,
@@ -106,6 +111,7 @@ function enterMatch(lobby: HostedLobby, trial: JoinTrial, seat: ClaimedSeat) {
   try {
     history.replaceState(history.state, '', gameURL)
   } catch {}
+
   lobby.join.input.value = ''
   lobby.onJoining()
 }
@@ -169,20 +175,27 @@ const showRetry = (lobby: HostedLobby) =>
 async function runTrial(lobby: HostedLobby, trial: JoinTrial) {
   const { session, layout, endpoints } = lobby
   const { invitation, attempt } = trial
+
   const onWait = () => showServerWait(lobby)
+
   try {
     await session.previousReport
     if (trial.scenario) {
       const { response } = await sendScenario(lobby, trial)
       if (!response.ok) throw new Error('Scenario rejected.')
+
       confirmScenario(lobby)
+
       return
     }
+
     if (invitation) {
       if (!(await claimInvitation(lobby, invitation, attempt, onWait))) return
+
       trial.remembered = required(session.saved, 'claimed seat')
       trial.token = trial.remembered.token
     }
+
     const known = trial.remembered?.endpoint
     let result = await requestAccess(lobby, trial, known, onWait)
     trial.pooled = result.target === endpoints.poolEndpoint
@@ -193,19 +206,25 @@ async function runTrial(lobby: HostedLobby, trial: JoinTrial) {
     while (isStarting(lobby, result, access)) {
       if (Date.now() >= startupDeadline) {
         reportSlowServer(lobby, trial)
+
         return
       }
+
       showStarting(lobby)
       await pause(startupDelay)
       if (!layout.isConnected) return
+
       result = await requestAccess(lobby, trial, result.target)
       access = result.response.ok
         ? readAccess(await result.response.json())
         : null
     }
+
     if (!layout.isConnected) return
+
     const seat = acceptAccess(lobby, trial, result, access)
     if (!seat) return
+
     const connect = prepareConnection(lobby, trial, seat)
     try {
       await connect()
@@ -216,15 +235,19 @@ async function runTrial(lobby: HostedLobby, trial: JoinTrial) {
         await pause(retryDelay)
         if (!layout.isConnected) return
       } while (readEngineState() !== 0 && performance.now() < retryDeadline)
+
       if (readEngineState() !== 0) throw error
+
       await connect()
     }
+
     enterMatch(lobby, trial, seat)
   } catch (error) {
     if (trial.opening) {
       trial.outcome = readCause(error)
       if (Number(readEngineState()) > 0) await pause(disconnectionDelay)
     }
+
     explainFailure(lobby, trial)
   } finally {
     finishTrial(lobby, trial)
@@ -242,11 +265,14 @@ export async function joinMatch(
   const invitation = remembered ? '' : inviteCode(lobby)
   const runtime = window.Module
   if (session.pending || (scenario && session.scenario?.start.disabled)) return
+
   if (!token && !invitation) {
     join.input.blur()
     showActionStatus(lobby, codeHint(lobby))
+
     return
   }
+
   if (!canJoinHostedMatch(runtime)) {
     showActionStatus(
       lobby,
@@ -255,8 +281,10 @@ export async function joinMatch(
         'Le jeu se charge encore. Réessaie dans un instant.',
       ),
     )
+
     return
   }
+
   join.input.blur()
   session.pending = true
   restartBackground(lobby)

@@ -40,6 +40,7 @@ export function highScorePresentation(
     ? `${score.completedScenarios} scénarios terminés`
     : `${score.completedScenarios} scenarios completed`
   const cheats = french ? 'Partie avec codes de triche' : 'Game with cheats'
+
   return {
     title: won ? victory : defeat,
     queryId: score.queryId,

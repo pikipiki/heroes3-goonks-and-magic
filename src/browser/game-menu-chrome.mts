@@ -22,6 +22,7 @@ function navigationMarkup(state: MenuState): string {
     !window.goonkMobileActive &&
     window.goonkHostedAlerts &&
     state.mode === 'menu'
+
   return [
     hosted ? `<button data-menu="hosted-match">${hostedTitle}</button>` : '',
     '<button data-menu="settings" aria-pressed="false">Réglages</button>',
@@ -48,7 +49,9 @@ function focusTitle(title: HTMLElement) {
 
 function removeSection(section: HTMLElement, title: HTMLElement) {
   if (!section.isConnected) return
+
   if (section.contains(document.activeElement)) focusTitle(title)
+
   disposeMaterialRoot(section)
   section.remove()
 }
@@ -59,29 +62,38 @@ function createNavigation({ title, content, getState }: ChromeParts) {
   let drawn = ''
   let saveButton: HTMLButtonElement | null = null
   let saving = window.goonkAutosaveStatus?.phase === 'saving'
+
   function updateSaveButton() {
     if (!saveButton) return
+
     const { autosaveAllowed, heroMoving } = getState()
     saveButton.disabled = !autosaveAllowed || !!heroMoving || saving
     saveButton.setAttribute('aria-busy', String(saving))
   }
+
   function draw(markup: string) {
     const focused = navigation.contains(document.activeElement)
     if (!navigation.isConnected) content.before(navigation)
+
     renderMarkup(navigation, markup, { stable: true })
     if (focused && !navigation.contains(document.activeElement))
       focusTitle(title)
+
     drawn = markup
     saveButton = navigation.querySelector<HTMLButtonElement>('[data-menu=save]')
   }
+
   return {
     render(visible: boolean) {
       if (visible) {
         const markup = navigationMarkup(getState())
         if (markup !== drawn) draw(markup)
+
         updateSaveButton()
+
         return
       }
+
       removeSection(navigation, title)
       drawn = ''
       saveButton = null
@@ -99,15 +111,20 @@ export function createMenuChrome(parts: ChromeParts): MenuChrome {
   const footer = document.createElement('footer')
   footer.className = 'game-menu-return'
   footer.dataset['uiSourceDock'] = 'true'
+
   function renderReturn(visible: boolean) {
     if (!visible) {
       removeSection(footer, title)
+
       return
     }
+
     if (footer.isConnected) return
+
     status.before(footer)
     renderMarkup(footer, '<button data-menu="back">Back</button>')
   }
+
   return {
     render(page) {
       navigation.render(page === 'home')

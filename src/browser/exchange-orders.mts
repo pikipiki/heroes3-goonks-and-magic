@@ -34,6 +34,7 @@ export function createDismissAction(options: ActionOptions): ButtonAction {
   function readTroop(selection: Selection | null) {
     const hero = selection ? session.heroes[selection.side] : undefined
     const troop = itemAt(session, selection)
+
     return hero && troop && canDismissTroop(session, hero, troop)
       ? { hero, troop, count: Number(troop.count), unitId: Number(troop.id) }
       : null
@@ -43,6 +44,7 @@ export function createDismissAction(options: ActionOptions): ButtonAction {
     const selection = session.source
     const chosen = readTroop(selection)
     if (!selection || !chosen) return
+
     const { count, hero, troop, unitId } = chosen
     const confirmed = await requestMaterialConfirmation({
       container: root,
@@ -56,9 +58,12 @@ export function createDismissAction(options: ActionOptions): ButtonAction {
       cancelLabel: translate(screen, 'Annuler', 'Cancel'),
     })
     if (!confirmed || session.closing || session.held) return
+
     if (!view.isMounted() || session.source !== selection) return
+
     const current = readTroop(selection)
     if (current?.hero.id !== hero.id || current.count !== count) return
+
     const { side } = selection
     const { slot } = troop
     receipts.waitFor(
@@ -93,7 +98,9 @@ export function createClosingActions(options: ActionOptions) {
       cancelLabel: translate(screen, 'Annuler', 'Cancel'),
     })
     if (!confirmed || session.heroes !== offered) return
+
     if (session.held || session.closing || !view.isMounted()) return
+
     receipts.beginClose()
   }
 
@@ -101,8 +108,10 @@ export function createClosingActions(options: ActionOptions) {
     const { confirmFinish, joining } = session
     if (!joining || confirmFinish || !heroAt(session, 0).roster.some(isTroop)) {
       receipts.beginClose()
+
       return
     }
+
     session.confirmFinish = true
     view.render()
     panel
@@ -142,8 +151,10 @@ export function createTransferAction(options: ActionOptions): ButtonAction {
         targetSlot: target.slot,
       }
       exchangeOrders.moveArtifact(command, move, itemId, targetId)
+
       return
     }
+
     const rearranges = session.troopsOnly && source.side === destination.side
     const side = source.side + (rearranges ? 2 : 0)
     const move = { side, slot: item.slot, targetSlot: target.slot }
@@ -152,17 +163,22 @@ export function createTransferAction(options: ActionOptions): ButtonAction {
 
   function expectedCount(item: ExchangeItem, target: ExchangeItem) {
     if (!showsTroops(session)) return undefined
+
     const { quantity } = session
+
     return troopSwap(item, target) ? quantity : (target.count || 0) + quantity
   }
 
   return () => {
     const { destination, joining, pending, quantity, source } = session
     if (pending || !source || !destination) return
+
     const item = itemAt(session, source)
     const target = itemAt(session, destination)
     if (!item || !target || quantity < 1) return
+
     if (quantity > selectedLimit(session, destination.side, target)) return
+
     receipts.waitFor(
       {
         side: destination.side,

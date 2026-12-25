@@ -138,6 +138,7 @@ function savePreference(field: EventTarget | null) {
     const choice = savedChoices.find(({ selector }) => field.matches(selector))
     choice?.save(field.checked)
   }
+
   if (
     field instanceof HTMLSelectElement &&
     field.matches('[data-default-battle-view]')
@@ -167,6 +168,7 @@ export function createMenuSettings({
     hide.disabled = !current.ready
     if (!speed.closest('label')?.contains(document.activeElement))
       speed.value = String(current.moveTime)
+
     hide.checked = current.hideEnemyMoves
     const help = find(content, '#enemy-movement-help')
     const message = enemyMovementMessage(current)
@@ -174,6 +176,7 @@ export function createMenuSettings({
       shownHelp.set(help, message)
       help.textContent = message
     }
+
     selects.update()
     setText(content, '.map-settings-health', mapSettingsMessage(current))
   }
@@ -187,6 +190,7 @@ export function createMenuSettings({
         renderMarkup(content, settingsMarkup())
         content.scrollTop = 0
       }
+
       showChoices(content)
       showLossTexts(content)
       showMovement()
@@ -198,8 +202,10 @@ export function createMenuSettings({
         if (field.matches('[data-language]')) setLanguage(field.value)
         else if (field.matches('[data-map-speed]'))
           return movement.change({ moveTime: Number(field.value) })
+
         return null
       }
+
       return field instanceof HTMLInputElement &&
         field.matches('[data-hide-enemy]')
         ? movement.change({ hideEnemyMoves: field.checked })

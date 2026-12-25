@@ -34,6 +34,7 @@ const isAlertsAnswer = (value: unknown): value is AlertsAnswer =>
 
 export function decodeKey(publicKey: string) {
   const text = atob(publicKey.replace(/-/g, '+').replace(/_/g, '/'))
+
   return Uint8Array.from(text, (character) => character.charCodeAt(0))
 }
 
@@ -53,11 +54,13 @@ export function watchDevice(device: AlertDevice) {
 export async function refreshAlerts(lobby: HostedLobby) {
   const { session } = lobby
   if (session.pending) return
+
   const seat = alertSeat(lobby)
   const state: AlertsState = { ...seat, checking: Boolean(seat.token) }
   session.alerts = state
   lobby.render()
   if (!seat.token) return
+
   try {
     const { response, target } = await lobby.request({
       token: seat.token,
@@ -66,9 +69,12 @@ export async function refreshAlerts(lobby: HostedLobby) {
       query: '?alerts=1',
     })
     if (!response.ok) return
+
     const answer: unknown = await response.json()
     if (!isAlertsAnswer(answer)) return
+
     if (seat.matchId && seat.matchId !== answer.matchId) return
+
     state.enabled = answer.alertsEnabled
     state.target = target
   } catch {
@@ -85,6 +91,7 @@ async function checkAlerts(lobby: HostedLobby) {
   await refreshAlerts(lobby)
   const { alerts } = session
   if (!lobby.layout.isConnected || !sameAlertSeat(alerts, seat)) return
+
   if (alerts.enabled === undefined)
     showActionStatus(
       lobby,
@@ -109,10 +116,13 @@ async function claimForAlerts(lobby: HostedLobby) {
   join.input.blur()
   if (!invitation) {
     showActionStatus(lobby, codeHint(lobby))
+
     return
   }
+
   session.pending = true
   lobby.render()
+
   const showChecking = () =>
     showActionStatus(
       lobby,
@@ -121,6 +131,7 @@ async function claimForAlerts(lobby: HostedLobby) {
         'Vérification du code d’invitation…',
       ),
     )
+
   showChecking()
   let claimed = false
   const attempt = crypto.randomUUID()
@@ -137,15 +148,18 @@ async function claimForAlerts(lobby: HostedLobby) {
   } finally {
     if (!claimed && join.status.textContent)
       join.status.textContent += ` · Ref. ${attempt.slice(0, 8)}`
+
     session.pending = false
     lobby.render()
   }
+
   if (claimed) await checkAlerts(lobby)
 }
 
 function readPermission() {
   const { Notification: api }: { Notification?: typeof Notification } =
     globalThis
+
   return api?.permission
 }
 
@@ -158,6 +172,7 @@ function unavailableReason(
       'Notifications are unavailable here. Open the game in Chrome on Android, or from the Home Screen on iPhone.',
       'Les notifications ne sont pas disponibles ici. Ouvre le jeu dans Chrome sur Android, ou depuis l’écran d’accueil sur iPhone.',
     )
+
   return readPermission() === 'denied'
     ? translate(
         'Allow notifications for this site in your browser settings.',
@@ -205,12 +220,15 @@ async function switchAlerts(
         const registration = await findServiceWorker()?.getRegistration()
         if (registration?.active) device.manager = registration.pushManager
       }
+
       const reason = unavailableReason(lobby, device.manager)
       if (reason) {
         status.textContent = reason
+
         return
       }
     }
+
     const subscription = enabled
       ? await device.manager?.subscribe({
           userVisibleOnly: true,
@@ -224,6 +242,7 @@ async function switchAlerts(
       subscription,
     )
     if (!response.ok) throw new Error('Registration rejected.')
+
     current.enabled = enabled
     status.textContent = enabled
       ? translate(
@@ -248,6 +267,7 @@ async function switchAlerts(
 export function toggleAlerts(lobby: HostedLobby, device: AlertDevice) {
   const { session } = lobby
   if (session.pending) return
+
   const seat = alertSeat(lobby)
   const current = session.alerts
   const isCurrent = sameAlertSeat(current, seat)

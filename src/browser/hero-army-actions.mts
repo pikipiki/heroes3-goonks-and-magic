@@ -30,12 +30,14 @@ function showMoved(
   const target = slots[slot] || null
   const moving = slots[from]
   if (!moving || moving.id === target?.id) return false
+
   slots[slot] = moving
   slots[from] = target
   const armies = required(state.armies, 'armies').map((entry) =>
     entry === army ? { ...entry, slots } : entry,
   )
   session.state = { ...state, armies }
+
   return true
 }
 
@@ -44,6 +46,7 @@ function createSplitActions(session: HeroSession, render: () => void) {
     changeSplit(delta: number) {
       const unit = selectedTroop(session, heroArmyOf(session))
       if (!unit || unit.count <= 1) return
+
       session.splitAmount = Math.max(
         1,
         Math.min(unit.count - 1, session.splitAmount + delta),
@@ -59,6 +62,7 @@ function createSplitActions(session: HeroSession, render: () => void) {
       session.splitActive = active
       const unit = selectedTroop(session, heroArmyOf(session))
       if (unit) session.splitAmount = halfOf(unit.count)
+
       render()
     },
   }
@@ -88,16 +92,20 @@ export function createArmyActions({
             'Choisis un emplacement libre pour scinder.',
           ),
         )
+
         return
       }
+
       session.armySlot = null
       session.splitActive = false
       armyOrders.splitTroop(command, source, destination, splitAmount)
     } else {
       if (showMoved(session, army, from, slot)) forgetSignature()
+
       session.armySlot = null
       armyOrders.moveTroop(command, source, destination)
     }
+
     if (session.state.mode === 'hero') render()
   }
 
@@ -111,8 +119,10 @@ export function createArmyActions({
   function pressSelected(army: HeroArmy, slot: number) {
     if (!isOwned(heroOf(session))) {
       openDetails(army, slot)
+
       return
     }
+
     session.armySlot = null
     session.splitActive = false
     render()
@@ -122,6 +132,7 @@ export function createArmyActions({
     pressSlot(slot: number, onPortrait: boolean) {
       const army = heroArmyOf(session)
       if (!army) return
+
       const unit = army.slots?.[slot]
       const owned = isOwned(heroOf(session))
       const { armySlot, state } = session

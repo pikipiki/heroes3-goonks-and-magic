@@ -42,6 +42,7 @@ function showPanel(lobby: HostedLobby, view: LobbyView | null) {
   }
   for (const panel of [modes.modes, intro, ...Object.values(panels)])
     if (panel) detachUIPanel(panel, layout)
+
   const shown = view ? [panels[view]] : [modes.modes, intro]
   join.status.before(...shown.filter((panel) => panel !== undefined))
 }
@@ -61,7 +62,9 @@ function openView(lobby: HostedLobby, view: LobbyView | null) {
   modes.libraryMode.setAttribute('aria-expanded', String(view === 'saved-list'))
   lobby.render()
   if (view === 'saved-list') library.heading.focus({ preventScroll: true })
+
   if (view === 'saved') void refreshAlerts(lobby)
+
   void updateOccupancy(lobby)
 }
 
@@ -75,8 +78,10 @@ export interface LobbyRequest {
 
 export function createLobby(options: LobbyRequest): HostedLobby {
   const { container, endpoints, french, requested, onJoining } = options
+
   const translate = (english: string, frenchText: string) =>
     french ? frenchText : english
+
   const layout = document.createElement('div')
   layout.className = 'hosted-match-settings'
   const modes = createModes(translate, Boolean(endpoints.poolEndpoint))
@@ -114,5 +119,6 @@ export function createLobby(options: LobbyRequest): HostedLobby {
     showMode: (view) => openView(lobby, view),
     onJoining,
   }
+
   return lobby
 }

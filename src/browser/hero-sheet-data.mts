@@ -169,6 +169,7 @@ export function heroArmyOf({ state }: HeroSession): HeroArmy | undefined {
   const { id: heroId, name } = state.heroWindow || {}
   const armies = state.armies || []
   if (Number.isInteger(heroId)) return armies.find((army) => army.id === heroId)
+
   return armies.find((army) => army.name === name) || armies[0]
 }
 
@@ -181,6 +182,7 @@ export function listedArtifacts({
   tab,
 }: HeroSession): readonly HeroArtifact[] {
   if (tab === 'worn') return state.heroWindow?.slots || []
+
   return (tab === 'backpack' && state.heroWindow?.backpack) || []
 }
 

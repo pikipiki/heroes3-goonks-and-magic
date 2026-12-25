@@ -38,6 +38,7 @@ export function createTrial(
     remembered?.endpoint === poolEndpoint ||
     invitation ||
     (!remembered && isPoolToken(token))
+
   return {
     ...request,
     attempt: crypto.randomUUID(),
@@ -56,6 +57,7 @@ export function showLoading(
   french: string,
 ) {
   if (session.disposed || !layout.isConnected) return
+
   const message = translate(english, french)
   if (!session.loading) {
     session.loading = document.createElement('p')
@@ -63,8 +65,10 @@ export function showLoading(
     session.loading.setAttribute('role', 'status')
     layout.prepend(session.loading)
   }
+
   if (session.loading.textContent !== message)
     session.loading.textContent = message
+
   if (loadingViews.includes(session.view))
     session.loading.scrollIntoView({ block: 'nearest' })
 }
@@ -110,12 +114,14 @@ function reportTrial(lobby: HostedLobby, trial: JoinTrial) {
     })
       .then(({ response }) => response.text())
       .catch(() => {})
+
   if (outcome !== 'connected' && join.status.textContent)
     join.status.textContent += ` · Ref. ${attempt.slice(0, 8)}`
 }
 
 export function finishTrial(lobby: HostedLobby, trial: JoinTrial) {
   if (trial.pooled) reportTrial(lobby, trial)
+
   removeLoadingNotice(lobby)
   lobby.session.pending = false
   lobby.render()

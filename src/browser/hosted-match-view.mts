@@ -58,7 +58,9 @@ export function showStage(
 ) {
   const { stage } = session
   if (stage === next) return
+
   if (stage) detachUIPanel(stage, form.section)
+
   session.stage = next
   form.status.before(next)
 }
@@ -68,9 +70,12 @@ function renderRoster({ session, form, castles, french }: CreationContext) {
   const { selected } = session
   if (!selected) {
     detachUIPanel(roster, form.form)
+
     return
   }
+
   if (!roster.parentNode) submit.before(roster)
+
   const humans = castles.humanSeats.length
   const computers = Number(players.value) - humans
   rosterCount.textContent = playerBreakdown(humans, computers, french)
@@ -86,6 +91,7 @@ export function render(context: CreationContext) {
   const { pending, selected } = session
   for (const control of [players, cheats, timer, map])
     control.disabled = pending
+
   submit.disabled = pending || !selected
   castles.setPending(pending)
   renderRoster(context)
@@ -99,6 +105,7 @@ export function showCastles(context: CreationContext) {
     ? scenarioTitle(selected.name)
     : translate('Choose a map', 'Choisir une carte')
   if (!selected) form.mapDetails.textContent = ''
+
   castles.update(selected)
   render(context)
 }

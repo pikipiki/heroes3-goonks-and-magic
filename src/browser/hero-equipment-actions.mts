@@ -36,6 +36,7 @@ const spellbookSlot = 17
 
 function heroActions(options: SheetActionOptions): NamedActions {
   const { command, notify, render, session } = options
+
   return [
     ['data-hero-espionage', () => heroOrders.spy(command, heroIdOf(session))],
     [
@@ -55,6 +56,7 @@ function heroActions(options: SheetActionOptions): NamedActions {
         const hero = state.heroWindow
         const locked = !!henchmanPending || !state.turn
         if (!hero?.henchman || locked || !isOwned(hero)) return
+
         const { revision } = hero.henchman
         session.henchmanPending = { hero: hero.id, revision }
         heroOrders.commandHenchman(command, hero.id, {
@@ -71,6 +73,7 @@ function heroActions(options: SheetActionOptions): NamedActions {
       (button) => {
         const { selected } = session
         if (selected === null || heroOf(session).picked) return
+
         button.disabled = true
         const combination = Number(button.dataset['heroCombine'])
         heroOrders.combineArtifact(
@@ -98,6 +101,7 @@ function heroActions(options: SheetActionOptions): NamedActions {
 
 function sheetActions(options: SheetActionOptions): NamedActions {
   const { army, command, render, session, troopEquipment } = options
+
   return [
     [
       'data-hero-upgrade-all',
@@ -149,16 +153,19 @@ function sheetActions(options: SheetActionOptions): NamedActions {
 function artifactActions(options: SheetActionOptions): NamedActions {
   const { command, panel, render, session, swapReturn } = options
   let pickedSource: number | null = null
+
   const isReadableSpellbook = (slot: number) =>
     slot === spellbookSlot &&
     !!listedArtifacts(session).find((artifact) => artifact.slot === slot)
       ?.name &&
     (!isOwned(heroOf(session)) || !!session.state.turn)
+
   return [
     [
       'data-hero-slot',
       ({ dataset }) => {
         if (session.confirming) return
+
         const slot = Number(dataset['heroSlot'])
         if (heroOf(session).picked) {
           session.destination = slot
@@ -177,6 +184,7 @@ function artifactActions(options: SheetActionOptions): NamedActions {
       () => {
         const { selected } = session
         if (selected === null) return
+
         pickedSource = selected
         heroOrders.pressArtifact(command, selected)
       },
@@ -186,6 +194,7 @@ function artifactActions(options: SheetActionOptions): NamedActions {
       () => {
         const target = destinationOf(session)
         if (!target) return
+
         swapReturn.begin(pickedSource, target, heroOf(session).picked?.name)
         session.destination = null
         session.selected = null

@@ -28,12 +28,16 @@ export async function requestHostedMatch(
       if (!wakingStatuses.includes(response.status)) return response
     } catch (error) {
       if (!isTransient(error)) throw error
+
       failure = error
     }
+
     if (performance.now() + delay >= deadline) {
       if (response) return response
+
       throw failure
     }
+
     onWait?.()
     await startWait(delay).finished
     delay = Math.min(delay * 2, longestDelay)

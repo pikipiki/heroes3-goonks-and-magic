@@ -16,6 +16,7 @@ const isClaim = (value: unknown): value is SeatClaim =>
 function claimIdentifier(claims: Map<string, string>, invitation: string) {
   const known = claims.get(invitation)
   if (known) return known
+
   const key = `heroes-goonk.invite.${invitation}`
   let claimId: string = crypto.randomUUID()
   try {
@@ -24,7 +25,9 @@ function claimIdentifier(claims: Map<string, string>, invitation: string) {
     localStorage.setItem(key, claimId)
     sessionStorage.removeItem(key)
   } catch {}
+
   claims.set(invitation, claimId)
+
   return claimId
 }
 
@@ -38,11 +41,13 @@ function refusal(
       'Ask the host to launch the game before joining.',
       'Demande à l’hôte de lancer la partie avant de rejoindre.',
     )
+
   if (error === 'no-seats')
     return translate(
       'All seats are taken. Use Resume match if you already joined.',
       'Toutes les places ont été attribuées. Utilise Reprendre la partie si tu as déjà joué.',
     )
+
   return status === 401
     ? translate(
         'Unknown game code or already used invitation.',
@@ -78,14 +83,19 @@ export async function claimInvitation(
   )
   const claim: unknown = await response.json().catch(() => ({}))
   if (!isClaim(claim)) throw new TypeError('Missing invitation response')
+
   if (!response.ok) {
     showActionStatus(lobby, refusal(claim.error, response.status, translate))
+
     return false
   }
+
   const { matchId, token = '', name, players } = claim
   if (!isMatchId(matchId) || !normalizeSeatCode(token))
     throw new Error('Invalid invitation response.')
+
   session.saved = seats.remember({ endpoint, matchId, token, name, players })
   lobby.join.input.value = ''
+
   return true
 }

@@ -47,12 +47,15 @@ function createPanel() {
   panel.className = 'hero-equipment-page'
   useScreenComponents(panel)
   panel.setAttribute('aria-label', 'Hero equipment')
+
   return panel
 }
 
 function showsTranslatedText(session: HeroSession) {
   if (session.tab === 'sets' || session.tab === 'war-machines') return true
+
   if (session.tab !== 'skills') return false
+
   return !!heroOf(session).skills?.some(({ espionage }) => espionage)
 }
 
@@ -68,11 +71,15 @@ function settleState(
     session.tab = 'skills'
     clearSelection(session)
   }
+
   if (next.heroWindow?.id !== state.heroWindow?.id) session.destination = null
+
   if (session.confirming)
     session.confirming = swapReturn.settle(next.heroWindow)
+
   session.state = next
   if (!destinationOf(session)) session.destination = null
+
   return visiting
 }
 
@@ -85,6 +92,7 @@ function bindPanel(
   panel.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     const action = actions.find(([name]) => button.hasAttribute(name))
     action?.[1](button, event)
   })
@@ -104,6 +112,7 @@ function createDeployment(
 ) {
   const dialog = createTroopDeployment({ root, command })
   let requested: number | null = null
+
   return {
     update: dialog.update,
     paint: dialog.paint,
@@ -117,6 +126,7 @@ function createDeployment(
     },
     showRequested(mode: string | undefined) {
       if (requested === null || mode !== 'hero') return
+
       const slot = requested
       requested = null
       dialog.show(slot)
@@ -152,6 +162,7 @@ function createHeroSheet(
 
   function switchView(value: boolean) {
     if (value) session.destination = null
+
     classic = value
     markView()
     mount.toggle(!classic && session.state.mode === 'hero')
@@ -162,9 +173,12 @@ function createHeroSheet(
   const forgetSignature = () => {
     signature = ''
   }
+
   const shared = { ...options, session, render, forgetSignature }
   const army = createArmyActions(shared)
+
   const showClassic = () => switchView(true)
+
   const parts = { panel, army, swapReturn, troopEquipment, showClassic }
   bindPanel(panel, createSheetActions({ ...shared, ...parts }), army)
   window.addEventListener('goonk-language', () => {
@@ -177,6 +191,7 @@ function createHeroSheet(
     showMobile: () => switchView(false),
     settle(next: HeroState) {
       if (session.confirming) forgetSignature()
+
       if (settleState(session, next, swapReturn)) view.forgetScroll()
     },
     show(next: HeroState) {
@@ -185,12 +200,15 @@ function createHeroSheet(
         forgetSignature()
         classic = false
         delete root.dataset['heroView']
+
         return
       }
+
       markView()
       mount.toggle(!classic)
       const key = signatureOf(next)
       if (key === signature) return
+
       signature = key
       render()
     },
@@ -234,9 +252,13 @@ export function createHeroEquipment({
     },
     paint(source: HTMLCanvasElement) {
       if (deployment.paint()) return true
+
       if (troopEquipment.paint()) return true
+
       if (!mount.mounted) return false
+
       if (!document.hidden) view.paint(source)
+
       return true
     },
   }

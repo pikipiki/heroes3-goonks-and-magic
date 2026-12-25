@@ -34,6 +34,7 @@ export const elementIn = <Kind extends Element = HTMLElement>(
 export function createStatusSlot() {
   const host = document.createElement('div')
   host.className = 'hosted-status-slot'
+
   return host
 }
 
@@ -43,6 +44,7 @@ export function mountForm() {
   renderMarkup(section, formMarkup)
   const timer = elementIn<HTMLSelectElement>(section, '[data-create-timer]')
   const roster = elementIn(section, '[data-create-roster]')
+
   return {
     section,
     timer,
@@ -119,6 +121,7 @@ export function labelForm(form: HostedForm, translate: HostTranslate) {
   players.replaceChildren(
     ...Array.from({ length: 7 }, (_unused, index) => {
       const count = String(index + 2)
+
       return new Option(count, count)
     }),
   )
@@ -129,6 +132,7 @@ export function createLaunchButton(translate: HostTranslate) {
   launch.type = 'button'
   launch.textContent = translate('Launch game', 'Lancer la partie')
   launch.className = 'primary'
+
   return launch
 }
 
@@ -143,6 +147,7 @@ export function fillTimer(
       const duration = minutes < 1 ? `${minutes * 60} s` : `${minutes} min`
       const label =
         minutes === 0 ? translate('No timer', 'Sans chrono') : duration
+
       return new Option(label, String(minutes))
     }),
   )
@@ -152,9 +157,11 @@ export function fillTimer(
 
 export function createLoader(section: Element) {
   const loader = createStatusSlot()
+
   return {
     show(message: string) {
       if (!section.isConnected) return
+
       if (!loader.parentNode) {
         section.prepend(loader)
         renderMarkup(
@@ -162,6 +169,7 @@ export function createLoader(section: Element) {
           '<p class="hosted-match-loading hosted-create-loading" data-create-loading role="status"></p>',
         )
       }
+
       const notice = required(loader.firstElementChild, 'hosted loading notice')
       if (notice.textContent !== message) notice.textContent = message
     },

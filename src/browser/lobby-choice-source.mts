@@ -79,10 +79,14 @@ export const isFaction = (select: Element) =>
 export function choiceTitle(select: Element, mode: string | undefined) {
   if (select.id === 'mobile-map-select')
     return mode === 'load' ? 'Saved game' : 'Adventure map'
+
   if (select.id === 'mobile-faction-select') return 'Your castle'
+
   if (select.id === 'mobile-difficulty') return 'Difficulty'
+
   const player = select.closest('label')?.querySelector('.lobby-player-label')
   if (player?.textContent) return player.textContent
+
   return [...labelOf(select).childNodes]
     .filter((node) => node.nodeType === Node.TEXT_NODE)
     .map((node) => node.textContent)
@@ -99,6 +103,7 @@ export function soloMapMetadata(
     humans === 1
       ? Number(map.castleChoice)
       : Math.min(humans, map.humanCastleChoices ?? 0)
+
   return { ...map, humans, humanSeats: humans, castleChoices }
 }
 
@@ -113,7 +118,9 @@ export function writeText(
   write: () => void = () => replaceText(node, text),
 ) {
   if (writtenTexts.get(node) === text) return false
+
   writtenTexts.set(node, text)
   write()
+
   return true
 }

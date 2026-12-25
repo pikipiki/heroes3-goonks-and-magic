@@ -72,8 +72,10 @@ export function heroManaText(
   language = 'en',
 ): string {
   if (!isFiniteNumber(mana)) return ''
+
   const label = language === 'fr' ? 'Magie' : 'Mana'
   const maximum = isFiniteNumber(limit) ? `/${wholePoints(limit)}` : ''
+
   return `${label} ${wholePoints(mana)}${maximum}`
 }
 
@@ -81,7 +83,9 @@ export function movementBand(hero: MovingHero): MovementBand {
   const points = Math.max(0, Number(hero.movement) || 0)
   const limit = Number(hero.movementLimit)
   if (points === 0) return 'empty'
+
   if (points >= (limit > 0 ? limit * 0.5 : 1000)) return 'high'
+
   return points >= (limit > 0 ? limit * 0.2 : 400) ? 'medium' : 'low'
 }
 
@@ -89,13 +93,17 @@ function heroMagicStatus(hero: MovingHero, language: string) {
   const mana = heroManaText(hero.mana, hero.manaLimit, language)
   const noBook = hero.hasSpellbook === false
   if (!mana && !noBook) return ''
+
   const missing = language === 'fr' ? 'Sans grimoire' : 'No spellbook'
+
   return `<span class="hero-magic-status">${mana ? `<span class="hero-mana">${mana}</span>` : ''}${noBook ? `<span class="hero-no-spellbook">${missing}</span>` : ''}</span>`
 }
 
 function rosterOf(state: HeroRosterState): readonly MovingHero[] {
   if (state.heroes?.length) return state.heroes
+
   if (!state.heroName) return []
+
   return [
     {
       name: state.heroName,
@@ -118,6 +126,7 @@ export function heroMovementSummary(
 ): string {
   const heroes = rosterOf(state)
   if (!heroes.length) return ''
+
   const text = language === 'fr' ? french : english
   const selected = heroes.findIndex((hero) => isSelected(hero, state))
   const solo = heroes.length <= 1
@@ -129,8 +138,10 @@ export function heroMovementSummary(
       ? wholePoints(hero.movement)
       : null
     const shown = points === null ? '—' : points.toLocaleString(text.locale)
+
     return `<li data-hero-row="${row}" data-movement-band="${movementBand(hero)}" class="hero-movement-item${active ? ' is-active' : ''}${points === 0 ? ' is-exhausted' : ''}"><button data-hero-index="${row}" aria-pressed="${active}" ${disabled}><strong translate="no">${escapeText(hero.name)}</strong><span>${shown} ${text.unit}</span>${heroMagicStatus(hero, language)}</button></li>`
   })
+
   return `<section class="hero-movement-summary" data-ui="hero-movement" data-hero-solo="${solo}" aria-label="${text.label}"><span class="hero-movement-summary__scroll-slot" data-hero-scroll-slot="-1" data-hero-scroll-label="${text.previous}"></span><ul class="hero-movement-list">${rows.join('')}</ul><span class="hero-movement-summary__scroll-slot" data-hero-scroll-slot="1" data-hero-scroll-label="${text.next}"></span></section>`
 }
 
@@ -164,8 +175,10 @@ function paintRosterScroll(
     const arrow = slot.querySelector('button')
     if (overflow < 2) {
       if (arrow) removeArrow(list, slot)
+
       continue
     }
+
     const previous = slot.dataset['heroScrollSlot'] === '-1'
     const disabled = previous
       ? list.scrollLeft < 2
@@ -176,21 +189,25 @@ function paintRosterScroll(
       mounted = true
     }
   }
+
   if (mounted) paintRosterScroll(list, frame, slots)
 }
 
 export function watchHeroMovement(nav: HTMLElement): () => void {
   let slots: readonly HTMLElement[] = []
+
   const paint = () => {
     const nextSlots = [
       ...nav.querySelectorAll<HTMLElement>('[data-hero-scroll-slot]'),
     ]
     for (const slot of slots)
       if (!nextSlots.includes(slot)) disposeMaterialRoot(slot, false)
+
     slots = nextSlots
     const list = nav.querySelector('.hero-movement-list')
     if (list?.parentElement) paintRosterScroll(list, list.parentElement, slots)
   }
+
   nav.addEventListener('scroll', paint, true)
   nav.ownerDocument.addEventListener(
     'load',
@@ -201,5 +218,6 @@ export function watchHeroMovement(nav: HTMLElement): () => void {
   )
   const observer = new ResizeObserver(paint)
   observer.observe(nav)
+
   return paint
 }

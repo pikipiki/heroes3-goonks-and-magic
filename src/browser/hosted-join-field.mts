@@ -18,11 +18,13 @@ function createCodeKinds(translate: HostTranslate) {
   renderMarkup(kinds, kindsMarkup)
   const buttons = [...kinds.querySelectorAll('button')]
   for (const button of buttons) button.dataset.nativeClick = ''
+
   elementIn(kinds, '[data-code-kind=invite]').textContent = 'Invitation'
   elementIn(kinds, '[data-code-kind=personal]').textContent = translate(
     'My personal code',
     'Mon code personnel',
   )
+
   return { kinds, buttons }
 }
 
@@ -60,6 +62,7 @@ export function createJoinField(translate: HostTranslate) {
       : translate('Personal resume code', 'Code personnel de reprise')
     const type = invited ? 'text' : 'password'
     if (input.type !== type) input.type = type
+
     input.placeholder = invited
       ? 'XXXX'
       : translate('Paste your personal code', 'Colle ton code personnel')

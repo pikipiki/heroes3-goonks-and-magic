@@ -35,6 +35,7 @@ export interface ActionParts {
 function applyCheat({ status }: ActionParts, cheatId: number) {
   const cheat = cheatCodes.find((entry) => entry.id === cheatId)
   if (!cheat) return
+
   gameOrders.useCheat(sendOrder, cheat.id)
   status.textContent = `Code envoyé au moteur : ${cheat.code}`
 }
@@ -43,11 +44,14 @@ function goBack({ dialog, content, pages }: ActionParts) {
   const { page } = pages
   if (page === 'hosted-match') {
     if (pages.hosted?.back()) return
+
     if (window.goonkMobileActive) {
       dialog.close()
+
       return
     }
   }
+
   pages.page = page === 'storage-help' ? 'storage' : 'home'
   delete content.dataset['view']
   pages.render()
@@ -74,7 +78,9 @@ function startNewGame(
   button: HTMLButtonElement,
 ) {
   if (progress.newGame || !getState().day) return
+
   if (!canSendOrders()) return
+
   progress.newGame = true
   button.disabled = true
   button.setAttribute('aria-busy', 'true')
@@ -99,7 +105,9 @@ function rememberMuted(muted: boolean) {
 async function resumeSound({ status, sound, audio }: ActionParts) {
   const running = await audio.resume({ repair: true })
   if (sound.muted) return
+
   if (running) gameOrders.playSoundSample(sendOrder)
+
   status.textContent = running
     ? 'Son réactivé.'
     : 'Coupe puis réactive le son pour relancer l’audio.'
@@ -113,6 +121,7 @@ function toggleSound(parts: ActionParts) {
   rememberMuted(muted)
   gameOrders.setSoundMuted(sendOrder, muted)
   if (!muted) void resumeSound(parts)
+
   audio.observe()
   pages.render()
   status.textContent = muted
@@ -124,11 +133,13 @@ export function createMenuActions(
   parts: ActionParts,
 ): (button: HTMLButtonElement) => void {
   const { status, pages } = parts
+
   const show = (page: MenuPage) => () => {
     pages.page = page
     status.textContent = ''
     pages.render()
   }
+
   const actions = new Map<
     string | undefined,
     (button: HTMLButtonElement) => void
@@ -159,8 +170,10 @@ export function createMenuActions(
     ['turn-notifications', () => toggleAlerts(parts)],
     ['sound', () => toggleSound(parts)],
   ])
+
   return (button) => {
     if (pages.hosted?.activate(button)) return
+
     const { cheat, menu } = button.dataset
     if (cheat === undefined) actions.get(menu)?.(button)
     else applyCheat(parts, Number(cheat))

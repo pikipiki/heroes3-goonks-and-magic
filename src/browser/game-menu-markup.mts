@@ -39,7 +39,9 @@ export function cheatsMarkup(state: MenuState): string {
     'Aucune partie sélectionnée'
   const cheats = cheatCodes.map((cheat) => {
     const reason = unavailableReason(cheat, state)
+
     return `<article class="game-cheat"><h3>${cheat.title}</h3><p>${cheat.description}</p><code>${cheat.code}</code><button data-cheat="${cheat.id}" ${reason ? 'disabled' : ''} aria-label="${escapeUI(`Appliquer : ${cheat.title}`)}">${reason || 'Appliquer'}</button></article>`
   })
+
   return `<p>${escapeUI(context)}</p><p>Utiliser un code marque cette partie comme trichée.</p>${cheats.join('')}`
 }

@@ -23,6 +23,7 @@ export function createDeleteDialog(translate: HostTranslate) {
   const confirm = elementIn<HTMLButtonElement>(dialog, '[data-delete-confirm]')
   cancel.textContent = translate('Cancel', 'Annuler')
   confirm.textContent = translate('Delete', 'Supprimer')
+
   return {
     dialog,
     name,

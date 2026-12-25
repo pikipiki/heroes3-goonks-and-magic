@@ -9,6 +9,7 @@ function drawFactions(
   return factions.map((faction, seat) => {
     const choices = castles?.[seat]
     if (faction !== null || !choices?.length) return faction
+
     return choices[Math.floor(Math.random() * choices.length)]?.id
   })
 }
@@ -44,6 +45,7 @@ export function createMatchSettings() {
         })
         previous = signature
       }
+
       return {
         body,
         humans: settings.humanSeats?.length ?? settings.players,

@@ -51,6 +51,7 @@ function createSplitEditor(panel: Element, { splitAmount }: HeroSession) {
     <input type="number" id="hero-army-split-num" aria-label="${translated('Split quantity', 'Quantité à scinder')}" min="1" value="${splitAmount}">
     <button type="button" data-hero-split-delta="1" aria-label="${translated('Increase quantity', 'Augmenter la quantité')}">+</button>`,
   )
+
   return editor
 }
 
@@ -67,6 +68,7 @@ function patchSlot(
   button.classList.toggle('can-target', isArmyTarget(session, slot))
   button.setAttribute('aria-pressed', String(selected))
   if (JSON.stringify(unit) === JSON.stringify(previous)) return false
+
   const place = slot + 1
   button.setAttribute(
     'aria-label',
@@ -77,6 +79,7 @@ function patchSlot(
   const template = document.createElement('template')
   template.innerHTML = heroSlotMarkup(session, slot, unit, portrait)
   partOf(button, slotContent).replaceWith(partOf(template.content, slotContent))
+
   return true
 }
 
@@ -95,8 +98,10 @@ export function createArmyView(options: ArmyViewOptions) {
   function updateSplitEditor(selected: TroopUnit | null | undefined) {
     if (!session.splitActive || !mount.mounted) {
       removeSplitEditor()
+
       return
     }
+
     splitEditor ??= createSplitEditor(panel, session)
     const quantity = partOf<HTMLInputElement>(splitEditor, 'input')
     quantity.max = String(required(selected, 'selected troop').count - 1)
@@ -110,6 +115,7 @@ export function createArmyView(options: ArmyViewOptions) {
       '[data-hero-manage-troops]',
     )
     if (manage) manage.disabled = !selected || !session.state.turn
+
     const split = partOf<HTMLInputElement>(panel, '#hero-army-split')
     split.checked = session.splitActive
     split.disabled = cannotSplit(session, selected)
@@ -142,6 +148,7 @@ export function createArmyView(options: ArmyViewOptions) {
         drawn.owned !== isOwned(heroOf(session))
       )
         return false
+
       const { slots } = drawn
       const buttons = [
         ...container.querySelectorAll<HTMLElement>('[data-army-slot]'),
@@ -151,7 +158,9 @@ export function createArmyView(options: ArmyViewOptions) {
       )
       drawn = { ...drawn, slots: copyTroops(session) }
       if (changed.includes(true)) paintCreaturePortraits(container)
+
       patchDock(selected)
+
       return true
     },
   }

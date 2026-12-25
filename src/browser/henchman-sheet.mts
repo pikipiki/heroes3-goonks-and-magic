@@ -78,7 +78,9 @@ const englishBanners = [
 
 const say = (french: string, english: string) =>
   getLanguage() === 'fr' ? french : english
+
 const disabledWhen = (condition: boolean) => (condition ? 'disabled' : '')
+
 const hasBanner = ({ bannerStyle }: Henchman): boolean =>
   bannerStyle !== undefined && bannerStyle >= 0
 
@@ -90,6 +92,7 @@ function companionActions({ state, isHeld, isWaiting }: SheetView) {
   const resurrect = state.alive
     ? ''
     : `<button data-henchman-action="2" ${disabledWhen(isLocked || !state.canResurrect)}>${say('Ressusciter', 'Resurrect')} · ${state.resurrectionCost} ${say('or', 'gold')}</button>`
+
   return `<div class="henchman-actions">${resurrect}
    <button data-henchman-action="1" ${disabledWhen(isLocked)}>${say('Renvoyer', 'Dismiss')}</button></div>`
 }
@@ -108,6 +111,7 @@ function companionNotes(state: Henchman) {
         'La résurrection se fait dans une ville qui t’appartient.',
         'Resurrection requires visiting one of your towns.',
       )
+
   return `${bannerLoss}
    ${state.alive ? '' : `<p>${resurrection}</p>`}`
 }
@@ -117,6 +121,7 @@ function companionMarkup(view: SheetView, unit: HenchmanUnit) {
   const stackExperience = state.stackExperienceEnabled
     ? `<p>${say('Expérience de troupe', 'Stack experience')} : ${state.stackExperience} · ${say('Rang', 'Rank')} ${state.rank}</p>`
     : ''
+
   return `${portrait(unit)}<h4>${escapeUI(unit.name)} · ${say('Niveau', 'Level')} ${state.level}</h4>
    <p>${state.alive ? say('En vie', 'Alive') : say('Mort', 'Dead')} · ${state.experience} XP · ${state.nextLevel} ${say('XP avant le niveau suivant', 'XP until next level')}</p>
    ${stackExperience}
@@ -134,6 +139,7 @@ function equippedBanner({ state, isHeld, isWaiting }: SheetView) {
     (name, style) =>
       `<button data-henchman-action="4" data-henchman-slot="${style}" aria-pressed="${bannerStyle === style}" ${disabledWhen(isLocked || bannerStyle === style)}>${name}</button>`,
   )
+
   return `<p>${say('Style équipé', 'Equipped style')} : ${equipped || ''}</p>
   <div class="henchman-candidates">${choices.join('')}</div>
   <button data-henchman-action="5" ${disabledWhen(isLocked || !state.canReturnBanner)}>${say('Remettre dans le sac', 'Return to backpack')}</button>`
@@ -148,6 +154,7 @@ function bannerMarkup(view: SheetView) {
   const banner = hasBanner(state)
     ? equippedBanner(view)
     : `<p>${say('Une bannière de guerre dans le sac peut être confiée au compagnon.', 'A Warlord’s Banner in your backpack can be given to the henchman.')}</p><button data-henchman-action="3" ${disabledWhen(isWaiting || isHeld || !state.canEquipBanner)}>${say('Équiper la bannière', 'Equip banner')}</button>`
+
   return `<section class="hero-secondary"><h3>${say('Bannière de guerre', 'Warlord’s Banner')}</h3>
   ${heldBanner}
   ${banner}</section>`
@@ -158,6 +165,7 @@ function candidateMarkup(
   { portrait, isHeld, isWaiting }: SheetView,
 ) {
   const isDisabled = isWaiting || isHeld || !candidate.available
+
   return `<button data-henchman-action="0" data-henchman-slot="${candidate.slot}" data-henchman-creature="${candidate.id}" ${disabledWhen(isDisabled)}>${portrait(candidate)}<span>${escapeUI(candidate.name)}</span></button>`
 }
 
@@ -181,6 +189,7 @@ function choiceMarkup(view: SheetView) {
   const candidates = (state.candidates || []).map((candidate) =>
     candidateMarkup(candidate, view),
   )
+
   return `<section class="hero-secondary"><h3>${say('Choisir un compagnon', 'Choose a henchman')}</h3>
   <p>${say('Une créature quitte son groupe pour devenir ton compagnon.', 'One creature leaves its stack to become your companion.')} ${departure}</p>
   ${replacementLoss}
@@ -197,6 +206,7 @@ export function renderHenchmanSheet(
 ): string {
   const { henchman: state } = hero
   if (!state) return ''
+
   const { unit } = state
   const view = {
     state,
@@ -207,6 +217,7 @@ export function renderHenchmanSheet(
   const companion = unit
     ? companionMarkup(view, unit)
     : `<p>${say('Aucun compagnon choisi.', 'No companion selected.')}</p>`
+
   return `<div class="henchman-sheet">
   <section class="hero-specialty"><div>
    <h3>${say('Compagnon', 'Henchman')}</h3>

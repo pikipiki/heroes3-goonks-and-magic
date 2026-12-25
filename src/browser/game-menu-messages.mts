@@ -10,18 +10,24 @@ const clockTime = (time: number) =>
 export function autosaveMessage(status: AutosaveStatus): string {
   const { phase, error, deferred, lastSaved } = status
   if (phase === 'error') return `Sauvegarde automatique : ${error}`
+
   if (phase === 'saving') return 'Sauvegarde automatique en cours…'
+
   if (deferred)
     return `Combat en cours : sauvegarde différée${lastSaved ? ` · dernière à ${clockTime(lastSaved)}` : ''}`
+
   if (lastSaved)
     return `Sauvegarde automatique : ${clockTime(lastSaved)} · cycle 10 s`
+
   return 'Sauvegarde automatique : cycle 10 s · en attente d’un état enregistrable'
 }
 
 export function savedMessage({ phase, error }: AutosaveStatus): string {
   if (phase === 'saved') return uiText('Game saved.', 'Partie sauvegardée.')
+
   if (phase === 'error')
     return error || uiText('Save failed.', 'Échec de la sauvegarde.')
+
   return uiText(
     'Saving is unavailable right now.',
     'Sauvegarde indisponible pour le moment.',
@@ -33,20 +39,27 @@ export function soundMessage(
   { soundVolume, musicVolume }: MenuState,
 ): string {
   if (muted) return 'Musique et effets coupés.'
+
   if (phase === 'paused')
     return 'Audio en pause. Coupe puis réactive le son avec ce bouton.'
+
   if (phase === 'closed') return 'Audio indisponible : recharge le jeu.'
+
   if (phase === 'loading') return 'Initialisation audio…'
+
   if (soundVolume === 0 && musicVolume === 0)
     return 'Volume du jeu à zéro. Coupe puis réactive le son avec ce bouton.'
+
   return 'Audio du jeu prêt.'
 }
 
 export function enemyMovementMessage(settings: MapSettings): string {
   if (settings.hideEnemyMoves)
     return 'Les adversaires jouent normalement, sans animation de marche ni suivi de caméra.'
+
   if (settings.moveTime === 0)
     return 'La caméra suit les héros ennemis visibles. La vitesse instantanée saute l’animation de marche.'
+
   return 'La caméra suit les héros ennemis pendant leur tour, dans les zones visibles de la carte.'
 }
 
@@ -55,7 +68,9 @@ export function mapSettingsMessage(progress: {
   readonly pending: boolean
 }): string {
   if (!progress.ready) return 'Chargement des réglages…'
+
   if (progress.pending) return 'Application des réglages…'
+
   return 'Réglages conservés sur cet appareil.'
 }
 

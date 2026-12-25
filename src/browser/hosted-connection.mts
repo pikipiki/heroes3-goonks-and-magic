@@ -39,7 +39,9 @@ export const readEngineState = () =>
 
 function createTimeLimit(expire: () => void) {
   let limit: AbortSignal | undefined
+
   const cancel = () => limit?.removeEventListener('abort', expire)
+
   return {
     cancel,
     start(duration: number) {
@@ -70,11 +72,13 @@ function openConnection(
 
   function finish(error?: Error) {
     if (finished) return
+
     finished = true
     trace.opened = opened
     limit.cancel()
     restoreSettings()
     for (const event of socketEvents) sockets.on(event, undefined)
+
     stopWatching()
     settle(error)
   }
@@ -86,6 +90,7 @@ function openConnection(
   function update(state: EngineState) {
     const { sessionState = NaN, onlineGame } = required(state, 'engine state')
     if (Number.isInteger(sessionState)) trace.engineState = sessionState
+
     if (sessionState === 6 && onlineGame) finish()
     else if (sessionState === 0 && started) fail('engine-ended')
     else if (sessionState > 0) {
@@ -96,6 +101,7 @@ function openConnection(
 
   function open() {
     if (finished) return
+
     opened = true
     restoreSettings()
     limit.start(loadingPatience)

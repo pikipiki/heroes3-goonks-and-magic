@@ -1827,3 +1827,4 @@ Prochaine action : contrôle complet des règles et de la pull request 9, puis f
 La correction automatique de la règle ajoute seulement des lignes vides. Aucun fichier `.mjs` produit ne change. Le nombre d’écarts de référence baisse d’autant.
 
 - outils, moteur et modules de A à D : 152 fichiers.
+- modules de E à L : 87 fichiers.

@@ -20,6 +20,7 @@ export async function readMatchAnswer(
   response: Response,
 ): Promise<MatchAnswer> {
   const answer: unknown = await response.json().catch(() => ({}))
+
   return isAnswer(answer) ? answer : {}
 }
 
@@ -30,6 +31,7 @@ export function readInvitations({ hostToken, roomCode, codes }: MatchAnswer) {
   const token = hostToken ?? codes?.[0]?.code
   const invited = roomCode ? [{ code: roomCode }] : codes
   if (!token || !isCodeList(invited)) throw new Error('Invalid match response.')
+
   return { token, invited: invited.filter(({ code }) => code !== token) }
 }
 
@@ -42,11 +44,13 @@ export function refusalMessage(
       'All dedicated slots are in use.',
       'Toutes les places de sauvegarde dédiées sont occupées.',
     )
+
   if (error === 'rate-limit')
     return translate(
       'Too many matches were created recently. Try again later.',
       'Trop de parties ont été créées récemment. Réessaie plus tard.',
     )
+
   return creationFailure(translate)
 }
 
@@ -66,6 +70,7 @@ export function readyMessage(
       'Your game is ready to launch.',
       'Ta partie est prête à être lancée.',
     )
+
   return roomCode
     ? translate(
         'Share this code with your guests and launch the game so they can join.',

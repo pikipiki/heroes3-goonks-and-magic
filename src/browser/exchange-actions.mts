@@ -21,6 +21,7 @@ import { required } from './required-value.mjs'
 
 function readSlotAddress(address = ''): readonly [number, number] {
   const [side = Number.NaN, slot = Number.NaN] = address.split(':').map(Number)
+
   return [side, slot]
 }
 
@@ -32,6 +33,7 @@ const isSelected = (
 
 function createAdviceAction({ screen, view }: ActionOptions): ButtonAction {
   const { french, session } = screen
+
   return (button) => {
     const [side, slot] = readSlotAddress(button.dataset['exchangeAdvice'])
     const unit = session.heroes[side]?.roster.find(
@@ -39,12 +41,14 @@ function createAdviceAction({ screen, view }: ActionOptions): ButtonAction {
     )
     const receiver = session.heroes[1]
     if (!showsTroops(session) || !unit?.name || !receiver) return
+
     const advice = adviseCreatureExchange(
       unit,
       receiver.roster,
       french ? 'fr' : 'en',
     )
     if (!advice) return
+
     const target = receiver.roster.find(
       (entry) => entry.slot === advice.targetSlot,
     )
@@ -74,7 +78,9 @@ function createQuantityActions({ screen, view }: ActionOptions) {
   function mostTroops() {
     const { destination } = session
     if (!destination) return splitLimit(session)
+
     const target = required(itemAt(session, destination), 'destination')
+
     return selectedLimit(session, destination.side, target)
   }
 
@@ -84,6 +90,7 @@ function createQuantityActions({ screen, view }: ActionOptions) {
       const most = splitLimit(session)
       if (session.quantity < 1 || session.quantity >= most)
         session.quantity = Math.max(1, Math.floor(most / 2))
+
       view.render()
     },
     step(button: HTMLButtonElement) {
@@ -108,13 +115,17 @@ function createSelectionActions({ panel, screen, view }: ActionOptions) {
     const { side } = selection
     if (isSelected(source, selection)) {
       clearSelection(session)
+
       return
     }
+
     if (isSelected(session.destination, selection)) {
       session.destination = null
       session.quantity = 1
+
       return
     }
+
     const blockedSelfSwap =
       joining && source?.side === 1 && side === 1 && !!item.name
     const limit = blockedSelfSwap ? 0 : selectedLimit(session, side, item)
@@ -134,6 +145,7 @@ function createSelectionActions({ panel, screen, view }: ActionOptions) {
     reset() {
       if (session.splitMode) session.splitMode = false
       else clearSelection(session)
+
       refresh()
     },
     showTab(tab: string) {
@@ -149,6 +161,7 @@ function createSelectionActions({ panel, screen, view }: ActionOptions) {
       const [side, slot] = readSlotAddress(address)
       const item = slotsOf(session, side)?.find((entry) => entry.slot === slot)
       if (!item) return
+
       chooseSlot({ side, slot, id: item.id }, item)
       refresh()
     },
@@ -190,6 +203,7 @@ export function createExchangeActions(options: ActionOptions) {
 
   return async (button: HTMLButtonElement): Promise<void> => {
     if (button.disabled || session.closing || session.held) return
+
     const action = actions.find(([name]) => button.hasAttribute(name))
     const { exchangeSlot, exchangeTab } = button.dataset
     if (action) await action[1](button)

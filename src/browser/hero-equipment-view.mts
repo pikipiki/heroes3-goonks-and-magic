@@ -56,6 +56,7 @@ function paintHeroIcons(panel: Element, atlas: HTMLCanvasElement) {
     '[data-hero-icon]',
   )) {
     if (drawnIcons.get(canvas) === atlas) continue
+
     const index = Number(canvas.dataset['heroIcon'])
     const { width: size } = canvas
     const columns = atlas.width / size
@@ -79,6 +80,7 @@ function paintHeroIcons(panel: Element, atlas: HTMLCanvasElement) {
 function readFocus(panel: Element) {
   const focused = document.activeElement
   const data = focused instanceof HTMLElement ? focused.dataset : {}
+
   return {
     rebalance: panel.querySelector('[data-hero-source-rebalance]') === focused,
     machine: data['warMachine'],
@@ -96,19 +98,23 @@ function focusArmySlot(panel: Element, slot: string | undefined) {
 
 function restoreFocus(panel: Element, focus: SheetFocus) {
   if (focus.rebalance) focusPart(panel, '[data-hero-source-rebalance]')
+
   if (focus.machine !== undefined) {
     const discard = '[data-war-machine-active="2"]'
     const kind = focus.discard ? discard : `:not(${discard})`
     focusPart(panel, `[data-war-machine="${focus.machine}"]${kind}`)
   }
+
   focusArmySlot(panel, focus.armySlot)
 }
 
 function showCommanderArt(panel: Element, session: HeroSession) {
   const art = panel.querySelector('.hero-commander-art')
   if (!art) return
+
   const painted = Boolean(heroIconAtlas())
   if (art.querySelector(painted ? 'canvas' : 'img')) return
+
   renderMarkup(
     art,
     painted
@@ -120,7 +126,9 @@ function showCommanderArt(panel: Element, session: HeroSession) {
 function chooseTab({ dataset }: HTMLElement, session: HeroSession) {
   const hero = heroOf(session)
   if (session.tab === 'war-machines' && !hero.warMachines) session.tab = 'army'
+
   if (session.tab === 'sets' && !hero.artifactSets?.length) session.tab = 'worn'
+
   dataset['inventory'] = session.tab
   const item = listedArtifacts(session).find(
     ({ slot }) => slot === session.selected,
@@ -135,14 +143,18 @@ function settleTroop(session: HeroSession, army: ArmyView, focus: SheetFocus) {
     !!unit && unit.count >= 2 && !!state.turn && heroOf(session).owned !== false
   if (session.splitActive && !splittable) {
     if (army.editsSplit()) focus.armySlot = String(session.armySlot)
+
     session.splitActive = false
   }
+
   if (!unit) session.armySlot = null
+
   if (unit && unit.count > 1)
     session.splitAmount = Math.max(
       1,
       Math.min(unit.count - 1, session.splitAmount),
     )
+
   return unit
 }
 
@@ -165,6 +177,7 @@ export function createHeroView(options: ViewOptions) {
   function saveScroll() {
     const grid = panel.querySelector('.hero-equipment-grid')
     if (grid) scrollPositions.set(panel.dataset['inventory'], grid.scrollTop)
+
     const tabs = panel.querySelector('.hero-bag-tabs')
     if (tabs) tabsScroll = tabs.scrollLeft
   }
@@ -180,12 +193,15 @@ export function createHeroView(options: ViewOptions) {
       session.armySlot = null
       session.splitActive = false
     }
+
     const unit = settleTroop(session, army, focus)
     panel.dataset['armySelected'] = String(!!unit)
     if (sameArmy && army.patch(unit)) {
       focusArmySlot(panel, focus.armySlot)
+
       return
     }
+
     settleHenchman(session)
     army.removeSplitEditor()
     renderMarkup(panel, heroSheetMarkup(session, portrait))
@@ -195,6 +211,7 @@ export function createHeroView(options: ViewOptions) {
       army.remember()
       paintCreaturePortraits(panel)
     }
+
     partOf(panel, '.hero-equipment-grid').scrollTop =
       scrollPositions.get(tab) ?? 0
     partOf(panel, '.hero-bag-tabs').scrollLeft = tabsScroll
@@ -218,17 +235,20 @@ export function createHeroView(options: ViewOptions) {
         saveScroll()
         renderMarkup(panel, '')
       }
+
       mount.hide()
     },
     paint(source: HTMLCanvasElement) {
       const area = session.state.heroWindow?.portrait
       const face = panel.querySelector<HTMLCanvasElement>('.hero-face')
       if (face && area?.w) paintFace(face, source, area)
+
       const atlas = heroIconAtlas()
       if (atlas) {
         showCommanderArt(panel, session)
         paintHeroIcons(panel, atlas)
       }
+
       paintArtifactIcons(panel)
     },
   }
