@@ -10,6 +10,7 @@ import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
+import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
   path.map((step) => (typeof step === 'number' ? '#' : String(step))).join('.')
@@ -60,4 +61,7 @@ export function readTavern(state) {
 }
 export function readHillFort(state) {
   return readScreen(hillFortSchema, state)
+}
+export function readWeeklyRecruits(state) {
+  return readScreen(weeklyRecruitsSchema, state)
 }

@@ -6,6 +6,7 @@ const PORTRAIT_SIZE = 96
 
 export function CreaturePortrait({
   creatureId,
+  creatureKey,
   label,
 }: CreaturePortraitProps): ReactNode {
   if (creatureId === undefined) {
@@ -19,6 +20,7 @@ export function CreaturePortrait({
       width={PORTRAIT_SIZE}
       height={PORTRAIT_SIZE}
       data-creature-portrait={creatureId}
+      data-creature-key={creatureKey}
       role="img"
       aria-label={label}
     />

@@ -1,5 +1,6 @@
 [
   "web/campaign-setup-markup.mjs",
+  "web/engine/weekly-recruits-schema.mjs",
   "web/hosted-alerts.mjs",
   "web/hosted-claim.mjs",
   "web/hosted-connection.mjs",

@@ -9,6 +9,7 @@ import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
+import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 
 export declare function renderMarkup(
   target: Element,
@@ -131,4 +132,8 @@ export declare function showTavern(
 export declare function showHillFort(
   host: Element,
   services: HillFortServices,
+): void
+export declare function showWeeklyRecruits(
+  host: Element,
+  services: WeeklyRecruitsServices,
 ): void

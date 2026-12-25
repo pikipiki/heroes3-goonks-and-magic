@@ -398,5 +398,16 @@
   "thievesGuild.woodAndOre": "Bois et minerai",
   "towns.browse": "Choisir le château",
   "towns.none": "Choisir…",
-  "towns.start": "Faction de départ"
+  "towns.start": "Faction de départ",
+  "weeklyRecruits.byLevel": "Recrues par niveau",
+  "weeklyRecruits.creatures": "Créatures",
+  "weeklyRecruits.estimate": "Prévision selon les bâtiments actuels et les bonus connus. Les semaines spéciales peuvent la modifier.",
+  "weeklyRecruits.loading": "Chargement des recrues…",
+  "weeklyRecruits.locked": "Verrouillée",
+  "weeklyRecruits.lockedNote": "🔒 Forme verrouillée. Stock partagé entre les formes débloquées d’une même ligne.",
+  "weeklyRecruits.nextWeek": "Semaine suivante",
+  "weeklyRecruits.noTown": "Aucune ville sous ton contrôle.",
+  "weeklyRecruits.portal": "Portail d’invocation",
+  "weeklyRecruits.stock": "En stock",
+  "weeklyRecruits.town": "Ville"
 }

@@ -129,7 +129,7 @@ function buildMapState() {
       { index: 0, name: 'Catherine', movement: 1200, maxMovement: 1500 },
       { index: 1, name: 'Orrin', movement: 900, maxMovement: 1500 },
     ],
-    towns: [{ index: 0, name: 'Steadwick' }],
+    towns: [{ id: 11, index: 0, name: 'Steadwick' }],
     exchangePartners: [{ id: 9, name: 'Orrin' }],
     armies: [
       {

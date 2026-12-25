@@ -2757,8 +2757,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/transitions-and-recruits.test.mjs",
-            "test": "renders loading, empty, single-town, and multi-town weekly recruits in FR and EN"
+            "file": "tests/quality/weekly-recruits.dom.test.mts",
+            "test": "keeps the last forecast when the engine sends an unreadable one"
           }
         ]
       },

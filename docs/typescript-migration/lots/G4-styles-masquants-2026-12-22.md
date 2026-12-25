@@ -2141,6 +2141,12 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Contenu :** le tableau « État courant » décrit de nouveau le chantier réel. Le guide de coordination explique comment passer un lot par des pull requests.
 - **Code :** aucun changement.
 
+## Recrues de la semaine en React, 25 décembre
+
+- **Delta :** l'écran « Recrues de la semaine » est en React TypeScript. L'état lu est vérifié par `weekly-recruits-schema`. `mobile.mjs` garde la même interface. Les styles de l'ancien sélecteur sont retirés.
+- **Validations :** 336 images comparées à l'ancien écran sous Chromium et WebKit, 330 identiques. Une image diffère de 2 niveaux de couleur au plus. Les cinq autres ne diffèrent que par la position de défilement au moment de la capture, dans un sens comme dans l'autre ; les dimensions du tableau sont égales.
+- **Reste :** le bouton du calendrier sera converti avec la barre du haut.
+
 ## Réunion de la forge, de la taverne et du fort, 25 décembre
 
 - **Relecture :** code, schémas comparés au C++ et parcours relus en entier. Les achats de la forge ne retirent l’or qu’une fois.

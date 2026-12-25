@@ -10,6 +10,7 @@ import { MarketPage } from './pages/MarketPage/MarketPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
+import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
 import { renderScreen } from './ui/runtime.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
@@ -22,6 +23,7 @@ import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
+import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 
 export * from './ui/runtime.mjs'
 
@@ -86,4 +88,11 @@ export function showTavern(host: Element, services: TavernServices): void {
 
 export function showHillFort(host: Element, services: HillFortServices): void {
   renderScreen(host, <HillFortPage services={services} />)
+}
+
+export function showWeeklyRecruits(
+  host: Element,
+  services: WeeklyRecruitsServices,
+): void {
+  renderScreen(host, <WeeklyRecruitsPage services={services} />)
 }

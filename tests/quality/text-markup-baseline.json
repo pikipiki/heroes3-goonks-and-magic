@@ -52,7 +52,6 @@
   "src/browser/ui/action-tile.mts": 1,
   "src/browser/ui/battle-last-spell.mts": 1,
   "src/browser/ui/purchase-context.mts": 2,
-  "src/browser/weekly-recruits.mts": 3,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 8,
   "web/troop-deployment.mjs": 1,

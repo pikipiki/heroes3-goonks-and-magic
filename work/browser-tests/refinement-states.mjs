@@ -13,9 +13,9 @@ const unit = {
   cost: [0, 0, 0, 0, 0, 0, 40],
 }
 const forms = [
-  { ...unit, id: 3, name: 'Goblin', upgradeRank: 1 },
-  { ...unit, id: 2, name: 'Hobgoblin', upgradeRank: 2 },
-  { ...unit, upgradeRank: 3 },
+  { ...unit, id: 3, key: 'core:goblin', name: 'Goblin', upgradeRank: 1 },
+  { ...unit, id: 2, key: 'core:hobgoblin', name: 'Hobgoblin', upgradeRank: 2 },
+  { ...unit, key: 'test:overlord', upgradeRank: 3 },
 ]
 const weekly = (growth) => [
   {
