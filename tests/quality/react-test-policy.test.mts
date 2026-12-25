@@ -1,12 +1,12 @@
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { expect, it } from 'vitest'
+import configuration from './eslint.config.mjs'
 
 const eslint = new ESLint({
   cwd: fileURLToPath(new URL('../..', import.meta.url)),
-  overrideConfigFile: fileURLToPath(
-    new URL('./eslint.config.mjs', import.meta.url),
-  ),
+  overrideConfigFile: true,
+  overrideConfig: configuration,
 })
 
 async function problemsIn(

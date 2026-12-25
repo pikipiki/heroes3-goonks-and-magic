@@ -1,41 +1,26 @@
 import { fileURLToPath } from 'node:url'
-import typescriptParser from '@typescript-eslint/parser'
-import { TSESLint } from '@typescript-eslint/utils'
 import { ESLint } from 'eslint'
 import { expect, it } from 'vitest'
-import { noClickOnlyStaticControl } from './no-click-only-static-control.mts'
+import configuration from './eslint.config.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ESLINT = new ESLint({
   cwd: ROOT,
-  overrideConfigFile: fileURLToPath(
-    new URL('./eslint.config.mjs', import.meta.url),
-  ),
+  overrideConfigFile: true,
+  overrideConfig: configuration,
 })
 const FILE = 'src/components/map/TownTile/TownTile.stories.tsx'
 const RULE = 'goonk/no-click-only-static-control'
 
-const LINTER = new TSESLint.Linter({ cwd: ROOT })
-const CONFIGURATION: TSESLint.FlatConfig.ConfigArray = [
-  {
-    files: ['**/*.tsx'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    plugins: {
-      goonk: {
-        rules: { 'no-click-only-static-control': noClickOnlyStaticControl },
-      },
-    },
-    rules: { [RULE]: 'error' },
-  },
-]
+async function diagnostics(source: string): Promise<(string | null)[]> {
+  const results = await ESLINT.lintText(source, { filePath: FILE })
 
-function diagnostics(source: string): (string | null)[] {
-  const messages = LINTER.verify(source, CONFIGURATION, FILE)
+  expect(results).toHaveLength(1)
 
-  return messages.map(({ ruleId }) => ruleId)
+  const messages = results.flatMap(({ messages }) => messages)
+  const diagnosticRules = messages.map(({ ruleId }) => ruleId)
+
+  return diagnosticRules.filter((ruleId) => ruleId === RULE || ruleId === null)
 }
 
 it('registers the rule with the other UI checks', async () => {
@@ -68,6 +53,18 @@ it.each([
     'import { Box as Tile } from "../../../ui/components.mjs"; <Tile component={"span"} onClick={openTown} />',
   ],
   ['a class action method', '<div onClick={actions.open} />'],
+  [
+    'a static MUI member component',
+    'import * as Material from "@mui/material"; <Material.Box component="span" onClick={choose} />',
+  ],
+  [
+    'a nested action receiver',
+    '<span onClick={() => controller.actions.open()} />',
+  ],
+  [
+    'a handler invoked by an immediately returned callback',
+    '<span onClick={() => chooseHandler()()} />',
+  ],
   ['an assignment', '<span onClick={() => current = active} />'],
   ['an increment', '<span onClick={() => count++} />'],
   ['a guarded action', '<span onClick={() => ready && advance()} />'],
@@ -89,6 +86,15 @@ it.each([
     '<span onClick={(event) => { if (previous) { event.stopPropagation() } else { open() } }} />',
   ],
   ['an action with a computed method', '<span onClick={actions["open"]} />'],
+  ['a numerically indexed callback', '<span onClick={actions[0]} />'],
+  [
+    'an early return followed by activation',
+    '<span onClick={() => { if (!ready) return; open() }} />',
+  ],
+  [
+    'activation on the left of a short circuit',
+    '<span onClick={() => open() || retry()} />',
+  ],
   ['another dynamic method', '<span onClick={actions[method]} />'],
   [
     'a const function reference',
@@ -118,8 +124,10 @@ it.each([
     'a keyboard handler that just guards the event',
     '<span onClick={choose} onKeyDown={(event) => event.stopPropagation()} />',
   ],
-])('reports %s', (_case, source) => {
-  expect(diagnostics(source)).toEqual([RULE])
+])('reports %s', async (_case, source) => {
+  const problems = await diagnostics(source)
+
+  expect(problems).toEqual([RULE])
 })
 
 it.each([
@@ -160,6 +168,10 @@ it.each([
   ['an event guard function', '<span onClick={stopPropagation} />'],
   ['a no-op callback', '<span onClick={() => {}} />'],
   [
+    'an optional action that only guards propagation',
+    '<span onClick={() => event.stopPropagation?.()} />',
+  ],
+  [
     'a tag override that is already an action',
     'import { Box } from "@mui/material"; <Box component="button" onClick={openTown} />',
   ],
@@ -169,6 +181,8 @@ it.each([
     'a key callback expression',
     '<span onKeyUp={() => choose()} onClick={choose} />',
   ],
-])('leaves %s to the runtime checks', (_case, source) => {
-  expect(diagnostics(source)).toEqual([])
+])('leaves %s to the runtime checks', async (_case, source) => {
+  const problems = await diagnostics(source)
+
+  expect(problems).toEqual([])
 })

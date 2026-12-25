@@ -105,6 +105,9 @@ const readShelf: Story['play'] = async ({
   await expect(
     within(shelf).getByRole('button', { name: ARROW.name, pressed: true }),
   ).toBeVisible()
+  await expect(
+    within(shelf).getByRole('heading', { name: ARROW.name, level: 3 }),
+  ).toBeVisible()
   await userEvent.click(within(banner).getByRole('button', { name: 'Close' }))
 
   await expect(send).toHaveBeenCalledWith(orderCodes.cancel)

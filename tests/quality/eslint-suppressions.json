@@ -5380,7 +5380,7 @@
   },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
     "playwright/no-raw-locators": {
-      "count": 6
+      "count": 5
     }
   },
   "work/browser-tests/map-actions-native-e2e.mjs": {
@@ -6475,7 +6475,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 23
+      "count": 22
     }
   },
   "work/browser-tests/town-hd-native-e2e.mjs": {
