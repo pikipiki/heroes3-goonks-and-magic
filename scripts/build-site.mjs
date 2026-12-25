@@ -1,5 +1,5 @@
 import {fetchEnginePackage} from '../web/engine-startup.mjs';
-import {inlineBootScreen} from './boot-screen.mjs';
+import {inlineHostingBootScreen} from './boot-screen.mjs';
 import {versionModuleImports,versionStylesheetImports,versionScriptTags,createRuntimeVersion} from './version-runtime.mjs';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import os from 'node:os';
@@ -58,7 +58,7 @@ for(const name of moduleFiles.filter(name=>name.endsWith('.css'))){const file=pa
 html=versionScriptTags(versionModuleImports(html,runtimeVersion),runtimeVersion);
 const hostingBootstrap=findBrowserModuleFile(process.cwd(),'web/hosting-bootstrap.mjs');
 fs.copyFileSync(hostingBootstrap,path.join(dist,'hosting-bootstrap.mjs'));
-let index=inlineBootScreen(fs.readFileSync('web/hosting-index.html','utf8'));let storagePage=fs.readFileSync('web/storage.html','utf8');
+let index=inlineHostingBootScreen(fs.readFileSync('web/hosting-index.html','utf8'));let storagePage=fs.readFileSync('web/storage.html','utf8');
 index=versionScriptTags(versionModuleImports(index,runtimeVersion),runtimeVersion);storagePage=versionScriptTags(versionModuleImports(storagePage,runtimeVersion),runtimeVersion);
 const loadScript=url=>fs.readFileSync(path.join(dist,url.split('?')[0])),gameScripts=authorizeExternalScripts(html,loadScript),indexScripts=authorizeExternalScripts(index,loadScript);
 html=gameScripts.html;index=indexScripts.html;const rootScripts=fs.readdirSync(dist).filter(name=>/\.(mjs|js)$/.test(name));

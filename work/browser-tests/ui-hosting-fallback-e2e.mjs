@@ -1,42 +1,42 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
-import path from 'node:path'
-import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { expectClass, forEachBrowser } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
-const types = { '.mjs': 'text/javascript', '.css': 'text/css' }
+const site = new URL(process.env.GOONK_TEST_ORIGIN)
+const entry = new URL('/index.html', site)
+const game = new URL('/game.html', site)
+const scenarios = [
+  { secure: true },
+  {
+    secure: false,
+    status: 'Ouvre ce site en HTTPS pour lancer le jeu.',
+    retry: 'Réessayer',
+  },
+  {
+    secure: false,
+    locale: 'en',
+    status: 'Open this site over HTTPS to start the game.',
+    retry: 'Try again',
+  },
+]
 
-function serveHosting(route) {
-  const { pathname } = new URL(route.request().url())
-  if (pathname === '/landing')
-    return route.fulfill({
-      body: readFileSync('web/hosting-index.html'),
-      contentType: 'text/html',
-    })
-  if (pathname === '/game.html')
-    return route.fulfill({
-      body: '<!doctype html><title>Game ready</title><p>Game ready</p>',
-      contentType: 'text/html',
-    })
-  const file =
-    pathname === '/hosting-bootstrap.mjs'
-      ? 'web/hosting-bootstrap.mjs'
-      : pathname.slice(1)
-  if (!file.startsWith('web/')) return route.abort()
-
-  const stored = findBrowserModuleFile(process.cwd(), file)
-  if (!existsSync(stored)) return route.abort()
-
+function serveGameHandoff(route) {
   return route.fulfill({
-    path: stored,
-    contentType: types[path.extname(file)],
+    body: '<!doctype html><title>Game ready</title><p>Game ready</p>',
+    contentType: 'text/html',
   })
 }
 
 await forEachBrowser(async ({ name, browser }) => {
-  for (const secure of [true, false]) {
+  for (const scenario of scenarios) {
+    const localStorage = scenario.locale
+      ? [{ name: 'heroes-goonk.language', value: scenario.locale }]
+      : []
     const page = await browser.newPage({
+      storageState: {
+        cookies: [],
+        origins: [{ origin: site.origin, localStorage }],
+      },
       viewport: { width: 320, height: 568 },
     })
     const requests = []
@@ -49,17 +49,17 @@ await forEachBrowser(async ({ name, browser }) => {
     await page.addInitScript((isSecure) => {
       Object.defineProperty(window, 'isSecureContext', { value: isSecure })
       Object.defineProperty(window, 'crossOriginIsolated', { value: true })
-    }, secure)
-    await page.route('http://localhost/**', serveHosting)
-    await page.goto('http://localhost/landing')
-    if (secure) {
-      await page.waitForURL('**/game.html')
+    }, scenario.secure)
+    await page.route(game.href, serveGameHandoff)
+    await page.goto(entry.href)
+    if (scenario.secure) {
+      await page.waitForURL(game.href)
       assert(
         !requests.some((pathname) => pathname.endsWith('mui-runtime.mjs')),
         'Successful isolation handoff must not wait for React/MUI',
       )
     } else {
-      const retry = page.getByRole('button')
+      const retry = page.getByRole('button', { name: scenario.retry })
       await retry.waitFor()
       await expectClass(
         retry,
@@ -67,7 +67,7 @@ await forEachBrowser(async ({ name, browser }) => {
         'The retry is a real MUI button',
       )
       assert.equal(await retry.getAttribute('type'), 'button')
-      await page.getByText(/HTTPS/).first().waitFor()
+      await page.getByText(scenario.status, { exact: true }).waitFor()
     }
     assert.deepEqual(errors, [])
     await page.close()

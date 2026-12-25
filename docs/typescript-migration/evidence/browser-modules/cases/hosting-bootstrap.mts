@@ -1,8 +1,9 @@
-import '../../dom-environment.mjs'
+import '../dom-environment.mjs'
 import { copyFile, mkdtemp, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { inlineHostingBootScreen } from '../../../../../scripts/boot-screen.mjs'
 
 type HostingCase = (namespace: unknown, address: string) => Promise<unknown>
 
@@ -17,6 +18,10 @@ const HOSTED_ENTRY = new URL(
   'https://example.test/fixture/index.html?lang=fr#section',
 )
 const RETRY_KEY = `heroes-goonk.isolation.${HOSTED_ENTRY.pathname}`
+const HOSTING_PAGE_MARKUP = inlineHostingBootScreen(
+  '<head></head><body></body>',
+)
+const HOSTING_METADATA = 'meta[name^="goonk-hosting-messages-"]'
 const ISOLATED: Scenario = { secure: true, isolated: true, initialTries: '1' }
 const SETUP: Scenario = {
   secure: true,
@@ -61,7 +66,7 @@ function replace(owner: object, name: string, value: unknown): () => void {
   return restore
 }
 
-function setup(scenario: Scenario) {
+function setup(scenario: Scenario, includeMessages: boolean) {
   const log: unknown[] = []
   const status = document.createElement('p')
   const spinner = document.createElement('div')
@@ -70,6 +75,17 @@ function setup(scenario: Scenario) {
   status.id = 'hosting-status'
   spinner.className = 'spinner-content'
   document.body.replaceChildren(status, spinner)
+  const parsedPage = new DOMParser().parseFromString(
+    HOSTING_PAGE_MARKUP,
+    'text/html',
+  )
+  const messages = Array.from(
+    parsedPage.head.querySelectorAll(HOSTING_METADATA),
+  )
+  if (includeMessages) {
+    document.head.append(...messages)
+  }
+
   sessionStorage.removeItem(RETRY_KEY)
   if (scenario.initialTries !== undefined) {
     sessionStorage.setItem(RETRY_KEY, scenario.initialTries)
@@ -162,20 +178,27 @@ function setup(scenario: Scenario) {
 
     sessionStorage.removeItem(RETRY_KEY)
     document.body.replaceChildren()
+    for (const message of messages) {
+      message.remove()
+    }
   }
 
   return { observe, cleanup }
 }
 
 export function prepare(): void {
-  setup(ISOLATED)
+  setup(ISOLATED, false)
 }
 
-async function hosted(address: string, scenario: Scenario): Promise<unknown> {
+async function hosted(
+  address: string,
+  scenario: Scenario,
+  includeMessages = true,
+): Promise<unknown> {
   const scratch = await mkdtemp(join(tmpdir(), 'goonk-hosting-parity-'))
   const entry = join(scratch, 'hosting-bootstrap.mjs')
   const source = fileURLToPath(address)
-  const fixture = setup(scenario)
+  const fixture = setup(scenario, includeMessages)
 
   try {
     await copyFile(source, entry)
@@ -190,7 +213,7 @@ async function hosted(address: string, scenario: Scenario): Promise<unknown> {
 }
 
 function isolated(_namespace: unknown, address: string): Promise<unknown> {
-  return hosted(address, ISOLATED)
+  return hosted(address, ISOLATED, false)
 }
 
 function firstInstall(_namespace: unknown, address: string): Promise<unknown> {

@@ -71,8 +71,8 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Mise à jour | 25 décembre 2026. Relais de Claude Code vers ChatGPT/Codex. |
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
 | Lot en cours | Les 390 modules de `generated/` sont en ligne sur `fee68dcf`. [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51823863144) et 390 fichiers servis vérifiés. [Essai iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51825689435) en file. |
-| Responsable actif | Codex sur `quality/battle-guidance-contract-20261225`. |
-| Prochaine action | Qualifier l’entrée d’hébergement TypeScript et sa copie à la racine du site, puis rejouer le témoin G2 après publication. |
+| Responsable actif | Codex sur `quality/hosting-boot-catalog-20261225`. |
+| Prochaine action | Soumettre la correction DeepSeek de la PR 118 avec le contrat et les témoins de la [PR 131](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/131). Qualifier ensuite le démarrage empaqueté en FR et EN puis rejouer le témoin G2 après publication. |
 | Lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
 | Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
