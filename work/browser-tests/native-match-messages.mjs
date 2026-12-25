@@ -72,6 +72,8 @@ export function greeting(version) {
 
 export const changeTypes = {
   resources: 91,
+  battleSpellCast: 143,
+  stackEffect: 144,
   artifacts: 173,
 }
 
