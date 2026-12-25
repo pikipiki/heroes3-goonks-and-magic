@@ -1824,3 +1824,5 @@ Validations locales : 72 captures sur 72 identiques sous Chromium et WebKit, typ
 Prochaine action : contrôle complet des règles et de la pull request 9, puis fusion dans cet ordre. Le menu d’accueil attend cette fusion.
 
 Deuxième relecture, 25 décembre, 1 h 30 : la story de `CampaignList` utilise les types `Meta` et `StoryObj` de Storybook. Elle nomme les propriétés qu’elle lit au lieu de recevoir `args` entier, et ESLint le vérifie. Les cinq nouveaux fichiers de tests et de réglages, ainsi que `src/ui/themed.mts`, sont en TypeScript. Validations locales : types, 3 060 tests Vitest réussis et les deux échecs déjà connus sur ce Mac, 14 stories, 983 tests Node. Les captures sont à refaire dans le contrôle complet.
+
+La règle des stories est écrite dans `AGENTS.md`.

@@ -83,7 +83,7 @@ La liste des campagnes sert de modèle. Un écran est entièrement en HTML ou en
 - `src/main.tsx` est l’entrée du paquet commun `web/ui/mui-runtime.mjs`. React n’est chargé qu’une fois. Les feuilles importées par les composants sont réunies dans `web/ui/mui-runtime.css`.
 - Les textes sont dans `src/i18n/fr.json` et `src/i18n/en.json`, avec les mêmes clés. Un composant les lit au rendu avec `useTranslation`, par exemple `translate('campaign.title')`. TypeScript refuse une clé inconnue.
 - React affiche un nouvel état juste après sa publication. Un test de composant publie dans `act()`. Un test de l’interface assemblée attend l’élément avec `findByRole`.
-- Les tests `.test.tsx` et les stories sont dans le dossier du composant. Un test monte le composant avec `render()` de React Testing Library, le cherche avec `screen` et agit avec `userEvent.setup()`. La page est nettoyée après chaque test par `tests/quality/react-testing-setup.mjs`. Il n’importe ni `src/main.tsx` ni un montage maison.
+- Les tests `.test.tsx` et les stories sont dans le dossier du composant. Un test monte le composant avec `render()` de React Testing Library, le cherche avec `screen` et agit avec `userEvent.setup()`. La page est nettoyée après chaque test par `tests/quality/react-testing-setup.mts`. Il n’importe ni `src/main.tsx` ni un montage maison.
 
 ## Structure et règles
 
