@@ -13,12 +13,10 @@ jobs:
     timeout-minutes: 30
     env:
       CANDIDATE_SHA: 28b09f223d198b6fc352f1a48a240067f00db580
-      GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
-      GOONK_MATCH_SERVER: ${{ runner.temp }}/goonk-match-server/install/bin/vcmiserver
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify the exact candidate inputs
         run: |
@@ -33,9 +31,13 @@ jobs:
           key: match-server-${{ hashFiles('tests/quality/match-server.sh', 'work/vcmi-wasm/CMakeLists.txt', 'work/vcmi-wasm/cmake_modules/**', 'work/vcmi-wasm/config/**', 'work/vcmi-wasm/Mods/**', 'work/vcmi-wasm/lib/**', 'work/vcmi-wasm/server/**', 'work/vcmi-wasm/serverapp/**') }}
       - name: Prepare the native match server
         timeout-minutes: 20
+        env:
+          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
         run: bash tests/quality/match-server.sh
       - name: Exercise all three independent duels
         timeout-minutes: 8
+        env:
+          GOONK_MATCH_SERVER: ${{ runner.temp }}/goonk-match-server/install/bin/vcmiserver
         run: |
           failures=0
           for attempt in 1 2 3; do
