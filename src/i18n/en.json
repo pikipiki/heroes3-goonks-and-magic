@@ -319,5 +319,16 @@
   "thievesGuild.woodAndOre": "Wood and ore",
   "towns.browse": "Choose castle",
   "towns.none": "Choose…",
-  "towns.start": "Starting faction"
+  "towns.start": "Starting faction",
+  "weeklyRecruits.byLevel": "Recruits by level",
+  "weeklyRecruits.creatures": "Creatures",
+  "weeklyRecruits.estimate": "Estimate based on current buildings and known bonuses. Special weeks may alter this.",
+  "weeklyRecruits.loading": "Loading recruits…",
+  "weeklyRecruits.locked": "Locked",
+  "weeklyRecruits.lockedNote": "🔒 Locked tier. Stock shared across unlocked tiers of the same line.",
+  "weeklyRecruits.nextWeek": "Next week",
+  "weeklyRecruits.noTown": "No towns under your control.",
+  "weeklyRecruits.portal": "Summoning portal",
+  "weeklyRecruits.stock": "In stock",
+  "weeklyRecruits.town": "Town"
 }

@@ -6,6 +6,7 @@ import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
+import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
   path.map((step) => (typeof step === 'number' ? '#' : String(step))).join('.')
@@ -44,4 +45,7 @@ export function readMageGuild(state) {
 }
 export function readThievesGuild(state) {
   return readScreen(thievesGuildSchema, state)
+}
+export function readWeeklyRecruits(state) {
+  return readScreen(weeklyRecruitsSchema, state)
 }

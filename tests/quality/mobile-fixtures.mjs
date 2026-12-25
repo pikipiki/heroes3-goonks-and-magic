@@ -246,8 +246,8 @@ export const sampleMapState = {
     },
   ],
   towns: [
-    { index: 0, name: 'Steadwick' },
-    { index: 1, name: 'Brettonia' },
+    { id: 11, index: 0, name: 'Steadwick' },
+    { id: 12, index: 1, name: 'Brettonia' },
   ],
   exchangePartners: [
     { id: 2, name: 'Orrin' },

@@ -1953,6 +1953,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/weekly-recruits-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/weekly-recruits.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/exchange-actions.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
@@ -3858,6 +3864,34 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/recruitment/RecruitLine/RecruitLine.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/RecruitTable/RecruitTable.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/RecruitTable/RecruitTable.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/TownChoice/TownChoice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/TownChoice/TownChoice.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/CheckboxSetting/CheckboxSetting.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
@@ -4281,6 +4315,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/recruitment/WeeklyRecruitsContainer/WeeklyRecruitsContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4476,6 +4516,17 @@
   "src/pages/ThievesGuildPage/ThievesGuildPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4789,6 +4840,17 @@
   "src/utils/townTile.ts": {
     "control": "vitest",
     "evidence": "src/utils/townTile.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/weeklyRecruitsView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/weeklyRecruitsView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/weeklyRecruitsView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8099,6 +8161,11 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/weekly-recruits.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/wog-options.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -8844,6 +8911,11 @@
   },
   "web/engine/town-orders.mjs": {
     "evidence": "src/browser/engine/town-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/weekly-recruits-schema.mjs": {
+    "evidence": "src/browser/engine/weekly-recruits-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

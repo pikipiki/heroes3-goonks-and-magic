@@ -143,7 +143,7 @@ it('rejects a queued adventure action when the hero and castle disappear', () =>
     turn: true,
     heroName: 'Catherine',
     heroes: [{ index: 0, name: 'Catherine' }],
-    towns: [{ index: 0, name: 'Steadwick' }],
+    towns: [{ id: 11, index: 0, name: 'Steadwick' }],
     exchangePartners: [{ id: 9, name: 'Orrin' }],
   }
 

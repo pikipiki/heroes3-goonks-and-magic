@@ -1403,8 +1403,9 @@
     ]
   },
   "web/game-calendar.css": {
-    "current": "52d9ca97565c3fd1863211c913d450484b3a5ad12ce35c7b3b0499777bc25942",
+    "current": "5897a4c97c00ce503879747ac53cbea976429683fcd38bca388ac8e1b5082bda",
     "previous": [
+      "52d9ca97565c3fd1863211c913d450484b3a5ad12ce35c7b3b0499777bc25942",
       "9536c7800df0e7e26aaeeb91984f0024a57ea57bb545ea79cf16a353ea2a20f8"
     ]
   },

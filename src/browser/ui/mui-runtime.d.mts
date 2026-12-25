@@ -5,6 +5,7 @@ import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
+import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 
 export declare function renderMarkup(
   target: Element,
@@ -111,4 +112,8 @@ export declare function showMageGuild(
 export declare function showThievesGuild(
   host: Element,
   services: ThievesGuildServices,
+): void
+export declare function showWeeklyRecruits(
+  host: Element,
+  services: WeeklyRecruitsServices,
 ): void

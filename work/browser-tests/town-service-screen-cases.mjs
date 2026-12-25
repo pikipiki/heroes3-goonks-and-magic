@@ -40,9 +40,15 @@ const weeklyRecruits = Array.from({ length: 7 }, (_unused, tier) => ({
   count: 10 + tier,
   growth: 7 + tier,
   forms: [
-    { id: tier, name: 'Creatures of tier ' + (tier + 1), built: true },
+    {
+      id: tier,
+      key: 'test:tier-' + tier,
+      name: 'Creatures of tier ' + (tier + 1),
+      built: true,
+    },
     {
       id: tier + 10,
+      key: 'test:upgraded-' + tier,
       name: 'Upgraded creatures ' + (tier + 1),
       built: tier < 3,
     },
