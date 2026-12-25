@@ -309,7 +309,7 @@
   "src/browser/hero-army-actions.mts goonk/typesInOwnFile": 1,
   "src/browser/hero-army-actions.mts goonk/plainReturnedObjects": 6,
   "src/browser/hero-army-actions.mts goonk/namedConditions": 4,
-  "src/browser/hero-army-markup.mts goonk/typesInOwnFile": 3,
+  "src/browser/hero-army-markup.mts goonk/typesInOwnFile": 2,
   "src/browser/hero-army-markup.mts no-implicit-coercion": 1,
   "src/browser/hero-army-markup.mts goonk/explicitPredicates": 1,
   "src/browser/hero-army-markup.mts goonk/namedConditions": 1,

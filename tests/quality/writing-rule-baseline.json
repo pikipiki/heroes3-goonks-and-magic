@@ -363,7 +363,6 @@
   "src/browser/hero-army-actions.mts curly": 11,
   "src/browser/hero-army-markup.mts @typescript-eslint/explicit-function-return-type": 1,
   "src/browser/hero-army-view.mts @typescript-eslint/explicit-function-return-type": 8,
-  "src/browser/hero-army-view.mts goonk/writtenWords": 2,
   "src/browser/hero-army-view.mts curly": 4,
   "src/browser/hero-artifact-markup.mts goonk/groupedTypeImports": 1,
   "src/browser/hero-artifact-markup.mts goonk/constantNames": 6,

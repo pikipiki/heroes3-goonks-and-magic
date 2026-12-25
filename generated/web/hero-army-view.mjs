@@ -3,10 +3,11 @@ import {
   cannotSplit,
   cannotUpgrade,
   createHeroSlotContent,
+  heroSlotLabel,
   isArmyTarget,
   troopsOf,
 } from './hero-army-markup.mjs'
-import { heroOf, isFrench, isOwned, translated } from './hero-sheet-data.mjs'
+import { heroOf, isFrench, isOwned } from './hero-sheet-data.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { renderMaterialNodes } from './ui/material-components.mjs'
@@ -59,13 +60,7 @@ function patchSlot({ portraitSource, session }, button, previous) {
   button.classList.toggle('can-target', isArmyTarget(session, slot))
   button.setAttribute('aria-pressed', String(selected))
   if (JSON.stringify(unit) === JSON.stringify(previous)) return false
-  const place = slot + 1
-  button.setAttribute(
-    'aria-label',
-    unit
-      ? `${unit.name} × ${unit.count}`
-      : translated(`Empty slot #${place}`, `Emplacement libre #${place}`),
-  )
+  button.setAttribute('aria-label', heroSlotLabel(unit, slot))
   const source = unit ? portraitSource(unit) : undefined
   const content = createHeroSlotContent(unit, source)
   partOf(button, SLOT_CONTENT).replaceWith(content)

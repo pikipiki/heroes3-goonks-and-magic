@@ -10,6 +10,7 @@ import {
 import { createCompactCreatureStats } from './ui/data-display.mjs'
 import { creatureStatsMarkup, escapeUI } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
+const ARMY_UPGRADE_ICON = './web/h3-theme/troops.svg'
 export function armySlotMarkup(
   slot,
   unit,
@@ -111,30 +112,68 @@ export const isArmyTarget = (session, slot) =>
   !!session.state.turn &&
   session.armySlot !== null &&
   session.armySlot !== slot
-export const heroSlotMarkup = (session, slot, unit, portrait) =>
-  armySlotMarkup(slot, unit, {
-    selected: session.armySlot === slot,
-    target: isArmyTarget(session, slot),
-    attrs: `data-army-slot="${slot}"`,
-    portrait,
-    fr: isFrench(),
-  })
 export const cannotUpgrade = (session) =>
   !session.state.turn ||
   !isOwned(heroOf(session)) ||
   !troopsOf(session).some(Boolean)
 export const cannotSplit = (session, unit) =>
   !isOwned(heroOf(session)) || !unit || unit.count < 2 || !session.state.turn
-export function armyMarkup(session, portrait) {
-  const slots = troopsOf(session).map((unit, slot) =>
-    heroSlotMarkup(session, slot, unit, portrait),
+export function heroSlotLabel(unit, slot) {
+  if (unit) {
+    return `${unit.name} × ${unit.count}`
+  }
+  const place = String(slot + 1)
+  const label = readMessage(
+    'heroArmy.slot.emptyPosition',
+    isFrench() ? 'fr' : 'en',
   )
-  return `<div class="hero-army-panel">
-   <div class="hero-army-slots">
-    ${slots.join('')}
-   </div>
-   <button class="army-upgrade-all" data-hero-upgrade-all ${cannotUpgrade(session) ? 'disabled' : ''}><img src="./web/h3-theme/troops.svg" alt="" aria-hidden="true"><span>${translated('Upgrade all', 'Tout améliorer')}</span></button>
-  </div>`
+  return label.replace('{position}', place)
+}
+function createHeroArmySlot(session, slot, unit, portraitSource) {
+  const button = document.createElement('button')
+  const number = slotPart('span', 'hero-army-slot-num')
+  const selected = unit !== null && session.armySlot === slot
+  const source = unit ? portraitSource(unit) : undefined
+  const content = createHeroSlotContent(unit, source)
+  button.type = 'button'
+  button.className = 'hero-army-slot'
+  button.classList.toggle('hero-army-empty', unit === null)
+  button.classList.toggle('selected', selected)
+  button.classList.toggle('can-target', isArmyTarget(session, slot))
+  button.dataset['armySlot'] = String(slot)
+  button.setAttribute('aria-pressed', String(selected))
+  button.setAttribute('aria-label', heroSlotLabel(unit, slot))
+  number.textContent = `#${slot + 1}`
+  button.append(number, content)
+  return button
+}
+function createArmyUpgradeButton(session) {
+  const upgrade = document.createElement('button')
+  const image = document.createElement('img')
+  const label = document.createElement('span')
+  upgrade.className = 'army-upgrade-all'
+  upgrade.type = 'button'
+  upgrade.toggleAttribute('data-hero-upgrade-all', true)
+  upgrade.disabled = cannotUpgrade(session)
+  image.src = ARMY_UPGRADE_ICON
+  image.alt = ''
+  image.setAttribute('aria-hidden', 'true')
+  label.textContent = readMessage(
+    'heroArmy.upgradeAll',
+    isFrench() ? 'fr' : 'en',
+  )
+  upgrade.append(image, label)
+  return upgrade
+}
+export function createHeroArmyPanel(session, portraitSource) {
+  const panel = slotPart('div', 'hero-army-panel')
+  const slots = slotPart('div', 'hero-army-slots')
+  const buttons = troopsOf(session).map((unit, slot) =>
+    createHeroArmySlot(session, slot, unit, portraitSource),
+  )
+  slots.append(...buttons)
+  panel.append(slots, createArmyUpgradeButton(session))
+  return panel
 }
 export function armyDockMarkup(session, unit) {
   const { splitActive, state } = session
