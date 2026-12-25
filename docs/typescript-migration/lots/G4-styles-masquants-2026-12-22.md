@@ -1842,6 +1842,14 @@ La correction automatique de la règle ajoute seulement des lignes vides. Aucun 
 
 Mise à jour, 25 décembre, 1 h 40 : la branche reprend les outils du linter en TypeScript et la deuxième correction de la pull request 9.
 
+## Publication des pull requests 9 à 13, 25 décembre
+
+Le [contrôle complet 51699476576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51699476576) est vert sur `4d0dc033`. La publication change seulement les preuves de couverture de `pages.yml`, ce suivi et le tableau.
+
+Défaut connu, présent avant ce lot : une sauvegarde automatique peut être refusée pendant un combat rapide et afficher un message d’erreur sans effet sur la partie. Correction prévue dans le prochain moteur.
+
+Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l’essai iPhone. Prochaine action : pull request du menu d’accueil en React.
+
 ## Menu d’accueil et attente de lancement en React, 25 décembre, 0 h 30
 
 - **Delta :** le menu d’accueil, le choix du multijoueur, l’écran d’ouverture et le message d’attente ou d’échec quittent `web/mobile.mjs`. Ils sont dans `src/components/home`, `src/containers/home` et `src/pages/HomePage`, montés par `src/browser/home-screen.mts`. Leurs textes sont dans `src/i18n`, et 16 textes inutiles quittent le dictionnaire.
@@ -1850,6 +1858,6 @@ Mise à jour, 25 décembre, 1 h 40 : la branche reprend les outils du linter en 
 - **Ordres nommés :** `gameOrders.openCampaigns` et `onlineOrders.open`.
 - **Parcours :** les boutons du menu n’ont plus de numéro d’ordre dans la page. Les parcours navigateur les cherchent par leur nom, en français ou en anglais.
 - **Rendu :** 144 captures sur 144 identiques au pixel, avec le même élément sélectionné (Chromium et WebKit, deux langues, six tailles, six états).
-- **Reste à faire :** contrôle complet après la fusion de la liste des campagnes, puis le salon de départ.
+- **Reste à faire :** contrôle complet avec l’écran « Reprendre la partie », puis le salon de départ.
 - **Anciens parcours manuels à réécrire ou à supprimer :** `wog-options-slow-repro.mjs`, `army-bulk-native-e2e.mjs`, `boot-screen-native-e2e.mjs`, `consecutive-upgrades-native-e2e.mjs`, `creature-close-native-e2e.mjs`, `hero-paths-withdrawal-compatibility-e2e.mjs`, `hero-paths-withdrawal-new-game-e2e.mjs`, `menu-launch-native-e2e.mjs`, `mobile-upgrade-native-e2e.mjs`, `resident-hero-native-e2e.mjs`, `rotation-targets-native-e2e.mjs`, `tum-earned-xp-upgrade-e2e.mjs`, `tum-nine-town-stabilization-e2e.mjs`, `tum-objects-e2e.mjs`. Aucun contrôle GitHub ne les lance. Ils cherchent encore l’ancien bouton du menu et s’arrêteront dès l’accueil si on les relance à la main.
 - **Validations locales, 25 décembre, 2 h :** 3 080 tests Vitest réussis et les deux échecs déjà connus sur ce Mac, 22 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : ouvrir les parties enregistrées, revenir au menu, ouvrir une nouvelle aventure et arriver sur la carte, sans erreur.
