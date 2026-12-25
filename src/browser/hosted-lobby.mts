@@ -1,3 +1,4 @@
+import { hostedInvitationCode } from './hosted-join-code.mjs'
 import type { HostTranslate } from './hosted-match-answer.mjs'
 import type { createLibrary, createModes } from './hosted-mode-buttons.mjs'
 import type { DeleteDialog } from './hosted-delete-dialog.mjs'
@@ -81,7 +82,6 @@ export interface HostedLobby {
   readonly onJoining: () => void
 }
 
-const invitationPattern = /^[A-Z]{4}$/
 const matchNumberPattern = /^#?[a-f0-9]{6}$/i
 const statusViews: ReadonlySet<LobbyView | null> = new Set([
   'saved',
@@ -92,15 +92,11 @@ const statusViews: ReadonlySet<LobbyView | null> = new Set([
 export const seatCode = ({ join }: HostedLobby) =>
   normalizeSeatCode(join.input.value)
 
-export function inviteCode({ join, session, endpoints }: HostedLobby) {
-  const code = join.input.value.replace(/\s/g, '').toUpperCase()
-  const usable =
-    session.codeKind === 'invite' &&
-    endpoints.poolEndpoint &&
-    invitationPattern.test(code) &&
-    new Set(code).size === 4
-
-  return usable ? code : ''
+export function inviteCode({ join, session, endpoints }: HostedLobby): string {
+  return hostedInvitationCode(join.input.value, {
+    kind: session.codeKind,
+    poolAvailable: Boolean(endpoints.poolEndpoint),
+  })
 }
 
 export function alertSeat(lobby: HostedLobby): AlertSeat & { token: string } {

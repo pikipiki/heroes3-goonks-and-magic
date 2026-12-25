@@ -1,16 +1,13 @@
+import { hostedInvitationCode } from './hosted-join-code.mjs'
 import { normalizeSeatCode } from './hosted-seats.mjs'
-const invitationPattern = /^[A-Z]{4}$/
 const matchNumberPattern = /^#?[a-f0-9]{6}$/i
 const statusViews = new Set(['saved', 'join', 'saved-list'])
 export const seatCode = ({ join }) => normalizeSeatCode(join.input.value)
 export function inviteCode({ join, session, endpoints }) {
-  const code = join.input.value.replace(/\s/g, '').toUpperCase()
-  const usable =
-    session.codeKind === 'invite' &&
-    endpoints.poolEndpoint &&
-    invitationPattern.test(code) &&
-    new Set(code).size === 4
-  return usable ? code : ''
+  return hostedInvitationCode(join.input.value, {
+    kind: session.codeKind,
+    poolAvailable: Boolean(endpoints.poolEndpoint),
+  })
 }
 export function alertSeat(lobby) {
   if (lobby.join.input.value.trim()) return { token: seatCode(lobby) }
