@@ -1,6 +1,7 @@
 import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
+import { createHeroArmyPanel } from './hero-army-markup.mjs'
 import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
 import type { ArmyView } from './hero-army-view.mjs'
 import type { TroopPortraitSource } from './hero-army-view.types.mjs'
@@ -15,7 +16,7 @@ import { heroSheetMarkup } from './hero-sheet-markup.mjs'
 import type { HeroPortrait } from './hero-sheet-markup.mjs'
 import { heroIcon } from './hero-skills-markup.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
+import { renderMarkup, renderMaterialNodes } from './ui/material-components.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
 
 interface ViewOptions {
@@ -171,7 +172,7 @@ function settleHenchman(session: HeroSession) {
 }
 
 export function createHeroView(options: ViewOptions) {
-  const { mount, panel, portrait, session } = options
+  const { mount, panel, portrait, portraitSource, session } = options
   const army = createArmyView(options)
   const scrollPositions = new Map<string | undefined, number>()
   let tabsScroll = 0
@@ -208,14 +209,15 @@ export function createHeroView(options: ViewOptions) {
     army.removeSplitEditor()
     renderMarkup(panel, heroSheetMarkup(session, portrait))
     showCommanderArt(panel, session)
+    const grid = partOf(panel, '.hero-equipment-grid')
     if (tab === 'army') {
+      renderMaterialNodes(grid, [createHeroArmyPanel(session, portraitSource)])
       army.updateSplitEditor(unit)
       army.remember()
       paintCreaturePortraits(panel)
     }
 
-    partOf(panel, '.hero-equipment-grid').scrollTop =
-      scrollPositions.get(tab) ?? 0
+    grid.scrollTop = scrollPositions.get(tab) ?? 0
     partOf(panel, '.hero-bag-tabs').scrollLeft = tabsScroll
     restoreFocus(panel, focus)
   }
