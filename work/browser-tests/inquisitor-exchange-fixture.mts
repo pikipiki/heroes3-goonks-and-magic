@@ -97,7 +97,6 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
             training['options'] = {
                 'owner': 'red',
                 'type': 'core:christian',
-                'name': options['hero'],
                 'experience': 0,
                 'secondarySkills': {'core:wisdom': 'basic'},
                 'army': [{'type': options['inquisitor'], 'amount': 200}],
@@ -105,7 +104,7 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
             }
             partner = copy.deepcopy(training)
             partner.update(instanceName='exchangePartner', x=10, y=12)
-            partner['options'].update(type='core:orrin', name=options['partner'],
+            partner['options'].update(type='core:orrin',
                                       army=[{'type': 'core:pikeman', 'amount': 4}])
             contents = [by_name['goonkTown'], training, partner, by_name['enemyTown']]
             if options['training']:
@@ -123,8 +122,6 @@ sys.stdout.buffer.write(out.getvalue())
 function buildMap(training: boolean): Buffer {
   const options = {
     name: SCENARIO,
-    hero: HERO,
-    partner: PARTNER,
     inquisitor: INQUISITOR,
     training,
   }
