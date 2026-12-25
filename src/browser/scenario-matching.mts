@@ -43,13 +43,13 @@ function isAccepted(wanted: string, value: number): boolean {
 }
 
 export function humansFor(
-  map: ScenarioMap,
+  scenario: ScenarioMap,
   { humans, computers }: FilterValues,
 ): number | undefined {
-  return humanCountsOf(map).find(
+  return humanCountsOf(scenario).find(
     (count) =>
       isAccepted(humans, count) &&
-      isAccepted(computers, computersOf(map, count)),
+      isAccepted(computers, computersOf(scenario, count)),
   )
 }
 
@@ -62,17 +62,17 @@ function factionKind({ castleChoices = NaN }: ScenarioMap): string {
 }
 
 export function fitsFilters(
-  map: ScenarioMap,
+  scenario: ScenarioMap,
   filters: FilterValues,
   humanCount: number | undefined,
 ): boolean {
   const { size, players, humans, computers, faction } = filters
 
   return (
-    (!size || size === scenarioSize(map)) &&
-    (!players || Number(players) === map.players) &&
+    (!size || size === scenarioSize(scenario)) &&
+    (!players || Number(players) === scenario.players) &&
     ((!humans && !computers) || humanCount !== undefined) &&
-    (!faction || faction === factionKind(map))
+    (!faction || faction === factionKind(scenario))
   )
 }
 
@@ -103,21 +103,21 @@ export function computerChoices(
   maps: readonly ScenarioMap[],
 ): readonly number[] {
   return sortedCounts(
-    maps.flatMap((map) =>
-      humanCountsOf(map).map((count) => computersOf(map, count)),
+    maps.flatMap((scenario) =>
+      humanCountsOf(scenario).map((count) => computersOf(scenario, count)),
     ),
   )
 }
 
 export function lobbySeats<Map extends LobbySeats>(
-  map: Map,
+  scenario: Map,
   lobbyHumanCount = 1,
 ): Map & ScenarioSeats {
-  const humans = Math.min(lobbyHumanCount, map.humanSeats ?? 1)
+  const humans = Math.min(lobbyHumanCount, scenario.humanSeats ?? 1)
   const castleChoices =
     humans === 1
-      ? Number(map.castleChoice)
-      : Math.min(humans, map.humanCastleChoices ?? 0)
+      ? Number(scenario.castleChoice)
+      : Math.min(humans, scenario.humanCastleChoices ?? 0)
 
-  return { ...map, humans, humanSeats: humans, castleChoices }
+  return { ...scenario, humans, humanSeats: humans, castleChoices }
 }

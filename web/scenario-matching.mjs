@@ -12,11 +12,11 @@ function computersOf({ players = NaN }, humans) {
 function isAccepted(wanted, value) {
   return !wanted || Number(wanted) === value
 }
-export function humansFor(map, { humans, computers }) {
-  return humanCountsOf(map).find(
+export function humansFor(scenario, { humans, computers }) {
+  return humanCountsOf(scenario).find(
     (count) =>
       isAccepted(humans, count) &&
-      isAccepted(computers, computersOf(map, count)),
+      isAccepted(computers, computersOf(scenario, count)),
   )
 }
 function factionKind({ castleChoices = NaN }) {
@@ -25,13 +25,13 @@ function factionKind({ castleChoices = NaN }) {
   }
   return castleChoices === 0 ? 'fixed' : ''
 }
-export function fitsFilters(map, filters, humanCount) {
+export function fitsFilters(scenario, filters, humanCount) {
   const { size, players, humans, computers, faction } = filters
   return (
-    (!size || size === scenarioSize(map)) &&
-    (!players || Number(players) === map.players) &&
+    (!size || size === scenarioSize(scenario)) &&
+    (!players || Number(players) === scenario.players) &&
     ((!humans && !computers) || humanCount !== undefined) &&
-    (!faction || faction === factionKind(map))
+    (!faction || faction === factionKind(scenario))
   )
 }
 function sortedCounts(values) {
@@ -54,16 +54,16 @@ export function humanChoices(maps) {
 }
 export function computerChoices(maps) {
   return sortedCounts(
-    maps.flatMap((map) =>
-      humanCountsOf(map).map((count) => computersOf(map, count)),
+    maps.flatMap((scenario) =>
+      humanCountsOf(scenario).map((count) => computersOf(scenario, count)),
     ),
   )
 }
-export function lobbySeats(map, lobbyHumanCount = 1) {
-  const humans = Math.min(lobbyHumanCount, map.humanSeats ?? 1)
+export function lobbySeats(scenario, lobbyHumanCount = 1) {
+  const humans = Math.min(lobbyHumanCount, scenario.humanSeats ?? 1)
   const castleChoices =
     humans === 1
-      ? Number(map.castleChoice)
-      : Math.min(humans, map.humanCastleChoices ?? 0)
-  return { ...map, humans, humanSeats: humans, castleChoices }
+      ? Number(scenario.castleChoice)
+      : Math.min(humans, scenario.humanCastleChoices ?? 0)
+  return { ...scenario, humans, humanSeats: humans, castleChoices }
 }

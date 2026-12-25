@@ -1885,3 +1885,4 @@ Première étape du salon en React. Aucun changement à l’écran.
 - **Vue :** `src/utils/lobbyView.ts` calcule ce que l’écran affichera. Les textes des 92 options WoG sont dans `src/i18n/wog-rules.fr.json` et `wog-rules.en.json`.
 - **Déjà utilisé :** le panneau de filtres actuel partage les règles de `scenario-matching.mts`. La demande de carte aléatoire donne aussi la raison de son échec.
 - **Reste à faire :** composants du salon, puis montage de l’écran et retrait de l’ancien code.
+- **Noms :** quatre lettres au moins, comme le linter le demande.

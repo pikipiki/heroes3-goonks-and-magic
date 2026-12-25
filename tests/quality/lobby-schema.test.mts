@@ -20,6 +20,7 @@ it('keeps what the lobby shows and leaves the rest out', () => {
 
 it('reports a state that the lobby cannot show', () => {
   const report = vi.fn()
+
   vi.stubGlobal('reportError', report)
 
   expect(readLobby({ ...LOBBY, players: [{ color: 'red' }] })).toBeNull()

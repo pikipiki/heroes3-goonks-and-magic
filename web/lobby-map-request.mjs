@@ -180,10 +180,16 @@ export function createMapRequest({ getState, isBlocked, command, onChange }) {
     if (reopening) windowOrders.cancel(command)
     else configure(store, command)
   }
+  function observe(state) {
+    return observeRequest(context, state)
+  }
+  function abandon() {
+    finish(store)
+  }
   return {
-    observe: (state) => observeRequest(context, state),
+    observe,
     generate,
-    abandon: () => finish(store),
+    abandon,
     get pending() {
       return Boolean(store.request)
     },

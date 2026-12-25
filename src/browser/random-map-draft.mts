@@ -27,8 +27,8 @@ const FIRST_DRAFT: RandomMapDraft = {
   underground: false,
 }
 
-function clamp(low: number, value: number, high: number): number {
-  return Math.max(low, Math.min(high, value))
+function clamp(lowest: number, value: number, highest: number): number {
+  return Math.max(lowest, Math.min(highest, value))
 }
 
 function readSaved(): unknown {

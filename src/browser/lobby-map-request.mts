@@ -20,15 +20,6 @@ interface MapOptions {
   readonly levels?: number
 }
 
-interface ListedMap {
-  readonly index: number
-  readonly name?: string
-}
-
-interface ListedFaction {
-  readonly id: number
-}
-
 export type MapRequestFailure = 'launch' | 'preparation' | 'slow'
 
 export interface MapRequestState {
@@ -39,10 +30,10 @@ export interface MapRequestState {
   readonly lobbyReady?: boolean
   readonly lobbyHumanCount?: number
   readonly selectedMap?: string
-  readonly maps?: readonly ListedMap[]
+  readonly maps?: readonly { readonly index: number; readonly name?: string }[]
   readonly customMap?: boolean
   readonly customMapOptions?: MapOptions | null
-  readonly factions?: readonly ListedFaction[]
+  readonly factions?: readonly { readonly id: number }[]
   readonly selectedFaction?: number
   readonly difficulty?: number
   readonly wogOptions?: readonly number[]
@@ -329,10 +320,18 @@ export function createMapRequest<State extends MapRequestState>({
     else configure(store, command)
   }
 
+  function observe(state: State): boolean {
+    return observeRequest(context, state)
+  }
+
+  function abandon(): void {
+    finish(store)
+  }
+
   return {
-    observe: (state: State) => observeRequest(context, state),
+    observe,
     generate,
-    abandon: () => finish(store),
+    abandon,
     get pending() {
       return Boolean(store.request)
     },

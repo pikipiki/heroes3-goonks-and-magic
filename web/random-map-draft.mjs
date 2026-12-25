@@ -16,8 +16,8 @@ const FIRST_DRAFT = {
   size: MAP_SIZES.extraLarge,
   underground: false,
 }
-function clamp(low, value, high) {
-  return Math.max(low, Math.min(high, value))
+function clamp(lowest, value, highest) {
+  return Math.max(lowest, Math.min(highest, value))
 }
 function readSaved() {
   try {

@@ -2,13 +2,14 @@ import { expect, it, vi } from 'vitest'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createPlayerChoices } from '../../web/lobby-player-choices.mjs'
 
-const RED = { color: 0, name: 'Red', faction: 3, incomePercent: 100 }
-const BLUE = { color: 1, name: 'Blue', faction: -1 }
-const LOBBY = { selectedMap: 'Dragon Pass', players: [RED, BLUE] }
+const RED_PLAYER = { color: 0, name: 'Red', faction: 3, incomePercent: 100 }
+const BLUE_PLAYER = { color: 1, name: 'Blue', faction: -1 }
+const LOBBY = { selectedMap: 'Dragon Pass', players: [RED_PLAYER, BLUE_PLAYER] }
 
 function setupPlayers() {
   const send = vi.fn()
   const choices = createPlayerChoices(send)
+
   choices.settle(LOBBY)
 
   return { choices, send }
@@ -27,8 +28,8 @@ it('shows a choice at once and sends its order', () => {
   expect(choices.show(LOBBY)).toEqual({
     ...LOBBY,
     players: [
-      { ...RED, faction: 7 },
-      { ...BLUE, incomePercent: 70 },
+      { ...RED_PLAYER, faction: 7 },
+      { ...BLUE_PLAYER, incomePercent: 70 },
     ],
   })
 })
@@ -42,10 +43,14 @@ it('keeps the last choice until the engine changes the setting', () => {
 
   expect(choices.show(LOBBY)).toEqual({
     ...LOBBY,
-    players: [{ ...RED, faction: 8 }, BLUE],
+    players: [{ ...RED_PLAYER, faction: 8 }, BLUE_PLAYER],
   })
 
-  const applied = { ...LOBBY, players: [{ ...RED, faction: 7 }, BLUE] }
+  const applied = {
+    ...LOBBY,
+    players: [{ ...RED_PLAYER, faction: 7 }, BLUE_PLAYER],
+  }
+
   choices.settle(applied)
 
   expect(choices.show(applied)).toBe(applied)
@@ -57,6 +62,7 @@ it('drops the waiting choices of another map', () => {
   choices.chooseIncome(0, 85)
 
   const other = { ...LOBBY, selectedMap: 'River' }
+
   choices.settle(other)
 
   expect(choices.show(other)).toBe(other)

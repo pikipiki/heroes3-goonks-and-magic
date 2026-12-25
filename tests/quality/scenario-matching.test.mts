@@ -51,8 +51,8 @@ it.each([
   [{ faction: 'fixed' }, false, true],
 ])('keeps the maps that fit %o', (change, dragonPass, river) => {
   const filters = { ...NO_FILTER, ...change }
-  const fits = [DRAGON_PASS, RIVER].map((map) =>
-    fitsFilters(map, filters, humansFor(map, filters)),
+  const fits = [DRAGON_PASS, RIVER].map((scenario) =>
+    fitsFilters(scenario, filters, humansFor(scenario, filters)),
   )
 
   expect(fits).toEqual([dragonPass, river])
@@ -65,10 +65,10 @@ it('refuses a map that says nothing about its castles', () => {
 })
 
 it('counts the seats and the castles left to the people of the lobby', () => {
-  const map = { humanSeats: 3, castleChoice: true, humanCastleChoices: 2 }
+  const scenario = { humanSeats: 3, castleChoice: true, humanCastleChoices: 2 }
 
-  expect(lobbySeats(map)).toMatchObject({ humans: 1, castleChoices: 1 })
-  expect(lobbySeats(map, 3)).toMatchObject({ humans: 3, castleChoices: 2 })
+  expect(lobbySeats(scenario)).toMatchObject({ humans: 1, castleChoices: 1 })
+  expect(lobbySeats(scenario, 3)).toMatchObject({ humans: 3, castleChoices: 2 })
   expect(lobbySeats({}, 3)).toMatchObject({ humans: 1, castleChoices: NaN })
   expect(lobbySeats({ humanSeats: 2 }, 2)).toMatchObject({ castleChoices: 0 })
 })
