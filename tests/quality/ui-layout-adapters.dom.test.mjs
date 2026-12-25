@@ -87,26 +87,18 @@ it('mounts, re-mounts and restores native viewport nodes cleanly', () => {
   const hostB = document.createElement('div')
   document.body.append(origin, hostA, hostB)
 
-  const viewport = createNativeViewport(nativeCanvas, { className: 'vp one' })
-  expect(viewport.element).toBeUndefined()
-  viewport.restore()
-  viewport.mount(null)
-  viewport.mount(hostA)
-  expect(viewport.element.classList.contains('vp')).toBe(true)
-  expect(nativeCanvas.parentNode).toBe(viewport.element)
+  const attach = createNativeViewport(nativeCanvas)
+  const restore = attach(hostA)
 
-  viewport.mount(hostA)
-  viewport.element.remove()
-  viewport.mount(hostB)
-  expect(hostB.contains(nativeCanvas)).toBe(true)
+  expect(nativeCanvas.parentNode).toBe(hostA)
 
-  viewport.restore()
+  restore()
+
   expect(nativeCanvas.parentNode).toBe(origin)
-  expect(viewport.element).toBeUndefined()
 
-  const nullViewport = createNativeViewport(null)
-  nullViewport.mount(hostA)
-  expect(nullViewport.element).toBeUndefined()
+  attach(hostB)
+
+  expect(nativeCanvas.parentNode).toBe(hostB)
 })
 
 function tallScroller() {

@@ -2959,17 +2959,17 @@
     {
       "name": "Consulter la guilde des mages",
       "area": "Ville",
-      "code": ["web/mage-guild.mjs", "web/mage-guild-markup.mjs"],
+      "code": ["web/mage-guild.mjs"],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "file": "tests/quality/mage-guild.dom.test.mts",
             "test": "shows the spells of each guild level and inspects them"
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "file": "tests/quality/mage-guild.dom.test.mts",
             "test": "researches, opens all spells and explains unavailable levels in French"
           }
         ]
@@ -2978,7 +2978,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "file": "tests/quality/mage-guild.dom.test.mts",
             "test": "researches, opens all spells and explains unavailable levels in French"
           }
         ]
@@ -2987,7 +2987,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mage-guild.dom.test.mjs",
+            "file": "tests/quality/mage-guild.dom.test.mts",
             "test": "shows the spells of each guild level and inspects them"
           }
         ]

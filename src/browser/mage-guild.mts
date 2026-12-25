@@ -1,237 +1,188 @@
-import { windowOrders } from './engine/game-orders.mjs'
-import { closestTarget } from './closest-target.mjs'
-import { getLanguage } from './locale-state.mjs'
-import {
-  guildHeader,
-  guildLevels,
-  guildShelf,
-  guildShell,
-  translator,
-} from './mage-guild-markup.mjs'
-import type { GuildState, NativePoint } from './mage-guild-markup.mjs'
+import { readMageGuild } from './engine/state-check.mjs'
+import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
+import { spellIconURL } from './spell-icons.mjs'
 import { townBuildingCardImage } from './town-portrait.mjs'
-import type { TownAsset } from './town-portrait.mjs'
-import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
+import { disposeMaterialRoot, showMageGuild } from './ui/mui-runtime.mjs'
 import { createNativeViewport } from './ui/native-viewport.mjs'
-import type { NativeViewport } from './ui/native-viewport.mjs'
+import type { GuildPoint, MageGuildState } from './engine/mage-guild-schema.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
+import type { StateSource, StateStore } from './engine/state-store.mjs'
+import type { TownAsset } from './town-portrait.mjs'
+import type { AttachNative } from './ui/native-viewport.mjs'
 
-interface MageGuildOptions {
+export interface MageGuildScreenState {
+  readonly guild: MageGuildState
+  readonly level: number
+  readonly spellId: number | null
+  readonly classic: boolean
+}
+
+export interface MageGuildActions {
+  readonly chooseLevel: (level: number) => void
+  readonly chooseSpell: (spellId: number) => void
+  readonly press: (point: GuildPoint) => void
+  readonly toggleView: () => void
+}
+
+export interface MageGuildPictures {
+  readonly building: (guild: MageGuildState) => string | undefined
+  readonly spell: (spellId: number) => string
+}
+
+export interface MageGuildServices {
+  readonly state: StateSource<MageGuildScreenState>
+  readonly send: SendOrder
+  readonly actions: MageGuildActions
+  readonly pictures: MageGuildPictures
+  readonly attachScene: AttachNative
+}
+
+export interface MageGuildOptions {
   readonly root: HTMLElement
-  readonly command: (action: number) => void
-  readonly pointer: (point: NativePoint, phase: number) => void
+  readonly command: SendOrder
+  readonly pointer: (point: GuildPoint, phase: number) => void
   readonly resetView: () => void
   readonly asset: TownAsset
 }
 
-type MageGuildState =
-  | { readonly mode: 'mage-guild'; readonly mageGuild: GuildState }
-  | { readonly mode?: string; readonly mageGuild?: undefined }
-
-interface GuildModel extends MageGuildOptions {
-  readonly panel: HTMLElement
-  readonly viewport: NativeViewport
-  guild: GuildState
-  level: number
-  selectedId: number | undefined
-  classic: boolean
+export interface MageGuildScreen {
+  readonly update: (state: MageGuildFrame) => void
+  readonly active: boolean
 }
 
-const levelSelector = '[data-guild-level-select]'
-
-const focusIn = (panel: Element, selector: string) =>
-  panel.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true })
-
-function render(model: GuildModel) {
-  const { panel, viewport, guild, level, classic, asset } = model
-  const french = getLanguage() === 'fr'
-  const text = translator(french)
-  const { count, built } = guildLevels(guild)
-  const illustration = townBuildingCardImage(
-    { townFaction: guild.faction },
-    { key: `mageGuild${Math.max(1, built)}` },
-    asset,
-  )
-  const header = guildHeader(illustration, classic, text)
-  panel.setAttribute('aria-label', text('Tour de magie', 'Mage Guild'))
-  viewport.restore()
-  if (classic) {
-    renderMarkup(panel, header)
-    viewport.mount(panel)
-
-    return
-  }
-
-  const shellKey = JSON.stringify([
-    french,
-    count,
-    built,
-    guild.town,
-    illustration,
-  ])
-  if (
-    panel.dataset.guildShell !== shellKey ||
-    !panel.querySelector(levelSelector)
-  ) {
-    renderMarkup(panel, guildShell(header, count, level, text))
-    panel.dataset.guildShell = shellKey
-  }
-
-  required(
-    panel.querySelector<HTMLSelectElement>(levelSelector),
-    'guild level selector',
-  ).value = String(level)
-  const shelf = required(
-    panel.querySelector('.mage-guild-shelf'),
-    'guild shelf',
-  )
-  shelf.setAttribute(
-    'aria-label',
-    `${text('Niveau de magie', 'Spell level')} ${level}`,
-  )
-  renderMarkup(shelf, guildShelf(guild, level, model.selectedId, text))
+interface MageGuildFrame {
+  readonly mode?: string
+  readonly mageGuild?: unknown
 }
 
-function switchView(model: GuildModel) {
-  model.classic = !model.classic
-  model.root.dataset.mageGuildView = model.classic ? 'classic' : 'mobile'
-  model.resetView()
-  render(model)
-  focusIn(model.panel, '[data-guild-view]')
+const GUILD_MODE = 'mage-guild'
+const TOWN_MODE = 'town'
+const PRESS_PHASE = 1
+const FIRST_LEVEL = 1
+
+const FIRST_VIEW: MageGuildScreenState = {
+  guild: { town: -1, levels: 0, built: 0 },
+  level: FIRST_LEVEL,
+  spellId: null,
+  classic: false,
 }
 
-function inspect({ guild, level, pointer }: GuildModel, spellId: number) {
-  const spell = guild.spells?.find(
-    (item) => item.id === spellId && item.level === level,
-  )
-  if (spell) pointer(spell, 1)
+function keepView(
+  current: MageGuildScreenState,
+  guild: MageGuildState,
+): MageGuildScreenState {
+  const sameTown = guild.town === current.guild.town
+  const levelExists = current.level <= Math.max(FIRST_LEVEL, guild.levels)
+
+  return sameTown && levelExists
+    ? { ...current, guild }
+    : { ...current, guild, level: FIRST_LEVEL, spellId: null }
 }
 
-function handleClick(model: GuildModel, event: Event) {
-  const button = closestTarget<HTMLButtonElement>(event, 'button')
-  if (!button || button.disabled) return
-
-  if (button.hasAttribute('data-guild-close'))
-    windowOrders.cancel(model.command)
-
-  if (button.hasAttribute('data-guild-view')) switchView(model)
-
-  const { allSpells } = model.guild
-  if (button.hasAttribute('data-guild-all') && allSpells)
-    model.pointer(allSpells, 1)
-
-  const { guildSpell, guildInspect } = button.dataset
-  if (guildSpell !== undefined) {
-    model.selectedId = Number(guildSpell)
-    render(model)
-    focusIn(model.panel, '[data-guild-spell][aria-pressed=true]')
-  }
-
-  if (guildInspect !== undefined) inspect(model, Number(guildInspect))
-}
-
-function bindControls(model: GuildModel) {
-  const { panel } = model
-  window.addEventListener('goonk-language', () => {
-    if (panel.isConnected) render(model)
-  })
-  panel.addEventListener('change', ({ target }) => {
-    if (
-      !(target instanceof HTMLSelectElement) ||
-      !target.matches(levelSelector)
+function createPictures(asset: TownAsset): MageGuildPictures {
+  function building({ faction, built }: MageGuildState): string | undefined {
+    return townBuildingCardImage(
+      { townFaction: faction },
+      { key: `mageGuild${Math.max(FIRST_LEVEL, built)}` },
+      asset,
     )
-      return
+  }
 
-    model.level = Number(target.value)
-    model.selectedId = undefined
-    render(model)
-  })
-  panel.addEventListener(
-    'error',
-    (event) => {
-      if (event.target instanceof HTMLImageElement) event.target.remove()
-    },
-    true,
-  )
-  panel.addEventListener('click', (event) => handleClick(model, event))
+  return { building, spell: spellIconURL }
 }
 
-export function createMageGuild(options: MageGuildOptions) {
-  const { root } = options
-  const playArea = root.querySelector('.mobile-play')
-  const panel = document.createElement('section')
-  panel.className = 'mobile-mage-guild'
-  const viewport = createNativeViewport(
-    root.querySelector<HTMLElement>('#mobile-scene'),
-    {
-      className: 'mage-guild-native-viewport ui-screen-content',
-    },
-  )
-  const model: GuildModel = {
-    ...options,
-    panel,
-    viewport,
-    guild: {},
-    level: 1,
-    selectedId: undefined,
-    classic: false,
+function createActions(
+  state: StateStore<MageGuildScreenState>,
+  { root, pointer, resetView }: MageGuildOptions,
+): MageGuildActions {
+  function chooseLevel(level: number): void {
+    state.publish({ ...state.read(), level, spellId: null })
   }
-  let signature = ''
-  bindControls(model)
 
-  function close(mode: string | undefined) {
-    viewport.restore()
+  function chooseSpell(spellId: number): void {
+    state.publish({ ...state.read(), spellId })
+  }
+
+  function press(point: GuildPoint): void {
+    pointer(point, PRESS_PHASE)
+  }
+
+  function toggleView(): void {
+    const classic = !state.read().classic
+
+    showViewOn(root, classic)
+    resetView()
+    state.publish({ ...state.read(), classic })
+  }
+
+  return { chooseLevel, chooseSpell, press, toggleView }
+}
+
+function showViewOn(root: HTMLElement, classic: boolean): void {
+  root.dataset['mageGuildView'] = classic ? 'classic' : 'mobile'
+}
+
+export function createMageGuild(options: MageGuildOptions): MageGuildScreen {
+  const { root, command, asset } = options
+  const panel = document.createElement('section')
+  const state = createStateStore(FIRST_VIEW)
+
+  const services: MageGuildServices = {
+    state,
+    send: command,
+    actions: createActions(state, options),
+    pictures: createPictures(asset),
+    attachScene: createNativeViewport(
+      required(root.querySelector('#mobile-scene'), 'game scene'),
+    ),
+  }
+
+  panel.className = 'mobile-mage-guild'
+
+  function open(): void {
+    required(root.querySelector('.mobile-play'), 'game area').append(panel)
+    showMageGuild(panel, services)
+    useScreenComponents(panel)
+  }
+
+  function close(mode: string | undefined): void {
     if (panel.isConnected) {
-      renderMarkup(panel, '')
+      disposeMaterialRoot(panel, false)
       panel.remove()
-      signature = ''
     }
 
-    if (mode === 'town') model.classic = false
+    if (mode === TOWN_MODE) {
+      state.publish({ ...state.read(), classic: false })
+    }
 
-    delete root.dataset.mageGuildView
+    delete root.dataset['mageGuildView']
+  }
+
+  function update(frame: MageGuildFrame): void {
+    const { mode, mageGuild } = frame
+
+    if (mode !== GUILD_MODE) {
+      close(mode)
+
+      return
+    }
+
+    const current = state.read()
+
+    showViewOn(root, current.classic)
+    state.publish(keepView(current, readMageGuild(mageGuild) ?? current.guild))
+
+    if (!panel.isConnected) {
+      open()
+    }
   }
 
   return {
-    update(state: MageGuildState) {
-      if (state.mode !== 'mage-guild') {
-        close(state.mode)
-
-        return
-      }
-
-      root.dataset.mageGuildView = model.classic ? 'classic' : 'mobile'
-      const next = required(state.mageGuild, 'mage guild state')
-      if (
-        next.town !== model.guild.town ||
-        model.level > Math.max(1, Number(next.levels))
-      ) {
-        model.level = 1
-        model.selectedId = undefined
-      }
-
-      model.guild = next
-      const key = JSON.stringify([next, getLanguage()])
-      if (!panel.isConnected) {
-        required(playArea, 'game area').append(panel)
-        render(model)
-        useScreenComponents(panel)
-        signature = key
-
-        return
-      }
-
-      if (key === signature) {
-        if (model.classic) viewport.mount(panel)
-
-        return
-      }
-
-      signature = key
-      render(model)
-    },
+    update,
     get active() {
-      return panel.isConnected && !model.classic
+      return panel.isConnected && !state.read().classic
     },
   }
 }

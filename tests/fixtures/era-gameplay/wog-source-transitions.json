@@ -1504,8 +1504,9 @@
     ]
   },
   "work/browser-tests/ui-screen-adapters-e2e.mjs": {
-    "current": "bf5ea81563b130ded0562961003278f552228c7e516907edcea39fbba7eec467",
+    "current": "b31cab7e852bf1f68498b9e0bd2ecc4fc6811af430b1d5e852da97d576fda3dd",
     "previous": [
+      "bf5ea81563b130ded0562961003278f552228c7e516907edcea39fbba7eec467",
       "d276f8be2fb2023764595173b7124375c2f92fdf62573822ab2fbf1e4d4af2b7"
     ]
   },
@@ -1530,8 +1531,9 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "01a93e8f100e47dc20fa1bc0ada693ff33128e5d44a6e28ff078bac11a3edc39",
+    "current": "1f889666153c6cce4f28581804c20f0ab1f40608dcf18511374e35d6ddada08c",
     "previous": [
+      "01a93e8f100e47dc20fa1bc0ada693ff33128e5d44a6e28ff078bac11a3edc39",
       "f9ed2c0160ae53e41cb3846ba3833c6dd7c7a63e3a1e47ea0dac13b137c5901a",
       "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
       "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"

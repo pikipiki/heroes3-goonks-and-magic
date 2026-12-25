@@ -35,13 +35,13 @@ try {
   await wait(() => goonkMobileState.mode === 'mage-guild');
   const guild = page.locator('.mobile-mage-guild');
 
-  await guild.locator('[data-guild-level-select]').waitFor({state:'attached'});
+  await guild.getByRole('combobox',{name:/^(?:Niveau de magie|Spell level)$/u}).waitFor();
   for(const viewport of [{width:360,height:659},{width:716,height:279},{width:844,height:390}]){
    await page.setViewportSize(viewport);
    await guild.locator('[role=combobox]').click();
    await page.getByRole('option').nth(4).click();
    await page.waitForTimeout(100);
-   assert.equal(await guild.locator('[data-guild-level-select]').inputValue(),'5');
+   assert.match(await guild.getByRole('combobox',{name:/^(?:Niveau de magie|Spell level)$/u}).innerText(),/^(?:Niveau|Level) 5/u);
    assert.match(await guild.locator('.mage-guild-empty').textContent(),/discover|découvrir/);
    const geo=await guild.evaluate(p=>({panel:p.getBoundingClientRect().toJSON(),field:p.querySelector('.mage-guild-level-field').getBoundingClientRect().toJSON(),shelf:p.querySelector('.mage-guild-shelf').getBoundingClientRect().toJSON()}));
    if(viewport.width>viewport.height){assert(geo.field.x>viewport.width/2);assert(geo.shelf.y<=geo.panel.y+12);assert(geo.shelf.bottom>=geo.panel.bottom-12);}
@@ -54,7 +54,7 @@ try {
   await page.locator('#mobile-scene').evaluate(n=>window.originalGuildScene=n);
   for(const viewport of [{width:716,height:279},{width:844,height:390},{width:360,height:659}]){
    await page.setViewportSize(viewport);
-   await guild.locator('[data-guild-view]').click();
+   await guild.getByRole('button',{name:/^(?:Vue classique|Vue mobile|Classic view|Mobile view)$/u}).click();
    await page.waitForTimeout(250);
    const b=await page.locator('#mobile-scene').boundingBox();
    const layout=await page.locator('#mobile-scene').evaluate(n=>({same:n===window.originalGuildScene,inside:!!n.closest('.MuiDialog-paper'),hit:document.elementFromPoint(n.getBoundingClientRect().x+n.clientWidth/2,n.getBoundingClientRect().y+n.clientHeight/2)===n}));
@@ -71,10 +71,10 @@ try {
    await accept.tap();await wait(()=>goonkMobileState.mode==='mage-guild');
    await page.waitForTimeout(150);
    assert(await page.locator('#mobile-scene').evaluate(n=>n===window.originalGuildScene&&!!n.closest('.MuiDialog-paper')));
-   await guild.locator('[data-guild-view]').click();
+   await guild.getByRole('button',{name:/^(?:Vue classique|Vue mobile|Classic view|Mobile view)$/u}).click();
    assert(await page.locator('#mobile-scene').evaluate(n=>!n.closest('.mage-guild-native-viewport')));
    await guild.locator('[role=combobox]').waitFor();
   }
-  await guild.locator('[data-guild-close]').click();await wait(()=>goonkMobileState.mode==='town');
+  await guild.getByRole('button',{name:/^(?:Fermer|Close)$/u}).click();await wait(()=>goonkMobileState.mode==='town');
   assert.deepEqual(errors,[]);console.log('PASS actual native tower guild, sealed level preview, levels MUI, portrait/landscape right rail full height, original building art, classic full native frame + projected spell tap + dialog return at all three sizes, canvas identity preserved, close returns town');
 }finally{await browser.close();}

@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, waitFor } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
@@ -7,12 +7,14 @@ import {
   showHome,
   showLaunchStatus,
   showLobby,
+  showMageGuild,
   showSavedGames,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
 import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
+import { failImage } from './browser-signal-fixtures.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.mjs'
 import type { PreviewState } from '../../src/browser/scenario-preview-source.mjs'
 
@@ -95,4 +97,32 @@ it('shows the lobby', () => {
   })
 
   expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
+})
+
+it('shows the mage guild without its missing picture', async () => {
+  document.body.replaceChildren(menu)
+
+  showMageGuild(menu, {
+    state: createStateStore({
+      guild: { town: 1, levels: 1, built: 1 },
+      level: 1,
+      spellId: null,
+      classic: false,
+    }),
+    send: vi.fn(),
+    actions: {
+      chooseLevel: vi.fn(),
+      chooseSpell: vi.fn(),
+      press: vi.fn(),
+      toggleView: vi.fn(),
+    },
+    pictures: { building: vi.fn(() => './guild.png'), spell: vi.fn(() => '') },
+    attachScene: vi.fn(() => vi.fn()),
+  })
+
+  expect(screen.getByRole('combobox')).toBeTruthy()
+
+  failImage(screen.getByAltText(''))
+
+  await waitFor(() => expect(screen.queryByAltText('')).toBeNull())
 })

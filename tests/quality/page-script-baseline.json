@@ -73,7 +73,7 @@
   "work/browser-tests/modal-landscape-e2e.mjs": 1,
   "work/browser-tests/native-battle-layout-e2e.mjs": 3,
   "work/browser-tests/native-resource-amounts-compare.mjs": 5,
-  "work/browser-tests/native-viewport-e2e.mjs": 5,
+  "work/browser-tests/native-viewport-e2e.mjs": 4,
   "work/browser-tests/newgame-loading-layout-e2e.mjs": 1,
   "work/browser-tests/offline-install-retry-e2e.mjs": 7,
   "work/browser-tests/offline-release-e2e.mjs": 3,

@@ -1922,3 +1922,17 @@ Aucun changement à l’écran.
 - **`SelectField` :** la liste de choix de `SelectSetting` devient un composant à part. Un écran peut l’utiliser sans titre de réglage.
 - **`GamePicture` :** une image décorative du jeu. Elle disparaît de la page si son fichier manque.
 - **Reste à faire :** les utiliser dans la guilde des mages.
+
+## Guilde des mages en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. L’ancien module en texte HTML est supprimé.
+
+- **Montage :** `mage-guild.mts` suit l’état du moteur et ouvre `MageGuildPage`. Le niveau, le sort et la vue choisis restent en place quand une autre fenêtre passe devant. `web/mobile.mjs` ne change pas.
+- **État vérifié :** `engine/mage-guild-schema.mts` décrit ce que le moteur envoie, avec Zod.
+- **Affichage :** `mageGuildView.ts` calcule les niveaux et les sorts à montrer, sans React. `RailHeader` porte le titre et la croix. `NativeSurface` reçoit le vrai canvas du jeu pour la vue classique.
+- **Rendu :** 288 captures sur 288 identiques au pixel dans la dernière comparaison. Dans la précédente, quatre images WebKit différaient sur le seul bouton du bas, saisi pendant son animation.
+- **Défaut corrigé :** après un appui sur « Vue classique » ou « Vue mobile », le bouton garde le focus. Avant, le focus se perdait.
+- **Tests :** `mage-guild.dom.test.mts` remplace l’ancien fichier et garde ses titres. `within(…)` est écrit là où la requête est lue.
+- **Parcours :** `native-viewport` est réécrit sans script dans la page. `hero-growth` passe sous Chromium dans le vrai jeu. Sous WebKit, il s’arrête sur ce Mac avant le salon, avec l’ancienne version aussi : la liste des cartes n’arrive pas.
+- **Anciens parcours manuels à réécrire ou à supprimer :** `mage-guild-rail-e2e.mjs`, `phone-shared-chrome-e2e.mjs` et `mobile-content-review-e2e.mjs`. Aucun contrôle GitHub ne les lance. Les deux premiers échouaient déjà avant ce lot. Ils cherchent encore les anciens boutons.
+- **Reste à faire :** la guilde des voleurs.

@@ -5,6 +5,8 @@ const spell = {
   level: 1,
   name: 'Magic Arrow',
   description: 'Deals damage to an enemy creature.',
+  x: 100,
+  y: 100,
 }
 const library = { town: 1, levels: 5, built: 3, spells: [spell] }
 const invalidIconId = 9999

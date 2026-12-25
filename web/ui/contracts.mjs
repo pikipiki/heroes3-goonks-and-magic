@@ -96,8 +96,7 @@ export const screenContracts = [
     body: '.mage-guild-library',
     header: ':scope>header',
     dock: ':scope>.ui-action-dock',
-    close: '[data-guild-close]',
-    headerActions: '[data-guild-view]',
+    close: '.ui-header-close-control',
   },
   {
     selector: '.town-service',

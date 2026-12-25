@@ -35,7 +35,7 @@ try {
   const sealed = guild.locator('[data-guild-level="5"][data-floor-status=sealed]');
   await sealed.tap();
   assert.match(await guild.locator('.mage-guild-empty').textContent(), /discover its spells/);
-  await guild.locator('[data-guild-close]').tap();
+  await guild.getByRole('button',{name:/^(?:Fermer|Close)$/u}).tap();
   await wait(() => goonkMobileState.mode === 'town');
   await command(29, 4);
   await wait(() => goonkMobileState.buildings?.some(building => building.built && building.key.endsWith(':mageGuild5')));
@@ -87,7 +87,7 @@ try {
       });
       assert(layout.fits && layout.coversBottom && layout.scrollHeight <= layout.height + 1, JSON.stringify(layout));
     }
-    const toggle = guild.locator('[data-guild-view]');
+    const toggle = guild.getByRole('button',{name:/^(?:Vue classique|Vue mobile|Classic view|Mobile view)$/u});
     await toggle.tap();
     assert.equal(await levels.count(), 0);
     const scene = page.locator('#mobile-scene');
@@ -110,7 +110,7 @@ try {
   assert(await guild.locator('.mage-guild-detail p').textContent());
   assert.equal(await page.evaluate(() => goonkMobileState.mode), 'mage-guild');
   assert.equal(await guild.locator('[data-guild-level="5"]').getAttribute('aria-pressed'), 'true');
-  await guild.locator('[data-guild-close]').tap();
+  await guild.getByRole('button',{name:/^(?:Fermer|Close)$/u}).tap();
   await wait(() => goonkMobileState.mode === 'town');
   console.log('PASS five native guild levels fit and spell inspection returns to the same level');
 

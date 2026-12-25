@@ -2,11 +2,13 @@ import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCat
 import { HomePage } from './pages/HomePage/HomePage'
 import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
+import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { renderScreen } from './ui/runtime.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
 import type { LobbyServices } from './browser/lobby-setup.mjs'
+import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 
 export * from './ui/runtime.mjs'
@@ -35,4 +37,11 @@ export function showSavedGames(
 
 export function showLobby(host: Element, services: LobbyServices): void {
   renderScreen(host, <LobbyPage services={services} />)
+}
+
+export function showMageGuild(
+  host: Element,
+  services: MageGuildServices,
+): void {
+  renderScreen(host, <MageGuildPage services={services} />)
 }

@@ -1,6 +1,7 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
+import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 const reported = new Set()
@@ -32,4 +33,7 @@ export function readSavedGames(state) {
 }
 export function readLobby(state) {
   return readScreen(lobbySchema, state)
+}
+export function readMageGuild(state) {
+  return readScreen(mageGuildSchema, state)
 }
