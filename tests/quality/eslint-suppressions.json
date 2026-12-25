@@ -1507,11 +1507,6 @@
       "count": 2
     }
   },
-  "scripts/publish-campaign-media.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "scripts/serve-design-system.mjs": {
     "id-length": {
       "count": 1

@@ -49,8 +49,8 @@ try {
   verifyHandover()
 } catch (failure: unknown) {
   const errorObject = typeof failure === 'object' && failure !== null
-  const message =
-    errorObject && 'message' in failure ? failure.message : undefined
+  const hasMessage = errorObject && 'message' in failure
+  const message = hasMessage ? failure.message : undefined
 
   process.stderr.write(`${message}\n`)
   process.exitCode = 1

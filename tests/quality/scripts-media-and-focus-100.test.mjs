@@ -106,92 +106,145 @@ it('covers silenceTestAudio opt-out, idempotence, WebAudio gain muting and media
   expect(media.muted).toBe(true)
 })
 
-it('covers publishCampaignMedia success and manifest, path, and integrity errors', async () => {
+async function campaignPublisherFixture() {
   const mediaDir = makeTempDir('goonk-media-src-')
   const distDir = makeTempDir('goonk-media-dist-')
-  const imgBytes = Buffer.from('BM-fake-image')
-  const imgHash = crypto.createHash('sha256').update(imgBytes).digest('hex')
-  const imgRel = 'data/zvs/cmp.res/hero_01.bmp'
+  const imageBytes = Buffer.from('BM-fake-image')
+  const movieBytes = Buffer.from('synthetic-movie')
+  const imageDigest = crypto
+    .createHash('sha256')
+    .update(imageBytes)
+    .digest('hex')
+  const image = {
+    path: 'data/zvs/cmp.res/hero_01.bmp',
+    size: imageBytes.length,
+    sha256: imageDigest,
+    url: `campaign-media/${imageDigest}.bmp`,
+  }
+  const browser = {
+    path: 'intro.png',
+    url: 'campaign-media/intro.png',
+  }
+  const manifest = {
+    schemaVersion: 1,
+    contract: 'source-campaign-media-v1',
+    images: [image],
+  }
+  const manifestFile = path.join(mediaDir, 'manifest.json')
+  const checkCampaignMovies = vi.fn(() => ({ movies: [{ browser }] }))
 
-  nodeFs.mkdirSync(path.join(mediaDir, path.dirname(imgRel)), {
+  nodeFs.mkdirSync(path.join(mediaDir, path.dirname(image.path)), {
     recursive: true,
   })
-  nodeFs.writeFileSync(path.join(mediaDir, imgRel), imgBytes)
-  nodeFs.writeFileSync(path.join(mediaDir, 'intro.webm'), 'webm-bytes')
+  nodeFs.writeFileSync(path.join(mediaDir, image.path), imageBytes)
+  nodeFs.writeFileSync(path.join(mediaDir, browser.path), movieBytes)
+  vi.resetModules()
+  vi.doMock('../../scripts/era-bridge/campaigns/import-media.mjs', () => ({
+    mediaRoot: mediaDir,
+    mediaManifest: manifestFile,
+  }))
+  vi.doMock('../../scripts/era-bridge/campaigns/convert-movies.mjs', () => ({
+    checkCampaignMovies,
+  }))
 
-  const manifestFile = path.join(mediaDir, 'manifest.json')
+  const { publishCampaignMedia } =
+    await import('../../scripts/publish-campaign-media.mjs')
 
-  const loadPublisher = async () => {
-    vi.resetModules()
-    vi.doMock('../../scripts/era-bridge/campaigns/import-media.mjs', () => ({
-      mediaRoot: mediaDir,
-      mediaManifest: manifestFile,
-    }))
-    vi.doMock('../../scripts/era-bridge/campaigns/convert-movies.mjs', () => ({
-      checkCampaignMovies: () => ({
-        movies: [
-          {
-            browser: {
-              path: 'intro.webm',
-              url: 'campaign-media/intro.webm',
-            },
-          },
-        ],
-      }),
-    }))
-
-    return import('../../scripts/publish-campaign-media.mjs')
+  function publish(content) {
+    nodeFs.writeFileSync(manifestFile, JSON.stringify(content))
+    publishCampaignMedia(distDir)
   }
 
-  const writeManifest = (data) =>
-    nodeFs.writeFileSync(manifestFile, JSON.stringify(data))
+  function readPublished(relative) {
+    return nodeFs.readFileSync(path.join(distDir, 'web', relative))
+  }
 
-  const { publishCampaignMedia } = await loadPublisher()
+  return {
+    browser,
+    checkCampaignMovies,
+    distDir,
+    image,
+    imageBytes,
+    manifest,
+    movieBytes,
+    publish,
+    readPublished,
+  }
+}
 
-  writeManifest({
-    schemaVersion: 1,
-    contract: 'source-campaign-media-v1',
-    images: [
-      {
-        path: imgRel,
-        size: imgBytes.length,
-        sha256: imgHash,
-        url: `campaign-media/${imgHash}.bmp`,
-      },
-    ],
-  })
-  publishCampaignMedia(distDir)
+it('publishes the exact campaign image and verified movie bytes', async () => {
+  const fixture = await campaignPublisherFixture()
 
-  expect(
-    nodeFs.existsSync(path.join(distDir, 'web/campaign-media/intro.webm')),
-  ).toBe(true)
+  fixture.publish(fixture.manifest)
 
-  writeManifest({ schemaVersion: 2, contract: 'source-campaign-media-v1' })
+  expect(fixture.readPublished(fixture.image.url)).toEqual(fixture.imageBytes)
+  expect(fixture.readPublished(fixture.browser.url)).toEqual(fixture.movieBytes)
+  expect(fixture.checkCampaignMovies).toHaveBeenCalledOnce()
+})
 
-  expect(() => publishCampaignMedia(distDir)).toThrow(/Invalid campaign media/)
+it('rejects invalid campaign manifests and image paths before checking movies', async () => {
+  const { checkCampaignMovies, distDir, image, manifest, publish } =
+    await campaignPublisherFixture()
+  const invalidManifests = [
+    null,
+    { ...manifest, schemaVersion: 2 },
+    { ...manifest, contract: 'another-contract' },
+    { ...manifest, images: {} },
+  ]
+  const invalidImages = [
+    { ...image, path: null },
+    { ...image, url: null },
+    { ...image, path: '../escape.bmp' },
+    { ...image, url: 'campaign-media/unexpected.bmp' },
+  ]
 
-  writeManifest({
-    schemaVersion: 1,
-    contract: 'source-campaign-media-v1',
-    images: [{ path: '../escape.bmp', url: `campaign-media/${imgHash}.bmp` }],
-  })
+  for (const invalid of invalidManifests) {
+    expect(() => publish(invalid)).toThrow('Invalid campaign media manifest')
+  }
 
-  expect(() => publishCampaignMedia(distDir)).toThrow(/Invalid campaign image/)
+  for (const invalid of invalidImages) {
+    expect(() => publish({ ...manifest, images: [invalid] })).toThrow(
+      'Invalid campaign image path',
+    )
+  }
 
-  writeManifest({
-    schemaVersion: 1,
-    contract: 'source-campaign-media-v1',
-    images: [
-      {
-        path: imgRel,
-        size: imgBytes.length + 1,
-        sha256: imgHash,
-        url: `campaign-media/${imgHash}.bmp`,
-      },
-    ],
-  })
+  expect(checkCampaignMovies).not.toHaveBeenCalled()
+  expect(nodeFs.readdirSync(distDir)).toEqual([])
+})
 
-  expect(() => publishCampaignMedia(distDir)).toThrow(/Changed original/)
+it('checks image size and digest and keeps valid images before a later rejection', async () => {
+  const {
+    checkCampaignMovies,
+    distDir,
+    image,
+    imageBytes,
+    manifest,
+    publish,
+    readPublished,
+  } = await campaignPublisherFixture()
+  const otherDigest = '0'.repeat(image.sha256.length)
+  const invalidImages = [
+    { ...image, size: image.size + 1 },
+    {
+      ...image,
+      sha256: otherDigest,
+      url: `campaign-media/${otherDigest}.bmp`,
+    },
+  ]
+
+  for (const invalid of invalidImages) {
+    expect(() => publish({ ...manifest, images: [invalid] })).toThrow(
+      'Changed original campaign image',
+    )
+  }
+
+  expect(nodeFs.readdirSync(distDir)).toEqual([])
+
+  expect(() => publish({ ...manifest, images: [image, null] })).toThrow(
+    'Invalid campaign image path',
+  )
+  expect(readPublished(image.url)).toEqual(imageBytes)
+  expect(checkCampaignMovies).not.toHaveBeenCalled()
 })
 
 it('covers previewFocus, referenceScale and creature-preview-focus CLI validation', async () => {
