@@ -20,6 +20,12 @@ import type { SpellbookServices } from '../spellbook.mjs'
 import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
+import type { CreatureAdviceContentProps } from '../../components/creature/CreatureAdviceContent/CreatureAdviceContent.types.js'
+
+export declare function showCreatureAdviceContent(
+  host: Element,
+  props: CreatureAdviceContentProps,
+): void
 
 export declare function renderMarkup(
   target: Element,

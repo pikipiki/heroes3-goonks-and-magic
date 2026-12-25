@@ -34,6 +34,7 @@ creature_sheets() {
   browser creature-upgrade-layout-e2e
   browser creature-inspection-landscape-e2e
   browser wog-specialist-layout-e2e
+  browser creature-power-e2e
 }
 
 recruitment_sheets_in() {
