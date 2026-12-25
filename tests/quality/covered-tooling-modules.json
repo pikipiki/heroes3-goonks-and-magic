@@ -208,5 +208,6 @@
   "work/browser-tests/wog-options-slow-repro.mjs",
   "tests/quality/jsx-a11y-props.mts",
   "tests/quality/require-image-alt.mts",
-  "tests/quality/no-click-only-static-control.mts"
+  "tests/quality/no-click-only-static-control.mts",
+  "tests/quality/icon-button-name.mts"
 ]

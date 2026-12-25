@@ -14,6 +14,7 @@ const EVENT_GUARDS = new Set([
   'stopImmediatePropagation',
   'stopPropagation',
 ])
+
 function isStaticContainer(
   context: TSESLint.RuleContext<'clickOnly', []>,
   opening: TSESTree.JSXOpeningElement,

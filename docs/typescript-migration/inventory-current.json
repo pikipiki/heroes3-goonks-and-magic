@@ -9233,6 +9233,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/icon-button-name.mts": {
+    "control": "vitest",
+    "evidence": "ESLint accessibility rule and focused Vitest cases",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/icon-button-name.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/identifier-and-wait-characterization.test.mjs": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending",
     "owner": "quality",
