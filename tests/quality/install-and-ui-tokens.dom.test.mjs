@@ -29,6 +29,7 @@ it('exports consistent Heroes UI control finish, typography tokens and component
   expect(heroesTypography.button.fontWeight).toBe(400)
   expect(heroesSliderStyles.thumb.width).toBe(26)
   expect(Object.keys(gameComponentRegistry).length).toBeGreaterThan(20)
+
   for (const [exportName, filePath] of Object.values(gameComponentRegistry)) {
     expect(exportName.length).toBeGreaterThan(2)
     expect(filePath).toMatch(/^src\/ui\/game\//)
@@ -36,18 +37,21 @@ it('exports consistent Heroes UI control finish, typography tokens and component
 })
 
 const game = () => screen.getByRole('region')
+
 const statusLine = () => screen.queryByRole('status')
 
 async function runInstallScenario(overrides = {}) {
   document.body.innerHTML =
     '<div id="status" role="status"></div><div id="mobile-app" role="region" data-mode="menu"></div>'
   vi.resetModules()
+
   const syncMock =
     overrides.syncAssets ||
     vi.fn(async () => ({ downloaded: 10, reused: 0, files: 1 }))
   const watchCallbacks = []
   const refreshMock =
     overrides.refreshOfflineRelease || vi.fn(async () => false)
+
   vi.doMock('../../work/vcmi-wasm/lib/html5/opfs-worker.js', () => ({
     opfsList: overrides.opfsList || vi.fn(async () => ({})),
     opfsWrite: overrides.opfsWrite || vi.fn(async () => {}),
@@ -104,22 +108,30 @@ async function runInstallScenario(overrides = {}) {
     },
   )
   await import('../../web/install.mjs')
+
   return { watchCallbacks, syncMock, refreshMock }
 }
 
 it('installs assets via locks, falls back to temporary mode on low quota or storage failure, and surfaces errors', async () => {
   const { watchCallbacks } = await runInstallScenario()
   const stats = await window.goonkAssetsReady
+
   expect(stats).toEqual({ downloaded: 10, reused: 0, files: 1 })
   expect(window.goonkCacheStats).toEqual(stats)
+
   const notice = vi.fn()
+
   window.addEventListener('goonk-notice', notice)
   watchCallbacks[0]?.({})
+
   expect(notice).not.toHaveBeenCalled()
+
   game().dataset.mode = 'map'
   watchCallbacks[0]?.({})
+
   expect(notice).toHaveBeenCalledOnce()
   expect(notice.mock.lastCall[0].detail).toMatch(/^Mise à jour prête/u)
+
   window.removeEventListener('goonk-notice', notice)
 
   await runInstallScenario({
@@ -131,7 +143,9 @@ it('installs assets via locks, falls back to temporary mode on low quota or stor
       },
     },
   })
+
   expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+
   localStorage.clear()
   sessionStorage.clear()
 
@@ -143,7 +157,9 @@ it('installs assets via locks, falls back to temporary mode on low quota or stor
       throw new Error('Quota exceeded')
     },
   })
+
   expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+
   localStorage.clear()
   sessionStorage.clear()
 
@@ -155,31 +171,38 @@ it('installs assets via locks, falls back to temporary mode on low quota or stor
       throw new Error('unexpected-boom')
     },
   })
+
   await expect(window.goonkAssetsReady).rejects.toThrow('unexpected-boom')
 
   await runInstallScenario({
     fetch: async () => ({ ok: false, status: 500 }),
   })
+
   await expect(window.goonkAssetsReady).rejects.toThrow('catalogue')
 
   await runInstallScenario({
     refreshOfflineRelease: async () => true,
   })
+
   expect(window.goonkAssetsReady).toBeInstanceOf(Promise)
 })
 
 it('retains a manifest fetch rejection for a native engine that starts later', async () => {
   const manifest = Promise.withResolvers()
   const fetch = vi.fn(() => manifest.promise)
+
   await runInstallScenario({ fetch })
   await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce())
+
   const failure = new TypeError('Load failed')
+
   manifest.reject(failure)
   await vi.waitFor(() =>
     expect(statusLine().textContent).toContain(
       'Load failed — Recharge la page',
     ),
   )
+
   await expect(window.goonkAssetsReady).rejects.toBe(failure)
 })
 
@@ -196,7 +219,9 @@ it('handles no-storage fallback, zero needed bytes and rejected storage estimate
       }),
     }),
   })
+
   expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+
   localStorage.clear()
   sessionStorage.clear()
 
@@ -208,6 +233,7 @@ it('handles no-storage fallback, zero needed bytes and rejected storage estimate
       }),
     }),
   })
+
   expect(await window.goonkAssetsReady).toEqual({
     downloaded: 10,
     reused: 0,
@@ -226,6 +252,7 @@ it('handles no-storage fallback, zero needed bytes and rejected storage estimate
       },
     },
   })
+
   expect(await window.goonkAssetsReady).toEqual({ temporary: true })
 })
 
@@ -234,10 +261,13 @@ it('handles missing status/toast nodes and rejected offline refresh callbacks', 
   const { watchCallbacks } = await runInstallScenario({
     refreshOfflineRelease: async () => {
       calls += 1
+
       if (calls > 1) throw new Error('refresh-fail')
+
       return false
     },
   })
+
   await window.goonkAssetsReady
   statusLine().remove()
   watchCallbacks[0]?.({})
@@ -247,9 +277,11 @@ it('handles missing status/toast nodes and rejected offline refresh callbacks', 
   await runInstallScenario({
     fetch: async () => {
       statusLine()?.remove()
+
       return { ok: false, status: 503 }
     },
   })
+
   await expect(window.goonkAssetsReady).rejects.toThrow('catalogue')
 })
 
@@ -263,6 +295,7 @@ it.each([
     const { syncMock } = await runInstallScenario({
       fetch: vi.fn(async () => ({ ok: true, json: async () => body })),
     })
+
     await expect(window.goonkAssetsReady).rejects.toThrow(
       'Le catalogue des données est invalide',
     )
@@ -281,13 +314,16 @@ it('turns a silent storage refusal into the temporary mode', async () => {
     opfsList: () =>
       Promise.reject({ name: 'QuotaExceededError', message: undefined }),
   })
+
   expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+
   localStorage.clear()
   sessionStorage.clear()
 
   await runInstallScenario({
     syncAssets: () => Promise.reject('coupure'),
   })
+
   await expect(window.goonkAssetsReady).rejects.toBe('coupure')
 })
 
@@ -299,9 +335,13 @@ it('installs a file delivered in one piece', async () => {
       json: async () => ({ files: [file] }),
     })),
   })
+
   await window.goonkAssetsReady
+
   expect(syncMock).toHaveBeenCalledOnce()
+
   const [located] = window.goonkAssetURLs
+
   expect(located.url).toMatch(/^http.+a\.lod$/u)
   expect(located.chunks).toBeUndefined()
 })

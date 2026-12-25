@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url'
 const source = 'src/base.mjs'
 const destination = 'src/base.mts'
 const original = 'import { item } from "pkg"; export const result = item;'
+
 const hash = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
+
 const manifest = {
   tracked: [source],
   writes: [
@@ -26,6 +28,7 @@ test('CLI returns bounded candidate fingerprint and fixed rejection without sour
       import.meta.url,
     ),
   )
+
   const execute = (text) =>
     spawnSync(process.execPath, [cli], {
       input: JSON.stringify({
@@ -34,14 +37,18 @@ test('CLI returns bounded candidate fingerprint and fixed rejection without sour
       }),
       encoding: 'utf8',
     })
+
   const valid = execute(original)
+
   assert.equal(valid.status, 0)
   assert.deepEqual(JSON.parse(valid.stdout), {
     ok: true,
     files: [{ path: destination, sha256: hash(original), imports: 1 }],
   })
   assert.equal(valid.stderr, '')
+
   const invalid = execute(original + '\nimport "unreviewed-sensitive-marker";')
+
   assert.equal(invalid.status, 1)
   assert.equal(invalid.stdout, '')
   assert.equal(

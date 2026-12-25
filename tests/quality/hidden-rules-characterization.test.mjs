@@ -20,6 +20,7 @@ function check(rule, source, expected) {
     rules: { [ruleId]: 'error' },
   }
   const diagnostics = linter.verify(source, config, { filename: 'probe.jsx' })
+
   expect(diagnostics).toEqual(
     expected ? [expect.objectContaining({ ruleId, messageId: 'hide' })] : [],
   )

@@ -8,11 +8,13 @@ import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 const compiler = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
+
 const scan = (text) => scanImports(compiler, 'src/example.ts', text)
 
 test('resolves explicit non-remapped extensions only to their exact tracked paths', () => {
   const tracked = new Set(['src/data.json', 'src/peer.ts', 'src/peer.ts.ts'])
   const builtins = new Set()
+
   assert.equal(
     moduleTarget('src/example.ts', './data.json', tracked, builtins),
     'src/data.json',

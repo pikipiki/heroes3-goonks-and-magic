@@ -11,10 +11,14 @@ import { playerControls } from './mobile-user-fixtures.mjs'
 const single = { id: 2, name: 'Archer', count: 1 }
 
 const button = (name) => screen.getByRole('button', { name })
+
 const press = (name) => userEvent.click(button(name))
+
 const openArmy = () => press(/^(?:Army|Armée) · /u)
+
 const splitToggle = () =>
   screen.getByRole('checkbox', { name: /Split|Scinder/u })
+
 const quantity = (name = /^(?:Split quantity|Quantité à scinder)$/u) =>
   screen.queryByRole('spinbutton', { name })
 
@@ -25,28 +29,45 @@ async function writeQuantity(amount) {
 
 it('mounts split controls only while enabled and keeps keyboard focus on the toggle', async () => {
   const { equipment, command } = mountEquipment('en')
+
   equipment.update(armyState([pikemen, single]))
   await openArmy()
+
   expect(quantity()).toBeNull()
+
   await press('Pikeman × 10')
   await userEvent.click(splitToggle())
+
   expect(document.activeElement).toBe(splitToggle())
   expect(quantity().value).toBe('5')
+
   await press('Increase quantity')
+
   expect(quantity().value).toBe('6')
+
   await press('Decrease quantity')
+
   expect(quantity().value).toBe('5')
 
   equipment.update({ mode: 'creature' })
+
   expect(quantity()).toBeNull()
+
   equipment.update(armyState([pikemen, single]))
+
   expect(quantity().value).toBe('5')
+
   await userEvent.click(splitToggle())
+
   expect(document.activeElement).toBe(splitToggle())
   expect(quantity()).toBeNull()
+
   await userEvent.click(splitToggle())
+
   expect(quantity().value).toBe('5')
+
   await press('Empty slot #3')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 2, 5)
   expect(quantity()).toBeNull()
 })
@@ -54,6 +75,7 @@ it('mounts split controls only while enabled and keeps keyboard focus on the tog
 it('keeps focus and split quantity when the army is rebuilt in French', async () => {
   const { equipment, command } = mountEquipment('en')
   const initial = armyState([pikemen, single])
+
   equipment.update(initial)
   await openArmy()
   await press('Pikeman × 10')
@@ -71,31 +93,40 @@ it('keeps focus and split quantity when the army is rebuilt in French', async ()
   expect(splitToggle().checked).toBe(true)
   expect(document.activeElement).toBe(button('Pikeman × 10'))
   expect(quantity('Quantité à scinder').value).toBe('3')
+
   await press('Augmenter la quantité')
   await press('Diminuer la quantité')
+
   expect(quantity('Quantité à scinder').value).toBe('3')
+
   await press('Emplacement libre #3')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 2, 3)
 })
 
 it('updates army slots in place and keeps troop management on the selection', async () => {
   const onManage = vi.fn()
   const { equipment } = mountEquipment('en', { onManage })
+
   const slots = () =>
     screen
       .getAllByRole('button', { name: / × |Empty slot/u })
       .map((slot) => slot.getAttribute('aria-label'))
+
   equipment.update(
     armyState([pikemen, single], {
       slots: [{ slot: 0, name: 'Helm', description: 'Knowledge +2' }],
     }),
   )
   await press(/Helm/u)
+
   expect(screen.getByText('Knowledge +2')).toBeTruthy()
+
   await openArmy()
   await press('Archer × 1')
   equipment.update(armyState([pikemen, single, null]))
   equipment.update(armyState([null, single, pikemen]))
+
   expect(screen.queryByText('Knowledge +2')).toBeNull()
   expect(slots().slice(0, 3)).toEqual([
     'Empty slot #1',
@@ -104,24 +135,32 @@ it('updates army slots in place and keeps troop management on the selection', as
   ])
   expect(button('Archer × 1').getAttribute('aria-pressed')).toBe('true')
   expect(button('Manage troop').disabled).toBe(false)
+
   await press('Manage troop')
+
   expect(onManage).toHaveBeenCalledExactlyOnceWith(5, 1)
+
   await press('Pikeman × 10')
   equipment.update(armyState([null, single, { ...pikemen, count: 9 }]))
   await press('Empty slot #1')
   equipment.update(armyState([null, single, pikemen], { owned: false }))
   equipment.update(armyState([], { owned: false }))
+
   expect(button('Upgrade all').disabled).toBe(true)
 })
 
 it('keeps focus and clears the French controls when a selected troop disappears', async () => {
   const { equipment, command } = mountEquipment('fr')
+
   equipment.update(armyState([pikemen, single]))
   await openArmy()
+
   const slot = button('Pikeman × 10')
   const inspect = button(/Fiche/u)
+
   await userEvent.click(slot)
   slot.focus()
+
   expect(inspect.disabled).toBe(false)
 
   equipment.update(armyState([null, single]))
@@ -131,14 +170,20 @@ it('keeps focus and clears the French controls when a selected troop disappears'
   expect(inspect.disabled).toBe(true)
   expect(splitToggle().disabled).toBe(true)
   expect(button('Gérer la troupe').disabled).toBe(true)
+
   await userEvent.click(inspect)
+
   expect(command).not.toHaveBeenCalled()
 
   const remaining = button('Archer × 1')
+
   await userEvent.click(remaining)
+
   expect(command).not.toHaveBeenCalled()
   expect(remaining.getAttribute('aria-pressed')).toBe('true')
+
   await userEvent.click(inspect)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 1)
 })
 
@@ -153,20 +198,29 @@ it.each([
 
     equipment.update(armyState([pikemen, single]))
     await openArmy()
+
     const source = button('Pikeman × 10')
+
     await userEvent.click(source)
     await userEvent.click(splitToggle())
+
     expect(quantity().value).toBe('5')
+
     await writeQuantity('3')
+
     const upgrade = button('Upgrade all')
     const focusOrigin = focusedQuantity ? quantity() : upgrade
+
     focusOrigin.focus()
+
     expect(document.activeElement).toBe(focusOrigin)
 
     const remaining = remainingCount
       ? { ...pikemen, count: remainingCount }
       : null
+
     equipment.update(armyState([remaining, single]))
+
     expect(splitToggle().checked).toBe(false)
     expect(splitToggle().disabled).toBe(true)
     expect(quantity()).toBeNull()
@@ -175,13 +229,19 @@ it.each([
     expect(command).not.toHaveBeenCalled()
 
     equipment.update(armyState([pikemen, single]))
+
     expect(quantity()).toBeNull()
+
     if (!remainingCount) {
       expect(splitToggle().disabled).toBe(true)
+
       await press('Pikeman × 10')
     }
+
     expect(splitToggle().disabled).toBe(false)
+
     await userEvent.click(splitToggle())
+
     expect(quantity().value).toBe('5')
   },
 )
@@ -193,6 +253,7 @@ it('prefers the native hero ID when another army has the same name', async () =>
     onManage,
     onUpgradeAll,
   })
+
   equipment.showArmy()
   equipment.update({
     mode: 'hero',
@@ -205,17 +266,24 @@ it('prefers the native hero ID when another army has the same name', async () =>
   })
 
   expect(screen.queryByRole('button', { name: /Pikeman/u })).toBeNull()
+
   await press('Upgrade all')
+
   expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(12)
+
   await press('Archer × 4')
   await press('Manage troop')
+
   expect(onManage).toHaveBeenCalledExactlyOnceWith(12, 0)
+
   await press(/Details/u)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 
 it('matches a legacy hero snapshot by name and keeps inspection on that army', async () => {
   const { equipment, command } = mountEquipment('en')
+
   equipment.update({
     mode: 'hero',
     turn: true,
@@ -226,9 +294,12 @@ it('matches a legacy hero snapshot by name and keeps inspection on that army', a
     ],
   })
   await openArmy()
+
   expect(screen.queryByRole('button', { name: /Pikeman/u })).toBeNull()
+
   await press('Archer × 1')
   await press(/Details/u)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 
@@ -236,23 +307,30 @@ it('keeps creature inspection available when the turn ends during a selection', 
   const onManage = vi.fn()
   const { equipment, command } = mountEquipment('fr', { onManage })
   const currentArmy = armyState([pikemen, single])
+
   equipment.update(currentArmy)
   await openArmy()
+
   const slot = button('Pikeman × 10')
   const manage = button('Gérer la troupe')
   const inspect = button(/Fiche/u)
+
   await userEvent.click(slot)
+
   expect(splitToggle().disabled).toBe(false)
   expect(manage.disabled).toBe(false)
 
   equipment.update({ ...currentArmy, turn: false })
+
   expect(slot.getAttribute('aria-pressed')).toBe('true')
   expect(splitToggle().disabled).toBe(true)
   expect(button('Gérer la troupe')).toBe(manage)
   expect(manage.disabled).toBe(true)
   expect(inspect.disabled).toBe(false)
+
   await userEvent.click(manage)
   await userEvent.click(inspect)
+
   expect(onManage).not.toHaveBeenCalled()
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 0)
 })
@@ -280,22 +358,28 @@ it.each([
       armies: [{ id: 7, slots: [infantry, null, archer] }],
       troopEquipment: { heroId: 7, canAct: true, troops: [infantry, troop] },
     }
+
     view.equipment.update(state)
     await openArmy()
     await press('Archer × 10')
+
     const player = playerControls(document.body)
+
     await player.choose(document.body, openLabel)
 
     const equipment = screen.getByRole('dialog', { name: title })
     const inEquipment = within(equipment)
     const confirm = inEquipment.getByRole('button', { name: confirmLabel })
+
     expect(inEquipment.getByRole('heading', { name: title })).toBeTruthy()
     expect(inEquipment.getByRole('combobox').textContent).toBe('Archer')
     expect(view.equipment.paint(document.createElement('canvas'))).toBe(true)
     expect(confirm.disabled).toBe(true)
+
     await userEvent.click(inEquipment.getByRole('button', { name: /Banner/u }))
     await userEvent.click(confirm)
     await userEvent.click(confirm)
+
     expect(view.command.mock.calls).toEqual([[101, 7, 2, 22, 13, -1]])
     expect(confirm.disabled).toBe(true)
 
@@ -306,10 +390,13 @@ it.each([
         troops: [infantry, { ...troop, equipped: banner, inventory: [] }],
       },
     })
+
     expect(inEquipment.getByText('Banner')).toBeTruthy()
+
     await userEvent.click(
       inEquipment.getByRole('button', { name: /Back|Retour/u }),
     )
+
     expect(equipment.isConnected).toBe(false)
     expect(document.activeElement.textContent).toBe(openLabel)
     expect(button('Archer × 10').getAttribute('aria-pressed')).toBe('true')

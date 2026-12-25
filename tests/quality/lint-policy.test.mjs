@@ -4,8 +4,10 @@ import {expect, it, vi} from 'vitest';
 
 const repository = fileURLToPath(new URL('../..', import.meta.url));
 const eslint = new ESLint({cwd: repository, overrideConfigFile: 'tests/quality/eslint.config.mjs'});
+
 const violations = async (source, extension = 'mjs') => {
   const [report] = await eslint.lintText(source, {filePath: `src/quality-probe.${extension}`});
+
   return report.messages.map(message => message.ruleId);
 };
 
@@ -19,6 +21,7 @@ it('rejects one and two character bindings in JavaScript and TypeScript', async 
 
 it('allows a single level of ternary in TypeScript', async () => {
   expect(await violations('const label = ready ? 1 : 2;', 'mts')).toEqual([]);
+
   for (const extension of ['ts', 'mts', 'cts', 'tsx'])
     expect(await violations('const label = ready ? 1 : late ? 2 : 3;', extension)).toEqual(['no-nested-ternary']);
 });
@@ -42,8 +45,10 @@ it.each([
 ])('keeps engine access in its folder: %s', async (source) => {
   const report = async (filePath) => {
     const [{messages}] = await eslint.lintText(source, {filePath});
+
     return messages.map(({ruleId}) => ruleId);
   };
+
   expect(await report('web/quality-probe.mjs')).toEqual(['no-restricted-syntax']);
   expect(await report('web/engine/quality-probe.mjs')).toEqual([]);
 });
@@ -54,6 +59,7 @@ it('allows named engine orders', async () => {
 
 it('requires large files and functions to be split', async () => {
   const statements = 'total += 1;\n'.repeat(301);
+
   expect(await violations(`let total = 0;\n${statements}`)).toContain('max-lines');
   expect(await violations(`function addTurns(total) {\n${'total += 1;\n'.repeat(81)}\nreturn total;\n}`))
     .toContain('max-lines-per-function');
@@ -84,6 +90,7 @@ it('allows typed values, validation of unknown and satisfies', async () => {
     const creature: Creature = {name: "Adibou"};
     const upgrade = {name: "Adibou royal"} satisfies Creature;
   `;
+
   expect(await violations(source, 'ts')).toEqual([]);
 });
 
@@ -182,6 +189,7 @@ it.each([
 ])('rejects fixed waits in test code: %s', async (source) => {
   for (const filePath of ['tests/probe.mjs', 'work/browser-tests/probe.ts']) {
     const [report] = await eslint.lintText(source, {filePath});
+
     expect(report.messages.map(message => message.ruleId)).toEqual(['goonk/no-fixed-test-wait']);
   }
 });
@@ -197,9 +205,11 @@ it('allows observable readiness, asynchronous completion and bounded deadlines',
     await vi.advanceTimersByTimeAsync(500);
     const deadline = AbortSignal.timeout(1000);
   `;
+
   for (const filePath of ['tests/probe.mjs', 'work/browser-tests/probe.ts']) {
     const wrapped = filePath.startsWith('work/') ? `test('checks readiness', async () => {${source}});` : source;
     const [report] = await eslint.lintText(wrapped, {filePath});
+
     expect(report.messages).toEqual([]);
   }
 });
@@ -215,6 +225,7 @@ it.each([
   ['page.getByRole("button").click();', 'goonk/no-unawaited-browser-action'],
 ])('rejects browser interaction bypass %s', async (source, rule) => {
   const [report] = await eslint.lintText(source, {filePath: 'work/browser-tests/probe.mjs'});
+
   expect(report.messages.map(message => message.ruleId)).toContain(rule);
 });
 
@@ -228,6 +239,7 @@ it.each([
   ['import {screen, waitFor, fireEvent} from "@testing-library/react"; await waitFor(()=>fireEvent.click(screen.getByRole("button")));', 'testing-library/no-wait-for-side-effects'],
 ])('rejects Testing Library anti-pattern %s', async (source, rule) => {
   const [report] = await eslint.lintText(source, {filePath: 'tests/quality/probe.dom.test.mjs'});
+
   expect(report.messages.map(message => message.ruleId)).toContain(rule);
 });
 
@@ -236,15 +248,19 @@ it('allows user-facing actions and retried assertions in browser and component t
     ['work/browser-tests/probe.mjs', 'test("checks user action", async () => {await page.getByRole("button", {name: "Save"}).click(); await expect(page.getByRole("status")).toBeVisible();});'],
     ['tests/quality/probe.dom.test.mjs', 'import {render, screen} from "@testing-library/react"; import userEvent from "@testing-library/user-event"; const user = userEvent.setup(); render(component); await user.click(screen.getByRole("button", {name: "Save"})); expect(await screen.findByRole("status")).toBeVisible();'],
   ];
+
   for (const [filePath, source] of samples) {
     const [report] = await eslint.lintText(source, {filePath});
+
     expect(report.messages).toEqual([]);
   }
 });
 
 const typedViolations = async source => {
   vi.stubEnv('TSESTREE_SINGLE_RUN', 'false');
+
   const [report] = await eslint.lintText(source, {filePath: 'src/browser/native-dialog.mts'});
+
   return report.messages.map(message => message.ruleId);
 };
 
@@ -257,5 +273,6 @@ it('stops an untyped library value from spreading through browser sources', asyn
 it('rejects type check exemptions in browser sources', async () => {
   for (const directive of ['ts-ignore', 'ts-expect-error: later', 'ts-nocheck'])
     expect(await typedViolations(`// @${directive}\nexport const size = 2;`)).toEqual(['@typescript-eslint/ban-ts-comment']);
+
   expect(await typedViolations('declare module "*.mjs" { export const size: number }')).toEqual(['no-restricted-syntax']);
 });

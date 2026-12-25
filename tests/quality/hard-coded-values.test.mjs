@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const checkout = vi.hoisted(() => ({ repository: '', files: [] }))
+
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
@@ -22,16 +23,20 @@ const { countHardCodedValues, reportHardCodedValues, valueBaseline } =
 
 const source = 'src/browser/battle.mts'
 const declaration = 'src/browser/battle.d.mts'
+
 const writeReference = (counts) =>
   writeFileSync(checkout.repository + valueBaseline, JSON.stringify(counts))
 
 beforeEach(() => {
   checkout.repository = mkdtempSync(join(tmpdir(), 'hard-coded-')) + '/'
   checkout.files = [source, declaration, 'src/ui/theme.mjs']
+
   for (const directory of ['tests/quality', 'src/browser', 'src/ui'])
     mkdirSync(checkout.repository + directory, { recursive: true })
+
   for (const file of checkout.files)
     writeFileSync(checkout.repository + file, 'let wave = 42\n')
+
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -64,11 +69,14 @@ it('refuses a source it cannot read', () => {
 
 it('blocks a new value in typed sources and lowers the reference', () => {
   writeReference({})
+
   expect(reportHardCodedValues([], undefined)).toBe(1)
   expect(console.error).toHaveBeenCalledExactlyOnceWith(
     `${source}: 1 hard-coded values, 0 allowed`,
   )
+
   writeReference({ [source]: 3 })
+
   expect(reportHardCodedValues(['--prune-suppressions'], undefined)).toBe(0)
   expect(
     JSON.parse(readFileSync(checkout.repository + valueBaseline, 'utf8')),

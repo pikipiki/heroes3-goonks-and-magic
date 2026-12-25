@@ -15,8 +15,10 @@ afterEach(() => {
 it('keeps requests, acknowledgements and navigation in step with the engine', async () => {
   const report = vi.spyOn(console, 'log').mockReturnValue(undefined)
   const workspace = fileURLToPath(new URL('../..', import.meta.url))
+
   process.argv = [...launch.slice(0, 2), workspace]
   await import('./native-fixtures/hill-bridge-contract.mjs')
+
   expect(report).toHaveBeenCalledExactlyOnceWith(
     'Hill fort bridge request throttling, acknowledgements and navigation restoration verified.',
   )

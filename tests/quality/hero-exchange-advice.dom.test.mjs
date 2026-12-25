@@ -16,13 +16,19 @@ it.each([
       playExchange(heroExchangeState(), language)
 
     await openTab('troops')
+
     const advice = button('advice')
+
     expect(advice.getAttribute('aria-label')).toContain(heading)
+
     await press('advice')
+
     const dialog = adviceDialog()
     const preselectButton = button('preselect')
+
     expect(preselectButton.textContent).toBe(preselect)
     expect(dialog.open).toBe(true)
+
     await press('preselect')
 
     expect(adviceDialog()).toBeNull()
@@ -31,6 +37,7 @@ it.each([
     expect(command).not.toHaveBeenCalled()
 
     await press('confirm')
+
     expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, 1)
   },
 )
@@ -44,14 +51,19 @@ it('keeps the comparison readable on the opponent’s turn without a selection a
 
   await openTab('troops')
   await press('advice')
+
   const dialog = adviceDialog()
 
   expect(dialog.textContent).toContain('Recommended: merge')
   expect(button('preselect')).toBeNull()
   expect(dialog.open).toBe(true)
+
   await press('closeAdvice')
+
   expect(dialog.open).toBe(false)
+
   announceDialogClosed(dialog)
+
   expect(dialog.isConnected).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
@@ -60,25 +72,34 @@ it('reopens advice with the current number of troops after a native receipt', as
   const state = heroExchangeState()
   const { button, adviceDialog, press, openTab, selection, command, exchange } =
     playExchange(state, 'en')
+
   await openTab('troops')
   await press('advice')
+
   const preselect = button('preselect')
   const updated = structuredClone(state)
+
   updated.heroExchange.heroes[0].army.slots[0].count = 3
   exchange.update(updated)
 
   expect(preselect.isConnected).toBe(false)
   expect(adviceDialog()).toBeNull()
   expect(command).not.toHaveBeenCalled()
+
   await press('advice')
+
   const refreshed = adviceDialog()
+
   expect(refreshed.textContent).toContain('Piquiers × 3')
+
   await press('preselect')
+
   expect(selection().textContent).toBe('Piquiers × 3')
   expect(button('confirm').disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 
   await press('confirm')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 2, 1)
 })
 
@@ -89,24 +110,35 @@ it.each([
   'only offers a preselection in %s when there are troops to transfer',
   async (language, heading) => {
     const state = heroExchangeState()
+
     state.heroExchange.heroes[0].army.slots[0].count = 1
+
     const { button, adviceDialog, press, openTab, command, exchange } =
       playExchange(state, language)
+
     await openTab('troops')
     await press('advice')
+
     const advice = adviceDialog()
+
     expect(advice.textContent).toContain(heading)
     expect(button('preselect')).toBeNull()
+
     await press('closeAdvice')
+
     expect(command).not.toHaveBeenCalled()
 
     const receipt = structuredClone(state)
+
     receipt.heroExchange.heroes[0].army.slots[0].count = 2
     exchange.update(receipt)
     await press('advice')
     await press('preselect')
+
     expect(command).not.toHaveBeenCalled()
+
     await press('confirm')
+
     expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 1, 1)
   },
 )
@@ -130,19 +162,27 @@ it.each([
       command,
       exchange,
     } = playExchange(state, 'en')
+
     await openTab('troops')
     await press('advice')
+
     const dialog = adviceDialog()
     const preselect = button('preselect')
+
     expect(dialog.open).toBe(true)
+
     const next = {
       ...receipt,
       heroExchange: { ...state.heroExchange, classicOnly: receipt.classicOnly },
     }
+
     exchange.update(next)
+
     expect(adviceDialog()).toBeNull()
     expect(dialog.isConnected).toBe(false)
+
     sendLateEvent(preselect, 'click')
+
     expect(selection()).toBeNull()
     expect(command).not.toHaveBeenCalled()
 
@@ -150,12 +190,18 @@ it.each([
     exchange.showMobile()
     await openTab('troops')
     await press('advice')
+
     const reopened = adviceDialog()
+
     expect(reopened).not.toBe(dialog)
     expect(reopened.open).toBe(true)
+
     announceDialogClosed(dialog)
+
     expect(adviceDialog()).toBe(reopened)
+
     exchange.update(next)
+
     expect(reopened.isConnected).toBe(false)
     expect(command).not.toHaveBeenCalled()
   },
@@ -164,14 +210,20 @@ it.each([
 it('removes the reopened advice when a campaign starts after a late close of the first', async () => {
   const state = heroExchangeState({ troopsOnly: true })
   const { adviceDialog, press, exchange, panel } = playExchange(state, 'en')
+
   await press('advice')
+
   const former = adviceDialog()
   const refreshed = structuredClone(state)
+
   refreshed.heroExchange.heroes[0].army.slots[0].count = 3
   exchange.update(refreshed)
   await press('advice')
+
   const reopened = adviceDialog()
+
   announceDialogClosed(former)
+
   expect(exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)
   expect(panel.isConnected).toBe(true)
   expect(reopened.isConnected).toBe(false)
@@ -181,29 +233,40 @@ it('keeps advice readable during a transfer and restores selection on receipt', 
   const state = heroExchangeState({ troopsOnly: true })
   const { button, adviceDialog, press, pick, command, exchange, panel } =
     playExchange(state, 'en')
+
   await pick(0, 0)
   await pick(1, 0)
   await press('confirm')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, 1)
 
   await press('advice')
+
   const pending = adviceDialog()
+
   expect(pending.textContent).toContain('Recommended: merge')
   expect(button('preselect')).toBeNull()
+
   await press('closeAdvice')
+
   expect(command).toHaveBeenCalledTimes(1)
 
   const receipt = structuredClone(state)
   const [sender, recipient] = receipt.heroExchange.heroes
+
   sender.army.slots[0].count = 1
   recipient.army.slots[0].count = 7
   exchange.update(receipt)
+
   expect(pending.isConnected).toBe(false)
   expect(panel.textContent).toContain('Transfer complete.')
+
   sender.army.slots[0].count = 2
   exchange.update(receipt)
   await press('advice')
+
   const refreshed = adviceDialog()
+
   expect(refreshed.open).toBe(true)
   expect(button('preselect').disabled).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)

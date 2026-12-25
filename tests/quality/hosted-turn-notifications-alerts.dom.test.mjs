@@ -35,30 +35,40 @@ afterEach(() => {
 function createAlertsFetchMock() {
   let alertLookups = 0
   let putReject = true
+
   return vi.fn((url, options = {}) => {
     const query = String(url)
+
     if (query.includes('alerts=1')) {
       alertLookups++
+
       if (alertLookups === 1) {
         return Promise.resolve(
           jsonResponse({ matchId: secondMatchId, alertsEnabled: true }),
         )
       }
+
       if (alertLookups === 2) {
         return Promise.resolve(jsonResponse({ matchId, alertsEnabled: 'true' }))
       }
+
       return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
     }
+
     if (options.method === 'PUT') {
       if (putReject) {
         putReject = false
+
         return Promise.resolve(jsonResponse({}, 500))
       }
+
       return Promise.resolve(jsonResponse({ ok: true }))
     }
+
     if (options.method === 'DELETE') {
       return Promise.resolve(jsonResponse({ ok: true }))
     }
+
     return Promise.resolve(jsonResponse({}, 404))
   })
 }
@@ -79,14 +89,18 @@ it.each(['en', 'fr'])(
   'verifies and changes turn alerts with permission feedback in %s',
   async (language) => {
     const french = language === 'fr'
+
     rememberAlertGame()
+
     const fetchMock = createAlertsFetchMock()
+
     vi.stubGlobal('fetch', fetchMock)
 
     const subscribe = vi.fn().mockResolvedValue({
       toJSON: () => ({ endpoint: 'https://push.example/1' }),
     })
     let pushManager = null
+
     vi.stubGlobal('navigator', {
       serviceWorker: {
         getRegistration: vi.fn(() =>
@@ -97,16 +111,20 @@ it.each(['en', 'fr'])(
     })
 
     const view = mountHosted({ language, requested: matchId })
+
     await flushAsync()
+
     const alertsButton = buttonByText(
       view.container,
       french ? 'Alertes de tour' : 'Turn alerts',
     )
+
     expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
 
     async function clickAndExpect(message) {
       view.controller.activate(alertsButton)
       await flushAsync()
+
       expect(view.container.textContent).toContain(message)
     }
 
@@ -115,6 +133,7 @@ it.each(['en', 'fr'])(
         ? 'Le serveur n’a pas confirmé l’état des alertes.'
         : 'The server could not confirm the alert status.',
     )
+
     expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
     expect(subscribe).not.toHaveBeenCalled()
 
@@ -158,6 +177,7 @@ it.each(['en', 'fr'])(
     )
 
     expect(fetchMock).toHaveBeenCalled()
+
     view.controller.dispose()
   },
 )
@@ -170,6 +190,7 @@ it('retries an unverified alert status after an endpoint fallback and a network 
     .mockResolvedValueOnce(jsonResponse({}, 500))
     .mockRejectedValueOnce(new Error('offline'))
     .mockResolvedValueOnce(jsonResponse({ matchId, alertsEnabled: false }))
+
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('navigator', {
     serviceWorker: {
@@ -179,10 +200,14 @@ it('retries an unverified alert status after an endpoint fallback and a network 
   })
 
   const view = await mountJoinWithAlerts({ language: 'en' })
+
   await enterCode(view.container, shortCode)
+
   const alertsButton = view.alerts
+
   view.controller.activate(alertsButton)
   await flushAsync()
+
   expect(view.container.textContent).toContain(
     'The server could not confirm the alert status.',
   )
@@ -190,15 +215,18 @@ it('retries an unverified alert status after an endpoint fallback and a network 
 
   view.controller.activate(alertsButton)
   await flushAsync()
+
   expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
 
   view.controller.activate(alertsButton)
   await flushAsync()
+
   expect(alertsButton.getAttribute('aria-checked')).toBe('false')
   expect(view.container.textContent).toContain(
     'Tap Turn alerts to switch them on.',
   )
   expect(subscribe).not.toHaveBeenCalled()
+
   view.controller.dispose()
 })
 
@@ -211,10 +239,13 @@ it.each(['a different personal code', 'a closed menu'])(
       .fn()
       .mockReturnValueOnce(firstLookup.promise)
       .mockReturnValueOnce(nextLookup.promise)
+
     vi.stubGlobal('fetch', fetchMock)
+
     const { controller, container, alerts } = await mountJoinWithAlerts({
       language: 'en',
     })
+
     try {
       const requestAlertStatus = async (code) => {
         await enterCode(container, code)
@@ -222,16 +253,21 @@ it.each(['a different personal code', 'a closed menu'])(
       }
 
       await requestAlertStatus(shortCode)
+
       expect(fetchMock).toHaveBeenCalledTimes(1)
+
       const firstRequest = fetchMock.mock.calls[0][1]
+
       expect(firstRequest.headers.Authorization).toBe(`Bearer ${shortCode}`)
 
       if (change === 'a closed menu') {
         controller.dispose()
         container.remove()
+
         expect(firstRequest.signal.aborted).toBe(true)
       } else {
         await requestAlertStatus('EFGH5678JKMN')
+
         expect(fetchMock).toHaveBeenCalledTimes(2)
         expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe(
           'Bearer EFGH5678JKMN',
@@ -240,6 +276,7 @@ it.each(['a different personal code', 'a closed menu'])(
 
       firstLookup.resolve(jsonResponse({ matchId, alertsEnabled: false }))
       await flushAsync()
+
       expect(alerts.hasAttribute('aria-checked')).toBe(false)
       expect(container.textContent).not.toContain('Tap Turn alerts')
 
@@ -248,6 +285,7 @@ it.each(['a different personal code', 'a closed menu'])(
           jsonResponse({ matchId: secondMatchId, alertsEnabled: true }),
         )
         await flushAsync()
+
         expect(alerts.getAttribute('aria-checked')).toBe('true')
       }
     } finally {

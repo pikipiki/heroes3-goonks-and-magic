@@ -7,6 +7,7 @@ import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 const compiler = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
+
 const scan = (text, path = 'src/example.ts') =>
   scanImports(compiler, path, text)
 
@@ -19,6 +20,7 @@ test('allows safe literal and local computed property access and reflection', ()
     const bracketUrl = import.meta['url'];
     const reflected = Reflect.get(local, 'value');
   `
+
   assert.deepEqual(scan(source), [])
   assert.throws(
     () => scan('const unsafe = import.meta["resolve"]'),

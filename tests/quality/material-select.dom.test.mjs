@@ -8,15 +8,21 @@ let controls
 
 function show(markup) {
   document.body.innerHTML = `<main>${markup}</main>`
+
   const root = screen.getByRole('main')
+
   controls = createMaterialSelects(root)
   controls.update()
+
   return root
 }
 
 const field = (name) => screen.findByRole('combobox', { name })
+
 const native = (name) => screen.getByTestId(name)
+
 const list = () => screen.findByRole('listbox')
+
 const closed = () =>
   waitFor(() =>
     expect(
@@ -40,6 +46,7 @@ it('names each list from its own label', async () => {
   await field('Difficulty')
   await field('players')
   await field('colour')
+
   expect(screen.getAllByRole('combobox')).toHaveLength(5)
   expect(native('nameless').getAttribute('aria-hidden')).toBe('true')
 })
@@ -47,6 +54,7 @@ it('names each list from its own label', async () => {
 it('leaves lists that show several rows to the browser', () => {
   show(`<select size="3" data-testid="rows">${options}</select>
     <select multiple data-testid="several">${options}</select>`)
+
   expect(native('rows').getAttribute('aria-hidden')).toBeNull()
   expect(native('several').getAttribute('aria-hidden')).toBeNull()
 })
@@ -58,13 +66,16 @@ it('offers the visible choices and refuses the disabled ones', async () => {
     <optgroup disabled label="Later"><option value="g">Giant</option></optgroup>
   </select>`)
   await userEvent.click(await field('Size'))
+
   const rows = within(await list())
+
   expect(rows.getAllByRole('option').map((row) => row.textContent)).toEqual([
     'Small',
     'Large',
     'Huge',
     'Giant',
   ])
+
   for (const name of ['Huge', 'Giant'])
     expect(
       rows.getByRole('option', { name }).getAttribute('aria-disabled'),
@@ -76,24 +87,34 @@ it('reports a new choice once and stays silent for the same one', async () => {
     `<select aria-label="Size" data-testid="size">${options}</select>`,
   )
   const heard = vi.fn()
+
   root.addEventListener('input', () => heard('input', native('size').value))
   root.addEventListener('change', () => heard('change', native('size').value))
+
   const choose = async (name) => {
     await userEvent.click(await field('Size'))
+
     const rows = within(await list())
+
     rows.getByRole('option', { name }).click()
     await closed()
   }
+
   await choose('Small')
+
   expect(heard).not.toHaveBeenCalled()
+
   await choose('Large')
+
   expect(heard.mock.calls).toEqual([
     ['input', 'l'],
     ['change', 'l'],
   ])
   expect((await field('Size')).textContent).toBe('Large')
+
   native('size').value = 's'
   await choose('Small')
+
   expect(heard).toHaveBeenCalledTimes(2)
 })
 
@@ -109,6 +130,7 @@ it('forgets a removed list and keeps one that only moved', async () => {
   const root =
     show(`<select aria-label="Kept" data-testid="kept">${options}</select>
     <select aria-label="Gone" data-testid="gone">${options}</select>`)
+
   await field('Gone')
   native('gone').remove()
   document.body.append(native('kept'))
@@ -119,5 +141,6 @@ it('forgets a removed list and keeps one that only moved', async () => {
   await field('Kept')
   root.append(native('kept'))
   controls.update()
+
   expect(screen.getAllByRole('combobox', { name: 'Kept' })).toHaveLength(1)
 })

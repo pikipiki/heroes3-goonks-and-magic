@@ -8,7 +8,9 @@ import {
 } from './hero-equipment-army-fixtures.mjs'
 
 const user = userEvent.setup()
+
 const openTab = (name) => user.click(screen.getByRole('button', { name }))
+
 const armyTab = /^Army · /u
 const backpackTab = /^Backpack · /u
 
@@ -20,6 +22,7 @@ it('restores each tab’s scroll position after refreshing a hero’s army', asy
     heroWindow: { id: 21, name: 'Orrin', owned: true },
     armies: [{ id: 21, slots: [{ id: 2, name: 'Archer', count: 4 }] }],
   }
+
   const grid = () =>
     screen.queryByRole('region', { name: /^(?:Army|Backpack artefacts)$/u })
 
@@ -27,18 +30,26 @@ it('restores each tab’s scroll position after refreshing a hero’s army', asy
   await openTab(backpackTab)
   grid().scrollTop = 42
   await openTab(armyTab)
+
   const originalArmyGrid = grid()
+
   originalArmyGrid.scrollTop = 73
+
   const receipt = structuredClone(state)
+
   receipt.armies[0].slots[0].count = 3
   equipment.update(receipt)
+
   expect(grid()).toBe(originalArmyGrid)
   expect(grid().scrollTop).toBe(73)
   expect(armySlots()[0].ariaLabel).toBe('Archer × 3')
 
   await openTab(backpackTab)
+
   expect(grid().scrollTop).toBe(42)
+
   await openTab(armyTab)
+
   expect(grid().scrollTop).toBe(73)
   expect(command).not.toHaveBeenCalled()
 })
@@ -52,9 +63,12 @@ it('releases troop controls while another native screen owns the view', async ()
     heroWindow: { id: 21, name: 'Orrin', owned: true },
     armies: [{ id: 21, slots: [archer] }],
   }
+
   const grid = () =>
     screen.queryByRole('region', { name: /^(?:Army|Backpack artefacts)$/u })
+
   const slot = () => armySlots()[0]
+
   const inspect = () => screen.getByRole('button', { name: /Details$/u })
 
   equipment.update(state)
@@ -62,6 +76,7 @@ it('releases troop controls while another native screen owns the view', async ()
   await user.click(slot())
   await user.click(splitToggle())
   grid().scrollTop = 42
+
   const oldInspect = inspect()
   const oldSplit = splitToggle()
 
@@ -71,17 +86,21 @@ it('releases troop controls while another native screen owns the view', async ()
     armies: [{ id: 21, slots: [archer] }],
   })
   await user.click(oldInspect)
+
   expect(command).not.toHaveBeenCalled()
   expect(oldInspect.isConnected).toBe(false)
   expect(oldSplit.isConnected).toBe(false)
   expect(grid()).toBeNull()
 
   equipment.update(state)
+
   expect(grid().scrollTop).toBe(42)
   expect(slot().ariaPressed).toBe('true')
   expect(splitToggle().checked).toBe(true)
   expect(quantity().value).toBe('4')
+
   await user.click(inspect())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
 })
 
@@ -99,17 +118,21 @@ it.each([
       heroWindow: { id: 21, name: 'Orrin', owned: true },
       armies: [{ id: 21, slots: [archer] }],
     }
+
     const slot = (number) => armySlots()[number]
 
     equipment.update(hero)
     await openTab(armyTab)
     await user.click(slot(0))
+
     if (amount > 0) await user.click(splitToggle())
+
     command.mockImplementationOnce(() => {
       equipment.update({ mode: 'map', turn: true })
     })
 
     await user.click(slot(1))
+
     expect(command).toHaveBeenCalledExactlyOnceWith(
       intent,
       21,
@@ -125,6 +148,7 @@ it.each([
       ...hero,
       armies: [{ id: 21, slots: [archer] }],
     })
+
     expect(slot(0).ariaPressed).toBe('false')
     expect(splitToggle().checked).toBe(false)
   },

@@ -7,8 +7,10 @@ const restriction = restrictIdentifier(
   'blockedAction',
   'Use the supported action.',
 )
+
 const problems = (source, rule) => {
   const linter = new Linter()
+
   return linter
     .verify(source, [
       {
@@ -19,6 +21,7 @@ const problems = (source, rule) => {
     ])
     .map(({ ruleId, messageId }) => ({ ruleId, messageId }))
 }
+
 const violation = { ruleId: 'probe/restriction', messageId: 'restricted' }
 
 it.each([

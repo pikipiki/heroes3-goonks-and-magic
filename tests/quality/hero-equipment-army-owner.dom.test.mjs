@@ -34,32 +34,42 @@ it.each([
     }
     const armies = [firstArmy, otherArmy]
     const hero = { mode: 'hero', turn: true, heroWindow: firstHero, armies }
+
     const amounts = () => screen.queryAllByRole('spinbutton')
+
     const press = (control) => userEvent.click(control)
 
     equipment.update(hero)
     await press(screen.getByRole('button', { name: /^Army/u }))
     await press(armySlots()[0])
     await press(splitToggle())
+
     expect(quantity().value).toBe('4')
 
     equipment.update({ mode: 'creature', turn: true, armies })
     equipment.update(hero)
+
     expect(splitToggle().checked).toBe(true)
     expect(quantity().value).toBe('4')
 
     equipment.update({ ...hero, heroWindow: otherHero })
+
     expect(armySlots()[0].ariaLabel).toBe('Griffin × 12')
     expect(armySlots()[0].ariaPressed).toBe('false')
     expect(splitToggle().checked).toBe(false)
     expect(amounts()).toEqual([])
+
     await press(armySlots()[1])
+
     expect(command).not.toHaveBeenCalled()
 
     await press(armySlots()[0])
     await press(splitToggle())
+
     expect(quantity().value).toBe('6')
+
     await press(armySlots()[1])
+
     expect(command).toHaveBeenCalledExactlyOnceWith(11, 24, 0, 24, 1, 6)
   },
 )

@@ -16,15 +16,20 @@ const tabNames = {
   henchman: /^(?:Acolyte|Henchman|Écuyer|Compagnon)/u,
   backpack: /^(?:Sac|Backpack) · /u,
 }
+
 function openEquipment(language, options) {
   const view = mountEquipment(language, options)
   const player = playerControls(view.panel)
+
   const tabControl = (key) =>
     player.findButton(tabNames[key]) ??
     within(view.panel).getByRole('tab', { name: tabNames[key] })
+
   const tab = (key) => player.user.click(tabControl(key))
+
   const selected = (key) =>
     player.button(tabNames[key]).getAttribute('aria-pressed') === 'true'
+
   return { ...view, player, tab, selected }
 }
 
@@ -57,18 +62,25 @@ it('shows set effects and the next threshold, then returns to equipment if no se
       next: [{ key: 'magicCriticalChance', amount: 5 }],
     },
   ]
+
   view.equipment.update(armyState([], { artifactSets }))
   await view.tab('sets')
+
   const card = () => screen.getByRole('article')
+
   expect(card().textContent).toContain('Couronne <dragon>')
   expect(card().textContent).toContain('Puissance +3')
   expect(card().textContent).toContain('Nouveaux totaux à 4 pièces')
   expect(card().textContent).toContain('chance de critique magique +5')
+
   setLanguage('en')
+
   expect(view.selected('sets')).toBe(true)
   expect(card().textContent).toContain('Changed totals at 4 pieces')
+
   view.equipment.update(armyState([], { artifactSets: [] }))
   setLanguage('fr')
+
   expect(view.selected('worn')).toBe(true)
 })
 
@@ -76,17 +88,24 @@ it('requests artifact rebalance only on the active turn and reports it in Englis
   const notify = vi.fn()
   const { command, equipment, player } = openEquipment('en', { notify })
   const state = armyState([pikemen], { canRebalanceSourceArtifacts: true })
+
   const rebalance = () => player.button('Rebalance')
 
   equipment.update({ ...state, turn: false })
+
   expect(rebalance().disabled).toBe(true)
+
   await player.user.click(rebalance())
+
   expect(command).not.toHaveBeenCalled()
   expect(notify).not.toHaveBeenCalled()
 
   equipment.update(state)
+
   expect(rebalance().disabled).toBe(false)
+
   await player.user.click(rebalance())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(102, state.heroWindow.id)
   expect(notify).toHaveBeenCalledExactlyOnceWith('Artifact refresh requested.')
 })
@@ -106,6 +125,7 @@ it('describes specialties and campaign effects in French', async () => {
     slots: [],
     backpack: [],
   }
+
   view.equipment.update({
     mode: 'hero',
     turn: true,
@@ -113,7 +133,9 @@ it('describes specialties and campaign effects in French', async () => {
     armies: [],
   })
   await view.tab('skills')
+
   const text = view.panel.textContent
+
   expect(text).toContain(
     'Bonus TUM en combat uniquement · Baliste, tente et chariot : +2 DEF (ATK pour la baliste)',
   )
@@ -123,9 +145,12 @@ it('describes specialties and campaign effects in French', async () => {
   expect(text).toContain('Déplacement : +7 par jour · 1 jour restant')
   expect(text).toContain('Or : −3 par jour · Dernier jour')
   expect(text).toContain('Or : +9 par jour · Permanent')
+
   const campaign = screen.getByText('Effets de campagne').parentElement
+
   expect(within(campaign).getAllByRole('listitem')).toHaveLength(4)
   expect(text).toContain('No secondary skills learned.')
+
   view.equipment.update({
     mode: 'hero',
     turn: true,
@@ -135,6 +160,7 @@ it('describes specialties and campaign effects in French', async () => {
     },
     armies: [],
   })
+
   expect(view.panel.textContent).toContain(
     'Gnolls <x> : +2 ATK/DEF · +3 dégâts · +4% PV',
   )
@@ -155,6 +181,7 @@ it('describes plain specialties and remaining days in English', async () => {
     slots: [],
     backpack: [],
   }
+
   view.equipment.update({
     mode: 'hero',
     turn: true,
@@ -162,6 +189,7 @@ it('describes plain specialties and remaining days in English', async () => {
     armies: [],
   })
   await view.tab('skills')
+
   expect(view.panel.textContent).toContain(
     'Gnolls <x> : +2 ATK/DEF · +3 damage · +4% HP',
   )
@@ -171,6 +199,7 @@ it('describes plain specialties and remaining days in English', async () => {
   expect(view.panel.textContent).toContain(
     'Movement : +7 per day · 1 day remaining',
   )
+
   view.equipment.update({
     mode: 'hero',
     turn: true,
@@ -181,6 +210,7 @@ it('describes plain specialties and remaining days in English', async () => {
     },
     armies: [],
   })
+
   expect(view.panel.textContent).toContain('Plain')
   expect(view.panel.textContent).not.toMatch(/ATK\/DEF|per day/u)
 })
@@ -194,6 +224,7 @@ it('renders the hire army in French and queues one henchman action per revision'
     canEquipHeldBanner: false,
     unit: { ...pikemen, attack: 4 },
   }
+
   view.equipment.update(armyState([pikemen], { owned: false }))
   await view.tab('army')
   view.equipment.update(armyState([pikemen, null], { owned: false }))
@@ -201,12 +232,17 @@ it('renders the hire army in French and queues one henchman action per revision'
   await view.tab('worn')
   view.equipment.update(armyState([pikemen], { henchman }))
   await view.tab('henchman')
+
   const action = () => view.player.findButton(henchmanAction)
+
   expect(action()).not.toBeNull()
+
   await view.player.user.dblClick(action())
+
   expect(
     view.command.mock.calls.filter((call) => call[0] === 112),
   ).toHaveLength(1)
+
   view.equipment.update(
     armyState([pikemen], { henchman: { ...henchman, revision: 2 } }),
   )
@@ -214,11 +250,14 @@ it('renders the hire army in French and queues one henchman action per revision'
     armyState([pikemen], { id: 6, henchman: { ...henchman, revision: 2 } }),
   )
   view.equipment.update({ ...armyState([pikemen], { henchman }), turn: false })
+
   expect(action().disabled).toBe(true)
+
   await view.player.user.click(action())
   view.equipment.update(
     armyState([pikemen], { henchman, picked: { name: 'Banner' } }),
   )
+
   expect(view.player.button(tabNames.henchman).disabled).toBe(true)
 })
 
@@ -227,20 +266,28 @@ it('keeps a hireable hero’s artifacts read-only then uses the hired hero’s b
   const ring = { slot: 19, name: 'Ring', allowed: true }
   const hiredHero = { owned: true, backpack: [ring] }
   const hireableHero = { ...hiredHero, owned: false }
+
   const ringSlot = () => player.button(/Ring/u)
+
   const move = () => player.findButton(/^(?:Move|Pick up)/u)
+
   const hint = (text) => screen.queryByText(text)
+
   equipment.update(armyState([], hireableHero))
   await tab('backpack')
   await player.user.click(ringSlot())
+
   expect(hint('Select an item to read its effects.')).toBeTruthy()
   expect(move()).toBeNull()
   expect(command).not.toHaveBeenCalled()
 
   equipment.update(armyState([], hiredHero))
+
   expect(hint('Select an item to read its effects or move it.')).toBeTruthy()
   expect(move().disabled).toBe(false)
+
   await player.user.click(move())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(62, ring.slot)
 })
 
@@ -264,24 +311,37 @@ it.each([
       },
     }
     const initial = armyState([pikemen], hero)
+
     view.equipment.update(initial)
+
     const { player } = view
+
     const give = () => player.findButton(label)
+
     const giveBack = () => player.button(returnBanner)
+
     await view.tab('henchman')
+
     expect(player.button(henchmanAction).disabled).toBe(true)
+
     await player.user.click(give())
+
     expect(view.command).toHaveBeenCalledExactlyOnceWith(112, 5, 6, -1, -1, 4)
     expect(give().disabled).toBe(true)
 
     const waiting = structuredClone(initial)
+
     waiting.heroWindow.mana = 7
     view.equipment.update(waiting)
+
     expect(give().disabled).toBe(true)
+
     await player.user.click(give())
+
     expect(view.command).toHaveBeenCalledOnce()
 
     const accepted = structuredClone(waiting)
+
     accepted.heroWindow.picked = null
     accepted.heroWindow.henchman = {
       ...hero.henchman,
@@ -291,9 +351,12 @@ it.each([
       canReturnBanner: true,
     }
     view.equipment.update(accepted)
+
     expect(give()).toBeNull()
     expect(giveBack().disabled).toBe(false)
+
     await player.user.click(giveBack())
+
     expect(view.command).toHaveBeenNthCalledWith(2, 112, 5, 5, -1, -1, 5)
   },
 )

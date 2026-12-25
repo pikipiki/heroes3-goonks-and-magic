@@ -8,7 +8,9 @@ import { validateCandidateImports } from '../../tools/migration-harness/import-g
 const compiler = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
+
 const hash = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
+
 const source = 'src/base.mjs'
 const destination = 'src/base.mts'
 const paths = [source, 'src/peer.mjs', 'shared/types.ts', 'outside.mjs']
@@ -49,6 +51,7 @@ function rejected(text, before = original, allow = [], tracked = paths) {
 
 test('preserves baseline runtime, allows exact approved declaration type imports', () => {
   const text = `${original}\nimport type { Label } from "pkg/types"; export type T = Label;`
+
   assert.deepEqual(
     validate(text, original, [permission('type', 'pkg/types')]),
     [{ path: destination, sha256: hash(text), imports: 2 }],
@@ -68,6 +71,7 @@ test('classifies side effects, export from, import types and dynamic imports', (
   const baseline =
     'import "pkg"; export {value} from "pkg/peer"; const item = import("./peer.mjs");'
   const text = `${baseline}\nexport type { Label } from "pkg/types"; type Ref = typeof import("pkg/peer");`
+
   assert.equal(
     validate(text, baseline, [permission('type', 'pkg/types')])[0].imports,
     5,
@@ -99,15 +103,18 @@ test('checks import type references in JavaScript JSDoc', () => {
       },
     ],
   }
+
   assert.equal(
     validateCandidateImports(compiler, policy, [
       { path: source, text: baseline },
     ])[0].imports,
     1,
   )
+
   const newer =
     baseline +
     '\n/** @type {import("unreviewed").Value} */\nexport const another = 2;'
+
   assert.throws(
     () =>
       validateCandidateImports(compiler, policy, [
@@ -136,6 +143,7 @@ test('blocks unknown, ambiguous, escaping and non-repository imports', () => {
       permission('static', specifier),
     ])
   }
+
   rejected(
     `${original}\nimport "./peer.mjs";`,
     original,
@@ -181,7 +189,9 @@ test('rejects loader syntax, indirect loader references and nonliteral dynamic i
     'const value = thing["constructor"]',
     'const value = a.constructor',
   ]
+
   for (const snippet of snippets) rejected(`${original}\n${snippet}`)
+
   rejected(`${original}\nimport "node:module";`, original, [
     permission('static', 'node:module'),
   ])
@@ -193,6 +203,7 @@ test('rejects loader syntax, indirect loader references and nonliteral dynamic i
 
 test('checks exact output paths, trusted baseline bytes and new-file policy', () => {
   const manifest = configuration()
+
   assert.throws(
     () =>
       validateCandidateImports(compiler, manifest, [
@@ -208,6 +219,7 @@ test('checks exact output paths, trusted baseline bytes and new-file policy', ()
       ]),
     /duplicate/,
   )
+
   for (const path of [
     '../src/a.ts',
     '/tmp/x.ts',
@@ -221,6 +233,7 @@ test('checks exact output paths, trusted baseline bytes and new-file policy', ()
       validateCandidateImports(compiler, manifest, [{ path, text: original }]),
     )
   }
+
   assert.throws(
     () =>
       validateCandidateImports(
@@ -230,12 +243,15 @@ test('checks exact output paths, trusted baseline bytes and new-file policy', ()
       ),
     /case-colliding/,
   )
+
   const changed = configuration()
+
   changed.writes[0].baseline.sha256 = 'a'.repeat(64)
   assert.throws(
     () => validateCandidateImports(compiler, changed, candidate(original)),
     /unbound/,
   )
+
   const fresh = {
     tracked: paths,
     writes: [
@@ -246,6 +262,7 @@ test('checks exact output paths, trusted baseline bytes and new-file policy', ()
       },
     ],
   }
+
   assert.equal(
     validateCandidateImports(compiler, fresh, [
       { path: 'src/new.ts', text: original },
@@ -275,6 +292,7 @@ test('rejects baseline relative resolution changes during moves', () => {
       },
     ],
   }
+
   assert.throws(
     () =>
       validateCandidateImports(compiler, policy, [

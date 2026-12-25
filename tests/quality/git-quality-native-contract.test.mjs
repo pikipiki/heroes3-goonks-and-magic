@@ -15,11 +15,13 @@ const additional = [
 test('Git quality ratchet on an isolated Git repository and real ESLint diagnostics', () => {
   fixture((root) => {
     for (const path of [target, ...additional]) copy(root, path)
+
     symlinkSync(
       join(checkout, 'tests/quality/node_modules'),
       join(root, 'node_modules'),
       'dir',
     )
+
     const result = cli(
       root,
       target,
@@ -28,6 +30,7 @@ test('Git quality ratchet on an isolated Git repository and real ESLint diagnost
       join(root, target),
       additional,
     )
+
     expect(result.status, result.stderr || result.stdout).toBe(0)
     expect(result.stdout).toContain('# pass 1')
   })

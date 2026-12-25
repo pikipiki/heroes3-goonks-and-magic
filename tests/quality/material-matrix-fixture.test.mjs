@@ -6,6 +6,7 @@ import {
 
 const fixtureUrl = 'http://fixture.example.test/matrix'
 const navigationOptions = { waitUntil: 'domcontentloaded' }
+
 const contextLost = () =>
   new Error(
     'page.evaluate: Execution context was destroyed, most likely because of a navigation.',
@@ -13,6 +14,7 @@ const contextLost = () =>
 
 function fixturePage() {
   const waitFor = vi.fn().mockResolvedValue(undefined)
+
   return {
     page: {
       goto: vi.fn().mockResolvedValue(undefined),
@@ -25,7 +27,9 @@ function fixturePage() {
 
 it('keeps the normal navigation and explicit locale setup', async () => {
   const { page, waitFor } = fixturePage()
+
   await loadMatrixFixture(page, fixtureUrl, 'fr', navigationOptions)
+
   expect(page.goto).toHaveBeenCalledExactlyOnceWith(
     fixtureUrl,
     navigationOptions,
@@ -44,9 +48,11 @@ it('keeps the normal navigation and explicit locale setup', async () => {
 it('reloads a fresh fixture once when the locale evaluation loses its browser context', async () => {
   const { page, waitFor } = fixturePage()
   const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
   try {
     page.evaluate.mockRejectedValueOnce(contextLost())
     await loadMatrixFixture(page, fixtureUrl, 'en', navigationOptions)
+
     expect(page.goto.mock.calls).toEqual([
       [fixtureUrl, navigationOptions],
       [fixtureUrl, navigationOptions],
@@ -62,9 +68,12 @@ it('reloads a fresh fixture once when the locale evaluation loses its browser co
 it('fails the fixture if the second evaluation also loses its context', async () => {
   const { page } = fixturePage()
   const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
   try {
     const failure = contextLost()
+
     page.evaluate.mockRejectedValue(failure)
+
     await expect(loadMatrixFixture(page, fixtureUrl, 'en')).rejects.toBe(
       failure,
     )
@@ -80,7 +89,9 @@ it.each([
   'Unexpected thrown value',
 ])('propagates other evaluation failures without retrying', async (failure) => {
   const { page } = fixturePage()
+
   page.evaluate.mockRejectedValueOnce(failure)
+
   await expect(loadMatrixFixture(page, fixtureUrl, 'en')).rejects.toBe(failure)
   expect(page.goto).toHaveBeenCalledOnce()
 })
@@ -94,13 +105,17 @@ it('waits for the split checkbox ripple to be removed before capturing', async (
   const capture = finishMatrixTransitions(page, 'hero-army-split').then(
     captured,
   )
+
   await Promise.resolve()
+
   expect(captured).not.toHaveBeenCalled()
   expect(page.locator).toHaveBeenCalledExactlyOnceWith(
     '.hero-army-split-toggle .MuiTouchRipple-ripple',
   )
   expect(waitFor).toHaveBeenCalledExactlyOnceWith({ state: 'detached' })
+
   rippleFinished.resolve()
   await capture
+
   expect(captured).toHaveBeenCalledOnce()
 })

@@ -42,23 +42,30 @@ it('does not check alerts for a late creation while a saved game is resuming', a
       { endpoint: defaultPool, matchId: secondMatchId, token: legacyCode },
     ]),
   )
+
   const creation = Promise.withResolvers()
   const fetchMatch = vi.fn((url, options = {}) => {
     const target = new URL(url)
+
     if (target.pathname === '/hosted/matches') {
       return options.method === 'POST'
         ? creation.promise
         : Promise.resolve(jsonResponse(catalogue))
     }
+
     return target.searchParams.has('attempt')
       ? new Promise(() => {})
       : Promise.resolve(jsonResponse({}, 404))
   })
+
   vi.stubGlobal('fetch', fetchMatch)
   window.Module = createMockRuntime().runtime
+
   const { controller } = mountHosted({ language: 'en' })
+
   const press = (name) =>
     controller.activate(screen.getByRole('button', { name }))
+
   press('Create new game')
   await flushAsync()
   press('Create match and get code')
@@ -78,5 +85,6 @@ it('does not check alerts for a late creation while a saved game is resuming', a
   expect(
     fetchMatch.mock.calls.filter(([url]) => String(url).includes('alerts=1')),
   ).toEqual([])
+
   controller.dispose()
 })

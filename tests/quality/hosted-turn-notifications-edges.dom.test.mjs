@@ -30,6 +30,7 @@ afterEach(() => {
     disposeMaterialRoot(host, false)
     host.remove()
   }
+
   delete window.Module
   delete window.goonkGameMenuState
   vi.useRealTimers()
@@ -54,34 +55,47 @@ it.each([
         },
       ]),
     )
+
     let alertChecks = 0
     const fetchMock = vi.fn(async (url) => {
       if (!String(url).includes('alerts=1')) return jsonResponse({}, 404)
+
       alertChecks++
+
       return alertChecks === 1
         ? jsonResponse({ matchId: secondMatchId, alertsEnabled: true })
         : jsonResponse({ matchId, alertsEnabled: false })
     })
+
     vi.stubGlobal('fetch', fetchMock)
+
     const view = mountHosted({ language, requested: matchId })
+
     await flushAsync()
+
     const alerts = buttonByText(view.container, label)
+
     expect(alerts.hasAttribute('aria-checked')).toBe(false)
 
     expect(view.controller.activate(alerts)).toBe(true)
+
     await flushAsync()
+
     expect(alertChecks).toBe(2)
     expect(alerts.getAttribute('aria-checked')).toBe('false')
     expect(fetchMock.mock.calls.every(([, options]) => !options?.method)).toBe(
       true,
     )
+
     view.controller.dispose()
   },
 )
 
 it('keeps the previous occupancy when a refreshed summary does not match the saved match', async () => {
   const saved = [{ matchId, endpoint: defaultPool, token: shortCode }]
+
   localStorage.setItem(storageKey, JSON.stringify(saved))
+
   const responses = [
     { matchId, players: 2, connectedPlayers: 1 },
     { matchId: secondMatchId, players: 8, connectedPlayers: 7 },
@@ -98,50 +112,66 @@ it('keeps the previous occupancy when a refreshed summary does not match the sav
       ),
     ),
   )
+
   vi.stubGlobal('fetch', fetchMock)
+
   const { container, controller } = mountHosted({ requested: matchId })
 
   await flushAsync()
+
   expect(container.textContent).toContain('1/2 joueurs connectés')
+
   for (const invalidSummary of responses.slice(0, -1)) {
     await flushAsync(15000)
+
     expect(container.textContent).toContain('1/2 joueurs connectés')
     expect(container.textContent).not.toContain(
       `${invalidSummary.connectedPlayers}/${invalidSummary.players}`,
     )
   }
+
   await flushAsync(15000)
+
   expect(container.textContent).toContain('0/2 joueurs connectés')
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual(saved)
+
   controller.dispose()
 })
 
 it('handles connectHostedMatch socket-close, engine-ended, load-timeout and report rejection', async () => {
   localStorage.setItem(storageKey, '{corrupt')
+
   const limits = holdConnectionLimits()
   let attemptCount = 0
   const { runtime } = createMockRuntime((listeners) => {
     attemptCount++
+
     if (attemptCount === 1) {
       listeners.close?.()
       listeners.error?.()
+
       return
     }
+
     if (attemptCount === 2) {
       dispatchEngineState({ sessionState: 2, onlineGame: false })
       dispatchEngineState({ sessionState: 0, onlineGame: false })
+
       return
     }
+
     if (attemptCount === 3) {
       listeners.open?.()
     }
   })
+
   window.Module = runtime
   window.goonkGameMenuState = { native: { sessionState: 0 } }
   vi.stubGlobal(
     'fetch',
     vi.fn((url, init) => {
       if (init?.method === 'POST') return Promise.reject(new Error('report'))
+
       return Promise.resolve(
         jsonResponse({ matchId, name: 'Arena', players: 2, playable: true }),
       )
@@ -149,11 +179,15 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
   )
 
   const { container, controller } = mountHosted({ language: 'en' })
+
   controller.activate(buttonByText(container, 'Join with a code'))
+
   const joinBtn = buttonByText(container, 'Join game')
+
   await enterCode(container, shortCode)
   controller.activate(joinBtn)
   await flushAsync(400)
+
   expect(container.textContent).toContain('The game connection was interrupted')
 
   await enterCode(container, shortCode)
@@ -161,43 +195,59 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
   await flushAsync()
   limits.find((limit) => limit.duration === 90000).expire()
   await flushAsync(6500)
+
   expect(attemptCount).toBe(4)
+
   limits.findLast((limit) => limit.duration === 30000).expire()
   await flushAsync()
+
   expect(container.textContent).toContain('The game connection was interrupted')
 })
 
 it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and disconnect abort', async () => {
   const { runtime } = createMockRuntime()
+
   window.Module = runtime
+
   let callIndex = 0
+
   vi.stubGlobal(
     'fetch',
     vi.fn((url, init) => {
       callIndex++
+
       if (init?.method === 'POST' && String(url).includes('relay.example')) {
         return Promise.resolve(jsonResponse({ error: 'bad' }, 400))
       }
+
       if (callIndex === 1) return Promise.resolve(jsonResponse({}, 401))
+
       if (callIndex === 2) {
         return Promise.resolve(
           jsonResponse({ matchId: 'not-a-uuid', playable: true }),
         )
       }
+
       return Promise.resolve(jsonResponse({ poolStatus: 'starting' }, 200))
     }),
   )
 
   const { container, controller } = mountHosted({ language: 'en' })
+
   controller.activate(buttonByText(container, 'Join with a code'))
+
   const joinBtn = buttonByText(container, 'Join game')
+
   await enterCode(container, shortCode)
   controller.activate(joinBtn)
   await flushAsync(100)
+
   expect(container.textContent).toContain('Match unavailable')
 
   controller.activate(joinBtn)
+
   for (let step = 0; step < 62; step++) await flushAsync(1500)
+
   expect(container.textContent).toContain('taking too long to start')
 })
 
@@ -210,6 +260,7 @@ function makeNonJsonFetch() {
         json: () => Promise.reject(new Error('not-json')),
       })
     }
+
     if (String(url).includes('?preview=1')) {
       return Promise.resolve(
         jsonResponse({
@@ -221,6 +272,7 @@ function makeNonJsonFetch() {
         }),
       )
     }
+
     return Promise.resolve(jsonResponse({ enabled: false }))
   })
 }
@@ -238,7 +290,9 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
       },
     ]),
   )
+
   const { runtime } = createMockRuntime()
+
   window.Module = runtime
   vi.stubGlobal('navigator', {
     ...navigator,
@@ -250,18 +304,23 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
     language: 'en',
     requested: matchId,
   })
+
   await flushAsync(100)
 
   controller.activate(buttonByText(container, 'Copy my personal code'))
+
   expect(navigator.clipboard.writeText).toHaveBeenCalledExactlyOnceWith(
     shortCode,
   )
 
   const removeBtn = buttonByText(container, 'Delete game from server')
+
   expect(removeBtn.disabled).toBe(false)
+
   controller.activate(removeBtn)
   controller.activate(deletionDialog(container).confirm)
   await flushAsync(100)
+
   expect(container.textContent).toContain('could not be deleted')
 
   controller.back()
@@ -269,9 +328,12 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
   controller.activate(buttonByText(container, 'Create new game'))
   controller.back()
   controller.activate(buttonByText(container, 'Join with a code'))
+
   const joinBtn = buttonByText(container, 'Join game')
+
   await enterCode(container, 'WXYZ')
   controller.activate(joinBtn)
   await flushAsync(100)
+
   expect(container.textContent).toContain('Could not verify the code')
 })

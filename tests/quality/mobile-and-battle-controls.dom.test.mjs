@@ -31,10 +31,15 @@ function stubRect(node, rect) {
 
 it('protects battle control release, guards layout shift and suppresses compatibility clicks', async () => {
   const root = document.createElement('div')
+
   root.dataset.mode = 'battle'
+
   const nav = document.createElement('nav')
+
   nav.className = 'mobile-nav'
+
   const button = document.createElement('button')
+
   nav.append(button)
   root.append(nav)
   document.body.append(root)
@@ -55,59 +60,77 @@ it('protects battle control release, guards layout shift and suppresses compatib
   })
 
   document.elementFromPoint = (left) => (left <= 90 ? button : document.body)
+
   let clicked = 0
+
   button.addEventListener('click', () => {
     clicked += 1
   })
+
   const guard = protectBattleControls(root)
 
   const user = setupUser()
   const fingers = touchGestures(user, button)
   const outside = touchGestures(user, document.body)
+
   await fingers.press(30, 20)
   await outside.press(200, 200, 'TouchB')
   await fingers.release(30, 20, 'TouchB')
+
   expect(clicked).toBe(0)
+
   await fingers.release(30, 20)
+
   expect(clicked).toBe(1)
 
   expect(sendCompatibilityClick(button)).toBe(false)
   expect(clicked).toBe(1)
 
   const presses = vi.fn()
+
   window.addEventListener('pointerdown', presses, { capture: true })
   await fingers.press(30, 20)
   await fingers.press(30, 20, 'TouchB')
   window.removeEventListener('pointerdown', presses, { capture: true })
+
   const [, [secondPress]] = presses.mock.calls
+
   expect(secondPress.isPrimary).toBe(false)
   expect(secondPress.defaultPrevented).toBe(true)
+
   await fingers.release(30, 20)
   await fingers.release(30, 20, 'TouchB')
+
   expect(clicked).toBe(1)
 
   await user.pointer({ keys: '[MouseRight]', target: button })
+
   for (const interrupt of [interruptPointer, losePointerCapture]) {
     const contact = await fingers.press(30, 20)
+
     interrupt(button, contact + 1)
     interrupt(button, contact)
     await fingers.release(30, 20)
   }
+
   expect(clicked).toBe(1)
 
   await fingers.press(30, 20)
   root.dataset.sheet = 'army'
   await fingers.release(30, 20)
+
   expect(clicked).toBe(1)
 
   button.hasPointerCapture = vi.fn(() => false)
   await fingers.press(30, 20)
   await fingers.release(500, 20)
+
   expect(clicked).toBe(1)
 
   root.dataset.mode = 'map'
   await fingers.press(30, 20)
   guard.cancel()
+
   expect(document.head.lastElementChild.href).toMatch(/battle-controls\.css$/u)
 })
 
@@ -117,6 +140,7 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
     navigator: { userAgent: 'Desktop' },
     matchMedia: () => ({ matches: true }),
   }
+
   expect(isMobileLayout(desktopWin)).toBe(false)
   expect(isMobileLayout(desktopWin)).toBe(false)
 
@@ -125,6 +149,7 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
     navigator: { userAgent: 'Desktop' },
     matchMedia: () => ({ matches: false }),
   }
+
   expect(isMobileLayout(forcedWin)).toBe(true)
 
   const androidWin = {
@@ -132,6 +157,7 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
     navigator: { userAgent: 'Mozilla Android' },
     matchMedia: () => ({ matches: false }),
   }
+
   expect(isMobileLayout(androidWin)).toBe(true)
 
   const mediaWin = {
@@ -139,11 +165,14 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
     navigator: { userAgentData: { mobile: false } },
     matchMedia: () => ({ matches: true }),
   }
+
   expect(isMobileLayout(mediaWin)).toBe(true)
 
   window.goonkMobileActive = true
+
   const rawGetContext = vi.fn(() => ({}))
   const canvas = document.createElement('canvas')
+
   canvas.getContext = rawGetContext
   configureMobileSource(null, true)
   configureMobileSource(canvas, false)
@@ -151,6 +180,7 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
   configureMobileSource(canvas)
   canvas.getContext('webgl2', { alpha: false })
   canvas.getContext('2d', { alpha: true })
+
   expect(rawGetContext).toHaveBeenNthCalledWith(1, 'webgl2', {
     alpha: false,
     preserveDrawingBuffer: true,
@@ -162,34 +192,47 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
   const resizeSpy = vi.fn(() => {
     throw new Error('resize')
   })
+
   window.Module = { _vcmiOnCanvasResize: resizeSpy }
   changeCanvasContext(canvas, 'restored')
+
   expect(resizeSpy).toHaveBeenCalledTimes(1)
+
   delete window.Module
   changeCanvasContext(canvas, 'restored')
 
   const bareCanvas = { getContext: vi.fn() }
+
   configureMobileSource(bareCanvas, true)
   bareCanvas.getContext('webgl')
 
   let now = 0
   const sizer = createCanvasSizer({ clock: () => now, settleMs: 100 })
   const surface = { width: 0, height: 0 }
+
   expect(sizer.fit(surface, 200, 100)).toEqual({ x: 1, y: 1 })
   expect(surface).toEqual({ width: 200, height: 100 })
+
   now = 50
+
   expect(sizer.fit(surface, 300, 150, 2)).toEqual({
     x: 200 / 300,
     y: 100 / 150,
   })
+
   now = 200
   sizer.fit(surface, 300, 150, 2)
+
   expect(surface).toEqual({ width: 600, height: 300 })
+
   sizer.fit(surface, 300, 150, 2)
   sizer.release(surface)
+
   expect(surface).toEqual({ width: 0, height: 0 })
+
   sizer.release(surface)
 
   const defaultSizer = createCanvasSizer()
+
   defaultSizer.fit({ width: 0, height: 0 }, 100, 100)
 })

@@ -34,7 +34,9 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
   const { env, root, player } = await openGame({
     prepare: () => (localeSession.language = 'en'),
   })
+
   environment = env
+
   const royal = {
     id: 251,
     level: 7,
@@ -58,15 +60,22 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
     },
     environment,
   )
+
   expect(player.findButton('Dwelling required')).toBeNull()
+
   await player.press(/^How to unlock/u)
+
   expect(limits.map((limit) => limit.duration)).toEqual([320, 1600])
+
   for (const limit of limits) limit.expire()
+
   await vi.advanceTimersByTimeAsync(1_650)
 
   expect(root.dataset.sheet).toBe('build')
+
   const sheet = screen.getByRole('dialog')
   const project = playerControls(sheet)
+
   expect(sheet.dataset.buildingView).toBe('detail')
   expect(project.findButton(/^Build/u)).toBeNull()
   expect(project.findButton(/^Go to Adibou's Nest/u)).not.toBeNull()

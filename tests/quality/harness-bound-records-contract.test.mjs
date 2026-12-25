@@ -4,6 +4,7 @@ import { anonymousProof } from '../../tools/migration-harness/child-coverage-mer
 import { ignoredConfigAlias } from '../../tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs'
 
 const config = 'file:///tmp/fixture/repo/tests/quality/eslint.config.mjs'
+
 const bound = (base) => base === config
 
 function functionRecord(functionName, startOffset, endOffset) {
@@ -13,6 +14,7 @@ function functionRecord(functionName, startOffset, endOffset) {
     ranges: [{ startOffset, endOffset, count: 1 }],
   }
 }
+
 function scriptRecord(scriptId) {
   return {
     scriptId,
@@ -24,6 +26,7 @@ function scriptRecord(scriptId) {
     ],
   }
 }
+
 function hashRecord(script) {
   return createHash('sha256').update(JSON.stringify(script)).digest('hex')
 }
@@ -32,6 +35,7 @@ test('only an exact bound configuration mtime alias is accepted', () => {
   expect(ignoredConfigAlias(`${config}?mtime=1797790417272`, bound)).toBe(
     config,
   )
+
   const invalid = [
     config,
     `${config}?mtime=1&x=2`,
@@ -41,13 +45,16 @@ test('only an exact bound configuration mtime alias is accepted', () => {
     `${config.replace('eslint.config', 'check-staged-lint')}?mtime=1`,
     `${config.replace('/repo/', '/repo/../repo/')}?mtime=1`,
   ]
+
   for (const url of invalid) expect(ignoredConfigAlias(url, bound)).toBeNull()
+
   expect(ignoredConfigAlias(`${config}?mtime=1`, () => false)).toBeNull()
 })
 
 test('two distinct synthetic anonymous records emit ordered integrity evidence, never counters', () => {
   const first = scriptRecord('12')
   const second = scriptRecord('13')
+
   expect(anonymousProof([second, first], true)).toEqual([
     { scriptId: '12', sha256: hashRecord(first) },
     { scriptId: '13', sha256: hashRecord(second) },
@@ -63,7 +70,9 @@ test('two distinct synthetic anonymous records emit ordered integrity evidence, 
 
 test('anonymous records outside the exact bound shape are rejected', () => {
   const script = scriptRecord('12')
+
   expect(() => anonymousProof([script], false)).toThrow('outside bound lint')
+
   const invalid = [
     [script, script],
     [{ ...script, scriptId: 12 }],
@@ -81,8 +90,10 @@ test('anonymous records outside the exact bound shape are rejected', () => {
       },
     ],
   ]
+
   for (const records of invalid)
     expect(() => anonymousProof(records, true)).toThrow('unexpected anonymous')
+
   expect(() =>
     anonymousProof(
       [

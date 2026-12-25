@@ -40,6 +40,7 @@ function deletableMatchPreview(identifier) {
 it('preserves both saved games while deletion is retried and removes only the acknowledged game', async () => {
   simulateClock()
   installDomStubs()
+
   const requested = {
     endpoint: defaultPool,
     matchId,
@@ -53,21 +54,26 @@ it('preserves both saved games while deletion is retried and removes only the ac
     token: 'WXYZ1234ABCD',
     name: 'Moonrise',
   }
+
   localStorage.setItem(storageKey, JSON.stringify([requested, retained]))
+
   const acknowledgement = Promise.withResolvers()
   const deletion = vi
     .fn()
     .mockResolvedValueOnce(jsonResponse({}, 503))
     .mockReturnValueOnce(acknowledgement.promise)
+
   vi.stubGlobal(
     'fetch',
     vi.fn((url, options) => {
       if (options.method === 'DELETE')
         return deletion(String(url), options.headers)
+
       const identifier =
         options.headers.Authorization === `Bearer ${retained.token}`
           ? secondMatchId
           : matchId
+
       return Promise.resolve(
         String(url).includes('preview=1')
           ? deletableMatchPreview(identifier)
@@ -78,23 +84,33 @@ it('preserves both saved games while deletion is retried and removes only the ac
 
   const limits = controlNetworkLimits()
   const view = mountHosted({ language: 'en', requested: matchId })
+
   try {
     await flushAsync()
+
     const savedGames = () => JSON.parse(localStorage.getItem(storageKey))
+
     const remove = buttonByText(view.container, 'Delete game from server')
     const { dialog, confirm, cancel } = deletionDialog(view.container)
+
     expect(remove.disabled).toBe(false)
+
     view.controller.activate(remove)
+
     expect(requestDialogCancel(dialog)).toBe(true)
+
     view.controller.activate(confirm)
     await flushAsync()
+
     expect(deletion).toHaveBeenCalledTimes(1)
     expect(dialog.getAttribute('aria-busy')).toBe('true')
     expect(confirm.disabled).toBe(true)
     expect(cancel.disabled).toBe(true)
+
     view.controller.activate(remove)
     view.controller.activate(cancel)
     view.controller.activate(confirm)
+
     expect(deletion).toHaveBeenCalledTimes(1)
     expect(requestDialogCancel(dialog)).toBe(false)
     expect(dialog.open).toBe(true)
@@ -102,12 +118,14 @@ it('preserves both saved games while deletion is retried and removes only the ac
 
     await reachLimit(limits, 750)
     await flushAsync()
+
     expect(deletion).toHaveBeenCalledTimes(2)
     expect(deletion.mock.calls[0]).toEqual(deletion.mock.calls[1])
     expect(savedGames()).toEqual([requested, retained])
 
     acknowledgement.resolve(jsonResponse({ error: 'match-not-found' }, 404))
     await flushAsync()
+
     expect(dialog.open).toBe(false)
     expect(savedGames()).toEqual([retained])
     expect(view.container.textContent).toContain('Moonrise')
@@ -120,6 +138,7 @@ it('preserves both saved games while deletion is retried and removes only the ac
 it('removes the saved code after a late deletion receipt without updating the detached menu', async () => {
   simulateClock()
   installDomStubs()
+
   const savedGame = {
     endpoint: defaultPool,
     matchId,
@@ -127,26 +146,35 @@ it('removes the saved code after a late deletion receipt without updating the de
     name: 'Sunrise',
     players: 2,
   }
+
   localStorage.setItem(storageKey, JSON.stringify([savedGame]))
+
   const acknowledgement = Promise.withResolvers()
   const requests = vi.fn((url, options) => {
     if (options.method === 'DELETE') return acknowledgement.promise
+
     return Promise.resolve(
       String(url).includes('preview=1')
         ? deletableMatchPreview(matchId)
         : jsonResponse({ matchId, alertsEnabled: false }),
     )
   })
+
   vi.stubGlobal('fetch', requests)
 
   const view = mountHosted({ language: 'en', requested: matchId })
+
   try {
     await flushAsync()
+
     const remove = buttonByText(view.container, 'Delete game from server')
     const { confirm } = deletionDialog(view.container)
+
     expect(remove.disabled).toBe(false)
+
     view.controller.activate(remove)
     view.controller.activate(confirm)
+
     expect(confirm.disabled).toBe(true)
     expect(requests.mock.calls.at(-1)[1].method).toBe('DELETE')
     expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([savedGame])

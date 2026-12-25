@@ -10,6 +10,7 @@ const compiler = createRequire(
 
 test('rejects a parser-produced tree that exceeds the AST node budget', () => {
   const source = ';'.repeat(200002)
+
   assert.throws(
     () => scanImports(compiler, 'src/example.ts', source),
     /AST bound exceeded/,

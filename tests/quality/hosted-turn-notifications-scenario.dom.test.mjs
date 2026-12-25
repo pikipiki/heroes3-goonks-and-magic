@@ -46,6 +46,7 @@ async function prepareScenario() {
   const readiness = Promise.withResolvers()
   const fetchMock = vi.fn((_url, options) => {
     if (options.method === 'POST') return readiness.promise
+
     return Promise.resolve(
       jsonResponse({
         matchId,
@@ -55,26 +56,37 @@ async function prepareScenario() {
       }),
     )
   })
+
   vi.stubGlobal('fetch', fetchMock)
+
   const { runtime } = createMockRuntime()
+
   window.Module = runtime
+
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
+
   controller.activate(buttonByText(container, 'Join with a code'))
+
   const scenarioSelect = () => findScenarioSelect(container)
+
   expect(scenarioSelect()).toBeNull()
   expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
+
   await enterCode(container, legacyCode)
   controller.activate(joinControl(container))
   await flushAsync()
 
   const start = buttonByText(container, 'Start with this scenario')
+
   expect(scenarioSelect().value).toBe(scenario.id)
   expect(container.textContent).toContain(
     'Choose the map for the server to start.',
   )
   expect(start.disabled).toBe(false)
+
   controller.activate(start)
   await flushAsync()
+
   expect(start.disabled).toBe(true)
   expect(fetchMock).toHaveBeenLastCalledWith(
     defaultEndpoint,
@@ -111,7 +123,9 @@ it.each([
       onJoining,
     } = await prepareScenario()
     const status = start.nextElementSibling
+
     expect(status.getAttribute('role')).toBe('status')
+
     vi.spyOn(container, 'getBoundingClientRect').mockReturnValue(
       new DOMRect(0, 0, 320, 280),
     )
@@ -120,6 +134,7 @@ it.each([
     )
     readiness.resolve(jsonResponse({}, 202))
     await flushAsync()
+
     expect(container.scrollTop).toBe(expectedScroll)
     expect(start.isConnected).toBe(false)
     expect(scenarioSelect()).toBeNull()
@@ -131,12 +146,17 @@ it.each([
 
     controller.activate(joinControl(container))
     await flushAsync()
+
     const nextStart = buttonByText(container, 'Start with this scenario')
+
     expect(nextStart.isConnected).toBe(true)
     expect(nextStart).not.toBe(start)
+
     await enterCode(container, '')
+
     expect(scenarioSelect()).toBeNull()
     expect(nextStart.isConnected).toBe(false)
+
     controller.dispose()
   },
 )
@@ -160,26 +180,32 @@ it.each([
     .spyOn(status, 'getBoundingClientRect')
     .mockReturnValue(new DOMRect(0, 290, 320, 40))
   const frames = []
+
   vi.stubGlobal('requestAnimationFrame', (callback) => frames.push(callback))
 
   menu.readiness.resolve(jsonResponse({}, 202))
   await flushAsync()
+
   expect(status.textContent).toContain('The server is starting the scenario.')
   expect(frames.length).toBeGreaterThan(0)
+
   await invalidateReceipt(menu)
   viewBounds.mockClear()
   receiptBounds.mockClear()
+
   for (const frame of frames.splice(0)) frame(performance.now())
 
   expect(menu.container.scrollTop).toBe(0)
   expect(viewBounds).not.toHaveBeenCalled()
   expect(receiptBounds).not.toHaveBeenCalled()
+
   menu.controller.dispose()
 })
 
 it('refreshes the available scenarios and starts the new selection only once', async () => {
   const firstScenario = { id: 'scenario-one', name: 'The King and Queen' }
   const replacement = { id: 'scenario-two', name: 'A New Beginning' }
+
   const scenariosFor = (scenario) =>
     jsonResponse({
       matchId,
@@ -187,27 +213,38 @@ it('refreshes the available scenarios and starts the new selection only once', a
       scenarioStatus: 'choose',
       scenarios: [scenario],
     })
+
   const launch = Promise.withResolvers()
   const fetchMatch = vi
     .fn()
     .mockResolvedValueOnce(scenariosFor(firstScenario))
     .mockResolvedValueOnce(scenariosFor(replacement))
     .mockReturnValueOnce(launch.promise)
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { runtime } = createMockRuntime()
+
   window.Module = runtime
+
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
+
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, legacyCode)
+
   const join = joinControl(container)
+
   controller.activate(join)
   await flushAsync()
 
   const start = buttonByText(container, 'Start with this scenario')
   const select = findScenarioSelect(container)
+
   expect(select.value).toBe(firstScenario.id)
+
   controller.activate(join)
   await flushAsync()
+
   expect(findScenarioSelect(container)).toBe(select)
   expect([...select.options].map((option) => option.value)).toEqual([
     replacement.id,
@@ -217,6 +254,7 @@ it('refreshes the available scenarios and starts the new selection only once', a
   controller.activate(start)
   controller.activate(start)
   await flushAsync()
+
   expect(fetchMatch).toHaveBeenCalledTimes(3)
   expect(fetchMatch).toHaveBeenLastCalledWith(
     defaultEndpoint,
@@ -225,38 +263,49 @@ it('refreshes the available scenarios and starts the new selection only once', a
       body: JSON.stringify({ scenario: replacement.id }),
     }),
   )
+
   launch.resolve(jsonResponse({}, 202))
   await flushAsync()
+
   expect(start.isConnected).toBe(false)
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()
+
   controller.dispose()
 })
 
 it('starts the requested scenario using the saved seat and its relay', async () => {
   const scenario = { id: 'scenario-one', name: 'The King and Queen' }
+
   localStorage.setItem(
     storageKey,
     JSON.stringify({ endpoint: defaultPool, matchId, token: shortCode }),
   )
+
   const scenarioRequests = []
   const fetchMatch = vi.fn(async (url, options) => {
     const request = new URL(url)
+
     if (request.searchParams.has('preview')) {
       return jsonResponse({ matchId, players: 2, connectedPlayers: 0 })
     }
+
     if (request.searchParams.has('alerts')) {
       return jsonResponse({ matchId, alertsEnabled: false })
     }
+
     if (options.method === 'POST' && options.body) {
       scenarioRequests.push({
         endpoint: request.href,
         authorization: options.headers.Authorization,
         input: JSON.parse(options.body),
       })
+
       return jsonResponse({}, 202)
     }
+
     if (options.method === 'POST') return jsonResponse({})
+
     return jsonResponse({
       matchId,
       playable: false,
@@ -264,9 +313,13 @@ it('starts the requested scenario using the saved seat and its relay', async () 
       scenarios: [scenario],
     })
   })
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { runtime } = createMockRuntime()
+
   window.Module = runtime
+
   const { container, controller, onJoining } = mountHosted({
     language: 'en',
     requested: matchId,
@@ -275,14 +328,18 @@ it('starts the requested scenario using the saved seat and its relay', async () 
   try {
     controller.activate(buttonByText(container, 'Resume match'))
     await flushAsync()
+
     expect(screen.queryByLabelText('Invitation code')).toBeNull()
+
     const start = buttonByText(container, 'Start with this scenario')
+
     expect(findScenarioSelect(container).value).toBe(scenario.id)
     expect(start.isConnected).toBe(true)
     expect(start.disabled).toBe(false)
 
     controller.activate(start)
     await flushAsync()
+
     expect(start.isConnected).toBe(false)
     expect(scenarioRequests).toEqual([
       {
@@ -299,7 +356,9 @@ it('starts the requested scenario using the saved seat and its relay', async () 
 
     controller.activate(buttonByText(container, 'Resume match'))
     await flushAsync()
+
     const nextStart = buttonByText(container, 'Start with this scenario')
+
     expect(nextStart.disabled).toBe(false)
     expect(controller.back()).toBe(true)
     expect(nextStart.isConnected).toBe(false)

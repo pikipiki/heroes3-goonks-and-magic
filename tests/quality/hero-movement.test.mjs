@@ -31,6 +31,7 @@ describe('heroMovementSummary', () => {
       heroHasSpellbook: false,
       turn: true,
     }, 'fr');
+
     expect(soloFallback).toContain('data-hero-solo="true"');
     expect(soloFallback).toContain('Sandro &lt;Necro&gt;');
     expect(soloFallback).toContain('is-active is-exhausted');
@@ -41,6 +42,7 @@ describe('heroMovementSummary', () => {
       turn: true,
       heroes: [{index: 3, name: 'Gem', movement: 1500}, {name: 'Solmyr', movement: 1500}],
     });
+
     expect(rested).toContain('data-hero-row="3" data-movement-band="high"');
     expect(rested).toContain('data-hero-row="1" data-movement-band="high"');
 
@@ -53,6 +55,7 @@ describe('heroMovementSummary', () => {
         {id: 3, name: 'Solmyr', movement: 500, mana: 40, manaLimit: 80, hasSpellbook: true},
       ],
     }, 'en');
+
     expect(fullMulti).toContain('data-hero-solo="false"');
     expect(fullMulti).toContain('data-hero-index="4"');
     expect(fullMulti).toContain('— MP');

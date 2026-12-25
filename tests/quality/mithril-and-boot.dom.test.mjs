@@ -102,6 +102,7 @@ const sampleMithrilData = {
 
 it('renders mithril offers across locales', () => {
   localeSession.language = 'en'
+
   expect(renderMithrilOffers({})).toContain('0 Mithril')
   expect(
     renderMithrilOffers({
@@ -111,20 +112,25 @@ it('renders mithril offers across locales', () => {
       ],
     }),
   ).toContain('Enhance')
+
   const enHtml = renderMithrilOffers(sampleMithrilData, {
     canAct: true,
     selectedTerrains: { 4: 0 },
   })
+
   expect(enHtml).toContain('Before income handicap')
   expect(enHtml).toContain('days remaining')
   expect(enHtml).toContain('Enhanced')
 
   localeSession.language = 'fr'
+
   expect(renderMithrilOffers({})).toContain('Aucun site')
+
   const frHtml = renderMithrilOffers(sampleMithrilData, {
     canAct: true,
     selectedTerrains: { 4: 2 },
   })
+
   expect(frHtml).toContain('Brouillard maléfique')
 })
 
@@ -133,9 +139,11 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
 
   const root = document.createElement('div')
   const tools = document.createElement('div')
+
   tools.className = 'scene-tools'
   root.append(tools)
   document.body.append(root)
+
   const commands = []
   const mithril = createMithrilEnhancements({
     root,
@@ -148,10 +156,15 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     mithrilEnabled: true,
     mithril: sampleMithrilData,
   })
+
   expect(mithril.active).toBe(false)
+
   const openBtn = screen.getByText('Mithril')
+
   await userEvent.click(openBtn)
+
   expect(mithril.active).toBe(true)
+
   mithril.update({
     mode: 'map',
     turn: true,
@@ -167,37 +180,52 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
 
   const panel = screen.getByRole('dialog')
   const offers = within(panel)
+
   const pricesButton = () => offers.getByRole('button', { name: 'Price table' })
+
   const buy = (site) =>
     within(
       offers.getByRole('heading', { name: site }).closest('article'),
     ).getByRole('button', { name: /^Améliorer/u })
+
   expect(offers.queryByText('Mine: 1')).toBeNull()
+
   await userEvent.click(pricesButton())
+
   expect(offers.getByText('Mine: 1')).toBeTruthy()
+
   await userEvent.click(pricesButton())
+
   expect(offers.queryByText('Mine: 1')).toBeNull()
+
   await userEvent.click(
     offers.getByRole('combobox', { name: 'Terrain de siège' }),
   )
   await userEvent.click(
     await screen.findByRole('option', { name: /^Brouillard maléfique/u }),
   )
+
   expect(offers.getByRole('button', { name: /4 Mithril$/u })).toBeTruthy()
+
   await editUnrelatedField(userEvent.setup(), panel)
 
   await userEvent.click(buy(/Gold Mine/u))
+
   expect(commands.at(-1)).toEqual([1200, 1, 0, 1])
+
   mithril.update({
     mode: 'map',
     turn: true,
     mithrilEnabled: true,
     mithril: { ...sampleMithrilData, revision: 2 },
   })
+
   expect(mithril.active).toBe(true)
 
   await userEvent.click(buy(/Monolith/u))
+
   expect(commands.at(-1)).toEqual([1200, 6, 0, 2])
+
   await userEvent.click(offers.getByRole('heading', { level: 2 }))
   mithril.update({
     mode: 'map',
@@ -205,23 +233,30 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     mithrilEnabled: true,
     mithril: { ...sampleMithrilData, revision: 3 },
   })
+
   expect(mithril.active).toBe(false)
 })
 
 it('handles mithril fallback display mode and town exit closure', async () => {
   localeSession.language = 'en'
+
   const root = document.createElement('div')
   const tools = document.createElement('div')
+
   tools.className = 'scene-tools'
   root.append(tools)
   document.body.append(root)
+
   const commands = []
   const mithril = createMithrilEnhancements({
     root,
     command: (...args) => commands.push(args),
   })
+
   mithril.update({ mode: 'map', turn: true, mithrilEnabled: true })
+
   const openBtn = screen.getByText('Mithril')
+
   await userEvent.click(openBtn)
   mithril.update({
     mode: 'map',
@@ -234,11 +269,15 @@ it('handles mithril fallback display mode and town exit closure', async () => {
       ],
     },
   })
+
   const panel = screen.getByRole('dialog')
   const noRevBuy = within(panel).getByRole('button', { name: /^Enhance/u })
+
   noRevBuy.dataset.mithrilBuy = '999'
   await userEvent.click(noRevBuy)
+
   expect(commands.at(-1)).toEqual([1200, 999, 0, 0])
+
   mithril.update({
     mode: 'map',
     turn: true,
@@ -252,6 +291,7 @@ it('handles mithril fallback display mode and town exit closure', async () => {
     mithril: { offers: [] },
   })
   await userEvent.click(within(panel).getByRole('button', { name: 'Close' }))
+
   expect(mithril.active).toBe(false)
 
   await userEvent.click(openBtn)
@@ -261,6 +301,7 @@ it('handles mithril fallback display mode and town exit closure', async () => {
     mithrilEnabled: true,
     mithril: sampleMithrilData,
   })
+
   expect(mithril.active).toBe(false)
   expect(panel.isConnected).toBe(false)
   expect(openBtn.isConnected).toBe(false)
@@ -276,7 +317,10 @@ it('imports mithril-enhancements safely when document is unavailable', async () 
     renderMarkup: vi.fn(),
   }))
   vi.stubGlobal('document', undefined)
+
   const noDocMithril = await import('../../web/mithril-enhancements.mjs')
+
   expect(typeof noDocMithril.renderMithrilOffers).toBe('function')
+
   vi.doUnmock('../../web/ui/material-components.mjs')
 })

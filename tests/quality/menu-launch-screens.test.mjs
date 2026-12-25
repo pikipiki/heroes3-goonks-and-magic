@@ -16,10 +16,15 @@ it.each([
   (launchAction, mode) => {
     const launch = createMenuLaunch()
     const previous = connecting(launchAction)
+
     launch.observe(previous)
+
     const arrivals = finishLaunch(previous, { mode })
+
     expect(arrivals).toHaveLength(1)
+
     for (const state of arrivals) launch.observe(state)
+
     expect(launch.pending).toBeNull()
   },
 )
@@ -40,13 +45,17 @@ it('refuses a connection whose destination the engine never publishes', () => {
 
 it('lets the matrix page publish the missing screen before the requested one', () => {
   vi.stubGlobal('window', new EventTarget())
+
   const shown = []
   const [, script] = /<script>(.*?)<\/script>/su.exec(fixtureMarkup(false))
+
   runInNewContext(script, { window, CustomEvent })
   window.addEventListener('goonk-state', ({ detail }) =>
     shown.push(detail.mode),
   )
+
   for (const detail of [connecting(20), { mode: 'load' }, { mode: 'campaign' }])
     sendState(detail)
+
   expect(shown).toEqual(['connecting', 'lobby', 'load', 'campaign'])
 })

@@ -78,13 +78,16 @@ function createOccupancyFetchMock() {
     jsonResponse({}, 500),
     jsonResponse({}, 401),
   ]
+
   return vi.fn((url) => {
     if (String(url).includes('preview=1')) {
       const preview = previews[previewCalls++] ?? jsonResponse({}, 401)
+
       return preview instanceof Error
         ? Promise.reject(preview)
         : Promise.resolve(preview)
     }
+
     return Promise.resolve(jsonResponse({ matchId, alertsEnabled: true }))
   })
 }
@@ -93,6 +96,7 @@ it.each(Object.keys(presenceLabels))(
   'keeps saved seats when presence is unavailable (%s)',
   async (language) => {
     const labels = presenceLabels[language]
+
     localStorage.setItem(
       storageKey,
       JSON.stringify([
@@ -115,15 +119,19 @@ it.each(Object.keys(presenceLabels))(
     vi.stubGlobal('fetch', createOccupancyFetchMock())
 
     const view = mountHosted({ requested: matchId, language })
+
     await flushAsync()
+
     expect(view.container.textContent).toContain(`1/4 ${labels.connected}`)
     expect(view.container.textContent).toContain(labels.computers)
 
     await flushAsync(15000)
+
     expect(view.container.textContent).toContain(labels.hostOnly)
     expect(view.container.textContent).toContain(`0/4 ${labels.connected}`)
 
     await flushAsync(15000)
+
     expect(view.container.textContent).not.toContain(`0/4 ${labels.connected}`)
     expect(JSON.parse(localStorage.getItem(storageKey))).toHaveLength(2)
 
@@ -133,12 +141,17 @@ it.each(Object.keys(presenceLabels))(
         name: language === 'fr' ? 'Mes parties' : 'My games',
       }),
     ).toBeTruthy()
+
     await flushAsync()
+
     expect(view.container.textContent).toContain(labels.unavailable)
 
     const savedButton = savedGameButton(view.container, matchId)
+
     expect(view.controller.activate(savedButton)).toBe(true)
+
     await flushAsync()
+
     expect(
       screen.getByRole('heading', {
         name: language === 'fr' ? 'Mes parties' : 'My games',
@@ -146,14 +159,19 @@ it.each(Object.keys(presenceLabels))(
     ).toBeTruthy()
 
     const legacyButton = savedGameButton(view.container, secondMatchId)
+
     view.controller.activate(legacyButton)
     await flushAsync()
+
     const forgetButton = buttonByText(view.container, labels.forget)
+
     view.controller.activate(forgetButton)
+
     expect(view.container.textContent).toContain(labels.removed)
 
     expect(view.controller.back()).toBe(true)
     expect(view.controller.back()).toBe(false)
+
     view.controller.dispose()
   },
 )
@@ -176,35 +194,48 @@ it('keeps the active game’s alert state when a previous game responds late', a
       },
     ]),
   )
+
   const previousStatus = Promise.withResolvers()
   const fetchMock = vi.fn((url) => {
     const request = new URL(url)
+
     if (request.searchParams.get('alerts') !== '1') {
       return Promise.resolve(jsonResponse({}, 404))
     }
+
     return request.hostname === new URL(defaultEndpoint).hostname
       ? previousStatus.promise
       : Promise.resolve(
           jsonResponse({ matchId: secondMatchId, alertsEnabled: false }),
         )
   })
+
   vi.stubGlobal('fetch', fetchMock)
 
   const view = mountHosted({ language: 'en', requested: matchId })
+
   await flushAsync()
+
   const alerts = buttonByText(view.container, 'Turn alerts')
+
   expect(alerts.hasAttribute('aria-checked')).toBe(false)
   expect(view.controller.back()).toBe(true)
+
   const secondGame = savedGameButton(view.container, secondMatchId)
+
   expect(view.controller.activate(secondGame)).toBe(true)
+
   await flushAsync()
+
   expect(alerts.getAttribute('aria-checked')).toBe('false')
 
   previousStatus.resolve(jsonResponse({ matchId, alertsEnabled: true }))
   await flushAsync()
+
   expect(alerts.getAttribute('aria-checked')).toBe('false')
   expect(screen.queryByRole('heading', { name: 'My games' })).toBeNull()
   expect(view.container.textContent).toContain('Second game')
+
   view.controller.dispose()
 })
 
@@ -253,7 +284,9 @@ async function verifyServerDeletion({
     token: shortCode,
     players: 2,
   }
+
   localStorage.setItem(storageKey, JSON.stringify(savedSeat))
+
   const deleteResponses = [
     () => Promise.resolve(jsonResponse({ error: 'players-connected' }, 409)),
     () => Promise.resolve(jsonResponse({}, 403)),
@@ -266,6 +299,7 @@ async function verifyServerDeletion({
     if (options.method === 'DELETE') {
       return deleteResponses[deleteIndex++]()
     }
+
     if (String(url).includes('preview=1')) {
       return Promise.resolve(
         jsonResponse({
@@ -278,17 +312,23 @@ async function verifyServerDeletion({
         }),
       )
     }
+
     return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
   })
+
   vi.stubGlobal('fetch', fetchMock)
 
   const view = mountHosted({ language, requested: matchId })
+
   await flushAsync()
+
   expect(view.container.textContent).toContain(presence)
 
   const removeButton = buttonByText(view.container, remove)
+
   expect(removeButton).toBeTruthy()
   expect(removeButton.disabled).toBe(false)
+
   const {
     dialog,
     cancel: cancelButton,
@@ -296,23 +336,32 @@ async function verifyServerDeletion({
   } = deletionDialog(view.container)
 
   view.controller.activate(removeButton)
+
   expect(dialog.hasAttribute('open')).toBe(true)
+
   view.controller.activate(cancelButton)
+
   expect(dialog.hasAttribute('open')).toBe(false)
 
   for (const [index, expected] of outcomes.entries()) {
     view.controller.activate(removeButton)
     view.controller.activate(confirmButton)
     view.controller.activate(confirmButton)
+
     expect(dialog.getAttribute('aria-busy')).toBe('true')
+
     requestDialogCancel(dialog)
     await flushAsync()
+
     expect(view.container.textContent).toContain(expected)
     expect(deleteIndex).toBe(index + 1)
+
     const savedSeats = JSON.parse(localStorage.getItem(storageKey))
+
     expect(savedSeats).toEqual(index < outcomes.length - 1 ? savedSeat : [])
   }
 
   expect(view.controller.activate(document.createElement('button'))).toBe(false)
+
   view.controller.dispose()
 }

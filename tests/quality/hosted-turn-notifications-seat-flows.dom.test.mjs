@@ -68,19 +68,26 @@ it('remembers a newly created game and launches it with the saved host seat', as
           ),
         )
       }
+
       return Promise.resolve(jsonResponse(duelCatalogue))
     }
+
     if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+
     return Promise.resolve(
       jsonResponse({ matchId, name: 'Duel', players: 2, playable: true }),
     )
   })
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { runtime } = createMockRuntime((listeners) => {
     listeners.open?.()
     dispatchEngineState({ sessionState: 6, onlineGame: true })
   })
+
   window.Module = runtime
+
   const view = mountHosted({ language: 'en' })
 
   view.controller.activate(buttonByText(view.container, 'Create new game'))
@@ -89,6 +96,7 @@ it('remembers a newly created game and launches it with the saved host seat', as
     buttonByText(view.container, 'Create match and get code'),
   )
   await flushAsync()
+
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
     {
       matchId,
@@ -102,6 +110,7 @@ it('remembers a newly created game and launches it with the saved host seat', as
 
   view.controller.activate(buttonByText(view.container, 'Launch game'))
   await flushAsync()
+
   expect(
     fetchMatch.mock.calls.filter(
       ([url, options]) =>
@@ -117,6 +126,7 @@ it('remembers a newly created game and launches it with the saved host seat', as
   ])
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(view.onJoining).toHaveBeenCalledOnce()
+
   view.controller.dispose()
 })
 
@@ -128,15 +138,21 @@ it('records a late match creation while the saved game view is open', async () =
     name: 'Existing game',
     players: 2,
   }
+
   localStorage.setItem(storageKey, JSON.stringify([savedGame]))
+
   const creation = Promise.withResolvers()
   const fetchMatch = vi.fn((url, options = {}) => {
     const target = new URL(url)
+
     if (target.pathname === '/hosted/matches') {
       if (options.method === 'POST') return creation.promise
+
       return Promise.resolve(jsonResponse(duelCatalogue))
     }
+
     const knownMatch = options.headers.Authorization === `Bearer ${legacyCode}`
+
     return Promise.resolve(
       jsonResponse({
         matchId: knownMatch ? secondMatchId : matchId,
@@ -146,27 +162,34 @@ it('records a late match creation while the saved game view is open', async () =
       }),
     )
   })
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
+
   try {
     controller.activate(buttonByText(container, 'Create new game'))
     await flushAsync()
     controller.activate(buttonByText(container, 'Create match and get code'))
     await flushAsync()
+
     expect(fetchMatch).toHaveBeenCalledWith(
       new URL('/hosted/matches', defaultPool),
       expect.objectContaining({ method: 'POST' }),
     )
     expect(controller.back()).toBe(true)
+
     controller.activate(buttonByText(container, 'My games (1)'))
     controller.activate(savedGameButton(container, secondMatchId))
     await flushAsync()
+
     expect(screen.getByRole('button', { name: 'Resume match' })).toBeTruthy()
 
     creation.resolve(
       jsonResponse({ matchId, hostToken: shortCode, roomCode: 'ABCD' }, 201),
     )
     await flushAsync()
+
     expect(screen.getByRole('button', { name: 'Resume match' })).toBeTruthy()
     expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
       {
@@ -193,39 +216,53 @@ it('records a late match creation while the saved game view is open', async () =
 it('claims an invitation before requesting match readiness with the assigned seat', async () => {
   const seatRequests = []
   const claimIds = []
+
   vi.stubGlobal(
     'fetch',
     vi.fn((url, options = {}) => {
       const target = new URL(url)
+
       if (target.pathname === '/hosted/matches/claim') {
         const request = JSON.parse(options.body)
+
         expect(request).toMatchObject({
           code: 'ABCD',
           claimId: expect.any(String),
         })
+
         claimIds.push(request.claimId)
         seatRequests.push('claim')
+
         if (claimIds.length === 1) return Promise.resolve(jsonResponse({}, 503))
+
         return Promise.resolve(
           jsonResponse({ matchId, token: shortCode, name: 'Duel', players: 2 }),
         )
       }
+
       if (target.searchParams.has('result'))
         return Promise.resolve(jsonResponse({}))
+
       expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+
       seatRequests.push('readiness')
+
       return Promise.resolve(
         jsonResponse({ matchId, name: 'Duel', players: 2, playable: true }),
       )
     }),
   )
+
   const { runtime } = createMockRuntime((listeners) => {
     listeners.open?.()
     dispatchEngineState({ sessionState: 6, onlineGame: true })
   })
+
   window.Module = runtime
+
   const limits = controlNetworkLimits()
   const view = mountHosted({ language: 'en' })
+
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
   await enterCode(view.container, 'abcd')
   view.controller.activate(joinControl(view.container))
@@ -235,8 +272,10 @@ it('claims an invitation before requesting match readiness with the assigned sea
     'Waiting for the dedicated server…',
   )
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+
   await reachLimit(limits, 750)
   await flushAsync()
+
   expect(seatRequests).toEqual(['claim', 'claim', 'readiness'])
   expect(new Set(claimIds).size).toBe(1)
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
@@ -250,6 +289,7 @@ it('claims an invitation before requesting match readiness with the assigned sea
   ])
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(view.onJoining).toHaveBeenCalledOnce()
+
   view.controller.dispose()
 })
 
@@ -272,30 +312,42 @@ it.each([
       name: 'Duel',
       players: 2,
     }
+
     localStorage.setItem(storageKey, JSON.stringify([savedSeat]))
+
     const presence = Promise.withResolvers()
     const fetchMatch = vi.fn((url) => {
       const request = new URL(url)
+
       if (request.searchParams.get('preview') === '1') return presence.promise
+
       if (request.searchParams.get('alerts') === '1') {
         return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
       }
+
       return Promise.reject(
         new Error('Unexpected request in the saved-seat test'),
       )
     })
+
     vi.stubGlobal('fetch', fetchMatch)
 
     const view = mountHosted({ language: 'en', requested: matchId })
+
     await flushAsync()
+
     expect(view.container.textContent).toContain('Presence unverified')
+
     const [[, presenceRequest]] = fetchMatch.mock.calls.filter(([url]) =>
       String(url).endsWith('?preview=1'),
     )
+
     expect(presenceRequest.signal.aborted).toBe(false)
 
     view.controller.dispose()
+
     expect(presenceRequest.signal.aborted).toBe(true)
+
     complete(presence)
     await flushAsync(15000)
 

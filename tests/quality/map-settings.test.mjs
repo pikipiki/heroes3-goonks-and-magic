@@ -49,19 +49,24 @@ it('syncs saved preferences, observes native updates and persists changes', () =
   expect(settings.change({ moveTime: 100 })).toBe(false)
 
   settings.observe({ moveTime: Number.NaN, enemyMoveTime: 100 })
+
   expect(settings.current.ready).toBe(false)
 
   settings.observe({ moveTime: 150, enemyMoveTime: 150 })
+
   expect(sent).toEqual([{ moveTime: 25, hideEnemyMoves: true }])
   expect(settings.current.pending).toBe(true)
 
   settings.observe({ moveTime: 25, enemyMoveTime: 25 })
+
   expect(settings.current.pending).toBe(true)
 
   settings.observe({ moveTime: 25, enemyMoveTime: -1 })
+
   expect(settings.current.pending).toBe(false)
 
   settings.observe({ moveTime: 999, enemyMoveTime: 100 })
+
   expect(settings.current).toEqual({
     moveTime: 150,
     hideEnemyMoves: false,
@@ -75,7 +80,9 @@ it('syncs saved preferences, observes native updates and persists changes', () =
     moveTime: 100,
     hideEnemyMoves: false,
   })
+
   settings.observe({ moveTime: 100, enemyMoveTime: 100 })
+
   expect(settings.current.pending).toBe(false)
 })
 
@@ -88,10 +95,14 @@ it('handles unavailable or failing storage gracefully', () => {
       throw new Error('quota')
     },
   }
+
   vi.stubGlobal('localStorage', brokenStorage)
+
   const sent = []
   const settings = createMapSettings({ send: (payload) => sent.push(payload) })
+
   settings.observe({ moveTime: 50, enemyMoveTime: -1 })
+
   expect(settings.current).toEqual({
     moveTime: 50,
     hideEnemyMoves: true,
@@ -102,6 +113,7 @@ it('handles unavailable or failing storage gracefully', () => {
   expect(sent).toEqual([{ moveTime: 0, hideEnemyMoves: true }])
 
   const fallback = createMapSettings()
+
   expect(fallback.current.moveTime).toBe(150)
 })
 
@@ -111,7 +123,9 @@ it('refuses to send a setting without a sender', () => {
     setItem: vi.fn(),
   }
   const settings = createMapSettings({ storage })
+
   settings.observe('not a native state')
+
   expect(settings.current.ready).toBe(false)
   expect(() => settings.observe({ moveTime: 150, enemyMoveTime: 150 })).toThrow(
     TypeError,

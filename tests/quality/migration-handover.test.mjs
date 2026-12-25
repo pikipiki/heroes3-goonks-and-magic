@@ -25,6 +25,7 @@ function updateEntry(linkPath = lotPath) {
 
 function checkHandover() {
   const result = spawnSync(process.execPath, [script], {cwd: repository, encoding: 'utf8'});
+
   return {status: result.status, message: result.stderr};
 }
 
@@ -41,6 +42,7 @@ afterEach(() => {
 describe('migration handover before committing', () => {
   test('rejects a worktree update to an entry that is missing from the index', () => {
     updateEntry();
+
     expect(checkHandover()).toMatchObject({status: 1, message: expect.stringContaining(entryPath)});
   });
 
@@ -48,6 +50,7 @@ describe('migration handover before committing', () => {
     updateEntry();
     write(lotPath, 'Tests exécutés et prochaine action\n');
     git('add', entryPath);
+
     expect(checkHandover()).toMatchObject({status: 1, message: expect.stringContaining('fiche')});
   });
 
@@ -55,15 +58,18 @@ describe('migration handover before committing', () => {
     updateEntry(`${lotDirectory}/P01-01a.md`);
     write(lotPath, 'Tests exécutés et prochaine action\n');
     git('add', entryPath, lotPath);
+
     expect(checkHandover()).toMatchObject({status: 1, message: expect.stringContaining('fiche')});
   });
 
   test('rejects copying the entry over the staged handover history', () => {
     const entry = `# Common migration entry\n\n| Dernier relais | [Lot](${lotPath}) |\n`;
+
     write(entryPath, entry);
     write(lotPath, entry + '\n## Latest checkpoint\n');
     git('add', entryPath, lotPath);
     write(lotPath, '# Lot history\n\nTests exécutés et prochaine action\n');
+
     expect(checkHandover()).toMatchObject({
       status: 1,
       message: expect.stringContaining(lotPath),
@@ -75,6 +81,7 @@ describe('migration handover before committing', () => {
     write(lotPath, 'Tests exécutés et prochaine action\n');
     git('add', entryPath, lotPath);
     updateEntry(`${lotDirectory}/P01-01a.md`);
+
     expect(checkHandover()).toEqual({status: 0, message: ''});
   });
 });

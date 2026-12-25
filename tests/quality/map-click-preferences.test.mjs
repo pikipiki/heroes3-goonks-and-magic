@@ -29,13 +29,19 @@ it('stores the choice and announces it when the page can', () => {
     setItem: (key, value) => values.set(key, value),
   }
   const announced = vi.fn()
+
   vi.stubGlobal('dispatchEvent', announced)
+
   expect(mapTwoClicks(storage)).toBe(false)
+
   setMapTwoClicks(true, storage)
+
   expect(mapTwoClicks(storage)).toBe(true)
   expect(announced.mock.calls[0][0].type).toBe('goonk-map-click-preference')
+
   vi.stubGlobal('dispatchEvent', undefined)
   vi.stubGlobal('localStorage', undefined)
+
   expect(setMapTwoClicks(true)).toBe(true)
   expect(mapTwoClicks()).toBe(false)
 })

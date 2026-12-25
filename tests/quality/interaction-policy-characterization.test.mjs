@@ -9,6 +9,7 @@ import {
 
 const problems = (source, rules) => {
   const linter = new Linter()
+
   return linter
     .verify(source, [
       {
@@ -21,6 +22,7 @@ const problems = (source, rules) => {
     ])
     .map(({ ruleId, messageId }) => ({ ruleId, messageId }))
 }
+
 const actions = {
   action: testInteractionRules['no-unawaited-browser-action'],
 }
@@ -87,6 +89,7 @@ it('keeps the interaction recommendation severities blocking and explicit except
   const severities = Object.values(rules).map((setting) =>
     Array.isArray(setting) ? setting[0] : setting,
   )
+
   expect(severities).not.toContain('warn')
   expect(rules['testing-library/prefer-user-event']).toBe('error')
   expect(rules['playwright/no-raw-locators']).toBe('error')

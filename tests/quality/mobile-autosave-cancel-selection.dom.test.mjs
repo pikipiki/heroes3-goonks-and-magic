@@ -40,7 +40,9 @@ afterAll(() => {
 })
 
 const saveCard = () => player.button(/(?:Choose save ›|Please wait…)$/u)
+
 const start = () => player.button('Load game')
+
 const removeAction = () => player.findButton('Delete autosave')
 
 async function show(state) {
@@ -57,36 +59,50 @@ async function chooseSave(name) {
 
 it('waits for the selected manual save before enabling a load', async () => {
   const command = environment.runtime._vcmiMobileCommand
+
   await show({ mode: 'load', lobbyReady: true })
+
   expect(saveCard().disabled).toBe(true)
   expect(start().disabled).toBe(true)
   expect(removeAction()).toBeNull()
 
   await show(list)
+
   expect(saveCard().disabled).toBe(false)
+
   const removeSave = removeAction()
+
   expect(removeSave.disabled).toBe(false)
+
   command.mockClear()
 
   await chooseSave(/Duel/u)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(27, manual.index, 0, 0, 0, 0)
   expect(removeSave.isConnected).toBe(false)
+
   await show(list)
+
   expect(removeAction()).toBeNull()
   expect(saveCard().textContent).toContain('Selecting scenario…')
   expect(start().disabled).toBe(true)
 
   await show({ ...list, selectedIndex: manual.index, selectedMap: manual.name })
+
   expect(removeAction()).toBeNull()
   expect(start().disabled).toBe(false)
   expect(start().textContent).toBe('Load game')
   expect(command).toHaveBeenCalledTimes(1)
 
   await chooseSave(/goonk-auto/u)
+
   expect(removeAction()).toBeNull()
   expect(start().disabled).toBe(true)
+
   await show(list)
+
   const resumedAction = removeAction()
+
   expect(resumedAction.disabled).toBe(false)
   expect(resumedAction).not.toBe(removeSave)
   expect(start().disabled).toBe(false)
@@ -95,15 +111,22 @@ it('waits for the selected manual save before enabling a load', async () => {
 
 it('preserves the manual save selection when cancelling an older autosave prompt', async () => {
   const unlink = vi.fn()
+
   environment.runtime.FS = { unlink }
   await show(list)
+
   const removeSave = removeAction()
+
   await player.user.click(removeSave)
 
   await show({ ...list, selectedIndex: manual.index, selectedMap: manual.name })
+
   expect(removeSave.isConnected).toBe(false)
+
   const focus = vi.spyOn(removeSave, 'focus')
+
   const dialog = () => screen.queryByRole('dialog')
+
   await player.user.click(
     within(dialog()).getByRole('button', { name: 'Cancel' }),
   )

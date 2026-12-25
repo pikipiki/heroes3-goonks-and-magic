@@ -12,21 +12,27 @@ import {
 const compiler = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
+
 const hash = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
+
 const text = 'export const value = 1;'
 const destination = 'src/base.mts'
 const source = 'src/base.mjs'
 const baseline = { path: source, sha256: hash(text), text }
+
 const manifest = () => ({
   tracked: [source, 'src/peer.mjs'],
   writes: [{ path: destination, baseline: { ...baseline }, allow: [] }],
 })
+
 const candidates = () => [{ path: destination, text }]
+
 const validate = (plan, files = candidates(), typeScript = compiler) =>
   validateCandidateImports(typeScript, plan, files)
 
 function checkPolicy(update, reason) {
   const plan = manifest()
+
   update(plan)
   assert.throws(() => validate(plan), reason)
 }
@@ -34,6 +40,7 @@ function checkPolicy(update, reason) {
 test('resolves extensionless files and index modules without ambiguous choices', () => {
   const tracked = new Set(['src/peer.ts', 'src/nested/index.mts'])
   const builtins = new Set(['path'])
+
   assert.equal(
     moduleTarget(destination, './peer', tracked, builtins),
     'src/peer.ts',
@@ -62,6 +69,7 @@ test('rejects unsafe path segments and invalid nested specifiers before resoluti
       /unsafe bare module segment/,
     )
   }
+
   for (const specifier of [
     './nested//peer',
     './prototype/peer',
@@ -72,6 +80,7 @@ test('rejects unsafe path segments and invalid nested specifiers before resoluti
       /invalid relative module/,
     )
   }
+
   assert.equal(
     moduleTarget(destination, '@scope/pkg/sub', new Set(), new Set()),
     '@scope/pkg/sub',
@@ -110,15 +119,18 @@ test('validates explicit import permission schemas and rejects duplicate permiss
 
 test('prevents a valid baseline replacing an unrelated tracked file', () => {
   const plan = manifest()
+
   plan.writes[0].path = 'src/peer.mjs'
   assert.throws(
     () => validate(plan, [{ path: 'src/peer.mjs', text }]),
     /cannot overwrite unrelated tracked file/,
   )
+
   const unchanged = {
     tracked: [source],
     writes: [{ path: source, baseline, allow: [] }],
   }
+
   assert.deepEqual(validate(unchanged, [{ path: source, text }]), [
     { path: source, sha256: hash(text), imports: 0 },
   ])
@@ -156,6 +168,7 @@ test('enforces total byte bounds separately on candidate and baseline batches', 
     tracked: [],
     writes: writePaths.map((path) => ({ path, baseline: null, allow: [] })),
   }
+
   assert.throws(
     () =>
       validate(
@@ -164,6 +177,7 @@ test('enforces total byte bounds separately on candidate and baseline batches', 
       ),
     /candidate batch byte bound/,
   )
+
   const before = writePaths.map((path) => path.replace('.ts', '.js'))
   const existingPlan = {
     tracked: before,
@@ -177,6 +191,7 @@ test('enforces total byte bounds separately on candidate and baseline batches', 
       allow: [],
     })),
   }
+
   assert.throws(
     () =>
       validate(

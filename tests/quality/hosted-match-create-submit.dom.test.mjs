@@ -29,7 +29,9 @@ function mountCreation({
 } = {}) {
   const root = document.createElement('section')
   const open = document.createElement('button')
+
   document.body.append(root, open)
+
   const activate = mountHostedMatchCreation(
     root,
     open,
@@ -38,6 +40,7 @@ function mountCreation({
     onCreated,
     onLaunch,
   )
+
   return { root, open, activate, onCreated, onLaunch }
 }
 
@@ -69,11 +72,15 @@ async function flushAsync(milliseconds = 50) {
 
 const controls = (view, name) =>
   within(view.root).getAllByRole('button', { name })
+
 const submitButton = (view) =>
   controls(view, /^(?:Create match and get|Créer la partie et obtenir)/u)[0]
+
 const copyInvitation = (view) =>
   controls(view, /^(?:Copy code|Copier le code)$/u)[0]
+
 const invitation = (view) => within(view.root).getAllByRole('textbox')[0]
+
 function expectSelected(field) {
   expect(document.activeElement).toBe(field)
   expect([field.selectionStart, field.selectionEnd]).toEqual([
@@ -81,6 +88,7 @@ function expectSelected(field) {
     field.value.length,
   ])
 }
+
 const announcements = (view) =>
   within(view.root)
     .getAllByRole('status')
@@ -88,11 +96,14 @@ const announcements = (view) =>
 
 function duelFetchMock(bodies, postResponses) {
   let postIndex = 0
+
   return vi.fn((url, options = {}) => {
     if (options.method === 'POST') {
       bodies.push(JSON.parse(options.body))
+
       return Promise.resolve(postResponses[postIndex++])
     }
+
     return Promise.resolve(
       jsonResponse({
         scenarios: [
@@ -126,27 +137,37 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
       200,
     ),
   ]
+
   vi.stubGlobal('fetch', duelFetchMock(bodies, postResponses))
   vi.spyOn(Math, 'random').mockReturnValue(0.6)
+
   const writeText = vi
     .fn()
     .mockResolvedValueOnce(undefined)
     .mockRejectedValueOnce(new Error('denied'))
+
   vi.stubGlobal('navigator', { clipboard: { writeText } })
 
   const view = mountCreation()
+
   view.activate(view.open)
+
   const submit = submitButton(view)
+
   view.activate(submit)
+
   expect(bodies).toHaveLength(0)
+
   await flushAsync()
   view.activate(submit)
   view.activate(submit)
   await flushAsync()
+
   expect(announcements(view)).toContain('All dedicated slots are in use.')
 
   view.activate(submit)
   await flushAsync()
+
   expect(announcements(view)).toContain(
     'Too many matches were created recently. Try again later.',
   )
@@ -159,20 +180,24 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   await flushAsync()
   view.activate(submit)
   await flushAsync()
+
   expect(announcements(view)).toContain(
     'Could not create the match. Try again.',
   )
 
   view.activate(submit)
   await flushAsync()
+
   expect(view.onCreated).toHaveBeenCalledWith('match-1', 'HOST1', 'Duel', 2)
   expect(announcements(view).join('\n')).toContain(
     'Share this code with your guests',
   )
 
   const copyButton = copyInvitation(view)
+
   view.activate(copyButton)
   await flushAsync()
+
   expect(copyButton.textContent).toBe('Copied')
 
   expect(writeText).toHaveBeenCalledWith('ROOM9')
@@ -182,9 +207,13 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   expectSelected(invitation(view))
 
   const [launchButton] = controls(view, 'Launch game')
+
   view.activate(launchButton)
+
   expect(launchButton.disabled).toBe(true)
+
   await flushAsync()
+
   expect(launchButton.disabled).toBe(false)
   expect(view.onLaunch).toHaveBeenCalledOnce()
 })
@@ -193,6 +222,7 @@ it('creates solo and per-seat matches in French and falls back without clipboard
   const fetchMock = vi.fn((url, options = {}) => {
     if (options.method === 'POST') {
       const payload = JSON.parse(options.body)
+
       if (payload.humanSeats?.length === 1) {
         return Promise.resolve(
           jsonResponse({
@@ -202,6 +232,7 @@ it('creates solo and per-seat matches in French and falls back without clipboard
           }),
         )
       }
+
       return Promise.resolve(
         jsonResponse({
           matchId: 'seats-1',
@@ -212,6 +243,7 @@ it('creates solo and per-seat matches in French and falls back without clipboard
         }),
       )
     }
+
     return Promise.resolve(
       jsonResponse({
         scenarios: [
@@ -229,36 +261,45 @@ it('creates solo and per-seat matches in French and falls back without clipboard
       }),
     )
   })
+
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('navigator', {})
 
   const soloView = mountCreation({ french: true })
+
   soloView.activate(soloView.open)
   await flushAsync()
+
   const [computerButton] = controls(soloView, /Ordinateur$/u)
+
   soloView.activate(computerButton)
   soloView.activate(submitButton(soloView))
   await flushAsync()
+
   expect(announcements(soloView)).toContain(
     'Ta partie est prête à être lancée.',
   )
   expect(soloView.activate(soloView.open)).toBe(true)
 
   const seatView = mountCreation({ french: true })
+
   seatView.activate(seatView.open)
   await flushAsync()
   seatView.activate(submitButton(seatView))
   await flushAsync()
+
   expect(announcements(seatView)).toContain(
     'Partage son code avec chaque joueur, puis lance la partie.',
   )
   expect(within(seatView.root).getByText('Bleu')).toBeTruthy()
 
   const copyButton = copyInvitation(seatView)
+
   seatView.activate(copyButton)
   expectSelected(invitation(seatView))
 
   const [personalButton] = controls(seatView, /personnel/u)
+
   seatView.activate(personalButton)
 })
 
@@ -276,6 +317,7 @@ it('creates match without seats array and handles personal code copy', async () 
         }),
       )
     }
+
     return Promise.resolve(
       jsonResponse({
         scenarios: [
@@ -289,16 +331,19 @@ it('creates match without seats array and handles personal code copy', async () 
       }),
     )
   })
+
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('navigator', {
     clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
   })
 
   const view = mountCreation()
+
   view.activate(view.open)
   await flushAsync()
   view.activate(submitButton(view))
   await flushAsync()
+
   expect(view.onCreated).toHaveBeenCalledWith('classic-2', 'H1', 'Classic', 2)
   expect(announcements(view)).toContain(
     'Share each invitation code with its player, then launch the game.',
@@ -312,15 +357,21 @@ it('does not remount catalogue controls after the creation view is removed', asy
     .fn()
     .mockResolvedValueOnce(jsonResponse({}, 503))
     .mockResolvedValueOnce(jsonResponse({}, 500))
+
   vi.stubGlobal('fetch', fetchMock)
+
   const view = mountCreation()
+
   view.activate(view.open)
   view.root.remove()
 
   await reachLimit(limits, 750)
   await flushAsync()
+
   expect(fetchMock).toHaveBeenCalledTimes(2)
+
   const removed = within(view.root)
+
   expect(removed.queryByText(/^Loading/u)).toBeNull()
   expect(removed.queryByRole('button', { name: /^Retry/u })).toBeNull()
 })

@@ -16,7 +16,9 @@ let paintArtifactIcons
 
 beforeAll(async () => {
   HTMLImageElement.prototype.decode = vi.fn().mockResolvedValue()
+
   const mod = await import('../../web/hero-equipment.mjs')
+
   armySlotMarkup = mod.armySlotMarkup
   createHeroEquipment = mod.createHeroEquipment
   equipmentSlotNames = mod.equipmentSlotNames
@@ -41,9 +43,12 @@ const announceArtifacts = () => announceGameEvent('goonk-artifacts')
 
 function setupEquipment(language = 'fr') {
   localeSession.language = language
+
   const root = document.createElement('main')
+
   root.innerHTML = '<div class="mobile-play"></div>'
   document.body.append(root)
+
   const command = vi.fn()
   const onViewChange = vi.fn()
   const notify = vi.fn()
@@ -62,6 +67,7 @@ function setupEquipment(language = 'fr') {
     mode: 'hero',
     heroWindow: {},
   })
+
   return {
     root,
     panel,
@@ -77,13 +83,16 @@ function setupEquipment(language = 'fr') {
 
 it('paints artifact icons across atlas version updates and formats armySlotMarkup', () => {
   expect(equipmentSlotNames[0]).toBe('Head')
+
   const host = document.createElement('div')
+
   host.innerHTML =
     '<canvas data-artifact-icon="10"></canvas><canvas data-artifact-icon="99"></canvas>'
   paintArtifactIcons(host)
 
   const clearRect = vi.fn()
   const drawImage = vi.fn()
+
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
     clearRect,
     drawImage,
@@ -92,15 +101,19 @@ it('paints artifact icons across atlas version updates and formats armySlotMarku
   window.goonkArtifactIds = new Map([[10, 9]])
   paintArtifactIcons(host)
   paintArtifactIcons(host)
+
   expect(drawImage).toHaveBeenCalledTimes(1)
+
   announceArtifacts()
   paintArtifactIcons(host)
+
   expect(drawImage).toHaveBeenCalledTimes(2)
 
   expect(
     armySlotMarkup(0, null, { target: true, disabled: true, fr: true }),
   ).toContain('Emplacement libre #1')
   expect(armySlotMarkup(1, null, { fr: false })).toContain('Empty slot #2')
+
   const unitHtml = armySlotMarkup(
     2,
     {
@@ -116,6 +129,7 @@ it('paints artifact icons across atlas version updates and formats armySlotMarku
     },
     { selected: true, target: true, extraClass: 'extra' },
   )
+
   expect(unitHtml).toContain('🏹')
   expect(unitHtml).toContain('selected')
 })
@@ -127,10 +141,13 @@ it('waits for the native army snapshot before opening a stack’s details', asyn
     turn: true,
     heroWindow: { id: 21, name: 'Orrin', owned: true },
   }
+
   const details = () => player.button('🔍 Details')
+
   equipment.update({ ...state, armies: [] })
   await player.press('Army · 0')
   await player.press('Empty slot #1')
+
   expect(details().disabled).toBe(true)
   expect(command).not.toHaveBeenCalled()
 
@@ -139,11 +156,17 @@ it('waits for the native army snapshot before opening a stack’s details', asyn
     name: 'Orrin',
     slots: [{ id: 2, name: 'Archer', count: 4 }],
   }
+
   equipment.update({ ...state, armies: [army] })
+
   expect(player.findButton('Empty slot #1')).toBeNull()
+
   await player.press('Archer × 4')
+
   expect(details().disabled).toBe(false)
+
   await player.user.click(details())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(41, army.id, 0)
 })
 
@@ -179,31 +202,42 @@ it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack
     backpack: [{ slot: 19, name: 'Boots', icon: 14, allowed: true }],
   }
   const state = { mode: 'hero', turn: true, heroWindow: baseHero, armies: [] }
+
   equipment.update(state)
 
   expect(startNativeDrag(panel)).toBe(false)
+
   await player.press('Head: Helm')
   await player.press('Assembler')
+
   expect(command).toHaveBeenCalledWith(111, 7, 0, 0)
+
   await player.press('Déplacer')
+
   expect(command).toHaveBeenCalledWith(62, 0)
 
   await player.press(/: Combo Ring$/u)
   await player.press('Démonter')
+
   expect(command).toHaveBeenCalledWith(111, 7, 9, 1)
 
   await player.press(/: Spellbook$/u)
+
   expect(command).toHaveBeenCalledWith(62, 17)
 
   await player.press('Rééquilibrer')
+
   expect(command).toHaveBeenCalledWith(102, 7)
   expect(notify).toHaveBeenCalledExactlyOnceWith(
     'Actualisation des bonus demandée.',
   )
+
   equipment.update({ ...state, heroWindow: { ...baseHero, mana: 12 } })
+
   expect(document.activeElement).toBe(player.button('Rééquilibrer'))
 
   await player.press('Ouvrir le commandant')
+
   expect(command).toHaveBeenCalledWith(85)
 
   equipment.update({
@@ -217,21 +251,30 @@ it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack
   })
   command.mockClear()
   await player.press('Head: Empty')
+
   expect(command).not.toHaveBeenCalled()
+
   await player.press('Annuler')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(64)
+
   await player.press('Head: Empty')
   await player.press('Valider')
+
   expect(command).toHaveBeenLastCalledWith(62, 0)
 
   await player.press(/^Sac · /u)
+
   expect(panel.dataset.inventory).toBe('backpack')
 
   await player.press('Classic')
+
   expect(onViewChange).toHaveBeenCalled()
   expect(root.dataset.heroView).toBe('classic')
+
   equipment.showMobile()
   await player.press('Fermer')
+
   expect(command).toHaveBeenCalledWith(63)
 })
 
@@ -276,36 +319,48 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
     slots: [{ slot: 0, name: 'Sword', icon: 10 }],
     backpack: [],
   }
+
   equipment.update({ mode: 'hero', turn: true, heroWindow: hero, armies: [] })
   await player.press('Skills')
+
   expect(panel.textContent).toContain('Campaign effects')
   expect(panel.textContent).toContain('Ballista, tent and cart')
   expect(panel.textContent).toContain('Archery')
 
   const drawImage = vi.fn()
+
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
     clearRect: vi.fn(),
     drawImage,
   })
   window.goonkHeroIconAtlas = { width: 384, height: 384 }
+
   expect(equipment.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawImage).toHaveBeenCalled()
 
   await player.press('Henchman')
+
   const companionCandidate = () => player.button('Archer')
+
   await player.press('Archer')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(112, 9, 0, 2, 17, 1)
   expect(companionCandidate().disabled).toBe(true)
+
   equipment.update({
     mode: 'hero',
     turn: true,
     heroWindow: { ...hero, id: 10, name: 'Orrin' },
     armies: [],
   })
+
   expect(companionCandidate().disabled).toBe(false)
+
   await player.press('Archer')
+
   expect(command).toHaveBeenLastCalledWith(112, 10, 0, 2, 17, 1)
 
   equipment.update({ mode: 'map' })
+
   expect(equipment.paint({ width: 800, height: 600 })).toBe(false)
 })

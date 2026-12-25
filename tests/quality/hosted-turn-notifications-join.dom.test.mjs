@@ -88,50 +88,65 @@ it.each([
       if (options.method === 'POST' && String(url).includes('attempt=')) {
         return Promise.resolve(jsonResponse({ ok: true }))
       }
+
       return Promise.resolve(responses[callIndex++] ?? jsonResponse({}, 404))
     })
+
     vi.stubGlobal('fetch', fetchMock)
 
     const view = mountHosted({ language: scenario.language })
+
     view.controller.activate(buttonByText(view.container, scenario.joinLabel))
+
     const joinButton = joinControl(view.container)
+
     view.controller.activate(joinButton)
+
     expect(view.container.textContent).toContain(scenario.invalidCode)
 
     await enterCode(view.container, '#abcdef')
     view.controller.activate(joinButton)
+
     expect(view.container.textContent).toContain(scenario.matchNumber)
     expect(fetchMock).not.toHaveBeenCalled()
 
     await enterCode(view.container, shortCode)
     view.controller.activate(joinButton)
+
     expect(view.container.textContent).toContain(scenario.engineLoading)
 
     const { runtime } = createMockRuntime()
+
     window.Module = runtime
 
     view.controller.activate(joinButton)
     await flushAsync()
+
     expect(view.container.textContent).toContain(scenario.mapChoice)
 
     const startButton = buttonByText(view.container, scenario.startLabel)
+
     view.controller.activate(startButton)
     await flushAsync()
+
     expect(view.container.textContent).toContain(scenario.statuses.at(-1))
     expect(startButton.hidden).toBe(false)
     expect(startButton.disabled).toBe(false)
 
     view.controller.activate(startButton)
     await flushAsync()
+
     expect(view.container.textContent).toContain(scenario.starting)
 
     for (const expected of scenario.statuses) {
       view.controller.activate(joinButton)
       await flushAsync()
+
       expect(view.container.textContent).toContain(expected)
     }
 
     expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+
     view.controller.dispose()
   },
 )
@@ -147,14 +162,18 @@ it('cancels the alert lookup before polling readiness and retrying a socket fail
       players: 2,
     }),
   )
+
   let readinessCalls = 0
   let alertSignal
   const alertLookup = Promise.withResolvers()
   const fetchMock = vi.fn((url, options = {}) => {
     const query = String(url)
+
     if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+
     if (query.includes('preview=1'))
       return Promise.resolve(jsonResponse({}, 500))
+
     if (query.includes('alerts=1')) {
       alertSignal = options.signal
       alertSignal.addEventListener(
@@ -162,13 +181,18 @@ it('cancels the alert lookup before polling readiness and retrying a socket fail
         () => alertLookup.reject(alertSignal.reason),
         { once: true },
       )
+
       return alertLookup.promise
     }
+
     expect(alertSignal?.aborted).toBe(true)
+
     readinessCalls++
+
     if (readinessCalls === 1) {
       return Promise.resolve(jsonResponse({ poolStatus: 'starting' }))
     }
+
     return Promise.resolve(
       jsonResponse({
         matchId,
@@ -178,34 +202,44 @@ it('cancels the alert lookup before polling readiness and retrying a socket fail
       }),
     )
   })
+
   vi.stubGlobal('fetch', fetchMock)
 
   let attempts = 0
   const { runtime } = createMockRuntime((listeners) => {
     attempts++
+
     if (attempts === 1) {
       dispatchEngineState({ sessionState: 2 })
       listeners.error?.()
       dispatchEngineState({ sessionState: 0 })
+
       return
     }
+
     listeners.open?.()
     dispatchEngineState({ sessionState: 5 })
     dispatchEngineState({ sessionState: 6, onlineGame: true })
   })
+
   window.Module = runtime
 
   const onJoining = vi.fn()
   const view = mountHosted({ language: 'en', requested: matchId, onJoining })
+
   await flushAsync()
+
   expect(alertSignal?.aborted).toBe(false)
+
   const resumeButton = buttonByText(view.container, 'Resume match')
+
   view.controller.activate(resumeButton)
   await flushAsync(2000)
 
   expect(attempts).toBe(2)
   expect(onJoining).toHaveBeenCalledOnce()
   expect(location.search).toContain(`match=${matchId}`)
+
   view.controller.dispose()
 })
 
@@ -219,28 +253,38 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
       name: 'Old Match',
     }),
   )
+
   const fetchMock = vi.fn((url, options = {}) => {
     const query = String(url)
+
     if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+
     if (query.includes('preview=1') || query.includes('alerts=1')) {
       return Promise.resolve(jsonResponse({}, 500))
     }
+
     return Promise.resolve(jsonResponse({}, 401))
   })
+
   vi.stubGlobal('fetch', fetchMock)
+
   const { runtime } = createMockRuntime(() => {
     throw new Error('wasm-error')
   })
+
   window.Module = runtime
 
   const view = mountHosted({ language: 'en', requested: matchId })
+
   await flushAsync()
   view.controller.activate(buttonByText(view.container, 'Resume match'))
   await flushAsync()
+
   expect(view.container.textContent).toContain('This access has expired.')
 
   fetchMock.mockImplementation((url, options = {}) => {
     if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+
     return Promise.resolve(
       jsonResponse({
         matchId,
@@ -256,8 +300,10 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
   dispatchEngineState({ sessionState: 2 })
   view.controller.activate(joinControl(view.container))
   await flushAsync(6500)
+
   expect(view.container.textContent).toContain(
     'The game connection was interrupted.',
   )
+
   view.controller.dispose()
 })

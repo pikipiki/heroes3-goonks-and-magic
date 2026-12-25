@@ -39,7 +39,9 @@ afterEach(() => {
 it('keeps a confirmed hosted session when stale socket callbacks arrive', async () => {
   simulateClock()
   installDomStubs()
+
   const endpoint = 'http://127.0.0.1:8780/relay'
+
   localStorage.setItem(
     storageKey,
     JSON.stringify({
@@ -53,7 +55,9 @@ it('keeps a confirmed hosted session when stale socket callbacks arrive', async 
     'fetch',
     vi.fn(async () => jsonResponse({ matchId, playable: true })),
   )
+
   const { runtime, listeners } = createMockRuntime()
+
   window.Module = runtime
   mounted = mountHosted({
     endpoint,
@@ -65,14 +69,19 @@ it('keeps a confirmed hosted session when stale socket callbacks arrive', async 
     buttonByText(mounted.container, 'Reprendre la partie'),
   )
   await flushAsync()
+
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
 
   const { open: lateSocketOpen, error: lateSocketError } = listeners
+
   listeners.open()
   dispatchEngineState({ mode: 'connecting' })
+
   expect(mounted.onJoining).not.toHaveBeenCalled()
+
   dispatchEngineState({ sessionState: 6, onlineGame: true })
   await flushAsync()
+
   expect(mounted.onJoining).toHaveBeenCalledOnce()
   expect(runtime.websocket.url).toBe('ws://default')
   expect(runtime.websocket.subprotocol).toBe('binary')
@@ -81,8 +90,11 @@ it('keeps a confirmed hosted session when stale socket callbacks arrive', async 
   runtime.websocket.subprotocol = 'next-session'
   lateSocketOpen()
   lateSocketError()
+
   expect(loadingNotice(mounted.container)).toBeNull()
+
   await flushAsync(90_000)
+
   expect(runtime.websocket.url).toBe('ws://next-session')
   expect(runtime.websocket.subprotocol).toBe('next-session')
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
@@ -94,26 +106,35 @@ it.each(['ready', 'rejected'])(
   async (result) => {
     simulateClock()
     installDomStubs()
+
     const lookup = Promise.withResolvers()
     const request = vi.fn(() => lookup.promise)
+
     vi.stubGlobal('fetch', request)
+
     const { runtime } = createMockRuntime()
+
     window.Module = runtime
     mounted = mountHosted({ language: 'en' })
+
     const { container, controller, onJoining } = mounted
+
     controller.activate(buttonByText(container, 'Join with a code'))
     await enterCode(container, legacyCode)
     controller.activate(joinControl(container))
     await flushAsync()
+
     expect(request).toHaveBeenCalledOnce()
     expect(loadingNotice(container)).not.toBeNull()
 
     controller.dispose()
     container.remove()
     Element.prototype.scrollIntoView.mockClear()
+
     if (result === 'ready')
       lookup.resolve(jsonResponse({ matchId, playable: true }))
     else lookup.reject(new Error('Lost connection to the server'))
+
     await flushAsync()
 
     expect(loadingNotice(container)).toBeNull()
@@ -128,27 +149,37 @@ it.each(['ready', 'rejected'])(
 it('ignores a socket opening after the loading screen is disposed and cancels retry on disconnect', async () => {
   simulateClock()
   installDomStubs()
+
   const fetchMatch = vi.fn(async () =>
     jsonResponse({ matchId, playable: true }),
   )
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { runtime, listeners } = createMockRuntime()
+
   window.Module = runtime
   mounted = mountHosted({ language: 'en' })
+
   const { container, controller, onJoining } = mounted
+
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, legacyCode)
   controller.activate(joinControl(container))
   await flushAsync()
+
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(loadingNotice(container).textContent).toContain('Connecting')
 
   controller.dispose()
   container.remove()
   listeners.open()
+
   expect(loadingNotice(container)).toBeNull()
+
   listeners.close()
   await flushAsync(6000)
+
   expect(loadingNotice(container)).toBeNull()
   expect(runtime.websocket.url).toBe('ws://default')
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()

@@ -56,6 +56,7 @@ it('counts each real parsed node once when the visitor reports it twice', () => 
       })
     },
   }
+
   expect(
     scanImports(repeatedVisitor, 'fixture.ts', "import x from './x.js'"),
   ).toEqual([['static', './x.js']])

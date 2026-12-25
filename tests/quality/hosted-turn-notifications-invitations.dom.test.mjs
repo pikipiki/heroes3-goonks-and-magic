@@ -87,47 +87,66 @@ it.each(Object.entries(wording))(
     const claimRequests = []
     const fetchMock = vi.fn((url, options) => {
       const address = new URL(url)
+
       if (address.pathname === '/hosted/matches/claim') {
         expect(options.method).toBe('POST')
+
         claimRequests.push(JSON.parse(options.body))
+
         return Promise.resolve(claimResponses.shift())
       }
+
       if (address.searchParams.get('alerts') === '1') {
         return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
       }
+
       return Promise.resolve(jsonResponse({}, 404))
     })
+
     vi.stubGlobal('fetch', fetchMock)
 
     const view = await mountJoinWithAlerts({ language })
     const { alerts } = view
+
     const submitCode = async (code) => {
       await enterCode(view.container, code)
       view.controller.activate(alerts)
     }
 
     await submitCode('#abcdef')
+
     expect(view.container.textContent).toContain(messages.number)
+
     await submitCode('12')
+
     expect(view.container.textContent).toContain(messages.format)
+
     view.controller.activate(personalCode(view.container))
     await submitCode('12')
+
     expect(view.container.textContent).toContain(messages.personal)
     expect(fetchMock).not.toHaveBeenCalled()
 
     view.controller.activate(invitationCode(view.container))
+
     const invitations = ['ABCD', 'EFGH', 'IJKL', 'MNOP', 'QRST', 'UVWX', 'XYZT']
+
     for (const [index, code] of invitations.entries()) {
       await submitCode(code)
+
       expect(view.container.textContent).toContain(messages.pending)
+
       await flushAsync()
+
       expect(view.container.textContent).toContain(messages.results[index])
     }
+
     expect(claimRequests.map(({ code }) => code)).toEqual(invitations)
     expect(new Set(claimRequests.map(({ claimId }) => claimId)).size).toBe(
       invitations.length,
     )
     expect(view.onJoining).not.toHaveBeenCalled()
+
     view.controller.dispose()
   },
 )
@@ -143,40 +162,51 @@ it('retains the invitation claim identity when the same code is retried', async 
       players: 2,
     }),
   ]
+
   vi.stubGlobal(
     'fetch',
     vi.fn((url, options) => {
       const address = new URL(url)
+
       if (address.pathname === '/hosted/matches/claim') {
         attempts.push({
           trackingId: address.searchParams.get('attempt'),
           ...JSON.parse(options.body),
         })
+
         return Promise.resolve(responses.shift())
       }
+
       if (address.searchParams.get('alerts') === '1') {
         return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
       }
+
       return Promise.resolve(jsonResponse({}, 404))
     }),
   )
 
   const view = await mountJoinWithAlerts({ language: 'en' })
   const { alerts } = view
+
   await enterCode(view.container, 'ABCD')
   view.controller.activate(alerts)
   await flushAsync()
+
   expect(view.container.textContent).toContain(wording.en.results[0])
 
   view.controller.activate(alerts)
   await flushAsync()
+
   expect(view.container.textContent).toContain(wording.en.results.at(-1))
   expect(attempts).toHaveLength(2)
+
   const [firstRequest, retryRequest] = attempts
+
   expect(firstRequest.claimId).toBeTruthy()
   expect(retryRequest.claimId).toBe(firstRequest.claimId)
   expect(retryRequest.code).toBe(firstRequest.code)
   expect(retryRequest.trackingId).not.toBe(firstRequest.trackingId)
   expect(view.onJoining).not.toHaveBeenCalled()
+
   view.controller.dispose()
 })

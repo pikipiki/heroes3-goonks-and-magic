@@ -48,23 +48,31 @@ afterEach(() => {
 it('allows retrying when the native join export is ready before the socket bridge', async () => {
   const fetchMatch = vi.fn(async (_url, options) => {
     expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+
     return jsonResponse({ matchId, playable: true, name: 'Pending bridge' })
   })
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { runtime } = createMockRuntime((listeners) => {
     listeners.open?.()
     dispatchEngineState({ sessionState: 6, onlineGame: true })
   })
+
   window.Module = { _vcmiJoinHostedMatch: runtime._vcmiJoinHostedMatch }
   dispatchEngineState({ sessionState: 0 })
   mounted = mountHosted({ language: 'en', poolEndpoint: '' })
+
   const { container, controller, onJoining } = mounted
+
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, shortCode)
+
   const join = joinControl(container)
 
   controller.activate(join)
   await flushAsync(300)
+
   expect(container.textContent).toContain(
     'The game connection was interrupted. Try again.',
   )
@@ -76,6 +84,7 @@ it('allows retrying when the native join export is ready before the socket bridg
   window.Module = runtime
   controller.activate(join)
   await flushAsync()
+
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(onJoining).toHaveBeenCalledOnce()
   expect(codeField(container).value).toBe('')
@@ -88,23 +97,33 @@ it('keeps the saved list open when another tab removes the selected seat', async
     token: shortCode,
     name: 'Erathia',
   }
+
   localStorage.setItem(storageKey, JSON.stringify(saved))
+
   const fetchMatch = vi.fn(async () => jsonResponse({ matchId }))
+
   vi.stubGlobal('fetch', fetchMatch)
 
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
+
   try {
     expect(controller.activate(buttonByText(container, 'My games (1)'))).toBe(
       true,
     )
+
     await flushAsync()
+
     const staleSeat = savedGameButton(container, matchId)
+
     expect(staleSeat.textContent).toContain('Erathia')
 
     localStorage.removeItem(storageKey)
     fetchMatch.mockClear()
+
     expect(controller.activate(staleSeat)).toBe(true)
+
     await flushAsync()
+
     expect(screen.getByRole('heading', { name: 'My games' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Resume match' })).toBeNull()
     expect(fetchMatch).not.toHaveBeenCalled()
@@ -119,30 +138,42 @@ it('ignores a queued resume action after the saved seat expires', async () => {
     storageKey,
     JSON.stringify({ endpoint: defaultPool, matchId, token: shortCode }),
   )
+
   const presence = Promise.withResolvers()
   const fetchMatch = vi.fn(async (url) =>
     new URL(url).searchParams.has('preview')
       ? presence.promise
       : jsonResponse({ matchId, alertsEnabled: false }),
   )
+
   vi.stubGlobal('fetch', fetchMatch)
+
   const { runtime } = createMockRuntime()
+
   window.Module = runtime
   mounted = mountHosted({ language: 'en', requested: matchId })
+
   const { container, controller, onJoining } = mounted
+
   await flushAsync()
+
   const resume = buttonByText(container, 'Resume match')
+
   expect(resume.isConnected).toBe(true)
   expect(resume.disabled).toBe(false)
 
   presence.resolve(jsonResponse({}, 401))
   await flushAsync()
+
   expect(resume.isConnected).toBe(false)
   expect(container.textContent).toContain('No games saved on this device.')
+
   fetchMatch.mockClear()
 
   expect(controller.activate(resume)).toBe(true)
+
   await flushAsync()
+
   expect(fetchMatch).not.toHaveBeenCalled()
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()
@@ -151,11 +182,14 @@ it('ignores a queued resume action after the saved seat expires', async () => {
 it('retains a newly created game when the engine is still starting', async () => {
   const fetchMatch = vi.fn(async (url, options = {}) => {
     const request = new URL(url)
+
     if (request.pathname === '/hosted/matches') {
       if (options.method === 'POST') {
         expect(JSON.parse(options.body).scenario).toBe('duel')
+
         return jsonResponse({ matchId, hostToken: shortCode, roomCode: 'DUEL' })
       }
+
       return jsonResponse({
         scenarios: [
           {
@@ -170,23 +204,32 @@ it('retains a newly created game when the engine is still starting', async () =>
         ],
       })
     }
+
     expect(request.pathname).toBe('/hosted/turn')
     expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+
     return jsonResponse({ matchId, playable: true, name: 'Duel' })
   })
+
   vi.stubGlobal('fetch', fetchMatch)
   mounted = mountHosted({ language: 'en' })
+
   const { container, controller, onJoining } = mounted
+
   controller.activate(buttonByText(container, 'Create new game'))
   await flushAsync()
   controller.activate(buttonByText(container, 'Create match and get code'))
   await flushAsync()
+
   const launch = buttonByText(container, 'Launch game')
+
   expect(launch.disabled).toBe(false)
+
   fetchMatch.mockClear()
 
   controller.activate(launch)
   await flushAsync()
+
   expect(container.textContent).toContain(
     'The game is still loading. Try again in a moment.',
   )
@@ -199,9 +242,11 @@ it('retains a newly created game when the engine is still starting', async () =>
     listeners.open?.()
     dispatchEngineState({ sessionState: 6, onlineGame: true })
   })
+
   window.Module = runtime
   controller.activate(launch)
   await flushAsync()
+
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(onJoining).toHaveBeenCalledOnce()
 })

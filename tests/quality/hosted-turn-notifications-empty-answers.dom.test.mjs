@@ -46,10 +46,15 @@ function answerWith(answers) {
     'fetch',
     vi.fn(async (url, { method } = {}) => {
       const address = String(url)
+
       if (address.includes('preview=1')) return answers.preview()
+
       if (address.includes('/claim')) return jsonResponse(null)
+
       if (method === 'DELETE') return jsonResponse(null, 500)
+
       if (address.includes('alerts=1')) return jsonResponse({})
+
       return jsonResponse(answers.access)
     }),
   )
@@ -63,6 +68,7 @@ async function mountSaved(answers) {
   answerWith({ preview: () => jsonResponse(preview), ...answers })
   mounted = mountHosted({ language: 'en', requested: matchId })
   await flushAsync()
+
   return mounted
 }
 
@@ -71,20 +77,29 @@ it('forgets the presence of a game when the server sends an empty summary', asyn
   const { container } = await mountSaved({
     preview: () => jsonResponse(summaries.shift()),
   })
+
   expect(container.textContent).toContain('0/2 players connected')
+
   await flushAsync(15000)
+
   expect(container.textContent).toContain('Presence unverified')
+
   await flushAsync(15000)
+
   expect(summaries).toEqual([])
   expect(container.textContent).toContain('Presence unverified')
 })
 
 it('keeps the game when the deletion answer is empty', async () => {
   const { container, controller } = await mountSaved({})
+
   controller.activate(buttonByText(container, 'Delete game from server'))
+
   const { dialog, confirm } = deletionDialog(container)
+
   controller.activate(confirm)
   await flushAsync()
+
   expect(dialog.open).toBe(false)
   expect(container.textContent).toContain('Could not confirm deletion.')
   expect(localStorage.getItem(storageKey)).toContain(matchId)
@@ -95,8 +110,10 @@ it.each([
   [null, 'Match unavailable.'],
 ])('explains an access answer without a match: %s', async (access, message) => {
   const { container, controller } = await mountSaved({ access })
+
   controller.activate(buttonByText(container, 'Resume match'))
   await flushAsync()
+
   expect(container.textContent).toContain(message)
   expect(window.Module._vcmiJoinHostedMatch).not.toHaveBeenCalled()
 })
@@ -104,11 +121,14 @@ it.each([
 it('reports an empty invitation answer without saving a seat', async () => {
   answerWith({ preview: () => jsonResponse(preview) })
   mounted = mountHosted({ language: 'en' })
+
   const { container, controller } = mounted
+
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, 'ABCD')
   controller.activate(buttonByText(container, 'Join game'))
   await flushAsync()
+
   expect(container.textContent).toContain('Match unavailable.')
   expect(localStorage.getItem(storageKey)).toBeNull()
 })

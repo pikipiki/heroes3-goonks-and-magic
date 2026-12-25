@@ -24,6 +24,7 @@ afterEach(() => {
 
 function requestMap(state) {
   controlNetworkLimits()
+
   const command = vi.fn()
   const request = createMapRequest({
     getState: () => state,
@@ -31,13 +32,17 @@ function requestMap(state) {
     command,
     onChange: vi.fn(),
   })
+
   request.generate(values)
+
   return { command, request }
 }
 
 it('asks a reopened lobby for its default map only once', () => {
   const { command, request } = requestMap({ ...lobbyState, lobbyHumanCount: 2 })
+
   expect(request.observe({ mode: 'menu' })).toBe(true)
+
   const reopened = {
     ...lobbyState,
     selectedMap: '',
@@ -46,6 +51,7 @@ it('asks a reopened lobby for its default map only once', () => {
       { index: 7, name: 'Dragon Pass' },
     ],
   }
+
   expect(request.observe(reopened)).toBe(true)
   expect(request.observe(reopened)).toBe(true)
   expect(command.mock.calls).toEqual([[0], [20, 1], [24, 7]])
@@ -58,19 +64,29 @@ it('asks a reopened lobby for its default map only once', () => {
 
 it('restores one rule at a time and waits for the difficulty', () => {
   const { command, request } = requestMap(lobbyState)
+
   command.mockClear()
+
   const changed = { ...configured, difficulty: 1, wogOptions: [0, 1, 1] }
+
   request.observe(changed)
   request.observe(changed)
+
   expect(command.mock.calls).toEqual([
     [25, 2],
     [109, 0, 1],
   ])
+
   request.observe({ ...changed, wogOptions: [1, 1, 1] })
+
   expect(command).toHaveBeenLastCalledWith(109, 1, 0)
+
   request.observe({ ...changed, wogOptions: lobbyState.wogOptions })
+
   expect(request.starting).toBe(false)
+
   request.observe(configured)
+
   expect(request.starting).toBe(true)
   expect(command).toHaveBeenLastCalledWith(22)
 })

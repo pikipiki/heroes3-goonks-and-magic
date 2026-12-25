@@ -71,21 +71,31 @@ it.each([
   const { select, slot, click, command } = menu
 
   expect(select('.exchange-summary').textContent).toContain(scenario.chooseItem)
+
   slot(0, 999).click()
+
   expect(select('.exchange-description').textContent).toContain('Ancient power')
   expect(select('.exchange-summary').textContent).toContain(scenario.chooseSlot)
+
   slot(1, 3).click()
+
   expect(select('.exchange-summary').textContent).toContain(
     scenario.swapMessage,
   )
   expect(select('[data-exchange-confirm]').textContent).toBe(scenario.swapLabel)
+
   slot(1, 19).click()
+
   expect(select('.exchange-summary').textContent).toContain(
     scenario.transferMessage,
   )
+
   click('[data-exchange-confirm]')
+
   expect(command).toHaveBeenCalledWith(92, 0, 999, 19, 30, -1)
+
   await passTime(8000)
+
   expect(select('.exchange-summary').textContent).toContain(
     scenario.timeoutMessage,
   )
@@ -98,14 +108,19 @@ it.each([
   'keeps an artifact in place when no destination is compatible (%s)',
   (language, message) => {
     const state = heroExchangeState()
+
     state.heroExchange.heroes[0].slots[0].destinations = []
+
     const { select, slot, click, command } = mountExchange(state, language)
 
     slot(0, 3).click()
+
     expect(select('.exchange-summary').textContent).toContain(message)
     expect(select('[data-exchange-confirm]').disabled).toBe(true)
     expect(slot(1, 3)).toBeNull()
+
     click('[data-exchange-confirm]')
+
     expect(command).not.toHaveBeenCalled()
   },
 )
@@ -118,6 +133,7 @@ it.each([
   (language, notice) => {
     const state = heroExchangeState({ troopsOnly: true })
     const [donor, ally] = state.heroExchange.heroes
+
     donor.army = { needsLastStack: false, slots: [pikemen(4)] }
     ally.owned = false
     ally.army.slots = Array.from({ length: 7 }, () => ({
@@ -125,12 +141,16 @@ it.each([
       id: 2,
       name: 'Archers',
     }))
+
     const { command, select, slot } = mountExchange(state, language)
 
     slot(0, 0).click()
+
     expect(select('.exchange-summary').textContent).toContain(notice)
     expect(slot(1, 0).disabled).toBe(true)
+
     slot(1, 0).click()
+
     expect(select('[data-exchange-confirm]')).toBeNull()
     expect(command).not.toHaveBeenCalled()
   },
@@ -172,22 +192,31 @@ it.each([
       garrisonState,
       language,
     )
+
     expect(select('h2').textContent).toBe(guardTitle)
     expect(select('.exchange-tabs')).toBeNull()
+
     slot(0, 0).click()
+
     expect(select('.exchange-summary').textContent).toContain(guardNotice)
 
     expect(select('[data-exchange-confirm]')).toBeNull()
+
     slot(1, 0).click()
+
     expect(select('[data-exchange-confirm]')).toBeNull()
     expect(command).not.toHaveBeenCalled()
 
     const arrangeState = structuredClone(garrisonState)
+
     arrangeState.heroExchange.garrison = false
     arrangeState.heroExchange.heroes[0].withdrawAllowed = true
     exchange.update(arrangeState)
+
     expect(select('h2').textContent).toBe(arrangeTitle)
+
     slot(1, 0).click()
+
     expect(select('.exchange-summary').textContent).toContain(swapNotice)
     expect(select('[data-exchange-confirm]').disabled).toBe(false)
     expect(command).not.toHaveBeenCalled()
@@ -213,20 +242,28 @@ it.each([
         },
       ],
     })
+
     exchange.update(allyState)
+
     expect(
       select('.exchange-tabs [data-exchange-tab="equipment"]'),
     ).not.toBeNull()
     expect(select('.exchange-tabs [data-exchange-tab="troops"]')).not.toBeNull()
     expect(select('.exchange-summary').textContent).toContain(donationNotice)
+
     slot(0, 0).click()
+
     expect(select('.exchange-summary').textContent).toContain(lastStackNotice)
     expect(select('[data-exchange-confirm]')).toBeNull()
+
     slot(0, 0).click()
+
     expect(select('.exchange-summary').textContent).toContain(donationNotice)
     expect(select('[data-exchange-confirm]')).toBeNull()
     expect(command).not.toHaveBeenCalled()
+
     exchange.update(arrangeState)
+
     expect(select('.exchange-tabs')).toBeNull()
   },
 )
@@ -258,17 +295,21 @@ it('covers English and French full-army joining cards, self-swap block and incom
     ],
   })
   const english = mountExchange(joiningEmpty, 'en')
+
   expect(english.select('.exchange-joining-done-text strong').textContent).toBe(
     'Unit will join your army',
   )
   expect(english.select('.exchange-summary').textContent).toContain(
     'Unit ready! Close (✕) to continue.',
   )
+
   english.slot(1, 0).click()
   english.slot(1, 1).click()
+
   expect(english.select('.exchange-summary h3').textContent).toContain('Unit 2')
 
   const french = mountExchange(joiningEmpty, 'fr')
+
   expect(french.select('.exchange-joining-done-text strong').textContent).toBe(
     'La troupe va rejoindre votre armée',
   )
@@ -303,9 +344,11 @@ it('covers English and French full-army joining cards, self-swap block and incom
       },
     ],
   })
+
   french.exchange.update(noDest)
   french.click('[data-exchange-tab="equipment"]')
   french.slot(0, 3).click()
+
   expect(french.select('.exchange-summary').textContent).toContain(
     'Aucun emplacement compatible chez l’autre héros.',
   )

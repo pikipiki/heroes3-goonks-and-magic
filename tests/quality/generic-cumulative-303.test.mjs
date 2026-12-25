@@ -13,11 +13,14 @@ import {
   selectorMayMatch,
   stylesheetImpact,
 } from './visual/css-impact.mjs'
+
 const dependents = new Map([
   ['first', { tokens: new Set(['class:panel', 'tag:section', 'class:item']) }],
   ['second', { tokens: new Set(['class:other', 'tag:section']) }],
 ])
+
 const keys = (result) => [...result.impacted.keys()]
+
 test('selector tokens and conservative functional pseudo matching', () => {
   assert.deepEqual(
     requiredTokens(
@@ -58,6 +61,7 @@ test('scoped changes, formatting, invalid stylesheet and global rules', () => {
     0,
   )
   assert.equal(stylesheetImpact('.panel{', '.panel{}', dependents), null)
+
   for (const css of [
     '@keyframes spin{to{opacity:0}}',
     '@font-face{font-family:x}',
@@ -66,6 +70,7 @@ test('scoped changes, formatting, invalid stylesheet and global rules', () => {
     'color: red;',
   ])
     assert.equal(stylesheetImpact('', css, dependents).impacted.size, 2)
+
   assert.deepEqual(
     keys(
       stylesheetImpact(
@@ -108,6 +113,7 @@ test('sequence diff handles unchanged prefix/suffix, reorder, insertion and dele
   const afterItems = flattenStylesheet(
     '.a{color:red}.d{color:yellow !important}.c{color:green}',
   )
+
   assert.equal(changedItems(beforeItems, afterItems).length, 2)
   assert.equal(changedItems(beforeItems, beforeItems).length, 0)
   assert.equal(changedItems([], beforeItems).length, 3)
@@ -193,6 +199,7 @@ const violations = (rule, source) =>
 
 test('generic policies reject forbidden identifiers and permit unrelated actions', () => {
   const violation = [{ ruleId: 'probe/restricted', messageId: 'restricted' }]
+
   for (const [rule, name, permitted] of [
     [timerRule, 'setTimeout', 'queueMicrotask(() => {})'],
     [effectRule, 'useEffect', 'useMemo(() => 1, [])'],

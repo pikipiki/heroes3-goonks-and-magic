@@ -40,51 +40,79 @@ const campaign = {
 
 it('opens a campaign ready to start again after leaving it', async () => {
   const setup = createCampaignSetup({ root, command })
+
   setup.update(campaign)
+
   const start = () => player.button('Start scenario')
+
   const oldStart = start()
+
   await player.user.click(oldStart)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(67)
   expect(player.button('Starting scenario…').disabled).toBe(true)
+
   setup.update({ mode: 'menu' })
   setup.update(campaign)
+
   expect(start().disabled).toBe(false)
 })
 
 it('ignores a press that reaches a campaign panel already closed', async () => {
   const setup = createCampaignSetup({ root, command })
+
   setup.update(campaign)
+
   const start = player.button('Start scenario')
+
   setup.update({ mode: 'menu' })
+
   const heard = vi.fn()
+
   start.addEventListener('click', heard)
   await player.user.click(start)
+
   expect(heard).toHaveBeenCalledOnce()
   expect(command).not.toHaveBeenCalled()
 })
 
 it('clears the adventure buttons at once and after a late refresh', async () => {
   const setup = createCampaignSetup({ root, command })
+
   setup.update(campaign)
+
   const navigation = screen.getByRole('navigation')
+
   expect(navigation.childElementCount).toBe(0)
+
   renderMarkup(navigation, '<button>Map</button>', { stable: true })
+
   expect(navigation.childElementCount).toBe(1)
+
   await Promise.resolve()
+
   expect(navigation.childElementCount).toBe(0)
 })
 
 it('returns to the same place after the classic view, then to the top of a new page', async () => {
   vi.stubGlobal('Module', { _vcmiOnlineRoomAction: vi.fn() })
+
   const lobby = createOnlineLobby(root, command, vi.fn(), vi.fn())
   const browser = { mode: 'online-lobby', onlinePage: 'browser' }
+
   const list = () => screen.getByRole('region').children.item(1)
+
   lobby.update(browser)
   list().scrollTop = 64
   await player.choose(screen.getByRole('region'), 'Classic view')
+
   expect(screen.queryByRole('region')).toBeNull()
+
   lobby.show()
+
   expect(list().scrollTop).toBe(64)
+
   lobby.update({ ...browser, onlinePage: 'create' })
+
   expect(list().scrollTop).toBe(0)
 })
