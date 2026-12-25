@@ -13,6 +13,7 @@ export function SetupDisclosure({
   className,
   title,
   open,
+  busy,
   summaryRef,
   children,
   onToggle,
@@ -23,6 +24,7 @@ export function SetupDisclosure({
     <Accordion
       className={className}
       expanded={open}
+      aria-busy={busy}
       data-ui-accordion=""
       data-expanded={open}
       onChange={(_event, isOpen) => onToggle(isOpen)}

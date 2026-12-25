@@ -6,6 +6,7 @@ const meta = {
   title: 'Préparation/Compteur',
   component: CounterSetting,
   args: {
+    name: 'players',
     title: 'Joueurs sur la nouvelle carte',
     unit: 'Joueurs sur la nouvelle carte',
     lessLabel: 'Diminuer le nombre de joueurs',

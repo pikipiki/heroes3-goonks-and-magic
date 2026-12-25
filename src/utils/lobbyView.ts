@@ -9,11 +9,14 @@ import type {
 import type { LobbyLocks, LobbyScreenState } from '../browser/lobby-locks.mjs'
 import type {
   LobbyProgress,
+  LobbyRules,
   LobbyView,
+  RuleStatus,
   ScenarioChoice,
 } from './lobbyView.types'
 
 const NORMAL_DIFFICULTY = 1
+const FEWEST_RULES = 6
 
 function readProgress(
   {
@@ -84,6 +87,33 @@ function detailsOf(
   return scenarioDetails({ players, humans, width: size, height: size }, french)
 }
 
+function ruleStatus({
+  requestedRule,
+  ruleFailed,
+}: LobbyScreenState): RuleStatus {
+  if (requestedRule !== null) {
+    return 'pending'
+  }
+
+  return ruleFailed ? 'failed' : 'settled'
+}
+
+function readRules(screen: LobbyScreenState): LobbyRules | null {
+  const { lobby, requestedRule } = screen
+  const { wogOptions = [], wogOptionsEditable } = lobby
+
+  if (!wogOptionsEditable || wogOptions.length < FEWEST_RULES) {
+    return null
+  }
+
+  return {
+    values: wogOptions.map((value, index) =>
+      requestedRule?.index === index ? requestedRule.value : value,
+    ),
+    status: ruleStatus(screen),
+  }
+}
+
 export function lobbyView(
   screen: LobbyScreenState,
   french: boolean,
@@ -115,6 +145,8 @@ export function lobbyView(
     towns: lobby.factions ?? [],
     difficulty: requestedDifficulty ?? lobby.difficulty ?? NORMAL_DIFFICULTY,
     players: lobby.players ?? [],
+    rules: readRules(screen),
+    generating: screen.generating,
     progress: readProgress(screen, locks),
     locks,
   }

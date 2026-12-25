@@ -1,7 +1,7 @@
 export interface RadioChoice {
   readonly value: number
   readonly label: string
-  readonly icon?: string
+  readonly icon?: string | undefined
 }
 
 export interface RadioChoicesProps {

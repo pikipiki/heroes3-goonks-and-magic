@@ -1,4 +1,5 @@
 export interface CounterSettingProps {
+  readonly name: string
   readonly title: string
   readonly unit: string
   readonly lessLabel: string

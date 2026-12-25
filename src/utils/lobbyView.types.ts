@@ -22,6 +22,13 @@ export interface ScenarioChoice {
   readonly seats: ScenarioMap
 }
 
+export type RuleStatus = 'failed' | 'pending' | 'settled'
+
+export interface LobbyRules {
+  readonly values: readonly number[]
+  readonly status: RuleStatus
+}
+
 export interface LobbyView {
   readonly scenarios: readonly ScenarioChoice[]
   readonly scenario: ScenarioChoice | undefined
@@ -34,6 +41,8 @@ export interface LobbyView {
   readonly towns: readonly LobbyFaction[]
   readonly difficulty: number
   readonly players: readonly LobbyPlayer[]
+  readonly rules: LobbyRules | null
+  readonly generating: boolean
   readonly progress: LobbyProgress
   readonly locks: LobbyLocks
 }

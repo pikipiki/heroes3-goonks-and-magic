@@ -4,6 +4,7 @@ export interface SetupDisclosureProps {
   readonly className: string
   readonly title: ReactNode
   readonly open: boolean
+  readonly busy?: boolean
   readonly summaryRef?: RefObject<HTMLDivElement | null>
   readonly children: ReactNode
   readonly onToggle: (open: boolean) => void

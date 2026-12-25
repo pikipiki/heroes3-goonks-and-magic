@@ -5,7 +5,7 @@ export interface RadioSettingProps {
   readonly title: string
   readonly choices: readonly RadioChoice[]
   readonly value: number
-  readonly help?: string
+  readonly help?: string | undefined
   readonly disabled?: boolean
   readonly onChoose: (value: number) => void
 }

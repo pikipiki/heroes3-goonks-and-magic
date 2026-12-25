@@ -10,6 +10,7 @@ function PlayerCounter(): ReactNode {
 
   return (
     <CounterSetting
+      name="players"
       title="Players on the new map"
       unit="New map players"
       lessLabel="Fewer players"
@@ -28,6 +29,7 @@ it('moves one step at a time', async () => {
 
   render(
     <CounterSetting
+      name="players"
       title="Players on the new map"
       unit="New map players"
       lessLabel="Fewer players"
@@ -53,6 +55,7 @@ it.each([
 ])('stops at its limit of $value', ({ value, stopped, open }) => {
   render(
     <CounterSetting
+      name="players"
       title="Players on the new map"
       unit="New map players"
       lessLabel="Fewer players"

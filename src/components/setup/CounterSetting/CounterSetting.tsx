@@ -6,6 +6,7 @@ import type { MouseEvent, ReactNode } from 'react'
 import type { CounterSettingProps } from './CounterSetting.types'
 
 export function CounterSetting({
+  name,
   title,
   unit,
   lessLabel,
@@ -30,6 +31,7 @@ export function CounterSetting({
   return (
     <SetupSetting
       control="counter"
+      name={name}
       title={title}
       titleId={titleId}
       settingRef={setting}

@@ -3581,6 +3581,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/PlayersPanel/PlayersPanel.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/lobby/ScenarioFilters/ScenarioFilters.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
@@ -3629,6 +3635,23 @@
   "src/components/lobby/TownPicker/TownPicker.tsx": {
     "control": "vitest",
     "evidence": "src/components/lobby/TownPicker/TownPicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/WogRule/WogRule.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/lobby/WogRule/WogRule.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/CheckboxSetting/CheckboxSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3835,6 +3858,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/lobby/DifficultyContainer/DifficultyContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/DifficultyContainer/DifficultyContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/DifficultyContainer/DifficultyContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/PlayersContainer/PlayersContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/RandomMapContainer/RandomMapContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3866,6 +3922,17 @@
   "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/WogRulesContainer/WogRulesContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4255,6 +4322,12 @@
   "src/utils/townTile.ts": {
     "control": "vitest",
     "evidence": "src/utils/townTile.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/wogRuleChoices.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },

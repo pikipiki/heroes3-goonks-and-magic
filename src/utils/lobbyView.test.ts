@@ -118,3 +118,28 @@ describe('the progress of the lobby', () => {
     expect(lobbyView({ ...SCREEN, ...change }, false).progress).toBe(progress)
   })
 })
+
+describe('the WoG rules', () => {
+  const lobby = {
+    ...OPENED,
+    wogOptionsEditable: true,
+    wogOptions: [0, 0, 0, 0, 0, 0],
+  }
+
+  it('shows the requested value until the engine applies it', () => {
+    expect(
+      lobbyView({ ...SCREEN, lobby, requestedRule: RULE }, false).rules,
+    ).toEqual({ values: [0, 0, 0, 0, 1, 0], status: 'pending' })
+  })
+
+  it('says when the engine did not answer', () => {
+    expect(
+      lobbyView({ ...SCREEN, lobby, ruleFailed: true }, false).rules,
+    ).toEqual({ values: lobby.wogOptions, status: 'failed' })
+  })
+
+  it('leaves out the rules that cannot change', () => {
+    expect(lobbyView({ ...SCREEN, lobby }, false).rules?.status).toBe('settled')
+    expect(lobbyView(SCREEN, false).rules).toBeNull()
+  })
+})
