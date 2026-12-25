@@ -1,0 +1,25 @@
+import { useTranslation } from '../../../hooks/useTranslation'
+import { Portal } from '../../../ui/components.mjs'
+import type { ReactNode } from 'react'
+import type { OnlineTurnContainerProps } from './OnlineTurnContainer.types'
+
+const MAP_MODE = 'map'
+
+export function OnlineTurnContainer({
+  screen,
+}: OnlineTurnContainerProps): ReactNode {
+  const translate = useTranslation()
+  const { game, mobileLayout } = screen
+
+  if (mobileLayout || !game.onlineGame || game.mode !== MAP_MODE || game.turn) {
+    return null
+  }
+
+  return (
+    <Portal container={document.body}>
+      <p className="desktop-online-turn" role="status">
+        {translate('menu.otherTurn')}
+      </p>
+    </Portal>
+  )
+}

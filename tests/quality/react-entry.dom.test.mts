@@ -4,6 +4,7 @@ import {
   disposeMaterialRoot,
   renderMarkup,
   showCampaignCatalogue,
+  showGameMenu,
   showHome,
   showLaunchStatus,
   showLobby,
@@ -11,6 +12,7 @@ import {
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
+import { CLOSED_MENU } from '../../web/game-menu-state.mjs'
 import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.mjs'
@@ -95,4 +97,37 @@ it('shows the lobby', () => {
   })
 
   expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
+})
+
+it('shows the menu of the game', () => {
+  document.body.replaceChildren(menu)
+
+  showGameMenu(menu, {
+    root: document.body,
+    state: createStateStore({ ...CLOSED_MENU, open: true }),
+    hostname: 'goonk.example',
+    pictures: {
+      mapMovement: '',
+      enemyMovement: '',
+      battleMovement: '',
+      spellSelection: '',
+    },
+    actions: {
+      show: vi.fn(),
+      back: vi.fn(),
+      close: vi.fn(),
+      save: vi.fn(),
+      leaveGame: vi.fn(),
+      useCheat: vi.fn(),
+      toggleSound: vi.fn(),
+      toggleAlerts: vi.fn(),
+      changeMovement: vi.fn(),
+      changePreferences: vi.fn(),
+      changeLanguage: vi.fn(),
+      manageStorage: vi.fn(),
+      mountHostedMatch: vi.fn(),
+    },
+  })
+
+  expect(screen.getByRole('dialog')).toBeTruthy()
 })

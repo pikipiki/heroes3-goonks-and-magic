@@ -1926,7 +1926,13 @@ Première étape du menu du jeu en React. Rien de nouveau n’est encore monté 
 - **Validations locales :** Vitest complet, 88 stories, 983 tests Node, types et linter.
 - **Reste à faire :** état et règles du menu, puis montage de l’écran.
 
-## Logique du menu du jeu, 25 décembre
+## État et écran React du menu du jeu (25 décembre)
 
-- **Contenu :** état vérifié avec Zod, règles, réglages et textes du menu. L’ancien menu tourne encore.
-- **Suite :** l’écran React, ses essais et l’inventaire de ces modules arrivent dans la pull request suivante.
+Deuxième étape du menu du jeu en React. L’écran est écrit et testé, mais l’ancien menu reste celui du jeu.
+
+- **État vérifié :** `engine/game-menu-schema.mts` décrit ce que le menu lit. Un état inattendu garde le dernier état connu.
+- **Règles :** `game-menu-screen.mts` réunit l’état, les demandes et la navigation. Le son, le stockage, les réglages et les parties en ligne ont chacun leur module. Les ordres envoyés au moteur sont les mêmes.
+- **Écran :** treize conteneurs dans `src/containers/menu`, assemblés par `GameMenuPage`. Les textes sont dans `fr.json` et `en.json`.
+- **Provisoire :** `cheat-codes.mts` et `map-settings.mts` gardent leurs anciens textes, encore lus par l’ancien menu.
+- **Validations locales :** Vitest complet, 100 % de couverture, 88 stories, 983 tests Node, types et linter.
+- **Reste à faire :** monter l’écran et retirer l’ancien code.

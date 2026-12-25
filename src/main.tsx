@@ -1,10 +1,12 @@
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
+import { GameMenuPage } from './pages/GameMenuPage/GameMenuPage'
 import { HomePage } from './pages/HomePage/HomePage'
 import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { renderScreen } from './ui/runtime.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
+import type { GameMenuServices } from './browser/game-menu-screen.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
 import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
@@ -16,6 +18,10 @@ export function showCampaignCatalogue(
   services: CampaignCatalogueServices,
 ): void {
   renderScreen(host, <CampaignCataloguePage services={services} />)
+}
+
+export function showGameMenu(host: Element, services: GameMenuServices): void {
+  renderScreen(host, <GameMenuPage services={services} />)
 }
 
 export function showHome(host: Element, services: HomeServices): void {

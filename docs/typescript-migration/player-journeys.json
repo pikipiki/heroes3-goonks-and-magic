@@ -251,7 +251,11 @@
     {
       "name": "Gérer le stockage du jeu",
       "area": "Démarrage et stockage",
-      "code": ["web/storage-page.mjs", "web/game-storage.mjs"],
+      "code": [
+        "web/storage-page.mjs",
+        "web/game-storage.mjs",
+        "web/menu-storage.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -816,7 +820,9 @@
       "code": [
         "web/game-menu.mjs",
         "web/game-menu-actions.mjs",
-        "web/game-menu-pages.mjs"
+        "web/game-menu-pages.mjs",
+        "web/game-menu-requests.mjs",
+        "web/game-menu-state.mjs"
       ],
       "success": {
         "proof": [
@@ -1080,7 +1086,8 @@
         "web/game-menu.mjs",
         "web/game-menu-actions.mjs",
         "web/game-menu-messages.mjs",
-        "web/runtime-scheduling.mjs"
+        "web/runtime-scheduling.mjs",
+        "web/game-menu-requests.mjs"
       ],
       "success": {
         "proof": [
@@ -1278,7 +1285,11 @@
         "web/game-menu-chrome.mjs",
         "web/game-menu-markup.mjs",
         "web/game-menu-model.mjs",
-        "web/game-menu-pages.mjs"
+        "web/game-menu-pages.mjs",
+        "web/game-menu-navigation.mjs",
+        "web/game-menu-screen.mjs",
+        "web/game-menu-state.mjs",
+        "web/game-menu-store.mjs"
       ],
       "success": {
         "proof": [
@@ -1332,7 +1343,8 @@
         "web/game-menu-settings.mjs",
         "web/game-menu-storage.mjs",
         "web/i18n.mjs",
-        "web/locale-state.mjs"
+        "web/locale-state.mjs",
+        "web/game-menu-requests.mjs"
       ],
       "success": {
         "proof": [
@@ -1385,7 +1397,9 @@
         "web/game-menu-actions.mjs",
         "web/game-menu-settings.mjs",
         "web/game-menu-messages.mjs",
-        "web/audio-recovery.mjs"
+        "web/audio-recovery.mjs",
+        "web/game-menu-requests.mjs",
+        "web/menu-sound.mjs"
       ],
       "success": {
         "proof": [
@@ -1443,7 +1457,8 @@
       "code": [
         "web/map-settings.mjs",
         "web/map-click-preferences.mjs",
-        "web/battle-preferences.mjs"
+        "web/battle-preferences.mjs",
+        "web/menu-preferences.mjs"
       ],
       "success": {
         "proof": [
@@ -3922,7 +3937,8 @@
         "web/hosted-delete-dialog.mjs",
         "web/hosted-connection.mjs",
         "web/hosted-claim.mjs",
-        "web/hosted-alerts.mjs"
+        "web/hosted-alerts.mjs",
+        "web/menu-hosted-match.mjs"
       ],
       "success": {
         "proof": [
