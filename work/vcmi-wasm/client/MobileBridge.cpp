@@ -110,6 +110,7 @@
 #include "../lib/filesystem/Filesystem.h"
 #include "../lib/CCreatureHandler.h"
 #include "../lib/CBonusTypeHandler.h"
+#include "../lib/bonuses/BonusCustomTypes.h"
 #include "../lib/mapObjects/army/CCommanderInstance.h"
 #include "../lib/era/EraHenchmanModel.h"
 #include "../lib/era/EraMithrilModel.h"
@@ -870,7 +871,55 @@ void mobileAdvanceArmyUpgrades(CPlayerInterface * player)
  if(std::find(ids.begin(),ids.end(),step.target)==ids.end()||available.getUpgradeTotalCostsFor(step.target,step.count)!=step.cost||!player->cb->getResourceAmount().canAfford(remaining)){finish("failed");return;}
  player->cb->upgradeCreature(object,step.slot,step.target);mobileArmyUpgradeWaiting=true;mobileArmyUpgradeSent=SDL_GetTicks();
 }
-JsonNode army(const CArmedInstance * a,const std::string & name){JsonNode n;n["id"].Integer()=a->id.getNum();n["name"].String()=name;n["needsLastStack"].Bool()=a->needsLastStack();for(int i=0;i<7;i++){auto c=a->getCreature(SlotID(i));auto item=c?creature(c,a->getStackCount(SlotID(i))):JsonNode();if(c){item["canDismiss"].Bool()=(!a->needsLastStack()||a->stacksCount()>1)&&era_bridge::sourceCreatureIdForLevel(c->getJsonKey()).value_or(-1)!=340;mobileStackExperience(item,&a->getStack(SlotID(i)));item["shooter"].Bool()=a->getStack(SlotID(i)).hasBonusOfType(BonusType::SHOOTER);item["shots"].Integer()=a->getStack(SlotID(i)).valOfBonuses(BonusType::SHOTS);item["nativeFlags"]["flying"].Bool()=a->getStack(SlotID(i)).hasBonusOfType(BonusType::FLYING);}n["slots"].Vector().push_back(item);}return n;}
+JsonNode mobileStackPhysicalDamageReduction(const CStackInstance & stack)
+{
+ static constexpr double fullPercent = 100.0;
+ static const auto all = Selector::typeSubtype(BonusType::GENERAL_DAMAGE_REDUCTION, BonusCustomSubtype::damageTypeAll)
+  .And(Selector::sourceTypeSel(BonusSource::SPELL_EFFECT).Not());
+ static const auto melee = Selector::typeSubtype(BonusType::GENERAL_DAMAGE_REDUCTION, BonusCustomSubtype::damageTypeMelee);
+ static const auto ranged = Selector::typeSubtype(BonusType::GENERAL_DAMAGE_REDUCTION, BonusCustomSubtype::damageTypeRanged);
+
+ const auto remaining = [](int percent)
+ {
+  return 1.0 - std::clamp(percent / fullPercent, 0.0, 1.0);
+ };
+ const auto remainingAll = remaining(stack.valOfBonuses(all, "type_GENERAL_DAMAGE_REDUCTIONs_N1_NsrcSPELL_EFFECT"));
+ JsonNode result;
+ result["melee"].Float() = fullPercent * (1.0 - remainingAll * remaining(stack.valOfBonuses(melee, "type_GENERAL_DAMAGE_REDUCTIONs_0")));
+ result["ranged"].Float() = fullPercent * (1.0 - remainingAll * remaining(stack.valOfBonuses(ranged, "type_GENERAL_DAMAGE_REDUCTIONs_1")));
+ return result;
+}
+
+JsonNode army(const CArmedInstance * owner, const std::string & name)
+{
+ JsonNode result;
+ result["id"].Integer() = owner->id.getNum();
+ result["name"].String() = name;
+ result["needsLastStack"].Bool() = owner->needsLastStack();
+ auto & slots = result["slots"].Vector();
+ for(int index = 0; index < 7; ++index)
+ {
+  const SlotID slot(index);
+  const auto * type = owner->getCreature(slot);
+  if(!type)
+  {
+   slots.emplace_back();
+   continue;
+  }
+
+  const auto & stack = owner->getStack(slot);
+  auto entry = creature(type, owner->getStackCount(slot));
+  entry["canDismiss"].Bool() = (!owner->needsLastStack() || owner->stacksCount() > 1)
+   && era_bridge::sourceCreatureIdForLevel(type->getJsonKey()).value_or(-1) != 340;
+  mobileStackExperience(entry, &stack);
+  entry["shooter"].Bool() = stack.hasBonusOfType(BonusType::SHOOTER);
+  entry["shots"].Integer() = stack.valOfBonuses(BonusType::SHOTS);
+  entry["nativeFlags"]["flying"].Bool() = stack.hasBonusOfType(BonusType::FLYING);
+  entry["physicalDamageReduction"] = mobileStackPhysicalDamageReduction(stack);
+  slots.push_back(std::move(entry));
+ }
+ return result;
+}
 // Resolve army exchange from the persisted town/hero relationship, not from
 // whether the castle window has been opened since loading the saved game.
 const CGTownInstance * mobileResidentTown(const CGHeroInstance * hero){
