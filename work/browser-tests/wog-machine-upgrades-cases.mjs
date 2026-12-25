@@ -6,7 +6,10 @@ export async function checkPurchasedMachineLevels({
   openForge,
   machine,
 }) {
-  const buy = page.locator('[data-service-buy]')
+  const forge = page.getByRole('dialog', { name: /^(?:Blacksmith|Forgeron)$/u })
+  const buy = forge.getByRole('button', {
+    name: /^(?:Upgrade to level|Passer au niveau) \d+$/u,
+  })
   for (const [level, remaining] of [
     [2, 3],
     [3, 2],
@@ -23,9 +26,7 @@ export async function checkPurchasedMachineLevels({
     assert.equal(blacksmith.canBuy, true)
     const { currentStats, nextStats } = blacksmith.upgrade
     assert(nextStats.baseHealth > currentStats.baseHealth)
-    const values = await page
-      .locator('.town-service .ui-stat-grid dd')
-      .allTextContents()
+    const values = await forge.getByRole('definition').allTextContents()
     assert.equal(
       values[0],
       `${currentStats.baseHealth} → ${nextStats.baseHealth}`,
@@ -48,7 +49,7 @@ export async function checkPurchasedMachineLevels({
   assert.equal(upgrade.currentStats.baseHealth, machine.levelFourHealth)
   assert.equal(canBuy, false)
   assert.equal(await buy.isDisabled(), true)
-  await page.locator('.town-service footer [data-service-back]').tap()
+  await forge.getByRole('button', { name: /^(?:Close|Fermer)$/u }).tap()
   await wait(() => goonkMobileState.mode === 'town')
   console.log(
     'PASS purchased levels consume gold and share a daily town quota',

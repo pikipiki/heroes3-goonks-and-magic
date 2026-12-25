@@ -1539,14 +1539,16 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "bc9c801ce516fefa282f3de51d1fd6abc873f48c6deda09d8ac6814b61783f0a",
+    "current": "0ee7a966bbf2e8c140a5e583723fa6196e8474aabc4872100fe712a222db59e1",
     "previous": [
+      "93dc0ea710b054aa8c65271a45a4e3725ee8022e079674bb584318be9952542e",
       "ea55511ea82b0c35bd096d0cb56b9ea76baa52f2c99dfa2338b56729a9d2999f",
       "01a93e8f100e47dc20fa1bc0ada693ff33128e5d44a6e28ff078bac11a3edc39",
       "f9ed2c0160ae53e41cb3846ba3833c6dd7c7a63e3a1e47ea0dac13b137c5901a",
       "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
       "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e",
-      "1f889666153c6cce4f28581804c20f0ab1f40608dcf18511374e35d6ddada08c"
+      "1f889666153c6cce4f28581804c20f0ab1f40608dcf18511374e35d6ddada08c",
+      "76e01c12994809a4568581db869f06de8c121fb415a7a6f74307bee52d09acb4"
     ]
   },
   "work/vcmi-wasm/client/NetPacksClient.cpp": {
@@ -1647,8 +1649,11 @@
     ]
   },
   "web/mobile-tavern.mjs": {
-    "current": "74e18f49987db0b18ae3fc97ec699b734b0216450ad1e7829bce32f9f353a4e0",
+    "current": "921669badf81c56bb341a9d7f518d0281591d0e65ceaf3cb66ef4a3682ab9a88",
     "previous": [
+      "989dde7cd1d4af52041b2522ecd58521af51b625ec32a485b73667f63d6cc2ac",
+      "bad28e288b55a048669c32f41fe9cc1586ee766e0d39974c371cd3530a21fd48",
+      "74e18f49987db0b18ae3fc97ec699b734b0216450ad1e7829bce32f9f353a4e0",
       "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea"
     ]
   },

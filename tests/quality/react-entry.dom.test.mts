@@ -3,18 +3,22 @@ import { afterEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
   renderMarkup,
+  showBlacksmith,
   showCampaignCatalogue,
   showGameMenu,
+  showHillFort,
   showHome,
   showLaunchStatus,
   showLobby,
   showMageGuild,
   showSavedGames,
+  showTavern,
   showThievesGuild,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
 import { CLOSED_MENU } from '../../web/game-menu-state.mjs'
+import { EMPTY_CHOICE } from '../../web/hill-fort-choice.mjs'
 import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
@@ -179,4 +183,50 @@ it('shows the thieves guild', () => {
   })
 
   expect(screen.getAllByRole('tab')).toHaveLength(3)
+})
+
+it('shows the forge', () => {
+  document.body.replaceChildren(menu)
+
+  showBlacksmith(menu, {
+    state: createStateStore({ unit: { name: 'Ballista' }, canBuy: true }),
+    send: vi.fn(),
+  })
+
+  expect(screen.getByRole('button', { name: 'Buy Ballista' })).toBeTruthy()
+})
+
+it('shows the tavern', () => {
+  document.body.replaceChildren(menu)
+
+  showTavern(menu, {
+    state: createStateStore({ tavern: { cost: 2500, canRecruit: true } }),
+    send: vi.fn(),
+    pressScene: vi.fn(),
+  })
+
+  expect(screen.getByRole('heading', { name: 'Tavern' })).toBeTruthy()
+})
+
+it('shows the hill fort', () => {
+  const hillFort = { hash: 41, armyId: 5, title: 'Hill Fort', units: [] }
+
+  document.body.replaceChildren(menu)
+
+  showHillFort(menu, {
+    state: createStateStore({
+      ...EMPTY_CHOICE,
+      fort: { windowToken: 7, hillFort },
+    }),
+    actions: {
+      toggleTroop: vi.fn(),
+      toggleAll: vi.fn(),
+      upgrade: vi.fn(),
+      cancel: vi.fn(),
+      close: vi.fn(),
+    },
+    pricesOf: vi.fn(),
+  })
+
+  expect(screen.getByRole('heading', { name: 'Hill Fort' })).toBeTruthy()
 })

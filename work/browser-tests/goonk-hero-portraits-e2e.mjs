@@ -1,3 +1,4 @@
+import { tavernButtons } from './tavern-actions.mts';
 import {chromium, webkit} from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -57,7 +58,7 @@ try {
     dispatchEvent(new CustomEvent('goonk-state',{detail:fixture}));
    });
    await page.locator('.tavern-extras').waitFor({state:'detached'});
-   assert.equal(await page.locator('[data-tavern-equipment]:visible').count(),2);
+   assert.equal(await tavernButtons(page).equipment.count(),2);
    await page.evaluate(()=>{fixture={...fixture,turn:false,tavernHeroes:{...fixture.tavernHeroes,0:{...fixture.tavernHeroes[0],name:'Melodia'}}};dispatchEvent(new CustomEvent('goonk-state',{detail:fixture}));});
    await page.waitForFunction(()=>{
     const canvas=document.querySelector('[data-tavern-portrait="0"]');
@@ -65,13 +66,13 @@ try {
     const [red,green,blue,alpha]=canvas.getContext('2d').getImageData(canvas.width/2,canvas.height/2,1,1).data;
     return red===255&&green===0&&blue===0&&alpha===255;
    });
-   assert(await page.locator('[data-tavern-recruit="0"]').isDisabled());
+   assert(await tavernButtons(page).recruit.first().isDisabled());
    const pixel=await page.locator('[data-tavern-portrait="0"]').evaluate(c=>[...c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data]);
    assert.deepEqual(pixel,[255,0,0,255],'Other factions retain their native portrait');
    await page.evaluate(()=>{fixture={...fixture,turn:true};dispatchEvent(new CustomEvent('goonk-state',{detail:fixture}));});
-   await page.locator('[data-tavern-recruit="1"]').click();
+   await tavernButtons(page).recruit.nth(1).click();
    assert.deepEqual(await page.evaluate(()=>calls.at(-1)),[86,1,901,0,0,0]);
-   await page.locator('[data-tavern-equipment="0"]').click();
+   await tavernButtons(page).equipment.first().click();
    assert.deepEqual(await page.evaluate(()=>calls.at(-1)),[72,0,0,0,0,0]);
 
   }

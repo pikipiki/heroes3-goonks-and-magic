@@ -1,3 +1,4 @@
+import { openTavern, tavernButtons } from './tavern-actions.mts';
 import{chromium}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';
 const out=n=>new URL('../../outputs/'+n,import.meta.url).pathname,report={errors:[],serverErrors:[],closed:[]};
 const b=await chromium.connectOverCDP('http://127.0.0.1:9224'),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2}),p=await c.newPage(),wait=f=>p.waitForFunction(f,null,{timeout:90000}),click=n=>p.getByRole('button',{name:n,exact:true}).click();
@@ -8,16 +9,16 @@ try{
  await p.waitForTimeout(300);await p.screenshot({path:out('town-hd-portrait.png')});
  const art=await p.evaluate(async()=>{const entry=window.goonkAssetURLs.find(e=>e.path.endsWith('/Sprites2x/goonk/structure-dwellingLvl1.png'));const img=new Image();img.src=entry.url;await img.decode();return{path:entry.path,width:img.naturalWidth,height:img.naturalHeight};});assert.equal(art.width,190);assert.equal(art.height,180);report.art=art;
  const tav=await p.evaluate(()=>goonkMobileState.buildings.find(b=>b.built&&/:tavern$/.test(b.key)));assert(tav);
- const open=async()=>{await p.evaluate(id=>Module._vcmiMobileCommand(39,id,0,0,0,0),tav.id);await wait(()=>goonkMobileState.dialogKind==='tavern');await p.locator('[data-tavern-close]').waitFor();await p.waitForTimeout(100);};
+ const open=()=>openTavern(p);
  for(const [width,height]of [[390,844],[844,390],[320,568]]){
   await p.setViewportSize({width,height});await open();
-  const hit=await p.locator('[data-tavern-close]').boundingBox();assert(hit.width>=44&&hit.height>=44);report.closed.push({width,height,hit});
+  const hit=await tavernButtons(p).close.boundingBox();assert(hit.width>=44&&hit.height>=44);report.closed.push({width,height,hit});
   await p.screenshot({path:out('tavern-close-'+width+'.png')});
   // A tap near the edge of the close button must also close it.
   await p.touchscreen.tap(hit.x+hit.width/2,hit.y+3);await wait(()=>goonkMobileState.mode==='town');
  }
  await p.setViewportSize({width:390,height:844});await open();await p.setViewportSize({width:844,height:390});await p.waitForTimeout(200);await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);
- const header=p.getByRole('button',{name:'Fermer la taverne',exact:true}),r=await header.boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.waitForTimeout(500);await p.mouse.up();await wait(()=>goonkMobileState.mode==='town');report.rotationAndHeldPress=true;
+ await tavernButtons(p).close.click({delay:500});await wait(()=>goonkMobileState.mode==='town');report.rotationAndHeldPress=true;
  await p.evaluate(()=>Module._vcmiMobileCommand(40,0,0,0,0,0));await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>goonkMobileState.mode),'town');report.staleCloseIgnored=true;
  await click('Construire');await p.waitForTimeout(200);report.hdCard=await p.locator('.building-card-image').first().evaluate(async img=>{await img.decode();return[img.naturalWidth,img.naturalHeight];});assert.deepEqual(report.hdCard,[300,140]);await click('Fermer le panneau');
  await p.setViewportSize({width:844,height:390});await p.waitForTimeout(300);await p.screenshot({path:out('town-hd-landscape.png')});

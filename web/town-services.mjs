@@ -1,156 +1,28 @@
-import { windowOrders } from './engine/game-orders.mjs'
-import { townOrders } from './engine/town-orders.mjs'
-import { closestTarget } from './closest-target.mjs'
-import { plainGameText } from './game-text.mjs'
-import { getLanguage } from './locale-state.mjs'
-import { required } from './required-value.mjs'
+import { createBlacksmith } from './blacksmith.mjs'
 import { createThievesGuild } from './thieves-guild-view.mjs'
-import {
-  escapeUI,
-  renderMarkup,
-  useScreenComponents,
-} from './ui/material-components.mjs'
-import { useModalBoundary } from './ui/modal-boundary.mjs'
-import { warMachineStatsMarkup } from './war-machine-stats.mjs'
-const escapeText = (value) => escapeUI(plainGameText(value))
-function blacksmithDetails(data) {
-  const machine = escapeText(data?.unit?.name || 'War machine')
-  const upgrade = data?.upgrade
-  const fleet = data?.fleet
-  const french = getLanguage() === 'fr'
-  if (fleet && !upgrade) {
-    const outOfStock = french
-      ? 'La forge est en rupture de stock.'
-      : 'The blacksmith is out of stock.'
-    const tooExpensive = french ? 'Or insuffisant.' : 'Not enough gold.'
-    const status = fleet.stock <= 0 ? outOfStock : tooExpensive
-    return {
-      machine,
-      description: '',
-      action: french ? 'Acheter un exemplaire' : 'Buy one unit',
-      status,
+const DIALOG_MODE = 'dialog'
+const BLACKSMITH_KIND = 'blacksmith'
+const GUILD_KIND = 'thieves-guild'
+export function createTownServices(options) {
+  const blacksmith = createBlacksmith(options)
+  const thievesGuild = createThievesGuild(options)
+  function update(frame) {
+    const kind = frame.mode === DIALOG_MODE ? frame.dialogKind : ''
+    const forging = kind === BLACKSMITH_KIND
+    options.root.toggleAttribute(
+      'data-town-service',
+      forging || kind === GUILD_KIND,
+    )
+    if (forging) {
+      thievesGuild.update(frame)
+      blacksmith.update(frame)
+    } else {
+      blacksmith.update(frame)
+      thievesGuild.update(frame)
     }
   }
-  if (!upgrade) {
-    return {
-      machine,
-      description: 'Equip the visiting hero with a war machine.',
-      action: `Buy ${escapeText(data?.unit?.name || 'war machine')}`,
-      status: data?.alreadyOwned
-        ? 'This hero already owns this war machine.'
-        : 'A visiting hero, a free equipment slot and enough gold are required.',
-    }
+  function paint(source) {
+    return thievesGuild.paint() || blacksmith.paint(source)
   }
-  const level = Number(upgrade.level)
-  let status = french ? 'Or insuffisant.' : 'Not enough gold.'
-  if (!upgrade.qualified)
-    status = french
-      ? `Héros de niveau ${level} requis.`
-      : `Requires a level ${level} hero.`
-  if (upgrade.remaining <= 0)
-    status = french
-      ? 'La forge a atteint sa limite quotidienne.'
-      : 'The blacksmith has reached its daily limit.'
-  return {
-    machine,
-    description: french
-      ? `Niveau actuel ${level - 1} · Améliorations disponibles aujourd’hui ${upgrade.remaining}`
-      : `Current level ${level - 1} · Upgrades available today ${upgrade.remaining}`,
-    action: french ? `Passer au niveau ${level}` : `Upgrade to level ${level}`,
-    status,
-  }
-}
-function fleetDetails(fleet) {
-  if (!fleet) return ''
-  const french = getLanguage() === 'fr'
-  return `<p>${french ? 'En stock' : 'In stock'} · ${fleet.stock}</p><p>${french ? 'Détenues par le héros' : 'Owned by the hero'} · ${fleet.owned}</p>`
-}
-function fleetAction(data) {
-  const fleet = data?.fleet
-  if (!fleet || !data.upgrade) return ''
-  const french = getLanguage() === 'fr'
-  const cost = new Intl.NumberFormat(french ? 'fr-FR' : 'en-US').format(
-    fleet.cost,
-  )
-  return `<button type="button" data-service-fleet-buy ${fleet.canBuy ? '' : 'disabled'}>${french ? 'Acheter un exemplaire' : 'Buy one unit'} · ${cost} ${french ? 'or' : 'gold'}</button>`
-}
-function blacksmithMarkup(data) {
-  const { machine, description, action, status } = blacksmithDetails(data)
-  return `<header><h2>Blacksmith</h2><button type="button" data-service-back aria-label="Close">✕</button></header><div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3>${description ? `<p>${escapeText(description)}</p>` : ''}${fleetDetails(data?.fleet)}${warMachineStatsMarkup(data?.upgrade?.currentStats, data?.upgrade?.nextStats)}<div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${escapeText(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button>${fleetAction(data)}</footer>`
-}
-function shows({ mode, dialogKind }, kind) {
-  return mode === 'dialog' && dialogKind === kind
-}
-export function createTownServices({ root, command }) {
-  const playArea = root.querySelector('.mobile-play')
-  const panel = document.createElement('section')
-  panel.className = 'town-service'
-  panel.dataset['kind'] = 'blacksmith'
-  panel.setAttribute('aria-labelledby', 'town-service-title')
-  let state = {}
-  let key = ''
-  let captureAt = 0
-  const thievesGuild = createThievesGuild({ root, command })
-  panel.addEventListener('click', (event) => {
-    const button = closestTarget(event, 'button')
-    if (!button || button.disabled) return
-    if (button.hasAttribute('data-service-buy')) windowOrders.confirm(command)
-    else if (button.hasAttribute('data-service-fleet-buy'))
-      townOrders.buyMachineFleet(command)
-    else if (button.hasAttribute('data-service-back'))
-      windowOrders.cancel(command)
-  })
-  function close() {
-    if (!panel.isConnected) return
-    required(useModalBoundary(panel), 'town service boundary').setOpen(false)
-    renderMarkup(panel, '')
-    panel.remove()
-    key = ''
-  }
-  return {
-    update(next) {
-      state = next
-      const forging = shows(next, 'blacksmith')
-      root.toggleAttribute(
-        'data-town-service',
-        forging || shows(next, 'thieves-guild'),
-      )
-      if (!forging) close()
-      thievesGuild.update(next)
-      if (!forging) return
-      if (!panel.isConnected) required(playArea, 'game area').append(panel)
-      const signature = JSON.stringify([next.blacksmith, getLanguage()])
-      if (signature === key) return
-      key = signature
-      renderMarkup(panel, blacksmithMarkup(next.blacksmith))
-      captureAt = performance.now() + 80
-      required(panel.querySelector('h2'), 'town service title').id =
-        'town-service-title'
-      useScreenComponents(panel)
-    },
-    paint(source) {
-      return (
-        thievesGuild.paint() || paintMachine(panel, state, source, captureAt)
-      )
-    },
-  }
-}
-function paintMachine(panel, state, source, captureAt) {
-  if (!panel.isConnected) return false
-  if (performance.now() < captureAt) return true
-  const preview = state.blacksmith?.preview
-  if (!preview?.w || !preview.h) return true
-  const canvas = required(panel.querySelector('canvas'), 'war machine canvas')
-  required(canvas.getContext('2d'), 'war machine drawing').drawImage(
-    source,
-    (preview.x * source.width) / 800,
-    (preview.y * source.height) / 600,
-    (preview.w * source.width) / 800,
-    (preview.h * source.height) / 600,
-    0,
-    0,
-    canvas.width,
-    canvas.height,
-  )
-  return true
+  return { update, paint }
 }

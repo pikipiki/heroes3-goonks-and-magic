@@ -1545,6 +1545,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/blacksmith.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-services.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/boot-screen.mts": {
     "control": "emitted",
     "evidence": "tests/quality/boot-screen.dom.test.mjs",
@@ -1845,6 +1851,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/blacksmith-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-services.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/campaign-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-catalogue.dom.test.mts",
@@ -1893,6 +1905,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/hill-fort-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hill-fort.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/lobby-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/lobby-schema.test.mts",
@@ -1938,6 +1956,12 @@
   "src/browser/engine/state-store.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-catalogue.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/tavern-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-tavern.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2181,15 +2205,15 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/hill-fort-markup.mts": {
+  "src/browser/hill-fort-choice.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hill-fort.dom.test.mjs",
+    "evidence": "tests/quality/hill-fort.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hill-fort.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hill-fort.dom.test.mjs",
+    "evidence": "tests/quality/hill-fort.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2621,7 +2645,13 @@
   },
   "src/browser/mobile-tavern.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
+    "evidence": "tests/quality/mobile-tavern.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/native-area.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-services.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2814,6 +2844,12 @@
   "src/browser/required-value.mts": {
     "control": "emitted",
     "evidence": "tests/quality/required-and-closest.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/resource-prices.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hill-fort.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3015,21 +3051,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/tavern-actions.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/tavern-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/tavern-portraits.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
+    "evidence": "tests/quality/mobile-tavern.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3203,7 +3227,7 @@
   },
   "src/browser/town-services.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/town-services.dom.test.mjs",
+    "evidence": "tests/quality/town-services.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3612,6 +3636,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/PanelHeader/PanelHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/PanelHeader/PanelHeader.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/PanelHeader/PanelHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/layout/PanelHeader/PanelHeader.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/layout/RailHeader/RailHeader.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3631,6 +3671,17 @@
   "src/components/layout/ScreenHeader/ScreenHeader.tsx": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/layout/StatGrid/StatGrid.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/StatGrid/StatGrid.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4038,6 +4089,77 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/ForgeCard/ForgeCard.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/HillFortQuote/HillFortQuote.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/HillFortQuote/HillFortQuote.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/HillFortPage/HillFortPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/HillFortTroop/HillFortTroop.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/HillFortTroop/HillFortTroop.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/HillFortPage/HillFortPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/ResourcePrices/ResourcePrices.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/ResourcePrices/ResourcePrices.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/ResourcePrices/ResourcePrices.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/ResourcePrices/ResourcePrices.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TavernHeroCard/TavernHeroCard.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TavernHeroCard/TavernHeroCard.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TavernRumor/TavernRumor.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TavernRumor/TavernRumor.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4309,6 +4431,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/town/BlacksmithContainer/BlacksmithContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/town/HillFortContainer/HillFortContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/HillFortPage/HillFortPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/town/TavernContainer/TavernContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useLanguage.ts": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
@@ -4391,6 +4531,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/BlacksmithPage/BlacksmithPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/BlacksmithPage/BlacksmithPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4410,6 +4561,17 @@
   "src/pages/GameMenuPage/GameMenuPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/GameMenuPage/GameMenuPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HillFortPage/HillFortPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/HillFortPage/HillFortPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/HillFortPage/HillFortPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4465,6 +4627,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/TavernPage/TavernPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/TavernPage/TavernPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4687,6 +4860,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/blacksmithView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/blacksmithView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/blacksmithView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/utils/gameMenuTexts.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4695,6 +4879,28 @@
   "src/utils/gameMenuTexts.ts": {
     "control": "vitest",
     "evidence": "src/utils/gameMenuTexts.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/gameText.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/gameText.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/gameText.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/hillFortView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/hillFortView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/hillFortView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4767,6 +4973,17 @@
   "src/utils/scenarioFilters.ts": {
     "control": "vitest",
     "evidence": "src/utils/scenarioFilters.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/tavernView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/tavernView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/tavernView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5813,6 +6030,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hero-war-machines.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hidden-rules-characterization.test.mjs": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
@@ -5823,7 +6045,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hill-fort.dom.test.mjs": {
+  "tests/quality/hill-fort.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -6469,7 +6691,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-tavern.dom.test.mjs": {
+  "tests/quality/mobile-tavern.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -7623,11 +7845,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-machine-fleets.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/town-menu-player-fixtures.mjs": {
     "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mts:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7658,7 +7875,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-services.dom.test.mjs": {
+  "tests/quality/town-services.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8502,6 +8719,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/blacksmith.mjs": {
+    "evidence": "src/browser/blacksmith.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/boot-screen.mjs": {
     "evidence": "src/browser/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8757,6 +8979,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/blacksmith-schema.mjs": {
+    "evidence": "src/browser/engine/blacksmith-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/campaign-schema.mjs": {
     "evidence": "src/browser/engine/campaign-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8797,6 +9024,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/hill-fort-schema.mjs": {
+    "evidence": "src/browser/engine/hill-fort-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/lobby-schema.mjs": {
     "evidence": "src/browser/engine/lobby-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8834,6 +9066,11 @@
   },
   "web/engine/state-store.mjs": {
     "evidence": "src/browser/engine/state-store.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/tavern-schema.mjs": {
+    "evidence": "src/browser/engine/tavern-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9037,8 +9274,8 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/hill-fort-markup.mjs": {
-    "evidence": "src/browser/hill-fort-markup.mts (pnpm --dir tests/quality run build:browser)",
+  "web/hill-fort-choice.mjs": {
+    "evidence": "src/browser/hill-fort-choice.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9407,6 +9644,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/native-area.mjs": {
+    "evidence": "src/browser/native-area.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/native-dialog.mjs": {
     "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9564,6 +9806,11 @@
   },
   "web/required-value.mjs": {
     "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/resource-prices.mjs": {
+    "evidence": "src/browser/resource-prices.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9729,16 +9976,6 @@
   },
   "web/storage-page.mjs": {
     "evidence": "src/browser/storage-page.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/tavern-actions.mjs": {
-    "evidence": "src/browser/tavern-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/tavern-markup.mjs": {
-    "evidence": "src/browser/tavern-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -11154,6 +11391,11 @@
   "work/browser-tests/tap-through-e2e.mjs": {
     "evidence": "tests/quality/quality-journeys.sh (tap-through journey); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/tavern-actions.mts": {
+    "evidence": "work/browser-tests/tavern-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/tavern-screen-cases.mjs": {

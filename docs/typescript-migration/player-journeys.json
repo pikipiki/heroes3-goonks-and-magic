@@ -1869,15 +1869,16 @@
       "name": "Améliorer ses troupes au fort de la colline",
       "area": "Carte d’aventure",
       "code": [
+        "web/hill-fort-bridge.mjs",
+        "web/hill-fort-choice.mjs",
         "web/hill-fort.mjs",
-        "web/hill-fort-markup.mjs",
-        "web/hill-fort-bridge.mjs"
+        "web/resource-prices.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "upgrades the chosen troops once the player confirms the quote"
           }
         ]
@@ -1886,7 +1887,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "refuses an upgrade that costs more than the player owns"
           }
         ]
@@ -1895,7 +1896,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "leaves the fort without buying anything"
           }
         ]
@@ -1904,7 +1905,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "waits for a late answer and gives the choice back after an interruption"
           }
         ]
@@ -2791,17 +2792,12 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": [
-        "web/mobile-tavern.mjs",
-        "web/tavern-actions.mjs",
-        "web/tavern-markup.mjs",
-        "web/tavern-portraits.mjs"
-      ],
+      "code": ["web/mobile-tavern.mjs", "web/tavern-portraits.mjs"],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern.dom.test.mts",
             "test": "renders heroes, cost, extras and sends tavern commands"
           }
         ]
@@ -2810,7 +2806,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern.dom.test.mts",
             "test": "guards stale buttons and explains unavailable recruitment in French"
           }
         ]
@@ -2828,7 +2824,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern.dom.test.mts",
             "test": "guards stale buttons and explains unavailable recruitment in French"
           }
         ]
@@ -2845,17 +2841,22 @@
     {
       "name": "Acheter et gérer les machines de guerre",
       "area": "Ville",
-      "code": ["web/town-services.mjs", "web/war-machine-stats.mjs"],
+      "code": [
+        "web/blacksmith.mjs",
+        "web/native-area.mjs",
+        "web/town-services.mjs",
+        "web/war-machine-stats.mjs"
+      ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "renders blacksmith and thieves guild town services and paints previews"
           },
           {
             "job": "vitest",
-            "file": "tests/quality/town-machine-fleets.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "shows stock and supports buying an extra machine in %s"
           }
         ]
@@ -2864,7 +2865,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "explains why a machine upgrade is blocked in French (%s, %s)"
           }
         ]
@@ -2882,7 +2883,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "releases the service commands on exit and restores the current service on return"
           }
         ]
@@ -3037,7 +3038,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "renders blacksmith and thieves guild town services and paints previews"
           }
         ]

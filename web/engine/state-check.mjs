@@ -1,10 +1,13 @@
 import { battleSchema } from './battle-schema.mjs'
+import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
+import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
@@ -44,4 +47,13 @@ export function readMageGuild(state) {
 }
 export function readThievesGuild(state) {
   return readScreen(thievesGuildSchema, state)
+}
+export function readBlacksmith(state) {
+  return readScreen(blacksmithSchema, state)
+}
+export function readTavern(state) {
+  return readScreen(tavernSchema, state)
+}
+export function readHillFort(state) {
+  return readScreen(hillFortSchema, state)
 }

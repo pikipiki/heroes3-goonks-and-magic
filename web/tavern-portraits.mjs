@@ -1,51 +1,34 @@
 import { plainGameText } from './game-text.mjs'
 import { hdCreaturePortrait, paintHDCreature } from './goonk-hd-portraits.mjs'
 import heroPortraits from './goonk-hero-portraits-data.mjs'
+import { drawNativeArea } from './native-area.mjs'
 import { required } from './required-value.mjs'
-const nativeWidth = 800
-const nativeHeight = 600
-export function findPortraits(panel, heroes) {
-  const canvases = panel.querySelectorAll('[data-tavern-portrait]')
-  return [...canvases].map((canvas, index) => ({
-    canvas,
-    context: canvas.getContext('2d'),
-    hero: required(heroes[index], 'tavern hero'),
-  }))
-}
+const HD_CLASS = 'tavern-identity__portrait--hd'
 function matchDisplayDensity(canvas) {
   const bounds = canvas.getBoundingClientRect()
   const ratio = window.devicePixelRatio || 1
   const width = Math.max(1, Math.ceil(canvas.clientWidth * ratio))
   const height = Math.max(1, Math.ceil(canvas.clientHeight * ratio))
-  if (!bounds.width || !bounds.height) return
-  if (canvas.width === width && canvas.height === height) return
+  if (!bounds.width || !bounds.height) {
+    return
+  }
+  if (canvas.width === width && canvas.height === height) {
+    return
+  }
   canvas.width = width
   canvas.height = height
 }
-export function paintPortrait({ canvas, context, hero }, source) {
-  const { rect } = hero
-  const key = heroPortraits[plainGameText(hero.name)]
-  const portrait = key ? hdCreaturePortrait({ key }) : null
+export function paintPortrait(canvas, { name, rect }, source) {
+  const portraitKey = heroPortraits[plainGameText(name)]
+  const portrait = portraitKey ? hdCreaturePortrait({ key: portraitKey }) : null
   matchDisplayDensity(canvas)
-  canvas.classList.toggle('tavern-identity__portrait--hd', !!portrait)
-  const { width, height } = canvas
+  canvas.classList.toggle(HD_CLASS, !!portrait)
   if (portrait) {
-    const pencil = required(context, 'portrait context')
+    const { width, height } = canvas
+    const pencil = required(canvas.getContext('2d'), 'portrait context')
     pencil.clearRect(0, 0, width, height)
     paintHDCreature(pencil, portrait, width, height)
-  } else if (rect && rect.w > 0 && rect.h > 0) {
-    const scaleX = source.width / nativeWidth
-    const scaleY = source.height / nativeHeight
-    required(context, 'portrait context').drawImage(
-      source,
-      rect.x * scaleX,
-      rect.y * scaleY,
-      rect.w * scaleX,
-      rect.h * scaleY,
-      0,
-      0,
-      width,
-      height,
-    )
+  } else if (rect) {
+    drawNativeArea(canvas, source, rect)
   }
 }

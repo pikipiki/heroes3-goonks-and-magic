@@ -29,7 +29,7 @@ sys.stdout.buffer.write(out.getvalue())`,process.env.FACTION||'castle']);
  await check('town');console.log('town checked');
  await p.setViewportSize({width:390,height:740});await p.waitForTimeout(200);assert.equal(await p.locator('.town-zoom-control').isVisible(),false);
  await p.locator('[data-ui=town-blacksmith]').tap();await wait(()=>goonkMobileState.dialogKind==='blacksmith');await check('machine');console.log('machine checked');assert(await p.locator('.town-service').isVisible());assert(await p.locator('.town-service').evaluate(e=>e.getBoundingClientRect().height>150));
- await p.locator('.town-service footer [data-service-back]').tap();await wait(()=>goonkMobileState.mode==='town');
+ await p.getByRole('button',{name:/^(?:Close|Fermer)$/u}).tap();await wait(()=>goonkMobileState.mode==='town');
  await p.locator('[data-ui=town-fort]').tap();await wait(()=>goonkMobileState.mode==='fort');await check('hall');console.log('hall checked');
  for(const v of [{width:390,height:740},{width:740,height:320}]){await p.setViewportSize(v);await p.waitForTimeout(150);const b=await p.locator('[data-presentation-close]').boundingBox();assert(b.x+b.width<=v.width);}
  await p.locator('[data-recruit-all]').tap();await p.locator('[data-ui=confirm-recruit-all]').tap();await p.locator('[data-sheet=recruitment-summary]').waitFor();assert(await p.locator('.recruit-all-roster article').count()>0);await p.locator('.sheet-body [data-ui=close-sheet]').tap();

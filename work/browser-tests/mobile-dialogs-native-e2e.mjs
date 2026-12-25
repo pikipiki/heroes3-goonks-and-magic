@@ -1,3 +1,4 @@
+import { openTavern, tavernButtons } from './tavern-actions.mts';
 import {chromium,webkit} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
 const kind=process.env.BROWSER||'chromium',out=process.env.REVIEW_OUTPUT||'/tmp/review132-native';fs.mkdirSync(out,{recursive:true});
 const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true,...(kind==='chromium'?{args:['--no-sandbox']}: {})});
@@ -26,7 +27,7 @@ sys.stdout.buffer.write(out.getvalue())`]);
  await p.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/001-Goonks.vmap',new Uint8Array(bytes)),[...fixture]);
  await cmd(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);await cmd(21);await wait(()=>goonkMobileState.selectedMap?.startsWith('000'));await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);console.log('PASS new game');
  await cmd(5);await wait(()=>goonkMobileState.mode==='town');await p.waitForTimeout(200);await p.screenshot({path:path.join(out,kind+'-town.png')});
- await p.locator('[data-ui=recruit-heroes]').tap();await wait(()=>goonkMobileState.dialogKind==='tavern');await p.screenshot({path:path.join(out,kind+'-tavern.png')});await p.locator('[data-tavern-close]').tap();await wait(()=>goonkMobileState.mode==='town');await cmd(0);await wait(()=>goonkMobileState.mode==='map');console.log('PASS native tavern');
+ await openTavern(p);await p.screenshot({path:path.join(out,kind+'-tavern.png')});await tavernButtons(p).close.tap();await wait(()=>goonkMobileState.mode==='town');await cmd(0);await wait(()=>goonkMobileState.mode==='map');console.log('PASS native tavern');
  await cmd(29,5);await wait(()=>goonkMobileState.dialogPresentation?.title==='Level up');
  const level=await p.evaluate(()=>goonkMobileState.dialogPresentation);fs.writeFileSync(path.join(out,kind+'-level.json'),JSON.stringify(level,null,2));assert(level.choices.length>0);assert(level.lines.some(line=>line.includes('level')));
  await p.locator('[data-dialog-choice]').last().tap();await wait(()=>goonkMobileState.dialogPresentation.choices.at(-1).selected);await p.screenshot({path:path.join(out,kind+'-level.png')});await p.locator('[data-dialog-confirm]').tap();await p.waitForTimeout(400);

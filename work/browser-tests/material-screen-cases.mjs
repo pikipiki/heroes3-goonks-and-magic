@@ -274,7 +274,7 @@ export const screenCases=[
  ['spellbook-adventure',{mode:'spellbook',spellbook:{mana:30,page:0,pages:2,school:-1,inCombat:false,spells}}],
  ['spellbook-readonly',{mode:'spellbook',spellbook:{mana:30,page:0,pages:2,school:-1,inCombat:false,readOnly:true,spells}}],
  ['mage-guild',{mode:'mage-guild',mageGuild:{town:1,levels:5,built:3,spells:spells.map(spell=>({...spell,x:0,y:0}))}}],
- ['tavern',{mode:'dialog',dialogKind:'tavern',tavern:{cost:2500,canRecruit:true,thievesGuild:true,invite:true,rumor:'A rumor from the barkeep.'},tavernHeroes:{0:{id:31,name:'Melodia',className:'Druid',level:1},1:{id:32,name:'Ryland',className:'Ranger',level:1}}}],
+ ['tavern',{mode:'dialog',dialogKind:'tavern',tavern:{cost:2500,canRecruit:true,thievesGuild:{x:300,y:400,w:32,h:32},invite:{x:340,y:400,w:32,h:32},rumor:'A rumor from the barkeep.'},tavernHeroes:{0:{id:31,name:'Melodia',className:'Druid',level:1},1:{id:32,name:'Ryland',className:'Ranger',level:1}}}],
  ['blacksmith',{mode:'dialog',dialogKind:'blacksmith',blacksmith:{unit:{name:'Ammo Cart'},cost:1000,canBuy:true}}],
  ['market',{mode:'market',marketQuotes:[[0,6,2,25]]},'[data-side=give] [data-resource-id="0"]','[data-side=receive] [data-resource-id="6"]'],
  ['commander',commanderState],

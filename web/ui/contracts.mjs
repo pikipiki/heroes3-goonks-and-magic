@@ -101,7 +101,7 @@ export const screenContracts = [
     railHeader: true,
     header: ':scope>header',
     dock: ':scope>footer',
-    close: '[data-service-back],.ui-header-close-control',
+    close: '.ui-header-close-control',
   },
   {
     selector: '.dialog-presentation[data-kind=commander]',
@@ -188,7 +188,7 @@ export const screenContracts = [
     status: '.tavern-status',
     header: ':scope>.tavern-header',
     dock: ':scope>.tavern-extras',
-    close: '[data-tavern-close]',
+    close: '.ui-header-close-control',
   },
   {
     selector: '.battle-result',

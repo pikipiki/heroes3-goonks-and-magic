@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { tavernButtons } from './tavern-actions.mts'
 
 const tavern = {
   mode: 'dialog',
@@ -32,9 +33,9 @@ export const tavernScreenCases = [
 
 export async function assertTavernScreen(page, screen, language) {
   const tavernPanel = page.locator('.mobile-tavern')
+  const { close, recruit: hire } = tavernButtons(page)
   await tavernPanel.waitFor({ state: 'visible' })
-  assert.equal(await tavernPanel.locator('[data-tavern-close]').count(), 1)
-  const hire = tavernPanel.locator('[data-tavern-recruit]')
+  assert.equal(await close.count(), 1)
   const french = language === 'fr'
   if (screen === 'tavern-empty') {
     assert.equal(await hire.count(), 0)
@@ -58,12 +59,10 @@ export async function assertTavernScreen(page, screen, language) {
     assert.equal(await tavernPanel.getByRole('status').textContent(), reason)
     return
   }
-  const accordion = tavernPanel.locator('[data-ui-accordion-summary]')
-  await accordion.press('Enter')
+  await tavernPanel
+    .getByRole('button', { name: /^(?:Rumor|Rumeur)$/u })
+    .press('Enter')
   await tavernPanel.locator('.MuiCollapse-entered').waitFor()
-  assert.match(
-    await tavernPanel.locator('[data-ui-accordion-content]').textContent(),
-    /beyond the bridge/,
-  )
+  await tavernPanel.getByText('beyond the bridge').waitFor()
   assert.equal(await hire.first().isEnabled(), true)
 }

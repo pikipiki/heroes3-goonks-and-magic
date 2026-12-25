@@ -1,8 +1,11 @@
+import type { BlacksmithServices } from '../blacksmith.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
+import type { HillFortServices } from '../hill-fort.mjs'
 import type { GameMenuServices } from '../game-menu-screen.mjs'
 import type { HomeServices } from '../home-screen.mjs'
 import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
+import type { TavernServices } from '../mobile-tavern.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 
@@ -111,4 +114,16 @@ export declare function showMageGuild(
 export declare function showThievesGuild(
   host: Element,
   services: ThievesGuildServices,
+): void
+export declare function showBlacksmith(
+  host: Element,
+  services: BlacksmithServices,
+): void
+export declare function showTavern(
+  host: Element,
+  services: TavernServices,
+): void
+export declare function showHillFort(
+  host: Element,
+  services: HillFortServices,
 ): void

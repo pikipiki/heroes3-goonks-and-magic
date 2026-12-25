@@ -50,9 +50,12 @@ const state = () =>
     hillFortOperation: window.testHillFort?.operation,
   }))
 const panel = page.locator('.hill-fort')
-const slot = (number) => panel.locator(`[data-hill-fort-slot="${number}"]`)
-const primary = panel.locator('[data-hill-fort-upgrade]')
-const secondary = panel.locator('[data-hill-fort-secondary]')
+const pressed = (name) => panel.getByRole('button', { name })
+const troop = ({ name }) => panel.getByRole('checkbox', { name, exact: true })
+const primary = pressed(/^(?:Upgrade|Améliorer|Confirm|Confirmer)$/u)
+const secondary = pressed(
+  /^(?:(?:Check|Uncheck) all|Tout (?:dé)?cocher|Cancel|Annuler)$/u,
+)
 
 async function openHillFort() {
   await silenceTestAudio(page)
@@ -151,8 +154,8 @@ try {
   assert(first.available && middle.available && last.available)
   assert(await primary.isDisabled())
   await secondary.tap()
-  assert(await slot(middle.slot).isChecked())
-  await slot(middle.slot).uncheck()
+  assert(await troop(middle).isChecked())
+  await troop(middle).uncheck()
   await primary.tap()
   await secondary.tap()
   assert.equal((await state()).hillFort.hash, before.hillFort.hash)
@@ -189,7 +192,7 @@ try {
       (first.cost[index] || 0) + (last.cost[index] || 0),
     )
   }
-  await panel.locator('[data-hill-fort-close]').tap()
+  await pressed(/^(?:Close|Fermer)$/u).tap()
   await wait(() => goonkMobileState.mode === 'map')
   assert.deepEqual(errors, [])
   console.log(

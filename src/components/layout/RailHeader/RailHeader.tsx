@@ -3,10 +3,13 @@ import type { ReactNode } from 'react'
 import type { RailHeaderProps } from './RailHeader.types'
 
 export function RailHeader({
+  className = '',
   title,
   titleId,
   picture,
   closeLabel,
+  closeDisabled = false,
+  children,
   onClose,
 }: RailHeaderProps): ReactNode {
   return (
@@ -14,16 +17,18 @@ export function RailHeader({
       component="header"
       variant="dense"
       disableGutters
-      className="ui-screen-header ui-rail-header"
+      className={`${className} ui-screen-header ui-rail-header`.trim()}
     >
       {picture}
       <Typography component="h2" variant="h2" id={titleId}>
         {title}
       </Typography>
+      {children}
       <IconButton
         type="button"
         className="ui-header-close-control ui-icon-button"
         aria-label={closeLabel}
+        disabled={closeDisabled}
         onClick={onClose}
       >
         ✕

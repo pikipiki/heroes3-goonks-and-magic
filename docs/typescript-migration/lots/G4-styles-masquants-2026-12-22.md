@@ -2007,6 +2007,46 @@ L’écran entier est en React TypeScript et MUI. L’ancien texte HTML est supp
 - **Vrai jeu :** `guild-intelligence` et `mobile-services` passent sous Chromium et WebKit.
 - **Parcours manuel à réécrire ou à supprimer :** `guild-chrome-fit-e2e.mjs`. Il échouait déjà avant ce lot et aucun contrôle GitHub ne le lance.
 - **Reste à faire :** la forge, encore en texte HTML, et l’essai sur iPhone simulé après publication.
+
+## Forge en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. L’ancien texte HTML de `town-services.mts` est supprimé.
+
+- **Montage :** `blacksmith.mts` a son propre panneau et ouvre `BlacksmithPage`. `town-services.mts` choisit entre la forge et la guilde des voleurs. `web/mobile.mjs` ne change pas.
+- **État décrit :** `engine/blacksmith-schema.mts` donne la forme de ce que le moteur envoie. `blacksmithView.ts` prépare les textes, sans React.
+- **Dessin :** `native-area.mts` recopie une partie de l’image du jeu dans un canvas. Il servira aussi à la taverne et au fort de la colline.
+- **Défauts corrigés, en français :** le bouton disait « Buy Baliste » et dit maintenant « Acheter Baliste ». Le prix était écrit « 2,500 » et s’écrit maintenant « 2 500 ». Le texte lu pour l’image de l’or est « Or ».
+- **Rendu :** 312 captures dans deux navigateurs, deux langues et six tailles. Les 156 captures anglaises sont identiques au pixel. Les 156 françaises ne changent que par ces deux textes : elles sont identiques à l’ancienne forge où seuls ces textes ont été corrigés.
+- **Fiche du héros :** `war-machine-stats.mts` reste, car elle est encore en texte HTML.
+- **Tests :** `town-services.dom.test.mts` remplace deux anciens fichiers et garde leurs titres. Les deux essais sur la fiche du héros sont dans `hero-war-machines.dom.test.mts`.
+- **Changement visuel à déclarer :** la forge, pour ces deux textes en français.
+
+## Taverne en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. `tavern-markup.mts` et `tavern-actions.mts` sont supprimés.
+
+- **Montage :** `mobile-tavern.mts` garde son panneau et ouvre `TavernPage`. `web/mobile.mjs` ne change pas.
+- **État décrit :** `engine/tavern-schema.mts` donne la forme de ce que le moteur envoie. `tavernView.ts` prépare les textes, sans React.
+- **Portraits :** `tavern-portraits.mts` dessine toujours dans les canvas à la densité de l’écran. Il partage la recopie de l’image du jeu avec la forge.
+- **En-tête :** `RailHeader` accepte maintenant une classe et un contenu entre le titre et la croix, ici le prix.
+- **Rendu :** 288 captures dans deux navigateurs, deux langues et six tailles, toutes identiques au pixel.
+- **Défaut corrigé :** quand l’état changeait pendant la lecture de la rumeur, le focus du clavier quittait le bouton. Il y reste maintenant.
+- **Parcours :** `tavern-actions.mts` cherche les boutons par rôle et par nom. Douze parcours l’utilisent à la place des attributs internes.
+- **Déjà rouge avant ce lot :** `tavern-touch-layout-e2e` à 568 × 320, car un bouton demande de faire défiler, et `modal-inventory-e2e`. Aucun des deux n’est dans le contrôle publié.
+- **Pièces partagées, pour le fort de la colline :** `resource-prices.mts` prépare les prix en ressources, aussi pour les écrans encore en texte HTML. `ResourcePrices` les affiche et `PanelHeader` montre le titre et la croix d’un panneau.
+
+## Fort de la colline en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. `hill-fort-markup.mts` est supprimé.
+
+- **Montage :** `hill-fort.mts` garde son panneau et ouvre `HillFortPage`. `hill-fort-bridge.mts` et `web/mobile.mjs` ne changent pas.
+- **Choix du joueur :** `hill-fort-choice.mts` calcule la sélection, la confirmation et la réponse du moteur, sans React ni page.
+- **État décrit :** `engine/hill-fort-schema.mts` donne la forme de ce que le moteur envoie. `hillFortView.ts` prépare les textes.
+- **Défaut corrigé, présent dans la version publiée :** le fort ne s’ouvrait jamais si l’armée contenait une troupe déjà au maximum, par exemple des paysans. Le moteur n’envoie pas de prix pour elle et l’ancien code refusait alors tout le devis. Vérifié dans le vrai jeu : l’ancienne version répète « Invalid hill fort quote » et n’affiche rien, la nouvelle affiche « Évolution maximale ».
+- **Devis illisible :** il est signalé et le dernier devis correct reste affiché, au lieu d’une erreur à chaque image.
+- **Rendu :** 336 captures dans deux navigateurs, deux langues et six tailles, identiques au pixel. Sous WebKit, le fond du dernier bouton touché varie d’un passage à l’autre, dans l’ancienne version aussi : chaque capture concernée est identique sur un autre passage.
+- **Vrai jeu :** `hill-fort-native-e2e` passe sous Chromium en anglais et sous WebKit en français. Il cherche les contrôles par rôle et par nom.
+
 - **Contrôle complet, premier essai :** le parcours du recrutement envoyait des sorts sans leur position. Le moteur l’envoie toujours, donc la vérification les refusait. Les données de deux parcours sont complétées. Le moteur 0.4.336 est publié avec ce lot, car la correction du test trop lent s’y trouve.
 
 ## Publication du moteur 0.4.336, de `mobile.mjs` et des guildes, 25 décembre
@@ -2077,3 +2117,9 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 
 - **Contenu :** le tableau « État courant » décrit de nouveau le chantier réel. Le guide de coordination explique comment passer un lot par des pull requests.
 - **Code :** aucun changement.
+
+## Réunion de la forge, de la taverne et du fort, 25 décembre
+
+- **Relecture :** code, schémas comparés au C++ et parcours relus en entier. Les achats de la forge ne retirent l’or qu’une fois.
+- **Rangement :** le type `Wording` est dans `gameText.types.ts`, car les trois écrans l’utilisent.
+- **À simplifier plus tard :** `ScreenHeader`, `DialogHeader`, `PanelHeader` et `RailHeader` se ressemblent. Les réunir demande de comparer les écrans qui les utilisent.

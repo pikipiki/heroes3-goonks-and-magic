@@ -1,17 +1,23 @@
+import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
 import { GameMenuPage } from './pages/GameMenuPage/GameMenuPage'
+import { HillFortPage } from './pages/HillFortPage/HillFortPage'
 import { HomePage } from './pages/HomePage/HomePage'
 import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
+import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { renderScreen } from './ui/runtime.mjs'
+import type { BlacksmithServices } from './browser/blacksmith.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
 import type { GameMenuServices } from './browser/game-menu-screen.mjs'
+import type { HillFortServices } from './browser/hill-fort.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
 import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
+import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 
@@ -59,4 +65,19 @@ export function showThievesGuild(
   services: ThievesGuildServices,
 ): void {
   renderScreen(host, <ThievesGuildPage services={services} />)
+}
+
+export function showBlacksmith(
+  host: Element,
+  services: BlacksmithServices,
+): void {
+  renderScreen(host, <BlacksmithPage services={services} />)
+}
+
+export function showTavern(host: Element, services: TavernServices): void {
+  renderScreen(host, <TavernPage services={services} />)
+}
+
+export function showHillFort(host: Element, services: HillFortServices): void {
+  renderScreen(host, <HillFortPage services={services} />)
 }

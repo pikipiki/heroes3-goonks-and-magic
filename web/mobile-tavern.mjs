@@ -1,62 +1,73 @@
-import { getLanguage } from './locale-state.mjs'
+import { readTavern } from './engine/state-check.mjs'
+import { createStateStore } from './engine/state-store.mjs'
 import { canCloseTavern } from './native-dialog.mjs'
 import { required } from './required-value.mjs'
-import { pressTavern } from './tavern-actions.mjs'
-import { tavernMarkup } from './tavern-markup.mjs'
-import { findPortraits, paintPortrait } from './tavern-portraits.mjs'
-import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
+import { paintPortrait } from './tavern-portraits.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-const signatureOf = ({ turn, tavern, tavernHeroes }) =>
-  JSON.stringify([getLanguage(), turn, tavern, tavernHeroes])
+import { disposeMaterialRoot, showTavern } from './ui/mui-runtime.mjs'
+const TITLE_ID = 'mobile-tavern-title'
+const SINGLE_CLICK = 1
+const EMPTY_TAVERN = {}
+function createPanel() {
+  const panel = document.createElement('section')
+  panel.className = 'mobile-tavern'
+  panel.setAttribute('aria-labelledby', TITLE_ID)
+  return panel
+}
 export function createMobileTavern({ root, command, pointer }) {
-  const play = root.querySelector('.mobile-play')
-  let state = {}
-  let panel
-  let signature
-  let portraits = []
-  const handleAction = (event) =>
-    pressTavern(event, state, { command, pointer })
-  function mountPanel() {
-    panel = document.createElement('section')
-    panel.className = 'mobile-tavern'
-    panel.setAttribute('aria-labelledby', 'mobile-tavern-title')
-    panel.addEventListener('click', handleAction)
-    required(play, 'tavern screen').append(panel)
-    return panel
+  const panel = createPanel()
+  const state = createStateStore(EMPTY_TAVERN)
+  let signature = ''
+  function pressScene({ x: left, y: top, w: width, h: height }) {
+    pointer(
+      { x: Math.floor(left + width / 2), y: Math.floor(top + height / 2) },
+      SINGLE_CLICK,
+    )
   }
-  function unmountPanel(mounted) {
-    mounted.removeEventListener('click', handleAction)
-    required(useModalBoundary(mounted), 'tavern dialog').setOpen(false)
-    mounted.remove()
-    panel = undefined
-    signature = undefined
-    portraits = []
+  function open() {
+    required(root.querySelector('.mobile-play'), 'tavern screen').append(panel)
+    showTavern(panel, { state, send: command, pressScene })
+    useScreenComponents(panel)
   }
-  function render(mounted) {
-    const rumor = mounted.querySelector('[data-ui-accordion]')
-    renderMarkup(mounted, tavernMarkup(state, !!rumor?.open))
-    portraits = findPortraits(mounted, Object.values(state.tavernHeroes || {}))
-    useScreenComponents(mounted)
+  function close() {
+    if (!panel.isConnected) {
+      return
+    }
+    required(useModalBoundary(panel), 'tavern dialog').setOpen(false)
+    disposeMaterialRoot(panel, false)
+    panel.remove()
   }
-  return {
-    update(next) {
-      state = next
-      const active = canCloseTavern(next)
-      root.toggleAttribute('data-mobile-tavern', active)
-      if (!active) {
-        if (panel) unmountPanel(panel)
-        return
+  function receive(frame) {
+    const { turn, tavern, tavernHeroes } = frame
+    const next = JSON.stringify([turn, tavern, tavernHeroes])
+    if (next === signature) {
+      return
+    }
+    signature = next
+    state.publish(readTavern(frame) ?? state.read())
+  }
+  function update(frame) {
+    const active = canCloseTavern(frame)
+    root.toggleAttribute('data-mobile-tavern', active)
+    if (!active) {
+      close()
+      return
+    }
+    receive(frame)
+    if (!panel.isConnected) {
+      open()
+    }
+  }
+  function paint(source) {
+    const { tavernHeroes = {} } = state.read()
+    for (const [place, hero] of Object.entries(tavernHeroes)) {
+      const selector = `canvas[data-tavern-portrait="${place}"]`
+      for (const canvas of panel.querySelectorAll(selector)) {
+        paintPortrait(canvas, hero, source)
       }
-      const mounted = panel ?? mountPanel()
-      const key = signatureOf(next)
-      if (key === signature) return
-      signature = key
-      render(mounted)
-    },
-    paint(source) {
-      if (!panel) return false
-      for (const portrait of portraits) paintPortrait(portrait, source)
-      return true
-    },
+    }
+    return panel.isConnected
   }
+  return { update, paint }
 }

@@ -2,6 +2,7 @@
   "web/engine/army-orders.mjs",
   "web/engine/battle-orders.mjs",
   "web/engine/battle-schema.mjs",
+  "web/engine/blacksmith-schema.mjs",
   "web/engine/campaign-schema.mjs",
   "web/engine/engine-gate.mjs",
   "web/engine/engine-pictures.mjs",
@@ -10,6 +11,7 @@
   "web/engine/game-menu-schema.mjs",
   "web/engine/game-orders.mjs",
   "web/engine/hero-orders.mjs",
+  "web/engine/hill-fort-schema.mjs",
   "web/engine/lobby-schema.mjs",
   "web/engine/mage-guild-schema.mjs",
   "web/engine/order-codes.mjs",
@@ -18,6 +20,7 @@
   "web/engine/schema.mjs",
   "web/engine/state-check.mjs",
   "web/engine/state-store.mjs",
+  "web/engine/tavern-schema.mjs",
   "web/engine/thieves-guild-schema.mjs",
   "web/engine/town-orders.mjs"
 ]
