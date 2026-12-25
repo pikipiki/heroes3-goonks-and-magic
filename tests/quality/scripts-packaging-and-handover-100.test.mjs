@@ -93,6 +93,12 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
 
   expect(process.exitCode).toBe(1)
 
+  await runCheck((_cmd, args) =>
+    args[0] === 'diff' ? 'MIGRATION_TYPESCRIPT.md\0' : '# Migration\n',
+  )
+
+  expect(process.exitCode).toBe(1)
+
   await runCheck((_cmd, args) => {
     if (args[0] === 'diff') return 'MIGRATION_TYPESCRIPT.md\0'
 
@@ -124,7 +130,22 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
   })
 
   expect(process.exitCode).toBeUndefined()
-  expect(stderrSpy).toHaveBeenCalledTimes(3)
+  expect(stderrSpy).toHaveBeenCalledTimes(4)
+
+  for (const failure of [
+    null,
+    'missing object',
+    {},
+    { message: 'git failed' },
+  ]) {
+    await runCheck(() => {
+      throw failure
+    })
+
+    expect(process.exitCode).toBe(1)
+  }
+
+  expect(stderrSpy).toHaveBeenLastCalledWith('git failed\n')
 })
 
 it('covers package-site and prepare-web in fresh and cached modes', async () => {

@@ -3076,10 +3076,9 @@
     "role": "active_tool"
   },
   "scripts/check-migration-handover.mjs": {
-    "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "evidence": "src/scripts/check-migration-handover.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "generated_reproducible"
   },
   "scripts/check-ui-components.mjs": {
     "evidence": "src/scripts/check-ui-components.mts (pnpm --dir tests/quality run build:browser)",
@@ -7390,6 +7389,12 @@
     "control": "emitted",
     "evidence": "tests/boot-screen.test.mjs",
     "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/check-migration-handover.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-packaging-and-handover-100.test.mjs et preuve synthétique scripts/check-migration-handover",
+    "owner": "quality",
     "role": "active_tool"
   },
   "src/scripts/check-ui-components.mts": {
