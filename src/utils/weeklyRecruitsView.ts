@@ -56,12 +56,14 @@ export function weeklyRecruitsView({
     return { kind: 'empty', week: monsterWeekDetails }
   }
 
+  const lines = (town.weeklyRecruits ?? []).flatMap(linesOf)
+
   return {
     kind: 'town',
     week: monsterWeekDetails,
     daysLeft,
     town,
     towns,
-    lines: (town.weeklyRecruits ?? []).flatMap(linesOf),
+    lines,
   }
 }

@@ -61,14 +61,21 @@ function troopsOf(
   return fort.hillFort.units.map((troop) => {
     const { slot, name, count, available, cost = [] } = troop
 
+    const label = `${name} × ${count}`
+    const details = detailsOf(troop, translate)
+    const checked = selected.includes(slot)
+    const disabled = locked || !available
+
+    const shownCost = available ? cost : null
+
     return {
       slot,
       name,
-      label: `${name} × ${count}`,
-      details: detailsOf(troop, translate),
-      cost: available ? cost : null,
-      checked: selected.includes(slot),
-      disabled: locked || !available,
+      label,
+      details,
+      cost: shownCost,
+      checked,
+      disabled,
     }
   })
 }
@@ -110,9 +117,12 @@ function secondaryButton(
   const isAll = available > 0 && available === selected.length
   const toggle = isAll ? 'hillFort.uncheckAll' : 'hillFort.checkAll'
 
+  const label = translate(confirming ? 'common.cancel' : toggle)
+  const disabled = !fort.turn || pending !== null || available === 0
+
   return {
-    label: translate(confirming ? 'common.cancel' : toggle),
-    disabled: !fort.turn || pending !== null || available === 0,
+    label,
+    disabled,
   }
 }
 
@@ -127,20 +137,31 @@ export function hillFortView(
   const count = selected.length
   const isEmpty = upgradableTroops(hillFort).length === 0
 
+  const help = translate(isEmpty ? 'hillFort.nothing' : 'hillFort.help')
+  const troops = troopsOf(session, translate)
+  const heading = confirming
+    ? translate('hillFort.confirmTitle')
+    : fillMessage(translate('hillFort.selected'), count)
+  const secondary = secondaryButton(session, translate)
+  const label = translate(confirming ? 'hillFort.confirm' : 'hillFort.upgrade')
+  const disabled = !turn || pending !== null || count === 0 || !affordable
+  const closeDisabled = pending !== null
+
+  const shownTotal = count > 0 ? total : null
+  const shownStatus = statusOf(session, affordable, translate)
+
   return {
     title: hillFort.title,
-    help: translate(isEmpty ? 'hillFort.nothing' : 'hillFort.help'),
-    troops: troopsOf(session, translate),
-    heading: confirming
-      ? translate('hillFort.confirmTitle')
-      : fillMessage(translate('hillFort.selected'), count),
-    total: count > 0 ? total : null,
-    status: statusOf(session, affordable, translate),
-    secondary: secondaryButton(session, translate),
+    help,
+    troops,
+    heading,
+    total: shownTotal,
+    status: shownStatus,
+    secondary,
     primary: {
-      label: translate(confirming ? 'hillFort.confirm' : 'hillFort.upgrade'),
-      disabled: !turn || pending !== null || count === 0 || !affordable,
+      label,
+      disabled,
     },
-    closeDisabled: pending !== null,
+    closeDisabled,
   }
 }

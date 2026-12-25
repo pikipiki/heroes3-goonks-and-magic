@@ -19,11 +19,14 @@ export function readTownTile(
 
   const [backdrop, crest] = factionArtPaths(town)
 
+  const shownBackdrop = unlessMissing(backdrop)
+  const shownCrest = unlessMissing(crest)
+
   return {
     id: town.id,
     name: town.name,
-    backdrop: unlessMissing(backdrop),
-    crest: unlessMissing(crest),
+    backdrop: shownBackdrop,
+    crest: shownCrest,
   }
 }
 

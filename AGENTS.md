@@ -65,12 +65,17 @@ Ces règles valent pour les sources TypeScript de `src/` et de `tests/quality/`.
 - **Fonctions** : une fonction nommée se déclare avec `function`, comme le recommande Google. Une constante fléchée reste permise si elle porte une annotation de type.
 - **Objets** : aucune fonction définie dans la valeur d’un objet, ni dans un `return { … }`. Déclarer la fonction avant, puis donner son nom à l’objet.
 - **Noms parlants** : au moins quatre lettres pour chaque variable et paramètre, y compris en déstructuration. `data`, `info`, `item`, `stuff` et `temp` sont refusés.
+- **Lisibilité** : une étape intermédiaire porte un nom qui dit ce qu’elle contient dans le jeu. Au plus deux étapes de collection dans une expression (`map`, `filter`, `reduce`, `new Set`, `Object.entries`, `[...liste]`), et une seule dans un `return`. Un `return` mélange au plus deux groupes de conditions. Au plus deux fonctions l’une dans l’autre en argument, hors tests.
+- **Objets renvoyés** : `return { size, underground }`. Un calcul, un appel, un ternaire ou un texte à trous passe d’abord dans une constante nommée.
+- **Conditions nommées** : dans un ternaire, plusieurs conditions passent d’abord dans une constante, par exemple `const isKnownSize = size !== undefined && KNOWN_SIZES.includes(size)`. Un `if`, un argument ou un affichage en porte au plus deux.
+- **Conditions explicites** : `filter((unit) => unit !== null)` et non `filter(Boolean)`. Pas de `!!valeur`. Demander directement à un `Set` avec `has()`.
+- **Pas de détour pour le linter** : ne pas créer une fonction ou un type qui ne sert qu’à faire passer une règle. Le but est un code facile à lire, pas un code court. Ce point se vérifie à la relecture.
 - **Types d’un composant** : dans un fichier `Composant.types.ts` à côté du composant, jamais dans le `.tsx`. Un `.types.ts` ne contient que des types.
 
 - **Tests d’un composant React** : `render()` et `screen` de `@testing-library/react`, `userEvent.setup()` de `@testing-library/user-event`, et les assertions de `jest-dom` comme `toBeInTheDocument()`. Chercher d’abord par rôle et par nom. Écrire `within(menu)` là où la requête est lue, sans fonction qui ne fait que le renvoyer. Ne pas importer `src/main.tsx`, `react-dom/client` ni un montage maison, et ne pas créer d’élément à la main : ESLint le refuse.
 - **Stories** : `Meta` et `StoryObj` de `@storybook/react-vite` donnent les types, sans interface écrite à la main. Une story nomme les propriétés qu’elle lit, par exemple `({ args: { onChoose }, canvas, userEvent })`, et ne reçoit jamais `args` entier : ESLint le refuse.
 
-Les règles de lignes vides, de fonctions, d’objets, de noms et de types ont leur propre référence, `tests/quality/code-structure-baseline.json`.
+Les règles de lignes vides, de fonctions, d’objets, de noms et de types ont leur propre référence, `tests/quality/code-structure-baseline.json`. Les règles de lisibilité, d’objets renvoyés et de conditions valent aussi pour les scripts, les tests et le JavaScript encore écrit à la main. Leur référence est `tests/quality/readability-baseline.json`. Les fichiers produits dans `web/` ne sont pas contrôlés : relire leur source `.mts`.
 
 **Aucun nouveau JavaScript écrit à la main.** Tout nouveau fichier est en TypeScript : code du jeu, tests, outils et parcours de navigateur. Le linter refuse un nouveau `.mjs`, `.js`, `.cjs` ou `.jsx`. Il compte les anciens par dossier dans `tests/quality/handwritten-javascript-baseline.json`, et ce nombre ne peut que baisser. Seule exception : les `.mjs` que la construction produit à partir de `src/browser` et de `src/scripts`, car le navigateur ne lit que du JavaScript. Node 22.18 et plus lance directement un outil `.mts` ; ses types se vérifient avec `tsconfig.quality.json`.
 

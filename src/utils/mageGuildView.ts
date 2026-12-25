@@ -25,11 +25,15 @@ function emptyReason(
 }
 
 function describe(spell: GuildSpell, pictureOf: SpellPicture): ShelfSpell {
+  const name = plainGameText(spell.name)
+  const description = plainGameText(spell.description)
+  const picture = pictureOf(spell.id)
+
   return {
     id: spell.id,
-    name: plainGameText(spell.name),
-    description: plainGameText(spell.description),
-    picture: pictureOf(spell.id),
+    name,
+    description,
+    picture,
   }
 }
 
@@ -47,13 +51,19 @@ function shelfOf(
   const chosen = shown.find((spell) => spell.id === spellId) ?? shown[0]
 
   if (!chosen) {
-    return { kind: 'empty', reason: emptyReason(guild, level) }
+    const reason = emptyReason(guild, level)
+
+    return { kind: 'empty', reason }
   }
+
+  const selected = describe(chosen, pictureOf)
+
+  const shownSpells = shown.map((spell) => describe(spell, pictureOf))
 
   return {
     kind: 'spells',
-    spells: shown.map((spell) => describe(spell, pictureOf)),
-    selected: describe(chosen, pictureOf),
+    spells: shownSpells,
+    selected,
     place: chosen,
     canResearch,
   }
@@ -65,8 +75,15 @@ export function mageGuildView(
 ): MageGuildView {
   const count = Math.max(1, screen.guild.levels)
 
+  const shelf = shelfOf(screen, pictureOf)
+
+  const shownLevels = Array.from(
+    { length: count },
+    (_level, index) => index + 1,
+  )
+
   return {
-    levels: Array.from({ length: count }, (_level, index) => index + 1),
-    shelf: shelfOf(screen, pictureOf),
+    levels: shownLevels,
+    shelf,
   }
 }

@@ -18,6 +18,7 @@ export function SaveChoiceContainer({
   const [open, setOpen] = useState(false)
   const card = useRef<HTMLElement>(null)
   const translate = useTranslation()
+  const hasShownSave = !busy && Boolean(shownName)
   const busyMessage = translate(
     shownName ? 'setup.selecting' : 'setup.loadingScenarios',
   )
@@ -43,7 +44,7 @@ export function SaveChoiceContainer({
         title={translate('saves.title')}
         summary={translate('saves.adventure')}
         choice={
-          !busy && shownName ? (
+          hasShownSave ? (
             <Box component="bdi" translate="no">
               {shownName}
             </Box>

@@ -37,15 +37,17 @@ function effectLines(
 }
 
 function familiesOf(choices: readonly ProgressionChoice[]): FamilyView[] {
-  const families = new Map<number, string>()
+  const namesById = new Map<number, string>()
 
   for (const { familyId, familyName = '' } of choices) {
     if (familyId !== undefined) {
-      families.set(familyId, familyName)
+      namesById.set(familyId, familyName)
     }
   }
 
-  return [...families].map(([familyId, label]) => ({
+  const families = [...namesById]
+
+  return families.map(([familyId, label]) => ({
     value: String(familyId),
     label,
   }))
@@ -106,22 +108,37 @@ export function progressionView(
     ? describe(chosen, language).name
     : translate('progression.none')
 
+  const prompt = isCareer ? translate('progression.careerPrompt') : null
+  const rules = rulesOf(lines)
+  const offers = offersOf(screen, wording, describe)
+  const summary =
+    requested === null ? chosenName : translate('progression.waiting')
+  const confirmLabel = translate(
+    isCareer ? 'progression.confirmCareer' : 'progression.buy',
+  )
+  const confirmDisabled =
+    requested !== null ||
+    confirming ||
+    !chosen ||
+    (chosen.familyId !== undefined && chosen.familyId !== family)
+  const leaveLabel = isCareer ? null : translate('progression.leave')
+
+  const shownTitle = isCareer
+    ? translate('progression.career')
+    : visitedObject || title
+  const familyChoices = familiesOf(choices)
+  const chosenFamily = String(family ?? '')
+
   return {
-    title: isCareer ? translate('progression.career') : visitedObject || title,
-    prompt: isCareer ? translate('progression.careerPrompt') : null,
-    rules: rulesOf(lines),
-    families: familiesOf(choices),
-    family: String(family ?? ''),
-    offers: offersOf(screen, wording, describe),
-    summary: requested === null ? chosenName : translate('progression.waiting'),
-    confirmLabel: translate(
-      isCareer ? 'progression.confirmCareer' : 'progression.buy',
-    ),
-    confirmDisabled:
-      requested !== null ||
-      confirming ||
-      !chosen ||
-      (chosen.familyId !== undefined && chosen.familyId !== family),
-    leaveLabel: isCareer ? null : translate('progression.leave'),
+    title: shownTitle,
+    prompt,
+    rules,
+    families: familyChoices,
+    family: chosenFamily,
+    offers,
+    summary,
+    confirmLabel,
+    confirmDisabled,
+    leaveLabel,
   }
 }

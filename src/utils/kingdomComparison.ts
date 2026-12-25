@@ -27,9 +27,10 @@ function comparedKingdoms(
 ): ComparedKingdom[] {
   const places = kingdoms.map((kingdom, place) => ({ ...kingdom, place }))
 
-  return [color, comparison].flatMap((wanted) =>
-    places.filter((kingdom) => kingdom.color === wanted),
-  )
+  const first = places.filter((kingdom) => kingdom.color === color)
+  const second = places.filter((kingdom) => kingdom.color === comparison)
+
+  return [...first, ...second]
 }
 
 function comparedLines(
@@ -45,9 +46,9 @@ function comparedLines(
 function knownLine({ label, ranks }: RankingLine): KnownLine[] {
   const known = ranks.filter((rank) => rank !== null)
 
-  return known.length > 0 && known.length === ranks.length
-    ? [{ label, ranks: known }]
-    : []
+  const isComplete = known.length > 0 && known.length === ranks.length
+
+  return isComplete ? [{ label, ranks: known }] : []
 }
 
 function radarModel(
@@ -60,24 +61,35 @@ function radarModel(
     return last + 1 - rank
   }
 
+  function valuesOf(index: number): readonly number[] {
+    const ranksOfKingdom = lines.flatMap(({ ranks }) =>
+      ranks.slice(index, index + 1),
+    )
+
+    return ranksOfKingdom.map(mirrored)
+  }
+
   function describeRank(value: number): string {
     return `${translate('thievesGuild.rank')} ${mirrored(value)}`
   }
 
+  const metrics = lines.map(({ label }) => ({ name: label, max: last, min: 0 }))
+  const series = kingdoms.map(({ color, name }, index) => ({
+    id: `kingdom-${color}`,
+    label: name,
+    color: SERIES_COLORS[index],
+    [CHART_VALUES]: valuesOf(index),
+    fillArea: index === 0,
+    hideMark: false,
+    valueFormatter: describeRank,
+  }))
+
+  const chartLabel = translate('thievesGuild.radarLabel')
+
   return {
-    metrics: lines.map(({ label }) => ({ name: label, max: last, min: 0 })),
-    series: kingdoms.map(({ color, name }, index) => ({
-      id: `kingdom-${color}`,
-      label: name,
-      color: SERIES_COLORS[index],
-      [CHART_VALUES]: lines.flatMap(({ ranks }) =>
-        ranks.slice(index, index + 1).map(mirrored),
-      ),
-      fillArea: index === 0,
-      hideMark: false,
-      valueFormatter: describeRank,
-    })),
-    label: translate('thievesGuild.radarLabel'),
+    metrics,
+    series,
+    label: chartLabel,
   }
 }
 
@@ -103,18 +115,25 @@ export function kingdomComparison(
   const last = rankings.kingdoms.length
 
   if (known.length < FEWEST_RANKINGS) {
+    const status = translate('thievesGuild.tooFewRankings')
+    const facts = lines.map((line) => describeFact(line, kingdoms))
+
     return {
       kingdoms,
-      status: translate('thievesGuild.tooFewRankings'),
-      facts: lines.map((line) => describeFact(line, kingdoms)),
+      status,
+      facts,
       chart: null,
     }
   }
 
+  const status = `${known.length} ${translate('thievesGuild.knownRankings')}`
+  const facts = known.map((line) => describeFact(line, kingdoms))
+  const chart = radarModel(known, kingdoms, last, translate)
+
   return {
     kingdoms,
-    status: `${known.length} ${translate('thievesGuild.knownRankings')}`,
-    facts: known.map((line) => describeFact(line, kingdoms)),
-    chart: radarModel(known, kingdoms, last, translate),
+    status,
+    facts,
+    chart,
   }
 }

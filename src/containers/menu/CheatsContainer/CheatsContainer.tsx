@@ -11,11 +11,12 @@ export function CheatsContainer({
 }: CheatsContainerProps): ReactNode {
   const translate = useTranslation()
   const { townName, selectedTownName, heroName } = game
+  const chosenName = townName || selectedTownName || heroName
 
   return (
     <>
       <Typography component="p" variant="body2">
-        {townName || selectedTownName || heroName || translate('cheats.noGame')}
+        {chosenName || translate('cheats.noGame')}
       </Typography>
       <Typography component="p" variant="body2">
         {translate('cheats.warning')}

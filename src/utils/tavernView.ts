@@ -15,7 +15,9 @@ function guestsOf(
   { tavernHeroes = {} }: TavernState,
   { translate }: Wording,
 ): readonly TavernGuest[] {
-  return Object.entries(tavernHeroes).map(([place, hero]) => ({
+  const heroesByPlace = Object.entries(tavernHeroes)
+
+  return heroesByPlace.map(([place, hero]) => ({
     place: Number(place),
     heroId: hero.id,
     name: plainGameText(hero.name),
@@ -51,14 +53,20 @@ export function tavernView(state: TavernState, wording: Wording): TavernView {
   const { turn = false, tavern } = state
   const guests = guestsOf(state, wording)
 
+  const price = tavern
+    ? `${formatAmount(tavern.cost, wording.language)} ${wording.translate('tavern.goldPerHero')}`
+    : ''
+  const canRecruit = turn && Boolean(tavern?.canRecruit)
+  const entrances = entrancesOf(state)
+  const refusal = refusalOf(state, guests.length > 0, wording)
+  const rumor = plainGameText(tavern?.rumor)
+
   return {
-    price: tavern
-      ? `${formatAmount(tavern.cost, wording.language)} ${wording.translate('tavern.goldPerHero')}`
-      : '',
+    price,
     guests,
-    canRecruit: turn && Boolean(tavern?.canRecruit),
-    entrances: entrancesOf(state),
-    refusal: refusalOf(state, guests.length > 0, wording),
-    rumor: plainGameText(tavern?.rumor),
+    canRecruit,
+    entrances,
+    refusal,
+    rumor,
   }
 }

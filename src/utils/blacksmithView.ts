@@ -134,9 +134,12 @@ function extraUnitOf(
 
   const price = formatAmount(fleet.cost, language)
 
+  const label = `${translate('forge.buyUnit')} · ${price} ${translate('forge.goldUnit')}`
+  const disabled = !fleet.canBuy
+
   return {
-    label: `${translate('forge.buyUnit')} · ${price} ${translate('forge.goldUnit')}`,
-    disabled: !fleet.canBuy,
+    label,
+    disabled,
   }
 }
 
@@ -147,16 +150,27 @@ export function blacksmithView(
   const { unit, cost = 0, canBuy = false, upgrade } = forge
   const { language, translate } = wording
 
+  const machine = plainGameText(unit?.name || translate('forge.machine'))
+  const statsTitle = translate(
+    upgrade?.nextStats ? 'forge.levels' : 'forge.statistics',
+  )
+  const stats = upgrade ? comparedStats(upgrade, wording) : []
+  const refusal = refusalOf(forge, wording)
+  const label = purchaseLabel(forge, wording)
+  const disabled = !canBuy
+  const extraUnit = extraUnitOf(forge, wording)
+
+  const shownNotes = notesOf(forge, wording)
+  const shownPrice = formatAmount(cost, language)
+
   return {
-    machine: plainGameText(unit?.name || translate('forge.machine')),
-    notes: notesOf(forge, wording),
-    statsTitle: translate(
-      upgrade?.nextStats ? 'forge.levels' : 'forge.statistics',
-    ),
-    stats: upgrade ? comparedStats(upgrade, wording) : [],
-    price: formatAmount(cost, language),
-    refusal: refusalOf(forge, wording),
-    purchase: { label: purchaseLabel(forge, wording), disabled: !canBuy },
-    extraUnit: extraUnitOf(forge, wording),
+    machine,
+    notes: shownNotes,
+    statsTitle,
+    stats,
+    price: shownPrice,
+    refusal,
+    purchase: { label, disabled },
+    extraUnit,
   }
 }

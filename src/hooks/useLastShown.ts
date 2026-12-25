@@ -7,7 +7,9 @@ export function useLastShown<Value>(
 ): Value | null {
   const [shown, setShown] = useState(next)
 
-  if (next === null || (held && shown !== null)) {
+  const keepsShown = held && shown !== null
+
+  if (next === null || keepsShown) {
     return shown
   }
 

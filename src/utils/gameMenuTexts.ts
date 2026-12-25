@@ -72,13 +72,15 @@ export function soundHealth(
     return 'soundHealth.muted'
   }
 
-  if (phase === 'paused' || phase === 'closed' || phase === 'loading') {
+  const isSuspended = phase === 'paused' || phase === 'closed'
+
+  if (isSuspended || phase === 'loading') {
     return `soundHealth.${phase}`
   }
 
-  return soundVolume === 0 && musicVolume === 0
-    ? 'soundHealth.silent'
-    : 'soundHealth.ready'
+  const isSilent = soundVolume === 0 && musicVolume === 0
+
+  return isSilent ? 'soundHealth.silent' : 'soundHealth.ready'
 }
 
 export function enemyMovementHelp({

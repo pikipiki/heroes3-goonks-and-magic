@@ -82,15 +82,18 @@ function terrainOffers(
 
 function effectOf(offer: MithrilOffer, translate: Translate): string {
   const { kind, protection, choice, upgrade, upgrades = [] } = offer
-  const effect =
-    kind === MINE_KIND && protection
-      ? translate('mithril.protection')
-      : listedText(EFFECTS, kind, translate)
+  const isProtectedMine = kind === MINE_KIND && Boolean(protection)
+  const effect = isProtectedMine
+    ? translate('mithril.protection')
+    : listedText(EFFECTS, kind, translate)
   const terrain =
     kind === TOWN_KIND ? listedText(TERRAINS, choice, translate) : ''
   const creatures = upgrades.join(', ') || upgrade
 
-  return [effect, terrain, creatures].filter(Boolean).join(SEPARATOR)
+  const parts = [effect, terrain, creatures]
+  const knownParts = parts.filter((part) => part !== undefined && part !== '')
+
+  return knownParts.join(SEPARATOR)
 }
 
 function incomeOf(
@@ -127,7 +130,9 @@ function terrainOf(
       fillMessage(translate('mithril.amount'), cost),
   }))
 
-  return { value: String(town.choice), choices }
+  const value = String(town.choice)
+
+  return { value, choices }
 }
 
 function statusOf(
@@ -152,7 +157,9 @@ function detailsOf(
     ? fillMessage(translate('mithril.current'), current)
     : ''
 
-  return [present, incomeOf(offer, translate)].filter(Boolean)
+  const details = [present, incomeOf(offer, translate)]
+
+  return details.filter((detail) => detail !== '')
 }
 
 function offersView(
@@ -191,10 +198,16 @@ export function mithrilView(
   const { amount, information } = mithril
   const sharedTotal = fillMessage(translate('mithril.amount'), amount)
 
+  const total = information?.total ?? sharedTotal
+  const hasInformation = Boolean(information)
+
+  const shownPrices = information ? pricesView(information) : null
+  const shownOffers = mithrilEnabled ? offersView(session, translate) : null
+
   return {
-    total: information?.total ?? sharedTotal,
-    hasInformation: Boolean(information),
-    prices: information ? pricesView(information) : null,
-    offers: mithrilEnabled ? offersView(session, translate) : null,
+    total,
+    hasInformation,
+    prices: shownPrices,
+    offers: shownOffers,
   }
 }

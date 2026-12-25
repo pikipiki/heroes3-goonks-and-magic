@@ -85,13 +85,19 @@ function detailOf(
   const level = fillMessage(translate('spellbook.level'), spell.level)
   const cost = manaText(spell.cost, translate)
 
+  const summary = `${level}${DETAIL_SEPARATOR}${cost}`
+  const description = spell.description.replace(HIGHLIGHT_MARKS, '')
+  const warning = warningOf(book, spell, translate)
+
+  const shownTarget = targetOf(spell, translate)
+
   return {
     id: spell.id,
     name: spell.name,
-    summary: `${level}${DETAIL_SEPARATOR}${cost}`,
-    target: targetOf(spell, translate),
-    description: spell.description.replace(HIGHLIGHT_MARKS, ''),
-    warning: warningOf(book, spell, translate),
+    summary,
+    target: shownTarget,
+    description,
+    warning,
   }
 }
 
@@ -100,17 +106,21 @@ function reuseOf(
   translate: Translate,
 ): SpellReuseView {
   if (!previous) {
-    return { hint: translate('spellbook.noneUsed'), spell: null }
+    const hint = translate('spellbook.noneUsed')
+
+    return { hint, spell: null }
   }
 
   const { id: spellId, name, cost } = previous
   const usable = !reusing && book.mana >= cost
 
+  const shownSpell = usable
+    ? { id: spellId, name, cost: manaText(cost, translate) }
+    : null
+
   return {
     hint: name,
-    spell: usable
-      ? { id: spellId, name, cost: manaText(cost, translate) }
-      : null,
+    spell: shownSpell,
   }
 }
 
@@ -141,9 +151,13 @@ function castOf(
   const action = translate(castAction(book, spell))
   const cost = spell ? [manaText(spell.cost, translate)] : []
 
+  const disabled = !spell?.enabled
+
+  const shownLabel = [action, ...cost].join(DETAIL_SEPARATOR)
+
   return {
-    label: [action, ...cost].join(DETAIL_SEPARATOR),
-    disabled: !spell?.enabled,
+    label: shownLabel,
+    disabled,
   }
 }
 
@@ -154,19 +168,27 @@ export function spellbookView(
   const { book, selectedId, versions } = screen
   const selected = book.spells.find((spell) => spell.id === selectedId)
 
+  const power = powerText(book, translate)
+  const spells = book.spells.map((spell) => ({
+    id: spell.id,
+    rowKey: rowKeyOf(spell.id, versions.line),
+    name: spell.name,
+    cost: manaText(spell.cost, translate),
+    enabled: spell.enabled,
+    selected: spell.id === selectedId,
+  }))
+  const detail = selected ? detailOf(book, selected, translate) : null
+  const reuse = reuseOf(screen, translate)
+  const cast = castOf(book, selected, translate)
+
+  const shownMana = manaText(`${book.mana} / ${book.manaLimit}`, translate)
+
   return {
-    mana: manaText(`${book.mana} / ${book.manaLimit}`, translate),
-    power: powerText(book, translate),
-    spells: book.spells.map((spell) => ({
-      id: spell.id,
-      rowKey: rowKeyOf(spell.id, versions.line),
-      name: spell.name,
-      cost: manaText(spell.cost, translate),
-      enabled: spell.enabled,
-      selected: spell.id === selectedId,
-    })),
-    detail: selected ? detailOf(book, selected, translate) : null,
-    reuse: reuseOf(screen, translate),
-    cast: castOf(book, selected, translate),
+    mana: shownMana,
+    power,
+    spells,
+    detail,
+    reuse,
+    cast,
   }
 }

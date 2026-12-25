@@ -22,7 +22,9 @@ function setupHome(initial: HomeState = IDLE) {
     </ScreenServicesProvider>,
   )
 
-  return { user: userEvent.setup(), state, send, actions }
+  const user = userEvent.setup()
+
+  return { user, state, send, actions }
 }
 
 function buttonNames(): readonly (string | null)[] {

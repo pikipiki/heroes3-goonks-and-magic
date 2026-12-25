@@ -71,7 +71,9 @@ function createSlowLibrary(): {
     })
   }
 
-  return { library: createPictureLibrary(decode), finish }
+  const library = createPictureLibrary(decode)
+
+  return { library, finish }
 }
 
 beforeEach(() => {

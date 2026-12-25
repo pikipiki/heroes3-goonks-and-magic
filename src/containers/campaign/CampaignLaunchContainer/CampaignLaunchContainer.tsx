@@ -13,6 +13,8 @@ export function CampaignLaunchContainer({
   const canStart = Boolean(screen.campaignScenario?.canStart)
   const status = campaignStatus(setup)
 
+  const isLocked = starting || requested !== null || !canStart
+
   return (
     <Stack
       component="footer"
@@ -48,7 +50,7 @@ export function CampaignLaunchContainer({
           data-ui-variant="filled"
           data-campaign-start=""
           aria-busy={starting || undefined}
-          disabled={starting || requested !== null || !canStart}
+          disabled={isLocked}
           onClick={actions.start}
         >
           {translate(starting ? 'campaign.starting' : 'campaign.start')}

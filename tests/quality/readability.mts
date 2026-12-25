@@ -1,0 +1,83 @@
+import typescriptParser from '@typescript-eslint/parser'
+import { reportCounts } from './browser-signals.mjs'
+import { namedConditions } from './condition-rules.mts'
+import { countDirectory, lintProblems } from './problem-counts.mts'
+import {
+  explicitPredicates,
+  namedSteps,
+  setMembership,
+} from './readability-rules.mts'
+import { plainReturnedObjects, simpleReturns } from './return-rules.mts'
+import type { TSESLint } from '@typescript-eslint/utils'
+
+export const READABILITY_BASELINE = 'tests/quality/readability-baseline.json'
+const WRITTEN_SOURCE = /(?<!\.d)\.(?:[cm]?js|jsx|mts|tsx?)$/u
+const WRITTEN_DIRECTORIES = ['src', 'scripts', 'tests', 'work/browser-tests']
+const MOST_NESTED_CALLBACKS = 2
+
+const configuration: TSESLint.FlatConfig.ConfigArray = [
+  {
+    files: ['**/*.{js,cjs,mjs,jsx,mts,ts,tsx}'],
+    languageOptions: {
+      parser: typescriptParser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    linterOptions: { noInlineConfig: true },
+    plugins: {
+      goonk: {
+        rules: {
+          explicitPredicates,
+          namedConditions,
+          namedSteps,
+          plainReturnedObjects,
+          setMembership,
+          simpleReturns,
+        },
+      },
+    },
+    rules: {
+      'goonk/explicitPredicates': 'error',
+      'goonk/namedConditions': 'error',
+      'goonk/namedSteps': 'error',
+      'goonk/plainReturnedObjects': 'error',
+      'goonk/setMembership': 'error',
+      'goonk/simpleReturns': 'error',
+      'no-implicit-coercion': 'error',
+    },
+  },
+  {
+    files: ['src/**/*', 'scripts/**/*'],
+    ignores: ['**/*.test.*', '**/*.stories.*'],
+    rules: { 'max-nested-callbacks': ['error', MOST_NESTED_CALLBACKS] },
+  },
+]
+
+export function readabilityProblems(
+  source: string,
+  filePath: string,
+): string[] {
+  return lintProblems(configuration, source, filePath)
+}
+
+export function currentReadabilityProblems(): Record<string, number> {
+  const counts = WRITTEN_DIRECTORIES.flatMap((directory) => [
+    ...countDirectory(readabilityProblems, directory, WRITTEN_SOURCE),
+  ])
+
+  return Object.fromEntries(counts)
+}
+
+export function reportReadability(
+  options: readonly string[],
+  base: string | undefined,
+): number {
+  return reportCounts(
+    {
+      baseline: READABILITY_BASELINE,
+      label: 'readability problems',
+      current: currentReadabilityProblems(),
+    },
+    options,
+    base,
+  )
+}

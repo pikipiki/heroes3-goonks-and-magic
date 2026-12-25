@@ -6236,6 +6236,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/collection-steps.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability-rules.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/commander-and-town-layout.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -6285,6 +6291,17 @@
   },
   "tests/quality/concealment-review.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/condition-rules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/condition-rules.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7863,6 +7880,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/problem-counts.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/progression-and-portraits.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -7980,6 +8003,28 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/readability-rules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/readability-rules.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/readability.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/readability.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/recruitment-batch.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -8049,6 +8094,17 @@
   },
   "tests/quality/retry-browser-crash.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/return-rules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/return-rules.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },
@@ -11344,6 +11400,11 @@
     "owner": "quality",
     "role": "removed"
   },
+  "work/browser-tests/artifact-transfer-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/artifact-transfer-fixture.mjs": {
     "evidence": "work/browser-tests/artifact-transfer-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11373,6 +11434,11 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
+  },
+  "work/browser-tests/battle-action-proof-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "work/browser-tests/battle-action-proof-fixture.mjs": {
     "evidence": "work/browser-tests/battle-action-proof-compare.mjs (import); classification evidence, execution proof separate",
@@ -11490,6 +11556,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/campaign-replies-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-replies-fixture.mjs": {
     "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11513,6 +11584,11 @@
   "work/browser-tests/cave-builder-qualification-states.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/cave-builder-states-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/choice-return-e2e.mjs": {
@@ -11660,6 +11736,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-alert-ack-compare.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-alert-ack-fixture.mjs": {
     "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11675,6 +11756,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-castles-proof-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-castles-proof-fixture.mjs": {
     "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11683,6 +11769,11 @@
   "work/browser-tests/hosted-castles-proof-scenarios.mjs": {
     "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-code-copy-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/hosted-flow-screen-cases.mjs": {
@@ -11734,6 +11825,11 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
+  },
+  "work/browser-tests/initial-download-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "work/browser-tests/initial-download-fixture.mjs": {
     "evidence": "work/browser-tests/initial-download-compare.mjs (import); classification evidence, execution proof separate",
@@ -11827,6 +11923,11 @@
   },
   "work/browser-tests/loading-artwork-e2e.mjs": {
     "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/lobby-choice-proof-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -11930,6 +12031,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/material-select-state-compare.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md:121 (named active test); docs/typescript-migration/lots/P01-04.md:27 (manual scenario); classification evidence, execution proof separate",
     "owner": "quality",
@@ -12003,6 +12109,11 @@
   "work/browser-tests/mobile-upgrade-states.mjs": {
     "evidence": "work/browser-tests/mobile-upgrade-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/mobile-variant-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/mobile-variant-fixture.mjs": {
@@ -12300,9 +12411,19 @@
     "owner": "quality",
     "role": "removed"
   },
+  "work/browser-tests/qualify-battle-single-loss.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/qualify-campaign-bonus-action.mjs": {
     "evidence": "work/browser-tests/qualify-campaign-bonus.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-campaign-bonus.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/qualify-cave-demolition-action.mjs": {
@@ -12320,6 +12441,21 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/qualify-city-scenes.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-commander-states.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-guild-population.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/qualify-henchman-banner.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -12330,9 +12466,24 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/qualify-sprite-outline.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/qualify-storage-navigation-actions.mjs": {
     "evidence": "work/browser-tests/qualify-storage-navigation.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-storage-navigation.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-tavern-candidate.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/qualify-town-recruitment-action.mjs": {
@@ -12345,9 +12496,19 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/qualify-town-recruitment.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/qualify-town-transfer-action.mjs": {
     "evidence": "work/browser-tests/qualify-town-transfer.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-town-transfer.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/quick-battle-steps.mjs": {
@@ -12383,6 +12544,16 @@
   "work/browser-tests/remaining-g2-actions.mjs": {
     "evidence": "work/browser-tests/remaining-g2-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/remaining-g2-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/resource-rows-compare.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/resources-e2e.mjs": {
@@ -12423,6 +12594,11 @@
   },
   "work/browser-tests/saved-profile.mjs": {
     "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/scenario-filter-state-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -12493,6 +12669,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/spell-cancel-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/spellbook-state-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:78 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -12522,6 +12703,11 @@
   },
   "work/browser-tests/storage-progress-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:158 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/storage-state-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -12600,6 +12786,11 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
+  },
+  "work/browser-tests/town-portrait-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "work/browser-tests/town-portrait-layout-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -12688,6 +12879,11 @@
   },
   "work/browser-tests/war-machine-fleet-start-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/weekly-roster-state-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

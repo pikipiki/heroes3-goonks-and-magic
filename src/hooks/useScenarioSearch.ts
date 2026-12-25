@@ -29,10 +29,13 @@ export function useScenarioSearch(
     setCriteria(EMPTY_CRITERIA)
   }
 
+  const fields = filterFields(scenarios, criteria.filters)
+  const matches = matchingScenarios(scenarios, criteria)
+
   return {
     query: criteria.query,
-    fields: filterFields(scenarios, criteria.filters),
-    matches: matchingScenarios(scenarios, criteria),
+    fields,
+    matches,
     filtersOpen,
     search,
     filter,

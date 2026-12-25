@@ -32,11 +32,18 @@ export function ScenarioPickerContainer({
       label: name === 'faction' ? factionLabel(choice) : choice,
     }))
 
+    const label = translate(`filters.${name}`)
+
+    const allChoices = [
+      { value: '', label: translate('filters.any') },
+      ...named,
+    ]
+
     return {
       name,
       value,
-      label: translate(`filters.${name}`),
-      choices: [{ value: '', label: translate('filters.any') }, ...named],
+      label,
+      choices: allChoices,
     }
   }
 

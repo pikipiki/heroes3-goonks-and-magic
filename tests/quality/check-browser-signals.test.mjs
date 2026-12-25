@@ -7,6 +7,7 @@ const markup = vi.hoisted(() => vi.fn())
 const writing = vi.hoisted(() => vi.fn())
 const structure = vi.hoisted(() => vi.fn())
 const javascript = vi.hoisted(() => vi.fn())
+const readability = vi.hoisted(() => vi.fn())
 
 vi.mock('./browser-signals.mjs', () => ({ reportBrowserSignals: signals }))
 vi.mock('./page-scripts.mjs', () => ({ reportPageScripts: scripts }))
@@ -17,6 +18,7 @@ vi.mock('./code-structure.mts', () => ({ reportCodeStructure: structure }))
 vi.mock('./handwritten-javascript.mts', () => ({
   reportHandwrittenJavascript: javascript,
 }))
+vi.mock('./readability.mts', () => ({ reportReadability: readability }))
 
 const { exitCode } = process
 const base = 'a'.repeat(40)
@@ -33,34 +35,39 @@ afterEach(() => {
 })
 
 it.each([
-  ['passes when every reference holds', [0, 0, 0, 0, 0, 0, 0], 0],
+  ['passes when every reference holds', [0, 0, 0, 0, 0, 0, 0, 0], 0],
   [
     'fails when the browser signal reference is exceeded',
-    [1, 0, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0],
     1,
   ],
   [
     'fails when the page script reference is exceeded',
-    [0, 1, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0],
     1,
   ],
   [
     'fails when the hard-coded value reference is exceeded',
-    [0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0],
     1,
   ],
   [
     'fails when the text markup reference is exceeded',
-    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0],
     1,
   ],
   [
     'fails when the writing rule reference is exceeded',
-    [0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0],
     1,
   ],
-  ['fails when the structure reference is exceeded', [0, 0, 0, 0, 0, 1, 0], 1],
-  ['fails when a JavaScript file is added', [0, 0, 0, 0, 0, 0, 1], 1],
+  [
+    'fails when the structure reference is exceeded',
+    [0, 0, 0, 0, 0, 1, 0, 0],
+    1,
+  ],
+  ['fails when a JavaScript file is added', [0, 0, 0, 0, 0, 0, 1, 0], 1],
+  ['fails when a new file is hard to read', [0, 0, 0, 0, 0, 0, 0, 1], 1],
 ])('%s', async (_title, results, expected) => {
   const reports = [
     signals,
@@ -70,6 +77,7 @@ it.each([
     writing,
     structure,
     javascript,
+    readability,
   ]
 
   reports.forEach((report, index) => report.mockReturnValue(results[index]))

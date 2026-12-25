@@ -15,7 +15,9 @@ function readProgress(
 ): SavesProgress {
   const { lobbyReady, mapsLoading, selectedMap } = saves
 
-  if (!lobbyReady || (mapsLoading && !selectedMap)) {
+  const awaitsFirstMap = mapsLoading && !selectedMap
+
+  if (!lobbyReady || awaitsFirstMap) {
     return 'loading'
   }
 
@@ -41,15 +43,20 @@ export function savedGamesView(
   const progress = readProgress(screen, deleting)
   const busy = progress === 'loading' || progress === 'selecting'
 
+  const selectedName = nameOf(selected, selectedMap)
+  const shownName = nameOf(requested ?? selected, selectedMap)
+  const locked = deleting || requestedIndex !== null || !lobbyReady
+  const autosaveSelected =
+    requestedIndex === null && SOLO_AUTOSAVE.test(selected?.file ?? '')
+
   return {
     saves: maps,
     selectedIndex,
-    selectedName: nameOf(selected, selectedMap),
-    shownName: nameOf(requested ?? selected, selectedMap),
+    selectedName,
+    shownName,
     progress,
     busy,
-    locked: deleting || requestedIndex !== null || !lobbyReady,
-    autosaveSelected:
-      requestedIndex === null && SOLO_AUTOSAVE.test(selected?.file ?? ''),
+    locked,
+    autosaveSelected,
   }
 }

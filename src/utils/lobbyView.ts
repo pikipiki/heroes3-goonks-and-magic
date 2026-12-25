@@ -38,7 +38,9 @@ function readProgress(
     return 'failed'
   }
 
-  if (!lobbyReady || (mapsLoading && !selectedMap)) {
+  const awaitsFirstMap = mapsLoading && !selectedMap
+
+  if (!lobbyReady || awaitsFirstMap) {
     return 'loading'
   }
 
@@ -60,11 +62,14 @@ function scenarioChoice(
 ): ScenarioChoice {
   const seats = lobbySeats(scenario, lobbyHumanCount)
 
+  const title = scenarioTitle(scenario.name)
+  const details = scenarioDetails(seats, french)
+
   return {
     index: scenario.index,
     name: scenario.name,
-    title: scenarioTitle(scenario.name),
-    details: scenarioDetails(seats, french),
+    title,
+    details,
     path: scenario.path,
     seats,
   }
@@ -107,11 +112,14 @@ function readRules(screen: LobbyScreenState): LobbyRules | null {
     return null
   }
 
+  const values = wogOptions.map((value, index) =>
+    requestedRule?.index === index ? requestedRule.value : value,
+  )
+  const status = ruleStatus(screen)
+
   return {
-    values: wogOptions.map((value, index) =>
-      requestedRule?.index === index ? requestedRule.value : value,
-    ),
-    status: ruleStatus(screen),
+    values,
+    status,
   }
 }
 
@@ -131,24 +139,36 @@ export function lobbyView(
   const scenario = scenarios[visible.findIndex(({ name }) => name === wanted)]
   const selection = customMap ? selectedMap : scenarioTitle(selectedMap)
 
+  const scenarioName = customMap ? selectedMap : (scenario?.title ?? '')
+  const scenarioBusy =
+    requestedScenario !== null ||
+    !lobby.lobbyReady ||
+    (!selectedMap && lobby.mapsLoading === true)
+  const town = requestedTown ?? lobby.selectedFaction
+  const towns = lobby.factions ?? []
+  const difficulty =
+    requestedDifficulty ?? lobby.difficulty ?? NORMAL_DIFFICULTY
+  const rules = readRules(screen)
+  const progress = readProgress(screen, locks)
+
+  const shownDetails = detailsOf(lobby, scenario, french)
+  const shownPlayers = lobby.players ?? []
+
   return {
     scenarios,
     scenario,
-    scenarioName: customMap ? selectedMap : (scenario?.title ?? ''),
-    scenarioDetails: detailsOf(lobby, scenario, french),
-    scenarioBusy:
-      requestedScenario !== null ||
-      !lobby.lobbyReady ||
-      (!selectedMap && lobby.mapsLoading === true),
+    scenarioName,
+    scenarioDetails: shownDetails,
+    scenarioBusy,
     selection,
     randomMap: customMap,
-    town: requestedTown ?? lobby.selectedFaction,
-    towns: lobby.factions ?? [],
-    difficulty: requestedDifficulty ?? lobby.difficulty ?? NORMAL_DIFFICULTY,
-    players: lobby.players ?? [],
-    rules: readRules(screen),
+    town,
+    towns,
+    difficulty,
+    players: shownPlayers,
+    rules,
     generating: screen.generating,
-    progress: readProgress(screen, locks),
+    progress,
     locks,
   }
 }

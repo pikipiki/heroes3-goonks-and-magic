@@ -17,7 +17,9 @@ export function HomeChoicesContainer({
   const { send } = useScreenServices()
   const translate = useTranslation()
   const held = launch !== null
-  const opening = launch && !launch.failed ? launch.action : null
+  const hasOnlineMode = online.device || online.hosted
+  const isOpening = launch !== null && !launch.failed
+  const opening = isOpening ? launch.action : null
 
   function openNewGame(): void {
     gameOrders.openNewGame(send)
@@ -67,9 +69,7 @@ export function HomeChoicesContainer({
     <MenuActions
       title={translate('home.title')}
       hints={[translate('home.tagline'), translate('home.invitation')]}
-      actions={
-        online.device || online.hosted ? [...choices, onlineChoice] : choices
-      }
+      actions={hasOnlineMode ? [...choices, onlineChoice] : choices}
     />
   )
 }

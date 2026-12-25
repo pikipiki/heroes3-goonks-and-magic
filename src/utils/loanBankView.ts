@@ -32,16 +32,22 @@ export function loanBankView(
   const limit = offer?.limit ?? 0
   const hasDebt = loan !== null && loan.balance > 0
 
+  const debt = hasDebt ? `${format(loan.balance)} ${nameOf(loan.resource)}` : ''
+  const choices = offers.map((entry) => ({
+    value: String(entry.resource),
+    label: nameOf(entry.resource),
+  }))
+  const repayment = isLotCount(amount, limit)
+    ? format(repaymentOf(Number(amount)))
+    : ''
+
+  const chosenResource = offer ? String(offer.resource) : ''
+
   return {
-    debt: hasDebt ? `${format(loan.balance)} ${nameOf(loan.resource)}` : '',
-    choices: offers.map((entry) => ({
-      value: String(entry.resource),
-      label: nameOf(entry.resource),
-    })),
-    resource: offer ? String(offer.resource) : '',
+    debt,
+    choices,
+    resource: chosenResource,
     limit,
-    repayment: isLotCount(amount, limit)
-      ? format(repaymentOf(Number(amount)))
-      : '',
+    repayment,
   }
 }

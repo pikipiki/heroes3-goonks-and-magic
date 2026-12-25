@@ -1,18 +1,18 @@
 import typescriptParser from '@typescript-eslint/parser'
-import { TSESLint } from '@typescript-eslint/utils'
 import { blankLines } from './blank-lines.mts'
-import { countedFiles, reportCounts } from './browser-signals.mjs'
+import { reportCounts } from './browser-signals.mjs'
+import { countDirectory, lintProblems } from './problem-counts.mts'
 import {
   directQueries,
   namedFunctions,
   onlyTypes,
   typesBesideComponent,
 } from './structure-rules.mts'
+import type { TSESLint } from '@typescript-eslint/utils'
 
 export const STRUCTURE_BASELINE = 'tests/quality/code-structure-baseline.json'
 const TYPED_SOURCE = /(?<!\.d)\.(?:mts|tsx?)$/u
 const TEST_SOURCE = /(?:(?<!\.d)\.mts|\.test\.mjs)$/u
-const linter = new TSESLint.Linter()
 
 const SHORT_BINDING = {
   selector:
@@ -63,44 +63,15 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
 ]
 
 export function structureProblems(source: string, filePath: string): string[] {
-  const messages = linter.verify(source, configuration, filePath)
-  const broken = messages.find(({ fatal }) => fatal)
-
-  if (broken) {
-    throw new Error(`${filePath}: ${broken.message}`)
-  }
-
-  return messages.map(({ ruleId }) => String(ruleId))
-}
-
-function countDirectory(
-  directory: string,
-  pattern: RegExp,
-): Map<string, number> {
-  const counts = new Map<string, number>()
-
-  function countRules(source: string, file: string): number {
-    const rules = structureProblems(source, file)
-
-    for (const rule of rules) {
-      const name = `${file} ${rule}`
-
-      counts.set(name, (counts.get(name) ?? 0) + 1)
-    }
-
-    return rules.length
-  }
-
-  countedFiles(directory, countRules, pattern)
-
-  return counts
+  return lintProblems(configuration, source, filePath)
 }
 
 export function currentStructureProblems(): Record<string, number> {
-  return Object.fromEntries([
-    ...countDirectory('src', TYPED_SOURCE),
-    ...countDirectory('tests/quality', TEST_SOURCE),
-  ])
+  const sources = countDirectory(structureProblems, 'src', TYPED_SOURCE)
+  const tests = countDirectory(structureProblems, 'tests/quality', TEST_SOURCE)
+  const counts = [...sources, ...tests]
+
+  return Object.fromEntries(counts)
 }
 
 export function reportCodeStructure(

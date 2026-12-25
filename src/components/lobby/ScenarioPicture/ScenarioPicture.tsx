@@ -9,15 +9,20 @@ export function ScenarioPicture({
   description,
   emblem = false,
 }: ScenarioPictureProps): ReactNode {
-  const classes = [
-    emblem && 'lobby-map-emblem',
-    preview && 'scenario-terrain-preview',
-  ]
+  const classes: string[] = []
+
+  if (emblem) {
+    classes.push('lobby-map-emblem')
+  }
+
+  if (preview) {
+    classes.push('scenario-terrain-preview')
+  }
 
   return (
     <Box
       component="img"
-      className={classes.filter(Boolean).join(' ')}
+      className={classes.join(' ')}
       src={preview?.source ?? EMBLEM}
       alt={description}
       title={preview?.status === 'missing' ? description : undefined}

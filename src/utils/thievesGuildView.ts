@@ -71,10 +71,13 @@ export function guildKingdoms(
   return players.map(({ color }) => {
     const messages = KINGDOMS[color]
 
+    const shownName = translate(messages?.[0] ?? 'kingdom.unknown')
+    const shownCode = messages ? translate(messages[1]) : UNKNOWN
+
     return {
       color,
-      name: translate(messages?.[0] ?? 'kingdom.unknown'),
-      code: messages ? translate(messages[1]) : UNKNOWN,
+      name: shownName,
+      code: shownCode,
     }
   })
 }
@@ -85,12 +88,15 @@ export function guildRankings(
 ): GuildRankings {
   const { players = [], rows = [] } = guild
 
+  const kingdoms = guildKingdoms(guild, translate)
+  const lines = rows.map(({ label, ranks }) => ({
+    label: engineWord(label, translate),
+    ranks: players.map(({ color }) => ranks?.[color] || null),
+  }))
+
   return {
-    kingdoms: guildKingdoms(guild, translate),
-    lines: rows.map(({ label, ranks }) => ({
-      label: engineWord(label, translate),
-      ranks: players.map(({ color }) => ranks?.[color] || null),
-    })),
+    kingdoms,
+    lines,
   }
 }
 
@@ -117,12 +123,17 @@ export function kingdomProfile(
     return null
   }
 
+  const hero = knownText(player.hero)
+  const creature = knownText(player.creature)
+  const personality = engineWord(player.personality || UNKNOWN, translate)
+  const skills = heroSkills(player, guild, translate)
+
   return {
-    hero: knownText(player.hero),
+    hero,
     heroPortrait: player.heroPortrait,
-    creature: knownText(player.creature),
+    creature,
     creatureId: player.creatureId,
-    personality: engineWord(player.personality || UNKNOWN, translate),
-    skills: heroSkills(player, guild, translate),
+    personality,
+    skills,
   }
 }

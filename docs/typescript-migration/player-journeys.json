@@ -3129,7 +3129,7 @@
     {
       "name": "Acheter des améliorations avec le mithril",
       "area": "Ville",
-      "code": ["web/engine/mithril-schema.mjs", "web/mithril-enhancements.mjs"],
+      "code": ["web/mithril-enhancements.mjs"],
       "success": {
         "proof": [
           {

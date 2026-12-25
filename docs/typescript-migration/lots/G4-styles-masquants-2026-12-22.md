@@ -1,5 +1,14 @@
 # G4, styles qui masquent, 22 décembre 2026
 
+
+## Règles de lisibilité (25 décembre)
+
+- **Ajouté :** sept contrôles dans `tests/quality/readability.mts` : étapes nommées, retours simples, objets renvoyés sans calcul, conditions nommées, conditions explicites, recherche directe dans un `Set`, fonctions peu imbriquées.
+- **Corrigé :** tous les écrans React de `src/components`, `src/containers`, `src/hooks`, `src/utils` et `src/pages`.
+- **Reste :** les cas des anciens fichiers sont comptés dans `tests/quality/readability-baseline.json`. Ce nombre ne peut que baisser.
+- **Validations :** Vitest sur le Mac, 3 577 réussis et 2 échecs connus propres au Mac.
+- **Prochaine action :** contrôle complet sur GitHub, puis publication.
+
 ## Delta
 
 - 73 règles CSS retirées ou réduites : elles visaient des éléments qui n’existent plus ou l’attribut `hidden`, que l’interface n’écrit plus.
@@ -2212,8 +2221,9 @@ La salle de recrutement d’une ville, son détail et le recrutement groupé son
 
 ## Anciens fichiers de test retirés, 25 décembre
 
-- **Delta :** 113 anciens fichiers de `work/browser-tests` sont supprimés : parcours d'interface qui ne passent plus et scripts de comparaison à usage unique. Aucun contrôle GitHub ne les lance et aucun fichier conservé ne les nomme.
+- **Delta :** 85 anciens fichiers de `work/browser-tests` sont supprimés : parcours d'interface qui ne passent plus et scripts de comparaison à usage unique. Aucun contrôle GitHub ne les lance et aucun fichier conservé ne les nomme.
 - **Conservés :** les 60 parcours d'interface qui passent encore, les parcours du moteur et de WoG, et leurs fichiers communs. Certains parcours retirés demandaient un navigateur ouvert à la main : ils n'ont pas été relancés dans ce mode.
+- **Gardés comme preuves :** 28 scripts de comparaison restent, car `g2-proofs.json` les cite.
 - **Repris :** huit autres parcours figuraient dans la première liste. Les lots du recrutement et du livre de sorts les ont adaptés, ils sont conservés.
 - **À adapter :** `setup-choice-fields-e2e` et `mobile-upgrade-e2e` sont gardés mais échouent. Le premier compte quatre revenus alors que l'écran n'en montre que trois après le choix. Le second attend l'ordre 95 sans ses zéros finaux.
 - **Limite :** le `README.md` cite encore des parcours retirés dans l'historique des versions. Git les conserve.

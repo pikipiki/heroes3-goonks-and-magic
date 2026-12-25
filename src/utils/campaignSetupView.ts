@@ -40,10 +40,14 @@ function chapterChoice(
     ? name
     : fillMessage(translate('campaign.scenarioNumber'), chapterId + 1)
 
+  const value = String(chapterId)
+  const label = [title, ...progressOf(chapter).map(translate)].join(' · ')
+  const disabled = !available
+
   return {
-    value: String(chapterId),
-    label: [title, ...progressOf(chapter).map(translate)].join(' · '),
-    disabled: !available,
+    value,
+    label,
+    disabled,
     isProperName,
   }
 }
@@ -58,7 +62,9 @@ function bonusChoice(
 ): BonusChoice {
   const unnamed = fillMessage(translate('campaign.bonusNumber'), bonusId + 1)
 
-  return { id: bonusId, label: withoutMarks(description || unnamed) }
+  const label = withoutMarks(description || unnamed)
+
+  return { id: bonusId, label }
 }
 
 export function campaignSetupView(
@@ -69,19 +75,27 @@ export function campaignSetupView(
   const { scenarios, bonuses = [], difficulty, chooseDifficulty } = campaign
   const level = translate(LEVELS[difficulty] ?? 'campaign.normalLevel')
 
+  const chapters = scenarios.map((chapter) => chapterChoice(chapter, wording))
+  const bonusHelp = translate(
+    bonuses.length ? 'campaign.bonusHelp' : 'campaign.bonusNone',
+  )
+  const levels = LEVELS.map((name, index) => ({
+    value: String(index),
+    label: translate(name),
+  }))
+  const fixedLevel = chooseDifficulty
+    ? undefined
+    : fillMessage(translate('campaign.fixedDifficulty'), level)
+
+  const shownDescription = withoutMarks(campaign.scenarioDescription)
+  const bonusChoices = bonuses.map((bonus) => bonusChoice(bonus, wording))
+
   return {
-    chapters: scenarios.map((chapter) => chapterChoice(chapter, wording)),
-    description: withoutMarks(campaign.scenarioDescription),
-    bonusHelp: translate(
-      bonuses.length ? 'campaign.bonusHelp' : 'campaign.bonusNone',
-    ),
-    bonuses: bonuses.map((bonus) => bonusChoice(bonus, wording)),
-    levels: LEVELS.map((name, index) => ({
-      value: String(index),
-      label: translate(name),
-    })),
-    fixedLevel: chooseDifficulty
-      ? undefined
-      : fillMessage(translate('campaign.fixedDifficulty'), level),
+    chapters,
+    description: shownDescription,
+    bonusHelp,
+    bonuses: bonusChoices,
+    levels,
+    fixedLevel,
   }
 }

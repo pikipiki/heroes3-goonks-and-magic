@@ -20,8 +20,10 @@ export function useScenarioPreview(
     path ? findPreview(path, options) : NO_PREVIEW,
   )
 
+  const description = preview ? translate(`preview.${preview.status}`) : ''
+
   return {
     preview,
-    description: preview ? translate(`preview.${preview.status}`) : '',
+    description,
   }
 }

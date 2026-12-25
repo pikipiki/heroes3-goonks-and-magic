@@ -36,27 +36,34 @@ export function recruitmentBatchView(
   }))
 
   if (step === 'result') {
+    const note = translate('recruitAll.result')
+    const label = translate('common.back')
+
     return {
       rows: shownRows,
-      note: translate('recruitAll.result'),
+      note,
       isResult: true,
-      primary: { label: translate('common.back'), busy: false },
+      primary: { label, busy: false },
       cancelLabel: null,
     }
   }
 
   const isWaiting = step === 'waiting'
 
+  const note = translate('recruitAll.question')
+  const label = translate(
+    isWaiting ? 'recruitment.waiting' : 'recruitment.recruitAll',
+  )
+  const cancelLabel = translate('common.cancel')
+
   return {
     rows: shownRows,
-    note: translate('recruitAll.question'),
+    note,
     isResult: false,
     primary: {
-      label: translate(
-        isWaiting ? 'recruitment.waiting' : 'recruitment.recruitAll',
-      ),
+      label,
       busy: isWaiting,
     },
-    cancelLabel: translate('common.cancel'),
+    cancelLabel,
   }
 }

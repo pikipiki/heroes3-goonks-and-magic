@@ -14,9 +14,10 @@ const REDUCED_INCOMES = [85, 70]
 const GOLD_PICTURE = './web/h3-theme/resource-gold.png'
 
 function incomeChoices(current: number): readonly RadioChoice[] {
-  const incomes = new Set([FULL_INCOME, ...REDUCED_INCOMES, current])
+  const differentIncomes = new Set([FULL_INCOME, ...REDUCED_INCOMES, current])
+  const incomes = [...differentIncomes]
 
-  return [...incomes].map((income) => ({
+  return incomes.map((income) => ({
     value: income,
     label: `${income} %`,
     icon: GOLD_PICTURE,

@@ -11,7 +11,10 @@ export function OnlineTurnContainer({
   const translate = useTranslation()
   const { game, mobileLayout } = screen
 
-  if (mobileLayout || !game.onlineGame || game.mode !== MAP_MODE || game.turn) {
+  const isOnlineMap = game.onlineGame && game.mode === MAP_MODE
+  const isWaiting = isOnlineMap && !game.turn
+
+  if (mobileLayout || !isWaiting) {
     return null
   }
 

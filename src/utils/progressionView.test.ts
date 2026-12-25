@@ -45,12 +45,14 @@ const TOWER: ProgressionScreenState = {
 }
 
 function describe({ label, career }: ProgressionChoice): CareerDescription {
-  return {
-    name: label,
-    effects: career
-      ? { modifiers: 'Defense -30%', growing: '', unique: 'Never retreats' }
-      : null,
+  const careerEffects = {
+    modifiers: 'Defense -30%',
+    growing: '',
+    unique: 'Never retreats',
   }
+  const effects = career ? careerEffects : null
+
+  return { name: label, effects }
 }
 
 function translate(messageKey: MessageKey): string {

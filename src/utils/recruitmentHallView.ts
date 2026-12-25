@@ -49,13 +49,18 @@ function formOf(
     built ? 'recruitment.unlocked' : 'recruitment.locked',
   )
 
+  const locked = !built
+  const selected = unitId === selectedId
+
+  const shownLabel = `${shownName}, ${form}, ${access}`
+
   return {
     unitId,
     name: shownName,
-    label: `${shownName}, ${form}, ${access}`,
+    label: shownLabel,
     rank: shownRank,
-    locked: !built,
-    selected: unitId === selectedId,
+    locked,
+    selected,
     cost,
   }
 }
@@ -65,13 +70,17 @@ function familyOf(
   selectedId: number | null,
   translate: Translate,
 ): HallFamilyView {
+  const title = label
+    ? plainGameText(label)
+    : fillMessage(translate('recruitment.tier'), level + 1)
+  const stock = stockText(count, translate)
+  const forms = variants.map((unit) => formOf(unit, selectedId, translate))
+
   return {
     level,
-    title: label
-      ? plainGameText(label)
-      : fillMessage(translate('recruitment.tier'), level + 1),
-    stock: stockText(count, translate),
-    forms: variants.map((unit) => formOf(unit, selectedId, translate)),
+    title,
+    stock,
+    forms,
   }
 }
 
@@ -91,10 +100,14 @@ function statsOf(
     short: MessageKey,
     value: number | string,
   ): StatLine {
+    const translatedName = translate(name)
+    const shortName = translate(short)
+    const shownValue = String(value)
+
     return {
-      name: translate(name),
-      short: translate(short),
-      value: String(value),
+      name: translatedName,
+      short: shortName,
+      value: shownValue,
     }
   }
 
@@ -117,17 +130,25 @@ function priceOf(
   translate: Translate,
 ): HallPriceView {
   if (built && amount > 0) {
+    const heading = translate('recruitment.total')
+
+    const shownLabel = translate('recruitment.totalCost')
+
     return {
-      heading: translate('recruitment.total'),
-      label: translate('recruitment.totalCost'),
+      heading,
+      label: shownLabel,
       cost,
       quantity: amount,
     }
   }
 
+  const heading = translate('recruitment.cost')
+
+  const shownLabel = translate('recruitment.unitCost')
+
   return {
-    heading: translate('recruitment.cost'),
-    label: translate('recruitment.unitCost'),
+    heading,
+    label: shownLabel,
     cost,
     quantity: 1,
   }
@@ -164,8 +185,10 @@ function purchaseOf(
   translate: Translate,
 ): HallPurchaseView {
   if (missingBuildingOf(screen.hall, unit) !== undefined) {
+    const shownLabel = translate('recruitment.unlock')
+
     return {
-      label: translate('recruitment.unlock'),
+      label: shownLabel,
       unlocks: true,
       disabled: false,
     }
@@ -173,12 +196,16 @@ function purchaseOf(
 
   const refusal = refusalOf(unit, screen, maximum)
 
+  const disabled = refusal !== null
+
+  const shownLabel = refusal
+    ? translate(refusal)
+    : fillMessage(translate('recruitment.recruit'), screen.amount)
+
   return {
-    label: refusal
-      ? translate(refusal)
-      : fillMessage(translate('recruitment.recruit'), screen.amount),
+    label: shownLabel,
     unlocks: false,
-    disabled: refusal !== null,
+    disabled,
   }
 }
 
@@ -190,19 +217,28 @@ function offerOf(
   const { hall, amount, typed, pending } = screen
   const maximum = recruitMaximum(unit, hall.resources)
 
+  const locked = !unit.built
+  const price = priceOf(unit, amount, translate)
+  const stats = statsOf(unit, translate)
+  const shown = typed ?? String(amount)
+  const blocked = pending || maximum === 0
+  const purchase = purchaseOf(unit, screen, maximum, translate)
+
+  const translatedName = unit.name ?? ''
+
   return {
     unitId: unit.id,
-    name: unit.name ?? '',
-    locked: !unit.built,
-    price: priceOf(unit, amount, translate),
-    stats: statsOf(unit, translate),
+    name: translatedName,
+    locked,
+    price,
+    stats,
     quantity: {
-      shown: typed ?? String(amount),
+      shown,
       amount,
       maximum,
-      blocked: pending || maximum === 0,
+      blocked,
     },
-    purchase: purchaseOf(unit, screen, maximum, translate),
+    purchase,
   }
 }
 
@@ -213,9 +249,15 @@ export function recruitmentHallView(
   const { hall, families, selectedId } = screen
   const unit = findUnit(families, selectedId)
 
+  const offer = unit ? offerOf(unit, screen, translate) : null
+
+  const shownFamilies = families.map((family) =>
+    familyOf(family, selectedId, translate),
+  )
+
   return {
-    families: families.map((family) => familyOf(family, selectedId, translate)),
-    offer: unit ? offerOf(unit, screen, translate) : null,
+    families: shownFamilies,
+    offer,
     canRecruitAll: hall.turn,
   }
 }

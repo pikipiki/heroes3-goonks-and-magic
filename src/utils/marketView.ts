@@ -67,24 +67,35 @@ function totalOf(
   const give = rows.find((entry) => entry.id === draft.give)
   const receive = rows.find((entry) => entry.id === draft.receive)
 
-  if (draft.status || !terms?.max || !give || !receive) {
+  if (draft.status || !terms?.max) {
+    return null
+  }
+
+  if (!give || !receive) {
     return null
   }
 
   function partOf(resource: ResourceDescriptor, amount: number): TradePart {
+    const picture = pictureOf(resource)
+
+    const shownAmount = grouped(
+      draft.lots * amount,
+      resource.key === GOLD ? GOLD_LANGUAGE : language,
+    )
+
     return {
       name: resource.name,
-      picture: pictureOf(resource),
-      amount: grouped(
-        draft.lots * amount,
-        resource.key === GOLD ? GOLD_LANGUAGE : language,
-      ),
+      picture,
+      amount: shownAmount,
     }
   }
 
+  const givenPart = partOf(give, terms.price)
+  const receivedPart = partOf(receive, terms.amount)
+
   return {
-    give: partOf(give, terms.price),
-    receive: partOf(receive, terms.amount),
+    give: givenPart,
+    receive: receivedPart,
   }
 }
 
@@ -111,11 +122,14 @@ function choiceOf(
   { lots, typed, status }: MarketDraft,
   limit: number,
 ): LotChoice {
+  const shown = limit ? (typed ?? String(lots)) : ''
+  const blocked = !limit || status === 'waiting'
+
   return {
-    shown: limit ? (typed ?? String(lots)) : '',
+    shown,
     lots,
     max: limit,
-    blocked: !limit || status === 'waiting',
+    blocked,
   }
 }
 
@@ -130,14 +144,23 @@ export function marketView(
   const choice = choiceOf(draft, terms?.max ?? 0)
   const isWaiting = draft.status === 'waiting'
 
+  const total = totalOf(rows, draft, terms, language, pictureOf)
+  const message = messageOf(draft, terms)
+  const tradeLabel = tradeLabelOf(isWaiting, turn)
+  const canTrade =
+    turn && !choice.blocked && isLotCount(choice.shown, choice.max)
+
+  const givenPart = tilesOf(rows, 'give', draft, pictureOf)
+  const receivedPart = tilesOf(rows, 'receive', draft, pictureOf)
+
   return {
-    give: tilesOf(rows, 'give', draft, pictureOf),
-    receive: tilesOf(rows, 'receive', draft, pictureOf),
-    total: totalOf(rows, draft, terms, language, pictureOf),
-    message: messageOf(draft, terms),
+    give: givenPart,
+    receive: receivedPart,
+    total,
+    message,
     choice,
-    tradeLabel: tradeLabelOf(isWaiting, turn),
+    tradeLabel,
     waiting: isWaiting,
-    canTrade: turn && !choice.blocked && isLotCount(choice.shown, choice.max),
+    canTrade,
   }
 }

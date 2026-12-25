@@ -16,9 +16,10 @@ function availableEntries({
   hostedMatches,
 }: GameMenuScreenState): readonly MenuEntry[] {
   const isPlaying = Boolean(game.day)
+  const canOpenMatches = hostedMatches && game.mode === HOME_MODE
 
   const entries: readonly (MenuEntry | null)[] = [
-    hostedMatches && game.mode === HOME_MODE ? 'hosted-match' : null,
+    canOpenMatches ? 'hosted-match' : null,
     'settings',
     game.cheatsAllowed === false ? null : 'cheats',
     isPlaying ? SAVE : null,
