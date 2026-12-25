@@ -3182,6 +3182,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "scripts/publish-campaign-media.mjs": {
+    "evidence": "src/scripts/publish-campaign-media.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/script-policy.mjs": {
     "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -7502,6 +7507,12 @@
   "src/scripts/mod-assets.mts": {
     "control": "emitted",
     "evidence": "tests/mod-assets.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/publish-campaign-media.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-media-and-focus-100.test.mjs et preuve synthétique scripts/publish-campaign-media",
     "owner": "tooling",
     "role": "active_tool"
   },
