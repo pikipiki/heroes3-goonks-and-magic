@@ -40,6 +40,7 @@ export function VerticalTabs({
         id: item.id,
         disabled: item.disabled,
         'aria-controls': item.controls,
+        onClick: item.onClick,
         'data-mui-component': 'Tab',
         label: h(Box, { component: 'span', className: 'ui-tab-label' }, item.label)
       })

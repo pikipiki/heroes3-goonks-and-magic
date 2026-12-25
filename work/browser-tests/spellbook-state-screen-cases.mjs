@@ -13,7 +13,11 @@ const spell = {
 const combat = {
   mode: 'spellbook',
   spellbook: {
+    readOnly: false,
+    combatSpells: true,
+    scrollable: true,
     mana: 30,
+    manaLimit: 40,
     page: 0,
     pages: 1,
     school: -1,
@@ -49,7 +53,9 @@ export const spellbookStateScreenCases = [
 
 export async function assertSpellbookStateScreen(page, screen) {
   const book = page.locator('.mobile-spellbook')
-  const cast = book.locator('[data-cast-spell]')
+  const cast = book.getByRole('button', {
+    name: /^(?:Choose target|View spell|Choisir une cible|Voir le sort)/,
+  })
   await cast.waitFor()
   if (screen === 'spellbook-unavailable') {
     await book.locator('.spell-warning').waitFor()

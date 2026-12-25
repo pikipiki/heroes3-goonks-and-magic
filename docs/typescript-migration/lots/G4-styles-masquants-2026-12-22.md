@@ -2161,3 +2161,8 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 ## Livre de sorts en React, 25 décembre
 
 - **Règles du livre :** `spellbook-session` porte le sort choisi, les filtres et l’envoi des ordres. `spell-memory` retient le dernier sort payé par héros. `spell-reuse` retrouve ce sort par type, école et page. L’état reçu est vérifié par `spellbook-schema`.
+- **Écran :** le livre est en entier en React TypeScript et MUI, en combat, en aventure et en lecture seule. `spellbook-markup` et `spellbook-model` disparaissent. `mobile.mjs` garde la même interface.
+- **Ordres :** l’ancien et le nouveau livre ont reçu les mêmes 1 840 actions tirées au hasard, sous Chromium et WebKit, avec des réponses tardives, des doubles appuis et des changements de langue. Les ordres envoyés sont identiques.
+- **Rendu :** 480 images comparées dans six tailles et deux langues. Seules des captures instables sous WebKit diffèrent, et l’ancien livre comparé à lui-même diffère sur les mêmes états.
+- **Améliorations voulues :** le focus reste sur le sort ou le filtre choisi, et la liste des écoles suit la langue tout de suite.
+- **Défauts anciens gardés :** certains noms de sorts restent en anglais. `spellbook-menu-e2e` échoue déjà sous WebKit sur ce Mac.

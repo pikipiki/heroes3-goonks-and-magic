@@ -3039,18 +3039,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/spellbook-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/spellbook-render.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/spellbook-model.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/spellbook-render.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/spellbook-session.mts": {
     "control": "emitted",
     "evidence": "tests/quality/spellbook-session.dom.test.mts",
@@ -3059,7 +3047,7 @@
   },
   "src/browser/spellbook.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/spellbook-render.dom.test.mjs",
+    "evidence": "tests/quality/spellbook.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4199,6 +4187,45 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/spells/SpellDetail/SpellDetail.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/spells/SpellDetail/SpellDetail.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/spells/SpellIcon/SpellIcon.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/spells/SpellList/SpellList.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/spells/SpellList/SpellList.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/spells/SpellReuse/SpellReuse.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/spells/SpellReuse/SpellReuse.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4565,6 +4592,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/spells/SpellbookContainer/SpellbookContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/town/BlacksmithContainer/BlacksmithContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
@@ -4772,6 +4805,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/SpellbookPage/SpellbookPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/SpellbookPage/SpellbookPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5151,6 +5195,17 @@
   "src/utils/scenarioFilters.ts": {
     "control": "vitest",
     "evidence": "src/utils/scenarioFilters.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/spellbookView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/spellbookView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/spellbookView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6880,7 +6935,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-spellbook-reuse.dom.test.mjs": {
+  "tests/quality/mobile-spellbook.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -7785,27 +7840,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/spellbook-fixtures.mjs": {
-    "evidence": "tests/quality/mobile-spellbook-reuse.dom.test.mjs:4 (import); tests/quality/spellbook-render.dom.test.mjs:5 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/spellbook-fixtures.mts": {
-    "evidence": "tests/quality/spellbook-session.dom.test.mts (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/spellbook-session.dom.test.mts (import); tests/quality/spellbook.dom.test.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/spellbook-render.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/spellbook-reuse.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/spellbook-session.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/spellbook.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10180,16 +10225,6 @@
   },
   "web/spell-targeting.mjs": {
     "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/spellbook-markup.mjs": {
-    "evidence": "src/browser/spellbook-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/spellbook-model.mjs": {
-    "evidence": "src/browser/spellbook-model.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

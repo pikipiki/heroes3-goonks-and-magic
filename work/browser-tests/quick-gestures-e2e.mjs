@@ -219,8 +219,12 @@ async function chooseSpellTarget({ page, bridge }) {
     mode: 'spellbook',
     heroId: 1,
     spellbook: {
+      readOnly: false,
       inCombat: true,
+      combatSpells: true,
+      scrollable: true,
       mana: 30,
+      manaLimit: 40,
       school: -1,
       page: 0,
       pages: 1,
@@ -228,6 +232,7 @@ async function chooseSpellTarget({ page, bridge }) {
         {
           id: 15,
           name: 'Magic Arrow',
+          description: 'Deals damage.',
           cost: 5,
           level: 1,
           enabled: true,

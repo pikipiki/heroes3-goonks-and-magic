@@ -8,6 +8,7 @@ import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
+import { SpellbookPage } from './pages/SpellbookPage/SpellbookPage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
@@ -22,6 +23,7 @@ import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
+import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 
@@ -95,4 +97,11 @@ export function showWeeklyRecruits(
   services: WeeklyRecruitsServices,
 ): void {
   renderScreen(host, <WeeklyRecruitsPage services={services} />)
+}
+
+export function showSpellbook(
+  host: Element,
+  services: SpellbookServices,
+): void {
+  renderScreen(host, <SpellbookPage services={services} />)
 }

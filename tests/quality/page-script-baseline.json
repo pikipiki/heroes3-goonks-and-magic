@@ -35,7 +35,6 @@
   "work/browser-tests/hero-commander-access-e2e.mjs": 2,
   "work/browser-tests/hero-exchange-lifecycle-e2e.mjs": 4,
   "work/browser-tests/hero-map-composition-e2e.mjs": 4,
-  "work/browser-tests/hero-transition-e2e.mjs": 1,
   "work/browser-tests/hosted-alert-ack-fixture.mjs": 5,
   "work/browser-tests/hosted-castles-proof-fixture.mjs": 3,
   "work/browser-tests/hosted-code-copy-compare.mjs": 3,

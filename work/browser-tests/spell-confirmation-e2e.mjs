@@ -54,6 +54,9 @@ function createJourney(page, bridge) {
         mode: 'spellbook',
         spellbook: {
           mana: 30,
+          manaLimit: 40,
+          combatSpells: true,
+          scrollable: true,
           page: 0,
           pages: 1,
           school: -1,

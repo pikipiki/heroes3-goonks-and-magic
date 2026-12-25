@@ -13,6 +13,7 @@ import {
   showMageGuild,
   showMarket,
   showSavedGames,
+  showSpellbook,
   showTavern,
   showThievesGuild,
 } from '../../src/main.tsx'
@@ -23,6 +24,7 @@ import { EMPTY_CHOICE } from '../../web/hill-fort-choice.mjs'
 import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
 import { createMarketSession } from '../../web/market-actions.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
+import { createSpellbookSession } from '../../web/spellbook-session.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.mjs'
 import type { PreviewState } from '../../src/browser/scenario-preview-source.mjs'
@@ -248,4 +250,18 @@ it('shows the hill fort', () => {
   })
 
   expect(screen.getByRole('heading', { name: 'Hill Fort' })).toBeTruthy()
+})
+
+it('shows the spellbook', () => {
+  const { state, actions } = createSpellbookSession(vi.fn())
+
+  document.body.replaceChildren(menu)
+
+  showSpellbook(menu, {
+    state,
+    actions,
+    pictures: { icon: vi.fn(() => ''), findNative: vi.fn(() => null) },
+  })
+
+  expect(screen.getByRole('heading', { name: /^Spellbook/u })).toBeTruthy()
 })

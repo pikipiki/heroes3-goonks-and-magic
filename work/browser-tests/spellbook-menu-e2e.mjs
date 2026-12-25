@@ -38,7 +38,18 @@ const schools = [
   { label: 'Fire', id: 1 },
   { label: 'Water', id: 3 },
 ]
-const openBook = { mana: 30, page: 0, pages: 2, school: -1, spells }
+const openBook = {
+  readOnly: false,
+  inCombat: true,
+  combatSpells: true,
+  scrollable: true,
+  mana: 30,
+  manaLimit: 40,
+  page: 0,
+  pages: 2,
+  school: -1,
+  spells,
+}
 const hero = { heroId: 1, heroName: 'Xarfax', turn: true, day: 16 }
 const icons = (part) => part.getByRole('presentation', { includeHidden: true })
 const right = (box) => box.x + box.width

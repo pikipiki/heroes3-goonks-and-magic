@@ -59,7 +59,6 @@
   "tests/quality/session-recovery-fixtures.mjs": 3,
   "tests/quality/session-recovery-install.dom.test.mjs": 7,
   "tests/quality/session-recovery-state.dom.test.mjs": 1,
-  "tests/quality/spellbook-render.dom.test.mjs": 5,
   "tests/quality/src-ui-controls.dom.test.mjs": 3,
   "tests/quality/src-ui-fixtures.mjs": 2,
   "tests/quality/src-ui-game-forms-media.dom.test.mjs": 7,

@@ -59,7 +59,10 @@ const hero = {
   heroWindow,
 }
 const emptyBook = {
+  readOnly: false,
+  scrollable: false,
   mana: 5,
+  manaLimit: 10,
   page: 0,
   pages: 1,
   school: -1,

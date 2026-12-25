@@ -46,7 +46,21 @@ const views = [
   { mode: 'recruit', recruitUnit: unit, recruits: [] },
   { mode: 'creature', creatureUnit: unit },
   { mode: 'dialog', dialogKind: 'tavern' },
-  { mode: 'spellbook', spellbook: { page: 0, pages: 1, spells: [] } },
+  {
+    mode: 'spellbook',
+    spellbook: {
+      readOnly: false,
+      page: 0,
+      pages: 1,
+      school: -1,
+      mana: 10,
+      manaLimit: 20,
+      inCombat: false,
+      combatSpells: false,
+      scrollable: false,
+      spells: [],
+    },
+  },
 ]
 const right = (box) => box.x + box.width
 const bottom = (box) => box.y + box.height
