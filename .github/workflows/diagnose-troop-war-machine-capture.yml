@@ -1,0 +1,96 @@
+name: Diagnose the French war machine capture on WebKit
+on:
+  push:
+    branches: ['diagnose/troop-war-machine-capture-20261225']
+permissions:
+  contents: read
+jobs:
+  classic-fr:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnose/troop-war-machine-capture-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      BASE_SHA: ee957013d309abbb0db0219795cb48e914a486d8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the exact diagnostic inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          fi
+          workflow=.github/workflows/diagnose-troop-war-machine-capture.yml
+          machines=work/browser-tests/wog-four-lots-machines.mjs
+          turns=work/browser-tests/wog-four-lots-turns.mjs
+          changed="$RUNNER_TEMP/troop-war-machine-changes"
+          git diff --name-only --no-renames -z "$BASE_SHA" "$GITHUB_SHA" > "$changed"
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              "$workflow"|"$machines"|"$turns"|MIGRATION_TYPESCRIPT.md|docs/typescript-migration/lots/RELAIS-2026-12-25.md)
+                printf 'Diagnostic change: %s\n' "$file"
+                ;;
+              *)
+                printf 'Unexpected change from %s: %s\n' "$BASE_SHA" "$file" >&2
+                exit 1
+                ;;
+            esac
+          done < "$changed"
+          for required in "$workflow" "$machines" "$turns"; do
+            test -f "$required"
+            if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- "$required"; then
+              printf 'Missing diagnostic change: %s\n' "$required" >&2
+              exit 1
+            fi
+          done
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Install WebKit and system dependencies
+        run: node node_modules/playwright-core/cli.js install --with-deps webkit
+      - name: Build and verify the attested public package
+        env:
+          GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
+          GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
+          GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
+          GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
+        run: |
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web
+      - name: Stage the package for native browser tests
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: bash tests/quality/stage-package.sh
+      - name: Check the classic game in French only
+        timeout-minutes: 15
+        env:
+          GOONK_CASES: fr
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          PORT: '8767'
+          ISOLATION_HEADERS: '0'
+        run: |
+          set -euo pipefail
+          bash tests/quality/packaged-checks.sh classic 2>&1 | tee "$RUNNER_TEMP/troop-war-machine-capture.log"
+      - name: Retain the native battle diagnostic
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: troop-war-machine-capture
+          path: |
+            ${{ runner.temp }}/troop-war-machine-capture.log
+            ${{ runner.temp }}/packaged-fingerprint.txt
+            ${{ runner.temp }}/packaged-check-durations.tsv
+            ${{ runner.temp }}/passed-checks.txt
+          if-no-files-found: ignore
+          retention-days: 7

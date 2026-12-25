@@ -4,6 +4,11 @@ import { finishBattle } from './wog-four-lots-turns.mjs'
 
 const ammoCart = 5
 const firstAidTent = 6
+const victoryTypes = [
+  ['Une victoire éclatante.', 'normal'],
+  ["L'ennemi a fuit !", 'escape'],
+  ["L'ennemi s'est rendu !", 'surrender'],
+]
 
 function health(unit) {
   return (unit.count - 1) * unit.maximumHealth + unit.currentHealth
@@ -73,6 +78,24 @@ function machineTypes(page) {
   )
 }
 
+function reportCaptureBattleResult(result) {
+  const { description, won, sides = [] } = result
+  const type = victoryTypes.find(([label]) => description?.startsWith(label))
+  const losses = sides.map(({ name, winner, losses = [] }) => ({
+    name,
+    winner,
+    losses: losses.map(({ id: creatureId, name, count }) => ({
+      id: creatureId,
+      name,
+      count,
+    })),
+  }))
+  console.log(
+    'WAR_MACHINE_CAPTURE result',
+    JSON.stringify({ type: type?.[1] ?? 'unknown', description, won, losses }),
+  )
+}
+
 export async function verifyMachineCapture(page, command, mapTile) {
   assert.deepEqual(await machineTypes(page), [ammoCart])
   await command(page, 63)
@@ -86,9 +109,40 @@ export async function verifyMachineCapture(page, command, mapTile) {
   await page.waitForFunction(() => goonkMobileState.mode === 'battle')
   await command(page, 15)
   await verifyPiercingShot(page, command)
-  await page.waitForFunction(() => goonkMobileState.canAutoCombat)
+  const beforeCombat = await page.waitForFunction(() => {
+    const { battleUnits, canAutoCombat } = goonkMobileState
+    return canAutoCombat ? (battleUnits ?? []) : false
+  })
+  const units = await beforeCombat.jsonValue()
+  await beforeCombat.dispose()
+  const enemies = units.filter(({ enemy }) => enemy)
+  const enemyUnits = enemies.map(
+    ({
+      key,
+      stackId,
+      count,
+      armySlot,
+      currentHealth,
+      maximumHealth,
+      occupied,
+    }) => ({
+      key,
+      stackId,
+      count,
+      armySlot,
+      currentHealth,
+      maximumHealth,
+      occupied,
+    }),
+  )
+  console.log('WAR_MACHINE_CAPTURE before-auto', JSON.stringify(enemyUnits))
   await command(page, 44, 1)
-  await finishBattle(page, command, 'banni de ces terres')
+  await finishBattle(
+    page,
+    command,
+    'banni de ces terres',
+    reportCaptureBattleResult,
+  )
   await command(page, 55)
   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
   assert.deepEqual(await machineTypes(page), [ammoCart, firstAidTent])

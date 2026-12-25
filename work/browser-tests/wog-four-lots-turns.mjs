@@ -116,21 +116,28 @@ export async function reloadAtDay(page, command, day, save) {
   )
 }
 
-export async function acknowledgeVictory(page, command) {
-  await page.waitForFunction(
-    () => goonkMobileState.dialogKind === 'battle-result',
+export async function acknowledgeVictory(page, command, reportResult) {
+  const victory = await page.waitForFunction(
+    () =>
+      goonkMobileState.dialogKind === 'battle-result' &&
+      goonkMobileState.battleResult,
     undefined,
     { timeout: 120_000 },
   )
-  assert.equal(
-    await page.evaluate(() => goonkMobileState.battleResult.won),
-    true,
-  )
+  const result = await victory.jsonValue()
+  await victory.dispose()
+  reportResult?.(result)
+  assert.equal(result.won, true)
   await command(page, 1)
 }
 
-export async function finishBattle(page, command, expectedNotice = '') {
-  await acknowledgeVictory(page, command)
+export async function finishBattle(
+  page,
+  command,
+  expectedNotice = '',
+  reportResult,
+) {
+  await acknowledgeVictory(page, command, reportResult)
   let pendingNotice = expectedNotice
   for (let count = 0; count < 6; ++count) {
     const snapshot = await page.waitForFunction((notice) => {
