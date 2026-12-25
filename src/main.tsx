@@ -9,6 +9,7 @@ import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
+import { MithrilPage } from './pages/MithrilPage/MithrilPage'
 import { OnlineLoginPage } from './pages/OnlineLoginPage/OnlineLoginPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { SessionRecoveryPage } from './pages/SessionRecoveryPage/SessionRecoveryPage'
@@ -27,6 +28,7 @@ import type { HomeServices } from './browser/home-screen.mjs'
 import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
+import type { MithrilServices } from './browser/mithril-enhancements.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { OnlineLoginServices } from './browser/online-login.mjs'
 import type { SessionRecoveryServices } from './browser/recovery-dialog.mjs'
@@ -126,6 +128,10 @@ export function showStorage(host: Element, services: StorageServices): void {
 
 export function showTavern(host: Element, services: TavernServices): void {
   renderScreen(host, <TavernPage services={services} />)
+}
+
+export function showMithril(host: Element, services: MithrilServices): void {
+  renderScreen(host, <MithrilPage services={services} />)
 }
 
 export function showHillFort(host: Element, services: HillFortServices): void {

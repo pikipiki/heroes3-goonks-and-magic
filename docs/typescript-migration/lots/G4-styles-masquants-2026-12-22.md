@@ -2205,3 +2205,11 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Tests :** 6 essais nouveaux ou adaptés, deux histoires Storybook.
 - **Images :** 120 comparaisons avec l'ancien écran, toutes identiques, avec Chromium et WebKit.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts.
+
+## Panneau du mithril en React, 25 décembre
+
+- **Delta :** tarifs, sites améliorables, terrains de siège et achat passent dans `MithrilPage`. `mithrilView` prépare les textes et `mithril-offers` est supprimé. Les données du moteur sont vérifiées avec Zod.
+- **Tests :** 17 essais nouveaux ou adaptés, cinq histoires Storybook.
+- **Images :** 168 comparaisons avec l'ancien panneau, toutes identiques, avec Chromium et WebKit.
+- **Reste :** le parcours manuel `wog-mithril-enhancements-native-e2e` choisit encore le terrain par l'ancien champ masqué. L'adapter avant de le relancer.
+- **Prochaine action :** réunir ce lot avec la connexion, le recrutement et le livre de sorts.

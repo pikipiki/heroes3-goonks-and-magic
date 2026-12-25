@@ -67,7 +67,6 @@
   "src/browser/map-overview.mts": 3,
   "src/browser/map-settings.mts": 2,
   "src/browser/menu-launch.mts": 1,
-  "src/browser/mithril-offers.mts": 1,
   "src/browser/mobile-layout.mts": 7,
   "src/browser/mobile-render.mts": 2,
   "src/browser/online-lobby.mts": 1,

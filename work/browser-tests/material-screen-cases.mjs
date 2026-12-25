@@ -250,7 +250,7 @@ export const screenCases=[
  ['login',{mode:'online-login',onlineHasAccount:false}],
  ['map',{mode:'map',hasPath:true,movement:1500}],
  ...['browser','create','preview','match','invite','scenario'].map(onlinePage=>['online-'+onlinePage,{mode:'online-lobby',onlinePage,onlineHost:true,onlineRoomLimit:8,onlinePlayerCount:8,onlinePlayers:['Sylvia','Orrin','Aislinn','Solmyr','Crag Hack','Kyrre','Tazar','Adela'],onlinePreview:{name:'A long room name',host:'Sylvia',size:7,limit:8},onlineAccount:'Sylvia',selectedMap:'The King and Queen',onlineScenarioFits:true,onlineScenarios:[],onlineCheatsAllowed:false}]),
- ['mithril',{mode:'map',mithrilEnabled:true,mithril:{amount:999,revision:1,offers:Array.from({length:9},(_,kind)=>({kind,id:kind,name:'Site '+kind,cost:100,available:true,x:12,y:34}))}},'button[data-mithril-open]'],
+ ['mithril',{mode:'map',mithrilEnabled:true,mithril:{amount:999,revision:1,offers:Array.from({length:9},(_,kind)=>({kind,id:kind,name:'Site '+kind,cost:100,available:true,active:false,choice:0,protection:false,days:0,x:12,y:34}))}},'button[data-mithril-open]'],
  ['builder',{mode:'town',caveBuilder:{available:true,hero:1,town:2,remaining:10,canAct:true,buildings:Array.from({length:24},(_,i)=>({building:i,name:'Bâtiment '+i,gold:500,enabled:true,salvage:[1,0,2,0,0,0]}))}},'[data-builder-open]'],
 
  ...['army','worn','skills'].map(tab=>['hero-'+tab,{mode:'hero',heroWindow},`[data-hero-tab=${tab}]`]),

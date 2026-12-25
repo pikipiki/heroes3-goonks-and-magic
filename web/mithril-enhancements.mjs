@@ -1,184 +1,155 @@
 import { heroOrders } from './engine/hero-orders.mjs'
-import { closestTarget } from './closest-target.mjs'
-import { getLanguage } from './locale-state.mjs'
-import {
-  choiceOf,
-  mithrilInformationMarkup,
-  renderMithrilOffers,
-} from './mithril-offers.mjs'
+import { readMithril } from './engine/state-check.mjs'
+import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
 import {
   createPanelMount,
   createUIElement,
   dismissMithrilAction,
-  renderMarkup,
   useScreenComponents,
 } from './ui/material-components.mjs'
-export { renderMithrilOffers }
-const exploreKind = 6
-if (typeof document !== 'undefined') {
+import { disposeMaterialRoot, showMithril } from './ui/mui-runtime.mjs'
+const EXPLORE_KIND = 6
+const PANEL_LAYOUT = './ui/mithril-layout.css'
+const FIRST_SESSION = {
+  panel: { mithril: { revision: 0, amount: 0 } },
+  pending: false,
+  pricesOpen: false,
+  selectedTerrains: {},
+}
+function loadPanelLayout() {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
-  link.href = new URL('./ui/mithril-layout.css', import.meta.url).href
+  link.href = new URL(PANEL_LAYOUT, import.meta.url).href
   document.head.append(link)
 }
-const isAvailable = (state) =>
-  state.mithrilEnabled || state.mithrilDisplayEnabled
 function createPanel() {
   const panel = document.createElement('section')
   panel.className = 'mithril-panel'
-  useScreenComponents(panel)
-  panel.setAttribute('role', 'dialog')
-  panel.setAttribute('aria-modal', 'true')
-  panel.setAttribute('aria-labelledby', 'mithril-title')
-  renderMarkup(
-    panel,
-    '<header><h2 id="mithril-title">Mithril</h2><button data-mithril-close aria-label="Fermer">✕</button></header><div class="mithril-content"></div>',
-  )
   return panel
 }
-function createContent(panel) {
-  let signature = ''
-  let pricesOpen = false
-  const selectedTerrains = {}
-  function draw(state, mithril, pending) {
-    const content = required(
-      panel.querySelector('.mithril-content'),
-      'Mithril content',
-    )
-    const scroll = content.scrollTop
-    const information = mithrilInformationMarkup(
-      mithril.information,
-      pricesOpen,
-    )
-    required(
-      panel.querySelector('[data-mithril-close]'),
-      'Mithril close button',
-    ).setAttribute('aria-label', getLanguage() === 'fr' ? 'Fermer' : 'Close')
-    const offers = state.mithrilEnabled
-      ? renderMithrilOffers(mithril, {
-          pending,
-          canAct: state.turn,
-          selectedTerrains,
-        })
-      : ''
-    renderMarkup(content, information + offers)
-    content.scrollTop = scroll
-  }
-  return {
-    invalidate() {
-      signature = ''
-    },
-    togglePrices() {
-      pricesOpen = !pricesOpen
-    },
-    selectTerrain({ dataset, value }) {
-      selectedTerrains[String(dataset['mithrilTerrain'])] = Number(value)
-    },
-    render(state, mithril, revision) {
-      const next = JSON.stringify([
-        mithril,
-        state.turn,
-        revision,
-        getLanguage(),
-        selectedTerrains,
-        pricesOpen,
-      ])
-      if (signature === next) return
-      signature = next
-      draw(state, mithril, revision !== undefined)
-    },
-  }
-}
-function bindPanel(panel, content, { close, isPending, purchase, redraw }) {
-  panel.addEventListener('change', (event) => {
-    const select = closestTarget(event, '[data-mithril-terrain]')
-    if (!select || select.disabled) return
-    content.selectTerrain(select)
-    redraw()
-  })
-  panel.addEventListener('click', (event) => {
-    if (closestTarget(event, '[data-mithril-close]')) {
-      close()
-      return
-    }
-    if (closestTarget(event, '[data-mithril-prices]')) {
-      content.togglePrices()
-      redraw()
-      return
-    }
-    const buy = closestTarget(event, '[data-mithril-buy]')
-    if (buy && !buy.disabled && !isPending()) purchase(buy)
-  })
-}
-export function createMithrilEnhancements({ root, command }) {
+function createOpenButton() {
   const button = createUIElement('button')
   button.dataset['mithrilOpen'] = ''
   button.textContent = 'Mithril'
-  dismissMithrilAction(root, button)
+  return button
+}
+function isAvailable(frame) {
+  const { mode, mithrilEnabled, mithrilDisplayEnabled } = frame
+  return mode === 'map' && Boolean(mithrilEnabled || mithrilDisplayEnabled)
+}
+function createPurchases(command) {
+  const state = createStateStore(FIRST_SESSION)
+  let purchased = null
+  function change(changes) {
+    state.publish({ ...state.read(), ...changes })
+  }
+  function togglePrices() {
+    change({ pricesOpen: !state.read().pricesOpen })
+  }
+  function selectTerrain(townId, terrain) {
+    const { selectedTerrains } = state.read()
+    change({ selectedTerrains: { ...selectedTerrains, [townId]: terrain } })
+  }
+  function purchase({ id: siteId, choice, kind }) {
+    const { revision } = state.read().panel.mithril
+    if (purchased) {
+      return
+    }
+    purchased = { revision, kind }
+    change({ pending: true })
+    heroOrders.improveArtifact(command, siteId, choice, revision)
+  }
+  function forget() {
+    purchased = null
+    change({ pending: false })
+  }
+  function receive(panel) {
+    const { revision } = panel.mithril
+    const settled = purchased?.revision === revision ? null : purchased
+    if (settled) {
+      forget()
+    }
+    change({ panel })
+    return settled?.kind === EXPLORE_KIND && revision > settled.revision
+  }
+  return { state, togglePrices, selectTerrain, purchase, forget, receive }
+}
+function createPanelView(root, services) {
   const panel = createPanel()
   const mount = createPanelMount(panel, root)
-  const content = createContent(panel)
-  let open = false
-  let state = {}
-  let pending = null
+  function show() {
+    if (!mount.mounted) {
+      mount.show()
+      showMithril(panel, services)
+      useScreenComponents(panel)
+    }
+  }
+  function hide() {
+    if (mount.mounted) {
+      mount.hide()
+      disposeMaterialRoot(panel, false)
+    }
+  }
+  return { show, hide }
+}
+loadPanelLayout()
+export function createMithrilEnhancements({ root, command }) {
+  const button = createOpenButton()
+  const { state, forget, receive, ...choices } = createPurchases(command)
+  const view = createPanelView(root, { state, actions: { ...choices, close } })
+  let isOpen = false
+  let signature = ''
   function close() {
-    open = false
-    pending = null
-    mount.hide()
+    isOpen = false
+    signature = ''
     root.dataset['mithrilOpen'] = 'false'
+    view.hide()
+    forget()
     heroOrders.showMithrilPanel(command, false)
   }
-  function render() {
-    if (!open || !state.mithril) return
-    mount.show()
-    content.render(state, state.mithril, pending?.revision)
-  }
-  function redraw() {
-    content.invalidate()
-    render()
-  }
-  function purchase({ dataset }) {
-    const site = Number(dataset['mithrilBuy'])
-    const choice = Number(dataset['mithrilChoice'])
-    const revision = state.mithril?.revision ?? 0
-    const offer = state.mithril?.offers?.find(
-      (row) => row.id === site && choiceOf(row) === choice,
-    )
-    pending = { revision, kind: offer?.kind }
-    heroOrders.improveArtifact(command, site, choice, revision)
-    redraw()
-  }
-  function settlePurchase({ mithril }) {
-    if (!pending || mithril?.revision === pending.revision) return false
-    const { kind, revision } = pending
-    pending = null
-    return kind === exploreKind && Number(mithril?.revision) > revision
-  }
-  function placeButton() {
-    if (!isAvailable(state) || state.mode !== 'map')
-      dismissMithrilAction(root, button)
-    else if (!button.parentNode)
-      required(root.querySelector('.scene-tools'), 'scene tools').append(button)
-  }
-  button.addEventListener('click', () => {
-    open = true
-    content.invalidate()
+  function open() {
+    isOpen = true
     root.dataset['mithrilOpen'] = 'true'
     heroOrders.showMithrilPanel(command, true)
-  })
-  const isPending = () => !!pending
-  bindPanel(panel, content, { close, isPending, purchase, redraw })
+  }
+  function placeButton(frame) {
+    if (!isAvailable(frame)) {
+      dismissMithrilAction(root, button)
+    } else if (!button.parentNode) {
+      required(root.querySelector('.scene-tools'), 'scene tools').append(button)
+    }
+  }
+  function display({ turn, mithrilEnabled, mithril }) {
+    const next = JSON.stringify({ turn, mithrilEnabled, mithril })
+    if (next === signature) {
+      return
+    }
+    const panel = readMithril(JSON.parse(next))
+    signature = next
+    if (panel && receive(panel)) {
+      close()
+    } else if (panel) {
+      view.show()
+    }
+  }
+  function update(frame) {
+    placeButton(frame)
+    if (!isOpen) {
+      return
+    }
+    if (!isAvailable(frame)) {
+      close()
+    } else if (frame.mithril) {
+      display(frame)
+    }
+  }
+  dismissMithrilAction(root, button)
+  button.addEventListener('click', open)
   return {
-    update(next) {
-      state = next
-      placeButton()
-      const unavailable = next.mode !== 'map' || !isAvailable(next)
-      if ((open && unavailable) || settlePurchase(next)) close()
-      else render()
-    },
     get active() {
-      return open
+      return isOpen
     },
+    update,
   }
 }

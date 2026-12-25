@@ -149,7 +149,6 @@ export const coveredModules = [
   'web/menu-launch.mjs',
   'web/menu-press.mjs',
   'web/mithril-enhancements.mjs',
-  'web/mithril-offers.mjs',
   'web/mobile-layout.mjs',
   'web/mobile-press.mjs',
   'web/mobile-render.mjs',

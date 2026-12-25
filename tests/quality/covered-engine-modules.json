@@ -17,6 +17,7 @@
   "web/engine/lobby-schema.mjs",
   "web/engine/mage-guild-schema.mjs",
   "web/engine/market-schema.mjs",
+  "web/engine/mithril-schema.mjs",
   "web/engine/online-login-schema.mjs",
   "web/engine/order-codes.mjs",
   "web/engine/order-wait.mjs",

@@ -4,6 +4,7 @@ import {
   disposeMaterialRoot,
   showBattleResult,
   showCampaignSetup,
+  showMithril,
   showOnlineLogin,
 } from '../../src/main.tsx'
 import { createStateStore } from '../../web/engine/state-store.mjs'
@@ -65,4 +66,23 @@ it('shows the sign in of the online game', () => {
   })
 
   expect(screen.getByRole('status')).toBeTruthy()
+})
+
+it('shows the sites that mithril improves', () => {
+  showMithril(menu, {
+    state: createStateStore({
+      panel: { mithril: { revision: 1, amount: 12 } },
+      pending: false,
+      pricesOpen: false,
+      selectedTerrains: {},
+    }),
+    actions: {
+      togglePrices: vi.fn(),
+      selectTerrain: vi.fn(),
+      purchase: vi.fn(),
+      close: vi.fn(),
+    },
+  })
+
+  expect(screen.getByText('12 Mithril')).toBeTruthy()
 })

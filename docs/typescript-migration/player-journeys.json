@@ -3121,22 +3121,22 @@
     {
       "name": "Acheter des améliorations avec le mithril",
       "area": "Ville",
-      "code": ["web/mithril-enhancements.mjs", "web/mithril-offers.mjs"],
+      "code": ["web/engine/mithril-schema.mjs", "web/mithril-enhancements.mjs"],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mithril-and-boot.dom.test.mjs",
-            "test": "handles mithril panel open, prices, terrain selection, buying and closing"
+            "file": "tests/quality/mithril-panel.dom.test.mts",
+            "test": "sends one purchase and unlocks the sites once the engine answers"
           }
         ]
       },
       "failure": {
         "proof": [
           {
-            "job": "node",
-            "file": "tests/mithril-enhancements.test.mjs",
-            "test": "Mithril site list escapes names and keeps server eligibility authoritative"
+            "job": "vitest",
+            "file": "tests/quality/mithril-panel.dom.test.mts",
+            "test": "keeps the last sites when the engine sends an unreadable answer"
           }
         ]
       },
@@ -3144,8 +3144,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mithril-and-boot.dom.test.mjs",
-            "test": "handles mithril panel open, prices, terrain selection, buying and closing"
+            "file": "tests/quality/mithril-panel.dom.test.mts",
+            "test": "opens the sites from the map and closes them"
           }
         ]
       },
@@ -3153,8 +3153,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mithril-and-boot.dom.test.mjs",
-            "test": "handles mithril fallback display mode and town exit closure"
+            "file": "tests/quality/mithril-panel.dom.test.mts",
+            "test": "leaves the map with its button and its panel"
           }
         ]
       },

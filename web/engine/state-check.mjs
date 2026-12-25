@@ -8,6 +8,7 @@ import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { marketSchema } from './market-schema.mjs'
+import { mithrilSchema } from './mithril-schema.mjs'
 import { onlineLoginSchema } from './online-login-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
@@ -70,6 +71,9 @@ export function readBlacksmith(state) {
 }
 export function readTavern(state) {
   return readScreen(tavernSchema, state)
+}
+export function readMithril(state) {
+  return readScreen(mithrilSchema, state)
 }
 export function readHillFort(state) {
   return readScreen(hillFortSchema, state)

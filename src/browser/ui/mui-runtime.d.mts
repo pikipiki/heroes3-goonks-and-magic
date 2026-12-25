@@ -9,6 +9,7 @@ import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
 import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
+import type { MithrilServices } from '../mithril-enhancements.mjs'
 import type { OnlineLoginServices } from '../online-login.mjs'
 import type { SessionRecoveryServices } from '../recovery-dialog.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
@@ -119,6 +120,11 @@ export declare function showLaunchStatus(
   host: Element,
   services: HomeServices,
 ): void
+export declare function showMithril(
+  host: Element,
+  services: MithrilServices,
+): void
+
 export declare function showOnlineLogin(
   host: Element,
   services: OnlineLoginServices,

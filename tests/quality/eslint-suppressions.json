@@ -2908,14 +2908,6 @@
       "count": 13
     }
   },
-  "tests/mithril-enhancements.test.mjs": {
-    "id-length": {
-      "count": 1
-    },
-    "testing-library/render-result-naming-convention": {
-      "count": 6
-    }
-  },
   "tests/mithril-resources.test.mjs": {
     "id-length": {
       "count": 5
@@ -3041,11 +3033,6 @@
   "tests/quality/hosted-library-code-interactions.mjs": {
     "testing-library/prefer-screen-queries": {
       "count": 1
-    }
-  },
-  "tests/quality/mithril-and-boot.dom.test.mjs": {
-    "testing-library/render-result-naming-convention": {
-      "count": 2
     }
   },
   "tests/quality/native-dialog.test.mjs": {
