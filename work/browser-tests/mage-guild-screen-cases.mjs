@@ -68,8 +68,6 @@ export async function assertMageGuildScreen(page, screen, language) {
     assert.equal(await button.locator('img').count(), 0)
   }
   assert(await button.isEnabled())
-  assert.equal(
-    await guild.locator('.mage-guild-detail h4').textContent(),
-    (await button.innerText()).trim(),
-  )
+  const name = (await button.innerText()).trim()
+  await guild.getByRole('heading', { name, exact: true }).waitFor()
 }
