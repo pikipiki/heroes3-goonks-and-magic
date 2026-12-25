@@ -1,11 +1,14 @@
+import type { CodeKind } from './hosted-join-field.mjs'
 import { normalizeSeatCode } from './hosted-seats.mjs'
 import type {
   HostedJoinCode,
   HostedJoinCodeOptions,
+  HostedJoinHintKey,
 } from './hosted-join-code.types.mjs'
 
 const INVITATION_LENGTH = 4
 const INVITATION_PATTERN = /^[A-Z]{4}$/u
+const MATCH_NUMBER_PATTERN = /^#?[a-f0-9]{6}$/iu
 
 export function hostedInvitationCode(
   value: string,
@@ -41,4 +44,17 @@ export function readHostedJoinCode(
   }
 
   return { kind: 'invite', code }
+}
+
+export function hostedJoinCodeHintKey(
+  value: string,
+  kind: CodeKind,
+): HostedJoinHintKey {
+  if (MATCH_NUMBER_PATTERN.test(value.trim())) {
+    return 'hostedJoin.matchNumber'
+  }
+
+  return kind === 'personal'
+    ? 'hostedJoin.invalidPersonalCode'
+    : 'hostedJoin.invalidInvitation'
 }
