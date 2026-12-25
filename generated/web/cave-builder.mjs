@@ -50,7 +50,7 @@ function createBuilderMount(root) {
 }
 export function createCaveBuilder({ root, command }) {
   const { host, scene } = createBuilderMount(root)
-  const page = createBuilderPage(host, press)
+  const page = createBuilderPage(host, press, openLauncher)
   const answer = createTimer(answerLimit, () => advance({ kind: 'timeout' }))
   let progress = EMPTY_BUILDER_PROGRESS
   let context = null
@@ -109,12 +109,11 @@ export function createCaveBuilder({ root, command }) {
     advance({ kind: 'confirm' })
     townOrders.useCaveBuilder(command, target.hero, target.town, choice)
   }
-  host.addEventListener('click', (event) => {
-    if (!closestTarget(event, '[data-builder-open]')) return
+  function openLauncher() {
     open = true
     advance({ kind: 'open' })
     page.focusClose()
-  })
+  }
   return {
     update(state) {
       latest = state

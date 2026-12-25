@@ -6555,6 +6555,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",

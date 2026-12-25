@@ -1,3 +1,4 @@
+import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
@@ -140,6 +141,10 @@ export function showTavern(host: Element, services: TavernServices): void {
 
 export function showMithril(host: Element, services: MithrilServices): void {
   renderScreen(host, <MithrilPage services={services} />)
+}
+
+export function showBuilderLauncher(host: Element, onOpen: () => void): void {
+  renderScreen(host, <CaveBuilderLauncher onOpen={onOpen} />)
 }
 
 export function showHillFort(host: Element, services: HillFortServices): void {
