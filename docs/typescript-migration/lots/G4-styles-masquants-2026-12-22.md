@@ -1896,3 +1896,17 @@ Deuxième étape du salon en React, en plusieurs pull requests. Rien n’est enc
 - **Châteaux :** `TownChoiceContainer` montre la carte et ouvre `TownPicker`. Le nom et l’image changent ensemble, une fois l’image décodée (`picture-library.mts`). Une seule liste s’ouvre, la dernière demandée.
 - **Choix de la carte :** `ScenarioChoiceContainer` montre la carte, `ScenarioPickerContainer` la recherche et les cinq filtres. Recherche et filtres restent en place d’une ouverture à l’autre, comme avant. L’aperçu vient de `scenario-preview-source.mts`, demandé seulement quand la carte est montrée. `SearchField`, `SelectSetting` et `SetupDisclosure` sont communs.
 - **Joueurs, difficulté, règles WoG et carte aléatoire :** quatre conteneurs. Une règle en cours d’envoi bloque les autres et garde le focus sur son titre. Le titre « Options WoG » reste identique en anglais, comme avant.
+
+## Écran complet du salon de départ (25 décembre)
+
+Dernière étape du salon en React : l’écran est monté et l’ancien code retiré.
+
+- **Montage :** `lobby-setup.mts` suit l’état du moteur et ouvre `LobbyPage`. `LobbyContainer` assemble les réglages, les joueurs, les règles WoG et la carte aléatoire. Neuf modules en texte HTML disparaissent.
+- **Aperçus :** `ScenarioPreviewProvider` donne la source des aperçus par le contexte React. Le module n’est plus chargé deux fois.
+- **Bouton « Commencer » du salon en ligne :** gardé tel quel. Seuls les écrans React gèrent leur propre attente.
+- **Rendu :** 291 captures sur 384 identiques au pixel. Les autres montrent « Patiente… » en français, qui restait en anglais, le nom de joueur complet des données d’essai, et l’ombre de la croix, maintenant la même dans les deux fenêtres de choix.
+- **Défilement :** deux déplacements trouvés par les parcours et corrigés. Une fenêtre rouverte pendant sa fermeture repart du haut (`useOpeningCount`). Le message du bas garde sa ligne quand il change, ce qui évitait à WebKit de décaler la liste de 20 pixels.
+- **Parcours de la CI :** `lobby-setup-actions.mts` choisit la carte, règle WoG et départ comme un joueur. Cinq parcours l’utilisent à la place des anciennes listes natives.
+- **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe` règle ce cas, vérifié avec un cache vide.
+- **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
+- **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.

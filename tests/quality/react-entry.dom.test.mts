@@ -6,10 +6,15 @@ import {
   showCampaignCatalogue,
   showHome,
   showLaunchStatus,
+  showLobby,
   showSavedGames,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
+import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
+import { createPictureLibrary } from '../../web/picture-library.mjs'
+import type { StateSource } from '../../src/browser/engine/state-store.mjs'
+import type { PreviewState } from '../../src/browser/scenario-preview-source.mjs'
 
 const menu = document.createElement('main')
 
@@ -21,6 +26,10 @@ const homeServices = {
   }),
   send: vi.fn(),
   actions: { openHostedMatch: vi.fn(), restart: vi.fn() },
+}
+
+function idlePreview(): StateSource<PreviewState> {
+  return createStateStore({ status: 'idle' })
 }
 
 afterEach(() => {
@@ -60,6 +69,29 @@ it('shows the saved games', () => {
     state: createStateStore({ saves: {}, requestedIndex: null }),
     send: vi.fn(),
     actions: { choose: vi.fn(), deleteAutosave: vi.fn() },
+  })
+
+  expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
+})
+
+it('shows the lobby', () => {
+  document.body.replaceChildren(menu)
+
+  showLobby(menu, {
+    root: document.body,
+    state: createStateStore(EMPTY_LOBBY),
+    library: createPictureLibrary(async () => true),
+    previews: idlePreview,
+    send: vi.fn(),
+    actions: {
+      chooseScenario: vi.fn(),
+      chooseTown: vi.fn(),
+      chooseDifficulty: vi.fn(),
+      choosePlayerTown: vi.fn(),
+      choosePlayerIncome: vi.fn(),
+      chooseRule: vi.fn(),
+      generateMap: vi.fn(),
+    },
   })
 
   expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()

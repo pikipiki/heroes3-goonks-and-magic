@@ -170,6 +170,7 @@ html.goonk-mobile #mobile-viewport #mobile-app .mobile-menu.ui-screen-layout:not
 #mobile-app .campaign-setup>.ui-screen-header{flex-wrap:nowrap}
 #mobile-viewport #mobile-app .hero-bag-tabs.ui-compact-navigation>.ui-overflow-trigger{border:5px solid transparent;border-image:url('../h3-theme/button-frame.png') 5 fill stretch}
 
+#mobile-app .ui-radio-choices:has(>:nth-child(4):last-child){--ui-choice-count:4}
 #mobile-app .ui-radio-choices{display:grid;grid-template-columns:repeat(var(--ui-choice-count,3),minmax(0,1fr));gap:var(--ui-space-2)}
 #mobile-app .ui-radio-choices label{display:flex;align-items:center;justify-content:center;gap:var(--ui-space-2);min-height:var(--ui-touch);width:auto;margin:0;padding:var(--ui-space-1);box-sizing:border-box;border:1px solid var(--ui-outline);border-radius:var(--ui-radius-control);font:var(--ui-font-label);cursor:pointer;color:var(--ui-on-surface)}
 #mobile-app .ui-radio-choices label:has(:checked){border-color:var(--ui-primary);background:var(--ui-secondary-container)}

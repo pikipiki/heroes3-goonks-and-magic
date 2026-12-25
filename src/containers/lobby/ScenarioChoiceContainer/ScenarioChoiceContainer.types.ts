@@ -1,7 +1,7 @@
-import type { LobbyView } from '../../../utils/lobbyView.types'
+import type { LobbyView, ScenarioChoice } from '../../../utils/lobbyView.types'
 
 export interface ScenarioChoiceContainerProps {
   readonly root: Element
   readonly view: LobbyView
-  readonly onChoose: (index: number) => void
+  readonly onChoose: (scenario: ScenarioChoice) => void
 }

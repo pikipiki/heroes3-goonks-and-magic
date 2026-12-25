@@ -35,6 +35,16 @@ it('creates accordion and action tiles with and without cells or document', asyn
   })
   expect(opened.textContent).toContain('Open')
 
+  const { parentElement: existingHost } = opened
+  const renewed = createAccordion({
+    parent,
+    existingHost,
+    markup: '<summary>New</summary><p>Three</p>',
+  })
+
+  expect(renewed.textContent).toContain('New')
+  expect(existingHost.parentElement).toBe(parent)
+
   const clicked = vi.fn()
   const simple = createActionTile()
   expect(simple.root).toBe(simple.button)

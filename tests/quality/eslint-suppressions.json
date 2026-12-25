@@ -3284,7 +3284,7 @@
   },
   "web/mobile.mjs": {
     "id-length": {
-      "count": 31
+      "count": 25
     },
     "max-lines": {
       "count": 1
@@ -7063,10 +7063,10 @@
   },
   "work/browser-tests/session-recovery-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 16
+      "count": 15
     },
     "playwright/no-raw-locators": {
-      "count": 4
+      "count": 2
     }
   },
   "work/browser-tests/shipyard-native-e2e.mjs": {
@@ -7313,10 +7313,10 @@
   },
   "work/browser-tests/town-construction-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 9
+      "count": 8
     },
     "playwright/no-raw-locators": {
-      "count": 20
+      "count": 18
     }
   },
   "work/browser-tests/town-construction-screen-cases.mjs": {
@@ -9595,11 +9595,8 @@
     "goonk/no-browser-test-bypass": {
       "count": 5
     },
-    "playwright/no-force-option": {
-      "count": 1
-    },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 3
     }
   },
   "work/browser-tests/wog-four-lots-espionage.mjs": {
@@ -9656,11 +9653,8 @@
     "goonk/no-browser-test-bypass": {
       "count": 4
     },
-    "playwright/no-force-option": {
-      "count": 1
-    },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 3
     }
   },
   "work/browser-tests/wog-four-lots-warehouse-h3m.mjs": {
@@ -9746,11 +9740,8 @@
     "no-restricted-syntax": {
       "count": 5
     },
-    "playwright/no-force-option": {
-      "count": 1
-    },
     "playwright/no-raw-locators": {
-      "count": 45
+      "count": 25
     }
   },
   "work/browser-tests/wog-henchmen-prompt-cases.mjs": {

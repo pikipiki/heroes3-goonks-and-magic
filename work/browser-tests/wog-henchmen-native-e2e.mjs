@@ -6,8 +6,9 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright-core';
 import {silenceTestAudio} from './silent-audio.mjs';
 import {readCompletedNativeSave} from './native-save-completed.mjs';
-import {openNativeAccordion,revealNativeAction,selectHeroTab} from './native-ui-actions.mjs';
+import {revealNativeAction,selectHeroTab} from './native-ui-actions.mjs';
 import {readJsonc} from '../../scripts/era-bridge/objects/production-resolvers.mjs';
+import { chooseScenario, chooseWogRule, startAdventure } from './lobby-setup-actions.mts';
 
 const origin=process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8797';
 const output=process.env.REVIEW_OUTPUT||'/private/tmp/goonk-henchmen-native';
@@ -710,69 +711,36 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
   await wait(()=>goonkMobileState.maps?.some(row=>row.name==='000 - Henchmen native validation'));
   const map=(await state()).maps.find(row=>row.name==='000 - Henchmen native validation');
   if(classic)await command(21);
-  else await page.locator('#mobile-map-select').selectOption(String(map.index),{force:true});
+  else await chooseScenario(page,map.name);
   await wait(()=>goonkMobileState.selectedMap==='000 - Henchmen native validation');
   if(growthChoice!==null){
    assert((await state()).wogOptions.length>=14);
-   const input=page.locator(`input[data-wog-option="13"][value="${growthChoice}"]`);
-   await openNativeAccordion(page,'.wog-options',{mouse:desktop});await input.locator('..').scrollIntoViewIfNeeded();await input.locator('..')[desktop?'click':'tap']();
-   await wait(value=>goonkMobileState.wogOptions[13]===value,growthChoice);
+   await selectWogRule(13,growthChoice);
    await command(109,1,1);await wait(()=>goonkMobileState.wogOptions[1]===1);
   }
   if(noShootingFixture?.experience===false){await command(109,1,0);await wait(()=>goonkMobileState.wogOptions[1]===0);}
-  if(rogueChoice!==null){
-   await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   const choice=page.locator(`input[data-wog-option="31"][value="${rogueChoice}"]`).locator('..');
-   await choice.scrollIntoViewIfNeeded();await choice[desktop?'click':'tap']();await wait(value=>goonkMobileState.wogOptions[31]===value,rogueChoice);
-  }
-  if(townBannerChoice!==null){
-   const form=page.locator('.wog-options');await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   const choice=form.locator(`input[data-wog-option="30"][value="${townBannerChoice}"]`).locator('..');await choice.scrollIntoViewIfNeeded();await choice[desktop?'click':'tap']();await wait(value=>goonkMobileState.wogOptions[30]===value,townBannerChoice);
-  }
-  if(levelArtifactChoice!==null){
-   const form=page.locator('.wog-options');await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   const choice=form.locator(`input[data-wog-option="29"][value="${levelArtifactChoice}"]`).locator('..');await choice.scrollIntoViewIfNeeded();await choice[desktop?'click':'tap']();await wait(value=>goonkMobileState.wogOptions[29]===value,levelArtifactChoice);
-  }
-  if(fogChoice!==null){
-   const form=page.locator('.wog-options');await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   const choice=form.locator(`input[data-wog-option="28"][value="${fogChoice}"]`).locator('..');await choice.scrollIntoViewIfNeeded();await choice[desktop?'click':'tap']();await wait(value=>goonkMobileState.wogOptions[28]===value,fogChoice);
-  }
-  if(noShootingChoice!==null){
-   const form=page.locator('.wog-options');await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   const choice=form.locator(`input[data-wog-option="27"][value="${noShootingChoice}"]`).locator('..');await choice.scrollIntoViewIfNeeded();await choice[desktop?'click':'tap']();await wait(value=>goonkMobileState.wogOptions[27]===value,noShootingChoice);
-  }
-  if(eighthUpgradeChoice!==null){
-   const form=page.locator('.wog-options');await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   const choice=form.locator(`input[data-wog-option="26"][value="${eighthUpgradeChoice}"]`).locator('..');await choice.scrollIntoViewIfNeeded();await choice[desktop?'click':'tap']();await wait(value=>goonkMobileState.wogOptions[26]===value,eighthUpgradeChoice);
-  }
+  if(rogueChoice!==null)await selectWogRule(31,rogueChoice);
+  if(townBannerChoice!==null)await selectWogRule(30,townBannerChoice);
+  if(levelArtifactChoice!==null)await selectWogRule(29,levelArtifactChoice);
+  if(fogChoice!==null)await selectWogRule(28,fogChoice);
+  if(noShootingChoice!==null)await selectWogRule(27,noShootingChoice);
+  if(eighthUpgradeChoice!==null)await selectWogRule(26,eighthUpgradeChoice);
   if(doubleArtifactChoice!==null){
    assert((await state()).wogOptions.length>=25);
-   const input=page.locator(`input[data-wog-option="24"][value="${doubleArtifactChoice}"]`);
-   await openNativeAccordion(page,'.wog-options',{mouse:desktop});await input.locator('..').scrollIntoViewIfNeeded();await input.locator('..')[desktop?'click':'tap']();
-   await wait(value=>goonkMobileState.wogOptions[24]===value,doubleArtifactChoice);
+   await selectWogRule(24,doubleArtifactChoice);
   }
-  if(Number.isInteger(options.companionChoice)){
-   const choice=page.locator(`input[data-wog-option="35"][value="${options.companionChoice}"]`).locator('..');
-   await openNativeAccordion(page,'.wog-options',{mouse:desktop});
-   await choice.scrollIntoViewIfNeeded();
-   await choice[desktop?'click':'tap']();
-   await wait(value=>goonkMobileState.wogOptions[35]===value,options.companionChoice);
-  }
-  if (options.adventureChoices) {
-   await openNativeAccordion(page, '.wog-options', {mouse: desktop});
-   for (const [index, value] of options.adventureChoices) {
-    const control = page.locator(`input[data-wog-option="${index}"][value="${value}"]`).locator('..');
-    await control.scrollIntoViewIfNeeded();
-    await control[desktop ? 'click' : 'tap']();
-    await wait(([rule, expected]) => goonkMobileState.wogOptions[rule] === expected, [index, value]);
-   }
-  }
+  if(Number.isInteger(options.companionChoice))await selectWogRule(35,options.companionChoice);
+  for (const [index, value] of options.adventureChoices ?? []) await selectWogRule(index, value);
   if(difficulty!==undefined){await command(25,difficulty);await wait(value=>goonkMobileState.difficulty===value,difficulty);}
   if(classic)await command(22);
-  else if(desktop)await page.locator('[data-ui=begin]').click();
-  else await page.locator('[data-ui=begin]').tap();
+  else await startAdventure(page);
  }
  await wait(kind=>goonkMobileState.mode==='map'&&goonkMobileState.turn||kind&&goonkMobileState.mode==='dialog'&&(kind==='any'||goonkMobileState.dialogKind===kind),expectedDialog);
+}
+
+async function selectWogRule(rule,value){
+ await chooseWogRule(page,rule,value);
+ await wait(([index,expected])=>goonkMobileState.wogOptions[index]===expected,[rule,value]);
 }
 
 async function sheet(){

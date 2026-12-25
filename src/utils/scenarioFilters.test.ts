@@ -7,12 +7,14 @@ import {
 
 const DRAGON_PASS = {
   index: 0,
+  name: 'Dragon Pass',
   title: 'Le défilé du dragon',
   details: '',
   seats: { width: 144, height: 144, players: 5, humans: 2, castleChoices: 2 },
 }
 const RIVER = {
   index: 1,
+  name: 'River',
   title: 'River',
   details: '',
   seats: { width: 36, height: 36, players: 2, humans: 1, castleChoices: 0 },

@@ -104,7 +104,7 @@ function skipsByOption(node) {
   )
 }
 
-export function activeTestTitles(source) {
+export function activeTestTitles(source, filePath = 'journey.test.ts') {
   const titles = new Set()
   const visit = (node) => {
     if (Array.isArray(node)) return node.forEach(visit)
@@ -122,7 +122,7 @@ export function activeTestTitles(source) {
       if (key !== 'parent' && child && typeof child === 'object') visit(child)
     return undefined
   }
-  visit(parse(source, { sourceType: 'module' }).body)
+  visit(parse(source, { sourceType: 'module', filePath }).body)
   return titles
 }
 
@@ -146,7 +146,8 @@ export function repositoryContext(root) {
       .filter((name) => name.endsWith('.mjs'))
       .map((name) => `web/${name}`),
     titles(file) {
-      if (!titles.has(file)) titles.set(file, activeTestTitles(read(file)))
+      if (!titles.has(file))
+        titles.set(file, activeTestTitles(read(file), file))
       return titles.get(file)
     },
   }

@@ -5,7 +5,7 @@ import {defineConfig} from 'vitest/config';
 
 export default defineConfig({
   plugins: [storybookTest({configDir: fileURLToPath(new URL('./.storybook', import.meta.url))})],
-  resolve: {dedupe: ['react', 'react-dom']},
+  resolve: {dedupe: ['react', 'react-dom', 'storybook']},
   server: {
     fs: {
       allow: [

@@ -16,6 +16,7 @@ export type LobbyProgress =
 
 export interface ScenarioChoice {
   readonly index: number
+  readonly name: string
   readonly title: string
   readonly details: string
   readonly path?: string | undefined

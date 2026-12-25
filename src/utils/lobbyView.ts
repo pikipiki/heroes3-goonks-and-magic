@@ -62,6 +62,7 @@ function scenarioChoice(
 
   return {
     index: scenario.index,
+    name: scenario.name,
     title: scenarioTitle(scenario.name),
     details: scenarioDetails(seats, french),
     path: scenario.path,

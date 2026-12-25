@@ -1,5 +1,4 @@
 import { gameOrders, lobbyOrders, windowOrders } from './engine/game-orders.mjs'
-import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { startWait, type TimedWait } from './timed-wait.mjs'
 
@@ -64,29 +63,6 @@ const playingModes = new Set<unknown>(['map', 'town', 'battle'])
 
 const isWhole = (value: number | undefined): value is number =>
   Number.isInteger(value)
-
-const translated = (english: string, french: string) =>
-  getLanguage() === 'fr' ? french : english
-
-function failureText(failure: MapRequestFailure): string {
-  switch (failure) {
-    case 'preparation':
-      return translated(
-        'Could not prepare the custom map. Try again.',
-        'Impossible de préparer la carte personnalisée. Réessaie.',
-      )
-    case 'launch':
-      return translated(
-        'The random map could not start. Check the game message, then retry.',
-        'La carte aléatoire n’a pas pu démarrer. Vérifie le message du jeu, puis réessaie.',
-      )
-    case 'slow':
-      return translated(
-        'Starting took too long. You can retry.',
-        'Le lancement prend trop de temps. Tu peux réessayer.',
-      )
-  }
-}
 
 const hasStarted = ({ mode, sessionState, day, heroId }: MapRequestState) =>
   playingModes.has(mode) ||
@@ -337,9 +313,6 @@ export function createMapRequest<State extends MapRequestState>({
     },
     get starting() {
       return store.request?.phase === 'starting'
-    },
-    get error() {
-      return store.failure ? failureText(store.failure) : ''
     },
     get failure() {
       return store.failure

@@ -25,6 +25,7 @@ const choiceSelector = [
 const compactFields =
   '.hall-quantity,.market-stepper,.deployment-quantity-tools,.amount-row,.army-transfer-tools,.exchange-quantity,.mobile-recruit-amount'
 const managedInputs = '[type=hidden],[data-mui-field],[aria-hidden=true]'
+const MATERIAL_FIELDS = '.MuiInputBase-root,.MuiCheckbox-root,.MuiRadio-root'
 const managedButtons =
   '.MuiAccordionSummary-root,.MuiTab-root,.MuiStepButton-root'
 const steppers = '.hall-quantity,.market-stepper,.deployment-quantity-tools'
@@ -66,8 +67,7 @@ function selectsOf(root: Element): MaterialSelects {
 }
 
 function styleInput(input: HTMLInputElement | HTMLTextAreaElement) {
-  if (input.matches(managedInputs) || input.closest('.MuiInputBase-root'))
-    return
+  if (input.matches(managedInputs) || input.closest(MATERIAL_FIELDS)) return
 
   if (input.matches('[type=checkbox],[type=radio]')) {
     input.classList.add('ui-check-input')

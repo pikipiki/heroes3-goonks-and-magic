@@ -1,3 +1,4 @@
+import { useOpeningCount } from '../../../hooks/useOpeningCount'
 import { Dialog } from '../../../ui/components.mjs'
 import type { CSSProperties, ReactNode } from 'react'
 import type { GameDialogProps } from './GameDialog.types'
@@ -14,6 +15,7 @@ export function GameDialog({
   onClose,
   onClosed = () => {},
 }: GameDialogProps): ReactNode {
+  const opening = useOpeningCount(open)
   const style: CSSProperties = {
     position: 'absolute',
     pointerEvents: open ? 'auto' : 'none',
@@ -27,6 +29,7 @@ export function GameDialog({
 
   return (
     <Dialog
+      key={opening}
       open={open}
       container={container}
       maxWidth={fitted ? 'sm' : false}

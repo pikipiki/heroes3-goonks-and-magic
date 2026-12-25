@@ -1,88 +1,74 @@
 import { lobbyOrders } from './engine/game-orders.mjs'
 import { createTimer } from './timed-wait.mjs'
-import { unconfirmedText } from './wog-options-markup.mjs'
-import { createWogOptionsPanel } from './wog-options-panel.mjs'
-import type { RuleRequest } from './wog-options-panel.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
+import type { RuleRequest } from './lobby-locks.mjs'
 
-export interface WogLobbyState {
-  readonly mode?: string
-  readonly lobbyReady?: boolean
-  readonly wogOptionsEditable?: boolean
-  readonly wogOptions?: readonly number[] | null
+export interface RuleRequests {
+  readonly requestedRule: RuleRequest | null
+  readonly ruleFailed: boolean
+}
+
+export interface WogOptions {
+  readonly read: () => RuleRequests
+  readonly observe: (values: readonly number[] | null | undefined) => void
+  readonly forget: () => void
+  readonly choose: (index: number, value: number) => void
 }
 
 export interface WogOptionsSettings {
-  readonly menu: HTMLElement
-  readonly command: (action: number, index: number, value: number) => void
+  readonly send: SendOrder
   readonly onChange: () => void
 }
 
-const answerLimit = 10000
-const fewestRules = 6
-
-const isLobby = ({ mode }: WogLobbyState) => mode === 'lobby'
-
-function editableChoices(state: WogLobbyState) {
-  const { wogOptions, wogOptionsEditable } = state
-
-  return isLobby(state) &&
-    wogOptionsEditable &&
-    wogOptions &&
-    wogOptions.length >= fewestRules
-    ? wogOptions
-    : null
-}
+const ANSWER_LIMIT = 10_000
 
 export function createWogOptions({
-  menu,
-  command,
+  send,
   onChange,
-}: WogOptionsSettings) {
-  const panel = createWogOptionsPanel(menu, choose)
-  const answer = createTimer(answerLimit, () => {
-    finish(unconfirmedText())
-    onChange()
-  })
-  let pending: RuleRequest | null = null
-  let error = ''
+}: WogOptionsSettings): WogOptions {
+  const answer = createTimer(ANSWER_LIMIT, giveUp)
+  let requestedRule: RuleRequest | null = null
+  let ruleFailed = false
 
-  function finish(message = '') {
-    if (pending) panel.beginAnchor()
-
+  function finish(hasFailed: boolean): void {
     answer.stop()
-    pending = null
-    error = message
+    requestedRule = null
+    ruleFailed = hasFailed
   }
 
-  function choose(request: RuleRequest) {
-    if (pending) return
+  function giveUp(): void {
+    finish(true)
+    onChange()
+  }
 
-    pending = request
-    error = ''
+  function forget(): void {
+    finish(false)
+  }
+
+  function read(): RuleRequests {
+    return { requestedRule, ruleFailed }
+  }
+
+  function observe(values: readonly number[] | null | undefined): void {
+    if (
+      requestedRule &&
+      values?.[requestedRule.index] === requestedRule.value
+    ) {
+      forget()
+    }
+  }
+
+  function choose(index: number, value: number): void {
+    if (requestedRule) {
+      return
+    }
+
+    requestedRule = { index, value }
+    ruleFailed = false
     answer.start()
     onChange()
-    lobbyOrders.setWogRule(command, request.index, request.value)
+    lobbyOrders.setWogRule(send, index, value)
   }
 
-  return {
-    get pending() {
-      return pending !== null
-    },
-    observe(state: WogLobbyState) {
-      const confirmed =
-        pending && state.wogOptions?.[pending.index] === pending.value
-      if (!isLobby(state) || confirmed) finish()
-    },
-    update(state: WogLobbyState, busy = false) {
-      const choices = editableChoices(state)
-      if (!choices) {
-        panel.unmount(isLobby(state))
-
-        return
-      }
-
-      const blocked = busy || !state.lobbyReady
-      panel.paint({ choices, blocked, pending, error })
-    },
-  }
+  return { read, observe, forget, choose }
 }

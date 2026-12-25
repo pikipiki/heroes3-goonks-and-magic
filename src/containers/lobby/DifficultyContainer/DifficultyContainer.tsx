@@ -17,6 +17,7 @@ const LEVELS: readonly DifficultyTexts[] = [
 
 export function DifficultyContainer({
   level,
+  busy = false,
   disabled,
   onChoose,
 }: DifficultyContainerProps): ReactNode {
@@ -34,6 +35,7 @@ export function DifficultyContainer({
       }))}
       value={level}
       help={chosen && translate(chosen.help)}
+      busy={busy}
       disabled={disabled}
       onChoose={onChoose}
     />

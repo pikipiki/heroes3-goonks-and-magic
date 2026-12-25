@@ -63,7 +63,8 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
       { index: 1, name: 'Map "B"', width: 72, castleChoice: true },
     ],
   })
-  await player.press(/Browse maps/u)
+  await vi.advanceTimersByTimeAsync(0)
+  await player.press(/Parcourir les cartes/u)
   await player.user.click(
     within(confirmation()).getByRole('button', { name: /Map "B"/u }),
   )

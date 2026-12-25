@@ -6,12 +6,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 const ANY_VALUE = { value: '', label: 'Indifférent' }
 const DRAGON_PASS = {
   index: 0,
+  name: 'Dragon Pass',
   title: 'Le défilé du dragon',
   details: 'XL · 5 joueurs · 1 humain · 4 ordinateurs · Faction au choix',
   seats: {},
 }
 const RIVER = {
   index: 1,
+  name: 'The River of Dreams',
   title: 'La rivière des songes',
   details: 'M · 2 joueurs · 1 humain · 1 ordinateur · Faction imposée',
   seats: {},

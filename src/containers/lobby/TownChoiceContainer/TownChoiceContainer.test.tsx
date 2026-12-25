@@ -113,6 +113,15 @@ it('keeps the shown castle while another map is on its way', async () => {
   expect(cardOf('Your castle')).not.toHaveTextContent('Conflux')
 })
 
+it('names the castle at once while the first map is on its way', async () => {
+  const library = createPictureLibrary(async () => true)
+
+  await library.load(townPictures(TOWNS))
+  render(<TownSettings library={library} waiting />)
+
+  expect(cardOf('Your castle')).toHaveTextContent('Castle')
+})
+
 it('returns another castle and keeps the focus on its locked card', async () => {
   const user = userEvent.setup()
   const library = createPictureLibrary(async () => true)
@@ -132,6 +141,24 @@ it('returns another castle and keeps the focus on its locked card', async () => 
   rerender(<TownSettings library={library} chosen={CONFLUX.id} disabled />)
 
   await waitFor(() => expect(cardOf('Your castle')).toHaveFocus())
+})
+
+it('sends nothing for the castle already chosen', async () => {
+  const user = userEvent.setup()
+  const library = createPictureLibrary(async () => true)
+  const onChoose = vi.fn()
+
+  await library.load(townPictures(TOWNS))
+  render(<TownSettings library={library} onChoose={onChoose} />)
+
+  await user.click(within(cardOf('Your castle')).getByRole('button'))
+
+  const picker = await screen.findByRole('dialog', { name: 'Your castle' })
+
+  await user.click(within(picker).getByRole('button', { name: /^Castle/u }))
+  await waitFor(() => expect(picker).not.toBeInTheDocument())
+
+  expect(onChoose).not.toHaveBeenCalled()
 })
 
 it('opens only the last list asked for', async () => {

@@ -1,151 +1,134 @@
-import { updateChoiceField, updateMapCard } from './lobby-choice-fields.mjs'
-import { createChoicePicker } from './lobby-choice-picker.mjs'
-import {
-  choiceTitle,
-  isFaction,
-  labelOf,
-  optionsOf,
-  type LobbyChoiceState,
-  type LobbyControls,
-} from './lobby-choice-source.mjs'
-import {
-  createFactionArtwork,
-  createFactionCards,
-} from './lobby-faction-cards.mjs'
-import { warmSetupChoiceIcons } from './setup-choice-icons.mjs'
-import { detachUIPanel } from './ui/material-components.mjs'
+import { lobbyOrders } from './engine/game-orders.mjs'
+import { createOrderWait } from './engine/order-wait.mjs'
+import { MAP_SIZES } from './random-map-draft.mjs'
+import { isVisibleScenario } from './scenario-title.mjs'
+import type { LobbyScenario, LobbyState } from './engine/lobby-schema.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
 
-interface LobbyChoiceOptions {
-  readonly menu: Element
-  readonly getState: () => LobbyChoiceState
-  readonly isScenarioPending?: () => boolean
+export interface LobbyRequests {
+  readonly requestedScenario: string | null
+  readonly requestedTown: number | null
+  readonly requestedDifficulty: number | null
 }
 
-function settingName(select: HTMLSelectElement) {
-  const { playerIncome, playerCastle } = select.dataset
-  if (select.id) return select.id
+export type RequestedScenario = Pick<LobbyScenario, 'index' | 'name'>
 
-  if (playerIncome !== undefined) return `income-${playerIncome}`
-
-  if (playerCastle !== undefined) return `player-${playerCastle}`
-
-  if (select.hasAttribute('data-custom-players')) return 'players'
-
-  return select.hasAttribute('data-custom-humans') ? 'humans' : 'size'
+export interface LobbyChoices {
+  readonly read: () => LobbyRequests
+  readonly settle: (lobby: LobbyState) => void
+  readonly chooseFirstScenario: (lobby: LobbyState) => void
+  readonly forget: () => void
+  readonly chooseScenario: (scenario: RequestedScenario) => void
+  readonly chooseTown: (town: number) => void
+  readonly chooseDifficulty: (difficulty: number) => void
 }
 
-function mountControl(select: HTMLSelectElement) {
-  const host = document.createElement('section')
-  host.className = 'lobby-setting'
-  host.tabIndex = -1
-  host.dataset.setting = settingName(select)
-  labelOf(select).classList.add('lobby-native-label')
-
-  return { host }
+interface ScenarioRequest {
+  readonly name: string
 }
 
-function placeControl(host: Element, select: HTMLSelectElement) {
-  const label = labelOf(select)
-  if (label.hidden) detachUIPanel(host, label)
-  else if (!host.isConnected) label.after(host)
-
-  host.setAttribute('aria-busy', String(select.dataset.updating === 'true'))
+interface SettingRequest {
+  readonly value: number
 }
 
-function focusChoice(
-  host: HTMLElement | undefined,
-  value: string,
-  counter: string | undefined,
-) {
-  const focus = counter
-    ? host?.querySelector<HTMLButtonElement>(`[data-counter="${counter}"]`)
-    : (host?.querySelector<HTMLInputElement>(
-        `[data-setup-choice][value="${CSS.escape(value)}"]`,
-      ) ?? host?.querySelector('button'))
-  const target = focus && !focus.disabled ? focus : host
-  target?.focus({ preventScroll: true })
+function isLargeWithTowns({ width, castleChoice }: LobbyScenario): boolean {
+  return width === MAP_SIZES.extraLarge && castleChoice === true
 }
 
-export function createLobbyChoices({
-  menu,
-  getState,
-  isScenarioPending = () => false,
-}: LobbyChoiceOptions) {
-  const controls: LobbyControls = new Map()
-  const artwork = createFactionArtwork(getState)
-  const picker = createChoicePicker({
-    menu,
-    controls,
-    artwork,
-    getState,
-    change,
+function hasScenario(lobby: LobbyState, { name }: ScenarioRequest): boolean {
+  return lobby.selectedMap === name
+}
+
+function hasTown(lobby: LobbyState, { value }: SettingRequest): boolean {
+  return lobby.selectedFaction === value
+}
+
+function hasDifficulty(lobby: LobbyState, { value }: SettingRequest): boolean {
+  return lobby.difficulty === value
+}
+
+export function createLobbyChoices(send: SendOrder): LobbyChoices {
+  const scenario = createOrderWait<ScenarioRequest, LobbyState>({
+    isObserved: hasScenario,
   })
-  const { open } = picker
-  const cards = createFactionCards({
-    controls,
-    artwork,
-    getState,
-    isScenarioPending,
-    open,
+
+  const town = createOrderWait<SettingRequest, LobbyState>({
+    isObserved: hasTown,
   })
-  void warmSetupChoiceIcons()
 
-  function change(select: HTMLSelectElement, value: string) {
-    if (select.disabled || select.value === value) return
+  const difficulty = createOrderWait<SettingRequest, LobbyState>({
+    isObserved: hasDifficulty,
+  })
 
-    const counter =
-      document.activeElement?.closest<HTMLElement>('[data-counter]')?.dataset
-        .counter
-    select.value = value
-    select.dispatchEvent(new Event('change', { bubbles: true }))
-    update(getState())
-    focusChoice(controls.get(select)?.host, value, counter)
-  }
+  let hasFirstScenario = false
 
-  function removeLeftControls(forget: (select: HTMLSelectElement) => void) {
-    for (const [select, { host }] of controls) {
-      if (select.isConnected) continue
-
-      host.remove()
-      controls.delete(select)
-      forget(select)
+  function read(): LobbyRequests {
+    return {
+      requestedScenario: scenario.pending?.name ?? null,
+      requestedTown: town.pending?.value ?? null,
+      requestedDifficulty: difficulty.pending?.value ?? null,
     }
   }
 
-  function updateControl(select: HTMLSelectElement, state: LobbyChoiceState) {
-    const control = controls.get(select) ?? mountControl(select)
-    controls.set(select, control)
-    placeControl(control.host, select)
-    const title = choiceTitle(select)
-    if (select.id === 'mobile-map-select')
-      updateMapCard(control.host, select, state, title, open)
-    else if (isFaction(select)) {
-      const options = optionsOf(select)
-      artwork.preload(select, options)
-      cards.update(select, control, options)
-    } else updateChoiceField(control, select, title, change)
+  function settle(lobby: LobbyState): void {
+    scenario.settle(lobby)
+    town.settle(lobby)
+    difficulty.settle(lobby)
   }
 
-  function update(state: LobbyChoiceState) {
-    if (state.mode !== 'lobby') {
-      picker.cancelOpening()
-      if (picker.isOpen) picker.close()
+  function forget(): void {
+    hasFirstScenario = false
+    scenario.forget()
+    town.forget()
+    difficulty.forget()
+  }
 
-      removeLeftControls(() => {})
+  function chooseScenario({ index, name }: RequestedScenario): void {
+    hasFirstScenario = true
+    scenario.begin({ name })
+    lobbyOrders.chooseMap(send, index)
+  }
 
+  function chooseFirstScenario(lobby: LobbyState): void {
+    const { lobbyReady, customMap, maps = [], selectedMap } = lobby
+
+    if (hasFirstScenario || !lobbyReady || customMap) {
       return
     }
 
-    removeLeftControls(picker.forget)
-    for (const select of menu.querySelectorAll<HTMLSelectElement>(
-      'select:not(.lobby-picker select)',
-    ))
-      updateControl(select, state)
+    const visible = maps.filter(isVisibleScenario)
+    const preferred = visible.find(isLargeWithTowns)
+
+    if (!preferred && lobby.mapsLoading) {
+      return
+    }
+
+    const first = preferred ?? visible[0]
+    const keepsMap = selectedMap && isVisibleScenario({ name: selectedMap })
+    hasFirstScenario = true
+
+    if (first && !keepsMap) {
+      chooseScenario(first)
+    }
   }
 
-  menu.addEventListener('change', () =>
-    queueMicrotask(() => update(getState())),
-  )
+  function chooseTown(value: number): void {
+    town.begin({ value })
+    lobbyOrders.chooseTown(send, value)
+  }
 
-  return { update }
+  function chooseDifficulty(value: number): void {
+    difficulty.begin({ value })
+    lobbyOrders.setDifficulty(send, value)
+  }
+
+  return {
+    read,
+    settle,
+    chooseFirstScenario,
+    forget,
+    chooseScenario,
+    chooseTown,
+    chooseDifficulty,
+  }
 }

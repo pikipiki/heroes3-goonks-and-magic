@@ -10,6 +10,7 @@ export interface SetupChoiceCardProps {
   readonly hint: ReactNode
   readonly picture: ReactNode
   readonly busyMessage?: string | null
+  readonly busy?: boolean
   readonly opening?: boolean
   readonly disabled?: boolean
   readonly cardRef?: RefObject<HTMLElement | null>

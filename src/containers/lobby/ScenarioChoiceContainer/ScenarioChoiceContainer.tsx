@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
+import { ScenarioName } from '../../../components/lobby/ScenarioName/ScenarioName'
 import { ScenarioPicture } from '../../../components/lobby/ScenarioPicture/ScenarioPicture'
 import { SetupChoiceCard } from '../../../components/setup/SetupChoiceCard/SetupChoiceCard'
 import { useScenarioPreview } from '../../../hooks/useScenarioPreview'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
 import { ScenarioPickerContainer } from '../ScenarioPickerContainer/ScenarioPickerContainer'
 import type { ReactNode } from 'react'
 import type { ScenarioChoice } from '../../../utils/lobbyView.types'
@@ -23,11 +23,11 @@ export function ScenarioChoiceContainer({
     scenarioName ? 'setup.selecting' : 'setup.loadingScenarios',
   )
 
-  function choose({ index }: ScenarioChoice): void {
+  function choose(wanted: ScenarioChoice): void {
     setOpen(false)
 
-    if (index !== scenario?.index) {
-      onChoose(index)
+    if (wanted.index !== scenario?.index) {
+      onChoose(wanted)
     }
   }
 
@@ -46,9 +46,7 @@ export function ScenarioChoiceContainer({
         summary={scenarioDetails || translate('scenarios.selected')}
         choice={
           scenarioName ? (
-            <Box component="bdi" translate="no">
-              {scenarioName}
-            </Box>
+            <ScenarioName name={scenarioName} randomMap={view.randomMap} />
           ) : (
             translate('scenarios.choose')
           )

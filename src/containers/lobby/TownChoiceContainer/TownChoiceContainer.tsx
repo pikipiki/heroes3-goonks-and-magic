@@ -23,6 +23,19 @@ function isSameTile(first: TownTile, second: TownTile): boolean {
   )
 }
 
+function BrowseHint(): ReactNode {
+  const translate = useTranslation()
+
+  return (
+    <>
+      {`${translate('towns.browse')} `}
+      <Box component="span" aria-hidden>
+        ›
+      </Box>
+    </>
+  )
+}
+
 export function TownChoiceContainer({
   root,
   library,
@@ -33,6 +46,7 @@ export function TownChoiceContainer({
   towns,
   chosen,
   waiting,
+  busy = false,
   disabled,
   onChoose,
 }: TownChoiceContainerProps): ReactNode {
@@ -40,10 +54,11 @@ export function TownChoiceContainer({
   const translate = useTranslation()
   const pictures = useSource(library.pictures)
   const town = towns.find((choice) => choice.id === chosen)
-  const isReady = !waiting && town !== undefined && isTownReady(town, pictures)
+  const isReady = town !== undefined && isTownReady(town, pictures)
   const shown = useLastShown(
     isReady ? readTownTile(town, pictures) : null,
     isSameTile,
+    waiting,
   )
   const request = picker.request?.setting === setting ? picker.request : null
 
@@ -75,15 +90,9 @@ export function TownChoiceContainer({
         }
         summary={translate('towns.start')}
         choice={shown?.name ?? translate('towns.none')}
-        hint={
-          <>
-            {`${translate('towns.browse')} `}
-            <Box component="span" aria-hidden>
-              ›
-            </Box>
-          </>
-        }
+        hint={<BrowseHint />}
         picture={<TownArt town={shown} />}
+        busy={busy}
         opening={request?.ready === false}
         disabled={disabled || towns.length === 0}
         onOpen={() => void picker.open(setting, townPictures(towns))}

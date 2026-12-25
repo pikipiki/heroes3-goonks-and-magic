@@ -13,6 +13,7 @@ export interface TownChoiceContainerProps {
   readonly towns: readonly LobbyFaction[]
   readonly chosen: number | undefined
   readonly waiting: boolean
+  readonly busy?: boolean
   readonly disabled: boolean
   readonly onChoose: (town: number) => void
 }

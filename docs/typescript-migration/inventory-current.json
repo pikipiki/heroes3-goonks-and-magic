@@ -2427,33 +2427,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/lobby-choice-fields.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/lobby-choice-picker.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/lobby-choice-source.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/lobby-choices.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/lobby-faction-cards.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "evidence": "tests/quality/lobby-choices.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2465,13 +2441,13 @@
   },
   "src/browser/lobby-map-request.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/lobby-options.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2481,9 +2457,15 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/lobby-player-options.mts": {
+  "src/browser/lobby-requests.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-setup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3459,33 +3441,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/wog-first-rules.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/wog-further-rules.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options-classic.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/wog-options-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/wog-options-panel.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/wog-options.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "evidence": "tests/quality/wog-options.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3588,6 +3546,12 @@
     "role": "active_source"
   },
   "src/components/lobby/ScenarioFilters/ScenarioFilters.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/ScenarioName/ScenarioName.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
     "owner": "frontend",
@@ -3702,6 +3666,11 @@
     "evidence": "src/components/setup/PickerDialog/PickerDialog.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/setup/RadioChoices/RadioChoices.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "src/components/setup/RadioChoices/RadioChoices.tsx": {
     "control": "vitest",
@@ -3858,6 +3827,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/lobby/AdventureSettingsContainer/AdventureSettingsContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/LobbyPage/LobbyPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/lobby/DifficultyContainer/DifficultyContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3866,6 +3841,12 @@
   "src/containers/lobby/DifficultyContainer/DifficultyContainer.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/DifficultyContainer/DifficultyContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/LobbyContainer/LobbyContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/LobbyPage/LobbyPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3976,6 +3957,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/hooks/useOpeningCount.ts": {
+    "control": "vitest",
+    "evidence": "src/components/layout/GameDialog/GameDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useScenarioPreview.ts": {
     "control": "vitest",
     "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
@@ -4067,6 +4054,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/LobbyPage/LobbyPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/LobbyPage/LobbyPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/LobbyPage/LobbyPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/SavedGamesPage/SavedGamesPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4075,6 +4073,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.tsx": {
+    "control": "vitest",
+    "evidence": "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4278,6 +4287,17 @@
   "src/utils/keepFocus.ts": {
     "control": "vitest",
     "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/lobbyMessage.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/lobbyMessage.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/lobbyMessage.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4612,7 +4632,7 @@
     "role": "active_test"
   },
   "tests/quality/browser-signal-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -5412,7 +5432,7 @@
     "role": "active_test"
   },
   "tests/quality/hosted-player-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -5577,23 +5597,8 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/lobby-choices-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices-refresh.dom.test.mjs:2 (import); tests/quality/lobby-choices.dom.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-choices-focus.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-choices-refresh.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-choices.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/lobby-choices.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -5602,17 +5607,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/lobby-map-request-limits.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/lobby-map-request.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-options.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-picker-lists.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -5628,6 +5628,11 @@
     "role": "active_test"
   },
   "tests/quality/lobby-schema.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/lobby-setup.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -7197,7 +7202,7 @@
     "role": "active_test"
   },
   "tests/quality/town-menu-player-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7667,23 +7672,8 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/wog-options-classic.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/wog-options-dom-fixture.mjs": {
-    "evidence": "tests/quality/wog-options-classic.dom.test.mjs:3 (import); tests/quality/wog-options.dom.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/wog-options-lifecycle.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/wog-options.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/wog-options.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -8825,28 +8815,8 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/lobby-choice-fields.mjs": {
-    "evidence": "src/browser/lobby-choice-fields.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-choice-picker.mjs": {
-    "evidence": "src/browser/lobby-choice-picker.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-choice-source.mjs": {
-    "evidence": "src/browser/lobby-choice-source.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "web/lobby-choices.mjs": {
     "evidence": "src/browser/lobby-choices.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-faction-cards.mjs": {
-    "evidence": "src/browser/lobby-faction-cards.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8870,8 +8840,13 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/lobby-player-options.mjs": {
-    "evidence": "src/browser/lobby-player-options.mts (pnpm --dir tests/quality run build:browser)",
+  "web/lobby-requests.mjs": {
+    "evidence": "src/browser/lobby-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-setup.mjs": {
+    "evidence": "src/browser/lobby-setup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9697,26 +9672,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/wog-first-rules.mjs": {
-    "evidence": "src/browser/wog-first-rules.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wog-further-rules.mjs": {
-    "evidence": "src/browser/wog-further-rules.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wog-options-markup.mjs": {
-    "evidence": "src/browser/wog-options-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wog-options-panel.mjs": {
-    "evidence": "src/browser/wog-options-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "web/wog-options.mjs": {
     "evidence": "src/browser/wog-options.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -10160,6 +10115,11 @@
   },
   "work/browser-tests/lobby-picker-layout-e2e.mjs": {
     "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md; classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/lobby-setup-actions.mts": {
+    "evidence": "work/browser-tests/session-recovery-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

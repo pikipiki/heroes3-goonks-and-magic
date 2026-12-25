@@ -1,5 +1,5 @@
 import { createStateStore } from '../browser/engine/state-store.mjs'
-import { previewSource } from '../browser/scenario-preview-source.mjs'
+import { useScenarioPreviews } from '../providers/ScenarioPreviewProvider/ScenarioPreviewProvider'
 import { useSource } from './useSource'
 import { useTranslation } from './useTranslation'
 import type { StateSource } from '../browser/engine/state-store.mjs'
@@ -15,8 +15,9 @@ export function useScenarioPreview(
   options?: PreviewOptions,
 ): DescribedPreview {
   const translate = useTranslation()
+  const findPreview = useScenarioPreviews()
   const preview = useSource<PreviewState | null>(
-    path ? previewSource(path, options) : NO_PREVIEW,
+    path ? findPreview(path, options) : NO_PREVIEW,
   )
 
   return {

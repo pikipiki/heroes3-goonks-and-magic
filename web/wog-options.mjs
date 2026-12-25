@@ -1,58 +1,42 @@
 import { lobbyOrders } from './engine/game-orders.mjs'
 import { createTimer } from './timed-wait.mjs'
-import { unconfirmedText } from './wog-options-markup.mjs'
-import { createWogOptionsPanel } from './wog-options-panel.mjs'
-const answerLimit = 10000
-const fewestRules = 6
-const isLobby = ({ mode }) => mode === 'lobby'
-function editableChoices(state) {
-  const { wogOptions, wogOptionsEditable } = state
-  return isLobby(state) &&
-    wogOptionsEditable &&
-    wogOptions &&
-    wogOptions.length >= fewestRules
-    ? wogOptions
-    : null
-}
-export function createWogOptions({ menu, command, onChange }) {
-  const panel = createWogOptionsPanel(menu, choose)
-  const answer = createTimer(answerLimit, () => {
-    finish(unconfirmedText())
-    onChange()
-  })
-  let pending = null
-  let error = ''
-  function finish(message = '') {
-    if (pending) panel.beginAnchor()
+const ANSWER_LIMIT = 10_000
+export function createWogOptions({ send, onChange }) {
+  const answer = createTimer(ANSWER_LIMIT, giveUp)
+  let requestedRule = null
+  let ruleFailed = false
+  function finish(hasFailed) {
     answer.stop()
-    pending = null
-    error = message
+    requestedRule = null
+    ruleFailed = hasFailed
   }
-  function choose(request) {
-    if (pending) return
-    pending = request
-    error = ''
+  function giveUp() {
+    finish(true)
+    onChange()
+  }
+  function forget() {
+    finish(false)
+  }
+  function read() {
+    return { requestedRule, ruleFailed }
+  }
+  function observe(values) {
+    if (
+      requestedRule &&
+      values?.[requestedRule.index] === requestedRule.value
+    ) {
+      forget()
+    }
+  }
+  function choose(index, value) {
+    if (requestedRule) {
+      return
+    }
+    requestedRule = { index, value }
+    ruleFailed = false
     answer.start()
     onChange()
-    lobbyOrders.setWogRule(command, request.index, request.value)
+    lobbyOrders.setWogRule(send, index, value)
   }
-  return {
-    get pending() {
-      return pending !== null
-    },
-    observe(state) {
-      const confirmed =
-        pending && state.wogOptions?.[pending.index] === pending.value
-      if (!isLobby(state) || confirmed) finish()
-    },
-    update(state, busy = false) {
-      const choices = editableChoices(state)
-      if (!choices) {
-        panel.unmount(isLobby(state))
-        return
-      }
-      const blocked = busy || !state.lobbyReady
-      panel.paint({ choices, blocked, pending, error })
-    },
-  }
+  return { read, observe, forget, choose }
 }

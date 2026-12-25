@@ -6,7 +6,7 @@ import { safeParse } from './schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
-import type { ZodMiniType } from './schema.mjs'
+import type { SchemaOf } from './schema.mjs'
 
 interface Issue {
   readonly path: readonly PropertyKey[]
@@ -36,7 +36,7 @@ export function checkBattleState(state: unknown): void {
 }
 
 function readScreen<State>(
-  schema: ZodMiniType<State>,
+  schema: SchemaOf<State>,
   state: unknown,
 ): State | null {
   const result = safeParse(schema, state)

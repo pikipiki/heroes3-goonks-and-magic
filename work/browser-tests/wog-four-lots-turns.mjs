@@ -106,10 +106,8 @@ export async function reloadAtDay(page, command, day, save) {
   })
   const { index } = await selection.jsonValue()
   await selection.dispose()
-  await page
-    .locator('#mobile-map-select')
-    .selectOption(String(index), { force: true })
-  await page.locator('.lobby-footer [data-ui="begin"]').click()
+  await command(page, 27, index)
+  await command(page, 22)
   await page.waitForFunction(
     (expectedDay) =>
       goonkMobileState.mode === 'map' &&

@@ -1,14 +1,19 @@
-import type { LobbyMap } from './lobby-choice-source.mjs'
 import { getLanguage } from './locale-state.mjs'
 import type { RoomEntryState, RoomTranslate } from './online-room-entry.mjs'
+import type { ScenarioMap } from './scenario-matching.mjs'
 
 interface OnlineFaction {
   readonly id: number
   readonly name?: string
 }
 
-export interface OnlineScenario extends LobbyMap {
+export interface OnlineScenario extends ScenarioMap {
+  readonly index: number
   readonly name: string
+  readonly path?: string
+  readonly humanSeats?: number
+  readonly castleChoice?: boolean | number
+  readonly humanCastleChoices?: number
 }
 
 export interface OnlineLobbyState extends RoomEntryState {

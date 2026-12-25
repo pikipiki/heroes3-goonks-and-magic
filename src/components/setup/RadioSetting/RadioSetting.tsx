@@ -12,6 +12,7 @@ export function RadioSetting({
   choices,
   value,
   help,
+  busy = false,
   disabled = false,
   onChoose,
 }: RadioSettingProps): ReactNode {
@@ -29,6 +30,7 @@ export function RadioSetting({
       name={name}
       title={title}
       titleId={titleId}
+      busy={busy}
       settingRef={setting}
     >
       <RadioChoices

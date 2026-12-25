@@ -12,6 +12,11 @@ export interface PreviewState {
 
 type PreviewSource = StateSource<PreviewState>
 
+export type PreviewLibrary = (
+  path: string,
+  options?: PreviewOptions,
+) => PreviewSource
+
 const WAITING: PreviewState = { status: 'waiting' }
 const MISSING: PreviewState = { status: 'missing' }
 

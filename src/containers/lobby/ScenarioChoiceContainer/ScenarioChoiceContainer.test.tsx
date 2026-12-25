@@ -1,16 +1,17 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
+import { createStateStore } from '../../../browser/engine/state-store.mjs'
 import { EMPTY_LOBBY } from '../../../browser/lobby-locks.mjs'
 import { localeSession } from '../../../browser/locale-state.mjs'
+import { ScenarioPreviewProvider } from '../../../providers/ScenarioPreviewProvider/ScenarioPreviewProvider'
 import { lobbyView } from '../../../utils/lobbyView'
 import { ScenarioChoiceContainer } from './ScenarioChoiceContainer'
 import type { UserEvent } from '@testing-library/user-event'
-import type { LobbyView } from '../../../utils/lobbyView.types'
-
-const { scenarioPreview } = vi.hoisted(() => ({ scenarioPreview: vi.fn() }))
-
-vi.mock('../../../browser/scenario-preview.mjs', () => ({ scenarioPreview }))
+import type { PropsWithChildren, ReactNode } from 'react'
+import type { StateSource } from '../../../browser/engine/state-store.mjs'
+import type { PreviewState } from '../../../browser/scenario-preview-source.mjs'
+import type { LobbyView, ScenarioChoice } from '../../../utils/lobbyView.types'
 
 const SCREEN = {
   ...EMPTY_LOBBY,
@@ -34,11 +35,28 @@ const SCREEN = {
 
 interface RenderedChoice {
   readonly user: UserEvent
-  readonly onChoose: (index: number) => void
+  readonly onChoose: (scenario: ScenarioChoice) => void
   readonly show: (next: LobbyView) => void
 }
 
 const READY = lobbyView(SCREEN, false)
+const TERRAIN = createStateStore<PreviewState>({
+  status: 'ready',
+  source: 'dragon.webp',
+})
+const NO_TERRAIN = createStateStore<PreviewState>({ status: 'missing' })
+
+function findPreview(path: string): StateSource<PreviewState> {
+  return path === 'dragon.h3m' ? TERRAIN : NO_TERRAIN
+}
+
+function Previews({ children }: PropsWithChildren): ReactNode {
+  return (
+    <ScenarioPreviewProvider previews={findPreview}>
+      {children}
+    </ScenarioPreviewProvider>
+  )
+}
 
 function renderChoice(view: LobbyView = READY): RenderedChoice {
   const user = userEvent.setup()
@@ -50,6 +68,7 @@ function renderChoice(view: LobbyView = READY): RenderedChoice {
       view={view}
       onChoose={onChoose}
     />,
+    { wrapper: Previews },
   )
 
   function show(next: LobbyView): void {
@@ -73,9 +92,6 @@ async function openPicker(user: UserEvent): Promise<HTMLElement> {
 
 beforeEach(() => {
   localeSession.language = 'en'
-  scenarioPreview.mockImplementation(async (path: string) =>
-    path === 'dragon.h3m' ? ['dragon.webp'] : [],
-  )
 })
 
 it('shows the chosen map with its terrain', async () => {
@@ -94,7 +110,9 @@ it('sends another map and keeps the focus on the locked card', async () => {
 
   await user.click(within(picker).getByRole('button', { name: /River/u }))
 
-  expect(onChoose).toHaveBeenCalledExactlyOnceWith(1)
+  expect(onChoose).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ index: 1, name: 'River' }),
+  )
 
   show(lobbyView({ ...SCREEN, requestedScenario: 'River' }, false))
 
@@ -111,6 +129,18 @@ it('sends nothing for the map already chosen', async () => {
   const picker = await openPicker(user)
 
   await user.click(within(picker).getByRole('button', { name: /Dragon/u }))
+
+  expect(onChoose).not.toHaveBeenCalled()
+})
+
+it('keeps the chosen map when the list is closed', async () => {
+  const { user, onChoose } = renderChoice()
+
+  const picker = await openPicker(user)
+
+  await user.click(within(picker).getByRole('button', { name: 'Back' }))
+
+  await waitFor(() => expect(picker).not.toBeInTheDocument())
 
   expect(onChoose).not.toHaveBeenCalled()
 })

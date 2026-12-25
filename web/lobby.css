@@ -46,6 +46,7 @@
 @media(prefers-reduced-motion:reduce){#mobile-app .lobby-footer button{transition:none}}
 
 #mobile-app .lobby-footer .lobby-status{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mobile-app[data-mode=lobby] .lobby-footer .lobby-status{min-block-size:1lh}
 @container goonk-viewport (orientation:landscape) and (min-width:560px){#mobile-app .lobby-footer .lobby-status{flex:1}}
 
 }

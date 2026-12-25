@@ -27,6 +27,7 @@ import {
   warehouseH3mFixture,
   warehouseH3mTitle,
 } from './wog-four-lots-warehouse-h3m.mjs'
+import { chooseScenario, startAdventure } from './lobby-setup-actions.mts'
 
 const origin = process.env.GOONK_TEST_ORIGIN ?? 'http://127.0.0.1:8777'
 const startupTimeout = Number(process.env.GOONK_STARTUP_TIMEOUT ?? 240_000)
@@ -105,14 +106,9 @@ async function start(page, language, variant) {
       ),
     warehouseImport ? warehouseH3mTitle : null,
   )
-  const { index, name } = await map.jsonValue()
+  const { name } = await map.jsonValue()
   await map.dispose()
-  await page.waitForFunction(
-    () => document.querySelector('#mobile-map-select')?.disabled === false,
-  )
-  await page
-    .locator('#mobile-map-select')
-    .selectOption(String(index), { force: true })
+  await chooseScenario(page, name)
   await page.waitForFunction(
     (title) => goonkMobileState.selectedMap === title,
     name,
@@ -133,7 +129,7 @@ async function start(page, language, variant) {
       option,
     )
   }
-  await page.locator('.lobby-footer [data-ui="begin"]').click()
+  await startAdventure(page)
   if (warehouseImport) await acknowledgeWarehouseIntroduction(page)
   await waitForMap(page, startupTimeout)
 }

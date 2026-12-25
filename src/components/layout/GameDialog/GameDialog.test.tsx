@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { GameDialog } from './GameDialog'
+import type { ReactNode } from 'react'
 
 it('closes with Escape and stays open when its surroundings are pressed', async () => {
   const user = userEvent.setup()
@@ -62,4 +63,28 @@ it('reports the end of its closing', async () => {
   await waitFor(() => expect(onClosed).toHaveBeenCalledOnce())
 
   expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument()
+})
+
+it('starts afresh when it opens again before its closing has ended', () => {
+  function dialog(open: boolean): ReactNode {
+    return (
+      <GameDialog
+        open={open}
+        container={document.body}
+        labelledBy="title"
+        onClose={vi.fn()}
+      >
+        <h2 id="title">Saved game</h2>
+      </GameDialog>
+    )
+  }
+
+  const { rerender } = render(dialog(true))
+  const first = screen.getByRole('dialog', { name: 'Saved game' })
+
+  rerender(dialog(false))
+  rerender(dialog(true))
+
+  expect(screen.getByRole('dialog', { name: 'Saved game' })).not.toBe(first)
+  expect(first).not.toBeInTheDocument()
 })

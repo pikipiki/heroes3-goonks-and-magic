@@ -1,5 +1,6 @@
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
 import type { HomeServices } from '../home-screen.mjs'
+import type { LobbyServices } from '../lobby-setup.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 
 export declare function renderMarkup(
@@ -95,3 +96,4 @@ export declare function showSavedGames(
   host: Element,
   services: SavedGamesServices,
 ): void
+export declare function showLobby(host: Element, services: LobbyServices): void

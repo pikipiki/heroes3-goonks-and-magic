@@ -33,6 +33,9 @@ async function leaveGame(game) {
   await button(page, 'New game').tap()
   await button(page, 'Return to main menu').tap()
   await game.reach('The main menu', ({ mode }) => mode === 'menu')
+  await page
+    .getByRole('dialog', { name: 'New game' })
+    .waitFor({ state: 'hidden' })
   for (const name of mainMenu) await button(page, name).waitFor()
 }
 

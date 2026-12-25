@@ -51,18 +51,6 @@ it('confirms a recruitment once every new troop has arrived', () => {
 })
 
 it.each([
-  ['faction', orders.createFactionWait, 'selectedFaction'],
-  ['difficulty', orders.createDifficultyWait, 'difficulty'],
-])('waits for the chosen %s in the lobby only', (_name, create, field) => {
-  const wait = create()
-  wait.begin({ value: 2 })
-  expect(wait.settle({ mode: 'lobby', [field]: 1 })).toBeNull()
-  expect(outcomeOf(wait, { mode: 'lobby', [field]: 2 })).toBe('observed')
-  wait.begin({ value: 2 })
-  expect(outcomeOf(wait, { mode: 'menu', [field]: 2 })).toBe('abandoned')
-})
-
-it.each([
   ['the path is ready', {}, 1500, 'observed'],
   ['the path is not ready', { hasPath: false }, 1500, null],
   ['the path comes too late', {}, 1501, 'expired'],

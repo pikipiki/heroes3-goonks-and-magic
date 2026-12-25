@@ -20,13 +20,3 @@ export function savedGameTitle(save) {
     ? `${scenarioTitle(save.scenario)} · ${name}`
     : name || ''
 }
-export function selectionTitle({ customMap }, item, fallback = '') {
-  if (customMap) return { scenario: '', detail: fallback }
-  return { scenario: scenarioTitle(item?.name ?? fallback), detail: '' }
-}
-export function writeSelectionTitle(node, { scenario, detail }, suffix = '') {
-  const name = document.createElement('bdi')
-  name.setAttribute('translate', 'no')
-  name.textContent = scenario
-  node.replaceChildren(...(scenario ? [name] : []), detail + suffix)
-}

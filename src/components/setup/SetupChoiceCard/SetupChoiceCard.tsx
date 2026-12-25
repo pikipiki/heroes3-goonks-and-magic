@@ -13,6 +13,7 @@ export function SetupChoiceCard({
   hint,
   picture,
   busyMessage = null,
+  busy = false,
   opening = false,
   disabled = false,
   cardRef,
@@ -26,7 +27,7 @@ export function SetupChoiceCard({
       name={name}
       title={title}
       titleId={titleId}
-      busy={busyMessage !== null}
+      busy={busy || busyMessage !== null}
       settingRef={cardRef}
     >
       <Button

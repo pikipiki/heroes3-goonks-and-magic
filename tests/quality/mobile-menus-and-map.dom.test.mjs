@@ -159,13 +159,15 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
     ],
   }
   sendState(lobby)
+  await vi.advanceTimersByTimeAsync(0)
   expect(command).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
   await player.user.click(screen.getByRole('radio', { name: 'Difficile' }))
   expect(command).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
 
   sendState({ ...lobby, selectedMap: 'XL Map', difficulty: 2 }, env)
-  await player.press(/Choose castle/u)
+  await vi.advanceTimersByTimeAsync(0)
+  await player.press(/Choisir le château/u)
   await vi.advanceTimersByTimeAsync(100)
   await player.user.click(
     openSheet().getByRole('button', { name: /Aléatoire/u }),

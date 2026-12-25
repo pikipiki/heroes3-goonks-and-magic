@@ -13,4 +13,4 @@ export {
   string,
 } from './schema-runtime.mjs'
 
-export type { infer, ZodMiniType } from './schema-runtime.mjs'
+export type { infer, SchemaOf } from './schema-runtime.mjs'
