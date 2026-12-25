@@ -1,12 +1,6 @@
 import { useId } from 'react'
-import {
-  Box,
-  Button,
-  IconButton,
-  Stack,
-  Toolbar,
-  Typography,
-} from '../../../ui/components.mjs'
+import { Box, Button, Stack } from '../../../ui/components.mjs'
+import { DialogHeader } from '../../layout/DialogHeader/DialogHeader'
 import { GameDialog } from '../../layout/GameDialog/GameDialog'
 import './PickerDialog.css'
 import type { ReactNode } from 'react'
@@ -37,24 +31,12 @@ export function PickerDialog({
       onClose={onClose}
       onClosed={onClosed}
     >
-      <Toolbar
-        component="header"
-        variant="dense"
-        disableGutters
-        className="ui-screen-header"
-      >
-        <Typography component="h2" variant="h2" id={titleId}>
-          {labels.title}
-        </Typography>
-        <IconButton
-          type="button"
-          className="ui-header-close-control ui-icon-button"
-          aria-label={labels.close}
-          onClick={onClose}
-        >
-          ✕
-        </IconButton>
-      </Toolbar>
+      <DialogHeader
+        title={labels.title}
+        titleId={titleId}
+        closeLabel={labels.close}
+        onClose={onClose}
+      />
       <Box className="lobby-picker-content">{children}</Box>
       <Stack component="footer" className="ui-action-dock">
         <Button

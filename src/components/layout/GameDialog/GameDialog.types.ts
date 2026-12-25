@@ -6,6 +6,7 @@ export interface GameDialogProps {
   readonly labelledBy: string
   readonly surface?: Readonly<Record<string, string>>
   readonly fitted?: boolean
+  readonly isolated?: boolean
   readonly children: ReactNode
   readonly onClose: () => void
   readonly onClosed?: (() => void) | undefined

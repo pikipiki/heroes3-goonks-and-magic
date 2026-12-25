@@ -1,9 +1,27 @@
 import { useOpeningCount } from '../../../hooks/useOpeningCount'
 import { Dialog } from '../../../ui/components.mjs'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, ReactNode, SyntheticEvent } from 'react'
 import type { GameDialogProps } from './GameDialog.types'
 
 const ESCAPE = 'escapeKeyDown'
+
+function keepInside(event: SyntheticEvent): void {
+  event.stopPropagation()
+}
+
+const ISOLATION = {
+  onKeyDown: keepInside,
+  onPointerDown: keepInside,
+  onPointerMove: keepInside,
+  onPointerUp: keepInside,
+  onMouseDown: keepInside,
+  onMouseMove: keepInside,
+  onMouseUp: keepInside,
+  onTouchStart: keepInside,
+  onTouchMove: keepInside,
+  onTouchEnd: keepInside,
+  onWheel: keepInside,
+}
 
 export function GameDialog({
   open,
@@ -11,6 +29,7 @@ export function GameDialog({
   labelledBy,
   surface = {},
   fitted = false,
+  isolated = false,
   children,
   onClose,
   onClosed = () => {},
@@ -38,7 +57,7 @@ export function GameDialog({
       closeAfterTransition={false}
       aria-labelledby={labelledBy}
       slotProps={{
-        root: { style },
+        root: isolated ? { ...ISOLATION, style } : { style },
         backdrop: { style },
         paper: surface,
         transition: { onExited: onClosed },

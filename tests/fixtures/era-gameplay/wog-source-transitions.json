@@ -1658,8 +1658,9 @@
     ]
   },
   "src/ui/components.mjs": {
-    "current": "915d684aa40a8e986dea046247746c40b57e19171737209cf6ca4fbb1389464f",
+    "current": "8dbe45befbd25f5705649097182a2b61a537db8a85031f9ddaf8295fe8d658cf",
     "previous": [
+      "915d684aa40a8e986dea046247746c40b57e19171737209cf6ca4fbb1389464f",
       "be489d7bbb7e77bbf9be36cdd154b566983f87d04cd9eb859dcd8ddaed3869e3",
       "b2094fb642525c7da3de24767d29c556af20b7ac1e85d1d3955394794e4eaac7"
     ]

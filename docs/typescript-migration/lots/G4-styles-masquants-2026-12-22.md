@@ -1914,3 +1914,14 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe` règle ce cas, vérifié avec un cache vide.
 - **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
 - **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.
+
+## Composants du menu du jeu (25 décembre)
+
+Première étape du menu du jeu en React. Rien de nouveau n’est encore monté à l’écran.
+
+- **Composants :** sept petits composants dans `src/components/menu`, avec leurs types, leurs stories et leurs tests : bouton, retour, réglage à cocher, liste, code de triche, tailles et conseils de stockage.
+- **Titre commun :** `DialogHeader` porte le titre et la croix. Les fenêtres de choix du salon l’utilisent déjà.
+- **Fenêtre commune :** `GameDialog` peut garder les gestes pour elle, avec `isolated`. Le jeu dessous ne les reçoit plus.
+- **Codes de triche :** un lecteur d’écran entend maintenant pourquoi un code est bloqué. Avant, la raison était seulement affichée.
+- **Validations locales :** Vitest complet, 88 stories, 983 tests Node, types et linter.
+- **Reste à faire :** état et règles du menu, puis montage de l’écran.

@@ -88,3 +88,30 @@ it('starts afresh when it opens again before its closing has ended', () => {
   expect(screen.getByRole('dialog', { name: 'Saved game' })).not.toBe(first)
   expect(first).not.toBeInTheDocument()
 })
+
+it('keeps its keys away from the game when it is isolated', async () => {
+  const user = userEvent.setup()
+  const onClose = vi.fn()
+  const heard = vi.fn()
+
+  window.addEventListener('keydown', heard)
+
+  render(
+    <GameDialog
+      open
+      isolated
+      container={document.body}
+      labelledBy="title"
+      onClose={onClose}
+    >
+      <h2 id="title">Game menu</h2>
+    </GameDialog>,
+  )
+
+  await user.keyboard('a')
+  await user.keyboard('{Escape}')
+  window.removeEventListener('keydown', heard)
+
+  expect(heard).not.toHaveBeenCalled()
+  expect(onClose).toHaveBeenCalledOnce()
+})

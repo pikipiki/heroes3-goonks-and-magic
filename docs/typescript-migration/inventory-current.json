@@ -3512,6 +3512,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/DialogHeader/DialogHeader.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/DialogHeader/DialogHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/layout/DialogHeader/DialogHeader.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/layout/GameDialog/GameDialog.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3610,6 +3621,118 @@
   "src/components/lobby/WogRule/WogRule.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/CheatCard/CheatCard.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/CheatCard/CheatCard.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/CheatCard/CheatCard.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/CheatCard/CheatCard.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/MenuButton/MenuButton.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/MenuButton/MenuButton.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/MenuButton/MenuButton.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/MenuButton/MenuButton.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/MenuReturn/MenuReturn.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/MenuReturn/MenuReturn.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/MenuReturn/MenuReturn.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/MenuReturn/MenuReturn.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/MenuSelect/MenuSelect.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/MenuSelect/MenuSelect.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/MenuSelect/MenuSelect.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/MenuSelect/MenuSelect.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/StorageAdvice/StorageAdvice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/StorageAdvice/StorageAdvice.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/StorageAdvice/StorageAdvice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/StorageAdvice/StorageAdvice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/StorageSizes/StorageSizes.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/StorageSizes/StorageSizes.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/StorageSizes/StorageSizes.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/StorageSizes/StorageSizes.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/menu/ToggleSetting/ToggleSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/menu/ToggleSetting/ToggleSetting.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/menu/ToggleSetting/ToggleSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/menu/ToggleSetting/ToggleSetting.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
