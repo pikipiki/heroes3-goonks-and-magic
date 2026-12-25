@@ -8,6 +8,7 @@ export interface RailHeaderProps {
   readonly action?: ReactNode
   readonly closeLabel: string
   readonly closeDisabled?: boolean
+  readonly closeFilled?: boolean
   readonly children?: ReactNode
   readonly onClose: () => void
 }

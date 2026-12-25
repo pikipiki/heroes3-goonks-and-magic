@@ -1,4 +1,8 @@
-import { resourceDescriptors, resourceIconURL } from './resources.mjs'
+import {
+  compactResource,
+  resourceDescriptors,
+  resourceIconURL,
+} from './resources.mjs'
 import type { AssetLocation, ResourceDescriptor } from './resources.mjs'
 
 export interface ResourcePrice {
@@ -13,21 +17,26 @@ export interface PricedResources {
   readonly assets?: readonly AssetLocation[]
 }
 
+export interface CreaturePurchase extends PricedResources {
+  readonly quantity: number
+}
+
 const GOLD = 'gold'
 const GOLD_FORMAT = new Intl.NumberFormat('fr-FR')
 const NARROW_SPACES = /[\u00a0\u202f]/gu
 
-function amountOf(resource: ResourceDescriptor): string {
-  return resource.key === GOLD
-    ? GOLD_FORMAT.format(resource.value).replace(NARROW_SPACES, ' ')
-    : String(resource.value)
+function goldText(amount: number): string {
+  return GOLD_FORMAT.format(amount).replace(NARROW_SPACES, ' ')
 }
 
-export function resourcePrices({
-  values,
-  resourceTypes = [],
-  assets = globalThis.window?.goonkAssetURLs || [],
-}: PricedResources): readonly ResourcePrice[] {
+function listPrices(
+  {
+    values,
+    resourceTypes = [],
+    assets = globalThis.window?.goonkAssetURLs || [],
+  }: PricedResources,
+  amountOf: (resource: ResourceDescriptor) => string,
+): readonly ResourcePrice[] {
   return resourceDescriptors(values, resourceTypes)
     .filter(({ value }) => value > 0)
     .map((resource) => ({
@@ -35,4 +44,23 @@ export function resourcePrices({
       picture: resourceIconURL(resource, assets),
       amount: amountOf(resource),
     }))
+}
+
+export function resourcePrices(
+  priced: PricedResources,
+): readonly ResourcePrice[] {
+  return listPrices(priced, ({ key: resourceKey, value }) =>
+    resourceKey === GOLD ? goldText(value) : String(value),
+  )
+}
+
+export function creaturePurchasePrices({
+  quantity,
+  ...priced
+}: CreaturePurchase): readonly ResourcePrice[] {
+  return listPrices(priced, ({ key: resourceKey, value }) =>
+    resourceKey === GOLD
+      ? goldText(value * quantity)
+      : compactResource(value * quantity),
+  )
 }

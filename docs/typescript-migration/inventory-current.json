@@ -2771,7 +2771,7 @@
   },
   "src/browser/recruitment-batch.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-batch.test.mjs",
+    "evidence": "tests/quality/recruitment-batch.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2807,19 +2807,19 @@
   },
   "src/browser/recruitment-hall-preview.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recruitment-hall-rows.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recruitment-stock.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3964,6 +3964,68 @@
   "src/components/menu/ToggleSetting/ToggleSetting.tsx": {
     "control": "vitest",
     "evidence": "src/components/menu/ToggleSetting/ToggleSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/CreaturePrice/CreaturePrice.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/CreatureStats/CreatureStats.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallActions/HallActions.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/HallActions/HallActions.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallFamily/HallFamily.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/HallFamily/HallFamily.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallFeature/HallFeature.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/HallFeature/HallFeature.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallForm/HallForm.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/QuantityStepper/QuantityStepper.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/QuantityStepper/QuantityStepper.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7737,7 +7799,7 @@
     "role": "active_test"
   },
   "tests/quality/simulated-time-fixture.mjs": {
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

@@ -2157,3 +2157,7 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 
 - **Relecture :** code, schéma comparé au C++, stories et parcours. Une valeur calculée mais jamais lue est retirée.
 - **En-tête commun :** `RailHeader` réunit les options de la forge et du marché.
+
+## Salle de recrutement en React, 25 décembre
+
+- **Composants :** la salle a ses éléments d’affichage, avec leurs stories.

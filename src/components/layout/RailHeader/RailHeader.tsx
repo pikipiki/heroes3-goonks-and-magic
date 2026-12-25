@@ -1,4 +1,9 @@
-import { IconButton, Toolbar, Typography } from '../../../ui/components.mjs'
+import {
+  Button,
+  IconButton,
+  Toolbar,
+  Typography,
+} from '../../../ui/components.mjs'
 import type { ReactNode } from 'react'
 import type { RailHeaderProps } from './RailHeader.types'
 
@@ -10,9 +15,16 @@ export function RailHeader({
   action,
   closeLabel,
   closeDisabled = false,
+  closeFilled = false,
   children,
   onClose,
 }: RailHeaderProps): ReactNode {
+  const closeControl = {
+    'aria-label': closeLabel,
+    disabled: closeDisabled,
+    onClick: onClose,
+  }
+
   return (
     <Toolbar
       component="header"
@@ -25,15 +37,25 @@ export function RailHeader({
         {title}
       </Typography>
       {children}
-      <IconButton
-        type="button"
-        className="ui-header-close-control ui-icon-button"
-        aria-label={closeLabel}
-        disabled={closeDisabled}
-        onClick={onClose}
-      >
-        ✕
-      </IconButton>
+      {closeFilled ? (
+        <Button
+          type="button"
+          variant="contained"
+          className="ui-button ui-header-close-control ui-icon-button"
+          data-ui-variant="filled"
+          {...closeControl}
+        >
+          ✕
+        </Button>
+      ) : (
+        <IconButton
+          type="button"
+          className="ui-header-close-control ui-icon-button"
+          {...closeControl}
+        >
+          ✕
+        </IconButton>
+      )}
       {action}
     </Toolbar>
   )

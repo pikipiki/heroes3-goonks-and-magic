@@ -1,9 +1,5 @@
 import { getLanguage } from './locale-state.mjs'
-import {
-  compactResource,
-  resourceDescriptors,
-  resourceIconURL,
-} from './resources.mjs'
+import { creaturePurchasePrices } from './resource-prices.mjs'
 import { escapeUI } from './ui/material-components.mjs'
 export const speak = (french, english) =>
   getLanguage() === 'fr' ? french : english
@@ -71,23 +67,18 @@ export function recruitNarrative(unit) {
     : ''
   return traits + description + abilitySection(unit?.abilities)
 }
-export function creaturePrices({ cost }, amount = 1, resourceTypes = []) {
-  return resourceDescriptors(cost || [], resourceTypes)
-    .filter(({ value }) => value > 0)
-    .map((resource) => {
-      const name = escapeUI(resource.name)
-      const url = resourceIconURL(resource, window.goonkAssetURLs || [])
-      const icon = url
-        ? `<img src="${escapeUI(url)}" alt="${name}">`
-        : `<span>${name}</span>`
-      const total = resource.value * amount
-      const price =
-        resource.key === 'gold'
-          ? new Intl.NumberFormat('fr-FR')
-              .format(total)
-              .replace(/[\u00a0\u202f]/g, ' ')
-          : compactResource(total)
-      return `<span class="creature-price">${icon}<span>${price}</span></span>`
+export function creaturePrices(
+  { cost = [] },
+  quantity = 1,
+  resourceTypes = [],
+) {
+  return creaturePurchasePrices({ values: cost, quantity, resourceTypes })
+    .map(({ name, picture, amount }) => {
+      const label = escapeUI(name)
+      const icon = picture
+        ? `<img src="${escapeUI(picture)}" alt="${label}">`
+        : `<span>${label}</span>`
+      return `<span class="creature-price">${icon}<span>${amount}</span></span>`
     })
     .join('')
 }

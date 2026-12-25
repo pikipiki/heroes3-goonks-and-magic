@@ -31,6 +31,11 @@ const closeScreen: Story['play'] = async ({
 
 export const Titre: Story = { play: closeScreen }
 
+export const CroixPleine: Story = {
+  args: { closeFilled: true },
+  play: closeScreen,
+}
+
 const findAction: Story['play'] = async ({ canvas }) => {
   await expect(
     canvas.getByRole('button', { name: 'Banque de prêts' }),

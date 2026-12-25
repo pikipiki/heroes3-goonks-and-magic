@@ -156,7 +156,6 @@
   "src/browser/creature-view-render.mts goonk/namedFunctions": 2,
   "src/browser/creature-view-state.mts func-style": 4,
   "src/browser/creature-view-texts.mts func-style": 4,
-  "src/browser/creature-view-texts.mts id-length": 1,
   "src/browser/dialog-content.mts id-denylist": 32,
   "src/browser/dialog-content.mts func-style": 3,
   "src/browser/dialog-labels.mts func-style": 1,
