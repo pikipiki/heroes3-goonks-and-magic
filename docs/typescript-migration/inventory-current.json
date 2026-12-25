@@ -1953,6 +1953,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/spellbook-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-session.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/state-check.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-schema.test.mjs",
@@ -3003,6 +3009,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/spell-memory.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-session.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-reuse.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-session.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/spell-schools.mts": {
     "control": "emitted",
     "evidence": "tests/spell-schools.test.mjs",
@@ -3030,6 +3048,12 @@
   "src/browser/spellbook-model.mts": {
     "control": "emitted",
     "evidence": "tests/quality/spellbook-render.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spellbook-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spellbook-session.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7766,12 +7790,22 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/spellbook-fixtures.mts": {
+    "evidence": "tests/quality/spellbook-session.dom.test.mts (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/spellbook-render.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/spellbook-reuse.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/spellbook-session.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9244,6 +9278,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/spellbook-schema.mjs": {
+    "evidence": "src/browser/engine/spellbook-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/state-check.mjs": {
     "evidence": "src/browser/engine/state-check.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -10119,6 +10158,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/spell-memory.mjs": {
+    "evidence": "src/browser/spell-memory.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spell-reuse.mjs": {
+    "evidence": "src/browser/spell-reuse.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/spell-schools.mjs": {
     "evidence": "src/browser/spell-schools.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -10141,6 +10190,11 @@
   },
   "web/spellbook-model.mjs": {
     "evidence": "src/browser/spellbook-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/spellbook-session.mjs": {
+    "evidence": "src/browser/spellbook-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

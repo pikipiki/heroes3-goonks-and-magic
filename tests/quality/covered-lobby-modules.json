@@ -1,5 +1,6 @@
 [
   "web/campaign-setup-markup.mjs",
+  "web/engine/spellbook-schema.mjs",
   "web/engine/weekly-recruits-schema.mjs",
   "web/hosted-alerts.mjs",
   "web/hosted-claim.mjs",
@@ -40,5 +41,8 @@
   "web/random-map-draft.mjs",
   "web/scenario-filter-fields.mjs",
   "web/scenario-matching.mjs",
-  "web/scenario-preview-source.mjs"
+  "web/scenario-preview-source.mjs",
+  "web/spell-memory.mjs",
+  "web/spell-reuse.mjs",
+  "web/spellbook-session.mjs"
 ]

@@ -1,0 +1,185 @@
+import { spellOneClick } from './battle-preferences.mjs'
+import { spellbookOrders } from './engine/battle-orders.mjs'
+import { windowOrders } from './engine/game-orders.mjs'
+import { flagOf } from './engine/order-codes.mjs'
+import { createStateStore } from './engine/state-store.mjs'
+import { createSpellMemory } from './spell-memory.mjs'
+import { createSpellReuse } from './spell-reuse.mjs'
+import { shownSchoolIndex } from './spell-schools.mjs'
+import { createSpellScroll } from './spell-scroll.mjs'
+const NO_BOOK = {
+  readOnly: false,
+  pages: 1,
+  page: 0,
+  school: -1,
+  mana: 0,
+  manaLimit: 0,
+  inCombat: false,
+  combatSpells: false,
+  scrollable: false,
+  spells: [],
+}
+const FIRST_VIEW = {
+  book: NO_BOOK,
+  selectedId: null,
+  schoolIndex: 0,
+  combatSpells: false,
+  previous: null,
+  reusing: false,
+  versions: { list: 0, line: { spellId: null, version: 0 }, buttons: 0 },
+}
+function shownSpell({ spells }, spellId) {
+  return spells.find((spell) => spell.id === spellId)
+}
+function startingSpell({ spells }) {
+  return (spells.find((spell) => spell.enabled) ?? spells[0])?.id ?? null
+}
+function createActions({ opened, send, memory, reuse, cast, present, state }) {
+  function chooseSpell(spellId) {
+    const { book } = opened
+    const spell = shownSpell(book, spellId)
+    opened.selectedId = spellId
+    opened.pressedId = spellId
+    if (spell?.enabled && book.inCombat && !book.readOnly && spellOneClick()) {
+      cast(spell)
+    } else {
+      opened.signature = ''
+      present()
+    }
+  }
+  function castSpell() {
+    const spell = shownSpell(opened.book, opened.selectedId)
+    if (spell?.enabled) {
+      cast(spell)
+    }
+  }
+  function reuseSpell() {
+    const { book, hero } = opened
+    const previous = memory.previousOf(hero)
+    if (book.readOnly || !previous || book.mana < previous.cost) {
+      return
+    }
+    reuse.begin(previous)
+    opened.signature = ''
+    reuse.advance(book)
+  }
+  function chooseSchool(schoolIndex) {
+    opened.selectedId = null
+    const current = state.read()
+    const { versions } = current
+    state.publish({
+      ...current,
+      schoolIndex,
+      versions: { ...versions, list: versions.list + 1 },
+    })
+    spellbookOrders.chooseSchool(send, schoolIndex)
+  }
+  function chooseContext(combatSpells) {
+    reuse.stop()
+    opened.selectedId = null
+    state.publish({ ...state.read(), combatSpells })
+    spellbookOrders.chooseContext(send, flagOf(combatSpells))
+  }
+  function close() {
+    reuse.stop()
+    memory.forget()
+    windowOrders.cancel(send)
+  }
+  return {
+    chooseSpell,
+    castSpell,
+    reuseSpell,
+    chooseSchool,
+    chooseContext,
+    close,
+  }
+}
+function renewedVersions(current, book, pressedId) {
+  const { list, line, buttons } = current.versions
+  const isSameBook = JSON.stringify(book) === JSON.stringify(current.book)
+  return {
+    list,
+    line: isSameBook ? line : { spellId: pressedId, version: line.version + 1 },
+    buttons: buttons + 1,
+  }
+}
+export function createSpellbookSession(send) {
+  const state = createStateStore(FIRST_VIEW)
+  const scroll = createSpellScroll(send)
+  const memory = createSpellMemory()
+  const reuse = createSpellReuse(send, cast)
+  const opened = {
+    book: NO_BOOK,
+    hero: '',
+    selectedId: null,
+    pressedId: null,
+    signature: '',
+  }
+  function cast(spell) {
+    const { book, hero } = opened
+    if (memory.isWaiting() || book.readOnly) {
+      return
+    }
+    const { mana, school, combatSpells } = book
+    reuse.stop()
+    memory.begin({
+      ...spell,
+      hero,
+      mana,
+      school,
+      page: spell.nativePage,
+      combatSpells,
+    })
+    scroll.choose(spell, () => spellbookOrders.selectSpell(send, spell.id))
+  }
+  function present() {
+    const { book, hero, selectedId, pressedId } = opened
+    const selected = shownSpell(book, selectedId)
+    const current = state.read()
+    opened.selectedId = selected?.id ?? startingSpell(book)
+    state.publish({
+      book,
+      selectedId: opened.selectedId,
+      schoolIndex: shownSchoolIndex(book.school),
+      combatSpells: book.combatSpells,
+      previous: memory.previousOf(hero),
+      reusing: reuse.isActive(),
+      versions: renewedVersions(current, book, pressedId),
+    })
+  }
+  function receive(received, hero) {
+    const book = scroll.accept(received, hero)
+    const previous = memory.previousOf(hero)
+    const signature = JSON.stringify([book, previous, reuse.isActive()])
+    opened.book = book
+    opened.hero = hero
+    if (signature === opened.signature) {
+      return
+    }
+    opened.signature = signature
+    present()
+    queueMicrotask(() => reuse.advance(opened.book))
+  }
+  function forget() {
+    reuse.stop()
+    scroll.reset()
+    opened.selectedId = null
+    opened.signature = ''
+  }
+  const controls = {
+    opened,
+    send,
+    memory,
+    reuse,
+    cast,
+    present,
+    state,
+  }
+  return {
+    state,
+    actions: createActions(controls),
+    settle: memory.settle,
+    receive,
+    forget,
+  }
+}

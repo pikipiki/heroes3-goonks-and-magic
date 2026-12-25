@@ -3171,6 +3171,9 @@
         "web/spellbook.mjs",
         "web/spellbook-markup.mjs",
         "web/spellbook-model.mjs",
+        "web/spellbook-session.mjs",
+        "web/spell-memory.mjs",
+        "web/spell-reuse.mjs",
         "web/spell-scroll.mjs",
         "web/spell-schools.mjs",
         "web/spell-icons.mjs",
@@ -3233,6 +3236,9 @@
         "web/spellbook.mjs",
         "web/spellbook-markup.mjs",
         "web/spellbook-model.mjs",
+        "web/spellbook-session.mjs",
+        "web/spell-memory.mjs",
+        "web/spell-reuse.mjs",
         "web/spell-targeting.mjs"
       ],
       "success": {

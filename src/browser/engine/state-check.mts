@@ -8,6 +8,7 @@ import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { marketSchema } from './market-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { spellbookSchema } from './spellbook-schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
@@ -20,6 +21,7 @@ import type { MageGuildState } from './mage-guild-schema.mjs'
 import type { MarketState } from './market-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
+import type { SpellbookState } from './spellbook-schema.mjs'
 import type { TavernState } from './tavern-schema.mjs'
 import type { ThievesGuildState } from './thieves-guild-schema.mjs'
 import type { WeeklyRecruitsState } from './weekly-recruits-schema.mjs'
@@ -105,4 +107,8 @@ export function readHillFort(state: unknown): HillFortState | null {
 
 export function readWeeklyRecruits(state: unknown): WeeklyRecruitsState | null {
   return readScreen(weeklyRecruitsSchema, state)
+}
+
+export function readSpellbook(state: unknown): SpellbookState | null {
+  return readScreen(spellbookSchema, state)
 }
