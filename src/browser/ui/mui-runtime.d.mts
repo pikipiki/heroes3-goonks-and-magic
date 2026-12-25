@@ -1,3 +1,5 @@
+export { readMessage } from '../../i18n/messages'
+
 import type { BattleResultServices } from '../battle-result.mjs'
 import type { BlacksmithServices } from '../blacksmith.types.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.types.mjs'
@@ -20,7 +22,18 @@ import type { SpellbookServices } from '../spellbook.mjs'
 import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
+import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
 
+export declare function showHeroArmySlots(
+  host: Element,
+  props: HeroArmySlotsProps,
+): void
+
+export declare function renderMaterialNodes(
+  target: Element,
+  nodes: readonly Node[],
+  options?: { readonly stable?: boolean },
+): void
 export declare function renderMarkup(
   target: Element,
   markup: string,

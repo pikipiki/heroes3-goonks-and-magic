@@ -49,9 +49,6 @@
 #mobile-app .deployment-quantity-tools input{width:100%;min-width:0;min-height:44px;touch-action:pan-x}
 #mobile-app .deployment-quantity-tools button{padding:4px;font-size:var(--ui-type-body1);white-space:nowrap}
 #mobile-app .deployment-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:440px;margin:8px auto}
-#mobile-app .deployment-targets button{padding:8px 2px;border:2px ridge #b99a56;background:#352317;color:#ffe9b5;font-size:var(--ui-type-body2)}
-#mobile-app .deployment-targets button[aria-pressed=true]{background:#75421e;outline:2px solid #ffe28c;outline-offset:-4px}
-#mobile-app .deployment-targets button:disabled{opacity:.4}
 #mobile-app .deployment-origin{display:grid;place-items:center;min-height:44px;color:#ffe28c}
 #mobile-app .deployment-return{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--ui-type-body2)}
 #mobile-app .deployment-return input{width:24px;height:24px;flex-shrink:0}
@@ -93,6 +90,18 @@
 }
 
 @layer ui-composition {
+ #mobile-app .deployment-targets > button {
+  min-height: 48px;
+  padding-inline: var(--ui-space-1);
+  overflow-wrap: normal;
+ }
+
+ #mobile-app .deployment-targets > button[aria-pressed='true'] {
+  background: var(--ui-primary-container);
+  border-color: var(--ui-primary);
+  box-shadow: var(--ui-control-shadow);
+ }
+
  #mobile-app .career-effects {
   display:grid;
   gap:var(--ui-space-2);

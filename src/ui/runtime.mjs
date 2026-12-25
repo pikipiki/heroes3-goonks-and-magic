@@ -22,11 +22,7 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogActions from '@mui/material/DialogActions';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
-import Table from '@mui/material/Table';
-import TableHead from '@mui/material/TableHead';
-import TableBody from '@mui/material/TableBody';
-import TableRow from '@mui/material/TableRow';
-import TableCell from '@mui/material/TableCell';
+import {Table,TableHead,TableBody,TableRow,TableCell} from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import Tabs from '@mui/material/Tabs';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -189,8 +185,12 @@ function element(node,index){if(node.nodeType===3)return node.textContent;if(nod
 }
 // Render real MUI buttons before a factory attaches its native command handlers.
 // The existing bridge and canvas nodes remain owned by their original modules.
-export function renderMarkup(root,markup,{stable=false}={}){if(root.tagName==='TEMPLATE'){root.innerHTML=markup;return;}if(['SELECT','OPTION','OPTGROUP'].includes(root.tagName)){root.innerHTML=markup;return;}
- if(!stable)disposeMaterialRoot(root);const template=document.createElement('template');template.innerHTML=markup;render(root,h(React.Fragment,null,...elements(template.content.childNodes)));}
+export function renderMaterialNodes(root, nodes, { stable = false } = {}) {
+ if (!stable) disposeMaterialRoot(root);
+ render(root, h(React.Fragment, null, ...elements(nodes)));
+}
+export function renderMarkup(root,markup,options){if(root.tagName==='TEMPLATE'){root.innerHTML=markup;return;}if(['SELECT','OPTION','OPTGROUP'].includes(root.tagName)){root.innerHTML=markup;return;}
+ const template=document.createElement('template');template.innerHTML=markup;renderMaterialNodes(root,template.content.childNodes,options);}
 export function renderMaterialSelect(host,{select,label,options,value,disabled,direction,onChange}){render(host,h(Select,{menuDirection:direction,value,disabled,displayEmpty:true,fullWidth:true,className:'material-select-trigger',inputProps:{'aria-label':label},onChange:event=>onChange(event.target.value)},uniqueKeys(options.map(option=>h(MenuItem,{key:option.value,value:option.value,disabled:option.disabled},option.icon?h(Box,{component:'span',className:'ui-select-option',sx:{display:'flex',alignItems:'center',gap:1,minWidth:0}},h(Box,{component:'img',src:option.icon,alt:'',width:20,height:20,sx:{objectFit:'contain',flexShrink:0}}),h('span',null,optionLabel(option))):optionLabel(option))))));}
 export function disposeMaterialRoot(host,restoreDom=true){const root=roots.get(host);if(root){for(const child of [...roots.keys()])if(child!==host&&host.contains(child))disposeMaterialRoot(child);if(restoreDom)restore(host);root.unmount();roots.delete(host);snapshots.delete(host);}}
 export {heroesTheme,detachMaterialPanel,isMaterialNodeAlive};

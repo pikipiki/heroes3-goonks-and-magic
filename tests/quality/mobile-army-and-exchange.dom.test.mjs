@@ -289,10 +289,36 @@ it('uses the HD canvas for Adibou and falls back when a native portrait fails', 
 
   expect(picture.getAttribute('src')).toBe('/assets/sprites2x/pikeman.png')
 
-  failImage(picture)
+  const updatedGuard = {
+    ...nativeUnit,
+    count: 7,
+    experienceRank: 2,
+    shooter: true,
+  }
 
-  expect(picture.isConnected).toBe(false)
-  expect(within(guardCard).getByLabelText('Guard').tagName).toBe('CANVAS')
+  receiveState({
+    mode: 'hero',
+    turn: true,
+    heroWindow: hero,
+    armies: [{ id: hero.id, slots: [{ ...adibou, count: 7 }, updatedGuard] }],
+  })
+
+  expect(player.button('Adibou × 7')).toBe(adibouCard)
+  expect(player.button('Guard × 7')).toBe(guardCard)
+  expect(within(adibouCard).getByLabelText('Adibou').tagName).toBe('CANVAS')
+  expect(within(guardCard).getByText('Rang')).toBeTruthy()
+  expect(within(guardCard).getByTitle('À distance')).toBeTruthy()
+
+  const updatedPicture = within(guardCard).getByAltText('Guard')
+
+  expect(updatedPicture).toBe(picture)
+
+  failImage(updatedPicture)
+
+  const fallback = await within(guardCard).findByLabelText('Guard')
+
+  expect(updatedPicture.isConnected).toBe(false)
+  expect(fallback.tagName).toBe('CANVAS')
 })
 
 it('keeps the army panel and restores focus after the engine confirms a move', async () => {

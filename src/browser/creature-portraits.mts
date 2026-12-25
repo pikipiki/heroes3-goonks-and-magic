@@ -1,5 +1,7 @@
 import { creatureIcons, renewCreatureIcons } from './engine/engine-pictures.mjs'
 import { hdCreaturePortrait, paintHDCreature } from './goonk-hd-portraits.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 
 interface PortraitUnit {
   readonly id?: number
@@ -33,12 +35,49 @@ const watchedRoots = new WeakMap<ParentNode, WatchedRoot>()
 const portraitSizes = new WeakMap<Element, number>()
 let resizeObserver: ResizeObserver | undefined
 
-export function creaturePortrait(unit: PortraitUnit) {
-  const creatureId = Number(unit.id)
-  const key = String(unit.key || '').replace(/[^a-z0-9:_.-]/gi, '')
-  const name = String(unit.name || 'Creature').replace(/[&<>"']/g, '')
+export function creaturePortraitKey(unit: PortraitUnit): string {
+  return String(unit.key || '').replace(/[^a-z0-9:_.-]/gi, '')
+}
 
-  return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${key}" role="img" aria-label="${name}"></canvas>`
+export function creaturePortraitLabel(unit: PortraitUnit): string {
+  const name =
+    unit.name || readMessage('creaturePortrait.fallback', getLanguage())
+
+  return String(name).replace(/[&<>"']/g, '')
+}
+
+export function creaturePortrait(unit: PortraitUnit): string {
+  const creatureId = Number(unit.id)
+  const portraitName = creaturePortraitLabel(unit)
+  const assetKey = creaturePortraitKey(unit)
+
+  return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${assetKey}" role="img" aria-label="${portraitName}"></canvas>`
+}
+
+export function createCreaturePortraitNode(
+  unit: PortraitUnit & { readonly name: string },
+  source?: string,
+): HTMLImageElement | HTMLCanvasElement {
+  const creatureId = String(Number(unit.id))
+  if (source) {
+    const picture = document.createElement('img')
+    picture.dataset['nativePortrait'] = creatureId
+    picture.src = source
+    picture.alt = unit.name
+
+    return picture
+  }
+
+  const canvas = document.createElement('canvas')
+  canvas.className = 'unit-portrait'
+  canvas.width = atlasCell
+  canvas.height = atlasCell
+  canvas.dataset['creaturePortrait'] = creatureId
+  canvas.dataset['creatureKey'] = creaturePortraitKey(unit)
+  canvas.setAttribute('role', 'img')
+  canvas.setAttribute('aria-label', creaturePortraitLabel(unit))
+
+  return canvas
 }
 
 function watchRoot(root: ParentNode) {
@@ -137,7 +176,7 @@ function atlasArtwork(creatureId: number): Artwork | null {
   }
 }
 
-function paintPortrait(canvas: PortraitCanvas) {
+export function paintCreaturePortrait(canvas: PortraitCanvas): void {
   const creatureId = Number(canvas.dataset['creaturePortrait'])
   const artwork = detailedArtwork(canvas) ?? atlasArtwork(creatureId)
   if (!artwork) return
@@ -168,7 +207,7 @@ function paintPortrait(canvas: PortraitCanvas) {
 }
 
 export function paintCreaturePortraits(root: ParentNode) {
-  for (const canvas of portraitCanvases(root)) paintPortrait(canvas)
+  for (const canvas of portraitCanvases(root)) paintCreaturePortrait(canvas)
 }
 
 if (typeof window !== 'undefined') {

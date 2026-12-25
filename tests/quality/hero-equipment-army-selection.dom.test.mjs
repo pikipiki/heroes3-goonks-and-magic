@@ -40,6 +40,9 @@ it('mounts split controls only while enabled and keeps keyboard focus on the tog
 
   expect(document.activeElement).toBe(splitToggle())
   expect(quantity().value).toBe('5')
+  expect(quantity().min).toBe('1')
+  expect(quantity().max).toBe('9')
+  expect(quantity().getAttribute('data-mui-field')).toBe('text')
 
   await press('Increase quantity')
 
@@ -170,6 +173,11 @@ it('keeps focus and clears the French controls when a selected troop disappears'
   expect(inspect.disabled).toBe(true)
   expect(splitToggle().disabled).toBe(true)
   expect(button('Gérer la troupe').disabled).toBe(true)
+
+  equipment.update(armyState([{ ...pikemen, count: 9 }, single]))
+
+  expect(document.activeElement).toBe(slot)
+  expect(button('Pikeman × 9')).toBe(slot)
 
   await userEvent.click(inspect)
 

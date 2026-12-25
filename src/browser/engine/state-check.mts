@@ -17,6 +17,7 @@ import { safeParse } from './schema.mjs'
 import { spellbookSchema } from './spellbook-schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
+import { troopDeploymentSchema } from './troop-deployment-schema.mjs'
 import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
 import type { BattleReport } from './battle-result-schema.mjs'
 import type { BlacksmithState } from './blacksmith-schema.mjs'
@@ -36,6 +37,7 @@ import type { SchemaOf } from './schema.mjs'
 import type { SpellbookState } from './spellbook-schema.mjs'
 import type { TavernState } from './tavern-schema.mjs'
 import type { ThievesGuildState } from './thieves-guild-schema.mjs'
+import type { TroopDeploymentPayload } from './troop-deployment-schema.mjs'
 import type { WeeklyRecruitsState } from './weekly-recruits-schema.mjs'
 
 interface Issue {
@@ -149,4 +151,14 @@ export function readRecruitmentHall(
   state: unknown,
 ): RecruitmentHallState | null {
   return readScreen(recruitmentHallSchema, state)
+}
+
+export function readTroopDeployment(
+  state: unknown,
+): TroopDeploymentPayload | null {
+  if (state === undefined || state === null) {
+    return null
+  }
+
+  return readScreen(troopDeploymentSchema, state)
 }

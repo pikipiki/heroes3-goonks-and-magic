@@ -1,6 +1,6 @@
 import { artifactSetsMarkup } from './advanced-classes-details.mjs'
 import { renderHenchmanSheet } from './henchman-sheet.mjs'
-import { armyDockMarkup, armyMarkup } from './hero-army-markup.mjs'
+import { armyDockMarkup } from './hero-army-markup.mjs'
 import {
   artifactMarkup,
   backpackMarkup,
@@ -107,7 +107,7 @@ function contentMarkup(session, portrait) {
       canAct,
       pending: !!henchmanPending,
     })
-  if (tab === 'army') return armyMarkup(session, portrait)
+  if (tab === 'army') return ''
   if (tab === 'skills') return skillsMarkup(hero, state.turn)
   return tab === 'backpack' ? backpackMarkup(session) : wornMarkup(session)
 }

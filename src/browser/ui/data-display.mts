@@ -1,6 +1,9 @@
+import { getLanguage } from '../locale-state.mjs'
 import { resourcePrices } from '../resource-prices.mjs'
-import type { AssetLocation } from '../resources.mjs'
+import { readMessage } from './mui-runtime.mjs'
 import { escapeUI, uiText } from './primitives.mjs'
+import type { AssetLocation } from '../resources.mjs'
+import type { CreatureStatRow } from './data-display.types.mjs'
 
 export interface ResourceCostOptions {
   readonly values: unknown
@@ -91,51 +94,44 @@ export function chipMarkup({ label, tone = '' }: ChipOptions) {
 const compactStatLabel = (label: string, short: string) =>
   `<span class="ui-stat-full">${escapeUI(label)}</span><abbr class="ui-stat-short" title="${escapeUI(label)}">${escapeUI(short)}</abbr>`
 
-export function creatureStatsMarkup(
-  unit: CreatureStatsUnit,
-  { fields = null, compact = false, className = '' }: CreatureStatsOptions = {},
-) {
-  const rows: (readonly [
-    key: string,
-    name: string,
-    short: string | null,
-    value: unknown,
-  ])[] = [
+export function creatureStatRows(unit: CreatureStatsUnit): CreatureStatRow[] {
+  const language = getLanguage()
+  const rows: CreatureStatRow[] = [
     [
       'attack',
-      uiText('Attack', 'Attaque'),
-      uiText('ATK', 'ATQ'),
+      readMessage('creatureStat.attack', language),
+      readMessage('creatureStat.attackShort', language),
       unit.attack ?? 0,
     ],
     [
       'defense',
-      uiText('Defense', 'Défense'),
-      uiText('DEF', 'DÉF'),
+      readMessage('creatureStat.defense', language),
+      readMessage('creatureStat.defenseShort', language),
       unit.defense ?? 0,
     ],
     [
       'damage',
-      uiText('Damage', 'Dégâts'),
-      uiText('DMG', 'DGT'),
+      readMessage('creatureStat.damage', language),
+      readMessage('creatureStat.damageShort', language),
       `${unit.damageMin ?? 0}–${unit.damageMax ?? 0}`,
     ],
     [
       'health',
-      uiText('Health', 'Points de vie'),
-      uiText('HP', 'PV'),
+      readMessage('creatureStat.health', language),
+      readMessage('creatureStat.healthShort', language),
       unit.health ?? 0,
     ],
     [
       'speed',
-      uiText('Speed', 'Vitesse'),
-      uiText('SPD', 'VIT'),
+      readMessage('creatureStat.speed', language),
+      readMessage('creatureStat.speedShort', language),
       unit.speed ?? 0,
     ],
   ]
   if (Number.isInteger(unit.experienceRank)) {
     rows.push([
       'experienceRank',
-      uiText('Rank', 'Rang'),
+      readMessage('creatureStat.rank', language),
       null,
       unit.experienceRank,
     ])
@@ -144,26 +140,35 @@ export function creatureStatsMarkup(
   if (unit.inCombat) {
     rows.push([
       'currentHealth',
-      uiText('Current HP', 'PV actuels'),
-      uiText('HP now', 'PV act.'),
+      readMessage('creatureStat.currentHealth', language),
+      readMessage('creatureStat.currentHealthShort', language),
       `${unit.currentHealth ?? unit.health}/${unit.health}`,
     ])
     if (unit.shooter) {
       rows.push([
         'remainingShots',
-        uiText('Shots left', 'Tirs restants'),
-        uiText('Shots', 'TIRS'),
+        readMessage('creatureStat.shotsLeft', language),
+        readMessage('creatureStat.shotsLeftShort', language),
         unit.remainingShots ?? 0,
       ])
     }
 
     rows.push([
       'remainingRetaliations',
-      uiText('Retaliations', 'Ripostes'),
-      uiText('RET', 'RIP'),
+      readMessage('creatureStat.retaliations', language),
+      readMessage('creatureStat.retaliationsShort', language),
       unit.remainingRetaliations ?? 0,
     ])
   }
+
+  return rows
+}
+
+export function creatureStatsMarkup(
+  unit: CreatureStatsUnit,
+  { fields = null, compact = false, className = '' }: CreatureStatsOptions = {},
+): string {
+  const rows = creatureStatRows(unit)
 
   return `<dl class="creature-stats ${escapeUI(className)}" data-ui-creature-stats ${compact ? 'data-compact="true"' : ''}>${rows
     .filter(([key]) => !fields || fields.includes(key))

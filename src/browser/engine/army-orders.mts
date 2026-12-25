@@ -1,4 +1,5 @@
-import { orderCodes } from './order-codes.mjs'
+import { flagOf, orderCodes } from './order-codes.mjs'
+import type { DeployTroopOrder } from './army-orders.types.mjs'
 import type { SendOrder } from './order-codes.mjs'
 
 export interface TroopPlace {
@@ -10,6 +11,13 @@ export interface ExchangeMove {
   readonly side: number
   readonly slot: number
   readonly targetSlot: number
+}
+
+function deployTroop(
+  send: SendOrder,
+  { heroId, slot, count, direction, takeBack }: DeployTroopOrder,
+): void {
+  send(orderCodes.deployTroop, heroId, slot, count, direction, flagOf(takeBack))
 }
 
 export const armyOrders = Object.freeze({
@@ -43,6 +51,7 @@ export const armyOrders = Object.freeze({
     unitId: number,
     count: number,
   ) => send(orderCodes.dismissTroop, armyId, slot, unitId, count),
+  deployTroop,
   quoteUpgrade: (send: SendOrder, armyId: number) =>
     send(orderCodes.quoteArmyUpgrade, armyId),
   upgradeArmy: (send: SendOrder, armyId: number, quote: number) =>

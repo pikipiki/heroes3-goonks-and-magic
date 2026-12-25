@@ -10,8 +10,6 @@ import {
   destinationOf,
   heroOf,
 } from './hero-sheet-data.mjs'
-import type { HeroSession, HeroState } from './hero-sheet-data.mjs'
-import type { HeroPortrait } from './hero-sheet-markup.mjs'
 import { required } from './required-value.mjs'
 import { createTroopDeployment } from './troop-deployment.mjs'
 import { createTroopEquipment } from './troop-equipment.mjs'
@@ -19,6 +17,9 @@ import {
   createPanelMount,
   useScreenComponents,
 } from './ui/material-components.mjs'
+import type { TroopPortraitSource } from './hero-army-view.types.mjs'
+import type { HeroSession, HeroState } from './hero-sheet-data.mjs'
+import type { HeroPortrait } from './hero-sheet-markup.mjs'
 
 export { paintArtifactIcons } from './artifact-icons.mjs'
 export { armySlotMarkup } from './hero-army-markup.mjs'
@@ -29,6 +30,7 @@ interface HeroEquipmentOptions {
   readonly command: (action: number, ...values: number[]) => void
   readonly onViewChange?: () => void
   readonly portrait?: HeroPortrait
+  readonly portraitSource?: TroopPortraitSource
   readonly notify?: (message: string) => void
   readonly onManage?: (army: number, slot: number) => void
   readonly onUpgradeAll?: (army: number) => void
@@ -146,12 +148,18 @@ function createHeroSheet(
   session: HeroSession,
   troopEquipment: ReturnType<typeof createTroopEquipment>,
 ) {
-  const { command, onViewChange, portrait, root } = options
+  const { command, onViewChange, portrait, portraitSource, root } = options
   const swapReturn = createArtifactSwapReturn(command)
   const panel = createPanel()
   const play = required(root.querySelector('.mobile-play'), 'game area')
   const mount = createPanelMount(panel, play)
-  const view = createHeroView({ panel, mount, session, portrait })
+  const view = createHeroView({
+    panel,
+    mount,
+    session,
+    portrait,
+    portraitSource,
+  })
   const { render } = view
   let signature = ''
   let classic = false
@@ -220,11 +228,19 @@ export function createHeroEquipment({
   command,
   onViewChange = () => {},
   portrait = () => '',
+  portraitSource = () => undefined,
   notify = () => {},
   onManage = () => {},
   onUpgradeAll = () => {},
 }: HeroEquipmentOptions) {
-  const callbacks = { onViewChange, portrait, notify, onManage, onUpgradeAll }
+  const callbacks = {
+    onViewChange,
+    portrait,
+    portraitSource,
+    notify,
+    onManage,
+    onUpgradeAll,
+  }
   const options = { root, command, ...callbacks }
   const session = createHeroSession()
   const troopEquipment = createTroopEquipment({ root, command })
