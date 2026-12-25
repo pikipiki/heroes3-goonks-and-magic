@@ -18,7 +18,7 @@ import { creatureStatRows } from './ui/data-display.mjs'
 import {
   readMessage,
   showHeroArmyDock,
-  showHeroArmySlots,
+  showHeroArmyPanel,
   updateScreen,
 } from './ui/mui-runtime.mjs'
 import type {
@@ -29,6 +29,7 @@ import type {
 import type { TroopUnit } from './hero-sheet-data.mjs'
 import type { CreatureStatRow } from './ui/data-display.types.mjs'
 import type { HeroArmyDockState } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
+import type { HeroArmyPanelState } from '../components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type {
   HeroArmyPortrait,
   HeroArmyPortraitCanvas,
@@ -37,7 +38,7 @@ import type {
   HeroArmyStat,
 } from '../components/hero/HeroArmySlot/HeroArmySlot.types'
 
-const ARMY_SLOTS = '.hero-army-slots'
+const ARMY_PANEL = '.hero-army-panel'
 const SPLIT_EDITOR = '.hero-army-split-amount'
 
 export const partOf = <Kind extends Element = HTMLElement>(
@@ -120,8 +121,8 @@ function describeSlot(
 }
 
 export function createArmyView(options: ArmyViewOptions) {
-  const { dockActions, mount, panel, session } = options
-  const slotSource = createStateStore<readonly HeroArmySlotProps[]>([])
+  const { dockActions, mount, onUpgradeAll, panel, session } = options
+  const panelSource = createStateStore(readPanel())
   const dockSource = createStateStore(
     describeHeroArmyDock(session, null, false, 0),
   )
@@ -130,18 +131,21 @@ export function createArmyView(options: ArmyViewOptions) {
 
   const heroKey = () => heroOf(session).id ?? heroOf(session).name
 
-  function readSlots(): readonly HeroArmySlotProps[] {
-    const emptyLabel = readMessage('heroArmy.slot.empty', getLanguage())
-
-    return troopsOf(session).map((troop, slot) =>
+  function readPanel(): HeroArmyPanelState {
+    const language = getLanguage()
+    const emptyLabel = readMessage('heroArmy.slot.empty', language)
+    const upgradeLabel = readMessage('heroArmy.upgradeAll', language)
+    const upgradeDisabled = cannotUpgrade(session)
+    const slots = troopsOf(session).map((troop, slot) =>
       describeSlot(options, troop, slot, emptyLabel),
     )
+
+    return { slots, upgradeLabel, upgradeDisabled }
   }
 
-  function mountSlots(): void {
-    const host = partOf(panel, ARMY_SLOTS)
-    slotSource.publish(readSlots())
-    showHeroArmySlots(host, { state: slotSource })
+  function mountPanel(grid: Element): void {
+    panelSource.publish(readPanel())
+    showHeroArmyPanel(grid, { state: panelSource, onUpgradeAll })
     drawn = {
       heroKey: heroKey(),
       french: isFrench(),
@@ -181,10 +185,10 @@ export function createArmyView(options: ArmyViewOptions) {
     drewAnotherHero: () => drawn?.heroKey !== heroKey(),
     editsSplit,
     mountDock,
-    mountSlots,
+    mountPanel,
     refreshDock,
     patch(selected: TroopUnit | null) {
-      const container = panel.querySelector(ARMY_SLOTS)
+      const container = panel.querySelector(ARMY_PANEL)
       if (
         !container ||
         !drawn ||
@@ -194,14 +198,12 @@ export function createArmyView(options: ArmyViewOptions) {
       )
         return false
 
-      const slots = readSlots()
+      const armyPanel = readPanel()
       const dock = readDock(selected)
       updateScreen(() => {
-        slotSource.publish(slots)
+        panelSource.publish(armyPanel)
         dockSource.publish(dock)
       })
-      partOf<HTMLButtonElement>(panel, '[data-hero-upgrade-all]').disabled =
-        cannotUpgrade(session)
 
       return true
     },

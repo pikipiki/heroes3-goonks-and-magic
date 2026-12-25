@@ -11,6 +11,7 @@ import {
   clearSelection,
   createHeroSession,
   destinationOf,
+  heroArmyOf,
   heroOf,
 } from './hero-sheet-data.mjs'
 import { required } from './required-value.mjs'
@@ -137,6 +138,20 @@ const signatureOf = ({
   turn,
 }: HeroState) => JSON.stringify([heroWindow, turn, armies, troopDeployment])
 
+function createUpgradeAction(
+  session: HeroSession,
+  onUpgradeAll: (army: number) => void,
+): () => void {
+  function upgradeArmy(): void {
+    const troops = heroArmyOf(session)
+    if (troops) {
+      onUpgradeAll(troops.id)
+    }
+  }
+
+  return upgradeArmy
+}
+
 function createHeroSheet(
   options: Required<HeroEquipmentOptions>,
   session: HeroSession,
@@ -166,6 +181,7 @@ function createHeroSheet(
     options.onManage,
     troopEquipment,
   )
+  const upgradeArmy = createUpgradeAction(session, options.onUpgradeAll)
   const view = createHeroView({
     panel,
     mount,
@@ -173,6 +189,7 @@ function createHeroSheet(
     portrait,
     portraitSource,
     dockActions,
+    onUpgradeAll: upgradeArmy,
   })
 
   function markView() {
