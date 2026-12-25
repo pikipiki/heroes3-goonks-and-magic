@@ -51,7 +51,7 @@ it('refuses a missing file, an unknown test and a journey outside the CI', () =>
 
   const missing = 'work/browser-tests/absent-e2e.mjs'
   const orphan = 'work/browser-tests/shipyard-native-e2e.mjs'
-  const test = 'tests/quality/marketplace.dom.test.mjs'
+  const test = 'tests/quality/marketplace.dom.test.mts'
 
   expect(replace({ file: missing })).toContain(`${missing} does not exist`)
   expect(replace({ file: orphan })).toContain(
@@ -129,7 +129,7 @@ it('follows package scripts and Vitest filters to the called files', () => {
 
   expect(lifecycle('work/browser-tests/modal-boundary-e2e.mjs')).toBe(true)
   expect(lifecycle('tests/quality/ui-panel-mount.dom.test.mjs')).toBe(true)
-  expect(lifecycle('tests/quality/marketplace.dom.test.mjs')).toBe(false)
+  expect(lifecycle('tests/quality/marketplace.dom.test.mts')).toBe(false)
   expect(lifecycle('tests/autosave.test.mjs')).toBe(false)
 })
 

@@ -155,8 +155,6 @@ export const screenContracts: readonly ScreenContract[] = [
     railHeader: true,
     header: ':scope>.market-header',
     dock: '.market-view-actions',
-    close: '[data-market=close]',
-    extraActions: '[data-market=trade]',
   },
   {
     selector: '.hero-equipment-page',

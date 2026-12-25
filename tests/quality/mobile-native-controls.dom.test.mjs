@@ -3,6 +3,7 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { marketFrame } from './market-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { gameNavigation, playerControls } from './mobile-user-fixtures.mjs'
 
@@ -269,7 +270,7 @@ it('toggles the English landscape battle camera without issuing a battle order',
 
 it('returns from the classic marketplace to the English mobile controls', async () => {
   localeSession.language = 'en'
-  sendState({ mode: 'market', turn: true }, environment)
+  sendState(marketFrame(), environment)
 
   const command = environment.runtime._vcmiMobileCommand
   const marketplace = marketPage()

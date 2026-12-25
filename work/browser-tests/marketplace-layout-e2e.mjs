@@ -31,7 +31,12 @@ const market = {
   turn: true,
   day: 8,
   resources: [9999, 9999, 9999, 9999, 9999, 9999, 9999999, 9999],
-  resourceTypes: [{}, {}, {}, {}, {}, {}, {}, mithril],
+  resourceTypes: [
+    ...['wood', 'mercury', 'ore', 'sulfur', 'crystal', 'gems', 'gold'].map(
+      (key, index) => ({ id: index, key, scope: 'core', name: key }),
+    ),
+    mithril,
+  ],
   marketQuotes: [
     [0, 1, 10, 1],
     [6, 5, 5000, 1],
@@ -71,7 +76,7 @@ function marketControls(page, words) {
   return {
     dialog,
     offer: (name) =>
-      side(words.give).getByRole('button', { name: new RegExp(`^${name} · `) }),
+      side(words.give).getByRole('button', { name: new RegExp(`^${name} `) }),
     request: (name) =>
       side(words.receive).getByRole('button', { name, exact: true }),
     button: (name) => dialog.getByRole('button', { name, exact: true }),
@@ -99,16 +104,20 @@ async function checkOffer(controls, words, name, message) {
   )
 }
 
+function followsViewport(controls, size) {
+  return eventually(
+    () => controls.dialog.boundingBox(),
+    (box) => box.x + box.width <= size.width && box.height <= size.height,
+    'The marketplace follows the viewport',
+  )
+}
+
 async function checkLayout(page, words, size) {
   const controls = marketControls(page, words)
   const message = JSON.stringify(size)
   await page.setViewportSize(size)
   const frame = { x: 0, y: 0, ...size }
-  await eventually(
-    () => controls.dialog.boundingBox(),
-    (box) => box.x + box.width <= size.width && box.height <= size.height,
-    'The marketplace follows the viewport',
-  )
+  await followsViewport(controls, size)
   if (size.width < size.height) {
     const kingdom = await visibleBox(
       page.getByRole('list', { name: words.kingdom }),
@@ -129,6 +138,7 @@ async function checkLayout(page, words, size) {
 
 async function checkSummaryFit(page, controls, size, resources) {
   await page.setViewportSize(size)
+  await followsViewport(controls, size)
   const summary = await visibleBox(controls.summary, 'The summary is shown')
   assertInside(summary, { x: 0, y: 0, ...size }, 'The summary fits the screen')
   const parts = []

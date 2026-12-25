@@ -1905,6 +1905,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/market-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-actions.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/order-codes.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -2511,39 +2517,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/market-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-actions.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/market-exchange.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/marketplace.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/market-labels.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/marketplace.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/market-loan-bank.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/market-loan-bank.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/market-total.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/marketplace.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/market-view.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "evidence": "tests/quality/marketplace.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/marketplace.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/marketplace.dom.test.mjs",
+    "evidence": "tests/quality/marketplace.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4267,6 +4255,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/market/ExchangeContainer/ExchangeContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/market/LoanBankContainer/LoanBankContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/market/MarketContainer/MarketContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/menu/BattleSettingsContainer/BattleSettingsContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/GameMenuPage/GameMenuPage.test.tsx",
@@ -4518,6 +4524,17 @@
   "src/pages/MageGuildPage/MageGuildPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MageGuildPage/MageGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/MarketPage/MarketPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/MarketPage/MarketPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4779,6 +4796,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/loanBankView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/loanBankView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/loanBankView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/utils/lobbyMessage.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4809,6 +4837,17 @@
   "src/utils/mageGuildView.ts": {
     "control": "vitest",
     "evidence": "src/utils/mageGuildView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/marketView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/marketView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/marketView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6148,12 +6187,22 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/market-loan-bank.dom.test.mjs": {
+  "tests/quality/market-actions.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/marketplace.dom.test.mjs": {
+  "tests/quality/market-fixtures.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/market-loan-bank.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/marketplace.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8871,6 +8920,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/market-schema.mjs": {
+    "evidence": "src/browser/engine/market-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/order-codes.mjs": {
     "evidence": "src/browser/engine/order-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9376,28 +9430,13 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/market-actions.mjs": {
+    "evidence": "src/browser/market-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/market-exchange.mjs": {
     "evidence": "src/browser/market-exchange.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/market-labels.mjs": {
-    "evidence": "src/browser/market-labels.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/market-loan-bank.mjs": {
-    "evidence": "src/browser/market-loan-bank.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/market-total.mjs": {
-    "evidence": "src/browser/market-total.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/market-view.mjs": {
-    "evidence": "src/browser/market-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

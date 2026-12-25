@@ -4,6 +4,7 @@ import { HomePage } from './pages/HomePage/HomePage'
 import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
+import { MarketPage } from './pages/MarketPage/MarketPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { renderScreen } from './ui/runtime.mjs'
@@ -12,6 +13,7 @@ import type { GameMenuServices } from './browser/game-menu-screen.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
 import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
+import type { MarketServices } from './browser/marketplace.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 
@@ -52,6 +54,10 @@ export function showMageGuild(
   services: MageGuildServices,
 ): void {
   renderScreen(host, <MageGuildPage services={services} />)
+}
+
+export function showMarket(host: Element, services: MarketServices): void {
+  renderScreen(host, <MarketPage services={services} />)
 }
 
 export function showThievesGuild(

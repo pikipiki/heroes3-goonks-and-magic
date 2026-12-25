@@ -20,7 +20,6 @@
   "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": 2,
   "tests/quality/hosted-turn-notifications-fixtures.mjs": 2,
   "tests/quality/hosted-turn-notifications-views.dom.test.mjs": 1,
-  "tests/quality/market-loan-bank.dom.test.mjs": 1,
   "tests/quality/mobile-and-battle-controls.dom.test.mjs": 6,
   "tests/quality/mobile-army-and-exchange.dom.test.mjs": 1,
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": 6,

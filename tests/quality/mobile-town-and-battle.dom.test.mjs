@@ -1,6 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
+import { marketFrame } from './market-fixtures.mts'
 import {
   closeGame,
   openGame,
@@ -139,7 +140,7 @@ it('handles recruitment, online lobby and dialog controls', async () => {
 
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(79, 2, 0, 0, 0, 0)
 
-  sendState({ mode: 'market' }, env)
+  sendState(marketFrame(), env)
   pressStaleButton(root, 'market-back')
 
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(74, 0, 0, 0, 0, 0)

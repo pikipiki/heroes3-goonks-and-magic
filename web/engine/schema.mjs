@@ -10,4 +10,5 @@ export {
   record,
   safeParse,
   string,
+  tuple,
 } from './schema-runtime.mjs'

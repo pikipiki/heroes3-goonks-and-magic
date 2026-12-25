@@ -3,6 +3,7 @@ import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
+import { marketSchema } from './market-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
@@ -10,6 +11,7 @@ import type { CampaignCatalogueState } from './campaign-schema.mjs'
 import type { GameMenuState } from './game-menu-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { MageGuildState } from './mage-guild-schema.mjs'
+import type { MarketState } from './market-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
 import type { ThievesGuildState } from './thieves-guild-schema.mjs'
@@ -71,6 +73,10 @@ export function readGameMenu(state: unknown): GameMenuState | null {
 
 export function readMageGuild(state: unknown): MageGuildState | null {
   return readScreen(mageGuildSchema, state)
+}
+
+export function readMarket(state: unknown): MarketState | null {
+  return readScreen(marketSchema, state)
 }
 
 export function readThievesGuild(state: unknown): ThievesGuildState | null {

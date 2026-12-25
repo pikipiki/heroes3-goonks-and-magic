@@ -3,6 +3,7 @@ import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
+import { marketSchema } from './market-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
@@ -41,6 +42,9 @@ export function readGameMenu(state) {
 }
 export function readMageGuild(state) {
   return readScreen(mageGuildSchema, state)
+}
+export function readMarket(state) {
+  return readScreen(marketSchema, state)
 }
 export function readThievesGuild(state) {
   return readScreen(thievesGuildSchema, state)

@@ -171,7 +171,11 @@ const exchangeScreens = [
     name: 'market',
     title: 'Marché',
     kingdom: true,
-    state: { mode: 'market', marketQuotes: [[0, 1, 1, 1]] },
+    state: {
+      mode: 'market',
+      resourceTypes: [],
+      marketQuotes: [[0, 1, 1, 1]],
+    },
     right: [
       ...buttons(
         'Classique',

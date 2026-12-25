@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 
 const offers = {
   mode: 'market',
+  turn: true,
+  resourceTypes: [],
   marketQuotes: [[0, 6, 2, 25]],
   resources: [8, 0, 0, 0, 0, 0, 10],
 }

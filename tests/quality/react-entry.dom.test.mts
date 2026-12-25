@@ -9,6 +9,7 @@ import {
   showLaunchStatus,
   showLobby,
   showMageGuild,
+  showMarket,
   showSavedGames,
   showThievesGuild,
 } from '../../src/main.tsx'
@@ -16,6 +17,7 @@ import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
 import { CLOSED_MENU } from '../../web/game-menu-state.mjs'
 import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
+import { createMarketSession } from '../../web/market-actions.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.mjs'
@@ -161,6 +163,23 @@ it('shows the mage guild without its missing picture', async () => {
   failImage(screen.getByAltText(''))
 
   await waitFor(() => expect(screen.queryByAltText('')).toBeNull())
+})
+
+it('shows the market', () => {
+  const { state, actions, sections } = createMarketSession(vi.fn())
+
+  document.body.replaceChildren(menu)
+
+  showMarket(menu, {
+    state,
+    send: vi.fn(),
+    actions,
+    sections,
+    pictureOf: vi.fn(() => ''),
+    showClassic: vi.fn(),
+  })
+
+  expect(screen.getByRole('spinbutton')).toBeTruthy()
 })
 
 it('shows the thieves guild', () => {

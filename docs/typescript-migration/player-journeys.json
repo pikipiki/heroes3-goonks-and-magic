@@ -2901,22 +2901,19 @@
       "area": "Ville",
       "code": [
         "web/marketplace.mjs",
-        "web/market-view.mjs",
-        "web/market-total.mjs",
-        "web/market-labels.mjs",
-        "web/market-exchange.mjs",
-        "web/market-loan-bank.mjs"
+        "web/market-actions.mjs",
+        "web/market-exchange.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/marketplace.dom.test.mjs",
+            "file": "tests/quality/marketplace.dom.test.mts",
             "test": "trades between two resources and confirms when the stock changes"
           },
           {
             "job": "vitest",
-            "file": "tests/quality/market-loan-bank.dom.test.mjs",
+            "file": "tests/quality/market-loan-bank.dom.test.mts",
             "test": "offers loans only in an eligible market and shows the outstanding debt"
           }
         ]
@@ -2925,7 +2922,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/marketplace.dom.test.mjs",
+            "file": "tests/quality/marketplace.dom.test.mts",
             "test": "reports shortages, timeouts and off-turn trades, and uses fallback names"
           }
         ]
@@ -2934,7 +2931,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/marketplace.dom.test.mjs",
+            "file": "tests/quality/marketplace.dom.test.mts",
             "test": "switches to the classic screen, closes and follows the language"
           }
         ]
@@ -2943,7 +2940,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/marketplace.dom.test.mjs",
+            "file": "tests/quality/marketplace.dom.test.mts",
             "test": "validates typed lot counts and keeps a focused field untouched"
           }
         ]

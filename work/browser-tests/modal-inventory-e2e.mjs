@@ -19,7 +19,7 @@ const cases=[
  ['creature','section','creature-presentation','',false,'data-presentation-close'],
  ['hero','section','hero-equipment-page','',false,'data-hero-close'],
  ['hero-exchange','section','hero-exchange-page','',false,'data-exchange-close'],
- ['market','section','market-page','',false,'data-market="close"'],
+ ['market','section','market-page','',false,'class="ui-header-close-control"'],
  ['spellbook','section','mobile-spellbook','',false,'data-close-book'],
  ['mage-guild','section','mobile-mage-guild','',false,'class="ui-header-close-control"'],
  ['town-service','section','town-service','',false,'data-service-back'],
