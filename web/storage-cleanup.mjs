@@ -60,9 +60,6 @@ export function createStorageCleanup() {
     }
   }
   async function clearFiles() {
-    if (state.read().step !== 'confirming') {
-      return
-    }
     change({ step: 'clearing', notice: { kind: 'clearing' } })
     try {
       const bytes = await withStorageMaintenance(

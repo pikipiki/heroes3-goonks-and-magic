@@ -2167,6 +2167,6 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 ## Page de gestion du stockage en React, 25 décembre
 
 - **Delta :** `storage.html` affiche `StoragePage`. La mesure, la confirmation et la suppression sont dans `storage-cleanup.mts`, sans élément de page. Les textes sont dans `fr.json` et `en.json`. `storageGuide` et `storageHelp`, deux textes HTML, sont supprimés.
-- **Tests :** `storage-page.dom.test.mts` remplace deux anciens tests JavaScript. Il ajoute l'avancement, le refus d'un autre onglet et le second essai.
+- **Tests :** `storage-page.dom.test.mts` remplace deux anciens tests JavaScript. Il ajoute l'avancement, le refus d'un autre onglet et le second essai. `react-entry` ouvre aussi les recrues de la semaine et cette page.
 - **Images :** 64 comparaisons avec l'ancienne page, Chromium et WebKit, français et anglais, quatre tailles. Aucun pixel ne change.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts, puis lancer un contrôle complet.

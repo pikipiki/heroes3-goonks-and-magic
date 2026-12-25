@@ -56,6 +56,26 @@ it('waits for the measure before allowing a deletion', () => {
   ).toBeDisabled()
 })
 
+it('opens and closes the help of the browser', async () => {
+  const user = userEvent.setup()
+
+  showPage(MEASURED)
+
+  const help = screen.getByRole('button', {
+    name: 'Where can I remove it in settings?',
+  })
+
+  await user.click(help)
+
+  expect(help).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByRole('link', { name: 'Chrome help' })).toBeInTheDocument()
+
+  await user.click(help)
+
+  expect(help).not.toHaveAttribute('aria-controls')
+  expect(screen.queryByRole('link', { name: 'Chrome help' })).toBeNull()
+})
+
 it('asks before deleting', async () => {
   const user = userEvent.setup()
 

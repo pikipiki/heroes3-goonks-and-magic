@@ -13,8 +13,10 @@ import {
   showMageGuild,
   showMarket,
   showSavedGames,
+  showStorage,
   showTavern,
   showThievesGuild,
+  showWeeklyRecruits,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
@@ -248,4 +250,33 @@ it('shows the hill fort', () => {
   })
 
   expect(screen.getByRole('heading', { name: 'Hill Fort' })).toBeTruthy()
+})
+
+it('shows the weekly recruits', () => {
+  document.body.replaceChildren(menu)
+
+  showWeeklyRecruits(menu, {
+    state: createStateStore({ recruits: {}, daysLeft: 3, townId: undefined }),
+    chooseTown: vi.fn(),
+  })
+
+  expect(screen.getByRole('status')).toBeTruthy()
+})
+
+it('shows the storage page', () => {
+  document.body.replaceChildren(menu)
+
+  showStorage(menu, {
+    state: createStateStore({
+      measure: null,
+      step: 'waiting',
+      canClear: false,
+      cancelled: false,
+      notice: { kind: 'none' },
+    }),
+    actions: { requestClear: vi.fn(), cancel: vi.fn(), clear: vi.fn() },
+    hostname: 'goonk.example',
+  })
+
+  expect(screen.getByText('goonk.example')).toBeTruthy()
 })

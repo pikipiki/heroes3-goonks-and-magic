@@ -117,10 +117,6 @@ export function createStorageCleanup(): StorageCleanup {
   }
 
   async function clearFiles(): Promise<void> {
-    if (state.read().step !== 'confirming') {
-      return
-    }
-
     change({ step: 'clearing', notice: { kind: 'clearing' } })
 
     try {
