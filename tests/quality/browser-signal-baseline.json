@@ -9,8 +9,6 @@
   "tests/quality/creature-advice-dialog.dom.test.mjs": 1,
   "tests/quality/creature-presentation-paint.dom.test.mjs": 2,
   "tests/quality/creature-rank-preview-controls.dom.test.mjs": 1,
-  "tests/quality/game-menu-fixtures.mjs": 2,
-  "tests/quality/game-menu.dom.test.mjs": 4,
   "tests/quality/hero-equipment-tabs.dom.test.mjs": 2,
   "tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs": 1,
   "tests/quality/hero-exchange-advice.dom.test.mjs": 4,

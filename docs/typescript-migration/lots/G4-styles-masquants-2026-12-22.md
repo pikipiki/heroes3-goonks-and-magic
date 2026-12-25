@@ -1936,3 +1936,17 @@ Deuxième étape du menu du jeu en React. L’écran est écrit et testé, mais 
 - **Provisoire :** `cheat-codes.mts` et `map-settings.mts` gardent leurs anciens textes, encore lus par l’ancien menu.
 - **Validations locales :** Vitest complet, 100 % de couverture, 88 stories, 983 tests Node, types et linter.
 - **Reste à faire :** monter l’écran et retirer l’ancien code.
+
+## Menu du jeu en React (25 décembre)
+
+Dernière étape : le menu ouvert pendant une partie passe en entier en React TypeScript et MUI. Huit modules en texte HTML disparaissent.
+
+- **Montage :** `game-menu.mts` crée le bouton ☰ et suit le moteur. `game-menu-screen.mts` ouvre `GameMenuPage`. Les ordres envoyés au moteur sont les mêmes.
+- **Focus :** il revient au bouton ☰ ou à la commande qui a ouvert le menu. Si une commande disparaît sous le focus, il passe au titre.
+- **Fin du toucher :** le menu s’ouvre au lever du doigt, et le clic que le téléphone envoie ensuite tombe sur une commande du menu. `menu-press.mts` l’arrête pendant 0,9 seconde, comme avant. La première version React l’avait oublié : la matrice d’écrans l’a montré, et un test le couvre.
+- **Rendu :** 296 images sur 296 identiques au pixel dans la matrice d’écrans, et 684 sur 688 dans les captures du menu. Les quatre autres ont une ombre qui varie de 2 niveaux sur 255 au plus, invisible.
+- **Fermeture :** le menu s’efface en 225 ms, comme les autres fenêtres React.
+- **Validations locales :** Vitest complet, stories sous les deux navigateurs, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : menu et focus, son et codes, réglages gardés après rechargement, seconde aventure, campagne, sorts, partie en ligne créée, rejointe et reprise.
+- **Parcours des langues :** `language-matrix-e2e` s’arrête sur les titres de campagne en anglais de ses données d’essai, avant ce lot aussi. Sans ce cas, le menu passe dans les deux langues.
+- **Défaut ancien, à traiter à part :** si la guilde des voleurs s’ouvre sous le menu, elle garde le focus du clavier. Le menu reste au-dessus et se ferme au doigt. C’était déjà le cas avant ce lot.
+- **Reste à faire :** les pages des parties en ligne (`hosted-*.mts`) restent un écran à part, encore en HTML, affiché dans le menu. Plusieurs parcours manuels, que la CI ne lance pas, cherchent encore les anciens attributs du menu : `storage-e2e`, `autocombat-views-native-e2e`, `battle-loss-settings-e2e`, `mobile-settings-icons-e2e`, `modal-inventory-e2e`, `rotation-targets-e2e` et `goonk-max-projectiles-native-e2e`.

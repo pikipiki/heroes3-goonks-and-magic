@@ -2,14 +2,7 @@ export const MAP_SETTINGS_KEY = 'heroes-goonk.map-settings'
 
 export type MapSpeed = 0 | 25 | 50 | 100 | 150 | 200
 
-export const MAP_SPEEDS: readonly { value: MapSpeed; label: string }[] = [
-  { value: 200, label: 'Lente' },
-  { value: 150, label: 'Normale' },
-  { value: 100, label: 'Rapide' },
-  { value: 50, label: 'Très rapide' },
-  { value: 25, label: 'Maximum' },
-  { value: 0, label: 'Instantanée' },
-]
+export const MAP_SPEEDS: readonly MapSpeed[] = [200, 150, 100, 50, 25, 0]
 
 export interface MapSettings {
   moveTime: number
@@ -27,7 +20,7 @@ function isFiniteNumber(input: unknown): input is number {
 }
 
 function isMapSpeed(input: unknown): input is number {
-  return MAP_SPEEDS.some((speed) => speed.value === input)
+  return MAP_SPEEDS.some((speed) => speed === input)
 }
 
 function requireSender(send: SendSettings | undefined): SendSettings {
@@ -92,7 +85,7 @@ export function createMapSettings({
         return
 
       const actual: MapSettings = {
-        moveTime: MAP_SPEEDS.some((speed) => speed.value === nativeMoveTime)
+        moveTime: MAP_SPEEDS.some((speed) => speed === nativeMoveTime)
           ? nativeMoveTime
           : 150,
         hideEnemyMoves: nativeEnemyMoveTime < 0,

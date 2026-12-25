@@ -28,6 +28,20 @@ window.addEventListener('goonk-state',({detail})=>{
 },true);
 `
 
+const gameMenuTitles =
+  /^(?:Héros Goonk|Heroes Goonk|Réglages|Settings|Codes de triche|Cheat codes|Stockage du jeu|Game storage|Aide au stockage|Storage help|Nouvelle partie|New game|Multijoueur sur serveur dédié|Multiplayer on a dedicated server)$/u
+
+export async function closeGameMenu(page) {
+  const menu = page.getByRole('dialog', { name: gameMenuTitles })
+
+  if (await menu.count()) {
+    await menu
+      .getByRole('button', { name: /^(?:Fermer|Close)$/u })
+      .press('Enter')
+    await menu.waitFor({ state: 'detached' })
+  }
+}
+
 export function fixtureMarkup(desktop) {
   const sheets = styles
     .map((name) => `<link rel=stylesheet href=/web/${name}.css>`)

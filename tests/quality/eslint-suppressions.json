@@ -3096,7 +3096,7 @@
   },
   "tests/quality/touch-interactions.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 21
+      "count": 10
     }
   },
   "tests/quality/visual/inspect.mjs": {
@@ -5939,7 +5939,7 @@
       "count": 25
     },
     "playwright/no-raw-locators": {
-      "count": 61
+      "count": 60
     }
   },
   "work/browser-tests/material-select-e2e.mjs": {

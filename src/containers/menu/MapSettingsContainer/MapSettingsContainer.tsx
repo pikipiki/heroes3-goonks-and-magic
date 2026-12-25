@@ -45,7 +45,7 @@ export function MapSettingsContainer({
       <MenuSelect
         className="map-speed-label"
         label={translate('mapSettings.speed')}
-        choices={MAP_SPEEDS.map(({ value: speed }) => ({
+        choices={MAP_SPEEDS.map((speed) => ({
           value: String(speed),
           label: translate(`mapSettings.speed.${speed}`),
         }))}

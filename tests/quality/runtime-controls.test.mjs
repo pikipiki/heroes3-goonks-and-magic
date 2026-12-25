@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
-import {cheatCodes, cheatObstacle, unavailableReason} from '../../web/cheat-codes.mjs';
+import {cheatCodes, cheatObstacle} from '../../web/cheat-codes.mjs';
 import {requestHostedMatch} from '../../web/hosted-match-request.mjs';
 import {createActionFeedback} from '../../web/action-feedback.mjs';
 import {controlNetworkLimits, reachLimit} from './network-limit-fixture.mjs';
@@ -16,7 +16,8 @@ afterEach(() => {
 });
 
 describe('cheat-codes', () => {
-  it('names what blocks each cheat', () => {
+  it('explains why cheats are unavailable and allows valid player, hero, and town targets', () => {
+    expect(cheatCodes).toHaveLength(8);
     expect(cheatObstacle(cheatCodes[0], {})).toBe('notReady');
     expect(cheatObstacle(cheatCodes[0], {cheatReady: true, cheatsAllowed: false})).toBe('disabled');
     expect(cheatObstacle(cheatCodes[1], {cheatReady: true, cheatsAllowed: true})).toBe('needsHero');
@@ -24,17 +25,6 @@ describe('cheat-codes', () => {
     expect(cheatObstacle(cheatCodes[0], {cheatReady: true, cheatsAllowed: true})).toBeNull();
     expect(cheatObstacle(cheatCodes[1], {cheatReady: true, cheatsAllowed: true, heroName: 'Sandro'})).toBeNull();
     expect(cheatObstacle(cheatCodes[4], {cheatReady: true, cheatsAllowed: true, selectedTownName: 'Goonk'})).toBeNull();
-  });
-
-  it('explains why cheats are unavailable and allows valid player, hero, and town targets', () => {
-    expect(cheatCodes).toHaveLength(8);
-    expect(unavailableReason(cheatCodes[0])).toContain('Disponible pendant ton tour');
-    expect(unavailableReason(cheatCodes[0], {cheatReady: true, cheatsAllowed: false})).toContain('désactivés');
-    expect(unavailableReason(cheatCodes[1], {cheatReady: true, cheatsAllowed: true})).toBe('Sélectionne un héros.');
-    expect(unavailableReason(cheatCodes[4], {cheatReady: true, cheatsAllowed: true})).toBe('Ouvre ou sélectionne une ville.');
-    expect(unavailableReason(cheatCodes[0], {cheatReady: true, cheatsAllowed: true})).toBe('');
-    expect(unavailableReason(cheatCodes[1], {cheatReady: true, cheatsAllowed: true, heroName: 'Sandro'})).toBe('');
-    expect(unavailableReason(cheatCodes[4], {cheatReady: true, cheatsAllowed: true, selectedTownName: 'Goonk'})).toBe('');
   });
 });
 

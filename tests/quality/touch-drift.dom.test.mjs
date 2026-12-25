@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, userEvent } from 'storybook/test'
 import { protectBattleControls } from '../../web/battle-controls.mjs'
-import { protectMenuButtons } from '../../web/menu-press.mjs'
 import { bindPress, protectTouchClicks } from '../../web/mobile-press.mjs'
 
 const place = { left: 10, top: 10, width: 100, height: 48 }
@@ -51,8 +50,6 @@ const ways = {
     button.addEventListener('click', activate)
     protectTouchClicks(root)
   },
-  protectMenuButtons: ({ root, activate }) =>
-    protectMenuButtons(root, activate),
   protectBattleControls: ({ root, button, activate }) => {
     root.className = 'mobile-nav'
     root.dataset.mode = 'battle'
@@ -158,7 +155,7 @@ describe.each(Object.entries(ways))('%s, other target', (name, protect) => {
   )
 })
 
-it.each(['protectTouchClicks', 'protectMenuButtons', 'protectBattleControls'])(
+it.each(['protectTouchClicks', 'protectBattleControls'])(
   '%s never hands the press to the button that takes the place',
   async (name) => {
     const { root, button, activate, pressWhile } = mount(ways[name])

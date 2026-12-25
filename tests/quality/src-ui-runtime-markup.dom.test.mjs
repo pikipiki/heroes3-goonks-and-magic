@@ -49,8 +49,6 @@ it('renders native containers, data widgets, forms, tables and controls through 
   expect(select.options).toHaveLength(1)
 
   const host = document.createElement('div')
-  host.className = 'game-menu-body'
-  host.dataset.view = 'settings'
   document.body.append(host)
 
   renderMarkup(
@@ -58,7 +56,7 @@ it('renders native containers, data widgets, forms, tables and controls through 
     `<!-- comment -->
     <header><h1>Title</h1><h2>Sub</h2><h3>Minor</h3></header>
     <article><p style="--accent:gold;font-size:14px">Copy</p></article>
-    <div class="ui-form-stack"><div class="map-movement-settings">
+    <div class="ui-form-stack"><div>
       <a href="#top">Link</a><br><hr><img src="/a.png" alt="">
       <span data-ui-rating data-value="3" data-max="5"></span>
       <span data-ui-chip>Tag</span>

@@ -46,8 +46,6 @@
   "src/browser/exchange-view.mts": 6,
   "src/browser/faction-hd-portraits-data.mts": 4,
   "src/browser/game-calendar.mts": 7,
-  "src/browser/game-menu-markup.mts": 4,
-  "src/browser/game-menu.mts": 1,
   "src/browser/game-storage.mts": 4,
   "src/browser/goonk-hd-portraits.mts": 2,
   "src/browser/hero-movement.mts": 4,

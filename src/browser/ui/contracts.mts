@@ -75,13 +75,9 @@ export const screenContracts: readonly ScreenContract[] = [
     return: '[data-picker-back]',
   },
   {
-    selector: '#game-menu',
-    name: 'game-menu',
-    modal: true,
+    selector: '.game-menu-body[data-view=hosted-match]',
+    name: 'hosted-match',
     header: ':scope>header',
-    dock: ':scope>.game-menu-return',
-    close: '[data-menu=close]',
-    return: '.game-menu-return [data-menu=back]',
   },
   {
     selector: '.progression-page',
@@ -244,7 +240,7 @@ export const screenContracts: readonly ScreenContract[] = [
     close: '[data-builder-close]',
   },
   {
-    selector: 'dialog:not(.lobby-picker):not(#game-menu)',
+    selector: 'dialog:not(.lobby-picker)',
     name: 'dialog',
     modal: true,
     header: ':scope>header',

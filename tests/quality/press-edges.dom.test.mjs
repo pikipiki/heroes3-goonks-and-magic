@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { screen, userEvent } from 'storybook/test'
 import { protectBattleControls } from '../../web/battle-controls.mjs'
-import { protectMenuButtons } from '../../web/menu-press.mjs'
 import {
   bindPress,
   notifyProtectedKeyboardActivation,
@@ -10,8 +9,6 @@ import {
 import { elementOf, nodeOf } from '../../web/press-target.mjs'
 
 const place = { left: 10, top: 10, width: 200, height: 48 }
-let now = 0
-const clock = () => now
 let root
 let button
 let activate
@@ -32,7 +29,6 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  now += 10_000
   document.body.replaceChildren()
   delete document.elementFromPoint
 })
@@ -48,15 +44,6 @@ async function drag(distance, beforeRelease = () => {}) {
 }
 
 it.each([
-  [12, 1],
-  [13, 0],
-])('a menu press that slides %i px activates %i time', async (slide, count) => {
-  protectMenuButtons(root, activate, { clock })
-  await drag(slide)
-  expect(activate).toHaveBeenCalledTimes(count)
-})
-
-it.each([
   [14, 1],
   [15, 0],
 ])('a map press that slides %i px activates %i time', async (slide, count) => {
@@ -64,37 +51,6 @@ it.each([
   protectTouchClicks(root)
   await drag(slide)
   expect(activate).toHaveBeenCalledTimes(count)
-})
-
-it('a menu press is dropped when the browser takes the finger back', async () => {
-  const listen = vi.spyOn(root, 'addEventListener')
-  protectMenuButtons(root, activate, { clock })
-  const [, loseCapture] = listen.mock.calls.find(
-    ([type]) => type === 'lostpointercapture',
-  )
-  const press = vi.fn(({ pointerId }) => pointerId)
-  window.addEventListener('pointerdown', press, { capture: true, once: true })
-  await drag(0, () => loseCapture({ pointerId: press.mock.results[0].value }))
-  expect(activate).not.toHaveBeenCalled()
-})
-
-it('a menu ignores the click that a slow browser sends after the press', async () => {
-  protectMenuButtons(root, activate, { clock: () => (now += 1000) })
-  await drag(0)
-  expect(activate).toHaveBeenCalledOnce()
-})
-
-it('a press on the text of a menu activates nothing', async () => {
-  const text = document.createElement('p')
-  text.textContent = 'Goonkville'
-  root.append(text)
-  protectMenuButtons(root, activate, { clock })
-  const user = userEvent.setup()
-  await user.pointer({
-    keys: '[TouchA]',
-    target: screen.getByText('Goonkville'),
-  })
-  expect(activate).not.toHaveBeenCalled()
 })
 
 it('a control with its own press is activated once inside the map', async () => {

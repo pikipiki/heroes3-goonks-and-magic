@@ -252,9 +252,9 @@
       "name": "Gérer le stockage du jeu",
       "area": "Démarrage et stockage",
       "code": [
+        "web/menu-storage.mjs",
         "web/storage-page.mjs",
-        "web/game-storage.mjs",
-        "web/menu-storage.mjs"
+        "web/game-storage.mjs"
       ],
       "success": {
         "proof": [
@@ -819,8 +819,6 @@
       "area": "Menu principal et préparation",
       "code": [
         "web/game-menu.mjs",
-        "web/game-menu-actions.mjs",
-        "web/game-menu-pages.mjs",
         "web/game-menu-requests.mjs",
         "web/game-menu-state.mjs"
       ],
@@ -828,8 +826,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu.dom.test.mjs",
-            "test": "sends one request to return to the main menu and waits for native confirmation"
+            "file": "tests/quality/game-menu-transitions.dom.test.mts",
+            "test": "keeps the request to leave the game until the engine confirms it"
           }
         ]
       },
@@ -837,8 +835,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu.dom.test.mjs",
-            "test": "waits for the native command bridge before confirming a return to the main menu"
+            "file": "tests/quality/game-menu-transitions.dom.test.mts",
+            "test": "keeps the new game prompt usable until the engine can receive it"
           }
         ]
       },
@@ -846,8 +844,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-transitions.dom.test.mjs",
-            "test": "returns home when the open menu is toggled from the new game prompt"
+            "file": "tests/quality/game-menu-transitions.dom.test.mts",
+            "test": "returns home when the menu is asked for again"
           }
         ]
       },
@@ -855,8 +853,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-owned-controls.dom.test.mjs",
-            "test": "preserves a pending request to end the game across closing and reopening"
+            "file": "tests/quality/game-menu-transitions.dom.test.mts",
+            "test": "keeps the request to leave the game until the engine confirms it"
           }
         ]
       },
@@ -1084,17 +1082,15 @@
       "area": "Sauvegardes",
       "code": [
         "web/game-menu.mjs",
-        "web/game-menu-actions.mjs",
-        "web/game-menu-messages.mjs",
-        "web/runtime-scheduling.mjs",
-        "web/game-menu-requests.mjs"
+        "web/game-menu-requests.mjs",
+        "web/runtime-scheduling.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-session.dom.test.mjs",
-            "test": "reports a manual save outcome in %s for %j"
+            "file": "tests/quality/game-menu-session.dom.test.mts",
+            "test": "reports a requested save that ended with %j"
           }
         ]
       },
@@ -1282,10 +1278,6 @@
       "area": "Menu du jeu et réglages",
       "code": [
         "web/game-menu.mjs",
-        "web/game-menu-chrome.mjs",
-        "web/game-menu-markup.mjs",
-        "web/game-menu-model.mjs",
-        "web/game-menu-pages.mjs",
         "web/game-menu-navigation.mjs",
         "web/game-menu-screen.mjs",
         "web/game-menu-state.mjs",
@@ -1295,8 +1287,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu.dom.test.mjs",
-            "test": "waits for the mobile shell and restores the opener when the menu closes"
+            "file": "tests/quality/game-menu-transitions.dom.test.mts",
+            "test": "gives the focus back to its opener after the cross and after Escape"
           }
         ]
       },
@@ -1304,8 +1296,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu.dom.test.mjs",
-            "test": "reports when another player is taking a turn and enables the engine bridge in %s"
+            "file": "tests/quality/game-menu.dom.test.mts",
+            "test": "wakes the engine display until the first state and follows the saves"
           }
         ]
       },
@@ -1313,8 +1305,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu.dom.test.mjs",
-            "test": "closes the desktop menu on Escape and restores the opener"
+            "file": "tests/quality/game-menu.dom.test.mts",
+            "test": "keeps the keys of the menu away from the engine"
           }
         ]
       },
@@ -1322,7 +1314,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-owned-controls.dom.test.mjs",
+            "file": "tests/quality/game-menu-transitions.dom.test.mts",
             "test": "moves the focus to the title when a focused command leaves the menu"
           }
         ]
@@ -1340,18 +1332,16 @@
       "name": "Changer la langue",
       "area": "Menu du jeu et réglages",
       "code": [
-        "web/game-menu-settings.mjs",
-        "web/game-menu-storage.mjs",
+        "web/game-menu-requests.mjs",
         "web/i18n.mjs",
-        "web/locale-state.mjs",
-        "web/game-menu-requests.mjs"
+        "web/locale-state.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-settings.dom.test.mjs",
-            "test": "preserves application preferences and translates the save action when language changes"
+            "file": "tests/quality/game-menu-settings.dom.test.mts",
+            "test": "stores the preferences of the player and translates the whole menu"
           }
         ]
       },
@@ -1393,20 +1383,16 @@
       "name": "Couper et rétablir le son",
       "area": "Menu du jeu et réglages",
       "code": [
-        "web/game-menu.mjs",
-        "web/game-menu-actions.mjs",
-        "web/game-menu-settings.mjs",
-        "web/game-menu-messages.mjs",
-        "web/audio-recovery.mjs",
         "web/game-menu-requests.mjs",
-        "web/menu-sound.mjs"
+        "web/menu-sound.mjs",
+        "web/audio-recovery.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-settings.dom.test.mjs",
-            "test": "applies saved mute on initialization and waits for acknowledgement before restoring audio"
+            "file": "tests/quality/game-menu-settings.dom.test.mts",
+            "test": "restores a stored silence and waits for the engine before the sound returns"
           },
           {
             "job": "vitest",
@@ -1419,8 +1405,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-settings.dom.test.mjs",
-            "test": "reports when the browser audio context cannot be recovered"
+            "file": "tests/quality/game-menu-settings.dom.test.mts",
+            "test": "explains a sound that the browser refuses to play"
           }
         ]
       },
@@ -1428,8 +1414,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-transitions.dom.test.mjs",
-            "test": "keeps the mute chosen while the audio resume is still pending"
+            "file": "tests/quality/game-menu-settings.dom.test.mts",
+            "test": "keeps the silence chosen while the sound was still returning"
           }
         ]
       },
@@ -1456,16 +1442,16 @@
       "area": "Menu du jeu et réglages",
       "code": [
         "web/map-settings.mjs",
+        "web/menu-preferences.mjs",
         "web/map-click-preferences.mjs",
-        "web/battle-preferences.mjs",
-        "web/menu-preferences.mjs"
+        "web/battle-preferences.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-settings.dom.test.mjs",
-            "test": "waits for movement settings and sends the selected preferences to the engine"
+            "file": "tests/quality/game-menu-settings.dom.test.mts",
+            "test": "waits for the movement settings and sends the chosen ones"
           },
           {
             "job": "vitest",
@@ -1478,8 +1464,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-settings.dom.test.mjs",
-            "test": "applies movement settings for the session when browser storage is unavailable"
+            "file": "tests/quality/game-menu-settings.dom.test.mts",
+            "test": "applies the movement settings for the session when storage is full"
           }
         ]
       },
@@ -1512,8 +1498,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-session.dom.test.mjs",
-            "test": "updates cheat availability and sends the chosen engine command only when allowed"
+            "file": "tests/quality/game-menu-session.dom.test.mts",
+            "test": "sends the chosen code only when the game allows it"
           }
         ]
       },
@@ -3918,6 +3904,7 @@
       "name": "Rejoindre ou reprendre une partie hébergée",
       "area": "Multijoueur en ligne",
       "code": [
+        "web/menu-hosted-match.mjs",
         "web/hosted-turn-notifications.mjs",
         "web/hosted-seats.mjs",
         "web/hosted-scenario-controls.mjs",
@@ -3937,8 +3924,7 @@
         "web/hosted-delete-dialog.mjs",
         "web/hosted-connection.mjs",
         "web/hosted-claim.mjs",
-        "web/hosted-alerts.mjs",
-        "web/menu-hosted-match.mjs"
+        "web/hosted-alerts.mjs"
       ],
       "success": {
         "proof": [
@@ -4117,8 +4103,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/game-menu-owned-controls.dom.test.mjs",
-            "test": "ignores a notification answer received after the menu closed"
+            "file": "tests/quality/game-menu-session.dom.test.mts",
+            "test": "ignores a notification answer that comes after the menu was closed"
           }
         ]
       },

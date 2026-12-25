@@ -6,14 +6,14 @@ import type { SyncResult } from './asset-cache.mjs'
 import type { DialogRect } from './dialog-state.mjs'
 import type { FortificationPiece } from './battle-siege.mjs'
 import type { TemporaryBoot } from './boot-screen.mjs'
-import type { MenuState } from './game-menu-model.mjs'
+import type { GameMenuState } from './engine/game-menu-schema.mjs'
 import type { HostedOptions } from './hosted-turn-notifications.mjs'
 import type { HillFortCommand } from './hill-fort.mjs'
 import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
 import type { SaveFiles } from './recovery-saves.mjs'
 import type { AssetLocation } from './resources.mjs'
 
-interface NativeWindow extends NativeState, MenuState {
+interface NativeWindow extends NativeState, GameMenuState {
   readonly mode?: string
   readonly day?: number
   readonly sessionState?: number

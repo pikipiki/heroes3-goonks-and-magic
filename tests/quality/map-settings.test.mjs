@@ -12,9 +12,7 @@ afterEach(() => {
 })
 
 it('parses valid JSON or object settings and rejects invalid values', () => {
-  expect(MAP_SPEEDS.map((entry) => entry.value)).toEqual([
-    200, 150, 100, 50, 25, 0,
-  ])
+  expect(MAP_SPEEDS).toEqual([200, 150, 100, 50, 25, 0])
   expect(
     parseMapSettings(JSON.stringify({ moveTime: 50, hideEnemyMoves: true })),
   ).toEqual({ moveTime: 50, hideEnemyMoves: true })
