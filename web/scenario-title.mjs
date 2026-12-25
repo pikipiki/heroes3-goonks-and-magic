@@ -20,10 +20,8 @@ export function savedGameTitle(save) {
     ? `${scenarioTitle(save.scenario)} · ${name}`
     : name || ''
 }
-export function selectionTitle({ mode, customMap }, item, fallback = '') {
+export function selectionTitle({ customMap }, item, fallback = '') {
   if (customMap) return { scenario: '', detail: fallback }
-  if (mode === 'load')
-    return { scenario: savedGameTitle(item ?? { name: fallback }), detail: '' }
   return { scenario: scenarioTitle(item?.name ?? fallback), detail: '' }
 }
 export function writeSelectionTitle(node, { scenario, detail }, suffix = '') {

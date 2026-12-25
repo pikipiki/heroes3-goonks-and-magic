@@ -40,10 +40,13 @@ afterAll(() => {
 })
 
 const saveCard = () => player.button(/(?:Choose save ›|Please wait…)$/u)
-const savedGames = () => within(root).getByRole('combobox', { name: 'Carte' })
 const start = () => player.button('Load game')
-const removeAction = () =>
-  player.findButton('Supprimer la sauvegarde automatique')
+const removeAction = () => player.findButton('Delete autosave')
+
+async function show(state) {
+  sendState(state, environment)
+  await vi.advanceTimersByTimeAsync(0)
+}
 
 async function chooseSave(name) {
   await player.user.click(saveCard())
@@ -54,13 +57,12 @@ async function chooseSave(name) {
 
 it('waits for the selected manual save before enabling a load', async () => {
   const command = environment.runtime._vcmiMobileCommand
-  sendState({ mode: 'load', lobbyReady: true }, environment)
+  await show({ mode: 'load', lobbyReady: true })
   expect(saveCard().disabled).toBe(true)
-  expect(within(savedGames()).queryAllByRole('option')).toHaveLength(0)
   expect(start().disabled).toBe(true)
   expect(removeAction()).toBeNull()
 
-  sendState(list, environment)
+  await show(list)
   expect(saveCard().disabled).toBe(false)
   const removeSave = removeAction()
   expect(removeSave.disabled).toBe(false)
@@ -69,15 +71,12 @@ it('waits for the selected manual save before enabling a load', async () => {
   await chooseSave(/Duel/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(27, manual.index, 0, 0, 0, 0)
   expect(removeSave.isConnected).toBe(false)
-  sendState(list, environment)
+  await show(list)
   expect(removeAction()).toBeNull()
-  expect(savedGames().textContent).toBe('Duel')
+  expect(saveCard().textContent).toContain('Selecting scenario…')
   expect(start().disabled).toBe(true)
 
-  sendState(
-    { ...list, selectedIndex: manual.index, selectedMap: manual.name },
-    environment,
-  )
+  await show({ ...list, selectedIndex: manual.index, selectedMap: manual.name })
   expect(removeAction()).toBeNull()
   expect(start().disabled).toBe(false)
   expect(start().textContent).toBe('Load game')
@@ -86,7 +85,7 @@ it('waits for the selected manual save before enabling a load', async () => {
   await chooseSave(/goonk-auto/u)
   expect(removeAction()).toBeNull()
   expect(start().disabled).toBe(true)
-  sendState(list, environment)
+  await show(list)
   const resumedAction = removeAction()
   expect(resumedAction.disabled).toBe(false)
   expect(resumedAction).not.toBe(removeSave)
@@ -97,15 +96,11 @@ it('waits for the selected manual save before enabling a load', async () => {
 it('preserves the manual save selection when cancelling an older autosave prompt', async () => {
   const unlink = vi.fn()
   environment.runtime.FS = { unlink }
-  sendState(list, environment)
+  await show(list)
   const removeSave = removeAction()
   await player.user.click(removeSave)
-  expect(removeSave.disabled).toBe(true)
 
-  sendState(
-    { ...list, selectedIndex: manual.index, selectedMap: manual.name },
-    environment,
-  )
+  await show({ ...list, selectedIndex: manual.index, selectedMap: manual.name })
   expect(removeSave.isConnected).toBe(false)
   const focus = vi.spyOn(removeSave, 'focus')
   const dialog = () => screen.queryByRole('dialog')
@@ -118,6 +113,6 @@ it('preserves the manual save selection when cancelling an older autosave prompt
   expect(focus).not.toHaveBeenCalledWith({ preventScroll: true })
   expect(document.activeElement).not.toBe(removeSave)
   expect(unlink).not.toHaveBeenCalled()
-  expect(savedGames().textContent).toBe('Duel')
+  expect(saveCard().textContent).toContain('Duel')
   expect(start().disabled).toBe(false)
 })

@@ -1,14 +1,24 @@
 [
   "src/components/campaign/CampaignList/CampaignList.tsx",
+  "src/components/feedback/PromptDialog/PromptDialog.tsx",
   "src/components/home/LaunchFailure/LaunchFailure.tsx",
   "src/components/home/LaunchProgress/LaunchProgress.tsx",
   "src/components/home/MenuActions/MenuActions.tsx",
+  "src/components/layout/GameDialog/GameDialog.tsx",
   "src/components/layout/ScreenHeader/ScreenHeader.tsx",
+  "src/components/setup/ChoicePicker/ChoicePicker.tsx",
+  "src/components/setup/SetupChoiceCard/SetupChoiceCard.tsx",
+  "src/components/setup/SetupFooter/SetupFooter.tsx",
+  "src/components/setup/SetupHeader/SetupHeader.tsx",
+  "src/components/setup/SetupPanel/SetupPanel.tsx",
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx",
   "src/containers/home/HomeChoicesContainer/HomeChoicesContainer.tsx",
   "src/containers/home/HomeMenuContainer/HomeMenuContainer.tsx",
   "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.tsx",
   "src/containers/home/OnlineMenuContainer/OnlineMenuContainer.tsx",
+  "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.tsx",
+  "src/containers/saves/SaveChoiceContainer/SaveChoiceContainer.tsx",
+  "src/containers/saves/SavedGamesContainer/SavedGamesContainer.tsx",
   "src/hooks/useLanguage.ts",
   "src/hooks/useSource.ts",
   "src/hooks/useTranslation.ts",
@@ -17,5 +27,7 @@
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.tsx",
   "src/pages/HomePage/HomePage.tsx",
   "src/pages/LaunchStatusPage/LaunchStatusPage.tsx",
-  "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx"
+  "src/pages/SavedGamesPage/SavedGamesPage.tsx",
+  "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx",
+  "src/utils/savedGamesView.ts"
 ]

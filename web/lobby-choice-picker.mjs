@@ -88,8 +88,8 @@ function mountDialog(menu, { close, choose, forgetSource }) {
   })
   return { dialog, search, content, grid, filters }
 }
-function labelDialog({ dialog, search, content, grid }, select, mode) {
-  const title = choiceTitle(select, mode)
+function labelDialog({ dialog, search, content, grid }, select) {
+  const title = choiceTitle(select)
   dialog.dataset.kind = isFaction(select) ? 'castle' : 'map'
   elementIn(dialog, 'h2').textContent = title
   grid.setAttribute('aria-label', title)
@@ -166,7 +166,7 @@ export function createChoicePicker({
       ? picker
       : mountDialog(menu, { close, choose, forgetSource })
     picker = current
-    labelDialog(current, select, getState().mode)
+    labelDialog(current, select)
     artwork.forgetMissing()
     return { current, ...fillDialog(current, select, getState(), artwork) }
   }

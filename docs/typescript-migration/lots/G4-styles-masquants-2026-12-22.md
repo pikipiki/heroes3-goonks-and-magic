@@ -1853,3 +1853,15 @@ Mise à jour, 25 décembre, 1 h 40 : la branche reprend les outils du linter en 
 - **Reste à faire :** contrôle complet après la fusion de la liste des campagnes, puis le salon de départ.
 - **Anciens parcours manuels à réécrire ou à supprimer :** `wog-options-slow-repro.mjs`, `army-bulk-native-e2e.mjs`, `boot-screen-native-e2e.mjs`, `consecutive-upgrades-native-e2e.mjs`, `creature-close-native-e2e.mjs`, `hero-paths-withdrawal-compatibility-e2e.mjs`, `hero-paths-withdrawal-new-game-e2e.mjs`, `menu-launch-native-e2e.mjs`, `mobile-upgrade-native-e2e.mjs`, `resident-hero-native-e2e.mjs`, `rotation-targets-native-e2e.mjs`, `tum-earned-xp-upgrade-e2e.mjs`, `tum-nine-town-stabilization-e2e.mjs`, `tum-objects-e2e.mjs`. Aucun contrôle GitHub ne les lance. Ils cherchent encore l’ancien bouton du menu et s’arrêteront dès l’accueil si on les relance à la main.
 - **Validations locales, 25 décembre, 2 h :** 3 080 tests Vitest réussis et les deux échecs déjà connus sur ce Mac, 22 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : ouvrir les parties enregistrées, revenir au menu, ouvrir une nouvelle aventure et arriver sur la carte, sans erreur.
+
+## Écran « Reprendre la partie » en React, 25 décembre, 3 h
+
+- **Delta :** l’écran des sauvegardes quitte `web/mobile.mjs` et les modules du salon. Il est dans `src/components/setup`, `src/containers/saves` et `src/pages/SavedGamesPage`, monté par `src/browser/saved-games.mts`. `web/mobile.mjs` perd encore 6 Ko.
+- **État vérifié :** `saved-games-schema.mts` décrit l’état avec Zod. `savedGamesView.ts` calcule ce que l’écran montre, sans React, et se teste seul.
+- **Choix d’une sauvegarde :** l’écran reste bloqué jusqu’à la confirmation du moteur. Une demande sans réponse est oubliée à la réouverture.
+- **Composants réutilisables :** en-tête, panneau, carte de choix, liste avec recherche, pied de page, fenêtre du jeu et question. Le salon de départ s’en servira.
+- **Rendu :** 127 captures sur 144 identiques au pixel. Douze montrent « Patiente… », qui restait en anglais dans la version française. Cinq captures WebKit ont une différence de 2 niveaux de couleur au plus dans un dégradé, invisible à l’œil et variable d’une capture à l’autre.
+- **Code mort retiré :** les branches « charger » des modules du salon et deux réécritures de titre qui ne servaient plus.
+- **Vrai jeu :** sous Chromium et WebKit, ouvrir la liste vide, jouer, retrouver la sauvegarde, la choisir, la charger puis la supprimer. Aucune erreur.
+- **Validations locales :** Vitest complet, 46 stories, 983 tests Node, types et linter. Les parcours `lobby-picker-layout`, `setup-header-layout` et `menu-launch` passent dans les deux navigateurs.
+- **Reste à faire :** contrôle complet commun avec le menu d’accueil, puis le salon de départ.

@@ -12,7 +12,6 @@ import {
 } from './lobby-faction-cards.mjs'
 import { warmSetupChoiceIcons } from './setup-choice-icons.mjs'
 import { detachUIPanel } from './ui/material-components.mjs'
-const choiceModes = new Set(['lobby', 'load'])
 function settingName(select) {
   const { playerIncome, playerCastle } = select.dataset
   if (select.id) return select.id
@@ -88,7 +87,7 @@ export function createLobbyChoices({
     const control = controls.get(select) ?? mountControl(select)
     controls.set(select, control)
     placeControl(control.host, select)
-    const title = choiceTitle(select, getState().mode)
+    const title = choiceTitle(select)
     if (select.id === 'mobile-map-select')
       updateMapCard(control.host, select, state, title, open)
     else if (isFaction(select)) {
@@ -98,7 +97,7 @@ export function createLobbyChoices({
     } else updateChoiceField(control, select, title, change)
   }
   function update(state) {
-    if (!choiceModes.has(state.mode)) {
+    if (state.mode !== 'lobby') {
       picker.cancelOpening()
       if (picker.isOpen) picker.close()
       removeLeftControls(() => {})

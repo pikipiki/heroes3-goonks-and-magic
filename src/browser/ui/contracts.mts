@@ -66,7 +66,7 @@ export const screenContracts: readonly ScreenContract[] = [
     close: '[data-ui=close-sheet]',
   },
   {
-    selector: '.lobby-picker',
+    selector: 'dialog.lobby-picker',
     name: 'scenario-picker',
     modal: true,
     header: ':scope>header',

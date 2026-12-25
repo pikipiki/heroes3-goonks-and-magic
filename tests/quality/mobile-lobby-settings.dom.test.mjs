@@ -176,13 +176,12 @@ it('keeps the save picker usable after an automatic save cannot be deleted', asy
     },
     environment,
   )
-  const removeSave = player.button('Supprimer la sauvegarde automatique')
+  const removeSave = player.button('Delete autosave')
   const dialog = () => screen.queryByRole('dialog')
   const answer = (name) =>
     player.user.click(within(dialog()).getByRole('button', { name }))
   try {
     await player.user.click(removeSave)
-    expect(removeSave.disabled).toBe(true)
     await answer('Delete')
     await vi.advanceTimersByTimeAsync(500)
     expect(dialog().textContent).toContain('Could not delete this autosave.')
@@ -273,46 +272,29 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   expect(assign).toHaveBeenCalledOnce()
 })
 
-it.each([
-  { mode: 'lobby', action: 24, index: 4 },
-  { mode: 'load', action: 27, index: 0 },
-])(
-  'ignores a cleared scenario choice in $mode',
-  async ({ mode, action, index }) => {
-    const command = environment.runtime._vcmiMobileCommand
-    const scenario = {
-      index,
-      name: 'Dragon Pass',
-      width: 144,
-      file: 'Saves/Dragon Pass.vsgm1',
-    }
-    const options = {
-      mode,
+it('ignores a cleared scenario choice', async () => {
+  const command = environment.runtime._vcmiMobileCommand
+  const scenario = { index: 4, name: 'Dragon Pass', width: 144 }
+  sendState({ mode: 'menu' }, environment)
+  sendState(
+    {
+      mode: 'lobby',
       lobbyReady: true,
       difficulty: 1,
       maps: [scenario],
       selectedMap: scenario.name,
-      selectedIndex: scenario.index,
-    }
-    sendState({ mode: 'menu' }, environment)
-    sendState(options, environment)
-    command.mockClear()
+    },
+    environment,
+  )
+  command.mockClear()
 
-    const field = within(application).getByRole('combobox', { name: 'Carte' })
-    field.append(new Option())
-    await player.user.selectOptions(field, '')
-    expect(field.value).toBe('')
-    expect(command).not.toHaveBeenCalled()
-    expect(setting(mapCard()).getAttribute('aria-busy')).toBe('false')
+  const field = within(application).getByRole('combobox', { name: 'Carte' })
+  field.append(new Option())
+  await player.user.selectOptions(field, '')
+  expect(field.value).toBe('')
+  expect(command).not.toHaveBeenCalled()
+  expect(setting(mapCard()).getAttribute('aria-busy')).toBe('false')
 
-    await pickFrom(mapCard(), /Dragon Pass/u)
-    expect(command).toHaveBeenCalledExactlyOnceWith(
-      action,
-      scenario.index,
-      0,
-      0,
-      0,
-      0,
-    )
-  },
-)
+  await pickFrom(mapCard(), /Dragon Pass/u)
+  expect(command).toHaveBeenCalledExactlyOnceWith(24, 4, 0, 0, 0, 0)
+})

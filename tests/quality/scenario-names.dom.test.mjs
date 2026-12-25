@@ -2,6 +2,7 @@ import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
+  savedGameTitle,
   selectionTitle,
   writeSelectionTitle,
 } from '../../web/scenario-title.mjs'
@@ -14,48 +15,32 @@ const card = (name) => within(screen.getByRole('button', { name }))
 
 it('separates the names chosen by a player from the words of the game', () => {
   const save = { scenario: 'Old Map Game', name: 'Castle' }
-  expect(selectionTitle({ mode: 'lobby' }, undefined, 'Old Map Game')).toEqual({
+  expect(selectionTitle({}, undefined, 'Old Map Game')).toEqual({
     scenario: 'Old Map Game',
     detail: '',
   })
-  expect(selectionTitle({ mode: 'lobby' }, { name: 'Dragon Pass' })).toEqual({
+  expect(selectionTitle({}, { name: 'Dragon Pass' })).toEqual({
     scenario: 'Dragon Pass',
     detail: '',
   })
-  expect(selectionTitle({ mode: 'load' }, save)).toEqual({
-    scenario: 'Old Map Game · Castle',
-    detail: '',
-  })
-  expect(selectionTitle({ mode: 'load' }, { name: 'Autosave' })).toEqual({
-    scenario: 'Autosave',
-    detail: '',
-  })
-  expect(selectionTitle({ mode: 'load' }, undefined, 'Autosave')).toEqual({
-    scenario: 'Autosave',
-    detail: '',
-  })
-  expect(selectionTitle({ mode: 'load' }, undefined)).toEqual({
+  expect(savedGameTitle(save)).toBe('Old Map Game · Castle')
+  expect(savedGameTitle({ name: 'Autosave' })).toBe('Autosave')
+  expect(savedGameTitle()).toBe('')
+  expect(selectionTitle({ customMap: true }, save, 'Random map')).toEqual({
     scenario: '',
-    detail: '',
+    detail: 'Random map',
   })
-  expect(
-    selectionTitle({ mode: 'lobby', customMap: true }, save, 'Random map'),
-  ).toEqual({ scenario: '', detail: 'Random map' })
 })
 
 it('names an automatic save in the chosen language and no other save', () => {
-  const saveTitle = (save) => selectionTitle({ mode: 'load' }, save).scenario
-  expect(saveTitle({ name: 'Autosave' })).toBe('Autosave')
+  expect(savedGameTitle({ name: 'Autosave' })).toBe('Autosave')
   localeSession.language = 'fr'
-  expect(saveTitle({ name: 'Autosave' })).toBe('Sauvegarde automatique')
-  expect(saveTitle({ name: 'Autosave', scenario: 'Dragon Pass' })).toBe(
+  expect(savedGameTitle({ name: 'Autosave' })).toBe('Sauvegarde automatique')
+  expect(savedGameTitle({ name: 'Autosave', scenario: 'Dragon Pass' })).toBe(
     'Dragon Pass · Sauvegarde automatique',
   )
-  expect(selectionTitle({ mode: 'load' }, undefined, 'Autosave').scenario).toBe(
-    'Sauvegarde automatique',
-  )
   for (const name of ['autosave', 'Autosave 2', 'Castle'])
-    expect(saveTitle({ name })).toBe(name)
+    expect(savedGameTitle({ name })).toBe(name)
   localeSession.language = 'en'
 })
 
@@ -82,23 +67,10 @@ it('keeps the map name of the adventure card outside the translation', () => {
   expect(name.getAttribute('translate')).toBe('no')
 })
 
-it('keeps its own label translatable when a save has the same name', () => {
-  const { update } = mountLobby(mapField)
-  update({ mode: 'load', maps: [{ index: 0, name: 'Saved adventure' }] })
-  const names = card(/Saved adventure/u)
-    .getAllByText('Saved adventure')
-    .map((node) => node.getAttribute('translate'))
-  expect(names).toEqual([null, 'no'])
-})
-
-it('names the loaded save even when the list does not contain it', () => {
+it('asks for a scenario when the list is empty', () => {
   const { update } = mountLobby(
     '<label>Map<select id="mobile-map-select"></select></label>',
   )
-  update({ mode: 'load', maps: [], selectedMap: 'Autosave' })
-  expect(card(/Saved adventure/u).getByText('Autosave')).toBeTruthy()
-  update({ mode: 'load', maps: [], selectedMap: '' })
-  expect(card(/Saved adventure/u).getByText('Choose save')).toBeTruthy()
   update({ mode: 'lobby', maps: [] })
   expect(card(/Selected scenario/u).getByText('Choose a scenario')).toBeTruthy()
 })

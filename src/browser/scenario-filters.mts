@@ -11,6 +11,7 @@ import {
   type ScenarioMap,
   type Translate,
 } from './scenario-filter-fields.mjs'
+import { searchKey } from './search-key.mjs'
 import {
   createUIElement,
   detachUIPanel,
@@ -43,12 +44,6 @@ interface FilterSession {
   controls?: FilterPanel | undefined
   readonly translate: Translate
 }
-
-const searchKey = (text: string) =>
-  text
-    .toLocaleLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
 
 const elementIn = <Kind extends Element>(parent: Element, selector: string) =>
   required(parent.querySelector<Kind>(selector), `scenario ${selector}`)

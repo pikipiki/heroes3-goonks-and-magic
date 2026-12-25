@@ -6,6 +6,7 @@ import {
   showCampaignCatalogue,
   showHome,
   showLaunchStatus,
+  showSavedGames,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
@@ -49,4 +50,17 @@ it('shows the home menu and the launch status', () => {
 
   expect(screen.queryByRole('button')).toBeNull()
   expect(screen.getByRole('progressbar')).toBeTruthy()
+})
+
+it('shows the saved games', () => {
+  document.body.replaceChildren(menu)
+
+  showSavedGames(menu, {
+    root: document.body,
+    state: createStateStore({ saves: {}, requestedIndex: null }),
+    send: vi.fn(),
+    actions: { choose: vi.fn(), deleteAutosave: vi.fn() },
+  })
+
+  expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
 })

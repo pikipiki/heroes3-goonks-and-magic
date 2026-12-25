@@ -443,6 +443,8 @@
         "web/release-styles.mjs",
         "web/campaign-catalogue.mjs",
         "web/home-screen.mjs",
+        "web/saved-games.mjs",
+        "web/search-key.mjs",
         "web/mobile.mjs",
         "web/screen-orders.mjs",
         "web/root-size.mjs",
@@ -584,7 +586,7 @@
           {
             "job": "vitest",
             "file": "tests/quality/lobby-choices.dom.test.mjs",
-            "test": "opens the map picker, applies a selected map and switches to saved games"
+            "test": "opens the map picker, applies a selected map and closes with the lobby"
           },
           {
             "job": "vitest",
@@ -1177,20 +1179,13 @@
     {
       "name": "Charger une partie enregistrée",
       "area": "Sauvegardes",
-      "code": [
-        "web/lobby-choices.mjs",
-        "web/lobby-faction-cards.mjs",
-        "web/lobby-choice-source.mjs",
-        "web/lobby-choice-picker.mjs",
-        "web/lobby-choice-fields.mjs",
-        "web/scenario-title.mjs"
-      ],
+      "code": ["web/saved-games.mjs", "web/scenario-title.mjs"],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/scenario-names.dom.test.mjs",
-            "test": "names the loaded save even when the list does not contain it"
+            "file": "tests/quality/saved-games.dom.test.mts",
+            "test": "holds the screen until the engine confirms the chosen save"
           },
           {
             "job": "vitest",

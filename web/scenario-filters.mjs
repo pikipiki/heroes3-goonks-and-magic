@@ -7,16 +7,12 @@ import {
   inactiveFields,
   showCount,
 } from './scenario-filter-fields.mjs'
+import { searchKey } from './search-key.mjs'
 import {
   createUIElement,
   detachUIPanel,
   renderMarkup,
 } from './ui/material-components.mjs'
-const searchKey = (text) =>
-  text
-    .toLocaleLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
 const elementIn = (parent, selector) =>
   required(parent.querySelector(selector), `scenario ${selector}`)
 function mountNativeRows(list) {

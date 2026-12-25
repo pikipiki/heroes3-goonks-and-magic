@@ -205,7 +205,7 @@ export function enableFullscreenOnPlay(win=window){
  if(!doc.fullscreenEnabled||typeof surface.requestFullscreen!=='function')return;
  if(win.navigator.standalone||win.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)return;
  let requested=false,gesture=null;
- const playButton=event=>event.target.closest?.('button:is([data-ui="begin"],[data-campaign-start],[data-room-action="start"],[data-hosted-play])');
+ const playButton=event=>event.target.closest?.('button:is([data-ui="begin"],[data-start-game],[data-campaign-start],[data-room-action="start"],[data-hosted-play])');
  doc.addEventListener('pointerdown',event=>{gesture={button:playButton(event)};},{capture:true});
  doc.addEventListener('keydown',()=>{gesture=null;},{capture:true});
  doc.addEventListener('click',event=>{

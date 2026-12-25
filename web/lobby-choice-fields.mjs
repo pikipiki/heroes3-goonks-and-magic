@@ -49,12 +49,11 @@ function mapSummary(state, map) {
   const { size } = custom
   return scenarioDetails({ ...custom, width: size, height: size }, french)
 }
-function mapStatus(name, busy, load) {
+function mapStatus(name, busy) {
   if (busy) {
     const status = name ? 'Selecting scenario…' : 'Loading scenarios…'
     return { status, action: 'Please wait…' }
   }
-  if (load) return { status: name || 'Choose save', action: 'Choose save ›' }
   return { status: name || 'Choose a scenario', action: 'Browse maps ›' }
 }
 export function updateMapCard(host, select, state, title, open) {
@@ -63,22 +62,21 @@ export function updateMapCard(host, select, state, title, open) {
     renderMarkup(host, mapCardMarkup)
     setClickHandler(elementIn(host, 'button'), () => open(select))
   }
-  const load = state.mode === 'load'
   const map = state.maps?.find(({ index }) => String(index) === select.value)
   const fallback = state.customMap
     ? state.selectedMap
-    : select.selectedOptions[0]?.textContent || (load ? state.selectedMap : '')
+    : select.selectedOptions[0]?.textContent
   const selection = selectionTitle(state, map, fallback)
   const name = selection.scenario + selection.detail
   const busy = select.dataset.updating === 'true'
-  const { status, action } = mapStatus(name, busy, load)
+  const { status, action } = mapStatus(name, busy)
   showScenarioPreview(
     host.querySelector('.lobby-map-emblem'),
     state.customMap ? undefined : map?.path,
   )
   const summary = mapSummary(state, map) || 'Selected scenario'
   writeText(elementIn(host, 'h3'), title)
-  writeText(elementIn(host, 'small'), load ? 'Saved adventure' : summary)
+  writeText(elementIn(host, 'small'), summary)
   const heading = elementIn(host, 'strong')
   if (name && status === name)
     writeText(heading, status, () => writeSelectionTitle(heading, selection))

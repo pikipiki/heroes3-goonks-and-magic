@@ -78,11 +78,6 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   })
   const deleteBtn = player.button('Supprimer la sauvegarde automatique')
   await player.user.click(deleteBtn)
-  expect(deleteBtn.disabled).toBe(true)
-  await player.user.click(deleteBtn)
-  deleteBtn.disabled = false
-  await player.user.click(deleteBtn)
-  deleteBtn.disabled = true
   expect(screen.getAllByRole('dialog')).toHaveLength(1)
   await clickDialogButton('Annuler')
   expect(deleteBtn.disabled).toBe(false)

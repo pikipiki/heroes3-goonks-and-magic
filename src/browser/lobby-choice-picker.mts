@@ -149,9 +149,8 @@ type PickerDialog = ReturnType<typeof mountDialog>
 function labelDialog(
   { dialog, search, content, grid }: PickerDialog,
   select: HTMLSelectElement,
-  mode: string | undefined,
 ) {
-  const title = choiceTitle(select, mode)
+  const title = choiceTitle(select)
   dialog.dataset.kind = isFaction(select) ? 'castle' : 'map'
   elementIn(dialog, 'h2').textContent = title
   grid.setAttribute('aria-label', title)
@@ -250,7 +249,7 @@ export function createChoicePicker({
       ? picker
       : mountDialog(menu, { close, choose, forgetSource })
     picker = current
-    labelDialog(current, select, getState().mode)
+    labelDialog(current, select)
     artwork.forgetMissing()
 
     return { current, ...fillDialog(current, select, getState(), artwork) }

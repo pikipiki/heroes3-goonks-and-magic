@@ -73,7 +73,7 @@ export function calledControls(command, context) {
     const journey = /^work\/browser-tests\/([\w-]+)\.mjs$/u.exec(file)?.[1]
     if (journey) return journeys.has(journey)
     if (/^tests\/[\w-]+\.test\.mjs$/u.test(file)) return nodeSuite
-    if (!/^tests\/quality\/[\w.-]+\.test\.mjs$/u.test(file)) return false
+    if (!/^tests\/quality\/[\w.-]+\.test\.m[jt]s$/u.test(file)) return false
     return filters.some(
       (names) => !names.length || names.some((name) => file.includes(name)),
     )

@@ -13,9 +13,8 @@ export const optionsOf = (select) =>
 export const isFaction = (select) =>
   select.id === 'mobile-faction-select' ||
   select.hasAttribute('data-player-castle')
-export function choiceTitle(select, mode) {
-  if (select.id === 'mobile-map-select')
-    return mode === 'load' ? 'Saved game' : 'Adventure map'
+export function choiceTitle(select) {
+  if (select.id === 'mobile-map-select') return 'Adventure map'
   if (select.id === 'mobile-faction-select') return 'Your castle'
   if (select.id === 'mobile-difficulty') return 'Difficulty'
   const player = select.closest('label')?.querySelector('.lobby-player-label')

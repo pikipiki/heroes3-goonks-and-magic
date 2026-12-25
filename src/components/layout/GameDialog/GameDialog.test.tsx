@@ -1,0 +1,65 @@
+import { render, screen, waitFor } from '@testing-library/react'
+import { userEvent } from '@testing-library/user-event'
+import { expect, it, vi } from 'vitest'
+import { GameDialog } from './GameDialog'
+
+it('closes with Escape and stays open when its surroundings are pressed', async () => {
+  const user = userEvent.setup()
+  const onClose = vi.fn()
+
+  render(
+    <GameDialog
+      open
+      container={document.body}
+      labelledBy="title"
+      onClose={onClose}
+    >
+      <h2 id="title">Saved game</h2>
+    </GameDialog>,
+  )
+
+  const dialog = screen.getByRole('dialog', { name: 'Saved game' })
+
+  for (const surrounding of screen.getAllByRole('presentation')) {
+    await user.click(surrounding)
+  }
+
+  expect(onClose).not.toHaveBeenCalled()
+  expect(dialog).toBeVisible()
+
+  await user.keyboard('{Escape}')
+
+  expect(onClose).toHaveBeenCalledOnce()
+})
+
+it('reports the end of its closing', async () => {
+  const onClosed = vi.fn()
+
+  const { rerender } = render(
+    <GameDialog
+      open
+      container={document.body}
+      labelledBy="title"
+      onClose={vi.fn()}
+      onClosed={onClosed}
+    >
+      <h2 id="title">Saved game</h2>
+    </GameDialog>,
+  )
+
+  rerender(
+    <GameDialog
+      open={false}
+      container={document.body}
+      labelledBy="title"
+      onClose={vi.fn()}
+      onClosed={onClosed}
+    >
+      <h2 id="title">Saved game</h2>
+    </GameDialog>,
+  )
+
+  await waitFor(() => expect(onClosed).toHaveBeenCalledOnce())
+
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+})

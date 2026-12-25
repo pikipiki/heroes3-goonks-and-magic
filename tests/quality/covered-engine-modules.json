@@ -11,6 +11,7 @@
   "web/engine/hero-orders.mjs",
   "web/engine/order-codes.mjs",
   "web/engine/order-wait.mjs",
+  "web/engine/saved-games-schema.mjs",
   "web/engine/schema.mjs",
   "web/engine/state-check.mjs",
   "web/engine/state-store.mjs",

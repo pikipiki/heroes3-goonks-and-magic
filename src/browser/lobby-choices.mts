@@ -21,8 +21,6 @@ interface LobbyChoiceOptions {
   readonly isScenarioPending?: () => boolean
 }
 
-const choiceModes = new Set<unknown>(['lobby', 'load'])
-
 function settingName(select: HTMLSelectElement) {
   const { playerIncome, playerCastle } = select.dataset
   if (select.id) return select.id
@@ -118,7 +116,7 @@ export function createLobbyChoices({
     const control = controls.get(select) ?? mountControl(select)
     controls.set(select, control)
     placeControl(control.host, select)
-    const title = choiceTitle(select, getState().mode)
+    const title = choiceTitle(select)
     if (select.id === 'mobile-map-select')
       updateMapCard(control.host, select, state, title, open)
     else if (isFaction(select)) {
@@ -129,7 +127,7 @@ export function createLobbyChoices({
   }
 
   function update(state: LobbyChoiceState) {
-    if (!choiceModes.has(state.mode)) {
+    if (state.mode !== 'lobby') {
       picker.cancelOpening()
       if (picker.isOpen) picker.close()
 

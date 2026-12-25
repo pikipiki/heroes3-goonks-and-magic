@@ -1,5 +1,6 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
@@ -19,6 +20,11 @@ export function checkBattleState(state) {
 }
 export function readCampaignCatalogue(state) {
   const result = safeParse(campaignCatalogueSchema, state)
+  reportIssues(result.error?.issues)
+  return result.data ?? null
+}
+export function readSavedGames(state) {
+  const result = safeParse(savedGamesSchema, state)
   reportIssues(result.error?.issues)
   return result.data ?? null
 }

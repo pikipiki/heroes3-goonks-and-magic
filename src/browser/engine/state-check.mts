@@ -1,7 +1,9 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
+import type { SavedGamesState } from './saved-games-schema.mjs'
 
 interface Issue {
   readonly path: readonly PropertyKey[]
@@ -34,6 +36,13 @@ export function readCampaignCatalogue(
   state: unknown,
 ): CampaignCatalogueState | null {
   const result = safeParse(campaignCatalogueSchema, state)
+  reportIssues(result.error?.issues)
+
+  return result.data ?? null
+}
+
+export function readSavedGames(state: unknown): SavedGamesState | null {
+  const result = safeParse(savedGamesSchema, state)
   reportIssues(result.error?.issues)
 
   return result.data ?? null

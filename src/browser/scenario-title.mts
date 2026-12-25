@@ -9,7 +9,6 @@ interface SavedGame extends NamedItem {
 }
 
 interface SelectionKind {
-  readonly mode?: string
   readonly customMap?: boolean
 }
 
@@ -50,14 +49,11 @@ export function savedGameTitle(save?: SavedGame | null) {
 }
 
 export function selectionTitle(
-  { mode, customMap }: SelectionKind,
-  item?: SavedGame | null,
+  { customMap }: SelectionKind,
+  item?: NamedItem | null,
   fallback = '',
 ): SelectionTitle {
   if (customMap) return { scenario: '', detail: fallback }
-
-  if (mode === 'load')
-    return { scenario: savedGameTitle(item ?? { name: fallback }), detail: '' }
 
   return { scenario: scenarioTitle(item?.name ?? fallback), detail: '' }
 }

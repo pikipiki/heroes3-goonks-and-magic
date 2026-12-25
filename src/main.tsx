@@ -1,9 +1,11 @@
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
 import { HomePage } from './pages/HomePage/HomePage'
 import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
+import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { renderScreen } from './ui/runtime.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
+import type { SavedGamesServices } from './browser/saved-games.mjs'
 
 export * from './ui/runtime.mjs'
 
@@ -20,4 +22,11 @@ export function showHome(host: Element, services: HomeServices): void {
 
 export function showLaunchStatus(host: Element, services: HomeServices): void {
   renderScreen(host, <LaunchStatusPage services={services} />)
+}
+
+export function showSavedGames(
+  host: Element,
+  services: SavedGamesServices,
+): void {
+  renderScreen(host, <SavedGamesPage services={services} />)
 }

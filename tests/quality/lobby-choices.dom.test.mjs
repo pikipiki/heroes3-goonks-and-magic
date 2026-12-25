@@ -69,7 +69,7 @@ it('keeps player counts inside the choices accepted by the source control', asyn
   ])
 })
 
-it('opens the map picker, applies a selected map and switches to saved games', async () => {
+it('opens the map picker, applies a selected map and closes with the lobby', async () => {
   const { onChange, update } = mountLobby(
     '<label>Map<select id="mobile-map-select"><option value="1">First map</option><option value="2">Second map</option></select></label>',
   )
@@ -85,13 +85,9 @@ it('opens the map picker, applies a selected map and switches to saved games', a
   expect(screen.getByRole('combobox', { name: /Map/u }).value).toBe('2')
   expect(onChange).toHaveBeenCalledOnce()
   expect(screen.queryByRole('dialog')).toBeNull()
-  update({ mode: 'load' })
-  expect(within(card).getByText('Saved adventure')).toBeTruthy()
+  update({ mode: 'lobby' })
   await userEvent.click(card)
   expect(choicePicker()).toBe(dialog)
-  expect(
-    within(dialog).getByRole('heading', { name: 'Saved game' }),
-  ).toBeTruthy()
   update({ mode: 'map' })
   expect(screen.queryByRole('dialog')).toBeNull()
 })
@@ -173,7 +169,7 @@ it('shows native map metadata and leaves unavailable maps unselectable', async (
   update(state)
   expect(within(card).getByText('Selecting scenario…')).toBeTruthy()
   select.replaceChildren()
-  update({ mode: 'load' })
+  update({ mode: 'lobby' })
   expect(within(card).getByText('Loading scenarios…')).toBeTruthy()
   expect(card.disabled).toBe(true)
 })

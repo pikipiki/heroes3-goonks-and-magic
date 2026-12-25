@@ -1899,6 +1899,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/saved-games-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/saved-games.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-schema.test.mjs",
@@ -2805,6 +2811,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/saved-games.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/saved-games.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/scenario-details.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-details.test.mjs",
@@ -2892,6 +2904,12 @@
   "src/browser/screen-orders.mts": {
     "control": "emitted",
     "evidence": "tests/quality/screen-orders.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/search-key.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/saved-games.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3445,6 +3463,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/feedback/PromptDialog/PromptDialog.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/feedback/PromptDialog/PromptDialog.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/feedback/PromptDialog/PromptDialog.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/feedback/PromptDialog/PromptDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/home/LaunchFailure/LaunchFailure.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3478,6 +3512,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/GameDialog/GameDialog.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/GameDialog/GameDialog.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/GameDialog/GameDialog.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/layout/GameDialog/GameDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/layout/ScreenHeader/ScreenHeader.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3486,6 +3536,86 @@
   "src/components/layout/ScreenHeader/ScreenHeader.tsx": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/ChoicePicker/ChoicePicker.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/ChoicePicker/ChoicePicker.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/ChoicePicker/ChoicePicker.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/ChoicePicker/ChoicePicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SetupChoiceCard/SetupChoiceCard.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupChoiceCard/SetupChoiceCard.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupChoiceCard/SetupChoiceCard.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/SetupChoiceCard/SetupChoiceCard.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SetupFooter/SetupFooter.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupFooter/SetupFooter.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupFooter/SetupFooter.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/SetupFooter/SetupFooter.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SetupHeader/SetupHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupHeader/SetupHeader.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupHeader/SetupHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/SetupHeader/SetupHeader.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SetupPanel/SetupPanel.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupPanel/SetupPanel.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/SetupPanel/SetupPanel.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/SetupPanel/SetupPanel.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3531,6 +3661,34 @@
   "src/containers/home/OnlineMenuContainer/OnlineMenuContainer.tsx": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/saves/SaveChoiceContainer/SaveChoiceContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/saves/SaveChoiceContainer/SaveChoiceContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/saves/SaveChoiceContainer/SaveChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/saves/SavedGamesContainer/SavedGamesContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3599,6 +3757,17 @@
   "src/pages/LaunchStatusPage/LaunchStatusPage.tsx": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/SavedGamesPage/SavedGamesPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3796,6 +3965,17 @@
   "src/ui/themed.mts": {
     "control": "vitest",
     "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/savedGamesView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/savedGamesView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/savedGamesView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5988,6 +6168,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/saved-games.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scenario-details.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -7813,6 +7998,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/saved-games-schema.mjs": {
+    "evidence": "src/browser/engine/saved-games-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/schema.mjs": {
     "evidence": "src/browser/engine/schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8568,6 +8758,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/saved-games.mjs": {
+    "evidence": "src/browser/saved-games.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/scenario-details.mjs": {
     "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8640,6 +8835,11 @@
   },
   "web/screen-orders.mjs": {
     "evidence": "src/browser/screen-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/search-key.mjs": {
+    "evidence": "src/browser/search-key.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

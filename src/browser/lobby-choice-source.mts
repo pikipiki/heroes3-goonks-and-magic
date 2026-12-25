@@ -76,9 +76,8 @@ export const isFaction = (select: Element) =>
   select.id === 'mobile-faction-select' ||
   select.hasAttribute('data-player-castle')
 
-export function choiceTitle(select: Element, mode: string | undefined) {
-  if (select.id === 'mobile-map-select')
-    return mode === 'load' ? 'Saved game' : 'Adventure map'
+export function choiceTitle(select: Element) {
+  if (select.id === 'mobile-map-select') return 'Adventure map'
 
   if (select.id === 'mobile-faction-select') return 'Your castle'
 

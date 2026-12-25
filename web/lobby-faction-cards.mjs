@@ -55,13 +55,10 @@ export function createFactionArtwork(getState) {
     },
   }
 }
-function showHeading(host, select, mode) {
+function showHeading(host, select) {
   const heading = elementIn(host, 'h3')
   const { playerCastle } = select.dataset
-  if (
-    !writeText(heading, choiceTitle(select, mode)) ||
-    playerCastle === undefined
-  )
+  if (!writeText(heading, choiceTitle(select)) || playerCastle === undefined)
     return
   const colour = document.createElement('i')
   colour.className = 'lobby-player-colour'
@@ -105,7 +102,7 @@ export function createFactionCards({
   function update(select, control, options) {
     const { host } = control
     mount(host, select)
-    showHeading(host, select, getState().mode)
+    showHeading(host, select)
     const button = elementIn(host, 'button')
     button.disabled = select.disabled || !options.length
     const choice = options.find((option) => option.value === select.value)
