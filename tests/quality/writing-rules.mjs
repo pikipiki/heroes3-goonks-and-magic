@@ -55,6 +55,7 @@ const configuration = [
       ],
     },
   },
+  { files: ['tests/**'], rules: { 'goonk/writtenWords': 'off' } },
 ]
 
 export function writingProblems(source, filePath) {
@@ -71,20 +72,26 @@ function countByRule(source, filePath) {
   return counts
 }
 
+const writtenFolders = ['src', 'tests/quality']
+
 export const currentWritingProblems = () =>
   Object.fromEntries(
-    Object.entries(
-      countedFiles(
-        'src',
-        (source, file) => {
-          const counts = countByRule(source, file)
-          return counts.size ? counts : 0
-        },
-        typedSource,
+    writtenFolders
+      .flatMap((folder) =>
+        Object.entries(
+          countedFiles(
+            folder,
+            (source, file) => {
+              const counts = countByRule(source, file)
+              return counts.size ? counts : 0
+            },
+            typedSource,
+          ),
+        ),
+      )
+      .flatMap(([file, counts]) =>
+        [...counts].map(([rule, count]) => [`${file} ${rule}`, count]),
       ),
-    ).flatMap(([file, counts]) =>
-      [...counts].map(([rule, count]) => [`${file} ${rule}`, count]),
-    ),
   )
 
 export const reportWritingRules = (options, base) =>

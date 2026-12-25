@@ -1,20 +1,22 @@
 import typescriptParser from '@typescript-eslint/parser'
-import { Linter } from 'eslint'
+import { TSESLint } from '@typescript-eslint/utils'
 import { expect, it } from 'vitest'
-import { blankLines } from './blank-lines.mjs'
+import { blankLines } from './blank-lines.mts'
 
-const linter = new Linter()
-const configuration = (...options) => ({
-  files: ['**/*.mts'],
-  languageOptions: { parser: typescriptParser },
-  plugins: { goonk: { rules: { blankLines } } },
-  rules: { 'goonk/blankLines': ['error', ...options] },
-})
-const corrected = (code) =>
-  linter.verifyAndFix(code, configuration(), { filename: 'scene.mts' }).output
-const correctedTest = (code) =>
-  linter.verifyAndFix(code, configuration('test'), { filename: 'scene.mts' })
-    .output
+const linter = new TSESLint.Linter()
+
+function correct(code: string, ...options: 'test'[]): string {
+  const configuration: TSESLint.FlatConfig.Config = {
+    files: ['**/*.mts'],
+    languageOptions: { parser: typescriptParser },
+    plugins: { goonk: { rules: { blankLines } } },
+    rules: { 'goonk/blankLines': ['error', ...options] },
+  }
+
+  return linter.verifyAndFix(code, configuration, {
+    filename: 'scene.mts',
+  }).output
+}
 
 it.each([
   ['a condition', 'if (open) {\n  close()\n}\nshow()'],
@@ -29,8 +31,10 @@ it.each([
   ['a class', 'export class Scene {}\nshow()'],
   ['a function', 'function show() {}\nclose()'],
 ])('separates %s from what follows', (_name, code) => {
-  const cut = code.lastIndexOf('\n')
-  expect(corrected(code)).toBe(`${code.slice(0, cut)}\n${code.slice(cut)}`)
+  const lineBreak = code.lastIndexOf('\n')
+  expect(correct(code)).toBe(
+    `${code.slice(0, lineBreak)}\n${code.slice(lineBreak)}`,
+  )
 })
 
 it.each([
@@ -38,7 +42,7 @@ it.each([
   ['two function constants', 'const show = () => 1\nconst hide = () => 2'],
   ['a call and a function', 'show()\nexport function hide() {}'],
 ])('separates %s', (_name, code) => {
-  expect(corrected(code)).toBe(code.replace('\n', '\n\n'))
+  expect(correct(code)).toBe(code.replace('\n', '\n\n'))
 })
 
 it.each([
@@ -51,12 +55,12 @@ it.each([
     'function read(id: number): void\nfunction read(id: string): void\nfunction read() {}',
   ],
 ])('keeps %s together', (_name, code) => {
-  expect(corrected(code)).toBe(code)
+  expect(correct(code)).toBe(code)
 })
 
 it('separates two blocks inside a choice and a function', () => {
   expect(
-    corrected(
+    correct(
       'function show() {\n  switch (mode) {\n    case 1:\n      if (open) close()\n      hide()\n  }\n}',
     ),
   ).toBe(
@@ -65,29 +69,29 @@ it('separates two blocks inside a choice and a function', () => {
 })
 
 it('keeps a comment with the line it describes', () => {
-  expect(corrected('if (open) close() // now\nshow()')).toBe(
+  expect(correct('if (open) close() // now\nshow()')).toBe(
     'if (open) close() // now\n\nshow()',
   )
-  expect(corrected('if (open) close()\n// later\nshow()')).toBe(
+  expect(correct('if (open) close()\n// later\nshow()')).toBe(
     'if (open) close()\n\n// later\nshow()',
   )
 })
 
 it('separates statements written on one line', () => {
-  expect(corrected('if (open) {} show()')).toBe('if (open) {}\n\n show()')
+  expect(correct('if (open) {} show()')).toBe('if (open) {}\n\n show()')
 })
 
 it('leaves a leading semicolon with its own line', () => {
-  expect(corrected('if (open) close()\n;[one].map(show)')).toBe(
+  expect(correct('if (open) close()\n;[one].map(show)')).toBe(
     'if (open) close()\n\n;[one].map(show)',
   )
 })
 
 it('leaves a blank line before a return that follows something', () => {
-  expect(corrected('function size() {\n  const one = 1\n  return one\n}')).toBe(
+  expect(correct('function size() {\n  const one = 1\n  return one\n}')).toBe(
     'function size() {\n  const one = 1\n\n  return one\n}',
   )
-  expect(corrected('function size() {\n  return 1\n}')).toBe(
+  expect(correct('function size() {\n  return 1\n}')).toBe(
     'function size() {\n  return 1\n}',
   )
 })
@@ -100,6 +104,13 @@ it('separates the steps of a test and keeps expectations together', () => {
     'throw list',
   ]
 
-  expect(correctedTest(steps.join('\n'))).toBe(steps.join('\n\n'))
-  expect(corrected(steps.join('\n'))).toBe(steps.join('\n'))
+  expect(correct(steps.join('\n'), 'test')).toBe(steps.join('\n\n'))
+  expect(correct(steps.join('\n'))).toBe(steps.join('\n'))
+})
+
+it('leaves an empty choice and an empty block alone', () => {
+  const code = 'switch (mode) {\n  case 1:\n  default:\n}'
+
+  expect(correct(code)).toBe(code)
+  expect(correct('{}')).toBe('{}')
 })

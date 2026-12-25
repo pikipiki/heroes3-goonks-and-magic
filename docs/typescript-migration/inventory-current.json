@@ -3817,13 +3817,13 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/blank-lines.mjs": {
+  "tests/quality/blank-lines.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/code-structure.mjs:3 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/code-structure.mts:3 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/blank-lines.test.mjs": {
+  "tests/quality/blank-lines.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -3952,13 +3952,13 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/code-structure.mjs": {
+  "tests/quality/code-structure.mts": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/code-structure.test.mjs": {
+  "tests/quality/code-structure.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
@@ -4390,6 +4390,17 @@
   },
   "tests/quality/guild-empty-radar.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/handwritten-javascript.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/handwritten-javascript.test.mts": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },
@@ -6256,13 +6267,13 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/structure-rules.mjs": {
+  "tests/quality/structure-rules.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/code-structure.mjs:5 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/code-structure.mts:5 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/structure-rules.test.mjs": {
+  "tests/quality/structure-rules.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"

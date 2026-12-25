@@ -73,7 +73,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'node',
-          include: ['tests/quality/*.test.mjs'],
+          include: ['tests/quality/*.test.{mjs,mts}'],
           exclude: [
             'tests/quality/loading-runtime.test.mjs',
             'tests/quality/*.dom.test.mjs',

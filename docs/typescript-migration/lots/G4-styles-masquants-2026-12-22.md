@@ -1785,7 +1785,8 @@ Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont �
 ## Suite des règles d’écriture, 25 décembre, 1 h
 
 - **Delta :** cinq règles demandées par Franky en relisant la pull request 9 : lignes vides, `function` pour les fonctions nommées, aucune fonction dans la valeur d’un objet, noms d’au moins quatre lettres, types dans un `.types.ts` à côté du composant. Elles sont décrites dans `AGENTS.md`.
-- **Fonctionnement :** `code-structure.mjs` compte les écarts de chaque fichier de `src/` et les lignes vides des tests de `tests/quality/`. La référence ne peut que baisser. Un nouveau fichier doit être sans écart.
+- **Fonctionnement :** `code-structure.mts` compte les écarts de chaque fichier de `src/` et les lignes vides des tests de `tests/quality/`. La référence ne peut que baisser. Un nouveau fichier doit être sans écart.
 - **Aucun changement dans le jeu.**
 - **Validations :** tests des règles et 100 % de couverture sur les quatre modules touchés.
 - **Reste à faire :** appliquer ces règles à la pull request 9, y ajouter React Testing Library, puis ajouter les lignes vides partout dans `src/` par correction automatique.
+- **TypeScript partout, 25 décembre, 1 h 30 :** Franky demande de bannir les `.mjs`. Ces outils et leurs tests sont maintenant en TypeScript strict, sans `any` ni conversion de type, et vérifiés par `tsconfig.quality.json`. `handwritten-javascript.mts` refuse tout nouveau fichier JavaScript écrit à la main et compte les anciens par dossier. Les règles d’écriture et de structure valent aussi pour les `.mts` de `tests/quality/`.
