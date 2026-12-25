@@ -11635,6 +11635,11 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/engine-startup.mjs": {
+    "evidence": "Déplacé vers generated/web/engine-startup.mjs. Le constructeur lit le module émis.",
+    "owner": "frontend",
+    "role": "removed"
+  },
   "web/faction-art.mjs": {
     "evidence": "Déplacé vers generated/web/faction-art.mjs, URL publique inchangée.",
     "owner": "frontend",
