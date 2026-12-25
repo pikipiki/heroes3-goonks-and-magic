@@ -2697,6 +2697,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/picture-library.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/picture-library.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/press-target.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
@@ -3569,6 +3575,28 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/TownArt/TownArt.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/lobby/TownPicker/TownPicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/TownPicker/TownPicker.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/lobby/TownPicker/TownPicker.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/lobby/TownPicker/TownPicker.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/lobby/TownPicker/TownPicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/ChoicePicker/ChoicePicker.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3754,6 +3782,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3788,9 +3827,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/hooks/useLastShown.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useSource.ts": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useTownPicker.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4094,6 +4145,17 @@
   "src/utils/savedGamesView.ts": {
     "control": "vitest",
     "evidence": "src/utils/savedGamesView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/townTile.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/townTile.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/townTile.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6093,6 +6155,11 @@
     "role": "active_test"
   },
   "tests/quality/pages-workflow.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/picture-library.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8803,6 +8870,11 @@
   },
   "web/online-scene-actions.mjs": {
     "evidence": "src/browser/online-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/picture-library.mjs": {
+    "evidence": "src/browser/picture-library.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

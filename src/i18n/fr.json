@@ -42,5 +42,8 @@
   "setup.ready": "Prêt à jouer",
   "setup.selecting": "Sélection du scénario…",
   "setup.selectingScenario": "Sélection de ton scénario…",
-  "setup.wait": "Patiente…"
+  "setup.wait": "Patiente…",
+  "towns.browse": "Choisir le château",
+  "towns.none": "Choisir…",
+  "towns.start": "Faction de départ"
 }

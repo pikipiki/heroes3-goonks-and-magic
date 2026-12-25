@@ -6,6 +6,8 @@
   "src/components/home/MenuActions/MenuActions.tsx",
   "src/components/layout/GameDialog/GameDialog.tsx",
   "src/components/layout/ScreenHeader/ScreenHeader.tsx",
+  "src/components/lobby/TownArt/TownArt.tsx",
+  "src/components/lobby/TownPicker/TownPicker.tsx",
   "src/components/setup/ChoicePicker/ChoicePicker.tsx",
   "src/components/setup/CounterSetting/CounterSetting.tsx",
   "src/components/setup/PickerDialog/PickerDialog.tsx",
@@ -21,11 +23,14 @@
   "src/containers/home/HomeMenuContainer/HomeMenuContainer.tsx",
   "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.tsx",
   "src/containers/home/OnlineMenuContainer/OnlineMenuContainer.tsx",
+  "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.tsx",
   "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.tsx",
   "src/containers/saves/SaveChoiceContainer/SaveChoiceContainer.tsx",
   "src/containers/saves/SavedGamesContainer/SavedGamesContainer.tsx",
   "src/hooks/useLanguage.ts",
+  "src/hooks/useLastShown.ts",
   "src/hooks/useSource.ts",
+  "src/hooks/useTownPicker.ts",
   "src/hooks/useTranslation.ts",
   "src/i18n/messages.ts",
   "src/i18n/wog-rules.ts",
@@ -37,5 +42,6 @@
   "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx",
   "src/utils/keepFocus.ts",
   "src/utils/lobbyView.ts",
-  "src/utils/savedGamesView.ts"
+  "src/utils/savedGamesView.ts",
+  "src/utils/townTile.ts"
 ]

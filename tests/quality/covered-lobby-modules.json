@@ -39,6 +39,7 @@
   "web/online-lobby-view.mjs",
   "web/online-room-markup.mjs",
   "web/online-scenario-list.mjs",
+  "web/picture-library.mjs",
   "web/random-map-draft.mjs",
   "web/scenario-filter-fields.mjs",
   "web/scenario-matching.mjs"

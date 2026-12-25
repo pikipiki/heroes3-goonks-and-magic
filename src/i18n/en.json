@@ -42,5 +42,8 @@
   "setup.ready": "Ready to play",
   "setup.selecting": "Selecting scenario…",
   "setup.selectingScenario": "Selecting your scenario…",
-  "setup.wait": "Please wait…"
+  "setup.wait": "Please wait…",
+  "towns.browse": "Choose castle",
+  "towns.none": "Choose…",
+  "towns.start": "Starting faction"
 }

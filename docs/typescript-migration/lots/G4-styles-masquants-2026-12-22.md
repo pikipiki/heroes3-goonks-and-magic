@@ -1893,3 +1893,4 @@ Première étape du salon en React. Aucun changement à l’écran.
 Deuxième étape du salon en React, en plusieurs pull requests. Rien n’est encore monté à l’écran, sauf la carte de choix déjà utilisée par « Reprendre la partie ».
 
 - **Réglages :** choix unique (`RadioSetting`), compteur (`CounterSetting`) et fenêtre de choix (`PickerDialog`), chacun avec ses types, ses stories et ses tests. `SetupSetting` porte le titre et l’attente communs.
+- **Châteaux :** `TownChoiceContainer` montre la carte et ouvre `TownPicker`. Le nom et l’image changent ensemble, une fois l’image décodée (`picture-library.mts`). Une seule liste s’ouvre, la dernière demandée.
