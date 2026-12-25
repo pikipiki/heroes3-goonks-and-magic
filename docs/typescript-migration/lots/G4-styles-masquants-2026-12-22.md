@@ -2174,6 +2174,6 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 ## Fenêtre « Reprise de ta partie » en React, 25 décembre
 
 - **Delta :** `recovery-dialog.mts` garde la fenêtre native et `SessionRecoveryPage` affiche son contenu. `recoveryMessage` choisit le texte de chaque étape. `updateScreen` affiche l'étape avant d'ouvrir la fenêtre, comme avant.
-- **Tests :** les 95 essais existants de la reprise passent sans modification. Neuf nouveaux essais couvrent le composant et ses messages.
+- **Tests :** les essais existants de la reprise passent sans modification. De nouveaux essais couvrent le composant, ses messages et l'ordre d'affichage.
 - **Images :** 96 comparaisons avec l'ancienne fenêtre, Chromium et WebKit, aucune différence.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts.

@@ -24,7 +24,11 @@ function messageOf(changes: Partial<RecoveryInfo>): string {
 
 it.each<[RecoveryInfo['phase'], string]>([
   ['opening', 'Looking for the latest save on this device…'],
+  ['idle', 'Looking for the latest save on this device…'],
   ['selecting', 'Looking for the latest save on this device…'],
+  ['failed', 'Looking for the latest save on this device…'],
+  ['done', 'Looking for the latest save on this device…'],
+  ['dismissed', 'Looking for the latest save on this device…'],
   ['ready', 'Resuming your latest save…'],
   ['starting', 'Loading your latest save…'],
   ['custom-opening', 'Preparing game options…'],

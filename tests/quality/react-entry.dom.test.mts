@@ -18,6 +18,7 @@ import {
   showTavern,
   showThievesGuild,
   showWeeklyRecruits,
+  updateScreen,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
@@ -28,6 +29,7 @@ import { createMarketSession } from '../../web/market-actions.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.mjs'
+import type { RecoveryInfo } from '../../src/browser/recovery-progress.mjs'
 import type { PreviewState } from '../../src/browser/scenario-preview-source.mjs'
 
 const menu = document.createElement('main')
@@ -282,22 +284,28 @@ it('shows the storage page', () => {
   expect(screen.getByText('goonk.example')).toBeTruthy()
 })
 
-it('shows the recovery of the last game', () => {
+it('shows a step of the recovery before the next instruction', () => {
+  const searching: RecoveryInfo = {
+    phase: 'opening',
+    error: undefined,
+    save: undefined,
+    scenario: undefined,
+    busy: true,
+    canDismiss: true,
+    requiresReload: false,
+  }
+  const state = createStateStore(searching)
+
   document.body.replaceChildren(menu)
 
   showSessionRecovery(menu, {
-    state: createStateStore({
-      phase: 'opening',
-      error: undefined,
-      save: undefined,
-      scenario: undefined,
-      busy: true,
-      canDismiss: true,
-      requiresReload: false,
-    }),
+    state,
     titleId: 'recovery-title',
     dismiss: vi.fn(),
   })
+  updateScreen(() =>
+    state.publish({ ...searching, phase: 'ready', scenario: 'Arrogance' }),
+  )
 
-  expect(screen.getByRole('status')).toBeTruthy()
+  expect(screen.getByRole('status').textContent).toBe('Arrogance')
 })

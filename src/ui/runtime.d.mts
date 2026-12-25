@@ -6,3 +6,4 @@ export declare function disposeMaterialRoot(
   host: Element,
   restore?: boolean,
 ): void
+export declare function updateScreen(update: () => void): void
