@@ -7,7 +7,24 @@ import type { MithrilOffer } from '../../src/browser/engine/mithril-schema.mts'
 import type {
   MithrilEnhancements,
   MithrilFrame,
+  MithrilServices,
 } from '../../src/browser/mithril-enhancements.mts'
+import type * as Interface from '../../src/browser/ui/mui-runtime.mjs'
+
+const noteServices = vi.hoisted(() =>
+  vi.fn<(services: MithrilServices) => void>(),
+)
+
+vi.mock('../../web/ui/mui-runtime.mjs', async (importOriginal) => {
+  const original = await importOriginal<typeof Interface>()
+
+  function showMithril(host: Element, services: MithrilServices): void {
+    noteServices(services)
+    original.showMithril(host, services)
+  }
+
+  return { ...original, showMithril }
+})
 
 const BUY_ORDER = 1200
 const SHOW_ORDER = 1201
@@ -32,6 +49,13 @@ const monolith: MithrilOffer = {
   name: 'Monolith',
 }
 const castle: MithrilOffer = { ...goldMine, id: 9, kind: 8, name: 'Castle' }
+
+const PRICE_LIST = {
+  total: 'You have 12 Mithril',
+  title: 'Price table',
+  help: 'Prices depend on the site.',
+  prices: ['Mine: 1'],
+}
 
 const user = userEvent.setup()
 const offers = [goldMine, monolith, castle, { ...castle, choice: 2, cost: 4 }]
@@ -174,4 +198,56 @@ it('keeps the last sites when the engine sends an unreadable answer', async () =
 
   expect(screen.getAllByRole('article')).toHaveLength(3)
   expect(report).toHaveBeenCalledOnce()
+})
+
+it('shows the prices when the player asks for them', async () => {
+  const { mithril } = createMap()
+  const frame = mithrilFrame(1)
+
+  mithril.update(frame)
+  await user.click(screen.getByRole('button', { name: 'Mithril' }))
+  mithril.update({
+    ...frame,
+    mithril: { revision: 1, amount: 12, information: PRICE_LIST, offers },
+  })
+  await user.click(screen.getByRole('button', { name: 'Price table' }))
+
+  expect(screen.getByText('Mine: 1')).toBeTruthy()
+})
+
+it('waits for the engine while it repeats the same revision', async () => {
+  const { mithril } = await openPanel()
+
+  await enhance('Gold Mine (4, 5)')
+  mithril.update(mithrilFrame(1))
+  mithril.update({
+    ...mithrilFrame(1),
+    mithril: { revision: 1, amount: 11, offers },
+  })
+
+  expect(await screen.findByText('11 Mithril')).toBeTruthy()
+  expect(mithril.active).toBe(true)
+})
+
+it('forgets a panel that was asked for but never shown', async () => {
+  const { mithril, command } = createMap()
+
+  mithril.update({ mode: 'map', mithrilEnabled: true })
+  await user.click(screen.getByRole('button', { name: 'Mithril' }))
+  mithril.update({ mode: 'town' })
+
+  expect(mithril.active).toBe(false)
+  expect(command).toHaveBeenLastCalledWith(SHOW_ORDER, 0)
+})
+
+it('ignores a purchase asked while another one waits for the engine', async () => {
+  const { command } = await openPanel()
+  const [services] = noteServices.mock.lastCall ?? []
+
+  services?.actions.purchase(goldMine)
+  services?.actions.purchase(monolith)
+
+  const purchases = command.mock.calls.filter(([code]) => code === BUY_ORDER)
+
+  expect(purchases).toEqual([[BUY_ORDER, 1, 0, 1]])
 })

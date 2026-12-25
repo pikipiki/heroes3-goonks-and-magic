@@ -7,6 +7,8 @@ import {
   showMithril,
   showOnlineLogin,
   showProgression,
+  showRecruitmentBatch,
+  showRecruitmentHall,
   showSpellbook,
 } from '../../src/main.tsx'
 import { createStateStore } from '../../web/engine/state-store.mjs'
@@ -115,4 +117,56 @@ it('shows the progression choices', () => {
   })
 
   expect(screen.getByRole('heading', { name: 'Emerald <Tower>' })).toBeTruthy()
+})
+
+it('shows the recruitment of every creature', () => {
+  showRecruitmentBatch(menu, {
+    state: createStateStore({ step: 'question', rows: [] }),
+    sheet: menu,
+    pictureOf: vi.fn(() => ''),
+    confirm: vi.fn(),
+    close: vi.fn(),
+  })
+
+  expect(screen.getAllByRole('button').length).toBeGreaterThan(0)
+})
+
+it('shows the recruitment hall', () => {
+  const pikeman = {
+    id: 1,
+    level: 0,
+    rank: 0,
+    name: 'Pikeman',
+    built: true,
+    count: 5,
+    cost: [60],
+  }
+
+  showRecruitmentHall(menu, {
+    state: createStateStore({
+      hall: { turn: true, resources: [500], armies: [{ slots: [null] }] },
+      families: [{ level: 0, count: 5, variants: [pikeman] }],
+      selectedId: pikeman.id,
+      amount: 1,
+      typed: null,
+      pending: false,
+    }),
+    actions: {
+      select: vi.fn(),
+      press: vi.fn(),
+      inspect: vi.fn(),
+      changeAmount: vi.fn(),
+      typeAmount: vi.fn(),
+      leaveAmount: vi.fn(),
+      purchase: vi.fn(),
+      unlock: vi.fn(),
+      recruitAll: vi.fn(),
+      close: vi.fn(),
+    },
+    pricesOf: vi.fn(() => []),
+    attachList: vi.fn(() => vi.fn()),
+    attachPicture: vi.fn(() => vi.fn()),
+  })
+
+  expect(screen.getAllByText('Pikeman').length).toBeGreaterThan(0)
 })

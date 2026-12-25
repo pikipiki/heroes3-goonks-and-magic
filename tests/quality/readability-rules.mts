@@ -78,14 +78,14 @@ function spreadSource(node: TSESTree.Expression): TSESTree.Node | undefined {
 }
 
 function hasSetType(node: TSESTree.Node): boolean {
-  if (node.type !== 'Identifier') {
+  const annotation =
+    node.type === 'Identifier' && node.typeAnnotation?.typeAnnotation
+
+  if (!annotation || annotation.type !== 'TSTypeReference') {
     return false
   }
 
-  const annotation = node.typeAnnotation?.typeAnnotation
-
   return (
-    annotation?.type === 'TSTypeReference' &&
     annotation.typeName.type === 'Identifier' &&
     SET_TYPES.test(annotation.typeName.name)
   )

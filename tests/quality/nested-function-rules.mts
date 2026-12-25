@@ -3,6 +3,7 @@ import type { TSESLint, TSESTree } from '@typescript-eslint/utils'
 type NestedContext = Readonly<TSESLint.RuleContext<'outside', []>>
 type Variable = TSESLint.Scope.Variable
 type Reference = TSESLint.Scope.Reference
+type OuterReference = Reference & { readonly resolved: Variable }
 
 const MOST_VALUES_GIVEN = 2
 const FUNCTION = /^(?:FunctionDeclaration|(?:Arrow)?FunctionExpression)$/u
@@ -11,11 +12,13 @@ const TIED_VALUES = /^(?:Parameter|FunctionName)$/u
 const COLLECTION_CALLBACK =
   /^(?:every|filter|find|findIndex|flatMap|forEach|map|reduce|some|toSorted)$/u
 
-function enclosingFunction(node: TSESTree.Node): TSESTree.Node | null {
-  let outer = node.parent ?? null
+function enclosingFunction(
+  node: TSESTree.Node,
+): TSESTree.Node | null | undefined {
+  let outer: TSESTree.Node | null | undefined = node.parent
 
   while (outer && !FUNCTION.test(outer.type)) {
-    outer = outer.parent ?? null
+    outer = outer.parent
   }
 
   return outer
@@ -48,14 +51,14 @@ function staysInside({ references }: Variable): boolean {
   )
 }
 
-function isOuterValue({ resolved }: Reference): boolean {
-  const kind = resolved?.scope.type
+function isOuterValue(reference: Reference): reference is OuterReference {
+  const kind = reference.resolved?.scope.type
 
   return kind !== undefined && kind !== 'global' && kind !== 'module'
 }
 
-function isTiedToPlace(reference: Reference): boolean {
-  const definitions = reference.resolved?.defs ?? []
+function isTiedToPlace(reference: OuterReference): boolean {
+  const { defs: definitions } = reference.resolved
   const isGiven = definitions.some(({ type }) => TIED_VALUES.test(type))
 
   return reference.isWrite() || isGiven
@@ -66,9 +69,9 @@ function canMoveOut(
   { through }: TSESLint.Scope.Scope,
   isCalculation: boolean,
 ): boolean {
-  const outerReferences = through.filter(
-    (reference) => reference.resolved !== name && isOuterValue(reference),
-  )
+  const outerReferences = through
+    .filter(isOuterValue)
+    .filter(({ resolved }) => resolved !== name)
   const outerValues = new Set(outerReferences.map(({ resolved }) => resolved))
 
   if (outerValues.size === 0) {
@@ -94,14 +97,10 @@ function checkNestedFunctions(context: NestedContext): TSESLint.RuleListener {
       return
     }
 
-    const [name] = sourceCode.getDeclaredVariables?.(declaration) ?? []
-    const scope = sourceCode.scopeManager?.acquire(body)
+    const name = sourceCode.getDeclaredVariables?.(declaration)[0]
+    const scope = sourceCode.getScope(body)
 
-    if (!name || !scope) {
-      return
-    }
-
-    if (canMoveOut(name, scope, calculations.has(body))) {
+    if (name && canMoveOut(name, scope, calculations.has(body))) {
       context.report({ node: declaration, messageId: 'outside' })
     }
   }

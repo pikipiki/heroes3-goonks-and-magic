@@ -53,45 +53,59 @@ export function fitsFilters(
 ): boolean {
   const { size, players, humans, computers, faction } = filters
 
-  return (
-    (!size || size === scenarioSize(scenario)) &&
-    (!players || Number(players) === scenario.players) &&
-    ((!humans && !computers) || humanCount !== undefined) &&
-    (!faction || faction === factionKind(scenario))
-  )
+  const fitsSize = !size || size === scenarioSize(scenario)
+  const fitsPlayers = !players || Number(players) === scenario.players
+  const asksForSeats = humans !== '' || computers !== ''
+  const fitsSeats = !asksForSeats || humanCount !== undefined
+  const fitsFaction = !faction || faction === factionKind(scenario)
+
+  return fitsSize && fitsPlayers && fitsSeats && fitsFaction
 }
 
 function sortedCounts(values: readonly number[]): readonly number[] {
-  return [...new Set(values.filter(isWhole))].sort(
-    (first, second) => first - second,
-  )
+  const counts = new Set(values.filter(isWhole))
+
+  const orderedCounts = [...counts]
+
+  orderedCounts.sort((first, second) => first - second)
+
+  return orderedCounts
 }
 
 export function sizeChoices(maps: readonly ScenarioMap[]): readonly string[] {
-  const sizes = [...new Set(maps.map(scenarioSize).filter(Boolean))]
+  const sizes = new Set(maps.map(scenarioSize))
+  const standardSizes = STANDARD_SIZES.filter((size) => sizes.has(size))
+  const otherSizes = [...sizes].filter(
+    (size) => size !== '' && !STANDARD_SIZES.includes(size),
+  )
 
-  return [
-    ...STANDARD_SIZES.filter((size) => sizes.includes(size)),
-    ...sizes.filter((size) => !STANDARD_SIZES.includes(size)),
-  ]
+  return [...standardSizes, ...otherSizes]
 }
 
 export function playerChoices(maps: readonly ScenarioMap[]): readonly number[] {
-  return sortedCounts(maps.map(({ players = NaN }) => players))
+  const playerCounts = maps.map(({ players = NaN }) => players)
+
+  return sortedCounts(playerCounts)
 }
 
 export function humanChoices(maps: readonly ScenarioMap[]): readonly number[] {
-  return sortedCounts(maps.flatMap(humanCountsOf))
+  const humanCounts = maps.flatMap(humanCountsOf)
+
+  return sortedCounts(humanCounts)
+}
+
+function computerCountsOf(scenario: ScenarioMap): readonly number[] {
+  const humanCounts = humanCountsOf(scenario)
+
+  return humanCounts.map((humans) => computersOf(scenario, humans))
 }
 
 export function computerChoices(
   maps: readonly ScenarioMap[],
 ): readonly number[] {
-  return sortedCounts(
-    maps.flatMap((scenario) =>
-      humanCountsOf(scenario).map((count) => computersOf(scenario, count)),
-    ),
-  )
+  const computerCounts = maps.flatMap(computerCountsOf)
+
+  return sortedCounts(computerCounts)
 }
 
 export function lobbySeats<Map extends LobbySeats>(

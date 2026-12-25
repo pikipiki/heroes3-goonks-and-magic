@@ -47,13 +47,14 @@ export function readMapDraft() {
     playerCount || FEWEST_PLAYERS,
     MOST_PLAYERS,
   )
+  const humans = clamp(1, humanCount || 1, players)
+  const chosenSize =
+    KNOWN_SIZES.find((known) => known === size) ?? FIRST_DRAFT.size
+  const hasUnderground = underground === 1
   return {
     players,
-    humans: clamp(1, humanCount || 1, players),
-    size:
-      size !== undefined && KNOWN_SIZES.includes(size)
-        ? size
-        : FIRST_DRAFT.size,
-    underground: underground === 1,
+    humans,
+    size: chosenSize,
+    underground: hasUnderground,
   }
 }

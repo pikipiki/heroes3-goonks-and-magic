@@ -71,7 +71,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Prochaine action | Vérifier la dernière publication, puis ranger les modules produits dans un dossier `generated`. |
 | Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
-| Preuve de couverture | 813 modules à 100 % sur les quatre mesures, dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51777414360) de `ee909d82b`. |
+| Preuve de couverture | Le [contrôle du 25 décembre à 12 h 50](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51780623622) a trouvé quatre modules sous 100 % sur `6eb02a015`. Essais ajoutés. Nouveau contrôle complet sur la branche `qualify/ecrans-lisibles-2-20261225`. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
