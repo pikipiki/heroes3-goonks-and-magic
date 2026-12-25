@@ -69,7 +69,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | --- | --- |
 | Mise à jour | 25 décembre 2026. Relais de Claude Code vers ChatGPT/Codex. |
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
-| Lot en cours | Les 390 modules de `generated/` sont en ligne sur `fee68dcf`. [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51823863144) et 390 fichiers servis vérifiés. [Essai iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51825689435) en file. |
+| Lot en cours | Les 390 modules de `generated/` sont en ligne sur `fee68dcf`. [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51823863144) et 390 fichiers servis vérifiés. [Essai iPhone réel vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51834200731). |
 | Responsable actif | Codex sur `quality/creature-power-engine-release-20261225`. |
 | Prochaine action | Qualifier le moteur 0.4.337 attesté et les scores de l’échange, puis publier seulement après contrôle complet vert. |
 | Lots parallèles | Les 46 stories d’accessibilité sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51818471270). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74). La compilation WebAssembly sur GitHub est dans la [PR 87](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/87), utilisée par `quality/creature-power-native-reduction-20261225`. |

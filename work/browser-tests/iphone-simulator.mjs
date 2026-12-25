@@ -9,6 +9,8 @@ const folder = path.resolve(process.env.IPHONE_REPORT ?? 'iphone-report')
 const elementKey = 'element-6066-11e4-a52e-4f735466cecf'
 const patience = 300_000
 const downloadPatience = 900_000
+const lobbyTapLimit = 3
+const lobbyTapInterval = 10_000
 mkdirSync(folder, { recursive: true })
 
 async function call(method, address, body) {
@@ -99,14 +101,37 @@ async function picture(name) {
 const button = (name, limit) =>
   until(name, () => shown(buttonNamed(name)), limit)
 
+const touch = (element) => session('POST', `/element/${element}/click`, {})
+
 async function tap(name) {
   await until(name, async () => {
     const target = await shown(buttonNamed(name))
     if (!target) return false
-    await session('POST', `/element/${target}/click`, {})
+    await touch(target)
     return true
   })
   console.log('tapped', name)
+}
+
+async function openLobby() {
+  let presses = 0
+  let nextTap = 0
+
+  await until('Start adventure', async () => {
+    const start = await shown(buttonNamed('Start adventure'))
+    if (start) return true
+    if (presses >= lobbyTapLimit || Date.now() < nextTap) return false
+
+    const target = await shown(buttonNamed('New adventure'))
+    if (!target) return false
+
+    presses += 1
+    nextTap = Date.now() + lobbyTapInterval
+    await touch(target)
+    console.log('tapped New adventure, attempt', presses)
+
+    return false
+  })
 }
 
 async function checkOrientation(orientation) {
@@ -127,8 +152,7 @@ try {
   const opened = Date.now()
   await button('New adventure', downloadPatience)
   console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
-  await tap('New adventure')
-  await button('Start adventure')
+  await openLobby()
   await picture('lobby')
   await tap('Start adventure')
   await button('End turn')
