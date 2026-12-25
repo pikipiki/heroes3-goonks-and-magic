@@ -7327,6 +7327,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/MarketPage/MarketPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/pages/MarketPage/MarketPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -7337,6 +7342,11 @@
     "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/pages/MithrilPage/MithrilPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/pages/MithrilPage/MithrilPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
