@@ -67,7 +67,7 @@ const beginAdventure: Story['play'] = async ({
   await userEvent.click(canvas.getByRole('button', { name: adventure }))
 
   await expect(send).toHaveBeenCalledOnce()
-  await expect(send).toHaveBeenCalledWith(orderCodes.openNewGame)
+  await expect(send).toHaveBeenCalledWith(orderCodes.openNewGame, 0)
 }
 
 const checkOpeningCampaign: Story['play'] = async ({ canvas }) => {

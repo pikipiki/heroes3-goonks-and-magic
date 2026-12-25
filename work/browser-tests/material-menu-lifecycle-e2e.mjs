@@ -40,11 +40,17 @@ async function replaceRoster(page, show, round, recruitAll) {
   await show(hall)
   const dialog = page.getByRole('dialog')
   const action = dialog.getByRole('button', { name: recruitAll, exact: true })
-  await expect(action).toBeEnabled()
-  await dialog
-    .getByRole('button', { name: /I, (?:débloquée|unlocked)$/u })
+  const creature = dialog
+    .getByRole('button', { name: /^Pikeman/u })
+    .filter({ has: dialog.getByText('Pikeman', { exact: true }) })
     .nth(round % 3)
-    .tap()
+
+  await expect(action).toBeEnabled()
+  await expect(creature).toHaveAttribute(
+    'aria-description',
+    /^Pikeman, form(?:e)? I, (?:débloquée|unlocked)$/u,
+  )
+  await creature.tap()
   await expect(action, 'choosing a creature keeps the action').toHaveCount(1)
   await show(renamedHall(round))
   await expect(action, 'a new roster keeps the action').toHaveCount(1)
