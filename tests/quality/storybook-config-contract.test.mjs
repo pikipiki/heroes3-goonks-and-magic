@@ -11,7 +11,12 @@ it('merges deduplication into the caller configuration without dropping its sett
   }
   const merged = config.viteFinal(original)
   expect(merged.resolve.dedupe).toEqual(
-    expect.arrayContaining(['react', 'react-dom', 'shared-fixture']),
+    expect.arrayContaining([
+      'react',
+      'react-dom',
+      'shared-fixture',
+      'storybook',
+    ]),
   )
   expect(merged.resolve.alias).toMatchObject({ fixture: '/virtual/fixture' })
   expect(merged.server.port).toBe(4321)
