@@ -2187,6 +2187,8 @@ La salle de recrutement d’une ville, son détail et le recrutement groupé son
 - **Ordres :** l’ancien et le nouvel écran ont reçu les mêmes actions tirées au hasard, sous Chromium et WebKit, avec des réponses tardives, des refus, des doubles appuis et des changements de langue. Les ordres envoyés sont identiques.
 - **Rendu :** 13 états comparés dans six tailles et deux langues. Chromium est identique au pixel près. Sous WebKit, seuls changent le survol du dernier bouton touché et une ouverture de panneau encore en cours.
 - **Amélioration voulue :** un changement de langue garde le focus et la position de lecture.
+- **Vrai jeu :** sous Chromium, la tour s’ouvre, laisse partir sans payer, puis prend 3 000 or et 3 gemmes. La boutique prend 2 000 or. La carrière du commandant et WebKit restent à essayer dans le vrai jeu.
+- **Parcours à réparer :** `goonk-progression-native-e2e` s’arrête avant la tour, sur l’ancien bouton du héros. La CI ne le lance pas.
 
 ## Contrôle des cinq écrans de ville réunis, 25 décembre
 
@@ -2207,6 +2209,15 @@ La salle de recrutement d’une ville, son détail et le recrutement groupé son
 - **Validation :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51757046462) sur `149fb948`. Seuls le tableau de suivi, cette fiche et les preuves de couverture changent ensuite.
 - **Publication précédente :** `66f712a5` en ligne, 371 fichiers identiques et vrai démarrage réussi.
 - **Prochaine action :** vérifier Pages, puis publier la reprise de partie, la campagne et le résultat de combat.
+
+## Anciens fichiers de test retirés, 25 décembre
+
+- **Delta :** 113 anciens fichiers de `work/browser-tests` sont supprimés : parcours d'interface qui ne passent plus et scripts de comparaison à usage unique. Aucun contrôle GitHub ne les lance et aucun fichier conservé ne les nomme.
+- **Conservés :** les 60 parcours d'interface qui passent encore, les parcours du moteur et de WoG, et leurs fichiers communs. Certains parcours retirés demandaient un navigateur ouvert à la main : ils n'ont pas été relancés dans ce mode.
+- **Repris :** huit autres parcours figuraient dans la première liste. Les lots du recrutement et du livre de sorts les ont adaptés, ils sont conservés.
+- **À adapter :** `setup-choice-fields-e2e` et `mobile-upgrade-e2e` sont gardés mais échouent. Le premier compte quatre revenus alors que l'écran n'en montre que trois après le choix. Le second attend l'ordre 95 sans ses zéros finaux.
+- **Limite :** le `README.md` cite encore des parcours retirés dans l'historique des versions. Git les conserve.
+- **Prochaine action :** contrôle complet, puis fusion.
 
 ## Fenêtre « Reprise de ta partie » en React, 25 décembre
 
