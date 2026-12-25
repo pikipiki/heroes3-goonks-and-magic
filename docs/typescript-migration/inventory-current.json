@@ -6648,6 +6648,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/generated-web.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/generic-cumulative-303.test.mjs": {
     "evidence": "Vitest Node discovery, generic config and lint policies plus CSS parser impact characterization, exact cumulative qualification pending",
     "owner": "quality",
