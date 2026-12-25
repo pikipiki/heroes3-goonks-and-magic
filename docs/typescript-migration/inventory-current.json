@@ -2969,6 +2969,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/render-lifecycle.mjs": {
+    "evidence": "src/browser/ui/render-lifecycle.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/scroll-anchor.mjs": {
     "evidence": "src/browser/ui/scroll-anchor.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5495,6 +5500,12 @@
   "src/browser/ui/rail-chrome.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-rail-chrome.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/render-lifecycle.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
