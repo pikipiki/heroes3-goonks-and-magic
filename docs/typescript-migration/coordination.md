@@ -4,10 +4,17 @@ Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protoc
 
 ## Un seul rédacteur
 
-1. **Codex cadre le lot.** Relire le suivi depuis le disque, relever le SHA, vérifier le dernier déploiement et identifier la plus petite différence à tester. Réserver le lot et préciser les fichiers autorisés, les comportements observables et les commandes de validation. Si le lot est simple, le terminer dans cette session.
-2. **Choisir un seul outil pour écrire.** Pour une tâche répétitive, transmettre la fiche à OpenCode avec DeepSeek. Pour un parcours à états multiples, garder Codex ou passer la main à Claude Code. L’auteur précédent cesse d’écrire. Ne jamais lancer deux corrections concurrentes dans ce checkout.
-3. **Vérifier sur le même diff.** Le rédacteur lance les contrôles ciblés, puis les contrôles requis par le [plan](plan.md#matrice-de-validation). Si le risque le justifie, confier une revue en lecture seule à un autre modèle. Il doit fournir un cas reproductible ou signaler ce qui reste non vérifié. Éviter la double revue systématique.
-4. **Intégrer une seule fois.** Après restitution explicite, Codex compare le SHA et le diff, vérifie les preuves et traite les écarts. Mettre à jour le point d’entrée et le dernier relais, relire l’index, conserver les hooks et vérifier GitHub Pages sur le SHA publié. Un contrôle bloquant en échec empêche la clôture du lot concerné.
+1. **Le pilote cadre le lot.** Relire le suivi depuis le disque, relever le SHA, vérifier le dernier déploiement et préciser les fichiers autorisés, les comportements observables et les commandes de validation.
+2. **Choisir le rédacteur selon la difficulté.** DeepSeek rédige les lots simples et leurs corrections. Codex, Claude Code ou Antigravity prend les tâches complexes et transversales. Un seul rédacteur intervient sur un lot à la fois.
+3. **Vérifier sur le même diff.** Codex, Claude Code ou Antigravity relit la proposition via son abonnement et vérifie les preuves des contrôles requis par le [plan](plan.md#matrice-de-validation). En cas d’échec, le pilote identifie la cause et transmet le diagnostic exact à DeepSeek quand le défaut relève du lot délégué.
+4. **Intégrer une seule fois.** Après restitution, le pilote compare le SHA et le diff, vérifie les preuves et actualise le point d’entrée et le dernier relais. Il conserve les hooks et vérifie GitHub Pages sur le SHA publié. Tout contrôle bloquant doit passer avant clôture.
+
+## Corrections DeepSeek après un contrôle
+
+1. Associer la première proposition au module, au SHA de base et au contrat. Pour une erreur attribuable au candidat, transmettre à DeepSeek ce candidat et le diagnostic exact du contrôle, limité aux extraits autorisés.
+2. Compter au plus deux corrections pour ce même module. Un changement de branche ou de numéro de run ne remet pas le compteur à zéro. Réserver et journaliser chaque envoi séparément sous le même plafond financier et de concurrence.
+3. Relire la réponse dans Codex, Claude Code ou Antigravity. Rejouer les mêmes contrôles dans un environnement sans identifiants. Dans la PR, montrer le code exact de chaque réponse DeepSeek, avec son empreinte et son artefact, puis la vérification du pilote.
+4. Un incident d’infrastructure demande un diagnostic de la CI. Un refus de politique, une autorisation manquante ou une facturation incertaine garde sa condition d’arrêt. Après deux corrections infructueuses, documenter le défaut restant et confier la suite au pilote seulement si elle relève d’un travail complexe.
 
 ## Réglages de départ
 
