@@ -1,16 +1,20 @@
-import { hostedInvitationCode } from './hosted-join-code.mjs'
+import {
+  hostedInvitationCode,
+  hostedJoinCodeHintKey,
+} from './hosted-join-code.mjs'
 import { normalizeSeatCode } from './hosted-seats.mjs'
-const matchNumberPattern = /^#?[a-f0-9]{6}$/i
 const statusViews = new Set(['saved', 'join', 'saved-list'])
-export const seatCode = ({ join }) => normalizeSeatCode(join.input.value)
+export function seatCode({ join }) {
+  return normalizeSeatCode(join.readCode())
+}
 export function inviteCode({ join, session, endpoints }) {
-  return hostedInvitationCode(join.input.value, {
+  return hostedInvitationCode(join.readCode(), {
     kind: session.codeKind,
     poolAvailable: Boolean(endpoints.poolEndpoint),
   })
 }
 export function alertSeat(lobby) {
-  if (lobby.join.input.value.trim()) return { token: seatCode(lobby) }
+  if (lobby.join.readCode().trim()) return { token: seatCode(lobby) }
   const { saved } = lobby.session
   return {
     token: normalizeSeatCode(saved?.token ?? ''),
@@ -28,13 +32,18 @@ export function showActionStatus({ join, session }, message) {
   if (status.isConnected && statusViews.has(session.view))
     status.scrollIntoView({ block: 'nearest' })
 }
-export function codeHint({ join, session, translate }) {
-  if (matchNumberPattern.test(join.input.value.trim()))
+export function codeHint(
+  { join, session, translate },
+  value = join.readCode(),
+) {
+  const message = hostedJoinCodeHintKey(value, session.codeKind)
+  if (message === 'hostedJoin.matchNumber') {
     return translate(
       'This is the match number. Ask the host for the invitation code.',
       'Ceci est le numéro de la partie. Demande à l’hôte son code d’invitation.',
     )
-  return session.codeKind === 'personal'
+  }
+  return message === 'hostedJoin.invalidPersonalCode'
     ? translate(
         'Paste your personal code to resume your seat.',
         'Colle ton code personnel pour retrouver ta place.',

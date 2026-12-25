@@ -45,6 +45,12 @@ export const joinControl = (container) =>
     /^(?:Rejoindre la partie|Join match|Join game|Reprendre ma place|Resume my seat)$/u,
   )
 
+export async function submitHostedCode(container) {
+  const { user } = playerControls(container)
+
+  await user.click(joinControl(container))
+}
+
 export const personalCode = (container) =>
   namedButton(container, /^(?:Mon code personnel|My personal code)$/u)
 

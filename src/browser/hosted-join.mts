@@ -111,7 +111,7 @@ function enterMatch(lobby: HostedLobby, trial: JoinTrial, seat: ClaimedSeat) {
     history.replaceState(history.state, '', gameURL)
   } catch {}
 
-  lobby.join.input.value = ''
+  lobby.join.clearCode()
   lobby.onJoining()
 }
 
@@ -255,12 +255,13 @@ async function runTrial(lobby: HostedLobby, trial: JoinTrial) {
 
 export async function joinMatch(
   lobby: HostedLobby,
-  { scenario, remembered }: JoinOptions = {},
-) {
+  { scenario, remembered, code }: JoinOptions = {},
+): Promise<void> {
   const { session, join, translate, endpoints } = lobby
+  const value = code ?? join.readCode()
   const enteredCode = remembered
     ? null
-    : readHostedJoinCode(join.input.value, {
+    : readHostedJoinCode(value, {
         kind: session.codeKind,
         poolAvailable: Boolean(endpoints.poolEndpoint),
       })
@@ -271,8 +272,8 @@ export async function joinMatch(
   if (session.pending || (scenario && session.scenario?.start.disabled)) return
 
   if (!token && !invitation) {
-    join.input.blur()
-    showActionStatus(lobby, codeHint(lobby))
+    join.blurCode()
+    showActionStatus(lobby, codeHint(lobby, value))
 
     return
   }
@@ -289,7 +290,7 @@ export async function joinMatch(
     return
   }
 
-  join.input.blur()
+  join.blurCode()
   session.pending = true
   restartBackground(lobby)
   join.status.textContent = ''

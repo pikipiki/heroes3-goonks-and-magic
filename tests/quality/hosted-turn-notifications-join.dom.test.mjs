@@ -1,3 +1,4 @@
+import { waitFor, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -14,7 +15,11 @@ import {
   storageKey,
   simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
-import { enterCode, joinControl } from './hosted-player-fixtures.mjs'
+import {
+  enterCode,
+  joinControl,
+  submitHostedCode,
+} from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   simulateClock()
@@ -98,20 +103,27 @@ it.each([
 
     view.controller.activate(buttonByText(view.container, scenario.joinLabel))
 
-    const joinButton = joinControl(view.container)
+    await submitHostedCode(view.container)
 
-    view.controller.activate(joinButton)
+    await waitFor(() => {
+      const alert = within(view.container).getByRole('alert')
 
-    expect(view.container.textContent).toContain(scenario.invalidCode)
+      expect(alert.textContent).toContain(scenario.invalidCode)
+    })
 
     await enterCode(view.container, '#abcdef')
-    view.controller.activate(joinButton)
+    await submitHostedCode(view.container)
 
-    expect(view.container.textContent).toContain(scenario.matchNumber)
+    await waitFor(() => {
+      const alert = within(view.container).getByRole('alert')
+
+      expect(alert.textContent).toContain(scenario.matchNumber)
+    })
+
     expect(fetchMock).not.toHaveBeenCalled()
 
     await enterCode(view.container, shortCode)
-    view.controller.activate(joinButton)
+    await submitHostedCode(view.container)
 
     expect(view.container.textContent).toContain(scenario.engineLoading)
 
@@ -119,7 +131,11 @@ it.each([
 
     window.Module = runtime
 
-    view.controller.activate(joinButton)
+    await flushAsync()
+
+    expect(joinControl(view.container).disabled).toBe(false)
+
+    await submitHostedCode(view.container)
     await flushAsync()
 
     expect(view.container.textContent).toContain(scenario.mapChoice)
@@ -139,7 +155,7 @@ it.each([
     expect(view.container.textContent).toContain(scenario.starting)
 
     for (const expected of scenario.statuses) {
-      view.controller.activate(joinButton)
+      await submitHostedCode(view.container)
       await flushAsync()
 
       expect(view.container.textContent).toContain(expected)
@@ -298,7 +314,7 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
   await enterCode(view.container, shortCode)
   dispatchEngineState({ sessionState: 2 })
-  view.controller.activate(joinControl(view.container))
+  await submitHostedCode(view.container)
   await flushAsync(6500)
 
   expect(view.container.textContent).toContain(

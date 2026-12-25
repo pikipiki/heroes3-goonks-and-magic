@@ -19,7 +19,9 @@ it('submits the entered invitation once with Enter', async () => {
   const services = createHostedJoinFixture('en', AVAILABLE, connect)
 
   render(<HostedJoinForm services={services} />)
+
   const input = screen.getByRole('textbox', { name: 'Invitation code' })
+
   await user.type(input, INVITATION_CODE)
   await user.keyboard('{Enter}')
 
@@ -36,7 +38,9 @@ it('associates the match-number error with the field and returns focus', async (
   const services = createHostedJoinFixture('fr', AVAILABLE, connect)
 
   render(<HostedJoinForm services={services} />)
+
   const input = screen.getByRole('textbox', { name: 'Code d’invitation' })
+
   await user.type(input, '#abcdef')
   await user.click(screen.getByRole('button', { name: 'Rejoindre la partie' }))
 
@@ -46,6 +50,7 @@ it('associates the match-number error with the field and returns focus', async (
   expect(input).toHaveAccessibleDescription(/Ceci est le numéro de la partie/u)
   expect(input).toBeInvalid()
   expect(connect).not.toHaveBeenCalled()
+
   await waitFor(() => {
     expect(input).toHaveFocus()
   })
@@ -95,9 +100,11 @@ it('keeps the submit and mode buttons disabled until connection settles', async 
   const services = createHostedJoinFixture('en', AVAILABLE, connect)
 
   render(<HostedJoinForm services={services} />)
+
   const input = screen.getByRole('textbox', { name: 'Invitation code' })
   const submit = screen.getByRole('button', { name: 'Join game' })
   const personal = screen.getByRole('button', { name: 'My personal code' })
+
   await user.type(input, INVITATION_CODE)
   await user.click(submit)
 
@@ -123,8 +130,11 @@ it('exposes the typed code and lets the owner clear and blur it', async () => {
   const services = createHostedJoinFixture('en', AVAILABLE, connect)
 
   render(<HostedJoinForm services={{ ...services, formRef }} />)
+
   const input = screen.getByRole('textbox', { name: 'Invitation code' })
+
   await user.type(input, INVITATION_CODE)
+
   const handle = formRef.mock.lastCall?.[0]
 
   expect(handle?.readCode()).toBe(INVITATION_CODE)

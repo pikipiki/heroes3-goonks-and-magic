@@ -153,25 +153,12 @@ function renderControls(lobby: HostedLobby) {
     scenario.select.disabled = pending
   }
 
-  for (const control of [
-    join.join,
-    join.input,
-    modes.joinMode,
-    modes.libraryMode,
-  ])
-    control.disabled = pending
+  modes.joinMode.disabled = pending
+  modes.libraryMode.disabled = pending
 
   if (modes.creation) modes.creation.button.disabled = pending
 
-  for (const button of join.kinds) {
-    button.disabled = pending
-    button.setAttribute(
-      'aria-pressed',
-      String(button.dataset.codeKind === codeKind),
-    )
-  }
-
-  join.describe(codeKind)
+  join.publish({ kind: codeKind, pending })
 }
 
 export function renderLobby(lobby: HostedLobby) {

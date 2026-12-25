@@ -21,6 +21,7 @@ import {
   enterCode,
   joinControl,
   savedGameButton,
+  submitHostedCode,
 } from './hosted-player-fixtures.mjs'
 
 let mounted
@@ -70,7 +71,7 @@ it('allows retrying when the native join export is ready before the socket bridg
 
   const join = joinControl(container)
 
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync(300)
 
   expect(container.textContent).toContain(
@@ -82,7 +83,7 @@ it('allows retrying when the native join export is ready before the socket bridg
   expect(onJoining).not.toHaveBeenCalled()
 
   window.Module = runtime
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()

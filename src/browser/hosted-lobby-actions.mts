@@ -5,35 +5,33 @@ import {
 } from './hosted-alerts.mjs'
 import { askDeletion, deleteSelected } from './hosted-deletion.mjs'
 import { joinMatch } from './hosted-join.mjs'
-import { seatCode, type HostedLobby } from './hosted-lobby.mjs'
+import { normalizeSeatCode } from './hosted-seats.mjs'
+import type { HostedLobby } from './hosted-lobby.mjs'
 import { removeScenarioControls } from './hosted-scenario-controls.mjs'
 
 type CreationAction = (button: HTMLButtonElement) => boolean
 
-export function changeCode(lobby: HostedLobby) {
+export function changeCode(lobby: HostedLobby, value: string): void {
   removeScenarioControls(lobby)
   lobby.join.status.textContent = ''
-  if (seatCode(lobby)) lobby.session.codeKind = 'personal'
+
+  if (normalizeSeatCode(value)) {
+    lobby.session.codeKind = 'personal'
+  }
 
   lobby.render()
 }
 
 function chooseContent(lobby: HostedLobby, { dataset }: HTMLElement) {
   const { session, join, seats } = lobby
-  const { savedId, codeKind } = dataset
-  if (savedId !== undefined) {
-    session.saved = seats.list().find(({ matchId }) => matchId === savedId)
-    join.input.value = ''
-    if (session.saved) lobby.showMode('saved')
-
-    return true
+  const { savedId } = dataset
+  if (savedId === undefined) {
+    return false
   }
 
-  if (!codeKind) return false
-
-  session.codeKind = codeKind === 'invite' ? 'invite' : 'personal'
-  join.input.value = ''
-  changeCode(lobby)
+  session.saved = seats.list().find(({ matchId }) => matchId === savedId)
+  join.clearCode()
+  if (session.saved) lobby.showMode('saved')
 
   return true
 }
@@ -70,7 +68,6 @@ function createCommands(lobby: HostedLobby, device: AlertDevice) {
     ],
     [actions.personalCode.button, () => void actions.personalCode.copy()],
     [actions.forget, () => forgetSaved(lobby)],
-    [join.join, () => void joinMatch(lobby)],
     [join.alerts, () => toggleAlerts(lobby, device)],
   ])
 }
@@ -91,7 +88,7 @@ export function createActivation(
     }
 
     if (button === modes.joinMode) {
-      join.input.value = ''
+      join.clearCode()
       lobby.showMode('join')
 
       return true

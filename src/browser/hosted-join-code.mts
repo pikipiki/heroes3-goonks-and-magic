@@ -1,5 +1,5 @@
-import type { CodeKind } from './hosted-join-field.mjs'
 import { normalizeSeatCode } from './hosted-seats.mjs'
+import type { CodeKind } from './hosted-join-form.types.mjs'
 import type {
   HostedJoinCode,
   HostedJoinCodeOptions,

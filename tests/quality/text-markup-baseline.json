@@ -20,7 +20,6 @@
   "src/browser/hero-movement.mts": 1,
   "src/browser/hosted-castle-cards.mts": 3,
   "src/browser/hosted-delete-dialog.mts": 1,
-  "src/browser/hosted-join-field.mts": 2,
   "src/browser/hosted-lobby-render.mts": 1,
   "src/browser/hosted-map-picker.mts": 2,
   "src/browser/hosted-match-form.mts": 2,
