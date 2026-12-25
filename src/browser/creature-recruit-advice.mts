@@ -89,7 +89,7 @@ export function createAdviceAnchor(panel: Element, container: Element) {
     return anchor
   }
 
-  function presentAnchor(stage: Element | null) {
+  function presentAnchor(stage: Element) {
     const anchor = panel.querySelector('.creature-advice-anchor')
     if (!anchor || (shown && anchor.parentElement === stage)) return anchor
 
@@ -100,10 +100,14 @@ export function createAdviceAnchor(panel: Element, container: Element) {
   }
 
   return (state: CreatureViewState, unit: ShownUnit) => {
-    const stage = panel.querySelector('.creature-stage')
-    shown = stage ? creatureRecruitAdvice(state, unit, getLanguage()) : null
+    const stage = required(
+      panel.querySelector('.creature-stage'),
+      'creature stage',
+    )
+
+    shown = creatureRecruitAdvice(state, unit, getLanguage())
     const present = presentAnchor(stage)
-    if (!stage || !shown) return
+    if (!shown) return
 
     const anchor = anchorIn(stage, present)
     const { candidate, advice } = shown

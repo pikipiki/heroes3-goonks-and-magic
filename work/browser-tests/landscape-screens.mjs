@@ -104,8 +104,16 @@ const managementScreens = [
     kingdom: true,
     state: {
       mode: 'fort',
+      armies: [],
+      buildings: [],
       fortFamilies: [
-        { level: 0, count: 12, variants: [{ ...unit, built: true, rank: 0 }] },
+        {
+          level: 0,
+          count: 12,
+          variants: [
+            { ...unit, key: '', icon: '', level: 0, built: true, rank: 0 },
+          ],
+        },
       ],
       previewUnits: [],
     },

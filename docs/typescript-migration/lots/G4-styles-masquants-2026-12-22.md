@@ -2162,3 +2162,4 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 
 - **Composants :** la salle a ses éléments d’affichage, avec leurs stories.
 - **État et ordres :** le schéma, le choix, l’achat en attente et leurs tests sont en place, sans être encore reliés à l’écran.
+- **Bascule :** la salle et son détail sont en React. Le recrutement groupé suit.

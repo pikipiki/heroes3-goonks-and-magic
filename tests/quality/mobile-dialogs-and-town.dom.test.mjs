@@ -8,6 +8,7 @@ import {
   openGame,
   pressStaleButton,
 } from './mobile-game-fixtures.mjs'
+import { creature, hallFrame } from './recruitment-fixtures.mts'
 
 let env
 let root
@@ -260,12 +261,13 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
 
   expect(command).toHaveBeenCalledExactlyOnceWith(54, 0, 0, 0, 0, 0)
 
-  const hallTroop = { level: 1, id: 1, name: 'Pikeman', count: 5, built: true }
+  const hallTroop = creature({ level: 1, cost: [] })
 
   sendState(
     {
       ...townState,
       mode: 'fort',
+      resources: [],
       fortFamilies: [{ level: 1, count: 5, variants: [hallTroop] }],
     },
     env,
@@ -362,8 +364,9 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     sendState({ mode: 'dialog', dialogKind: kind }, env)
   }
 
-  for (const mode of ['hero', 'fort', 'custom-unknown'])
-    sendState({ mode }, env)
+  sendState({ mode: 'hero' }, env)
+  sendState(hallFrame({ fortFamilies: [] }), env)
+  sendState({ mode: 'custom-unknown' }, env)
 
   const actions =
     'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back commander-mobile'

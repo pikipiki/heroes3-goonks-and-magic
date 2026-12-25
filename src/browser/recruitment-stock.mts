@@ -1,5 +1,3 @@
-import type { PreviewUnit } from './creature-preview-source.mjs'
-
 export interface HallUnit {
   readonly id: number
   readonly level: number
@@ -39,7 +37,6 @@ export interface HallState extends FamilySource {
     readonly slots?: readonly ({ readonly id: number } | null | undefined)[]
   }[]
   readonly buildings?: readonly { readonly id: number }[]
-  previewUnits?: readonly PreviewUnit[]
 }
 
 export function recruitmentFamilies(
@@ -87,14 +84,14 @@ export const findUnit = (
     .flatMap((family) => family.variants)
     .find((unit) => unit.id === unitId)
 
-export const signatureOf = (families: readonly RecruitmentFamily[]) =>
-  JSON.stringify(
-    families.map(({ level, label, variants }) => [
-      level,
-      label,
-      variants.map((unit) => [unit.id, unit.built, unit.name]),
-    ]),
-  )
+export function missingBuildingOf(
+  { buildings = [] }: Pick<HallState, 'buildings'>,
+  { built, requiredBuildingId }: HallUnit,
+): number | undefined {
+  return built
+    ? undefined
+    : buildings.find((building) => building.id === requiredBuildingId)?.id
+}
 
 export function preferredUnit(
   families: readonly RecruitmentFamily[],
@@ -106,13 +103,4 @@ export function preferredUnit(
   return (
     family?.variants.filter((unit) => unit.built).at(-1) || family?.variants[0]
   )
-}
-
-export function missingBuildingOf(
-  { buildings = [] }: Pick<HallState, 'buildings'>,
-  { built, requiredBuildingId }: HallUnit,
-): number | undefined {
-  return built
-    ? undefined
-    : buildings.find((building) => building.id === requiredBuildingId)?.id
 }

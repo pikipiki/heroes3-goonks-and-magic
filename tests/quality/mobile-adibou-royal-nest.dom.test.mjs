@@ -5,6 +5,7 @@ import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { creature } from './recruitment-fixtures.mts'
 
 let environment
 
@@ -37,7 +38,7 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
 
   environment = env
 
-  const royal = {
+  const royal = creature({
     id: 251,
     level: 7,
     rank: 1,
@@ -45,7 +46,7 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
     built: false,
     count: 0,
     requiredBuildingId: royalNest.id,
-  }
+  })
 
   sendState(
     {
@@ -54,6 +55,7 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
       townName: 'Goonkbourg',
       townFaction: 'goonk:goonk',
       armyTownId: 7,
+      armies: [],
       resources: [0, 0, 0, 0, 0, 0, 1000],
       fortFamilies: [{ level: 7, count: 0, variants: [royal] }],
       buildings: [nest, royalNest],

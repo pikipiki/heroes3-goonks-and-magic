@@ -38,8 +38,6 @@ function stackCount({ mode, creatureUnit, creatureUpgrades }) {
   return ` <span class="creature-stack-count">× ${count}</span>`
 }
 export function headerMarkup(state, unit) {
-  if (state.mode === 'fort')
-    return `<header class="creature-view-head"><h2>${speak('Salle de recrutement', 'Recruitment hall')}</h2><button class="primary" data-recruit-all>${speak('Tout recruter', 'Recruit all')}</button></header><footer class="hall-return-dock"><button class="back-button" data-presentation-close data-ui-dock-exit>${speak('Retour', 'Back')}</button></footer>`
   const name = escapeUI(unit?.name || speak('Créature', 'Creature'))
   const back =
     state.mode === 'creature'

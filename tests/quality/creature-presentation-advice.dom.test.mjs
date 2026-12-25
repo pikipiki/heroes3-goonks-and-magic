@@ -22,7 +22,7 @@ const doubles = vi.hoisted(() => {
   return { hall: null, dialog: vi.fn() }
 })
 
-vi.mock('../../web/recruitment-families.mjs', () => ({
+vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => doubles.hall,
 }))
 vi.mock('../../web/creature-portraits.mjs', () => ({

@@ -7,7 +7,7 @@ const unit={id:1,name:'Pixie',count:12,attack:2,defense:2,health:4,speed:8,damag
 const marketTypes=['wood','mercury','ore','sulfur','crystal','gems','gold'].map((key,index)=>({id:index,key,scope:'core',name:key})).concat({id:7,key:'mithril',name:'Mithril',scope:'wake-of-gods.mithril',icon:'mithril/small.png'});
 const cases=[
  ['recruit',{mode:'recruit',recruitUnit:unit,recruits:[{...unit,level:0}],recruitMaximum:12,recruitAmount:1,previewUnits:[unit]}],
- ['fort',{mode:'fort',fortFamilies:[{level:0,count:12,variants:[{...unit,built:true,rank:0}]}],previewUnits:[]}],
+ ['fort',{mode:'fort',armies:[],buildings:[],fortFamilies:[{level:0,count:12,variants:[{...unit,key:'',icon:'',level:0,built:true,rank:0}]}],previewUnits:[]}],
  ['market',{mode:'market',resourceTypes:marketTypes,marketQuotes:[[0,1,1,1]]}],
  ['tavern',{mode:'dialog',dialogKind:'tavern',tavern:{cost:2500,canRecruit:true,rumor:'Rumor'},tavernHeroes:{0:{id:31,name:'Melodia',className:'Druid',level:1},1:{id:32,name:'Ryland',className:'Ranger',level:1}}}],
  ['forge',{mode:'dialog',dialogKind:'blacksmith',blacksmith:{cost:2500,unit:{...unit,name:'Ballista'},canBuy:true,alreadyOwned:false}}],

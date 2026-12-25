@@ -27,23 +27,6 @@ export const findUnit = (families, unitId) =>
   families
     .flatMap((family) => family.variants)
     .find((unit) => unit.id === unitId)
-export const signatureOf = (families) =>
-  JSON.stringify(
-    families.map(({ level, label, variants }) => [
-      level,
-      label,
-      variants.map((unit) => [unit.id, unit.built, unit.name]),
-    ]),
-  )
-export function preferredUnit(families) {
-  const family =
-    families.find(({ variants }) => variants.some((unit) => unit.built)) ||
-    families[0]
-  return (
-    family?.variants.filter((unit) => unit.built).at(-1) || family?.variants[0]
-  )
-}
-
 export function missingBuildingOf(
   { buildings = [] },
   { built, requiredBuildingId },
@@ -51,4 +34,12 @@ export function missingBuildingOf(
   return built
     ? undefined
     : buildings.find((building) => building.id === requiredBuildingId)?.id
+}
+export function preferredUnit(families) {
+  const family =
+    families.find(({ variants }) => variants.some((unit) => unit.built)) ||
+    families[0]
+  return (
+    family?.variants.filter((unit) => unit.built).at(-1) || family?.variants[0]
+  )
 }

@@ -27,6 +27,18 @@ const phrases = {
   },
   en: { building: 'Test guild', sold: 'Sold out', unlock: 'How to unlock' },
 }
+const features = {
+  key: '',
+  icon: '',
+  attack: 0,
+  defense: 0,
+  damageMin: 0,
+  damageMax: 0,
+  health: 0,
+  speed: 0,
+}
+const lockedName = /^Royal Sentinel, (form II, locked|forme II, verrouillée)$/
+const unlockedName = /^Sentinel, (form I, unlocked|forme I, débloquée)$/
 const base = {
   mode: 'fort',
   day: 1,
@@ -43,6 +55,7 @@ const base = {
       variants: [
         {
           id: 13,
+          ...features,
           name: 'Sentinel',
           level: 0,
           rank: 0,
@@ -52,6 +65,7 @@ const base = {
         },
         {
           id: 14,
+          ...features,
           name: 'Royal Sentinel',
           level: 0,
           rank: 1,
@@ -173,10 +187,10 @@ async function sample(page, source, locale) {
     const labels = phrases[locale]
     const sold = page.getByRole('button', { name: labels.sold, exact: true })
     const locked = page.getByRole('button', {
-      name: /^Royal Sentinel, form II, locked$/,
+      name: lockedName,
     })
     const unlocked = page.getByRole('button', {
-      name: /^Sentinel, form I, unlocked$/,
+      name: unlockedName,
     })
     const command = page.getByLabel('Fixture command')
     const capture = () =>
@@ -193,7 +207,7 @@ async function sample(page, source, locale) {
       exact: true,
     })
     await expect(unlock).toBeEnabled()
-    await expect(locked).toHaveAccessibleName('Royal Sentinel, form II, locked')
+    await expect(locked).toHaveAccessibleName(lockedName)
     const lockedForm = await capture()
     await unlock.press('Enter')
     await expect(command).toHaveText('52,Royal Sentinel,14')

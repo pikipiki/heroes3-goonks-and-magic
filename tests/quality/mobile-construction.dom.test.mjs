@@ -16,6 +16,7 @@ import {
   touchGestures,
 } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { creature, hallFrame } from './recruitment-fixtures.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 
 let env
@@ -62,7 +63,7 @@ const building = {
   cost: [0, 0, 0, 0, 0, 0, 2000],
 }
 const built = { ...building, allowed: false, built: true, state: 2 }
-const adibou = {
+const adibou = creature({
   id: 190,
   level: 7,
   rank: 0,
@@ -70,7 +71,7 @@ const adibou = {
   built: true,
   count: 2,
   cost: [0, 0, 0, 0, 0, 0, 3500],
-}
+})
 const royalAdibou = { ...adibou, id: 191, rank: 1, name: 'Adibou royal' }
 
 const sheet = () => screen.queryByRole('dialog')
@@ -251,8 +252,7 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
     built: false,
     requiredBuildingId: royalNest.id,
   }
-  const hall = sampleTownState({
-    mode: 'fort',
+  const hall = hallFrame({
     buildings: [royalNest],
     fortFamilies: [{ level: 7, count: 2, variants: [adibou, royal] }],
   })
@@ -281,7 +281,7 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
 
 it('recruits the highest built evolution once and reports the native stock change', async () => {
   const family = { level: 7, count: 2, variants: [adibou, royalAdibou] }
-  const hall = sampleTownState({ mode: 'fort', fortFamilies: [family] })
+  const hall = hallFrame({ fortFamilies: [family] })
 
   sendState(hall, env)
 
@@ -333,8 +333,9 @@ it('recruits the highest built evolution once and reports the native stock chang
 })
 
 it('closes the recruitment preview from its footer and keeps the existing stock', async () => {
-  const family = { level: 7, count: 2, variants: [adibou, royalAdibou] }
-  const hall = sampleTownState({ mode: 'fort', fortFamilies: [family] })
+  const unknown = { ...royalAdibou, key: 'other-mod:unknown' }
+  const family = { level: 7, count: 2, variants: [adibou, unknown] }
+  const hall = hallFrame({ fortFamilies: [family] })
 
   sendState(hall, env)
 

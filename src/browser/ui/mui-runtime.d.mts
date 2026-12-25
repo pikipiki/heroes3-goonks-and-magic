@@ -7,6 +7,7 @@ import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
 import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
+import type { RecruitmentHallServices } from '../recruitment-hall-session.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
@@ -74,6 +75,7 @@ export declare function createMaterialMenu(
 
 export interface MaterialDialogOptions {
   readonly container?: Element
+  readonly transitionDuration?: number | undefined
   readonly onClose?: (event: unknown, reason: string) => void
 }
 
@@ -136,4 +138,8 @@ export declare function showHillFort(
 export declare function showWeeklyRecruits(
   host: Element,
   services: WeeklyRecruitsServices,
+): void
+export declare function showRecruitmentHall(
+  host: Element,
+  services: RecruitmentHallServices,
 ): void

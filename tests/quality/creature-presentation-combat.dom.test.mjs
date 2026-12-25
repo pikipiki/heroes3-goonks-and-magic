@@ -20,7 +20,7 @@ const hall = vi.hoisted(() => {
   return { current: null }
 })
 
-vi.mock('../../web/recruitment-families.mjs', () => ({
+vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => hall.current,
 }))
 

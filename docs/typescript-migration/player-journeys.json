@@ -2622,19 +2622,18 @@
       "area": "Ville",
       "code": [
         "web/town-recruitment.mjs",
-        "web/recruitment-families.mjs",
-        "web/recruitment-hall-choice.mjs",
-        "web/recruitment-hall-pictures.mjs",
-        "web/recruitment-hall-purchase.mjs",
+        "web/recruitment-hall.mjs",
         "web/recruitment-hall-session.mjs",
+        "web/recruitment-hall-choice.mjs",
+        "web/recruitment-hall-purchase.mjs",
         "web/recruitment-hall-state.mjs",
+        "web/recruitment-hall-list.mjs",
+        "web/recruitment-hall-panel.mjs",
+        "web/panel-swap.mjs",
+        "web/recruitment-hall-pictures.mjs",
         "web/recruitment-stock.mjs",
         "web/recruitment-hall-rows.mjs",
         "web/recruitment-hall-preview.mjs",
-        "web/recruitment-hall-markup.mjs",
-        "web/recruitment-hall-layout.mjs",
-        "web/recruitment-hall-forms.mjs",
-        "web/recruitment-hall-detail.mjs",
         "web/recruitment-summary.mjs",
         "web/resources.mjs"
       ],
@@ -2642,8 +2641,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/recruitment-families.dom.test.mjs",
-            "test": "renders families, adjusts quantities, purchases, unlocks dwellings and handles double tap"
+            "file": "tests/quality/recruitment-hall.dom.test.mts",
+            "test": "buys from the shared stock with the native orders"
           },
           {
             "job": "vitest",
@@ -2678,8 +2677,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/recruitment-families-paths.dom.test.mjs",
-            "test": "keeps a typed quantity and waits for the engine before recruiting again"
+            "file": "tests/quality/recruitment-hall-session.test.mts",
+            "test": "gives the purchase back when the engine never answers"
           }
         ]
       },

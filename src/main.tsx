@@ -7,6 +7,7 @@ import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
+import { RecruitmentHallPage } from './pages/RecruitmentHallPage/RecruitmentHallPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
@@ -21,6 +22,7 @@ import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
+import type { RecruitmentHallServices } from './browser/recruitment-hall-session.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
@@ -95,4 +97,11 @@ export function showWeeklyRecruits(
   services: WeeklyRecruitsServices,
 ): void {
   renderScreen(host, <WeeklyRecruitsPage services={services} />)
+}
+
+export function showRecruitmentHall(
+  host: Element,
+  services: RecruitmentHallServices,
+): void {
+  renderScreen(host, <RecruitmentHallPage services={services} />)
 }

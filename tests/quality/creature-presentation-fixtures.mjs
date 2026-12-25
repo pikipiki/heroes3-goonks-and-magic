@@ -21,11 +21,10 @@ export function canvasContext() {
 
 export function hallDouble() {
   return {
-    reset: vi.fn(),
     update: vi.fn(),
-    rememberScroll: vi.fn(),
+    panel: document.createElement('section'),
     focusUnit: vi.fn(),
-    canvases: [],
+    paint: vi.fn(() => false),
   }
 }
 
