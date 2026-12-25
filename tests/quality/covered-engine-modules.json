@@ -10,6 +10,7 @@
   "web/engine/engine-texts.mjs",
   "web/engine/game-orders.mjs",
   "web/engine/hero-orders.mjs",
+  "web/engine/hill-fort-schema.mjs",
   "web/engine/lobby-schema.mjs",
   "web/engine/mage-guild-schema.mjs",
   "web/engine/order-codes.mjs",

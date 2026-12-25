@@ -5,6 +5,7 @@ import {
   renderMarkup,
   showBlacksmith,
   showCampaignCatalogue,
+  showHillFort,
   showHome,
   showLaunchStatus,
   showLobby,
@@ -15,6 +16,7 @@ import {
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
+import { EMPTY_CHOICE } from '../../web/hill-fort-choice.mjs'
 import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
@@ -169,4 +171,27 @@ it('shows the tavern', () => {
   })
 
   expect(screen.getByRole('heading', { name: 'Tavern' })).toBeTruthy()
+})
+
+it('shows the hill fort', () => {
+  const hillFort = { hash: 41, armyId: 5, title: 'Hill Fort', units: [] }
+
+  document.body.replaceChildren(menu)
+
+  showHillFort(menu, {
+    state: createStateStore({
+      ...EMPTY_CHOICE,
+      fort: { windowToken: 7, hillFort },
+    }),
+    actions: {
+      toggleTroop: vi.fn(),
+      toggleAll: vi.fn(),
+      upgrade: vi.fn(),
+      cancel: vi.fn(),
+      close: vi.fn(),
+    },
+    pricesOf: vi.fn(),
+  })
+
+  expect(screen.getByRole('heading', { name: 'Hill Fort' })).toBeTruthy()
 })

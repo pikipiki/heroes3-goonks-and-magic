@@ -52,7 +52,6 @@
   "src/browser/goonk-hd-portraits.mts": 2,
   "src/browser/hero-movement.mts": 4,
   "src/browser/hero-transition.mts": 2,
-  "src/browser/hill-fort.mts": 4,
   "src/browser/hosted-alerts.mts": 1,
   "src/browser/hosted-claim.mts": 1,
   "src/browser/hosted-connection.mts": 2,

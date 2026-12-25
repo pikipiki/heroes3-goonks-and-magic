@@ -1,5 +1,6 @@
 import type { BlacksmithServices } from '../blacksmith.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
+import type { HillFortServices } from '../hill-fort.mjs'
 import type { HomeServices } from '../home-screen.mjs'
 import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
@@ -116,4 +117,8 @@ export declare function showBlacksmith(
 export declare function showTavern(
   host: Element,
   services: TavernServices,
+): void
+export declare function showHillFort(
+  host: Element,
+  services: HillFortServices,
 ): void

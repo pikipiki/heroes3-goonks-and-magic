@@ -2034,3 +2034,15 @@ L’écran entier est en React TypeScript et MUI. `tavern-markup.mts` et `tavern
 - **Parcours :** `tavern-actions.mts` cherche les boutons par rôle et par nom. Douze parcours l’utilisent à la place des attributs internes.
 - **Déjà rouge avant ce lot :** `tavern-touch-layout-e2e` à 568 × 320, car un bouton demande de faire défiler, et `modal-inventory-e2e`. Aucun des deux n’est dans le contrôle publié.
 - **Pièces partagées, pour le fort de la colline :** `resource-prices.mts` prépare les prix en ressources, aussi pour les écrans encore en texte HTML. `ResourcePrices` les affiche et `PanelHeader` montre le titre et la croix d’un panneau.
+
+## Fort de la colline en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. `hill-fort-markup.mts` est supprimé.
+
+- **Montage :** `hill-fort.mts` garde son panneau et ouvre `HillFortPage`. `hill-fort-bridge.mts` et `web/mobile.mjs` ne changent pas.
+- **Choix du joueur :** `hill-fort-choice.mts` calcule la sélection, la confirmation et la réponse du moteur, sans React ni page.
+- **État décrit :** `engine/hill-fort-schema.mts` donne la forme de ce que le moteur envoie. `hillFortView.ts` prépare les textes.
+- **Défaut corrigé, présent dans la version publiée :** le fort ne s’ouvrait jamais si l’armée contenait une troupe déjà au maximum, par exemple des paysans. Le moteur n’envoie pas de prix pour elle et l’ancien code refusait alors tout le devis. Vérifié dans le vrai jeu : l’ancienne version répète « Invalid hill fort quote » et n’affiche rien, la nouvelle affiche « Évolution maximale ».
+- **Devis illisible :** il est signalé et le dernier devis correct reste affiché, au lieu d’une erreur à chaque image.
+- **Rendu :** 336 captures dans deux navigateurs, deux langues et six tailles, identiques au pixel. Sous WebKit, le fond du dernier bouton touché varie d’un passage à l’autre, dans l’ancienne version aussi : chaque capture concernée est identique sur un autre passage.
+- **Vrai jeu :** `hill-fort-native-e2e` passe sous Chromium en anglais et sous WebKit en français. Il cherche les contrôles par rôle et par nom.

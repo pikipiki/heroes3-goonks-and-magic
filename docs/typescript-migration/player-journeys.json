@@ -1869,7 +1869,7 @@
       "area": "Carte d’aventure",
       "code": [
         "web/hill-fort-bridge.mjs",
-        "web/hill-fort-markup.mjs",
+        "web/hill-fort-choice.mjs",
         "web/hill-fort.mjs",
         "web/resource-prices.mjs"
       ],
@@ -1877,7 +1877,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "upgrades the chosen troops once the player confirms the quote"
           }
         ]
@@ -1886,7 +1886,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "refuses an upgrade that costs more than the player owns"
           }
         ]
@@ -1895,7 +1895,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "leaves the fort without buying anything"
           }
         ]
@@ -1904,7 +1904,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hill-fort.dom.test.mjs",
+            "file": "tests/quality/hill-fort.dom.test.mts",
             "test": "waits for a late answer and gives the choice back after an interruption"
           }
         ]

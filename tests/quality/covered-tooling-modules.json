@@ -176,7 +176,6 @@
   "web/game-menu-settings.mjs",
   "web/game-menu-storage.mjs",
   "web/hill-fort-bridge.mjs",
-  "web/hill-fort-markup.mjs",
   "web/hill-fort.mjs",
   "web/hosted-castle-cards.mjs",
   "web/spellbook-markup.mjs",

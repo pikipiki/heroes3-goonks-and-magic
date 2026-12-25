@@ -1,6 +1,7 @@
 import { battleSchema } from './battle-schema.mjs'
 import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
@@ -9,6 +10,7 @@ import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import type { BlacksmithState } from './blacksmith-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
+import type { HillFortState } from './hill-fort-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { MageGuildState } from './mage-guild-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
@@ -81,4 +83,8 @@ export function readBlacksmith(state: unknown): BlacksmithState | null {
 
 export function readTavern(state: unknown): TavernState | null {
   return readScreen(tavernSchema, state)
+}
+
+export function readHillFort(state: unknown): HillFortState | null {
+  return readScreen(hillFortSchema, state)
 }

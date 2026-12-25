@@ -5581,7 +5581,7 @@
       "count": 6
     },
     "playwright/no-raw-locators": {
-      "count": 4
+      "count": 1
     }
   },
   "work/browser-tests/horn266-overlay.mjs": {

@@ -25,7 +25,6 @@
   "src/browser/hero-army-view.mts": 2,
   "src/browser/hero-equipment-view.mts": 3,
   "src/browser/hero-movement.mts": 1,
-  "src/browser/hill-fort.mts": 1,
   "src/browser/hosted-castle-cards.mts": 3,
   "src/browser/hosted-delete-dialog.mts": 1,
   "src/browser/hosted-join-field.mts": 2,
