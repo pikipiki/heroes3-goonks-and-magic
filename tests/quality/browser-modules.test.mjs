@@ -174,6 +174,7 @@ export const { count } = bulkTransferSummary(null, null)
 
 it('emits into generated/web before the site copies to the public path', async () => {
   const generated = join(root, 'generated/web')
+
   mkdirSync(generated, { recursive: true })
   mkdirSync(join(root, 'src/scripts'))
   writeFileSync(join(root, 'src/scripts/example.mts'), 'export {}\n')

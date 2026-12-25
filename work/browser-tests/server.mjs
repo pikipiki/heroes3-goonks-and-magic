@@ -44,6 +44,20 @@ function getEngineBuild(){
  const build={runtimeNames,engine};engineBuildCache={signature,build};return build;
 }
 
+function resolvePreviewFile(base, relative, isWeb) {
+ const file = path.resolve(base, relative);
+ const webFolder = path.join(project, 'web') + path.sep;
+ const isBrowserModule = file.startsWith(webFolder) && file.endsWith('.mjs');
+
+ if (isWeb && isBrowserModule) {
+  if (!fs.existsSync(file)) {
+   return path.join(project, 'generated', path.relative(project, file));
+  }
+ }
+
+ return file;
+}
+
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.wasm':'application/wasm','.png':'image/png','.webp':'image/webp','.json':'application/json','.css':'text/css','.svg':'image/svg+xml'};
 http.createServer((req,res)=>{
  res.setHeader('Cross-Origin-Opener-Policy','same-origin');res.setHeader('Cross-Origin-Embedder-Policy','require-corp');
@@ -72,7 +86,7 @@ http.createServer((req,res)=>{
  let relative;try{relative=decodeURIComponent(isData?url.pathname.split('/').slice(4).join('/'):isLegacy?url.pathname.slice(11):isSW?'web/coi-serviceworker.js':url.pathname.slice(1));}catch{res.statusCode=400;return res.end();}
  const runtimeMatch=relative.match(/^vcmiclient\.[a-f0-9]{16}\.(data\.js|wasm|data|js)$/);
  if(runtimeMatch)relative='vcmiclient.'+runtimeMatch[1];
- const base=isData||isLegacy?data:isWeb||isSW?project:root,file=path.resolve(base,relative);
+ const base=isData||isLegacy?data:isWeb||isSW?project:root,file=resolvePreviewFile(base,relative,isWeb);
  if(!file.startsWith(base+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.statusCode=404;return res.end('Not found');}
  const size=fs.statSync(file).size;if(isData){const meta=describeFile(file);if(url.pathname.split('/')[3]!==meta.hash){res.statusCode=409;return res.end('Asset changed');}res.setHeader('Cache-Control','public, max-age=31536000, immutable');}
  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.setHeader('Accept-Ranges','bytes');

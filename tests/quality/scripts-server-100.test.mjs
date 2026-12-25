@@ -59,6 +59,7 @@ async function mountPreviewServer(config) {
           return false
 
         if (
+          text.endsWith('/generated/web/preview-module.mjs') ||
           text.includes('vcmi/data-ok.txt') ||
           text.includes('vcmi/legacy.txt')
         ) {
@@ -71,6 +72,7 @@ async function mountPreviewServer(config) {
         const text = String(target)
 
         if (
+          text.endsWith('/generated/web/preview-module.mjs') ||
           text.includes('vcmi/data-ok.txt') ||
           text.includes('vcmi/legacy.txt')
         ) {
@@ -196,6 +198,14 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
     'application/octet-stream',
   )
   expect(call('/web/mobile.mjs', { method: 'HEAD' }).statusCode).toBe(200)
+  expect(call('/web/preview-module.mjs', { method: 'HEAD' })).toMatchObject({
+    statusCode: 200,
+    headers: {
+      'Content-Length': 10,
+      'Content-Type': 'text/javascript',
+    },
+  })
+  expect(call('/web/missing-module.mjs').statusCode).toBe(404)
   expect(call('/coi-serviceworker.js', { method: 'HEAD' }).statusCode).toBe(200)
   expect(call('/test-data/legacy.txt').statusCode).toBe(200)
   expect(

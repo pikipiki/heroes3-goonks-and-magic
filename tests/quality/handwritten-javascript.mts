@@ -25,15 +25,16 @@ export function countByFolder(
 }
 
 function trackedFiles(): string[] {
-  return git(['ls-files', '-z'])
-    .split('\0')
-    .filter((file) => file !== '')
+  const listing = git(['ls-files', '-z']).split('\0')
+
+  return listing.filter((file) => file !== '')
 }
 
 function generatedPaths(sources: readonly string[]): Set<string> {
   const destinations = sources.map((source) => storedModule(source, true))
+  const generated = destinations.filter((file) => file.startsWith('generated/'))
 
-  return new Set(destinations.filter((file) => file.startsWith('generated/')))
+  return new Set(generated)
 }
 
 function checkGeneratedFiles(
