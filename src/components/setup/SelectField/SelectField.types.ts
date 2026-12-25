@@ -3,7 +3,7 @@ export interface SelectChoice {
   readonly label: string
 }
 
-export interface SelectSettingProps {
+export interface SelectFieldProps {
   readonly label: string
   readonly choices: readonly SelectChoice[]
   readonly value: string

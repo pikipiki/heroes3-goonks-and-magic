@@ -3613,6 +3613,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/media/GamePicture/GamePicture.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/media/GamePicture/GamePicture.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/media/GamePicture/GamePicture.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/media/GamePicture/GamePicture.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/CheckboxSetting/CheckboxSetting.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
@@ -3697,6 +3713,17 @@
   "src/components/setup/SearchField/SearchField.tsx": {
     "control": "vitest",
     "evidence": "src/components/setup/ChoicePicker/ChoicePicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SelectField/SelectField.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/SelectField/SelectField.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },

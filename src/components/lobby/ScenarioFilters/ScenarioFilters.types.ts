@@ -1,5 +1,5 @@
 import type { FilterName } from '../../../browser/scenario-matching.mjs'
-import type { SelectChoice } from '../../setup/SelectSetting/SelectSetting.types'
+import type { SelectChoice } from '../../setup/SelectField/SelectField.types'
 
 export interface LabelledFilter {
   readonly name: FilterName

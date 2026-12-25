@@ -4,7 +4,7 @@ import { useTranslation } from '../../../hooks/useTranslation'
 import { ScenarioTileContainer } from '../ScenarioTileContainer/ScenarioTileContainer'
 import type { ReactNode } from 'react'
 import type { LabelledFilter } from '../../../components/lobby/ScenarioFilters/ScenarioFilters.types'
-import type { SelectChoice } from '../../../components/setup/SelectSetting/SelectSetting.types'
+import type { SelectChoice } from '../../../components/setup/SelectField/SelectField.types'
 import type { FilterField } from '../../../utils/scenarioFilters.types'
 import type { ScenarioPickerContainerProps } from './ScenarioPickerContainer.types'
 

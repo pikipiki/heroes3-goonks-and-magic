@@ -1914,3 +1914,11 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe` règle ce cas, vérifié avec un cache vide.
 - **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
 - **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.
+
+## Composants communs avant les guildes (25 décembre)
+
+Aucun changement à l’écran.
+
+- **`SelectField` :** la liste de choix de `SelectSetting` devient un composant à part. Un écran peut l’utiliser sans titre de réglage.
+- **`GamePicture` :** une image décorative du jeu. Elle disparaît de la page si son fichier manque.
+- **Reste à faire :** les utiliser dans la guilde des mages.
