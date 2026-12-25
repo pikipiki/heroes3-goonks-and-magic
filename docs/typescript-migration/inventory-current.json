@@ -12050,6 +12050,11 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/ui/action-dock.mjs": {
+    "evidence": "Déplacé vers generated/web/ui/action-dock.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
   "web/ui/action-tile.mjs": {
     "evidence": "Déplacé vers generated/web/ui/action-tile.mjs, URL publique inchangée.",
     "owner": "frontend",
