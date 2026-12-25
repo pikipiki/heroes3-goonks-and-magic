@@ -7204,6 +7204,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/CampaignCataloguePage/CampaignCataloguePage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -7214,6 +7219,11 @@
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/pages/CampaignSetupPage/CampaignSetupPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
@@ -7279,6 +7289,11 @@
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/pages/LobbyPage/LobbyPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/pages/LobbyPage/LobbyPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
