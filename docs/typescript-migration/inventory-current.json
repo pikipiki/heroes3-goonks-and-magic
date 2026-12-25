@@ -5711,6 +5711,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/DialogHeader/DialogHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/layout/DialogHeader/DialogHeader.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -5737,6 +5742,11 @@
     "evidence": "src/components/layout/GameDialog/GameDialog.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/layout/NativeSurface/NativeSurface.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/layout/NativeSurface/NativeSurface.tsx": {
     "control": "vitest",
@@ -5770,6 +5780,11 @@
     "evidence": "src/pages/MageGuildPage/MageGuildPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/layout/ScreenHeader/ScreenHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/layout/ScreenHeader/ScreenHeader.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
