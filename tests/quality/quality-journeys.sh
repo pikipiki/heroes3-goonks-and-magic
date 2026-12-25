@@ -17,6 +17,7 @@ storage_bridges() {
 
 offline_play() {
   browser offline-release-e2e
+  browser ui-hosting-fallback-e2e
   REVIEW_OUTPUT="$RUNNER_TEMP/offline-install-retry" browser offline-install-retry-e2e
 }
 

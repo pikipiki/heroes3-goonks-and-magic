@@ -324,6 +324,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosting-bootstrap.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (hosted startup entry)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/i18n.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -2081,6 +2086,11 @@
   },
   "generated/web/hosted-turn-notifications.mjs": {
     "evidence": "src/browser/hosted-turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosting-bootstrap.mjs": {
+    "evidence": "src/browser/hosting-bootstrap.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4434,6 +4444,12 @@
   "src/browser/hosted-turn-notifications.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosting-bootstrap.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-pages.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11700,6 +11716,11 @@
   },
   "web/hosted-turn-notifications.mjs": {
     "evidence": "Déplacé vers generated/web/hosted-turn-notifications.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/hosting-bootstrap.mjs": {
+    "evidence": "Déplacé vers generated/web/hosting-bootstrap.mjs, URL publique racine inchangée.",
     "owner": "frontend",
     "role": "removed"
   },

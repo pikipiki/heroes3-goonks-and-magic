@@ -113,9 +113,11 @@ const storageButton = (name) => screen.queryByRole('button', { name })
 
 const pressStorageButton = (name) => userEvent.click(storageButton(name))
 
-async function runHostingScenario(setup) {
-  document.body.innerHTML =
-    '<p id="hosting-status" role="status"></p><div class="spinner-content"></div>'
+const hostingMarkup =
+  '<p id="hosting-status" role="status"></p><div class="spinner-content"></div>'
+
+async function runHostingScenario(setup, markup = hostingMarkup) {
+  document.body.innerHTML = markup
 
   const reload = vi.fn()
   const replace = vi.fn()
@@ -139,7 +141,7 @@ async function runHostingScenario(setup) {
   return {
     reload,
     replace,
-    status: screen.getByRole('status').textContent,
+    status: screen.queryByRole('status')?.textContent,
   }
 }
 
@@ -249,4 +251,26 @@ it('reports a timeout when service worker isolation takes too long', async () =>
   expect(result.status).toContain('trop de temps')
   expect(result.reload).not.toHaveBeenCalled()
   expect(screen.getAllByRole('button', { name: 'Réessayer' })).toHaveLength(1)
+})
+
+it('reports service worker rejection values and supports an incomplete landing shell', async () => {
+  const rejected = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        register: vi.fn().mockRejectedValue('Installation indisponible'),
+      },
+    })
+  })
+
+  expect(rejected.status).toBe('Installation indisponible')
+  expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+
+  const noLanding = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', false)
+  }, '')
+
+  expect(noLanding.status).toBeUndefined()
+  expect(noLanding.reload).not.toHaveBeenCalled()
 })

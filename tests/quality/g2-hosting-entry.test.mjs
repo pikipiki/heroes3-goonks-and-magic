@@ -27,7 +27,17 @@ const commands = {
 while [ "$1" != --dir ]; do shift; done
 printf '%s  index.html\\n' "$FAKE_INDEX_DIGEST" > "$2/goonk-pages-sha256.txt"`,
   git: `case "$1" in
-  show) printf '%s' "\${2##*/}" ;;
+  cat-file)
+    case "$3" in
+      *:generated/web/hosting-bootstrap.mjs) [ "$FAKE_GENERATED" = 1 ] ;;
+      *:web/hosting-bootstrap.mjs) [ "$FAKE_GENERATED" = 0 ] ;;
+    esac ;;
+  show)
+    if [ "$2" = "HEAD:generated/web/hosting-bootstrap.mjs" ] && [ "$FAKE_OTHER_BOOT" = 1 ]; then
+      printf 'different bootstrap'
+    else
+      printf '%s' "\${2##*/}"
+    fi ;;
   ls-tree) printf 'web/a.css\\nweb/b.mjs\\n' ;;
 esac`,
   curl: `while [ "$1" != --output ]; do shift; done
@@ -60,6 +70,8 @@ const fetchEntry = (environment = {}) =>
       FAKE_PUBLICATIONS: JSON.stringify([publication]),
       FAKE_INDEX_DIGEST: digest('index.html'),
       FAKE_ALTERED: '',
+      FAKE_GENERATED: '0',
+      FAKE_OTHER_BOOT: '0',
       ...environment,
     },
   })
@@ -101,4 +113,24 @@ it.each([
 
   if (environment.FAKE_ALTERED)
     expect(stdout).toContain(`${environment.FAKE_ALTERED}: FAILED`)
+})
+
+it('follows the same logical entry in the generated directory', async () => {
+  const { status, stderr } = fetchEntry({ FAKE_GENERATED: '1' })
+
+  expect(stderr).toBe('')
+  expect(status).toBe(0)
+
+  const bootSource = await readFile(
+    join(folder, 'proof/published-bootstrap.mjs'),
+    'utf8',
+  )
+
+  expect(bootSource).toBe('hosting-bootstrap.mjs')
+})
+
+it('refuses different candidate and published bootstrap bytes', () => {
+  const { status } = fetchEntry({ FAKE_GENERATED: '1', FAKE_OTHER_BOOT: '1' })
+
+  expect(status).not.toBe(0)
 })

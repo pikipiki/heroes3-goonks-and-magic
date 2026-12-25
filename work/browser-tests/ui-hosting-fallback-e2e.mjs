@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { expectClass, forEachBrowser } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
@@ -22,9 +23,13 @@ function serveHosting(route) {
     pathname === '/hosting-bootstrap.mjs'
       ? 'web/hosting-bootstrap.mjs'
       : pathname.slice(1)
-  if (!file.startsWith('web/') || !existsSync(file)) return route.abort()
+  if (!file.startsWith('web/')) return route.abort()
+
+  const stored = findBrowserModuleFile(process.cwd(), file)
+  if (!existsSync(stored)) return route.abort()
+
   return route.fulfill({
-    path: path.resolve(file),
+    path: stored,
     contentType: types[path.extname(file)],
   })
 }

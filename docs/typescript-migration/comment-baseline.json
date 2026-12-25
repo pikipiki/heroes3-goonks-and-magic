@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "c29875621c401e54c2897751bae0bec7a2c51662",
+  "sourceCommit": "3d60b36a84e9cdfafb4320e242ed9dcbfd4c4a70",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3842,
-    "comments": 1007,
-    "commentLines": 1211,
-    "fullCommentOnlyLines": 1191,
+    "files": 3511,
+    "comments": 1006,
+    "commentLines": 1210,
+    "fullCommentOnlyLines": 1190,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1191
+    "narrativeCandidateLines": 1190
   },
   "areas": {
     "docs": {
-      "files": 217,
+      "files": 218,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -29,31 +29,31 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 339,
+      "files": 341,
       "comments": 452,
       "fullCommentOnlyLines": 612,
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1033,
+      "files": 1080,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 986,
+      "files": 995,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 409,
-      "comments": 64,
-      "fullCommentOnlyLines": 63,
-      "narrativeCandidateLines": 63
+      "files": 18,
+      "comments": 63,
+      "fullCommentOnlyLines": 62,
+      "narrativeCandidateLines": 62
     },
     "work/browser-tests": {
-      "files": 857,
+      "files": 858,
       "comments": 405,
       "fullCommentOnlyLines": 435,
       "narrativeCandidateLines": 435
@@ -1233,9 +1233,6 @@
     },
     "web/goonk-hero-portraits-data.mjs": {
       "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
-    },
-    "web/hosting-bootstrap.mjs": {
-      "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1
     },
     "web/mobile-viewport.mjs": {
       "f8e2b82bf1a8f874955cf38515d81a8cf562c95d3e4b89d6d05761135b34f632": 1,

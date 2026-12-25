@@ -9,6 +9,7 @@ import {visitBaseGame} from './base-game.mjs';
 import {makeManifest} from './assets.mjs';import {renderPage} from './page.mjs';
 import {publishCampaignMedia} from './publish-campaign-media.mjs';
 import {copyPublicTree,copyPublicWeb} from './copy-public-tree.mjs';
+import {findBrowserModuleFile} from './browser-module-resolution.mts';
 import {copyModAssets} from './mod-assets.mjs';
 import {buildCreatureCombatProfiles} from './build-creature-combat-profiles.mjs';
 const root=path.resolve(process.env.GOONK_ENGINE_DIR||'work/vcmi-wasm/emscripten/html5'),data=path.resolve('work/game-data/homm3eng/home/web_user/.local/share/vcmi'),dist=process.env.GOONK_AUDIT_OUTPUT?path.resolve(process.env.GOONK_AUDIT_OUTPUT):path.resolve('dist');
@@ -55,7 +56,8 @@ const engineBuild={memoryVersion:1,runtimeVersion,wasm:runtimeNames['vcmiclient.
 for(const name of moduleFiles.filter(name=>/\.(mjs|js)$/.test(name))){const file=path.join(dist,'web',name);fs.writeFileSync(file,versionModuleImports(fs.readFileSync(file,'utf8'),runtimeVersion));}
 for(const name of moduleFiles.filter(name=>name.endsWith('.css'))){const file=path.join(dist,'web',name);fs.writeFileSync(file,versionStylesheetImports(fs.readFileSync(file,'utf8'),runtimeVersion));}
 html=versionScriptTags(versionModuleImports(html,runtimeVersion),runtimeVersion);
-fs.copyFileSync('web/hosting-bootstrap.mjs',path.join(dist,'hosting-bootstrap.mjs'));
+const hostingBootstrap=findBrowserModuleFile(process.cwd(),'web/hosting-bootstrap.mjs');
+fs.copyFileSync(hostingBootstrap,path.join(dist,'hosting-bootstrap.mjs'));
 let index=inlineBootScreen(fs.readFileSync('web/hosting-index.html','utf8'));let storagePage=fs.readFileSync('web/storage.html','utf8');
 index=versionScriptTags(versionModuleImports(index,runtimeVersion),runtimeVersion);storagePage=versionScriptTags(versionModuleImports(storagePage,runtimeVersion),runtimeVersion);
 const loadScript=url=>fs.readFileSync(path.join(dist,url.split('?')[0])),gameScripts=authorizeExternalScripts(html,loadScript),indexScripts=authorizeExternalScripts(index,loadScript);
@@ -68,7 +70,7 @@ fs.writeFileSync(path.join(dist,'_headers'),'/*\n  Cross-Origin-Opener-Policy: s
 console.log('Site statique créé dans '+dist+' — données Heroes III et mods hébergés.');
 
 fs.writeFileSync(path.join(dist,'index.html'),index);
-fs.copyFileSync('web/hosting-bootstrap.mjs',path.join(dist,'hosting-bootstrap.mjs'));
+fs.copyFileSync(hostingBootstrap,path.join(dist,'hosting-bootstrap.mjs'));
 // Stamp HTML so a CDN-injected snippet cannot invalidate the whole cache install.
 const htmlVersions={};
 for(const file of ['index.html','game.html','storage.html']){
