@@ -324,6 +324,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosting-bootstrap.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (hosted startup entry)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/i18n.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -803,6 +808,11 @@
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/components.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (native UI facade identity)",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/contracts.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-y-2026-12-24.md",
