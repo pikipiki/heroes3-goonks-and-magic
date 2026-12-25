@@ -3272,11 +3272,6 @@
       "count": 1
     }
   },
-  "web/troop-deployment.mjs": {
-    "id-length": {
-      "count": 9
-    }
-  },
   "web/ui/screen.mjs": {
     "id-length": {
       "count": 2
