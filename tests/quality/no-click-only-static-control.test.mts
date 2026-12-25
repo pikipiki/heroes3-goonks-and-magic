@@ -1,13 +1,13 @@
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { expect, it } from 'vitest'
+import configuration from './eslint.config.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ESLINT = new ESLint({
   cwd: ROOT,
-  overrideConfigFile: fileURLToPath(
-    new URL('./eslint.config.mjs', import.meta.url),
-  ),
+  overrideConfigFile: true,
+  overrideConfig: configuration,
 })
 const FILE = 'src/components/map/TownTile/TownTile.stories.tsx'
 const RULE = 'goonk/no-click-only-static-control'

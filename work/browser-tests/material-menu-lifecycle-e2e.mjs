@@ -13,7 +13,7 @@ const labels = {
     more: 'Autres actions',
     recruitAll: 'Tout recruter',
     pikeman: 'Lancier',
-    pikemanDescription: 'Lancier, forme I, débloquée',
+    pikemanDescription: 'Pikeman, forme I, débloquée',
   },
   en: {
     more: 'More actions',
