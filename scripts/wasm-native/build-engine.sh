@@ -20,13 +20,29 @@ ports=(zlib freetype harfbuzz sdl2 sdl2_ttf sdl2_image sdl2_image:formats=bmp sd
 embuilder build "${ports[@]}"
 embuilder build sdl2-mt harfbuzz-mt sdl2_ttf-mt
 export EMCC_CFLAGS="${EMCC_CFLAGS:+$EMCC_CFLAGS }-ffile-prefix-map=$repo=."
-free_percent() { memory_pressure | awk -F': ' '/free percentage/{gsub("%","",$2);print $2}'; }
+free_percent() {
+  if [ -r /proc/meminfo ]; then
+    awk '
+      /^MemTotal:/ { total = $2 }
+      /^MemAvailable:/ { available = $2 }
+      END {
+        if (total <= 0 || available == "") exit 1
+        print int(100 * available / total)
+      }
+    ' /proc/meminfo
+  elif command -v memory_pressure >/dev/null 2>&1; then
+    LC_ALL=C memory_pressure | awk -F': ' '/free percentage/{gsub("%","",$2);print $2}'
+  else
+    return 1
+  fi
+}
 run_ninja() {
   ninja -j"$1" "${targets[@]}" &
   local pid=$!
+  local available
   while kill -0 "$pid" 2>/dev/null; do
     sleep 5
-    if [ "$(free_percent)" -lt "${VCMI_WASM_MIN_FREE:-15}" ]; then
+    if available=$(free_percent) && [[ $available =~ ^[0-9]+$ ]] && [ "$available" -lt "${VCMI_WASM_MIN_FREE:-15}" ]; then
       echo "Memory pressure: stopping ninja -j$1" >&2
       pkill -INT -P "$pid" 2>/dev/null || true
       kill -INT "$pid" 2>/dev/null || true
