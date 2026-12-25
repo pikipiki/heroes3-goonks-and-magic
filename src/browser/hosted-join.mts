@@ -5,6 +5,7 @@ import {
   readEngineState,
 } from './hosted-connection.mjs'
 import { acceptAccess, isStarting, readAccess } from './hosted-join-access.mjs'
+import { readHostedJoinCode } from './hosted-join-code.mjs'
 import {
   createTrial,
   finishTrial,
@@ -15,9 +16,7 @@ import {
 } from './hosted-join-trial.mjs'
 import {
   codeHint,
-  inviteCode,
   restartBackground,
-  seatCode,
   showActionStatus,
   type HostedLobby,
 } from './hosted-lobby.mjs'
@@ -258,11 +257,16 @@ export async function joinMatch(
   lobby: HostedLobby,
   { scenario, remembered }: JoinOptions = {},
 ) {
-  const { session, join, translate } = lobby
-  const token = remembered
-    ? normalizeSeatCode(remembered.token)
-    : seatCode(lobby)
-  const invitation = remembered ? '' : inviteCode(lobby)
+  const { session, join, translate, endpoints } = lobby
+  const enteredCode = remembered
+    ? null
+    : readHostedJoinCode(join.input.value, {
+        kind: session.codeKind,
+        poolAvailable: Boolean(endpoints.poolEndpoint),
+      })
+  const typedToken = enteredCode?.kind === 'personal' ? enteredCode.token : ''
+  const token = remembered ? normalizeSeatCode(remembered.token) : typedToken
+  const invitation = enteredCode?.kind === 'invite' ? enteredCode.code : ''
   const runtime = window.Module
   if (session.pending || (scenario && session.scenario?.start.disabled)) return
 

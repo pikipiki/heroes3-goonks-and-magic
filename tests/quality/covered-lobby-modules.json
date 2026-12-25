@@ -12,6 +12,7 @@
   "generated/web/hosted-deletion.mjs",
   "generated/web/hosted-invitation-codes.mjs",
   "generated/web/hosted-join-access.mjs",
+  "generated/web/hosted-join-code.mjs",
   "generated/web/hosted-join-field.mjs",
   "generated/web/hosted-join-trial.mjs",
   "generated/web/hosted-join.mjs",
