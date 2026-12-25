@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import {
   assertInside,
   boxesOverlap,
@@ -23,15 +24,21 @@ const languages = {
     build: 'Construire',
     builder: 'Bâtisseur',
     close: 'Fermer',
+    confirm: 'Confirmer',
     intro: /démolitions restantes/,
     idle: 'Choisis une action.',
+    firstOffer: /^Démolir .* 0$/u,
+    secondOffer: /^Démolir .* 1$/u,
   },
   en: {
     build: 'Build',
     builder: 'Builder',
     close: 'Close',
+    confirm: 'Confirm',
     intro: /demolitions remaining/,
     idle: 'Choose an action.',
+    firstOffer: /^Demolish .* 0$/u,
+    secondOffer: /^Demolish .* 1$/u,
   },
 }
 const townHall = {
@@ -66,12 +73,28 @@ const town = {
   },
 }
 
+const ruinedTown = {
+  ...town,
+  caveBuilder: {
+    available: true,
+    hero: 1,
+    town: 2,
+    remaining: 0,
+    canAct: true,
+    ruined: true,
+    rebuildReady: true,
+    rebuildFactions: [0],
+    rebuildGold: 2000,
+  },
+}
+
 async function openedPosition(page, size, words) {
   const label = JSON.stringify(size)
   const launcher = page.getByRole('button', { name: words.builder })
   await launcher.tap()
   const panel = page.getByRole('dialog', { name: words.builder })
   await panel.getByText(words.idle).waitFor()
+  await expect(panel.getByRole('button', { name: words.close })).toBeFocused()
   const intro = await visibleBox(panel.getByText(words.intro), 'intro ' + label)
   const title = await visibleBox(
     panel.getByRole('heading', { name: words.builder }),
@@ -81,6 +104,17 @@ async function openedPosition(page, size, words) {
   if (size.height > size.width)
     assert(intro.y >= title.bottom, 'The title clears the first line ' + label)
   return { panel, intro }
+}
+
+async function checkOfferSelection(panel, words) {
+  const firstOffer = panel.getByRole('button', { name: words.firstOffer })
+  const secondOffer = panel.getByRole('button', { name: words.secondOffer })
+
+  await firstOffer.press('Space')
+  await expect(firstOffer).toHaveAttribute('aria-pressed', 'true')
+  await secondOffer.press('Enter')
+  await expect(firstOffer).toHaveAttribute('aria-pressed', 'false')
+  await expect(secondOffer).toHaveAttribute('aria-pressed', 'true')
 }
 
 async function checkOpenings(page, bridge, size, words) {
@@ -96,8 +130,17 @@ async function checkOpenings(page, bridge, size, words) {
     )
     assert.deepEqual(settled, intro, 'The opened list does not move')
     positions.push(settled.y)
-    await panel.getByRole('button', { name: words.close }).tap()
+    if (count === 0) {
+      await checkOfferSelection(panel, words)
+      await page.keyboard.press('Escape')
+    } else {
+      await panel.getByRole('button', { name: words.close }).tap()
+    }
+
     await panel.waitFor({ state: 'detached' })
+    await expect(
+      page.getByRole('button', { name: words.builder }),
+    ).toBeFocused()
   }
   assert.deepEqual(
     positions,
@@ -126,6 +169,21 @@ async function checkBuildOpenings(page, bridge, size, words) {
   await lists.waitFor()
 }
 
+async function checkRuinRebuild(page, bridge, words) {
+  await bridge.replace({ mode: 'menu' })
+  await bridge.replace(ruinedTown)
+  await page.getByRole('button', { name: words.builder }).tap()
+
+  const panel = page.getByRole('dialog', { name: words.builder })
+  const faction = panel.getByRole('button', { name: /^(Castle|Château)$/u })
+  await faction.press('Space')
+  await expect(faction).toHaveAttribute('aria-pressed', 'true')
+  assert.deepEqual(bridge.commands(), [])
+
+  await panel.getByRole('button', { name: words.confirm }).press('Enter')
+  await expect.poll(() => bridge.commands()).toEqual([[103, 1, 2, 2, 0, 0]])
+}
+
 await forEachBrowser(async ({ name, browser }) => {
   for (const [language, words] of Object.entries(languages)) {
     const page = await browser.newPage({
@@ -136,7 +194,12 @@ await forEachBrowser(async ({ name, browser }) => {
     for (const size of viewports) await checkOpenings(page, bridge, size, words)
     for (const size of buildViewports)
       await checkBuildOpenings(page, bridge, size, words)
-    assert.deepEqual(bridge.commands(), [], 'Opening never orders a demolition')
+    assert.deepEqual(
+      bridge.commands(),
+      [],
+      'Choosing never orders a demolition',
+    )
+    await checkRuinRebuild(page, bridge, words)
     assert.deepEqual(bridge.errors, [])
     await page.close()
     console.log('PASS', name, language, openings, 'openings start at the top')

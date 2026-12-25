@@ -1,3 +1,4 @@
+import type { CaveBuilderShellProps } from '../../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
 import type { BattleResultServices } from '../battle-result.mjs'
 import type { BlacksmithServices } from '../blacksmith.types.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.types.mjs'
@@ -124,6 +125,14 @@ export declare function showHome(host: Element, services: HomeServices): void
 export declare function showLaunchStatus(
   host: Element,
   services: HomeServices,
+): void
+export declare function showBuilderLauncher(
+  host: Element,
+  onOpen: () => void,
+): void
+export declare function showCaveBuilderShell(
+  host: Element,
+  services: CaveBuilderShellProps,
 ): void
 export declare function showMithril(
   host: Element,

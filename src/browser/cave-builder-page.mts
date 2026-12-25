@@ -1,73 +1,84 @@
-import {
-  bodyMarkup,
-  ruinWarning,
-  type BuilderBuilding,
-  type BuilderContext,
-  type BuilderData,
-} from './cave-builder-offers.mjs'
+import { intactOffersView } from './cave-builder-intact-view.mjs'
+import { ruinWarning } from './cave-builder-offers.mjs'
+import { ruinOffersView } from './cave-builder-ruin-view.mjs'
+import { createStateStore } from './engine/state-store.mjs'
+import { translate } from './i18n.mjs'
 import { required } from './required-value.mjs'
-import {
-  renderMarkup,
-  useScreenComponents,
-  useScreenControls,
-} from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
+import {
+  disposeMaterialRoot,
+  showBuilderLauncher,
+  showCaveBuilderShell,
+  updateScreen,
+} from './ui/mui-runtime.mjs'
+import type { CaveBuilderShellState } from '../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
+import type { BuilderHandlers, Choice } from './cave-builder-page.types.mjs'
+import type { BuilderProgress } from './cave-builder-session.types.mjs'
+import type { BuilderContext } from './cave-builder-view.types.mjs'
+import type {
+  BuilderBuilding,
+  BuilderData,
+} from './engine/cave-builder-schema.mjs'
 
-export interface Choice {
-  readonly button: HTMLButtonElement
-  readonly operation: number
-  readonly selection: number
-  readonly option: number
+export type { Choice } from './cave-builder-page.types.mjs'
+
+const MODAL_CONTRACT = {
+  name: 'cave-builder',
+  modal: true,
+  close: '[data-builder-close]',
 }
-
-export interface Progress {
-  readonly choice: Choice | null
-  readonly pending: boolean
-  readonly timedOut: boolean
+const EMPTY_PROGRESS = {
+  status: '',
+  canConfirm: false,
+  selectedIndex: undefined,
 }
-
-const launcherMarkup =
-  '<button type="button" data-builder-open>Bâtisseur</button>'
-const panelMarkup =
-  '<header><h2>Bâtisseur</h2><button type="button" data-builder-close aria-label="Fermer">✕</button></header><div class="builder-scroll"></div><footer><p role="status"></p><button type="button" data-builder-confirm disabled>Confirmer</button></footer>'
 
 const elementIn = <Kind extends HTMLElement>(
   panel: Element,
   selector: string,
 ) => required(panel.querySelector<Kind>(selector), `builder ${selector}`)
 
-function mountPanel(host: HTMLElement, press: (event: Event) => void) {
-  renderMarkup(host, '')
+function mountPanel(
+  host: HTMLElement,
+  handlers: BuilderHandlers,
+  initial: CaveBuilderShellState,
+) {
   const panel = document.createElement('section')
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
-  panel.setAttribute('aria-label', 'Bâtisseur')
-  renderMarkup(panel, panelMarkup)
-  const body = elementIn(panel, '.builder-scroll')
-  const status = elementIn(panel, '[role=status]')
-  const confirm = elementIn<HTMLButtonElement>(panel, '[data-builder-confirm]')
-  host.append(panel)
-  panel.addEventListener('click', press)
-  useScreenComponents(panel)
-  const boundary = required(useModalBoundary(panel), 'builder boundary')
+  panel.setAttribute('data-ui-screen', MODAL_CONTRACT.name)
+  panel.setAttribute('data-ui-app', 'heroes')
+  const state = createStateStore(initial)
+  const { selectOffer, closePanel, confirmOffer } = handlers
 
-  return {
-    element: panel,
-    body,
-    status,
-    confirm,
-    remove() {
-      boundary.setOpen(false)
-      panel.remove()
-    },
+  host.append(panel)
+  showCaveBuilderShell(panel, {
+    state,
+    translateStatus: translate,
+    onChoose: selectOffer,
+    onClose: closePanel,
+    onConfirm: confirmOffer,
+  })
+  const boundary = required(
+    useModalBoundary(panel, MODAL_CONTRACT),
+    'builder boundary',
+  )
+
+  function remove(): void {
+    boundary.setOpen(false)
+    disposeMaterialRoot(panel, false)
+    panel.remove()
   }
+
+  return { element: panel, state, remove }
 }
 
 type BuilderPanel = ReturnType<typeof mountPanel>
 
 function statusText(
-  { choice, pending, timedOut }: Progress,
+  { choice, pending, timedOut }: BuilderProgress<Choice>,
   buildings: readonly BuilderBuilding[] | undefined,
+  label: string,
 ) {
   if (pending) return 'En attente du jeu…'
 
@@ -80,39 +91,16 @@ function statusText(
   const warning =
     ruinWarning(building, buildings) || 'Confirme pour effectuer ce choix.'
 
-  return `${choice.button.textContent} — ${warning}`
-}
-
-export function chosenAction(button: HTMLButtonElement): Choice {
-  const { builderOp, selection, option } = button.dataset
-
-  return {
-    button,
-    operation: Number(builderOp),
-    selection: Number(selection),
-    option: Number(option || 0),
-  }
-}
-
-function paintProgress(
-  { body, status, confirm }: BuilderPanel,
-  progress: Progress,
-  data: BuilderData,
-) {
-  const { choice, pending } = progress
-  for (const button of body.querySelectorAll('[data-builder-op]'))
-    button.setAttribute('aria-pressed', String(button === choice?.button))
-
-  status.textContent = statusText(progress, data.buildings)
-  confirm.disabled = !data.canAct || pending || !choice
+  return `${label} — ${warning}`
 }
 
 export function createBuilderPage(
   host: HTMLElement,
-  press: (event: Event) => void,
+  handlers: BuilderHandlers,
 ) {
   let panel: BuilderPanel | null = null
   let signature = ''
+  let selectedLabel = ''
 
   function close() {
     panel?.remove()
@@ -123,23 +111,32 @@ export function createBuilderPage(
     forget() {
       signature = ''
       close()
+      disposeMaterialRoot(host, false)
     },
     showLauncher() {
       if (host.querySelector('[data-builder-open]')) return
 
       close()
-      renderMarkup(host, launcherMarkup)
+      showBuilderLauncher(host, handlers.openLauncher)
     },
     show(context: BuilderContext) {
-      const { data, extensions } = context
-      const key = JSON.stringify([data, extensions.map((item) => item.id)])
-      const changed = key !== signature
-      signature = key
+      const { revision } = context
+      const changed = revision !== signature
+      signature = revision
       if (panel && !changed) return false
 
-      panel ??= mountPanel(host, press)
-      renderMarkup(panel.body, bodyMarkup(context))
-      useScreenControls(panel.body)
+      const offers = context.snapshot.ruined
+        ? ruinOffersView(context)
+        : intactOffersView(context)
+      const next = { ...EMPTY_PROGRESS, offers }
+      selectedLabel = ''
+      if (!panel) {
+        disposeMaterialRoot(host, false)
+        panel = mountPanel(host, handlers, next)
+      } else {
+        const { state } = panel
+        updateScreen(() => state.publish(next))
+      }
 
       return changed
     },
@@ -147,7 +144,23 @@ export function createBuilderPage(
       const mounted = required(panel, 'builder panel')
       elementIn(mounted.element, '[data-builder-close]').focus()
     },
-    paint: (progress: Progress, data: BuilderData) =>
-      paintProgress(required(panel, 'builder panel'), progress, data),
+    setSelectedLabel(label: string): void {
+      selectedLabel = label
+    },
+    paint(progress: BuilderProgress<Choice>, snapshot: BuilderData): void {
+      const { state } = required(panel, 'builder panel')
+      const { choice, pending } = progress
+      const selectedIndex = choice?.offerIndex
+      const status = statusText(
+        progress,
+        snapshot.buildings ?? undefined,
+        selectedLabel,
+      )
+      const readyToConfirm = snapshot.canAct === true && !pending
+      const canConfirm = readyToConfirm && choice !== null
+      const next = { ...state.read(), status, canConfirm, selectedIndex }
+
+      updateScreen(() => state.publish(next))
+    },
   }
 }

@@ -1,3 +1,5 @@
+import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
+import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
 import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
@@ -22,6 +24,7 @@ import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
 import { renderScreen } from './ui/runtime.mjs'
+import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
 import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.types.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.types.mjs'
@@ -140,6 +143,17 @@ export function showTavern(host: Element, services: TavernServices): void {
 
 export function showMithril(host: Element, services: MithrilServices): void {
   renderScreen(host, <MithrilPage services={services} />)
+}
+
+export function showBuilderLauncher(host: Element, onOpen: () => void): void {
+  renderScreen(host, <CaveBuilderLauncher onOpen={onOpen} />)
+}
+
+export function showCaveBuilderShell(
+  host: Element,
+  services: CaveBuilderShellProps,
+): void {
+  renderScreen(host, <CaveBuilderShell {...services} />)
 }
 
 export function showHillFort(host: Element, services: HillFortServices): void {

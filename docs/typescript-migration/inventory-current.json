@@ -1359,6 +1359,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/cave-builder-intact-offers.mjs": {
+    "evidence": "src/browser/cave-builder-intact-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder-intact-view.mjs": {
+    "evidence": "src/browser/cave-builder-intact-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/cave-builder-offers.mjs": {
     "evidence": "src/browser/cave-builder-offers.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1366,6 +1376,21 @@
   },
   "generated/web/cave-builder-page.mjs": {
     "evidence": "src/browser/cave-builder-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder-ruin-offers.mjs": {
+    "evidence": "src/browser/cave-builder-ruin-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder-ruin-view.mjs": {
+    "evidence": "src/browser/cave-builder-ruin-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder-session.mjs": {
+    "evidence": "src/browser/cave-builder-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1586,6 +1611,11 @@
   },
   "generated/web/engine/campaign-setup-schema.mjs": {
     "evidence": "src/browser/engine/campaign-setup-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/cave-builder-schema.mjs": {
+    "evidence": "src/browser/engine/cave-builder-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3567,6 +3597,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/cave-builder-intact-offers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-intact-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/cave-builder-offers.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder.dom.test.mjs",
@@ -3574,6 +3616,24 @@
     "role": "active_source"
   },
   "src/browser/cave-builder-page.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-ruin-offers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-ruin-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder-schema.test.mts et tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-session.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder.dom.test.mjs",
     "owner": "frontend",
@@ -3840,6 +3900,12 @@
   "src/browser/engine/campaign-setup-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/cave-builder-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder-schema.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6626,6 +6692,54 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/CaveBuilderOffers/CaveBuilderOffers.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderOffers/CaveBuilderOffers.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderOffers/CaveBuilderOffers.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/CaveBuilderOffers/CaveBuilderOffers.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/CaveBuilderShell/CaveBuilderShell.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderShell/CaveBuilderShell.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderShell/CaveBuilderShell.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/CaveBuilderShell/CaveBuilderShell.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -8363,6 +8477,16 @@
   },
   "tests/quality/campaign-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/cave-builder-entrypoints.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet DOM)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/cave-builder-schema.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

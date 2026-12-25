@@ -54,13 +54,13 @@ const sampleTownState = {
   },
 }
 
-const launcher = () => screen.queryByRole('button', { name: 'Bâtisseur' })
+const launcher = () => screen.queryByRole('button', { name: 'Builder' })
 
-const builderPanel = () => screen.queryByRole('dialog', { name: 'Bâtisseur' })
+const builderPanel = () => screen.queryByRole('dialog', { name: 'Builder' })
 
 const control = (name) => screen.getByRole('button', { name })
 
-const evacuateHall = () => control('Évacuer (300 or en plus) et démolir')
+const evacuateHall = () => control('Evacuate (300 extra gold) and demolish')
 
 const closeName = /^(?:Fermer|Close)$/u
 
@@ -119,13 +119,13 @@ it('renders demolition choices, confirms action and handles timeout', async () =
 
   expect(evacuateHall().getAttribute('aria-pressed')).toBe('true')
 
-  await player.press('Confirmer')
+  await player.press('Confirm')
 
   expect(commands).toEqual([[103, 7, 3, 0, 10, 1]])
 
   await player.user.click(
     screen.getAllByRole('button', {
-      name: 'Combattre les occupants puis démolir',
+      name: 'Fight the occupants, then demolish',
     })[0],
   )
   await passLimits(limits)
@@ -141,7 +141,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
       ruined: false,
     },
   })
-  await player.user.click(screen.getByRole('heading', { name: 'Bâtisseur' }))
+  await player.user.click(screen.getByRole('heading', { name: 'Builder' }))
   await close()
 
   expect(builderPanel()).toBeNull()
@@ -158,7 +158,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
 
   await open()
   await player.user.click(evacuateHall())
-  await player.press('Confirmer')
+  await player.press('Confirm')
   await close()
 
   expect(builderPanel()).toBeNull()
@@ -166,7 +166,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
   await open()
   await player.user.click(evacuateHall())
 
-  expect(control('Confirmer').disabled).toBe(true)
+  expect(control('Confirm').disabled).toBe(true)
   expect(builderStatus()).toBe('En attente du jeu…')
   expect(command).toHaveBeenCalledOnce()
 
@@ -179,7 +179,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
   await open()
 
   expect(builderStatus()).toBe('Choisis une action.')
-  expect(control('Confirmer').disabled).toBe(true)
+  expect(control('Confirm').disabled).toBe(true)
   expect(command).toHaveBeenCalledOnce()
 })
 
@@ -219,48 +219,51 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
   const panel = builderPanel()
 
   expect(panel.textContent).toContain('Goonks')
-  expect(panel.textContent).toContain('gratuit')
-  expect(panel.textContent).toContain('3 ressources')
+  expect(panel.textContent).toContain('free')
+  expect(panel.textContent).toContain('3 resources')
 
-  await player.press('Recruter 1 fantôme (gratuit)')
-  await player.press('Confirmer')
+  await player.press('Recruit 1 ghost (free)')
+  await player.press('Confirm')
 
   expect(commands).toEqual([[103, 1, 2, 4, 1, 0]])
 
+  const waitingRuins = {
+    available: true,
+    canAct: false,
+    hero: 1,
+    town: 2,
+    remaining: 0,
+    ruined: true,
+    rebuildReady: false,
+    rebuildGold: 2000,
+  }
+
   builder.update({
     mode: 'town',
-    caveBuilder: {
-      available: true,
-      canAct: false,
-      hero: 1,
-      town: 2,
-      remaining: 0,
-      ruined: true,
-      rebuildReady: false,
-      rebuildReadyDay: 8,
-      rebuildGold: 2000,
-    },
+    caveBuilder: { ...waitingRuins, rebuildReadyDay: 8 },
   })
 
   expect(panel.textContent).toContain('8')
 
   builder.update({
     mode: 'town',
-    caveBuilder: {
-      available: true,
-      canAct: false,
-      hero: 1,
-      town: 2,
-      remaining: 0,
-      ruined: true,
-      rebuildReady: false,
-      rebuildReason: 'Wait longer',
-      rebuildGold: 2000,
-      ghosts: 2,
-    },
+    caveBuilder: { ...waitingRuins, rebuildReason: 'Wait longer', ghosts: 2 },
   })
 
   expect(panel.textContent).toContain('Wait longer')
+
+  builder.update(sampleTownState)
+
+  expect(builderPanel()).toBe(panel)
+  expect(screen.queryByText('Wait longer')).toBeNull()
+
+  await player.press('Recover the Grail (1000 gold, no materials)')
+  await player.press('Confirm')
+
+  expect(commands).toEqual([
+    [103, 1, 2, 4, 1, 0],
+    [103, 7, 3, 0, 26, 1],
+  ])
 })
 
 it('keeps native acknowledgement and cleanup working inside the Material dialog', async () => {
@@ -276,7 +279,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
 
   const receipt = structuredClone(sampleTownState)
 
-  receipt.caveBuilder.remaining = 1
+  receipt.caveBuilder.dailyLimit = 4
 
   const command = vi.fn(() => builder.update(receipt))
   const { builder, player, open, close } = mountBuilder(root, command)
@@ -287,7 +290,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
   expect(builderPanel().closest('.MuiDialog-root')).not.toBeNull()
 
   await player.user.click(evacuateHall())
-  await player.press('Confirmer')
+  await player.press('Confirm')
 
   expect(command).toHaveBeenCalledExactlyOnceWith(103, 7, 3, 0, 10, 1)
 
@@ -297,7 +300,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
 
   await close()
 
-  expect(screen.queryByText(/démolitions? restantes? aujourd’hui/u)).toBeNull()
+  expect(screen.queryByText(/demolitions remaining today/u)).toBeNull()
   expect(document.activeElement).toBe(launcher())
 })
 
@@ -317,7 +320,7 @@ it('keeps the launcher in the town scene, away from the action dock', async () =
 
   const sceneLauncher = () =>
     within(screen.getByRole('region', { name: 'Ville' })).getByRole('button', {
-      name: 'Bâtisseur',
+      name: 'Builder',
     })
 
   const player = playerControls(root)
@@ -328,20 +331,58 @@ it('keeps the launcher in the town scene, away from the action dock', async () =
   expect(sceneLauncher()).toBeTruthy()
 })
 
-it('sends nothing when the turn ends between the choice and its confirmation', async () => {
-  const command = vi.fn()
-  const { builder, player, open } = mountBuilder(
-    document.createElement('main'),
-    command,
-  )
-  const state = structuredClone(sampleTownState)
+it.each(['canAct', 'hero', 'town', 'snapshot'])(
+  'sends nothing when the current snapshot loses %s before confirmation',
+  async (field) => {
+    const command = vi.fn()
+    const root = document.createElement('main')
+    const { builder, player, open } = mountBuilder(root, command)
+    const state = structuredClone(sampleTownState)
 
-  builder.update(state)
+    builder.update(state)
+    await open()
+    await player.user.click(evacuateHall())
+
+    if (field === 'snapshot') {
+      state.caveBuilder = null
+    } else if (field === 'canAct') {
+      state.caveBuilder.canAct = false
+    } else {
+      delete state.caveBuilder[field]
+    }
+
+    await player.press('Confirm')
+
+    expect(command).not.toHaveBeenCalled()
+    expect(builderStatus()).not.toBe('En attente du jeu…')
+  },
+)
+
+it('clears the choice when the town changes and closes for null or absent snapshots', async () => {
+  const command = vi.fn()
+  const root = document.createElement('main')
+  const { builder, player, open } = mountBuilder(root, command)
+  const nextTown = structuredClone(sampleTownState)
+  const closedSnapshots = [
+    { mode: 'town', caveBuilder: null },
+    { mode: 'town' },
+    { mode: 'town', caveBuilder: { available: false } },
+  ]
+
+  nextTown.caveBuilder.town += 1
+  builder.update(sampleTownState)
   await open()
   await player.user.click(evacuateHall())
-  state.caveBuilder.canAct = false
-  await player.press('Confirmer')
+  builder.update(nextTown)
+
+  expect(control('Confirm').disabled).toBe(true)
+
+  for (const snapshot of closedSnapshots) {
+    builder.update(snapshot)
+
+    expect(builderPanel()).toBeNull()
+    expect(launcher()).toBeNull()
+  }
 
   expect(command).not.toHaveBeenCalled()
-  expect(builderStatus()).not.toBe('En attente du jeu…')
 })

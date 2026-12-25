@@ -6,6 +6,7 @@
   "generated/web/engine/blacksmith-schema.mjs",
   "generated/web/engine/campaign-schema.mjs",
   "generated/web/engine/campaign-setup-schema.mjs",
+  "generated/web/engine/cave-builder-schema.mjs",
   "generated/web/engine/engine-gate.mjs",
   "generated/web/engine/engine-pictures.mjs",
   "generated/web/engine/engine-state.mjs",
