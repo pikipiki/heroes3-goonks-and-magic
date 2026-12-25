@@ -1,5 +1,6 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { gameMenuSchema } from './game-menu-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
@@ -32,4 +33,7 @@ export function readSavedGames(state) {
 }
 export function readLobby(state) {
   return readScreen(lobbySchema, state)
+}
+export function readGameMenu(state) {
+  return readScreen(gameMenuSchema, state)
 }

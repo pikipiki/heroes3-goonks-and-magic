@@ -1,9 +1,11 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { gameMenuSchema } from './game-menu-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
+import type { GameMenuState } from './game-menu-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
@@ -57,4 +59,8 @@ export function readSavedGames(state: unknown): SavedGamesState | null {
 
 export function readLobby(state: unknown): LobbyState | null {
   return readScreen(lobbySchema, state)
+}
+
+export function readGameMenu(state: unknown): GameMenuState | null {
+  return readScreen(gameMenuSchema, state)
 }

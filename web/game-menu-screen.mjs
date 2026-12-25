@@ -1,0 +1,119 @@
+import { canJoinHostedMatch } from './engine/engine-gate.mjs'
+import { gameOrders } from './engine/game-orders.mjs'
+import { required } from './required-value.mjs'
+import { readGameMenu } from './engine/state-check.mjs'
+import { createMenuNavigation } from './game-menu-navigation.mjs'
+import { createMenuRequests } from './game-menu-requests.mjs'
+import { newsOf } from './game-menu-state.mjs'
+import { createGameMenuStore } from './game-menu-store.mjs'
+import { requestedHostedMatch } from './hosted-turn-notifications.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { createMapSettings } from './map-settings.mjs'
+import { createHostedMatchPage } from './menu-hosted-match.mjs'
+import { createMenuSound } from './menu-sound.mjs'
+import { createStorageMeasure } from './menu-storage.mjs'
+import { spellIconURL } from './spell-icons.mjs'
+import { createTurnNotifications } from './turn-notifications.mjs'
+import { showGameMenu } from './ui/mui-runtime.mjs'
+const SETTING_SPELLS = {
+  mapMovement: 8,
+  enemyMovement: 4,
+  battleMovement: 53,
+  spellSelection: 15,
+}
+const HOME_MODE = 'menu'
+const LEFT_GAME_MODES = ['connecting', 'lobby', HOME_MODE]
+function settingPictures() {
+  return {
+    mapMovement: spellIconURL(SETTING_SPELLS.mapMovement),
+    enemyMovement: spellIconURL(SETTING_SPELLS.enemyMovement),
+    battleMovement: spellIconURL(SETTING_SPELLS.battleMovement),
+    spellSelection: spellIconURL(SETTING_SPELLS.spellSelection),
+  }
+}
+function createMatchOpener(open) {
+  let requestedMatch = requestedHostedMatch()
+  function openRequestedMatch(mode) {
+    if (
+      requestedMatch &&
+      window.goonkHostedAlerts &&
+      mode === HOME_MODE &&
+      canJoinHostedMatch(window.Module)
+    ) {
+      open(requestedMatch)
+      requestedMatch = null
+    }
+  }
+  return openRequestedMatch
+}
+export function createGameMenuScreen({ host, root, toggle, send, listFiles }) {
+  function sendMovement({ moveTime, hideEnemyMoves }) {
+    gameOrders.setMovementSpeed(send, moveTime, hideEnemyMoves)
+  }
+  function changeSound(news) {
+    menu.update(news ? { status: newsOf(news) } : {})
+  }
+  function changeStorage(storage) {
+    menu.update({ storage })
+  }
+  const instruments = {
+    sound: createMenuSound({ send, onChange: changeSound }),
+    movement: createMapSettings({ send: sendMovement }),
+    alerts: createTurnNotifications({ language: getLanguage }),
+  }
+  const menu = createGameMenuStore(instruments)
+  const hosted = createHostedMatchPage(() => navigation.close())
+  const navigation = createMenuNavigation({
+    menu,
+    hosted,
+    toggle,
+    measureStorage: createStorageMeasure(listFiles, changeStorage),
+  })
+  const { settleSave, ...requests } = createMenuRequests({
+    menu,
+    send,
+    ...instruments,
+  })
+  const openRequestedMatch = createMatchOpener(navigation.openHostedMatch)
+  function observe(received) {
+    const state = required(received, 'game state')
+    const game = readGameMenu(state) ?? menu.read().game
+    instruments.movement.observe(game.mapSettings)
+    void instruments.alerts.update(game)
+    instruments.sound.observe(game.audioMuted)
+    menu.update({ game })
+    if (menu.read().leaving && LEFT_GAME_MODES.includes(game.mode)) {
+      menu.update({ leaving: false })
+      navigation.close()
+    }
+    openRequestedMatch(state.mode)
+    const { muted, ready } = instruments.sound.read()
+    window.goonkGameMenuState = { muted, ready, native: state }
+  }
+  function isReady() {
+    return instruments.sound.read().ready
+  }
+  function openHostedMatch() {
+    navigation.openHostedMatch()
+  }
+  showGameMenu(host, {
+    root,
+    state: menu,
+    actions: {
+      ...requests,
+      back: navigation.back,
+      close: navigation.close,
+      show: navigation.show,
+      mountHostedMatch: hosted.mount,
+    },
+    pictures: settingPictures(),
+    hostname: location.hostname,
+  })
+  return {
+    isReady,
+    observe,
+    settleSave,
+    openHome: navigation.openHome,
+    openHostedMatch,
+  }
+}

@@ -1925,3 +1925,8 @@ Première étape du menu du jeu en React. Rien de nouveau n’est encore monté 
 - **Codes de triche :** un lecteur d’écran entend maintenant pourquoi un code est bloqué. Avant, la raison était seulement affichée.
 - **Validations locales :** Vitest complet, 88 stories, 983 tests Node, types et linter.
 - **Reste à faire :** état et règles du menu, puis montage de l’écran.
+
+## Logique du menu du jeu, 25 décembre
+
+- **Contenu :** état vérifié avec Zod, règles, réglages et textes du menu. L’ancien menu tourne encore.
+- **Suite :** l’écran React, ses essais et l’inventaire de ces modules arrivent dans la pull request suivante.

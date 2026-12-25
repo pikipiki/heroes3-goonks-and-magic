@@ -59,11 +59,13 @@ export function requestArmySheet(root) {
 
 const gameEvents = new Set([
   'goonk-artifacts',
+  'goonk-autosave-status',
   'goonk-battle-loss-preference',
   'goonk-hd-portraits',
   'goonk-language',
   'goonk-map-preview',
   'goonk-mobile-mounted',
+  'goonk-open-hosted-match',
   'goonk-portraits',
   'goonk-state',
 ])

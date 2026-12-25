@@ -1595,8 +1595,9 @@
     ]
   },
   "web/menu-press.mjs": {
-    "current": "67eb101869bc72c9beef9724bb468c2ce807d1d6bf5dc48e6edfc5bcbd72133d",
+    "current": "c95fd42bcd601740544917f71a0d2b258fe40744da5006892b1a94ba0662753e",
     "previous": [
+      "67eb101869bc72c9beef9724bb468c2ce807d1d6bf5dc48e6edfc5bcbd72133d",
       "1211e3dee3901a415fe887f119eb03e30e4dfc60a567f6507ded8cad4916eb61",
       "7e56122516a9c423e8f90d9ac31fb4632843c133b93c26e6dacb565975fadc87"
     ]

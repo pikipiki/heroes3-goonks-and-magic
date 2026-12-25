@@ -48,7 +48,7 @@ const privateEvents = [
   'wheel',
 ]
 
-const handlesOwnPress = (button: HTMLElement) =>
+export const handlesOwnPress = (button: HTMLElement) =>
   button.dataset['directPress'] === 'true' ||
   button.hasAttribute('data-ui-accordion-summary')
 

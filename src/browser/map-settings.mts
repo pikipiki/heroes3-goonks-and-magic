@@ -1,6 +1,8 @@
 export const MAP_SETTINGS_KEY = 'heroes-goonk.map-settings'
 
-export const MAP_SPEEDS: { value: number; label: string }[] = [
+export type MapSpeed = 0 | 25 | 50 | 100 | 150 | 200
+
+export const MAP_SPEEDS: readonly { value: MapSpeed; label: string }[] = [
   { value: 200, label: 'Lente' },
   { value: 150, label: 'Normale' },
   { value: 100, label: 'Rapide' },

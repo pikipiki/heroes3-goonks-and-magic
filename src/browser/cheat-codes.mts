@@ -1,5 +1,18 @@
+export type CheatName =
+  | 'resources'
+  | 'movement'
+  | 'reveal'
+  | 'spells'
+  | 'build'
+  | 'level'
+  | 'luck'
+  | 'morale'
+
+export type CheatObstacle = 'notReady' | 'disabled' | 'needsHero' | 'needsTown'
+
 export interface CheatCode {
   readonly id: number
+  readonly name: CheatName
   readonly title: string
   readonly code: string
   readonly description: string
@@ -17,6 +30,7 @@ export interface CheatState {
 export const cheatCodes: readonly CheatCode[] = [
   {
     id: 0,
+    name: 'resources',
     title: 'Or et ressources',
     code: 'vcmiresources 100',
     description: 'Ajoute 100 000 pièces d’or et 100 de chaque ressource.',
@@ -24,6 +38,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 1,
+    name: 'movement',
     title: 'Déplacements illimités',
     code: 'vcmimove',
     description: 'Le héros sélectionné peut se déplacer sans limite.',
@@ -31,6 +46,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 2,
+    name: 'reveal',
     title: 'Révéler la carte',
     code: 'vcmimap',
     description: 'Dévoile la carte pour ton joueur.',
@@ -38,6 +54,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 3,
+    name: 'spells',
     title: 'Tous les sorts',
     code: 'vcmispells',
     description:
@@ -46,6 +63,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 4,
+    name: 'build',
     title: 'Tout construire dans la ville',
     code: 'vcmibuild',
     description: 'Construit les bâtiments de la ville ouverte ou sélectionnée.',
@@ -53,6 +71,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 5,
+    name: 'level',
     title: 'Gagner un niveau',
     code: 'vcmilevel 1',
     description: 'Fait monter le héros sélectionné d’un niveau.',
@@ -60,6 +79,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 6,
+    name: 'luck',
     title: 'Chance maximale',
     code: 'vcmiluck',
     description: 'Augmente la chance du héros sélectionné.',
@@ -67,6 +87,7 @@ export const cheatCodes: readonly CheatCode[] = [
   },
   {
     id: 7,
+    name: 'morale',
     title: 'Moral maximal',
     code: 'vcmimorale',
     description: 'Augmente le moral du héros sélectionné.',
@@ -90,4 +111,27 @@ export function unavailableReason(
     return 'Ouvre ou sélectionne une ville.'
 
   return ''
+}
+
+export function cheatObstacle(
+  { target }: Pick<CheatCode, 'target'>,
+  state: CheatState,
+): CheatObstacle | null {
+  if (!state.cheatReady) {
+    return 'notReady'
+  }
+
+  if (!state.cheatsAllowed) {
+    return 'disabled'
+  }
+
+  if (target === 'hero' && !state.heroName) {
+    return 'needsHero'
+  }
+
+  if (target === 'town' && !state.townName && !state.selectedTownName) {
+    return 'needsTown'
+  }
+
+  return null
 }

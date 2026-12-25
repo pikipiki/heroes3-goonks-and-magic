@@ -1,4 +1,5 @@
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
+import type { GameMenuServices } from '../game-menu-screen.mjs'
 import type { HomeServices } from '../home-screen.mjs'
 import type { LobbyServices } from '../lobby-setup.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
@@ -9,7 +10,7 @@ export declare function renderMarkup(
   options?: { readonly stable?: boolean },
 ): void
 export declare function disposeMaterialRoot(
-  host: Element,
+  host: Element | null,
   restoreDom?: boolean,
 ): void
 export declare function syncMaterialFields(root: Element): void
@@ -86,6 +87,10 @@ export declare function isMaterialNodeAlive(node: Node): boolean
 export declare function showCampaignCatalogue(
   host: Element,
   services: CampaignCatalogueServices,
+): void
+export declare function showGameMenu(
+  host: Element,
+  services: GameMenuServices,
 ): void
 export declare function showHome(host: Element, services: HomeServices): void
 export declare function showLaunchStatus(

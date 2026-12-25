@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
-import {cheatCodes, unavailableReason} from '../../web/cheat-codes.mjs';
+import {cheatCodes, cheatObstacle, unavailableReason} from '../../web/cheat-codes.mjs';
 import {requestHostedMatch} from '../../web/hosted-match-request.mjs';
 import {createActionFeedback} from '../../web/action-feedback.mjs';
 import {controlNetworkLimits, reachLimit} from './network-limit-fixture.mjs';
@@ -16,6 +16,16 @@ afterEach(() => {
 });
 
 describe('cheat-codes', () => {
+  it('names what blocks each cheat', () => {
+    expect(cheatObstacle(cheatCodes[0], {})).toBe('notReady');
+    expect(cheatObstacle(cheatCodes[0], {cheatReady: true, cheatsAllowed: false})).toBe('disabled');
+    expect(cheatObstacle(cheatCodes[1], {cheatReady: true, cheatsAllowed: true})).toBe('needsHero');
+    expect(cheatObstacle(cheatCodes[4], {cheatReady: true, cheatsAllowed: true})).toBe('needsTown');
+    expect(cheatObstacle(cheatCodes[0], {cheatReady: true, cheatsAllowed: true})).toBeNull();
+    expect(cheatObstacle(cheatCodes[1], {cheatReady: true, cheatsAllowed: true, heroName: 'Sandro'})).toBeNull();
+    expect(cheatObstacle(cheatCodes[4], {cheatReady: true, cheatsAllowed: true, selectedTownName: 'Goonk'})).toBeNull();
+  });
+
   it('explains why cheats are unavailable and allows valid player, hero, and town targets', () => {
     expect(cheatCodes).toHaveLength(8);
     expect(unavailableReason(cheatCodes[0])).toContain('Disponible pendant ton tour');

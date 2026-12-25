@@ -20,7 +20,7 @@ const privateEvents = [
   'touchend',
   'wheel',
 ]
-const handlesOwnPress = (button) =>
+export const handlesOwnPress = (button) =>
   button.dataset['directPress'] === 'true' ||
   button.hasAttribute('data-ui-accordion-summary')
 const keepsNativeClick = (button) => button.hasAttribute('data-native-click')
