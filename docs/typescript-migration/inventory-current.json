@@ -1359,6 +1359,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/cave-builder-intact-offers.mjs": {
+    "evidence": "src/browser/cave-builder-intact-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/cave-builder-offers.mjs": {
     "evidence": "src/browser/cave-builder-offers.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3574,6 +3579,12 @@
   "src/browser/castle-hd-portraits-data.mts": {
     "control": "emitted",
     "evidence": "tests/faction-hd-portraits.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-intact-offers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

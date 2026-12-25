@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
+import { intactBuildingOffer } from '../../src/browser/cave-builder-intact-offers.mts'
 import { readBuilderTown } from '../../src/browser/engine/state-check.mts'
 
 vi.mock('../../src/browser/engine/schema.mts', () => import('zod/mini'))
@@ -40,4 +41,52 @@ it('reports a malformed ghost offer at the engine boundary', () => {
       'Unexpected engine state: caveBuilder.ghostRecruitment.#.count (invalid_type)',
     ),
   )
+})
+
+it('projects intact costs, ordered salvage and independent occupation actions', () => {
+  const occupiedHall = {
+    building: 10,
+    name: 'Hall',
+    gold: 500,
+    salvage: [2, 0, 1],
+    minimumExperience: 1000,
+    minimumArmyHealth: 200,
+    reason: 'Blocked',
+    occupants: 5,
+    evacuationGold: 300,
+    enabled: false,
+    fightEnabled: true,
+  }
+  const grailBuilding = {
+    building: 26,
+    salvage: null,
+    recoverGrailAvailable: true,
+    recoverGrailGold: 1000,
+  }
+
+  const hall = intactBuildingOffer(occupiedHall)
+  const grail = intactBuildingOffer(grailBuilding)
+
+  expect(hall).toMatchObject({
+    selection: 10,
+    name: 'Hall',
+    gold: 500,
+    salvage: [
+      { amount: 2, material: 'Bois' },
+      { amount: 1, material: 'Minerai' },
+    ],
+    minimumExperience: 1000,
+    minimumArmyHealth: 200,
+    reason: 'Blocked',
+    enabled: false,
+    occupation: { occupants: 5, evacuationGold: 300, fightEnabled: true },
+    grailGold: null,
+  })
+  expect(grail).toMatchObject({
+    selection: 26,
+    salvage: [],
+    enabled: false,
+    occupation: null,
+    grailGold: 1000,
+  })
 })

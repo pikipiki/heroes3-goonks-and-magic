@@ -1,5 +1,10 @@
+import {
+  intactBuildingOffer,
+  MATERIALS,
+} from './cave-builder-intact-offers.mjs'
 import { plainGameText } from './game-text.mjs'
 import { escapeUI } from './ui/material-components.mjs'
+import type { IntactBuildingOffer } from './cave-builder-intact-offers.types.mjs'
 import type {
   BuilderBuilding,
   BuilderData,
@@ -26,14 +31,7 @@ const factions = [
   'Forteresse',
   'Conflux',
 ]
-export const materials = [
-  'Bois',
-  'Mercure',
-  'Minerai',
-  'Soufre',
-  'Cristal',
-  'Gemmes',
-]
+export const materials = MATERIALS
 
 const safeText = (value: unknown) =>
   escapeUI(plainGameText(String(value ?? '')))
@@ -141,31 +139,33 @@ function ruinMarkup(context: BuilderContext) {
   return `<p>${data.rebuildReady ? 'Choisis la faction de la ville reconstruite.' : waiting}</p><p>Coût : ${Number(data.rebuildGold)} or.</p>${conditions}${ghostsMarkup(context)}${factionsMarkup(data)}`
 }
 
-function demolitionMarkup(building: BuilderBuilding) {
-  const { building: place, occupants, enabled, fightEnabled } = building
-  if (!occupants)
-    return `<button type="button" data-builder-op="0" data-selection="${place}" ${enabledWhen(enabled)}>Démolir ${safeText(building.name)}</button>`
+function demolitionMarkup(offer: IntactBuildingOffer): string {
+  const { selection, occupation, enabled, name } = offer
+  if (!occupation) {
+    return `<button type="button" data-builder-op="0" data-selection="${selection}" ${enabledWhen(enabled)}>Démolir ${safeText(name)}</button>`
+  }
 
-  return `<p>${Number(occupants)} créatures occupent ce bâtiment.</p><button type="button" data-builder-op="0" data-selection="${place}" data-option="1" ${enabledWhen(enabled)}>Évacuer (${Number(building.evacuationGold)} or en plus) et démolir</button><button type="button" data-builder-op="1" data-selection="${place}" ${enabledWhen(fightEnabled)}>Combattre les occupants puis démolir</button>`
+  const { occupants, evacuationGold, fightEnabled } = occupation
+
+  return `<p>${occupants} créatures occupent ce bâtiment.</p><button type="button" data-builder-op="0" data-selection="${selection}" data-option="1" ${enabledWhen(enabled)}>Évacuer (${evacuationGold} or en plus) et démolir</button><button type="button" data-builder-op="1" data-selection="${selection}" ${enabledWhen(fightEnabled)}>Combattre les occupants puis démolir</button>`
 }
 
 function buildingMarkup(
   building: BuilderBuilding,
   buildings: readonly BuilderBuilding[],
-) {
-  const { minimumExperience, minimumArmyHealth, reason } = building
-  const salvage = (building.salvage || [])
-    .map((amount, index) =>
-      amount ? `${Number(amount)} ${materials[index]}` : '',
-    )
-    .filter(Boolean)
+): string {
+  const offer = intactBuildingOffer(building)
+  const { minimumExperience, minimumArmyHealth, reason, grailGold } = offer
+  const salvage = offer.salvage
+    .map(({ amount, material }) => `${amount} ${material}`)
     .join(', ')
   const warning = ruinWarning(building, buildings)
-  const grail = building.recoverGrailAvailable
-    ? `<button type="button" data-builder-op="0" data-selection="26" data-option="1">Récupérer le Graal (${Number(building.recoverGrailGold)} or, aucun matériau)</button>`
-    : ''
+  const grail =
+    grailGold === null
+      ? ''
+      : `<button type="button" data-builder-op="0" data-selection="26" data-option="1">Récupérer le Graal (${grailGold} or, aucun matériau)</button>`
 
-  return `<article><h3>${safeText(building.name)}</h3><p>Démolition : ${Number(building.gold)} or.</p>${conditionsMarkup(minimumExperience, minimumArmyHealth)}<p>Matériaux récupérés : ${salvage || 'aucune ressource'}.</p>${warning ? `<p class="builder-ruin-warning">${safeText(warning)}</p>` : ''}${reason ? `<p>${safeText(reason)}</p>` : ''}${demolitionMarkup(building)}${grail}</article>`
+  return `<article><h3>${safeText(offer.name)}</h3><p>Démolition : ${offer.gold} or.</p>${conditionsMarkup(minimumExperience, minimumArmyHealth)}<p>Matériaux récupérés : ${salvage || 'aucune ressource'}.</p>${warning ? `<p class="builder-ruin-warning">${safeText(warning)}</p>` : ''}${reason ? `<p>${safeText(reason)}</p>` : ''}${demolitionMarkup(offer)}${grail}</article>`
 }
 
 export function bodyMarkup(context: BuilderContext) {
