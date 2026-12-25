@@ -107,7 +107,6 @@
   "src/browser/closest-target.mts func-style": 1,
   "src/browser/commander-tree.mts func-style": 9,
   "src/browser/commander-tree.mts id-length": 2,
-  "src/browser/creature-advice-dialog.mts id-length": 1,
   "src/browser/creature-advice-dialog.mts func-style": 1,
   "src/browser/creature-advice-dialog.mts no-restricted-syntax": 1,
   "src/browser/creature-combat-traits.mts func-style": 5,

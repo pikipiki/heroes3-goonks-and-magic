@@ -5,7 +5,6 @@
   "src/browser/campaign-setup.mts": 1,
   "src/browser/cave-builder-page.mts": 4,
   "src/browser/commander-tree.mts": 1,
-  "src/browser/creature-advice-dialog.mts": 1,
   "src/browser/creature-detail-tabs.mts": 2,
   "src/browser/creature-rank-preview.mts": 2,
   "src/browser/creature-view-layout.mts": 3,

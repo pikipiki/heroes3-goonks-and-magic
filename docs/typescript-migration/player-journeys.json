@@ -2334,6 +2334,10 @@
             "job": "vitest",
             "file": "tests/quality/creature-advice-dialog.dom.test.mjs",
             "test": "renders creature advice triggers and handles select action in French"
+          },
+          {
+            "job": "journeys",
+            "file": "work/browser-tests/creature-power-e2e.mjs"
           }
         ]
       },

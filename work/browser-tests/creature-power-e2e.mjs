@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import {
   forEachBrowser,
   openEngineBridge,
@@ -82,6 +83,7 @@ async function checkDialog({ page, bridge, kingdom }, language, size) {
   const crosses = dialog.getByRole('button', { name: /^(Fermer|Close)$/ })
   const close = crosses.last()
   await close.waitFor()
+  await expect(close).toBeFocused()
   const bounds = await visibleBox(dialog, 'Advice')
   const chrome = await visibleBox(kingdom, 'Kingdom resources')
   assert(bounds.y >= chrome.bottom - 1, 'Advice preserves kingdom chrome')
@@ -105,7 +107,11 @@ async function checkDialog({ page, bridge, kingdom }, language, size) {
     ({ top, hidden }) => top >= hidden - 2,
     'The end of the comparison is reachable',
   )
-  await close.tap()
+  if (size.width > size.height) {
+    await close.press('Escape')
+  } else {
+    await close.tap()
+  }
   await dialog.waitFor({ state: 'detached' })
 }
 

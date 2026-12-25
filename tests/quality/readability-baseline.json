@@ -171,8 +171,6 @@
   "src/browser/commander-tree.mts goonk/explicitPredicates": 1,
   "src/browser/commander-tree.mts goonk/plainReturnedObjects": 1,
   "src/browser/commander-tree.mts goonk/namedConditions": 2,
-  "src/browser/creature-advice-dialog.mts goonk/typesInOwnFile": 5,
-  "src/browser/creature-advice-dialog.mts goonk/simpleReturns": 2,
   "src/browser/creature-combat-traits.mts goonk/typesInOwnFile": 6,
   "src/browser/creature-combat-traits.mts no-implicit-coercion": 1,
   "src/browser/creature-combat-traits.mts goonk/outerFunctions": 1,
