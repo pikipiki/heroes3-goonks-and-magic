@@ -9,18 +9,18 @@ const portraitSelector = '[data-creature-portrait]'
 const watchedRoots = new WeakMap()
 const portraitSizes = new WeakMap()
 let resizeObserver
-function portraitKey(unit) {
+export function creaturePortraitKey(unit) {
   return String(unit.key || '').replace(/[^a-z0-9:_.-]/gi, '')
 }
-function portraitLabel(unit) {
+export function creaturePortraitLabel(unit) {
   const name =
     unit.name || readMessage('creaturePortrait.fallback', getLanguage())
   return String(name).replace(/[&<>"']/g, '')
 }
 export function creaturePortrait(unit) {
   const creatureId = Number(unit.id)
-  const portraitName = portraitLabel(unit)
-  const assetKey = portraitKey(unit)
+  const portraitName = creaturePortraitLabel(unit)
+  const assetKey = creaturePortraitKey(unit)
   return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${assetKey}" role="img" aria-label="${portraitName}"></canvas>`
 }
 export function createCreaturePortraitNode(unit, source) {
@@ -37,9 +37,9 @@ export function createCreaturePortraitNode(unit, source) {
   canvas.width = atlasCell
   canvas.height = atlasCell
   canvas.dataset['creaturePortrait'] = creatureId
-  canvas.dataset['creatureKey'] = portraitKey(unit)
+  canvas.dataset['creatureKey'] = creaturePortraitKey(unit)
   canvas.setAttribute('role', 'img')
-  canvas.setAttribute('aria-label', portraitLabel(unit))
+  canvas.setAttribute('aria-label', creaturePortraitLabel(unit))
   return canvas
 }
 function watchRoot(root) {
@@ -119,7 +119,7 @@ function atlasArtwork(creatureId) {
       context.drawImage(source, left, top, ...cell, 0, 0, ...cell),
   }
 }
-function paintPortrait(canvas) {
+export function paintCreaturePortrait(canvas) {
   const creatureId = Number(canvas.dataset['creaturePortrait'])
   const artwork = detailedArtwork(canvas) ?? atlasArtwork(creatureId)
   if (!artwork) return
@@ -145,7 +145,7 @@ function paintPortrait(canvas) {
   canvas._portraitVersion = version
 }
 export function paintCreaturePortraits(root) {
-  for (const canvas of portraitCanvases(root)) paintPortrait(canvas)
+  for (const canvas of portraitCanvases(root)) paintCreaturePortrait(canvas)
 }
 if (typeof window !== 'undefined') {
   window.addEventListener('goonk-portraits', () => {

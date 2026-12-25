@@ -1,4 +1,3 @@
-import { createCreaturePortraitNode } from './creature-portraits.mjs'
 import {
   armySlotNumbers,
   heroArmyOf,
@@ -7,10 +6,8 @@ import {
   isOwned,
   translated,
 } from './hero-sheet-data.mjs'
-import { createCompactCreatureStats } from './ui/data-display.mjs'
 import { creatureStatsMarkup, escapeUI } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-import type { TroopPortraitSource } from './hero-army-view.types.mjs'
 import type { HeroSession, TroopUnit } from './hero-sheet-data.mjs'
 import type { CreatureStatsUnit } from './ui/material-components.mjs'
 
@@ -86,63 +83,6 @@ export function armySlotMarkup<Unit extends ArmySlotUnit>(
  </button>`
 }
 
-function slotPart<Tag extends 'div' | 'span' | 'strong'>(
-  tagName: Tag,
-  className: string,
-): HTMLElementTagNameMap[Tag] {
-  const part = document.createElement(tagName)
-  part.className = className
-
-  return part
-}
-
-function createEmptySlotContent(): HTMLDivElement {
-  const content = slotPart('div', 'hero-army-empty-content')
-  const sign = slotPart('span', 'hero-empty')
-  const label = slotPart('span', 'hero-army-empty-label')
-  sign.setAttribute('aria-hidden', 'true')
-  sign.textContent = '＋'
-  label.textContent = readMessage(
-    'heroArmy.slot.empty',
-    isFrench() ? 'fr' : 'en',
-  )
-  content.append(sign, label)
-
-  return content
-}
-
-export function createHeroSlotContent(
-  unit: TroopUnit | null,
-  source: string | undefined,
-): HTMLDivElement {
-  if (!unit) {
-    return createEmptySlotContent()
-  }
-
-  const content = slotPart('div', 'hero-army-slot-content')
-  const artwork = slotPart('div', 'hero-army-slot-art')
-  const count = slotPart('strong', 'hero-army-slot-count')
-  const details = slotPart('div', 'hero-army-slot-info')
-  const title = slotPart('div', 'hero-army-slot-title')
-  const name = slotPart('span', 'hero-army-slot-name')
-  const portrait = createCreaturePortraitNode(unit, source)
-  count.textContent = `× ${unit.count}`
-  name.textContent = unit.name
-  title.append(name)
-  if (unit.shooter) {
-    const badge = slotPart('span', 'hero-army-shooter-badge')
-    badge.title = readMessage('heroArmy.slot.ranged', isFrench() ? 'fr' : 'en')
-    badge.textContent = '🏹'
-    title.append(badge)
-  }
-
-  artwork.append(portrait, count)
-  details.append(title, createCompactCreatureStats(unit))
-  content.append(artwork, details)
-
-  return content
-}
-
 export const troopsOf = (session: HeroSession) => {
   const slots = heroArmyOf(session)?.slots || []
 
@@ -180,31 +120,6 @@ export function heroSlotLabel(unit: TroopUnit | null, slot: number): string {
   return label.replace('{position}', place)
 }
 
-function createHeroArmySlot(
-  session: HeroSession,
-  slot: number,
-  unit: TroopUnit | null,
-  portraitSource: TroopPortraitSource,
-): HTMLButtonElement {
-  const button = document.createElement('button')
-  const number = slotPart('span', 'hero-army-slot-num')
-  const selected = unit !== null && session.armySlot === slot
-  const source = unit ? portraitSource(unit) : undefined
-  const content = createHeroSlotContent(unit, source)
-  button.type = 'button'
-  button.className = 'hero-army-slot'
-  button.classList.toggle('hero-army-empty', unit === null)
-  button.classList.toggle('selected', selected)
-  button.classList.toggle('can-target', isArmyTarget(session, slot))
-  button.dataset['armySlot'] = String(slot)
-  button.setAttribute('aria-pressed', String(selected))
-  button.setAttribute('aria-label', heroSlotLabel(unit, slot))
-  number.textContent = `#${slot + 1}`
-  button.append(number, content)
-
-  return button
-}
-
 function createArmyUpgradeButton(session: HeroSession): HTMLButtonElement {
   const upgrade = document.createElement('button')
   const image = document.createElement('img')
@@ -225,16 +140,11 @@ function createArmyUpgradeButton(session: HeroSession): HTMLButtonElement {
   return upgrade
 }
 
-export function createHeroArmyPanel(
-  session: HeroSession,
-  portraitSource: TroopPortraitSource,
-): HTMLDivElement {
-  const panel = slotPart('div', 'hero-army-panel')
-  const slots = slotPart('div', 'hero-army-slots')
-  const buttons = troopsOf(session).map((unit, slot) =>
-    createHeroArmySlot(session, slot, unit, portraitSource),
-  )
-  slots.append(...buttons)
+export function createHeroArmyPanel(session: HeroSession): HTMLDivElement {
+  const panel = document.createElement('div')
+  const slots = document.createElement('div')
+  panel.className = 'hero-army-panel'
+  slots.className = 'hero-army-slots'
   panel.append(slots, createArmyUpgradeButton(session))
 
   return panel

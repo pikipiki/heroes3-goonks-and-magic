@@ -1,8 +1,12 @@
-import { paintCreaturePortraits } from './creature-portraits.mjs'
+import {
+  creaturePortraitKey,
+  creaturePortraitLabel,
+  paintCreaturePortrait,
+} from './creature-portraits.mjs'
+import { createStateStore } from './engine/state-store.mjs'
 import {
   cannotSplit,
   cannotUpgrade,
-  createHeroSlotContent,
   heroSlotLabel,
   isArmyTarget,
   troopsOf,
@@ -10,12 +14,29 @@ import {
 import { heroOf, isFrench, isOwned } from './hero-sheet-data.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
+import { creatureStatRows } from './ui/data-display.mjs'
 import { renderMaterialNodes } from './ui/material-components.mjs'
-import { readMessage } from './ui/mui-runtime.mjs'
-import type { ArmyViewOptions, DrawnArmy } from './hero-army-view.types.mjs'
+import {
+  readMessage,
+  showHeroArmySlots,
+  updateScreen,
+} from './ui/mui-runtime.mjs'
+import type {
+  ArmyViewOptions,
+  DrawnArmy,
+  TroopPortraitSource,
+} from './hero-army-view.types.mjs'
 import type { HeroSession, TroopUnit } from './hero-sheet-data.mjs'
+import type { CreatureStatRow } from './ui/data-display.types.mjs'
+import type {
+  HeroArmyPortrait,
+  HeroArmyPortraitCanvas,
+  HeroArmySlotProps,
+  HeroArmySlotUnit,
+  HeroArmyStat,
+} from '../components/hero/HeroArmySlot/HeroArmySlot.types'
 
-const SLOT_CONTENT = '.hero-army-slot-content,.hero-army-empty-content'
+const ARMY_SLOTS = '.hero-army-slots'
 const DECREASE_SPLIT_QUANTITY = -1
 const INCREASE_SPLIT_QUANTITY = 1
 
@@ -23,9 +44,6 @@ export const partOf = <Kind extends Element = HTMLElement>(
   root: ParentNode,
   selector: string,
 ): Kind => required(root.querySelector<Kind>(selector), selector)
-
-const copyTroops = (session: HeroSession) =>
-  troopsOf(session).map((unit) => unit && { ...unit })
 
 export function focusPart(root: ParentNode, selector: string) {
   root.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true })
@@ -73,34 +91,102 @@ function createSplitEditor(
   return editor
 }
 
-function patchSlot(
-  { portraitSource, session }: ArmyViewOptions,
-  button: HTMLElement,
-  previous: TroopUnit | null | undefined,
-) {
-  const slot = Number(button.dataset['armySlot'])
-  const unit = troopsOf(session)[slot] ?? null
+function slotPortrait(
+  unit: TroopUnit,
+  portraitSource: TroopPortraitSource,
+): HeroArmyPortrait {
+  const source = portraitSource(unit)
+  const canvas: HeroArmyPortraitCanvas = {
+    kind: 'canvas',
+    creatureId: String(Number(unit.id)),
+    creatureKey: creaturePortraitKey(unit),
+    label: creaturePortraitLabel(unit),
+  }
+  if (!source) {
+    return canvas
+  }
+
+  const fallback: HeroArmyPortraitCanvas = { ...canvas, creatureKey: '' }
+
+  return { kind: 'image', source, alt: unit.name, fallback }
+}
+
+function slotStat([
+  statKey,
+  label,
+  abbreviation,
+  value,
+]: CreatureStatRow): HeroArmyStat {
+  const text = String(value)
+
+  return { key: statKey, label, abbreviation, value: text }
+}
+
+function slotUnit(
+  unit: TroopUnit,
+  portraitSource: TroopPortraitSource,
+): HeroArmySlotUnit {
+  const { count, name, shooter } = unit
+  const countLabel = `× ${count}`
+  const shooterLabel = shooter
+    ? readMessage('heroArmy.slot.ranged', getLanguage())
+    : undefined
+  const portrait = slotPortrait(unit, portraitSource)
+  const stats = creatureStatRows(unit).map(slotStat)
+
+  return { name, countLabel, shooterLabel, portrait, stats }
+}
+
+function describeSlot(
+  { session, portraitSource }: ArmyViewOptions,
+  troop: TroopUnit | null,
+  slot: number,
+  emptyLabel: string,
+): HeroArmySlotProps {
+  const slotLabel = `#${slot + 1}`
+  const accessibleLabel = heroSlotLabel(troop, slot)
   const selected = session.armySlot === slot
-  button.classList.toggle('hero-army-empty', !unit)
-  button.classList.toggle('selected', selected)
-  button.classList.toggle('can-target', isArmyTarget(session, slot))
-  button.setAttribute('aria-pressed', String(selected))
-  if (JSON.stringify(unit) === JSON.stringify(previous)) return false
+  const target = isArmyTarget(session, slot)
+  const unit = troop ? slotUnit(troop, portraitSource) : null
 
-  button.setAttribute('aria-label', heroSlotLabel(unit, slot))
-  const source = unit ? portraitSource(unit) : undefined
-  const content = createHeroSlotContent(unit, source)
-  partOf(button, SLOT_CONTENT).replaceWith(content)
-
-  return true
+  return {
+    slot,
+    slotLabel,
+    accessibleLabel,
+    emptyLabel,
+    selected,
+    target,
+    unit,
+    paintCanvas: paintCreaturePortrait,
+  }
 }
 
 export function createArmyView(options: ArmyViewOptions) {
   const { mount, panel, session } = options
+  const slotSource = createStateStore<readonly HeroArmySlotProps[]>([])
   let splitEditor: HTMLElement | undefined
   let drawn: DrawnArmy | undefined
 
   const heroKey = () => heroOf(session).id ?? heroOf(session).name
+
+  function readSlots(): readonly HeroArmySlotProps[] {
+    const emptyLabel = readMessage('heroArmy.slot.empty', getLanguage())
+
+    return troopsOf(session).map((troop, slot) =>
+      describeSlot(options, troop, slot, emptyLabel),
+    )
+  }
+
+  function mountSlots(): void {
+    const host = partOf(panel, ARMY_SLOTS)
+    slotSource.publish(readSlots())
+    showHeroArmySlots(host, { state: slotSource })
+    drawn = {
+      heroKey: heroKey(),
+      french: isFrench(),
+      owned: isOwned(heroOf(session)),
+    }
+  }
 
   function removeSplitEditor() {
     splitEditor?.remove()
@@ -142,16 +228,9 @@ export function createArmyView(options: ArmyViewOptions) {
     updateSplitEditor,
     drewAnotherHero: () => drawn?.heroKey !== heroKey(),
     editsSplit: () => !!splitEditor?.contains(document.activeElement),
-    remember() {
-      drawn = {
-        heroKey: heroKey(),
-        french: isFrench(),
-        owned: isOwned(heroOf(session)),
-        slots: copyTroops(session),
-      }
-    },
+    mountSlots,
     patch(selected: TroopUnit | null) {
-      const container = panel.querySelector('.hero-army-slots')
+      const container = panel.querySelector(ARMY_SLOTS)
       if (
         !container ||
         !drawn ||
@@ -161,15 +240,8 @@ export function createArmyView(options: ArmyViewOptions) {
       )
         return false
 
-      const { slots } = drawn
-      const buttons = [
-        ...container.querySelectorAll<HTMLElement>('[data-army-slot]'),
-      ]
-      const changed = buttons.map((button, slot) =>
-        patchSlot(options, button, slots[slot]),
-      )
-      drawn = { ...drawn, slots: copyTroops(session) }
-      if (changed.includes(true)) paintCreaturePortraits(container)
+      const slots = readSlots()
+      updateScreen(() => slotSource.publish(slots))
 
       patchDock(selected)
 

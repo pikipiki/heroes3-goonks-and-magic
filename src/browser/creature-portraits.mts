@@ -35,11 +35,11 @@ const watchedRoots = new WeakMap<ParentNode, WatchedRoot>()
 const portraitSizes = new WeakMap<Element, number>()
 let resizeObserver: ResizeObserver | undefined
 
-function portraitKey(unit: PortraitUnit): string {
+export function creaturePortraitKey(unit: PortraitUnit): string {
   return String(unit.key || '').replace(/[^a-z0-9:_.-]/gi, '')
 }
 
-function portraitLabel(unit: PortraitUnit): string {
+export function creaturePortraitLabel(unit: PortraitUnit): string {
   const name =
     unit.name || readMessage('creaturePortrait.fallback', getLanguage())
 
@@ -48,8 +48,8 @@ function portraitLabel(unit: PortraitUnit): string {
 
 export function creaturePortrait(unit: PortraitUnit): string {
   const creatureId = Number(unit.id)
-  const portraitName = portraitLabel(unit)
-  const assetKey = portraitKey(unit)
+  const portraitName = creaturePortraitLabel(unit)
+  const assetKey = creaturePortraitKey(unit)
 
   return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${assetKey}" role="img" aria-label="${portraitName}"></canvas>`
 }
@@ -73,9 +73,9 @@ export function createCreaturePortraitNode(
   canvas.width = atlasCell
   canvas.height = atlasCell
   canvas.dataset['creaturePortrait'] = creatureId
-  canvas.dataset['creatureKey'] = portraitKey(unit)
+  canvas.dataset['creatureKey'] = creaturePortraitKey(unit)
   canvas.setAttribute('role', 'img')
-  canvas.setAttribute('aria-label', portraitLabel(unit))
+  canvas.setAttribute('aria-label', creaturePortraitLabel(unit))
 
   return canvas
 }
@@ -176,7 +176,7 @@ function atlasArtwork(creatureId: number): Artwork | null {
   }
 }
 
-function paintPortrait(canvas: PortraitCanvas) {
+export function paintCreaturePortrait(canvas: PortraitCanvas): void {
   const creatureId = Number(canvas.dataset['creaturePortrait'])
   const artwork = detailedArtwork(canvas) ?? atlasArtwork(creatureId)
   if (!artwork) return
@@ -207,7 +207,7 @@ function paintPortrait(canvas: PortraitCanvas) {
 }
 
 export function paintCreaturePortraits(root: ParentNode) {
-  for (const canvas of portraitCanvases(root)) paintPortrait(canvas)
+  for (const canvas of portraitCanvases(root)) paintCreaturePortrait(canvas)
 }
 
 if (typeof window !== 'undefined') {

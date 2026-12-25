@@ -126,7 +126,7 @@ function settleHenchman(session) {
     session.henchmanPending = null
 }
 export function createHeroView(options) {
-  const { mount, panel, portrait, portraitSource, session } = options
+  const { mount, panel, portrait, session } = options
   const army = createArmyView(options)
   const scrollPositions = new Map()
   let tabsScroll = 0
@@ -159,9 +159,9 @@ export function createHeroView(options) {
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
     if (tab === 'army') {
-      renderMaterialNodes(grid, [createHeroArmyPanel(session, portraitSource)])
+      renderMaterialNodes(grid, [createHeroArmyPanel(session)])
+      army.mountSlots()
       army.updateSplitEditor(unit)
-      army.remember()
       paintCreaturePortraits(panel)
     }
     grid.scrollTop = scrollPositions.get(tab) ?? 0

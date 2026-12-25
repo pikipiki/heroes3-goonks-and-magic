@@ -7,7 +7,6 @@ export interface DrawnArmy {
   readonly heroKey: number | string | undefined
   readonly french: boolean
   readonly owned: boolean
-  readonly slots: readonly (TroopUnit | null)[]
 }
 
 export interface ArmyViewOptions {
