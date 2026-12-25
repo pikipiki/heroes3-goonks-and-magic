@@ -212,8 +212,6 @@ export const coveredModules = [
   'web/spell-targeting.mjs',
   'web/spellbook.mjs',
   'web/storage-page.mjs',
-  'web/tavern-actions.mjs',
-  'web/tavern-markup.mjs',
   'web/tavern-portraits.mjs',
   'web/temporary-asset-transport.mjs',
   'web/temporary-assets.mjs',

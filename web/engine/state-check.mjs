@@ -5,6 +5,7 @@ import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
@@ -44,4 +45,7 @@ export function readThievesGuild(state) {
 }
 export function readBlacksmith(state) {
   return readScreen(blacksmithSchema, state)
+}
+export function readTavern(state) {
+  return readScreen(tavernSchema, state)
 }

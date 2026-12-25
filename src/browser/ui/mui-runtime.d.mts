@@ -3,6 +3,7 @@ import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
 import type { HomeServices } from '../home-screen.mjs'
 import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
+import type { TavernServices } from '../mobile-tavern.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 
@@ -111,4 +112,8 @@ export declare function showThievesGuild(
 export declare function showBlacksmith(
   host: Element,
   services: BlacksmithServices,
+): void
+export declare function showTavern(
+  host: Element,
+  services: TavernServices,
 ): void

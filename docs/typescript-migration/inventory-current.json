@@ -1947,6 +1947,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/tavern-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-tavern.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/thieves-guild-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mts",
@@ -2621,7 +2627,7 @@
   },
   "src/browser/mobile-tavern.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
+    "evidence": "tests/quality/mobile-tavern.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3021,21 +3027,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/tavern-actions.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/tavern-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/tavern-portraits.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/mobile-tavern.dom.test.mjs",
+    "evidence": "tests/quality/mobile-tavern.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3943,6 +3937,28 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/TavernHeroCard/TavernHeroCard.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TavernHeroCard/TavernHeroCard.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TavernRumor/TavernRumor.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TavernRumor/TavernRumor.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4142,6 +4158,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/town/TavernContainer/TavernContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useLanguage.ts": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
@@ -4292,6 +4314,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/TavernPage/TavernPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/TavernPage/TavernPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4605,6 +4638,17 @@
   "src/utils/scenarioFilters.ts": {
     "control": "vitest",
     "evidence": "src/utils/scenarioFilters.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/tavernView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/tavernView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/tavernView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6332,7 +6376,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-tavern.dom.test.mjs": {
+  "tests/quality/mobile-tavern.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8700,6 +8744,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/tavern-schema.mjs": {
+    "evidence": "src/browser/engine/tavern-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/thieves-guild-schema.mjs": {
     "evidence": "src/browser/engine/thieves-guild-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9592,16 +9641,6 @@
   },
   "web/storage-page.mjs": {
     "evidence": "src/browser/storage-page.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/tavern-actions.mjs": {
-    "evidence": "src/browser/tavern-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/tavern-markup.mjs": {
-    "evidence": "src/browser/tavern-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -11017,6 +11056,11 @@
   "work/browser-tests/tap-through-e2e.mjs": {
     "evidence": "tests/quality/quality-journeys.sh (tap-through journey); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/tavern-actions.mts": {
+    "evidence": "work/browser-tests/tavern-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/tavern-screen-cases.mjs": {

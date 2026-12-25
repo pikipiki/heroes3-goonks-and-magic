@@ -1,3 +1,4 @@
+import { tavernButtons } from './tavern-actions.mts'
 import assert from 'node:assert/strict'
 import { revealNativeAction } from './native-ui-actions.mjs'
 import { advanceDay, waitForMap } from './wog-four-lots-turns.mjs'
@@ -7,7 +8,7 @@ async function observePlayers(page, command) {
   await page.waitForFunction(() => goonkMobileState.mode === 'town')
   await (await revealNativeAction(page, '[data-ui=recruit-heroes]')).tap()
   await page.waitForFunction(() => goonkMobileState.dialogKind === 'tavern')
-  await page.locator('[data-tavern-extra=thievesGuild]').tap()
+  await tavernButtons(page).thievesGuild.tap()
   await page.waitForFunction(
     () => goonkMobileState.dialogKind === 'thieves-guild',
   )

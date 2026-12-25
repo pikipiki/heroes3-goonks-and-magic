@@ -5336,7 +5336,7 @@
       "count": 8
     },
     "playwright/no-raw-locators": {
-      "count": 7
+      "count": 3
     },
     "playwright/no-wait-for-selector": {
       "count": 2
@@ -6013,7 +6013,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 14
+      "count": 13
     }
   },
   "work/browser-tests/mobile-battle-e2e.mjs": {
@@ -6072,7 +6072,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 11
+      "count": 9
     }
   },
   "work/browser-tests/mobile-e2e.mjs": {
@@ -6134,7 +6134,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 21
+      "count": 19
     }
   },
   "work/browser-tests/mobile-render-e2e.mjs": {
@@ -6895,16 +6895,13 @@
   },
   "work/browser-tests/recruitment-native-captures-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 6
+      "count": 3
     },
     "goonk/no-fixed-test-wait": {
       "count": 2
     },
     "id-length": {
-      "count": 11
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
+      "count": 10
     }
   },
   "work/browser-tests/recruitment-scroll-native-e2e.mjs": {
@@ -7258,7 +7255,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 23
+      "count": 21
     }
   },
   "work/browser-tests/tavern-equipment-default-e2e.mjs": {
@@ -7277,7 +7274,7 @@
   },
   "work/browser-tests/tavern-screen-cases.mjs": {
     "playwright/no-raw-locators": {
-      "count": 6
+      "count": 2
     }
   },
   "work/browser-tests/tavern-touch-layout-e2e.mjs": {
@@ -7285,13 +7282,13 @@
       "count": 6
     },
     "id-length": {
-      "count": 4
+      "count": 2
     },
     "no-restricted-syntax": {
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 7
+      "count": 3
     },
     "playwright/no-wait-for-selector": {
       "count": 1
@@ -7376,16 +7373,16 @@
   },
   "work/browser-tests/town-hd-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 8
+      "count": 7
     },
     "goonk/no-fixed-test-wait": {
-      "count": 8
+      "count": 7
     },
     "id-length": {
-      "count": 18
+      "count": 17
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 3
     }
   },
   "work/browser-tests/town-layout-e2e.mjs": {
@@ -7754,7 +7751,7 @@
       "count": 53
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 3
     }
   },
   "work/browser-tests/wog-advanced-class-identity-cases.mjs": {
@@ -8648,16 +8645,13 @@
   },
   "work/browser-tests/wog-campaign-reserve-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 4
+      "count": 3
     },
     "goonk/no-fixed-test-wait": {
-      "count": 6
+      "count": 4
     },
     "id-length": {
-      "count": 23
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
+      "count": 21
     }
   },
   "work/browser-tests/wog-campaign-rock-batch-native-e2e.mjs": {
@@ -9560,9 +9554,6 @@
   },
   "work/browser-tests/wog-four-lots-ai.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
       "count": 1
     }
   },

@@ -23,7 +23,7 @@ const cases=[
  ['spellbook','section','mobile-spellbook','',false,'data-close-book'],
  ['mage-guild','section','mobile-mage-guild','',false,'class="ui-header-close-control"'],
  ['town-service','section','town-service','',false,'class="ui-header-close-control"'],
- ['tavern','section','mobile-tavern','',false,'data-tavern-close'],
+ ['tavern','section','mobile-tavern','',false,'class="ui-header-close-control"'],
  ['battle-result','section','battle-result','',false,'data-result-confirm'],
  ['scenario-picker','dialog','lobby-picker','',false,'data-picker-close'],
  ['hosted-castles','dialog','lobby-picker','hosted-castle-picker',false,'data-castle-close'],

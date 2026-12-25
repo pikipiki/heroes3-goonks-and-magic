@@ -1,5 +1,6 @@
 import {chromium, webkit} from 'playwright-core';
 import assert from 'node:assert/strict';
+import { tavernButtons } from './tavern-actions.mts';
 
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8784';
 const state = {
@@ -35,20 +36,21 @@ for (const [kind, engine, executablePath] of [
     await page.waitForSelector('#mobile-app');
     const publish = detail => page.evaluate(detail => dispatchEvent(new CustomEvent('goonk-state', {detail})), detail);
     const panel = page.locator('.mobile-tavern');
-    const equipment = panel.locator('[data-tavern-equipment="1"]');
-    const recruit = panel.locator('[data-tavern-recruit="1"]');
-    const close = panel.locator('[data-tavern-close]');
+    const {close, equipment: equipmentButtons, recruit: recruitButtons} = tavernButtons(page);
+    const equipment = equipmentButtons.nth(1);
+    const recruit = recruitButtons.nth(1);
     await publish(state);
-    assert.equal(await panel.locator('h3').allTextContents().then(names => names.join(', ')), 'Melodia, Ryland');
+    await panel.getByRole('heading', {name: 'Ryland'}).waitFor();
+    assert.equal(await panel.getByRole('article').getByRole('heading').allTextContents().then(names => names.join(', ')), 'Melodia, Ryland');
     assert(await panel.getByRole('status').isVisible());
     assert(await recruit.isDisabled());
     await publish({...state, turn: true});
     for (const [width, height] of sizes) {
       await page.setViewportSize({width, height});
-      await page.waitForFunction(([w, h]) => {
-        const close = document.querySelector('[data-tavern-close]').getBoundingClientRect();
-        return close.right <= w && close.bottom <= h && innerWidth === w && innerHeight === h;
-      }, [width, height]);
+      await page.waitForFunction(({width: across, height: down}) => {
+        const button = document.querySelector('.mobile-tavern .ui-header-close-control').getBoundingClientRect();
+        return button.right <= across && button.bottom <= down && innerWidth === across && innerHeight === down;
+      }, {width, height});
       for (const target of [close, ...await panel.locator('.tavern-actions button').all()]) {
         const {x, y, width: w, height: h} = await target.boundingBox();
         assert(w >= 44 && h >= 44 && x >= 0 && y >= 0 && x + w <= width && y + h <= height, JSON.stringify({width, height, x, y, w, h}));

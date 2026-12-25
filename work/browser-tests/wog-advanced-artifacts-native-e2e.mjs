@@ -1,3 +1,4 @@
+import { openTavern, tavernButtons } from './tavern-actions.mts';
 import{installReviewedArtifactOverlay}from'./reviewed-artifact-overlay.mjs';
 import {readEraArchive} from '../../scripts/era-bridge/resources.mjs';
 import {chromium} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {silenceTestAudio} from './silent-audio.mjs';
@@ -86,7 +87,7 @@ try{
   }
   if(!process.env.DIPLOMAT_CASES||process.env.DIPLOMAT_CASES.includes('guild'))for(const mode of ['baseline','backpack','equipped']){
    await boot({guild:true,artifacts:mode==='equipped'?{shoulders:'tum-era:artifact180'}:mode==='backpack'?{backpack:['tum-era:artifact180']}:{},army:[{type:'core:blackDragon',amount:300}],enemyHero:true,enemyArmy:[{type:'core:blackDragon',amount:500}]});
-   const map=await state();assert.equal(map.towns.length,4,'Four original taverns unlock army ranking');await cmd(5,map.towns[0].index);await wait(()=>goonkMobileState.mode==='town');await p.locator('[data-ui=recruit-heroes]').tap();await wait(()=>goonkMobileState.dialogKind==='tavern');await p.locator('[data-tavern-extra=thievesGuild]').tap();await wait(()=>goonkMobileState.dialogKind==='thieves-guild');const guild=(await state()).thievesGuild,row=guild.rows.find(r=>r.label==='Army strength');assert(row?.ranks);assert.equal(row.ranks['0'],mode==='equipped'?1:2,'Only equipped source Cloak triples Guild apparent army');assert.equal(row.ranks['1'],mode==='equipped'?2:1);report['diplomat-guild-'+mode]=guild;await p.close();console.log('PASS native Diplomat Guild '+mode);fs.writeFileSync(path.join(out,'partial-result.json'),JSON.stringify(report,null,2));
+   const map=await state();assert.equal(map.towns.length,4,'Four original taverns unlock army ranking');await cmd(5,map.towns[0].index);await wait(()=>goonkMobileState.mode==='town');await openTavern(p);await tavernButtons(p).thievesGuild.tap();await wait(()=>goonkMobileState.dialogKind==='thieves-guild');const guild=(await state()).thievesGuild,row=guild.rows.find(r=>r.label==='Army strength');assert(row?.ranks);assert.equal(row.ranks['0'],mode==='equipped'?1:2,'Only equipped source Cloak triples Guild apparent army');assert.equal(row.ranks['1'],mode==='equipped'?2:1);report['diplomat-guild-'+mode]=guild;await p.close();console.log('PASS native Diplomat Guild '+mode);fs.writeFileSync(path.join(out,'partial-result.json'),JSON.stringify(report,null,2));
   }
  }
  if(!process.env.CASES||process.env.CASES.includes('mine'))for(const mode of (process.env.MINE_MODES||'power1,power9,backpack').split(',')){

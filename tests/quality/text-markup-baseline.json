@@ -39,7 +39,6 @@
   "src/browser/market-view.mts": 1,
   "src/browser/marketplace.mts": 1,
   "src/browser/mithril-enhancements.mts": 2,
-  "src/browser/mobile-tavern.mts": 1,
   "src/browser/online-lobby-panel.mts": 3,
   "src/browser/online-login.mts": 2,
   "src/browser/online-scenario-list.mts": 1,

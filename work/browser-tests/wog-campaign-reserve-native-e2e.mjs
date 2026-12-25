@@ -1,6 +1,7 @@
 /** Actual Samaritan third-scenario save: recruit a reserve hero initialized by
  * unchanged original DO loops. Caller supplies hash-pinned private save; no saves
  * are shipped. Native resources cheat funds the separate recruitment QA case. */
+import { tavernButtons } from './tavern-actions.mts';
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -26,8 +27,8 @@ try{
  if(!tavern.built){await cmd(8,tavern.id);await wait(id=>goonkMobileState.buildings.some(b=>b.id===id&&b.built),tavern.id)}
  await cmd(39,tavern.id);await wait(()=>goonkMobileState.dialogKind==='tavern');const offers=await state(),entries=Object.entries(offers.tavernHeroes);assert(entries.length);assert(entries.every(([,h])=>h.level===20));assert(offers.tavern.canRecruit);
  for(const[width,height]of[[320,568],[568,320],[390,844],[844,390],[768,1024],[1024,768],[820,1180]]){
-  await page.setViewportSize({width,height});await page.waitForTimeout(300);const close=page.locator('[data-tavern-close]:visible');assert.equal(await close.count(),1);const r=await close.boundingBox();assert(r&&r.x>=0&&r.y>=0&&r.x+r.width<=width+1&&r.y+r.height<=height+1);
-  assert(await page.evaluate(async()=>{const n=document.querySelector('[data-tavern-recruit]');await new Promise(r=>setTimeout(r,400));return n===document.querySelector('[data-tavern-recruit]')}));layouts.push({width,height,singleVisibleClose:true,stableRecruitControl:true});
+  await page.setViewportSize({width,height});const {close,recruit}=tavernButtons(page);await wait(({width,height})=>{const app=document.querySelector('#mobile-app');return app.clientWidth===width&&app.clientHeight===height},{width,height});assert.equal(await close.count(),1);const r=await close.boundingBox();assert(r&&r.x>=0&&r.y>=0&&r.x+r.width<=width+1&&r.y+r.height<=height+1);
+  assert(await recruit.first().isVisible());await wait(()=>{const portrait=document.querySelector('[data-tavern-portrait]'),same=window.keptPortrait===portrait;window.keptPortrait=portrait;window.keptFrames=same?window.keptFrames+1:0;return window.keptFrames>=24&&delete window.keptPortrait});layouts.push({width,height,singleVisibleClose:true,stableRecruitControl:true});
  }
  await page.setViewportSize({width:844,height:390});const[index,offer]=entries[0];await cmd(86,Number(index),offer.id);await wait(()=>goonkMobileState.heroes?.length===2);
  if((await state()).dialogKind==='tavern')await cmd(40);if((await state()).mode==='town')await cmd(1);await ready();const recruit=(await state()).heroes.find(h=>!before.heroes.some(old=>old.id===h.id));assert(recruit);await cmd(4,recruit.index);await wait(id=>goonkMobileState.heroId===id,recruit.id);await cmd(55);await wait(()=>goonkMobileState.mode==='hero');const hero=await state();assert.equal(hero.heroWindow.level,20);assert(hero.heroHasSpellbook);assert(hero.equipment.some(a=>a.slot===17&&a.name==='Spell Book'));

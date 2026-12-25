@@ -2790,17 +2790,12 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": [
-        "web/mobile-tavern.mjs",
-        "web/tavern-actions.mjs",
-        "web/tavern-markup.mjs",
-        "web/tavern-portraits.mjs"
-      ],
+      "code": ["web/mobile-tavern.mjs", "web/tavern-portraits.mjs"],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern.dom.test.mts",
             "test": "renders heroes, cost, extras and sends tavern commands"
           }
         ]
@@ -2809,7 +2804,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern.dom.test.mts",
             "test": "guards stale buttons and explains unavailable recruitment in French"
           }
         ]
@@ -2827,7 +2822,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern.dom.test.mts",
             "test": "guards stale buttons and explains unavailable recruitment in French"
           }
         ]

@@ -1,3 +1,4 @@
+import { tavernButtons } from './tavern-actions.mts';
 import {chromium} from 'playwright-core';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
 import {silenceTestAudio} from './silent-audio.mjs';
@@ -28,7 +29,7 @@ try{
  const map=(await state()).maps.find(m=>m.name==='000 - Commander recruitment validation');await p.locator('#mobile-map-select').selectOption(String(map.index),{force:true});await wait(()=>goonkMobileState.selectedMap==='000 - Commander recruitment validation');await p.locator('[data-ui=begin]').tap();await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);
  console.log('Native map started');await cmd(5,0);await wait(()=>goonkMobileState.mode==='town');await p.locator('[data-ui=recruit-heroes]').tap();await wait(()=>goonkMobileState.dialogKind==='tavern'&&Object.keys(goonkMobileState.tavernHeroes||{}).length>0);
  console.log('Native tavern opened');const before=await state(),candidate=before.tavernHeroes[0],gold=before.resources[6],count=before.heroes.length;
- await p.locator('[data-tavern-equipment="0"]').tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.owned===false);
+ await tavernButtons(p).equipment.first().tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.owned===false);
  console.log('Hero equipment preview opened');
  assert((await state()).heroWindow.slots.some(s=>s.slot===17&&s.name),'Candidate has a native spellbook');
  await p.locator('[data-hero-slot="17"]').tap();await wait(()=>goonkMobileState.mode==='spellbook'&&goonkMobileState.spellbook?.readOnly===true);
@@ -49,7 +50,7 @@ try{
  for(const size of [{width:390,height:844},{width:844,height:390},{width:1024,height:768}]){await p.setViewportSize(size);await p.waitForTimeout(150);const close=p.locator('[data-dialog-confirm]');await close.scrollIntoViewIfNeeded();const box=await close.boundingBox();assert(box&&box.x>=0&&box.y>=0&&box.x+box.width<=size.width+1&&box.y+box.height<=size.height+1);await p.screenshot({path:path.join(out,'commander-'+size.width+'x'+size.height+'.png')});}
  await p.locator('[data-dialog-confirm]').tap();await wait(()=>goonkMobileState.mode==='hero');await p.locator('[data-hero-close]').tap();await wait(()=>goonkMobileState.dialogKind==='tavern');
  assert.equal((await state()).tavernHeroes[0].id,candidate.id);assert((await state()).tavern.canRecruit);
- await p.setViewportSize({width:390,height:844});await p.locator('[data-tavern-recruit="0"]').tap();await wait(expected=>goonkMobileState.heroes?.length===expected,count+1);assert.equal((await state()).resources[6],gold-before.tavern.cost,'Recruitment charges the native cost exactly once');
+ await p.setViewportSize({width:390,height:844});await tavernButtons(p).recruit.first().tap();await wait(expected=>goonkMobileState.heroes?.length===expected,count+1);assert.equal((await state()).resources[6],gold-before.tavern.cost,'Recruitment charges the native cost exactly once');
  if((await state()).dialogKind==='tavern')await cmd(40);if((await state()).mode==='town')await cmd(0);await wait(()=>goonkMobileState.mode==='map');
  const index=(await state()).heroes.findIndex(h=>h.name===candidate.name);assert(index>=0);await cmd(4,index);await cmd(55);await wait(name=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.name===name,candidate.name);
  assert.equal((await state()).heroWindow.owned,true);await p.locator('[data-hero-slot="17"]').tap();await wait(()=>goonkMobileState.mode==='spellbook'&&goonkMobileState.spellbook?.readOnly===false);assert.equal(await p.locator('[data-cast-spell]').count(),1,'Recruited hero keeps normal spell controls');await p.locator('[data-close-book]').tap();await wait(()=>goonkMobileState.mode==='hero');await p.locator('[data-hero-commander]').scrollIntoViewIfNeeded();await p.locator('[data-hero-commander]').tap();await wait(()=>goonkMobileState.dialogKind==='commander');assert.equal((await state()).creatureUnit.name,commander,'The recruited hero keeps the commander inspected before hiring');

@@ -10,6 +10,7 @@ import {
   showLobby,
   showMageGuild,
   showSavedGames,
+  showTavern,
   showThievesGuild,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
@@ -156,4 +157,16 @@ it('shows the forge', () => {
   })
 
   expect(screen.getByRole('button', { name: 'Buy Ballista' })).toBeTruthy()
+})
+
+it('shows the tavern', () => {
+  document.body.replaceChildren(menu)
+
+  showTavern(menu, {
+    state: createStateStore({ tavern: { cost: 2500, canRecruit: true } }),
+    send: vi.fn(),
+    pressScene: vi.fn(),
+  })
+
+  expect(screen.getByRole('heading', { name: 'Tavern' })).toBeTruthy()
 })

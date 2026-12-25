@@ -5,6 +5,7 @@ import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import type { BlacksmithState } from './blacksmith-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
@@ -12,6 +13,7 @@ import type { LobbyState } from './lobby-schema.mjs'
 import type { MageGuildState } from './mage-guild-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
+import type { TavernState } from './tavern-schema.mjs'
 import type { ThievesGuildState } from './thieves-guild-schema.mjs'
 
 interface Issue {
@@ -75,4 +77,8 @@ export function readThievesGuild(state: unknown): ThievesGuildState | null {
 
 export function readBlacksmith(state: unknown): BlacksmithState | null {
   return readScreen(blacksmithSchema, state)
+}
+
+export function readTavern(state: unknown): TavernState | null {
+  return readScreen(tavernSchema, state)
 }

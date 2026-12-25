@@ -2020,3 +2020,16 @@ L’écran entier est en React TypeScript et MUI. L’ancien texte HTML de `town
 - **Fiche du héros :** `war-machine-stats.mts` reste, car elle est encore en texte HTML.
 - **Tests :** `town-services.dom.test.mts` remplace deux anciens fichiers et garde leurs titres. Les deux essais sur la fiche du héros sont dans `hero-war-machines.dom.test.mts`.
 - **Changement visuel à déclarer :** la forge, pour ces deux textes en français.
+
+## Taverne en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. `tavern-markup.mts` et `tavern-actions.mts` sont supprimés.
+
+- **Montage :** `mobile-tavern.mts` garde son panneau et ouvre `TavernPage`. `web/mobile.mjs` ne change pas.
+- **État décrit :** `engine/tavern-schema.mts` donne la forme de ce que le moteur envoie. `tavernView.ts` prépare les textes, sans React.
+- **Portraits :** `tavern-portraits.mts` dessine toujours dans les canvas à la densité de l’écran. Il partage la recopie de l’image du jeu avec la forge.
+- **En-tête :** `RailHeader` accepte maintenant une classe et un contenu entre le titre et la croix, ici le prix.
+- **Rendu :** 288 captures dans deux navigateurs, deux langues et six tailles, toutes identiques au pixel.
+- **Défaut corrigé :** quand l’état changeait pendant la lecture de la rumeur, le focus du clavier quittait le bouton. Il y reste maintenant.
+- **Parcours :** `tavern-actions.mts` cherche les boutons par rôle et par nom. Douze parcours l’utilisent à la place des attributs internes.
+- **Déjà rouge avant ce lot :** `tavern-touch-layout-e2e` à 568 × 320, car un bouton demande de faire défiler, et `modal-inventory-e2e`. Aucun des deux n’est dans le contrôle publié.

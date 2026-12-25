@@ -215,7 +215,7 @@ export const screenContracts: readonly ScreenContract[] = [
     status: '.tavern-status',
     header: ':scope>.tavern-header',
     dock: ':scope>.tavern-extras',
-    close: '[data-tavern-close]',
+    close: '.ui-header-close-control',
   },
   {
     selector: '.battle-result',
