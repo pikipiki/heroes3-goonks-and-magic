@@ -70,10 +70,13 @@ afterEach(() => {
 
 it('switches between the dual portrait layout and the native layout', () => {
   const view = mountView()
+
   expect(document.head.firstElementChild.href).toMatch(/battle-dual-view\.css$/)
   expect(view.currentCanvas).toBeNull()
   expect(view.dual.sync()).toBe(true)
+
   const canvas = view.canvas
+
   expect(view.dual.active).toBe(true)
   expect(view.root.dataset.battleLayout).toBe('dual')
   expect(view.root.style.getPropertyValue('--battle-overview-height')).toBe(
@@ -82,11 +85,15 @@ it('switches between the dual portrait layout and the native layout', () => {
   expect(view.scene.getAttribute('aria-describedby')).toBe(
     'battle-detail-description',
   )
+
   view.root.dataset.battleDualMode = 'legacy'
   view.dual.sync()
+
   expect(view.currentCanvas).toBe(canvas)
   expect(view.root.dataset.battleDualMode).toBeUndefined()
+
   view.setView('close')
+
   expect(view.dual.sync()).toBe(false)
   expect(view.root.dataset.battleLayout).toBe('native')
   expect(view.scene.hasAttribute('aria-describedby')).toBe(false)
@@ -94,34 +101,48 @@ it('switches between the dual portrait layout and the native layout', () => {
   expect(canvas.width).toBe(0)
   expect(canvas.height).toBe(0)
   expect(view.scene.isConnected).toBe(true)
+
   view.state.mode = 'map'
   view.setView('whole')
+
   expect(view.dual.sync()).toBe(false)
+
   size(view.root, 900, 400)
   view.state.mode = 'battle'
+
   expect(view.dual.sync()).toBe(false)
 })
 
 it('estimates the play area without a play element', () => {
   const view = mountView({ play: null })
+
   expect(view.dual.sync()).toBe(true)
+
   size(view.root, 0, 0)
   vi.stubGlobal('innerHeight', 0)
+
   expect(view.dual.sync()).toBe(true)
+
   vi.stubGlobal('innerHeight', 300)
+
   expect(view.dual.sync()).toBe(false)
+
   vi.stubGlobal('window', undefined)
+
   expect(view.dual.sync()).toBe(true)
 })
 
 it('paints the overview with guidance, actions and losses', () => {
   const view = mountView()
   const original = { width: 800, height: 600 }
+
   view.dual.paint(original, null, null, null)
+
   expect(context.drawImage).not.toHaveBeenCalled()
   expect(
     screen.getByText('Vue rapprochée · Choisissez une case ou une cible').id,
   ).toBe('battle-detail-description')
+
   size(view.canvas, 390, 271)
   vi.stubGlobal('devicePixelRatio', 3)
   view.dual.paint(
@@ -131,6 +152,7 @@ it('paints the overview with guidance, actions and losses', () => {
     { label: 'Shot' },
     false,
   )
+
   expect(context.drawImage).toHaveBeenCalledOnce()
   expect(painters.action).toHaveBeenCalledOnce()
   expect(painters.selected).toHaveBeenCalledWith(
@@ -154,11 +176,14 @@ it('paints the overview with guidance, actions and losses', () => {
     true,
   )
   expect(view.canvas.getAttribute('aria-label')).toMatch(/Losses: 3$/)
+
   const project = painters.siege.mock.calls[0][2]
+
   expect(project({ x: 0, y: 0 })).toEqual({
     x: expect.any(Number),
     y: expect.any(Number),
   })
+
   painters.lossText.mockReturnValueOnce('')
   painters.guidance.mockReturnValueOnce({
     shotTargets: [],
@@ -168,21 +193,26 @@ it('paints the overview with guidance, actions and losses', () => {
   })
   vi.stubGlobal('devicePixelRatio', 0)
   view.dual.paint(original, null, null, { preview: true, label: 'Shot' })
+
   expect(painters.action).toHaveBeenCalledOnce()
   expect(view.canvas.getAttribute('aria-label')).toBe(
     'Action view. Tap a hex or a target to prepare an action.',
   )
+
   view.setView('close')
   view.dual.paint(original, null, null, null)
+
   expect(context.drawImage).toHaveBeenCalledTimes(2)
 })
 
 it('defaults to the whole view and taps before the first paint', async () => {
   const root = document.createElement('div')
   const scene = document.createElement('canvas')
+
   root.append(scene)
   document.body.append(root)
   size(root, 390, 844)
+
   const onFocus = vi.fn()
   const dual = createBattleDualView({
     root,
@@ -190,8 +220,11 @@ it('defaults to the whole view and taps before the first paint', async () => {
     getState: () => ({ mode: 'battle', battleUnits: [] }),
     onFocus,
   })
+
   expect(dual.sync()).toBe(true)
+
   const canvas = screen.getByRole('group', { name: /^Écran d’action\./u })
+
   size(canvas, 390, 271)
   canvas.setPointerCapture = vi.fn()
   vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
@@ -202,10 +235,14 @@ it('defaults to the whole view and taps before the first paint', async () => {
     right: 390,
     bottom: 271,
   })
+
   const finger = touchGestures(setupUser(), canvas)
+
   await finger.press(195, 135)
   await finger.release(195, 135)
+
   expect(onFocus).toHaveBeenCalledWith({ x: 400, y: 276 }, null)
+
   size(root, 844, 390)
   dual.sync()
 })

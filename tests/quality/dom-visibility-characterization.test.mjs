@@ -8,6 +8,7 @@ import {
 
 vi.mock('postcss', async (importOriginal) => {
   const actual = await importOriginal()
+
   return { ...actual, parse: vi.fn(actual.parse) }
 })
 
@@ -24,6 +25,7 @@ test('rejects non-string input and invalid CSS syntax', () => {
   for (const value of [null, undefined, 0, {}, ['display: none']]) {
     expect(isHiddenStyleText(value)).toBe(false)
   }
+
   expect(isHiddenStyleText('display: none; {')).toBe(false)
 })
 
@@ -32,6 +34,7 @@ test('propagates unexpected parser failures without swallowing them', () => {
   const parser = vi.mocked(postcss.parse).mockImplementationOnce(() => {
     throw failure
   })
+
   try {
     expect(() => isHiddenStyleText('display: none')).toThrow(failure)
   } finally {
@@ -46,6 +49,7 @@ test('reports added root and nested declarations but ignores visible changes', (
   .sample { color: blue; visibility: hidden; }
   .other { display: grid; }
 }`
+
   expect(additionalHiddenDeclarations(before, after, 'sample.css')).toEqual([
     {
       key: JSON.stringify([[], 'display', 'none']),

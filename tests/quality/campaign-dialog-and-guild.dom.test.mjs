@@ -46,6 +46,7 @@ it('builds campaign dialog drafts from fallback fields', () => {
 
 it('renders campaign dialog inputs, pictures, radio and checklist forms', async () => {
   localeSession.language = 'fr'
+
   const icons = []
   const confirmed = vi.fn()
   const drafts = []
@@ -71,24 +72,33 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', async 
     icons,
     onDraft: (next) => drafts.push(next),
   })
+
   document.body.append(form)
+
   expect(icons).toHaveLength(3)
 
   const textInput = screen.getByRole('textbox', { name: 'Name' })
+
   await userEvent.clear(textInput)
   await userEvent.type(textInput, 'Updated')
+
   expect(draft.text).toBe('Updated')
 
   await userEvent.click(screen.getByRole('checkbox', { name: /^Second/u }))
+
   expect(draft.selection).toBe(3)
+
   await userEvent.click(screen.getByRole('checkbox', { name: /^First/u }))
+
   expect(draft.selection).toBe(2)
   expect(drafts.at(-1)).toEqual({ queryId: 5, selection: 2, text: 'Updated' })
 
   form.requestSubmit()
+
   expect(confirmed).toHaveBeenCalledTimes(1)
 
   localeSession.language = 'en'
+
   const picIcons = []
   const picDraft = { queryId: 6, selection: 0, text: '' }
   const picForm = renderCampaignDialogForm(
@@ -104,9 +114,12 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', async 
     picDraft,
     { confirm: vi.fn(), icons: picIcons },
   )
+
   expect(picIcons).toHaveLength(2)
+
   document.body.append(picForm)
   await userEvent.click(screen.getByRole('radio', { name: 'Pic 1' }))
+
   expect(picDraft.selection).toBe(1)
 
   const emptyForm = renderCampaignDialogForm(
@@ -114,6 +127,7 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', async 
     { queryId: 7, selection: 0, text: '' },
     { confirm: vi.fn(), icons: [] },
   )
+
   expect(within(emptyForm).queryByRole('group')).toBeNull()
 })
 
@@ -121,6 +135,7 @@ it('refuses numbered pictures that come without their choices', () => {
   const model = { queryId: 8, kind: 'pictures', pictures: [{ rect: {} }] }
   const draft = { queryId: 8, selection: 0, text: '' }
   const options = { confirm: vi.fn(), icons: [] }
+
   expect(() => renderCampaignDialogForm(model, draft, options)).toThrow(
     TypeError,
   )
@@ -133,6 +148,7 @@ it('validates and marshals campaign dialog replies and drafts to WASM memory', (
   expect(
     sendCampaignDialogDraft({ queryId: 1, selection: 0, text: '' }, {}),
   ).toBe(false)
+
   const heap = new Uint8Array(4096)
   const replies = []
   const drafts = []
@@ -144,6 +160,7 @@ it('validates and marshals campaign dialog replies and drafts to WASM memory', (
     _vcmiMobileCampaignReply: (...args) => replies.push(args),
     _vcmiMobileCampaignDraft: (...args) => drafts.push(args),
   }
+
   window.Module = wasmModule
 
   expect(sendCampaignDialogReply({ queryId: -1, selection: 0, text: '' })).toBe(
@@ -161,6 +178,7 @@ it('validates and marshals campaign dialog replies and drafts to WASM memory', (
   ).toBe(false)
 
   wasmModule._malloc.mockReturnValueOnce(0)
+
   expect(
     sendCampaignDialogReply({ queryId: 1, selection: 0, text: 'ok' }),
   ).toBe(false)

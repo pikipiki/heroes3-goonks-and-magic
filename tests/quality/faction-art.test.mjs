@@ -31,6 +31,7 @@ it.each([
 it('leaves out the pictures that failed to load', () => {
   const faction = { id: 0, key: 'castle' }
   const [backdrop, crest] = factionArtPaths(faction)
+
   expect(factionArt(faction)).toContain(backdrop)
   expect(factionArt(faction, new Set([backdrop]))).not.toContain(backdrop)
   expect(factionArt(faction, new Set([backdrop, crest]))).toBe(

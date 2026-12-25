@@ -56,20 +56,25 @@ describe('engine download retries', () => {
     const limits = controlNetworkLimits();
     const error = new TypeError('Connection lost');
     const fetcher = vi.fn().mockRejectedValue(error);
+
     vi.stubGlobal('fetch', fetcher);
 
     const failure = expect(downloadFetch('/engine.wasm')).rejects.toBe(error);
+
     await vi.waitFor(() => expect(limits).toHaveLength(1));
+
     expect(limits[0].duration).toBe(400);
     expect(fetcher).toHaveBeenCalledTimes(1);
 
     limits[0].expire();
     await vi.waitFor(() => expect(limits).toHaveLength(2));
+
     expect(limits[1].duration).toBe(800);
     expect(fetcher).toHaveBeenCalledTimes(2);
 
     limits[1].expire();
     await failure;
+
     expect(fetcher).toHaveBeenCalledTimes(3);
     expect(limits).toHaveLength(2);
   });

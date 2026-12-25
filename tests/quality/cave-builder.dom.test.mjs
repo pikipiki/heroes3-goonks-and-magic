@@ -55,16 +55,23 @@ const sampleTownState = {
 }
 
 const launcher = () => screen.queryByRole('button', { name: 'Bâtisseur' })
+
 const builderPanel = () => screen.queryByRole('dialog', { name: 'Bâtisseur' })
+
 const control = (name) => screen.getByRole('button', { name })
+
 const evacuateHall = () => control('Évacuer (300 or en plus) et démolir')
+
 const closeName = /^(?:Fermer|Close)$/u
+
 const builderStatus = () => screen.getByRole('status').textContent
 
 function mountBuilder(root, command) {
   document.body.append(root)
+
   const builder = createCaveBuilder({ root, command })
   const player = playerControls(root)
+
   return {
     builder,
     player,
@@ -82,26 +89,38 @@ it('renders demolition choices, confirms action and handles timeout', async () =
   )
 
   builder.update({ mode: 'map' })
+
   expect(root.childElementCount).toBe(0)
 
   builder.update(sampleTownState)
+
   expect(builderPanel()).toBeNull()
+
   const firstLauncher = launcher()
+
   builder.update(structuredClone(sampleTownState))
+
   expect(launcher()).toBe(firstLauncher)
+
   await open()
+
   const panel = builderPanel()
+
   expect(launcher()).toBeNull()
   expect(document.activeElement).toBe(control(closeName))
   expect(panel.textContent).toContain('Cette démolition met la ville en ruine.')
 
   const extraBtn = document.createElement('button')
+
   panel.append(extraBtn)
   await player.user.click(extraBtn)
   extraBtn.remove()
   await player.user.click(evacuateHall())
+
   expect(evacuateHall().getAttribute('aria-pressed')).toBe('true')
+
   await player.press('Confirmer')
+
   expect(commands).toEqual([[103, 7, 3, 0, 10, 1]])
 
   await player.user.click(
@@ -110,6 +129,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
     })[0],
   )
   await passLimits(limits)
+
   expect(builderStatus()).toContain('Aucun changement reçu')
 
   builder.update({
@@ -123,6 +143,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
   })
   await player.user.click(screen.getByRole('heading', { name: 'Bâtisseur' }))
   await close()
+
   expect(builderPanel()).toBeNull()
   expect(document.activeElement).toBe(launcher())
 })
@@ -132,24 +153,31 @@ it('keeps one pending command through reopening and removes the builder on leavi
   const root = document.createElement('main')
   const command = vi.fn()
   const { builder, player, open, close } = mountBuilder(root, command)
+
   builder.update(sampleTownState)
 
   await open()
   await player.user.click(evacuateHall())
   await player.press('Confirmer')
   await close()
+
   expect(builderPanel()).toBeNull()
+
   await open()
   await player.user.click(evacuateHall())
+
   expect(control('Confirmer').disabled).toBe(true)
   expect(builderStatus()).toBe('En attente du jeu…')
   expect(command).toHaveBeenCalledOnce()
 
   builder.update({ mode: 'map' })
+
   expect(root.childElementCount).toBe(0)
+
   await passLimits(limits)
   builder.update(sampleTownState)
   await open()
+
   expect(builderStatus()).toBe('Choisis une action.')
   expect(control('Confirmer').disabled).toBe(true)
   expect(command).toHaveBeenCalledOnce()
@@ -187,13 +215,16 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
     },
   })
   await open()
+
   const panel = builderPanel()
+
   expect(panel.textContent).toContain('Goonks')
   expect(panel.textContent).toContain('gratuit')
   expect(panel.textContent).toContain('3 ressources')
 
   await player.press('Recruter 1 fantôme (gratuit)')
   await player.press('Confirmer')
+
   expect(commands).toEqual([[103, 1, 2, 4, 1, 0]])
 
   builder.update({
@@ -210,6 +241,7 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
       rebuildGold: 2000,
     },
   })
+
   expect(panel.textContent).toContain('8')
 
   builder.update({
@@ -227,40 +259,55 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
       ghosts: 2,
     },
   })
+
   expect(panel.textContent).toContain('Wait longer')
 })
 
 it('keeps native acknowledgement and cleanup working inside the Material dialog', async () => {
   const limits = controlNetworkLimits()
+
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([
     new DOMRect(0, 0, 320, 400),
   ])
+
   const root = document.createElement('main')
+
   root.id = 'mobile-app'
 
   const receipt = structuredClone(sampleTownState)
+
   receipt.caveBuilder.remaining = 1
+
   const command = vi.fn(() => builder.update(receipt))
   const { builder, player, open, close } = mountBuilder(root, command)
+
   builder.update(sampleTownState)
   await open()
 
   expect(builderPanel().closest('.MuiDialog-root')).not.toBeNull()
+
   await player.user.click(evacuateHall())
   await player.press('Confirmer')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(103, 7, 3, 0, 10, 1)
+
   await passLimits(limits)
+
   expect(builderStatus()).toBe('Choisis une action.')
 
   await close()
+
   expect(screen.queryByText(/démolitions? restantes? aujourd’hui/u)).toBeNull()
   expect(document.activeElement).toBe(launcher())
 })
 
 it('keeps the launcher in the town scene, away from the action dock', async () => {
   const root = document.createElement('main')
+
   root.id = 'mobile-app'
+
   const scene = document.createElement('div')
+
   scene.className = 'mobile-play'
   scene.setAttribute('role', 'region')
   scene.setAttribute('aria-label', 'Ville')
@@ -272,9 +319,12 @@ it('keeps the launcher in the town scene, away from the action dock', async () =
     within(screen.getByRole('region', { name: 'Ville' })).getByRole('button', {
       name: 'Bâtisseur',
     })
+
   const player = playerControls(root)
+
   await player.pressKey(sceneLauncher())
   await player.pressKey(control(closeName))
+
   expect(sceneLauncher()).toBeTruthy()
 })
 
@@ -285,11 +335,13 @@ it('sends nothing when the turn ends between the choice and its confirmation', a
     command,
   )
   const state = structuredClone(sampleTownState)
+
   builder.update(state)
   await open()
   await player.user.click(evacuateHall())
   state.caveBuilder.canAct = false
   await player.press('Confirmer')
+
   expect(command).not.toHaveBeenCalled()
   expect(builderStatus()).not.toBe('En attente du jeu…')
 })

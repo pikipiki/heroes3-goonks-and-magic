@@ -7,6 +7,7 @@ import {
 function fakeContext(canvas) {
   const calls = []
   const target = { canvas, calls, getTransform: () => ({ a: 2, d: 2 }) }
+
   return new Proxy(target, {
     get: (object, property) =>
       property in object
@@ -14,6 +15,7 @@ function fakeContext(canvas) {
         : (...args) => calls.push([property, ...args]),
     set: (object, property, value) => {
       object[property] = value
+
       return true
     },
   })
@@ -30,6 +32,7 @@ const cells = [
   { hex: 7, x: 188, y: 200 },
   { hex: 8, x: 400, y: 300 },
 ]
+
 const bound = (stackId, extra = {}) => ({
   stackId,
   x: 90,
@@ -40,6 +43,7 @@ const bound = (stackId, extra = {}) => ({
   renderY: 200,
   ...extra,
 })
+
 const planes = { ground: { width: 800, height: 600 } }
 const atlas = { width: 1024, height: 1024 }
 const ids = new Map([
@@ -49,7 +53,9 @@ const ids = new Map([
 
 beforeEach(() => {
   resetVerticalBattle()
+
   const context = fakeContext()
+
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
 })
 afterEach(() => vi.restoreAllMocks())
@@ -66,8 +72,11 @@ it('keeps painting a stack selected before its cells and picture arrive', () => 
     ids,
     [bound(1), bound(3, { renderX: 600, renderY: 300 })],
   )
+
   expect(view.units.map((entry) => entry.unit.stackId)).toEqual([1])
+
   const sprites = [bound(2)]
+
   const paintWith = (known) =>
     paintVerticalBattle(
       fakeContext(),
@@ -80,8 +89,10 @@ it('keeps painting a stack selected before its cells and picture arrive', () => 
       known,
       sprites,
     )
+
   expect(paintWith(ids).units).toHaveLength(1)
   expect(paintWith(new Map()).units).toEqual([])
+
   const empty = paintVerticalBattle(
     fakeContext(),
     300,
@@ -93,5 +104,6 @@ it('keeps painting a stack selected before its cells and picture arrive', () => 
     ids,
     [bound(7)],
   )
+
   expect(empty.units).toEqual([])
 })

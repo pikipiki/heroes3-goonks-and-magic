@@ -22,11 +22,14 @@ const form = vi.hoisted(() => ({
   })),
   render: vi.fn((model, draft, options) => {
     const element = document.createElement('div')
+
     element.className = 'campaign-form'
     element.options = options
+
     return element
   }),
 }))
+
 vi.mock('../../web/progression-choices.mjs', () => ({
   createProgressionChoices: () => ({ update: () => false, paint: () => false }),
 }))
@@ -53,9 +56,12 @@ afterEach(() => {
 
 const button = (view, name) =>
   within(view.panel).queryByRole('button', { name })
+
 const press = (view, name) => playerControls(view.panel).press(name)
+
 const title = (view) =>
   within(view.panel).getByRole('heading', { level: 2 }).textContent
+
 const waiting = (view) => view.panel.dataset.waiting === 'true'
 
 it('holds a henchman reply until the native window changes, with localized labels', async () => {
@@ -64,58 +70,75 @@ it('holds a henchman reply until the native window changes, with localized label
     { cancel: true, queryId: 5 },
     { dialogKind: 'henchman-offer' },
   )
+
   view.dialog.update(offer)
+
   expect(title(view)).toBe('Henchman')
   expect(button(view, 'Choose a henchman')).toBeTruthy()
   expect(button(view, 'Fight without a henchman')).toBeTruthy()
+
   await press(view, 'Choose a henchman')
+
   expect(waiting(view)).toBe(true)
   expect(view.command).toHaveBeenLastCalledWith(1)
+
   view.dialog.update({ mode: 'map' })
   view.dialog.update(offer)
+
   expect(waiting(view)).toBe(true)
+
   view.dialog.update(
     messageState(
       { cancel: true, queryId: 6 },
       { dialogKind: 'henchman-resurrection' },
     ),
   )
+
   expect(waiting(view)).toBe(false)
   expect(button(view, 'Resurrect henchman')).toBeTruthy()
   expect(button(view, 'Enter without resurrecting')).toBeTruthy()
+
   view.dialog.update(
     messageState(
       { cancel: true, queryId: 7 },
       { dialogKind: 'henchman-choice' },
     ),
   )
+
   expect(button(view, 'Choose this creature')).toBeTruthy()
   expect(button(view, 'Skip this choice')).toBeTruthy()
 })
 
 it('labels henchman actions in French', () => {
   const view = mountDialog(createDialogPresentation)
+
   localeSession.language = 'fr'
   view.dialog.update(
     messageState({ queryId: 8 }, { dialogKind: 'henchman-choice' }),
   )
+
   expect(title(view)).toBe('Compagnon')
   expect(button(view, 'Choisir cette créature')).toBeTruthy()
+
   view.dialog.update(
     messageState(
       { cancel: true, queryId: 9 },
       { dialogKind: 'henchman-choice' },
     ),
   )
+
   expect(button(view, 'Passer ce choix')).toBeTruthy()
+
   view.dialog.update(
     messageState(
       { cancel: true, queryId: 10 },
       { dialogKind: 'henchman-offer' },
     ),
   )
+
   expect(button(view, 'Choisir un compagnon')).toBeTruthy()
   expect(button(view, 'Combattre sans compagnon')).toBeTruthy()
+
   view.dialog.update(
     messageState({ queryId: 11 }, { dialogKind: 'henchman-offer' }),
   )
@@ -125,8 +148,10 @@ it('labels henchman actions in French', () => {
       { dialogKind: 'henchman-resurrection' },
     ),
   )
+
   expect(button(view, 'Ressusciter le compagnon')).toBeTruthy()
   expect(button(view, 'Entrer sans ressusciter')).toBeTruthy()
+
   view.dialog.update(
     messageState({ queryId: 13 }, { dialogKind: 'henchman-resurrection' }),
   )
@@ -139,19 +164,28 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
     { title: 'Quest', queryId: 3, cancel: true },
     { dialogKind: 'source-campaign' },
   )
+
   view.dialog.update(quest)
   await press(view, '← No')
+
   expect(waiting(view)).toBe(true)
+
   view.dialog.update({ mode: 'map', campaignPending: true })
   view.dialog.update({ mode: 'dialog', campaignPending: true })
   view.dialog.update({ ...quest, campaignPending: true })
+
   expect(view.panel.isConnected).toBe(true)
+
   view.dialog.update({ mode: 'map' })
   view.dialog.update({ mode: 'map' })
+
   expect(view.panel.isConnected).toBe(true)
   expect(limits).toHaveLength(1)
+
   await reachLimit(limits, 120)
+
   expect(view.panel.isConnected).toBe(false)
+
   view.dialog.update(quest)
   view.dialog.update({ mode: 'map' })
   view.dialog.update({
@@ -161,16 +195,20 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
   })
   await passLimits(limits)
   await Promise.resolve()
+
   expect(view.panel.isConnected).toBe(true)
   expect(title(view)).toBe('Reward')
+
   const score = {
     mode: 'dialog',
     dialogKind: 'high-score',
     highScore: { won: true, rank: 1, score: 10 },
     dialogPresentation: { queryId: 4 },
   }
+
   view.dialog.update(score)
   view.dialog.update({ mode: 'map', campaignPending: false })
+
   expect(view.panel.isConnected).toBe(false)
 })
 
@@ -181,6 +219,7 @@ it('replies to scripted campaign dialogs and restores controls when the reply fa
     scriptReply,
     scriptDraft,
   })
+
   const script = (model, extra = {}) =>
     messageState(
       {
@@ -195,11 +234,15 @@ it('replies to scripted campaign dialogs and restores controls when the reply fa
       },
       { dialogKind: 'source-campaign', ...extra },
     )
+
   view.dialog.update(script({ kind: 'bitmap' }))
+
   expect(within(view.panel).queryByLabelText('Sign')).toBeNull()
   expect(button(view, '✓ Confirm')).toBeTruthy()
   expect(button(view, '← Cancel')).toBeTruthy()
+
   await press(view, '✓ Confirm')
+
   expect(scriptReply).toHaveBeenLastCalledWith({
     queryId: 2,
     selection: 2,
@@ -207,31 +250,44 @@ it('replies to scripted campaign dialogs and restores controls when the reply fa
   })
   expect(waiting(view)).toBe(false)
   expect(button(view, '✓ Confirm').disabled).toBe(false)
+
   view.dialog.update(script({}))
+
   expect(form.draft).toHaveBeenCalledOnce()
+
   await press(view, '← Cancel')
+
   expect(scriptReply).toHaveBeenLastCalledWith({
     queryId: 2,
     selection: -1,
     text: 'hello',
   })
+
   scriptReply.mockReturnValue(true)
   view.dialog.update(script({ kind: 'simple', queryId: 3, canCancel: false }))
+
   expect(button(view, '← Cancel')).toBeNull()
+
   form.render.mock.lastCall[2].confirm()
+
   expect(waiting(view)).toBe(true)
   expect(form.render.mock.lastCall[2].onDraft).toBe(scriptDraft)
+
   view.dialog.update(script({ kind: 'simple', queryId: 4 }, { mode: 'dialog' }))
   await press(view, '← Cancel')
+
   expect(scriptReply).toHaveBeenLastCalledWith({
     queryId: 4,
     selection: 0,
     text: 'hello',
   })
+
   localeSession.language = 'fr'
   view.dialog.update(script({ queryId: 5 }))
+
   expect(button(view, '✓ Valider')).toBeTruthy()
   expect(button(view, '← Annuler')).toBeTruthy()
+
   view.dialog.update(messageState({ title: 'Plain' }))
   form.render.mock.lastCall[2].confirm()
 })

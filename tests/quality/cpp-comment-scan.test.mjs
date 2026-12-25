@@ -32,6 +32,7 @@ it('ignores comment markers inside literals', () => {
     'auto raw = R"tag(// not a comment )" still)tag"; auto wide = u8R"(/* no */)";',
     'auto plain = "escaped \\" // still string"; int x = a/b; // third',
   ].join('\n')
+
   expect(values(source)).toEqual([
     ['line', ' first', 1, 1],
     ['line', ' second', 2, 2],
@@ -62,6 +63,7 @@ it('measures comment lines and tooling directives', () => {
   const source =
     '// NOLINT keeps\nint a; // mixed\n/* SPDX-License-Identifier: MIT */\n// plain\n// plain\n'
   const analyzed = analyzeCppComments(source)
+
   expect(analyzed.metrics).toEqual({
     comments: 5,
     commentLines: 5,

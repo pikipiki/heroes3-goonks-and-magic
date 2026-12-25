@@ -16,10 +16,13 @@ const report = inventoryCppComments(
   (name) => sources[name],
 )
 const baselineText = JSON.stringify(report)
+
 const run = (options) => {
   const log = vi.fn()
   const writeBaseline = vi.fn()
+
   runCppCommentRatchet({ report, baselineText, log, writeBaseline, ...options })
+
   return { log, writeBaseline }
 }
 
@@ -45,7 +48,9 @@ it('prints the inventory and records the first baseline once', () => {
   expect(run({ mode: 'inventory' }).log.mock.calls[0][0]).toContain(
     '"schema": 1',
   )
+
   const first = run({ mode: 'init', baselineText: null })
+
   expect(first.writeBaseline).toHaveBeenCalledWith(report)
   expect(first.log).toHaveBeenCalledWith(
     'Initial C++ comment baseline recorded: 2 comments.',
@@ -64,18 +69,24 @@ it('refuses added comments and stale baseline entries', () => {
   expect(() =>
     run({ baselineText: JSON.stringify({ schema: 2, files: {} }) }),
   ).toThrow('Invalid')
+
   const empty = JSON.stringify({ ...report, files: {} })
+
   expect(() => run({ baselineText: empty })).toThrow(
     'New or changed C++ comments are forbidden',
   )
+
   const wider = JSON.stringify({
     ...report,
     files: { ...report.files, 'gone.h': { hash: 1 } },
   })
+
   expect(() => run({ baselineText: wider })).toThrow(
     'Removed C++ comments must also leave the baseline',
   )
+
   const shrunk = run({ mode: 'shrink', baselineText: wider })
+
   expect(shrunk.writeBaseline).toHaveBeenCalledWith(report)
   expect(shrunk.log).toHaveBeenCalledWith(
     'C++ comment baseline reduced: 1 entries.',
@@ -87,7 +98,9 @@ it('only lets the committed baseline shrink against the base commit', () => {
     'Baseline bootstrap: no C++ reference at the supplied base commit.',
   )
   expect(run({ previousText: baselineText }).log).toHaveBeenCalledOnce()
+
   const smaller = JSON.stringify({ ...report, files: {} })
+
   expect(() => run({ previousText: smaller })).toThrow('may only shrink')
 })
 

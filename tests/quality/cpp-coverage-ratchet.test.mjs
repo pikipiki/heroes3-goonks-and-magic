@@ -10,6 +10,7 @@ const fileEntry = (filename, percent) => ({
   filename,
   summary: { lines: { percent } },
 })
+
 const exportOf = (...files) => ({ data: [{ files }] })
 
 it('keeps the vcmi-wasm relative sources and ignores the tests', () => {
@@ -17,6 +18,7 @@ it('keeps the vcmi-wasm relative sources and ignores the tests', () => {
     'lib/era/Rules.h',
   )
   expect(relativeSource('/usr/include/vector')).toBeNull()
+
   const coverage = collectLineCoverage([
     exportOf(
       fileEntry('/ci/work/vcmi-wasm/lib/era/Rules.h', 40),
@@ -28,6 +30,7 @@ it('keeps the vcmi-wasm relative sources and ignores the tests', () => {
     {},
     { data: [{}] },
   ])
+
   expect([...coverage]).toEqual([['lib/era/Rules.h', 60]])
 })
 
@@ -39,6 +42,7 @@ it('ratchets known files and requires 80 % on new files', () => {
     ['lib/era/Fresh.h', 80],
   ])
   const baseline = { 'lib/era/Old.h': 21.9, 'lib/era/Lower.h': 60 }
+
   expect(compareCoverage(coverage, baseline)).toEqual([
     'lib/era/Lower.h: 50.00 % < 60 %',
     'lib/era/New.h: 79.00 % < 80 %',
@@ -55,8 +59,11 @@ it('reads the baseline and exports, then reports the result', () => {
       exportOf(fileEntry('/ci/work/vcmi-wasm/lib/era/Other.h', 10)),
     ),
   }
+
   const read = (path) => files[path]
+
   const log = { log: vi.fn(), error: vi.fn() }
+
   expect(runCoverageCheck(['baseline.json', 'rules.json'], read, log)).toBe(
     true,
   )
@@ -71,7 +78,9 @@ it('reads the baseline and exports, then reports the result', () => {
 
 it('refuses a baseline or an export that is not an object', () => {
   const files = { empty: 'null', valid: '{}' }
+
   const run = (paths) => runCoverageCheck(paths, (path) => files[path], console)
+
   expect(() => run(['empty', 'valid'])).toThrow(
     'Invalid C++ coverage baseline.',
   )

@@ -32,8 +32,11 @@ afterEach(() => {
 
 it('repaints every portrait when the engine publishes a new atlas', () => {
   listeners['goonk-portraits']()
+
   expect(window.goonkPortraitVersion).toBe(1)
+
   listeners['goonk-portraits']()
+
   expect(window.goonkPortraitVersion).toBe(2)
   expect(context.drawImage.mock.calls).toEqual(
     Array(2).fill([window.goonkPortraitAtlas, 192, 96, 96, 96, 0, 0, 96, 96]),
@@ -42,15 +45,20 @@ it('repaints every portrait when the engine publishes a new atlas', () => {
 
 it('paints without a new version when a detailed sheet is ready', () => {
   listeners['goonk-hd-portraits']()
+
   expect(window.goonkPortraitVersion).toBeUndefined()
   expect(context.drawImage).toHaveBeenCalledOnce()
 })
 
 it('fails visibly when the browser refuses a drawing context', () => {
   const drawing = context
+
   context = null
+
   expect(() => portraits.paintCreaturePortraits(document)).toThrow(TypeError)
+
   context = drawing
   portraits.paintCreaturePortraits(document)
+
   expect(context.drawImage).toHaveBeenCalledOnce()
 })

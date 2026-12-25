@@ -25,9 +25,11 @@ afterEach(() => vi.unstubAllGlobals())
 it('delivers the state until the reader stops', () => {
   const receive = vi.fn()
   const stop = watchState(receive)
+
   announceState(window, { mode: 'map' })
   stop()
   announceState(window, { mode: 'town' })
+
   expect(receive.mock.calls).toEqual([[{ mode: 'map' }]])
 })
 
@@ -35,12 +37,14 @@ it('lets the recovery hold a state back from later readers', () => {
   const lifecycle = new AbortController()
   const receive = vi.fn()
   const stop = watchState(receive)
+
   interceptState(window, lifecycle.signal, ({ mode }) => mode === 'menu')
   announceState(window, { mode: 'menu' })
   announceState(window, { mode: 'map' })
   lifecycle.abort()
   announceState(window, { mode: 'menu' })
   stop()
+
   expect(receive.mock.calls).toEqual([[{ mode: 'map' }], [{ mode: 'menu' }]])
 })
 
@@ -53,6 +57,7 @@ it('stays silent while the engine is loading', () => {
   gate.resizeCanvas()
   texts.sendOnlineRoomAction(0, 'room')
   texts.requestMapPreview('Maps/one')
+
   expect(gate.canSendOrders()).toBe(false)
   expect(gate.enableDisplay(1)).toBe(false)
   expect(gate.canUseHillFort()).toBe(false)
@@ -76,6 +81,7 @@ it('completes an order with zeros and forwards the other calls', () => {
     _vcmiOnCanvasResize: vi.fn(),
     _vcmiJoinHostedMatch: vi.fn(),
   }
+
   vi.stubGlobal('Module', engine)
   gate.sendOrder(3)
   gate.sendOrder(11, 1, 2, 3, 4, 5)
@@ -84,6 +90,7 @@ it('completes an order with zeros and forwards the other calls', () => {
   gate.sendHillFortOrder(1, 6, 7, 8)
   gate.resizeCanvas()
   gate.joinHostedMatch(engine)
+
   expect(gate.canSendOrders()).toBe(true)
   expect(gate.enableDisplay(2)).toBe(true)
   expect(gate.canUseHillFort()).toBe(true)
@@ -109,6 +116,7 @@ it('lends a campaign answer to the engine and takes the memory back', () => {
     _vcmiMobileCampaignDraft: send,
   }
   const answer = { queryId: 4, selection: -1, text: 'épée' }
+
   expect(texts.sendCampaignDialogReply(answer, engine)).toBe(true)
   expect(texts.sendCampaignDialogDraft(answer, engine)).toBe(true)
   expect(send.mock.calls).toEqual([
@@ -130,6 +138,7 @@ it.each([
   const memory = createMemory()
   const send = vi.fn()
   const engine = { ...memory, _vcmiMobileCampaignReply: send }
+
   expect(texts.sendCampaignDialogReply(answer, engine)).toBe(false)
   expect(memory._malloc).not.toHaveBeenCalled()
   expect(send).not.toHaveBeenCalled()
@@ -138,7 +147,9 @@ it.each([
 it('gives up when the engine has no memory left', () => {
   const memory = createMemory(0)
   const send = vi.fn()
+
   vi.stubGlobal('Module', { ...memory, _vcmiOnlineLogin: send })
+
   expect(texts.sendPlayerName('Goonk', vi.fn())).toBe(false)
   expect(send).not.toHaveBeenCalled()
   expect(memory._free).not.toHaveBeenCalled()
@@ -147,6 +158,7 @@ it('gives up when the engine has no memory left', () => {
 it('sends the player name and the room identifier', () => {
   const memory = createMemory()
   const steps = []
+
   vi.stubGlobal('Module', {
     ...memory,
     _vcmiOnlineLogin: (...values) =>
@@ -154,12 +166,15 @@ it('sends the player name and the room identifier', () => {
     _vcmiOnlineRoomAction: (...values) =>
       steps.push(['room', ...values, readText(memory, 4)]),
   })
+
   expect(texts.canManageRooms()).toBe(true)
   expect(texts.sendPlayerName('Goonk', () => steps.push(['waiting']))).toBe(
     true,
   )
   expect(texts.sendPlayerName('a'.repeat(81), vi.fn())).toBe(false)
+
   texts.sendOnlineRoomAction(1, 'room')
+
   expect(steps).toEqual([
     ['waiting'],
     ['login', textStart, 5, 'Goonk'],
@@ -172,6 +187,7 @@ it('sends the player name and the room identifier', () => {
 it('frees the map name even when the preview fails', () => {
   const memory = createMemory()
   const stringToUTF8 = vi.fn()
+
   vi.stubGlobal('Module', {
     ...memory,
     lengthBytesUTF8: (text) => text.length,
@@ -180,6 +196,7 @@ it('frees the map name even when the preview fails', () => {
       throw new Error('no preview')
     },
   })
+
   expect(texts.canPreviewMaps()).toBe(true)
   expect(() => texts.requestMapPreview('Maps/one')).toThrow('no preview')
   expect(stringToUTF8).toHaveBeenCalledWith('Maps/one', textStart, 9)

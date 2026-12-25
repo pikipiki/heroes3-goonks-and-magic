@@ -4,6 +4,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const runner = vi.hoisted(() => ({ calls: [] }))
+
 vi.mock('node:child_process', () => ({
   execFileSync: (file, args) => runner.calls.push([file, args]),
 }))
@@ -16,13 +17,18 @@ const {
 } = await import('../../scripts/cpp-quality-checks.mjs')
 
 let workspace
+
 const write = (relative, text = '') => {
   const target = path.join(workspace, relative)
+
   mkdirSync(path.dirname(target), { recursive: true })
   writeFileSync(target, text)
+
   return target
 }
+
 const folder = (relative) => path.join(workspace, relative)
+
 const logger = () => ({ log: vi.fn(), error: vi.fn() })
 
 beforeEach(() => {
@@ -40,11 +46,13 @@ it('lists NOLINT annotations in nested C++ sources only', () => {
   write('lib/nested/notes.txt', '// NOLINT\n')
   write('server/main.cc', 'int main(); // NOLINT\n')
   write('server/extra.cpp', '// NOLINTBEGIN\n')
+
   const found = checkNoLintAnnotations([
     folder('lib'),
     folder('server'),
     folder('missing'),
   ])
+
   expect(
     found.map((entry) =>
       entry
@@ -69,7 +77,9 @@ it('reports header include cycles once and ignores unknown headers', () => {
   write('lib/leaf.h', '#include "shared.h"\n#include "other.h"\n')
   write('lib/other.h', '#include "shared.h"\n')
   write('lib/shared.h', '')
+
   const cycles = findIncludeCycles([folder('lib')])
+
   expect(cycles).toHaveLength(1)
   expect(cycles[0].map((item) => path.basename(item))).toEqual([
     'first.h',
@@ -82,14 +92,19 @@ it('reports header include cycles once and ignores unknown headers', () => {
 it('compiles and runs every standalone test with the sanitizers', () => {
   write('test/RulesStandalone.cpp')
   write('test/helper.cpp')
+
   expect(runStandaloneSanitizerTests(folder('test'), 'g++')).toBe(1)
   expect(runner.calls[0][0]).toBe('g++')
   expect(runner.calls[0][1]).toContain('-fsanitize=address,undefined')
   expect(path.basename(runner.calls[1][0])).toBe('RulesStandalone')
+
   vi.stubEnv('CXX', 'clang++-18')
   runStandaloneSanitizerTests(folder('test'))
+
   expect(runner.calls[2][0]).toBe('clang++-18')
+
   vi.stubEnv('CXX', '')
+
   expect(runStandaloneSanitizerTests()).toBeGreaterThan(0)
   expect(runner.calls.at(-2)[0]).toBe('clang++')
 })
@@ -100,12 +115,16 @@ it('runs the gate and stops on the first failing check', () => {
   write('loop/one.h', '#include "two.h"\n')
   write('loop/two.h', '#include "one.h"\n')
   write('test/RulesStandalone.cpp')
+
   const dirty = logger()
+
   expect(runCppQualityGate([], dirty, { roots: [folder('dirty')] })).toBe(1)
   expect(dirty.error.mock.calls[0][0]).toMatch(
     /^Forbidden NOLINT annotations:\n.*rules\.h:1$/,
   )
+
   const looping = logger()
+
   expect(
     runCppQualityGate([], looping, {
       roots: [folder('clean')],
@@ -115,12 +134,14 @@ it('runs the gate and stops on the first failing check', () => {
   expect(looping.error.mock.calls[0][0]).toMatch(
     /^Header include cycles detected:\n.*one\.h -> .*two\.h -> .*one\.h$/,
   )
+
   const clean = logger()
   const options = {
     roots: [folder('clean')],
     headerRoots: [folder('clean')],
     testDir: folder('test'),
   }
+
   expect(runCppQualityGate([], clean, options)).toBe(0)
   expect(runCppQualityGate(['--run-standalone'], clean, options)).toBe(0)
   expect(

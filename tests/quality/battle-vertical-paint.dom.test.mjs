@@ -7,6 +7,7 @@ const overlays = vi.hoisted(() => ({
   action: vi.fn(),
   guidance: vi.fn(),
 }))
+
 vi.mock('../../web/ui/battle-losses.mjs', () => ({
   paintEnemyLosses: overlays.losses,
 }))
@@ -27,6 +28,7 @@ const { paintVerticalBattle, resetVerticalBattle } =
 function fakeContext(canvas) {
   const calls = []
   const target = { canvas, calls, getTransform: () => ({ a: 2, d: 2 }) }
+
   return new Proxy(target, {
     get: (object, property) =>
       property in object
@@ -34,6 +36,7 @@ function fakeContext(canvas) {
         : (...args) => calls.push([property, ...args]),
     set: (object, property, value) => {
       object[property] = value
+
       return true
     },
   })
@@ -58,6 +61,7 @@ const cells = [
   { hex: 7, x: 188, y: 200 },
   { hex: 8, x: 400, y: 300 },
 ]
+
 const bound = (stackId, extra = {}) => ({
   stackId,
   x: 90,
@@ -68,6 +72,7 @@ const bound = (stackId, extra = {}) => ({
   renderY: 200,
   ...extra,
 })
+
 const planes = { ground: { width: 800, height: 600 } }
 const atlas = { width: 1024, height: 1024 }
 const ids = new Map([
@@ -76,6 +81,7 @@ const ids = new Map([
 ])
 
 let now = 1000
+
 beforeEach(() => {
   resetVerticalBattle()
   overlays.guidance.mockReturnValue(allTargets(units))
@@ -89,6 +95,7 @@ afterEach(() => {
 
 it('returns nothing until planes, atlas, ids and bounds are ready', () => {
   const ctx = fakeContext()
+
   expect(
     paintVerticalBattle(ctx, 300, 600, {}, null, null, atlas, ids, [bound(1)]),
   ).toBeNull()
@@ -129,6 +136,7 @@ it('paints the board, selection, active stack, markers and counters', () => {
     bounds,
     'tracking',
   )
+
   expect(geometry.units.map((entry) => entry.unit.stackId).sort()).toEqual([
     1, 2,
   ])
@@ -149,6 +157,7 @@ it('paints the board, selection, active stack, markers and counters', () => {
   ).toEqual(['7', '12'])
   expect(ctx.calls.some(([name]) => name === 'ellipse')).toBe(true)
   expect(geometry.pick(geometry.markers[0])).toBe(geometry.markers[0].unit)
+
   for (const selected of [
     { x: 101, y: 201 },
     { x: 700, y: 500 },
@@ -166,7 +175,9 @@ it('paints the board, selection, active stack, markers and counters', () => {
       bounds,
     )
   }
+
   expect(ctx.fillStyle).toBe('#fff4cd')
+
   paintVerticalBattle(
     ctx,
     300,
@@ -182,10 +193,12 @@ it('paints the board, selection, active stack, markers and counters', () => {
 
 it('uses backdrop, effects and siege planes and animates moved stacks', () => {
   const ctx = fakeContext()
+
   vi.stubGlobal('window', {
     goonkSiegeAtlas: 'atlas',
     goonkSiegePieces: ['wall'],
   })
+
   const full = {
     ...planes,
     background: { width: 400, height: 300 },
@@ -195,6 +208,7 @@ it('uses backdrop, effects and siege planes and animates moved stacks', () => {
     battleUnits: [{ stackId: 1, x: 100, y: 200 }],
     animating: true,
   }
+
   overlays.guidance.mockReturnValue(
     allTargets([
       { x: 1, y: 2 },
@@ -202,6 +216,7 @@ it('uses backdrop, effects and siege planes and animates moved stacks', () => {
     ]),
   )
   paintVerticalBattle(ctx, 300, 600, state, null, full, atlas, ids, [bound(1)])
+
   expect(overlays.fortifications).toHaveBeenCalledWith(
     expect.anything(),
     state,
@@ -210,13 +225,17 @@ it('uses backdrop, effects and siege planes and animates moved stacks', () => {
     'atlas',
     ['wall'],
   )
+
   now = 1030
+
   const moved = [bound(1, { renderX: 160, renderY: 260 })]
+
   paintVerticalBattle(ctx, 300, 600, state, null, full, atlas, ids, moved)
   paintVerticalBattle(ctx, 300, 600, state, null, full, atlas, ids, moved)
   now = 1500
   paintVerticalBattle(ctx, 300, 600, state, null, full, atlas, ids, [bound(2)])
   vi.stubGlobal('window', undefined)
+
   const geometry = paintVerticalBattle(
     ctx,
     300,
@@ -228,6 +247,7 @@ it('uses backdrop, effects and siege planes and animates moved stacks', () => {
     ids,
     [bound(2)],
   )
+
   expect(geometry.units).toEqual([])
   expect(overlays.fortifications).toHaveBeenLastCalledWith(
     expect.anything(),
@@ -241,24 +261,33 @@ it('uses backdrop, effects and siege planes and animates moved stacks', () => {
 
 it('caches the grid layer at the backing resolution and refreshes it on change', () => {
   const layers = []
+
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
     function context() {
       const layer = fakeContext(this)
+
       layers.push(layer)
+
       return layer
     },
   )
+
   const ctx = fakeContext(document.createElement('canvas'))
   const state = { battleCells: cells, battleUnits: units }
+
   paintVerticalBattle(ctx, 300, 600, state, null, planes, atlas, ids, [
     bound(1),
   ])
+
   expect(layers).toHaveLength(1)
   expect(layers[0].canvas.width).toBe(600)
+
   paintVerticalBattle(ctx, 300, 600, state, null, planes, atlas, ids, [
     bound(1),
   ])
+
   expect(layers).toHaveLength(1)
+
   paintVerticalBattle(
     ctx,
     300,
@@ -270,7 +299,9 @@ it('caches the grid layer at the backing resolution and refreshes it on change',
     ids,
     [bound(1)],
   )
+
   expect(layers).toHaveLength(1)
+
   paintVerticalBattle(
     ctx,
     300,
@@ -282,7 +313,9 @@ it('caches the grid layer at the backing resolution and refreshes it on change',
     ids,
     [bound(1)],
   )
+
   expect(layers).toHaveLength(2)
+
   paintVerticalBattle(
     ctx,
     320,
@@ -294,7 +327,10 @@ it('caches the grid layer at the backing resolution and refreshes it on change',
     ids,
     [bound(1)],
   )
+
   expect(layers[2].canvas.width).toBe(640)
+
   paintVerticalBattle(ctx, 320, 640, {}, null, planes, atlas, ids, [bound(1)])
+
   expect(layers).toHaveLength(4)
 })

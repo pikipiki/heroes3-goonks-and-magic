@@ -34,6 +34,7 @@ function createBattleContext() {
     stroke: () => calls.push('stroke'),
     drawImage: (...args) => calls.push(['drawImage', ...args]),
   };
+
   return {calls, context};
 }
 
@@ -47,10 +48,12 @@ describe('battle-scene layout and painting', () => {
 
     const portraitLayout = fitNativeBattle(360, 640, {x: 300, y: 200});
     const landscapeLayout = fitNativeBattle(800, 555, null, 'wide');
+
     expect(portraitLayout.scale).toBeGreaterThan(landscapeLayout.scale);
 
     const ally = {stackId: 2, id: 10, x: 120, y: 200, enemy: false};
     const enemy = {stackId: 3, id: 10, x: 500, y: 200, enemy: true};
+
     expect(battleFocus({}, {x: 1, y: 2})).toEqual({x: 1, y: 2});
     expect(battleFocus({focus: {x: 3, y: 4}})).toEqual({x: 3, y: 4});
     expect(battleFocus({activeStack: 2, battleUnits: [enemy, ally]})).toBe(ally);
@@ -62,6 +65,7 @@ describe('battle-scene layout and painting', () => {
     const drawn = createBattleContext();
     const atlas = {width: 1024, height: 1024};
     const idMap = new Map([[2, 9]]);
+
     expect(drawUnit(drawn.context, ally, atlas, idMap, 50, 60, 40)).toBe(true);
     expect(drawUnit(drawn.context, enemy, atlas, idMap, 50, 60, 40)).toBe(false);
     expect(drawUnit(drawn.context, ally, null, idMap, 50, 60, 40)).toBe(false);
@@ -76,20 +80,28 @@ describe('battle-scene layout and painting', () => {
     ];
     const units = [{stackId: 1, x: 100, y: 150, occupied: [1]}];
     const moveCtx = createBattleContext();
+
     paintMovementRange(moveCtx.context, cells, layout, units, [{left: 290, right: 310, top: 290, bottom: 310}]);
+
     expect(moveCtx.calls.filter((entry) => entry === 'fill')).toHaveLength(0);
 
     const openMoveCtx = createBattleContext();
+
     paintMovementRange(openMoveCtx.context, cells, layout);
+
     expect(openMoveCtx.calls.filter((entry) => entry === 'fill')).toHaveLength(2);
 
     const gridCtx = createBattleContext();
+
     paintBattleGrid(gridCtx.context, cells, layout, units);
+
     expect(gridCtx.calls.filter((entry) => entry === 'closePath')).toHaveLength(2);
 
     const emptyCtx = createBattleContext();
+
     paintMovementRange(emptyCtx.context, null, layout);
     paintBattleGrid(emptyCtx.context, null, layout);
+
     expect(emptyCtx.calls.filter((entry) => entry === 'stroke')).toHaveLength(2);
   });
 
@@ -99,6 +111,7 @@ describe('battle-scene layout and painting', () => {
       files: new Map(),
       readFile(path) {
         if (!this.files.has(path)) throw new Error('ENOENT');
+
         return this.files.get(path);
       },
       analyzePath(path) {
@@ -109,21 +122,27 @@ describe('battle-scene layout and painting', () => {
       },
     };
     const settingsPath = '/home/web_user/.config/vcmi/settings.json';
+
     configureMobileBattle(fakeFs, false);
+
     expect(written.size).toBe(0);
 
     configureMobileBattle(fakeFs, true);
+
     expect(written.get(settingsPath).battle.cellBorders).toBe(false);
 
     fakeFs.files.set(settingsPath, '   ');
     configureMobileBattle(fakeFs, true);
+
     expect(written.get(settingsPath).video.useHdTextures).toBe(false);
 
     fakeFs.files.set(settingsPath, JSON.stringify({video: {resolution: {width: 800}}}));
     configureMobileBattle(fakeFs, true);
+
     expect(written.get(settingsPath).video.resolution).toEqual({width: 800, scaling: 100});
 
     fakeFs.files.set(settingsPath, '{bad json');
+
     expect(() => configureMobileBattle(fakeFs, true)).toThrow();
   });
 });
@@ -131,6 +150,7 @@ describe('battle-scene layout and painting', () => {
 it('refuses engine settings that are not an object', () => {
   const writeFile = vi.fn();
   const files = {readFile: () => 'null', writeFile};
+
   expect(() => configureMobileBattle(files, true)).toThrow(TypeError);
   expect(writeFile).not.toHaveBeenCalled();
 });
@@ -145,12 +165,15 @@ describe('battle-floor occlusion and painting', () => {
   it('handles a missing native grid while preserving the canvas state', () => {
     const {calls, context} = createBattleContext();
     const layout = {dx: 0, dy: 0, x: 0, y: 0, scale: 1};
+
     paintBattleGrid(context, undefined, layout, [{x: 100, y: 100, occupied: [12]}]);
+
     expect(calls).toEqual(['save', 'beginPath', 'stroke', 'stroke', 'restore']);
   });
 
   it('computes sprite occlusion boxes and guards tactical floor painting', () => {
     expect(battleSpriteOcclusion(null, null)).toEqual([]);
+
     const boxes = battleSpriteOcclusion(
       [{stackId: 5, x: 140, y: 160}],
       [
@@ -159,6 +182,7 @@ describe('battle-floor occlusion and painting', () => {
         {stackId: 6, x: 200, y: 200, w: 20, h: 20},
       ],
     );
+
     expect(boxes).toHaveLength(3);
     expect(boxes[1]).toEqual({left: 110, right: 180, top: 130, bottom: 210});
 
@@ -171,15 +195,21 @@ describe('battle-floor occlusion and painting', () => {
       battleCells: [{hex: 9, x: 300, y: 300, reachable: true}],
     };
     const bounds = [{stackId: 1, x: 90, y: 80, w: 20, h: 20}];
+
     expect(paintBattleFloor(ctx.context, readyState, layout, [])).toBe(false);
+
     globalThis.goonkBattleSpriteBoundsComplete = false;
+
     expect(paintBattleFloor(ctx.context, readyState, layout, bounds)).toBe(false);
+
     globalThis.goonkBattleSpriteBoundsComplete = true;
+
     expect(paintBattleFloor(ctx.context, {...readyState, canAct: false}, layout, bounds)).toBe(false);
     expect(paintBattleFloor(ctx.context, {...readyState, autoCombat: true}, layout, bounds)).toBe(false);
     expect(paintBattleFloor(ctx.context, {...readyState, battleCamera: {active: true}}, layout, bounds)).toBe(false);
 
     globalThis.goonkBattleSpriteBounds = bounds;
+
     expect(paintBattleFloor(ctx.context, readyState, layout)).toBe(true);
     expect(paintBattleFloor(ctx.context, {canAct: true}, layout, bounds)).toBe(true);
   });

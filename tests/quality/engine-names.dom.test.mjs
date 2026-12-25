@@ -4,8 +4,10 @@ import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 
 const session = Symbol.for('heroes-goonk.locale-session')
 const root = resolve(import.meta.dirname, '../..')
+
 const readJson = async (file) =>
   JSON.parse(await readFile(resolve(root, file), 'utf8'))
+
 const englishNames = [
   'Paladin',
   'Royal Paladins',
@@ -28,6 +30,7 @@ beforeEach(() => {
     'fetch',
     vi.fn(async (address) => {
       const file = new URL(address).pathname.split('/').at(-1)
+
       return new Response(await readFile(resolve(root, 'web', file)))
     }),
   )
@@ -41,12 +44,16 @@ afterEach(() => {
 
 it('keeps the names the engine already gives in the displayed language', async () => {
   const { setEngineLanguage, translate } = await import('../../web/i18n.mjs')
+
   for (const name of englishNames) expect(translate(name)).toBe(name)
+
   expect(translate('À placer · 👑 Paladin')).toBe('To place · 👑 Paladin')
   expect(translate('Sort')).toBe('Spell')
 
   setEngineLanguage('fr')
+
   for (const name of frenchNames) expect(translate(name, 'fr')).toBe(name)
+
   expect(translate('Crusader', 'fr')).toBe('Paladin')
   expect(translate('Paladin')).toBe('Crusader')
   expect(translate('Rocks')).toBe('Rocs')
@@ -54,7 +61,9 @@ it('keeps the names the engine already gives in the displayed language', async (
 
 it('follows the language saved when the engine starts', async () => {
   localStorage.setItem('heroes-goonk.language', 'fr')
+
   const { translate } = await import('../../web/i18n.mjs')
+
   expect(translate('Gremlins de Noël')).toBe('Gremlins de Noël')
   expect(translate('Paladin', 'en')).toBe('Crusader')
 })
@@ -64,6 +73,7 @@ it.each([
   ['fr', 'french'],
 ])('renames no Wake of Gods creature in %s', async (language, file) => {
   localStorage.setItem('heroes-goonk.language', language)
+
   const { translate } = await import('../../web/i18n.mjs')
   const texts = await readJson(
     `mod/wake-of-gods/content/translation/${file}.json`,
@@ -71,6 +81,8 @@ it.each([
   const names = Object.entries(texts)
     .filter(([key]) => /^creatures\..*\.name\./.test(key))
     .map(([, name]) => name)
+
   expect(names).toContain('Paladin')
+
   for (const name of names) expect(translate(name)).toBe(name)
 })

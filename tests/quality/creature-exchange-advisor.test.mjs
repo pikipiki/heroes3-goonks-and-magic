@@ -25,12 +25,14 @@ describe('adviseCreatureExchange merge and empty-slot flows', () => {
 
     const pikeman = makeUnit({id: 1, slot: 2, name: 'Pikeman', count: 10});
     const mergedFr = adviseCreatureExchange(makeUnit({id: 1, count: 5}), [pikeman], 'fr');
+
     expect(mergedFr).toMatchObject({verdict: 'recommended', action: 'merge', targetSlot: 2, shortBadge: 'Fusion'});
     expect(mergedFr.headline).toContain('fusionner');
 
     const mergedEn = adviseCreatureExchange(makeUnit({id: undefined, name: 'ZeroPower', count: 5, damageMin: 0, damageMax: 0}), [
       makeUnit({id: undefined, slot: undefined, name: 'ZeroPower', count: 1, damageMin: 0, damageMax: 0}),
     ], 'en');
+
     expect(mergedEn).toMatchObject({action: 'merge', targetSlot: null, deltaPercent: 100, shortBadge: 'Merge'});
   });
 
@@ -41,18 +43,21 @@ describe('adviseCreatureExchange merge and empty-slot flows', () => {
     ];
     const archer = makeUnit({id: 2, name: 'Archer', count: 12, speed: 4, shooter: true, shots: 12, combatTraits: {abilities: [{type: 'SHOOTER'}]}});
     const addFr = adviseCreatureExchange(archer, livingArmy, 'fr');
+
     expect(addFr).toMatchObject({action: 'add', verdict: 'recommended', targetSlot: 1, shortBadge: 'Ajouter'});
     expect(addFr.teamNotes.some((note) => note.text.includes('premier tireur'))).toBe(true);
     expect(addFr.teamNotes.some((note) => note.text.includes('Ralentit'))).toBe(true);
 
     const weakUndead = makeUnit({id: 3, name: 'Skeleton', count: 1, attack: 1, defense: 1, damageMin: 1, damageMax: 1, health: 6, speed: 6, nativeFlags: {undead: true}});
     const hurtEn = adviseCreatureExchange(weakUndead, [livingArmy[0]], 'en');
+
     expect(hurtEn).toMatchObject({action: 'add', verdict: 'not-recommended', shortBadge: 'Skip'});
     expect(hurtEn.teamNotes.some((note) => note.text.includes('Undead in a living army'))).toBe(true);
 
     const mixedUndead = makeUnit({id: 4, name: 'Wight', count: 6, attack: 7, defense: 7, damageMin: 3, damageMax: 5, health: 18, speed: 6, nativeFlags: {undead: true}});
     const hugeLiving = [makeUnit({id: 1, slot: 0, name: 'Angel', count: 8, attack: 20, defense: 20, damageMin: 50, damageMax: 50, health: 200, speed: 12})];
     const mixedFr = adviseCreatureExchange(mixedUndead, hugeLiving, 'fr');
+
     expect(mixedFr.action).toBe('add');
     expect(['neutral', 'not-recommended']).toContain(mixedFr.verdict);
 
@@ -61,9 +66,11 @@ describe('adviseCreatureExchange merge and empty-slot flows', () => {
       makeUnit({id: 2, slot: 1, name: 'Footman', count: 5, speed: 4}),
     ];
     const secondUndead = adviseCreatureExchange(makeUnit({id: 3, name: 'Ghost', count: 4, speed: 6, nativeFlags: {undead: true}}), alreadyUndead, 'en');
+
     expect(secondUndead.teamNotes.some((note) => note.text.includes('already active'))).toBe(true);
 
     const emptyRosterEn = adviseCreatureExchange(makeUnit({id: 9, name: 'Golem', count: 2, nativeFlags: {nonLiving: true}}), [], 'en');
+
     expect(emptyRosterEn.why).toContain('Strengthens your overall army power.');
   });
 });
@@ -99,12 +106,14 @@ describe('adviseCreatureExchange full-army swap flows', () => {
       combatTraits: {abilities: [{type: 'ADDITIONAL_ATTACK', val: 1}, {type: 'FLYING'}]},
     });
     const swapFr = adviseCreatureExchange(dragon, fullArmy, 'fr');
+
     expect(swapFr).toMatchObject({action: 'swap', verdict: 'recommended', targetSlot: 0});
     expect(swapFr.teamNotes.some((note) => note.text.includes('Supprime la pénalité'))).toBe(true);
     expect(swapFr.teamNotes.some((note) => note.text.includes('Accélère'))).toBe(true);
     expect(swapFr.teamNotes.some((note) => note.text.includes('seul tireur'))).toBe(true);
 
     const swapEn = adviseCreatureExchange(dragon, fullArmy, 'en');
+
     expect(swapEn).toMatchObject({action: 'swap', verdict: 'recommended'});
     expect(swapEn.why).toContain('Higher damage per turn');
     expect(swapEn.why).toContain('more total HP');
@@ -123,19 +132,23 @@ describe('adviseCreatureExchange full-army swap flows', () => {
       speed: 6,
     }));
     const twinFr = adviseCreatureExchange(makeUnit({id: 50, name: 'Twin', count: 10, attack: 8, defense: 8, damageMin: 4, damageMax: 6, health: 20, speed: 6, nativeFlags: {nonLiving: true}}), identicalArmy, 'fr');
+
     expect(twinFr).toMatchObject({action: 'swap', verdict: 'neutral', shortBadge: '≈'});
     expect(twinFr.why).toContain('très proche');
 
     const twinEn = adviseCreatureExchange(makeUnit({id: 51, name: 'TwinEn', count: 10, attack: 8, defense: 8, damageMin: 4, damageMax: 6, health: 20, speed: 6, nativeFlags: {nonLiving: true}}), identicalArmy, 'en');
+
     expect(twinEn).toMatchObject({action: 'swap', verdict: 'neutral'});
     expect(twinEn.why).toContain('very close');
 
     const weaklingFr = adviseCreatureExchange(makeUnit({id: 52, name: 'Peasant', count: 1, attack: 1, defense: 1, damageMin: 1, damageMax: 1, health: 1, speed: 3}), identicalArmy, 'fr');
+
     expect(weaklingFr).toMatchObject({action: 'swap', verdict: 'not-recommended'});
     expect(weaklingFr.why).toContain('Dégâts par tour inférieurs');
     expect(weaklingFr.why).toContain('moins de PV cumulés');
 
     const weaklingEn = adviseCreatureExchange(makeUnit({id: 53, name: 'PeasantEn', count: 1, attack: 1, defense: 1, damageMin: 1, damageMax: 1, health: 1, speed: 3}), identicalArmy, 'en');
+
     expect(weaklingEn).toMatchObject({action: 'swap', verdict: 'not-recommended'});
     expect(weaklingEn.why).toContain('Lower damage per turn');
   });

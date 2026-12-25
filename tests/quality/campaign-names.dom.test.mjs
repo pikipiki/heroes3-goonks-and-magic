@@ -21,6 +21,7 @@ const campaignScenario = {
   ],
 }
 const literal = [['BDI', 'no']]
+
 const protection = (text) =>
   screen
     .getAllByText(text, { ignore: 'option' })
@@ -38,25 +39,32 @@ const listChoices = async (name) => readOptions(await materialField(name))
 
 it('keeps campaign and scenario names while the game words follow the language', async () => {
   const environment = installMobileEnv({ language: 'fr' })
+
   vi.stubGlobal(
     'fetch',
     vi.fn(async (address) => {
       const file = new URL(address).pathname.split('/').at(-1)
+
       return new Response(
         await readFile(resolve(import.meta.dirname, '../../web', file)),
       )
     }),
   )
   await import('../../web/mobile.mjs')
+
   const { setLanguage } = await import('../../web/i18n.mjs')
 
   const title = 'A campaign with a complete title'
   const campaigns = [{ index: 0, name: title }]
+
   sendState({ mode: 'campaign', campaigns }, environment)
+
   expect(protection(title)).toEqual(literal)
 
   const chosen = { mode: 'campaign-scenario', campaignScenario }
+
   sendState(chosen, environment)
+
   expect(await screen.findByText('Prêt à jouer')).toBeTruthy()
   expect(protection('Castle')).toEqual(literal)
   expect(protection('Dragon Pass')).toEqual(literal)
@@ -68,10 +76,12 @@ it('keeps campaign and scenario names while the game words follow the language',
 
   setLanguage('en')
   sendState(chosen, environment)
+
   expect(await listChoices('Scenario')).toEqual([
     'Dragon Pass · Completed',
     'Tower · Locked',
     'Scenario 3 · Locked',
   ])
+
   environment.restore()
 })

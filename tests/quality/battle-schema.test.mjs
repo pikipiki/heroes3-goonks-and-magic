@@ -12,6 +12,7 @@ import { safeParse } from '../../web/engine/schema.mjs'
 import { config } from '../../web/engine/schema-runtime.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
+
 const read = (file) => readFileSync(join(root, file), 'utf8')
 
 const isBattle = (value) =>
@@ -19,13 +20,16 @@ const isBattle = (value) =>
 
 function battlesIn(value) {
   if (value === null || typeof value !== 'object') return []
+
   const nested = Object.values(value).flatMap(battlesIn)
+
   return isBattle(value) ? [value, ...nested] : nested
 }
 
 const unit = { x: 1, y: 2, stackId: 7 }
 
 let checkBattleState
+
 beforeEach(async () => {
   vi.resetModules()
   vi.stubGlobal('reportError', vi.fn())
@@ -43,8 +47,11 @@ it.each([
   'outputs/wog-priorities-0.4.147/adventure167/creatures/status305-310-312.json',
 ])('accepts every battle the real engine sent in %s', (file) => {
   const battles = battlesIn(JSON.parse(read(file)))
+
   expect(battles.length).toBeGreaterThan(0)
+
   for (const battle of battles) checkBattleState(battle)
+
   expect(reportError).not.toHaveBeenCalled()
 })
 
@@ -63,11 +70,13 @@ it('describes the fields the engine writes, and healing which it never sends', (
     activeUnitSchema,
   ].flatMap(({ shape }) => Object.keys(shape))
   const missing = fields.filter((field) => !engine.includes(`["${field}"]`))
+
   expect(missing).toEqual(['canHealOrBuff'])
 })
 
 it('accepts a field it does not know', () => {
   checkBattleState({ mode: 'battle', newEngineField: { depth: 1 } })
+
   expect(reportError).not.toHaveBeenCalled()
 })
 
@@ -76,8 +85,10 @@ it('reports each unexpected value once and lets the battle continue', () => {
     round: '1',
     battleUnits: [unit, { ...unit, x: null }, { ...unit, x: null }],
   }
+
   checkBattleState(broken)
   checkBattleState(broken)
+
   expect(reportError.mock.calls.map(([error]) => error.message)).toEqual([
     'Unexpected engine state: round (invalid_type)',
     'Unexpected engine state: battleUnits.#.x (invalid_type)',
@@ -86,6 +97,7 @@ it('reports each unexpected value once and lets the battle continue', () => {
 
 it('reports a state that is not an object', () => {
   checkBattleState(null)
+
   expect(reportError.mock.calls).toEqual([
     [new TypeError('Unexpected engine state:  (invalid_type)')],
   ])

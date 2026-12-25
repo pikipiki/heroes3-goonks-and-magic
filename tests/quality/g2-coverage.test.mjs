@@ -26,6 +26,7 @@ describe('G2 variant coverage', () => {
       pagesRun(2, published, 'success'),
     ]
     const result = coverVariants({ catalogue, registry, runs, ...context })
+
     expect(result.ok).toBe(true)
     expect(result.counts).toEqual({
       proven: 2,
@@ -43,6 +44,7 @@ describe('G2 variant coverage', () => {
       runs,
       ...context,
     })
+
     expect(result.ok).toBe(false)
     expect(result.variants.map(({ status }) => status)).toEqual([
       'stale',
@@ -58,6 +60,7 @@ describe('G2 variant coverage', () => {
       runs,
       ...context,
     })
+
     expect(result).toMatchObject({ ok: false, unknown: ['menu / Alerts'] })
   })
   it('lets the newest conclusive run decide and ignores skipped steps', () => {
@@ -65,6 +68,7 @@ describe('G2 variant coverage', () => {
     const green = pagesRun(1, published, 'success')
     const skipped = pagesRun(3, published, 'skipped')
     const red = pagesRun(2, published, 'failure')
+
     expect(observeControl(control, [skipped, green], context)).toMatchObject({
       status: 'proven',
       run: 1,
@@ -110,6 +114,7 @@ describe('G2 coverage command', () => {
       execute,
       readJson,
     )
+
     expect(passed).toBe(false)
     expect(text).toContain('1 proven, 0 to review, 1 stale, 0 without proof')
     expect(text).toContain(
@@ -128,21 +133,25 @@ describe('G2 coverage command', () => {
       path.endsWith('g2-proofs.json')
         ? registry
         : { screens: [{ id: 'menu', variants: ['Open', 'New'] }] }
+
     const failed = runCoverage(
       ['--revision', published],
       fakeCommands([pagesRun(2, published, 'failure')]),
       catalogueReader,
     )
+
     expect(failed.text).toContain(
       'Compare menus [menus] (failure, run 2, aaaaaaaa)',
     )
     expect(failed.text).toContain('missing: menu / New: no declared control')
     expect(failed.text).toContain('not in catalogue: menu / Alerts')
+
     const none = runCoverage(
       [],
       fakeCommands([pagesRun(2, absent, 'skipped')]),
       readJson,
     )
+
     expect(none.text).toContain('Replay alerts (no run)')
   })
   it('treats a revision that cannot be fetched as stale', () => {
@@ -151,6 +160,7 @@ describe('G2 coverage command', () => {
       fakeCommands([pagesRun(2, absent, 'success')]),
       readJson,
     )
+
     expect(JSON.parse(text)).toMatchObject({
       revision: published,
       ok: false,
@@ -166,6 +176,7 @@ describe('G2 coverage command', () => {
 describe('G2 coverage entry point', () => {
   const originalArgv = process.argv
   const originalExitCode = process.exitCode
+
   afterEach(() => {
     process.argv = originalArgv
     process.exitCode = originalExitCode
@@ -188,6 +199,7 @@ describe('G2 coverage entry point', () => {
         ],
       },
     ]
+
     process.argv = [
       process.execPath,
       fileURLToPath(new URL('./g2-coverage.mjs', import.meta.url)),
@@ -200,8 +212,11 @@ describe('G2 coverage entry point', () => {
     vi.doMock('node:fs', () => ({
       readFileSync: (url) => JSON.stringify(readJson(url.pathname)),
     }))
+
     const output = vi.spyOn(console, 'log').mockImplementation(() => {})
+
     await import('./g2-coverage.mjs')
+
     expect(output).toHaveBeenCalledTimes(1)
     expect(process.exitCode).toBe(exitCode)
   })

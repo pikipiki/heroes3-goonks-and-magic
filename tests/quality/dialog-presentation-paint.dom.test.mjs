@@ -10,6 +10,7 @@ import {
 } from './dialog-presentation-fixtures.mjs'
 
 const progression = vi.hoisted(() => ({ paint: vi.fn(() => false) }))
+
 vi.mock('../../web/progression-choices.mjs', () => ({
   createProgressionChoices: () => ({
     update: () => false,
@@ -29,10 +30,13 @@ const windowKeys = [
   'goonkCreaturePreviewAtlas',
   'goonkCreaturePreviewRects',
 ]
+
 const setWindow = (key, value) => {
   window[key] = value
 }
+
 let context
+
 beforeEach(() => {
   context = stubCanvasContext()
   vi.spyOn(performance, 'now').mockImplementation(() => now)
@@ -40,15 +44,19 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+
   for (const key of windowKeys) delete window[key]
+
   localeSession.language = 'en'
   installScreenComponents().dispose()
   document.body.innerHTML = ''
 })
 
 const choice = (view, name) => within(view.panel).getByRole('button', { name })
+
 const title = (view) =>
   within(view.panel).getByRole('heading', { level: 2 }).textContent
+
 const described = (view, text) =>
   within(view.panel).queryAllByText(text).length === 1
 
@@ -76,24 +84,33 @@ it('lists choices, inspects received artifacts and keeps the scroll position', a
     choices: rewards,
     queryId: 1,
   })
+
   view.dialog.update(summary)
+
   expect(title(view)).toBe('Artifacts received')
   expect(view.panel.dataset.nativeRewards).toBe('true')
   expect(view.panel.dataset.detailed).toBe('false')
   expect(choice(view, /Sword/u).title).toBe('Read this artifact’s effects')
   expect(described(view, 'Sharp')).toBe(true)
+
   await userEvent.click(choice(view, /Reward/u))
+
   expect(described(view, 'Gold')).toBe(true)
+
   await userEvent.click(choice(view, /Gem/u))
+
   expect(view.pointer).toHaveBeenLastCalledWith({ x: 65, y: 75 }, 1)
+
   choice(view, /Gem/u).focus()
   view.scrollChoices(25)
   view.dialog.update({
     ...summary,
     dialogPresentation: { ...summary.dialogPresentation, title: 'Loot 2' },
   })
+
   expect(view.choicesScroll()).toBe(25)
   expect(described(view, 'Gold')).toBe(true)
+
   localeSession.language = 'fr'
   view.dialog.update(
     messageState({
@@ -108,10 +125,12 @@ it('lists choices, inspects received artifacts and keeps the scroll position', a
       queryId: 2,
     }),
   )
+
   expect(view.panel.dataset.detailed).toBe('true')
   expect(choice(view, /x{40}/u).title).toBe(
     'Lire la description de cette compétence',
   )
+
   view.dialog.update(
     messageState({
       artifactGrantPhase: 'summary',
@@ -119,8 +138,10 @@ it('lists choices, inspects received artifacts and keeps the scroll position', a
       queryId: 3,
     }),
   )
+
   expect(title(view)).toBe('Artefacts reçus')
   expect(choice(view, /Sword/u).title).toBe('Lire les effets de cet artefact')
+
   localeSession.language = 'en'
   view.dialog.update(
     messageState({
@@ -128,15 +149,20 @@ it('lists choices, inspects received artifacts and keeps the scroll position', a
       queryId: 4,
     }),
   )
+
   expect(choice(view, /Skill/u).title).toBe('Read this skill description')
 })
 
 it('paints only when visible and not waiting', async () => {
   const view = mountDialog(createDialogPresentation)
   const source = { width: 800, height: 600 }
+
   expect(view.dialog.paint(source)).toBe(false)
+
   progression.paint.mockReturnValueOnce(true)
+
   expect(view.dialog.paint(source)).toBe(true)
+
   view.dialog.update(
     messageState(
       { cancel: true, queryId: 1 },
@@ -144,6 +170,7 @@ it('paints only when visible and not waiting', async () => {
     ),
   )
   await userEvent.click(choice(view, 'Choose a henchman'))
+
   expect(view.dialog.paint(source)).toBe(true)
   expect(context.drawImage).not.toHaveBeenCalled()
 })
@@ -154,13 +181,19 @@ it('captures the native frame after layout and draws choice icons from it', () =
     { choices: rewards, queryId: 1 },
     { rect: { x: 0, y: 0 } },
   )
+
   now = 100
   view.dialog.update(state)
+
   const source = { width: 800, height: 600 }
+
   view.dialog.paint(source)
+
   expect(view.panel.getAttribute('aria-busy')).toBe('true')
+
   now = 200
   view.dialog.paint(source)
+
   expect(view.panel.getAttribute('aria-busy')).toBe('false')
   expect(context.drawImage).toHaveBeenCalledWith(source, 0, 0, 800, 600)
   expect(context.drawImage).toHaveBeenCalledWith(
@@ -174,12 +207,16 @@ it('captures the native frame after layout and draws choice icons from it', () =
     48,
     96,
   )
+
   const draws = context.drawImage.mock.calls.length
+
   view.dialog.update({
     ...state,
     dialogPresentation: { ...state.dialogPresentation, lines: ['Updated'] },
   })
+
   expect(context.drawImage.mock.calls.length).toBeGreaterThan(draws)
+
   view.dialog.update({
     ...state,
     rect: { x: 5, y: 5 },
@@ -190,28 +227,37 @@ it('captures the native frame after layout and draws choice icons from it', () =
 
 function atlasCanvases() {
   const object = document.createElement('canvas')
+
   object.width = 4
   object.height = 3
+
   const pixels = new Uint8ClampedArray(4 * 3 * 4)
+
   pixels[(1 * 4 + 2) * 4 + 3] = 255
+
   const objectContext = {
     ...fakeContext(),
     getImageData: vi.fn(() => ({ data: pixels })),
   }
+
   object.getContext = () => objectContext
+
   const empty = document.createElement('canvas')
+
   empty.width = 2
   empty.height = 2
   empty.getContext = () => ({
     ...fakeContext(),
     getImageData: () => ({ data: new Uint8ClampedArray(16) }),
   })
+
   return { object, objectContext, empty }
 }
 
 it('paints the commander preview and the trimmed visited object', () => {
   const view = mountDialog(createDialogPresentation)
   const { object, objectContext, empty } = atlasCanvases()
+
   setWindow('goonkVisitedObjectAtlas', object)
   setWindow('goonkCreaturePreviewAtlas', 'atlas')
   setWindow(
@@ -225,6 +271,7 @@ it('paints the commander preview and the trimmed visited object', () => {
     ),
   )
   view.dialog.paint({ width: 800, height: 600 })
+
   expect(context.drawImage).toHaveBeenCalledWith(
     'atlas',
     1,
@@ -247,10 +294,14 @@ it('paints the commander preview and the trimmed visited object', () => {
     144,
     144,
   )
+
   view.dialog.paint({ width: 800, height: 600 })
+
   expect(objectContext.getImageData).toHaveBeenCalledOnce()
+
   setWindow('goonkVisitedObjectAtlas', empty)
   view.dialog.paint({ width: 800, height: 600 })
+
   expect(context.drawImage).toHaveBeenCalledWith(
     empty,
     0,
@@ -262,6 +313,7 @@ it('paints the commander preview and the trimmed visited object', () => {
     144,
     144,
   )
+
   setWindow('goonkCreaturePreviewRects', new Map())
   setWindow('goonkVisitedObjectAtlas', undefined)
   view.dialog.paint({ width: 800, height: 600 })

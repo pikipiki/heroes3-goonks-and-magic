@@ -38,10 +38,12 @@ it('keeps the active creature description when clicking its tab or its text', as
       }
     },
   )
+
   const { createCreaturePresentation } =
     await import('../../web/creature-presentation.mjs')
   const view = mountPresentation(createCreaturePresentation)
   const description = 'A trained pikeman protects the front line.'
+
   view.presentation.update({
     mode: 'creature',
     creatureUnit: {
@@ -52,14 +54,18 @@ it('keeps the active creature description when clicking its tab or its text', as
       experiencePerUnit: 80,
     },
   })
+
   const scoped = within(view.panel)
   const tab = scoped.getByRole('tab', { name: 'Description', selected: true })
   const panel = scoped.getByRole('tabpanel', { name: 'Description' })
   const content = within(panel).getByText(description)
 
   await userEvent.click(tab)
+
   expect(within(panel).getByText(description)).toBe(content)
+
   await userEvent.click(content)
+
   expect(within(panel).getByText(description)).toBe(content)
   expect(scoped.getByRole('tab', { name: 'Description', selected: true })).toBe(
     tab,

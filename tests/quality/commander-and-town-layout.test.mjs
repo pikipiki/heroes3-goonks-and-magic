@@ -29,16 +29,22 @@ vi.mock('../../web/ui/material-components.mjs', () => ({
   },
   createAccordion({parent, className, open, markup}) {
     const accordion = createMockDom('details');
+
     accordion.className = className;
     accordion.open = Boolean(open);
     accordion.innerHTML = markup;
+
     const chooseMatches = [...markup.matchAll(/data-tree-choose="(\d+)"/g)];
+
     accordion.chooseButtons = chooseMatches.map((match) => {
       const btn = createMockDom('button');
+
       btn.dataset.treeChoose = match[1];
+
       return btn;
     });
     parent.append(accordion);
+
     return accordion;
   },
 }));
@@ -47,6 +53,7 @@ function createMockDom(tagName) {
   const attributes = new Map();
   const listeners = new Map();
   const children = [];
+
   return {
     tagName: tagName.toUpperCase(),
     className: '',
@@ -65,12 +72,16 @@ function createMockDom(tagName) {
     },
     querySelector(selector) {
       if (selector === '[data-tree-filter]') return this.filterSelect;
+
       if (selector === '[data-tree-choose]') return this.chooseButtons[0] || null;
+
       return null;
     },
     querySelectorAll(selector) {
       if (selector === '[data-tree-choose]') return this.chooseButtons;
+
       if (selector === '[data-tree-ability]') return children;
+
       return [];
     },
   };
@@ -91,17 +102,26 @@ afterEach(() => {
 describe('back-buttons', () => {
   it('installs and disposes screen components with explicit or default document body scope', () => {
     const fakeBody = {tagName: 'BODY'};
+
     vi.stubGlobal('document', {body: fakeBody});
+
     expect(normalizeReturnControls).toBe(componentMocks.refreshScreenComponents);
+
     const cleanupDefault = standardizeBackButtons();
+
     expect(componentMocks.installScreenComponents).toHaveBeenCalledWith(fakeBody);
+
     cleanupDefault();
+
     expect(componentMocks.dispose).toHaveBeenCalledTimes(1);
 
     const customScope = {tagName: 'SECTION'};
     const cleanupCustom = standardizeBackButtons(customScope);
+
     expect(componentMocks.installScreenComponents).toHaveBeenCalledWith(customScope);
+
     cleanupCustom();
+
     expect(componentMocks.dispose).toHaveBeenCalledTimes(2);
   });
 });
@@ -109,9 +129,12 @@ describe('back-buttons', () => {
 describe('commander-tree', () => {
   it('classifies ability states and renders filterable specialization trees in EN and FR', async () => {
     const head = createMockDom('head');
+
     vi.stubGlobal('document', {createElement: createMockDom, head});
     vi.resetModules();
+
     const freshTree = await import('../../web/commander-tree.mjs');
+
     expect(head.children).toHaveLength(1);
 
     const tree = {
@@ -141,7 +164,9 @@ describe('commander-tree', () => {
 
     const filters = [];
     const selections = [];
+
     localeSession.language = 'en';
+
     const rootEn = freshTree.renderCommanderTree(tree, [], {
       filter: null,
       expanded: [10],
@@ -149,25 +174,36 @@ describe('commander-tree', () => {
       onFilter: (value) => filters.push(value),
       onSelect: (value) => selections.push(value),
     });
+
     chooseFilter(rootEn, '0');
     chooseFilter(rootEn, 'all');
+
     expect(filters).toEqual([0, null]);
 
     const masteryAccordion = rootEn.children[0];
+
     masteryAccordion.chooseButtons[0].onClick();
+
     const abilityList = rootEn.children[1];
+
     abilityList.children[0].chooseButtons[0].onClick();
+
     expect(selections).toEqual([0, 10]);
 
     abilityList.children[1].open = true;
     abilityList.children[1].listeners.get('toggle')();
+
     expect(abilityList.children[0].open).toBe(false);
+
     abilityList.children[1].open = false;
     abilityList.children[1].listeners.get('toggle')();
 
     localeSession.language = 'fr';
+
     const rootFr = renderCommanderTree({...tree, selectedSkill: 0}, [], {filter: 0});
+
     expect(rootFr.getAttribute('aria-label')).toBe('Arbre de spécialisation du commandant');
+
     chooseFilter(rootFr, 'all');
     rootFr.children[0].chooseButtons[0].onClick();
     rootFr.children[1].children[0].chooseButtons[0].onClick();
@@ -209,10 +245,12 @@ describe('town-building-layout', () => {
       {key: 'grail', artKey: 'grail', w: 75, h: 95},
     ];
     const packed = denseTownBuildings(400, 320, buildings, 'castle', 'fr');
+
     expect(packed).toHaveLength(8);
     expect(packed[0].hit.w).toBeGreaterThanOrEqual(60);
 
     const tight = denseTownBuildings(260, 220, buildings, 'castle', 'en', (text) => text.length * 5);
+
     expect(tight).toHaveLength(8);
 
     const equalBoxes = Array.from({length: 12}, (unused, index) => ({
@@ -221,7 +259,9 @@ describe('town-building-layout', () => {
       w: 60 + (index % 4) * 15,
       h: 40 + (index % 3) * 15,
     }));
+
     expect(denseTownBuildings(340, 260, equalBoxes, 'castle', 'en')).toHaveLength(12);
+
     const lShape = [
       {key: 'fort', artKey: 'missing', w: 90, h: 90},
       {key: 'tavern', artKey: 'missing', w: 90, h: 40},
@@ -230,10 +270,12 @@ describe('town-building-layout', () => {
       {key: 'shipyard', artKey: 'missing', w: 70, h: 70},
       {key: 'marketplace', artKey: 'missing', w: 80, h: 60},
     ];
+
     expect(denseTownBuildings(260, 220, lShape, 'castle', 'en')).toHaveLength(6);
     expect(denseTownBuildings(200, 200, lShape, 'castle', 'en')).toHaveLength(6);
 
     const impossible = denseTownBuildings(40, 40, buildings, 'castle', 'en');
+
     expect(impossible).toHaveLength(8);
   });
 });

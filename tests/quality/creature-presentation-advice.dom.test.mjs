@@ -18,8 +18,10 @@ const doubles = vi.hoisted(() => {
       return Promise.resolve()
     }
   }
+
   return { hall: null, dialog: vi.fn() }
 })
+
 vi.mock('../../web/recruitment-families.mjs', () => ({
   createRecruitmentHall: () => doubles.hall,
 }))
@@ -48,16 +50,21 @@ afterEach(() => {
 
 const user = userEvent.setup()
 const adviceName = /^Pikeman <A> : /u
+
 const adviceTriggers = () =>
   screen.queryAllByRole('button', { name: adviceName })
+
 const stage = (view) =>
   within(view.panel)
     .getByLabelText(/^Animated/u)
     .closest('.creature-stage')
+
 const mount = () => {
   doubles.hall = hallDouble()
+
   return mountPresentation(createCreaturePresentation)
 }
+
 const recruitState = (unit, extra = {}) => ({
   mode: 'recruit',
   recruitUnit: unit,
@@ -71,11 +78,16 @@ const recruitState = (unit, extra = {}) => ({
 it('adds, moves and removes the recruitment advice trigger', async () => {
   const view = mount()
   const army = angelArmy
+
   view.presentation.update(recruitState(pikeman, { advisorArmy: army }))
+
   const [trigger] = adviceTriggers()
+
   expect(trigger).toBeTruthy()
   expect(stage(view).classList.contains('creature-stage--advice')).toBe(true)
+
   await user.click(trigger)
+
   expect(doubles.dialog).toHaveBeenCalledWith(
     expect.objectContaining({
       container: view.root,
@@ -83,36 +95,47 @@ it('adds, moves and removes the recruitment advice trigger', async () => {
       fr: false,
     }),
   )
+
   view.presentation.update(
     recruitState(pikeman, { advisorArmy: army, recruitAmount: 4 }),
   )
+
   expect(adviceTriggers()).toEqual([trigger])
+
   view.presentation.update({
     mode: 'creature',
     creatureUnit: pikeman,
     advisorArmy: army,
     advisorCandidateCount: 2,
   })
+
   expect(adviceTriggers()).toHaveLength(1)
+
   view.presentation.update({
     mode: 'creature',
     creatureUnit: { ...pikeman, count: 13 },
     advisorArmy: army,
     advisorCandidateCount: 2,
   })
+
   expect(adviceTriggers()).toHaveLength(1)
+
   view.presentation.update({
     mode: 'creature',
     creatureUnit: { ...pikeman, count: 14 },
   })
+
   expect(adviceTriggers()).toEqual([])
+
   view.presentation.update({ mode: 'fort', turn: true, advisorArmy: army })
+
   expect(adviceTriggers()).toEqual([])
 })
 
 it('renders every recruit trait combination and drops stale advice in place', async () => {
   const view = mount()
   const mithril = [{}, {}, {}, {}, {}, {}, {}, { id: 7, name: 'Mithril' }]
+
   view.presentation.update({
     mode: 'recruit',
     recruitUnit: {
@@ -125,8 +148,10 @@ it('renders every recruit trait combination and drops stale advice in place', as
     },
     resourceTypes: mithril,
   })
+
   expect(view.panel.textContent).toMatch(/GroundSteady/u)
   expect(view.panel.textContent).toContain('Cost per creatureMithril5')
+
   view.presentation.update({
     mode: 'recruit',
     recruitUnit: {
@@ -136,33 +161,46 @@ it('renders every recruit trait combination and drops stale advice in place', as
       shooter: true,
     },
   })
+
   expect(view.panel.textContent).toContain('FlyingRanged')
+
   const army = angelArmy
+
   view.presentation.update(recruitState(pikeman, { advisorArmy: army }))
+
   const [trigger] = adviceTriggers()
+
   view.presentation.update(recruitState(undefined))
+
   expect(adviceTriggers()).toEqual([])
   expect(stage(view).classList.contains('creature-stage--advice')).toBe(false)
   expect(
     screen.getByLabelText(/^Animated\s*$/u).getAttribute('aria-label'),
   ).toBe('Animated ')
+
   await user.click(trigger)
+
   expect(doubles.dialog).not.toHaveBeenCalled()
+
   view.presentation.update({
     mode: 'creature',
     creatureUnit: pikeman,
     previewUnits: [pikeman],
     fortRows: [{ id: 1, built: true }],
   })
+
   const stray = document.createElement('button')
+
   stray.dataset.presentationClose = ''
   view.panel.append(stray)
   await user.click(stray)
+
   expect(view.command).toHaveBeenLastCalledWith(43)
 })
 
 it('advises recruits that are not yet in the visiting army', () => {
   const army = angelArmy
+
   expect(creatureRecruitAdvice(null, pikeman, 'en')).toBeNull()
   expect(
     creatureRecruitAdvice({ mode: 'fort', advisorArmy: army }, pikeman, 'en'),
@@ -206,6 +244,7 @@ it('advises recruits that are not yet in the visiting army', () => {
 
 it('sizes the recruit candidate from the screen state', () => {
   const army = angelArmy
+
   expect(
     creatureRecruitAdvice({ mode: 'recruit', advisorArmy: army }, pikeman, 'en')
       .candidate.count,
@@ -231,7 +270,9 @@ it('sizes the recruit candidate from the screen state', () => {
       'en',
     ).candidate.count,
   ).toBe(14)
+
   const sameName = { slots: [{ ...pikeman, id: undefined }] }
+
   expect(
     creatureRecruitAdvice(
       { mode: 'creature', advisorArmy: sameName },
@@ -239,7 +280,9 @@ it('sizes the recruit candidate from the screen state', () => {
       'en',
     ),
   ).toBeNull()
+
   const merge = { slots: [{ ...pikeman, id: 8, name: 'Other' }] }
+
   expect(
     creatureRecruitAdvice(
       { mode: 'creature', advisorArmy: merge },

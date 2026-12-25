@@ -153,7 +153,9 @@ const orders = [
 
 it.each(orders)('sends the order "%s"', (_name, order, values, expected) => {
   const sent = []
+
   order((...message) => sent.push(message), ...values)
+
   expect(sent).toEqual([expected])
 })
 
@@ -178,6 +180,7 @@ it('names every order function in this list', () => {
     windowOrders,
   ]
   const known = new Set(orders.map(([, order]) => order))
+
   for (const group of groups)
     for (const order of Object.values(group)) expect(known).toContain(order)
 })
@@ -192,6 +195,7 @@ it('uses only the codes read by the engine', () => {
     [...body.matchAll(/action ?== ?(\d+)/g)].map(([, code]) => Number(code)),
   )
   const codes = Object.values(orderCodes)
+
   expect(new Set(codes).size).toBe(codes.length)
   expect(codes.filter((code) => !read.has(code))).toEqual([])
 })

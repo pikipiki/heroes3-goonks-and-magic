@@ -109,6 +109,7 @@ describe('battle-preferences', () => {
       },
     };
     const dispatched = [];
+
     vi.stubGlobal('dispatchEvent', (event) => dispatched.push(event.type));
     vi.stubGlobal('localStorage', undefined);
 
@@ -145,6 +146,7 @@ describe('battle-preferences', () => {
     expect(battleLossEstimates(broken)).toBe(true);
 
     vi.stubGlobal('dispatchEvent', undefined);
+
     expect(setBattleOneClick(true, storage)).toBe(true);
     expect(setBattleLossEstimates(false, storage)).toBe(false);
 
@@ -175,6 +177,7 @@ describe('createBattleAutocombat', () => {
     });
 
     controller.update({mode: 'battle'});
+
     expect(controller.request({mode: 'map', canAutoCombat: true}, true)).toBe(false);
     expect(controller.request({mode: 'battle', canQueueAutoCombat: true}, false)).toBe(false);
 
@@ -184,30 +187,45 @@ describe('createBattleAutocombat', () => {
     expect(commands).toEqual([]);
 
     controller.update({mode: 'battle', canAutoCombat: true, autoCombat: false});
+
     expect(commands).toEqual([[44, 1]]);
+
     currentTime = 1200;
     controller.update({mode: 'battle', canAutoCombat: true, autoCombat: false});
+
     expect(commands).toEqual([[44, 1]]);
+
     currentTime = 1600;
     controller.update({mode: 'battle', canAutoCombat: true, autoCombat: false});
+
     expect(commands).toEqual([[44, 1], [44, 1]]);
+
     controller.update({mode: 'battle', canAutoCombat: true, autoCombat: true});
+
     expect(controller.pending).toBeNull();
 
     expect(controller.request({mode: 'battle', round: 3, canAutoCombat: true}, false)).toBe(true);
     expect(commands.at(-1)).toEqual([44, 0]);
+
     controller.update({mode: 'battle', round: 2, autoCombat: true});
+
     expect(controller.pending).toBeNull();
 
     currentTime = 5000;
+
     expect(controller.request({mode: 'battle', round: 4, canAutoCombat: true}, true)).toBe(true);
+
     currentTime = 7000;
     controller.update({mode: 'battle', round: 4, autoCombat: false});
+
     expect(errors).toEqual(['Autocombat did not respond. Try again.']);
 
     const defaults = createBattleAutocombat({command: () => {}, timeout: 0});
+
     expect(defaults.request({mode: 'battle', canAutoCombat: true}, true)).toBe(true);
+
     defaults.update({mode: 'battle', autoCombat: false});
+
     expect(defaults.pending).toBeNull();
     expect(changes).toContain(true);
     expect(changes).toContain(null);
@@ -236,44 +254,66 @@ describe('spell-targeting', () => {
     const baseState = {mode: 'battle', spellTargeting: true, round: 2, activeStack: 7};
 
     recovery.update(baseState);
+
     expect(recovery.request({mode: 'map'}, 44, 1)).toBe(false);
     expect(recovery.request(baseState)).toBe(true);
     expect(recovery.request(baseState)).toBe(false);
+
     recovery.update(baseState);
     recovery.update({...baseState, spellTargeting: false});
+
     expect(recovery.pending).toBeNull();
 
     expect(recovery.request(baseState, 44, 1)).toBe(true);
+
     recovery.update({...baseState, spellTargeting: false, canAutoCombat: false});
+
     expect(recovery.pending).not.toBeNull();
+
     recovery.update({...baseState, spellTargeting: false, canAutoCombat: true});
+
     expect(commands.at(-1)).toEqual([44, 1]);
 
     expect(recovery.request(baseState, 38, 0)).toBe(true);
+
     recovery.update({...baseState, spellTargeting: false, canAct: true, canRetreat: true});
+
     expect(commands.at(-1)).toEqual([38, 0]);
 
     expect(recovery.request({...baseState, activeStack: undefined}, 12, 5)).toBe(true);
+
     recovery.update({...baseState, spellTargeting: false, canAct: true});
+
     expect(commands.at(-1)).toEqual([12, 5]);
 
     expect(recovery.request(baseState, 12, 6)).toBe(true);
+
     recovery.update({...baseState, spellTargeting: false, canAct: true, activeStack: 8});
+
     expect(recovery.pending).not.toBeNull();
+
     recovery.update({...baseState, mode: 'map'});
+
     expect(recovery.pending).toBeNull();
 
     expect(recovery.request(baseState, 12, 7)).toBe(true);
+
     currentTime = 5200;
     recovery.update(baseState);
+
     expect(errors).toEqual(['Spell cancellation was not confirmed. Try Cancel spell again.']);
 
     vi.useFakeTimers();
+
     const defaultRecovery = createSpellTargetingRecovery({command: () => {}});
+
     expect(defaultRecovery.request(baseState)).toBe(true);
+
     vi.advanceTimersByTime(5100);
     defaultRecovery.update(baseState);
+
     expect(defaultRecovery.pending).toBeNull();
+
     vi.useRealTimers();
   });
 });

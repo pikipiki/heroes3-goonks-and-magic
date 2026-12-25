@@ -32,6 +32,7 @@ afterEach(() => vi.unstubAllGlobals())
 
 it('reads every picture the engine publishes', () => {
   publish(globals)
+
   expect({
     artifacts: pictures.artifactPictures(),
     previews: pictures.creaturePreviews(),
@@ -67,6 +68,7 @@ it('reads every picture the engine publishes', () => {
 
 it('shows the minimap of the requested level only', () => {
   publish(globals)
+
   expect(pictures.minimapPicture(1)).toBe('minimap')
   expect(pictures.minimapPicture(0)).toBeUndefined()
 })
@@ -74,20 +76,25 @@ it('shows the minimap of the requested level only', () => {
 it('counts each new version of the creature icons', () => {
   publish({ goonkPortraitVersion: undefined })
   pictures.renewCreatureIcons()
+
   expect(pictures.creatureIcons().version).toBe(1)
+
   pictures.renewCreatureIcons()
+
   expect(pictures.creatureIcons().version).toBe(2)
 })
 
 it('forgets the pictures of the previous battle', () => {
   publish(globals)
   pictures.forgetBattlePictures()
+
   expect(pictures.battleSpriteBounds()).toEqual([])
   expect(pictures.battlePictures().planes).toBeNull()
 })
 
 it('answers without a page', () => {
   vi.stubGlobal('window', undefined)
+
   expect(pictures.artifactPictures()).toEqual({})
   expect(pictures.creaturePreviews()).toEqual({})
   expect(pictures.creatureIcons()).toEqual({})

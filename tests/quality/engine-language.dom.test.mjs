@@ -9,19 +9,26 @@ afterEach(() => {
 
 it('translates a creature name again when the engine changes its language', async () => {
   const catalogue = { Rock: 'Stone', Bois: 'Wood' }
+
   vi.stubGlobal('fetch', async (address) =>
     Response.json(String(address).includes('dictionary') ? catalogue : {}),
   )
+
   const name = document.createElement('p')
+
   name.textContent = 'Rock'
   document.body.append(name)
+
   const { setEngineLanguage } = await import('../../web/i18n.mjs')
+
   expect(screen.getByText('Rock')).toBe(name)
 
   setEngineLanguage('fr')
+
   expect(screen.getByText('Stone')).toBe(name)
 
   setEngineLanguage('en')
+
   expect(screen.getByText('Rock')).toBe(name)
 
   name.textContent = 'Bois'

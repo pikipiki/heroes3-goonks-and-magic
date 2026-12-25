@@ -20,11 +20,13 @@ const calls = []
 
 beforeEach(() => {
   calls.length = 0
+
   const record =
     (name) =>
     (...values) => {
       calls.push([name, ...values])
     }
+
   Object.assign(scene, {
     state: ready,
     selected: null,
@@ -32,6 +34,7 @@ beforeEach(() => {
     cancelling: false,
     autoPending: false,
   })
+
   const names = [
     'send',
     'notify',
@@ -46,6 +49,7 @@ beforeEach(() => {
     'closeSheet',
     'showInspection',
   ]
+
   scene.options = {
     ...Object.fromEntries(names.map((name) => [name, record(name)])),
     getState: () => scene.state,
@@ -65,17 +69,21 @@ function press(name, changes = {}) {
   Object.assign(scene, changes)
   calls.length = 0
   battlePresses(scene.options)[name]()
+
   return [...calls]
 }
 
 test('opens the magic of the hero or explains why it cannot', () => {
   const { aimSpell } = orderCodes
+
   expect(press('battle-magic')).toEqual([['send', aimSpell, 0]])
   expect(press('battle-magic', { state: aiming })).toEqual([['cancelSpell']])
   expect(press('battle-magic', { state: { ...ready, canAct: false } })).toEqual(
     [],
   )
+
   const refusal = [['notify', 'Your hero cannot cast a spell right now.']]
+
   expect(
     press('battle-magic', { state: { ...ready, heroCanCast: false } }),
   ).toEqual(refusal)
@@ -86,6 +94,7 @@ test('opens the magic of the hero or explains why it cannot', () => {
 
 test('casts the hero spell or the creature ability', () => {
   const { aimSpell } = orderCodes
+
   expect(press('cast-hero-spell')).toEqual([
     ['closeSheet'],
     ['send', aimSpell, 0],
@@ -109,6 +118,7 @@ test('asks for the automatic combat once', () => {
 
 test('retreats only when the engine allows it', () => {
   const { retreat } = orderCodes
+
   expect(press('battle-retreat')).toEqual([['closeSheet'], ['send', retreat]])
   expect(
     press('battle-retreat', { state: { ...aiming, canRetreat: true } }),
@@ -123,6 +133,7 @@ test('retreats only when the engine allows it', () => {
 
 test('waits and defends after a cancelled spell', () => {
   const { waitInBattle, defendInBattle } = orderCodes
+
   expect(press('wait')).toEqual([['takeStance', waitInBattle]])
   expect(press('defend')).toEqual([['takeStance', defendInBattle]])
   expect(press('defend', { state: aiming })).toEqual([
@@ -149,6 +160,7 @@ test('lists the targets and uses the chosen one', () => {
 test('confirms the selected move, attack or spell', () => {
   const cell = { ...place, hex: 42, actionLabel: 'Move' }
   const state = { ...ready, battleCells: [cell] }
+
   expect(press('battle-action', { state })).toEqual([])
   expect(press('battle-action', { selected: place })).toEqual([
     ['confirmSelection', place],
@@ -171,6 +183,7 @@ test('confirms the selected move, attack or spell', () => {
 
 test('places a unit during the tactics phase', () => {
   const unit = { ...place, stackId: 3, count: 1 }
+
   expect(press('target', { selected: place })).toEqual([])
   expect(press('target', { state: tactics })).toEqual([
     ['placeTacticsUnit', place],
@@ -178,7 +191,9 @@ test('places a unit during the tactics phase', () => {
   expect(
     press('target', { state: { ...tactics, battleUnits: [unit] } }),
   ).toEqual([])
+
   const battleUnits = [{ ...unit, enemy: true }]
+
   expect(press('target', { state: { ...tactics, battleUnits } })).toEqual([
     ['placeTacticsUnit', place],
   ])
@@ -206,12 +221,17 @@ test('inspects only a living stack that is in the battle', () => {
     battleUnits: [{ ...place, stackId: 3, count: 1 }],
   }
   const [name, inspect] = inspectStackPress({ getState: () => state, send })
+
   expect(name).toBe('inspectStack')
+
   inspect('4')
   inspect('3')
+
   expect(send).toHaveBeenCalledExactlyOnceWith(orderCodes.inspectBattleStack, 3)
+
   state.canAct = false
   inspect('3')
+
   expect(send).toHaveBeenCalledOnce()
   expect(press('battle-inspect')).toEqual([['showInspection']])
   expect(press('battle-inspect', { state })).toEqual([])

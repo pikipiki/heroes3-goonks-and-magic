@@ -8,6 +8,7 @@ afterEach(() => {
 
 function makeMemoryStorage(initial = {}) {
   const map = new Map(Object.entries(initial))
+
   return {
     getItem: (key) => (map.has(key) ? map.get(key) : null),
     setItem: (key, value) => map.set(key, value),
@@ -16,6 +17,7 @@ function makeMemoryStorage(initial = {}) {
 
 function makeStreamResponse(chunks, status = 200, isOk = true) {
   let index = 0
+
   return {
     ok: isOk,
     status,
@@ -115,6 +117,7 @@ it('validates manifest paths, reuses cached files and removes obsolete mods', as
     opfs,
     storage,
   })
+
   expect(reusedResult).toEqual({ downloaded: 0, reused: 1, files: 1 })
 
   const obsoleteStorage = makeMemoryStorage({
@@ -130,12 +133,14 @@ it('validates manifest paths, reuses cached files and removes obsolete mods', as
     opfs,
     storage: obsoleteStorage,
   })
+
   expect(cleaned.reused).toBe(1)
   expect(opfs.unlink).toHaveBeenCalledWith(ROOT, 'Mods/old.json')
 })
 
 it('downloads streamed, ranged fallback, empty and packed chunks with digest verification', async () => {
   vi.useFakeTimers()
+
   const opfs = {
     list: vi.fn(async () => ({})),
     write: vi.fn(async () => {}),
@@ -148,19 +153,25 @@ it('downloads streamed, ranged fallback, empty and packed chunks with digest ver
     },
   }
   let ticks = 0
+
   const now = () => (ticks += 1000)
+
   const fullData = new Uint8Array([1, 2, 3, 4, 5, 6])
   const packData = new Uint8Array([10, 20, 30, 40])
   const fetcher = vi.fn(async (url) => {
     if (url === '/multi.bin') {
       return { ok: true, status: 200, arrayBuffer: async () => fullData.buffer }
     }
+
     if (url === '/pack.bin') {
       return makeStreamResponse([packData.slice(0, 2), packData.slice(2)])
     }
+
     return makeStreamResponse([new Uint8Array([9, 8])])
   })
+
   const digest = async (bytes) => Array.from(bytes).join('-')
+
   const progressEvents = []
   const result = await syncAssets({
     manifest: makeSampleManifest(),
@@ -172,6 +183,7 @@ it('downloads streamed, ranged fallback, empty and packed chunks with digest ver
     concurrency: 2,
     onProgress: (event) => progressEvents.push(event),
   })
+
   expect(result).toEqual({ downloaded: 12, reused: 0, files: 5 })
   expect(progressEvents.at(-1).percent).toBe(100)
 })
@@ -240,6 +252,7 @@ it('rejects corrupted, truncated, HTTP-failed and invalid pack downloads', async
     write: async () => {},
     flush: async () => {},
   }
+
   for (const [chunk, fetcher, message] of invalidDownloadCases) {
     await expect(
       syncAssets({

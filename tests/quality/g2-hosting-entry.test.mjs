@@ -17,7 +17,9 @@ const script = fileURLToPath(
   new URL('../../work/browser-tests/fetch-hosting-entry.sh', import.meta.url),
 )
 const publication = { databaseId: 42, headSha: 'a'.repeat(40) }
+
 const digest = (text) => createHash('sha256').update(text).digest('hex')
+
 let folder
 
 const commands = {
@@ -38,8 +40,10 @@ beforeEach(async () => {
   folder = await mkdtemp(join(tmpdir(), 'goonk-hosting-'))
   await mkdir(join(folder, 'bin'))
   await mkdir(join(folder, 'proof'))
+
   for (const [name, body] of Object.entries(commands)) {
     const path = join(folder, 'bin', name)
+
     await writeFile(path, `#!/usr/bin/env bash\nset -eu\n${body}\n`)
     await chmod(path, 0o755)
   }
@@ -62,17 +66,22 @@ const fetchEntry = (environment = {}) =>
 
 it('records the online publication and the digest of each published source', async () => {
   const { status, stderr } = fetchEntry()
+
   expect(stderr).toBe('')
   expect(status).toBe(0)
+
   const recorded = await readFile(
     join(folder, 'proof/publication.json'),
     'utf8',
   )
+
   expect(JSON.parse(recorded)).toEqual(publication)
+
   const sources = await readFile(
     join(folder, 'entry/published-sources.txt'),
     'utf8',
   )
+
   expect(sources.trim().split('\n')).toEqual([
     `${digest('hosting-bootstrap.mjs')}  hosting-bootstrap.mjs`,
     `${digest('dosvcmi.png')}  dosvcmi.png`,
@@ -87,7 +96,9 @@ it.each([
   ['another start script', { FAKE_ALTERED: 'hosting-bootstrap.mjs' }],
 ])('refuses %s', (_case, environment) => {
   const { status, stdout } = fetchEntry(environment)
+
   expect(status).not.toBe(0)
+
   if (environment.FAKE_ALTERED)
     expect(stdout).toContain(`${environment.FAKE_ALTERED}: FAILED`)
 })

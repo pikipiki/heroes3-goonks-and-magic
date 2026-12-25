@@ -29,6 +29,7 @@ function createCanvasContext() {
 describe('siegeTargets and siegePickerTargets', () => {
   it('filters attackable wall targets and chooses catapult, mixed, or unit-only picker lists', () => {
     expect(siegeTargets({})).toEqual([]);
+
     const state = {
       battleCells: [
         {x: 10, y: 20, siegeTarget: true, actionLabel: 'Attack'},
@@ -37,10 +38,12 @@ describe('siegeTargets and siegePickerTargets', () => {
       ],
     };
     const walls = siegeTargets(state);
+
     expect(walls).toHaveLength(1);
     expect(walls[0]).toMatchObject({enemy: true, name: 'Wall section 1', count: '', siege: true});
 
     const units = [{id: 1, name: 'Archer'}];
+
     expect(siegePickerTargets(state, units, {allies: true})).toBe(units);
     expect(siegePickerTargets({...state, spellTargeting: true}, units)).toBe(units);
     expect(siegePickerTargets({...state, creatureSpellTargeting: true}, units)).toBe(units);
@@ -53,12 +56,15 @@ describe('siegeTargets and siegePickerTargets', () => {
 describe('paintSiegeTargets and paintVerticalFortifications', () => {
   it('paints target crosshairs, masonry walls, towers, and intact, damaged, opened, and fallen gates', () => {
     const ctx = createCanvasContext();
+
     const project = (cell) => ({x: cell.x, y: cell.y});
 
     paintSiegeTargets(ctx, {battleCells: [{x: 100, y: 120, siegeTarget: true, actionLabel: 'Attack'}]}, project);
+
     expect(ctx.arc).toHaveBeenCalledWith(100, 120, 11, 0, Math.PI * 2);
 
     paintVerticalFortifications(ctx, {}, project, 1, null, []);
+
     expect(ctx.save).toHaveBeenCalledTimes(1);
 
     const baseWalls = [
@@ -67,6 +73,7 @@ describe('paintSiegeTargets and paintVerticalFortifications', () => {
       {x: 260, y: 200, siegeWall: true, wallPart: 3, wallState: 2},
       {x: 310, y: 200, siegeWall: true, wallPart: 4, wallState: 0},
     ];
+
     paintVerticalFortifications(
       ctx,
       {battleCells: [...baseWalls, {x: 200, y: 200, siegeWall: true, wallPart: 7, wallState: 2, kind: 1}]},
@@ -75,6 +82,7 @@ describe('paintSiegeTargets and paintVerticalFortifications', () => {
       {name: 'atlas'},
       [{index: 2, w: 60, h: 80}],
     );
+
     expect(ctx.drawImage).toHaveBeenCalledTimes(1);
 
     paintVerticalFortifications(
@@ -112,6 +120,7 @@ describe('paintSiegeTargets and paintVerticalFortifications', () => {
       null,
       [],
     );
+
     expect(ctx.fillRect).toHaveBeenCalled();
     expect(ctx.restore).toHaveBeenCalledTimes(6);
   });

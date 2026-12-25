@@ -15,6 +15,7 @@ const unit = (overrides = {}) => ({
   combatTraits: { abilities: [] },
   ...overrides,
 })
+
 const swordsmen = (count) =>
   unit({
     name: 'Swordsman',
@@ -26,6 +27,7 @@ const swordsmen = (count) =>
     health: 35,
     speed: 6,
   })
+
 const zombies = (count) =>
   unit({
     id: 9,
@@ -37,6 +39,7 @@ const zombies = (count) =>
 
 it('weighs an undead recruit against a living army in both languages', () => {
   const mixed = adviseCreatureExchange(zombies(3), [swordsmen(16), null], 'en')
+
   expect(mixed).toMatchObject({
     verdict: 'neutral',
     action: 'add',
@@ -44,15 +47,19 @@ it('weighs an undead recruit against a living army in both languages', () => {
     shortBadge: 'Mixed',
   })
   expect(mixed.headline).toBe('Mixed: empty slot, but team trade-off')
+
   const avoided = adviseCreatureExchange(zombies(1), [swordsmen(7)], 'fr')
+
   expect(avoided).toMatchObject({
     verdict: 'not-recommended',
     targetSlot: 1,
     shortBadge: 'Éviter',
   })
   expect(avoided.headline).toContain('Déconseillé')
+
   const undeadArmy = [swordsmen(5), unit({ ...zombies(5), id: 8, slot: 1 })]
   const alreadyPenalised = adviseCreatureExchange(zombies(2), undeadArmy, 'fr')
+
   expect(alreadyPenalised.teamNotes).toContainEqual({
     kind: 'neutral',
     text: 'Mort-vivant (pénalité de moral déjà active)',
@@ -62,6 +69,7 @@ it('weighs an undead recruit against a living army in both languages', () => {
 it('announces the first ranged unit in English', () => {
   const archers = unit({ id: 5, name: 'Archer', shooter: true, shots: 12 })
   const advice = adviseCreatureExchange(archers, [unit()], 'en')
+
   expect(advice.teamNotes).toContainEqual({
     kind: 'good',
     text: 'Adds the army’s first ranged unit',
@@ -76,6 +84,7 @@ it('explains a weaker swap without listed differences', () => {
     golems({ id: 20 + slot, slot, damageMin: 10, damageMax: 10, health: 100 }),
   )
   const weaker = golems({ id: 40, name: 'Clay', damageMin: 9, damageMax: 9 })
+
   for (const [language, text] of [
     ['fr', 'Réduirait la puissance globale de votre armée.'],
     ['en', 'Would reduce your overall army power.'],
@@ -85,6 +94,7 @@ it('explains a weaker swap without listed differences', () => {
       army,
       language,
     )
+
     expect(advice).toMatchObject({ verdict: 'not-recommended', why: text })
   }
 })
@@ -108,6 +118,7 @@ it('swaps out a powerless undead stack from a slotless army', () => {
     army,
     'en',
   )
+
   expect(advice).toMatchObject({ action: 'swap', targetSlot: null })
   expect(advice.deltaPercent).toBe(100)
 })
@@ -125,6 +136,7 @@ it('swaps the stack with the best net gain wherever it stands', () => {
     unit({ id: 99, name: 'Recruit', count: 15 }),
     guards,
   )
+
   expect(advice).toMatchObject({
     action: 'swap',
     verdict: 'recommended',
@@ -146,6 +158,7 @@ it('keeps the first of several stacks that offer the same net gain', () => {
     unit({ id: 99, name: 'Recruit', count: 15 }),
     guards,
   )
+
   expect(advice).toMatchObject({ action: 'swap', targetSlot: 2 })
   expect(advice.targetUnit).toBe(guards[2])
 })

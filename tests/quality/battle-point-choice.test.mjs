@@ -14,6 +14,7 @@ const enemy = { ...place, stackId: 7, enemy: true }
 
 function choose(state, options = {}) {
   const battle = { ...manual, ...state }
+
   return chooseBattlePoint({
     state: battle,
     capabilities: battleCapabilities(battle),
@@ -44,6 +45,7 @@ test('ignores the board while the player cannot act', () => {
 
 test('casts the spell on the nearest accepted cell', () => {
   const cell = { ...place, hex: 42, spellTarget: true }
+
   expect(choose({ spellTargeting: true, battleCells: [cell] })).toEqual({
     kind: 'ordered',
     order: 'spell',
@@ -73,6 +75,7 @@ test('explains that a spell has no target there', () => {
 
 test('moves only the friendly units during the tactics phase', () => {
   const tactics = { tacticsMode: true, canEndTactics: true }
+
   expect(choose({ ...tactics, battleUnits: [enemy] })).toEqual({
     kind: 'ignored',
   })
@@ -83,6 +86,7 @@ test('moves only the friendly units during the tactics phase', () => {
 
 test('refuses an enemy out of reach and a blocked cell', () => {
   const far = { ...enemy, canShootAt: false, canMeleeAt: false }
+
   expect(choose({ battleUnits: [far] })).toEqual({
     kind: 'refused',
     notice: 'Target out of range. Move closer before attacking.',
@@ -101,6 +105,7 @@ test('refuses an enemy out of reach and a blocked cell', () => {
 
 test('attacks an accepted enemy at once', () => {
   const battleCells = [{ ...place, hex: 42, actionLabel: 'Attack' }]
+
   expect(choose({ battleUnits: [enemy], battleCells })).toEqual({
     kind: 'ordered',
     order: 'action',
@@ -118,6 +123,7 @@ test('confirms a move with a second touch unless one touch is enough', () => {
     { ...place, hex: 42, reachable: true, actionLabel: 'Move' },
   ]
   const shown = { kind: 'selected', point: place, moving: true }
+
   expect(choose({ battleCells })).toEqual(shown)
   expect(choose({ battleCells }, { previous: { x: place.x, y: 364 } })).toEqual(
     shown,
@@ -129,8 +135,10 @@ test('confirms a move with a second touch unless one touch is enough', () => {
 
 test('touches the drawn body of a unit', () => {
   const battleUnits = [enemy]
+
   const kindAt = (point, vertical) =>
     choose({ battleUnits }, { point, vertical }).point
+
   expect(kindAt({ x: 300, y: 270 }, false)).toEqual(place)
   expect(kindAt({ x: 300, y: 270 }, true)).not.toEqual(place)
   expect(kindAt({ x: 320, y: 326 }, true)).toEqual(place)

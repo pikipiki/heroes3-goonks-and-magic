@@ -45,6 +45,7 @@ describe('battle-action and battle-inspection', () => {
     expect(canInspectBattle({mode: 'map', canAct: true})).toBe(false);
 
     expect(inspectionUnits({})).toEqual([]);
+
     const state = {
       mode: 'battle',
       canAct: true,
@@ -56,10 +57,13 @@ describe('battle-action and battle-inspection', () => {
         {stackId: 4, name: 'Zero', count: 0},
       ],
     };
+
     expect(inspectionUnits(state)).toHaveLength(3);
 
     localeSession.language = 'fr';
+
     const french = battleInspectionMarkup(state, (unit) => `<img alt="${unit.stackId}">`);
+
     expect(french).toContain('Choisis une créature');
     expect(french).toContain('Pikeman &lt;A&gt;');
     expect(french).toContain('Imp &amp; &quot;B&quot;');
@@ -70,14 +74,19 @@ describe('battle-action and battle-inspection', () => {
     expect(french).toContain('Ennemis');
 
     localeSession.language = 'en';
+
     const englishDisabled = battleInspectionMarkup({...state, canAct: false});
+
     expect(englishDisabled).toContain('Details are available when you can act.');
     expect(englishDisabled).toContain('disabled');
     expect(englishDisabled).toContain('View details');
 
     localeSession.language = 'fr';
+
     expect(battleInspectionMarkup({...state, canAct: false})).toContain('Les fiches seront disponibles');
+
     localeSession.language = 'en';
+
     expect(battleInspectionMarkup(state)).toContain('Choose a creature to open its details.');
   });
 });
@@ -85,8 +94,11 @@ describe('battle-action and battle-inspection', () => {
 describe('mobile-layout, creature-preview-source, and high-score-presentation', () => {
   it('fits regions, converts scene points, evaluates town build rules, and snaps battle hexes', () => {
     const fitted = fitRegion(400, 300, BATTLE_REGION);
+
     expect(fitted).toMatchObject({x: 0, y: 0, w: 800, h: 600, scale: 0.5, dx: 0, dy: 0});
+
     const zoomed = fitRegion(400, 300, BATTLE_REGION, 2, {x: 100, y: 50});
+
     expect(zoomed.scale).toBe(1);
     expect(scenePoint(200, 150, fitted)).toEqual({x: 400, y: 300});
     expect(scenePoint(-1, 10, fitted)).toBeNull();
@@ -106,16 +118,19 @@ describe('mobile-layout, creature-preview-source, and high-score-presentation', 
 
   it('orders fort preview sources and formats FR and EN high-score presentations', () => {
     const uploaded = new Set(['live', 2]);
+
     expect(fortPreviewSources([{id: 1, previewKey: 'live'}, {id: 3}, {id: 2}], uploaded).map((item) => item.id))
       .toEqual([3, 1, 2]);
     expect(fortPreviewSources(null, uploaded)).toEqual([]);
 
     const winEn = highScorePresentation({won: true, queryId: 9, name: 'Map', campaign: true, completedScenarios: 3, days: 12, score: 450, unranked: true, playerName: 'Ada'});
+
     expect(winEn.title).toBe('Victory!');
     expect(winEn.lines).toEqual(['Map', '3 scenarios completed', '12 days · Score: 450', 'Game with cheats']);
     expect(winEn.scriptDialog).toMatchObject({inputLabel: 'Name', draft: {text: 'Ada', selection: 0}});
 
     const winFr = highScorePresentation({won: true, queryId: 2, name: 'Carte', campaign: true, completedScenarios: 2, days: 5, score: 100, unranked: true}, 'fr');
+
     expect(winFr.title).toBe('Victoire !');
     expect(winFr.lines).toEqual(['Carte', '2 scénarios terminés', '5 jours · Score : 100', 'Partie avec codes de triche']);
     expect(winFr.scriptDialog.draft.text).toBe('');

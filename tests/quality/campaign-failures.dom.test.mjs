@@ -27,7 +27,9 @@ beforeEach(() => {
     drawImage,
     fillRect: vi.fn(),
   })
+
   const root = document.createElement('main')
+
   root.innerHTML = '<div class="mobile-play"></div>'
   document.body.append(root)
   command = vi.fn()
@@ -51,6 +53,7 @@ it.each([
   async (moment, steps) => {
     setup.update(scenario)
     await playerControls(campaign()).press('Start scenario')
+
     expect(command).toHaveBeenCalledExactlyOnceWith(start)
     expect(
       within(campaign()).getByRole('button', { name: 'Starting scenario…' })
@@ -58,10 +61,14 @@ it.each([
     ).toBe(true)
 
     for (const step of steps) setup.update(step)
+
     setup.update({ mode: 'dialog', dialogKind: 'message' })
+
     expect(screen.queryByRole('region', { name: 'Campaign setup' })).toBeNull()
+
     setup.update(scenario)
     await playerControls(campaign()).press('Start scenario')
+
     expect(command.mock.calls).toEqual([[start], [start]])
   },
 )
@@ -69,12 +76,17 @@ it.each([
 it('continues past an introduction whose picture never comes', async () => {
   setup.update({ mode: 'campaign-intro', rect: { x: 0, y: 0, w: 0, h: 0 } })
   setup.paint({ width: 800, height: 600 })
+
   expect(
     within(campaign()).getByLabelText('Campaign introduction'),
   ).toBeTruthy()
   expect(drawImage).not.toHaveBeenCalled()
+
   await playerControls(campaign()).press(/^Continue/u)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(advance)
+
   setup.update({ mode: 'map' })
+
   expect(screen.queryByRole('region', { name: 'Campaign setup' })).toBeNull()
 })

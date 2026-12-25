@@ -77,6 +77,7 @@ it('describes where the concealment sits and ignores vendor prefixes and case', 
     .hint { COLOR: red; -webkit-Clip-Path: INSET(50%); }
   }
 }`
+
   expect(concealments(css, 'web/panel.css')).toEqual([
     {
       file: 'web/panel.css',
@@ -108,6 +109,7 @@ it.each([
   ['left: var(--away)', '--away: -8px'],
 ])('accepts %s when %s', (declaration, variables) => {
   const css = `.app { ${variables} } .panel { ${declaration} }`
+
   expect(concealments(css, 'web/panel.css')).toEqual([])
 })
 
@@ -116,6 +118,7 @@ it('tries every known value of each variable and its fallback', () => {
     ['--row', new Set(['1px', '2px'])],
     ['--column', new Set(['3px'])],
   ])
+
   expect(
     possibleValues('var(--row) var(--column, var(--row))', variables),
   ).toEqual(['1px 3px', '1px 1px', '1px 2px', '2px 3px', '2px 1px', '2px 2px'])

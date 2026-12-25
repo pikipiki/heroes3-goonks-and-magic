@@ -38,13 +38,16 @@ describe('G2 replay reference', () => {
   ])('refuses a green replay with %s', (reason, evidence) => {
     const control = resolveControl(registry, { replay: 'alerts' })
     const run = { ...replayRun(3, published, 'success'), evidence }
+
     expect(observeControl(control, [run], context)).toEqual({
       status: 'missing',
       run: 3,
       sha: published,
       conclusion: `refused, ${reason}`,
     })
+
     const valid = replayRun(2, published, 'success')
+
     expect(observeControl(control, [run, valid], context)).toMatchObject({
       status: 'proven',
       run: 2,
@@ -52,6 +55,7 @@ describe('G2 replay reference', () => {
   })
   it('refuses a reference equal to the revision under test', () => {
     const run = replayRun(3, older, 'success')
+
     expect(replayRefusal(run, published)).toBeUndefined()
     expect(replayRefusal(run, online)).toBe('refused, compared with itself')
   })
@@ -61,6 +65,7 @@ describe('G2 replay reference', () => {
       ...replayRun(3, published, 'failure'),
       evidence: undefined,
     }
+
     expect(
       observeControl(
         control,
@@ -71,20 +76,25 @@ describe('G2 replay reference', () => {
   })
   it('reads the recorded reference of each replay run', () => {
     const candidate = replayRun(3, published, 'success')
+
     candidate.evidence.mode = 'candidate'
+
     const unrecorded = {
       ...replayRun(4, published, 'success'),
       evidence: undefined,
     }
     const runs = [pagesRun(2, published, 'success'), candidate, unrecorded]
     const refused = runCoverage(['--run', '3'], fakeCommands(runs), readJson)
+
     expect(refused.passed).toBe(false)
     expect(refused.text).toContain('refused, candidate mode, run 3')
+
     const absentRecord = runCoverage(
       ['--run', '4'],
       fakeCommands(runs),
       readJson,
     )
+
     expect(absentRecord.passed).toBe(false)
     expect(absentRecord.text).toContain('refused, no recorded reference, run 4')
   })

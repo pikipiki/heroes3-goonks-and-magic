@@ -53,6 +53,7 @@ it.each([
       ],
       french,
     )
+
     for (const label of [
       equipped,
       bag,
@@ -64,6 +65,7 @@ it.each([
       '25',
     ])
       expect(view).toContain(label)
+
     expect(view).not.toContain('<Book>')
     expect(view.match(/(?:army morale|moral de l’armée) -1/g)).toHaveLength(1)
   },
@@ -71,8 +73,11 @@ it.each([
 
 it('only shows growth and special rules for profiles that have them', () => {
   expect(careerEffectsMarkup(undefined, true)).toBe('')
+
   const defender = careerEffectsMarkup({ role: 3 }, false)
+
   expect(defender).not.toContain('Improves')
+
   const mage = {
     role: 4,
     growth: ['magic'],
@@ -82,8 +87,11 @@ it('only shows growth and special rules for profiles that have them', () => {
       { key: 'resistSpell', amount: 20 },
     ],
   }
+
   expect(careerEffectsMarkup(mage, false)).toContain('Defense -15%')
+
   const french = careerEffectsMarkup(mage, true)
+
   expect(french).toContain('Points de vitesse +1')
   expect(french).toContain('Progresse avec les éliminations')
   expect(french).toContain('+15 points')

@@ -32,6 +32,7 @@ it.each([
   ['a function', 'function show() {}\nclose()'],
 ])('separates %s from what follows', (_name, code) => {
   const lineBreak = code.lastIndexOf('\n')
+
   expect(correct(code)).toBe(
     `${code.slice(0, lineBreak)}\n${code.slice(lineBreak)}`,
   )

@@ -53,6 +53,7 @@ beforeEach(() => {
   checkout.git.mockImplementation(listFiles)
   mkdirSync(checkout.repository + 'tests/quality', { recursive: true })
   mkdirSync(checkout.repository + 'src/browser', { recursive: true })
+
   for (const [file, text] of Object.entries(SOURCES)) write(file, text)
 
   vi.spyOn(console, 'error').mockImplementation(() => {})

@@ -38,6 +38,7 @@ function save(path, content) {
 
 function commit() {
   git('commit', '-q', '--no-verify', '-m', 'state')
+
   return git('rev-parse', 'HEAD')
 }
 
@@ -55,8 +56,10 @@ afterEach(() => {
 
 it('accepts a justified exception and reports a new or repeated concealment', () => {
   expect(reviewConcealments([finding], [allowed], [allowed])).toEqual([])
+
   const message =
     'web/panel.css:3 .hint conceals UI with opacity: 0. Remove it at its source.'
+
   expect(reviewConcealments([finding], [], null)).toEqual([message])
   expect(reviewConcealments([finding, finding], [allowed], null)).toEqual([
     message,
@@ -65,10 +68,12 @@ it('accepts a justified exception and reports a new or repeated concealment', ()
 
 it('requires a reason, removes unused exceptions and refuses additions', () => {
   const label = 'web/panel.css .hint opacity: 0'
+
   for (const reason of [undefined, ' '])
     expect(reviewConcealments([finding], [{ ...hint, reason }], null)).toEqual([
       `${label}: explain this exception.`,
     ])
+
   expect(reviewConcealments([], [allowed], null)).toEqual([
     `${label}: remove this unused exception.`,
   ])
@@ -80,22 +85,30 @@ it('requires a reason, removes unused exceptions and refuses additions', () => {
 it('compares the tracked stylesheets with the exceptions of the base commit', () => {
   save('web/panel.css', '.hint { color: red }')
   save('docs/sample.css', '.sample { opacity: 0 }')
+
   const withoutList = commit()
+
   save('web/panel.css', '.hint { opacity: 0 }')
   save(exceptionsPath, JSON.stringify([allowed]))
+
   expect(inspectConcealments(root, withoutList)).toEqual([])
+
   const withList = commit()
+
   for (const base of [undefined, '0'.repeat(40), withList])
     expect(inspectConcealments(root, base)).toEqual([])
 
   save('src/card.css', '.card { opacity: 0 }')
+
   const card = {
     file: 'src/card.css',
     scope: '.card',
     declaration: 'opacity: 0',
     reason: 'Convenient.',
   }
+
   save(exceptionsPath, JSON.stringify([allowed, card]))
+
   expect(inspectConcealments(root, withList)).toEqual([
     'src/card.css .card opacity: 0: the exception list may only shrink.',
   ])
@@ -112,7 +125,9 @@ it('follows variables between scripts and stylesheets', () => {
   save('scripts/build.mjs', "export const theme = { opacity: '0' }")
   save(exceptionsPath, '[]')
   commit()
+
   const advice = 'Remove it at its source.'
+
   expect(inspectConcealments(root)).toEqual([
     `src/theme.jsx:1 theme conceals UI with opacity: 0. ${advice}`,
     `web/panel.css:1 .hint conceals UI with opacity: var(--fade). ${advice}`,
@@ -127,16 +142,23 @@ it('registers script exceptions once, when the base could not read scripts', () 
     declaration: 'opacity: 0',
     reason: 'Native field under its drawing.',
   }
+
   save(exceptionsPath, '[]')
+
   const withoutScanner = commit()
+
   save('src/theme.jsx', "export const theme = { opacity: '0' }")
   save(exceptionsPath, JSON.stringify([theme]))
+
   expect(inspectConcealments(root, withoutScanner)).toEqual([])
 
   save('tests/quality/script-concealment.mjs', '')
   save(exceptionsPath, '[]')
+
   const withScanner = commit()
+
   save(exceptionsPath, JSON.stringify([theme]))
+
   expect(inspectConcealments(root, withScanner)).toEqual([
     'src/theme.jsx theme opacity: 0: the exception list may only shrink.',
   ])
@@ -147,14 +169,19 @@ it.each([
   [['web/panel.css: problem'], 1],
 ])('turns %j into exit code %s', async (problems, exitCode) => {
   vi.resetModules()
+
   const inspect = vi.fn(() => problems)
+
   vi.doMock('./concealment-review.mjs', () => ({
     inspectConcealments: inspect,
   }))
+
   const written = vi
     .spyOn(process.stderr, 'write')
     .mockImplementation(() => true)
+
   await import('./check-concealment.mjs')
+
   expect(inspect).toHaveBeenCalledOnce()
   expect(written.mock.calls).toEqual(
     problems.map((problem) => [`${problem}\n`]),

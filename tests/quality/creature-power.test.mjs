@@ -16,6 +16,7 @@ describe('creatureCombatTraits, attackDefenseFactor, and moraleActionFactor', ()
     expect(moraleActionFactor('invalid')).toBe(1);
 
     const basic = creatureCombatTraits({});
+
     expect(basic.flags.shooter).toBe(false);
     expect(basic.moraleEnabled).toBe(true);
     expect(basic.meleeAttacks).toBe(1);
@@ -35,6 +36,7 @@ describe('creatureCombatTraits, attackDefenseFactor, and moraleActionFactor', ()
         },
       },
     });
+
     expect(custom.flags.flying).toBe(true);
     expect(custom.flags.shooter).toBe(true);
     expect(custom.undead).toBe(true);
@@ -82,6 +84,7 @@ describe('scoreCreatureStack', () => {
         ],
       },
     });
+
     expect(shooter.total).toBeGreaterThan(0);
     expect(shooter.magicRoundDamage).toBeGreaterThan(0);
     expect(shooter.tags).toEqual(expect.arrayContaining(['shooter', 'noRetaliation', 'allAdjacent', 'multiAttack', 'attackSpell']));
@@ -115,6 +118,7 @@ describe('scoreCreatureStack casters and morale-immune units', () => {
         ],
       },
     });
+
     expect(caster.castsPerTurn).toBeCloseTo(2 / 3);
     expect(caster.magicRoundDamage).toBeGreaterThan(0);
     expect(caster.effectsMultiplier).toBe(1);
@@ -130,6 +134,7 @@ describe('scoreCreatureStack casters and morale-immune units', () => {
       nativeFlags: {undead: true},
       combatTraits: {abilities: []},
     });
+
     expect(undead.total).toBeGreaterThan(0);
 
     const unlimitedShooter = scoreCreatureStack({
@@ -141,6 +146,7 @@ describe('scoreCreatureStack casters and morale-immune units', () => {
       health: 10,
       combatTraits: {abilities: [{type: 'NO_MELEE_PENALTY'}]},
     });
+
     expect(unlimitedShooter.attacksPerTurn).toBe(1);
     expect(unlimitedShooter.conditional).toBe(false);
   });

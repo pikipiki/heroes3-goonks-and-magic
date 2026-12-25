@@ -6,6 +6,7 @@ const filename = 'web/controls.css';
 test('preserves a historical rule when other declarations change', () => {
   const before = '@layer controls { .panel { display: none; } }';
   const after = '@layer controls { .panel { display: none; color: red; } .other { display: grid; } }';
+
   expect(additionalHiddenDeclarations(before, after, filename)).toEqual([]);
 });
 
@@ -17,6 +18,7 @@ test('reports new hidden declarations across responsive conditions', () => {
     .hero-controls { content-visibility: hidden; }
   }`;
   const findings = additionalHiddenDeclarations(previous, current, filename);
+
   expect(findings.map(({property}) => property)).toEqual([
     'display: none', 'visibility: hidden', 'content-visibility: hidden',
   ]);
@@ -28,6 +30,7 @@ test('reports new hidden declarations across responsive conditions', () => {
 
 test('rejects adding a second copy of an existing hide rule', () => {
   const before = '.hero-slot { display: none; }';
+
   expect(additionalHiddenDeclarations(before, before + before, filename)).toHaveLength(1);
 });
 
@@ -40,6 +43,7 @@ test('accepts a hiding rule whose selectors only shrink', () => {
   const after = `.hint { display: none; }
   #app[data-mode="a,b"][data-mode=town] > :is(.brand) { display: none; }
   #app[data-mode="a,b"]:is([data-mode=map], [data-mode=town]) > .tools { display: none; }`;
+
   expect(additionalHiddenDeclarations(before, after, filename)).toEqual([]);
 });
 
@@ -51,5 +55,6 @@ test.each([
   ['a repeated rule', '.menu, .hint { display: none; } .menu, .hint { display: none; }'],
 ])('reports %s next to an existing hiding rule', (_label, after) => {
   const before = '.menu, .hint { display: none; }';
+
   expect(additionalHiddenDeclarations(before, after, filename)).toHaveLength(1);
 });

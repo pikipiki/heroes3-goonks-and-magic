@@ -13,6 +13,7 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 
 const root = resolve(import.meta.dirname, '../..')
 const sources = join(root, 'src/browser')
+
 const readBattles = (name) =>
   JSON.parse(
     readFileSync(
@@ -20,6 +21,7 @@ const readBattles = (name) =>
       'utf8',
     ),
   )
+
 const recorded = readBattles('native-battle')
 const recordedStates = [
   ...recorded.states,
@@ -61,18 +63,22 @@ const declarations = readdirSync(sources, { recursive: true })
 const served = declarations.filter((name) =>
   existsSync(join(root, 'web', `${name}.mjs`)),
 )
+
 const loadServed = (name) => import(join(root, 'web', `${name}.mjs`))
 
 async function catalogueSamples() {
   const samples = {}
+
   for (const [name, exports] of Object.entries(catalogues)) {
     const data = await loadServed(name)
+
     for (const [index, key] of exports.entries())
       samples[`${name.replace('/', '-')}-${index}`] =
         `import type * as declared from '${sources}/${name}.mjs'
 export const sample: typeof declared.${key} = ${JSON.stringify(data[key])}
 `
   }
+
   return samples
 }
 
@@ -84,6 +90,7 @@ export const bounds: readonly SpriteBounds[] = ${JSON.stringify(recorded.bounds)
 `
 
 const samplePath = (name) => join(folder, `${name}.mts`)
+
 const diagnosticsOf = (name) =>
   typescript
     .getPreEmitDiagnostics(program, program.getSourceFile(samplePath(name)))
@@ -97,6 +104,7 @@ function declaredFields(module, type) {
   const symbol = checker
     .getExportsOfModule(checker.getSymbolAtLocation(file))
     .find(({ name }) => name === type)
+
   return checker
     .getPropertiesOfType(checker.getDeclaredTypeOfSymbol(symbol))
     .map(({ name }) => name)
@@ -104,6 +112,7 @@ function declaredFields(module, type) {
 
 function runtimeKind(type) {
   if (type.getCallSignatures().length) return 'function'
+
   return type.flags & typescript.TypeFlags.StringLike ? 'string' : 'object'
 }
 
@@ -112,14 +121,18 @@ let samples
 beforeAll(async () => {
   folder = mkdtempSync(join(tmpdir(), 'browser-declarations-'))
   samples = await catalogueSamples()
+
   const files = { ...samples, engine: engineSample, ...invalidSamples }
+
   for (const [name, source] of Object.entries(files))
     writeFileSync(samplePath(name), source)
+
   const { options } = typescript.getParsedCommandLineOfConfigFile(
     join(root, 'tsconfig.browser.json'),
     {},
     { ...typescript.sys, onUnRecoverableConfigFileDiagnostic: vi.fn() },
   )
+
   program = typescript.createProgram(
     [
       ...Object.keys(files).map(samplePath),
@@ -133,6 +146,7 @@ afterAll(() => rmSync(folder, { recursive: true, force: true }))
 
 it('declares only values that the served modules export', async () => {
   const checker = program.getTypeChecker()
+
   for (const name of served) {
     const module = await loadServed(name)
     const file = program.getSourceFile(join(sources, `${name}.d.mts`))
@@ -146,7 +160,9 @@ it('declares only values that the served modules export', async () => {
             : symbol,
       }))
       .filter(({ value }) => value.flags & typescript.SymbolFlags.Value)
+
     expect(values.length).toBeGreaterThan(0)
+
     for (const { name: exported, value } of values)
       expect(typeof module[exported], `${name} ${exported}`).toBe(
         runtimeKind(checker.getTypeOfSymbolAtLocation(value, file)),
@@ -177,6 +193,7 @@ it('declares only battle fields that the native engine publishes', () => {
       .filter((field) => !records.some((record) => field in record))
       .map((field) => `${type}.${field}`),
   )
+
   expect(missing).toEqual([
     'BattleState.selectedSpellId',
     'BattleUnit.attackLosses',

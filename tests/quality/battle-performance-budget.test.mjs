@@ -6,6 +6,7 @@ import {
 
 it('summarises frame intervals against the battle budget', () => {
   const frames = [...Array(18).fill(16), 60, 140]
+
   expect(frameStatistics(frames)).toEqual({
     frameCount: 20,
     slowFrames: 2,

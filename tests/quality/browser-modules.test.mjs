@@ -53,6 +53,7 @@ it('serves each typed source at its former address', () => {
   expect(isBrowserSource('src/browser/town/names.mts')).toBe(true)
   expect(servedModule('src/scripts/pages.mts')).toBe('scripts/pages.mjs')
   expect(isBrowserSource('src/scripts/pages.mts')).toBe(true)
+
   for (const path of [
     'src/browser/names.d.mts',
     'src/ui/names.mts',
@@ -69,6 +70,7 @@ import { size } from './size.mjs'
 export const width = (hero: Hero): number => size(hero)
 `
   const emitted = await emitBrowserModule(source)
+
   expect(emitted).toBe(
     "import { size } from './size.mjs'\nexport const width = (hero) => size(hero)\n",
   )
@@ -80,6 +82,7 @@ it('reports outdated and missing modules without writing them', async () => {
     join(root, 'src/browser/town/names.mts'),
     'export const names: readonly string[] = []\n',
   )
+
   expect(await main(['--check'], output)).toBe(1)
   expect(output.error.mock.calls).toEqual([
     ['web/double.mjs does not match its TypeScript source.'],
@@ -110,6 +113,7 @@ it('checks the repository when executed directly', async () => {
   process.argv = [process.execPath, toolPath, '--check']
   vi.resetModules()
   await import('./browser-modules.mjs')
+
   expect(process.exitCode).toBe(0)
 })
 
@@ -122,14 +126,17 @@ const typeConfig = (family) =>
 
 it.each(['browser', 'scripts'])('type checks every %s source', (family) => {
   const { options, fileNames } = typeConfig(family)
+
   expect(options).toMatchObject({
     strict: true,
     noUncheckedIndexedAccess: true,
     exactOptionalPropertyTypes: true,
   })
+
   const sources = browserSources(projectRoot).filter((source) =>
     source.startsWith(`src/${family}/`),
   )
+
   expect(sources).not.toHaveLength(0)
   expect(fileNames).toEqual(
     expect.arrayContaining(sources.map((source) => join(projectRoot, source))),
@@ -139,7 +146,9 @@ it.each(['browser', 'scripts'])('type checks every %s source', (family) => {
 it('refuses invalid calls between typed modules', () => {
   const config = typeConfig('browser')
   const probe = join(root, 'src/browser/probe.mts')
+
   const pilot = (name) => join(projectRoot, 'src/browser', `${name}.mjs`)
+
   writeFileSync(
     probe,
     `import { bulkTransferSummary } from '${pilot('army-transfer')}'
@@ -151,11 +160,13 @@ export const size: number = assertRuntimeManifest({}, '', '').wasm
 export const { count } = bulkTransferSummary(null, null)
 `,
   )
+
   const program = typescript.createProgram([probe], config.options)
   const lines = typescript
     .getPreEmitDiagnostics(program)
     .map(
       ({ file, start }) => file.getLineAndCharacterOfPosition(start).line + 1,
     )
+
   expect(lines).toEqual([4, 5, 6])
 })

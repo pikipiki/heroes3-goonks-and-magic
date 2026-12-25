@@ -16,8 +16,10 @@ const hall = vi.hoisted(() => {
       return Promise.resolve()
     }
   }
+
   return { current: null }
 })
+
 vi.mock('../../web/recruitment-families.mjs', () => ({
   createRecruitmentHall: () => hall.current,
 }))
@@ -75,12 +77,16 @@ it.each([
     const { presentation, panel } = mountPresentation(
       createCreaturePresentation,
     )
+
     presentation.update({
       mode: 'creature',
       creatureUnit: { ...veteran, inCombat },
     })
+
     const sheet = within(panel)
+
     await userEvent.click(sheet.getByRole('tab', { name: 'Troop experience' }))
+
     expect(sheet.getByRole('slider')).toBeTruthy()
     expect(sheet.queryAllByText('7/10')).toHaveLength(shown)
   },
@@ -88,12 +94,15 @@ it.each([
 
 it('starts a new picture when the previous one was emptied', () => {
   const { presentation, panel } = mountPresentation(createCreaturePresentation)
+
   const picture = () => within(panel).getByLabelText(/^Animated/u)
+
   presentation.update({ mode: 'creature', creatureUnit: pikeman })
   picture().width = 0
   presentation.update({
     mode: 'creature',
     creatureUnit: { ...pikeman, count: 13 },
   })
+
   expect(picture().width).toBe(300)
 })

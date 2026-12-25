@@ -7,6 +7,7 @@ const markup = vi.hoisted(() => vi.fn())
 const writing = vi.hoisted(() => vi.fn())
 const structure = vi.hoisted(() => vi.fn())
 const javascript = vi.hoisted(() => vi.fn())
+
 vi.mock('./browser-signals.mjs', () => ({ reportBrowserSignals: signals }))
 vi.mock('./page-scripts.mjs', () => ({ reportPageScripts: scripts }))
 vi.mock('./hard-coded-values.mjs', () => ({ reportHardCodedValues: values }))
@@ -70,11 +71,13 @@ it.each([
     structure,
     javascript,
   ]
+
   reports.forEach((report, index) => report.mockReturnValue(results[index]))
 
   await import('./check-browser-signals.mjs')
 
   expect(process.exitCode).toBe(expected)
+
   for (const report of reports)
     expect(report).toHaveBeenCalledExactlyOnceWith(process.argv, base)
 })

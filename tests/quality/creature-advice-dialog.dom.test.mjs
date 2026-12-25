@@ -11,11 +11,13 @@ const origShowModal = HTMLDialogElement.prototype.showModal
 const origClose = HTMLDialogElement.prototype.close
 
 const user = userEvent.setup()
+
 const dragAcross = (dialog, start, end) =>
   user.pointer([
     { keys: '[MouseLeft>]', target: dialog, coords: start },
     { keys: '[/MouseLeft]', target: dialog, coords: end },
   ])
+
 const inside = { clientX: 50, clientY: 50 }
 const outside = { clientX: 200, clientY: 200 }
 
@@ -40,6 +42,7 @@ afterEach(() => {
 
 it('renders creature advice triggers and handles select action in French', async () => {
   installDialogPolyfill()
+
   const unit = { name: 'Angel & <1>', count: 4 }
   const advice = {
     verdict: 'recommended',
@@ -68,6 +71,7 @@ it('renders creature advice triggers and handles select action in French', async
       { kind: 'info', text: 'Flyer' },
     ],
   }
+
   expect(adviceTriggerMarkup({ unit, advice, extraClass: 'big' })).toContain(
     'exchange-advice-trigger big',
   )
@@ -76,7 +80,9 @@ it('renders creature advice triggers and handles select action in French', async
   )
 
   const container = document.createElement('div')
+
   document.body.append(container)
+
   const onSelect = vi.fn()
   const dialog = openCreatureAdviceDialog({
     container,
@@ -87,25 +93,35 @@ it('renders creature advice triggers and handles select action in French', async
     select: { label: 'Pick', onSelect },
   })
   const controls = within(dialog)
+
   expect(controls.getAllByRole('button', { name: 'Fermer' })).toHaveLength(1)
+
   const pick = within(controls.getByRole('contentinfo')).getByRole('button', {
     name: 'Pick',
   })
+
   await user.click(controls.getByRole('heading', { level: 1 }))
+
   const extraBtn = document.createElement('button')
+
   dialog.append(extraBtn)
   await user.click(extraBtn)
+
   expect(dialog.isConnected).toBe(true)
   expect(onSelect).not.toHaveBeenCalled()
+
   await user.click(pick)
+
   expect(dialog.isConnected).toBe(false)
   expect(onSelect).toHaveBeenCalledTimes(1)
 })
 
 it('dismisses creature advice dialogs across verdicts, locales and outside clicks', async () => {
   installDialogPolyfill()
+
   const unit = { name: 'Angel & <1>', count: 4 }
   const container = document.createElement('div')
+
   document.body.append(container)
 
   const dlgNeutralFr = openCreatureAdviceDialog({
@@ -127,6 +143,7 @@ it('dismisses creature advice dialogs across verdicts, locales and outside click
     },
     fr: true,
   })
+
   dlgNeutralFr.close()
 
   const dlgNeutralEn = openCreatureAdviceDialog({
@@ -141,25 +158,34 @@ it('dismisses creature advice dialogs across verdicts, locales and outside click
     },
     fr: false,
   })
+
   expect(within(dlgNeutralEn).queryByRole('contentinfo')).toBeNull()
+
   const [close, ...others] = within(dlgNeutralEn).getAllByRole('button')
+
   expect(others).toEqual([])
   expect(close.getAttribute('aria-label')).toBe('Close')
+
   await user.click(close)
+
   expect(screen.queryByRole('dialog', { hidden: true })).toBeNull()
 })
 
 it('dismisses creature advice dialogs on outside pointer clicks and replaces prior dialogs', async () => {
   installDialogPolyfill()
+
   const unit = { name: 'Angel & <1>', count: 4 }
   const container = document.createElement('div')
+
   document.body.append(container)
+
   const dlgAvoid = openCreatureAdviceDialog({
     container,
     unit,
     advice: { verdict: 'avoid', action: 'add', headline: 'Weak' },
     fr: true,
   })
+
   dlgAvoid.getBoundingClientRect = () => ({
     left: 10,
     right: 110,
@@ -167,8 +193,11 @@ it('dismisses creature advice dialogs on outside pointer clicks and replaces pri
     bottom: 110,
   })
   await dragAcross(dlgAvoid, inside, outside)
+
   expect(dlgAvoid.isConnected).toBe(true)
+
   await dragAcross(dlgAvoid, { clientX: 0, clientY: 0 }, outside)
+
   expect(dlgAvoid.isConnected).toBe(false)
 
   const dlgAvoidEn = openCreatureAdviceDialog({
@@ -193,8 +222,10 @@ it('dismisses creature advice dialogs on outside pointer clicks and replaces pri
     },
     fr: false,
   })
+
   expect(dlgAvoidEn.isConnected).toBe(false)
   expect(dlgRecEn.isConnected).toBe(true)
+
   dlgRecEn.close()
 })
 
@@ -204,8 +235,11 @@ it.each([
   ['swap', 'À remplacer', 'Replace'],
 ])('names the compared stack for the action %s', (action, french, english) => {
   installDialogPolyfill()
+
   const container = document.createElement('div')
+
   document.body.append(container)
+
   const unit = { name: 'Angel', count: 4 }
   const advice = {
     verdict: 'neutral',
@@ -214,6 +248,7 @@ it.each([
     targetUnit: { name: 'Pikeman', count: 1 },
     comparison: [],
   }
+
   for (const [isFrench, role] of [
     [true, french],
     [false, english],
@@ -224,7 +259,9 @@ it.each([
       advice,
       fr: isFrench,
     })
+
     expect(within(dialog).getByText(role)).toBeTruthy()
+
     dialog.close()
   }
 })

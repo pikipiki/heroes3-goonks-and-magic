@@ -7,17 +7,21 @@ afterEach(() => {
 
 const memoryStorage = () => {
   const values = new Map()
+
   return {
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value),
   }
 }
+
 const digest = async (bytes) => Array.from(bytes).join('-')
+
 const okResponse = (bytes) => ({
   ok: true,
   status: 206,
   arrayBuffer: async () => Uint8Array.from(bytes).buffer,
 })
+
 const memoryDisk = (write = async () => {}) => ({
   list: vi.fn(async () => ({})),
   write: vi.fn(write),
@@ -40,6 +44,7 @@ it('checkpoints every 64 empty files with a single worker', async () => {
     concurrency: 0,
     onProgress: (event) => progress.push(event.percent),
   })
+
   expect(result).toEqual({ downloaded: 0, reused: 0, files: 64 })
   expect(opfs.write).toHaveBeenCalledTimes(64)
   expect(opfs.flush).toHaveBeenCalledTimes(3)
@@ -73,6 +78,7 @@ it('stops other downloads after a failed write', async () => {
       },
     ],
   }
+
   await expect(
     syncAssets({
       manifest,
@@ -95,6 +101,7 @@ it('stops other downloads after a failed write', async () => {
 
 it('reports progress on its own while a download waits', async () => {
   vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+
   let release
   const waiting = new Promise((resolve) => {
     release = resolve
@@ -117,11 +124,17 @@ it('reports progress on its own while a download waits', async () => {
     digest,
     onProgress: progress,
   })
+
   await vi.waitFor(() => expect(progress).toHaveBeenCalled())
+
   const before = progress.mock.calls.length
+
   vi.advanceTimersByTime(250)
+
   expect(progress.mock.calls.length).toBe(before + 1)
+
   release(okResponse([5, 6]))
+
   await expect(sync).resolves.toMatchObject({ downloaded: 2 })
 })
 
@@ -136,7 +149,9 @@ const plainFile = (name, extra = {}) => ({
 
 it('installs everything again after an unreadable index', async () => {
   const storage = memoryStorage()
+
   storage.setItem('heroes-goonk.asset-index.v1', '3')
+
   const result = await syncAssets({
     manifest: { files: [plainFile('one')] },
     opfs: memoryDisk(),
@@ -144,6 +159,7 @@ it('installs everything again after an unreadable index', async () => {
     fetcher: async () => okResponse([1, 2]),
     digest,
   })
+
   expect(result).toEqual({ downloaded: 2, reused: 0, files: 1 })
 })
 
@@ -162,6 +178,7 @@ it('names a file that has no address', async () => {
 it('keeps the first failure when several downloads fail', async () => {
   const files = ['one', 'two', 'three'].map((name) => plainFile(name))
   const fetcher = vi.fn(async (url) => ({ ok: false, status: url.length }))
+
   await expect(
     syncAssets({
       manifest: { files },

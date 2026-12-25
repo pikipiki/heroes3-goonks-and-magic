@@ -57,14 +57,22 @@ it('checks device detection, failure flags, quota and storage formatting helpers
       throw new Error('err')
     },
   }
+
   expect(isStorageFailed()).toBe(false)
+
   markStorageFailed()
+
   expect(isStorageFailed()).toBe(true)
+
   localStorage.clear()
+
   expect(isStorageFailed()).toBe(true)
+
   clearStorageFailed()
+
   expect(isStorageFailed()).toBe(false)
   expect(isStorageFailed(throwing, throwing)).toBe(false)
+
   markStorageFailed(throwing, throwing)
   clearStorageFailed(throwing, throwing)
 
@@ -96,6 +104,7 @@ it('checks device detection, failure flags, quota and storage formatting helpers
   expect(hasStorageQuota({ quota: 200 }, 100, 150)).toBe(false)
 
   localeSession.language = 'fr'
+
   expect(formatStorage(NaN)).toBe('Indisponible')
   expect(formatStorage(NaN, 'en')).toBe('Unavailable')
   expect(formatStorage(2048, 'fr')).toContain('Ko')
@@ -122,6 +131,7 @@ it('summarizes, removes game data and cleans offline shell caches', async () => 
     'other/x.bin': { length: 20 },
     'other/empty.bin': {},
   })
+
   expect(summary).toEqual({
     gameBytes: 100,
     saveBytes: 50,
@@ -142,6 +152,7 @@ it('summarizes, removes game data and cleans offline shell caches', async () => 
   }
   const storage = { removeItem: vi.fn() }
   const removed = await removeGameData({ opfs, storage })
+
   expect(removed).toEqual({ removedBytes: 100, count: 2 })
   expect(unlinked).toEqual(['Data/a.lod', 'Data/b.lod'])
   expect(storage.removeItem).toHaveBeenCalledWith(ASSET_INDEX)
@@ -153,6 +164,7 @@ it('summarizes, removes game data and cleans offline shell caches', async () => 
   }
   const unregistered = vi.fn(async () => true)
   const scope = new URL('https://example.test/app/')
+
   expect(await offlineShellCaches({ cacheStorage, scope })).toEqual([
     'heroes-goonk-shell:/app/:v1',
   ])
@@ -190,6 +202,7 @@ it('acquires shared storage locks, handles BFCache reload and maintenance locks'
       if (opts.mode === 'exclusive') {
         return Promise.resolve(callback(opts.available === false ? null : {}))
       }
+
       return callback({}).then(() => {
         releasePending = true
       })
@@ -202,6 +215,7 @@ it('acquires shared storage locks, handles BFCache reload and maintenance locks'
     localStorage: {
       getItem: () => {
         if (stored === 'THROW') throw new Error('blocked')
+
         return stored
       },
     },
@@ -210,13 +224,16 @@ it('acquires shared storage locks, handles BFCache reload and maintenance locks'
       listeners[name] = callback
     },
   }
+
   expect(await holdGameStorage({ locks, target })).toBe(true)
+
   listeners.pagehide()
   listeners.pagehide()
   stored = '{"a":2}'
   listeners.pageshow({ persisted: false })
   listeners.pageshow({ persisted: true })
   await Promise.resolve()
+
   expect(reload).toHaveBeenCalledTimes(1)
   expect(releasePending).toBe(true)
 
@@ -226,6 +243,7 @@ it('acquires shared storage locks, handles BFCache reload and maintenance locks'
   await Promise.resolve()
 
   const failingLocks = { request: () => Promise.reject(new Error('denied')) }
+
   expect(await holdGameStorage({ locks: failingLocks, target })).toBe(false)
 
   await expect(withStorageMaintenance(null, vi.fn())).rejects.toThrow(
@@ -247,12 +265,15 @@ it('acquires shared storage locks, handles BFCache reload and maintenance locks'
 
 it('counts every file when the installed index cannot be read', () => {
   const manifest = { files: [{ path: 'Data/a', size: 7 }] }
+
   const indexed = (index) => ({ getItem: () => index })
+
   const blocked = {
     getItem: () => {
       throw new Error('blocked')
     },
   }
+
   expect(missingManifestBytes(manifest, blocked)).toBe(7)
   expect(missingManifestBytes(manifest, indexed('5'))).toBe(7)
   expect(missingManifestBytes({ files: [] }, indexed('null'))).toBe(0)

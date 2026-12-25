@@ -2046,3 +2046,7 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Reste à faire :** les pages des parties en ligne (`hosted-*.mts`) restent un écran à part, encore en HTML, affiché dans le menu. Plusieurs parcours manuels, que la CI ne lance pas, cherchent encore les anciens attributs du menu : `storage-e2e`, `autocombat-views-native-e2e`, `battle-loss-settings-e2e`, `mobile-settings-icons-e2e`, `modal-inventory-e2e`, `rotation-targets-e2e` et `goonk-max-projectiles-native-e2e`.
 
 - **Réunion du menu et des guildes :** `MenuSelect` utilise maintenant la liste commune `SelectField`.
+
+## Lignes vides des anciens tests, 25 décembre
+
+- **Partie 1 :** 94 fichiers, de `advanced-classes-details.test.mjs` à `game-storage.dom.test.mjs`. Seules des lignes vides sont ajoutées.

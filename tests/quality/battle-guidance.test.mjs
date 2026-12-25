@@ -49,6 +49,7 @@ it('computes battleGuidance across tactics, ranged/melee targets, spells and ben
       { hex: 11, reachable: true, x: 140, y: 100 },
     ],
   })
+
   expect(tactics.ready).toBe(true)
   expect(tactics.label).toBe('À placer')
   expect(tactics.cells).toHaveLength(1)
@@ -70,6 +71,7 @@ it('computes battleGuidance across tactics, ranged/melee targets, spells and ben
       { hex: 2, x: 100, y: 100 },
     ],
   })
+
   expect(combat.shotTargets).toHaveLength(1)
   expect(combat.meleeTargets).toHaveLength(1)
   expect(combat.beneficialTargets).toHaveLength(1)
@@ -86,6 +88,7 @@ it('computes battleGuidance across tactics, ranged/melee targets, spells and ben
     ],
     battleCells: [],
   })
+
   expect(abilityHealer.beneficialTargets).toHaveLength(1)
 
   const spellState = battleGuidance({
@@ -103,6 +106,7 @@ it('computes battleGuidance across tactics, ranged/melee targets, spells and ben
       { hex: 2, x: 200, y: 100, spellTarget: false },
     ],
   })
+
   expect(spellState.spellTargets).toHaveLength(1)
   expect(spellState.invalidSpellTargets).toHaveLength(1)
 })
@@ -114,6 +118,7 @@ it('paints active creature, shot/melee/spell markers and selected tile variants 
   paintActiveCreature(ctx, { ready: false, actor: null }, layout)
   paintActiveCreature(ctx, { ready: true, actor: { x: -200, y: -200 } }, layout)
   paintActiveCreature(ctx, { ready: true, actor: { x: 200, y: 200 } }, layout)
+
   expect(ctx.ellipse).toHaveBeenCalledTimes(1)
 
   paintShotTargets(ctx, [], layout)
@@ -149,6 +154,7 @@ it('paints active creature, shot/melee/spell markers and selected tile variants 
 
   paintSelectedTile(ctx, null, layout, { mode: 'battle' })
   paintSelectedTile(ctx, { x: 100, y: 100 }, layout, { mode: 'map' })
+
   const state = {
     mode: 'battle',
     canAct: true,
@@ -163,6 +169,7 @@ it('paints active creature, shot/melee/spell markers and selected tile variants 
     ],
     battleCells: [],
   }
+
   paintSelectedTile(ctx, { x: 400, y: 200 }, layout, state, true)
   paintSelectedTile(ctx, { x: 200, y: 100 }, layout, state, false)
   paintSelectedTile(ctx, { x: 150, y: 200 }, layout, state, false)
@@ -177,12 +184,14 @@ it('paints active creature, shot/melee/spell markers and selected tile variants 
     },
     false,
   )
+
   expect(ctx.setLineDash).toHaveBeenCalled()
   expect(ctx.arc).toHaveBeenCalled()
 })
 
 it('guides a battle whose units and cells are not published yet', () => {
   const guidance = battleGuidance({ mode: 'battle', activeStack: 1 })
+
   expect(guidance).toMatchObject({
     actor: undefined,
     ready: false,
@@ -190,8 +199,11 @@ it('guides a battle whose units and cells are not published yet', () => {
     invalidSpellTargets: [],
     beneficialTargets: [],
   })
+
   const ctx = makeMockCtx()
   const layout = { dx: 0, dy: 0, x: 0, y: 0, scale: 1 }
+
   paintSelectedTile(ctx, { x: 10, y: 10 }, layout, { mode: 'battle' }, true)
+
   expect(ctx.save).toHaveBeenCalled()
 })

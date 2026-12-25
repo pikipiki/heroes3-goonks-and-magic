@@ -40,11 +40,13 @@ afterEach(() => {
 })
 
 const mount = () => mountPresentation(createCreaturePresentation)
+
 const creatureState = (creatureUnit, extra = {}) => ({
   mode: 'creature',
   creatureUnit,
   ...extra,
 })
+
 const title = (view) => within(view.panel).getByRole('heading', { level: 2 })
 
 it.each([
@@ -52,21 +54,31 @@ it.each([
   ['en', 123456],
 ])('counts a troop without upgrades in %s', (language, count) => {
   localeSession.language = language
+
   const view = mount()
+
   view.presentation.update(creatureState({ ...pikeman, count }))
+
   expect(title(view).textContent).toBe(`Pikeman <A> × ${count}`)
+
   view.presentation.update(creatureState({ ...pikeman, count: count + 1 }))
+
   expect(title(view).textContent).toBe(`Pikeman <A> × ${count + 1}`)
 })
 
 it('keeps the name alone when there is no troop or upgrades repeat it', () => {
   const view = mount()
+
   view.presentation.update(creatureState({ ...pikeman, count: 0 }))
+
   expect(title(view).textContent).toBe('Pikeman <A>')
+
   const upgrade = { id: 2, name: 'Halberdier', cost: [], affordable: true }
+
   view.presentation.update(
     creatureState(pikeman, { creatureUpgrades: [upgrade] }),
   )
+
   expect(title(view).textContent).toBe('Pikeman <A>')
   expect(within(view.panel).getByText('Halberdier × 12')).toBeTruthy()
 })

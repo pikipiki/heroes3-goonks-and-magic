@@ -8,6 +8,7 @@ it('tracks battle camera focus across idle, manual, move, melee, ranged, spell a
   let now = 100
   const director = createBattleDirector({ clock: () => now })
   const defaultDirector = createBattleDirector()
+
   expect(defaultDirector.frame({ mode: 'map' }).points).toEqual([])
 
   expect(director.frame({ mode: 'map' }).focus).toEqual({ x: 400, y: 277 })
@@ -40,32 +41,41 @@ it('tracks battle camera focus across idle, manual, move, melee, ranged, spell a
   ).toBe('À jouer · Créature active')
 
   director.explore({ x: 50, y: 60 })
+
   expect(director.frame(baseState)).toMatchObject({
     manual: true,
     label: 'Exploration manuelle',
     points: [],
   })
+
   director.follow()
 
   const movePreview = director.frame(baseState, { x: 200, y: 200 })
+
   expect(movePreview.kind).toBe('move')
   expect(movePreview.label).toBe('Destination préparée')
 
   const meleePreview = director.frame(baseState, { x: 132, y: 100 })
+
   expect(meleePreview.kind).toBe('attack')
   expect(meleePreview.isRanged).toBe(false)
   expect(meleePreview.label).toBe('Attaque · Imp')
 
   const rangedPreview = director.frame(baseState, { x: 300, y: 100 })
+
   expect(rangedPreview.isRanged).toBe(true)
   expect(rangedPreview.label).toBe('Tir · Gog')
 
   director.confirm(baseState, { x: 200, y: 200 })
+
   expect(director.frame(baseState).kind).toBe('move')
+
   now = 6000
+
   expect(director.frame(baseState).kind).toBeUndefined()
 
   director.confirm(baseState, { x: 200, y: 200 })
+
   expect(director.frame({ ...baseState, activeStack: 2 }).kind).toBeUndefined()
 })
 
@@ -100,6 +110,7 @@ it('handles native live battle camera spells, moves and ranged actions', () => {
       ],
     },
   })
+
   expect(spellLive.label).toBe('Meteor · 2 cibles')
 
   const spellSingle = director.frame(
@@ -115,6 +126,7 @@ it('handles native live battle camera spells, moves and ranged actions', () => {
     },
     { x: 220, y: 220 },
   )
+
   expect(spellSingle.label).toBe('Sort · Cible du sort')
 
   const nativeMoveNoStack = director.frame({
@@ -126,6 +138,7 @@ it('handles native live battle camera spells, moves and ranged actions', () => {
       actor: { x: 100, y: 100 },
     },
   })
+
   expect(nativeMoveNoStack.label).toBe('Déplacement en cours')
 
   const rangedNoTarget = director.frame({
@@ -138,6 +151,7 @@ it('handles native live battle camera spells, moves and ranged actions', () => {
       actor: { x: 100, y: 100 },
     },
   })
+
   expect(rangedNoTarget.label).toBe('Tir · Cible')
 })
 
@@ -160,6 +174,7 @@ it('paints battle move paths, spell hexes, markers and handles clipped coordinat
   const layout = { x: 0, y: 0, dx: 0, dy: 0, w: 400, h: 300, scale: 1 }
 
   paintBattleAction(ctx, null, layout)
+
   expect(ctx.save).not.toHaveBeenCalled()
 
   paintBattleAction(
@@ -176,6 +191,7 @@ it('paints battle move paths, spell hexes, markers and handles clipped coordinat
     },
     layout,
   )
+
   expect(ctx.fillText).toHaveBeenCalled()
 
   paintBattleAction(
@@ -217,20 +233,26 @@ it('paints battle move paths, spell hexes, markers and handles clipped coordinat
 it('frames a battle without units around the default centre', () => {
   const director = createBattleDirector({ clock: () => 0 })
   const empty = director.frame({ mode: 'battle' }, { x: 120, y: 90 })
+
   expect(empty.focus).toEqual({ x: 400, y: 249 })
+
   const native = director.frame({
     mode: 'battle',
     battleUnits: [],
     battleCamera: { sequence: 1, kind: 'attack', actor: { stackId: 4 } },
   })
+
   expect(native.focus).toEqual({ x: 400, y: 249 })
+
   createBattleDirector().confirm({ mode: 'battle' }, { x: 1, y: 1 })
 })
 
 it('paints a spell without targets nor destination as an empty action', () => {
   const ctx = { save: vi.fn(), restore: vi.fn(), beginPath: vi.fn() }
   const layout = { x: 0, y: 0, w: 800, h: 555, dx: 0, dy: 0, scale: 1 }
+
   paintBattleAction(ctx, { kind: 'spell' }, layout)
+
   expect(ctx.save).toHaveBeenCalledOnce()
   expect(ctx.beginPath).not.toHaveBeenCalled()
   expect(ctx.restore).toHaveBeenCalledOnce()

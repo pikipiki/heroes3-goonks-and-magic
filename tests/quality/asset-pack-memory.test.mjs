@@ -25,12 +25,15 @@ const packedFile = (index) => ({
 
 function watchPack() {
   const packs = []
+
   vi.spyOn(Uint8Array.prototype, 'slice').mockImplementation(function (
     ...range
   ) {
     if (this.length === packSize) packs.push(new WeakRef(this))
+
     return nativeSlice.apply(this, range)
   })
+
   return packs
 }
 
@@ -56,11 +59,15 @@ it('forgets a pack once its last file has been read', async () => {
     fetcher: async (url) =>
       url === '/last' ? lastAnswer : new Response(new Uint8Array(packSize)),
   })
+
   await vi.waitFor(() => expect(packs).toHaveLength(3))
   Uint8Array.prototype.slice.mockClear()
   await freeMemory()
+
   expect(packs.filter((pack) => pack.deref())).toEqual([])
+
   answerLast(new Response(new Uint8Array(1)))
+
   await expect(finished).resolves.toEqual({
     downloaded: 31,
     reused: 0,

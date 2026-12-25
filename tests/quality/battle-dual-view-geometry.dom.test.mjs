@@ -8,19 +8,26 @@ import {
 
 it('fits the detail camera at native scale or zooms out to frame both units', () => {
   const plain = fitBattleDetail(390, 300, { x: 400, y: 300 })
+
   expect(plain.scale).toBe(1)
   expect(plain.w).toBeCloseTo(390)
+
   const single = fitBattleDetail(390, 300, null, [{ x: 100, y: 100 }])
+
   expect(single.scale).toBe(1)
+
   const framed = fitBattleDetail(390, 300, { x: 400, y: 200 }, [
     { x: 100, y: 200 },
     { x: 700, y: 260 },
     { x: Number.NaN, y: 0 },
   ])
+
   expect(framed.scale).toBeLessThan(1)
   expect(framed.x).toBeLessThanOrEqual(40)
   expect(framed.x + framed.w).toBeGreaterThanOrEqual(760)
+
   const wide = fitBattleDetail(1600, 1110, null)
+
   expect(wide.scale).toBe(2)
 })
 
@@ -30,15 +37,20 @@ it('honours a scale override without cropping and keeps a panned camera on both 
     { x: 420, y: 330 },
   ]
   const zoomed = fitBattleDetail(390, 300, { x: 0, y: 0 }, points, 5)
+
   expect(zoomed.scale).toBe(1)
   expect(zoomed.x).toBeLessThanOrEqual(240)
   expect(zoomed.x + zoomed.w).toBeGreaterThanOrEqual(480)
+
   const tiny = fitBattleDetail(390, 300, { x: 800, y: 555 }, points, 0.01)
+
   expect(tiny.scale).toBeCloseTo(Math.min(390 / 800, 300 / 555))
+
   const right = fitBattleDetail(200, 150, { x: 0, y: 0 }, [
     { x: 700, y: 500 },
     { x: 720, y: 520 },
   ])
+
   expect(right.x + right.w).toBeGreaterThanOrEqual(780)
   expect(right.y + right.h).toBeGreaterThanOrEqual(544)
 })
@@ -59,6 +71,7 @@ it('picks the nearest creature sprite within reach', () => {
     { id: 2, x: 110, y: 160 },
     { id: 3, x: 500, y: 300 },
   ]
+
   expect(overviewCreature(null, units, 1)).toBeNull()
   expect(overviewCreature({ x: 101, y: 101 }, units, 1)?.id).toBe(1)
   expect(overviewCreature({ x: 300, y: 300 }, units, 1)).toBeNull()

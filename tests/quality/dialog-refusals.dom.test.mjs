@@ -26,12 +26,19 @@ afterEach(() => {
 it('closes the shipyard without building a boat', async () => {
   const { command, dialog, panel } = mountDialog(createDialogPresentation)
   const offer = { title: 'Shipyard', lines: ['1000 Gold'], cancel: true }
+
   dialog.update(messageState(offer, { dialogKind: 'shipyard' }))
+
   const player = playerControls(panel)
+
   expect(player.button('Build boat').disabled).toBe(false)
+
   await player.press('← Back')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(refuse)
+
   dialog.update({ mode: 'map' })
+
   expect(screen.queryByText('1000 Gold')).toBeNull()
 })
 
@@ -43,16 +50,25 @@ it.each([
   const { command, dialog, panel } = mountDialog(createDialogPresentation)
   const question = { queryId: 12, lines: ['A question'], cancel: true }
   const asked = messageState(question, { dialogKind: kind })
+
   dialog.update(asked)
+
   const player = playerControls(panel)
+
   await player.press(decline)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(refuse)
 
   dialog.update(asked)
+
   expect(player.button(accept).disabled).toBe(true)
+
   await player.press(accept)
+
   expect(command).toHaveBeenCalledTimes(1)
+
   dialog.update(messageState({ lines: ['The next message'] }))
+
   expect(player.button('✓ Confirm').disabled).toBe(false)
   expect(player.findButton(decline)).toBeNull()
 })

@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const checkout = vi.hoisted(() => ({ repository: '', git: undefined }))
+
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
@@ -23,8 +24,10 @@ const { countSignals, reportBrowserSignals, signalBaseline, signalProblems } =
 const dispatching = 'tests/quality/dispatching.mjs'
 const quiet = 'tests/quality/quiet.mjs'
 const base = 'a'.repeat(40)
+
 const writeReference = (counts) =>
   writeFileSync(checkout.repository + signalBaseline, JSON.stringify(counts))
+
 const readReference = () =>
   JSON.parse(readFileSync(checkout.repository + signalBaseline, 'utf8'))
 
@@ -68,6 +71,7 @@ it.each([
 
 it('leaves direct events in DOM tests to the lint rule', () => {
   const source = `import { failImage } from ${signals}; failImage(icon); icon.dispatchEvent(load)`
+
   expect(countSignals(source, 'tests/quality/sample.dom.test.mjs')).toBe(1)
 })
 
@@ -95,24 +99,31 @@ it('blocks additions, unrecorded reductions and a raised reference', () => {
 
 it('reports a new signal and accepts the recorded count', () => {
   writeReference({})
+
   expect(reportBrowserSignals([], undefined)).toBe(1)
   expect(console.error).toHaveBeenCalledExactlyOnceWith(
     `${dispatching}: 1 browser signals, 0 allowed`,
   )
+
   writeReference({ [dispatching]: 1 })
+
   expect(reportBrowserSignals([], '0'.repeat(40))).toBe(0)
   expect(reportBrowserSignals([], base)).toBe(0)
 })
 
 it('compares the reference with the previous revision', () => {
   writeReference({ [dispatching]: 1 })
+
   const listFiles = checkout.git
+
   checkout.git = ([action, target]) => {
     if (action === 'show') return '{}'
+
     return action === 'ls-tree' && target === '--name-only'
       ? signalBaseline
       : listFiles([action])
   }
+
   expect(reportBrowserSignals([], base)).toBe(1)
   expect(console.error).toHaveBeenCalledExactlyOnceWith(
     `${dispatching}: the reference may only decrease`,
@@ -121,10 +132,13 @@ it('compares the reference with the previous revision', () => {
 
 it('lowers the reference on request but never raises it', () => {
   writeReference({ [dispatching]: 3, [quiet]: 2 })
+
   expect(reportBrowserSignals([], undefined)).toBe(1)
   expect(reportBrowserSignals(['--prune-suppressions'], undefined)).toBe(0)
   expect(readReference()).toEqual({ [dispatching]: 1 })
+
   writeReference({})
+
   expect(reportBrowserSignals(['--prune-suppressions'], undefined)).toBe(1)
   expect(readReference()).toEqual({})
 })

@@ -21,6 +21,7 @@ afterEach(() => {
 
 it('removes the skill chooser in the tree and remounts it on return', async () => {
   const view = mountDialog(createDialogPresentation)
+
   view.dialog.update({
     mode: 'dialog',
     dialogKind: 'commander',
@@ -48,31 +49,40 @@ it('removes the skill chooser in the tree and remounts it on return', async () =
       commanderTree: { abilities: [], skills: [], masterRank: 4, maxRank: 5 },
     },
   })
+
   const user = userEvent.setup()
   const screen = within(view.root)
   const choiceName = 'Commander skill'
   let before
+
   for (let cycle = 0; cycle < 3; cycle++) {
     const chooser = screen.getByRole('combobox', { name: choiceName })
+
     expect(chooser).not.toBe(before)
+
     before = chooser
     await user.click(
       screen.getByRole('button', { name: 'Specialization tree', exact: true }),
     )
+
     expect(screen.queryAllByLabelText(choiceName)).toHaveLength(0)
     expect(
       screen.getByRole('region', { name: 'Commander specialization tree' }),
     ).toBeTruthy()
+
     await user.click(screen.getByRole('button', { name: 'Back', exact: true }))
+
     expect(
       screen.queryByRole('region', { name: 'Commander specialization tree' }),
     ).toBeNull()
   }
+
   expect(view.command).not.toHaveBeenCalled()
 })
 
 it('keeps the scroll position of the tree when the engine updates the commander', async () => {
   const view = mountDialog(createDialogPresentation)
+
   const state = (health) => ({
     mode: 'dialog',
     dialogKind: 'commander',
@@ -85,28 +95,36 @@ it('keeps the scroll position of the tree when the engine updates the commander'
       commanderTree: { abilities: [], skills: [], masterRank: 4, maxRank: 5 },
     },
   })
+
   const screen = within(view.root)
+
   const tree = () =>
     screen.getByRole('region', { name: 'Commander specialization tree' })
+
   view.dialog.update(state(30))
   await userEvent.click(
     screen.getByRole('button', { name: 'Specialization tree', exact: true }),
   )
+
   const drawn = tree()
+
   drawn.scrollTop = 40
   view.dialog.update(state(31))
+
   expect(tree()).not.toBe(drawn)
   expect(tree().scrollTop).toBe(40)
 })
 
 it('shows the description of the skill that the player chooses', async () => {
   const view = mountDialog(createDialogPresentation)
+
   const skill = (label, skillId) => ({
     label,
     description: `More ${label}`,
     inspectable: true,
     skillId,
   })
+
   view.dialog.update({
     mode: 'dialog',
     dialogKind: 'commander',
@@ -117,9 +135,13 @@ it('shows the description of the skill that the player chooses', async () => {
       choices: [skill('Attack', 0), skill('Defense', 1)],
     },
   })
+
   const screen = within(view.root)
+
   expect(screen.getByText('More Attack')).toBeTruthy()
+
   await chooseOption(await materialField('Commander skill'), 'Defense')
+
   expect(await screen.findByText('More Defense')).toBeTruthy()
   expect(screen.queryByText('More Attack')).toBeNull()
 })
