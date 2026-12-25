@@ -6191,6 +6191,33 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/HostedJoinForm/HostedJoinForm.fixture.ts": {
+    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx ; src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project react, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedJoinForm/HostedJoinForm.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedJoinForm/useHostedJoinForm.ts": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
