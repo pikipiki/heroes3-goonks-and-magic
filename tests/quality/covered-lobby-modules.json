@@ -1,5 +1,6 @@
 [
   "web/campaign-setup-markup.mjs",
+  "web/engine/progression-schema.mjs",
   "web/engine/spellbook-schema.mjs",
   "web/engine/weekly-recruits-schema.mjs",
   "web/hosted-alerts.mjs",
@@ -38,6 +39,7 @@
   "web/online-room-markup.mjs",
   "web/online-scenario-list.mjs",
   "web/picture-library.mjs",
+  "web/progression-session.mjs",
   "web/random-map-draft.mjs",
   "web/scenario-filter-fields.mjs",
   "web/scenario-matching.mjs",

@@ -1941,6 +1941,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/progression-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/progression-choices.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/saved-games-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/saved-games.dom.test.mts",
@@ -2741,13 +2747,13 @@
   },
   "src/browser/progression-choices.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/progression-choices.dom.test.mjs",
+    "evidence": "tests/quality/progression-choices.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/progression-page.mts": {
+  "src/browser/progression-session.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/progression-choices.dom.test.mjs",
+    "evidence": "tests/quality/progression-session.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3979,6 +3985,28 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/progression/ProgressionOffers/ProgressionOffers.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/progression/ProgressionOffers/ProgressionOffers.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ProgressionPage/ProgressionPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/progression/ProgressionRules/ProgressionRules.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/progression/ProgressionRules/ProgressionRules.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ProgressionPage/ProgressionPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/recruitment/RecruitLine/RecruitLine.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
@@ -4558,6 +4586,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/progression/ProgressionContainer/ProgressionContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ProgressionPage/ProgressionPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/recruitment/WeeklyRecruitsContainer/WeeklyRecruitsContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
@@ -4794,6 +4828,17 @@
   "src/pages/MarketPage/MarketPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/ProgressionPage/ProgressionPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/ProgressionPage/ProgressionPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ProgressionPage/ProgressionPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5173,6 +5218,17 @@
   "src/utils/marketView.ts": {
     "control": "vitest",
     "evidence": "src/utils/marketView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/progressionView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/progressionView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/progressionView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7274,7 +7330,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/progression-choices.dom.test.mjs": {
+  "tests/quality/progression-choices.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/progression-fixtures.mts": {
+    "evidence": "tests/quality/progression-session.dom.test.mts (import); tests/quality/progression-choices.dom.test.mts (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/progression-session.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9313,6 +9379,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/progression-schema.mjs": {
+    "evidence": "src/browser/engine/progression-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/saved-games-schema.mjs": {
     "evidence": "src/browser/engine/saved-games-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9983,8 +10054,8 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/progression-page.mjs": {
-    "evidence": "src/browser/progression-page.mts (pnpm --dir tests/quality run build:browser)",
+  "web/progression-session.mjs": {
+    "evidence": "src/browser/progression-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

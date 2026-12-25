@@ -165,7 +165,6 @@ export const coveredModules = [
   'web/online-scene-actions.mjs',
   'web/press-target.mjs',
   'web/progression-choices.mjs',
-  'web/progression-page.mjs',
   'web/recovery-progress.mjs',
   'web/recovery-saves.mjs',
   'web/recovery-session.mjs',

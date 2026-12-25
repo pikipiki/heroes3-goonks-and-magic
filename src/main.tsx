@@ -7,6 +7,7 @@ import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
+import { ProgressionPage } from './pages/ProgressionPage/ProgressionPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { SpellbookPage } from './pages/SpellbookPage/SpellbookPage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
@@ -22,6 +23,7 @@ import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
+import type { ProgressionServices } from './browser/progression-choices.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
@@ -104,4 +106,11 @@ export function showSpellbook(
   services: SpellbookServices,
 ): void {
   renderScreen(host, <SpellbookPage services={services} />)
+}
+
+export function showProgression(
+  host: Element,
+  services: ProgressionServices,
+): void {
+  renderScreen(host, <ProgressionPage services={services} />)
 }

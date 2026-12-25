@@ -2166,3 +2166,11 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Rendu :** 480 images comparées dans six tailles et deux langues. Seules des captures instables sous WebKit diffèrent, et l’ancien livre comparé à lui-même diffère sur les mêmes états.
 - **Améliorations voulues :** le focus reste sur le sort ou le filtre choisi, et la liste des écoles suit la langue tout de suite.
 - **Défauts anciens gardés :** certains noms de sorts restent en anglais. `spellbook-menu-e2e` échoue déjà sous WebKit sur ce Mac.
+
+## Progression en React, 25 décembre
+
+- **Règles du choix :** `progression-session` porte la famille, le choix en attente et l’envoi des ordres 98, 99 et 100. L’état reçu est vérifié par `progression-schema`, comparé au C++.
+- **Écran :** la tour, la boutique de bannières et la carrière du commandant sont en entier en React TypeScript et MUI. `progression-page` disparaît. `advanced-classes-details` rend des textes et non plus du HTML pour la carrière.
+- **Ordres :** l’ancien et le nouvel écran ont reçu les mêmes actions tirées au hasard, sous Chromium et WebKit, avec des réponses tardives, des refus, des doubles appuis et des changements de langue. Les ordres envoyés sont identiques.
+- **Rendu :** 13 états comparés dans six tailles et deux langues. Chromium est identique au pixel près. Sous WebKit, seuls changent le survol du dernier bouton touché et une ouverture de panneau encore en cours.
+- **Amélioration voulue :** un changement de langue garde le focus et la position de lecture.

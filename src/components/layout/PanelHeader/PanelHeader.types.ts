@@ -3,5 +3,6 @@ export interface PanelHeaderProps {
   readonly titleId: string
   readonly closeLabel: string
   readonly closeDisabled?: boolean
+  readonly closeAttributes?: Readonly<Record<`data-${string}`, string>>
   readonly onClose: () => void
 }

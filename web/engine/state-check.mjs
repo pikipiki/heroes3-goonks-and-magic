@@ -6,6 +6,7 @@ import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { marketSchema } from './market-schema.mjs'
+import { progressionSchema } from './progression-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { spellbookSchema } from './spellbook-schema.mjs'
@@ -68,4 +69,7 @@ export function readWeeklyRecruits(state) {
 }
 export function readSpellbook(state) {
   return readScreen(spellbookSchema, state)
+}
+export function readProgression(state) {
+  return readScreen(progressionSchema, state)
 }

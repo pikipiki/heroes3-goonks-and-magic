@@ -5398,7 +5398,7 @@
       "count": 5
     },
     "playwright/no-raw-locators": {
-      "count": 20
+      "count": 17
     }
   },
   "work/browser-tests/goonk-sound-e2e.mjs": {

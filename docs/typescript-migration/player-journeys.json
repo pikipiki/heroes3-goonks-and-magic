@@ -2375,15 +2375,15 @@
       "area": "Héros et armées",
       "code": [
         "web/progression-choices.mjs",
-        "web/progression-page.mjs",
+        "web/progression-session.mjs",
         "web/commander-tree.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/progression-choices.dom.test.mjs",
-            "test": "renders progression choices, handles families, selection, confirm, cancel and artifact icons"
+            "file": "tests/quality/progression-choices.dom.test.mts",
+            "test": "sends the family, the improvement, the purchase and the departure"
           },
           {
             "job": "vitest",
@@ -2396,8 +2396,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/progression-choices.dom.test.mjs",
-            "test": "handles invalid family selection and focused select in progression choices"
+            "file": "tests/quality/progression-choices.dom.test.mts",
+            "test": "keeps the last question when the engine sends something else"
           }
         ]
       },
@@ -2405,8 +2405,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/progression-choices.dom.test.mjs",
-            "test": "renders progression choices, handles families, selection, confirm, cancel and artifact icons"
+            "file": "tests/quality/progression-choices.dom.test.mts",
+            "test": "sends the family, the improvement, the purchase and the departure"
           }
         ]
       },

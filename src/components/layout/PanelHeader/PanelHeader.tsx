@@ -12,6 +12,7 @@ export function PanelHeader({
   titleId,
   closeLabel,
   closeDisabled = false,
+  closeAttributes = {},
   onClose,
 }: PanelHeaderProps): ReactNode {
   return (
@@ -32,6 +33,7 @@ export function PanelHeader({
         aria-label={closeLabel}
         disabled={closeDisabled}
         onClick={onClose}
+        {...closeAttributes}
       >
         <Box component="span" aria-hidden>
           ✕

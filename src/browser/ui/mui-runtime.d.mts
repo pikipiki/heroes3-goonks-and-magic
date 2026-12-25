@@ -7,6 +7,7 @@ import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
 import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
+import type { ProgressionServices } from '../progression-choices.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { SpellbookServices } from '../spellbook.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
@@ -141,4 +142,8 @@ export declare function showWeeklyRecruits(
 export declare function showSpellbook(
   host: Element,
   services: SpellbookServices,
+): void
+export declare function showProgression(
+  host: Element,
+  services: ProgressionServices,
 ): void

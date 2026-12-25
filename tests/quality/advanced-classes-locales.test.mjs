@@ -3,7 +3,6 @@ import { expect, it } from 'vitest'
 import {
   artifactPieceName,
   careerChoiceName,
-  commanderCareerCopy,
 } from '../../web/advanced-classes-locales.mjs'
 
 const content = new URL('../../mod/tum-era/content/', import.meta.url)
@@ -18,10 +17,15 @@ it.each([
 ])('matches the native %s career and artefact labels', (language, french) => {
   const careers = read(`translation/tum-era-ui-${language}.json`)
 
-  expect(commanderCareerCopy(french)).toEqual({
-    title: careers[prefix + 'title'],
-    prompt: careers[prefix + 'choose'],
-  })
+  const messages = JSON.parse(
+    readFileSync(
+      new URL(`../../src/i18n/${french ? 'fr' : 'en'}.json`, import.meta.url),
+      'utf8',
+    ),
+  )
+
+  expect(messages['progression.career']).toBe(careers[prefix + 'title'])
+  expect(messages['progression.careerPrompt']).toBe(careers[prefix + 'choose'])
 
   for (const [key, name] of Object.entries(careers)) {
     const role = Number(key.slice(prefix.length))

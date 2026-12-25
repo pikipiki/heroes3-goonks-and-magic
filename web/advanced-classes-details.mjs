@@ -8,6 +8,7 @@ import {
 } from './advanced-classes-names.mjs'
 import { required } from './required-value.mjs'
 import { escapeUI } from './ui/primitives.mjs'
+const EFFECT_SEPARATOR = ' · '
 function namedEffect({ key, amount }, language, commander = false) {
   const french = language === 1
   if (key === 'extraCast' && amount === 100)
@@ -71,19 +72,15 @@ function setCard(set, language) {
 export function artifactSetsMarkup(sets, french) {
   return `<div class="artifact-set-list">${sets.map((set) => setCard(set, french ? 1 : 0)).join('')}</div>`
 }
-export function careerEffectsMarkup(career, french) {
-  if (!career) return ''
+export function careerEffects({ role, stats = [], growth = [] }, french) {
   const language = french ? 1 : 0
-  const modifiers = (career.stats ?? []).map((effect) =>
-    namedEffect(effect, language, true),
-  )
-  const growing = career.growth
-    ?.map((key) => required(statNames[key], `growing stat ${key}`)[language])
-    .join(', ')
-  const unique = roleEffects[String(career.role)]?.[language]
-  return `<span class="career-effects">
-   <span>${french ? 'Profil de départ' : 'Starting profile'} · ${escapeUI(modifiers.join(' · '))}</span>
-   ${growing ? `<span>${french ? 'Progresse avec les éliminations' : 'Improves with kills'} · ${escapeUI(growing)}</span>` : ''}
-   ${unique ? `<span>${escapeUI(unique)}</span>` : ''}
-  </span>`
+  return {
+    modifiers: stats
+      .map((effect) => namedEffect(effect, language, true))
+      .join(EFFECT_SEPARATOR),
+    growing: growth
+      .map((key) => required(statNames[key], `growing stat ${key}`)[language])
+      .join(', '),
+    unique: roleEffects[String(role)]?.[language] ?? '',
+  }
 }

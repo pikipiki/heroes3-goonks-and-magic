@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import {
   artifactSetsMarkup,
-  careerEffectsMarkup,
+  careerEffects,
 } from '../../web/advanced-classes-details.mjs'
 
 const pieces = [
@@ -71,12 +71,11 @@ it.each([
   },
 )
 
-it('only shows growth and special rules for profiles that have them', () => {
-  expect(careerEffectsMarkup(undefined, true)).toBe('')
-
-  const defender = careerEffectsMarkup({ role: 3 }, false)
-
-  expect(defender).not.toContain('Improves')
+it('only describes growth and special rules for profiles that have them', () => {
+  expect(careerEffects({ role: 3 }, false)).toMatchObject({
+    modifiers: '',
+    growing: '',
+  })
 
   const mage = {
     role: 4,
@@ -88,11 +87,12 @@ it('only shows growth and special rules for profiles that have them', () => {
     ],
   }
 
-  expect(careerEffectsMarkup(mage, false)).toContain('Defense -15%')
+  expect(careerEffects(mage, false).modifiers).toContain('Defense -15%')
 
-  const french = careerEffectsMarkup(mage, true)
+  const { modifiers, growing, unique } = careerEffects(mage, true)
 
-  expect(french).toContain('Points de vitesse +1')
-  expect(french).toContain('Progresse avec les éliminations')
-  expect(french).toContain('+15 points')
+  expect(modifiers).toContain('Points de vitesse +1')
+  expect(growing).not.toBe('')
+  expect(unique).toContain('+15 points')
+  expect(careerEffects({ role: 99 }, true).unique).toBe('')
 })

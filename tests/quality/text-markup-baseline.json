@@ -32,8 +32,6 @@
   "src/browser/online-lobby-panel.mts": 3,
   "src/browser/online-login.mts": 2,
   "src/browser/online-scenario-list.mts": 1,
-  "src/browser/progression-choices.mts": 1,
-  "src/browser/progression-page.mts": 2,
   "src/browser/recruitment-batch.mts": 2,
   "src/browser/recruitment-families.mts": 1,
   "src/browser/recruitment-hall-detail.mts": 2,
