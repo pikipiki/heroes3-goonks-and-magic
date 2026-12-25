@@ -1,3 +1,4 @@
+import { readTroopDeployment } from './engine/state-check.mjs'
 import {createUIElement,renderMarkup} from './ui/material-components.mjs';
 import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage} from './locale-state.mjs';
@@ -147,5 +148,5 @@ export function createTroopDeployment({root,command}){
    mountDeploymentContent(panel);
   }
   node('return').checked=false;
-  open=true;paint();useModalBoundary(panel);},update(next){const updated=next.mode==='hero'&&next.turn?next.troopDeployment:null;if(!updated||open&&updated.heroId!==heroId){data=updated;close();return;}if(pending){if(updated.revision!==pending.revision){data=updated;close();}return;}data=updated;paint();},paint(){return open;}};
+  open=true;paint();useModalBoundary(panel);},update(next){const updated=next.mode==='hero'&&next.turn?readTroopDeployment(next.troopDeployment):null;if(!updated||open&&updated.heroId!==heroId){data=updated;close();return;}if(pending){if(updated.revision!==pending.revision){data=updated;close();}return;}data=updated;paint();},paint(){return open;}};
 }
