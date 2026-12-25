@@ -5,13 +5,9 @@ import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
 import type { ReactNode } from 'react'
-import type { MessageKey } from '../../../i18n/messages'
 import type { BattleResultContainerProps } from './BattleResultContainer.types'
 
-const LOSSES: readonly MessageKey[] = [
-  'battleResult.attackerLosses',
-  'battleResult.defenderLosses',
-]
+const ATTACKER = 0
 
 export function BattleResultContainer({
   state,
@@ -41,14 +37,18 @@ export function BattleResultContainer({
         <Box className="result-sides">
           {sides.map((side, place) => (
             <ResultSide
-              key={LOSSES[place]}
+              key={place}
               place={place}
               side={side}
               labels={{
                 outcome: translate(
                   side.winner ? 'battleResult.winner' : 'battleResult.loser',
                 ),
-                losses: translate(LOSSES[place] ?? 'battleResult.noLosses'),
+                losses: translate(
+                  place === ATTACKER
+                    ? 'battleResult.attackerLosses'
+                    : 'battleResult.defenderLosses',
+                ),
                 noLosses: translate('battleResult.noLosses'),
               }}
             />

@@ -2188,6 +2188,6 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 ## Résultat d'un combat en React, 25 décembre
 
 - **Delta :** victoire ou défaite, texte, portraits et pertes des deux camps passent dans `BattleResultPage`. Les données du moteur sont vérifiées avec Zod. `TitleHeader` sert aussi à la fenêtre de reprise.
-- **Tests :** 6 essais nouveaux ou adaptés, et trois histoires Storybook.
+- **Tests :** 9 essais nouveaux ou adaptés, et quatre histoires Storybook. Un essai couvre aussi un écran sans zone d’actions.
 - **Images :** 120 comparaisons avec l'ancien écran, toutes identiques, avec Chromium et WebKit.
 - **Prochaine action :** réunir ce lot avec la campagne, le recrutement et le livre de sorts.

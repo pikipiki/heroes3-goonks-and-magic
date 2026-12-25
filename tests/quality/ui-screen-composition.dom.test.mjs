@@ -287,3 +287,17 @@ it('wires controls, tabs, steppers, navigation docks, mithril placement and rail
 
   expect(prevented).toHaveBeenLastCalledWith(false)
 })
+
+it('adds an action area to a screen that has none', () => {
+  const lobby = document.createElement('section')
+
+  lobby.className = 'online-lobby'
+  lobby.innerHTML =
+    '<header><h2>Online</h2><button data-room-action="classic">Classic</button></header><div class="online-lobby-body"></div>'
+  document.body.append(lobby)
+  applyScreenComponents(lobby)
+
+  const actions = within(lobby).getByRole('contentinfo')
+
+  expect(within(actions).getByText('Classic')).toBeTruthy()
+})

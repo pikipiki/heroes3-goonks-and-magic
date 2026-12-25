@@ -144,4 +144,33 @@ describe('createBattleResult', () => {
 
     expect(() => view.paint(source)).toThrow('Missing native picture')
   })
+
+  it('waits for the new report to appear before it draws the portraits', async () => {
+    const { view, drawImage, elapse } = openResult()
+
+    view.update(resultState({ ...victory, sides: [] }))
+    view.update(resultState(victory))
+    elapse(80)
+    view.paint(source)
+
+    expect(drawImage).not.toHaveBeenCalled()
+
+    await screen.findByText('Victorious')
+    view.paint(source)
+
+    expect(drawImage).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the last report when the engine sends an incomplete one', () => {
+    const report = vi.fn()
+    const { view } = openResult()
+
+    vi.stubGlobal('reportError', report)
+    view.update(resultState(victory))
+    view.update(resultState({ won: true }))
+
+    expect(report).toHaveBeenCalled()
+    expect(text('heading', 'Victory')).toBe('Victory')
+    expect(screen.getByText('Glorious battle')).toBeTruthy()
+  })
 })
