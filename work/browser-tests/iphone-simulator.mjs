@@ -119,16 +119,39 @@ async function openLobby() {
 
   await until('Start adventure', async () => {
     const start = await shown(buttonNamed('Start adventure'))
-    if (start) return true
+    if (start) {
+      console.log(new Date().toISOString(), 'Start adventure visible', presses)
+      return true
+    }
     if (presses >= lobbyTapLimit || Date.now() < nextTap) return false
 
     const target = await shown(buttonNamed('New adventure'))
     if (!target) return false
 
     presses += 1
-    nextTap = Date.now() + lobbyTapInterval
-    await touch(target)
-    console.log('tapped New adventure, attempt', presses)
+    const startedAt = Date.now()
+    try {
+      await touch(target)
+      console.log('tapped New adventure, attempt', presses)
+    } finally {
+      const returnedAt = Date.now()
+      nextTap = returnedAt + lobbyTapInterval
+      const stamp = new Date(returnedAt).toISOString()
+      const fileStamp = stamp.replaceAll(':', '-')
+      console.log(
+        stamp,
+        'iPhone tap ended',
+        presses,
+        returnedAt - startedAt,
+        'ms',
+      )
+
+      try {
+        await picture(`new-adventure-${presses}-${fileStamp}`)
+      } catch (error) {
+        console.warn('Could not capture iPhone tap', presses, error.message)
+      }
+    }
 
     return false
   })
