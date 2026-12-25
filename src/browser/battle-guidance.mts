@@ -31,6 +31,7 @@ export interface BattleGuidance {
   readonly label: string
 }
 
+const NATIVE_SUPPORT_ACTION = /^(?:Heal$|Cast \S)/u
 const healerKeys = ['archangel', 'mastergenie', 'firstaidtent', 'ogremage']
 
 const position = (place: BattlePoint): string => place.x + ',' + place.y
@@ -51,11 +52,16 @@ function canSupport(state: BattleState): boolean {
 }
 
 function supportedAllies(
+  state: BattleState,
   units: readonly BattleUnit[],
   grid: readonly BattleCell[],
   actor: BattleUnit | null | undefined,
 ): BattleUnit[] {
   const nativeActions = grid.some((cell) => Object.hasOwn(cell, 'actionLabel'))
+
+  if (!nativeActions && !canSupport(state)) {
+    return []
+  }
 
   return units.filter(
     (unit) =>
@@ -65,7 +71,7 @@ function supportedAllies(
             (cell) =>
               cell.x === unit.x &&
               cell.y === unit.y &&
-              /^(Cast |Heal)/.test(cell.actionLabel || ''),
+              NATIVE_SUPPORT_ACTION.test(cell.actionLabel ?? ''),
           )
         : unit.stackId !== actor?.stackId),
   )
@@ -135,8 +141,9 @@ export function battleGuidance(state: BattleState): BattleGuidance {
         )
       : [],
     ...spellMarks(units, grid, capabilities.targeting),
-    beneficialTargets:
-      attacking && canSupport(state) ? supportedAllies(units, grid, actor) : [],
+    beneficialTargets: attacking
+      ? supportedAllies(state, units, grid, actor)
+      : [],
     label: capabilities.tactics ? 'À placer' : 'À jouer',
   }
 }
