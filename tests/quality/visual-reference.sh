@@ -1,5 +1,51 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [ "${1:-}" = --compare ]; then
+  shift
+  script="$1"
+  comparator="${script##*/}"
+  reference="$2"
+  shift 2
+  repository="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+  workspace="$(mktemp -d "${TMPDIR:-/tmp}/goonk-visual.XXXXXXXX")"
+  trap 'rm -rf -- "$workspace"' EXIT
+
+  project_web() {
+    local source="$1" destination="$2" generated="$1/generated/web"
+    mkdir -p "$destination"
+    cp -R "$source/web" "$destination/web"
+    if [ ! -d "$generated" ]; then return; fi
+
+    find "$generated" -type f -name '*.mjs' -print0 | while IFS= read -r -d '' module; do
+      relative="${module#"$generated/"}"
+      target="$destination/web/$relative"
+      if [ -e "$target" ] || [ -L "$target" ]; then continue; fi
+      mkdir -p "$(dirname "$target")"
+      cp "$module" "$target"
+    done
+  }
+
+  entry="$repository/$script"
+  if [ -d "$repository/generated/web" ] && [ "$comparator" != compare-temporary-boot.mjs ]; then
+    candidate="$workspace/candidate"
+    project_web "$repository" "$candidate"
+    ln -s "$repository/package.json" "$repository/node_modules" "$repository/work" "$candidate/"
+    mkdir -p "$candidate/tests/quality"
+    for dependency in "$repository"/tests/quality/*; do
+      if [ "$dependency" != "$entry" ]; then ln -s "$dependency" "$candidate/tests/quality/"; fi
+    done
+    cp "$entry" "$candidate/tests/quality/"
+    entry="$candidate/tests/quality/$comparator"
+  fi
+
+  if [ -d "$reference/generated/web" ]; then
+    project_web "$reference" "$workspace/reference"
+    reference="$workspace/reference"
+  fi
+
+  node "$entry" "$reference" "$@"
+  exit
+fi
 deployed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
 read -r reference_run reference_sha <<< "$deployed"
 test -n "$reference_sha"

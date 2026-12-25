@@ -4,7 +4,6 @@ import { createRequire } from 'node:module'
 import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
-import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import {
   assertInstallResult,
@@ -63,7 +62,7 @@ async function serveFixture(page, source) {
     const mimeTypes = { '.mjs': 'text/javascript', '.css': 'text/css' }
     try {
       return await route.fulfill({
-        path: findBrowserModuleFile(source, url.pathname.slice(1)),
+        path: resolve(source, '.' + url.pathname),
         contentType: mimeTypes[extname(url.pathname)],
       })
     } catch (error) {

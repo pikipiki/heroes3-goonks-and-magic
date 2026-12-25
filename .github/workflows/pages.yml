@@ -317,7 +317,7 @@ jobs:
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
+          bash tests/quality/visual-reference.sh --compare tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload army upgrade quote visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
@@ -516,7 +516,7 @@ jobs:
         timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
+          bash tests/quality/visual-reference.sh --compare tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
       - name: Upload session recovery visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

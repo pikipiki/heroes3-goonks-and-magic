@@ -5,7 +5,7 @@ output="$2"
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 for attempt in 1 2 3; do
-  if node tests/quality/compare-hosted-library.mjs "$reference" "$output" 2>&1 | tee "$log"; then
+  if bash tests/quality/visual-reference.sh --compare tests/quality/compare-hosted-library.mjs "$reference" "$output" 2>&1 | tee "$log"; then
     exit 0
   fi
   if ! grep -q 'Hosted library capture failed' "$log" ||

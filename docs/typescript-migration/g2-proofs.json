@@ -502,13 +502,15 @@
       "job": "Verify town-campaign",
       "step": "Compare army upgrade quote layouts",
       "suite": "army-quotes",
-      "comparator": "compare-army-upgrade-quotes"
+      "comparator": "compare-army-upgrade-quotes",
+      "sources": ["tests/quality/visual-reference.sh"]
     },
     "session-recovery": {
       "job": "Verify hosted",
       "step": "Compare session recovery layouts",
       "suite": "session-recovery",
-      "comparator": "compare-session-recovery"
+      "comparator": "compare-session-recovery",
+      "sources": ["tests/quality/visual-reference.sh"]
     },
     "packaged-game": {
       "job": "Verify packaged-game",
@@ -519,7 +521,8 @@
         "mod",
         "maps",
         "game-data",
-        "tests/quality/packaged-checks.sh"
+        "tests/quality/packaged-checks.sh",
+        "tests/quality/visual-reference.sh"
       ]
     },
     "temporary-boot": {
@@ -531,7 +534,8 @@
         "mod",
         "maps",
         "game-data",
-        "tests/quality/packaged-checks.sh"
+        "tests/quality/packaged-checks.sh",
+        "tests/quality/visual-reference.sh"
       ],
       "suite": "temporary-boot",
       "comparator": "compare-temporary-boot"
@@ -2898,7 +2902,6 @@
       "work/browser-tests/troop-management-screen-cases.mjs"
     ],
     "compare-army-upgrade-quotes": [
-      "scripts/browser-module-resolution.mts",
       "tests/quality/compare-army-upgrade-quotes.mjs",
       "tests/quality/storybook-pixels.mjs",
       "tests/quality/visual-changes.mjs",
@@ -2907,7 +2910,6 @@
       "work/browser-tests/stable-capture.mjs"
     ],
     "compare-session-recovery": [
-      "scripts/browser-module-resolution.mts",
       "tests/quality/compare-session-recovery.mjs",
       "tests/quality/storybook-pixels.mjs",
       "tests/quality/visual-changes.mjs",
@@ -2944,7 +2946,6 @@
       "work/browser-tests/troop-management-screen-cases.mjs"
     ],
     "compare-temporary-boot": [
-      "scripts/browser-module-resolution.mts",
       "tests/quality/boot-install-fixture.mjs",
       "tests/quality/compare-temporary-boot.mjs",
       "tests/quality/storybook-pixels.mjs",

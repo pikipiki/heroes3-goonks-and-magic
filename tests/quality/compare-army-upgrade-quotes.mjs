@@ -4,7 +4,6 @@ import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
-import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
@@ -105,9 +104,7 @@ async function serveFixture(page, source) {
       return route.fulfill({ contentType: 'text/html', body: fixture })
     if (!url.pathname.startsWith('/web/')) return route.abort()
     try {
-      const path = findBrowserModuleFile(source, url.pathname.slice(1))
-
-      return await route.fulfill({ path })
+      return await route.fulfill({ path: resolve(source, '.' + url.pathname) })
     } catch (error) {
       if (error.code !== 'ENOENT') throw error
       return route.fulfill({ status: 404 })

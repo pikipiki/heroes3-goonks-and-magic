@@ -4,7 +4,6 @@ import { createRequire } from 'node:module'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
-import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { matrixViewports } from '../../work/browser-tests/material-screen-cases.mjs'
 import { visualExitCode } from './visual-changes.mjs'
@@ -80,9 +79,7 @@ async function setup(page, source, language, phase) {
       return route.fulfill({ contentType: 'text/html', body: fixture })
     if (!url.pathname.startsWith('/web/')) return route.abort()
     try {
-      const path = findBrowserModuleFile(source, url.pathname.slice(1))
-
-      return await route.fulfill({ path })
+      return await route.fulfill({ path: resolve(source, '.' + url.pathname) })
     } catch (error) {
       if (error.code !== 'ENOENT') throw error
       return route.fulfill({ status: 404 })

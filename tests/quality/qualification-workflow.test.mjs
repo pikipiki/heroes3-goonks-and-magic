@@ -1,5 +1,16 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import { workflowJob } from './player-journeys-fixtures.mjs'
@@ -152,4 +163,56 @@ it('keeps the rights and the secrets of both workflows', () => {
   expect(qualification).not.toMatch(/secrets\.|: write|self-hosted/u)
   expect(pages).not.toMatch(/secrets\.|self-hosted/u)
   expect(pages.match(/: write$/gmu)).toEqual([': write', ': write'])
+})
+
+it('assembles both public web trees for a comparator without changing the source checkout', () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'goonk-compare-projection-'))
+  const candidate = join(fixture, 'candidate')
+  const reference = join(fixture, 'reference')
+  const comparator = 'tests/quality/compare-fixture.mjs'
+  const wrapper = 'tests/quality/visual-reference.sh'
+  const compiled = 'generated/web'
+  const manual = 'web'
+  const moduleName = 'screen.mjs'
+  const styleName = 'screen.css'
+  const comparatorSource = `import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+const candidate = resolve(import.meta.dirname, '../..')
+const [reference] = process.argv.slice(2)
+for (const project of [candidate, reference]) {
+  for (const name of ['screen.mjs', 'screen.css']) {
+    process.stdout.write(readFileSync(join(project, 'web', name), 'utf8'))
+  }
+}
+`
+
+  try {
+    mkdirSync(join(candidate, 'tests/quality'), { recursive: true })
+    copyFileSync(join(root, wrapper), join(candidate, wrapper))
+    writeFileSync(join(candidate, comparator), comparatorSource)
+
+    for (const [project, name] of [
+      [candidate, 'candidate'],
+      [reference, 'reference'],
+    ]) {
+      mkdirSync(join(project, compiled), { recursive: true })
+      mkdirSync(join(project, manual), { recursive: true })
+      writeFileSync(join(project, compiled, moduleName), name + ' module\n')
+      writeFileSync(join(project, manual, styleName), name + ' style\n')
+    }
+
+    const output = execFileSync(
+      'bash',
+      [join(candidate, wrapper), '--compare', comparator, reference],
+      { cwd: candidate, encoding: 'utf8' },
+    )
+
+    expect(output).toBe(
+      'candidate module\ncandidate style\nreference module\nreference style\n',
+    )
+    expect(existsSync(join(candidate, manual, moduleName))).toBe(false)
+    expect(existsSync(join(reference, manual, moduleName))).toBe(false)
+  } finally {
+    rmSync(fixture, { recursive: true, force: true })
+  }
 })

@@ -44,7 +44,7 @@ if [ "$list_only" = no ]; then start_server; fi
 RUNNER_TEMP="${RUNNER_TEMP:-}"
 TEMPORARY_BOOT_REFERENCE="${TEMPORARY_BOOT_REFERENCE:-}"
 GOONK_TEST_SITE_ROOT="${GOONK_TEST_SITE_ROOT:-}"
-run_check 3 "startup images" node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
+run_check 3 "startup images" bash tests/quality/visual-reference.sh --compare tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
 browser_check 3 "main menu launch in both browsers" menu-launch-e2e
 browser_check 2 "persistent installation and session recovery on chromium" session-recovery-e2e UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium"
 browser_check 2 "persistent installation and session recovery on webkit" session-recovery-e2e UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit"

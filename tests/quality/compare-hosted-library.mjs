@@ -4,7 +4,6 @@ import { createRequire } from 'node:module'
 import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
-import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
@@ -94,7 +93,7 @@ async function serveFixture(page, source, mobile) {
       return route.fulfill({ json: currentPresence })
     }
     if (!url.pathname.startsWith('/web/')) return route.abort()
-    const path = findBrowserModuleFile(source, url.pathname.slice(1))
+    const path = resolve(source, '.' + url.pathname)
     try {
       return await route.fulfill({
         path,

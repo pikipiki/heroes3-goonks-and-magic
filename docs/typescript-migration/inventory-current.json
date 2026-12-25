@@ -8267,6 +8267,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/coverage-inventory-100.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/coverage-inventory.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/package.json:14 (explicit path); classification evidence, execution proof separate",

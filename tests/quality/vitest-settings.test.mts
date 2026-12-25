@@ -9,6 +9,7 @@ import config, {
   findStoredWebModule,
   replaceImageTools,
   restoreWebModuleUrl,
+  transformRuntime,
 } from './vitest-settings.mts'
 
 const ROOT = resolve(import.meta.dirname, '../..')
@@ -79,6 +80,7 @@ it('replaces the image tools of the site builder only', () => {
     "import sharp from '../../tests/quality/vitest-sharp-stub.mjs';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mjs';\n"
 
   expect(replaceImageTools(code, `${BUILDER}?source`)).toBe(replaced)
+  expect(transformRuntime(code, `${BUILDER}?source`)).toBe(replaced)
   expect(replaceImageTools(code, '/fixture/other.mjs')).toBeNull()
 })
 
@@ -123,6 +125,7 @@ it('preserves the former URLs of relocated resources without changing strings', 
     'export const again = import.meta.url',
     "const icon = new URL('./h3-theme/icon.svg', import.meta.url)",
     'const dynamic = new URL(address, import.meta.url)',
+    "const absolute = new URL('/art/map.svg', import.meta.url)",
   ].join('\n')
   const expected = [
     "const text = 'import.meta.url'",
@@ -132,10 +135,13 @@ it('preserves the former URLs of relocated resources without changing strings', 
     'export const again = ' + restored,
     'const icon = new URL("../../web/h3-theme/icon.svg", import.meta.url)',
     'const dynamic = new URL(address, ' + restored + ')',
+    "const absolute = new URL('/art/map.svg', " + restored + ')',
   ].join('\n')
 
   expect(restoreWebModuleUrl(code, stored + '?fixture')).toBe(expected)
   expect(restoreWebModuleUrl(code, resolve(ROOT, 'web/screen.mjs'))).toBe(code)
   expect(restoreWebModuleUrl(code, '/fixture/screen.js')).toBe(code)
   expect(restoreWebModuleUrl('export {}', stored)).toBe('export {}')
+  expect(transformRuntime(code, stored + '?fixture')).toBe(expected)
+  expect(transformRuntime('export {}', stored)).toBeNull()
 })

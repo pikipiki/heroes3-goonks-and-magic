@@ -3,7 +3,13 @@ import nodeOs from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { inventoryErm } from '../../scripts/era-bridge/compatibility/erm-inventory.mjs'
-import { seedCompatibilityWorkspace } from './scripts-era-inventory-fixtures.mjs'
+import {
+  hashBytes,
+  seedCompatibilityWorkspace,
+} from './scripts-era-inventory-fixtures.mjs'
+
+const FRONTEND_REFERENCE = 'web/compatibility-fixture.mjs'
+const FRONTEND_SOURCE = 'export const fixture = true\n'
 
 function makeBindings(sourceRoot, overrides = {}) {
   const ermPath = 'Data/s/good-replacer.erm'
@@ -31,7 +37,7 @@ function makeBindings(sourceRoot, overrides = {}) {
     mechanisms: [
       {
         id: 'mech-1',
-        implementation: ['scripts/era-bridge/mech.mjs'],
+        implementation: ['scripts/era-bridge/mech.mjs', FRONTEND_REFERENCE],
         evidence: ['tests/mech.test.mjs'],
       },
     ],
@@ -48,6 +54,10 @@ async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
   tempDirs.push(baseDir)
 
   const { projectRoot, sourceRoot } = seedCompatibilityWorkspace(baseDir, opts)
+  const storedModule = path.join(projectRoot, 'generated', FRONTEND_REFERENCE)
+
+  nodeFs.mkdirSync(path.dirname(storedModule), { recursive: true })
+  nodeFs.writeFileSync(storedModule, FRONTEND_SOURCE)
 
   vi.doMock(
     '../../scripts/era-bridge/objects/production-resolvers.mjs',
@@ -122,6 +132,10 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
   it('builds complete compatibility inventories across full and minimal trees', async () => {
     const full = await runInventory(tempDirs, {})
 
+    expect(full.nativeMechanisms[0].implementation).toContainEqual({
+      file: FRONTEND_REFERENCE,
+      sha256: hashBytes(FRONTEND_SOURCE),
+    })
     expect(full.summary.sourcePlugins).toBe(1)
     expect(full.summary.acceptedOfflineReplacers).toBe(1)
     expect(full.summary.registeredBanks).toBe(1)

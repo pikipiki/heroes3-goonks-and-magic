@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -127,7 +128,11 @@ function staticAssetArgument(
     return undefined
   }
 
-  const [asset, base] = parent.arguments ?? []
+  const argumentsList = parent.arguments
+
+  assert(argumentsList, 'A URL containing import.meta.url has arguments')
+
+  const [asset, base] = argumentsList
   const isLiteral = asset !== undefined && typescript.isStringLiteral(asset)
 
   if (!isLiteral || base !== node) {
@@ -220,7 +225,10 @@ export function restoreWebModuleUrl(code: string, moduleId: string): string {
   return transformed
 }
 
-function transformRuntime(code: string, moduleId: string): string | null {
+export function transformRuntime(
+  code: string,
+  moduleId: string,
+): string | null {
   const imageTools = replaceImageTools(code, moduleId)
 
   if (imageTools !== null) {
