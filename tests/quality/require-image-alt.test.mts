@@ -1,38 +1,27 @@
 import { fileURLToPath } from 'node:url'
-import typescriptParser from '@typescript-eslint/parser'
-import { TSESLint } from '@typescript-eslint/utils'
 import { ESLint } from 'eslint'
 import { expect, it } from 'vitest'
-import { requireImageAlt } from './require-image-alt.mts'
+import configuration from './eslint.config.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ESLINT = new ESLint({
   cwd: ROOT,
-  overrideConfigFile: fileURLToPath(
-    new URL('./eslint.config.mjs', import.meta.url),
-  ),
+  overrideConfigFile: true,
+  overrideConfig: configuration,
 })
 const FILE = 'src/components/Scene/Scene.stories.tsx'
 const RULE = 'goonk/require-image-alt'
 const FROM_FACADE = "import { Box } from '../../ui/components.mjs'\n"
 
-const LINTER = new TSESLint.Linter({ cwd: ROOT })
-const CONFIGURATION: TSESLint.FlatConfig.ConfigArray = [
-  {
-    files: ['**/*.tsx'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    plugins: { goonk: { rules: { 'require-image-alt': requireImageAlt } } },
-    rules: { [RULE]: 'error' },
-  },
-]
+async function diagnostics(source: string): Promise<(string | null)[]> {
+  const results = await ESLINT.lintText(source, { filePath: FILE })
 
-function diagnostics(source: string): (string | null)[] {
-  const messages = LINTER.verify(source, CONFIGURATION, FILE)
+  expect(results).toHaveLength(1)
 
-  return messages.map(({ ruleId }) => ruleId)
+  const messages = results.flatMap(({ messages }) => messages)
+  const diagnosticRules = messages.map(({ ruleId }) => ruleId)
+
+  return diagnosticRules.filter((ruleId) => ruleId === RULE || ruleId === null)
 }
 
 it('registers the rule with the other UI checks', async () => {
@@ -47,6 +36,7 @@ it('registers the rule with the other UI checks', async () => {
 it.each([
   '<img src={picture} />',
   '<img aria-label="Map" />',
+  '<img data:kind="decorative" />',
   '<img {...pictureProps} />',
   '<img alt />',
   '<img alt={null} />',
@@ -57,9 +47,10 @@ it.each([
   FROM_FACADE + "<Box component={'img'} />",
   FROM_FACADE + '<Box component={`img`} />',
   'import Tile from "@mui/material/Box"; <Tile component="img" />',
+  'import { "Box" as Tile } from "@mui/material"; <Tile component="img" />',
   'import * as Material from "@mui/material"; <Material.Box component="img" />',
-])('requires alternate text for %s', (source) => {
-  const problems = diagnostics(source)
+])('requires alternate text for %s', async (source) => {
+  const problems = await diagnostics(source)
 
   expect(problems).toEqual([RULE])
 })
@@ -79,6 +70,10 @@ it.each([
   'import { Box } from "@mui/material"; function fixture(Box) { return <Box component="img" /> }',
   'import * as Material from "@mui/material"; <Material.Group.Box component="img" />',
   'import * as Material from "./unrelated"; <Material.Box component="img" />',
+  'import * as Material from "@mui/material"; <Material.Paper component="img" />',
+  'import * as Material from "@mui/material"; <Material component="img" />',
+  'import { Box } from "@mui/material"; <Box component={null} />',
+  'import Tile from "./unrelated"; <Tile component="img" />',
   'import type { Box } from "@mui/material"; <Box component="img" />',
   'import { type Box } from "@mui/material"; <Box component="img" />',
   'import { Paper as Box } from "@mui/material"; <Box component="img" />',
@@ -86,8 +81,11 @@ it.each([
   'import Material from "@mui/material"; <Material.Box component="img" />',
   '<other.Box component="img" />',
   '<img alt={`Map ${name}`} />',
-])('accepts explicit alternatives or a different element: %s', (source) => {
-  const problems = diagnostics(source)
+])(
+  'accepts explicit alternatives or a different element: %s',
+  async (source) => {
+    const problems = await diagnostics(source)
 
-  expect(problems).toEqual([])
-})
+    expect(problems).toEqual([])
+  },
+)

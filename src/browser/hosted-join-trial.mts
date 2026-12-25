@@ -3,6 +3,7 @@ import type { HostedLobby } from './hosted-lobby.mjs'
 import { isPoolToken, type SavedSeat } from './hosted-seats.mjs'
 
 export interface JoinOptions {
+  readonly code?: string
   readonly scenario?: string
   readonly remembered?: SavedSeat | undefined
 }

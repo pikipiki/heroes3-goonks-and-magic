@@ -80,7 +80,7 @@ const inSheet = (name) => within(sheet()).queryByRole('button', { name })
 
 const closeSheet = () => player.pressKey(inSheet(/^(?:Fermer|Close)/u))
 
-const royalCard = () => player.button(/^Adibou royal, form/u)
+const royalCard = () => player.button(/^Adibou royal.*(?:Verrouillé|Locked)$/u)
 
 const recruitAll = () => player.button(/^(?:Tout recruter|Recruit all)/u)
 
@@ -275,6 +275,9 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
   const card = royalCard()
 
   expect(root.dataset.sheet).toBeUndefined()
+  expect(card.getAttribute('aria-description')).toMatch(
+    /^Adibou royal, form(?:e)? II, (?:verrouillée|locked)$/u,
+  )
   expect(card.getAttribute('aria-pressed')).toBe('true')
   expect(document.activeElement).toBe(card)
 })

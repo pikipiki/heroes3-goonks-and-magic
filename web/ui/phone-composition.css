@@ -73,7 +73,7 @@
  #mobile-app .mage-guild-archive{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);gap:8px}
  #mobile-app .mage-guild-spells{display:flex;flex-direction:column;gap:8px;max-height:none;overflow-y:auto}
  #mobile-app .mage-guild-detail{padding:8px;min-width:0;overflow-y:auto;border-top:0;border-left:1px solid var(--ui-outline)}
- #mobile-app .mage-guild-detail :is(p,h4){font:var(--ui-font-body);line-height:1.45;margin:0 0 12px}
+ #mobile-app .mage-guild-detail :is(p,h3){font:var(--ui-font-body);line-height:1.45;margin:0 0 12px}
  #mobile-app .mage-guild-spells [data-guild-spell]{grid-template-columns:28px minmax(0,1fr);min-height:56px;padding:8px;gap:8px;font:var(--ui-font-label)}
  #mobile-app .mage-guild-spells img{width:28px;height:28px}
  @container goonk-viewport (orientation:landscape){

@@ -1,6 +1,9 @@
 import { refreshAlerts } from './hosted-alerts.mjs'
 import { createDeleteDialog } from './hosted-delete-dialog.mjs'
 import { createJoinField } from './hosted-join-field.mjs'
+import { createHostedJoinSchema } from './hosted-join-schema.mjs'
+import { joinMatch } from './hosted-join.mjs'
+import { changeCode } from './hosted-lobby-actions.mjs'
 import { renderLobby } from './hosted-lobby-render.mjs'
 import type { HostedLobby, LobbySession, LobbyView } from './hosted-lobby.mjs'
 import { createLibrary, createModes } from './hosted-mode-buttons.mjs'
@@ -17,6 +20,12 @@ import {
   detachUIPanel,
   useScreenComponents,
 } from './ui/material-components.mjs'
+import type { HostedJoinCodeOptions } from './hosted-join-code.types.mjs'
+import type {
+  CodeKind,
+  HostedJoinFormServices,
+} from './hosted-join-form.types.mjs'
+import type { HostedJoinFormValues } from './hosted-join-schema.types.mjs'
 
 function createSession(saved: SavedSeat | undefined): LobbySession {
   return {
@@ -47,6 +56,37 @@ function showPanel(lobby: HostedLobby, view: LobbyView | null) {
   join.status.before(...shown.filter((panel) => panel !== undefined))
 }
 
+function createJoinServices(
+  lobby: HostedLobby,
+): Omit<HostedJoinFormServices, 'state' | 'formRef'> {
+  const { endpoints, french, session } = lobby
+  const poolAvailable = Boolean(endpoints.poolEndpoint)
+
+  function readOptions(): HostedJoinCodeOptions {
+    const kind = session.codeKind
+
+    return { kind, poolAvailable }
+  }
+
+  function connect({ code }: HostedJoinFormValues): Promise<void> {
+    return joinMatch(lobby, { code })
+  }
+
+  function updateCode(value: string): void {
+    changeCode(lobby, value)
+  }
+
+  function chooseKind(kind: CodeKind): void {
+    session.codeKind = kind
+    changeCode(lobby, '')
+  }
+
+  const language = french ? 'fr' : 'en'
+  const schema = createHostedJoinSchema(readOptions)
+
+  return { language, schema, connect, changeCode: updateCode, chooseKind }
+}
+
 function openView(lobby: HostedLobby, view: LobbyView | null) {
   const { session, modes, join, library } = lobby
   removeScenarioControls(lobby)
@@ -61,6 +101,18 @@ function openView(lobby: HostedLobby, view: LobbyView | null) {
   modes.joinMode.setAttribute('aria-expanded', String(view === 'join'))
   modes.libraryMode.setAttribute('aria-expanded', String(view === 'saved-list'))
   lobby.render()
+
+  if (view === 'join' && !session.disposed) {
+    function createServices(): Omit<
+      HostedJoinFormServices,
+      'state' | 'formRef'
+    > {
+      return createJoinServices(lobby)
+    }
+
+    join.mount(createServices)
+  }
+
   if (view === 'saved-list') library.heading.focus({ preventScroll: true })
 
   if (view === 'saved') void refreshAlerts(lobby)
@@ -86,7 +138,7 @@ export function createLobby(options: LobbyRequest): HostedLobby {
   layout.className = 'hosted-match-settings'
   const modes = createModes(translate, Boolean(endpoints.poolEndpoint))
   const library = createLibrary(translate, modes.libraryTitle)
-  const join = createJoinField(translate)
+  const join = createJoinField()
   const actions = createSavedActions(join.alerts, french, translate)
   const deletion = createDeleteDialog(translate)
   const intro = document.createElement('p')

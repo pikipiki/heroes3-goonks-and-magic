@@ -16,7 +16,7 @@ import {
   storageKey,
   simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
-import { enterCode, joinControl } from './hosted-player-fixtures.mjs'
+import { enterCode, submitHostedCode } from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   simulateClock()
@@ -73,7 +73,7 @@ async function prepareScenario() {
   expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
 
   await enterCode(container, legacyCode)
-  controller.activate(joinControl(container))
+  await submitHostedCode(container)
   await flushAsync()
 
   const start = buttonByText(container, 'Start with this scenario')
@@ -144,7 +144,7 @@ it.each([
     expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
     expect(onJoining).not.toHaveBeenCalled()
 
-    controller.activate(joinControl(container))
+    await submitHostedCode(container)
     await flushAsync()
 
     const nextStart = buttonByText(container, 'Start with this scenario')
@@ -232,9 +232,7 @@ it('refreshes the available scenarios and starts the new selection only once', a
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, legacyCode)
 
-  const join = joinControl(container)
-
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync()
 
   const start = buttonByText(container, 'Start with this scenario')
@@ -242,7 +240,7 @@ it('refreshes the available scenarios and starts the new selection only once', a
 
   expect(select.value).toBe(firstScenario.id)
 
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync()
 
   expect(findScenarioSelect(container)).toBe(select)

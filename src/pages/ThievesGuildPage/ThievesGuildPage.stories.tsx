@@ -107,6 +107,12 @@ const readDetails: Story['play'] = async ({ canvas, userEvent }) => {
   await expect(within(panel).getByRole('img', { name: 'Orrin' })).toBeVisible()
   await expect(within(panel).getByRole('img', { name: 'Angel' })).toBeVisible()
   await expect(panel).toHaveTextContent('Personality Warrior')
+
+  const radar = canvas.getByRole('tab', { name: 'Radar', selected: false })
+
+  await userEvent.hover(radar)
+
+  await expect(radar).toBeVisible()
 }
 
 const readEmpty: Story['play'] = async ({ canvas }) => {

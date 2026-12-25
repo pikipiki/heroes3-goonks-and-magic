@@ -12,7 +12,7 @@ import type {
 import type { HostedJoinSchema } from '../../../browser/hosted-join-schema.types.mjs'
 import type { Language } from '../../../browser/locale-state.mjs'
 
-const NO_ACTION: () => void = () => {}
+function ignoreAction(): void {}
 
 export function createHostedJoinFixture(
   language: Language,
@@ -21,12 +21,6 @@ export function createHostedJoinFixture(
 ): HostedJoinFormServices {
   const state = createStateStore(initial)
 
-  function readOptions(): HostedJoinCodeOptions {
-    const { kind } = state.read()
-
-    return { kind, poolAvailable: true }
-  }
-
   function chooseKind(kind: HostedJoinFormState['kind']): void {
     const { pending } = state.read()
 
@@ -34,7 +28,8 @@ export function createHostedJoinFixture(
   }
 
   const code = string().check((payload): void => {
-    const options = readOptions()
+    const { kind } = state.read()
+    const options: HostedJoinCodeOptions = { kind, poolAvailable: true }
     const value = payload.value
 
     if (readHostedJoinCode(value, options) !== null) {
@@ -52,7 +47,7 @@ export function createHostedJoinFixture(
     schema,
     connect,
     chooseKind,
-    changeCode: NO_ACTION,
-    formRef: NO_ACTION,
+    changeCode: ignoreAction,
+    formRef: ignoreAction,
   }
 }

@@ -1,8 +1,11 @@
-import { hostedInvitationCode } from './hosted-join-code.mjs'
+import {
+  hostedInvitationCode,
+  hostedJoinCodeHintKey,
+} from './hosted-join-code.mjs'
 import type { HostTranslate } from './hosted-match-answer.mjs'
 import type { createLibrary, createModes } from './hosted-mode-buttons.mjs'
 import type { DeleteDialog } from './hosted-delete-dialog.mjs'
-import type { CodeKind, JoinField } from './hosted-join-field.mjs'
+import type { CodeKind, JoinField } from './hosted-join-form.types.mjs'
 import type { RequestSeat } from './hosted-requests.mjs'
 import type { SavedActions } from './hosted-saved-actions.mjs'
 import {
@@ -82,25 +85,25 @@ export interface HostedLobby {
   readonly onJoining: () => void
 }
 
-const matchNumberPattern = /^#?[a-f0-9]{6}$/i
 const statusViews: ReadonlySet<LobbyView | null> = new Set([
   'saved',
   'join',
   'saved-list',
 ])
 
-export const seatCode = ({ join }: HostedLobby) =>
-  normalizeSeatCode(join.input.value)
+export function seatCode({ join }: HostedLobby): string {
+  return normalizeSeatCode(join.readCode())
+}
 
 export function inviteCode({ join, session, endpoints }: HostedLobby): string {
-  return hostedInvitationCode(join.input.value, {
+  return hostedInvitationCode(join.readCode(), {
     kind: session.codeKind,
     poolAvailable: Boolean(endpoints.poolEndpoint),
   })
 }
 
 export function alertSeat(lobby: HostedLobby): AlertSeat & { token: string } {
-  if (lobby.join.input.value.trim()) return { token: seatCode(lobby) }
+  if (lobby.join.readCode().trim()) return { token: seatCode(lobby) }
 
   const { saved } = lobby.session
 
@@ -126,14 +129,20 @@ export function showActionStatus(
     status.scrollIntoView({ block: 'nearest' })
 }
 
-export function codeHint({ join, session, translate }: HostedLobby) {
-  if (matchNumberPattern.test(join.input.value.trim()))
+export function codeHint(
+  { join, session, translate }: HostedLobby,
+  value: string = join.readCode(),
+): string {
+  const message = hostedJoinCodeHintKey(value, session.codeKind)
+
+  if (message === 'hostedJoin.matchNumber') {
     return translate(
       'This is the match number. Ask the host for the invitation code.',
       'Ceci est le numéro de la partie. Demande à l’hôte son code d’invitation.',
     )
+  }
 
-  return session.codeKind === 'personal'
+  return message === 'hostedJoin.invalidPersonalCode'
     ? translate(
         'Paste your personal code to resume your seat.',
         'Colle ton code personnel pour retrouver ta place.',

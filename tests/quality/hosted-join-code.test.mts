@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest'
 import { createHostedJoinSchema } from '../../src/browser/hosted-join-schema.mts'
-import { readHostedJoinCode } from '../../src/browser/hosted-join-code.mts'
+import { readHostedJoinCode } from '../../generated/web/hosted-join-code.mjs'
 import type { HostedJoinCodeOptions } from '../../src/browser/hosted-join-code.types.mts'
 
 vi.mock('../../src/browser/engine/schema.mts', () => import('zod/mini'))

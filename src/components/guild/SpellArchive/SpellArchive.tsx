@@ -30,7 +30,7 @@ export function SpellArchive({
         ))}
       </Box>
       <Box className="mage-guild-detail" aria-live="polite">
-        <Typography component="h4" variant="h3">
+        <Typography component="h3" variant="h3">
           {selected.name}
         </Typography>
         {selected.description && (

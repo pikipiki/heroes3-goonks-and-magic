@@ -91,7 +91,7 @@ function enterMatch(lobby, trial, seat) {
   try {
     history.replaceState(history.state, '', gameURL)
   } catch {}
-  lobby.join.input.value = ''
+  lobby.join.clearCode()
   lobby.onJoining()
 }
 function explainFailure({ join, layout, translate }, { opening }) {
@@ -200,11 +200,12 @@ async function runTrial(lobby, trial) {
     finishTrial(lobby, trial)
   }
 }
-export async function joinMatch(lobby, { scenario, remembered } = {}) {
+export async function joinMatch(lobby, { scenario, remembered, code } = {}) {
   const { session, join, translate, endpoints } = lobby
+  const value = code ?? join.readCode()
   const enteredCode = remembered
     ? null
-    : readHostedJoinCode(join.input.value, {
+    : readHostedJoinCode(value, {
         kind: session.codeKind,
         poolAvailable: Boolean(endpoints.poolEndpoint),
       })
@@ -214,8 +215,8 @@ export async function joinMatch(lobby, { scenario, remembered } = {}) {
   const runtime = window.Module
   if (session.pending || (scenario && session.scenario?.start.disabled)) return
   if (!token && !invitation) {
-    join.input.blur()
-    showActionStatus(lobby, codeHint(lobby))
+    join.blurCode()
+    showActionStatus(lobby, codeHint(lobby, value))
     return
   }
   if (!canJoinHostedMatch(runtime)) {
@@ -228,7 +229,7 @@ export async function joinMatch(lobby, { scenario, remembered } = {}) {
     )
     return
   }
-  join.input.blur()
+  join.blurCode()
   session.pending = true
   restartBackground(lobby)
   join.status.textContent = ''

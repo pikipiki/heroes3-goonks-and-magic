@@ -85,7 +85,7 @@ async function checkAlerts(lobby) {
 async function claimForAlerts(lobby) {
   const { session, join, translate } = lobby
   const invitation = inviteCode(lobby)
-  join.input.blur()
+  join.blurCode()
   if (!invitation) {
     showActionStatus(lobby, codeHint(lobby))
     return
@@ -161,10 +161,10 @@ function sendAlerts(
 }
 async function switchAlerts(lobby, device, current) {
   const { session, translate } = lobby
-  const { status, input } = lobby.join
+  const { status, blurCode } = lobby.join
   const enabled = !current.enabled
   session.pending = true
-  input.blur()
+  blurCode()
   lobby.render()
   try {
     if (enabled) {
