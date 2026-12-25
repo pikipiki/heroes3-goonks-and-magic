@@ -1,0 +1,63 @@
+name: Qualify the WebAssembly engine
+
+on:
+  push:
+    branches: ['qualify/wasm-*']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      VCMI_WASM_JOBS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build patch python3 unzip
+      - name: Set up the patched Emscripten toolchain
+        run: bash scripts/wasm-native/setup.sh
+      - name: Build the WebAssembly engine and its data
+        run: |
+          export VCMI_WASM_BUILD_DIR="$RUNNER_TEMP/wasm-native"
+          bash scripts/wasm-native/build-engine.sh boost-lib tbb-lib minizip-ng-lib squish-lib
+          bash scripts/wasm-native/build-engine.sh html5
+      - name: Verify the engine files and record their provenance
+        working-directory: ${{ runner.temp }}/wasm-native
+        run: |
+          for file in vcmiclient.wasm vcmiclient.js vcmiclient.data vcmiclient.data.js; do
+            test -s "html5/$file"
+          done
+          if LC_ALL=C grep -rlaF -e "$HOME" -e "$GITHUB_WORKSPACE" -e "$RUNNER_TEMP" html5; then
+            echo '::error::The compiled engine contains a runner-local path.'
+            exit 1
+          elif [ "$?" -ne 1 ]; then
+            exit 1
+          fi
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > source-revision.txt
+          test "$(cat source-revision.txt)" = "$GITHUB_SHA"
+          find html5 -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > engine-files.sha256
+      - name: Upload the engine
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wasm-engine-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/wasm-native/html5
+            ${{ runner.temp }}/wasm-native/source-revision.txt
+            ${{ runner.temp }}/wasm-native/engine-files.sha256
+          retention-days: 7
+          if-no-files-found: error

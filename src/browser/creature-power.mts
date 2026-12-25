@@ -4,11 +4,7 @@ import {
   creatureCombatTraits,
   finiteNumber,
   modeApplies,
-} from './creature-combat-traits.mjs'
-import type {
-  CombatFlag,
-  CombatUnit,
-  CreatureCombatTraits,
+  physicalDamageSubtypeApplies,
 } from './creature-combat-traits.mjs'
 import {
   attackRates,
@@ -18,6 +14,12 @@ import {
   physicalDamage,
   stackDamage,
 } from './creature-stack-damage.mjs'
+import type { CombatBonus } from './creature-combat-profiles-data.mjs'
+import type {
+  CombatFlag,
+  CombatUnit,
+  CreatureCombatTraits,
+} from './creature-combat-traits.mjs'
 
 export { creatureCombatTraits }
 
@@ -50,7 +52,12 @@ export interface StackScore {
   readonly conditional: boolean
 }
 
+const PERCENT_SCALE = 100
 const referenceStats: readonly number[] = [5, 15, 25]
+const ALL_DAMAGE_SUBTYPES = new Set<CombatBonus['subtype']>([
+  -1,
+  'damageTypeAll',
+])
 const flagTags: readonly (readonly [CombatFlag, StackTag])[] = [
   ['shooter', 'shooter'],
   ['flying', 'flying'],
@@ -120,6 +127,34 @@ function outgoingDamageFactor(
   )
 }
 
+function isReductionPercent(value: unknown): value is number {
+  if (typeof value !== 'number') {
+    return false
+  }
+
+  return value >= 0 && value <= PERCENT_SCALE
+}
+
+function readPhysicalDamageReduction(
+  value: unknown,
+): { readonly melee: number; readonly ranged: number } | undefined {
+  if (typeof value !== 'object' || value === null) {
+    return undefined
+  }
+
+  if (!('melee' in value) || !('ranged' in value)) {
+    return undefined
+  }
+
+  const { melee, ranged } = value
+
+  if (!isReductionPercent(melee) || !isReductionPercent(ranged)) {
+    return undefined
+  }
+
+  return { melee, ranged }
+}
+
 function incomingDamageFactor(
   unit: CombatUnit,
   traits: CreatureCombatTraits,
@@ -129,23 +164,29 @@ function incomingDamageFactor(
   const reduction = (ranged: boolean): number =>
     clamp(
       traits.bonuses
-        .filter(
-          (bonus) =>
+        .filter((bonus) => {
+          const reductionApplies =
             bonus.type === 'GENERAL_DAMAGE_REDUCTION' &&
-            modeApplies(bonus, ranged) &&
-            (bonus.subtype === undefined ||
-              bonus.subtype === -1 ||
-              bonus.subtype === (ranged ? 1 : 0)),
-        )
+            modeApplies(bonus, ranged)
+          const matchingSubtype =
+            ALL_DAMAGE_SUBTYPES.has(bonus.subtype) ||
+            physicalDamageSubtypeApplies(bonus.subtype, ranged)
+
+          return reductionApplies && matchingSubtype
+        })
         .reduce((value, bonus) => value + finiteNumber(bonus.val), 0),
       0,
       90,
-    ) / 100
+    ) / PERCENT_SCALE
+
+  const measured = readPhysicalDamageReduction(unit.physicalDamageReduction)
+  const melee = measured ? measured.melee / PERCENT_SCALE : reduction(false)
+  const ranged = measured ? measured.ranged / PERCENT_SCALE : reduction(true)
 
   return (
     average(
       referenceStats.map((attack) => attackDefenseFactor(attack, defense)),
-    ) * average([1 - reduction(false), 1 - reduction(true)])
+    ) * average([1 - melee, 1 - ranged])
   )
 }
 

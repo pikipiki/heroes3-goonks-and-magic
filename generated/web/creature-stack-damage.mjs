@@ -1,5 +1,10 @@
 import { damageSpells } from './creature-combat-profiles-data.mjs'
-import { clamp, finiteNumber, modeApplies } from './creature-combat-traits.mjs'
+import {
+  clamp,
+  finiteNumber,
+  modeApplies,
+  physicalDamageSubtypeApplies,
+} from './creature-combat-traits.mjs'
 export const horizon = 3
 const spellKey = (value) =>
   String(
@@ -120,7 +125,7 @@ export function physicalDamage(unit, traits, rates, totalDamage) {
         (bonus) =>
           bonus.type === 'PERCENTAGE_DAMAGE_BOOST' &&
           modeApplies(bonus, ranged) &&
-          (bonus.subtype === undefined || bonus.subtype === (ranged ? 1 : 0)),
+          physicalDamageSubtypeApplies(bonus.subtype, ranged),
       )
       .reduce((value, bonus) => value + finiteNumber(bonus.val), 0)
   const damageBonus = (ranged) =>

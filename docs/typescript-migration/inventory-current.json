@@ -12891,6 +12891,21 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/inquisitor-exchange-fixture.mts": {
+    "evidence": ".github/workflows/qualify-wasm-proof.yml (native engine artifact and live exchange)",
+    "owner": "browser-tests",
+    "role": "active_test"
+  },
+  "work/browser-tests/inquisitor-exchange-native-check.mts": {
+    "evidence": "work/browser-tests/inquisitor-exchange-native-e2e.mts (native map settlement and exchange assertions)",
+    "owner": "browser-tests",
+    "role": "active_test"
+  },
+  "work/browser-tests/inquisitor-exchange-native-e2e.mts": {
+    "evidence": ".github/workflows/qualify-wasm-proof.yml (native engine artifact and live exchange)",
+    "owner": "browser-tests",
+    "role": "active_test"
+  },
   "work/browser-tests/iphone-simulator.mjs": {
     "evidence": "iPhone simulator workflow after each Pages publication",
     "owner": "quality",

@@ -67,11 +67,13 @@ function mergeAdvice<Unit extends ExchangeUnit>(
   french: boolean,
 ): ExchangeAdvice<Unit> {
   const { unit, score } = target
+  const projectedTarget = { ...unit, physicalDamageReduction: undefined }
+  const projectedTargetScore = scoreCreatureStack(projectedTarget).total
   const merged = {
-    ...unit,
+    ...projectedTarget,
     count: finiteNumber(unit.count) + finiteNumber(candidate.unit.count),
   }
-  const netDelta = scoreCreatureStack(merged).total - score.total
+  const netDelta = scoreCreatureStack(merged).total - projectedTargetScore
   const note: TeamNote = {
     kind: 'good',
     text: french
@@ -87,7 +89,7 @@ function mergeAdvice<Unit extends ExchangeUnit>(
     candidateScore: candidate.score.total,
     targetScore: score.total,
     netDelta,
-    deltaPercent: percentOf(netDelta, score.total),
+    deltaPercent: percentOf(netDelta, projectedTargetScore),
     headline: french
       ? `Conseillé : fusionner avec ${unit.name} ×${unit.count}`
       : `Recommended: merge with ${unit.name} ×${unit.count}`,

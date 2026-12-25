@@ -37,6 +37,7 @@ export interface CombatUnit {
   readonly remainingShots?: unknown
   readonly remainingCasts?: unknown
   readonly experienceRank?: unknown
+  readonly physicalDamageReduction?: unknown
   readonly physicalDamageBonus?: unknown
   readonly rangedDamageBonus?: unknown
   readonly meleeDamageBonus?: unknown
@@ -97,6 +98,17 @@ const supportedTypes: ReadonlySet<string> = new Set([
   'ENEMY_DEFENCE_REDUCTION',
 ])
 
+const MELEE_SUBTYPES = new Set<CombatBonus['subtype']>([
+  undefined,
+  0,
+  'damageTypeMelee',
+])
+const RANGED_SUBTYPES = new Set<CombatBonus['subtype']>([
+  undefined,
+  1,
+  'damageTypeRanged',
+])
+
 export const finiteNumber = (value: unknown, fallback = 0): number =>
   Number.isFinite(Number(value)) ? Number(value) : fallback
 
@@ -107,6 +119,15 @@ export const modeApplies = (bonus: CombatBonus, ranged: boolean): boolean =>
   !bonus.effectRange ||
   bonus.effectRange === 'NO_LIMIT' ||
   bonus.effectRange === (ranged ? 'ONLY_DISTANCE_FIGHT' : 'ONLY_MELEE_FIGHT')
+
+export function physicalDamageSubtypeApplies(
+  subtype: CombatBonus['subtype'],
+  ranged: boolean,
+): boolean {
+  const subtypes = ranged ? RANGED_SUBTYPES : MELEE_SUBTYPES
+
+  return subtypes.has(subtype)
+}
 
 export function creatureCombatTraits(
   unit: CombatUnit | null | undefined,
