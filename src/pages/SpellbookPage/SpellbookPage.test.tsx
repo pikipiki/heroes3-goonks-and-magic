@@ -148,6 +148,19 @@ it('filters the adventure book by kind and by school', async () => {
   expect(actions.chooseSchool).toHaveBeenCalledExactlyOnceWith(EARTH_INDEX)
 })
 
+it('marks the combat spells read from the adventure map', () => {
+  show({ ...ADVENTURE_BOOK, combatSpells: true })
+
+  expect(screen.getByRole('tab', { name: 'Combat spells' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+  expect(screen.getByRole('tab', { name: 'Adventure spells' })).toHaveAttribute(
+    'aria-selected',
+    'false',
+  )
+})
+
 it('offers the last spell again', async () => {
   const user = userEvent.setup()
   const previous = {

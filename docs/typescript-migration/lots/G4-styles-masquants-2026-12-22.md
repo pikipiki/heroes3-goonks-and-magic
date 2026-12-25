@@ -2174,3 +2174,5 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Ordres :** l’ancien et le nouvel écran ont reçu les mêmes actions tirées au hasard, sous Chromium et WebKit, avec des réponses tardives, des refus, des doubles appuis et des changements de langue. Les ordres envoyés sont identiques.
 - **Rendu :** 13 états comparés dans six tailles et deux langues. Chromium est identique au pixel près. Sous WebKit, seuls changent le survol du dernier bouton touché et une ouverture de panneau encore en cours.
 - **Amélioration voulue :** un changement de langue garde le focus et la position de lecture.
+- **Vrai jeu :** sous Chromium, la tour s’ouvre, laisse partir sans payer, puis prend 3 000 or et 3 gemmes. La boutique prend 2 000 or. La carrière du commandant et WebKit restent à essayer dans le vrai jeu.
+- **Parcours à réparer :** `goonk-progression-native-e2e` s’arrête avant la tour, sur l’ancien bouton du héros. La CI ne le lance pas.
