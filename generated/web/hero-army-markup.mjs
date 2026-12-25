@@ -7,7 +7,6 @@ import {
 } from './hero-sheet-data.mjs'
 import { creatureStatsMarkup, escapeUI } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-const ARMY_UPGRADE_ICON = './web/h3-theme/troops.svg'
 export function armySlotMarkup(
   slot,
   unit,
@@ -82,30 +81,4 @@ export function heroSlotLabel(unit, slot) {
     isFrench() ? 'fr' : 'en',
   )
   return label.replace('{position}', place)
-}
-function createArmyUpgradeButton(session) {
-  const upgrade = document.createElement('button')
-  const image = document.createElement('img')
-  const label = document.createElement('span')
-  upgrade.className = 'army-upgrade-all'
-  upgrade.type = 'button'
-  upgrade.toggleAttribute('data-hero-upgrade-all', true)
-  upgrade.disabled = cannotUpgrade(session)
-  image.src = ARMY_UPGRADE_ICON
-  image.alt = ''
-  image.setAttribute('aria-hidden', 'true')
-  label.textContent = readMessage(
-    'heroArmy.upgradeAll',
-    isFrench() ? 'fr' : 'en',
-  )
-  upgrade.append(image, label)
-  return upgrade
-}
-export function createHeroArmyPanel(session) {
-  const panel = document.createElement('div')
-  const slots = document.createElement('div')
-  panel.className = 'hero-army-panel'
-  slots.className = 'hero-army-slots'
-  panel.append(slots, createArmyUpgradeButton(session))
-  return panel
 }

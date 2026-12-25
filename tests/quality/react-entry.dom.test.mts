@@ -7,7 +7,7 @@ import {
   showCampaignCatalogue,
   showGameMenu,
   showHeroArmyDock,
-  showHeroArmySlots,
+  showHeroArmyPanel,
   showHillFort,
   showHome,
   showLaunchStatus,
@@ -66,7 +66,7 @@ it('replaces the previous screen with the campaigns', () => {
     onTypeSplit: vi.fn(),
     onStepSplit: vi.fn(),
   }
-  const slots = createStateStore([
+  const slots = [
     {
       slot: 0,
       slotLabel: '#1',
@@ -77,7 +77,12 @@ it('replaces the previous screen with the campaigns', () => {
       unit: null,
       paintCanvas: vi.fn(),
     },
-  ])
+  ]
+  const armyPanel = {
+    slots,
+    upgradeLabel: 'Upgrade all',
+    upgradeDisabled: true,
+  }
 
   document.body.replaceChildren(menu)
   renderMarkup(menu, '<button>Load game</button>')
@@ -86,14 +91,19 @@ it('replaces the previous screen with the campaigns', () => {
   expect(screen.queryByRole('button', { name: 'Load game' })).toBeNull()
   expect(screen.getByRole('checkbox', { name: dock.labels.split })).toBeTruthy()
 
-  showHeroArmySlots(menu, { state: slots })
+  showHeroArmyPanel(menu, {
+    state: createStateStore(armyPanel),
+    onUpgradeAll: vi.fn(),
+  })
 
   expect(screen.queryByRole('checkbox', { name: dock.labels.split })).toBeNull()
   expect(screen.getByRole('button', { name: 'Empty slot #1' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Upgrade all' })).toBeTruthy()
 
   showCampaignCatalogue(menu, { state, send: vi.fn() })
 
   expect(screen.queryByRole('button', { name: 'Empty slot #1' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Upgrade all' })).toBeNull()
   expect(screen.getByRole('button', { name: 'Gelu' })).toBeTruthy()
 })
 

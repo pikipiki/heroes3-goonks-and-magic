@@ -16,4 +16,5 @@ export interface ArmyViewOptions {
   readonly session: HeroSession
   readonly portraitSource: TroopPortraitSource
   readonly dockActions: HeroArmyDockActions
+  readonly onUpgradeAll: () => void
 }

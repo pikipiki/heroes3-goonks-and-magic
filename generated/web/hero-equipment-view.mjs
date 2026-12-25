@@ -1,7 +1,6 @@
 import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
-import { createHeroArmyPanel } from './hero-army-markup.mjs'
 import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
 import {
   heroArmyOf,
@@ -12,7 +11,7 @@ import {
 import { heroSheetMarkup } from './hero-sheet-markup.mjs'
 import { heroIcon } from './hero-skills-markup.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup, renderMaterialNodes } from './ui/material-components.mjs'
+import { renderMarkup } from './ui/material-components.mjs'
 const gameWidth = 800
 const gameHeight = 600
 const faceWidth = 58
@@ -158,8 +157,7 @@ export function createHeroView(options) {
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
     if (tab === 'army') {
-      renderMaterialNodes(grid, [createHeroArmyPanel(session)])
-      army.mountSlots()
+      army.mountPanel(grid)
       army.mountDock(grid, unit)
       paintCreaturePortraits(panel)
     }
