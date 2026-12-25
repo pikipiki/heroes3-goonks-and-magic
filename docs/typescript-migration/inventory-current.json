@@ -5819,17 +5819,32 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/PlayersPanel/PlayersPanel.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/lobby/PlayersPanel/PlayersPanel.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/ScenarioFilters/ScenarioFilters.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/lobby/ScenarioFilters/ScenarioFilters.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/lobby/ScenarioName/ScenarioName.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/lobby/ScenarioName/ScenarioName.tsx": {
     "control": "vitest",
@@ -5848,17 +5863,32 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/ScenarioPicture/ScenarioPicture.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/lobby/ScenarioPicture/ScenarioPicture.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/ScenarioTile/ScenarioTile.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/lobby/ScenarioTile/ScenarioTile.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/lobby/TownArt/TownArt.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/lobby/TownArt/TownArt.tsx": {
     "control": "vitest",
