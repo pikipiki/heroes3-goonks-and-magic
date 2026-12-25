@@ -9288,6 +9288,12 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/jsx-a11y-props.mts": {
+    "control": "vitest",
+    "evidence": "ESLint accessibility rule and focused Vitest cases",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/lazy-assets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -10299,6 +10305,17 @@
     "evidence": ".github/workflows/pages.yml:159 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/require-image-alt.mts": {
+    "control": "vitest",
+    "evidence": "ESLint accessibility rule and focused Vitest cases",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/require-image-alt.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/required-and-closest.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

@@ -8,6 +8,7 @@ import noHiddenReactUi from './no-hidden-react-ui.mjs';
 import noFixedTestWait from './no-fixed-test-wait.mjs';
 import noSetTimeout from './no-set-timeout.mjs';
 import noUseEffect from './no-use-effect.mjs';
+import {requireImageAlt} from './require-image-alt.mts';
 import {interactionPolicy, testInteractionRules} from './test-interaction-policy.mjs';
 
 const explicitBinding = {
@@ -82,6 +83,7 @@ export default [{
       'no-hidden-react-ui': noHiddenReactUi,
       'no-set-timeout': noSetTimeout,
       'no-fixed-test-wait': noFixedTestWait,
+      'require-image-alt': requireImageAlt,
       ...testInteractionRules,
     }},
   },
@@ -107,7 +109,7 @@ export default [{
   rules: {'no-restricted-syntax': ['error', explicitBinding, ...namedOrders, ...engineAccess]},
 }, {
   files: ['src/**/*.{jsx,tsx}'],
-  rules: {'goonk/no-hidden-react-ui': 'error'},
+  rules: {'goonk/no-hidden-react-ui': 'error', 'goonk/require-image-alt': 'error'},
 }, {
   files: ['**/*.{ts,mts,cts,tsx}'],
   languageOptions: {parser: typescriptParser},
