@@ -31,6 +31,8 @@ const supportedTypes = new Set([
   'GENERAL_DAMAGE_REDUCTION',
   'ENEMY_DEFENCE_REDUCTION',
 ])
+const MELEE_SUBTYPES = new Set([undefined, 0, 'damageTypeMelee'])
+const RANGED_SUBTYPES = new Set([undefined, 1, 'damageTypeRanged'])
 export const finiteNumber = (value, fallback = 0) =>
   Number.isFinite(Number(value)) ? Number(value) : fallback
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
@@ -38,6 +40,10 @@ export const modeApplies = (bonus, ranged) =>
   !bonus.effectRange ||
   bonus.effectRange === 'NO_LIMIT' ||
   bonus.effectRange === (ranged ? 'ONLY_DISTANCE_FIGHT' : 'ONLY_MELEE_FIGHT')
+export function physicalDamageSubtypeApplies(subtype, ranged) {
+  const subtypes = ranged ? RANGED_SUBTYPES : MELEE_SUBTYPES
+  return subtypes.has(subtype)
+}
 export function creatureCombatTraits(unit) {
   const key = String(unit?.key || '').toLowerCase()
   const source =

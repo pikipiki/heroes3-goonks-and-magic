@@ -151,3 +151,40 @@ describe('scoreCreatureStack casters and morale-immune units', () => {
     expect(unlimitedShooter.conditional).toBe(false);
   });
 });
+
+it.each([
+  ['damageTypeMelee', 0, false],
+  ['damageTypeRanged', 1, true],
+  ['damageTypeAll', -1, false],
+])('uses the engine subtype %s for physical damage', (symbol, numeric, shooter) => {
+  const creature = {
+    name: 'Training stack',
+    count: 10,
+    damageMin: 5,
+    damageMax: 5,
+    health: 20,
+    shooter,
+  };
+
+  function withSubtype(subtype) {
+    const abilities = [
+      {type: 'GENERAL_DAMAGE_REDUCTION', val: 20, subtype},
+      {type: 'PERCENTAGE_DAMAGE_BOOST', val: 20, subtype},
+    ];
+
+    return scoreCreatureStack({...creature, combatTraits: {abilities}});
+  }
+
+  const baseline = scoreCreatureStack(creature);
+  const symbolic = withSubtype(symbol);
+  const historical = withSubtype(numeric);
+
+  expect(symbolic).toEqual(historical);
+  expect(symbolic.total).toBeGreaterThan(baseline.total);
+
+  if (symbol === 'damageTypeAll') {
+    expect(symbolic.physicalRoundDamage).toBe(baseline.physicalRoundDamage);
+  } else {
+    expect(symbolic.physicalRoundDamage).toBeGreaterThan(baseline.physicalRoundDamage);
+  }
+});
