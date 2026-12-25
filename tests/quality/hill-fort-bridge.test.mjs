@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
-vi.mock('../../web/hill-fort.mjs', () => ({
+vi.mock('../../generated/web/hill-fort.mjs', () => ({
   createHillFort: (options) => globalThis.hillFortContractView(options),
 }))
 

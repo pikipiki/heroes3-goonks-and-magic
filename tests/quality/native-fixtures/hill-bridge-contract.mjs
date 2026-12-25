@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
-import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { findBrowserModuleFile } from '../../../scripts/browser-module-resolution.mts'
 
 const [workspace] = process.argv.slice(2)
-const bridgeUrl = pathToFileURL(
-  join(workspace, 'web/hill-fort-bridge.mjs'),
-).href
+const bridgeFile = findBrowserModuleFile(workspace, 'web/hill-fort-bridge.mjs')
+const bridgeUrl = pathToFileURL(bridgeFile).href
 const viewStub = `export function createHillFort(options) {
   return globalThis.hillFortContractView(options)
 }`

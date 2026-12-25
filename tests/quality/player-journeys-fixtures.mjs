@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from '@typescript-eslint/parser'
@@ -7,6 +8,7 @@ const suitePath = 'tests/quality/quality-journeys.sh'
 const enginePath = 'tests/quality/engine-journeys.sh'
 const lifecyclePath = 'work/browser-tests/lifecycle-suite.mjs'
 const inactive = new Set(['skip', 'todo', 'fails', 'skipIf', 'runIf'])
+const gameModulePath = /^(?:generated\/)?(web\/[^/]+\.mjs)$/u
 
 const uncommented = (text) => text.replaceAll(/^\s*#.*$/gmu, '')
 
@@ -126,6 +128,25 @@ export function activeTestTitles(source, filePath = 'journey.test.ts') {
   return titles
 }
 
+function gameModules(root) {
+  const listing = execFileSync(
+    'git',
+    ['ls-files', '-z', '--', 'web', 'generated/web'],
+    { cwd: root, encoding: 'utf8' },
+  )
+  const modules = []
+
+  for (const path of listing.split('\0')) {
+    const served = gameModulePath.exec(path)?.[1]
+
+    if (served && existsSync(join(root, path))) {
+      modules.push(served)
+    }
+  }
+
+  return modules
+}
+
 export function repositoryContext(root) {
   const texts = new Map()
   const titles = new Map()
@@ -142,9 +163,7 @@ export function repositoryContext(root) {
         .map((name) => read(`${engineFolder}/${name}`))
         .join(''),
     exists: (path) => existsSync(join(root, path)),
-    modules: readdirSync(join(root, 'web'))
-      .filter((name) => name.endsWith('.mjs'))
-      .map((name) => `web/${name}`),
+    modules: gameModules(root),
     titles(file) {
       if (!titles.has(file))
         titles.set(file, activeTestTitles(read(file), file))
