@@ -16,35 +16,29 @@ import {
   shownUnit,
   viewSignature,
 } from './creature-view-state.mjs'
-import { creaturePrices } from './creature-view-texts.mjs'
-import { createRecruitmentHall } from './recruitment-families.mjs'
+import { createPanelSwap } from './panel-swap.mjs'
+import { createRecruitmentHall } from './recruitment-hall.mjs'
 import { required } from './required-value.mjs'
 import {
   createPanelMount,
   createUIElement,
-  creatureStatsMarkup,
   detachUIPanel,
   useCreatureOverview,
   useScreenComponents,
 } from './ui/material-components.mjs'
 export { creatureRecruitAdvice }
-const passive = { capture: true, passive: true }
+const HALL_MODE = 'fort'
 function requestUpgrade({ command }, button) {
   button.disabled = true
   button.setAttribute('aria-busy', 'true')
   creatureOrders.upgrade(command, Number(button.dataset['upgrade']))
 }
 function pressControl(session, pointer, event) {
-  const { root, command, hall } = session
+  const { command } = session
   const button = closestTarget(event, 'button')
   if (!button || button.disabled) return
   const { typeInfo, upgrade, variant, presentationClose } = button.dataset
-  if (button.hasAttribute('data-recruit-all'))
-    root.dispatchEvent(new CustomEvent('goonk-recruit-all'))
-  if (typeInfo !== undefined) {
-    if (session.state.mode === 'fort') hall.rememberScroll()
-    creatureOrders.inspect(command, Number(typeInfo))
-  }
+  if (typeInfo !== undefined) creatureOrders.inspect(command, Number(typeInfo))
   if (upgrade !== undefined) requestUpgrade(session, button)
   if (variant !== undefined) {
     const preview = session.state.previewUnits?.[Number(variant)]?.preview
@@ -58,18 +52,6 @@ function pressControl(session, pointer, event) {
       ? recruitmentOrders
       : creatureOrders
     ).close(command)
-}
-function updateHall(session) {
-  const { panel, state, hall } = session
-  const recruitAll = required(
-    panel.querySelector('[data-recruit-all]'),
-    'recruit all button',
-  )
-  recruitAll.disabled = !state.turn
-  recruitAll.classList.add('primary')
-  hall.update(state)
-  session.canvases = hall.canvases
-  session.iconsDirty = true
 }
 function updatePurchase(session, unit) {
   const { navigation, panel, canvases, state } = session
@@ -88,7 +70,7 @@ function updateView(session, next) {
     root.append(navigation)
   }
   mount.toggle(isActive)
-  root.dataset['creatureView'] = isActive ? mode : ''
+  root.dataset['creatureView'] = isActive || mode === HALL_MODE ? mode : ''
   panel.classList.toggle('recruitment-view', mode === 'recruit')
   useCreatureOverview(panel, { mode })
   if (!isActive) {
@@ -101,33 +83,24 @@ function updateView(session, next) {
   if (signature !== session.signature) renderView(session, unit, signature)
   if (mode === 'recruit') updatePurchase(session, unit)
   session.syncAdvice(next, unit)
-  if (mode === 'fort') updateHall(session)
-  else refreshPrice(panel, next, unit)
+  refreshPrice(panel, next, unit)
 }
 function paintView(session, source) {
-  const { mount, panel, state, canvases, iconsDirty, reducedMotion } = session
+  const { mount, state, canvases, reducedMotion } = session
   if (!mount.mounted) return false
   if (document.hidden) return true
-  const isFort = state.mode === 'fort'
   const frame = {
     source,
     state,
-    iconsDirty,
-    clip: isFort
-      ? panel.querySelector('.hall-families')?.getBoundingClientRect()
-      : null,
-    variants: isFort
-      ? (state.fortFamilies || []).flatMap(({ variants }) => variants || [])
-      : [],
+    iconsDirty: false,
+    clip: null,
+    variants: [],
     reducedMotion: reducedMotion.matches,
   }
-  let isComplete = true
-  for (const canvas of canvases)
-    isComplete = paintPreview(canvas, frame) && isComplete
-  if (isFort && isComplete) session.iconsDirty = false
+  for (const canvas of canvases) paintPreview(canvas, frame)
   return true
 }
-function createSession({ root, command, openBuildings }, panel) {
+function createSession({ root, command }, panel) {
   return {
     root,
     command,
@@ -137,13 +110,6 @@ function createSession({ root, command, openBuildings }, panel) {
       required(root.querySelector('.mobile-play'), 'game screen'),
     ),
     reducedMotion: matchMedia('(prefers-reduced-motion: reduce)'),
-    hall: createRecruitmentHall({
-      panel,
-      command,
-      prices: creaturePrices,
-      stats: creatureStatsMarkup,
-      openBuildings,
-    }),
     navigation: required(root.querySelector('.mobile-nav'), 'navigation'),
     amount: required(
       root.querySelector('.mobile-recruit-amount'),
@@ -153,7 +119,6 @@ function createSession({ root, command, openBuildings }, panel) {
     state: {},
     signature: '',
     canvases: [],
-    iconsDirty: true,
     selection: { tab: 'description' },
     detailUnit: undefined,
     disposeDetails: () => {},
@@ -167,19 +132,23 @@ export function createCreaturePresentation(options) {
   panel.setAttribute('aria-label', 'Creature overview')
   const session = createSession(options, panel)
   detachUIPanel(session.amount, root)
-  const markIcons = () => {
-    session.iconsDirty = true
-  }
-  panel.addEventListener('scroll', markIcons, passive)
-  window.addEventListener('resize', markIcons, { passive: true })
-  for (const name of ['pointerup', 'click', 'focusin'])
-    panel.addEventListener(name, markIcons, passive)
   panel.addEventListener('click', (event) =>
     pressControl(session, pointer, event),
   )
-  return {
-    focusHallUnit: session.hall.focusUnit,
-    update: (next) => updateView(session, next),
-    paint: (source) => paintView(session, source),
+  const hall = createRecruitmentHall(options)
+  const swapPanels = createPanelSwap([panel, hall.panel])
+  function update(next) {
+    swapPanels(next.mode === HALL_MODE || isActiveView(next))
+    if (next.mode === HALL_MODE) {
+      updateView(session, next)
+      hall.update(next)
+    } else {
+      hall.update(next)
+      updateView(session, next)
+    }
   }
+  function paint(source) {
+    return hall.paint(source) || paintView(session, source)
+  }
+  return { focusHallUnit: hall.focusUnit, update, paint }
 }

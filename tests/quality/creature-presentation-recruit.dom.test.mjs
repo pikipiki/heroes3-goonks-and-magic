@@ -21,7 +21,7 @@ const doubles = vi.hoisted(() => {
   return { hall: null, dialog: vi.fn() }
 })
 
-vi.mock('../../web/recruitment-families.mjs', () => ({
+vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => doubles.hall,
 }))
 vi.mock('../../web/creature-portraits.mjs', () => ({
@@ -228,60 +228,29 @@ it('keeps native option order and omits the badge when a variant has no rank', a
   expect(view.pointer).toHaveBeenCalledExactlyOnceWith({ x: 25, y: 40 }, 1)
 })
 
-it('runs the fort gallery commands and remembers its scroll', async () => {
+it('hands the recruitment hall over and opens the sheet of a creature', async () => {
   const view = mount()
+  const fort = { mode: 'fort', turn: true }
 
-  doubles.hall.canvases = [document.createElement('canvas')]
-  view.presentation.update({ mode: 'fort', turn: false })
+  view.presentation.update(fort)
 
-  expect(title(view)).toBe('Recruitment hall')
-
-  const recruitEverything = button(view, /^Recruit all/u)
-
-  expect(recruitEverything.disabled).toBe(true)
-  expect(recruitEverything.classList.contains('primary')).toBe(true)
-  expect(doubles.hall.update).toHaveBeenCalledOnce()
-
-  view.presentation.update({ mode: 'fort', turn: true })
-
-  const recruitAll = vi.fn()
-
-  view.root.addEventListener('goonk-recruit-all', recruitAll)
-  await press(view, /^Recruit all/u)
-
-  expect(recruitAll).toHaveBeenCalledOnce()
-
-  const extra = document.createElement('button')
-
-  extra.dataset.typeInfo = '7'
-  view.panel.append(extra)
-  await userEvent.click(extra)
-
-  expect(view.command).toHaveBeenLastCalledWith(42, 7)
-  expect(doubles.hall.rememberScroll).toHaveBeenCalledOnce()
-
-  const layout = document.createElement('div')
-
-  layout.className = 'hall-layout'
-  view.panel.append(layout)
-  localeSession.language = 'fr'
-  view.presentation.update({ mode: 'fort', turn: true })
-
-  expect(title(view)).toBe('Salle de recrutement')
-  expect(button(view, 'Tout recruter').textContent).toBe('Tout recruter')
-  expect(doubles.hall.rememberScroll).toHaveBeenCalledTimes(2)
+  expect(view.panel.isConnected).toBe(false)
+  expect(view.root.dataset.creatureView).toBe('fort')
+  expect(doubles.hall.update).toHaveBeenLastCalledWith(fort)
   expect(view.presentation.focusHallUnit).toBe(doubles.hall.focusUnit)
 
   view.presentation.update({ mode: 'creature', creatureUnit: pikeman })
 
-  const info = document.createElement('button')
+  expect(view.panel.isConnected).toBe(true)
+  expect(view.root.dataset.creatureView).toBe('creature')
 
-  info.dataset.typeInfo = '8'
-  view.panel.append(info)
-  await userEvent.click(info)
+  const details = document.createElement('button')
+
+  details.dataset.typeInfo = '8'
+  view.panel.append(details)
+  await userEvent.click(details)
 
   expect(view.command).toHaveBeenLastCalledWith(42, 8)
-  expect(doubles.hall.rememberScroll).toHaveBeenCalledTimes(2)
 
   const disabled = document.createElement('button')
 
@@ -291,5 +260,5 @@ it('runs the fort gallery commands and remembers its scroll', async () => {
   disabled.click()
   await userEvent.click(within(view.panel).getByRole('heading', { level: 2 }))
 
-  expect(view.command).toHaveBeenCalledTimes(2)
+  expect(view.command).toHaveBeenCalledOnce()
 })

@@ -28,8 +28,8 @@
 }
 
 @layer ui-composition {
- #mobile-app[data-sheet=recruit-all] [data-ui=confirm-recruit-all],
- #mobile-app[data-sheet=recruitment-summary] .recruit-batch-actions > [data-ui=close-sheet] {
+ #mobile-app[data-sheet=recruit-all] .recruit-batch__confirm,
+ #mobile-app[data-sheet=recruitment-summary] .recruit-batch-actions > .recruit-batch__confirm {
   background: linear-gradient(180deg, #741c17, #410d0b);
  }
  #mobile-app[data-sheet=recruitment-summary] .mobile-sheet > .recruit-batch-actions {

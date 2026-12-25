@@ -2158,6 +2158,19 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Relecture :** code, schéma comparé au C++, stories et parcours. Une valeur calculée mais jamais lue est retirée.
 - **En-tête commun :** `RailHeader` réunit les options de la forge et du marché.
 
+## Salle de recrutement en React, 25 décembre
+
+La salle de recrutement d’une ville, son détail et le recrutement groupé sont en React TypeScript et MUI. Cinq modules en texte HTML disparaissent : `recruitment-families`, `recruitment-hall-detail`, `recruitment-hall-forms`, `recruitment-hall-layout` et `recruitment-hall-markup`.
+
+- **Partage :** `recruitment-hall.mts` suit le moteur et ouvre `RecruitmentHallPage`. `recruitment-hall-choice.mts` porte la forme choisie, `recruitment-hall-purchase.mts` l’achat en attente. `recruitment-batch.mts` ouvre `RecruitmentBatchPage` et `recruitment-batch-answer.mts` attend le stock du moteur.
+- **État vérifié :** `engine/recruitment-hall-schema.mts` décrit ce que l’écran lit. Un état inattendu garde la dernière salle connue.
+- **Ordres :** 79 gestes rejoués sur l’ancien et le nouvel écran, en deux langues, au doigt et à la souris, sous Chromium et WebKit. Les 31 ordres de chaque série sont les mêmes, avec les mêmes arguments et dans le même ordre.
+- **Rendu :** 456 images par version, dans six tailles et deux langues. 413 sont identiques. 24 viennent du bouton « Tout recruter » hors du tour, 17 d’un portrait resté à une ancienne taille dans l’ancienne version, une d’un pixel isolé et une d’une capture arrivée après la fin de l’attente.
+- **Fondu d’ouverture :** la salle et la fiche d’une créature sont maintenant deux panneaux. `panel-swap.mts` coupe le fondu quand l’un remplace l’autre, comme avant.
+- **Différences voulues :** le portrait d’une créature est redessiné quand sa ligne change de hauteur ; l’ancien pouvait rester étiré ou réduit. Hors du tour du joueur, « Tout recruter » est grisé dès l’ouverture, et non à la mise à jour suivante. Un changement de langue traduit aussi le recrutement groupé déjà ouvert.
+- **Reste à faire :** la fiche d’une créature et l’achat dans une habitation gardent leur ancien écran. `purchase-context` reste partagé avec eux.
+- **Parcours hors CI à adapter :** `adibou-hall`, `goonk-hd-portraits`, `eighth-portal-cases`, `goonk-third-native`, `mobile-review139-native`, `mobile-upgrade-native`, `recruitment-batch-native`, `recruitment-scroll-native`, `tum-earned-xp-upgrade` et `tum-nine-town-stabilization` cherchent encore d’anciens attributs ou envoient un état incomplet.
+
 ## Livre de sorts en React, 25 décembre
 
 - **Règles du livre :** `spellbook-session` porte le sort choisi, les filtres et l’envoi des ordres. `spell-memory` retient le dernier sort payé par héros. `spell-reuse` retrouve ce sort par type, école et page. L’état reçu est vérifié par `spellbook-schema`.

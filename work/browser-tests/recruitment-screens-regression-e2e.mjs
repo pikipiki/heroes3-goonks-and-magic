@@ -56,6 +56,8 @@ function hallState(name, recruited = 0) {
     const count = 15 - level - recruited
     const variant = (rank) => ({
       id: level * 3 + rank,
+      key: '',
+      icon: '',
       level,
       rank,
       count,
@@ -77,6 +79,7 @@ function hallState(name, recruited = 0) {
     day: 1,
     resources: [400, 400, 400, 400, 400, 400, 399500, 400],
     armies: [],
+    buildings: [],
     fortFamilies: tiers.map(family),
   }
 }

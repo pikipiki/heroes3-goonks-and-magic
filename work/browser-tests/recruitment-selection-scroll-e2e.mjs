@@ -27,6 +27,8 @@ function creatureEntry(key, level, rank) {
   const source = creatures[key]
   return {
     id: level * 4 + rank,
+    key: '',
+    icon: '',
     level,
     rank,
     count: 12,
@@ -50,6 +52,7 @@ const hall = {
   turn: true,
   resources: [50, 50, 50, 50, 50, 50, 118300, 50],
   armies: [],
+  buildings: [],
   fortRows: [],
   previewUnits: [],
   fortFamilies: roster.map((keys, level) => ({

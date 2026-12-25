@@ -57,10 +57,13 @@ export function createAdviceAnchor(panel, container) {
     return null
   }
   return (state, unit) => {
-    const stage = panel.querySelector('.creature-stage')
-    shown = stage ? creatureRecruitAdvice(state, unit, getLanguage()) : null
+    const stage = required(
+      panel.querySelector('.creature-stage'),
+      'creature stage',
+    )
+    shown = creatureRecruitAdvice(state, unit, getLanguage())
     const present = presentAnchor(stage)
-    if (!stage || !shown) return
+    if (!shown) return
     const anchor = anchorIn(stage, present)
     const { candidate, advice } = shown
     const attrs = 'data-creature-advice'

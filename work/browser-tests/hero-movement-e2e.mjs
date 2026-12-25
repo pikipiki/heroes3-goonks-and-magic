@@ -42,7 +42,14 @@ const adventure = {
 const unit = { id: 98, name: 'Gnoll', count: 12 }
 const views = [
   { mode: 'town', townName: 'Goonkbourg', buildings: [] },
-  { mode: 'fort', fortRows: [], fortFamilies: [] },
+  {
+    mode: 'fort',
+    turn: true,
+    armies: [],
+    buildings: [],
+    fortRows: [],
+    fortFamilies: [],
+  },
   { mode: 'recruit', recruitUnit: unit, recruits: [] },
   { mode: 'creature', creatureUnit: unit },
   { mode: 'dialog', dialogKind: 'tavern' },

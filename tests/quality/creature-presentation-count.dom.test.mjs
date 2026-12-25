@@ -17,7 +17,7 @@ vi.hoisted(() => {
     }
   }
 })
-vi.mock('../../web/recruitment-families.mjs', () => ({
+vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => hallDouble(),
 }))
 vi.mock('../../web/creature-portraits.mjs', () => ({

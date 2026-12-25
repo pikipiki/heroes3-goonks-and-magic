@@ -300,8 +300,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
+    "current": "fe3505ee37f7a848c992e3966206eb94d44473b7d8b48912c7f356f60478ff72",
     "previous": [
+      "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
       "e5d35c1f11b3288c18852a6aab3e2ba169a326048d3608f9a7d0598309543614",
       "6e97b27fd0d2119c4a07fb164aeb55c9c2b1de54f5d26bdbc8ec265ece380e95",
       "7af1dbc5e8c16fbf97736349287c038fae460aae59437bf4c6085894319a41c1",
@@ -1048,8 +1049,9 @@
     ]
   },
   "web/creature-presentation.mjs": {
-    "current": "703b38177ed9ba7b7a652f0364ad1116c9a905f6e0cece7db9f49e9bd2ecffe8",
+    "current": "7dab85b85d8ee889e7c69e670f3dac47f223adf5afc3844f3b024b4839d40715",
     "previous": [
+      "703b38177ed9ba7b7a652f0364ad1116c9a905f6e0cece7db9f49e9bd2ecffe8",
       "d65320cd04dd3a9ed70b9e1fc243978ec0e64cad8d0438ddec6770d43efe37a6",
       "3ff7391cd60b50f738def91e25fd651913e439588c9088dadd17b64392a1d62a",
       "e08f7704a32b340be8d29070c2cb44c2322b51681f420ae04e66140a52db29d0",
@@ -1427,8 +1429,9 @@
     ]
   },
   "web/recruitment-batch.css": {
-    "current": "a73ca10b92664efd1399c128ba1b5e15f4d8e68c4ce13aff609ababd4fe1ec27",
+    "current": "5e614b8401e5b80e7ab608830cd7a17b8a96ca9e77163b8c741e1a6e28c31051",
     "previous": [
+      "a73ca10b92664efd1399c128ba1b5e15f4d8e68c4ce13aff609ababd4fe1ec27",
       "d44d81f19cc01b57d8d9b4dd2ad69bae07bb6fd6613217d498798a938b4fcbed"
     ]
   },
@@ -1544,8 +1547,9 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "15c95a799f25489a113844eb5cfcc55c1b659b33865a2644cf799dd2403c5ce6",
+    "current": "2de2bd80c8069584ec6e65d28a6ebf85f39c30d0151f65447ca89058d8ff1fc5",
     "previous": [
+      "15c95a799f25489a113844eb5cfcc55c1b659b33865a2644cf799dd2403c5ce6",
       "e936b0191f0313fcd40367102d80f0a27829e8ee021b39182bc2c99c834bd1f7",
       "7ffe439808b27a91d9279a5e9dab3b4ab44afe40a8c6a6588ca21f60dc31afba",
       "65f2fbc4e5611dda6e12688ae1606dd2097dea1d170374cdc1ec115a9e079f34",

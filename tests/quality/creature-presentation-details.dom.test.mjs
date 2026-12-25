@@ -20,7 +20,7 @@ const hall = vi.hoisted(() => {
   return { current: null }
 })
 
-vi.mock('../../web/recruitment-families.mjs', () => ({
+vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => hall.current,
 }))
 vi.mock('../../web/creature-portraits.mjs', () => ({
@@ -358,11 +358,9 @@ it('offers upgrades, closes the sheet and keeps an unchanged render', async () =
 
   expect(view.panel.childElementCount).toBe(0)
 
-  const resets = hall.current.reset.mock.calls.length
-
   view.presentation.update({ mode: 'map' })
 
-  expect(hall.current.reset).toHaveBeenCalledTimes(resets)
+  expect(hall.current.update).toHaveBeenLastCalledWith({ mode: 'map' })
 })
 
 it('keeps painted previews across a re-render', () => {

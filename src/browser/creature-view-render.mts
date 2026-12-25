@@ -23,10 +23,7 @@ import { keepPictures, restorePictures } from './creature-view-pictures.mjs'
 import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { bindPress } from './mobile-press.mjs'
-import type {
-  RecruitmentHall,
-  RecruitmentHallOptions,
-} from './recruitment-families.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
 import {
   detachUIPanel,
   renderMarkup,
@@ -40,11 +37,10 @@ interface DetailSelection {
 }
 
 export interface ViewSession {
-  readonly command: RecruitmentHallOptions['command']
+  readonly command: SendOrder
   readonly root: HTMLElement
   readonly panel: HTMLElement
   readonly mount: PanelMount
-  readonly hall: RecruitmentHall
   readonly navigation: Element
   readonly amount: Element
   readonly syncAdvice: (state: CreatureViewState, unit: ShownUnit) => void
@@ -52,7 +48,6 @@ export interface ViewSession {
   state: CreatureViewState
   signature: string
   canvases: readonly PreviewCanvas[]
-  iconsDirty: boolean
   selection: DetailSelection
   detailUnit: number | undefined
   disposeDetails: () => void
@@ -68,7 +63,6 @@ export function closeView(session: ViewSession) {
 
   session.disposeDetails()
   session.detailUnit = undefined
-  session.hall.reset()
   detachAmount(session)
   for (const canvas of session.canvases) {
     canvas.width = 0
@@ -137,14 +131,11 @@ export function renderView(
   unit: ShownUnit,
   signature: string,
 ) {
-  const { panel, root, navigation, hall, state, amount } = session
+  const { panel, root, navigation, state, amount } = session
   const { mode } = state
   session.disposeDetails()
   session.disposeDetails = () => {}
   if (navigation.parentElement === panel) root.append(navigation)
-
-  if (mode === 'fort' && panel.querySelector('.hall-layout'))
-    hall.rememberScroll()
 
   session.signature = signature
   detachAmount(session)
@@ -154,7 +145,7 @@ export function renderView(
     const featured = createFeatured(unit, purchaseDetails(unit))
     panel.append(featured)
     arrangePurchase(panel, featured, amount, state, unit)
-  } else if (mode === 'creature') {
+  } else {
     renderInspection(session, unit)
     useCreatureOverview(panel, { mode })
   }

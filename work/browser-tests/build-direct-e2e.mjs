@@ -119,7 +119,7 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
   }
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(()=>{
-   const creature={id:25,name:'Test creature',rank:0,level:0,count:0,built:false,requiredBuildingId:31,requiredBuilding:'Test dwelling',cost:[]};
+   const creature={id:25,key:'',icon:'',name:'Test creature',attack:4,defense:5,damageMin:1,damageMax:3,health:10,speed:4,rank:0,level:0,count:0,built:false,requiredBuildingId:31,requiredBuilding:'Test dwelling',cost:[]};
    window.calls=[];
    Object.assign(buildState,{mode:'fort',turn:true,fortFamilies:[{level:0,count:0,variants:[creature]}],buildings:[
     {id:0,key:'core:mageGuild1',name:'Mage Guild Level 1',built:false,allowed:true,state:7,cost:[]},
@@ -127,7 +127,7 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
    ]});
    sendBuild();
   });
-  await page.locator('[data-hall-build]').tap();
+  await page.getByRole('button',{name:/^How to unlock/}).tap();
   const buildingTitle=page.locator('.building-detail h3');
   const goal=page.locator('.building-project-head > span');
   assert.equal(await buildingTitle.textContent(),'Test dwelling');
@@ -160,7 +160,7 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
    Object.assign(buildState.buildings[1],{allowed:true,state:7});
    sendBuild();
   });
-  await page.locator('[data-hall-build]').tap();
+  await page.getByRole('button',{name:/^How to unlock/}).tap();
   await page.locator('[data-building-action]').tap();
   assert.deepEqual((await commands()).at(-1),[8,31]);
   await page.evaluate(()=>{

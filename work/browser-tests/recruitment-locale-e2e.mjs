@@ -22,6 +22,9 @@ const words = {
 const switcher =
   '<script type="module">import{setLanguage}from"/web/i18n.mjs";addEventListener("goonk-state",event=>{if(event.detail.fixtureLanguage)setLanguage(event.detail.fixtureLanguage);});</script>'
 const creature = {
+  key: '',
+  icon: '',
+  level: 7,
   built: true,
   count: 5,
   attack: 29,
@@ -53,6 +56,8 @@ const fort = (fixtureLanguage) => ({
   turn: true,
   day: 1,
   resources: [30, 10, 30, 10, 10, 10, 19500, 0],
+  armies: [],
+  buildings: [],
   fortFamilies: [{ level: 7, count: 5, variants }],
   recruits: variants,
   fortRows: variants,

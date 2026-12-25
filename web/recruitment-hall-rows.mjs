@@ -9,19 +9,17 @@ export function restoreScroll(list, { top, step }) {
   const current = rowStep(list)
   list.scrollTop = step && current ? (top * current) / step : top
 }
-function visibleRows(panel) {
-  const viewport = panel.closest('#mobile-app')?.getBoundingClientRect()
+function visibleRows(list) {
+  const viewport = list.closest('#mobile-app')?.getBoundingClientRect()
   return viewport && viewport.height > viewport.width ? 2 : 1
 }
-export function resizeHallRows(panel) {
-  const list = panel.querySelector('.hall-families')
-  if (!list) return
+export function resizeHallRows(list) {
   const { rowGap, paddingTop, paddingBottom } = getComputedStyle(list)
   const gap = parseFloat(rowGap) || 0
   const space =
     list.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom)
   if (space <= gap) return
-  const rows = visibleRows(panel)
+  const rows = visibleRows(list)
   list.dataset['visibleRows'] = String(rows)
   const height = `${Math.max(rows === 2 ? 0 : 132, Math.floor((space - gap * (rows - 1)) / rows))}px`
   if (list.style.getPropertyValue('--hall-row-height') === height) return

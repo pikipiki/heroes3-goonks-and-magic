@@ -3825,7 +3825,7 @@
       "count": 3
     },
     "playwright/no-raw-locators": {
-      "count": 37
+      "count": 35
     },
     "playwright/no-wait-for-selector": {
       "count": 1
@@ -5909,7 +5909,7 @@
       "count": 9
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 4
     }
   },
   "work/browser-tests/material-screen-matrix-e2e.mjs": {
@@ -6729,7 +6729,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 14
+      "count": 12
     }
   },
   "work/browser-tests/progression-screen-cases.mjs": {

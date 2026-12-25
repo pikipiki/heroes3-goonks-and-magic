@@ -19,16 +19,15 @@ import {
   type CreatureViewState,
   type ShownUnit,
 } from './creature-view-state.mjs'
-import { creaturePrices } from './creature-view-texts.mjs'
+import { createPanelSwap } from './panel-swap.mjs'
 import {
   createRecruitmentHall,
   type RecruitmentHallOptions,
-} from './recruitment-families.mjs'
+} from './recruitment-hall.mjs'
 import { required } from './required-value.mjs'
 import {
   createPanelMount,
   createUIElement,
-  creatureStatsMarkup,
   detachUIPanel,
   useCreatureOverview,
   useScreenComponents,
@@ -36,16 +35,14 @@ import {
 
 export { creatureRecruitAdvice }
 
+const HALL_MODE = 'fort'
+
 interface Point {
   readonly x: number
   readonly y: number
 }
 
-export interface CreaturePresentationOptions extends Pick<
-  RecruitmentHallOptions,
-  'command' | 'openBuildings'
-> {
-  readonly root: HTMLElement
+export interface CreaturePresentationOptions extends RecruitmentHallOptions {
   readonly pointer: (point: Point, button: number) => void
 }
 
@@ -54,8 +51,6 @@ export interface CreaturePresentation {
   readonly update: (next: CreatureViewState) => void
   readonly paint: (source: PreviewSource) => boolean
 }
-
-const passive = { capture: true, passive: true }
 
 function requestUpgrade({ command }: ViewSession, button: HTMLButtonElement) {
   button.disabled = true
@@ -68,19 +63,12 @@ function pressControl(
   pointer: CreaturePresentationOptions['pointer'],
   event: Event,
 ) {
-  const { root, command, hall } = session
+  const { command } = session
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
 
   const { typeInfo, upgrade, variant, presentationClose } = button.dataset
-  if (button.hasAttribute('data-recruit-all'))
-    root.dispatchEvent(new CustomEvent('goonk-recruit-all'))
-
-  if (typeInfo !== undefined) {
-    if (session.state.mode === 'fort') hall.rememberScroll()
-
-    creatureOrders.inspect(command, Number(typeInfo))
-  }
+  if (typeInfo !== undefined) creatureOrders.inspect(command, Number(typeInfo))
 
   if (upgrade !== undefined) requestUpgrade(session, button)
 
@@ -97,19 +85,6 @@ function pressControl(
       ? recruitmentOrders
       : creatureOrders
     ).close(command)
-}
-
-function updateHall(session: ViewSession) {
-  const { panel, state, hall } = session
-  const recruitAll = required(
-    panel.querySelector<HTMLButtonElement>('[data-recruit-all]'),
-    'recruit all button',
-  )
-  recruitAll.disabled = !state.turn
-  recruitAll.classList.add('primary')
-  hall.update(state)
-  session.canvases = hall.canvases
-  session.iconsDirty = true
 }
 
 function updatePurchase(session: ViewSession, unit: ShownUnit) {
@@ -132,7 +107,7 @@ function updateView(session: ViewSession, next: CreatureViewState) {
   }
 
   mount.toggle(isActive)
-  root.dataset['creatureView'] = isActive ? mode : ''
+  root.dataset['creatureView'] = isActive || mode === HALL_MODE ? mode : ''
   panel.classList.toggle('recruitment-view', mode === 'recruit')
   useCreatureOverview(panel, { mode })
   if (!isActive) {
@@ -149,40 +124,30 @@ function updateView(session: ViewSession, next: CreatureViewState) {
   if (mode === 'recruit') updatePurchase(session, unit)
 
   session.syncAdvice(next, unit)
-  if (mode === 'fort') updateHall(session)
-  else refreshPrice(panel, next, unit)
+  refreshPrice(panel, next, unit)
 }
 
 function paintView(session: ViewSession, source: PreviewSource) {
-  const { mount, panel, state, canvases, iconsDirty, reducedMotion } = session
+  const { mount, state, canvases, reducedMotion } = session
   if (!mount.mounted) return false
 
   if (document.hidden) return true
 
-  const isFort = state.mode === 'fort'
   const frame = {
     source,
     state,
-    iconsDirty,
-    clip: isFort
-      ? panel.querySelector('.hall-families')?.getBoundingClientRect()
-      : null,
-    variants: isFort
-      ? (state.fortFamilies || []).flatMap(({ variants }) => variants || [])
-      : [],
+    iconsDirty: false,
+    clip: null,
+    variants: [],
     reducedMotion: reducedMotion.matches,
   }
-  let isComplete = true
-  for (const canvas of canvases)
-    isComplete = paintPreview(canvas, frame) && isComplete
-
-  if (isFort && isComplete) session.iconsDirty = false
+  for (const canvas of canvases) paintPreview(canvas, frame)
 
   return true
 }
 
 function createSession(
-  { root, command, openBuildings }: CreaturePresentationOptions,
+  { root, command }: CreaturePresentationOptions,
   panel: HTMLElement,
 ): ViewSession {
   return {
@@ -194,13 +159,6 @@ function createSession(
       required(root.querySelector('.mobile-play'), 'game screen'),
     ),
     reducedMotion: matchMedia('(prefers-reduced-motion: reduce)'),
-    hall: createRecruitmentHall({
-      panel,
-      command,
-      prices: creaturePrices,
-      stats: creatureStatsMarkup,
-      openBuildings,
-    }),
     navigation: required(root.querySelector('.mobile-nav'), 'navigation'),
     amount: required(
       root.querySelector('.mobile-recruit-amount'),
@@ -210,7 +168,6 @@ function createSession(
     state: {},
     signature: '',
     canvases: [],
-    iconsDirty: true,
     selection: { tab: 'description' },
     detailUnit: undefined,
     disposeDetails: () => {},
@@ -228,22 +185,28 @@ export function createCreaturePresentation(
   const session = createSession(options, panel)
   detachUIPanel(session.amount, root)
 
-  const markIcons = () => {
-    session.iconsDirty = true
-  }
-
-  panel.addEventListener('scroll', markIcons, passive)
-  window.addEventListener('resize', markIcons, { passive: true })
-  for (const name of ['pointerup', 'click', 'focusin'])
-    panel.addEventListener(name, markIcons, passive)
-
   panel.addEventListener('click', (event) =>
     pressControl(session, pointer, event),
   )
 
-  return {
-    focusHallUnit: session.hall.focusUnit,
-    update: (next) => updateView(session, next),
-    paint: (source) => paintView(session, source),
+  const hall = createRecruitmentHall(options)
+  const swapPanels = createPanelSwap([panel, hall.panel])
+
+  function update(next: CreatureViewState): void {
+    swapPanels(next.mode === HALL_MODE || isActiveView(next))
+
+    if (next.mode === HALL_MODE) {
+      updateView(session, next)
+      hall.update(next)
+    } else {
+      hall.update(next)
+      updateView(session, next)
+    }
   }
+
+  function paint(source: PreviewSource): boolean {
+    return hall.paint(source) || paintView(session, source)
+  }
+
+  return { focusHallUnit: hall.focusUnit, update, paint }
 }

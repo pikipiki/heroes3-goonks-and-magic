@@ -31,7 +31,6 @@ export interface TownPressOptions {
   readonly notify: (message: string) => void
   readonly onRecruit: (recruit: Recruit) => void
   readonly onRecruitCancelled: () => void
-  readonly onRecruitAll: () => void
   readonly isSheetOpen: () => boolean
   readonly showWeeklyRecruits: () => void
 }
@@ -95,7 +94,6 @@ const recruitPresses = (options: TownPressOptions): PressTable => {
   const { getState, send, notify } = options
 
   return {
-    'confirm-recruit-all': options.onRecruitAll,
     'weekly-recruits': () => {
       if (!options.isSheetOpen() && canViewWeeklyRecruits(getState()))
         options.showWeeklyRecruits()

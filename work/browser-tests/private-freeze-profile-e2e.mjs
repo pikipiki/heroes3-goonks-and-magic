@@ -63,7 +63,7 @@ sys.stdout.buffer.write(out.getvalue())`]):fs.readFileSync('maps/000-Goonk.vmap'
   await phase('preview-animation',async()=>{const b=page.locator('[data-family-select]').first();await b.tap();const id=Number(await b.getAttribute('data-family-select'));await wait(id=>window.goonkCreaturePreviewRects?.has(id),id);const hashes=new Set();for(let i=0;i<6;i++){await page.waitForTimeout(150);hashes.add(crypto.createHash('sha256').update(await b.locator('canvas').screenshot()).digest('hex'));}assert(hashes.size>1,'Native atlas animation must remain alive');});
  }
  if(!process.env.RECRUIT_ONLY){
- await phase('creature-detail',async()=>{await page.locator('[data-type-info]').tap();await wait(()=>goonkMobileState.mode==='creature');await page.locator('[data-presentation-close]').tap();await wait(()=>goonkMobileState.mode==='fort');});
+ await phase('creature-detail',async()=>{await page.getByRole('button',{name:/^(Fiche|Details)$/}).tap();await wait(()=>goonkMobileState.mode==='creature');await page.getByRole('button',{name:/^(Fermer|Close)$/}).tap();await wait(()=>goonkMobileState.mode==='fort');});
  await cmd(43);await wait(()=>goonkMobileState.mode==='town');await cmd(0);await wait(()=>goonkMobileState.mode==='map');
  await phase('hero-sheet',async()=>{await page.locator('[data-ui=heroes]').tap();await wait(()=>goonkMobileState.mode==='hero');await page.locator('[data-hero-tab=army]').tap();await page.locator('[data-hero-close]').tap();await wait(()=>goonkMobileState.mode==='map');});
  await phase('combat-entry',async()=>{await page.evaluate(()=>Module._vcmiMobilePointer(433,281,1));await wait(()=>goonkMobileState.hasPath);await page.locator('[data-ui=move]').tap();await wait(()=>goonkMobileState.mode==='battle'&&goonkMobileState.canAct);});

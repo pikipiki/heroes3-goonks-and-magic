@@ -1977,6 +1977,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/recruitment-hall-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/saved-games-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/saved-games.dom.test.mts",
@@ -2757,6 +2763,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/panel-swap.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/panel-swap.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/picture-library.mts": {
     "control": "emitted",
     "evidence": "tests/quality/picture-library.dom.test.mts",
@@ -2811,57 +2823,87 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-batch-answer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-batch.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-batch-rows.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-batch.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-batch.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-batch.test.mjs",
+    "evidence": "tests/quality/recruitment-batch.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/recruitment-families.mts": {
+  "src/browser/recruitment-hall-choice.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/recruitment-hall-detail.mts": {
+  "src/browser/recruitment-hall-list.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/recruitment-hall-forms.mts": {
+  "src/browser/recruitment-hall-panel.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/recruitment-hall-layout.mts": {
+  "src/browser/recruitment-hall-pictures.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/recruitment-hall-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall-pictures.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recruitment-hall-preview.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-purchase.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recruitment-hall-rows.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recruitment-stock.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4143,9 +4185,93 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/recruitment/BatchActions/BatchActions.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/BatchActions/BatchActions.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/CreaturePrice/CreaturePrice.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/CreatureStats/CreatureStats.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallActions/HallActions.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/HallActions/HallActions.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallFamily/HallFamily.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/HallFamily/HallFamily.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallFeature/HallFeature.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/HallFeature/HallFeature.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/HallForm/HallForm.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/QuantityStepper/QuantityStepper.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/QuantityStepper/QuantityStepper.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/recruitment/RecruitLine/RecruitLine.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/RecruitPortrait/RecruitPortrait.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/recruitment/RecruitPortrait/RecruitPortrait.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/recruitment/RecruitPortrait/RecruitPortrait.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4157,6 +4283,17 @@
   "src/components/recruitment/RecruitTable/RecruitTable.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/recruitment/RecruitedCreature/RecruitedCreature.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/recruitment/RecruitedCreature/RecruitedCreature.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4786,6 +4923,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/recruitment/HallOfferContainer/HallOfferContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/recruitment/HallRosterContainer/HallRosterContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/recruitment/RecruitmentBatchContainer/RecruitmentBatchContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/recruitment/RecruitmentHallContainer/RecruitmentHallContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/recruitment/WeeklyRecruitsContainer/WeeklyRecruitsContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
@@ -5095,6 +5256,28 @@
   "src/pages/ProgressionPage/ProgressionPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/ProgressionPage/ProgressionPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/RecruitmentHallPage/RecruitmentHallPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5546,6 +5729,23 @@
   "src/utils/recoveryMessage.ts": {
     "control": "vitest",
     "evidence": "src/utils/recoveryMessage.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/recruitmentBatchView.ts": {
+    "control": "vitest",
+    "evidence": "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/recruitmentHallView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/recruitmentHallView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/recruitmentHallView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7628,6 +7828,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/panel-swap.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/picture-library.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -7775,18 +7980,38 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/recruitment-batch.test.mjs": {
+  "tests/quality/recruitment-batch.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-fixtures.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/recruitment-families-paths.dom.test.mjs": {
+  "tests/quality/recruitment-hall-list.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/recruitment-families.dom.test.mjs": {
+  "tests/quality/recruitment-hall-pictures.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-hall-session.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-hall.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-stock.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -8220,7 +8445,7 @@
     "role": "active_test"
   },
   "tests/quality/simulated-time-fixture.mjs": {
-    "evidence": "tests/quality/recruitment-families.dom.test.mjs (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9747,6 +9972,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/recruitment-hall-schema.mjs": {
+    "evidence": "src/browser/engine/recruitment-hall-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/saved-games-schema.mjs": {
     "evidence": "src/browser/engine/saved-games-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -10397,6 +10627,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/panel-swap.mjs": {
+    "evidence": "src/browser/panel-swap.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/picture-library.mjs": {
     "evidence": "src/browser/picture-library.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -10442,33 +10677,43 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/recruitment-batch-answer.mjs": {
+    "evidence": "src/browser/recruitment-batch-answer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-batch-rows.mjs": {
+    "evidence": "src/browser/recruitment-batch-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-batch.mjs": {
     "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
   "web/recruitment-families.mjs": {
-    "evidence": "src/browser/recruitment-families.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Remplacé par src/browser/recruitment-hall.mts et src/pages/RecruitmentHallPage : lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/recruitment-hall-choice.mjs": {
+    "evidence": "src/browser/recruitment-hall-choice.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/recruitment-hall-detail.mjs": {
-    "evidence": "src/browser/recruitment-hall-detail.mts (pnpm --dir tests/quality run build:browser)",
+  "web/recruitment-hall-list.mjs": {
+    "evidence": "src/browser/recruitment-hall-list.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/recruitment-hall-forms.mjs": {
-    "evidence": "src/browser/recruitment-hall-forms.mts (pnpm --dir tests/quality run build:browser)",
+  "web/recruitment-hall-panel.mjs": {
+    "evidence": "src/browser/recruitment-hall-panel.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/recruitment-hall-layout.mjs": {
-    "evidence": "src/browser/recruitment-hall-layout.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-markup.mjs": {
-    "evidence": "src/browser/recruitment-hall-markup.mts (pnpm --dir tests/quality run build:browser)",
+  "web/recruitment-hall-pictures.mjs": {
+    "evidence": "src/browser/recruitment-hall-pictures.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -10477,8 +10722,28 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/recruitment-hall-purchase.mjs": {
+    "evidence": "src/browser/recruitment-hall-purchase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-hall-rows.mjs": {
     "evidence": "src/browser/recruitment-hall-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-session.mjs": {
+    "evidence": "src/browser/recruitment-hall-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-state.mjs": {
+    "evidence": "src/browser/recruitment-hall-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall.mjs": {
+    "evidence": "src/browser/recruitment-hall.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

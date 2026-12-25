@@ -49,7 +49,6 @@ const buildingPresses = ({ getState, send, notify }) => {
 const recruitPresses = (options) => {
   const { getState, send, notify } = options
   return {
-    'confirm-recruit-all': options.onRecruitAll,
     'weekly-recruits': () => {
       if (!options.isSheetOpen() && canViewWeeklyRecruits(getState()))
         options.showWeeklyRecruits()

@@ -9,6 +9,8 @@ const common = {
 }
 const pikeman = {
   id: 0,
+  key: '',
+  icon: '',
   name: 'Pikeman',
   level: 0,
   rank: 0,
@@ -43,6 +45,7 @@ export const classicFort = {
 export const familyHall = {
   ...common,
   mode: 'fort',
+  buildings: [],
   fortRows: [],
   fortFamilies: [
     { level: 0, count: 8, label: 'Castle infantry', variants: [pikeman] },

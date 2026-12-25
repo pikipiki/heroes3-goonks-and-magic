@@ -1,6 +1,6 @@
 import { getLanguage } from './locale-state.mjs'
 export const isActiveView = ({ mode }) =>
-  mode === 'fort' || mode === 'recruit' || mode === 'creature'
+  mode === 'recruit' || mode === 'creature'
 export const shownUnit = (state) =>
   state.mode === 'creature' ? state.creatureUnit : state.recruitUnit
 export const recruitChoices = ({ previewUnits }, unit) =>
@@ -31,7 +31,6 @@ const inspectionValues = (unit) => [
 ]
 export function viewSignature(state, unit) {
   const language = getLanguage()
-  if (state.mode === 'fort') return JSON.stringify(['fort', language])
   if (state.mode === 'recruit')
     return JSON.stringify([
       'recruit',

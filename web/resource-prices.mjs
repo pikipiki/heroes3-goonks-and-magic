@@ -1,17 +1,22 @@
-import { resourceDescriptors, resourceIconURL } from './resources.mjs'
+import {
+  compactResource,
+  resourceDescriptors,
+  resourceIconURL,
+} from './resources.mjs'
 const GOLD = 'gold'
 const GOLD_FORMAT = new Intl.NumberFormat('fr-FR')
 const NARROW_SPACES = /[\u00a0\u202f]/gu
-function amountOf(resource) {
-  return resource.key === GOLD
-    ? GOLD_FORMAT.format(resource.value).replace(NARROW_SPACES, ' ')
-    : String(resource.value)
+function goldText(amount) {
+  return GOLD_FORMAT.format(amount).replace(NARROW_SPACES, ' ')
 }
-export function resourcePrices({
-  values,
-  resourceTypes = [],
-  assets = globalThis.window?.goonkAssetURLs || [],
-}) {
+function listPrices(
+  {
+    values,
+    resourceTypes = [],
+    assets = globalThis.window?.goonkAssetURLs || [],
+  },
+  amountOf,
+) {
   return resourceDescriptors(values, resourceTypes)
     .filter(({ value }) => value > 0)
     .map((resource) => ({
@@ -19,4 +24,16 @@ export function resourcePrices({
       picture: resourceIconURL(resource, assets),
       amount: amountOf(resource),
     }))
+}
+export function resourcePrices(priced) {
+  return listPrices(priced, ({ key: resourceKey, value }) =>
+    resourceKey === GOLD ? goldText(value) : String(value),
+  )
+}
+export function creaturePurchasePrices({ quantity, ...priced }) {
+  return listPrices(priced, ({ key: resourceKey, value }) =>
+    resourceKey === GOLD
+      ? goldText(value * quantity)
+      : compactResource(value * quantity),
+  )
 }

@@ -11,6 +11,7 @@ import { marketSchema } from './market-schema.mjs'
 import { mithrilSchema } from './mithril-schema.mjs'
 import { onlineLoginSchema } from './online-login-schema.mjs'
 import { progressionSchema } from './progression-schema.mjs'
+import { recruitmentHallSchema } from './recruitment-hall-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { spellbookSchema } from './spellbook-schema.mjs'
@@ -88,4 +89,7 @@ export function readSpellbook(state) {
 }
 export function readProgression(state) {
   return readScreen(progressionSchema, state)
+}
+export function readRecruitmentHall(state) {
+  return readScreen(recruitmentHallSchema, state)
 }

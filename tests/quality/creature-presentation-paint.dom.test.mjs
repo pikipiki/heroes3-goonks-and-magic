@@ -20,7 +20,7 @@ const doubles = vi.hoisted(() => {
   return { hall: null, portraits: new Map(), paintHD: null }
 })
 
-vi.mock('../../web/recruitment-families.mjs', () => ({
+vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => doubles.hall,
 }))
 vi.mock('../../web/creature-portraits.mjs', () => ({
@@ -255,110 +255,4 @@ it('falls back to HD portraits and the portrait atlas', () => {
     10,
     10,
   )
-})
-
-function fortIcons() {
-  const still = iconCanvas({ hallIcon: '1' }, rect(100))
-  const pending = iconCanvas({ hallIcon: '2' }, rect(200))
-  const live = iconCanvas({ hallIcon: '4', hallActive: 'true' }, rect(300))
-  const stage = iconCanvas({ hallPreview: '3' }, rect(300, 80, 100))
-  const outside = [
-    rect(-40),
-    rect(460),
-    rect(100, 80, -70),
-    rect(100, 80, 450),
-  ].map((box) => iconCanvas({ hallIcon: '4', hallActive: 'true' }, box))
-
-  return {
-    still,
-    pending,
-    live,
-    stage,
-    all: [still, pending, live, stage, ...outside],
-  }
-}
-
-const fortState = {
-  mode: 'fort',
-  turn: true,
-  fortFamilies: [{ variants: [{ id: 1 }] }, {}],
-  previewUnits: [
-    { id: 4, preview },
-    { id: 3, preview },
-  ],
-}
-
-it('paints only the fort icons inside the gallery until every portrait is ready', async () => {
-  const view = mount()
-  const icons = fortIcons()
-
-  doubles.hall.canvases = icons.all
-  doubles.portraits.set(1, { image: 'one' })
-  view.presentation.update(fortState)
-
-  const families = placed(document.createElement('div'), rect(50, 400, 0, 500))
-
-  families.className = 'hall-families'
-  view.panel.append(families)
-  view.presentation.paint(source)
-
-  expect(doubles.paintHD).toHaveBeenCalledOnce()
-  expect(context.drawImage).toHaveBeenCalledTimes(2)
-
-  window.goonkPortraitIds = new Map([[2, 0]])
-  window.goonkPortraitAtlas = { version: 1 }
-  view.presentation.paint(source)
-
-  expect(doubles.paintHD).toHaveBeenCalledTimes(2)
-  expect(context.drawImage).toHaveBeenCalledWith(
-    window.goonkPortraitAtlas,
-    0,
-    0,
-    96,
-    96,
-    0,
-    10,
-    60,
-    60,
-  )
-
-  view.presentation.paint(source)
-
-  expect(doubles.paintHD).toHaveBeenCalledTimes(2)
-
-  window.goonkPortraitAtlas = { version: 2 }
-  view.presentation.paint(source)
-  window.goonkPortraitVersion = 7
-  view.presentation.paint(source)
-
-  expect(doubles.paintHD).toHaveBeenCalledTimes(4)
-
-  reportScroll(view.panel)
-  view.presentation.paint(source)
-  signalWindow('resize')
-  await userEvent.click(view.panel)
-  view.presentation.paint(source)
-
-  expect(doubles.paintHD).toHaveBeenCalledTimes(4)
-  expect(icons.stage.width).toBe(60)
-})
-
-it('keeps active fort icons still when motion is reduced', () => {
-  const view = mount(true)
-  const icons = fortIcons()
-
-  doubles.hall.canvases = [icons.live, icons.pending]
-  view.presentation.update({
-    mode: 'fort',
-    turn: true,
-    previewUnits: [{ id: 4, preview }],
-  })
-  view.presentation.paint(source)
-
-  expect(context.drawImage).not.toHaveBeenCalled()
-  expect(icons.live.width).toBe(60)
-
-  view.presentation.paint(source)
-
-  expect(context.clearRect).toHaveBeenCalledTimes(4)
 })

@@ -80,7 +80,7 @@ export interface CreatureViewState extends HallState, AdviceState {
 export type ShownUnit = ViewUnit | null | undefined
 
 export const isActiveView = ({ mode }: CreatureViewState) =>
-  mode === 'fort' || mode === 'recruit' || mode === 'creature'
+  mode === 'recruit' || mode === 'creature'
 
 export const shownUnit = (state: CreatureViewState): ShownUnit =>
   state.mode === 'creature' ? state.creatureUnit : state.recruitUnit
@@ -121,8 +121,6 @@ export function viewSignature(
   unit: ShownUnit,
 ): string {
   const language = getLanguage()
-  if (state.mode === 'fort') return JSON.stringify(['fort', language])
-
   if (state.mode === 'recruit')
     return JSON.stringify([
       'recruit',

@@ -1045,7 +1045,6 @@ function mount() {
     controls()
   }
   function closeSheet() {
-    recruitmentBatch.close()
     const weekly = sheetKind === 'weekly-recruits'
     const route = sheetKind === 'build' ? townBuildings.cancel() : null
     armySheet.forget()
@@ -1091,8 +1090,9 @@ function mount() {
     body,
     getState: () => state,
     openSheet,
+    closeSheet,
     command,
-    portrait,
+    pictureOf: (unit) => (hasHDCreaturePortrait(unit) ? '' : asset(unit.icon)),
   })
 
   const armySheet = createArmySheet({
@@ -1281,7 +1281,6 @@ function mount() {
             before: troopCount(townArmy, recruit.id),
           }),
         onRecruitCancelled: () => recruitment.forget(),
-        onRecruitAll: () => recruitmentBatch.confirm(),
         isSheetOpen: () => !!sheetKind,
         showWeeklyRecruits: () => {
           openSheet('weekly-recruits', 'Weekly recruits')

@@ -68,6 +68,8 @@ const cameraBattle = {
 function recruitmentState(names, counts) {
   const creature = (identifier, name, level, count, built) => ({
     id: identifier,
+    key: '',
+    icon: '',
     name,
     level,
     count,
@@ -91,6 +93,7 @@ function recruitmentState(names, counts) {
     turn: true,
     day: 1,
     armies: [],
+    buildings: [],
     resources: [20, 20, 20, 20, 20, 20, 5000, 0],
     fortRows: variants,
     fortFamilies: variants.map((item) => ({

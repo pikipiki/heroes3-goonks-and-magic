@@ -12,6 +12,8 @@ import { MarketPage } from './pages/MarketPage/MarketPage'
 import { MithrilPage } from './pages/MithrilPage/MithrilPage'
 import { OnlineLoginPage } from './pages/OnlineLoginPage/OnlineLoginPage'
 import { ProgressionPage } from './pages/ProgressionPage/ProgressionPage'
+import { RecruitmentBatchPage } from './pages/RecruitmentBatchPage/RecruitmentBatchPage'
+import { RecruitmentHallPage } from './pages/RecruitmentHallPage/RecruitmentHallPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { SessionRecoveryPage } from './pages/SessionRecoveryPage/SessionRecoveryPage'
 import { SpellbookPage } from './pages/SpellbookPage/SpellbookPage'
@@ -35,6 +37,8 @@ import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { OnlineLoginServices } from './browser/online-login.mjs'
 import type { ProgressionServices } from './browser/progression-choices.mjs'
 import type { SessionRecoveryServices } from './browser/recovery-dialog.mjs'
+import type { RecruitmentBatchServices } from './browser/recruitment-batch.mjs'
+import type { RecruitmentHallServices } from './browser/recruitment-hall-session.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { StorageServices } from './browser/storage-cleanup.mjs'
@@ -161,4 +165,18 @@ export function showProgression(
   services: ProgressionServices,
 ): void {
   renderScreen(host, <ProgressionPage services={services} />)
+}
+
+export function showRecruitmentHall(
+  host: Element,
+  services: RecruitmentHallServices,
+): void {
+  renderScreen(host, <RecruitmentHallPage services={services} />)
+}
+
+export function showRecruitmentBatch(
+  host: Element,
+  services: RecruitmentBatchServices,
+): void {
+  renderScreen(host, <RecruitmentBatchPage services={services} />)
 }

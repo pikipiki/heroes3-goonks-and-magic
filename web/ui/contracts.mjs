@@ -73,8 +73,7 @@ export const screenContracts = [
     dockLimit: 3,
     header: '.creature-view-head',
     dock: '.hall-actions,:scope>footer,:scope>.ui-recruit-actions',
-    close: '[data-presentation-close]',
-    headerActions: '[data-recruit-all]',
+    close: '[data-presentation-close],.ui-header-close-control',
   },
   {
     selector: '.mobile-spellbook',

@@ -33,7 +33,6 @@ export function closeView(session) {
   if (!session.signature) return
   session.disposeDetails()
   session.detailUnit = undefined
-  session.hall.reset()
   detachAmount(session)
   for (const canvas of session.canvases) {
     canvas.width = 0
@@ -87,13 +86,11 @@ function renderInspection(session, unit) {
     panel.append(createUpgrades(upgrades, unit, state.resourceTypes))
 }
 export function renderView(session, unit, signature) {
-  const { panel, root, navigation, hall, state, amount } = session
+  const { panel, root, navigation, state, amount } = session
   const { mode } = state
   session.disposeDetails()
   session.disposeDetails = () => {}
   if (navigation.parentElement === panel) root.append(navigation)
-  if (mode === 'fort' && panel.querySelector('.hall-layout'))
-    hall.rememberScroll()
   session.signature = signature
   detachAmount(session)
   const pictures = keepPictures(session.canvases)
@@ -102,7 +99,7 @@ export function renderView(session, unit, signature) {
     const featured = createFeatured(unit, purchaseDetails(unit))
     panel.append(featured)
     arrangePurchase(panel, featured, amount, state, unit)
-  } else if (mode === 'creature') {
+  } else {
     renderInspection(session, unit)
     useCreatureOverview(panel, { mode })
   }

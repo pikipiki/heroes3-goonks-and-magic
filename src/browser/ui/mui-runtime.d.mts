@@ -13,6 +13,8 @@ import type { MithrilServices } from '../mithril-enhancements.mjs'
 import type { OnlineLoginServices } from '../online-login.mjs'
 import type { ProgressionServices } from '../progression-choices.mjs'
 import type { SessionRecoveryServices } from '../recovery-dialog.mjs'
+import type { RecruitmentBatchServices } from '../recruitment-batch.mjs'
+import type { RecruitmentHallServices } from '../recruitment-hall-session.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { SpellbookServices } from '../spellbook.mjs'
 import type { StorageServices } from '../storage-cleanup.mjs'
@@ -82,6 +84,7 @@ export declare function createMaterialMenu(
 
 export interface MaterialDialogOptions {
   readonly container?: Element
+  readonly transitionDuration?: number | undefined
   readonly onClose?: (event: unknown, reason: string) => void
 }
 
@@ -179,4 +182,12 @@ export declare function showSpellbook(
 export declare function showProgression(
   host: Element,
   services: ProgressionServices,
+): void
+export declare function showRecruitmentHall(
+  host: Element,
+  services: RecruitmentHallServices,
+): void
+export declare function showRecruitmentBatch(
+  host: Element,
+  services: RecruitmentBatchServices,
 ): void
