@@ -11,6 +11,39 @@ import {
   translated,
 } from './hero-sheet-data.mjs'
 const spellbookSlot = 17
+export function createHeroArmyDockActions(
+  session,
+  army,
+  manage,
+  troopEquipment,
+) {
+  const {
+    changeSplit: onStepSplit,
+    showDetails: onInspect,
+    toggleSplit: onToggleSplit,
+  } = army
+  function onEquipment(trigger) {
+    troopEquipment.show(session.armySlot, trigger)
+  }
+  function onManage() {
+    const troops = heroArmyOf(session)
+    const { armySlot } = session
+    if (troops && armySlot !== null) {
+      manage(troops.id, armySlot)
+    }
+  }
+  function onTypeSplit(rawValue) {
+    army.typeSplit(Number(rawValue))
+  }
+  return {
+    onEquipment,
+    onManage,
+    onInspect,
+    onToggleSplit,
+    onTypeSplit,
+    onStepSplit,
+  }
+}
 function heroActions(options) {
   const { command, notify, render, session } = options
   return [
@@ -73,7 +106,7 @@ function heroActions(options) {
   ]
 }
 function sheetActions(options) {
-  const { army, command, render, session, troopEquipment } = options
+  const { army, command, render, session } = options
   return [
     [
       'data-hero-upgrade-all',
@@ -81,18 +114,6 @@ function sheetActions(options) {
         const troops = heroArmyOf(session)
         if (troops) options.onUpgradeAll(troops.id)
       },
-    ],
-    [
-      'data-hero-manage-troops',
-      () => {
-        const troops = heroArmyOf(session)
-        const { armySlot } = session
-        if (troops && armySlot !== null) options.onManage(troops.id, armySlot)
-      },
-    ],
-    [
-      'data-hero-troop-equipment',
-      (button) => troopEquipment.show(session.armySlot, button),
     ],
     ['data-hero-commander', () => heroOrders.openCommander(command)],
     ['data-hero-classic', options.showClassic],
@@ -106,11 +127,6 @@ function sheetActions(options) {
         render()
       },
     ],
-    [
-      'data-hero-split-delta',
-      ({ dataset }) => army.changeSplit(Number(dataset['heroSplitDelta'])),
-    ],
-    ['data-hero-army-details', army.showDetails],
     [
       'data-army-slot',
       ({ dataset }, { target }) =>

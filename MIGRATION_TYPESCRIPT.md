@@ -70,9 +70,9 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | --- | --- |
 | Mise à jour | 25 décembre 2026. Relais de Claude Code vers ChatGPT/Codex. |
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
-| Lot en cours | Cases de l’armée du héros en React et MUI, [PR 136](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/136). La pile inclut le port de « Laisser une troupe ». |
-| Responsable actif | Codex sur `qualify/hero-army-react-20261225`, au-dessus de `main` `03d9b6e6`. |
-| Prochaine action | Vérifier les portraits, le focus et la scission dans les deux orientations sur GitHub Actions, ainsi que Storybook et la couverture complète. Vérifier séparément la [publication Accessibilité](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51861000239). |
+| Lot en cours | Cases et barre d’actions de l’armée du héros en React MUI, [PR 136](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/136) et [PR 137](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/137). La pile inclut le port de « Laisser une troupe ». |
+| Responsable actif | Codex sur `qualify/hero-army-dock-20261225`, au-dessus de `main` `03d9b6e6`. |
+| Prochaine action | Qualifier en Chromium et WebKit les portraits, le focus, le menu « Plus », l’équipement et la scission, ainsi que Storybook et la couverture complète. Vérifier séparément la [qualification des cases](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51863281758) et la [publication Accessibilité](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51861000239). |
 | Lot préparé | La [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90) ajoute les boutons communs MUI aux directions. `quality/troop-deployment-selection-20261225` extrait la sélection et les quantités en TypeScript. |
 | Lot préparé | Les huit boutons MUI de « Laisser une troupe » sont sur `quality/troop-deployment-mui-20261225`. Le test ciblé passe, la qualification visuelle reste à faire. |
 | Lot préparé | Accessibilité Storybook. Les PR [68](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/68) à [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) couvrent les 23 composants et activent les stories de pages. [Qualification en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51817038644). Trois pages supplémentaires sur `quality/accessibility-entry-pages-20261225`. |

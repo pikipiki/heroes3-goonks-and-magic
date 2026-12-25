@@ -2,7 +2,10 @@ import { heroOrders } from './engine/hero-orders.mjs'
 import { createArtifactSwapReturn } from './artifact-swap-return.mjs'
 import { closestTarget } from './closest-target.mjs'
 import { createArmyActions } from './hero-army-actions.mjs'
-import { createSheetActions } from './hero-equipment-actions.mjs'
+import {
+  createHeroArmyDockActions,
+  createSheetActions,
+} from './hero-equipment-actions.mjs'
 import { createHeroView } from './hero-equipment-view.mjs'
 import {
   clearSelection,
@@ -54,7 +57,7 @@ function createPanel() {
 }
 
 function showsTranslatedText(session: HeroSession) {
-  if (session.tab === 'sets' || session.tab === 'war-machines') return true
+  if (['army', 'sets', 'war-machines'].includes(session.tab)) return true
 
   if (session.tab !== 'skills') return false
 
@@ -88,7 +91,6 @@ function settleState(
 function bindPanel(
   panel: HTMLElement,
   actions: ReturnType<typeof createSheetActions>,
-  army: ReturnType<typeof createArmyActions>,
 ) {
   panel.addEventListener('dragstart', (event) => event.preventDefault())
   panel.addEventListener('click', (event) => {
@@ -97,14 +99,6 @@ function bindPanel(
 
     const action = actions.find(([name]) => button.hasAttribute(name))
     action?.[1](button, event)
-  })
-  panel.addEventListener('input', (event) => {
-    const field = closestTarget<HTMLInputElement>(event, '#hero-army-split-num')
-    if (field) army.typeSplit(Number(field.value))
-  })
-  panel.addEventListener('change', (event) => {
-    const field = closestTarget<HTMLInputElement>(event, '#hero-army-split')
-    if (field) army.toggleSplit(field.checked)
   })
 }
 
@@ -153,16 +147,33 @@ function createHeroSheet(
   const panel = createPanel()
   const play = required(root.querySelector('.mobile-play'), 'game area')
   const mount = createPanelMount(panel, play)
+  let signature = ''
+  let classic = false
+
+  function forgetSignature(): void {
+    signature = ''
+  }
+
+  function render(): void {
+    view.render()
+  }
+
+  const shared = { ...options, session, render, forgetSignature }
+  const army = createArmyActions(shared)
+  const dockActions = createHeroArmyDockActions(
+    session,
+    army,
+    options.onManage,
+    troopEquipment,
+  )
   const view = createHeroView({
     panel,
     mount,
     session,
     portrait,
     portraitSource,
+    dockActions,
   })
-  const { render } = view
-  let signature = ''
-  let classic = false
 
   function markView() {
     root.dataset['heroView'] = classic ? 'classic' : 'mobile'
@@ -174,21 +185,14 @@ function createHeroSheet(
     classic = value
     markView()
     mount.toggle(!classic && session.state.mode === 'hero')
-    view.refreshSplit()
+    view.refreshDock()
     onViewChange()
   }
 
-  const forgetSignature = () => {
-    signature = ''
-  }
-
-  const shared = { ...options, session, render, forgetSignature }
-  const army = createArmyActions(shared)
-
   const showClassic = () => switchView(true)
 
-  const parts = { panel, army, swapReturn, troopEquipment, showClassic }
-  bindPanel(panel, createSheetActions({ ...shared, ...parts }), army)
+  const parts = { panel, army, swapReturn, showClassic }
+  bindPanel(panel, createSheetActions({ ...shared, ...parts }))
   window.addEventListener('goonk-language', () => {
     if (showsTranslatedText(session) && mount.mounted) render()
   })
