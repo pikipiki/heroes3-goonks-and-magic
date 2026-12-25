@@ -6268,6 +6268,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/recruitment/HallForm/HallForm.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/recruitment/HallForm/HallForm.tsx": {
     "control": "vitest",
     "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
