@@ -49,8 +49,22 @@ export const exchangeHeroSchema = z.object({
   army: armySchema,
 })
 
+const battleLossSchema = z.object({ name: z.string(), count: z.number() })
+const battleSideSchema = z.object({
+  winner: z.boolean(),
+  losses: z.array(battleLossSchema).optional(),
+})
+const battleResultSchema = z.object({
+  won: z.boolean(),
+  description: z.string(),
+  sides: z.array(battleSideSchema),
+})
+
 export const nativeSnapshotSchema = z.object({
   mode: z.string(),
+  dialogKind: z.string().optional(),
+  battleResult: battleResultSchema.optional(),
+  wogOptions: z.array(z.number()).optional(),
   hasPath: z.boolean().optional(),
   heroMoving: z.boolean().optional(),
   canAct: z.boolean().optional(),

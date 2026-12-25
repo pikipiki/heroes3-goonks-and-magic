@@ -15,10 +15,12 @@ import {
   waitForSnapshot,
 } from './inquisitor-exchange-fixture.mts'
 import {
+  beginAdventure,
   chooseAction,
+  openLobby,
   phrases,
+  selectScenario,
   separateRouteAndMove,
-  startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
 import { serveWithMaps } from './native-map-overlay.mjs'
@@ -42,6 +44,8 @@ const LANG_STORAGE = 'heroes-goonk.language'
 const INSTALLATION_LIMIT = 240000
 const COMBAT_LIMIT = 90000
 const START_OF_COMBAT = 1
+const TROOP_EXPERIENCE_OPTION = 1
+const RULE_ENABLED = 1
 const ATTACK_TILE = { right: 2, down: 0 }
 const VIEWPORT = { width: 844, height: 390 }
 const EPSILON = 0.000001
@@ -89,7 +93,10 @@ function combatStarted(snapshot: NativeSnapshot): boolean {
 function battleClosed(snapshot: NativeSnapshot): boolean {
   const onMap = snapshot.mode === 'map' && snapshot.heroMoving !== true
 
-  return onMap || snapshot.mode === 'dialog'
+  const nextDialog =
+    snapshot.mode === 'dialog' && snapshot.dialogKind !== 'battle-result'
+
+  return onMap || nextDialog
 }
 
 async function trainArmy(journey: NativeJourney): Promise<void> {
@@ -118,7 +125,15 @@ async function trainArmy(journey: NativeJourney): Promise<void> {
 
   await controls.getByRole('button', { name: 'Start auto combat' }).tap()
 
+  const report = await waitForSnapshot(
+    engine,
+    ({ battleResult }) => battleResult?.won === true,
+    'The engine publishes the training victory and losses',
+  )
+
+  console.log('Native training battle:', JSON.stringify(report.battleResult))
   const victory = page.getByRole('dialog', { name: 'Victory', exact: true })
+
   await victory
     .getByRole('button', { name: /Confirm$/u })
     .tap({ timeout: COMBAT_LIMIT })
@@ -187,7 +202,26 @@ async function confirmExchange(
   return { rank, source, target }
 }
 
-async function openGame(journey: NativeJourney, origin: string): Promise<void> {
+async function enableTrainingExperience(journey: NativeJourney): Promise<void> {
+  const { engine, page } = journey
+
+  await page.getByRole('button', { name: 'Options WoG', exact: true }).tap()
+
+  const rule = page.getByRole('radiogroup', { name: 'Troop experience' })
+
+  await rule.getByRole('radio', { name: 'On', exact: true }).tap()
+  await waitForSnapshot(
+    engine,
+    ({ wogOptions }) => wogOptions?.[TROOP_EXPERIENCE_OPTION] === RULE_ENABLED,
+    'The native lobby acknowledges troop experience is enabled',
+  )
+}
+
+async function openGame(
+  journey: NativeJourney,
+  origin: string,
+  sample: RankCase,
+): Promise<void> {
   const { engine, page } = journey
 
   await silenceTestAudio(page)
@@ -205,7 +239,13 @@ async function openGame(journey: NativeJourney, origin: string): Promise<void> {
     'The installed game reaches its menu',
     INSTALLATION_LIMIT,
   )
-  await startScenario(journey, SCENARIO)
+  await openLobby(journey)
+  await selectScenario(journey, SCENARIO)
+  if (sample.rank > 0) {
+    await enableTrainingExperience(journey)
+  }
+
+  await beginAdventure(journey)
 
   const initial = currentSnapshot(engine).armies?.[0]?.slots[0]
 
@@ -234,7 +274,7 @@ async function runCase(
 
     page.on('pageerror', (error) => errors.push(error.message))
     try {
-      await openGame(journey, origin)
+      await openGame(journey, origin, sample)
       if (sample.rank > 0) {
         await trainArmy(journey)
       }
