@@ -15,8 +15,8 @@ function renderCatalogue(initial: CampaignCatalogueState) {
   const send = vi.fn()
 
   render(
-    <ScreenServicesProvider services={{ state, send }}>
-      <CampaignCatalogueContainer />
+    <ScreenServicesProvider services={{ send }}>
+      <CampaignCatalogueContainer state={state} />
     </ScreenServicesProvider>,
   )
 

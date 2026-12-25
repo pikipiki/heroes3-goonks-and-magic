@@ -235,17 +235,13 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   sendState({ mode: 'menu' }, environment)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
-  const newGame = player.button('Nouvelle aventure')
-  const menu = newGame.parentElement
+  const newGame = player.button('New adventure')
   const retry = () => player.findButton('Restart and try again')
   const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
   try {
-    const queuedLoad = player.button('Charger une partie').cloneNode()
-    await player.user.click(newGame)
-    await player.user.click(newGame)
-    menu.append(queuedLoad)
-    queuedLoad.click()
-    queuedLoad.remove()
+    const savedGames = player.button('Load game')
+    await player.user.dblClick(newGame)
+    await player.user.click(savedGames)
     expect(command).toHaveBeenCalledExactlyOnceWith(20, 0, 0, 0, 0, 0)
     expect(newGame.disabled).toBe(true)
     vi.advanceTimersByTime(26_000)
@@ -255,8 +251,9 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   }
 
   vi.advanceTimersByTime(500)
-  const restart = retry()
-  expect(restart).not.toBeNull()
+  const restart = await screen.findByRole('button', {
+    name: 'Restart and try again',
+  })
   const assign = vi.fn()
   vi.stubGlobal('location', {
     href: 'https://example.test/game/?mobile=1',
@@ -271,11 +268,8 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   expect(command).toHaveBeenCalledOnce()
 
   sendState({ mode: 'map', turn: true }, environment)
-  const obsoleteRestart = restart.cloneNode(false)
-  obsoleteRestart.disabled = false
-  menu.append(obsoleteRestart)
-  obsoleteRestart.click()
-  obsoleteRestart.remove()
+  expect(retry()).toBeNull()
+  await player.user.click(restart)
   expect(assign).toHaveBeenCalledOnce()
 })
 

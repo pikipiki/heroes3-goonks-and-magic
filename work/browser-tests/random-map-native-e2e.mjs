@@ -15,7 +15,7 @@ for(const[name,engine]of Object.entries({chromium,webkit}).filter(([name])=>name
   console.log('BOOT',name);await page.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8784')+'/game.html?mobile=1');
   const wait=predicate=>page.waitForFunction(predicate,null,{timeout:180000});
   await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');console.log('READY',name);
-  await page.locator('[data-action="20"]').tap();
+  await page.getByRole('button', { name: /^(?:Nouvelle aventure|New adventure)$/u }).tap();
   await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady&&!!document.querySelector('[data-ui=begin]:enabled'));
   console.log('LOBBY',name);await page.locator('.custom-game-options [data-ui-accordion-summary]').tap();
   for(let i=0;i<3;i++)await page.locator('[data-setting=players] [data-counter="1"]').tap();

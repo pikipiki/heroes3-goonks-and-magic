@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { openHostedMatches } from './home-menu-actions.mts'
 
 const catalogueRoute = 'http://localhost/hosted/matches?*'
 const readinessRoute = 'http://localhost/relay?attempt=*'
@@ -213,8 +214,7 @@ export async function assertHostedFlowScreen(page, screen, language) {
     return route.fulfill({ json: { scenarios, turnMinutes: [0, 1, 2] } })
   })
 
-  await page.locator('[data-open-multiplayer]').press('Enter')
-  await page.locator('[data-open-hosted-match]').press('Enter')
+  await openHostedMatches(page)
   const menu = page.locator('#game-menu')
 
   if (screen.startsWith('hosted-recovery-')) {

@@ -69,7 +69,7 @@ Les champs de formulaire natifs dont le protocole reste impératif, les zones ta
 
 ## Écrire un écran en React TypeScript
 
-La liste des campagnes sert de modèle. Un écran est entièrement en HTML ou entièrement en React.
+La liste des campagnes et le menu d’accueil servent de modèles. Un écran est entièrement en HTML ou entièrement en React.
 
 | Rôle | Exemple |
 | --- | --- |
@@ -78,8 +78,10 @@ La liste des campagnes sert de modèle. Un écran est entièrement en HTML ou en
 | Page : assemble l’écran et sa mise en page | `src/pages/CampaignCataloguePage/` |
 | État du moteur et langue, lus avec `useSyncExternalStore` | `src/hooks/`, `src/providers/ScreenServicesProvider/` |
 | Schéma Zod de l’état de l’écran, dont le type est déduit | `src/browser/engine/campaign-schema.mts` |
+| État propre à l’interface, sans donnée du moteur | `HomeState` dans `src/browser/home-screen.mts` |
 | Montage depuis l’interface existante | `src/browser/campaign-catalogue.mts`, `src/main.tsx` |
 
+- Chaque page reçoit ses services : la langue et l’envoi des ordres sont communs, l’état porte le type de l’écran. `useSource` lit cet état.
 - `src/main.tsx` est l’entrée du paquet commun `web/ui/mui-runtime.mjs`. React n’est chargé qu’une fois. Les feuilles importées par les composants sont réunies dans `web/ui/mui-runtime.css`.
 - Les textes sont dans `src/i18n/fr.json` et `src/i18n/en.json`, avec les mêmes clés. Un composant les lit au rendu avec `useTranslation`, par exemple `translate('campaign.title')`. TypeScript refuse une clé inconnue.
 - React affiche un nouvel état juste après sa publication. Un test de composant publie dans `act()`. Un test de l’interface assemblée attend l’élément avec `findByRole`.

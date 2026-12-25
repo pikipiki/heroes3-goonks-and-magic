@@ -39,11 +39,11 @@ it('mounts after the document is ready even without the optional town backdrop',
   const action = (name) => within(mobileShell()).queryByRole('button', { name })
   const start = action('Nouvelle aventure')
   expect(mounted).toHaveBeenCalledOnce()
-  expect(start.dataset.action).toBe('20')
+  expect(start.disabled).toBe(false)
 
   finishLoading()
   await assetsReady
   const menu = start.closest('.mobile-menu')
   expect(menu.style.getPropertyValue('--welcome-image')).toBe('')
-  expect(action('Charger une partie').dataset.action).toBe('23')
+  expect(action('Charger une partie').disabled).toBe(false)
 })

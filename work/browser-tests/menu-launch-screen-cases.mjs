@@ -16,7 +16,9 @@ export function finishLaunch(previous, next) {
 
 export async function assertMenuLaunchScreen(page, screen) {
   const menu = page.locator('#mobile-app .mobile-menu')
-  const start = menu.locator('[data-action="20"]')
+  const start = menu.getByRole('button', {
+    name: /^(?:Nouvelle aventure|New adventure)$/u,
+  })
   await start.tap()
   await page.evaluate(() => {
     const snapshot = window.goonkMobileState
@@ -29,7 +31,12 @@ export async function assertMenuLaunchScreen(page, screen) {
   const status = page.locator('.menu-launch-status')
   await status.getByRole('progressbar').waitFor()
   assert.equal(await status.count(), 1)
-  assert.equal(await menu.locator('[data-action="23"]').isVisible(), false)
+  assert.equal(
+    await menu
+      .getByRole('button', { name: /^(?:Charger une partie|Load game)$/u })
+      .isVisible(),
+    false,
+  )
   assert.equal(
     await page.evaluate(() => calls.filter(([action]) => action === 20).length),
     1,
@@ -40,7 +47,9 @@ export async function assertMenuLaunchScreen(page, screen) {
       const currentTime = Date.now
       Date.now = () => currentTime() + 26000
     })
-    const restart = status.locator('[data-ui="restart-launch"]')
+    const restart = status.getByRole('button', {
+      name: /^(?:Redémarrer et réessayer|Restart and try again)$/u,
+    })
     await restart.waitFor()
     assert.equal(await status.getByRole('progressbar').count(), 0)
     assert(await restart.isEnabled())

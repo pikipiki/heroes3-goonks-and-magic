@@ -4,13 +4,16 @@ import {
 } from '../../../browser/engine/game-orders.mjs'
 import { CampaignList } from '../../../components/campaign/CampaignList/CampaignList'
 import { ScreenHeader } from '../../../components/layout/ScreenHeader/ScreenHeader'
-import { useGameState } from '../../../hooks/useGameState'
+import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { useScreenServices } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
 import type { ReactNode } from 'react'
+import type { CampaignCatalogueContainerProps } from './CampaignCatalogueContainer.types'
 
-export function CampaignCatalogueContainer(): ReactNode {
-  const { campaigns = [] } = useGameState()
+export function CampaignCatalogueContainer({
+  state,
+}: CampaignCatalogueContainerProps): ReactNode {
+  const { campaigns = [] } = useSource(state)
   const { send } = useScreenServices()
   const translate = useTranslation()
 

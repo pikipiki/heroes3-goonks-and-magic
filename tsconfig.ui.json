@@ -19,6 +19,10 @@
       "storybook/test": ["./tests/quality/node_modules/storybook/dist/test"]
     }
   },
+  "files": [
+    "src/browser/battle-sprite-bounds.d.mts",
+    "src/browser/engine-globals.d.mts"
+  ],
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/**/*.mts"],
   "exclude": ["src/browser", "src/scripts"]
 }

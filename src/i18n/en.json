@@ -3,5 +3,21 @@
   "campaign.choose": "Choose a campaign.",
   "campaign.none": "No compatible campaigns are installed.",
   "campaign.title": "Campaigns",
-  "common.close": "Close"
+  "common.back": "Back",
+  "common.close": "Close",
+  "home.campaigns": "Campaign mode",
+  "home.hostDevice": "Host device",
+  "home.hostedServer": "Dedicated server",
+  "home.invitation": "Explore, build, and lead your plushies into battle.",
+  "home.newGame": "New adventure",
+  "home.online": "Multiplayer",
+  "home.savedGames": "Load game",
+  "home.tagline": "An adventure at your fingertips.",
+  "home.title": "Realm of Goonks",
+  "launch.failed": "Game options did not open",
+  "launch.failedHelp": "The game is not responding. Restart to try again. Your local saves and downloaded game files will be kept.",
+  "launch.opening": "Opening game options",
+  "launch.openingProgress": "Opening game options…",
+  "launch.preparing": "Preparing your game…",
+  "launch.restart": "Restart and try again"
 }

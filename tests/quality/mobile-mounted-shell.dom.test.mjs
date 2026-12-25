@@ -35,20 +35,24 @@ it('offers multiplayer only while a way to play it is available', async () => {
   vi.stubGlobal('goonkOnlineConfigured', false)
   vi.stubGlobal('goonkHostedAlerts', undefined)
   sendState({ mode: 'menu' }, environment)
-  expect(button('Multijoueur')).toBeNull()
+  await vi.waitFor(() => expect(button('Multiplayer')).toBeNull())
 
   vi.stubGlobal('goonkOnlineConfigured', true)
   sendState({ mode: 'menu' }, environment)
-  await user.click(button('Multijoueur'))
-  expect(button('Appareil de l’hôte')).toBeTruthy()
-  expect(button('Serveur dédié')).toBeNull()
+  await user.click(await screen.findByRole('button', { name: 'Multiplayer' }))
+  expect(button('Host device')).toBeTruthy()
+  expect(button('Dedicated server')).toBeNull()
 
   vi.stubGlobal('goonkOnlineConfigured', false)
   vi.stubGlobal('goonkHostedAlerts', {})
-  await user.click(button(/^(?:Retour|Back|Close|Fermer)$/u))
-  await user.click(button('Multijoueur'))
-  expect(button('Appareil de l’hôte')).toBeNull()
-  expect(button('Serveur dédié')).toBeTruthy()
+  sendState({ mode: 'menu' }, environment)
+  expect(
+    await screen.findByRole('button', { name: 'Dedicated server' }),
+  ).toBeTruthy()
+  await user.click(button('Back'))
+  await user.click(button('Multiplayer'))
+  expect(button('Host device')).toBeNull()
+  expect(button('Dedicated server')).toBeTruthy()
 })
 
 it('keeps an update notice on screen until another message replaces it', () => {

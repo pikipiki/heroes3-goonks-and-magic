@@ -139,4 +139,4 @@ export default [{
       message: 'Name the properties that the story reads: ({ args: { onChoose } }).',
     }],
   },
-}, typedSources('browser'), typedSources('scripts'), typedSources('quality', 'tests/quality/**/*.mts'), typedSources('ui', 'src/{main,{components,containers,hooks,i18n,pages,providers}/**/*}.{ts,tsx}'), ...interactionPolicy];
+}, typedSources('browser'), typedSources('scripts'), typedSources('quality', '{tests/quality,work/browser-tests}/**/*.mts'), typedSources('ui', 'src/{main,{components,containers,hooks,i18n,pages,providers}/**/*}.{ts,tsx}'), ...interactionPolicy];

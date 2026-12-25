@@ -118,6 +118,9 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   expect(document.activeElement).toBe(player.button('Multijoueur'))
 
   sendState({ mode: 'connecting' })
+  await screen.findByRole('heading', {
+    name: 'Ouverture des options de partie',
+  })
   expect(menuButtons()).toEqual([])
 
   sendState({ mode: 'campaign' })
@@ -182,7 +185,7 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
 it('reuses launch status until the requested screen is ready and then unmounts it', async () => {
   const status = () =>
     screen
-      .queryByRole('progressbar', { name: 'Opening game options' })
+      .queryByRole('progressbar', { name: 'Ouverture des options de partie' })
       ?.closest('[role=status]') ?? null
   const command = env.runtime._vcmiMobileCommand
   sendState({ mode: 'menu' }, env)

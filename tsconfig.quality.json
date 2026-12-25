@@ -9,8 +9,15 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "typeRoots": ["./tests/quality/node_modules/@types"],
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "playwright": ["./tests/quality/node_modules/playwright"]
+    }
   },
-  "include": ["tests/quality/**/*.mts"],
-  "exclude": ["tests/quality/node_modules"]
+  "include": ["tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
+  "exclude": ["tests/quality/node_modules"],
+  "files": [
+    "src/browser/battle-sprite-bounds.d.mts",
+    "src/browser/engine-globals.d.mts"
+  ]
 }

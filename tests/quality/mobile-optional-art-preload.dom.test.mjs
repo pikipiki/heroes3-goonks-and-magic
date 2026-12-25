@@ -50,7 +50,7 @@ it('keeps the mobile menu and hero sheet usable when their optional art cannot b
   expect(
     screen.getByRole('heading', { level: 1, name: /Goonk/u }),
   ).not.toBeNull()
-  await player.press('Nouvelle aventure')
+  await player.press('New adventure')
   expect(
     environment.runtime._vcmiMobileCommand,
   ).toHaveBeenCalledExactlyOnceWith(20, 0, 0, 0, 0, 0)

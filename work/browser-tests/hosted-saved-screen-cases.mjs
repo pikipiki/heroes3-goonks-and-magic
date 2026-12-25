@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { openHostedMatches } from './home-menu-actions.mts'
 
 const storageKey = 'heroes-goonk.hosted-seat'
 const savedGame = {
@@ -47,8 +48,7 @@ async function openSavedGame(page, french, alertsEnabled) {
     })
   })
 
-  await page.locator('[data-open-multiplayer]').press('Enter')
-  await page.locator('[data-open-hosted-match]').press('Enter')
+  await openHostedMatches(page)
   await menu
     .getByRole('button', { name: french ? 'Mes parties (1)' : 'My games (1)' })
     .press('Enter')

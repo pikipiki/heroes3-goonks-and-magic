@@ -1,5 +1,5 @@
-import type { ScreenServices } from '../../providers/ScreenServicesProvider/ScreenServicesProvider.types'
+import type { CampaignCatalogueServices } from '../../browser/campaign-catalogue.mjs'
 
 export interface CampaignCataloguePageProps {
-  readonly services: ScreenServices
+  readonly services: CampaignCatalogueServices
 }

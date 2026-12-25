@@ -95,11 +95,14 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   window.goonkOnlineConfigured = false
   window.goonkHostedAlerts = false
   sendState({ mode: 'menu' })
+  await screen.findByRole('button', { name: 'Nouvelle aventure' })
   expect(screen.queryByRole('button', { name: 'Multijoueur' })).toBeNull()
 
   await player.press('Nouvelle aventure')
   vi.advanceTimersByTime(26000)
-  expect(player.button('Restart and try again')).toBeTruthy()
+  expect(
+    await screen.findByRole('button', { name: 'Redémarrer et réessayer' }),
+  ).toBeTruthy()
 })
 
 function buildMapState() {

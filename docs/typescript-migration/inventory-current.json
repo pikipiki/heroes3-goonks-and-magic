@@ -2181,6 +2181,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/home-screen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/home-screen.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-alerts.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
@@ -3439,6 +3445,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/home/LaunchFailure/LaunchFailure.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/home/LaunchFailure/LaunchFailure.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/home/LaunchProgress/LaunchProgress.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/home/LaunchProgress/LaunchProgress.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/home/MenuActions/MenuActions.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/home/MenuActions/MenuActions.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/layout/ScreenHeader/ScreenHeader.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3461,15 +3500,49 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/hooks/useGameState.ts": {
+  "src/containers/home/HomeChoicesContainer/HomeChoicesContainer.tsx": {
     "control": "vitest",
-    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/home/HomeMenuContainer/HomeMenuContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/LaunchStatusContainer/LaunchStatusContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/home/OnlineMenuContainer/OnlineMenuContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/hooks/useLanguage.ts": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useSource.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3504,6 +3577,28 @@
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.tsx": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HomePage/HomePage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/HomePage/HomePage.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/LaunchStatusPage/LaunchStatusPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/LaunchStatusPage/LaunchStatusPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4756,6 +4851,11 @@
   },
   "tests/quality/hill-fort.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/home-screen.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7948,6 +8048,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/home-screen.mjs": {
+    "evidence": "src/browser/home-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/hosted-alerts.mjs": {
     "evidence": "src/browser/hosted-alerts.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9229,6 +9334,11 @@
   "work/browser-tests/hill-fort-native-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md:15 (explicit scenario); docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md:13 (manual execution requested); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/home-menu-actions.mts": {
+    "evidence": "work/browser-tests/hosted-flow-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/hosted-alert-ack-compare.mjs": {

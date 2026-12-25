@@ -1838,3 +1838,15 @@ La correction automatique de la règle ajoute seulement des lignes vides. Aucun 
 - modules de M à Z : 119 fichiers.
 
 Mise à jour, 25 décembre, 1 h 40 : la branche reprend les outils du linter en TypeScript et la deuxième correction de la pull request 9.
+
+## Menu d’accueil et attente de lancement en React, 25 décembre, 0 h 30
+
+- **Delta :** le menu d’accueil, le choix du multijoueur, l’écran d’ouverture et le message d’attente ou d’échec quittent `web/mobile.mjs`. Ils sont dans `src/components/home`, `src/containers/home` et `src/pages/HomePage`, montés par `src/browser/home-screen.mts`. Leurs textes sont dans `src/i18n`, et 16 textes inutiles quittent le dictionnaire.
+- **Services par écran :** la langue et l’envoi des ordres sont communs. Chaque page reçoit l’état typé de son écran. `useSource` remplace `useGameState`.
+- **Double appui :** tous les choix sont bloqués dès le premier appui, avant que la page puisse recevoir le second. Le refus d’un second ordre dans `web/mobile.mjs` ne pouvait donc plus servir et il est retiré. Un test double-clique et vérifie qu’un seul ordre part.
+- **Ordres nommés :** `gameOrders.openCampaigns` et `onlineOrders.open`.
+- **Parcours :** les boutons du menu n’ont plus de numéro d’ordre dans la page. Les parcours navigateur les cherchent par leur nom, en français ou en anglais.
+- **Rendu :** 144 captures sur 144 identiques au pixel, avec le même élément sélectionné (Chromium et WebKit, deux langues, six tailles, six états).
+- **Reste à faire :** contrôle complet après la fusion de la liste des campagnes, puis le salon de départ.
+- **Anciens parcours manuels à réécrire ou à supprimer :** `wog-options-slow-repro.mjs`, `army-bulk-native-e2e.mjs`, `boot-screen-native-e2e.mjs`, `consecutive-upgrades-native-e2e.mjs`, `creature-close-native-e2e.mjs`, `hero-paths-withdrawal-compatibility-e2e.mjs`, `hero-paths-withdrawal-new-game-e2e.mjs`, `menu-launch-native-e2e.mjs`, `mobile-upgrade-native-e2e.mjs`, `resident-hero-native-e2e.mjs`, `rotation-targets-native-e2e.mjs`, `tum-earned-xp-upgrade-e2e.mjs`, `tum-nine-town-stabilization-e2e.mjs`, `tum-objects-e2e.mjs`. Aucun contrôle GitHub ne les lance. Ils cherchent encore l’ancien bouton du menu et s’arrêteront dès l’accueil si on les relance à la main.
+- **Validations locales, 25 décembre, 2 h :** 3 080 tests Vitest réussis et les deux échecs déjà connus sur ce Mac, 22 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : ouvrir les parties enregistrées, revenir au menu, ouvrir une nouvelle aventure et arriver sur la carte, sans erreur.

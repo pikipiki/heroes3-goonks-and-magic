@@ -442,6 +442,7 @@
         "web/scene-labels.mjs",
         "web/release-styles.mjs",
         "web/campaign-catalogue.mjs",
+        "web/home-screen.mjs",
         "web/mobile.mjs",
         "web/screen-orders.mjs",
         "web/root-size.mjs",

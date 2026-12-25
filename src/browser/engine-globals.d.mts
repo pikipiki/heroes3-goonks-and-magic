@@ -113,6 +113,7 @@ declare global {
       }
     | undefined
   var goonkHostedAlerts: HostedOptions | undefined
+  var goonkOnlineConfigured: boolean | undefined
   var goonkCreaturePreviewAtlas: CanvasImageSource | undefined
   var goonkCreaturePreviewVersion: number | undefined
   var goonkHeroIconAtlas: HTMLCanvasElement | undefined

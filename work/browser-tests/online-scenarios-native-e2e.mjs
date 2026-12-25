@@ -297,9 +297,9 @@ try {
     assert(reports.every(report => /^[a-f0-9-]{36}$/.test(report.attempt)));
   }
 
-  const multiplayerBack = page.locator('[data-multiplayer-back]');
+  const multiplayerBack = page.getByRole('button', { name: /^(?:Retour|Back)$/u });
   if (await multiplayerBack.isVisible()) await multiplayerBack.tap();
-  await page.locator('.mobile-menu [data-action="20"]').tap();
+  await page.getByRole('button', { name: /^(?:Nouvelle aventure|New adventure)$/u }).tap();
   await wait(() => {
     const state = window.goonkMobileState;
     const map = state?.maps?.find(map => map.name === state.selectedMap);

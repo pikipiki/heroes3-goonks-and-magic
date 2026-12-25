@@ -56,6 +56,7 @@ import {createNewBuilding} from './new-building.mjs';
 import {addReleaseStyles} from './release-styles.mjs';
 import {createSceneLabels} from './scene-labels.mjs';
 import {createMenuLaunch,restartLaunchURL} from './menu-launch.mjs';
+import {createHomeScreen} from './home-screen.mjs';
 import {touchGeometry} from './touch-geometry.mjs';
 import {createLobbyOptions} from './lobby-options.mjs';
 import {createWogOptions} from './wog-options.mjs';
@@ -96,7 +97,6 @@ import {installAutosave} from './autosave.mjs';
 import {fitRegion,fitTown,scenePoint,mapDrag} from './mobile-layout.mjs';
 import {isMobileLayout} from './mobile-render.mjs';
 isMobileLayout();
-const homeMenu = '<h1>Le royaume des Goonks</h1><p>Une aventure au bout des doigts.<br>Explore, construis et mène tes peluches au combat.</p><button class="primary" data-action="'+orderCodes.openNewGame+'">Nouvelle aventure</button><button data-action="'+orderCodes.openSavedGames+'">Charger une partie</button><button data-action="'+orderCodes.openCampaigns+'">Mode campagne</button>';
 // Decode the magic-book shortcut while the game starts, before the town opens.
 const spellShortcut=new Image();spellShortcut.src=new URL('./h3-theme/commander/magic.svg',import.meta.url).href;spellShortcut.decode?.().catch(()=>{});
 function mount(){
@@ -126,23 +126,8 @@ function mount(){
  let factionMount,factionSelect,difficultySelect;
  const syncBattleSelection=()=>{const landscape=rootSize.width>rootSize.height;if(landscape){if(!battleSelection.isConnected)battlePanel.append(battleSelection);}else if(battleSelection.isConnected)battleSelection.remove();};
  const weeklyRecruits=createWeeklyRecruits(body);
- const multiplayerAvailable=()=>!!(window.goonkOnlineConfigured||window.goonkHostedAlerts);
- function showHomeMenu(){
-  menu.dataset.kind='menu';
-  renderMarkup(menu,homeMenu+(multiplayerAvailable()?'<button type="button" data-open-multiplayer>Multijoueur</button>':''),{stable:true});
-  const multiplayer=menu.querySelector('[data-open-multiplayer]');
-  if(multiplayer)bindPress(multiplayer,showMultiplayerMenu);
-  return multiplayer;
- }
- function showMultiplayerMenu(){
-  menu.dataset.kind='multiplayer';
-  renderMarkup(menu,`<h1 tabindex="-1">Multijoueur</h1>${window.goonkOnlineConfigured?'<button type="button" data-action="'+orderCodes.openOnlineLobby+'">Appareil de l’hôte</button>':''}${window.goonkHostedAlerts?'<button type="button" data-open-hosted-match>Serveur dédié</button>':''}<button type="button" data-multiplayer-back>Retour</button>`);
-  const hosted=menu.querySelector('[data-open-hosted-match]');
-  if(hosted)bindPress(hosted,()=>window.dispatchEvent(new Event('goonk-open-hosted-match')));
-  bindPress(menu.querySelector('[data-multiplayer-back]'),()=>showHomeMenu()?.focus());
-  menu.querySelector('h1').focus({preventScroll:true});
- }
- showHomeMenu();
+ const home=createHomeScreen({menu,play:root.querySelector('.mobile-play'),send:(...args)=>command(...args)});
+ home.update('menu');
  const lobbyOptions=createLobbyOptions({menu,getState:()=>state,command:(...args)=>command(...args),onChange:next=>update(next||state,true)});
  const wogOptions=createWogOptions({menu,command:(...args)=>command(...args),onChange:()=>update(state,true)});
  const lobbyChoices=createLobbyChoices({menu,getState:()=>state,isScenarioPending:()=>!!requestedMapName});
@@ -153,28 +138,10 @@ function mount(){
  const effectiveBattle=()=>pendingAuto===true?{...state,autoCombat:true}:state;
  const feedback=createActionFeedback(root);
  const loadingState=createLoadingState(root);
- let launchStatus=null;
- function renderLaunch(value){
-  const active=!!value;
-  for(const button of root.querySelectorAll('.mobile-menu [data-action]')){
-   button.disabled=active;
-   if(active&&!value.failed&&Number(button.dataset.action)===value.action)button.setAttribute('aria-busy','true');
-   else button.removeAttribute('aria-busy');
-  }
-  if(!value){launchStatus?.remove();launchStatus=null;return;}
-  if(!launchStatus){
-   launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';
-   launchStatus.setAttribute('role','status');root.querySelector('.mobile-play').append(launchStatus);
-  }
-  const phase=value.action+':'+value.failed;
-  if(launchStatus.dataset.phase===phase)return;
-  launchStatus.dataset.phase=phase;
-  renderMarkup(launchStatus,value.failed?'<h2>Game options did not open</h2><p>The game is not responding. Restart to try again. Your local saves and downloaded game files will be kept.</p><button data-ui="restart-launch">Restart and try again</button>':'<p>Opening game options…</p><progress aria-label="Opening game options"></progress>');
- }
- const launch=createMenuLaunch({onChange:value=>{if(value?.failed)feedback.clear();renderLaunch(value);}});setInterval(()=>{if(!document.hidden)launch.tick();},500);
+ const launch=createMenuLaunch({onChange:value=>{if(value?.failed)feedback.clear();home.showLaunch(value);}});setInterval(()=>{if(!document.hidden)launch.tick();},500);
  const recruitment=createRecruitmentWait(),factionChoice=createFactionWait(),difficultyChoice=createDifficultyWait(),heroMove=createHeroMoveWait(),construction=createConstructionWait();
  const newBuilding=createNewBuilding(id=>portraitTown.highlight(id));
- const command=(a,b=0,c=0,d=0,e=0,f=0)=>{if(a===orderCodes.constructBuilding&&state.mode==='town')construction.begin({town:state.armyTownId,id:b});if(a===orderCodes.cancel&&state.mode==='town')newBuilding.forget();if(!launch.begin(a,state.mode))return;feedback.begin(a,state);if(opensMobileWindow(a,b))heroTransition.begin(state.mode);sendOrder(a,b,c,d,e,f);};
+ const command=(a,b=0,c=0,d=0,e=0,f=0)=>{if(a===orderCodes.constructBuilding&&state.mode==='town')construction.begin({town:state.armyTownId,id:b});if(a===orderCodes.cancel&&state.mode==='town')newBuilding.forget();launch.begin(a,state.mode);feedback.begin(a,state);if(opensMobileWindow(a,b))heroTransition.begin(state.mode);sendOrder(a,b,c,d,e,f);};
  const autocombat=createBattleAutocombat({command,onChange:value=>{pendingAuto=value;renderBattlePanel();controls();},onError:message=>notify(message)});
  const battleStance=action=>{
   if(!battleCapabilities(effectiveBattle()).combatReady||!Number.isInteger(state.activeStack)||(action===orderCodes.waitInBattle&&state.canWait===false))return;
@@ -279,7 +246,7 @@ function mount(){
    for(const select of menu.querySelectorAll('select'))select.onchange=null;
    renderMarkup(menu,'');delete menu.dataset.kind;menuMount.hide();
   }
-  if(state.mode==='connecting'&&menu.dataset.kind!=='connecting'){menu.dataset.kind='connecting';renderMarkup(menu,'<h1>Opening game options</h1><p>Preparing your game…</p>');}
+  if(['menu','connecting'].includes(state.mode))home.update(state.mode);
   if(['lobby','load'].includes(state.mode)&&menu.dataset.kind!==state.mode){menu.dataset.kind=state.mode;const saved=state.mode==='load';renderMarkup(menu,'<div class="lobby-scroll"><header class="lobby-intro"><img src="./web/h3-theme/town-fort.png" alt=""><div><p class="lobby-eyebrow">Heroes Goonk</p><h1>Ton aventure</h1><p id="lobby-choice" aria-live="polite">Choisis la carte et la difficulté.</p></div></header><section class="lobby-panel lobby-adventure"><h2>Adventure settings</h2><div class="lobby-panel-body"><label>Carte<select id="mobile-map-select" aria-label="Carte"></select></label>'+(saved?'':'<label class="faction-choice">Château<select id="mobile-faction-select" aria-label="Château"></select></label><label>Difficulté<select id="mobile-difficulty" aria-label="Difficulté"><option value="0">Facile</option><option value="1" selected>Normale</option><option value="2">Difficile</option><option value="3">Expert</option><option value="4">Impossible</option></select></label>')+'</div></section><div class="lobby-extra-options"></div></div><footer class="lobby-footer"><p class="lobby-status" aria-live="polite"></p><div><button data-ui="back">← Back</button><button class="primary" data-ui="begin">Commencer</button></div></footer>');menu.querySelector('#mobile-map-select').onchange=event=>{
    const select=event.target;
    const map=state.maps?.find(entry=>String(entry.index)===select.value);
@@ -336,9 +303,7 @@ function mount(){
    }
    if(requestedMapName===state.selectedMap)requestedMapName=null;if(state.mode==='lobby')factionSelect.disabled ||= !!requestedMapName;select.disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!!requestedMapName||!!factionChoice.pending||!state.lobbyReady;select.dataset.updating=String(!!requestedMapName||!state.lobbyReady||(!state.selectedMap&&state.mapsLoading));menu.querySelector('[data-ui=begin]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending)||!state.lobbyReady||!state.selectedMap||hiddenSelection||!!requestedMapName||!!factionChoice.pending||!!difficultyChoice.pending;const start=menu.querySelector('[data-ui=begin]');start.textContent=state.mode==='load'?'Load game':'Start adventure';const status=menu.querySelector('.lobby-status'),readySuffix=' · Ready to play',statusText=(lobbyOptions.pending||wogOptions.pending)?'Preparing custom map…':lobbyOptions.error||(!state.lobbyReady||state.mapsLoading&&!state.selectedMap?'Loading scenarios…':requestedMapName?'Selecting your scenario…':!state.selectedMap?(state.mode==='load'?'Choose save':'Choose a scenario above to start.'):start.disabled?'Applying game settings…':mapLabel+readySuffix);if(status._sourceText!==statusText){status._sourceText=statusText;if(statusText===mapLabel+readySuffix)writeSelectionTitle(status,selection,readySuffix);else status.textContent=statusText;}menu.querySelector('[data-ui=back]').disabled=deletingSoloAutosave||(lobbyOptions.pending||wogOptions.pending);const adventureTitle=translate(state.mode==='load'?'Saved game':'Adventure settings');if(menu.querySelector('.lobby-adventure h2').textContent!==adventureTitle)menu.querySelector('.lobby-adventure h2').textContent=adventureTitle;}
   if(state.mode==='campaign')campaignCatalogue.update(state);
-  wogOptions.update(state,!!requestedMapName||!!factionChoice.pending||lobbyOptions.pending);lobbyOptions.update(state,!!requestedMapName||!!factionChoice.pending);lobbyChoices.update(state);renderLaunch(launch.pending);
-  if(state.mode==='menu'&&!['menu','multiplayer'].includes(menu.dataset.kind))showHomeMenu();
-  if(state.mode==='menu'&&menu.dataset.kind==='menu'&&multiplayerAvailable()!==!!menu.querySelector('[data-open-multiplayer]'))showHomeMenu();
+  wogOptions.update(state,!!requestedMapName||!!factionChoice.pending||lobbyOptions.pending);lobbyOptions.update(state,!!requestedMapName||!!factionChoice.pending);lobbyChoices.update(state);
   // Keep the army sheet on screen until the creature presentation is ready.
   if(change&&state.mode==='creature'&&sheetKind==='army')detailReturn='army';
   if(change){battleTargetPicker=false;delete root.dataset.targetPicker;if(!['lobby','load'].includes(state.mode))requestedMapName=null;mode=state.mode;if(mode==='battle'){if(!battleSession){resetVerticalBattle();portraitVertical=defaultBattleView()==='vertical';forgetBattlePictures();command(orderCodes.endBattleOpening);battleCamera=null;battleView='whole';}battleSession=true;}if(mode==='town')townWhole=true;selectedPoint=null;zoom=1;focus=null;if(sheetKind)closeSheet();}
@@ -473,7 +438,6 @@ function mount(){
  connectButtonPresses({root,data:[
   ['heroIndex',value=>{selectedPoint=null;focus=null;resetGestures();mapOrders.selectHero(command,Number(value));}],
   ['heroScroll',value=>{const list=nav.querySelector('.hero-movement-list');list?.scrollBy({left:Number(value)*list.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}],
-  ['action',value=>command(Number(value))],
   inspectStackPress(fightButtons),
  ],named:[
   battlePresses(fightButtons),
@@ -482,7 +446,6 @@ function mount(){
    isSheetOpen:()=>!!sheetKind,showWeeklyRecruits:()=>{openSheet('weekly-recruits','Weekly recruits');recruitmentOrders.showWeekly(command,true);weeklyRecruits.open(state);}}),
   mapPresses({body,getState:()=>state,send:command,notify,openSheet,closeSheet,isSheetOpen:()=>!!sheetKind,forgetMove:()=>{heroMove.forget();selectedPoint=null;},resetView,showHeroArmy:()=>heroEquipment.showArmy()}),
   {
-   'restart-launch':()=>{launchStatus.querySelector('button').disabled=true;location.assign(restartLaunchURL(location.href,launch.pending.action));},
    army:()=>armySheet.open(),build:()=>void townBuildings.open(),
    'online-mobile':()=>{onlineLobby.show();controls();},'online-scenario':()=>onlineLobby.openScenarios(),
    'online-create':()=>onlineOrders.createRoom(command),'online-save':()=>onlineOrders.chooseSave(command),

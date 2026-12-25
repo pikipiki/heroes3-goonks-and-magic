@@ -5597,7 +5597,7 @@
       "count": 7
     },
     "playwright/no-raw-locators": {
-      "count": 20
+      "count": 18
     }
   },
   "work/browser-tests/hosted-saved-screen-cases.mjs": {
@@ -5605,7 +5605,7 @@
       "count": 5
     },
     "playwright/no-raw-locators": {
-      "count": 8
+      "count": 6
     }
   },
   "work/browser-tests/hosting-e2e.mjs": {
@@ -5778,7 +5778,7 @@
       "count": 9
     },
     "playwright/no-raw-locators": {
-      "count": 25
+      "count": 24
     }
   },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
@@ -5966,7 +5966,7 @@
       "count": 4
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 2
     }
   },
   "work/browser-tests/mithril-information-components-e2e.mjs": {
@@ -6490,7 +6490,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 26
+      "count": 24
     }
   },
   "work/browser-tests/opfs-bridge-contention.mjs": {
@@ -6823,7 +6823,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 6
+      "count": 5
     }
   },
   "work/browser-tests/recruitment-abilities-native-e2e.mjs": {
@@ -7380,7 +7380,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 27
+      "count": 26
     }
   },
   "work/browser-tests/town-hd-native-e2e.mjs": {

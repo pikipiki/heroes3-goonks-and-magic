@@ -119,6 +119,7 @@ export const coveredModules = [
   'web/hero-skills-markup.mjs',
   'web/hero-transition.mjs',
   'web/high-score-presentation.mjs',
+  'web/home-screen.mjs',
   'web/hosted-castles.mjs',
   'web/hosted-code-copy.mjs',
   'web/hosted-match-create.mjs',

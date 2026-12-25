@@ -1,6 +1,5 @@
-import type { CampaignCatalogueState } from '../engine/campaign-schema.mjs'
-import type { SendOrder } from '../engine/order-codes.mjs'
-import type { StateSource } from '../engine/state-store.mjs'
+import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
+import type { HomeServices } from '../home-screen.mjs'
 
 export declare function renderMarkup(
   target: Element,
@@ -84,8 +83,10 @@ export declare function isMaterialNodeAlive(node: Node): boolean
 
 export declare function showCampaignCatalogue(
   host: Element,
-  services: {
-    readonly state: StateSource<CampaignCatalogueState>
-    readonly send: SendOrder
-  },
+  services: CampaignCatalogueServices,
+): void
+export declare function showHome(host: Element, services: HomeServices): void
+export declare function showLaunchStatus(
+  host: Element,
+  services: HomeServices,
 ): void

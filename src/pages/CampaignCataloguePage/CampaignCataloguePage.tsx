@@ -9,7 +9,7 @@ export function CampaignCataloguePage({
 }: CampaignCataloguePageProps): ReactNode {
   return (
     <ScreenServicesProvider services={services}>
-      <CampaignCatalogueContainer />
+      <CampaignCatalogueContainer state={services.state} />
     </ScreenServicesProvider>
   )
 }

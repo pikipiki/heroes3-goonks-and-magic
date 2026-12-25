@@ -15,7 +15,7 @@ try {
   await page.route('**/web/**',async route=>{const fs=await import('node:fs');const path=await import('node:path');const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.continue();});
   await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto(origin + '/game.html?mobile=1');
   await wait(() => window.goonkMobileState?.mode === 'menu' && window.goonkSessionRecovery?.phase === 'done');
-  await page.locator('[data-action="20"]').tap();
+  await page.getByRole('button', { name: /^(?:Nouvelle aventure|New adventure)$/u }).tap();
   await wait(() => goonkMobileState.mode === 'lobby' && goonkMobileState.lobbyReady && !!document.querySelector('[data-ui=begin]:enabled'));
   const tower = await page.evaluate(() => goonkMobileState.factions.find(faction => faction.key === 'core:tower'));
   assert(tower);

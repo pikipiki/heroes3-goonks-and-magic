@@ -299,8 +299,12 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "dacd54dc4049aa03be986a201dab8502aa6c6c7120efbd16d7f6456752b0e01b",
+    "current": "3bb7051b5f662a809624b7b4ac61f6501d641f0ad19c93354b9f1a13c42fa9f6",
     "previous": [
+      "606602cad0ad956b179b14c5aee45e4fd21df288e907ff6d97a5732f5805e0fb",
+      "9078d3a8bb9391955dc0ce50d59213a5b5d009b89c11ec4403d4b3028b4c15b3",
+      "73b3cbb9099a0575f09dbedf8f076f92a24006a2369916b8d680863742a4405f",
+      "dacd54dc4049aa03be986a201dab8502aa6c6c7120efbd16d7f6456752b0e01b",
       "f90affaedf6e82af7852b4912b8dede38cc86aaf46037543fb2b43f5da6b0c6d",
       "a8192f2b4cb3e83518f9e2983a7acff4017ac940fb0f4f01814c3c18d2750ba8",
       "1d8cac68ec8a97c20800254561353a1ac4765d9e425a0bbfacf1fc507ca71e9f",
@@ -1229,8 +1233,9 @@
     ]
   },
   "work/browser-tests/online-scenarios-native-e2e.mjs": {
-    "current": "f110b542d27014bc3f32a4d81dba91c0086dae2d292d7faaf81cd916516ae071",
+    "current": "e3a2aae74a4582a620e7cb1a03b114013186e321d50c055f1a5db1f2ba0f9424",
     "previous": [
+      "f110b542d27014bc3f32a4d81dba91c0086dae2d292d7faaf81cd916516ae071",
       "17c0869a9e9fe203b7304e4b38479492d7da5d77d47a95cffbbcb71787ce6dd0"
     ]
   },
@@ -1403,8 +1408,9 @@
     ]
   },
   "web/ui/reference-layout.css": {
-    "current": "6a03c2f66aab24fe0e250e2f541b48ddf522e40543d7cb259dd32c6cf248732f",
+    "current": "f960acf55472a91f70755757446f2dc81418e952e89aace1c9d7f650a5f49152",
     "previous": [
+      "6a03c2f66aab24fe0e250e2f541b48ddf522e40543d7cb259dd32c6cf248732f",
       "3c1ec45c9f6b5eb707899b5d5aab297940953133d64aead20b8c9b6d61ad8395",
       "383fa5eaeeaea257ddad49d4853c36e4fd327ddde6205b9707bd476e695e9e56",
       "dafa6c585d5de00e7cff8488883764aa73900c10398bbd628eda86a8e77eaaf0",
