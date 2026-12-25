@@ -92,6 +92,19 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
   expect(process.exitCode).toBe(1)
 
   await runCheck((_cmd, args) => {
+    if (args[0] === 'diff') {
+      return 'MIGRATION_TYPESCRIPT.md\0'
+    }
+
+    return '# Migration\n'
+  })
+
+  expect(process.exitCode).toBe(1)
+  expect(stderrSpy).toHaveBeenLastCalledWith(
+    'Actualiser et indexer la fiche « Dernier relais » liée dans le suivi.\n',
+  )
+
+  await runCheck((_cmd, args) => {
     if (args[0] === 'diff') return 'MIGRATION_TYPESCRIPT.md\0'
 
     return '| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |\n'
@@ -122,7 +135,21 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
   })
 
   expect(process.exitCode).toBeUndefined()
-  expect(stderrSpy).toHaveBeenCalledTimes(3)
+  expect(stderrSpy).toHaveBeenCalledTimes(4)
+
+  await runCheck(() => {
+    throw { message: 'git failed' }
+  })
+
+  expect(process.exitCode).toBe(1)
+  expect(stderrSpy).toHaveBeenLastCalledWith('git failed\n')
+
+  await runCheck(() => {
+    throw 'git failed'
+  })
+
+  expect(process.exitCode).toBe(1)
+  expect(stderrSpy).toHaveBeenLastCalledWith('undefined\n')
 })
 
 it('covers package-site and prepare-web in fresh and cached modes', async () => {

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Branche de preuve des secondes corrections P08. Le témoin Node précise les sorties historiques quand le lien indexé « Dernier relais » est absent ou que Git lève une valeur hors `Error`. Les sources des deux scripts et les seuils restent identiques. Qualifier les candidats sur cette base après réception, puis vérifier G0 avant intégration.
+
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
 | Validé et publié | Prérequis G0 à G5 sur `aabf4236`. P02 autorisée selon le journal du 24 décembre à 00 h 08. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) et [journal de progression](docs/typescript-migration/progress.log). |
