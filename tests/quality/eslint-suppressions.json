@@ -9656,11 +9656,8 @@
     "goonk/no-browser-test-bypass": {
       "count": 4
     },
-    "playwright/no-force-option": {
-      "count": 1
-    },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 3
     }
   },
   "work/browser-tests/wog-four-lots-warehouse-h3m.mjs": {

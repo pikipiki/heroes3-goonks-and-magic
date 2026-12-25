@@ -10212,6 +10212,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/saved-game-actions.mts": {
+    "evidence": "work/browser-tests/wog-four-lots-turns.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/saved-profile.mjs": {
     "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",

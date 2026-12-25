@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { resumeAutosave } from './saved-game-actions.mts'
 
 export async function centerMapTile(page, tileX, tileY) {
   await page.waitForFunction(() => goonkMobileState.mapOverview?.view)
@@ -104,12 +105,8 @@ export async function reloadAtDay(page, command, day, save) {
       /Goonk-auto/i.test(`${row.name} ${row.file}`),
     )
   })
-  const { index } = await selection.jsonValue()
   await selection.dispose()
-  await page
-    .locator('#mobile-map-select')
-    .selectOption(String(index), { force: true })
-  await page.locator('.lobby-footer [data-ui="begin"]').click()
+  await resumeAutosave(page)
   await page.waitForFunction(
     (expectedDay) =>
       goonkMobileState.mode === 'map' &&

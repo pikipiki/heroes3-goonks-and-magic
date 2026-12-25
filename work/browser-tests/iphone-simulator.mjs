@@ -34,6 +34,7 @@ const openSession = () =>
         'appium:nativeWebTapStrict': true,
         'appium:noReset': true,
         'appium:safariInitialUrl': '',
+        'appium:newCommandTimeout': 600,
         'appium:wdaLaunchTimeout': 280_000,
         'appium:webviewConnectTimeout': 60_000,
       },

@@ -1876,3 +1876,5 @@ Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l�
 - **Validations locales :** Vitest complet, 46 stories, 983 tests Node, types et linter. Les parcours `lobby-picker-layout`, `setup-header-layout` et `menu-launch` passent dans les deux navigateurs.
 - **Reste à faire :** contrôle complet commun avec le menu d’accueil, puis le salon de départ.
 - **Tests plus stables :** les tests des fenêtres attendent leur fermeture complète, animation comprise. Le test des noms de sauvegarde vérifie la balise et `translate="no"`, sans dépendre des classes MUI.
+- **Contrôle complet 51709273122 :** un seul échec, le parcours « classic » qui reprenait une partie par l’ancienne liste native. `saved-game-actions.mts` reprend la partie comme un joueur. Les scénarios `bounty-combat` et `fr` repassent en local.
+- **Essai iPhone 51706881298 :** le pilote Appium fermait la session après 60 s sans commande, juste après le deuxième jour. Délai porté à 600 s (`newCommandTimeout`).
