@@ -1937,7 +1937,7 @@
   },
   "src/browser/engine/thieves-guild-schema.mts": {
     "control": "emitted",
-    "evidence": "src/utils/thievesGuildView.test.ts",
+    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3033,15 +3033,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/thieves-guild-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/thieves-guild-view.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
+    "evidence": "tests/quality/thieves-guild-comparisons.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3485,6 +3479,50 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/guild/KingdomField/KingdomField.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/guild/KingdomField/KingdomField.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/guild/KingdomProfileCards/KingdomProfileCards.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/guild/KingdomProfileCards/KingdomProfileCards.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/guild/KingdomRankings/KingdomRankings.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/guild/KingdomRankings/KingdomRankings.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/guild/RankingRadar/RankingRadar.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/guild/RankingRadar/RankingRadar.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/guild/SpellArchive/SpellArchive.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3647,6 +3685,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/media/CreaturePortrait/CreaturePortrait.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/media/CreaturePortrait/CreaturePortrait.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/media/GamePicture/GamePicture.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3660,6 +3709,17 @@
   "src/components/media/GamePicture/GamePicture.tsx": {
     "control": "vitest",
     "evidence": "src/components/media/GamePicture/GamePicture.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/media/HeroIcon/HeroIcon.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/media/HeroIcon/HeroIcon.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3854,6 +3914,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/guild/KingdomDetailsContainer/KingdomDetailsContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/guild/KingdomRadarContainer/KingdomRadarContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/guild/MageGuildContainer/MageGuildContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MageGuildPage/MageGuildPage.test.tsx",
@@ -3863,6 +3935,12 @@
   "src/containers/guild/SpellShelfContainer/SpellShelfContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MageGuildPage/MageGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/guild/ThievesGuildContainer/ThievesGuildContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4157,6 +4235,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/ThievesGuildPage/ThievesGuildPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5275,11 +5364,6 @@
     "evidence": "tests/quality/check-format.mjs:3 (import); tests/quality/check-staged-lint.mjs:17 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/guild-empty-radar.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/handwritten-javascript.mts": {
     "control": "vitest",
@@ -7238,7 +7322,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/thieves-guild-comparisons.dom.test.mjs": {
+  "tests/quality/thieves-guild-comparisons.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9434,11 +9518,6 @@
   },
   "web/temporary-assets.mjs": {
     "evidence": "src/browser/temporary-assets.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/thieves-guild-markup.mjs": {
-    "evidence": "src/browser/thieves-guild-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

@@ -6,12 +6,14 @@ export function SelectField({
   label,
   choices,
   value,
+  disabled = false,
   onChange,
 }: SelectFieldProps): ReactNode {
   return (
     <Box component="span" className="material-select-host">
       <Select
         className="material-select-trigger"
+        disabled={disabled}
         displayEmpty
         fullWidth
         inputProps={{ 'aria-label': label }}

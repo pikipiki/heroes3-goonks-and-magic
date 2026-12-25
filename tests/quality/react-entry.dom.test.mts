@@ -9,6 +9,7 @@ import {
   showLobby,
   showMageGuild,
   showSavedGames,
+  showThievesGuild,
 } from '../../src/main.tsx'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { createStateStore } from '../../web/engine/state-store.mjs'
@@ -125,4 +126,22 @@ it('shows the mage guild without its missing picture', async () => {
   failImage(screen.getByAltText(''))
 
   await waitFor(() => expect(screen.queryByAltText('')).toBeNull())
+})
+
+it('shows the thieves guild', () => {
+  document.body.replaceChildren(menu)
+
+  showThievesGuild(menu, {
+    state: createStateStore({
+      guild: {},
+      view: 'rankings',
+      color: null,
+      comparison: null,
+    }),
+    send: vi.fn(),
+    actions: { chooseView: vi.fn(), inspect: vi.fn(), compare: vi.fn() },
+    drawRadar: vi.fn(() => vi.fn()),
+  })
+
+  expect(screen.getAllByRole('tab')).toHaveLength(3)
 })

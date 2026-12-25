@@ -7441,7 +7441,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 18
+      "count": 16
     }
   },
   "work/browser-tests/troop-actions-layout-e2e.mjs": {

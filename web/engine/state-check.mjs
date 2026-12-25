@@ -4,6 +4,7 @@ import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
   path.map((step) => (typeof step === 'number' ? '#' : String(step))).join('.')
@@ -36,4 +37,7 @@ export function readLobby(state) {
 }
 export function readMageGuild(state) {
   return readScreen(mageGuildSchema, state)
+}
+export function readThievesGuild(state) {
+  return readScreen(thievesGuildSchema, state)
 }

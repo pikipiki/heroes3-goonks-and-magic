@@ -3013,12 +3013,12 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": ["web/thieves-guild-view.mjs", "web/thieves-guild-markup.mjs"],
+      "code": ["web/thieves-guild-view.mjs"],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
+            "file": "tests/quality/thieves-guild-comparisons.dom.test.mts",
             "test": "renders thieves guild rankings, profiles, tabs and radar"
           }
         ]
@@ -3027,7 +3027,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/guild-empty-radar.dom.test.mjs",
+            "file": "tests/quality/thieves-guild-comparisons.dom.test.mts",
             "test": "explains an opened radar without any known kingdom or ranking"
           }
         ]
@@ -3045,8 +3045,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/thieves-guild-comparisons.dom.test.mjs",
-            "test": "ignores tabs of another service and asks for three known rankings"
+            "file": "tests/quality/thieves-guild-comparisons.dom.test.mts",
+            "test": "keeps the chosen view on return and asks for three known rankings"
           }
         ]
       },

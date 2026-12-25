@@ -7,5 +7,6 @@ export interface SelectFieldProps {
   readonly label: string
   readonly choices: readonly SelectChoice[]
   readonly value: string
+  readonly disabled?: boolean
   readonly onChange: (value: string) => void
 }

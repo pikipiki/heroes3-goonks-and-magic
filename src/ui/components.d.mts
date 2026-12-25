@@ -1,5 +1,5 @@
 import type { SelectProps } from '@mui/material/Select'
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode, SyntheticEvent } from 'react'
 
 export { default as Button } from '@mui/material/Button'
 export { default as IconButton } from '@mui/material/IconButton'
@@ -17,6 +17,7 @@ export { default as Stack } from '@mui/material/Stack'
 export { default as Box } from '@mui/material/Box'
 export { default as Toolbar } from '@mui/material/Toolbar'
 export { default as Typography } from '@mui/material/Typography'
+export { default as Paper } from '@mui/material/Paper'
 export { default as Card } from '@mui/material/Card'
 export { default as CardContent } from '@mui/material/CardContent'
 export { default as Dialog } from '@mui/material/Dialog'
@@ -64,3 +65,25 @@ export { RadarChart } from '@mui/x-charts/RadarChart'
 export declare const Select: ComponentType<
   SelectProps<string> & { readonly menuDirection?: 'auto' | 'down' | 'up' }
 >
+
+export interface VerticalTabEntry<Value extends string> {
+  readonly value: Value
+  readonly label: ReactNode
+  readonly id?: string
+  readonly controls?: string
+  readonly disabled?: boolean
+}
+
+export interface VerticalTabsProps<Value extends string> {
+  readonly value: Value
+  readonly onChange: (event: SyntheticEvent, value: Value) => void
+  readonly items: readonly VerticalTabEntry<Value>[]
+  readonly label: string
+  readonly className?: string
+  readonly orientation?: 'horizontal' | 'responsive' | 'vertical'
+  readonly indicatorSide?: 'left' | 'right'
+}
+
+export declare function VerticalTabs<Value extends string>(
+  props: VerticalTabsProps<Value>,
+): ReactNode

@@ -128,7 +128,7 @@ export const screenContracts: readonly ScreenContract[] = [
     railHeader: true,
     header: ':scope>header',
     dock: ':scope>footer',
-    close: '[data-service-back]',
+    close: '[data-service-back],.ui-header-close-control',
   },
   {
     selector: '.dialog-presentation[data-kind=commander]',

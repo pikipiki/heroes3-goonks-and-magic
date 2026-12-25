@@ -1946,3 +1946,16 @@ Ce lot prépare l’écran React de la guilde des voleurs. L’ancien écran res
 - **Textes :** les mots de l’écran sont dans `fr.json` et `en.json`.
 - **Preuves :** sept tests, et 100 % des quatre mesures sur les deux fichiers de calcul.
 - **Reste à faire :** l’écran lui-même, dans le lot suivant.
+
+## Guilde des voleurs en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. L’ancien texte HTML est supprimé avec `thieves-guild-markup.mts`.
+
+- **Montage :** `thieves-guild-view.mts` a maintenant son propre panneau et ouvre `ThievesGuildPage`. `town-services.mts` garde la forge en HTML et appelle la guilde. `web/mobile.mjs` ne change pas.
+- **Ordres :** la croix envoie toujours l’ordre 1, comme avant. Celle de la forge envoie toujours l’ordre 0.
+- **Mémoire :** l’onglet, le royaume et la comparaison choisis restent en place après une mise à jour ou une fermeture. Une mise à jour identique ne redessine rien.
+- **Rendu :** 384 captures sur 384 identiques au pixel, dans deux navigateurs, deux langues et six tailles. La matrice officielle donne aussi 192 images identiques sur 192 pour les deux guildes, sans anomalie.
+- **Défaut corrigé :** le nom lu par un lecteur d’écran pour une créature ne contient plus les accolades du moteur, par exemple « Centaure {royal} ».
+- **Vrai jeu :** `guild-intelligence` et `mobile-services` passent sous Chromium et WebKit.
+- **Parcours manuel à réécrire ou à supprimer :** `guild-chrome-fit-e2e.mjs`. Il échouait déjà avant ce lot et aucun contrôle GitHub ne le lance.
+- **Reste à faire :** la forge, encore en texte HTML, et l’essai sur iPhone simulé après publication.

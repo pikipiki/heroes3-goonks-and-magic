@@ -79,9 +79,9 @@ const armyTown = {
 
 export const townServiceScreenCases = [
   ['thieves-rankings', thievesGuild],
-  ['thieves-profiles', thievesGuild, '[data-guild-view=intelligence]'],
-  ['thieves-radar', thievesGuild, '[data-guild-view=radar]'],
-  ['thieves-radar-limited', limitedIntelligence, '[data-guild-view=radar]'],
+  ['thieves-profiles', thievesGuild, '#guild-tab-intelligence'],
+  ['thieves-radar', thievesGuild, '#guild-tab-radar'],
+  ['thieves-radar-limited', limitedIntelligence, '#guild-tab-radar'],
   ['weekly-roster-map', { ...town, mode: 'map' }, '.mobile-calendar'],
   ['weekly-roster-town', town, '.mobile-calendar'],
   ['town-army-garrison', { ...armyTown, armies: [garrison] }],
@@ -91,11 +91,13 @@ export const townServiceScreenCases = [
 
 export async function showTownArmyScreen(page, screen) {
   if (!screen.startsWith('town-army-')) return
+
   const command = page.locator('[data-ui=army]')
   await command.waitFor({ state: 'attached' })
   if (!(await command.isVisible())) {
     await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
   }
+
   await command.tap()
 
   const panel = page.locator('.army-panel')
@@ -105,6 +107,7 @@ export async function showTownArmyScreen(page, screen) {
   } else {
     assert.equal(await panel.locator('.army-troop').count(), 14)
   }
+
   if (screen === 'town-army-split') {
     const troop = panel.locator('[data-army="1"][data-slot="0"]')
     await troop.tap()
@@ -127,15 +130,13 @@ export async function assertTownServiceScreen(page, screen) {
       '.town-service[data-kind=thieves-guild] .guild-view-tabs',
     )
     const activeTabs = {
-      'thieves-rankings': 'rankings',
-      'thieves-profiles': 'intelligence',
-      'thieves-radar': 'radar',
-      'thieves-radar-limited': 'radar',
+      'thieves-rankings': 'guild-tab-rankings',
+      'thieves-profiles': 'guild-tab-intelligence',
+      'thieves-radar': 'guild-tab-radar',
+      'thieves-radar-limited': 'guild-tab-radar',
     }
     assert.equal(
-      await tabs
-        .locator('[aria-selected=true]')
-        .getAttribute('data-guild-view'),
+      await tabs.getByRole('tab', { selected: true }).getAttribute('id'),
       activeTabs[screen],
       'The expected guild view is selected',
     )
@@ -151,6 +152,7 @@ export async function assertTownServiceScreen(page, screen) {
     if (screen === 'thieves-radar') {
       await page.locator('.guild-radar-chart svg').waitFor({ state: 'visible' })
     }
+
     if (screen === 'thieves-radar-limited') {
       const chart = page.locator('.guild-radar-chart')
       const facts = page.locator('.guild-radar-known-facts li')
@@ -161,6 +163,7 @@ export async function assertTownServiceScreen(page, screen) {
       }
     }
   }
+
   if (screen.startsWith('weekly-roster-')) {
     assert(
       await page.locator('.weekly-roster table').isVisible(),
@@ -172,7 +175,7 @@ export async function assertTownServiceScreen(page, screen) {
 export async function assertTownServiceRemount(page, screen, state) {
   const panel = page.locator('.town-service')
   const previousClose = await panel
-    .locator('header [data-service-back]')
+    .getByRole('button', { name: /^(?:Close|Fermer)$/u })
     .elementHandle()
   await page.evaluate(() => {
     dispatchEvent(new CustomEvent('goonk-state', { detail: { mode: 'town' } }))

@@ -17,6 +17,7 @@ export {default as Stack} from '@mui/material/Stack';
 export {default as Box} from '@mui/material/Box';
 export {default as Toolbar} from '@mui/material/Toolbar';
 export {default as Typography} from '@mui/material/Typography';
+export {default as Paper} from '@mui/material/Paper';
 export {default as Card} from '@mui/material/Card';
 export {default as CardContent} from '@mui/material/CardContent';
 export {default as Dialog} from '@mui/material/Dialog';
