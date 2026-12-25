@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 import {silenceTestAudio} from './silent-audio.mjs';
@@ -8,7 +9,7 @@ for(const [kind,type]of Object.entries({chromium,webkit})){
  const browser=await type.launch({headless:true});try{
   const p=await browser.newPage({hasTouch:true});await silenceTestAudio(p);const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>localStorage.setItem('heroes-goonk.language',sessionStorage.getItem('review-language')||'fr'));
-  await p.route('**/web/**',route=>{const file=path.resolve(process.env.GOONK_UI_ROOT||'web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
+  await p.route('**/web/**',route=>{const resource=new URL(route.request().url()).pathname.split('/web/')[1];const file=process.env.GOONK_UI_ROOT?path.resolve(process.env.GOONK_UI_ROOT,resource):findBrowserModuleFile(process.cwd(),'web/'+resource);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
   await p.route('**/rebalance-review?mobile=1',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.rebalanceCommands=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){rebalanceCommands.push(a)}};window.sheet={update:s=>dispatchEvent(new CustomEvent('goonk-state',{detail:s}))};</script><script type=module src=/web/mobile.mjs></script>`}));
   await p.goto('http://localhost/rebalance-review?mobile=1');await p.waitForSelector('#mobile-app');
   const state={mode:'hero',turn:true,armies:[],heroWindow:{id:1,owned:true,name:'Gardien des Goonks',level:20,mana:10,manaLimit:10,skills:[],slots:Array.from({length:19},(_,slot)=>({slot})),backpack:[],primarySkills:[10,20,15,20],canRebalanceSourceArtifacts:true}};

@@ -1,6 +1,6 @@
 import { screen, userEvent } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { shieldFromLateClicks } from '../../web/menu-press.mjs'
+import { shieldFromLateClicks } from '../../generated/web/menu-press.mjs'
 
 const AFTER_THE_SHIELD = 901
 const button = document.createElement('button')

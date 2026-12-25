@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { readLobby } from '../../web/engine/state-check.mjs'
+import { readLobby } from '../../generated/web/engine/state-check.mjs'
 
 const LOBBY = {
   lobbyReady: true,

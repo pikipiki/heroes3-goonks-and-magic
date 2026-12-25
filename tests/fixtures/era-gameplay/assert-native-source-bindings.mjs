@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { findBrowserModuleFile } from '../../../scripts/browser-module-resolution.mts'
 import { assertHistoricalPackageBinding } from '../package-manager-proof/verify.mjs'
 
 const archiveUpgrade = {
@@ -83,7 +84,10 @@ const revalidatedTests = new Map([
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     if (assertHistoricalPackageBinding(file, hash)) continue
-    const bytes = readFileSync(file)
+    const sourceFile = file.startsWith('web/')
+      ? findBrowserModuleFile(process.cwd(), file)
+      : file
+    const bytes = readFileSync(sourceFile)
     const frontendBinding = rogueFrontend.bindings[file]
     if (frontendBinding?.historicalSha256 === hash) {
       assertRogueFrontendBinding(frontendBinding, file, bytes)

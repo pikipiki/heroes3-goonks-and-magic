@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createPlayerChoices } from '../../web/lobby-player-choices.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createPlayerChoices } from '../../generated/web/lobby-player-choices.mjs'
 
 const RED_PLAYER = { color: 0, name: 'Red', faction: 3, incomePercent: 100 }
 const BLUE_PLAYER = { color: 1, name: 'Blue', faction: -1 }

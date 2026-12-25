@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
-import {createTranslator} from '../../web/i18n.mjs';
+import {createTranslator} from '../../generated/web/i18n.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const {parse}=createRequire(new URL('../../package.json',import.meta.url))('@babel/parser');
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
@@ -14,7 +14,7 @@ const english=/(?<!\p{L})(?:your|you|this|these|without|cannot|must|choose|selec
 const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(directory,entry.name)):[path.join(directory,entry.name)]);
 export function auditUILanguages(){
  const findings=[],checked=new Set();
- const files=[...walk(path.join(root,'web')),...walk(path.join(root,'src/ui'))].filter(file=>/\.(?:mjs|jsx)$/.test(file)&&!/(?:runtime|-data|building-(?:art|names|crops))\.mjs$/.test(file));
+ const files=[...walk(path.join(root,'web')),...walk(path.join(root,'generated/web')),...walk(path.join(root,'src/ui'))].filter(file=>/\.(?:mjs|jsx)$/.test(file)&&!/(?:runtime|-data|building-(?:art|names|crops))\.mjs$/.test(file));
  const inspect=(value,file,line)=>{
   for(let text of value.split(/<[^>]*>|\$\{[^}]*\}/)){
    text=text.trim();

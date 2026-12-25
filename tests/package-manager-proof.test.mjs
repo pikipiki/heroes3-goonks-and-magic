@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdtempSync, rmSync, appendFileSync } from 'node:fs'
+import {
+  appendFileSync,
+  copyFileSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -44,6 +51,45 @@ test('package proof rejects a changed lock or mixed active managers', () => {
     copyFileSync('package.json', join(directory, 'package-lock.json'))
     assert.throws(() =>
       assertHistoricalPackageBinding('package.json', original, directory),
+    )
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('package proof admits the exact browser-module preload in the existing test command', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'package-preload-proof-'))
+  const fixture = join(directory, 'package.json')
+  const preload = '--import ./scripts/register-browser-modules.mts '
+  const manifest = readFileSync('package.json', 'utf8').replace(preload, '')
+  const registered = manifest.replace(
+    'node --test',
+    'node ' + preload + '--test',
+  )
+  const unrelated = registered.replace(
+    'node ' + preload,
+    'node --trace-warnings ' + preload,
+  )
+
+  try {
+    assert.notEqual(registered, manifest)
+
+    for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml'])
+      copyFileSync(file, join(directory, file))
+
+    writeFileSync(fixture, manifest)
+
+    assert(assertHistoricalPackageBinding('package.json', original, directory))
+
+    writeFileSync(fixture, registered)
+
+    assert(assertHistoricalPackageBinding('package.json', original, directory))
+
+    writeFileSync(fixture, unrelated)
+
+    assert.throws(
+      () => assertHistoricalPackageBinding('package.json', original, directory),
+      { code: 'ERR_ASSERTION', message: /^package\.json/u },
     )
   } finally {
     rmSync(directory, { recursive: true, force: true })

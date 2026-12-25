@@ -4076,22 +4076,19 @@
   },
   "work/browser-tests/creature-upgrades-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 18
+      "count": 16
     },
     "goonk/no-fixed-test-wait": {
       "count": 3
     },
     "id-length": {
-      "count": 31
+      "count": 25
     },
     "no-restricted-syntax": {
       "count": 1
     },
-    "playwright/no-force-option": {
-      "count": 1
-    },
     "playwright/no-raw-locators": {
-      "count": 8
+      "count": 6
     }
   },
   "work/browser-tests/driver.mjs": {
@@ -6463,10 +6460,10 @@
       "count": 5
     },
     "goonk/no-fixed-test-wait": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
-      "count": 7
+      "count": 6
     },
     "playwright/no-raw-locators": {
       "count": 2

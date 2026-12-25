@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createPanelSwap } from '../../web/panel-swap.mjs'
+import { createPanelSwap } from '../../generated/web/panel-swap.mjs'
 
 const doubles = vi.hoisted(() => {
   const boundary = { update: vi.fn() }
@@ -13,7 +13,7 @@ const doubles = vi.hoisted(() => {
   return { ...boundary, useModalBoundary }
 })
 
-vi.mock('../../web/ui/modal-boundary.mjs', () => ({
+vi.mock('../../generated/web/ui/modal-boundary.mjs', () => ({
   useModalBoundary: doubles.useModalBoundary,
 }))
 

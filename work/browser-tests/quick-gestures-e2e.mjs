@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { fitNativeBattle } from '../../web/battle-scene.mjs'
-import { battleHex } from '../../web/mobile-layout.mjs'
+import { fitNativeBattle } from '../../generated/web/battle-scene.mjs'
+import { battleHex } from '../../generated/web/mobile-layout.mjs'
 import {
   eventually,
   forEachBrowser,

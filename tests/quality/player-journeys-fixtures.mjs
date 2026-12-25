@@ -68,7 +68,7 @@ export function calledControls(command, context) {
     [...complete.matchAll(/[\w-]+-e2e\b/gu)].map(([name]) => name),
   )
   const filters = vitestFilters(complete)
-  const nodeSuite = complete.includes('node --test tests/*.test.mjs')
+  const nodeSuite = complete.includes('--test tests/*.test.mjs')
   return (file) => {
     const journey = /^work\/browser-tests\/([\w-]+)\.mjs$/u.exec(file)?.[1]
     if (journey) return journeys.has(journey)

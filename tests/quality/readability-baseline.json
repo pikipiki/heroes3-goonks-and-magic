@@ -1683,7 +1683,6 @@
   "work/browser-tests/battle-colors-native-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/battle-commander-layout-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/battle-controls-fixture.mjs goonk/plainReturnedObjects": 3,
-  "work/browser-tests/battle-controls-fixture.mjs goonk/namedSteps": 1,
   "work/browser-tests/battle-entry-memory-native-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/battle-guidance-e2e.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/battle-last-spell-e2e.mjs goonk/plainReturnedObjects": 5,

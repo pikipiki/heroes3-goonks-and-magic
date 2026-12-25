@@ -1,4 +1,4 @@
-import {chromium}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import{fitRegion}from'../../web/mobile-layout.mjs';
+import {chromium}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import{fitRegion}from'../../generated/web/mobile-layout.mjs';
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox']}),context=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,deviceScaleFactor:3}),p=await context.newPage(),report={errors:[],rotations:[]},wait=f=>p.waitForFunction(f,null,{timeout:120000});p.on('pageerror',e=>report.errors.push(e.message));
 const tap=async selector=>{await p.locator(selector).scrollIntoViewIfNeeded();await p.waitForFunction(selector=>document.querySelector(selector)?.disabled===false,selector);const box=await p.locator(selector).boundingBox();assert(box);await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);};
 try{

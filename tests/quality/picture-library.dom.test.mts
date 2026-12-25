@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createPictureLibrary } from '../../web/picture-library.mjs'
+import { createPictureLibrary } from '../../generated/web/picture-library.mjs'
 
 const CASTLE = './castle.webp'
 const LOST = './lost.webp'

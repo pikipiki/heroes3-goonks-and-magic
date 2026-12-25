@@ -1,6 +1,7 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
-import {fitRegion} from '../../web/mobile-layout.mjs';
+import {fitRegion} from '../../generated/web/mobile-layout.mjs';
 
 const browser = await chromium.launch({executablePath: process.env.CHROME_PATH, args: ['--no-sandbox']});
 const page = await browser.newPage({viewport: {width: 390, height: 844}, hasTouch: true});
@@ -12,7 +13,7 @@ const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8796';
 const accept = page.locator('[data-dialog-confirm]:visible');
 
 try {
-  await page.route('**/web/**',async route=>{const fs=await import('node:fs');const path=await import('node:path');const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.continue();});
+  await page.route('**/web/**',async route=>{const fs=await import('node:fs');const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.continue();});
   await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto(origin + '/game.html?mobile=1');
   await wait(() => window.goonkMobileState?.mode === 'menu' && window.goonkSessionRecovery?.phase === 'done');
   await page.getByRole('button', { name: /^(?:Nouvelle aventure|New adventure)$/u }).tap();

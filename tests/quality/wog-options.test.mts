@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createWogOptions } from '../../web/wog-options.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createWogOptions } from '../../generated/web/wog-options.mjs'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
 const ANSWER_LIMIT = 10_000

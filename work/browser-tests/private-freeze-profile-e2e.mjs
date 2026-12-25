@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,7 @@ const browser=await (kind==='webkit'?webkit:chromium).launch({headless:true,...(
 try{
  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,bypassCSP:true}),page=await context.newPage();
  page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')console.log('BROWSER',m.text().slice(0,250));});page.on('requestfailed',r=>console.log('REQUEST',r.url(),r.failure()?.errorText));
- if(process.env.CACHE_FIX_ONLY)await page.route('**/web/temporary-assets.mjs*',r=>r.fulfill({path:path.resolve('web/temporary-assets.mjs')}));
+ if(process.env.CACHE_FIX_ONLY)await page.route('**/web/temporary-assets.mjs*',r=>r.fulfill({path:findBrowserModuleFile(process.cwd(),'web/temporary-assets.mjs')}));
  await page.addInitScript(()=>{
   sessionStorage.setItem('heroes-goonk.storage-failed','true');
   const s=window.profile={tasks:[],frames:[],xhr:[],handlers:[],audio:[],glReads:[]};

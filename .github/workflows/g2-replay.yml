@@ -126,7 +126,11 @@ jobs:
           else
             reference="$RUNNER_TEMP/reference"
             mkdir "$reference"
-            git archive "$REVISION" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
+            reference_sources=(src web)
+            if git cat-file -e "$REVISION:generated/web" 2>/dev/null; then
+              reference_sources+=(generated/web)
+            fi
+            git archive "$REVISION" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs "${reference_sources[@]}" mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
             (
               cd "$reference"
               pnpm install --frozen-lockfile --ignore-scripts

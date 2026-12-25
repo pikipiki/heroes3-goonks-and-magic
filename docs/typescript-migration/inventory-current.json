@@ -1049,6 +1049,1956 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "generated/web/action-feedback.mjs": {
+    "evidence": "src/browser/action-feedback.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/advanced-classes-details.mjs": {
+    "evidence": "src/browser/advanced-classes-details.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/advanced-classes-locales.mjs": {
+    "evidence": "src/browser/advanced-classes-locales.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/advanced-classes-names.mjs": {
+    "evidence": "src/browser/advanced-classes-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-panel-dock.mjs": {
+    "evidence": "src/browser/army-panel-dock.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-panel-texts.mjs": {
+    "evidence": "src/browser/army-panel-texts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-panel.mjs": {
+    "evidence": "src/browser/army-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-roster.mjs": {
+    "evidence": "src/browser/army-roster.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-sheet.mjs": {
+    "evidence": "src/browser/army-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-slot.mjs": {
+    "evidence": "src/browser/army-slot.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-transfer.mjs": {
+    "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-upgrade-page.mjs": {
+    "evidence": "src/browser/army-upgrade-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/army-upgrades.mjs": {
+    "evidence": "src/browser/army-upgrades.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/artifact-icons.mjs": {
+    "evidence": "src/browser/artifact-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/artifact-swap-return.mjs": {
+    "evidence": "src/browser/artifact-swap-return.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/asset-cache.mjs": {
+    "evidence": "src/browser/asset-cache.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/asset-progress.mjs": {
+    "evidence": "src/browser/asset-progress.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/asset-transfer.mjs": {
+    "evidence": "src/browser/asset-transfer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/audio-recovery.mjs": {
+    "evidence": "src/browser/audio-recovery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/autosave.mjs": {
+    "evidence": "src/browser/autosave.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/back-buttons.mjs": {
+    "evidence": "src/browser/back-buttons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-action-paint.mjs": {
+    "evidence": "src/browser/battle-action-paint.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-action.mjs": {
+    "evidence": "src/browser/battle-action.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-autocombat.mjs": {
+    "evidence": "src/browser/battle-autocombat.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-controls.mjs": {
+    "evidence": "src/browser/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-director.mjs": {
+    "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-dual-geometry.mjs": {
+    "evidence": "src/browser/battle-dual-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-dual-input.mjs": {
+    "evidence": "src/browser/battle-dual-input.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-dual-view.mjs": {
+    "evidence": "src/browser/battle-dual-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-floor.mjs": {
+    "evidence": "src/browser/battle-floor.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-guidance.mjs": {
+    "evidence": "src/browser/battle-guidance.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-inspection.mjs": {
+    "evidence": "src/browser/battle-inspection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-instruction.mjs": {
+    "evidence": "src/browser/battle-instruction.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-marks.mjs": {
+    "evidence": "src/browser/battle-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-panel.mjs": {
+    "evidence": "src/browser/battle-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-phase.mjs": {
+    "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-point-choice.mjs": {
+    "evidence": "src/browser/battle-point-choice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-preferences.mjs": {
+    "evidence": "src/browser/battle-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-presses.mjs": {
+    "evidence": "src/browser/battle-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-result.mjs": {
+    "evidence": "src/browser/battle-result.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-scene-actions.mjs": {
+    "evidence": "src/browser/battle-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-scene.mjs": {
+    "evidence": "src/browser/battle-scene.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-selection-marks.mjs": {
+    "evidence": "src/browser/battle-selection-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-shown-unit.mjs": {
+    "evidence": "src/browser/battle-shown-unit.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-siege-gate.mjs": {
+    "evidence": "src/browser/battle-siege-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-siege.mjs": {
+    "evidence": "src/browser/battle-siege.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-target-marks.mjs": {
+    "evidence": "src/browser/battle-target-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-target-picker.mjs": {
+    "evidence": "src/browser/battle-target-picker.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-vertical-geometry.mjs": {
+    "evidence": "src/browser/battle-vertical-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-vertical-grid.mjs": {
+    "evidence": "src/browser/battle-vertical-grid.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-vertical-marks.mjs": {
+    "evidence": "src/browser/battle-vertical-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-vertical.mjs": {
+    "evidence": "src/browser/battle-vertical.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/blacksmith.mjs": {
+    "evidence": "src/browser/blacksmith.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/boot-screen.mjs": {
+    "evidence": "src/browser/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/button-presses.mjs": {
+    "evidence": "src/browser/button-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/campaign-catalogue.mjs": {
+    "evidence": "src/browser/campaign-catalogue.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/campaign-dialog-form.mjs": {
+    "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/campaign-media.mjs": {
+    "evidence": "src/browser/campaign-media.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/campaign-pictures.mjs": {
+    "evidence": "src/browser/campaign-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/campaign-setup-actions.mjs": {
+    "evidence": "src/browser/campaign-setup-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/campaign-setup.mjs": {
+    "evidence": "src/browser/campaign-setup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/castle-hd-portraits-data.mjs": {
+    "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder-offers.mjs": {
+    "evidence": "src/browser/cave-builder-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder-page.mjs": {
+    "evidence": "src/browser/cave-builder-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cave-builder.mjs": {
+    "evidence": "src/browser/cave-builder.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/cheat-codes.mjs": {
+    "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/choice-cards.mjs": {
+    "evidence": "src/browser/choice-cards.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/closest-target.mjs": {
+    "evidence": "src/browser/closest-target.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/commander-tree.mjs": {
+    "evidence": "src/browser/commander-tree.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-advice-dialog.mjs": {
+    "evidence": "src/browser/creature-advice-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-combat-traits.mjs": {
+    "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-detail-tabs.mjs": {
+    "evidence": "src/browser/creature-detail-tabs.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-exchange-advisor.mjs": {
+    "evidence": "src/browser/creature-exchange-advisor.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-exchange-report.mjs": {
+    "evidence": "src/browser/creature-exchange-report.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-portraits.mjs": {
+    "evidence": "src/browser/creature-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-power.mjs": {
+    "evidence": "src/browser/creature-power.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-presentation.mjs": {
+    "evidence": "src/browser/creature-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-preview-source.mjs": {
+    "evidence": "src/browser/creature-preview-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-rank-model.mjs": {
+    "evidence": "src/browser/creature-rank-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-rank-preview.mjs": {
+    "evidence": "src/browser/creature-rank-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-recruit-advice.mjs": {
+    "evidence": "src/browser/creature-recruit-advice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-stack-damage.mjs": {
+    "evidence": "src/browser/creature-stack-damage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-team-compatibility.mjs": {
+    "evidence": "src/browser/creature-team-compatibility.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-experience.mjs": {
+    "evidence": "src/browser/creature-view-experience.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-layout.mjs": {
+    "evidence": "src/browser/creature-view-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-markup.mjs": {
+    "evidence": "src/browser/creature-view-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-paint.mjs": {
+    "evidence": "src/browser/creature-view-paint.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-pictures.mjs": {
+    "evidence": "src/browser/creature-view-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-purchase.mjs": {
+    "evidence": "src/browser/creature-view-purchase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-render.mjs": {
+    "evidence": "src/browser/creature-view-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-state.mjs": {
+    "evidence": "src/browser/creature-view-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-view-texts.mjs": {
+    "evidence": "src/browser/creature-view-texts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-content.mjs": {
+    "evidence": "src/browser/dialog-content.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-labels.mjs": {
+    "evidence": "src/browser/dialog-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-opener.mjs": {
+    "evidence": "src/browser/dialog-opener.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-painter.mjs": {
+    "evidence": "src/browser/dialog-painter.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-panel.mjs": {
+    "evidence": "src/browser/dialog-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-presentation.mjs": {
+    "evidence": "src/browser/dialog-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-session.mjs": {
+    "evidence": "src/browser/dialog-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/dialog-state.mjs": {
+    "evidence": "src/browser/dialog-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/download-fetch.mjs": {
+    "evidence": "src/browser/download-fetch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/army-orders.mjs": {
+    "evidence": "src/browser/engine/army-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/battle-orders.mjs": {
+    "evidence": "src/browser/engine/battle-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/battle-result-schema.mjs": {
+    "evidence": "src/browser/engine/battle-result-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/battle-schema.mjs": {
+    "evidence": "src/browser/engine/battle-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/blacksmith-schema.mjs": {
+    "evidence": "src/browser/engine/blacksmith-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/campaign-schema.mjs": {
+    "evidence": "src/browser/engine/campaign-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/campaign-setup-schema.mjs": {
+    "evidence": "src/browser/engine/campaign-setup-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/engine-gate.mjs": {
+    "evidence": "src/browser/engine/engine-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/engine-pictures.mjs": {
+    "evidence": "src/browser/engine/engine-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/engine-state.mjs": {
+    "evidence": "src/browser/engine/engine-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/engine-texts.mjs": {
+    "evidence": "src/browser/engine/engine-texts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/game-menu-schema.mjs": {
+    "evidence": "src/browser/engine/game-menu-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/game-orders.mjs": {
+    "evidence": "src/browser/engine/game-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/hero-orders.mjs": {
+    "evidence": "src/browser/engine/hero-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/hill-fort-schema.mjs": {
+    "evidence": "src/browser/engine/hill-fort-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/lobby-schema.mjs": {
+    "evidence": "src/browser/engine/lobby-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/mage-guild-schema.mjs": {
+    "evidence": "src/browser/engine/mage-guild-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/market-schema.mjs": {
+    "evidence": "src/browser/engine/market-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/mithril-schema.mjs": {
+    "evidence": "src/browser/engine/mithril-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/online-login-schema.mjs": {
+    "evidence": "src/browser/engine/online-login-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/order-codes.mjs": {
+    "evidence": "src/browser/engine/order-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/order-wait.mjs": {
+    "evidence": "src/browser/engine/order-wait.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/progression-schema.mjs": {
+    "evidence": "src/browser/engine/progression-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/recruitment-hall-schema.mjs": {
+    "evidence": "src/browser/engine/recruitment-hall-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/saved-games-schema.mjs": {
+    "evidence": "src/browser/engine/saved-games-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/schema.mjs": {
+    "evidence": "src/browser/engine/schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/spellbook-schema.mjs": {
+    "evidence": "src/browser/engine/spellbook-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/state-check.mjs": {
+    "evidence": "src/browser/engine/state-check.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/state-store.mjs": {
+    "evidence": "src/browser/engine/state-store.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/tavern-schema.mjs": {
+    "evidence": "src/browser/engine/tavern-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/thieves-guild-schema.mjs": {
+    "evidence": "src/browser/engine/thieves-guild-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/town-orders.mjs": {
+    "evidence": "src/browser/engine/town-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/weekly-recruits-schema.mjs": {
+    "evidence": "src/browser/engine/weekly-recruits-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-actions.mjs": {
+    "evidence": "src/browser/exchange-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-data.mjs": {
+    "evidence": "src/browser/exchange-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-instruction.mjs": {
+    "evidence": "src/browser/exchange-instruction.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-orders.mjs": {
+    "evidence": "src/browser/exchange-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-receipts.mjs": {
+    "evidence": "src/browser/exchange-receipts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-sheet-markup.mjs": {
+    "evidence": "src/browser/exchange-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-slot-markup.mjs": {
+    "evidence": "src/browser/exchange-slot-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-state.mjs": {
+    "evidence": "src/browser/exchange-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-view.mjs": {
+    "evidence": "src/browser/exchange-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/faction-art.mjs": {
+    "evidence": "src/browser/faction-art.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/faction-hd-portraits-data.mjs": {
+    "evidence": "src/browser/faction-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-calendar.mjs": {
+    "evidence": "src/browser/game-calendar.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-menu-navigation.mjs": {
+    "evidence": "src/browser/game-menu-navigation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-menu-requests.mjs": {
+    "evidence": "src/browser/game-menu-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-menu-screen.mjs": {
+    "evidence": "src/browser/game-menu-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-menu-state.mjs": {
+    "evidence": "src/browser/game-menu-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-menu-store.mjs": {
+    "evidence": "src/browser/game-menu-store.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-menu.mjs": {
+    "evidence": "src/browser/game-menu.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-mount.mjs": {
+    "evidence": "src/browser/game-mount.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-storage.mjs": {
+    "evidence": "src/browser/game-storage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/game-text.mjs": {
+    "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/goonk-hd-portraits.mjs": {
+    "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/henchman-sheet.mjs": {
+    "evidence": "src/browser/henchman-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-army-actions.mjs": {
+    "evidence": "src/browser/hero-army-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-army-markup.mjs": {
+    "evidence": "src/browser/hero-army-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-army-view.mjs": {
+    "evidence": "src/browser/hero-army-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-artifact-markup.mjs": {
+    "evidence": "src/browser/hero-artifact-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-equipment-actions.mjs": {
+    "evidence": "src/browser/hero-equipment-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-equipment-view.mjs": {
+    "evidence": "src/browser/hero-equipment-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-equipment.mjs": {
+    "evidence": "src/browser/hero-equipment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-exchange.mjs": {
+    "evidence": "src/browser/hero-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-movement.mjs": {
+    "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-sheet-data.mjs": {
+    "evidence": "src/browser/hero-sheet-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-sheet-markup.mjs": {
+    "evidence": "src/browser/hero-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-skills-markup.mjs": {
+    "evidence": "src/browser/hero-skills-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-transition.mjs": {
+    "evidence": "src/browser/hero-transition.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/high-score-presentation.mjs": {
+    "evidence": "src/browser/high-score-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hill-fort-bridge.mjs": {
+    "evidence": "src/browser/hill-fort-bridge.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hill-fort-choice.mjs": {
+    "evidence": "src/browser/hill-fort-choice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hill-fort.mjs": {
+    "evidence": "src/browser/hill-fort.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/home-screen.mjs": {
+    "evidence": "src/browser/home-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-alerts.mjs": {
+    "evidence": "src/browser/hosted-alerts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-castle-cards.mjs": {
+    "evidence": "src/browser/hosted-castle-cards.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-castles.mjs": {
+    "evidence": "src/browser/hosted-castles.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-claim.mjs": {
+    "evidence": "src/browser/hosted-claim.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-code-copy.mjs": {
+    "evidence": "src/browser/hosted-code-copy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-connection.mjs": {
+    "evidence": "src/browser/hosted-connection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-delete-dialog.mjs": {
+    "evidence": "src/browser/hosted-delete-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-deletion.mjs": {
+    "evidence": "src/browser/hosted-deletion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-invitation-codes.mjs": {
+    "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-join-access.mjs": {
+    "evidence": "src/browser/hosted-join-access.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-join-field.mjs": {
+    "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-join-trial.mjs": {
+    "evidence": "src/browser/hosted-join-trial.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-join.mjs": {
+    "evidence": "src/browser/hosted-join.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-lobby-actions.mjs": {
+    "evidence": "src/browser/hosted-lobby-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-lobby-render.mjs": {
+    "evidence": "src/browser/hosted-lobby-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-lobby-views.mjs": {
+    "evidence": "src/browser/hosted-lobby-views.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-lobby.mjs": {
+    "evidence": "src/browser/hosted-lobby.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-map-picker.mjs": {
+    "evidence": "src/browser/hosted-map-picker.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-answer.mjs": {
+    "evidence": "src/browser/hosted-match-answer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-catalogue.mjs": {
+    "evidence": "src/browser/hosted-match-catalogue.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-create.mjs": {
+    "evidence": "src/browser/hosted-match-create.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-form.mjs": {
+    "evidence": "src/browser/hosted-match-form.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-request.mjs": {
+    "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-settings.mjs": {
+    "evidence": "src/browser/hosted-match-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-match-view.mjs": {
+    "evidence": "src/browser/hosted-match-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-mode-buttons.mjs": {
+    "evidence": "src/browser/hosted-mode-buttons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-presence.mjs": {
+    "evidence": "src/browser/hosted-presence.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-requests.mjs": {
+    "evidence": "src/browser/hosted-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-saved-actions.mjs": {
+    "evidence": "src/browser/hosted-saved-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-scenario-controls.mjs": {
+    "evidence": "src/browser/hosted-scenario-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-seats.mjs": {
+    "evidence": "src/browser/hosted-seats.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-turn-notifications.mjs": {
+    "evidence": "src/browser/hosted-turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/i18n.mjs": {
+    "evidence": "src/browser/i18n.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/image-outline.mjs": {
+    "evidence": "src/browser/image-outline.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/install.mjs": {
+    "evidence": "src/browser/install.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lazy-assets.mjs": {
+    "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/loading-state.mjs": {
+    "evidence": "src/browser/loading-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/loading.mjs": {
+    "evidence": "src/browser/loading.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-choices.mjs": {
+    "evidence": "src/browser/lobby-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-locks.mjs": {
+    "evidence": "src/browser/lobby-locks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-map-request.mjs": {
+    "evidence": "src/browser/lobby-map-request.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-options.mjs": {
+    "evidence": "src/browser/lobby-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-player-choices.mjs": {
+    "evidence": "src/browser/lobby-player-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-requests.mjs": {
+    "evidence": "src/browser/lobby-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/lobby-setup.mjs": {
+    "evidence": "src/browser/lobby-setup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/locale-state.mjs": {
+    "evidence": "src/browser/locale-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mage-guild.mjs": {
+    "evidence": "src/browser/mage-guild.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-click-preferences.mjs": {
+    "evidence": "src/browser/map-click-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-overview-controls.mjs": {
+    "evidence": "src/browser/map-overview-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-overview.mjs": {
+    "evidence": "src/browser/map-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-presses.mjs": {
+    "evidence": "src/browser/map-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-settings.mjs": {
+    "evidence": "src/browser/map-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/market-actions.mjs": {
+    "evidence": "src/browser/market-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/market-exchange.mjs": {
+    "evidence": "src/browser/market-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/marketplace.mjs": {
+    "evidence": "src/browser/marketplace.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/material-select.mjs": {
+    "evidence": "src/browser/material-select.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/menu-hosted-match.mjs": {
+    "evidence": "src/browser/menu-hosted-match.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/menu-launch.mjs": {
+    "evidence": "src/browser/menu-launch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/menu-preferences.mjs": {
+    "evidence": "src/browser/menu-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/menu-press.mjs": {
+    "evidence": "src/browser/menu-press.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/menu-sound.mjs": {
+    "evidence": "src/browser/menu-sound.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/menu-storage.mjs": {
+    "evidence": "src/browser/menu-storage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mithril-enhancements.mjs": {
+    "evidence": "src/browser/mithril-enhancements.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-layout.mjs": {
+    "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-press.mjs": {
+    "evidence": "src/browser/mobile-press.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-render.mjs": {
+    "evidence": "src/browser/mobile-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-tavern.mjs": {
+    "evidence": "src/browser/mobile-tavern.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/native-area.mjs": {
+    "evidence": "src/browser/native-area.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/native-dialog.mjs": {
+    "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/new-building.mjs": {
+    "evidence": "src/browser/new-building.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/offline-release.mjs": {
+    "evidence": "src/browser/offline-release.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-lobby-panel.mjs": {
+    "evidence": "src/browser/online-lobby-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-lobby-state.mjs": {
+    "evidence": "src/browser/online-lobby-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-lobby-view.mjs": {
+    "evidence": "src/browser/online-lobby-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-lobby.mjs": {
+    "evidence": "src/browser/online-lobby.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-login.mjs": {
+    "evidence": "src/browser/online-login.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-room-entry.mjs": {
+    "evidence": "src/browser/online-room-entry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-room-markup.mjs": {
+    "evidence": "src/browser/online-room-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-scenario-list.mjs": {
+    "evidence": "src/browser/online-scenario-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/online-scene-actions.mjs": {
+    "evidence": "src/browser/online-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/panel-swap.mjs": {
+    "evidence": "src/browser/panel-swap.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/picture-library.mjs": {
+    "evidence": "src/browser/picture-library.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/press-target.mjs": {
+    "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/progression-choices.mjs": {
+    "evidence": "src/browser/progression-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/progression-session.mjs": {
+    "evidence": "src/browser/progression-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/random-map-draft.mjs": {
+    "evidence": "src/browser/random-map-draft.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recovery-dialog.mjs": {
+    "evidence": "src/browser/recovery-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recovery-progress.mjs": {
+    "evidence": "src/browser/recovery-progress.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recovery-saves.mjs": {
+    "evidence": "src/browser/recovery-saves.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recovery-session.mjs": {
+    "evidence": "src/browser/recovery-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-batch-answer.mjs": {
+    "evidence": "src/browser/recruitment-batch-answer.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-batch-rows.mjs": {
+    "evidence": "src/browser/recruitment-batch-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-batch.mjs": {
+    "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-choice.mjs": {
+    "evidence": "src/browser/recruitment-hall-choice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-list.mjs": {
+    "evidence": "src/browser/recruitment-hall-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-panel.mjs": {
+    "evidence": "src/browser/recruitment-hall-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-pictures.mjs": {
+    "evidence": "src/browser/recruitment-hall-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-preview.mjs": {
+    "evidence": "src/browser/recruitment-hall-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-purchase.mjs": {
+    "evidence": "src/browser/recruitment-hall-purchase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-rows.mjs": {
+    "evidence": "src/browser/recruitment-hall-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-session.mjs": {
+    "evidence": "src/browser/recruitment-hall-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall-state.mjs": {
+    "evidence": "src/browser/recruitment-hall-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-hall.mjs": {
+    "evidence": "src/browser/recruitment-hall.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-stock.mjs": {
+    "evidence": "src/browser/recruitment-stock.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-summary.mjs": {
+    "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/release-styles.mjs": {
+    "evidence": "src/browser/release-styles.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/required-value.mjs": {
+    "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/resource-prices.mjs": {
+    "evidence": "src/browser/resource-prices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/resources.mjs": {
+    "evidence": "src/browser/resources.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/root-size.mjs": {
+    "evidence": "src/browser/root-size.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/runtime-manifest.mjs": {
+    "evidence": "src/browser/runtime-manifest.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/runtime-scheduling.mjs": {
+    "evidence": "src/browser/runtime-scheduling.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/saved-games.mjs": {
+    "evidence": "src/browser/saved-games.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-details.mjs": {
+    "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-filter-fields.mjs": {
+    "evidence": "src/browser/scenario-filter-fields.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-filters.mjs": {
+    "evidence": "src/browser/scenario-filters.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-matching.mjs": {
+    "evidence": "src/browser/scenario-matching.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-preview-source.mjs": {
+    "evidence": "src/browser/scenario-preview-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-preview.mjs": {
+    "evidence": "src/browser/scenario-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-title.mjs": {
+    "evidence": "src/browser/scenario-title.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-action.mjs": {
+    "evidence": "src/browser/scene-action.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-actions.mjs": {
+    "evidence": "src/browser/scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-camera.mjs": {
+    "evidence": "src/browser/scene-camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-controls.mjs": {
+    "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-gestures.mjs": {
+    "evidence": "src/browser/scene-gestures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-labels.mjs": {
+    "evidence": "src/browser/scene-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-overview.mjs": {
+    "evidence": "src/browser/scene-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-region.mjs": {
+    "evidence": "src/browser/scene-region.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scene-texts.mjs": {
+    "evidence": "src/browser/scene-texts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/screen-orders.mjs": {
+    "evidence": "src/browser/screen-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/search-key.mjs": {
+    "evidence": "src/browser/search-key.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/session-recovery.mjs": {
+    "evidence": "src/browser/session-recovery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/setup-choice-icons.mjs": {
+    "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-icons.mjs": {
+    "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-memory.mjs": {
+    "evidence": "src/browser/spell-memory.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-reuse.mjs": {
+    "evidence": "src/browser/spell-reuse.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-schools.mjs": {
+    "evidence": "src/browser/spell-schools.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-scroll.mjs": {
+    "evidence": "src/browser/spell-scroll.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-targeting.mjs": {
+    "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spellbook-session.mjs": {
+    "evidence": "src/browser/spellbook-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spellbook.mjs": {
+    "evidence": "src/browser/spellbook.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/storage-cleanup.mjs": {
+    "evidence": "src/browser/storage-cleanup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/storage-page.mjs": {
+    "evidence": "src/browser/storage-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/tavern-portraits.mjs": {
+    "evidence": "src/browser/tavern-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/temporary-asset-transport.mjs": {
+    "evidence": "src/browser/temporary-asset-transport.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/temporary-assets.mjs": {
+    "evidence": "src/browser/temporary-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/thieves-guild-view.mjs": {
+    "evidence": "src/browser/thieves-guild-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/timed-wait.mjs": {
+    "evidence": "src/browser/timed-wait.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/touch-geometry.mjs": {
+    "evidence": "src/browser/touch-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-action-icons.mjs": {
+    "evidence": "src/browser/town-action-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-artwork.mjs": {
+    "evidence": "src/browser/town-building-artwork.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-commands.mjs": {
+    "evidence": "src/browser/town-building-commands.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-crops.mjs": {
+    "evidence": "src/browser/town-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-detail.mjs": {
+    "evidence": "src/browser/town-building-detail.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-layout.mjs": {
+    "evidence": "src/browser/town-building-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-list.mjs": {
+    "evidence": "src/browser/town-building-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-menu.mjs": {
+    "evidence": "src/browser/town-building-menu.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-model.mjs": {
+    "evidence": "src/browser/town-building-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-names.mjs": {
+    "evidence": "src/browser/town-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-panel.mjs": {
+    "evidence": "src/browser/town-building-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-session.mjs": {
+    "evidence": "src/browser/town-building-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-sizes.mjs": {
+    "evidence": "src/browser/town-building-sizes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-summary.mjs": {
+    "evidence": "src/browser/town-building-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-portrait-labels.mjs": {
+    "evidence": "src/browser/town-portrait-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-portrait-layout.mjs": {
+    "evidence": "src/browser/town-portrait-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-portrait-overlay.mjs": {
+    "evidence": "src/browser/town-portrait-overlay.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-portrait-pictures.mjs": {
+    "evidence": "src/browser/town-portrait-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-portrait-sites.mjs": {
+    "evidence": "src/browser/town-portrait-sites.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-portrait.mjs": {
+    "evidence": "src/browser/town-portrait.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-presses.mjs": {
+    "evidence": "src/browser/town-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-recruitment.mjs": {
+    "evidence": "src/browser/town-recruitment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-scene-actions.mjs": {
+    "evidence": "src/browser/town-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-services.mjs": {
+    "evidence": "src/browser/town-services.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town/eighth/building-art.mjs": {
+    "evidence": "src/browser/town/eighth/building-art.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town/evil-building-names.mjs": {
+    "evidence": "src/browser/town/evil-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town/later-building-crops.mjs": {
+    "evidence": "src/browser/town/later-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town/neutral-building-names.mjs": {
+    "evidence": "src/browser/town/neutral-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/troop-actions.mjs": {
+    "evidence": "src/browser/troop-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/troop-equipment-page.mjs": {
+    "evidence": "src/browser/troop-equipment-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/troop-equipment.mjs": {
+    "evidence": "src/browser/troop-equipment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/turn-notifications.mjs": {
+    "evidence": "src/browser/turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/accordion.mjs": {
+    "evidence": "src/browser/ui/accordion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/action-tile.mjs": {
+    "evidence": "src/browser/ui/action-tile.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/battle-controls.mjs": {
+    "evidence": "src/browser/ui/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/battle-last-spell.mjs": {
+    "evidence": "src/browser/ui/battle-last-spell.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/battle-loss-layout.mjs": {
+    "evidence": "src/browser/ui/battle-loss-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/battle-losses.mjs": {
+    "evidence": "src/browser/ui/battle-losses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/commander-skill.mjs": {
+    "evidence": "src/browser/ui/commander-skill.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/contracts.mjs": {
+    "evidence": "src/browser/ui/contracts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/control-tabs.mjs": {
+    "evidence": "src/browser/ui/control-tabs.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/controls.mjs": {
+    "evidence": "src/browser/ui/controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/creature-overview.mjs": {
+    "evidence": "src/browser/ui/creature-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/data-display.mjs": {
+    "evidence": "src/browser/ui/data-display.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/hero-navigation.mjs": {
+    "evidence": "src/browser/ui/hero-navigation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/hero-summary.mjs": {
+    "evidence": "src/browser/ui/hero-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/kept-commands.mjs": {
+    "evidence": "src/browser/ui/kept-commands.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/kingdom-chrome.mjs": {
+    "evidence": "src/browser/ui/kingdom-chrome.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/menu.mjs": {
+    "evidence": "src/browser/ui/menu.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/mithril-action.mjs": {
+    "evidence": "src/browser/ui/mithril-action.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/modal-boundary.mjs": {
+    "evidence": "src/browser/ui/modal-boundary.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/native-dialog.mjs": {
+    "evidence": "src/browser/ui/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/native-viewport.mjs": {
+    "evidence": "src/browser/ui/native-viewport.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/navigation.mjs": {
+    "evidence": "src/browser/ui/navigation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/panel-mount.mjs": {
+    "evidence": "src/browser/ui/panel-mount.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/primitives.mjs": {
+    "evidence": "src/browser/ui/primitives.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/purchase-context.mjs": {
+    "evidence": "src/browser/ui/purchase-context.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/radar-chart.mjs": {
+    "evidence": "src/browser/ui/radar-chart.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/rail-chrome.mjs": {
+    "evidence": "src/browser/ui/rail-chrome.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/scroll-anchor.mjs": {
+    "evidence": "src/browser/ui/scroll-anchor.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/split-button.mjs": {
+    "evidence": "src/browser/ui/split-button.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/vertical-tabs.mjs": {
+    "evidence": "src/browser/ui/vertical-tabs.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/wake-recovery.mjs": {
+    "evidence": "src/browser/wake-recovery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/war-machine-stats.mjs": {
+    "evidence": "src/browser/war-machine-stats.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/weekly-recruits.mjs": {
+    "evidence": "src/browser/weekly-recruits.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/wog-options.mjs": {
+    "evidence": "src/browser/wog-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "prettier.config.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
@@ -1079,6 +3029,12 @@
     "evidence": "src/scripts/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
+  },
+  "scripts/browser-module-resolution.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/generated-web.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "scripts/check-comments.mjs": {
     "control": "vitest",
@@ -1200,6 +3156,12 @@
     "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
+  },
+  "scripts/register-browser-modules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/generated-web.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "scripts/script-policy.mjs": {
     "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
@@ -6658,6 +8620,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/git-browser-reference.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/git-quality-native-contract.test.mjs": {
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
     "owner": "quality",
@@ -9442,344 +11409,149 @@
     "role": "active_test"
   },
   "web/action-feedback.mjs": {
-    "evidence": "src/browser/action-feedback.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/action-feedback.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/advanced-classes-details.mjs": {
-    "evidence": "src/browser/advanced-classes-details.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/advanced-classes-locales.mjs": {
-    "evidence": "src/browser/advanced-classes-locales.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/advanced-classes-names.mjs": {
-    "evidence": "src/browser/advanced-classes-names.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/army-panel-dock.mjs": {
-    "evidence": "src/browser/army-panel-dock.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/army-panel-texts.mjs": {
-    "evidence": "src/browser/army-panel-texts.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/army-panel.mjs": {
-    "evidence": "src/browser/army-panel.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/army-panel.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/army-roster.mjs": {
-    "evidence": "src/browser/army-roster.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/army-sheet.mjs": {
-    "evidence": "src/browser/army-sheet.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/army-slot.mjs": {
-    "evidence": "src/browser/army-slot.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/army-transfer.mjs": {
-    "evidence": "src/browser/army-transfer.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/army-transfer.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/army-upgrade-page.mjs": {
-    "evidence": "src/browser/army-upgrade-page.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/army-upgrades.mjs": {
-    "evidence": "src/browser/army-upgrades.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/army-upgrades.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/artifact-icons.mjs": {
-    "evidence": "src/browser/artifact-icons.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/artifact-swap-return.mjs": {
-    "evidence": "src/browser/artifact-swap-return.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/asset-cache.mjs": {
-    "evidence": "src/browser/asset-cache.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/asset-cache.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/asset-progress.mjs": {
-    "evidence": "src/browser/asset-progress.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/asset-transfer.mjs": {
-    "evidence": "src/browser/asset-transfer.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/audio-recovery.mjs": {
-    "evidence": "src/browser/audio-recovery.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/audio-recovery.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/autosave.mjs": {
-    "evidence": "src/browser/autosave.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/autosave.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/back-buttons.mjs": {
-    "evidence": "src/browser/back-buttons.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/back-buttons.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-action-paint.mjs": {
-    "evidence": "src/browser/battle-action-paint.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-action.mjs": {
-    "evidence": "src/browser/battle-action.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-action.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-autocombat.mjs": {
-    "evidence": "src/browser/battle-autocombat.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-autocombat.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-controls.mjs": {
-    "evidence": "src/browser/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-controls.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-director.mjs": {
-    "evidence": "src/browser/battle-director.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-director.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-dual-geometry.mjs": {
-    "evidence": "src/browser/battle-dual-geometry.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-dual-input.mjs": {
-    "evidence": "src/browser/battle-dual-input.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-dual-view.mjs": {
-    "evidence": "src/browser/battle-dual-view.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-dual-view.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-floor.mjs": {
-    "evidence": "src/browser/battle-floor.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-floor.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-guidance.mjs": {
-    "evidence": "src/browser/battle-guidance.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-guidance.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-inspection.mjs": {
-    "evidence": "src/browser/battle-inspection.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-inspection.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-instruction.mjs": {
-    "evidence": "src/browser/battle-instruction.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-marks.mjs": {
-    "evidence": "src/browser/battle-marks.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-panel.mjs": {
-    "evidence": "src/browser/battle-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-phase.mjs": {
-    "evidence": "src/browser/battle-phase.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-phase.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-point-choice.mjs": {
-    "evidence": "src/browser/battle-point-choice.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-preferences.mjs": {
-    "evidence": "src/browser/battle-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-preferences.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-presses.mjs": {
-    "evidence": "src/browser/battle-presses.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-result.mjs": {
-    "evidence": "src/browser/battle-result.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-result.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-scene-actions.mjs": {
-    "evidence": "src/browser/battle-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-scene.mjs": {
-    "evidence": "src/browser/battle-scene.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-scene.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-selection-marks.mjs": {
-    "evidence": "src/browser/battle-selection-marks.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-shown-unit.mjs": {
-    "evidence": "src/browser/battle-shown-unit.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-siege-gate.mjs": {
-    "evidence": "src/browser/battle-siege-gate.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-siege.mjs": {
-    "evidence": "src/browser/battle-siege.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-siege.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-target-marks.mjs": {
-    "evidence": "src/browser/battle-target-marks.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-target-picker.mjs": {
-    "evidence": "src/browser/battle-target-picker.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-vertical-geometry.mjs": {
-    "evidence": "src/browser/battle-vertical-geometry.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-vertical-grid.mjs": {
-    "evidence": "src/browser/battle-vertical-grid.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/battle-vertical-marks.mjs": {
-    "evidence": "src/browser/battle-vertical-marks.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/battle-vertical.mjs": {
-    "evidence": "src/browser/battle-vertical.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/battle-vertical.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/blacksmith.mjs": {
-    "evidence": "src/browser/blacksmith.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/boot-screen.mjs": {
-    "evidence": "src/browser/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/boot-screen.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/button-presses.mjs": {
-    "evidence": "src/browser/button-presses.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/campaign-catalogue.mjs": {
-    "evidence": "src/browser/campaign-catalogue.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/campaign-dialog-form.mjs": {
-    "evidence": "src/browser/campaign-dialog-form.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/campaign-dialog-form.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/campaign-media.mjs": {
-    "evidence": "src/browser/campaign-media.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/campaign-media.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/campaign-pictures.mjs": {
-    "evidence": "src/browser/campaign-pictures.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/campaign-setup-actions.mjs": {
-    "evidence": "src/browser/campaign-setup-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/campaign-setup.mjs": {
-    "evidence": "src/browser/campaign-setup.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/campaign-setup.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/castle-hd-portraits-data.mjs": {
-    "evidence": "src/browser/castle-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/castle-hd-portraits-data.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/cave-builder-offers.mjs": {
-    "evidence": "src/browser/cave-builder-offers.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/cave-builder-page.mjs": {
-    "evidence": "src/browser/cave-builder-page.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/cave-builder.mjs": {
-    "evidence": "src/browser/cave-builder.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/cave-builder.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/cheat-codes.mjs": {
-    "evidence": "src/browser/cheat-codes.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/cheat-codes.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/choice-cards.mjs": {
-    "evidence": "src/browser/choice-cards.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/closest-target.mjs": {
-    "evidence": "src/browser/closest-target.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/coi-serviceworker.js": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées",
@@ -9787,1484 +11559,484 @@
     "role": "third_party"
   },
   "web/commander-tree.mjs": {
-    "evidence": "src/browser/commander-tree.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/commander-tree.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/creature-advice-dialog.mjs": {
-    "evidence": "src/browser/creature-advice-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/creature-advice-dialog.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-combat-traits.mjs": {
-    "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-detail-tabs.mjs": {
-    "evidence": "src/browser/creature-detail-tabs.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/creature-exchange-advisor.mjs": {
-    "evidence": "src/browser/creature-exchange-advisor.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/creature-exchange-advisor.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-exchange-report.mjs": {
-    "evidence": "src/browser/creature-exchange-report.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/creature-portraits.mjs": {
-    "evidence": "src/browser/creature-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/creature-portraits.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/creature-power.mjs": {
-    "evidence": "src/browser/creature-power.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/creature-power.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/creature-presentation.mjs": {
-    "evidence": "src/browser/creature-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/creature-presentation.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/creature-preview-source.mjs": {
-    "evidence": "src/browser/creature-preview-source.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/creature-preview-source.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-rank-model.mjs": {
-    "evidence": "src/browser/creature-rank-model.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-rank-preview.mjs": {
-    "evidence": "src/browser/creature-rank-preview.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-recruit-advice.mjs": {
-    "evidence": "src/browser/creature-recruit-advice.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-stack-damage.mjs": {
-    "evidence": "src/browser/creature-stack-damage.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-team-compatibility.mjs": {
-    "evidence": "src/browser/creature-team-compatibility.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-experience.mjs": {
-    "evidence": "src/browser/creature-view-experience.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-layout.mjs": {
-    "evidence": "src/browser/creature-view-layout.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-markup.mjs": {
-    "evidence": "src/browser/creature-view-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-paint.mjs": {
-    "evidence": "src/browser/creature-view-paint.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-pictures.mjs": {
-    "evidence": "src/browser/creature-view-pictures.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-purchase.mjs": {
-    "evidence": "src/browser/creature-view-purchase.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-render.mjs": {
-    "evidence": "src/browser/creature-view-render.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-state.mjs": {
-    "evidence": "src/browser/creature-view-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/creature-view-texts.mjs": {
-    "evidence": "src/browser/creature-view-texts.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-content.mjs": {
-    "evidence": "src/browser/dialog-content.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-labels.mjs": {
-    "evidence": "src/browser/dialog-labels.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-opener.mjs": {
-    "evidence": "src/browser/dialog-opener.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-painter.mjs": {
-    "evidence": "src/browser/dialog-painter.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-panel.mjs": {
-    "evidence": "src/browser/dialog-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/dialog-presentation.mjs": {
-    "evidence": "src/browser/dialog-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/dialog-presentation.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-session.mjs": {
-    "evidence": "src/browser/dialog-session.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/dialog-state.mjs": {
-    "evidence": "src/browser/dialog-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/download-fetch.mjs": {
-    "evidence": "src/browser/download-fetch.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/download-fetch.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/army-orders.mjs": {
-    "evidence": "src/browser/engine/army-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/battle-orders.mjs": {
-    "evidence": "src/browser/engine/battle-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/battle-result-schema.mjs": {
-    "evidence": "src/browser/engine/battle-result-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/battle-schema.mjs": {
-    "evidence": "src/browser/engine/battle-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/blacksmith-schema.mjs": {
-    "evidence": "src/browser/engine/blacksmith-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/campaign-schema.mjs": {
-    "evidence": "src/browser/engine/campaign-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/campaign-setup-schema.mjs": {
-    "evidence": "src/browser/engine/campaign-setup-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/engine-gate.mjs": {
-    "evidence": "src/browser/engine/engine-gate.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/engine-pictures.mjs": {
-    "evidence": "src/browser/engine/engine-pictures.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/engine-state.mjs": {
-    "evidence": "src/browser/engine/engine-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/engine-texts.mjs": {
-    "evidence": "src/browser/engine/engine-texts.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/game-menu-schema.mjs": {
-    "evidence": "src/browser/engine/game-menu-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/game-orders.mjs": {
-    "evidence": "src/browser/engine/game-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/hero-orders.mjs": {
-    "evidence": "src/browser/engine/hero-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/hill-fort-schema.mjs": {
-    "evidence": "src/browser/engine/hill-fort-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/lobby-schema.mjs": {
-    "evidence": "src/browser/engine/lobby-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/mage-guild-schema.mjs": {
-    "evidence": "src/browser/engine/mage-guild-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/market-schema.mjs": {
-    "evidence": "src/browser/engine/market-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/mithril-schema.mjs": {
-    "evidence": "src/browser/engine/mithril-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/online-login-schema.mjs": {
-    "evidence": "src/browser/engine/online-login-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/order-codes.mjs": {
-    "evidence": "src/browser/engine/order-codes.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/order-wait.mjs": {
-    "evidence": "src/browser/engine/order-wait.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/progression-schema.mjs": {
-    "evidence": "src/browser/engine/progression-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/recruitment-hall-schema.mjs": {
-    "evidence": "src/browser/engine/recruitment-hall-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/saved-games-schema.mjs": {
-    "evidence": "src/browser/engine/saved-games-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/schema.mjs": {
-    "evidence": "src/browser/engine/schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/spellbook-schema.mjs": {
-    "evidence": "src/browser/engine/spellbook-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/state-check.mjs": {
-    "evidence": "src/browser/engine/state-check.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/state-store.mjs": {
-    "evidence": "src/browser/engine/state-store.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/tavern-schema.mjs": {
-    "evidence": "src/browser/engine/tavern-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/thieves-guild-schema.mjs": {
-    "evidence": "src/browser/engine/thieves-guild-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/town-orders.mjs": {
-    "evidence": "src/browser/engine/town-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/engine/weekly-recruits-schema.mjs": {
-    "evidence": "src/browser/engine/weekly-recruits-schema.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-actions.mjs": {
-    "evidence": "src/browser/exchange-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-data.mjs": {
-    "evidence": "src/browser/exchange-data.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-instruction.mjs": {
-    "evidence": "src/browser/exchange-instruction.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-orders.mjs": {
-    "evidence": "src/browser/exchange-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-receipts.mjs": {
-    "evidence": "src/browser/exchange-receipts.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-sheet-markup.mjs": {
-    "evidence": "src/browser/exchange-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-slot-markup.mjs": {
-    "evidence": "src/browser/exchange-slot-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-state.mjs": {
-    "evidence": "src/browser/exchange-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/exchange-view.mjs": {
-    "evidence": "src/browser/exchange-view.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/faction-art.mjs": {
-    "evidence": "src/browser/faction-art.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/faction-art.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/faction-hd-portraits-data.mjs": {
-    "evidence": "src/browser/faction-hd-portraits-data.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/faction-hd-portraits-data.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/game-calendar.mjs": {
-    "evidence": "src/browser/game-calendar.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/game-calendar.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/game-menu-navigation.mjs": {
-    "evidence": "src/browser/game-menu-navigation.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/game-menu-requests.mjs": {
-    "evidence": "src/browser/game-menu-requests.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/game-menu-screen.mjs": {
-    "evidence": "src/browser/game-menu-screen.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/game-menu-state.mjs": {
-    "evidence": "src/browser/game-menu-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/game-menu-store.mjs": {
-    "evidence": "src/browser/game-menu-store.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/game-menu.mjs": {
-    "evidence": "src/browser/game-menu.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/game-menu.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/game-mount.mjs": {
-    "evidence": "src/browser/game-mount.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/game-mount.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/game-storage.mjs": {
-    "evidence": "src/browser/game-storage.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/game-storage.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/game-text.mjs": {
-    "evidence": "src/browser/game-text.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/game-text.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/goonk-hd-portraits.mjs": {
-    "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/goonk-hd-portraits.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/henchman-sheet.mjs": {
-    "evidence": "src/browser/henchman-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/henchman-sheet.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-army-actions.mjs": {
-    "evidence": "src/browser/hero-army-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-army-markup.mjs": {
-    "evidence": "src/browser/hero-army-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-army-view.mjs": {
-    "evidence": "src/browser/hero-army-view.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-artifact-markup.mjs": {
-    "evidence": "src/browser/hero-artifact-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-equipment-actions.mjs": {
-    "evidence": "src/browser/hero-equipment-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-equipment-view.mjs": {
-    "evidence": "src/browser/hero-equipment-view.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hero-equipment.mjs": {
-    "evidence": "src/browser/hero-equipment.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hero-equipment.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hero-exchange.mjs": {
-    "evidence": "src/browser/hero-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hero-exchange.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hero-movement.mjs": {
-    "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hero-movement.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-sheet-data.mjs": {
-    "evidence": "src/browser/hero-sheet-data.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-sheet-markup.mjs": {
-    "evidence": "src/browser/hero-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hero-skills-markup.mjs": {
-    "evidence": "src/browser/hero-skills-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hero-transition.mjs": {
-    "evidence": "src/browser/hero-transition.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hero-transition.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/high-score-presentation.mjs": {
-    "evidence": "src/browser/high-score-presentation.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/high-score-presentation.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hill-fort-bridge.mjs": {
-    "evidence": "src/browser/hill-fort-bridge.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hill-fort-choice.mjs": {
-    "evidence": "src/browser/hill-fort-choice.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hill-fort.mjs": {
-    "evidence": "src/browser/hill-fort.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/home-screen.mjs": {
-    "evidence": "src/browser/home-screen.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-alerts.mjs": {
-    "evidence": "src/browser/hosted-alerts.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-castle-cards.mjs": {
-    "evidence": "src/browser/hosted-castle-cards.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hosted-castles.mjs": {
-    "evidence": "src/browser/hosted-castles.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hosted-castles.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-claim.mjs": {
-    "evidence": "src/browser/hosted-claim.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hosted-code-copy.mjs": {
-    "evidence": "src/browser/hosted-code-copy.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hosted-code-copy.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-connection.mjs": {
-    "evidence": "src/browser/hosted-connection.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-delete-dialog.mjs": {
-    "evidence": "src/browser/hosted-delete-dialog.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-deletion.mjs": {
-    "evidence": "src/browser/hosted-deletion.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-invitation-codes.mjs": {
-    "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-join-access.mjs": {
-    "evidence": "src/browser/hosted-join-access.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-join-field.mjs": {
-    "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-join-trial.mjs": {
-    "evidence": "src/browser/hosted-join-trial.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-join.mjs": {
-    "evidence": "src/browser/hosted-join.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-lobby-actions.mjs": {
-    "evidence": "src/browser/hosted-lobby-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-lobby-render.mjs": {
-    "evidence": "src/browser/hosted-lobby-render.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-lobby-views.mjs": {
-    "evidence": "src/browser/hosted-lobby-views.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-lobby.mjs": {
-    "evidence": "src/browser/hosted-lobby.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-map-picker.mjs": {
-    "evidence": "src/browser/hosted-map-picker.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-match-answer.mjs": {
-    "evidence": "src/browser/hosted-match-answer.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-match-catalogue.mjs": {
-    "evidence": "src/browser/hosted-match-catalogue.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hosted-match-create.mjs": {
-    "evidence": "src/browser/hosted-match-create.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hosted-match-create.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-match-form.mjs": {
-    "evidence": "src/browser/hosted-match-form.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hosted-match-request.mjs": {
-    "evidence": "src/browser/hosted-match-request.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hosted-match-request.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-match-settings.mjs": {
-    "evidence": "src/browser/hosted-match-settings.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-match-view.mjs": {
-    "evidence": "src/browser/hosted-match-view.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-mode-buttons.mjs": {
-    "evidence": "src/browser/hosted-mode-buttons.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-presence.mjs": {
-    "evidence": "src/browser/hosted-presence.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-requests.mjs": {
-    "evidence": "src/browser/hosted-requests.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-saved-actions.mjs": {
-    "evidence": "src/browser/hosted-saved-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-scenario-controls.mjs": {
-    "evidence": "src/browser/hosted-scenario-controls.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/hosted-seats.mjs": {
-    "evidence": "src/browser/hosted-seats.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/hosted-turn-notifications.mjs": {
-    "evidence": "src/browser/hosted-turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/hosted-turn-notifications.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/i18n.mjs": {
-    "evidence": "src/browser/i18n.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/i18n.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/image-outline.mjs": {
-    "evidence": "src/browser/image-outline.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/image-outline.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/install.mjs": {
-    "evidence": "src/browser/install.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/install.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/lazy-assets.mjs": {
-    "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/lazy-assets.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/loading-state.mjs": {
-    "evidence": "src/browser/loading-state.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/loading-state.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/loading.mjs": {
-    "evidence": "src/browser/loading.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/loading.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/lobby-choices.mjs": {
-    "evidence": "src/browser/lobby-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/lobby-choices.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-locks.mjs": {
-    "evidence": "src/browser/lobby-locks.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-map-request.mjs": {
-    "evidence": "src/browser/lobby-map-request.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/lobby-options.mjs": {
-    "evidence": "src/browser/lobby-options.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/lobby-options.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-player-choices.mjs": {
-    "evidence": "src/browser/lobby-player-choices.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-requests.mjs": {
-    "evidence": "src/browser/lobby-requests.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-setup.mjs": {
-    "evidence": "src/browser/lobby-setup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/locale-state.mjs": {
-    "evidence": "src/browser/locale-state.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/locale-state.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/mage-guild.mjs": {
-    "evidence": "src/browser/mage-guild.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/mage-guild.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/map-click-preferences.mjs": {
-    "evidence": "src/browser/map-click-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/map-click-preferences.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/map-overview-controls.mjs": {
-    "evidence": "src/browser/map-overview-controls.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/map-overview.mjs": {
-    "evidence": "src/browser/map-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/map-overview.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/map-presses.mjs": {
-    "evidence": "src/browser/map-presses.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/map-settings.mjs": {
-    "evidence": "src/browser/map-settings.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/map-settings.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/market-actions.mjs": {
-    "evidence": "src/browser/market-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/market-exchange.mjs": {
-    "evidence": "src/browser/market-exchange.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/marketplace.mjs": {
-    "evidence": "src/browser/marketplace.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/marketplace.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/material-select.mjs": {
-    "evidence": "src/browser/material-select.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/material-select.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/menu-hosted-match.mjs": {
-    "evidence": "src/browser/menu-hosted-match.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/menu-launch.mjs": {
-    "evidence": "src/browser/menu-launch.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/menu-launch.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/menu-preferences.mjs": {
-    "evidence": "src/browser/menu-preferences.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/menu-press.mjs": {
-    "evidence": "src/browser/menu-press.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/menu-press.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/menu-sound.mjs": {
-    "evidence": "src/browser/menu-sound.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/menu-storage.mjs": {
-    "evidence": "src/browser/menu-storage.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/mithril-enhancements.mjs": {
-    "evidence": "src/browser/mithril-enhancements.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/mithril-enhancements.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/mobile-layout.mjs": {
-    "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/mobile-layout.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/mobile-press.mjs": {
-    "evidence": "src/browser/mobile-press.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/mobile-press.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/mobile-render.mjs": {
-    "evidence": "src/browser/mobile-render.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/mobile-render.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/mobile-tavern.mjs": {
-    "evidence": "src/browser/mobile-tavern.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/mobile-tavern.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/native-area.mjs": {
-    "evidence": "src/browser/native-area.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/native-dialog.mjs": {
-    "evidence": "src/browser/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/native-dialog.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/new-building.mjs": {
-    "evidence": "src/browser/new-building.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/offline-release.mjs": {
-    "evidence": "src/browser/offline-release.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/offline-release.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-lobby-panel.mjs": {
-    "evidence": "src/browser/online-lobby-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-lobby-state.mjs": {
-    "evidence": "src/browser/online-lobby-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-lobby-view.mjs": {
-    "evidence": "src/browser/online-lobby-view.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/online-lobby.mjs": {
-    "evidence": "src/browser/online-lobby.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/online-lobby.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/online-login.mjs": {
-    "evidence": "src/browser/online-login.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/online-login.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-room-entry.mjs": {
-    "evidence": "src/browser/online-room-entry.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-room-markup.mjs": {
-    "evidence": "src/browser/online-room-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-scenario-list.mjs": {
-    "evidence": "src/browser/online-scenario-list.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/online-scene-actions.mjs": {
-    "evidence": "src/browser/online-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/panel-swap.mjs": {
-    "evidence": "src/browser/panel-swap.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/picture-library.mjs": {
-    "evidence": "src/browser/picture-library.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/press-target.mjs": {
-    "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/progression-choices.mjs": {
-    "evidence": "src/browser/progression-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/progression-choices.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/progression-session.mjs": {
-    "evidence": "src/browser/progression-session.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/random-map-draft.mjs": {
-    "evidence": "src/browser/random-map-draft.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recovery-dialog.mjs": {
-    "evidence": "src/browser/recovery-dialog.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recovery-progress.mjs": {
-    "evidence": "src/browser/recovery-progress.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recovery-saves.mjs": {
-    "evidence": "src/browser/recovery-saves.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recovery-session.mjs": {
-    "evidence": "src/browser/recovery-session.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-batch-answer.mjs": {
-    "evidence": "src/browser/recruitment-batch-answer.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-batch-rows.mjs": {
-    "evidence": "src/browser/recruitment-batch-rows.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/recruitment-batch.mjs": {
-    "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/recruitment-batch.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/recruitment-families.mjs": {
     "evidence": "Remplacé par src/browser/recruitment-hall.mts et src/pages/RecruitmentHallPage : lots/G4-styles-masquants-2026-12-22.md",
     "owner": "frontend",
     "role": "removed"
   },
-  "web/recruitment-hall-choice.mjs": {
-    "evidence": "src/browser/recruitment-hall-choice.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-list.mjs": {
-    "evidence": "src/browser/recruitment-hall-list.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-panel.mjs": {
-    "evidence": "src/browser/recruitment-hall-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-pictures.mjs": {
-    "evidence": "src/browser/recruitment-hall-pictures.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-preview.mjs": {
-    "evidence": "src/browser/recruitment-hall-preview.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-purchase.mjs": {
-    "evidence": "src/browser/recruitment-hall-purchase.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-rows.mjs": {
-    "evidence": "src/browser/recruitment-hall-rows.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-session.mjs": {
-    "evidence": "src/browser/recruitment-hall-session.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall-state.mjs": {
-    "evidence": "src/browser/recruitment-hall-state.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-hall.mjs": {
-    "evidence": "src/browser/recruitment-hall.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/recruitment-stock.mjs": {
-    "evidence": "src/browser/recruitment-stock.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "web/recruitment-summary.mjs": {
-    "evidence": "src/browser/recruitment-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/recruitment-summary.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/release-styles.mjs": {
-    "evidence": "src/browser/release-styles.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/required-value.mjs": {
-    "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/resource-prices.mjs": {
-    "evidence": "src/browser/resource-prices.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/resources.mjs": {
-    "evidence": "src/browser/resources.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/resources.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/root-size.mjs": {
-    "evidence": "src/browser/root-size.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/runtime-manifest.mjs": {
-    "evidence": "src/browser/runtime-manifest.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/runtime-manifest.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/runtime-scheduling.mjs": {
-    "evidence": "src/browser/runtime-scheduling.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/runtime-scheduling.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/saved-games.mjs": {
-    "evidence": "src/browser/saved-games.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/scenario-details.mjs": {
-    "evidence": "src/browser/scenario-details.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/scenario-details.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scenario-filter-fields.mjs": {
-    "evidence": "src/browser/scenario-filter-fields.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/scenario-filters.mjs": {
-    "evidence": "src/browser/scenario-filters.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/scenario-filters.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scenario-matching.mjs": {
-    "evidence": "src/browser/scenario-matching.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scenario-preview-source.mjs": {
-    "evidence": "src/browser/scenario-preview-source.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/scenario-preview.mjs": {
-    "evidence": "src/browser/scenario-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/scenario-preview.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/scenario-title.mjs": {
-    "evidence": "src/browser/scenario-title.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/scenario-title.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-action.mjs": {
-    "evidence": "src/browser/scene-action.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-actions.mjs": {
-    "evidence": "src/browser/scene-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-camera.mjs": {
-    "evidence": "src/browser/scene-camera.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-controls.mjs": {
-    "evidence": "src/browser/scene-controls.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-gestures.mjs": {
-    "evidence": "src/browser/scene-gestures.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-labels.mjs": {
-    "evidence": "src/browser/scene-labels.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-overview.mjs": {
-    "evidence": "src/browser/scene-overview.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-region.mjs": {
-    "evidence": "src/browser/scene-region.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/scene-texts.mjs": {
-    "evidence": "src/browser/scene-texts.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/screen-orders.mjs": {
-    "evidence": "src/browser/screen-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/search-key.mjs": {
-    "evidence": "src/browser/search-key.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/session-recovery.mjs": {
-    "evidence": "src/browser/session-recovery.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/session-recovery.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/setup-choice-icons.mjs": {
-    "evidence": "src/browser/setup-choice-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/setup-choice-icons.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/spell-icons.mjs": {
-    "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/spell-icons.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/spell-memory.mjs": {
-    "evidence": "src/browser/spell-memory.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/spell-reuse.mjs": {
-    "evidence": "src/browser/spell-reuse.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/spell-schools.mjs": {
-    "evidence": "src/browser/spell-schools.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/spell-schools.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/spell-scroll.mjs": {
-    "evidence": "src/browser/spell-scroll.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/spell-scroll.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/spell-targeting.mjs": {
-    "evidence": "src/browser/spell-targeting.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/spell-targeting.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/spellbook-session.mjs": {
-    "evidence": "src/browser/spellbook-session.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/spellbook.mjs": {
-    "evidence": "src/browser/spellbook.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/spellbook.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/storage-cleanup.mjs": {
-    "evidence": "src/browser/storage-cleanup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/storage-page.mjs": {
-    "evidence": "src/browser/storage-page.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/storage-page.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/tavern-portraits.mjs": {
-    "evidence": "src/browser/tavern-portraits.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/temporary-asset-transport.mjs": {
-    "evidence": "src/browser/temporary-asset-transport.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/temporary-assets.mjs": {
-    "evidence": "src/browser/temporary-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/temporary-assets.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/thieves-guild-view.mjs": {
-    "evidence": "src/browser/thieves-guild-view.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/thieves-guild-view.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/timed-wait.mjs": {
-    "evidence": "src/browser/timed-wait.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/touch-geometry.mjs": {
-    "evidence": "src/browser/touch-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/touch-geometry.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-action-icons.mjs": {
-    "evidence": "src/browser/town-action-icons.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-action-icons.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-artwork.mjs": {
-    "evidence": "src/browser/town-building-artwork.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-commands.mjs": {
-    "evidence": "src/browser/town-building-commands.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-building-crops.mjs": {
-    "evidence": "src/browser/town-building-crops.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-building-crops.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-detail.mjs": {
-    "evidence": "src/browser/town-building-detail.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-building-layout.mjs": {
-    "evidence": "src/browser/town-building-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-building-layout.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-list.mjs": {
-    "evidence": "src/browser/town-building-list.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-building-menu.mjs": {
-    "evidence": "src/browser/town-building-menu.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-building-menu.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-model.mjs": {
-    "evidence": "src/browser/town-building-model.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-building-names.mjs": {
-    "evidence": "src/browser/town-building-names.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-building-names.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-panel.mjs": {
-    "evidence": "src/browser/town-building-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-building-session.mjs": {
-    "evidence": "src/browser/town-building-session.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-building-sizes.mjs": {
-    "evidence": "src/browser/town-building-sizes.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-building-sizes.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-building-summary.mjs": {
-    "evidence": "src/browser/town-building-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-building-summary.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-portrait-labels.mjs": {
-    "evidence": "src/browser/town-portrait-labels.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-portrait-layout.mjs": {
-    "evidence": "src/browser/town-portrait-layout.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-portrait-overlay.mjs": {
-    "evidence": "src/browser/town-portrait-overlay.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-portrait-pictures.mjs": {
-    "evidence": "src/browser/town-portrait-pictures.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-portrait-sites.mjs": {
-    "evidence": "src/browser/town-portrait-sites.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-portrait.mjs": {
-    "evidence": "src/browser/town-portrait.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-portrait.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-presses.mjs": {
-    "evidence": "src/browser/town-presses.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-recruitment.mjs": {
-    "evidence": "src/browser/town-recruitment.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-recruitment.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town-scene-actions.mjs": {
-    "evidence": "src/browser/town-scene-actions.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town-services.mjs": {
-    "evidence": "src/browser/town-services.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town-services.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/town/eighth/building-art.mjs": {
-    "evidence": "src/browser/town/eighth/building-art.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/town/eighth/building-art.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town/evil-building-names.mjs": {
-    "evidence": "src/browser/town/evil-building-names.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town/later-building-crops.mjs": {
-    "evidence": "src/browser/town/later-building-crops.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/town/neutral-building-names.mjs": {
-    "evidence": "src/browser/town/neutral-building-names.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/troop-actions.mjs": {
-    "evidence": "src/browser/troop-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/troop-actions.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/troop-equipment-page.mjs": {
-    "evidence": "src/browser/troop-equipment-page.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/troop-equipment.mjs": {
-    "evidence": "src/browser/troop-equipment.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/troop-equipment.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/turn-notifications.mjs": {
-    "evidence": "src/browser/turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/turn-notifications.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/accordion.mjs": {
-    "evidence": "src/browser/ui/accordion.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/accordion.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/action-tile.mjs": {
-    "evidence": "src/browser/ui/action-tile.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/action-tile.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/battle-controls.mjs": {
-    "evidence": "src/browser/ui/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/battle-controls.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/battle-last-spell.mjs": {
-    "evidence": "src/browser/ui/battle-last-spell.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/battle-last-spell.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/ui/battle-loss-layout.mjs": {
-    "evidence": "src/browser/ui/battle-loss-layout.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/battle-losses.mjs": {
-    "evidence": "src/browser/ui/battle-losses.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/battle-losses.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/commander-skill.mjs": {
-    "evidence": "src/browser/ui/commander-skill.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/commander-skill.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/components.mjs": {
     "control": "facade",
@@ -11273,49 +12045,39 @@
     "role": "active_source"
   },
   "web/ui/contracts.mjs": {
-    "evidence": "src/browser/ui/contracts.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/contracts.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/ui/control-tabs.mjs": {
-    "evidence": "src/browser/ui/control-tabs.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/controls.mjs": {
-    "evidence": "src/browser/ui/controls.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/controls.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/creature-overview.mjs": {
-    "evidence": "src/browser/ui/creature-overview.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/creature-overview.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/data-display.mjs": {
-    "evidence": "src/browser/ui/data-display.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/data-display.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/hero-navigation.mjs": {
-    "evidence": "src/browser/ui/hero-navigation.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/hero-navigation.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/hero-summary.mjs": {
-    "evidence": "src/browser/ui/hero-summary.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/hero-summary.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/ui/kept-commands.mjs": {
-    "evidence": "src/browser/ui/kept-commands.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/kingdom-chrome.mjs": {
-    "evidence": "src/browser/ui/kingdom-chrome.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/kingdom-chrome.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/material-components.mjs": {
     "control": "facade",
@@ -11324,94 +12086,69 @@
     "role": "active_source"
   },
   "web/ui/menu.mjs": {
-    "evidence": "src/browser/ui/menu.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/menu.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/ui/mithril-action.mjs": {
-    "evidence": "src/browser/ui/mithril-action.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/modal-boundary.mjs": {
-    "evidence": "src/browser/ui/modal-boundary.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/modal-boundary.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/native-dialog.mjs": {
-    "evidence": "src/browser/ui/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/native-dialog.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/native-viewport.mjs": {
-    "evidence": "src/browser/ui/native-viewport.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/native-viewport.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/ui/navigation.mjs": {
-    "evidence": "src/browser/ui/navigation.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/ui/panel-mount.mjs": {
-    "evidence": "src/browser/ui/panel-mount.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/primitives.mjs": {
-    "evidence": "src/browser/ui/primitives.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/primitives.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/purchase-context.mjs": {
-    "evidence": "src/browser/ui/purchase-context.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/purchase-context.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/radar-chart.mjs": {
-    "evidence": "src/browser/ui/radar-chart.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/radar-chart.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/rail-chrome.mjs": {
-    "evidence": "src/browser/ui/rail-chrome.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/rail-chrome.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/scroll-anchor.mjs": {
-    "evidence": "src/browser/ui/scroll-anchor.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/scroll-anchor.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/split-button.mjs": {
-    "evidence": "src/browser/ui/split-button.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/split-button.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/ui/vertical-tabs.mjs": {
-    "evidence": "src/browser/ui/vertical-tabs.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/ui/vertical-tabs.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wake-recovery.mjs": {
-    "evidence": "src/browser/wake-recovery.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/war-machine-stats.mjs": {
-    "evidence": "src/browser/war-machine-stats.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/weekly-recruits.mjs": {
-    "evidence": "src/browser/weekly-recruits.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/weekly-recruits.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "web/wog-options.mjs": {
-    "evidence": "src/browser/wog-options.mts (pnpm --dir tests/quality run build:browser)",
+    "evidence": "Déplacé vers generated/web/wog-options.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "generated_reproducible"
+    "role": "removed"
   },
   "work/browser-tests/action-dock-teardown-e2e.mjs": {
     "evidence": "Browser lifecycle qualification and Pages review 50899294123; exact released contract",
@@ -11703,6 +12440,12 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
+  },
+  "work/browser-tests/git-browser-reference.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/git-browser-reference.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "work/browser-tests/goonk-hd-portraits-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",

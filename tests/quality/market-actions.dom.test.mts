@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createMarketSession } from '../../web/market-actions.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createMarketSession } from '../../generated/web/market-actions.mjs'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
 import type { MarketState } from '../../src/browser/engine/market-schema.mts'
 import type { MarketSession } from '../../src/browser/market-actions.types.mjs'

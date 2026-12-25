@@ -1,8 +1,8 @@
 import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createCampaignCatalogue } from '../../web/campaign-catalogue.mjs'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
+import { createCampaignCatalogue } from '../../generated/web/campaign-catalogue.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
 import { disposeMaterialRoot, renderMarkup } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
 

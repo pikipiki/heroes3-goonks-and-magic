@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { rm } from 'node:fs/promises'
-import { fitNativeBattle } from '../../web/battle-scene.mjs'
+import { fitNativeBattle } from '../../generated/web/battle-scene.mjs'
 import {
   battle,
   battleCells,

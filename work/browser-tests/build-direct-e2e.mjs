@@ -1,7 +1,7 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import {chromium,webkit} from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
 
 for(const [kind,launcher] of Object.entries({chromium,webkit})){
  const browser=await launcher.launch(kind==='webkit'?{executablePath:process.env.WEBKIT_PATH}:{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
@@ -9,7 +9,7 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.route('**/web/**',route=>{
-   const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);
+   const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(route.request().url()).pathname.split('/web/')[1]);
    return fs.existsSync(file)?route.fulfill({path:file}):route.abort();
   });
   await page.route('**/build-direct-test?mobile=1',route=>route.fulfill({contentType:'text/html',body:`<!doctype html>

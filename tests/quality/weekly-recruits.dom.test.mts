@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { setLanguage } from '../../web/i18n.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
-import { createWeeklyRecruits } from '../../web/weekly-recruits.mjs'
+import { createWeeklyRecruits } from '../../generated/web/weekly-recruits.mjs'
 
 const ADIBOU = { id: 190, key: 'goonk:adibou', name: 'Adibou', built: true }
 const ARCHER = { id: 2, key: 'core:archer', name: 'Archer', built: true }

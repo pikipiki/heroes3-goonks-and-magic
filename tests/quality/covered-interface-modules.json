@@ -213,8 +213,8 @@
   "src/utils/townTile.ts",
   "src/utils/weeklyRecruitsView.ts",
   "src/utils/wogRuleChoices.ts",
-  "web/blacksmith.mjs",
-  "web/hill-fort-choice.mjs",
-  "web/native-area.mjs",
-  "web/resource-prices.mjs"
+  "generated/web/blacksmith.mjs",
+  "generated/web/hill-fort-choice.mjs",
+  "generated/web/native-area.mjs",
+  "generated/web/resource-prices.mjs"
 ]

@@ -17,7 +17,7 @@ let listen: MockInstance<typeof window.addEventListener>
 async function loadGameMenu(mobile: boolean): Promise<void> {
   vi.resetModules()
   vi.stubGlobal('goonkMobileActive', mobile)
-  await import('../../web/game-menu.mjs')
+  await import('../../generated/web/game-menu.mjs')
 }
 
 function showMobileScreen(): void {

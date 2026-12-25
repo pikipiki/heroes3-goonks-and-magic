@@ -7,7 +7,7 @@ import {
   lobbySeats,
   playerChoices,
   sizeChoices,
-} from '../../web/scenario-matching.mjs'
+} from '../../generated/web/scenario-matching.mjs'
 
 const NO_FILTER = {
   size: '',

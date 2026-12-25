@@ -56,15 +56,24 @@ export const battle = {
 }
 export async function readReference(revision) {
   const folder = await mkdtemp(path.join(tmpdir(), 'goonk-battle-reference-'))
-  const archive = execFileSync('git', ['archive', revision, 'web'], {
+  const generated = execFileSync(
+    'git',
+    ['ls-tree', revision, '--', 'generated/web'],
+    { encoding: 'utf8' },
+  ).trim()
+  const roots = generated ? ['web', 'generated/web'] : ['web']
+  const archive = execFileSync('git', ['archive', revision, ...roots], {
     maxBuffer: 2 ** 30,
   })
   execFileSync('tar', ['-x', '-C', folder], { input: archive })
-  const names = await readdir(path.join(folder, 'web'), { recursive: true })
-  const overrides = Object.fromEntries(
-    names
-      .filter((name) => /\.(?:mjs|css)$/.test(name))
-      .map((name) => [name, path.join(folder, 'web', name)]),
-  )
+  const overrides = {}
+
+  for (const root of roots) {
+    const directory = path.join(folder, root)
+    const names = await readdir(directory, { recursive: true })
+
+    for (const name of names.filter((file) => /\.(?:mjs|css)$/.test(file)))
+      overrides[name] = path.join(directory, name)
+  }
   return { folder, overrides }
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-import { fitNativeBattle } from '../../web/battle-scene.mjs'
+import { fitNativeBattle } from '../../generated/web/battle-scene.mjs'
 import { eventually } from './engine-bridge-fixture.mjs'
 import {
   action,

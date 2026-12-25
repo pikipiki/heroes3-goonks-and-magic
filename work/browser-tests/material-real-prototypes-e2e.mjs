@@ -1,8 +1,8 @@
+import { readBrowserModuleFromRevision } from './git-browser-reference.mts';
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {silenceTestAudio} from './silent-audio.mjs';
 const origin=process.env.REAL_UI_ORIGIN||'http://127.0.0.1:8941';
@@ -49,7 +49,7 @@ try{
   }});
  },nativeSeed);
  page.on('pageerror',error=>report.errors.push(error.message));
- if(process.env.REAL_UI_REF)await page.route('**/web/**',route=>{const file='web/'+new URL(route.request().url()).pathname.split('/web/')[1];if(/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',process.env.REAL_UI_REF+':'+file],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return route.continue();});
+ if(process.env.REAL_UI_REF)await page.route('**/web/**',route=>{const file='web/'+new URL(route.request().url()).pathname.split('/web/')[1];if(/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:readBrowserModuleFromRevision(process.env.REAL_UI_REF,file),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return route.continue();});
  await page.goto(origin+'/real-preview.html?language='+language);
  await page.waitForFunction(()=>window.realPrototype?.ready(),null,{timeout:240000});
  const frame=page.frameLocator('#game');

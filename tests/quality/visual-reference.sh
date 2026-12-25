@@ -12,7 +12,11 @@ if printf '%s\n' $visual_changes | grep -qx all; then exit 1; fi
 git fetch --no-tags --depth=1 origin "$reference_sha"
 reference_dir="$RUNNER_TEMP/reference"
 mkdir "$reference_dir"
-git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+reference_sources=(src web tests/quality)
+if git cat-file -e "$reference_sha:generated/web" 2>/dev/null; then
+  reference_sources+=(generated/web)
+fi
+git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs "${reference_sources[@]}" | tar -xf - -C "$reference_dir"
 (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
 {
   printf 'VISUAL_REFERENCE_RUN=%s\n' "$reference_run"

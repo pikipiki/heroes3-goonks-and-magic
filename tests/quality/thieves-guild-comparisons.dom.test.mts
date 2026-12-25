@@ -1,8 +1,8 @@
 import { screen, waitFor, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
-import { createThievesGuild } from '../../web/thieves-guild-view.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
+import { createThievesGuild } from '../../generated/web/thieves-guild-view.mjs'
 import {
   chooseOption,
   materialField,

@@ -1,4 +1,5 @@
-import { extname, resolve } from 'node:path'
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
+import { extname } from 'node:path'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = 'http://localhost'
@@ -146,7 +147,7 @@ export async function setup(page, source, locale) {
       return route.fulfill({ status: 404 })
     return route.fulfill({
       contentType: mime,
-      path: resolve(source, '.' + pathname),
+      path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
   await page.goto(origin + '/fixture?mobile=1')

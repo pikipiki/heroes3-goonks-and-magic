@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { ROOT } from '../../web/asset-cache.mjs'
-import { markStorageFailed } from '../../web/game-storage.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
+import { ROOT } from '../../generated/web/asset-cache.mjs'
+import { markStorageFailed } from '../../generated/web/game-storage.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
 
 const WORKER = '../../work/vcmi-wasm/lib/html5/opfs-worker.js'
 const HELP = 'Où le supprimer dans les réglages ?'
@@ -38,7 +38,7 @@ function refuseLock(
 }
 
 async function openPage(): Promise<void> {
-  await import('../../web/storage-page.mjs')
+  await import('../../generated/web/storage-page.mjs')
 }
 
 beforeEach(() => {

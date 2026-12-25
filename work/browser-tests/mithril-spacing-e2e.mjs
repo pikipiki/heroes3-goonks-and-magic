@@ -1,9 +1,10 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';import{silenceTestAudio}from'./silent-audio.mjs';
 const baseline=process.env.MITHRIL_COMPARE_BASELINE==='1',out=process.env.MITHRIL_CAPTURE_DIR||'/tmp/goonk-mithril-spacing';fs.mkdirSync(out,{recursive:true});
 for(const[name,engine]of Object.entries({chromium,webkit})){
  if(process.env.MITHRIL_BROWSER&&process.env.MITHRIL_BROWSER!==name)continue;const browser=await engine.launch({headless:true});try{
  const page=await browser.newPage({hasTouch:true,serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
- await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort()});
+ await page.route('**/web/**',r=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort()});
  await page.route('**/opfs-worker.js',r=>r.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
  await page.route('**/mithril-review?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));
  for(const language of['fr','en'])for(const size of[{width:320,height:568},{width:390,height:844},{width:716,height:279},{width:844,height:390}]){

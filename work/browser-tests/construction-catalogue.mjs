@@ -1,6 +1,6 @@
 // Real deployed faction rules, shared by the construction UI stress test.
 import fs from 'node:fs';
-import {townBuildingNames} from '../../web/town-building-names.mjs';
+import {townBuildingNames} from '../../generated/web/town-building-names.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/("(?:\\.|[^"\\])*")|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,(match,string)=>string||'').replace(/,\s*([}\]])/g,'$1'));
 const library=read('work/vcmi-wasm/config/buildingsLibrary.json');
 export const factions=['castle','rampart','tower','inferno','necropolis','dungeon','stronghold','fortress','conflux','goonk'];

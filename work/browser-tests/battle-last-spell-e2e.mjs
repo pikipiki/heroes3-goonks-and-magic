@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import {chromium,webkit} from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,7 +13,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    const context=await browser.newContext({viewport,hasTouch:true,serviceWorkers:'block'}),page=await context.newPage(),errors=[];
    page.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(page);
    await page.addInitScript(({language,view})=>{localStorage.setItem('heroes-goonk.language',language);localStorage.setItem('heroes-goonk.default-battle-view',view);},{language,view});
-   await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
+   await page.route('**/web/**',route=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
    await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
    await page.route('**/last-spell?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>Module={_vcmiMobileEnable(){},_vcmiMobileCommand(){},_vcmiMobilePointer(){}};</script><script type=module src=/web/mobile.mjs></script>'}));
    await page.goto('http://localhost/last-spell?mobile=1');await page.waitForSelector('#mobile-app');

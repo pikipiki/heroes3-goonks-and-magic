@@ -1,8 +1,8 @@
 import { screen, within } from 'storybook/test'
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
-import { createMobileTavern } from '../../web/mobile-tavern.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
+import { createMobileTavern } from '../../generated/web/mobile-tavern.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
 import type {
   TavernHero,
@@ -15,7 +15,7 @@ const portraits = vi.hoisted(() => ({
   paintHDCreature: vi.fn(),
 }))
 
-vi.mock('../../web/goonk-hd-portraits.mjs', () => portraits)
+vi.mock('../../generated/web/goonk-hd-portraits.mjs', () => portraits)
 
 const TAVERN_NAME = /^(?:Tavern|Taverne)$/u
 const PORTRAIT_WIDTH = 58

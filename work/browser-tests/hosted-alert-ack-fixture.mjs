@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 
@@ -79,7 +80,9 @@ export async function serveHostedGame(page, language, source, release) {
       !filename.startsWith(webRoot + path.sep)
     )
       return route.abort()
-    return route.fulfill({ path: filename }).catch(() => route.abort())
+    const servedFile = findBrowserModuleFile(source, pathname.slice(1))
+
+    return route.fulfill({ path: servedFile }).catch(() => route.abort())
   })
   return requests
 }

@@ -1,5 +1,5 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
-import { resolve } from 'node:path'
 import { chromium, webkit } from 'playwright-core'
 import { launchForCapture } from './stable-capture.mjs'
 
@@ -36,7 +36,7 @@ async function exercise(browserType) {
     page.on('pageerror', (error) => errors.push(error))
     await page.route('http://dock.test/web/**', (route) => {
       const file = new URL(route.request().url()).pathname.slice(1)
-      return route.fulfill({ path: resolve(file) })
+      return route.fulfill({ path: findBrowserModuleFile(process.cwd(), file) })
     })
     await page.route('http://dock.test/dock', (route) =>
       route.fulfill({ contentType: 'text/html', body: html }),

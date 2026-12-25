@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest'
-import { createHallPictures } from '../../web/recruitment-hall-pictures.mjs'
+import { createHallPictures } from '../../generated/web/recruitment-hall-pictures.mjs'
 import { reportScroll, signalWindow } from './browser-signal-fixtures.mjs'
 import {
   ARCHER_ID,
@@ -21,7 +21,7 @@ const doubles = vi.hoisted(() => {
   return { paintPortrait: vi.fn(), portraits, portraitOf }
 })
 
-vi.mock('../../web/goonk-hd-portraits.mjs', () => ({
+vi.mock('../../generated/web/goonk-hd-portraits.mjs', () => ({
   hdCreaturePortrait: doubles.portraitOf,
   paintHDCreature: doubles.paintPortrait,
 }))

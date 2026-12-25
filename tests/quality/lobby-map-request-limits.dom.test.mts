@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createMapRequest } from '../../web/lobby-map-request.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createMapRequest } from '../../generated/web/lobby-map-request.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 const TOWN = 3

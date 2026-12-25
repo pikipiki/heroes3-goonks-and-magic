@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createLobbyChoices } from '../../web/lobby-choices.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createLobbyChoices } from '../../generated/web/lobby-choices.mjs'
 
 const NOTHING = {
   requestedScenario: null,

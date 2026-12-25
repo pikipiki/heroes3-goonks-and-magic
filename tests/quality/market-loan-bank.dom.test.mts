@@ -1,7 +1,7 @@
 import { screen, waitFor } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createMarketplace } from '../../web/marketplace.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createMarketplace } from '../../generated/web/marketplace.mjs'
 import { marketFrame } from './market-fixtures.mts'
 import { announceGameEvent } from './browser-signal-fixtures.mjs'
 import {

@@ -1,6 +1,6 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import path from 'node:path'
 import { chromium, webkit } from 'playwright-core'
 
 const CYCLES = 3
@@ -50,7 +50,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
     const page = await browser.newPage()
     await page.route('**/web/**', (route) => {
       const { pathname } = new URL(route.request().url())
-      const file = path.resolve(pathname.slice(1))
+      const file = findBrowserModuleFile(process.cwd(), pathname.slice(1))
       return fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort()
     })
     await page.route('**/native-viewport', (route) =>

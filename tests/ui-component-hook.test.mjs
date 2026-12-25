@@ -37,6 +37,7 @@ test('pre-commit reads the index, rejects copied UI, and installer is idempotent
   for(const file of ['scripts/check-ui-components.mjs','scripts/check-migration-handover.mjs','scripts/install-ui-hook.mjs','.githooks/pre-commit','prettier.config.mjs','tests/quality/package.json','tests/quality/git-quality.mjs','tests/quality/check-format.mjs','tests/quality/check-staged-lint.mjs'])fs.copyFileSync(file,path.join(cwd,file));
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint-suppressions.json'),'{}\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint.config.mjs'),'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n');
+  fs.writeFileSync(path.join(cwd,'tests/quality/pnpm-workspace.yaml'),'verifyDepsBeforeRun: false\n');
   fs.symlinkSync(path.resolve('tests/quality/node_modules'),path.join(cwd,'tests/quality/node_modules'),'dir');
   git('init','-q');git('config','user.name','Test');git('config','user.email','test@example.com');git('add','tests/quality/eslint-suppressions.json');git('commit','-q','-m','base');
   const hooks=path.join(cwd,'.git/hooks'),old=path.join(hooks,'pre-commit');fs.writeFileSync(old,'#!/bin/sh\nprintf preserved > hook-ran\n');fs.chmodSync(old,0o755);

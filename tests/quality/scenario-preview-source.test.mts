@@ -2,11 +2,11 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import {
   createPreviewSource,
   previewSource,
-} from '../../web/scenario-preview-source.mjs'
+} from '../../generated/web/scenario-preview-source.mjs'
 
 const { scenarioPreview } = vi.hoisted(() => ({ scenarioPreview: vi.fn() }))
 
-vi.mock('../../web/scenario-preview.mjs', () => ({ scenarioPreview }))
+vi.mock('../../generated/web/scenario-preview.mjs', () => ({ scenarioPreview }))
 
 beforeEach(() => {
   scenarioPreview.mockReset()

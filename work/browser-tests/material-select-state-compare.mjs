@@ -1,7 +1,8 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
 import {
   chromium,
   expect,
@@ -68,7 +69,7 @@ async function sample(page, source, terms) {
     if (url.pathname === '/web/ui/mui-runtime.mjs') {
       return route.fulfill({
         contentType: 'text/javascript',
-        path: resolve(source, '.' + url.pathname),
+        path: findBrowserModuleFile(source, url.pathname.slice(1)),
       })
     }
     return route.fulfill({ status: 404 })

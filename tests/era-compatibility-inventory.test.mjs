@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {findBrowserModuleFile} from '../scripts/browser-module-resolution.mts';
 import {inventoryErm, bindEvents, sha256} from '../scripts/era-bridge/compatibility/erm-inventory.mjs';
 import {inventoryArtifacts} from '../scripts/era-bridge/compatibility/build.mjs';
 import {buildCompatibilityInventory} from '../scripts/era-bridge/compatibility/inventory.mjs';
@@ -96,7 +97,10 @@ test('committed compatibility inventory accounts for every row and regenerates i
     assert.equal(events.filter(e=>e.kind==='trigger').length,script.triggers);
   }
   for(const [file,contents]of inventoryArtifacts(report))assert.equal(fs.readFileSync(file,'utf8'),contents,file);
-  const verify=ref=>assert.equal(sha256(fs.readFileSync(ref.file)),ref.sha256,ref.file);
+  const verify=ref=>{
+    const file=ref.file.startsWith('web/')?findBrowserModuleFile(process.cwd(),ref.file):ref.file;
+    assert.equal(sha256(fs.readFileSync(file)),ref.sha256,ref.file);
+  };
   for(const event of report.events)for(const binding of event.bindings){
     for(const ref of [...binding.implementation,...binding.evidence])verify(ref);
   }

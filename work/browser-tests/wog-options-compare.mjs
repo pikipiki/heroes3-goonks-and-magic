@@ -1,7 +1,8 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
-import { extname, join, resolve } from 'node:path'
+import { extname, join } from 'node:path'
 import {
   chromium,
   expect,
@@ -101,7 +102,7 @@ async function connect(page, source, locale) {
       return route.fulfill({ status: 404 })
     return route.fulfill({
       contentType: mime,
-      path: resolve(source, '.' + pathname),
+      path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
   await page.goto(origin + '/fixture')

@@ -329,19 +329,24 @@ it('turns a silent storage refusal into the temporary mode', async () => {
 
 it('installs a file delivered in one piece', async () => {
   const file = { path: 'Data/a.lod', url: 'a.lod', size: 100, hash: 'h1' }
-  const { syncMock } = await runInstallScenario({
-    fetch: vi.fn(async () => ({
-      ok: true,
-      json: async () => ({ files: [file] }),
-    })),
-  })
+  const fetchManifest = vi.fn(async (_address) => ({
+    ok: true,
+    json: async () => ({ files: [file] }),
+  }))
+
+  const { syncMock } = await runInstallScenario({ fetch: fetchManifest })
 
   await window.goonkAssetsReady
 
   expect(syncMock).toHaveBeenCalledOnce()
+  expect(fetchManifest).toHaveBeenCalledOnce()
 
+  const [[manifestAddress]] = fetchManifest.mock.calls
   const [located] = window.goonkAssetURLs
+  const expectedAddress = new URL(file.url, manifestAddress).href
 
-  expect(located.url).toMatch(/^http.+a\.lod$/u)
+  expect(new URL(manifestAddress).pathname).toMatch(/\/asset-manifest\.json$/u)
+  expect(new URL(manifestAddress).pathname).not.toContain('/generated/')
+  expect(located.url).toBe(expectedAddress)
   expect(located.chunks).toBeUndefined()
 })

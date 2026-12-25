@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { setSpellOneClick } from '../../web/battle-preferences.mjs'
-import { createSpellbookSession } from '../../web/spellbook-session.mjs'
+import { setSpellOneClick } from '../../generated/web/battle-preferences.mjs'
+import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
 import {
   ARMAGEDDON,
   ARROW,

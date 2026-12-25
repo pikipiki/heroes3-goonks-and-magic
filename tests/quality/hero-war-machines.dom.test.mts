@@ -1,7 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
 import type { Language } from '../../src/browser/locale-state.mts'
 import type { WarMachine } from '../../src/browser/war-machine-stats.mts'
@@ -10,7 +10,8 @@ vi.hoisted(() => {
   HTMLImageElement.prototype.decode ??= () => Promise.resolve()
 })
 
-const { createHeroEquipment } = await import('../../web/hero-equipment.mjs')
+const { createHeroEquipment } =
+  await import('../../generated/web/hero-equipment.mjs')
 
 const HERO = { id: 21, name: 'Orrin', owned: true }
 

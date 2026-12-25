@@ -1,8 +1,8 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 // Isolated production adapters: real MUI components and actual DOM command
 // listeners, without a game save or engine mutation.
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';
-import path from 'node:path';
 import assert from 'node:assert/strict';
 import {silenceTestAudio} from './silent-audio.mjs';
 for(const [kind,engine]of Object.entries({chromium,webkit})){
@@ -10,7 +10,7 @@ for(const [kind,engine]of Object.entries({chromium,webkit})){
  try{
   const page=await browser.newPage({viewport:{width:360,height:640},hasTouch:true});await silenceTestAudio(page);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
+  await page.route('**/web/**',route=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
   await page.route('**/native-controls',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/ui/material-components.css><div id=mobile-app data-ui-app=heroes><section id=controls></section><section id=dynamic></section><section id=loading></section></div><script type=module>
    import {renderMarkup,createUIElement,createUIField,useScreenComponents} from '/web/ui/material-components.mjs';
    import {syncMaterialFields} from '/web/ui/mui-runtime.mjs';

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import {
   recruitMaximum,
   recruitmentFamilies,
-} from '../../web/recruitment-stock.mjs'
+} from '../../generated/web/recruitment-stock.mjs'
 
 const PIKEMAN = { id: 1, level: 0 }
 

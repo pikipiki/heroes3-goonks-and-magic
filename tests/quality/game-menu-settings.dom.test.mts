@@ -1,6 +1,6 @@
 import { screen, waitFor } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { mountGameMenu, openMenuPage, press } from './game-menu-fixtures.mts'
 import {
   chooseOption,

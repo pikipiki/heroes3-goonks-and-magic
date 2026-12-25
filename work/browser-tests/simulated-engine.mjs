@@ -1,7 +1,7 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { EventEmitter, once } from 'node:events'
 import { existsSync } from 'node:fs'
-import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import { chromium, webkit } from 'playwright-core'
@@ -70,7 +70,7 @@ async function serveFixture(page, options) {
         contentType: 'text/javascript',
         body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{}',
       })
-    const file = path.join(repository, pathname)
+    const file = findBrowserModuleFile(repository, pathname.slice(1))
     return pathname.startsWith('/web/') && existsSync(file)
       ? route.fulfill({ path: file })
       : route.fulfill({ status: 404 })

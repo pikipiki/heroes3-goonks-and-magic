@@ -1,7 +1,8 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { extname, join, resolve } from 'node:path'
+import { extname, join } from 'node:path'
 import {
   chromium,
   expect,
@@ -86,7 +87,7 @@ async function prepare(page, source, locale, state, commands) {
     try {
       return await route.fulfill({
         contentType: mime[extname(url.pathname)],
-        path: resolve(source, '.' + url.pathname),
+        path: findBrowserModuleFile(source, url.pathname.slice(1)),
       })
     } catch (error) {
       if (error.code !== 'ENOENT') throw error

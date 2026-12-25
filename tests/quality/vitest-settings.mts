@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import typescript from 'typescript'
 import { defineConfig } from 'vitest/config'
 import { coveredModules } from './covered-modules.mjs'
 import type { Plugin } from 'vitest/config'
@@ -9,6 +10,7 @@ const WEB_PREFIX = `web${sep}`
 const GENERATED_PREFIX = `generated${sep}`
 const GENERATED_WEB_PREFIX = GENERATED_PREFIX + WEB_PREFIX
 const MODULE_SPECIFIER = /^([^?#]+\.mjs)([?#].*)?$/u
+const RELATIVE_WEB_ASSET = /^\.{1,2}\/[^?#]+\.[a-z][a-z0-9]*(?:[?#].*)?$/iu
 
 const STORAGE_PAGES = /\/web\/(?:storage-cleanup|install|game-menu)\.mjs$/u
 const SITE_BUILDER = /\/work\/browser-tests\/build-goonk\.mjs(?:\?|$)/u
@@ -113,11 +115,128 @@ export function replaceImageTools(
     )
 }
 
+function staticAssetArgument(
+  node: typescript.Node,
+): typescript.StringLiteral | undefined {
+  const parent = node.parent
+
+  if (
+    !typescript.isNewExpression(parent) ||
+    parent.expression.getText() !== 'URL'
+  ) {
+    return undefined
+  }
+
+  const [asset, base] = parent.arguments ?? []
+  const isLiteral = asset !== undefined && typescript.isStringLiteral(asset)
+
+  if (!isLiteral || base !== node) {
+    return undefined
+  }
+
+  return RELATIVE_WEB_ASSET.test(asset.text) ? asset : undefined
+}
+
+function relocateAsset(
+  filename: string,
+  served: string,
+  asset: string,
+): string {
+  const absolute = resolve(dirname(served), asset)
+  const lookup = relative(dirname(filename), absolute).split(sep).join('/')
+
+  return lookup
+}
+
+export function restoreWebModuleUrl(code: string, moduleId: string): string {
+  const match = MODULE_SPECIFIER.exec(moduleId)
+  const filename = match?.[1]
+
+  if (!filename || !code.includes('import.meta.url')) {
+    return code
+  }
+
+  const storedFile = filename
+  const repository = pathOf('')
+  const repositoryPath = relative(repository, storedFile)
+
+  if (!repositoryPath.startsWith(GENERATED_WEB_PREFIX)) {
+    return code
+  }
+
+  const storedPath = '/' + repositoryPath.split(sep).join('/')
+  const publicPath = storedPath.replace('/generated/web/', '/web/')
+  const quotedStored = JSON.stringify(storedPath)
+  const quotedPublic = JSON.stringify(publicPath)
+  const replacement = `import.meta.url.replace(${quotedStored}, ${quotedPublic})`
+  const servedFile = resolve(repository, publicPath.slice(1))
+  const source = typescript.createSourceFile(
+    storedFile,
+    code,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const edits = new Map<typescript.Node, string>()
+
+  function collect(node: typescript.Node): void {
+    if (
+      typescript.isPropertyAccessExpression(node) &&
+      node.name.text === 'url'
+    ) {
+      const owner = node.expression
+
+      if (
+        typescript.isMetaProperty(owner) &&
+        owner.keywordToken === typescript.SyntaxKind.ImportKeyword
+      ) {
+        const asset = staticAssetArgument(node)
+
+        if (asset) {
+          const lookup = relocateAsset(storedFile, servedFile, asset.text)
+
+          edits.set(asset, JSON.stringify(lookup))
+        } else {
+          edits.set(node, replacement)
+        }
+      }
+    }
+
+    typescript.forEachChild(node, collect)
+  }
+
+  collect(source)
+  let transformed = code
+
+  const orderedEdits = [...edits].reverse()
+
+  for (const [expression, text] of orderedEdits) {
+    const start = expression.getStart(source)
+    const before = transformed.slice(0, start)
+    const after = transformed.slice(expression.end)
+
+    transformed = before + text + after
+  }
+
+  return transformed
+}
+
+function transformRuntime(code: string, moduleId: string): string | null {
+  const imageTools = replaceImageTools(code, moduleId)
+
+  if (imageTools !== null) {
+    return imageTools
+  }
+
+  const restored = restoreWebModuleUrl(code, moduleId)
+
+  return restored === code ? null : restored
+}
+
 const publicRuntimeAliases: Plugin = {
   name: 'goonk-public-runtime-aliases',
   enforce: 'pre',
   resolveId: findRuntime,
-  transform: replaceImageTools,
+  transform: transformRuntime,
 }
 
 export default defineConfig({

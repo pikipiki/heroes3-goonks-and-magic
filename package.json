@@ -5,7 +5,7 @@
   "scripts": {
     "start": "cd work/browser-tests && node server.mjs",
     "build:mod": "cd work/browser-tests && node build-goonk.mjs",
-    "test": "pnpm run build:ui && node --test tests/*.test.mjs",
+    "test": "pnpm run build:ui && node --import ./scripts/register-browser-modules.mts --test tests/*.test.mjs",
     "prepare:web": "node scripts/prepare-web.mjs",
     "build:web": "pnpm run build:ui && node scripts/build-site.mjs",
     "verify:web": "node scripts/verify-site.mjs",

@@ -3,7 +3,7 @@ import {
   MAP_SIZES,
   readMapDraft,
   withPlayers,
-} from '../../web/random-map-draft.mjs'
+} from '../../generated/web/random-map-draft.mjs'
 
 const DRAFT_KEY = 'heroes-goonk.lobby-draft'
 const FIRST_DRAFT = {

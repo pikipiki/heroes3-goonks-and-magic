@@ -2,8 +2,13 @@
   "extends": "./tsconfig.browser.json",
   "compilerOptions": {
     "lib": ["ES2022", "DOM"],
+    "allowImportingTsExtensions": true,
     "typeRoots": ["./tests/quality/node_modules/@types"],
     "types": ["node"]
   },
-  "include": ["src/scripts/**/*.mts"]
+  "include": [
+    "src/scripts/**/*.mts",
+    "scripts/browser-module-resolution.mts",
+    "scripts/register-browser-modules.mts"
+  ]
 }

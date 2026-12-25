@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -61,10 +62,10 @@ async function openCatalogue(browser, output) {
   await silenceTestAudio(page)
   await page.route('http://catalogue.test/**', (route) => {
     const { pathname } = new URL(route.request().url())
-    const file = path.join(
-      pathname.startsWith('/web/') ? repository : output,
-      decodeURIComponent(pathname),
-    )
+    const resource = decodeURIComponent(pathname)
+    const file = pathname.startsWith('/web/')
+      ? findBrowserModuleFile(repository, resource.slice(1))
+      : path.join(output, resource)
     if (existsSync(file)) return route.fulfill({ path: file })
     errors.push('Missing file: ' + pathname)
     return route.fulfill({ status: 404 })

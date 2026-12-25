@@ -2,6 +2,7 @@
   "sources": [
     "src",
     "web",
+    "generated/web",
     "scripts/build-ui.mjs",
     "package.json",
     "pnpm-lock.yaml"
@@ -541,6 +542,7 @@
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-campaign-bonus-action.mjs",
@@ -552,6 +554,7 @@
       "name": "tavern-candidate",
       "script": "qualify-tavern-candidate",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -561,6 +564,7 @@
       "name": "town-recruitment",
       "script": "qualify-town-recruitment",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-town-recruitment-action.mjs",
@@ -572,12 +576,16 @@
     {
       "name": "sprite-outline",
       "script": "qualify-sprite-outline",
-      "sources": ["work/browser-tests/sprite-outline-fixture.html"]
+      "sources": [
+        "scripts/browser-module-resolution.mts",
+        "work/browser-tests/sprite-outline-fixture.html"
+      ]
     },
     {
       "name": "single-loss",
       "script": "qualify-battle-single-loss",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -588,6 +596,7 @@
       "script": "mobile-variant-compare",
       "scope": "multiplayer",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/mobile-variant-fixture.mjs",
@@ -601,6 +610,7 @@
       "script": "mobile-variant-compare",
       "scope": "strategic-battle",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/mobile-variant-fixture.mjs",
@@ -614,6 +624,7 @@
       "script": "mobile-variant-compare",
       "scope": "recruit-all",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/mobile-variant-fixture.mjs",
@@ -626,6 +637,7 @@
       "name": "spell-cancel",
       "script": "spell-cancel-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/battle-inspection-screen-cases.mjs",
@@ -638,6 +650,7 @@
       "script": "remaining-g2-compare",
       "argument": "lists",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/remaining-g2-actions.mjs",
@@ -650,6 +663,7 @@
       "script": "remaining-g2-compare",
       "argument": "menu",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/remaining-g2-actions.mjs",
@@ -661,6 +675,7 @@
       "name": "storage-route",
       "script": "qualify-storage-navigation",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-storage-navigation-actions.mjs",
@@ -672,6 +687,7 @@
       "name": "storage-states",
       "script": "storage-state-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -683,6 +699,7 @@
       "script": "lobby-choice-proof-compare",
       "scope": "choices",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/lobby-choice-proof-fixture.mjs",
@@ -696,6 +713,7 @@
       "script": "lobby-choice-proof-compare",
       "scope": "options",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/lobby-choice-proof-fixture.mjs",
@@ -708,6 +726,7 @@
       "name": "artifact-transfer",
       "script": "artifact-transfer-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/artifact-transfer-fixture.mjs",
@@ -720,6 +739,7 @@
       "script": "qualify-city-scenes",
       "argument": "rankings-two",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-city-scene-actions.mjs",
@@ -732,6 +752,7 @@
       "script": "qualify-city-scenes",
       "argument": "mage-open-shelves",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-city-scene-actions.mjs",
@@ -744,6 +765,7 @@
       "script": "qualify-city-scenes",
       "argument": "calendar-rollover",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-city-scene-actions.mjs",
@@ -755,6 +777,7 @@
       "name": "guild-population",
       "script": "qualify-guild-population",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -764,6 +787,7 @@
       "name": "town-transfer",
       "script": "qualify-town-transfer",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-town-transfer-action.mjs",
@@ -775,6 +799,7 @@
       "name": "commander-states",
       "script": "qualify-commander-states",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -785,6 +810,7 @@
       "script": "battle-action-proof-compare",
       "scope": "spell-confirmation",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/battle-action-proof-fixture.mjs",
@@ -798,6 +824,7 @@
       "script": "battle-action-proof-compare",
       "scope": "action-view",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/battle-action-proof-fixture.mjs",
@@ -810,6 +837,7 @@
       "name": "town-portrait",
       "script": "town-portrait-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -820,6 +848,7 @@
       "name": "recruitment-states",
       "script": "recruitment-states-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -830,6 +859,7 @@
       "name": "weekly-roster",
       "script": "weekly-roster-state-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/adventure-loading-screen-cases.mjs",
@@ -868,6 +898,7 @@
       "name": "initial-download",
       "script": "initial-download-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/initial-download-fixture.mjs"
@@ -877,6 +908,7 @@
       "name": "resource-amounts",
       "script": "native-resource-amounts-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -887,6 +919,7 @@
       "name": "wog-options",
       "script": "wog-options-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -897,6 +930,7 @@
       "name": "scenario-filters",
       "script": "scenario-filter-state-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -907,6 +941,7 @@
       "name": "code-copy",
       "script": "hosted-code-copy-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -917,6 +952,7 @@
       "name": "campaign-replies",
       "script": "campaign-replies-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/campaign-replies-fixture.mjs",
@@ -928,6 +964,7 @@
       "name": "cave-demolition",
       "script": "qualify-cave-demolition",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/attest-cave-demolition.py",
@@ -940,6 +977,7 @@
       "name": "cave-states",
       "script": "cave-builder-states-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/cave-builder-qualification-states.mjs",
@@ -952,6 +990,7 @@
       "name": "hosted-castles",
       "script": "hosted-castles-proof-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/hosted-castles-proof-fixture.mjs",
@@ -964,6 +1003,7 @@
       "name": "material-select",
       "script": "material-select-state-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -974,6 +1014,7 @@
       "name": "resource-rows",
       "script": "resource-rows-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -984,6 +1025,7 @@
       "name": "hosted-alert-ack",
       "script": "hosted-alert-ack-compare",
       "sources": [
+        "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/hosted-alert-ack-fixture.mjs",
@@ -2805,6 +2847,7 @@
   ],
   "comparators": {
     "compare-screen-matrix": [
+      "scripts/browser-module-resolution.mts",
       "tests/quality/compare-screen-matrix.mjs",
       "tests/quality/storybook-pixels.mjs",
       "tests/quality/visual-changes.mjs",
@@ -2824,6 +2867,7 @@
       "work/browser-tests/campaign-media-screen-cases.mjs",
       "work/browser-tests/campaign-screen-cases.mjs",
       "work/browser-tests/commander-level-screen-cases.mjs",
+      "work/browser-tests/git-browser-reference.mts",
       "work/browser-tests/henchman-screen-cases.mjs",
       "work/browser-tests/hero-exchange-split-screen-cases.mjs",
       "work/browser-tests/home-menu-actions.mts",

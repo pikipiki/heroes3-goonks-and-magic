@@ -2,11 +2,7 @@ import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
-import { townBuildingNames } from '../../web/town-building-names.mjs'
-import {
-  TOWN_SITES,
-  factionPortraitBuildings,
-} from '../../web/town-portrait.mjs'
+import { townBuildingNames } from '../../generated/web/town-building-names.mjs'
 import { townBuildingArt } from '../../web/town/building-art.mjs'
 import {
   assertInside,
@@ -15,6 +11,10 @@ import {
   openEngineBridge,
   savedLanguage,
 } from './engine-bridge-fixture.mjs'
+import '../../scripts/register-browser-modules.mts'
+
+const { TOWN_SITES, factionPortraitBuildings } =
+  await import('../../web/town-portrait.mjs')
 
 const sprites = path.resolve(
   import.meta.dirname,

@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
@@ -97,7 +98,12 @@ async function install(page, source, locale, reads) {
     const type = types[extname(path)]
     if (!type || !path.startsWith(resolve(source, 'web') + sep))
       return route.fulfill({ status: 404 })
-    return route.fulfill({ contentType: type, path })
+    const servedFile = findBrowserModuleFile(
+      source,
+      decodeURIComponent(request.pathname.slice(1)),
+    )
+
+    return route.fulfill({ contentType: type, path: servedFile })
   })
   await page.goto(origin + '/fixture?mobile=1')
 }

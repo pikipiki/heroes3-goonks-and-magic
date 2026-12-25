@@ -113,6 +113,21 @@ test('caps stored reasons at six while retaining all affected screens', () => {
   }
 })
 
+test.each([null, 'export const old = true'])(
+  'treats a generated module as the existing public dependency',
+  (before) => {
+    const path = 'generated/web/example.mjs'
+    const result = impact([{ path, before, after: 'export const next = true' }])
+
+    expect(result.ignored).toEqual([])
+    expect(result.neutral).toEqual([])
+    expect([...result.screens.keys()]).toEqual(['fixture/one', 'fixture/two'])
+    expect(result.screens.get('fixture/one')).toEqual([
+      'fichier chargé : web/example.mjs',
+    ])
+  },
+)
+
 test('marks pnpm lock and workspace changes as full captures', () => {
   for (const prefix of ['', 'tests/quality/', 'work/browser-tests/']) {
     for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml']) {

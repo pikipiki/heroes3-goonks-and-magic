@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { isPointerClick } from '../../web/touch-geometry.mjs';
+import { isPointerClick } from '../browser/touch-geometry.mts';
 const h = React.createElement;
 
 export function useMenuPressAfterOpeningTouch() {

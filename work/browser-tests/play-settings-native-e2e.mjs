@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { fitNativeBattle } from '../../web/battle-scene.mjs'
+import { fitNativeBattle } from '../../generated/web/battle-scene.mjs'
 import {
   castle,
   guard,

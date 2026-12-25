@@ -1,6 +1,7 @@
-import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
+import { readBrowserModuleFromRevision } from './git-browser-reference.mts'
 import { routeSupplementalScreenAssets } from './material-screen-cases.mjs'
 import { finishLaunch } from './menu-launch-screen-cases.mjs'
 
@@ -64,15 +65,17 @@ export async function installMatrixRoutes(
     const file = resolve('web', resource)
     if (before && /\.(mjs|css)$/.test(file)) {
       try {
-        const version = reference + ':' + relative(process.cwd(), file)
-        const body = execFileSync('git', ['show', version], { stdio: 'pipe' })
+        const logicalName = relative(process.cwd(), file)
+        const body = readBrowserModuleFromRevision(reference, logicalName)
         const contentType = file.endsWith('.css')
           ? 'text/css'
           : 'text/javascript'
         return route.fulfill({ body, contentType })
       } catch {}
     }
-    return existsSync(file) ? route.fulfill({ path: file }) : route.abort()
+    const stored = findBrowserModuleFile(process.cwd(), file)
+
+    return existsSync(stored) ? route.fulfill({ path: stored }) : route.abort()
   })
   await routeSupplementalScreenAssets(page, matrixCases)
   await page.route('**/opfs-worker.js', (route) =>

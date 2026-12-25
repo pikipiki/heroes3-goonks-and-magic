@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
-import {fitRegion} from '../../web/mobile-layout.mjs';
+import {fitRegion} from '../../generated/web/mobile-layout.mjs';
 
 const browser = await chromium.launch({executablePath: process.env.CHROME_PATH, args: ['--no-sandbox']});
 const page = await browser.newPage({viewport: {width: 390, height: 844}, hasTouch: true});

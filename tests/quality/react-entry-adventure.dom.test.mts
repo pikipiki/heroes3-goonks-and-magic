@@ -11,9 +11,9 @@ import {
   showRecruitmentHall,
   showSpellbook,
 } from '../../src/main.tsx'
-import { createStateStore } from '../../web/engine/state-store.mjs'
-import { createProgressionSession } from '../../web/progression-session.mjs'
-import { createSpellbookSession } from '../../web/spellbook-session.mjs'
+import { createStateStore } from '../../generated/web/engine/state-store.mjs'
+import { createProgressionSession } from '../../generated/web/progression-session.mjs'
+import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
 import { towerOf } from './progression-fixtures.mts'
 
 const menu = document.createElement('main')

@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
@@ -6,8 +7,14 @@ import { forEachBrowser } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const slowReplyMs = 4500
-const updater = readFileSync('web/offline-release.mjs', 'utf8')
-const timedWait = readFileSync('web/timed-wait.mjs', 'utf8')
+const updater = readFileSync(
+  findBrowserModuleFile(process.cwd(), 'web/offline-release.mjs'),
+  'utf8',
+)
+const timedWait = readFileSync(
+  findBrowserModuleFile(process.cwd(), 'web/timed-wait.mjs'),
+  'utf8',
+)
 const script = `import {refreshOfflineRelease} from './offline-release.mjs';
 const [status,ready,control,update]=document.querySelectorAll('p');
 const showControl=()=>{control.textContent=navigator.serviceWorker.controller?'Offline copy active':'';};

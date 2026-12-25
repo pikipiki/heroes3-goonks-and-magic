@@ -1,8 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { setLanguage } from '../../web/i18n.mjs'
-import { createMithrilEnhancements } from '../../web/mithril-enhancements.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
+import { createMithrilEnhancements } from '../../generated/web/mithril-enhancements.mjs'
 import type { MithrilOffer } from '../../src/browser/engine/mithril-schema.mts'
 import type {
   MithrilEnhancements,

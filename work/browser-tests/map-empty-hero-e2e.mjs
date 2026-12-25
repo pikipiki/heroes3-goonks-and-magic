@@ -1,9 +1,10 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
 const output=process.env.REVIEW_OUTPUT||'/tmp/goonk-map-empty-hero';fs.mkdirSync(output,{recursive:true});
 for(const[name,engine]of Object.entries({chromium,webkit})){
  const browser=await engine.launch({headless:true});try{
   const page=await browser.newPage({hasTouch:true,serviceWorkers:'block'}),errors=[];page.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(page);
-  await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
+  await page.route('**/web/**',route=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
   await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
   await page.route('**/hero-fixture?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script>'}));
   await page.goto('http://localhost/hero-fixture?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(()=>window.send=model=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)})));

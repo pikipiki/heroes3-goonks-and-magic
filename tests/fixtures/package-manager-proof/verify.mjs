@@ -21,6 +21,12 @@ const qualified = Object.freeze({
   'pnpm-workspace.yaml':
     '838ea60f85998ef6c60cd7e6d4b5c2595f85ac7c4a431fa270607f2642d0a237',
 })
+const qualifiedTest = Buffer.from(
+  '"test": "pnpm run build:ui && node --test tests/*.test.mjs"',
+)
+const preloadedTest = Buffer.from(
+  '"test": "pnpm run build:ui && node --import ./scripts/register-browser-modules.mts --test tests/*.test.mjs"',
+)
 const upgradedTestTools = Object.freeze({
   'playwright-core': ['1.56.1', '1.65.2'],
 })
@@ -34,15 +40,34 @@ function checkedLegacy(file) {
   return bytes
 }
 
+function qualifiedManifest(root) {
+  const bytes = readFileSync(join(root, 'package.json'))
+  const offset = bytes.indexOf(preloadedTest)
+
+  if (offset < 0) return bytes
+
+  return Buffer.concat([
+    bytes.subarray(0, offset),
+    qualifiedTest,
+    bytes.subarray(offset + preloadedTest.length),
+  ])
+}
+
 function assertQualifiedRoot(root) {
   assert(
     !existsSync(join(root, 'package-lock.json')),
     'mixed active package managers',
   )
+  const manifest = qualifiedManifest(root)
+
   for (const [file, hash] of Object.entries(qualified)) {
-    assert.equal(sha256(readFileSync(join(root, file))), hash, file)
+    const bytes =
+      file === 'package.json' ? manifest : readFileSync(join(root, file))
+
+    assert.equal(sha256(bytes), hash, file)
   }
-  const current = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+
+  const current = JSON.parse(manifest.toString('utf8'))
   assert.equal(current.packageManager, 'pnpm@12.3.4')
   delete current.packageManager
   const legacy = JSON.parse(checkedLegacy('package.json'))

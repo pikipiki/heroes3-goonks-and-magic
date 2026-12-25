@@ -1,12 +1,12 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import {chromium,webkit} from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
 const out=process.env.REVIEW_OUTPUT||'/tmp/goonk-battle-losses';fs.mkdirSync(out,{recursive:true});
 for(const [name,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch({headless:true});try{
   const page=await browser.newPage({hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
+  await page.route('**/web/**',r=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
   await page.route('**/loss-layout',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/ui/material-components.css><style>html,body{margin:0;width:100%;height:100%;background:#20180e}canvas{display:block;width:100%;height:100%}</style><canvas id=field></canvas>'}));
   await page.goto('http://localhost/loss-layout');
   for(const language of ['fr','en'])for(const [width,height] of [[320,260],[320,350],[360,350],[430,674],[568,230],[640,360],[716,279],[932,430]])for(const vertical of [false,true]){

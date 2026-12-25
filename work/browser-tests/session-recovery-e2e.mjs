@@ -1,3 +1,4 @@
+import { readBrowserModuleFromRevision } from './git-browser-reference.mts'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
@@ -111,10 +112,10 @@ try {
   await mkdir(output, { recursive: true })
   if (reference) {
     assert.match(reference, /^[a-f0-9]{7,40}$/u)
-    const source = execFileSync('git', [
-      'show',
-      `${reference}:web/session-recovery.mjs`,
-    ])
+    const source = readBrowserModuleFromRevision(
+      reference,
+      'web/session-recovery.mjs',
+    )
     await page.route('**/web/session-recovery.mjs*', (route) =>
       route.fulfill({ contentType: 'text/javascript', body: source }),
     )

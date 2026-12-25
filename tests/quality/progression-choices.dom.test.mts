@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { setLanguage } from '../../web/i18n.mjs'
-import { createProgressionChoices } from '../../web/progression-choices.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
+import { createProgressionChoices } from '../../generated/web/progression-choices.mjs'
 import {
   chooseOption,
   materialField,
@@ -233,7 +233,7 @@ it('loads without a page', async () => {
   vi.doMock('../../web/ui/material-components.mjs', () => ({
     useScreenComponents: vi.fn(),
   }))
-  vi.doMock('../../web/ui/modal-boundary.mjs', () => ({
+  vi.doMock('../../generated/web/ui/modal-boundary.mjs', () => ({
     useModalBoundary: vi.fn(),
   }))
   vi.doMock('../../web/ui/mui-runtime.mjs', () => ({
@@ -242,11 +242,11 @@ it('loads without a page', async () => {
   }))
   vi.stubGlobal('document', undefined)
 
-  const loaded = await import('../../web/progression-choices.mjs')
+  const loaded = await import('../../generated/web/progression-choices.mjs')
 
   expect(loaded.createProgressionChoices).toBeTypeOf('function')
 
   vi.doUnmock('../../web/ui/material-components.mjs')
-  vi.doUnmock('../../web/ui/modal-boundary.mjs')
+  vi.doUnmock('../../generated/web/ui/modal-boundary.mjs')
   vi.doUnmock('../../web/ui/mui-runtime.mjs')
 })

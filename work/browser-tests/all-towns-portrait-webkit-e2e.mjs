@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { townBuildingArt } from '../../web/town/building-art.mjs'
-import { townBuildingNames } from '../../web/town-building-names.mjs'
-import { factionPortraitBuildings } from '../../web/town-portrait.mjs'
+import { townBuildingNames } from '../../generated/web/town-building-names.mjs'
 import {
   assertInside,
   boxesOverlap,
@@ -10,6 +9,9 @@ import {
   savedLanguage,
   visibleBox,
 } from './engine-bridge-fixture.mjs'
+import '../../scripts/register-browser-modules.mts'
+
+const { factionPortraitBuildings } = await import('../../web/town-portrait.mjs')
 
 const portrait = { width: 430, height: 873 }
 const phone = { width: 360, height: 659 }

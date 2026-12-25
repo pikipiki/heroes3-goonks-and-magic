@@ -145,6 +145,21 @@ it('hashes versions and source contents deterministically, independent of set or
   expect(captureFingerprint(root, { full: new Set(files) })).not.toBe(first)
 })
 
+it('archives browser modules from a relocated reference revision', () => {
+  const output = 'generated/web/example.mjs'
+  const moduleSource = 'export const fixture = true\n'
+
+  put(output, moduleSource)
+  quietGit('add', output)
+  quietGit('commit', '-qm', 'relocated browser output')
+
+  const revision = quietGit('rev-parse', 'HEAD')
+  const directory = prepareReference(root, revision, () => {})
+
+  expect(readFileSync(join(directory, output), 'utf8')).toBe(moduleSource)
+  expect(existsSync(join(directory, 'web/example.mjs'))).toBe(false)
+})
+
 it('archives a clean fixture, shares equal-lock dependencies, and reuses a ready reference', () => {
   const messages = []
   const path = prepareReference(root, sha, (message) => messages.push(message))

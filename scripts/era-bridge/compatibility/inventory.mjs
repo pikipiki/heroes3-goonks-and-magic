@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {findBrowserModuleFile} from '../../browser-module-resolution.mts';
 import {inventoryErm, bindEvents, sha256} from './erm-inventory.mjs';
 import {readJsonc, createProductionObjectResolvers} from '../objects/production-resolvers.mjs';
 import {readEraArchive, readCreatureTable} from '../resources.mjs';
@@ -19,7 +20,7 @@ export function buildCompatibilityInventory({projectRoot, sourceRoot, bindings})
   const json = relative => readJsonc(path.join(projectRoot,relative));
   const reference = relative => {
     if (path.isAbsolute(relative) || relative.split(/[\\/]/).includes('..')) throw Error('Unsafe reference '+relative);
-    const file = path.join(projectRoot,relative);
+    const file = relative.startsWith('web/')?findBrowserModuleFile(projectRoot,relative):path.join(projectRoot,relative);
     if (!fs.statSync(file).isFile()) throw Error('Missing reference '+relative);
     return {file:relative, sha256:sha256(fs.readFileSync(file))};
   };

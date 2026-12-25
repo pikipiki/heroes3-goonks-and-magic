@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createHallList } from '../../web/recruitment-hall-list.mjs'
+import { createHallList } from '../../generated/web/recruitment-hall-list.mjs'
 
 const ROW_HEIGHT = 200
 const ROW_GAP = 8

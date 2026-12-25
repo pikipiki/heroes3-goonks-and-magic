@@ -128,11 +128,18 @@ export function prepareReference(root, sha, log = console.log) {
     : 'package-lock.json'
   const lockName = referenceUsesPnpm ? 'pnpm-lock.yaml' : 'package-lock.json'
   const manager = referenceUsesPnpm ? 'pnpm' : 'npm'
+  const generated = gitShow(root, sha, 'generated/web')
+  const sources =
+    generated === null
+      ? 'src web tests/quality'
+      : 'src web tests/quality generated/web'
   const archive = spawnSync(
-    'sh',
+    'bash',
     [
+      '-o',
+      'pipefail',
       '-c',
-      `git archive "${sha}" package.json ${lockFiles} scripts/build-ui.mjs src web tests/quality | tar -xf - -C "${directory}"`,
+      `git archive "${sha}" package.json ${lockFiles} scripts/build-ui.mjs ${sources} | tar -xf - -C "${directory}"`,
     ],
     { cwd: root, stdio: 'inherit' },
   )

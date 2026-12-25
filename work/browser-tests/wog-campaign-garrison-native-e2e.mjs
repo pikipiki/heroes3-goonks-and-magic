@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 /** Private native campaign garrison/fog/save proof. Production registry and maps stay unchanged. */
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
@@ -36,7 +37,7 @@ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
  for name,value in data.items():
   info=zipfile.ZipInfo(name,(2000,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,json.dumps(value,separators=(',',':')))
 sys.stdout.buffer.write(out.getvalue())`],{input:JSON.stringify(entries)});fs.writeFileSync(path.join(out,'private-terrain-control.vmap'),map);
-const browser=await (process.env.CAMPAIGN_BROWSER==='webkit'?webkit:chromium).launch({headless:true}),page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,bypassCSP:true});await silenceTestAudio(page);await page.context().route(/\/web\/hero-exchange\.mjs(?:\?.*)?$/,route=>route.fulfill({path:path.resolve('web/hero-exchange.mjs'),contentType:'text/javascript'}));
+const browser=await (process.env.CAMPAIGN_BROWSER==='webkit'?webkit:chromium).launch({headless:true}),page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,bypassCSP:true});await silenceTestAudio(page);await page.context().route(/\/web\/hero-exchange\.mjs(?:\?.*)?$/,route=>route.fulfill({path:findBrowserModuleFile(process.cwd(),'web/hero-exchange.mjs'),contentType:'text/javascript'}));
 const errors=[],dialogs=[],seen=new Set(),watchdog=setTimeout(()=>browser.close(),300000);page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>fs.appendFileSync(path.join(out,'console.log'),m.type()+': '+m.text().slice(0,2000)+'\n'));
 if(process.env.CAMPAIGN_ENGINE_PATH)await page.context().route(/\/vcmiclient(?:\.[a-f0-9]+)?\.(js|wasm)(?:\?.*)?$/,route=>{const file=new URL(route.request().url()).pathname.endsWith('.wasm')?'vcmiclient.wasm':'vcmiclient.js';return route.fulfill({path:path.join(process.env.CAMPAIGN_ENGINE_PATH,file),contentType:file.endsWith('wasm')?'application/wasm':'text/javascript',headers:{'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp'}});});
 const state=()=>page.evaluate(()=>goonkMobileState),cmd=(...args)=>page.evaluate(args=>Module._vcmiMobileCommand(...args),[...args,...Array(6-args.length).fill(0)]),wait=(fn,arg,timeout=90000)=>page.waitForFunction(fn,arg,{timeout}),body=s=>JSON.stringify(s.dialogPresentation||{});

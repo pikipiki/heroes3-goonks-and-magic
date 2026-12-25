@@ -8,6 +8,7 @@ import config, {
   findRuntime,
   findStoredWebModule,
   replaceImageTools,
+  restoreWebModuleUrl,
 } from './vitest-settings.mts'
 
 const ROOT = resolve(import.meta.dirname, '../..')
@@ -108,4 +109,33 @@ it('resolves relocated test imports at the tracked file and preserves query stri
   } finally {
     rmSync(repository, { recursive: true, force: true })
   }
+})
+
+it('preserves the former URLs of relocated resources without changing strings', () => {
+  const stored = resolve(ROOT, 'generated/web/screen.mjs')
+  const restored =
+    'import.meta.url.replace("/generated/web/screen.mjs", "/web/screen.mjs")'
+  const code = [
+    "const text = 'import.meta.url'",
+    'const name = record.url',
+    'function target() { return new.target.url }',
+    'export const moduleAddress = import.meta.url',
+    'export const again = import.meta.url',
+    "const icon = new URL('./h3-theme/icon.svg', import.meta.url)",
+    'const dynamic = new URL(address, import.meta.url)',
+  ].join('\n')
+  const expected = [
+    "const text = 'import.meta.url'",
+    'const name = record.url',
+    'function target() { return new.target.url }',
+    'export const moduleAddress = ' + restored,
+    'export const again = ' + restored,
+    'const icon = new URL("../../web/h3-theme/icon.svg", import.meta.url)',
+    'const dynamic = new URL(address, ' + restored + ')',
+  ].join('\n')
+
+  expect(restoreWebModuleUrl(code, stored + '?fixture')).toBe(expected)
+  expect(restoreWebModuleUrl(code, resolve(ROOT, 'web/screen.mjs'))).toBe(code)
+  expect(restoreWebModuleUrl(code, '/fixture/screen.js')).toBe(code)
+  expect(restoreWebModuleUrl('export {}', stored)).toBe('export {}')
 })

@@ -2,7 +2,7 @@ import { stylesheetImpact } from './css-impact.mjs'
 import { classifyTooling, externalInputs } from './tooling-graph.mjs'
 
 export const visualPath =
-  /^(web\/|src\/|work\/browser-tests\/|tests\/quality\/|scripts\/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github\/workflows\/pages\.yml$)/
+  /^(web\/|generated\/web\/|src\/|work\/browser-tests\/|tests\/quality\/|scripts\/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github\/workflows\/pages\.yml$)/
 
 const sourceOutputs = [
   'web/engine/schema-runtime.mjs',
@@ -103,7 +103,9 @@ export function analyzeImpact({ map, changes, inventory, tooling }) {
     if (!map.screens.has(key)) mark(key, 'écran absent de la carte')
   }
   for (const change of changes) {
-    const { path } = change
+    const { path: storedPath } = change
+    const relocated = storedPath.startsWith('generated/web/')
+    const path = relocated ? storedPath.slice('generated/'.length) : storedPath
     const external = externalInputs.some(([prefix]) => path.startsWith(prefix))
     if (!visualPath.test(path) && !external) {
       result.ignored.push(path)
@@ -131,7 +133,7 @@ export function analyzeImpact({ map, changes, inventory, tooling }) {
       continue
     }
     const dependents = dependentsOf(path)
-    if (change.before === null) {
+    if (change.before === null && !relocated) {
       result.neutral.push(path)
       continue
     }

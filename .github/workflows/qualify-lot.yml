@@ -641,6 +641,7 @@ jobs:
           import { createHash } from 'node:crypto'
           import { readFileSync, writeFileSync } from 'node:fs'
           import { join } from 'node:path'
+          import { findBrowserModuleFile } from './scripts/browser-module-resolution.mts'
           const output = process.argv[2]
           const proofPath = 'tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json'
           const historicPath = 'scripts/era-bridge/gameplay/map-rogue-ambush-native-validation.json'
@@ -672,7 +673,8 @@ jobs:
           assert.ok(['browser-console','native-file'].includes(report.nativeLogSource))
           for (const [file,binding] of Object.entries(proof.bindings)) {
             assert.equal(read(historicPath).sourceBindings[file],binding.historicalSha256,file)
-            assert.equal(digest(file),binding.sha256,file)
+            const stored = findBrowserModuleFile(process.cwd(),file)
+            assert.equal(digest(stored),binding.sha256,file)
           }
           const result = {
             ...proof,

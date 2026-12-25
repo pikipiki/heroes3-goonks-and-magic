@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { createHallSession } from '../../web/recruitment-hall-session.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { createHallSession } from '../../generated/web/recruitment-hall-session.mjs'
 import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
 import {
   ARCHER_ID,

@@ -1,8 +1,8 @@
 import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
-import { createRecruitmentHall } from '../../web/recruitment-hall.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
+import { createRecruitmentHall } from '../../generated/web/recruitment-hall.mjs'
 import { reportScroll } from './browser-signal-fixtures.mjs'
 import {
   HALBERDIER_ID,
@@ -29,7 +29,7 @@ interface OpenedHall {
   readonly leave: (mode: string) => void
 }
 
-vi.mock('../../web/goonk-hd-portraits.mjs', () => ({
+vi.mock('../../generated/web/goonk-hd-portraits.mjs', () => ({
   hdCreaturePortrait: vi.fn().mockReturnValue(null),
 }))
 

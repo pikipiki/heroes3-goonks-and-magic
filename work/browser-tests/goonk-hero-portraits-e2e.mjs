@@ -1,9 +1,10 @@
+import { readBrowserModuleFromRevision } from './git-browser-reference.mts'
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { tavernButtons } from './tavern-actions.mts';
 import {chromium, webkit} from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
 const engine = process.env.TEST_BROWSER || 'chromium';
 const out = process.env.HERO_PORTRAIT_REVIEW || '/tmp/goonk-hero-portraits';
 fs.mkdirSync(out, {recursive:true});
@@ -18,10 +19,10 @@ try {
   await page.route('**/*', route => {
    const url = new URL(route.request().url());
    if (url.pathname.startsWith('/web/')) {
-    const file = path.resolve('.' + url.pathname);
+    const file = findBrowserModuleFile(process.cwd(), url.pathname.slice(1));
     if (!fs.existsSync(file)) return route.abort();
     const type = file.endsWith('.mjs') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : undefined;
-    if (baseline && ['/web/mobile-tavern.mjs', '/web/mobile-tavern.css'].includes(url.pathname)) return route.fulfill({contentType:type, body:process.env.HERO_PORTRAIT_BASELINE ? fs.readFileSync(path.join(process.env.HERO_PORTRAIT_BASELINE, path.basename(url.pathname))) : execFileSync('git', ['show', 'HEAD:' + url.pathname.slice(1)])});
+    if (baseline && ['/web/mobile-tavern.mjs', '/web/mobile-tavern.css'].includes(url.pathname)) return route.fulfill({contentType:type, body:process.env.HERO_PORTRAIT_BASELINE ? fs.readFileSync(path.join(process.env.HERO_PORTRAIT_BASELINE, path.basename(url.pathname))) : readBrowserModuleFromRevision('HEAD', url.pathname.slice(1))});
     return route.fulfill({path:file, contentType:type});
    }
    return route.fulfill({contentType:'text/html', body:`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css"><canvas id="canvas" width="800" height="600"></canvas><script>window.calls=[];window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};window.goonkAssetsReady=Promise.resolve();window.goonkAssetURLs=[];</script><script type="module" src="/web/mobile.mjs"></script>`});

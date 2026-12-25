@@ -93,7 +93,7 @@ jobs:
           fi
           changed_count="$(jq '.files | length' <<< "$compare_json")"
           if [ "$baseline_ready" = 1 ] && [ "$changed_count" -lt 300 ] &&
-            ! jq -r '.files[].filename' <<< "$compare_json" | grep -qE '^(web/|src/|work/browser-tests/|tests/quality/|scripts/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github/workflows/pages\.yml$)'; then
+            ! jq -r '.files[].filename' <<< "$compare_json" | grep -qE '^(web/|generated/web/|src/|work/browser-tests/|tests/quality/|scripts/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github/workflows/pages\.yml$)'; then
             echo 'No visual source changed since the last green run: screenshot comparisons are skipped.'
             cp -R "$baseline_dir"/. "$RUNNER_TEMP"/
             printf 'GOONK_VISUAL_SKIP=1\n' >> "$GITHUB_ENV"
@@ -105,7 +105,11 @@ jobs:
           else
             reference_locks=(package-lock.json)
           fi
-          git archive "$reference_sha" package.json "${reference_locks[@]}" scripts/build-ui.mjs src web tests/quality |
+          reference_sources=(src web tests/quality)
+          if git cat-file -e "$reference_sha:generated/web" 2>/dev/null; then
+            reference_sources+=(generated/web)
+          fi
+          git archive "$reference_sha" package.json "${reference_locks[@]}" scripts/build-ui.mjs "${reference_sources[@]}" |
             tar -xf - -C "$reference_dir"
           (
             cd "$reference_dir"
@@ -152,7 +156,7 @@ jobs:
           proof="$RUNNER_TEMP/exact-quality-coverage"
           mkdir "$proof"
           git fetch origin "$COVERAGE_EVIDENCE_SHA" --no-tags --depth=1
-          git diff --exit-code "$COVERAGE_EVIDENCE_SHA" HEAD -- src web scripts work/vcmi-wasm package.json pnpm-lock.yaml pnpm-workspace.yaml tests/quality/pnpm-lock.yaml tests/quality/pnpm-workspace.yaml work/browser-tests/pnpm-lock.yaml work/browser-tests/pnpm-workspace.yaml docs/typescript-migration/inventory-current.json
+          git diff --exit-code "$COVERAGE_EVIDENCE_SHA" HEAD -- src web generated scripts work/vcmi-wasm package.json pnpm-lock.yaml pnpm-workspace.yaml tests/quality/pnpm-lock.yaml tests/quality/pnpm-workspace.yaml work/browser-tests/pnpm-lock.yaml work/browser-tests/pnpm-workspace.yaml docs/typescript-migration/inventory-current.json
           node --input-type=module - <<'JS'
           import assert from 'node:assert/strict'
           import {execFileSync} from 'node:child_process'

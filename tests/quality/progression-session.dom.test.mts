@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createProgressionSession } from '../../web/progression-session.mjs'
+import { createProgressionSession } from '../../generated/web/progression-session.mjs'
 import { BANNER, selecting, towerOf } from './progression-fixtures.mts'
 import type { ProgressionState } from '../../src/browser/engine/progression-schema.mts'
 import type { ProgressionSession } from '../../src/browser/progression-session.types.mjs'

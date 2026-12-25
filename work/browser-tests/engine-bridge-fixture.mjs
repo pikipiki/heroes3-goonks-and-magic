@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { EventEmitter, once } from 'node:events'
 import { existsSync } from 'node:fs'
 import { setImmediate as nextTurn } from 'node:timers/promises'
@@ -8,7 +9,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 
 const responseLimit = 15000
 const fixtureOrigin = 'http://127.0.0.1:8776'
-const sources = path.resolve(import.meta.dirname, '../../web')
+const sources = path.resolve(import.meta.dirname, '../..')
 const shippedStyles = [
   'mobile.css',
   'battle-result.css',
@@ -60,7 +61,8 @@ export async function serveSources(page, overrides = {}) {
   await page.route('**/web/**', (route) => {
     const relative = new URL(route.request().url()).pathname.split('/web/')[1]
     const file =
-      overrides[relative] || path.join(sources, decodeURIComponent(relative))
+      overrides[relative] ||
+      findBrowserModuleFile(sources, 'web/' + decodeURIComponent(relative))
     return existsSync(file) ? route.fulfill({ path: file }) : route.abort()
   })
   await page.route('**/opfs-worker.js', (route) =>

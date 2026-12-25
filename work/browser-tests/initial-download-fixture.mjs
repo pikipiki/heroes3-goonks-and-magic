@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
@@ -114,7 +115,10 @@ async function serveFile(root, pathname, response) {
     pathname === '/opfs-worker.js' ||
     pathname === '/dosvcmi.png'
   ) {
-    const body = await readFile(filename).catch(() => null)
+    const servedFile = allowed
+      ? findBrowserModuleFile(root, decodeURIComponent(pathname.slice(1)))
+      : filename
+    const body = await readFile(servedFile).catch(() => null)
     if (body)
       return response
         .writeHead(200, {

@@ -1,7 +1,7 @@
 import { screen, waitFor } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
-import { orderCodes } from '../../web/engine/order-codes.mjs'
-import { setLanguage } from '../../web/i18n.mjs'
+import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
+import { setLanguage } from '../../generated/web/i18n.mjs'
 import {
   PLAYING,
   mountGameMenu,

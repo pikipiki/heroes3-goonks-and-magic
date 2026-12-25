@@ -49,7 +49,14 @@ jobs:
           export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
           export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
           mkdir "$REVIEW_OUTPUT"
-          sha256sum web/mobile.mjs web/wog-options.mjs web/ui/accordion.mjs > "$REVIEW_OUTPUT/sources.sha256"
+          for logical in web/mobile.mjs web/wog-options.mjs web/ui/accordion.mjs; do
+            source="$logical"
+            if [[ ! -f "$source" && -f "generated/$logical" ]]; then
+              source="generated/$logical"
+            fi
+            digest="$(sha256sum "$source" | cut -d' ' -f1)"
+            printf '%s  %s\n' "$digest" "$logical"
+          done > "$REVIEW_OUTPUT/sources.sha256"
           node work/browser-tests/static-server.mjs > "$REVIEW_OUTPUT/server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT

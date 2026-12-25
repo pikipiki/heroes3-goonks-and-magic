@@ -1,3 +1,4 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -37,7 +38,10 @@ async function capture(browser, directory) {
       const file = files.find(([name]) => name === pathname)
       if (!file) return route.abort()
       const [, path, contentType] = file
-      return route.fulfill({ contentType, path: resolve(directory, path) })
+      return route.fulfill({
+        contentType,
+        path: findBrowserModuleFile(directory, path),
+      })
     })
     await page.goto('http://127.0.0.1/fixture')
     await expect(page.getByRole('status')).toHaveText(

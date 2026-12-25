@@ -1,10 +1,11 @@
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import{chromium,webkit}from'playwright-core';
 import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
 import{silenceTestAudio}from'./silent-audio.mjs';
 for(const[name,engine]of Object.entries({chromium,webkit})){
  const browser=await engine.launch({headless:true});try{
  const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(p);
- await p.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
+ await p.route('**/web/**',r=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
  await p.route('**/opfs-worker.js',r=>r.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
  await p.route('**/book?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>Module={_vcmiMobileEnable(){},_vcmiMobileCommand(){}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
  await p.goto('http://127.0.0.1:8782/book?mobile=1');await p.waitForSelector('#game-menu-toggle',{state:'attached'});

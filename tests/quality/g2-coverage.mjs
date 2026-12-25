@@ -10,7 +10,8 @@ const conclusive = new Set(['success', 'failure', 'timed_out'])
 
 const label = ({ entry, variant }) => `${entry} / ${variant}`
 
-const toolingPattern = /^(?:tests|work\/browser-tests)\//u
+const toolingPattern =
+  /^(?:(?:tests|work\/browser-tests)\/|scripts\/browser-module-resolution\.mts$)/u
 
 function withContent(control) {
   return {
