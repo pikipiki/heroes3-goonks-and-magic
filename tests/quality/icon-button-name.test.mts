@@ -137,6 +137,17 @@ it.each([
     '<div><IconButton /></div>',
   ],
   ['an undefined label', FROM_FACADE, '<IconButton aria-label={undefined} />'],
+  ['an unvalued label', FROM_FACADE, '<IconButton aria-label />'],
+  [
+    'a namespaced marker without a label',
+    FROM_FACADE,
+    '<IconButton trace:origin="fixture" />',
+  ],
+  [
+    'a tooltip explicitly limited to a description',
+    FROM_FACADE,
+    '<Tooltip title="Close" describeChild={true}><IconButton /></Tooltip>',
+  ],
 ])('reports %s', (_case, imports, snippet) => {
   expect(diagnostics(imports, snippet)).toEqual([RULE])
 })
@@ -180,6 +191,36 @@ it.each([
     '<label>Close<IconButton /></label>',
   ],
   ['a hidden ancestor', FROM_FACADE, '<span hidden><IconButton /></span>'],
+  [
+    'an element outside the accessibility tree via a string attribute',
+    FROM_FACADE,
+    '<IconButton aria-hidden="true" />',
+  ],
+  [
+    'a supported descendant receiving unresolved props',
+    FROM_FACADE,
+    '<IconButton><span {...labelProps} /></IconButton>',
+  ],
+  [
+    'a supported descendant with its own accessible name',
+    FROM_FACADE,
+    '<IconButton><svg aria-label="Close" /></IconButton>',
+  ],
+  [
+    'an image with an unresolved accessible name',
+    FROM_FACADE,
+    '<IconButton><img alt={label} /></IconButton>',
+  ],
+  [
+    'an image evaluated by the independent alternative-text rule',
+    FROM_FACADE,
+    '<IconButton><img src="close.png" /></IconButton>',
+  ],
+  [
+    'a label supplied by a member expression',
+    FROM_FACADE,
+    '<IconButton aria-label={labels.close} />',
+  ],
   [
     'an unknown wrapper that may clone its child',
     FROM_FACADE,

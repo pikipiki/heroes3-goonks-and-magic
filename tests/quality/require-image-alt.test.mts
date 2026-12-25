@@ -57,6 +57,7 @@ it.each([
   FROM_FACADE + "<Box component={'img'} />",
   FROM_FACADE + '<Box component={`img`} />',
   'import Tile from "@mui/material/Box"; <Tile component="img" />',
+  'import { "Box" as Tile } from "@mui/material"; <Tile component="img" />',
   'import * as Material from "@mui/material"; <Material.Box component="img" />',
 ])('requires alternate text for %s', (source) => {
   const problems = diagnostics(source)
@@ -79,6 +80,10 @@ it.each([
   'import { Box } from "@mui/material"; function fixture(Box) { return <Box component="img" /> }',
   'import * as Material from "@mui/material"; <Material.Group.Box component="img" />',
   'import * as Material from "./unrelated"; <Material.Box component="img" />',
+  'import * as Material from "@mui/material"; <Material.Paper component="img" />',
+  'import * as Material from "@mui/material"; <Material component="img" />',
+  'import { Box } from "@mui/material"; <Box component={null} />',
+  'import Tile from "./unrelated"; <Tile component="img" />',
   'import type { Box } from "@mui/material"; <Box component="img" />',
   'import { type Box } from "@mui/material"; <Box component="img" />',
   'import { Paper as Box } from "@mui/material"; <Box component="img" />',

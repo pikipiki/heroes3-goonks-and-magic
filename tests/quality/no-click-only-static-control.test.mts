@@ -68,6 +68,18 @@ it.each([
     'import { Box as Tile } from "../../../ui/components.mjs"; <Tile component={"span"} onClick={openTown} />',
   ],
   ['a class action method', '<div onClick={actions.open} />'],
+  [
+    'a static MUI member component',
+    'import * as Material from "@mui/material"; <Material.Box component="span" onClick={choose} />',
+  ],
+  [
+    'a nested action receiver',
+    '<span onClick={() => controller.actions.open()} />',
+  ],
+  [
+    'a handler invoked by an immediately returned callback',
+    '<span onClick={() => chooseHandler()()} />',
+  ],
   ['an assignment', '<span onClick={() => current = active} />'],
   ['an increment', '<span onClick={() => count++} />'],
   ['a guarded action', '<span onClick={() => ready && advance()} />'],
@@ -89,6 +101,15 @@ it.each([
     '<span onClick={(event) => { if (previous) { event.stopPropagation() } else { open() } }} />',
   ],
   ['an action with a computed method', '<span onClick={actions["open"]} />'],
+  ['a numerically indexed callback', '<span onClick={actions[0]} />'],
+  [
+    'an early return followed by activation',
+    '<span onClick={() => { if (!ready) return; open() }} />',
+  ],
+  [
+    'activation on the left of a short circuit',
+    '<span onClick={() => open() || retry()} />',
+  ],
   ['another dynamic method', '<span onClick={actions[method]} />'],
   [
     'a const function reference',
@@ -159,6 +180,10 @@ it.each([
   ['a computed guard', '<span onClick={() => event["preventDefault"]()} />'],
   ['an event guard function', '<span onClick={stopPropagation} />'],
   ['a no-op callback', '<span onClick={() => {}} />'],
+  [
+    'an optional action that only guards propagation',
+    '<span onClick={() => event.stopPropagation?.()} />',
+  ],
   [
     'a tag override that is already an action',
     'import { Box } from "@mui/material"; <Box component="button" onClick={openTown} />',
