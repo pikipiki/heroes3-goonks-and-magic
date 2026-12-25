@@ -50,14 +50,16 @@ const readPlayers: Story['play'] = async ({
   canvas,
 }) => {
   const heading = canvas.getByRole('heading', { name: PANEL_NAME, level: 2 })
-  const red = canvas.getByRole('radiogroup', { name: RED_INCOME })
+  const redPlayer = canvas.getByRole('radiogroup', { name: RED_INCOME })
   const blue = canvas.getByRole('radiogroup', { name: BLUE_INCOME })
 
   await expect(heading).toHaveTextContent(String(count))
   await expect(canvas.getByText(help)).toBeVisible()
-  await expect(red).toBeVisible()
+  await expect(redPlayer).toBeVisible()
   await expect(blue).toBeVisible()
-  await expect(within(red).getByRole('radio', { name: '100 %' })).toBeChecked()
+  await expect(
+    within(redPlayer).getByRole('radio', { name: '100 %' }),
+  ).toBeChecked()
   await expect(within(blue).getByRole('radio', { name: '85 %' })).toBeDisabled()
 }
 

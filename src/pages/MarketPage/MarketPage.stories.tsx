@@ -98,10 +98,12 @@ const exchangeResources: Story['play'] = async ({
   const total = readMessage('market.total', language)
   const exchange = readMessage('market.exchange', language)
 
+  function isTotal(name: string): boolean {
+    return name.startsWith(total)
+  }
+
   await expect(canvas.getByRole('heading', { name: title })).toBeVisible()
-  await expect(
-    canvas.getByRole('status', { name: (name) => name.startsWith(total) }),
-  ).toBeVisible()
+  await expect(canvas.getByRole('status', { name: isTotal })).toBeVisible()
 
   await userEvent.click(canvas.getByRole('button', { name: exchange }))
 

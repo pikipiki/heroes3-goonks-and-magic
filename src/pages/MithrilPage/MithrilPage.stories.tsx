@@ -31,13 +31,13 @@ const TOWN: MithrilOffer = {
   y: 9,
 }
 
-const FOG = { ...TOWN, choice: 2, cost: 5 }
+const EVIL_FOG_OFFER = { ...TOWN, choice: 2, cost: 5 }
 
 const SITE_OFFERS: MithrilSession = {
   panel: {
     turn: true,
     mithrilEnabled: true,
-    mithril: { revision: 1, amount: 12, offers: [TOWN, FOG] },
+    mithril: { revision: 1, amount: 12, offers: [TOWN, EVIL_FOG_OFFER] },
   },
   pending: false,
   pricesOpen: false,
@@ -127,20 +127,31 @@ const changeSiegeTerrain: Story['play'] = async ({
 }) => {
   const language = getLanguage()
   const terrain = readMessage('mithril.terrain', language)
-  const fog = readMessage('mithril.terrain.evilFog', language)
-  const amount = fillMessage(readMessage('mithril.amount', language), FOG.cost)
-  const buy = fillMessage(readMessage('mithril.enhance', language), FOG.cost)
+  const terrainLabel = readMessage('mithril.terrain.evilFog', language)
+  const amount = fillMessage(
+    readMessage('mithril.amount', language),
+    EVIL_FOG_OFFER.cost,
+  )
+  const purchaseLabel = fillMessage(
+    readMessage('mithril.enhance', language),
+    EVIL_FOG_OFFER.cost,
+  )
 
   await userEvent.click(canvas.getByRole('combobox', { name: terrain }))
   await userEvent.click(
-    await screen.findByRole('option', { name: fog + ' · ' + amount }),
+    await screen.findByRole('option', { name: terrainLabel + ' · ' + amount }),
   )
 
-  await expect(selectTerrain).toHaveBeenCalledWith(TOWN.id, FOG.choice)
+  await expect(selectTerrain).toHaveBeenCalledWith(
+    TOWN.id,
+    EVIL_FOG_OFFER.choice,
+  )
 
-  await userEvent.click(await canvas.findByRole('button', { name: buy }))
+  await userEvent.click(
+    await canvas.findByRole('button', { name: purchaseLabel }),
+  )
 
-  await expect(purchase).toHaveBeenCalledWith(FOG)
+  await expect(purchase).toHaveBeenCalledWith(EVIL_FOG_OFFER)
 }
 
 const openPrices: Story['play'] = async ({

@@ -68,9 +68,12 @@ const signInWithName: Story['play'] = async ({
   const language = getLanguage()
   const nameLabel = readMessage('onlineLogin.playerName', language)
   const nameRule = readMessage('onlineLogin.nameRule', language)
-  const field = canvas.getByRole('textbox', {
-    name: (label) => label.startsWith(nameLabel),
-  })
+
+  function isPlayerName(label: string): boolean {
+    return label.startsWith(nameLabel)
+  }
+
+  const field = canvas.getByRole('textbox', { name: isPlayerName })
 
   await expect(field).toHaveValue(PLAYER_NAME)
   await expect(field).toHaveAccessibleDescription(nameRule)

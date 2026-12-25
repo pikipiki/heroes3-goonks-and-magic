@@ -52,12 +52,12 @@ const buyAndClose: Story['play'] = async ({
   userEvent,
 }) => {
   const language = getLanguage()
-  const buy = readMessage('forge.buy', language) + ' ' + MACHINE
+  const purchaseLabel = readMessage('forge.buy', language) + ' ' + MACHINE
   const close = readMessage('common.close', language)
 
   await expect(canvas.getByRole('img', { name: MACHINE })).toBeVisible()
 
-  await userEvent.click(canvas.getByRole('button', { name: buy }))
+  await userEvent.click(canvas.getByRole('button', { name: purchaseLabel }))
 
   await expect(send).toHaveBeenLastCalledWith(orderCodes.confirm)
 
@@ -68,11 +68,13 @@ const buyAndClose: Story['play'] = async ({
 
 const readRefusal: Story['play'] = async ({ canvas }) => {
   const language = getLanguage()
-  const buy = readMessage('forge.buy', language) + ' ' + MACHINE
+  const purchaseLabel = readMessage('forge.buy', language) + ' ' + MACHINE
   const refusal = readMessage('forge.alreadyOwned', language)
 
   await expect(canvas.getByRole('status')).toHaveTextContent(refusal)
-  await expect(canvas.getByRole('button', { name: buy })).toBeDisabled()
+  await expect(
+    canvas.getByRole('button', { name: purchaseLabel }),
+  ).toBeDisabled()
 }
 
 export const AcheterUneBaliste: Story = { play: buyAndClose }

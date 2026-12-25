@@ -95,23 +95,25 @@ function recruitmentFixture(
     state.publish({ ...state.read(), pending: true })
   }
 
+  const actions = {
+    select: fn(select),
+    press: fn(select),
+    inspect: fn(),
+    changeAmount: fn(changeAmount),
+    typeAmount: fn(typeAmount),
+    leaveAmount: fn(leaveAmount),
+    purchase: fn(purchase),
+    unlock: fn(),
+    recruitAll: fn(),
+    close: fn(),
+  }
+
   return {
     state,
     pricesOf,
     attachList: attachNative,
     attachPicture: attachNative,
-    actions: {
-      select: fn(select),
-      press: fn(select),
-      inspect: fn(),
-      changeAmount: fn(changeAmount),
-      typeAmount: fn(typeAmount),
-      leaveAmount: fn(leaveAmount),
-      purchase: fn(purchase),
-      unlock: fn(),
-      recruitAll: fn(),
-      close: fn(),
-    },
+    actions,
   }
 }
 
