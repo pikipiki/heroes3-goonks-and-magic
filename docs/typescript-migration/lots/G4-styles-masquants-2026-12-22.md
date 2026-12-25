@@ -2157,3 +2157,9 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 
 - **Relecture :** code, schéma comparé au C++, stories et parcours. Une valeur calculée mais jamais lue est retirée.
 - **En-tête commun :** `RailHeader` réunit les options de la forge et du marché.
+
+## Contrôle des cinq écrans de ville réunis, 25 décembre
+
+- **Pull requests :** 39 à 45, à lire dans cet ordre : forge, taverne, prix communs, fort de la colline, composants du marché, marché, recrues.
+- **Images :** 192 images de la matrice comparées sous Chromium. La forge change en français, comme voulu : « Buy Chariot » devient « Acheter Chariot » et « 1,000 » devient « 1 000 ». La suite `gameplay` est donc déclarée. Le marché diffère parfois par sa position de défilement ; l'ancienne version varie autant d'un essai à l'autre.
+- **Reste :** contrôle complet sur GitHub, puis publication.
