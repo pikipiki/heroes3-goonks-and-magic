@@ -2751,6 +2751,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recovery-dialog.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/session-recovery-flows.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recovery-progress.mts": {
     "control": "emitted",
     "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
@@ -4535,6 +4541,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/recovery/SessionRecoveryContainer/SessionRecoveryContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SessionRecoveryPage/SessionRecoveryPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/recruitment/WeeklyRecruitsContainer/WeeklyRecruitsContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
@@ -4788,6 +4800,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/SessionRecoveryPage/SessionRecoveryPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/SessionRecoveryPage/SessionRecoveryPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SessionRecoveryPage/SessionRecoveryPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5156,6 +5179,17 @@
   "src/utils/marketView.ts": {
     "control": "vitest",
     "evidence": "src/utils/marketView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/recoveryMessage.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/recoveryMessage.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/recoveryMessage.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9968,6 +10002,11 @@
   },
   "web/random-map-draft.mjs": {
     "evidence": "src/browser/random-map-draft.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recovery-dialog.mjs": {
+    "evidence": "src/browser/recovery-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

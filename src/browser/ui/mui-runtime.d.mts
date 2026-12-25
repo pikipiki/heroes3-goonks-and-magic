@@ -7,6 +7,7 @@ import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
 import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
+import type { SessionRecoveryServices } from '../recovery-dialog.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { StorageServices } from '../storage-cleanup.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
@@ -92,6 +93,8 @@ export declare function createMaterialDialogBoundary(
 ): MaterialDialogBoundary
 export declare function isMaterialNodeAlive(node: Node): boolean
 
+export declare function updateScreen(update: () => void): void
+
 export declare function showCampaignCatalogue(
   host: Element,
   services: CampaignCatalogueServices,
@@ -125,6 +128,10 @@ export declare function showThievesGuild(
 export declare function showBlacksmith(
   host: Element,
   services: BlacksmithServices,
+): void
+export declare function showSessionRecovery(
+  host: Element,
+  services: SessionRecoveryServices,
 ): void
 export declare function showStorage(
   host: Element,

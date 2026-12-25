@@ -2170,3 +2170,10 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Tests :** `storage-page.dom.test.mts` remplace deux anciens tests JavaScript. Il ajoute l'avancement, le refus d'un autre onglet et le second essai. `react-entry` ouvre aussi les recrues de la semaine et cette page.
 - **Images :** 64 comparaisons avec l'ancienne page, Chromium et WebKit, français et anglais, quatre tailles. Aucun pixel ne change.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts, puis lancer un contrôle complet.
+
+## Fenêtre « Reprise de ta partie » en React, 25 décembre
+
+- **Delta :** `recovery-dialog.mts` garde la fenêtre native et `SessionRecoveryPage` affiche son contenu. `recoveryMessage` choisit le texte de chaque étape. `updateScreen` affiche l'étape avant d'ouvrir la fenêtre, comme avant.
+- **Tests :** les 95 essais existants de la reprise passent sans modification. Neuf nouveaux essais couvrent le composant et ses messages.
+- **Images :** 96 comparaisons avec l'ancienne fenêtre, Chromium et WebKit, aucune différence.
+- **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts.

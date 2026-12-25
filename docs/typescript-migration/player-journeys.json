@@ -307,6 +307,7 @@
       "area": "Démarrage et stockage",
       "code": [
         "web/session-recovery.mjs",
+        "web/recovery-dialog.mjs",
         "web/recovery-session.mjs",
         "web/recovery-saves.mjs",
         "web/recovery-progress.mjs"

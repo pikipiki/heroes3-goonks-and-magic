@@ -1,0 +1,53 @@
+import { createStateStore } from './engine/state-store.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showSessionRecovery,
+  updateScreen,
+} from './ui/mui-runtime.mjs'
+const TITLE_ID = 'session-recovery-title'
+const NOTHING_TO_RESUME = {
+  phase: 'idle',
+  error: undefined,
+  save: undefined,
+  scenario: undefined,
+  busy: false,
+  canDismiss: false,
+  requiresReload: false,
+}
+function keepKeysInside(event) {
+  if (event.key !== 'Escape') {
+    event.stopPropagation()
+  }
+}
+export function createRecoveryDialog(page, dismiss) {
+  const state = createStateStore(NOTHING_TO_RESUME)
+  const dialog = page.createElement('dialog')
+  function paint(recovery) {
+    const isShown = recovery.busy || recovery.phase === 'failed'
+    dialog.dataset['busy'] = String(recovery.busy)
+    updateScreen(() => state.publish(recovery))
+    if (isShown && !dialog.open) {
+      dialog.showModal()
+    } else if (!isShown && dialog.open) {
+      dialog.close()
+    }
+  }
+  function dispose() {
+    dialog.close()
+    disposeMaterialRoot(dialog)
+    dialog.remove()
+  }
+  function dismissOnCancel(event) {
+    event.preventDefault()
+    dismiss()
+  }
+  dialog.className = 'session-recovery'
+  dialog.setAttribute('aria-labelledby', TITLE_ID)
+  page.body.append(dialog)
+  showSessionRecovery(dialog, { state, titleId: TITLE_ID, dismiss })
+  useScreenComponents(dialog)
+  dialog.addEventListener('cancel', dismissOnCancel)
+  dialog.addEventListener('keydown', keepKeysInside)
+  return { paint, dispose }
+}

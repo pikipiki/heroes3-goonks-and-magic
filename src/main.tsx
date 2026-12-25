@@ -8,6 +8,7 @@ import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
+import { SessionRecoveryPage } from './pages/SessionRecoveryPage/SessionRecoveryPage'
 import { StoragePage } from './pages/StoragePage/StoragePage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
@@ -22,6 +23,7 @@ import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
+import type { SessionRecoveryServices } from './browser/recovery-dialog.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { StorageServices } from './browser/storage-cleanup.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
@@ -82,6 +84,13 @@ export function showBlacksmith(
   services: BlacksmithServices,
 ): void {
   renderScreen(host, <BlacksmithPage services={services} />)
+}
+
+export function showSessionRecovery(
+  host: Element,
+  services: SessionRecoveryServices,
+): void {
+  renderScreen(host, <SessionRecoveryPage services={services} />)
 }
 
 export function showStorage(host: Element, services: StorageServices): void {

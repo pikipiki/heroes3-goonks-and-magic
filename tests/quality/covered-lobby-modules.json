@@ -38,6 +38,7 @@
   "web/online-scenario-list.mjs",
   "web/picture-library.mjs",
   "web/random-map-draft.mjs",
+  "web/recovery-dialog.mjs",
   "web/scenario-filter-fields.mjs",
   "web/scenario-matching.mjs",
   "web/scenario-preview-source.mjs",

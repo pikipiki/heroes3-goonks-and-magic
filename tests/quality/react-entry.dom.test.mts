@@ -13,6 +13,7 @@ import {
   showMageGuild,
   showMarket,
   showSavedGames,
+  showSessionRecovery,
   showStorage,
   showTavern,
   showThievesGuild,
@@ -279,4 +280,24 @@ it('shows the storage page', () => {
   })
 
   expect(screen.getByText('goonk.example')).toBeTruthy()
+})
+
+it('shows the recovery of the last game', () => {
+  document.body.replaceChildren(menu)
+
+  showSessionRecovery(menu, {
+    state: createStateStore({
+      phase: 'opening',
+      error: undefined,
+      save: undefined,
+      scenario: undefined,
+      busy: true,
+      canDismiss: true,
+      requiresReload: false,
+    }),
+    titleId: 'recovery-title',
+    dismiss: vi.fn(),
+  })
+
+  expect(screen.getByRole('status')).toBeTruthy()
 })

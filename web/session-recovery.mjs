@@ -1,16 +1,10 @@
 import { announceState, interceptState } from './engine/engine-state.mjs'
 import { orderSender } from './engine/engine-gate.mjs'
 import { requestedHostedMatch } from './hosted-turn-notifications.mjs'
+import { createRecoveryDialog } from './recovery-dialog.mjs'
 import { listLocalSaves } from './recovery-saves.mjs'
 import { createSessionRecovery } from './recovery-session.mjs'
 import { required } from './required-value.mjs'
-import { scenarioTitle } from './scenario-title.mjs'
-import {
-  renderMarkup,
-  setClickHandler,
-  uiText,
-  useScreenComponents,
-} from './ui/material-components.mjs'
 export { listLocalSaves } from './recovery-saves.mjs'
 export { createSessionRecovery } from './recovery-session.mjs'
 const tickPeriod = 1000
@@ -56,102 +50,6 @@ function readRequest({ location, history }) {
     searchParams.has('skip-autoresume'),
   )
   return { campaign, newGame, manual, custom, skipResume, search: url.search }
-}
-function recoveryMessage({ error, phase, scenario }) {
-  if (error) return error
-  if (phase === 'returning')
-    return uiText('Returning to the main menu…', 'Retour au menu principal…')
-  if (phase === 'custom-opening' || phase === 'custom-configuring')
-    return uiText(
-      'Preparing game options…',
-      'Préparation des options de la partie…',
-    )
-  if (phase === 'starting')
-    return uiText(
-      'Loading your latest save…',
-      'Chargement de la dernière sauvegarde…',
-    )
-  if (phase === 'ready')
-    return scenario
-      ? scenarioTitle(scenario)
-      : uiText(
-          'Resuming your latest save…',
-          'Reprise de la dernière sauvegarde…',
-        )
-  return uiText(
-    'Looking for the latest save on this device…',
-    'Recherche de la dernière sauvegarde enregistrée sur cet appareil…',
-  )
-}
-function createDismissButton(dialog, dismiss) {
-  const footer = required(dialog.querySelector('footer'), 'recovery footer')
-  let button = null
-  function mount() {
-    renderMarkup(footer, '<button type="button"><span></span></button>')
-    const mounted = required(footer.querySelector('button'), 'recovery button')
-    setClickHandler(mounted, dismiss)
-    useScreenComponents(dialog)
-    return mounted
-  }
-  return (visible, requiresReload) => {
-    if (!visible) {
-      if (button) {
-        setClickHandler(button, null)
-        renderMarkup(footer, '')
-      }
-      button = null
-      return
-    }
-    button ??= mount()
-    required(button.querySelector('span'), 'recovery label').textContent =
-      requiresReload
-        ? uiText(
-            'Reload and return to menu',
-            'Recharger le jeu et revenir au menu',
-          )
-        : uiText('Choose another game', 'Choisir une autre partie')
-  }
-}
-function createRecoveryDialog(doc, dismiss) {
-  const dialog = doc.createElement('dialog')
-  dialog.className = 'session-recovery'
-  dialog.setAttribute('aria-labelledby', 'session-recovery-title')
-  renderMarkup(
-    dialog,
-    '<header><h2 id="session-recovery-title"></h2></header><div class="session-recovery-content"><p class="session-recovery-message" role="status" aria-live="polite"></p></div><footer></footer>',
-  )
-  required(dialog.querySelector('h2'), 'recovery title').textContent = uiText(
-    'Resume your game',
-    'Reprise de ta partie',
-  )
-  doc.body.append(dialog)
-  useScreenComponents(dialog)
-  const message = required(dialog.querySelector('p'), 'recovery message')
-  const paintDismiss = createDismissButton(dialog, dismiss)
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault()
-    dismiss()
-  })
-  dialog.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') event.stopPropagation()
-  })
-  return {
-    paint(info) {
-      const { busy, phase, scenario, canDismiss, requiresReload } = info
-      const show = busy || phase === 'failed'
-      const named = phase === 'ready' && scenario
-      dialog.dataset['busy'] = String(busy)
-      paintDismiss(show && canDismiss, requiresReload)
-      message.setAttribute('translate', named ? 'no' : 'yes')
-      message.textContent = recoveryMessage(info)
-      if (show && !dialog.open) dialog.showModal()
-      else if (!show && dialog.open) dialog.close()
-    },
-    dispose() {
-      dialog.close()
-      dialog.remove()
-    },
-  }
 }
 function restartWithoutResume({ location }) {
   const next = new URL(location.href)
