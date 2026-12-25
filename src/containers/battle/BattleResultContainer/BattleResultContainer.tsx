@@ -67,7 +67,7 @@ export function BattleResultContainer({
           variant="contained"
           className="primary ui-button"
           data-ui-variant="filled"
-          data-result-confirm=""
+          data-result-confirm
           aria-busy={confirming || undefined}
           disabled={confirming}
           onClick={confirm}

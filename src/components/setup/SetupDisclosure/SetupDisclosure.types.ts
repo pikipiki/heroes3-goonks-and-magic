@@ -1,7 +1,7 @@
 import type { ReactNode, RefObject } from 'react'
 
 export interface SetupDisclosureProps {
-  readonly className: string
+  readonly className?: string
   readonly title: ReactNode
   readonly open: boolean
   readonly busy?: boolean

@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
 import type { MithrilContainerProps } from './MithrilContainer.types'
 
 const TITLE_ID = 'mithril-title'
-const CLOSE_ATTRIBUTES = { 'data-mithril-close': '' }
+const CLOSE_ATTRIBUTES = { 'data-mithril-close': true }
 
 export function MithrilContainer({
   state,

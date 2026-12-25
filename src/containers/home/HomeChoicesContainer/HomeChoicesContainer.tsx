@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 import type { MenuAction } from '../../../components/home/MenuActions/MenuActions.types'
 import type { HomeChoicesContainerProps } from './HomeChoicesContainer.types'
 
-const ONLINE_MARKER = { 'data-open-multiplayer': '' }
+const ONLINE_MARKER = { 'data-open-multiplayer': true }
 
 export function HomeChoicesContainer({
   home: { launch, online },

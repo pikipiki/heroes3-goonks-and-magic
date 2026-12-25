@@ -8,12 +8,7 @@ export function TavernRumor({ title, rumor }: TavernRumorProps): ReactNode {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <SetupDisclosure
-      className=""
-      title={title}
-      open={isOpen}
-      onToggle={setIsOpen}
-    >
+    <SetupDisclosure title={title} open={isOpen} onToggle={setIsOpen}>
       <Typography component="p" variant="body2">
         {rumor}
       </Typography>

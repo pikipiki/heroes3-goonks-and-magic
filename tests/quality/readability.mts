@@ -1,6 +1,8 @@
 import typescriptParser from '@typescript-eslint/parser'
 import { reportCounts } from './browser-signals.mjs'
 import { namedConditions } from './condition-rules.mts'
+import { filledProps } from './empty-prop-rules.mts'
+import { outerFunctions } from './nested-function-rules.mts'
 import { countDirectory, lintProblems } from './problem-counts.mts'
 import {
   explicitPredicates,
@@ -28,8 +30,10 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
       goonk: {
         rules: {
           explicitPredicates,
+          filledProps,
           namedConditions,
           namedSteps,
+          outerFunctions,
           plainReturnedObjects,
           setMembership,
           simpleReturns,
@@ -39,6 +43,7 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
     },
     rules: {
       'goonk/explicitPredicates': 'error',
+      'goonk/filledProps': 'error',
       'goonk/namedConditions': 'error',
       'goonk/namedSteps': 'error',
       'goonk/plainReturnedObjects': 'error',
@@ -51,7 +56,10 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
   {
     files: ['src/**/*', 'scripts/**/*'],
     ignores: ['**/*.test.*', '**/*.stories.*'],
-    rules: { 'max-nested-callbacks': ['error', MOST_NESTED_CALLBACKS] },
+    rules: {
+      'goonk/outerFunctions': 'error',
+      'max-nested-callbacks': ['error', MOST_NESTED_CALLBACKS],
+    },
   },
 ]
 

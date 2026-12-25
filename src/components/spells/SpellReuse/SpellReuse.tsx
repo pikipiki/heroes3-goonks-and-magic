@@ -16,7 +16,7 @@ export function SpellReuse({
       type="button"
       className="ui-button"
       data-ui-variant="tonal"
-      data-reuse=""
+      data-reuse
       title={hint}
       disabled={spell === null}
       aria-busy={busy}

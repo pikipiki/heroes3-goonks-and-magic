@@ -26,7 +26,7 @@ export function SetupFooter({
           variant="contained"
           className="ui-button primary"
           data-ui-variant="filled"
-          data-start-game=""
+          data-start-game
           disabled={startDisabled}
           onClick={onStart}
         >

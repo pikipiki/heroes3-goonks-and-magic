@@ -13,22 +13,45 @@ function valueOf(player: LobbyPlayer, setting: PlayerSetting): number {
   return player[setting] ?? FULL_INCOME
 }
 
+function isWaiting(
+  players: readonly LobbyPlayer[],
+  { color, setting, previous }: PendingChoice,
+): boolean {
+  const player = players.find((entry) => entry.color === color)
+
+  return player !== undefined && valueOf(player, setting) === previous
+}
+
+function isSameSetting(first: PendingChoice, second: PendingChoice): boolean {
+  return first.color === second.color && first.setting === second.setting
+}
+
+function withPending(
+  player: LobbyPlayer,
+  pending: readonly PendingChoice[],
+): LobbyPlayer {
+  const choices = pending.filter(({ color }) => color === player.color)
+
+  return choices.reduce(
+    (shown, { setting, value }) => ({ ...shown, [setting]: value }),
+    player,
+  )
+}
+
 export function createPlayerChoices(send: SendOrder): PlayerChoices {
   let players: readonly LobbyPlayer[] = []
   let selectedMap: string | undefined
   let pending: readonly PendingChoice[] = []
 
-  function isWaiting({ color, setting, previous }: PendingChoice): boolean {
-    const player = players.find((entry) => entry.color === color)
-
-    return player !== undefined && valueOf(player, setting) === previous
-  }
-
   function settle(lobby: LobbyState): void {
     const sameMap = lobby.selectedMap === selectedMap
-    players = lobby.players ?? []
+    const nextPlayers = lobby.players ?? []
+
+    players = nextPlayers
     selectedMap = lobby.selectedMap
-    pending = sameMap ? pending.filter(isWaiting) : []
+    pending = sameMap
+      ? pending.filter((choice) => isWaiting(nextPlayers, choice))
+      : []
   }
 
   function begin(color: number, setting: PlayerSetting, value: number): void {
@@ -38,26 +61,21 @@ export function createPlayerChoices(send: SendOrder): PlayerChoices {
       return
     }
 
-    const others = pending.filter(
-      (choice) => choice.color !== color || choice.setting !== setting,
-    )
     const previous = valueOf(player, setting)
-    pending = [...others, { color, setting, previous, value }]
-  }
+    const chosen: PendingChoice = { color, setting, previous, value }
+    const others = pending.filter((choice) => !isSameSetting(choice, chosen))
 
-  function withPending(player: LobbyPlayer): LobbyPlayer {
-    return pending
-      .filter(({ color }) => color === player.color)
-      .reduce(
-        (shown, { setting, value }) => ({ ...shown, [setting]: value }),
-        player,
-      )
+    pending = [...others, chosen]
   }
 
   function show(lobby: LobbyState): LobbyState {
-    return pending.length === 0
-      ? lobby
-      : { ...lobby, players: players.map(withPending) }
+    if (pending.length === 0) {
+      return lobby
+    }
+
+    const shownPlayers = players.map((player) => withPending(player, pending))
+
+    return { ...lobby, players: shownPlayers }
   }
 
   function chooseTown(color: number, town: number): void {

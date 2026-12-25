@@ -2,5 +2,5 @@ import type { RecruitedUnit } from '../../../browser/recruitment-batch-rows.type
 
 export interface RecruitPortraitProps {
   readonly unit: RecruitedUnit
-  readonly picture: string
+  readonly picture?: string
 }

@@ -4,7 +4,6 @@ import { readSavedGames } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { restartLaunchURL } from './menu-launch.mjs'
 import { showSavedGames } from './ui/mui-runtime.mjs'
-import type { SavedGamesState } from './engine/saved-games-schema.mjs'
 import type {
   SavedGamesOptions,
   SavedGamesScreen,
@@ -34,20 +33,18 @@ export function createSavedGames({
     location.replace(restartLaunchURL(location.href, orderCodes.openSavedGames))
   }
 
-  function settle(saves: SavedGamesState, opened: boolean): number | null {
-    const { requestedIndex } = state.read()
-
-    return opened && requestedIndex !== saves.selectedIndex
-      ? requestedIndex
-      : null
-  }
-
   function update(next: unknown): void {
     const saves = readSavedGames(next)
     const opened = menu.dataset['kind'] === SAVED_GAMES_KIND
 
     if (saves) {
-      state.publish({ saves, requestedIndex: settle(saves, opened) })
+      const { requestedIndex } = state.read()
+      const isWaiting = opened && requestedIndex !== saves.selectedIndex
+
+      state.publish({
+        saves,
+        requestedIndex: isWaiting ? requestedIndex : null,
+      })
     }
 
     if (opened) {

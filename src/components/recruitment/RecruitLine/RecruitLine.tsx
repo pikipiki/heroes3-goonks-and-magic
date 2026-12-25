@@ -24,7 +24,7 @@ export function RecruitLine({
               <Box
                 component="li"
                 key={creatureId}
-                className={built ? '' : 'weekly-locked'}
+                className={built ? undefined : 'weekly-locked'}
               >
                 <Box component="span">{name}</Box>
                 {!built && (

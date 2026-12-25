@@ -16,7 +16,7 @@ export function MithrilPrices({
         variant="outlined"
         className="ui-button"
         data-ui-variant="tonal"
-        data-mithril-prices=""
+        data-mithril-prices
         aria-expanded={isOpen}
         aria-controls={isOpen ? LIST_ID : undefined}
         onClick={onToggle}

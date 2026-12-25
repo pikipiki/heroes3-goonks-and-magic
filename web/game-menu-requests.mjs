@@ -42,6 +42,9 @@ function createGameRequests({ menu, send }) {
   }
   return { save, settleSave, leaveGame, useCheat }
 }
+function changeLanguage(language) {
+  setLanguage(language)
+}
 export function createMenuRequests(options) {
   const { menu, sound, movement, alerts } = options
   async function switchAlerts() {
@@ -63,9 +66,6 @@ export function createMenuRequests(options) {
   function changePreferences(changes) {
     saveMenuPreferences(changes)
     menu.update()
-  }
-  function changeLanguage(language) {
-    setLanguage(language)
   }
   function manageStorage() {
     if (!blocksStorage(menu.read().game)) {

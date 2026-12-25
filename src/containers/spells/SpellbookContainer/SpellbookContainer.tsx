@@ -23,7 +23,7 @@ import type {
 
 const NAME_ID = 'spellbook-name'
 const TITLE_ID = 'spellbook-title'
-const CLOSE_ATTRIBUTES = { 'data-close-book': '' }
+const CLOSE_ATTRIBUTES = { 'data-close-book': true }
 const ADVENTURE = 'adventure'
 const COMBAT = 'combat'
 
@@ -177,7 +177,7 @@ export function SpellbookContainer({
             variant="contained"
             className="spell-confirm primary ui-button"
             data-ui-variant="filled"
-            data-cast-spell=""
+            data-cast-spell
             disabled={cast.disabled}
             onClick={actions.castSpell}
           >

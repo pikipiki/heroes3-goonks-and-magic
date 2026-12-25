@@ -7,7 +7,7 @@ export interface MenuButtonProps {
   readonly label: string
   readonly accessibleName?: string
   readonly tone?: MenuButtonTone
-  readonly className?: string
+  readonly className?: string | undefined
   readonly switchedOn?: boolean
   readonly busy?: boolean
   readonly disabled?: boolean

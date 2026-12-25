@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import type { MenuAction } from '../../../components/home/MenuActions/MenuActions.types'
 import type { OnlineMenuContainerProps } from './OnlineMenuContainer.types'
 
-const HOSTED_MARKER = { 'data-open-hosted-match': '' }
+const HOSTED_MARKER = { 'data-open-hosted-match': true }
 
 export function OnlineMenuContainer({
   home: { launch, online },

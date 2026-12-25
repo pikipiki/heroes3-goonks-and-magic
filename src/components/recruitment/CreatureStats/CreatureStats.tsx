@@ -4,7 +4,7 @@ import type { CreatureStatsProps } from './CreatureStats.types'
 
 export function CreatureStats({ stats }: CreatureStatsProps): ReactNode {
   return (
-    <Box component="dl" className="creature-stats" data-ui-creature-stats="">
+    <Box component="dl" className="creature-stats" data-ui-creature-stats>
       {stats.map(({ name, short, value }) => (
         <Box key={name}>
           <Box component="dt">

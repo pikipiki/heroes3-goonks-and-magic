@@ -36,7 +36,7 @@ export function SessionRecoveryContainer({
         useFlexGap
         className="ui-action-dock"
         data-ui-source-dock="true"
-        data-ui-actions=""
+        data-ui-actions
       >
         {canLeave && (
           <Button

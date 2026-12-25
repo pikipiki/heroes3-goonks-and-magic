@@ -31,14 +31,14 @@ function TownRoster({
     <Box
       component="section"
       className="weekly-roster ui-context-layout"
-      data-ui-close-only=""
+      data-ui-close-only
     >
       <Box
         component="aside"
-        data-ui-rail-context=""
-        data-ui-header-calendar=""
+        data-ui-rail-context
+        data-ui-header-calendar
         data-days={daysLeft}
-        data-compact-title=""
+        data-compact-title
       >
         <TownChoice
           town={town}
@@ -47,7 +47,7 @@ function TownRoster({
           onChoose={onChooseTown}
         />
       </Box>
-      <Box data-ui-main-panel="">
+      <Box data-ui-main-panel>
         <WeekNote week={week} />
         <RecruitTable
           key={town.id}
@@ -62,7 +62,7 @@ function TownRoster({
           }}
         />
       </Box>
-      <Box data-ui-rail-notes="">
+      <Box data-ui-rail-notes>
         <Typography component="p" variant="body2" className="weekly-note">
           {translate('weeklyRecruits.lockedNote')}
         </Typography>

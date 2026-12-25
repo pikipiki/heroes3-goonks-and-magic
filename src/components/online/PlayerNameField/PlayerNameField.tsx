@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import type { PlayerNameFieldProps } from './PlayerNameField.types'
 
 const NAME_INPUT = {
-  'data-online-name': '',
+  'data-online-name': true,
   autoCorrect: 'off',
   autoCapitalize: 'none',
   spellCheck: false,

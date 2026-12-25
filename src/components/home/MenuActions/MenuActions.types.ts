@@ -7,7 +7,7 @@ export interface MenuAction {
   readonly busy?: boolean
   readonly disabled?: boolean
   readonly focused?: boolean
-  readonly attributes?: Readonly<Record<`data-${string}`, string>>
+  readonly attributes?: Readonly<Record<`data-${string}`, string | boolean>>
   readonly onChoose: () => void
 }
 

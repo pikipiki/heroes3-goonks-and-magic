@@ -32,7 +32,7 @@ export function StoragePage({
         actions={actions}
         hostname={hostname}
       />
-      <Box component="footer" className="ui-action-dock" data-ui-actions="">
+      <Box component="footer" className="ui-action-dock" data-ui-actions>
         <Link
           href={GAME_ADDRESS}
           color="inherit"

@@ -17,23 +17,25 @@ const FIRST_VIEW = {
   draft: EMPTY_DRAFT,
   bankOpen: false,
 }
+function attachTo(anchors, side) {
+  function attach(section) {
+    function detach() {
+      anchors.delete(side)
+    }
+    anchors.set(side, createScrollAnchor(section))
+    return detach
+  }
+  return attach
+}
 function createSideAnchors() {
   const anchors = new Map()
-  function attachTo(side) {
-    function attach(section) {
-      function detach() {
-        anchors.delete(side)
-      }
-      anchors.set(side, createScrollAnchor(section))
-      return detach
-    }
-    return attach
-  }
+  const give = attachTo(anchors, 'give')
+  const receive = attachTo(anchors, 'receive')
   function anchorOf(side) {
     return anchors.get(side)
   }
   return {
-    sections: { give: attachTo('give'), receive: attachTo('receive') },
+    sections: { give, receive },
     anchorOf,
   }
 }

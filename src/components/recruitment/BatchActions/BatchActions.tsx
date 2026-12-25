@@ -12,7 +12,7 @@ export function BatchActions({
     <Box
       component="footer"
       className="recruit-batch-actions ui-action-dock"
-      data-ui-actions=""
+      data-ui-actions
     >
       <Button
         type="button"

@@ -13,7 +13,7 @@ import type {
   ProgressionFooterProps,
 } from './ProgressionContainer.types'
 
-const CLOSE_ATTRIBUTES = { 'data-progression-cancel': '' }
+const CLOSE_ATTRIBUTES = { 'data-progression-cancel': true }
 const TITLE_ID = 'progression-title'
 
 function ProgressionFooter({
@@ -40,7 +40,7 @@ function ProgressionFooter({
         variant="contained"
         className="primary ui-button"
         data-ui-variant="filled"
-        data-progression-confirm=""
+        data-progression-confirm
         disabled={view.confirmDisabled}
         onClick={actions.confirm}
       >

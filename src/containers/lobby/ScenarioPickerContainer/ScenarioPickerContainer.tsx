@@ -5,8 +5,32 @@ import { ScenarioTileContainer } from '../ScenarioTileContainer/ScenarioTileCont
 import type { ReactNode } from 'react'
 import type { LabelledFilter } from '../../../components/lobby/ScenarioFilters/ScenarioFilters.types'
 import type { SelectChoice } from '../../../components/setup/SelectField/SelectField.types'
+import type { Translate } from '../../../utils/mithrilView.types'
 import type { FilterField } from '../../../utils/scenarioFilters.types'
 import type { ScenarioPickerContainerProps } from './ScenarioPickerContainer.types'
+
+function factionLabel(translate: Translate, choice: string): string {
+  return translate(choice === 'fixed' ? 'filters.fixed' : 'filters.choice')
+}
+
+function labelled(
+  translate: Translate,
+  { name, value, choices }: FilterField,
+): LabelledFilter {
+  const named: readonly SelectChoice[] = choices.map((choice) => ({
+    value: choice,
+    label: name === 'faction' ? factionLabel(translate, choice) : choice,
+  }))
+  const label = translate(`filters.${name}`)
+  const allChoices = [{ value: '', label: translate('filters.any') }, ...named]
+
+  return {
+    name,
+    value,
+    label,
+    choices: allChoices,
+  }
+}
 
 export function ScenarioPickerContainer({
   root,
@@ -21,31 +45,6 @@ export function ScenarioPickerContainer({
     useScenarioSearch(scenarios)
   const active = fields.filter(({ value }) => value).length
   const found = matches.length
-
-  function factionLabel(choice: string): string {
-    return translate(choice === 'fixed' ? 'filters.fixed' : 'filters.choice')
-  }
-
-  function labelled({ name, value, choices }: FilterField): LabelledFilter {
-    const named: readonly SelectChoice[] = choices.map((choice) => ({
-      value: choice,
-      label: name === 'faction' ? factionLabel(choice) : choice,
-    }))
-
-    const label = translate(`filters.${name}`)
-
-    const allChoices = [
-      { value: '', label: translate('filters.any') },
-      ...named,
-    ]
-
-    return {
-      name,
-      value,
-      label,
-      choices: allChoices,
-    }
-  }
 
   return (
     <ScenarioPicker
@@ -65,7 +64,7 @@ export function ScenarioPickerContainer({
       }}
       filters={{
         title: `${translate('filters.title')}${active ? ` (${active})` : ''}`,
-        fields: fields.map(labelled),
+        fields: fields.map((field) => labelled(translate, field)),
         count: `${found} ${translate(found === 1 ? 'scenarios.one' : 'scenarios.many')}`,
         resetLabel: translate('filters.reset'),
         resettable: active > 0 || query.trim() !== '',

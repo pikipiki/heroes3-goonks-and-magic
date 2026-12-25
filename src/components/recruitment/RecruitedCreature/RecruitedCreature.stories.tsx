@@ -11,7 +11,7 @@ const meta = {
   args: {
     name: PIKEMAN.name,
     facts: '3 recrutées · 2 disponibles',
-    portrait: <RecruitPortrait unit={PIKEMAN} picture="" />,
+    portrait: <RecruitPortrait unit={PIKEMAN} />,
   },
 } satisfies Meta<typeof RecruitedCreature>
 

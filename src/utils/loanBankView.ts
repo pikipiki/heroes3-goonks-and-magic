@@ -4,6 +4,7 @@ import type {
   LoanBankState,
   MarketState,
 } from '../browser/engine/market-schema.mjs'
+import type { ResourceDescriptor } from '../browser/resources.mjs'
 import type { Language } from '../browser/locale-state.mjs'
 import type { LoanDraft, LoanView } from './loanBankView.types'
 
@@ -12,6 +13,13 @@ const WHOLE_PERCENT = 100
 
 function repaymentOf(principal: number): number {
   return principal + Math.floor((principal * INTEREST_PERCENT) / WHOLE_PERCENT)
+}
+
+function nameOf(
+  rows: readonly ResourceDescriptor[],
+  resourceId: number,
+): string {
+  return rows.find((entry) => entry.id === resourceId)?.name ?? ''
 }
 
 export function loanBankView(
@@ -23,19 +31,17 @@ export function loanBankView(
   const rows = resourceDescriptors(resources, resourceTypes, language)
   const { format } = new Intl.NumberFormat(language)
 
-  function nameOf(resourceId: number): string {
-    return rows.find((entry) => entry.id === resourceId)?.name ?? ''
-  }
-
   const offer =
     offers.find((entry) => String(entry.resource) === resource) ?? offers[0]
   const limit = offer?.limit ?? 0
   const hasDebt = loan !== null && loan.balance > 0
 
-  const debt = hasDebt ? `${format(loan.balance)} ${nameOf(loan.resource)}` : ''
+  const debt = hasDebt
+    ? `${format(loan.balance)} ${nameOf(rows, loan.resource)}`
+    : ''
   const choices = offers.map((entry) => ({
     value: String(entry.resource),
-    label: nameOf(entry.resource),
+    label: nameOf(rows, entry.resource),
   }))
   const repayment = isLotCount(amount, limit)
     ? format(repaymentOf(Number(amount)))

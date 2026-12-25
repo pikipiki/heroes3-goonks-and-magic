@@ -30,19 +30,11 @@ export function StorageContainer({
     return translate('storage.temporary')
   }
 
-  function sizeText(bytes: number, files?: number): string {
-    const size = formatStorage(bytes, language)
-
-    return files === undefined
-      ? size
-      : `${size} · ${formatStorageFiles(files, language)}`
-  }
-
   const [gameSize, saveSize] =
     storage.phase === 'measured'
       ? [
-          sizeText(storage.gameBytes),
-          sizeText(storage.saveBytes, storage.saveFiles),
+          formatStorage(storage.gameBytes, language),
+          `${formatStorage(storage.saveBytes, language)} · ${formatStorageFiles(storage.saveFiles, language)}`,
         ]
       : [
           translate(`storage.${storage.phase}`),

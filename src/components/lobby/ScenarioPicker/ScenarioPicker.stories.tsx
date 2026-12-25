@@ -70,7 +70,6 @@ const meta = {
         key={RIVER.index}
         scenario={RIVER}
         preview={null}
-        description=""
         onChoose={fn()}
       />,
     ],

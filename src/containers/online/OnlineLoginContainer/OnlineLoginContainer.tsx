@@ -7,7 +7,7 @@ import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
 import type { ReactNode, SubmitEvent } from 'react'
 import type { OnlineLoginContainerProps } from './OnlineLoginContainer.types'
 
-const CLOSE_ATTRIBUTES = { 'data-close': '' }
+const CLOSE_ATTRIBUTES = { 'data-close': true }
 
 export function OnlineLoginContainer({
   state,

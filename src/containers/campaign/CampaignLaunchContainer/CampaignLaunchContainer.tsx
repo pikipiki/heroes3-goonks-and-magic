@@ -23,7 +23,7 @@ export function CampaignLaunchContainer({
       useFlexGap
       className="ui-action-dock"
       data-ui-source-dock="true"
-      data-ui-actions=""
+      data-ui-actions
     >
       {status && (
         <Typography component="p" variant="body2" role="status">
@@ -36,7 +36,7 @@ export function CampaignLaunchContainer({
           variant="contained"
           className="primary ui-button"
           data-ui-variant="filled"
-          data-campaign-continue=""
+          data-campaign-continue
           onClick={actions.skipIntroduction}
         >
           {translate('campaign.continue')}
@@ -48,7 +48,7 @@ export function CampaignLaunchContainer({
           variant="contained"
           className="primary ui-button"
           data-ui-variant="filled"
-          data-campaign-start=""
+          data-campaign-start
           aria-busy={starting || undefined}
           disabled={isLocked}
           onClick={actions.start}

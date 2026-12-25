@@ -17,7 +17,7 @@ export function HallForm({
       type="button"
       className="hall-form ui-choice-tile"
       data-family-select={unitId}
-      data-locked={locked ? '' : undefined}
+      data-locked={locked || undefined}
       aria-pressed={selected}
       aria-label={label}
       onClick={() => onPress(unitId)}

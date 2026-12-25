@@ -92,6 +92,15 @@ const listPresses = (options: MapPressOptions): PressTable => {
   }
 }
 
+function canStillMeet(
+  { turn, exchangePartners = [] }: MapPressState,
+  chosen: ExchangePartner,
+): boolean {
+  const isThere = exchangePartners.some((partner) => partner.id === chosen.id)
+
+  return Boolean(turn) && isThere
+}
+
 const exchangePress = (options: MapPressOptions) => () => {
   const { body, getState, send, closeSheet } = options
   const { mode, turn, exchangePartners = [] } = getState()
@@ -104,17 +113,13 @@ const exchangePress = (options: MapPressOptions) => () => {
     return
   }
 
-  const isStillThere = ({ id: wanted }: ExchangePartner) =>
-    getState().exchangePartners?.some((candidate) => candidate.id === wanted)
-
   options.openSheet('exchange-partner', texts.partners)
   appendChoiceCards({
     body,
     choices: exchangePartners,
     onChoose: (chosen) => {
       closeSheet()
-      if (getState().turn && isStillThere(chosen))
-        mapOrders.meetHero(send, chosen.id)
+      if (canStillMeet(getState(), chosen)) mapOrders.meetHero(send, chosen.id)
     },
   })
 }

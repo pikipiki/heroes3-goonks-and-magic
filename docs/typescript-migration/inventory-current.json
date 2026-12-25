@@ -6489,6 +6489,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/empty-prop-rules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/empty-prop-rules.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/engine-gate.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -7699,6 +7710,17 @@
   },
   "tests/quality/native-map-starts.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/nested-function-rules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/nested-function-rules.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },

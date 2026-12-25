@@ -31,29 +31,34 @@ const FIRST_VIEW: MarketScreenState = {
   bankOpen: false,
 }
 
-function createSideAnchors(): SideAnchors {
-  const anchors = new Map<MarketSide, ScrollAnchor>()
-
-  function attachTo(side: MarketSide): AttachSection {
-    function attach(section: HTMLElement): () => void {
-      function detach(): void {
-        anchors.delete(side)
-      }
-
-      anchors.set(side, createScrollAnchor(section))
-
-      return detach
+function attachTo(
+  anchors: Map<MarketSide, ScrollAnchor>,
+  side: MarketSide,
+): AttachSection {
+  function attach(section: HTMLElement): () => void {
+    function detach(): void {
+      anchors.delete(side)
     }
 
-    return attach
+    anchors.set(side, createScrollAnchor(section))
+
+    return detach
   }
+
+  return attach
+}
+
+function createSideAnchors(): SideAnchors {
+  const anchors = new Map<MarketSide, ScrollAnchor>()
+  const give = attachTo(anchors, 'give')
+  const receive = attachTo(anchors, 'receive')
 
   function anchorOf(side: MarketSide): ScrollAnchor | undefined {
     return anchors.get(side)
   }
 
   return {
-    sections: { give: attachTo('give'), receive: attachTo('receive') },
+    sections: { give, receive },
     anchorOf,
   }
 }

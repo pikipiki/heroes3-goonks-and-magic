@@ -70,6 +70,8 @@ Ces règles valent pour les sources TypeScript de `src/` et de `tests/quality/`.
 - **Conditions nommées** : dans un ternaire, plusieurs conditions passent d’abord dans une constante, par exemple `const isKnownSize = size !== undefined && KNOWN_SIZES.includes(size)`. Un `if`, un argument ou un affichage en porte au plus deux.
 - **Conditions explicites** : `filter((unit) => unit !== null)` et non `filter(Boolean)`. Pas de `!!valeur`. Demander directement à un `Set` avec `has()`.
 - **Pas de détour pour le linter** : ne pas créer une fonction ou un type qui ne sert qu’à faire passer une règle. Le but est un code facile à lire, pas un code court. Ce point se vérifie à la relecture.
+- **Fonctions dans une fonction** : une fonction interne qui calcule une valeur sort de la fonction qui l’entoure et reçoit ce qu’elle lit, par exemple `isWaiting(players, choice)`. Elle reste à l’intérieur si elle dépend d’un paramètre de cette fonction, change son état, agit dessus sans rien renvoyer, lit plus de deux de ses valeurs ou est donnée à un autre module.
+- **Propriétés vides** : un repère s’écrit seul, `data-compact-title`, jamais `data-compact-title=""`. Une propriété sans valeur est absente ou `undefined`, pas `''`. Exceptions : `alt=""` pour une image décorative et `value` pour un champ vide.
 - **Types d’un module** : dans son fichier `.types.mts` ou `.types.ts`, à côté du module, par exemple `campaign-pictures.types.mts`. Seul un type lu depuis une valeur avec `typeof`, comme celui d’un schéma Zod, peut rester avec elle.
 - **Types d’un composant** : dans un fichier `Composant.types.ts` à côté du composant, jamais dans le `.tsx`. Un `.types.ts` ne contient que des types.
 

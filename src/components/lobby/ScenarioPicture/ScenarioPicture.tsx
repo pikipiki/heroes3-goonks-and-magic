@@ -6,7 +6,7 @@ const EMBLEM = './web/h3-theme/adventure-map.svg'
 
 export function ScenarioPicture({
   preview,
-  description,
+  description = '',
   emblem = false,
 }: ScenarioPictureProps): ReactNode {
   const classes: string[] = []

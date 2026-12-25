@@ -18,17 +18,16 @@ export function createSavedGames({ root, menu, send, deleteAutosave }) {
     await deleteAutosave()
     location.replace(restartLaunchURL(location.href, orderCodes.openSavedGames))
   }
-  function settle(saves, opened) {
-    const { requestedIndex } = state.read()
-    return opened && requestedIndex !== saves.selectedIndex
-      ? requestedIndex
-      : null
-  }
   function update(next) {
     const saves = readSavedGames(next)
     const opened = menu.dataset['kind'] === SAVED_GAMES_KIND
     if (saves) {
-      state.publish({ saves, requestedIndex: settle(saves, opened) })
+      const { requestedIndex } = state.read()
+      const isWaiting = opened && requestedIndex !== saves.selectedIndex
+      state.publish({
+        saves,
+        requestedIndex: isWaiting ? requestedIndex : null,
+      })
     }
     if (opened) {
       return

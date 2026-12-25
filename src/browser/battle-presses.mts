@@ -149,14 +149,21 @@ const isAllyAt = ({ battleUnits }: BattleState, point: BattlePoint) => {
   return !!unit && !unit.enemy
 }
 
+function inTactics(
+  getCapabilities: BattlePressOptions['getCapabilities'],
+  press: () => void,
+): () => void {
+  return () => {
+    if (getCapabilities().endTactics) {
+      press()
+    }
+  }
+}
+
 const movePresses = (options: BattlePressOptions): PressTable => {
   const { getState, getCapabilities, getSelected, send } = options
 
   const canMove = () => !options.isCancellingSpell() && getCapabilities().move
-
-  const inTactics = (press: () => void) => () => {
-    if (getCapabilities().endTactics) press()
-  }
 
   return {
     'battle-action': () => {
@@ -181,15 +188,17 @@ const movePresses = (options: BattlePressOptions): PressTable => {
 
       if (!isAllyAt(state, point)) options.placeTacticsUnit(point)
     },
-    'end-tactics': inTactics(() => {
+    'end-tactics': inTactics(getCapabilities, () => {
       options.clearSelection()
       battleOrders.endTactics(send)
     }),
-    'next-tactics': inTactics(() => {
+    'next-tactics': inTactics(getCapabilities, () => {
       options.clearSelection()
       battleOrders.selectNextTacticsStack(send)
     }),
-    'tactic-units': inTactics(() => options.picker.show('allies')),
+    'tactic-units': inTactics(getCapabilities, () =>
+      options.picker.show('allies'),
+    ),
   }
 }
 

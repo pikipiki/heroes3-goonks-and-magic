@@ -11,7 +11,7 @@ export function LossRow({ loss }: LossRowProps): ReactNode {
     <Paper component="article" variant="outlined">
       <CreaturePortrait
         creatureId={loss.id}
-        creatureKey={loss.key ?? ''}
+        creatureKey={loss.key}
         label={creature}
       />
       <Box component="span">{creature}</Box>

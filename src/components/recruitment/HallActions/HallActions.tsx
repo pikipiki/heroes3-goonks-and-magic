@@ -15,12 +15,12 @@ export function HallActions({
   onRecruitAll,
 }: HallActionsProps): ReactNode {
   return (
-    <Box className="hall-actions ui-action-dock" data-ui-actions="">
+    <Box className="hall-actions ui-action-dock" data-ui-actions>
       <Button
         type="button"
         className="primary ui-button"
         data-ui-variant="filled"
-        data-hall-buy={unlocks ? undefined : ''}
+        data-hall-buy={unlocks ? undefined : true}
         disabled={disabled}
         onClick={unlocks ? onUnlock : onPurchase}
       >

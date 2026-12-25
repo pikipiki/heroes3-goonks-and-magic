@@ -61,7 +61,7 @@ export function MenuNavigationContainer({
             key={entry}
             name={entry}
             label={translate(`menu.${entry}`)}
-            className={entry === 'new-game' ? 'new-game-in-session' : ''}
+            className={entry === 'new-game' ? 'new-game-in-session' : undefined}
             focused={entry === returnedFrom}
             buttonRef={guardFocus}
             onPress={() => actions.show(entry)}

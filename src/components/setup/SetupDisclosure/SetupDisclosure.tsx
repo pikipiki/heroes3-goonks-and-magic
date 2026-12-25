@@ -25,7 +25,7 @@ export function SetupDisclosure({
       className={className}
       expanded={open}
       aria-busy={busy}
-      data-ui-accordion=""
+      data-ui-accordion
       data-expanded={open}
       onChange={(_event, isOpen) => onToggle(isOpen)}
     >
@@ -33,20 +33,18 @@ export function SetupDisclosure({
         ref={summaryRef}
         id={`${name}-summary`}
         aria-controls={`${name}-content`}
-        data-ui-accordion-summary=""
+        data-ui-accordion-summary
         expandIcon={
           <SvgIcon aria-hidden>
             <path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" />
           </SvgIcon>
         }
       >
-        <Box component="span" data-ui-accordion-label="">
+        <Box component="span" data-ui-accordion-label>
           {title}
         </Box>
       </AccordionSummary>
-      <AccordionDetails data-ui-accordion-content="">
-        {children}
-      </AccordionDetails>
+      <AccordionDetails data-ui-accordion-content>{children}</AccordionDetails>
     </Accordion>
   )
 }
