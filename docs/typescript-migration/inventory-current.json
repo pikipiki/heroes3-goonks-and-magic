@@ -3708,6 +3708,70 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/market/LoanForm/LoanForm.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/market/LoanForm/LoanForm.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/market/LoanForm/LoanForm.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/market/LoanForm/LoanForm.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/market/LotStepper/LotStepper.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/market/LotStepper/LotStepper.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/market/LotStepper/LotStepper.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/market/LotStepper/LotStepper.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/market/ResourceChoices/ResourceChoices.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/market/ResourceChoices/ResourceChoices.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/market/ResourceChoices/ResourceChoices.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/market/ResourceChoices/ResourceChoices.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/market/TradeTotal/TradeTotal.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/market/TradeTotal/TradeTotal.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/market/TradeTotal/TradeTotal.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/market/TradeTotal/TradeTotal.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/media/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",

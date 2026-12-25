@@ -6,6 +6,8 @@ export function RailHeader({
   title,
   titleId,
   picture,
+  className = '',
+  action,
   closeLabel,
   onClose,
 }: RailHeaderProps): ReactNode {
@@ -14,7 +16,7 @@ export function RailHeader({
       component="header"
       variant="dense"
       disableGutters
-      className="ui-screen-header ui-rail-header"
+      className={`${className} ui-screen-header ui-rail-header`}
     >
       {picture}
       <Typography component="h2" variant="h2" id={titleId}>
@@ -28,6 +30,7 @@ export function RailHeader({
       >
         ✕
       </IconButton>
+      {action}
     </Toolbar>
   )
 }

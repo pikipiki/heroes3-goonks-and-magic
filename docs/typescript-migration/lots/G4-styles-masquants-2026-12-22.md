@@ -2054,3 +2054,12 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Partie 3 :** 94 fichiers, de `mobile-autosave-delete-success.dom.test.mjs` à `qualification-workflow.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 4 :** 94 fichiers, de `quality-cli-fixtures.test.mjs` à `src-ui-runtime-detached-slider.dom.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 5 :** 91 fichiers, de `src-ui-runtime-dialog-slots.dom.test.mjs` à `writing-rules.test.mjs`. Seules des lignes vides sont ajoutées.
+
+## Composants du marché (25 décembre)
+
+Première étape du marché en React. Rien de nouveau n’est encore monté à l’écran.
+
+- **Composants :** le choix d’une ressource, le total, le nombre de lots et le formulaire de prêt, dans `src/components/market`, avec leurs types, leurs stories et leurs tests.
+- **Noms des ressources :** le nom lu par un lecteur d’écran contient maintenant la quantité affichée. La quantité exacte reste dans l’infobulle.
+- **En-tête commun :** `RailHeader` accepte une classe et une commande supplémentaire.
+- **Reste à faire :** l’état, les règles et le montage de l’écran.
