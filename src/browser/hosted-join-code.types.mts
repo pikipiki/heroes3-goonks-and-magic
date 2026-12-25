@@ -8,3 +8,8 @@ export interface HostedJoinCodeOptions {
 export type HostedJoinCode =
   | { readonly kind: 'invite'; readonly code: string }
   | { readonly kind: 'personal'; readonly token: string }
+
+export type HostedJoinHintKey =
+  | 'hostedJoin.matchNumber'
+  | 'hostedJoin.invalidInvitation'
+  | 'hostedJoin.invalidPersonalCode'
