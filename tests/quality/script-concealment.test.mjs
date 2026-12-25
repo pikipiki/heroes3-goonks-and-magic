@@ -67,6 +67,7 @@ export default function () {
 button.style.opacity = '0'
 `
   const finding = { file: 'src/theme.mts', declaration: 'opacity: 0' }
+
   expect(scriptConcealments(source, 'src/theme.mts')).toEqual([
     { ...finding, scope: 'theme › input', line: 2 },
     { ...finding, scope: 'hide', line: 5 },
@@ -81,6 +82,7 @@ panel.style.setProperty('--width', width + 'px')
 const row = <p style={{ '--fade': 1, color: 'red' }} />
 const note = '<p style="opacity:var(--fade)">Gold</p>'`
   const variables = collectScriptVariables(source, 'web/panel.jsx', new Map())
+
   expect(variables).toEqual(new Map([['--fade', new Set(['0', '1'])]]))
   expect(
     scriptConcealments(source, 'web/panel.jsx', variables).map(

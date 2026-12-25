@@ -34,6 +34,7 @@ it('compiles ERA spell filters for explicit IDs, bitmasks and error guards', () 
     { eraId: 10, level: 1, schoolBits: 1, flags: 1, nativeId: 'core:bolt' },
     { eraId: 11, level: 2, schoolBits: 2, flags: 2, nativeId: 'core:miss' },
   ]
+
   expect(
     compileEraSpellFilters([{ bits: { levels: 2, schools: 1, flags: 1 } }], {
       spellCatalog: catalog,
@@ -71,6 +72,7 @@ it('compiles troop placement, appearance policy and RMG metadata', () => {
     },
     { layoutId: 'eraBank1', baseLayout },
   )
+
   expect(placement.layout.attackerUnits).toEqual([18, 2, 3, 4, 5, 35, 36])
   expect(placement.layout.obstaclesAllowed).toBe(false)
 
@@ -119,6 +121,7 @@ it('compiles bank appearance policy and RMG metadata', () => {
     },
     { resolveAnimation: (name) => `anim/${name}` },
   )
+
   expect(appearance.chances).toEqual([50, 50, 0, 0])
   expect(appearance.animations).toEqual([
     'anim/ALT.DEF',

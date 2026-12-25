@@ -11,18 +11,22 @@ const originalCwd = process.cwd()
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 function buildArchive(name, text) {
   const data = Buffer.from(text, 'latin1')
   const header = Buffer.alloc(124)
+
   header.write('LOD\0', 0, 'latin1')
   header.writeUInt32LE(1, 8)
   header.write(name, 92, 16, 'latin1')
   header.writeUInt32LE(124, 108)
   header.writeUInt32LE(data.length, 112)
+
   return Buffer.concat([header, data])
 }
 
@@ -90,6 +94,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/era-bridge/amethyst.mjs')
   vi.doUnmock('../../scripts/era-bridge/compatibility/inventory.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -104,17 +109,22 @@ it('covers check-ui-components CLI in staged violation and clean working-tree mo
   vi.doMock('node:child_process', () => ({
     execFileSync: (_cmd, args) => {
       if (args[0] === 'diff') return 'web/bad.mjs\0web/bad.css\0'
+
       if (args[1] === ':web/bad.mjs') return 'el.innerHTML="<button>x</button>"'
+
       return '.x{color:red !important}'
     },
   }))
   process.argv = [originalArgv[0], scriptPath, '--staged']
   await import('../../scripts/check-ui-components.mjs')
+
   expect(process.exitCode).toBe(1)
   expect(errSpy).toHaveBeenCalledTimes(2)
 
   process.exitCode = undefined
+
   const tmp = makeTempDir('goonk-ui-check-')
+
   nodeFs.mkdirSync(path.join(tmp, 'web'), { recursive: true })
   nodeFs.writeFileSync(path.join(tmp, 'web/ok.mjs'), 'export const val = 1\n')
   process.chdir(tmp)
@@ -124,12 +134,14 @@ it('covers check-ui-components CLI in staged violation and clean working-tree mo
   }))
   process.argv = [originalArgv[0], scriptPath]
   await import('../../scripts/check-ui-components.mjs')
+
   expect(process.exitCode).toBeUndefined()
   expect(logSpy).toHaveBeenCalledTimes(1)
 })
 
 it('covers era-bridge audit error fallbacks without diagnostics or code', async () => {
   const dir = makeTempDir('goonk-audit-err-')
+
   nodeFs.mkdirSync(path.join(dir, 'Data/Creatures'), { recursive: true })
   nodeFs.mkdirSync(path.join(dir, 'Data/s'), { recursive: true })
   nodeFs.mkdirSync(path.join(dir, 'Data/artifacts'), { recursive: true })
@@ -138,6 +150,7 @@ it('covers era-bridge audit error fallbacks without diagnostics or code', async 
     path.join(dir, 'mod.json'),
     JSON.stringify({ mod_version: '1.0' }),
   )
+
   const traitRow = [
     'Test',
     'Tests',
@@ -163,6 +176,7 @@ it('covers era-bridge audit error fallbacks without diagnostics or code', async 
     1,
     2,
   ].join('\t')
+
   nodeFs.writeFileSync(
     path.join(dir, 'Data/AmeCre.pac'),
     buildArchive('Crtraits.txt', `h\n${traitRow}`),
@@ -175,20 +189,27 @@ it('covers era-bridge audit error fallbacks without diagnostics or code', async 
   )
 
   let callCount = 0
+
   vi.resetModules()
   vi.doMock('../../scripts/era-bridge/amethyst.mjs', () => ({
     compileAmethystCreature: () => {
       callCount += 1
+
       if (callCount === 1) {
         const coded = new Error('coded failure')
+
         coded.code = 'CUSTOM_ERR'
+
         throw coded
       }
+
       throw new Error('plain failure')
     },
   }))
+
   const { auditTum } = await import('../../scripts/era-bridge/audit.mjs')
   const report = auditTum(dir)
+
   expect(report.creatures[0].diagnostics[0].code).toBe('CUSTOM_ERR')
   expect(report.creatures[1].diagnostics[0].code).toBe('INVALID_SOURCE')
 })
@@ -201,6 +222,7 @@ it('covers compatibility build CLI write, check pass, stale and missing file err
     'scripts/era-bridge/compatibility/build.mjs',
   )
   const report = makeMinimalReport()
+
   process.chdir(tmp)
 
   const runCli = async (extraArgs) => {
@@ -213,6 +235,7 @@ it('covers compatibility build CLI write, check pass, stale and missing file err
   }
 
   await runCli(['--source', tmp])
+
   expect(logSpy).toHaveBeenCalled()
   expect(nodeFs.existsSync(path.join(tmp, 'docs/era-compatibility.md'))).toBe(
     true,
@@ -221,11 +244,13 @@ it('covers compatibility build CLI write, check pass, stale and missing file err
   await runCli(['--source', tmp, '--check'])
 
   nodeFs.writeFileSync(path.join(tmp, 'docs/era-compatibility.md'), 'stale')
+
   await expect(runCli(['--source', tmp, '--check'])).rejects.toThrow(
     /Stale compatibility inventory/,
   )
 
   nodeFs.rmSync(path.join(tmp, 'docs/era-compatibility.md'))
+
   await expect(runCli(['--source', tmp, '--check'])).rejects.toThrow(
     /Stale compatibility inventory/,
   )
@@ -234,6 +259,7 @@ it('covers compatibility build CLI write, check pass, stale and missing file err
 it('covers build-ui export and both CLI entrypoint path formats', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const tmp = makeTempDir('goonk-build-ui-')
+
   nodeFs.mkdirSync(path.join(tmp, 'src/ui'), { recursive: true })
   nodeFs.mkdirSync(path.join(tmp, 'web/ui'), { recursive: true })
   nodeFs.writeFileSync(
@@ -254,17 +280,21 @@ it('covers build-ui export and both CLI entrypoint path formats', async () => {
   const runImport = async (arg1) => {
     vi.resetModules()
     process.argv = [originalArgv[0], arg1]
+
     return import('../../scripts/build-ui.mjs')
   }
 
   const mod = await runImport('other-script.mjs')
+
   await mod.buildUI()
+
   expect(
     nodeFs.readFileSync(path.join(tmp, 'web/ui/tokens.css'), 'utf8'),
   ).toContain(':root{')
 
   await runImport('/tmp/build-ui.mjs')
   await runImport('scripts/build-ui.mjs')
+
   expect(logSpy).toHaveBeenCalledWith(
     'MUI runtime:',
     expect.any(Number),

@@ -55,6 +55,7 @@ describe('scenario details in both languages', () => {
       humanSeats: Math.min(playerCount, 2),
       castleChoices,
     };
+
     expect(scenarioDetails(scenario, isFrench)).toBe(label);
   });
 

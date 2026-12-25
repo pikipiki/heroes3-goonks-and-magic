@@ -36,10 +36,13 @@ it('parses TUM bank JSON with source locations and rejects invalid or duplicate 
     '{\n  "a/b~c": [1, "x\\"y", true, null],\n  "n": 2\n}',
     { source: 'banks.json' },
   )
+
   expect(parsed.document.n).toBe(2)
   expect(parsed.locations['/a~1b~0c/1'].line).toBe(2)
   expect(parseTumBanks('123').document).toBe(123)
+
   const padded = parseTumBanks(' \t\n { "states" : [\n  7 \n ] } \r\n')
+
   expect(padded.document).toEqual({ states: [7] })
   expect(padded.locations['/states/0']).toMatchObject({ line: 3, column: 3 })
 
@@ -47,6 +50,7 @@ it('parses TUM bank JSON with source locations and rejects invalid or duplicate 
     { document: { name: 'NoSrc', states: [baseState()] }, locations: {} },
     baseOptions(),
   )
+
   expect(fromNoSource.report.source).toBe('<TUM_CreatureBanks.json>')
 
   expect(() => parseTumBanks(123)).toThrow(TypeError)
@@ -116,6 +120,7 @@ it('compiles full bank definitions with pointer, sounds, RMG, rewards, spells an
     }),
   )
   const bankDef = compiled.definition['core:creatureBank'].types.testBank
+
   expect(bankDef.sounds).toEqual({ visit: ['ENTER.WAV'], ambient: [] })
   expect(bankDef.rewards).toHaveLength(2)
   expect(bankDef.rewards[0].bonuses[0].val).toBe(3)
@@ -164,6 +169,7 @@ it('supports relative weights, era-fourth-state-remainder, disabled upgrades and
     }),
   )
   const relDef = rel.definition['core:creatureBank'].types.testBank
+
   expect(relDef.eraBankGuardSlots).toEqual([1, 3])
   expect(relDef.rewards[0].appearChance).toEqual({ min: 0, max: 25 })
   expect(relDef.rewards[1].appearChance).toEqual({ min: 25, max: 100 })
@@ -185,5 +191,6 @@ it('supports relative weights, era-fourth-state-remainder, disabled upgrades and
       resolveNativeUpgrades: () => [],
     }),
   )
+
   expect(rem.report.effectiveWeights).toEqual([30, 30, 30, 10])
 })

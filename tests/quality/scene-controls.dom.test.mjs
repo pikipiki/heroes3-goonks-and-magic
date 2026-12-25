@@ -32,14 +32,18 @@ const labels = [
   'Château',
   'Aide',
 ]
+
 const shown = (mode) => {
   controls.update({ mode })
+
   return labels.filter((label) => within(root).queryByText(label))
 }
 
 it('keeps only the map tools and the portrait hint on the map', () => {
   expect(shown('map')).toEqual(['Héros', 'Château', 'Aide'])
+
   Object.assign(rootSize, { width: 844, height: 390 })
+
   expect(shown('map')).toEqual(['Héros', 'Château'])
   expect(shown('battle')).toEqual([])
   expect(shown('fort')).toEqual([])
@@ -47,42 +51,66 @@ it('keeps only the map tools and the portrait hint on the map', () => {
 
 it('shows the title until the resources replace it', () => {
   expect(shown('town')).toEqual(['Titre'])
+
   controls.setResources(true)
+
   expect(shown('town')).toEqual([])
+
   controls.setResources(false)
   Object.assign(rootSize, { width: 844, height: 390 })
+
   expect(shown('town')).toEqual([])
   expect(shown('menu')).toEqual(['Titre'])
 })
 
 it('returns the native controls with each classic view', () => {
   controls.setResources(true)
+
   const native = ['Dézoomer', 'Zoomer']
+
   root.dataset.heroView = 'classic'
+
   expect(shown('hero')).toEqual(['Vue mobile'])
+
   root.dataset.heroView = 'mobile'
+
   expect(shown('hero')).toEqual([])
+
   root.dataset.marketView = 'classic'
+
   expect(shown('market')).toEqual([...native, 'Aide'])
+
   root.dataset.marketView = 'mobile'
+
   expect(shown('market')).toEqual([])
   expect(shown('hero-exchange')).toEqual(native)
+
   root.dataset.exchangeView = 'mobile'
+
   expect(shown('hero-exchange')).toEqual([])
   expect(shown('online-lobby')).toEqual([...native, 'Aide'])
+
   root.dataset.mobileOnline = ''
+
   expect(shown('online-lobby')).toEqual([])
 })
 
 it('keeps the hint out of redesigned dialogs and landscape', () => {
   controls.setResources(true)
+
   expect(shown('dialog')).toEqual(['Aide'])
+
   root.dataset.mobileTavern = ''
+
   expect(shown('dialog')).toEqual([])
+
   delete root.dataset.mobileTavern
   root.dataset.dialogPresentation = ''
+
   expect(shown('dialog')).toEqual([])
+
   delete root.dataset.dialogPresentation
   Object.assign(rootSize, { width: 844, height: 390 })
+
   expect(shown('dialog')).toEqual([])
 })

@@ -23,6 +23,7 @@ afterEach(() => {
 
 function writeTreeFile(root, rel, content) {
   const file = path.join(root, rel)
+
   nodeFs.mkdirSync(path.dirname(file), { recursive: true })
   nodeFs.writeFileSync(
     file,
@@ -37,6 +38,7 @@ it('covers import-era-resource-generation explicit args and default arg fallback
   const tmp = temporaryDirectory
   const srcDir = path.join(tmp, 'src-tum')
   const dstDir = path.join(tmp, 'dst-tum')
+
   writeTreeFile(
     tmp,
     'src-tum/Data/s/-1000 tum - Archer.erm',
@@ -77,10 +79,12 @@ it('covers import-era-resource-generation explicit args and default arg fallback
   vi.resetModules()
   process.argv = [originalArgv[0], 'import.mjs', srcDir, dstDir]
   await import('../../scripts/import-era-resource-generation.mjs')
+
   expect(logSpy).toHaveBeenCalledTimes(2)
 
   vi.resetModules()
   process.argv = [originalArgv[0], 'import.mjs']
+
   await expect(
     import('../../scripts/import-era-resource-generation.mjs'),
   ).rejects.toThrow()

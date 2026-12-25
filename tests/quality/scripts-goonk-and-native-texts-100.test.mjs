@@ -11,12 +11,15 @@ const originalCwd = process.cwd()
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 function makeFakeRgbaBuffer(width, height, boxes) {
   const data = Buffer.alloc(width * height * 4)
+
   for (const [left, top, right, bottom] of boxes) {
     for (let ypos = top; ypos <= bottom; ypos++) {
       for (let xpos = left; xpos <= right; xpos++) {
@@ -24,6 +27,7 @@ function makeFakeRgbaBuffer(width, height, boxes) {
       }
     }
   }
+
   return data
 }
 
@@ -35,6 +39,7 @@ afterEach(() => {
   vi.doUnmock('node:module')
   vi.doUnmock('../../scripts/era-bridge/resources.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -46,6 +51,7 @@ it('covers build-goonk-progression on fresh and pre-populated mod manifests', as
     tmp,
     'mod/wake-of-gods/Mods/mapObjects/content/sprites/mapObjects/zobj007.def',
   )
+
   nodeFs.mkdirSync(path.dirname(defSrc), { recursive: true })
   nodeFs.writeFileSync(defSrc, 'def-bytes')
   nodeFs.mkdirSync(path.join(tmp, 'mod/goonk/Content/config'), {
@@ -68,6 +74,7 @@ it('covers build-goonk-progression on fresh and pre-populated mod manifests', as
   const modJson = JSON.parse(
     nodeFs.readFileSync(path.join(tmp, 'mod/goonk/mod.json'), 'utf8'),
   )
+
   expect(modJson.objects).toContain('config/progression-objects.json')
   expect(modJson.french.translations).toContain(
     'translation/progression-french.json',
@@ -86,13 +93,18 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
     readEraArchive: () => ({
       extract: (name) => {
         if (name === 'CRTRAITS.TXT') return Buffer.from('cr', 'latin1')
+
         if (name === 'HCTRAITS.TXT')
           return Buffer.from('Knight\t1.5\nBad\tx\n', 'latin1')
+
         if (name === 'ARTRAITS.TXT')
           return Buffer.from('Sword\t100\nBad\tx\n', 'latin1')
+
         const cols = Array.from({ length: 35 }, () => '0')
+
         cols[0] = 'Fireball'
         cols[2] = '15'
+
         return Buffer.from(`${cols.join('\t')}\n`, 'latin1')
       },
     }),
@@ -104,16 +116,21 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
     default: {
       readdirSync: (dir) => {
         const text = String(dir)
+
         if (text.endsWith('config/creatures'))
           return ['castle.json', 'skip.txt']
+
         return ['spells.json', 'skip.txt']
       },
       readFileSync: (file) => {
         const text = String(file)
+
         if (text.endsWith('i18n-dictionary.json'))
           return JSON.stringify({ Chevalier: 'Knight' })
+
         if (text.endsWith('i18n-aliases.json'))
           return JSON.stringify({ Knight: 'Chevalier' })
+
         if (text.endsWith('h3-french.json')) {
           return JSON.stringify({
             'creatures.core.pikeman.name.singular': 'Piquier',
@@ -123,21 +140,26 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
             'spell.core.fireball.name': 'Boule de feu',
           })
         }
+
         if (text.endsWith('castle.json')) {
           return JSON.stringify({ pikeman: { index: 0 }, ghost: { index: 99 } })
         }
+
         if (text.endsWith('heroClasses.json')) {
           return JSON.stringify({ knight: { index: 0 }, missing: { index: 9 } })
         }
+
         if (text.endsWith('artifacts.json')) {
           return JSON.stringify({ sword: { index: 0 }, missing: { index: 9 } })
         }
+
         if (text.endsWith('spells.json')) {
           return JSON.stringify({
             fireball: { index: 0 },
             missing: { index: 9 },
           })
         }
+
         return Buffer.from('lod')
       },
       writeFileSync: (target, body) => writes.set(String(target), body),
@@ -145,6 +167,7 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
   }))
 
   await import('../../scripts/import-ui-native-texts.mjs')
+
   expect(logSpy).toHaveBeenCalled()
   expect([...writes.values()].some((val) => val.includes('Boule de feu'))).toBe(
     true,
@@ -166,6 +189,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
           [0, 0, 2, 2],
           [5, 5, 5, 5],
         ])
+
     const fakeSharp = () => ({
       ensureAlpha: () => ({
         raw: () => ({
@@ -176,6 +200,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
         }),
       }),
     })
+
     vi.resetModules()
     vi.doMock('node:module', () => ({
       createRequire: () => () => fakeSharp,
@@ -184,6 +209,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
       default: {
         readFileSync: (file) => {
           const text = String(file)
+
           if (text.endsWith('mobile-creature-focus.json')) {
             return JSON.stringify({
               'GOONK/UNIT1': {
@@ -193,6 +219,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
               },
             })
           }
+
           if (text.endsWith('creatures.json')) {
             return JSON.stringify({
               u1: { graphics: { animation: 'goonk/unit1' } },
@@ -200,6 +227,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
               u3: { graphics: { animation: 'core/skip' } },
             })
           }
+
           if (text.endsWith('unit1.json')) {
             return JSON.stringify({
               sequences: [
@@ -208,6 +236,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
               ],
             })
           }
+
           return JSON.stringify({
             sequences: [{ group: 2, frames: ['f2.png'] }],
           })
@@ -216,21 +245,26 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
       },
     }))
     process.argv = [originalArgv[0], asCli ? scriptPath : 'other.mjs']
+
     const mod = await import('../../scripts/build-goonk-preview-focus.mjs')
+
     return { mod, writes }
   }
 
   const { mod, writes } = await runFocus()
   const focus = await mod.buildGoonkPreviewFocus()
+
   expect(focus['GOONK/UNIT1'].origin).toEqual([10, 10])
   expect(focus['GOONK/UNIT2']).toBeDefined()
   expect(writes).toHaveLength(1)
 
   const emptyRun = await runFocus({ emptyImage: true })
+
   await expect(emptyRun.mod.buildGoonkPreviewFocus()).rejects.toThrow(
     /Missing creature body/,
   )
 
   await runFocus({ asCli: true })
+
   expect(logSpy).toHaveBeenCalled()
 })

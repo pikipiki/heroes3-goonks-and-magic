@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 function buildMinimalDef(pixelIndex, extraPadding = 0) {
   const header = Buffer.alloc(784)
+
   header.writeUInt32LE(1, 12)
   header[16 + 10 * 3] = 100
   header[16 + 10 * 3 + 1] = 150
@@ -14,16 +15,19 @@ function buildMinimalDef(pixelIndex, extraPadding = 0) {
   header[16 + 11 * 3 + 2] = 40
 
   const groupHeader = Buffer.alloc(16 + 17)
+
   groupHeader.writeUInt32LE(1, 4)
   groupHeader.write('f0.pcx', 16, 13, 'latin1')
   groupHeader.writeUInt32LE(784 + groupHeader.length, 29)
 
   const frameHead = Buffer.alloc(32)
+
   frameHead.writeUInt32LE(0, 4)
   frameHead.writeUInt32LE(2, 8)
   frameHead.writeUInt32LE(1, 12)
   frameHead.writeUInt32LE(2, 16)
   frameHead.writeUInt32LE(1, 20)
+
   return Buffer.concat([
     header,
     groupHeader,
@@ -35,13 +39,17 @@ function buildMinimalDef(pixelIndex, extraPadding = 0) {
 
 function buildLodArchive(entries) {
   const header = Buffer.alloc(92)
+
   header.write('LOD\0', 0, 'ascii')
   header.writeUInt32LE(entries.length, 8)
+
   const table = Buffer.alloc(entries.length * 32)
   let offset = 92 + table.length
   const bodies = []
+
   entries.forEach((entry, idx) => {
     const pos = idx * 32
+
     table.write(entry.name, pos, 16, 'ascii')
     table.writeUInt32LE(offset, pos + 16)
     table.writeUInt32LE(entry.bytes.length, pos + 20)
@@ -49,6 +57,7 @@ function buildLodArchive(entries) {
     bodies.push(entry.bytes)
     offset += entry.bytes.length
   })
+
   return Buffer.concat([header, table, ...bodies])
 }
 
@@ -62,6 +71,7 @@ function seedCoreAssets(tmpDir, defOrig8) {
     tmpDir,
     'work/game-data/homm3eng/home/web_user/.local/share/vcmi/Data',
   )
+
   nodeFs.mkdirSync(dataDir, { recursive: true })
   nodeFs.writeFileSync(
     path.join(dataDir, 'H3sprite.lod'),
@@ -159,17 +169,21 @@ function seedModOverlays(tmpDir, defOrig8) {
     factions: ['config/factions'],
   })
   writeJson(path.join(tmpDir, 'mod/tum-era/content/config/factions.json'), {})
+
   const tumSprites = path.join(tmpDir, 'mod/tum-era/content/sprites')
+
   nodeFs.mkdirSync(tumSprites, { recursive: true })
   nodeFs.writeFileSync(path.join(tumSprites, 'final8.def'), defOrig8)
   nodeFs.writeFileSync(
     path.join(tmpDir, 'mod/tum-era/content/misc.txt'),
     'ignored-path',
   )
+
   const lv8Data = path.join(
     tmpDir,
     'mod/wake-of-gods/Mods/level8Units/content/data',
   )
+
   nodeFs.mkdirSync(lv8Data, { recursive: true })
   nodeFs.writeFileSync(path.join(lv8Data, 'table.txt'), 'ok')
 }
@@ -183,6 +197,7 @@ describe('scripts/audit/creature-skins.mjs coverage', () => {
     vi.doUnmock('node:module')
     vi.restoreAllMocks()
     vi.resetModules()
+
     while (tempDirs.length > 0) {
       nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
     }
@@ -192,15 +207,20 @@ describe('scripts/audit/creature-skins.mjs coverage', () => {
     const tmpDir = nodeFs.mkdtempSync(
       path.join(nodeOs.tmpdir(), 'goonk-skins-'),
     )
+
     tempDirs.push(tmpDir)
+
     const defOrig8 = buildMinimalDef(11, 0)
+
     seedCoreAssets(tmpDir, defOrig8)
     seedModOverlays(tmpDir, defOrig8)
 
     vi.doMock('node:module', () => ({
       createRequire: () => () => ({ parse: (text) => JSON.parse(text) }),
     }))
+
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+
     process.chdir(tmpDir)
 
     await import('../../scripts/audit/creature-skins.mjs')
@@ -211,6 +231,7 @@ describe('scripts/audit/creature-skins.mjs coverage', () => {
         'utf8',
       ),
     )
+
     expect(report.families).toBe(2)
     expect(report.duplicates.some((dup) => dup.identicalAnimation)).toBe(true)
     expect(

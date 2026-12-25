@@ -11,12 +11,15 @@ const originalCwd = process.cwd()
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 function createSyntheticTumTree(root) {
   const json5Dir = path.join(root, 'work/browser-tests/node_modules/json5')
+
   nodeFs.mkdirSync(json5Dir, { recursive: true })
   nodeFs.writeFileSync(
     path.join(root, 'work/browser-tests/package.json'),
@@ -26,11 +29,14 @@ function createSyntheticTumTree(root) {
     path.join(json5Dir, 'index.js'),
     'module.exports = { parse: JSON.parse };\n',
   )
+
   const writeJson = (rel, data) => {
     const file = path.join(root, rel)
+
     nodeFs.mkdirSync(path.dirname(file), { recursive: true })
     nodeFs.writeFileSync(file, JSON.stringify(data))
   }
+
   writeJson('mod/third-upgrades/mod.json', { settings: {} })
   writeJson('mod/third-upgrades/content/config/artifacts/book.json', {
     a1: { graphics: { bonus: 'b.png' }, bonuses: [{ type: 'MORALE' }] },
@@ -63,6 +69,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/base-game.mjs')
   vi.doUnmock('../../scripts/copy-public-tree.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -72,6 +79,7 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
   const stderrSpy = vi
     .spyOn(process.stderr, 'write')
     .mockImplementation(() => true)
+
   const runCheck = async (execImpl) => {
     process.exitCode = undefined
     vi.resetModules()
@@ -80,31 +88,39 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
   }
 
   await runCheck(() => '')
+
   expect(process.exitCode).toBe(1)
 
   await runCheck((_cmd, args) => {
     if (args[0] === 'diff') return 'MIGRATION_TYPESCRIPT.md\0'
+
     return '| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |\n'
   })
+
   expect(process.exitCode).toBe(1)
 
   await runCheck((_cmd, args) => {
     if (args[0] === 'diff') {
       return 'MIGRATION_TYPESCRIPT.md\0docs/typescript-migration/lots/P01-09.md\0'
     }
+
     return '# Migration\n\n| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |\n'
   })
+
   expect(process.exitCode).toBe(1)
 
   await runCheck((_cmd, args) => {
     if (args[0] === 'diff') {
       return 'MIGRATION_TYPESCRIPT.md\0docs/typescript-migration/lots/P01-09.md\0'
     }
+
     if (args[1] === ':docs/typescript-migration/lots/P01-09.md') {
       return '# P01-09\n\nTests exécutés et prochaine action.'
     }
+
     return '| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |\n'
   })
+
   expect(process.exitCode).toBeUndefined()
   expect(stderrSpy).toHaveBeenCalledTimes(3)
 })
@@ -112,12 +128,15 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
 it('covers package-site and prepare-web in fresh and cached modes', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const tmp = makeTempDir('goonk-pack-web-')
+
   process.chdir(tmp)
 
   const execZip = vi.fn()
+
   vi.resetModules()
   vi.doMock('node:child_process', () => ({ execFileSync: execZip }))
   await import('../../scripts/package-site.mjs')
+
   expect(execZip).toHaveBeenCalledWith(
     'zip',
     [
@@ -131,12 +150,15 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
   expect(logSpy).toHaveBeenCalled()
 
   nodeFs.mkdirSync(path.join(tmp, 'outputs'), { recursive: true })
+
   const preparer = nodeFs.readFileSync(
     path.join(repoRoot, 'scripts/prepare-web.mjs'),
     'utf8',
   )
   const archive = preparer.match(/const archive='(outputs\/[^']+)'/)?.[1]
+
   expect(archive).toBeDefined()
+
   nodeFs.writeFileSync(path.join(tmp, archive), 'tar-bytes')
   nodeFs.mkdirSync(path.join(tmp, 'game-data'), { recursive: true })
   nodeFs.writeFileSync(path.join(tmp, 'game-data/manifest.json'), '{}')
@@ -157,6 +179,7 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
   })
   const unpackSpy = vi.fn()
   const copySpy = vi.fn()
+
   const runPrepare = async () => {
     vi.resetModules()
     vi.doMock('node:child_process', () => ({ execFileSync: execTar }))
@@ -170,31 +193,38 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
   }
 
   await runPrepare()
+
   expect(execTar).toHaveBeenCalledTimes(1)
   expect(unpackSpy).toHaveBeenCalledTimes(1)
   expect(copySpy).toHaveBeenCalledTimes(1)
 
   nodeFs.rmSync(path.join(tmp, 'game-data/manifest.json'))
   await runPrepare()
+
   expect(execTar).toHaveBeenCalledTimes(1)
   expect(unpackSpy).toHaveBeenCalledTimes(1)
 })
 
 it('covers normalize-tum library export and CLI entrypoint', async () => {
   const tmp = makeTempDir('goonk-norm-tum-')
+
   createSyntheticTumTree(tmp)
   process.chdir(tmp)
 
   vi.resetModules()
   process.argv = [originalArgv[0], 'other.mjs']
+
   const mod = await import('../../scripts/normalize-tum.mjs')
+
   mod.normalizeTum()
+
   const dragon = JSON.parse(
     nodeFs.readFileSync(
       path.join(tmp, 'mod/tum-era/content/config/red-bones-dragon.json'),
       'utf8',
     ),
   )
+
   expect(dragon.redBonesDragon.abilities.ab1.icon).toBeUndefined()
 
   createSyntheticTumTree(tmp)
@@ -209,15 +239,18 @@ it('covers normalize-tum library export and CLI entrypoint', async () => {
 
 it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conflict paths', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+
   vi.resetModules()
   vi.doMock('../../scripts/base-game.mjs', () => ({
     packBaseGame: () => ({ files: [{ size: 2097152 }, { size: 1048576 }] }),
   }))
   await import('../../scripts/pack-game-data.mjs')
+
   expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('2 fichiers'))
 
   const tmp = makeTempDir('goonk-hook-')
   const hooksDir = path.join(tmp, 'git-hooks')
+
   nodeFs.mkdirSync(path.join(tmp, '.githooks'), { recursive: true })
   nodeFs.writeFileSync(
     path.join(tmp, '.githooks/pre-commit'),
@@ -239,6 +272,7 @@ it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conf
     '#!/bin/sh\necho old\n',
   )
   await runInstall()
+
   expect(nodeFs.existsSync(path.join(hooksDir, 'pre-commit.before-ui'))).toBe(
     true,
   )
@@ -247,5 +281,6 @@ it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conf
     path.join(hooksDir, 'pre-commit'),
     '#!/bin/sh\necho new\n',
   )
+
   await expect(runInstall()).rejects.toThrow(/backup must be reviewed/)
 })

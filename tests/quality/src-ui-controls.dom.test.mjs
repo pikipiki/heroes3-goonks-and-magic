@@ -23,6 +23,7 @@ afterEach(async () => {
     })
     activeRoot = null
   }
+
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   document.body.innerHTML = ''
@@ -31,9 +32,11 @@ afterEach(async () => {
 async function show(element) {
   if (!activeRoot) {
     const host = document.createElement('div')
+
     document.body.append(host)
     activeRoot = createRoot(host)
   }
+
   await act(async () => {
     activeRoot.render(
       createElement(ThemeProvider, { theme: heroesTheme }, element),
@@ -42,6 +45,7 @@ async function show(element) {
 }
 
 const namedButton = (name) => screen.getByRole('button', { name })
+
 const direction = () =>
   screen.getByRole('listbox').closest('[data-ui-select-direction]').dataset
     .uiSelectDirection
@@ -54,8 +58,10 @@ it('evaluates heroesTheme style overrides, exposes heroesTokens and re-exports s
   expect(uiComponents.VerticalTabs).toBe(VerticalTabs)
   expect(uiComponents.SplitButton).toBe(SplitButton)
   expect(uiComponents.Select).toBe(UpwardSelect)
+
   for (const config of Object.values(heroesTheme.components)) {
     const overrides = config?.styleOverrides || {}
+
     for (const override of Object.values(overrides)) {
       if (typeof override === 'function') {
         expect(override({ theme: heroesTheme })).toBeTruthy()
@@ -71,6 +77,7 @@ it('renders VerticalTabs in vertical, horizontal and responsive orientations', a
     { key: 'custom-two', label: 'Second', disabled: true },
     { label: 'Third' },
   ]
+
   await show(
     createElement(VerticalTabs, {
       value: 'one',
@@ -81,20 +88,27 @@ it('renders VerticalTabs in vertical, horizontal and responsive orientations', a
       indicatorSide: 'right',
     }),
   )
+
   const sections = screen.getByRole('tablist', { name: 'Sections' })
+
   expect([...sections.closest('nav').classList]).toEqual(
     expect.arrayContaining(['ui-vertical-tabs', 'extra-tabs']),
   )
   expect(sections.getAttribute('aria-orientation')).toBe('vertical')
+
   const tabs = screen.getAllByRole('tab')
+
   expect(tabs.map((tab) => [tab.textContent, tab.disabled])).toEqual([
     ['First', false],
     ['Second', true],
     ['Third', false],
   ])
   expect(tabs[0].getAttribute('aria-controls')).toBe('panel-1')
+
   await reactPlayer().click(tabs[2])
+
   expect(handleChange).toHaveBeenCalledExactlyOnceWith(expect.anything(), 2)
+
   await show(
     createElement(VerticalTabs, {
       value: 0,
@@ -122,13 +136,16 @@ it('renders VerticalTabs in vertical, horizontal and responsive orientations', a
       label: 'Landscape',
     }),
   )
+
   const landscape = screen.getByRole('tablist', { name: 'Landscape' })
+
   expect(landscape.getAttribute('aria-orientation')).toBe('vertical')
 })
 
 it('renders SplitButton, triggers confirm, toggles menu and selects options', async () => {
   const onConfirm = vi.fn()
   const onSelect = vi.fn()
+
   await show(
     createElement(
       SplitButton,
@@ -146,10 +163,13 @@ it('renders SplitButton, triggers confirm, toggles menu and selects options', as
       'Confirm',
     ),
   )
+
   const user = reactPlayer()
   const toggleBtn = namedButton('Choose option')
+
   await user.click(namedButton('Confirm'))
   await user.click(toggleBtn)
+
   expect(onConfirm).toHaveBeenCalledTimes(1)
   expect(toggleBtn.getAttribute('aria-expanded')).toBe('true')
   expect(
@@ -160,17 +180,25 @@ it('renders SplitButton, triggers confirm, toggles menu and selects options', as
     ['Attack', null],
     ['Fallback', 'true'],
   ])
+
   await user.click(screen.getByRole('menuitem', { name: 'Attack' }))
+
   expect(onSelect).toHaveBeenCalledWith('atk', {
     value: 'atk',
     label: 'Attack',
   })
+
   await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   await user.click(toggleBtn)
+
   expect(toggleBtn.getAttribute('aria-expanded')).toBe('true')
+
   await user.keyboard('{Escape}')
+
   expect(toggleBtn.getAttribute('aria-expanded')).toBe('false')
+
   await show(createElement(SplitButton, {}, 'Empty'))
+
   expect(namedButton('Choose option').disabled).toBe(true)
 })
 
@@ -180,6 +208,7 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
   const refFn = vi.fn()
   const refObj = { current: null }
   const paperSlotFn = vi.fn(() => ({ 'data-custom': 'yes' }))
+
   Object.defineProperty(window, 'innerHeight', {
     value: 200,
     configurable: true,
@@ -201,8 +230,10 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
       createElement(MenuItem, { value: 'b' }, 'Beta'),
     ),
   )
+
   expect(refFn).toHaveBeenCalled()
   expect(paperSlotFn).toHaveBeenCalled()
+
   inReact(signalWindow, 'resize')
 
   await show(
@@ -218,12 +249,18 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
       createElement(MenuItem, { value: 'a' }, 'Alpha'),
     ),
   )
+
   expect(refObj.current).toBeTruthy()
+
   const user = reactPlayer()
+
   await user.click(screen.getByRole('combobox'))
+
   expect(onOpen).toHaveBeenCalledTimes(1)
   expect(direction()).toBe('up')
+
   await user.keyboard('{Escape}')
+
   expect(onClose).toHaveBeenCalledTimes(1)
 
   await show(
@@ -238,6 +275,7 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
       createElement(MenuItem, { value: 'a' }, 'Alpha'),
     ),
   )
+
   expect(direction()).toBe('down')
 })
 
@@ -246,7 +284,9 @@ it('flips UpwardSelect upward when below space is smaller than above and handles
     value: 300,
     configurable: true,
   })
+
   const refObj = { current: null }
+
   await show(
     createElement(
       UpwardSelect,
@@ -262,8 +302,11 @@ it('flips UpwardSelect upward when below space is smaller than above and handles
   )
   refObj.current.getBoundingClientRect = () => ({ top: 260, bottom: 290 })
   inReact(signalWindow, 'resize')
+
   expect(direction()).toBe('up')
+
   refObj.current.getBoundingClientRect = () => ({})
   inReact(signalWindow, 'resize')
+
   expect(refObj.current).toBeTruthy()
 })

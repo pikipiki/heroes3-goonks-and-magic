@@ -15,6 +15,7 @@ import { reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const namedButton = (area, name) => within(area).getByRole('button', { name })
+
 const component = (heading) =>
   screen
     .getByRole('heading', { name: heading })
@@ -23,6 +24,7 @@ const component = (heading) =>
 it('renders KingdomChrome, SearchFilterBar, ScenarioCard and HeroIdentityCard', async () => {
   const onQuery = vi.fn()
   const onSelect = vi.fn()
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(KingdomChrome, {
@@ -79,17 +81,21 @@ it('renders KingdomChrome, SearchFilterBar, ScenarioCard and HeroIdentityCard', 
       }),
     ]),
   )
+
   const user = reactPlayer()
   const search = screen.getByRole('textbox', { name: 'Search' })
+
   await user.tripleClick(search)
   await user.paste('dragon')
   await user.click(screen.getByRole('button', { name: /Realm/u }))
+
   expect(onQuery).toHaveBeenCalledExactlyOnceWith('dragon')
   expect(onSelect).toHaveBeenCalledExactlyOnceWith('map1')
 })
 
 it('handles PlayerSetup faction, team and control changes', async () => {
   const onChange = vi.fn()
+
   await renderInGameTheme(
     createElement(PlayerSetup, {
       players: [
@@ -123,7 +129,9 @@ it('handles PlayerSetup faction, team and control changes', async () => {
       onChange,
     }),
   )
+
   const user = reactPlayer()
+
   for (const [field, option] of [
     ['Faction · Red', 'Tower'],
     ['Team · Red', 'Team 2'],
@@ -132,6 +140,7 @@ it('handles PlayerSetup faction, team and control changes', async () => {
     await user.click(screen.getByRole('combobox', { name: field }))
     await user.click(screen.getByRole('option', { name: option }))
   }
+
   expect(onChange.mock.calls).toEqual([
     ['p1', { faction: 'tower' }],
     ['p1', { team: '2' }],
@@ -144,6 +153,7 @@ it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel mod
   const onUpgrade = vi.fn()
   const onTransfer = vi.fn()
   const onSplit = vi.fn()
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(ArmyGrid, {
@@ -188,10 +198,14 @@ it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel mod
       }),
     ]),
   )
+
   const user = reactPlayer()
   const army = component('Army')
+
   await user.click(namedButton(army, 'Pikeman · 1'))
+
   const [inventory] = screen.getAllByRole('group', { name: 'Inventory' })
+
   await user.click(namedButton(inventory, /Empty/u))
   await user.click(screen.getByRole('button', { name: 'Imp · 1' }))
   await user.click(screen.getByRole('button', { name: /Ring/u }))
@@ -199,12 +213,15 @@ it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel mod
     screen.getAllByRole('checkbox', { name: 'Split the troop' })[0],
   )
   await user.click(screen.getAllByRole('button', { name: 'Transfer' })[0])
+
   for (const answer of ['Back', 'Confirm']) {
     await user.click(namedButton(army, 'Upgrade all'))
     await user.click(namedButton(screen.getByRole('dialog'), answer))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
     expect(onUpgrade).toHaveBeenCalledTimes(answer === 'Confirm' ? 1 : 0)
   }
+
   expect(onSelect.mock.calls).toEqual([
     [0],
     [1],
@@ -234,7 +251,9 @@ it('renders read-only TransferPanel in army and inventory modes without onSelect
       }),
     ]),
   )
+
   const troops = screen.getAllByRole('button', { name: /^Empty · \d$/u })
+
   expect(troops.map((troop) => troop.disabled)).toEqual(Array(14).fill(true))
   expect(screen.getAllByRole('group', { name: 'Inventory' })).toHaveLength(2)
   expect(

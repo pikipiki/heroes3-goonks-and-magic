@@ -48,6 +48,7 @@ it('compiles sparse ERA bank guard slots and rejects invalid or inconsistent pat
       },
     ],
   }
+
   expect(() => compileEraBankGuardSlots(sparse)).toThrow(
     /UNSUPPORTED_GUARD_SLOTS|require/,
   )
@@ -74,6 +75,7 @@ it('compiles sparse ERA bank guard slots and rejects invalid or inconsistent pat
 
 it('resolves ERA bank guard layouts for custom placement, narrow and mixed guards', () => {
   const layouts = makeLayouts()
+
   expect(
     resolveEraBankGuardLayout(
       10,
@@ -81,6 +83,7 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
       { layouts },
     ),
   ).toBeUndefined()
+
   const custom = resolveEraBankGuardLayout(
     10,
     {
@@ -92,6 +95,7 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
     },
     { layouts },
   )
+
   expect(custom.layoutId).toBe('eraBank10OriginalLayout')
 
   const bank = {
@@ -104,6 +108,7 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
       },
     ],
   }
+
   expect(
     resolveEraBankGuardLayout(10, bank, {
       resolveCreature: () => undefined,
@@ -128,6 +133,7 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
       layouts,
     }),
   ).toBe('creatureBankNarrow')
+
   const mixed = resolveEraBankGuardLayout(10, bank, {
     resolveCreature: (num) => `core:c${num}`,
     byNative: new Map([
@@ -136,6 +142,7 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
     ]),
     layouts,
   })
+
   expect(mixed.layoutId).toBe('eraBank10MixedLayout')
   expect(mixed.layout.defenderUnits[0]).toBe(11)
 })
@@ -158,6 +165,7 @@ it('returns undefined when state layouts conflict across double-wide and narrow 
       },
     ],
   }
+
   expect(
     resolveEraBankGuardLayout(10, conflict, {
       resolveCreature: (num) => `core:c${num}`,
@@ -174,6 +182,7 @@ it('names the option that a mixed guard layout needs and did not receive', () =>
   const state = {
     guardians: { type: Array(7).fill(1), count: Array(7).fill(1) },
   }
+
   expect(() => resolveEraBankGuardLayout(10, { states: [] })).toThrow(
     'Missing layouts',
   )

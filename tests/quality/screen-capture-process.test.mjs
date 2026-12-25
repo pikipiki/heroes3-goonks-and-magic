@@ -56,15 +56,19 @@ it.each([closed, crashed, frozen])(
     vi.mocked(spawnSync)
       .mockImplementationOnce(() => {
         writeFileSync(join(destination, 'incomplete-batch.png'), '')
+
         return browserFailure
       })
       .mockImplementationOnce(() => {
         expect(readdirSync(destination)).toEqual(['previous-batch.png'])
+
         writeFileSync(join(destination, 'complete-batch.png'), '')
+
         return succeeded
       })
 
     capture()
+
     expect(console.warn).toHaveBeenCalledOnce()
     expect(process.stderr.write).toHaveBeenCalledExactlyOnceWith(
       browserFailure.stderr,
@@ -91,6 +95,7 @@ it.each([
   (results, attempts, message) => {
     for (const result of results)
       vi.mocked(spawnSync).mockReturnValueOnce(result)
+
     expect(capture).toThrow(message)
     expect(spawnSync).toHaveBeenCalledTimes(attempts)
   },

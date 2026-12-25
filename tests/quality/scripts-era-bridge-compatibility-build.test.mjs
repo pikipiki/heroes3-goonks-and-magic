@@ -104,11 +104,14 @@ function makeReport(overrides = {}) {
 it('renders compatibility markdown and inventory artifacts with and without adventure port', () => {
   const withAdventure = makeReport()
   const artifacts = inventoryArtifacts(withAdventure)
+
   expect(artifacts.has('outputs/era-compatibility/inventory.json')).toBe(true)
   expect(artifacts.get('outputs/era-compatibility/events.csv')).toContain(
     'scope ""quoted""',
   )
+
   const doc = artifacts.get('docs/era-compatibility.md')
+
   expect(doc).toContain('admission native du lot167 vérifiée')
   expect(doc).toContain('Missing\\|Bank')
   expect(doc).toContain('Scope Line')
@@ -124,6 +127,7 @@ it('renders compatibility markdown and inventory artifacts with and without adve
       banks: [{ sourceId: 1, name: 'Registered', nativeDefinitions: ['def1'] }],
     }),
   )
+
   expect(withoutAdventure).toContain('hors moteur')
   expect(withoutAdventure).toContain(
     'Toutes les banques de ce catalogue ont une définition enregistrée',

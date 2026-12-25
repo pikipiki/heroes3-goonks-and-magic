@@ -32,6 +32,7 @@ const base = {
 describe('G0 reconciliation', () => {
   it('rejects omission even when the new module already has full measurement', () => {
     const result = reconcileScope(base)
+
     expect(result.ok).toBe(false)
     expect(result.missingSelection).toEqual(['web/new.mjs'])
     expect(reconcileScope({ ...base, selected: [...base.tracked] }).ok).toBe(
@@ -45,6 +46,7 @@ describe('G0 reconciliation', () => {
       current: {},
       tracked: [...base.tracked, 'tests/new.test.mjs', 'scripts/tool.mjs'],
     })
+
     expect(result.absentRegistry).toEqual([
       { path: 'scripts/tool.mjs', hint: 'tool_or_evidence', selected: false },
       { path: 'tests/new.test.mjs', hint: 'test_or_fixture', selected: false },
@@ -57,6 +59,7 @@ describe('G0 reconciliation', () => {
       tracked: ['web/new.mjs', 'web/generated.mjs'],
       selected: ['web/new.mjs'],
     }
+
     expect(reconcileScope(renamed).staleRegistry).toEqual(['web/old.mjs'])
     expect(
       reconcileScope({
@@ -79,20 +82,25 @@ describe('G0 reconciliation', () => {
   })
   it('fails missing or partial coverage and isolates native proof without weakening Vitest', () => {
     const configured = { ...base, selected: [...base.tracked] }
+
     expect(
       reconcileScope({ ...configured, report: {} }).missingMeasurement,
     ).toEqual(base.tracked.slice().sort())
+
     const broken = { ...complete, branches: { total: 2, covered: 1, pct: 50 } }
+
     expect(
       reconcileScope({
         ...configured,
         report: { ...base.report, '/checkout/web/new.mjs': broken },
       }).incompleteMeasurement,
     ).toEqual([{ path: 'web/new.mjs', metric: 'branches' }])
+
     const native = reconcileScope({
       ...base,
       current: { 'web/new.mjs': { ...active, control: 'native' } },
     })
+
     expect(native.otherProof).toEqual([
       { path: 'web/new.mjs', control: 'native' },
     ])
@@ -103,16 +111,21 @@ describe('inventory inputs and role evidence', () => {
   it('rejects malformed or duplicate historical records', () => {
     const header = baseline.split('\n')[0]
     const row = baseline.split('\n')[1]
+
     expect(() => baselineEntries('invalid-header')).toThrow(
       /historical inventory/,
     )
+
     for (const index of [0, 1, 2, 3, 4, 5]) {
       const fields = row.split(',')
+
       fields[index] = ''
+
       expect(() => baselineEntries(`${header}\n${fields.join(',')}`)).toThrow(
         /inventory row/,
       )
     }
+
     expect(() => baselineEntries(`${header}\n${row},extra`)).toThrow(
       /inventory row/,
     )
@@ -143,6 +156,7 @@ describe('inventory inputs and role evidence', () => {
       selected: ['misc/plain.js'],
       report: undefined,
     })
+
     expect(result.absentRegistry).toEqual([
       { path: 'misc/item.spec.cjs', hint: 'test_or_fixture', selected: false },
       { path: 'misc/plain.js', hint: 'review', selected: true },
@@ -181,6 +195,7 @@ describe('registered roles and selection', () => {
     }
     const tracked = [...base.tracked, ...Object.keys(invalid).slice(1, 7)]
     const result = reconcileScope({ ...base, tracked, current: invalid })
+
     expect(result.invalidCurrent).toEqual(Object.keys(invalid).sort())
     expect(result.staleRegistry).toEqual([])
     expect(historical).toEqual(baselineEntries(baseline))
@@ -217,6 +232,7 @@ describe('registered roles and selection', () => {
       ],
       report: undefined,
     })
+
     expect(result.staleSelection).toEqual(['gone.mjs'])
     expect(result.selectedForReview).toEqual(['fixture.mjs'])
     expect(result.supplementalSelection).toEqual(['generated.mjs'])
@@ -248,6 +264,7 @@ describe('coverage summary validation', () => {
         '/checkout/web/new.mjs': { ...complete, lines },
       },
     })
+
     expect(result.incompleteMeasurement).toEqual([
       { path: 'web/new.mjs', metric: 'lines' },
     ])
@@ -260,10 +277,15 @@ describe('coverage summary validation', () => {
       ...base.report,
       'web/new.mjs': { ...complete, functions: empty, branches: empty },
     }
+
     delete report['/checkout/web/new.mjs']
+
     const configured = { ...base, selected: [...base.tracked], report }
+
     expect(reconcileScope(configured).ok).toBe(true)
+
     report['web/new.mjs'] = { ...report['web/new.mjs'], statements: empty }
+
     expect(reconcileScope(configured).incompleteMeasurement).toEqual([
       { path: 'web/new.mjs', metric: 'statements' },
     ])

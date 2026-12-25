@@ -28,6 +28,7 @@ describe('typed browser sources', () => {
 
   it('accepts a source whose served module is generated and measured', () => {
     const result = reconcileScope(typed)
+
     expect(result.ok).toBe(true)
     expect(result.supplementalSelection).toEqual(['web/new.mjs'])
     expect(result.otherProof).toEqual([{ path: source, control: 'emitted' }])
@@ -40,6 +41,7 @@ describe('typed browser sources', () => {
     ).toEqual([
       { path: source, hint: 'possible_active_source', selected: false },
     ])
+
     for (const current of [
       { ...typed.current, [source]: active },
       { [source]: typed.current[source], 'web/new.mjs': typed.current[source] },

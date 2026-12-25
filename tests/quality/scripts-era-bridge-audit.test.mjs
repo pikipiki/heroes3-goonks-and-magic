@@ -8,18 +8,22 @@ const temporaryDirs = []
 
 function makeTempDir() {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-audit-'))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 function buildArchive(name, text) {
   const data = Buffer.from(text, 'latin1')
   const header = Buffer.alloc(124)
+
   header.write('LOD\0', 0, 'latin1')
   header.writeUInt32LE(1, 8)
   header.write(name, 92, 16, 'latin1')
   header.writeUInt32LE(124, 108)
   header.writeUInt32LE(data.length, 112)
+
   return Buffer.concat([header, data])
 }
 
@@ -31,6 +35,7 @@ afterEach(() => {
 
 it('audits a synthetic TUM directory with ready and invalid creatures, ERM scripts and banks', () => {
   const dir = makeTempDir()
+
   nodeFs.mkdirSync(path.join(dir, 'Data/Creatures'), { recursive: true })
   nodeFs.mkdirSync(path.join(dir, 'Data/s'), { recursive: true })
   nodeFs.mkdirSync(path.join(dir, 'Data/artifacts'), { recursive: true })
@@ -40,6 +45,7 @@ it('audits a synthetic TUM directory with ready and invalid creatures, ERM scrip
     path.join(dir, 'mod.json'),
     JSON.stringify({ mod_version: '1.0' }),
   )
+
   const traitRow = [
     'Test',
     'Tests',
@@ -65,6 +71,7 @@ it('audits a synthetic TUM directory with ready and invalid creatures, ERM scrip
     1,
     2,
   ].join('\t')
+
   nodeFs.writeFileSync(
     path.join(dir, 'Data/AmeCre.pac'),
     buildArchive('Crtraits.txt', `h\n${traitRow}`),
@@ -88,6 +95,7 @@ it('audits a synthetic TUM directory with ready and invalid creatures, ERM scrip
   )
 
   const report = auditTum(dir)
+
   expect(report.counts.creatureRows).toBe(1)
   expect(report.counts.creatureConfigs).toBe(2)
   expect(report.counts.artifactConfigs).toBe(1)

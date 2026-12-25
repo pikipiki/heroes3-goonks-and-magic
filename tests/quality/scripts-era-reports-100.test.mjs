@@ -9,12 +9,15 @@ const originalCwd = process.cwd()
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 function writeTree(root, rel, content) {
   const file = path.join(root, rel)
+
   nodeFs.mkdirSync(path.dirname(file), { recursive: true })
   nodeFs.writeFileSync(
     file,
@@ -31,6 +34,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/era-bridge/artifacts/artifacts.mjs')
   vi.doUnmock('../../scripts/era-bridge/artifacts/original-retaliation157.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -51,6 +55,7 @@ it('covers report-priority-coverage guards, option compilation, and actor obliga
     'fortress',
     'conflux',
   ]
+
   for (const name of towns) {
     writeTree(tmp, `mod/tum-era/content/config/${name}.json`, {
       [`core:${name}`]: {
@@ -58,6 +63,7 @@ it('covers report-priority-coverage guards, option compilation, and actor obliga
       },
     })
   }
+
   writeTree(tmp, 'outputs/wog-priorities-0.4.145/.keep', '')
   writeTree(srcDir, 'Data/s/Third Upgrade Mod.erm', 'erm-source')
   writeTree(srcDir, 'Data/Creatures/300.cfg', 'UpgradesTo=301\n')
@@ -72,19 +78,24 @@ it('covers report-priority-coverage guards, option compilation, and actor obliga
 
   const runReport = async (args, blockCount = 4) => {
     vi.resetModules()
+
     const blocks = Array.from({ length: blockCount }, (unused, idx) => {
       void unused
+
       return idx === 0
         ? 'WOG_OPT_8TH_MONSTERS !!FU&y99=0:E; !!UN:T0/7/0/300; !!UN:T1/7/0/302;'
         : `block-${idx}`
     })
     let callNum = 0
+
     vi.doMock('../../scripts/era-bridge/erm-options.mjs', () => ({
       originalRosterOptionBlocks: () => blocks,
       compileRosterOptionBlock: (_blk, ctx) => {
         ctx.resolveTown(0)
         callNum += 1
+
         if (callNum === 1) throw new Error('blocked-option')
+
         return { executed: true }
       },
     }))
@@ -108,12 +119,14 @@ it('covers report-priority-coverage guards, option compilation, and actor obliga
   )
 
   await runReport([srcDir, reviewFile], 4)
+
   const out = JSON.parse(
     nodeFs.readFileSync(
       path.join(tmp, 'outputs/wog-priorities-0.4.145/remaining-source.json'),
       'utf8',
     ),
   )
+
   expect(out.priorities[5].sourceActors).toHaveLength(2)
 
   writeTree(tmp, 'review.json', { records: [] })
@@ -165,6 +178,7 @@ it('covers report-complete-source-scope with and without shield registry, 157/26
   const tmp = makeTempDir('goonk-scope-')
   const srcDir = path.join(tmp, 'tum-src')
   const outPath = path.join(tmp, 'out/scope.json')
+
   seedScopeWorkspace(tmp, srcDir)
   process.chdir(tmp)
 
@@ -173,6 +187,7 @@ it('covers report-complete-source-scope with and without shield registry, 157/26
       tmp,
       'mod/tum-era/content/config/era-original-retaliation-shield.json',
     )
+
     if (withShield) {
       writeTree(
         tmp,
@@ -201,6 +216,7 @@ it('covers report-complete-source-scope with and without shield registry, 157/26
         resolveArtifact(7)
         resolveArtifact(171)
         resolveArtifact(999)
+
         return { adapters: ['a'], diagnostics: [] }
       },
     }))
@@ -216,7 +232,9 @@ it('covers report-complete-source-scope with and without shield registry, 157/26
   }
 
   await runScope([srcDir, outPath], true)
+
   const first = JSON.parse(nodeFs.readFileSync(outPath, 'utf8'))
+
   expect(first.summary.activeArtifacts).toBe(2)
 
   writeTree(
@@ -232,7 +250,9 @@ it('covers report-complete-source-scope with and without shield registry, 157/26
   await runScope([srcDir, outPath], true)
 
   await runScope([srcDir, outPath], false)
+
   const second = JSON.parse(nodeFs.readFileSync(outPath, 'utf8'))
+
   expect(second.summary.activeArtifacts).toBe(1)
 
   nodeFs.rmSync(path.join(srcDir, 'Data/artifacts/157.cfg'))

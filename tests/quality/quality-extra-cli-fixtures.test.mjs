@@ -25,16 +25,19 @@ const guardSources = [
   'import-guard-paths.mjs',
 ].map((name) => guardDirectory + name)
 const verifier = quality + 'verify-coverage.mjs'
+
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 function put(root, path, bytes) {
   const target = join(root, path)
+
   mkdirSync(dirname(target), { recursive: true })
   writeFileSync(target, bytes)
 }
 
 function sourceRecord(root, projectPath) {
   const target = join(root, projectPath)
+
   return {
     projectPath,
     fixtureUrl: pathToFileURL(realpathSync(target)).href,
@@ -45,17 +48,21 @@ function sourceRecord(root, projectPath) {
 function withFixture(sourcePaths, run) {
   const directory = mkdtempSync(join(tmpdir(), 'quality-cli-fixture-'))
   const root = join(directory, 'repo')
+
   try {
     const files = sourcePaths.map((projectPath) => {
       put(root, projectPath, readFileSync(join(sourceRoot, projectPath)))
+
       return sourceRecord(root, projectPath)
     })
+
     mkdirSync(join(root, quality), { recursive: true })
     symlinkSync(
       join(sourceRoot, quality, 'node_modules'),
       join(root, quality, 'node_modules'),
       'dir',
     )
+
     return run({ root, files })
   } finally {
     rmSync(directory, { recursive: true, force: true })
@@ -64,43 +71,59 @@ function withFixture(sourcePaths, run) {
 
 function enableChildCoverage(env, { root, files }) {
   const configured = process.env.GOONK_CLI_V8_DIR
+
   if (!configured) return []
+
   const destination = resolve(configured)
+
   mkdirSync(destination, { recursive: true })
+
   const invocation = mkdtempSync(join(destination, 'invocation-'))
   const coverage = join(invocation, 'raw')
+
   mkdirSync(coverage)
+
   const snapshot = (file, snapshotPath) => {
     const bytes = readFileSync(fileURLToPath(file.fixtureUrl))
+
     expect(digest(bytes)).toBe(file.sha256)
+
     put(invocation, snapshotPath, bytes)
+
     return { ...file, snapshotPath }
   }
+
   const snapshots = files.map((file) =>
     snapshot(file, `sources/${file.projectPath}`),
   )
   const generated = join(root, quality, 'covered-modules.mjs')
   const ignored = []
+
   if (existsSync(generated)) {
     const { fixtureUrl, sha256 } = sourceRecord(
       root,
       quality + 'covered-modules.mjs',
     )
+
     ignored.push(
       snapshot({ fixtureUrl, sha256 }, 'ignored/covered-modules.mjs'),
     )
   }
+
   writeFileSync(
     join(invocation, 'source-map.json'),
     JSON.stringify({ version: 1, files: snapshots, ignored }, null, 2),
   )
   env.NODE_V8_COVERAGE = coverage
+
   return [...snapshots, ...ignored]
 }
 
 function execute(fixture, script, { args = [], input } = {}) {
   const env = { ...process.env }
+
   delete env.NODE_V8_COVERAGE
+
   const captured = enableChildCoverage(env, fixture)
   const result = spawnSync(
     process.execPath,
@@ -113,11 +136,14 @@ function execute(fixture, script, { args = [], input } = {}) {
       timeout: 15000,
     },
   )
+
   expect(result.error).toBeUndefined()
+
   for (const file of captured)
     expect(digest(readFileSync(fileURLToPath(file.fixtureUrl)))).toBe(
       file.sha256,
     )
+
   return result
 }
 
@@ -125,6 +151,7 @@ function inputEnvelope() {
   const source = 'src/fixture.mjs'
   const target = 'src/fixture.mts'
   const text = 'import { item } from "pkg"; export const result = item;'
+
   return {
     manifest: {
       tracked: [source],
@@ -155,6 +182,7 @@ test('isolated import guard child returns only the approved write fingerprint', 
       input: JSON.stringify(envelope),
     })
     const [candidate] = envelope.candidates
+
     expect(result.status, result.stderr).toBe(0)
     expect(result.stderr).toBe('')
     expect(JSON.parse(result.stdout)).toEqual({
@@ -169,6 +197,7 @@ test('isolated import guard child returns only the approved write fingerprint', 
 test('isolated import guard rejects extra or missing envelope keys without source leakage', () => {
   withFixture(guardSources, (fixture) => {
     const { manifest, candidates } = inputEnvelope()
+
     for (const envelope of [
       { manifest, candidates, marker: 'private fixture value' },
       { marker: 'private fixture value', candidates },
@@ -195,13 +224,16 @@ test('isolated import guard rejects a byte-bound violation and malformed encodin
 
 function reportFixture(fixture) {
   const path = 'src/fixture.mjs'
+
   put(fixture.root, path, 'export const fixtureValue = 1\n')
   put(
     fixture.root,
     quality + 'covered-modules.mjs',
     `export const coveredModules = ['${path}']\n`,
   )
+
   const key = realpathSync(join(fixture.root, path))
+
   return {
     [key]: {
       lines: { total: 1, covered: 1, pct: 100 },
@@ -216,14 +248,21 @@ test('verifier child accepts a genuinely empty functions and branches metric but
   withFixture([verifier], (fixture) => {
     const report = reportFixture(fixture)
     const defaultPath = quality + 'coverage/coverage-summary.json'
+
     put(fixture.root, defaultPath, JSON.stringify(report))
+
     const valid = execute(fixture, verifier)
+
     expect(valid.status, valid.stderr).toBe(0)
+
     for (const metric of ['lines', 'statements']) {
       const changed = structuredClone(report)
+
       Object.values(changed)[0][metric] = { total: 0, covered: 0, pct: 100 }
       put(fixture.root, defaultPath, JSON.stringify(changed))
+
       const invalid = execute(fixture, verifier)
+
       expect(invalid.status).toBe(1)
       expect(invalid.stderr).toContain(
         `Expected complete, nonempty ${metric} coverage`,
@@ -236,17 +275,21 @@ test('verifier child rejects absent and inconsistent metrics from an explicit re
   withFixture([verifier], (fixture) => {
     const report = reportFixture(fixture)
     const filename = 'fixture-report.json'
+
     for (const [metric, value] of [
       ['lines', undefined],
       ['branches', { total: 2, covered: 1, pct: 100 }],
       ['functions', { total: 1, covered: 1, pct: 99 }],
     ]) {
       const changed = structuredClone(report)
+
       Object.values(changed)[0][metric] = value
       put(fixture.root, filename, JSON.stringify(changed))
+
       const result = execute(fixture, verifier, {
         args: [join(fixture.root, filename)],
       })
+
       expect(result.status).toBe(1)
       expect(result.stderr).toContain(
         `Expected complete, nonempty ${metric} coverage`,

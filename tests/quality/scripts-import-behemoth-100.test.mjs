@@ -91,12 +91,14 @@ function seedBehemothTum(tumDir, opts) {
     { name: 'cprsmall.def', bytes: buildIndexedDef(241, 240, 'CPrS238X.pcx') },
     { name: 'twcrport.def', bytes: buildIndexedDef(241, 240, 'CPrL238X.pcx') },
   ])
+
   nodeFs.mkdirSync(path.join(tumDir, 'Data/Creatures'), { recursive: true })
   nodeFs.writeFileSync(path.join(tumDir, 'Data/AmeCre.pac'), pac)
   writeTextFile(
     path.join(tumDir, 'Data/Creatures/238.cfg'),
     opts.cfg ?? validBehemothCfg,
   )
+
   const suffixes = ['ATTK', 'DFND', 'KILL', 'MOVE', 'SHOT', 'WNCE']
   const defaultSnd = buildSndArchive(
     suffixes.map((sfx) => ({
@@ -104,6 +106,7 @@ function seedBehemothTum(tumDir, opts) {
       bytes: Buffer.from('RIFFdata'),
     })),
   )
+
   nodeFs.writeFileSync(
     path.join(tumDir, 'Data/AmeCre.snd'),
     opts.snd ?? defaultSnd,
@@ -116,17 +119,23 @@ function seedBehemothTum(tumDir, opts) {
 
 async function runBehemothImport(tempDirs, opts = {}, customArgv) {
   vi.resetModules()
+
   const base = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-beh-'))
+
   tempDirs.push(base)
+
   const projectDir = path.join(base, 'proj')
   const tumDir = path.join(base, 'tum')
   const outDir = path.join(base, 'out')
+
   if (!customArgv) {
     seedBehemothProject(projectDir)
     seedBehemothTum(tumDir, opts)
   }
+
   const writtenImages = []
   const fakeSharp = createNoopSharpMock(writtenImages)
+
   process.argv = customArgv ?? ['node', 'script', projectDir, tumDir, outDir]
   vi.doMock('node:module', () => ({
     createRequire: () => (modName) =>
@@ -134,6 +143,7 @@ async function runBehemothImport(tempDirs, opts = {}, customArgv) {
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
   await import('../../scripts/import-ancestral-behemoth.mjs')
+
   return outDir
 }
 
@@ -144,14 +154,17 @@ describe('scripts/import-ancestral-behemoth.mjs coverage', () => {
 
   afterEach(() => {
     process.argv = [...originalArgv]
+
     if (originalEnv === undefined) {
       delete process.env.TUM_NATIVE_DEATH_BLOW
     } else {
       process.env.TUM_NATIVE_DEATH_BLOW = originalEnv
     }
+
     vi.doUnmock('node:module')
     vi.restoreAllMocks()
     vi.resetModules()
+
     while (tempDirs.length > 0) {
       nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
     }
@@ -159,7 +172,9 @@ describe('scripts/import-ancestral-behemoth.mjs coverage', () => {
 
   it('generates quarantined Ancestral Behemoth candidate files', async () => {
     process.env.TUM_NATIVE_DEATH_BLOW = 'source-deathblow-crt-v1'
+
     const outDir = await runBehemothImport(tempDirs, {})
+
     expect(
       nodeFs.existsSync(path.join(outDir, 'death-blow-runtime-binding.json')),
     ).toBe(true)
@@ -172,6 +187,7 @@ describe('scripts/import-ancestral-behemoth.mjs coverage', () => {
 
   it('enforces usage, cfg, experience, SND archive and building cost guards', async () => {
     process.env.TUM_NATIVE_DEATH_BLOW = 'source-deathblow-crt-v1'
+
     await expect(
       runBehemothImport(tempDirs, {}, ['node', 'script']),
     ).rejects.toThrow(/Usage:/)
@@ -183,8 +199,11 @@ describe('scripts/import-ancestral-behemoth.mjs coverage', () => {
         xpBon: '238\tw\tS\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1',
       }),
     ).rejects.toThrow(/238 XP mapping incomplete/)
+
     const truncSnd = Buffer.alloc(4)
+
     truncSnd.writeUInt32LE(5, 0)
+
     await expect(
       runBehemothImport(tempDirs, { snd: truncSnd }),
     ).rejects.toThrow(/Truncated SND/)

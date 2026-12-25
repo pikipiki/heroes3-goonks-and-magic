@@ -16,7 +16,9 @@ const temporaryDirs = []
 
 function makeTempDir() {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-era-test-'))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
@@ -24,20 +26,27 @@ function buildArchive(entries) {
   const headerSize = 92 + entries.length * 32
   const buffers = []
   const dir = Buffer.alloc(headerSize)
+
   dir.write('LOD\0', 0, 'latin1')
   dir.writeUInt32LE(entries.length, 8)
+
   let offset = headerSize
+
   entries.forEach((entry, index) => {
     const pos = 92 + index * 32
+
     dir.write(entry.name, pos, 16, 'latin1')
+
     const raw = entry.raw ?? Buffer.from(entry.data)
     const payload = entry.compressed ? zlib.deflateSync(raw) : raw
+
     dir.writeUInt32LE(entry.offset ?? offset, pos + 16)
     dir.writeUInt32LE(entry.size ?? raw.length, pos + 20)
     dir.writeUInt32LE(entry.compressed ? payload.length : 0, pos + 28)
     buffers.push(entry.corrupt ?? payload)
     offset += (entry.corrupt ?? payload).length
   })
+
   return Buffer.concat([dir, ...buffers])
 }
 
@@ -54,15 +63,19 @@ it('reads uncompressed and compressed LOD/PAC archives and rejects malformed ent
       { name: 'zip.txt', data: 'compressed-body', compressed: true },
     ]),
   )
+
   expect(archive.names).toEqual(['plain.txt', 'zip.txt'])
   expect(archive.extract('PLAIN.TXT').toString()).toBe('hello')
   expect(archive.extract('zip.txt').toString()).toBe('compressed-body')
   expect(() => archive.extract('missing.txt')).toThrow(BridgeError)
 
   expect(() => readEraArchive(Buffer.from('NOPE'))).toThrow(/LOD\/PAC/)
+
   const badDir = Buffer.alloc(92)
+
   badDir.write('LOD\0', 0, 'latin1')
   badDir.writeUInt32LE(5, 8)
+
   expect(() => readEraArchive(badDir)).toThrow(/directory exceeds/)
   expect(() =>
     readEraArchive(buildArchive([{ name: '../bad', data: 'a' }])),
@@ -81,6 +94,7 @@ it('reads uncompressed and compressed LOD/PAC archives and rejects malformed ent
       },
     ]),
   )
+
   expect(() => badZip.extract('bad.zip')).toThrow(/Invalid compressed/)
 
   const wrongLen = readEraArchive(
@@ -88,6 +102,7 @@ it('reads uncompressed and compressed LOD/PAC archives and rejects malformed ent
       { name: 'len.txt', data: 'abc', size: 10, compressed: true },
     ]),
   )
+
   expect(() => wrongLen.extract('len.txt')).toThrow(/length differs/)
 })
 
@@ -143,6 +158,7 @@ it('parses creature stats and rejects invalid rows', () => {
     10,
   ].join('\t')
   const rows = readCreatureTable(`header\n${validRow}\n${invalidRow}`)
+
   expect(rows).toHaveLength(2)
   expect(creatureStats(rows[0]).hitPoints).toBe(10)
   expect(() => creatureStats(null)).toThrow(/Missing ERA creature/)
@@ -155,6 +171,7 @@ it('parses creature stats and rejects invalid rows', () => {
     '999999999999999999999999999',
     ...Array(20).fill(0),
   ].join('\t')
+
   expect(() => readCreatureTable(hugeRow)).toThrow(/exact range/)
 })
 
@@ -190,6 +207,7 @@ it('parses creature animations and computes source fingerprints', () => {
   const anims = readCreatureAnimationTable(
     `\uFEFFh1\nh2\n${animCols}\n${meleeCols}\n`,
   )
+
   expect(anims[0].graphics.missile.attackClimaxFrame).toBe(2)
   expect(anims[1].referenceName).toBe('')
   expect(() => readCreatureAnimationTable('h1\nh2\n')).toThrow(
@@ -204,6 +222,8 @@ it('parses creature animations and computes source fingerprints', () => {
 
   const dir = makeTempDir()
   const file = path.join(dir, 'sample.txt')
+
   nodeFs.writeFileSync(file, 'abc')
+
   expect(sourceFingerprint(file)).toHaveLength(64)
 })

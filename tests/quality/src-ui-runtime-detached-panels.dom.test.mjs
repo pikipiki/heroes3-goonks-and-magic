@@ -14,6 +14,7 @@ it('retains the rendered content of a panel until it returns', async () => {
   const owner = document.createElement('section')
   const panel = document.createElement('div')
   const save = createMaterialElement('button')
+
   renderMarkup(panel, '<p>Seats</p>')
   owner.append(panel, save)
   document.body.append(owner)
@@ -22,6 +23,7 @@ it('retains the rendered content of a panel until it returns', async () => {
   detachMaterialPanel(panel, owner)
   detachMaterialPanel(save, owner)
   await observersSettled()
+
   expect(isMaterialNodeAlive(panel.firstElementChild)).toBe(true)
   expect(panel.textContent).toBe('Seats')
 
@@ -29,6 +31,7 @@ it('retains the rendered content of a panel until it returns', async () => {
   await observersSettled()
   panel.remove()
   await observersSettled()
+
   expect(isMaterialNodeAlive(panel)).toBe(false)
   expect(panel.textContent).toBe('')
 })
@@ -36,15 +39,18 @@ it('retains the rendered content of a panel until it returns', async () => {
 it('releases a retained panel with its owner', async () => {
   const owner = document.createElement('section')
   const panel = document.createElement('div')
+
   renderMarkup(panel, '<p>Seats</p>')
   owner.append(panel)
   document.body.append(owner)
   detachMaterialPanel(panel, owner)
   await observersSettled()
+
   expect(panel.textContent).toBe('Seats')
 
   owner.remove()
   await observersSettled()
+
   expect(isMaterialNodeAlive(panel)).toBe(false)
   expect(panel.textContent).toBe('')
 })

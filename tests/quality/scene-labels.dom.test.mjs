@@ -11,6 +11,7 @@ beforeEach(() => {
     document.createElement('button'),
   )
   const overview = document.createElement('canvas')
+
   Object.assign(scene, { center, castle, townZoom, overview })
   scene.labels = createSceneLabels(scene)
 })
@@ -30,6 +31,7 @@ test.each([
     localeSession.language = chosen
     scene.labels.labelCenter({ mode: 'map', worldView })
     scene.labels.labelCenter({ mode: 'map', worldView })
+
     expect(scene.center.textContent).toBe(text)
     expect(scene.center.getAttribute('aria-label')).toBe(description)
     expect(scene.center.classList.contains('map-view-air-active')).toBe(
@@ -40,38 +42,54 @@ test.each([
 
 test('lets the player centre only on what exists', () => {
   const { center, castle, labels } = scene
+
   labels.update({ mode: 'map' })
+
   expect([center.disabled, castle.disabled]).toEqual([true, true])
+
   labels.update({ mode: 'map', heroName: 'Gem', towns: [{}] })
+
   expect([center.disabled, castle.disabled]).toEqual([false, false])
+
   labels.update({ mode: 'map', worldView: true, towns: [] })
+
   expect([center.disabled, castle.disabled]).toEqual([false, true])
 })
 
 test('makes the overview reachable on the map only', () => {
   const { overview, labels } = scene
+
   labels.update({ mode: 'map' })
+
   expect(overview.getAttribute('role')).toBe('group')
   expect(overview.tabIndex).toBe(0)
   expect(overview.getAttribute('aria-label')).toMatch(/^Vue d’ensemble/)
+
   labels.update({ mode: 'town' })
+
   expect(overview.hasAttribute('role')).toBe(false)
   expect(overview.hasAttribute('tabindex')).toBe(false)
   expect(overview.getAttribute('aria-label')).toBe('Town overview')
+
   labels.update({ mode: 'battle' })
+
   expect(overview.getAttribute('aria-label')).toBe('Town overview')
 })
 
 test('names the other zoom of the town', () => {
   scene.labels.labelTownZoom(true)
+
   expect(scene.townZoom.textContent).toBe('＋ Zoom in')
+
   scene.labels.labelTownZoom(false)
+
   expect(scene.townZoom.textContent).toBe('− Zoom out')
 })
 
 test('loads the styles of the same release', () => {
   document.head.replaceChildren()
   addReleaseStyles('https://example.test/web/mobile.mjs?v=12', ['one', 'two'])
+
   expect(
     [...document.head.children].map(({ rel, href }) => [rel, href]),
   ).toEqual([

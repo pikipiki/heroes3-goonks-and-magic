@@ -19,8 +19,10 @@ afterEach(() => {
 
 it('covers audit-ui-components happy path and all validation failure guards', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+
   const runAudit = async (patch = {}) => {
     const writes = []
+
     vi.resetModules()
     vi.doMock('../../docs/ui-audit/component-needs.mjs', () => ({
       components: patch.components || [
@@ -44,6 +46,7 @@ it('covers audit-ui-components happy path and all validation failure guards', as
       default: {
         readFileSync: (file) => {
           const text = String(file)
+
           if (text === 'docs/ui-audit/inventory.json') {
             return JSON.stringify({
               screens: [
@@ -56,22 +59,27 @@ it('covers audit-ui-components happy path and all validation failure guards', as
               ],
             })
           }
+
           if (text === 'src/ui/game/comp-a.jsx') {
             return (
               patch.compSource ?? 'export function CompA() { return <Box /> }'
             )
           }
+
           if (text.startsWith('src/ui/')) return 'export const ok = 1'
+
           return 'export function render() {\nconst node = document.createElement("div")\nreturn "<button>Go</button>"\n}\n'
         },
         writeFileSync: (target, body) => writes.push([String(target), body]),
       },
     }))
     await import('../../scripts/audit-ui-components.mjs')
+
     return writes
   }
 
   const output = await runAudit()
+
   expect(output).toHaveLength(2)
   expect(logSpy).toHaveBeenCalled()
 
@@ -106,12 +114,15 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
 
   const runLangAudit = async (sampleSource, asCli = false) => {
     process.exitCode = undefined
+
     const realRead = nodeFs.readFileSync.bind(nodeFs)
+
     vi.resetModules()
     vi.doMock('node:fs', () => ({
       default: {
         readdirSync: (dir) => {
           const text = String(dir)
+
           if (text.endsWith('/web')) {
             return [
               { name: 'sub', isDirectory: () => true },
@@ -119,22 +130,30 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
               { name: 'skip-data.mjs', isDirectory: () => false },
             ]
           }
+
           if (text.endsWith('/sub')) {
             return [{ name: 'nested.mjs', isDirectory: () => false }]
           }
+
           return []
         },
         readFileSync: (file, encoding) => {
           const text = String(file)
+
           if (text.endsWith('i18n-dictionary.json')) return '{}'
+
           if (text.endsWith('i18n-aliases.json')) return '{}'
+
           if (text.endsWith('sample.jsx')) return sampleSource
+
           if (text.endsWith('nested.mjs')) return 'export const ok = "ok"\n'
+
           return realRead(file, encoding)
         },
       },
     }))
     process.argv = [originalArgv[0], asCli ? scriptPath : 'other.mjs']
+
     return import('../../scripts/audit/ui-languages.mjs')
   }
 
@@ -151,19 +170,23 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
 
   const mod = await runLangAudit(richSource, false)
   const report = mod.auditUILanguages()
+
   expect(report.findings.some((item) => item.language === 'en')).toBe(true)
   expect(report.findings.some((item) => item.language === 'fr')).toBe(true)
 
   await runLangAudit(richSource, true)
+
   expect(process.exitCode).toBe(1)
 
   await runLangAudit('export const empty = `ok`\n', true)
+
   expect(process.exitCode).toBeUndefined()
   expect(logSpy).toHaveBeenCalled()
 })
 
 function readProfileFixture(file) {
   const text = String(file)
+
   if (text.endsWith('castle.json')) {
     return JSON.stringify({
       pikeman: {
@@ -184,6 +207,7 @@ function readProfileFixture(file) {
       'core:archer': { abilities: { a3: { type: 'SHOOTER' } } },
     })
   }
+
   if (text.endsWith('mod.json')) {
     return JSON.stringify(
       text.endsWith('mod/goonk/mod.json')
@@ -191,12 +215,14 @@ function readProfileFixture(file) {
         : {},
     )
   }
+
   if (text.endsWith('unit.json')) {
     return JSON.stringify({
       'core:pikeman': { abilities: { a1: { val: 2 } } },
       extra: {},
     })
   }
+
   if (text.endsWith('off.json')) {
     return JSON.stringify({
       bolt: {
@@ -208,6 +234,7 @@ function readProfileFixture(file) {
       bless: { index: 0, flags: {} },
     })
   }
+
   if (text.endsWith('gameConfig.json')) {
     return JSON.stringify({
       settings: {
@@ -223,6 +250,7 @@ function readProfileFixture(file) {
       },
     })
   }
+
   return Buffer.from('lod')
 }
 
@@ -235,17 +263,20 @@ async function runProfilesBuilder({
     'scripts/build-creature-combat-profiles.mjs',
   )
   const writes = []
+
   vi.resetModules()
   vi.doMock('../../scripts/era-bridge/resources.mjs', () => ({
     readEraArchive: () => ({
       extract: () => {
         const cols = Array.from({ length: 35 }, () => '0')
+
         cols[2] = '5'
         cols[11] = '10'
         cols[12] = '20'
         cols[13] = '30'
         cols[14] = '40'
         cols[15] = '50'
+
         return Buffer.from(`header\n${cols.join('\t')}\n`, 'latin1')
       },
     }),
@@ -254,12 +285,17 @@ async function runProfilesBuilder({
     default: {
       readdirSync: (dir) => {
         const text = String(dir)
+
         if (text.endsWith('config/creatures'))
           return ['castle.json', 'readme.txt']
+
         if (text.endsWith('config/spells')) return ['off.json', 'skip.txt']
+
         if (text.endsWith('content'))
           return missingResource ? [] : ['Creatures']
+
         if (text.endsWith('Creatures')) return ['unit.json']
+
         return ['content']
       },
       readFileSync: readProfileFixture,
@@ -267,7 +303,9 @@ async function runProfilesBuilder({
     },
   }))
   process.argv = [originalArgv[0], asCli ? scriptPath : 'other.mjs']
+
   const mod = await import('../../scripts/build-creature-combat-profiles.mjs')
+
   return { mod, writes }
 }
 
@@ -275,13 +313,16 @@ it('covers build-creature-combat-profiles merging, abilities, spells, missing re
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const { mod, writes } = await runProfilesBuilder()
   const stats = mod.buildCreatureCombatProfiles()
+
   expect(stats).toEqual({ creatures: 3, damageSpells: 1 })
   expect(writes[0][1]).toContain('creatureCombatProfiles')
 
   await runProfilesBuilder({ asCli: true })
+
   expect(logSpy).toHaveBeenCalled()
 
   const failing = await runProfilesBuilder({ missingResource: true })
+
   expect(() => failing.mod.buildCreatureCombatProfiles()).toThrow(
     /Missing resource/,
   )

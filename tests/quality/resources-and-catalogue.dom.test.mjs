@@ -20,9 +20,12 @@ afterEach(() => {
 
 it('writes gold in full and shortens the other large amounts', () => {
   localeSession.language = 'en'
+
   const bar = document.createElement('div')
+
   document.body.append(bar)
   renderResources(bar, [100_000, 0, 0, 0, 0, 99_999, 100_000])
+
   expect(
     screen.getAllByRole('listitem').map(({ textContent }) => textContent),
   ).toEqual(['100k', '0', '0', '0', '0', '99,999', '100\u202f000'])
@@ -33,15 +36,18 @@ it('writes gold in full and shortens the other large amounts', () => {
 
 it('reports a resource row removed by the page', () => {
   const bar = document.createElement('div')
+
   document.body.append(bar)
   renderResources(bar, amounts)
   screen.getAllByRole('listitem').at(-1).remove()
+
   expect(() => renderResources(bar, amounts)).toThrow(TypeError)
 })
 
 it('never looks for an icon outside the game files', () => {
   const resource = { icon: 'a/../secret.png', scope: '', baseline: false }
   const entries = [{ path: 'sprites/a/../secret.png', url: 'blob:secret' }]
+
   expect(resourceIconURL(resource, entries)).toBe('')
   expect(resourceIconURL({ ...resource, icon: '' }, entries)).toBe('')
 })
@@ -58,14 +64,18 @@ it('finds the icon of a mod written with Windows separators', () => {
       url: 'blob:ruby',
     },
   ]
+
   expect(resourceIconURL(resource, entries)).toBe('blob:ruby')
 })
 
 it('reports an unusable translation catalogue and keeps the original text', async () => {
   const report = vi.spyOn(console, 'error').mockImplementation(() => {})
+
   vi.stubGlobal('fetch', async () => Response.json({ Bois: 5 }))
   vi.resetModules()
+
   const { translate } = await import('../../web/i18n.mjs')
+
   expect(report).toHaveBeenCalledWith(
     'Translation catalogue unavailable',
     expect.objectContaining({

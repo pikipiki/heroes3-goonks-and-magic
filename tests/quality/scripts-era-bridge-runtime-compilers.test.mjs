@@ -36,6 +36,7 @@ it('validates reviewed sulfide source contracts and rejects altered configs', ()
     contract: SOURCE_SULFIDE_CONTRACT,
     resolveSpell: (num) => `core:spell${num}`,
   })
+
   expect(result.featurePolicy.creature).toBe('tum-era:eraCreature339')
   expect(result.source.regeneration.values).toEqual([...SULFIDE_REGENERATION])
 
@@ -68,6 +69,7 @@ it('compiles regeneration and rebirth runtime services', () => {
     'RegenerationHitPoints=50\nRegenerationChance=100\nLevel=5\n',
     { source: 'r.cfg', target: 'core:troll' },
   )
+
   expect(regen.policy.creatures['core:troll'].regeneration.hitPoints).toBe(50)
   expect(() => compileRegenerationService('')).toThrow(/qualified VCMI/)
   expect(() =>
@@ -89,6 +91,7 @@ it('compiles regeneration and rebirth runtime services', () => {
     'rebirth chance=0.2\nrebirth fraction=0.5\nrebirth sure=0\nLevel=6\n',
     { target: 'core:phoenix' },
   )
+
   expect(rebirth.policy.creatures['core:phoenix'].rebirth.chance).toBe(0.2)
   expect(() => compileRebirthService('bad line')).toThrow()
   expect(() =>
@@ -104,6 +107,7 @@ it('compiles imposed spells and daily resource runtime services', () => {
       resolveSpell: (num) => (num === 48 ? 'core:prayer' : undefined),
     },
   )
+
   expect(imposed.policy.creatures['core:angel'].imposedSpells).toEqual([
     { spell: 'core:prayer', mastery: 3 },
   ])
@@ -126,11 +130,14 @@ it('compiles imposed spells and daily resource runtime services', () => {
     'ResGen_Type=6\nResGen_Amount=500\nResGen_Tax=10\nLevel=7\n',
     { target: 'core:dragon', resolveResource: () => 'core:gold' },
   )
+
   expect(daily.policy.creatures['core:dragon'].dailyResources.amount).toBe(500)
+
   const dailyDefaults = compileDailyResourceService('ResGen_Type=6\n', {
     target: 'core:dragon',
     resolveResource: () => 'core:gold',
   })
+
   expect(
     dailyDefaults.policy.creatures['core:dragon'].dailyResources
       .goldPerCreature,

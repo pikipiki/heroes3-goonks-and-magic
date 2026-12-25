@@ -12,7 +12,9 @@ const savedEnv = {
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
@@ -26,6 +28,7 @@ function makeResponse() {
     },
     end(payload = '') {
       this.body = payload
+
       return this
     },
   }
@@ -33,10 +36,13 @@ function makeResponse() {
 
 async function mountPreviewServer(config) {
   const { engineEnv, portEnv, fakeDataFile, state, handlers } = config
+
   if (engineEnv) process.env.GOONK_ENGINE_DIR = engineEnv
   else delete process.env.GOONK_ENGINE_DIR
+
   if (portEnv) process.env.PORT = portEnv
   else delete process.env.PORT
+
   vi.resetModules()
   vi.doMock('node:fs', () => ({
     default: {
@@ -44,31 +50,40 @@ async function mountPreviewServer(config) {
       cpSync: vi.fn(),
       existsSync: (target) => {
         const text = String(target)
+
         if (text.endsWith('exchange-review.html')) return state.exchangeExists
+
         if (text.endsWith('/mod/goonk') && state.skipOneMod) return false
+
         if (text.endsWith('vcmiclient.wasm') && state.hideWasmCheck)
           return false
+
         if (
           text.includes('vcmi/data-ok.txt') ||
           text.includes('vcmi/legacy.txt')
         ) {
           return true
         }
+
         return nodeFs.existsSync(target)
       },
       statSync: (target) => {
         const text = String(target)
+
         if (
           text.includes('vcmi/data-ok.txt') ||
           text.includes('vcmi/legacy.txt')
         ) {
           return nodeFs.statSync(fakeDataFile)
         }
+
         return nodeFs.statSync(target)
       },
       readFileSync: (target, encoding) => {
         const text = String(target)
+
         if (text.endsWith('exchange-review.html')) return '<h1>Review</h1>'
+
         return nodeFs.readFileSync(target, encoding)
       },
       createReadStream: () => ({ pipe: vi.fn() }),
@@ -78,6 +93,7 @@ async function mountPreviewServer(config) {
     default: {
       createServer: (handler) => {
         handlers.push(handler)
+
         return { listen: (_port, _host, onListen) => onListen() }
       },
     },
@@ -100,12 +116,14 @@ afterEach(() => {
     if (val === undefined) delete process.env[key]
     else process.env[key] = val
   }
+
   vi.resetModules()
   vi.doUnmock('node:fs')
   vi.doUnmock('node:http')
   vi.doUnmock('../../scripts/assets.mjs')
   vi.doUnmock('../../scripts/page.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -120,10 +138,13 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
     .update(wasmBytes)
     .digest('hex')
     .slice(0, 16)
+
   nodeFs.writeFileSync(path.join(engineDir, 'vcmiclient.wasm'), wasmBytes)
   nodeFs.writeFileSync(path.join(engineDir, 'vcmiclient.js'), 'js-code')
   nodeFs.writeFileSync(path.join(engineDir, 'vcmiclient.bin'), 'raw-bin')
+
   const fakeDataFile = path.join(engineDir, 'fake-data.txt')
+
   nodeFs.writeFileSync(fakeDataFile, 'abcdefghij')
 
   const state = {
@@ -133,6 +154,7 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
     hideWasmCheck: false,
   }
   const handlers = []
+
   await mountPreviewServer({
     engineEnv: engineDir,
     portEnv: '9001',
@@ -140,17 +162,23 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
     state,
     handlers,
   })
+
   const call = (url, { method = 'GET', headers = {} } = {}) => {
     const res = makeResponse()
+
     handlers[0]({ url, method, headers }, res)
+
     return res
   }
 
   expect(call('/exchange-review').body).toBe('<h1>Review</h1>')
+
   state.exchangeExists = false
+
   expect(call('/exchange-review').statusCode).toBe(404)
 
   const home = call('/')
+
   expect(home.body).toContain(`vcmiclient.${wasmShort}.wasm`)
   expect(home.body).toContain('vcmiclient.data')
   expect(call('/game.html').statusCode).toBe(200)
@@ -173,7 +201,9 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
   expect(
     call('/assets/data/goodhash/data-ok.txt').headers['Cache-Control'],
   ).toContain('immutable')
+
   state.hashMatches = false
+
   expect(call('/assets/data/goodhash/data-ok.txt').statusCode).toBe(409)
   expect(
     call('/vcmiclient.js', { headers: { range: 'bytes=0-3' } }).statusCode,
@@ -189,9 +219,13 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
 it('covers preview server fallback engine hashing and default environment values', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const engineDir = makeTempDir('goonk-srv-fallback-')
+
   nodeFs.writeFileSync(path.join(engineDir, 'vcmiclient.wasm'), 'wasm-bytes')
+
   const fakeDataFile = path.join(engineDir, 'fake-data.txt')
+
   nodeFs.writeFileSync(fakeDataFile, 'abcdefghij')
+
   const state = {
     exchangeExists: false,
     hashMatches: true,
@@ -199,6 +233,7 @@ it('covers preview server fallback engine hashing and default environment values
     hideWasmCheck: true,
   }
   const handlers = []
+
   await mountPreviewServer({
     engineEnv: engineDir,
     portEnv: undefined,
@@ -206,11 +241,14 @@ it('covers preview server fallback engine hashing and default environment values
     state,
     handlers,
   })
+
   const fallbackRes = makeResponse()
+
   handlers[0](
     { url: '/asset-manifest.json', method: 'GET', headers: {} },
     fallbackRes,
   )
+
   expect(fallbackRes.statusCode).toBe(200)
 
   await mountPreviewServer({
@@ -220,5 +258,6 @@ it('covers preview server fallback engine hashing and default environment values
     state,
     handlers,
   })
+
   expect(logSpy).toHaveBeenCalled()
 })

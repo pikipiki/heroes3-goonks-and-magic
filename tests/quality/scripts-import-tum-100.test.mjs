@@ -12,13 +12,17 @@ import {
 
 function buildFormat1Data() {
   const rowOffsets = Buffer.alloc(4)
+
   rowOffsets.writeUInt32LE(4, 0)
+
   return Buffer.concat([rowOffsets, Buffer.from([255, 0, 10, 2, 0])])
 }
 
 function buildFormat2Data() {
   const rowOffsets = Buffer.alloc(2)
+
   rowOffsets.writeUInt16LE(2, 0)
+
   return Buffer.concat([
     rowOffsets,
     Buffer.from([(7 << 5) | 0, 10, (0 << 5) | 0]),
@@ -27,7 +31,9 @@ function buildFormat2Data() {
 
 function buildFormat3Data() {
   const rowOffsets = Buffer.alloc(2)
+
   rowOffsets.writeUInt16LE(2, 0)
+
   return Buffer.concat([
     rowOffsets,
     Buffer.from([(7 << 5) | 0, 10, (2 << 5) | 0]),
@@ -38,6 +44,7 @@ function seedTumWorkspace(baseDir, opts = {}) {
   const sourcesDir = opts.sourcesDir ?? path.join(baseDir, 'sources')
   const eraDir = path.join(sourcesDir, 'Third-Upgrade-Mod-Full')
   const vcmiDir = path.join(sourcesDir, 'third-upgrades/third-upgrades')
+
   writeJsonFile(path.join(vcmiDir, 'mod.json'), { version: '1.0.0' })
   writeJsonFile(
     path.join(vcmiDir, 'content/config/town-screen/necropolis/factions.json'),
@@ -58,6 +65,7 @@ function seedTumWorkspace(baseDir, opts = {}) {
     ),
     { bloodDragon: { abilities: {}, graphics: {} } },
   )
+
   const smallDef =
     opts.smallDef ??
     buildIndexedDef(225, 224, 'small.pcx', {
@@ -88,6 +96,7 @@ function seedTumWorkspace(baseDir, opts = {}) {
     { name: 'cprsmall.def', bytes: smallDef },
     { name: 'twcrport.def', bytes: largeDef },
   ]
+
   nodeFs.mkdirSync(path.join(eraDir, 'Data/Creatures'), { recursive: true })
   nodeFs.writeFileSync(
     path.join(eraDir, 'Data/AmeCre.pac'),
@@ -97,37 +106,49 @@ function seedTumWorkspace(baseDir, opts = {}) {
     path.join(eraDir, 'Data/Creatures/224.cfg'),
     'RegenerationHitPoints=50\nRegenerationChance=100\n',
   )
+
   return sourcesDir
 }
 
 async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
   vi.resetModules()
+
   const parent = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-tum-'))
+
   tempDirs.push(parent)
+
   const workDir = path.join(parent, 'repo')
+
   nodeFs.mkdirSync(workDir, { recursive: true })
+
   const sourcesDir = seedTumWorkspace(workDir, {
     ...opts,
     sourcesDir: useDefaultSources ? parent : undefined,
   })
+
   if (opts.preExistingTarget) {
     nodeFs.mkdirSync(path.join(workDir, 'mod/third-upgrades'), {
       recursive: true,
     })
   }
+
   const archivePath = path.join(
     sourcesDir,
     'Third-Upgrade-Mod-Full/Data/AmeCre.pac',
   )
+
   if (opts.archiveDirectory) {
     nodeFs.unlinkSync(archivePath)
     nodeFs.mkdirSync(archivePath)
   }
+
   if (opts.archiveTooLarge)
     nodeFs.truncateSync(archivePath, 256 * 1024 * 1024 + 1)
+
   const fakeSharp = () => ({
     png: () => ({ toBuffer: () => Buffer.from('PNG') }),
   })
+
   process.chdir(workDir)
   process.argv = useDefaultSources
     ? ['node', 'script']
@@ -137,11 +158,13 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
       modName === 'sharp' ? fakeSharp : { parse: (txt) => JSON.parse(txt) },
   }))
   vi.doMock('node:child_process', () => ({ execFileSync: () => 'deadbeef\n' }))
+
   if (!opts.checkRealDigest) {
     vi.doMock(
       '../../scripts/era-bridge/resources.mjs',
       async (importOriginal) => {
         const actual = await importOriginal()
+
         return {
           ...actual,
           readEraArchive(bytes, options) {
@@ -155,11 +178,13 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
       },
     )
   }
+
   vi.doMock('../../scripts/normalize-tum.mjs', () => ({
     normalizeTum: () => {},
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
   await import('../../scripts/import-tum.mjs')
+
   return workDir
 }
 
@@ -176,6 +201,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/era-bridge/resources.mjs')
   vi.restoreAllMocks()
   vi.resetModules()
+
   while (tempDirs.length > 0) {
     nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
   }
@@ -184,6 +210,7 @@ afterEach(() => {
 describe('scripts/import-tum.mjs coverage', () => {
   it('imports TUM across DEF formats 0, 1, 2 and 3', async () => {
     const dir1 = await runTumImport(tempDirs, {})
+
     expect(nodeFs.existsSync(path.join(dir1, 'TUM-UPSTREAM.json'))).toBe(true)
 
     const dir2 = await runTumImport(
@@ -208,6 +235,7 @@ describe('scripts/import-tum.mjs coverage', () => {
       },
       true,
     )
+
     expect(nodeFs.existsSync(path.join(dir2, 'mod/tum-era/mod.json'))).toBe(
       true,
     )

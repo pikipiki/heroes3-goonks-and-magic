@@ -17,14 +17,18 @@ const originalEnvAudio = process.env.GOONK_TEST_AUDIO
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 afterEach(() => {
   process.argv = originalArgv
+
   if (originalEnvAudio === undefined) delete process.env.GOONK_TEST_AUDIO
   else process.env.GOONK_TEST_AUDIO = originalEnvAudio
+
   delete globalThis.AudioNode
   delete globalThis.HTMLMediaElement
   vi.resetModules()
@@ -32,6 +36,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/era-bridge/campaigns/import-media.mjs')
   vi.doUnmock('../../scripts/era-bridge/campaigns/convert-movies.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -43,14 +48,17 @@ it('covers silenceTestAudio opt-out, idempotence, WebAudio gain muting and media
 
   process.env.GOONK_TEST_AUDIO = '1'
   await silenceTestAudio(page)
+
   expect(addInitScript).not.toHaveBeenCalled()
 
   delete process.env.GOONK_TEST_AUDIO
   await silenceTestAudio(page)
   await silenceTestAudio(page)
+
   expect(addInitScript).toHaveBeenCalledTimes(1)
 
   const initCallback = addInitScript.mock.calls[0][0]
+
   initCallback()
 
   const rawConnect = vi.fn(function connect(dest) {
@@ -62,15 +70,21 @@ it('covers silenceTestAudio opt-out, idempotence, WebAudio gain muting and media
     destination: { id: 'dest' },
     createGain: vi.fn(() => gainNode),
   }
+
   function FakeAudioNode() {}
+
   FakeAudioNode.prototype.connect = rawConnect
+
   function FakeMediaElement() {}
+
   FakeMediaElement.prototype.play = rawPlay
   globalThis.AudioNode = FakeAudioNode
   globalThis.HTMLMediaElement = FakeMediaElement
 
   initCallback()
+
   const sourceNode = { context: audioCtx }
+
   expect(
     FakeAudioNode.prototype.connect.call(sourceNode, audioCtx.destination),
   ).toBe(gainNode)
@@ -79,12 +93,15 @@ it('covers silenceTestAudio opt-out, idempotence, WebAudio gain muting and media
     FakeAudioNode.prototype.connect.call(sourceNode, audioCtx.destination),
   ).toBe(gainNode)
   expect(audioCtx.createGain).toHaveBeenCalledTimes(1)
+
   const otherTarget = { id: 'bus' }
+
   expect(FakeAudioNode.prototype.connect.call(sourceNode, otherTarget)).toBe(
     otherTarget,
   )
 
   const media = { muted: false }
+
   expect(FakeMediaElement.prototype.play.call(media)).toBe('playing')
   expect(media.muted).toBe(true)
 })
@@ -95,6 +112,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
   const imgBytes = Buffer.from('BM-fake-image')
   const imgHash = crypto.createHash('sha256').update(imgBytes).digest('hex')
   const imgRel = 'data/zvs/cmp.res/hero_01.bmp'
+
   nodeFs.mkdirSync(path.join(mediaDir, path.dirname(imgRel)), {
     recursive: true,
   })
@@ -102,6 +120,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
   nodeFs.writeFileSync(path.join(mediaDir, 'intro.webm'), 'webm-bytes')
 
   const manifestFile = path.join(mediaDir, 'manifest.json')
+
   const loadPublisher = async () => {
     vi.resetModules()
     vi.doMock('../../scripts/era-bridge/campaigns/import-media.mjs', () => ({
@@ -120,6 +139,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
         ],
       }),
     }))
+
     return import('../../scripts/publish-campaign-media.mjs')
   }
 
@@ -127,6 +147,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
     nodeFs.writeFileSync(manifestFile, JSON.stringify(data))
 
   const { publishCampaignMedia } = await loadPublisher()
+
   writeManifest({
     schemaVersion: 1,
     contract: 'source-campaign-media-v1',
@@ -140,11 +161,13 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
     ],
   })
   publishCampaignMedia(distDir)
+
   expect(
     nodeFs.existsSync(path.join(distDir, 'web/campaign-media/intro.webm')),
   ).toBe(true)
 
   writeManifest({ schemaVersion: 2, contract: 'source-campaign-media-v1' })
+
   expect(() => publishCampaignMedia(distDir)).toThrow(/Invalid campaign media/)
 
   writeManifest({
@@ -152,6 +175,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
     contract: 'source-campaign-media-v1',
     images: [{ path: '../escape.bmp', url: `campaign-media/${imgHash}.bmp` }],
   })
+
   expect(() => publishCampaignMedia(distDir)).toThrow(/Invalid campaign image/)
 
   writeManifest({
@@ -166,6 +190,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
       },
     ],
   })
+
   expect(() => publishCampaignMedia(distDir)).toThrow(/Changed original/)
 })
 
@@ -194,6 +219,7 @@ it('covers previewFocus, referenceScale and creature-preview-focus CLI validatio
       nativeCrops: [[2, 0, 10, 10, 40, 60, 20, 30]],
     },
   ])
+
   expect(Object.keys(result)).toEqual(['ADEF.DEF', 'CDEF.DEF'])
   expect(result['CDEF.DEF'].centers[2][1]).toBeNull()
   expect(referenceScale(result['CDEF.DEF'])).toBeGreaterThan(0)
@@ -222,6 +248,7 @@ it('covers creature-preview-focus CLI validation and JSON output', async () => {
     'scripts/audit/creature-preview-focus.mjs',
   )
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+
   const runCli = async (args) => {
     vi.resetModules()
     process.argv = [originalArgv[0], scriptPath, ...args]
@@ -241,6 +268,7 @@ it('covers creature-preview-focus CLI validation and JSON output', async () => {
     path.join(auditDir, 'part-0.json'),
     JSON.stringify({ complete: true, errors: [], issues: [], results: [] }),
   )
+
   await expect(runCli([auditDir, outputPath])).rejects.toThrow(
     /full animation catalog/,
   )
@@ -262,10 +290,12 @@ it('covers creature-preview-focus CLI validation and JSON output', async () => {
     }),
   )
   await runCli([auditDir, outputPath])
+
   expect(logSpy).toHaveBeenCalled()
   expect(nodeFs.existsSync(outputPath)).toBe(true)
 
   nodeFs.writeFileSync(path.join(auditDir, 'catalog-0.json'), 'null')
+
   await expect(runCli([auditDir, outputPath])).rejects.toThrow(
     /full animation catalog/,
   )

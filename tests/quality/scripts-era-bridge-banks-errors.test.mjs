@@ -195,6 +195,7 @@ it('rejects invalid guardians, upgrades, resources, creature rewards, spells and
       resolveNativeUpgrades: () => ['core:other'],
     },
   ]
+
   for (const opts of upgradeCases) {
     expect(() =>
       compileTumBank(

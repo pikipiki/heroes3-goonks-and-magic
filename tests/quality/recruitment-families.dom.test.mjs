@@ -22,6 +22,7 @@ afterEach(() => {
   localeSession.language = 'en'
   delete window.goonkCreaturePreviewRects
   resizeCallback = null
+
   if (originalStyleIterator) {
     CSSStyleDeclaration.prototype[Symbol.iterator] = originalStyleIterator
   } else {
@@ -37,6 +38,7 @@ function setupHall(openBuildings = vi.fn()) {
       }
     }
   }
+
   vi.stubGlobal(
     'ResizeObserver',
     class MockResizeObserver {
@@ -47,18 +49,26 @@ function setupHall(openBuildings = vi.fn()) {
       disconnect() {}
     },
   )
+
   const app = document.createElement('div')
+
   app.id = 'mobile-app'
   app.dataset.mode = 'fort'
   app.getBoundingClientRect = () => ({ width: 390, height: 844 })
+
   const panel = document.createElement('div')
+
   app.append(panel)
   document.body.append(app)
+
   const command = vi.fn()
+
   const prices = (unit, qty) =>
     `<span class="price">${(unit.cost?.[6] || 10) * qty}</span>`
+
   const stats = () =>
     '<dl><dt>Attack</dt><dd>5<span class="ui-stat-full"> full</span></dd><dt>Defense</dt><dd>4</dd><dt>Damage</dt><dd>2</dd><dt>Health</dt><dd>10</dd><dt>Speed</dt><dd>6</dd><dt>Attaque</dt><dd>5</dd></dl>'
+
   const hall = createRecruitmentHall({
     panel,
     command,
@@ -66,10 +76,12 @@ function setupHall(openBuildings = vi.fn()) {
     stats,
     openBuildings,
   })
+
   return { app, panel, command, hall, openBuildings }
 }
 
 const button = (panel, name) => within(panel).getByRole('button', { name })
+
 const rosterList = (panel) =>
   within(panel).getByLabelText('Creature evolution families')
 
@@ -137,6 +149,7 @@ function makeState(overrides = {}) {
 
 it('computes recruitmentFamilies fallback and recruitMaximum bounds', () => {
   expect(recruitmentFamilies({})).toEqual([])
+
   const fromRows = recruitmentFamilies({
     fortRows: [
       { level: 0, count: 4, id: 10, name: 'Imp' },
@@ -144,6 +157,7 @@ it('computes recruitmentFamilies fallback and recruitMaximum bounds', () => {
     ],
     recruits: [{ level: 0, id: 11, name: 'Familiar' }],
   })
+
   expect(fromRows[0].variants[0]).toMatchObject({
     id: 11,
     rank: 0,
@@ -159,111 +173,167 @@ it('computes recruitmentFamilies fallback and recruitMaximum bounds', () => {
 
 it('renders families, adjusts quantities, purchases, unlocks dwellings and handles double tap', async () => {
   simulateClock()
+
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
   const { panel, command, hall, openBuildings } = setupHall()
+
   hall.update(makeState())
+
   expect(
     within(panel)
       .getAllByText(/available$/u)
       .map((stock) => stock.textContent),
   ).toEqual(['5 available', '1 available'])
   expect(hall.canvases.length).toBe(3)
+
   await flushAsync(319)
+
   expect(command).not.toHaveBeenCalled()
+
   await flushAsync(1)
+
   expect(command).toHaveBeenCalledWith(60, 0, 1)
 
   const input = within(panel).getByRole('spinbutton', {
     name: 'Recruit quantity',
   })
+
   await user.click(button(panel, 'Increase quantity'))
+
   expect(input.value).toBe('2')
+
   await user.click(button(panel, 'Decrease quantity'))
+
   expect(input.value).toBe('1')
+
   await user.click(button(panel, 'Max'))
+
   expect(input.value).toBe('5')
+
   await user.clear(input)
+
   expect(button(panel, 'Recruit 1').disabled).toBe(false)
+
   await user.type(input, '3')
+
   expect(input.value).toBe('3')
   expect(button(panel, 'Recruit 3').disabled).toBe(false)
+
   await user.clear(input)
 
   const buy = button(panel, 'Recruit 1')
+
   await user.click(buy)
+
   expect(input.value).toBe('1')
   expect(command).toHaveBeenLastCalledWith(61, 0, 1, 1)
+
   const purchases = command.mock.calls.length
+
   expect(buy.textContent).toBe('Recruiting…')
   expect(buy.disabled).toBe(true)
+
   await user.click(buy)
+
   expect(command).toHaveBeenCalledTimes(purchases)
+
   hall.update(makeState({ armies: [{ slots: [{ id: 1, count: 2 }] }] }))
+
   expect(button(panel, 'Recruit 1')).toBe(buy)
 
   hall.focusUnit(2)
   await user.click(button(panel, /^How to unlock/u))
+
   expect(openBuildings).toHaveBeenCalledWith(30, 'Marksman', 2)
+
   hall.focusUnit(999)
+
   expect(within(panel).getByRole('heading', { name: 'Marksman' })).toBeTruthy()
 
   const archer = button(panel, 'Archer & <Bow>, form I, unlocked')
+
   await user.dblClick(archer)
+
   expect(command).toHaveBeenCalledWith(42, 1)
   expect(archer.getAttribute('aria-pressed')).toBe('true')
+
   hall.reset()
 })
 
 it('handles FR/EN button states, resize row heights, scroll preservation and missing units', () => {
   const { app, panel, hall } = setupHall(null)
+
   localeSession.language = 'fr'
   hall.update(makeState({ turn: false }))
+
   expect(button(panel, 'Disponible à ton tour').disabled).toBe(true)
 
   const list = rosterList(panel)
+
   Object.defineProperty(list, 'clientHeight', {
     value: 400,
     configurable: true,
   })
   list.firstElementChild.getBoundingClientRect = () => ({ height: 180 })
   resizeCallback?.()
+
   expect(list.dataset.visibleRows).toBe('2')
+
   app.getBoundingClientRect = () => ({ width: 844, height: 390 })
   list.scrollTop = 90
   reportScroll(list)
   resizeCallback?.()
+
   expect(list.dataset.visibleRows).toBe('1')
 
   hall.rememberScroll()
   hall.update(makeState({ armies: [{ slots: [{ id: 99 }] }] }))
+
   expect(button(panel, 'Garnison pleine').disabled).toBe(true)
+
   hall.update(makeState())
   hall.focusUnit(3)
+
   expect(button(panel, 'Stock épuisé').disabled).toBe(true)
+
   hall.update(makeState({ resources: [0, 0, 0, 0, 0, 0, 0] }))
   hall.focusUnit(1)
+
   expect(button(panel, 'Ressources insuffisantes').disabled).toBe(true)
+
   hall.focusUnit(2)
+
   expect(button(panel, 'Bâtiment requis').disabled).toBe(true)
+
   hall.reset()
 })
 
 it('handles EN button states, empty height/list resize guards and empty rosters', () => {
   const { panel, hall } = setupHall(null)
+
   localeSession.language = 'en'
   hall.update(makeState())
   hall.focusUnit(2)
+
   expect(button(panel, 'Dwelling required').disabled).toBe(true)
+
   hall.update(makeState({ turn: false }))
   hall.focusUnit(1)
+
   expect(button(panel, 'Available on your turn').disabled).toBe(true)
+
   hall.update(makeState({ armies: [{ slots: [{ id: 99 }] }] }))
+
   expect(button(panel, 'Garrison full').disabled).toBe(true)
+
   hall.update(makeState())
   hall.focusUnit(3)
+
   expect(button(panel, 'Sold out').disabled).toBe(true)
+
   hall.update(makeState({ resources: [0, 0, 0, 0, 0, 0, 0] }))
   hall.focusUnit(1)
+
   expect(button(panel, 'Not enough resources').disabled).toBe(true)
 
   hall.update(
@@ -279,7 +349,9 @@ it('handles EN button states, empty height/list resize guards and empty rosters'
       ],
     }),
   )
+
   const freshList = rosterList(panel)
+
   Object.defineProperty(freshList, 'clientHeight', {
     value: 0,
     configurable: true,

@@ -14,15 +14,20 @@ it('returns a present value and names a missing one', () => {
 
 it('finds the control around a click and ignores a target outside the page', async () => {
   const panel = document.createElement('section')
+
   panel.innerHTML =
     '<button data-choice><span>Attack</span></button><p>Help</p>'
   document.body.append(panel)
+
   const found = []
+
   const listen = (event) => found.push(closestTarget(event, '[data-choice]'))
+
   window.addEventListener('click', listen)
   await userEvent.click(screen.getByText('Attack'))
   await userEvent.click(screen.getByText('Help'))
   window.removeEventListener('click', listen)
+
   expect(found).toEqual([screen.getByRole('button'), null])
   expect(closestTarget({ target: window }, 'button')).toBeNull()
 })

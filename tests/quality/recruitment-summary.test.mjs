@@ -18,8 +18,10 @@ describe('recruitmentSummary', () => {
     expect(recruitmentSummary({})).toBe('Chargement du recrutement…');
     expect(recruitmentSummary({}, 'fr')).toBe('Chargement du recrutement…');
     expect(recruitmentSummary({recruitUnit: {cost: [1, 2]}}, 'en')).toBe('Loading recruitment…');
+
     vi.stubGlobal('window', {});
     localeSession.language = 'en';
+
     expect(recruitmentSummary({})).toBe('Loading recruitment…');
   });
 
@@ -29,6 +31,7 @@ describe('recruitmentSummary', () => {
       recruitMaximum: 3,
       recruitAmount: 2,
     }, 'fr');
+
     expect(fullFrench).toBe('Stock : 4 · Recrutables : 3 · Prix par unité : 1250 or · Total : 2500 or');
 
     const compactGrouped = recruitmentSummary({
@@ -36,6 +39,7 @@ describe('recruitmentSummary', () => {
       recruitMaximum: 2,
       recruitAmount: 2,
     }, 'fr', {compact: true});
+
     expect(compactGrouped).toBe('Total : 4 bois + 2 cristaux + 3 000 or');
 
     const freeUnit = recruitmentSummary({
@@ -43,6 +47,7 @@ describe('recruitmentSummary', () => {
       recruitMaximum: 2,
       recruitAmount: 1,
     }, 'en');
+
     expect(freeUnit).toBe('Available: 2 · Can recruit: 2 · Cost per unit: free · Total: free');
 
     const freeFrench = recruitmentSummary({
@@ -50,6 +55,7 @@ describe('recruitmentSummary', () => {
       recruitMaximum: 1,
       recruitAmount: 1,
     }, 'fr');
+
     expect(freeFrench).toBe('Stock : 1 · Recrutables : 1 · Prix par unité : gratuit · Total : gratuit');
 
     expect(recruitmentSummary({
@@ -96,6 +102,7 @@ describe('recruitmentSummary', () => {
 describe('recruitmentSummaryMarkup', () => {
   it('escapes loading fallback and renders resource icons, text fallbacks, free costs, and reasons', () => {
     localeSession.language = 'fr';
+
     expect(recruitmentSummaryMarkup({})).toBe('Chargement du recrutement…');
     expect(recruitmentSummaryMarkup({recruitUnit: {cost: [0]}}, 'en')).toBe('Loading recruitment…');
 
@@ -115,6 +122,7 @@ describe('recruitmentSummaryMarkup', () => {
         {key: 'aether', name: 'Aether', icon: 'aether.png'},
       ],
     }, 'en', [{path: 'sprites/aether.png', url: 'blob:aether'}]);
+
     expect(withIcons).toContain('data-total-resource="wood"');
     expect(withIcons).toContain('resource-wood.png');
     expect(withIcons).toContain('data-total-resource="mithril"');
@@ -124,11 +132,13 @@ describe('recruitmentSummaryMarkup', () => {
     expect(withIcons).not.toContain('recruit-unavailable');
 
     vi.stubGlobal('window', {goonkAssetURLs: []});
+
     const freeBlocked = recruitmentSummaryMarkup({
       recruitUnit: {count: 0, cost: freeCost},
       recruitMaximum: 0,
       recruitAmount: 0,
     }, 'fr');
+
     expect(freeBlocked).toContain('Gratuit');
     expect(freeBlocked).toContain('Stock épuisé.');
 
@@ -137,6 +147,7 @@ describe('recruitmentSummaryMarkup', () => {
       recruitMaximum: 2,
       recruitAmount: 0,
     }, 'en', []);
+
     expect(freeEnglish).toContain('Free');
     expect(freeEnglish).not.toContain('recruit-unavailable');
   });
@@ -147,12 +158,14 @@ describe('recruitmentSummaryMarkup', () => {
       resourceDescriptors: () => [{key: null, name: undefined, value: 1}],
       resourceIconURL: () => '',
     }));
+
     const module = await import('../../web/recruitment-summary.mjs');
     const html = module.recruitmentSummaryMarkup({
       recruitUnit: {count: 2, cost: goldOnlyCost},
       recruitMaximum: 2,
       recruitAmount: 1,
     }, 'en', []);
+
     expect(html).toContain('data-total-resource=""');
     expect(html).toContain('<span></span><span>1</span>');
   });

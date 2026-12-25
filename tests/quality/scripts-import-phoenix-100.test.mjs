@@ -46,6 +46,7 @@ function seedPhoenixTum(tumDir, opts) {
     { name: 'cprsmall.def', bytes: buildIndexedDef(255, 254, 'CPrS252X.pcx') },
     { name: 'twcrport.def', bytes: buildIndexedDef(255, 254, 'CPrL252X.pcx') },
   ])
+
   nodeFs.mkdirSync(path.join(tumDir, 'Data/Creatures'), { recursive: true })
   nodeFs.writeFileSync(path.join(tumDir, 'Data/AmeCre.pac'), pac)
   writeTextFile(
@@ -118,15 +119,20 @@ function seedPhoenixRepo(baseDir, opts) {
 
 async function runPhoenixImport(tempDirs, opts = {}, useDefaultTum = false) {
   vi.resetModules()
+
   const parent = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-phx-'))
+
   tempDirs.push(parent)
+
   const workDir = path.join(parent, 'repo')
   const tumDir = useDefaultTum
     ? path.join(parent, 'Third-Upgrade-Mod-Full')
     : path.join(workDir, 'tum')
+
   nodeFs.mkdirSync(workDir, { recursive: true })
   seedPhoenixTum(tumDir, opts)
   seedPhoenixRepo(workDir, opts)
+
   if (opts.existingExperience) {
     writeJsonFile(
       path.join(
@@ -136,8 +142,10 @@ async function runPhoenixImport(tempDirs, opts = {}, useDefaultTum = false) {
       { schemaVersion: 1, creatures: {} },
     )
   }
+
   const writtenImages = []
   const fakeSharp = createNoopSharpMock(writtenImages)
+
   process.chdir(workDir)
   process.argv = useDefaultTum ? ['node', 'script'] : ['node', 'script', tumDir]
   vi.doMock('node:module', () => ({
@@ -146,6 +154,7 @@ async function runPhoenixImport(tempDirs, opts = {}, useDefaultTum = false) {
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
   await import('../../scripts/import-divine-phoenix.mjs')
+
   return workDir
 }
 
@@ -160,6 +169,7 @@ describe('scripts/import-divine-phoenix.mjs coverage', () => {
     vi.doUnmock('node:module')
     vi.restoreAllMocks()
     vi.resetModules()
+
     while (tempDirs.length > 0) {
       nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
     }
@@ -167,6 +177,7 @@ describe('scripts/import-divine-phoenix.mjs coverage', () => {
 
   it('imports Divine Phoenix with explicit and default source paths', async () => {
     const firstDir = await runPhoenixImport(tempDirs, {})
+
     expect(
       nodeFs.existsSync(
         path.join(firstDir, 'mod/tum-era/content/config/divine-phoenix.json'),
@@ -185,6 +196,7 @@ describe('scripts/import-divine-phoenix.mjs coverage', () => {
       },
       true,
     )
+
     expect(
       nodeFs.existsSync(
         path.join(secondDir, 'mod/tum-era/content/config/conflux.json'),

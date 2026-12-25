@@ -33,26 +33,32 @@ function createAdibouSharpMock(writtenImages) {
       toBuffer: async () => Buffer.from(isCreate ? 'canvas' : 'tile'),
       toFile: async (dest) => writtenImages.push(dest),
     }
+
     return chain
   }
 }
 
 function makeSheetPixels(dims, empty) {
   const data = Buffer.alloc(dims.width * dims.height * 4)
+
   if (empty) {
     return data
   }
+
   const cellW = Math.floor(dims.width / dims.cols)
   const cellH = Math.floor(dims.height / dims.rows)
+
   for (let row = 0; row < dims.rows; row += 1) {
     for (let col = 0; col < dims.cols; col += 1) {
       const startX = col * cellW
       const startY = row * cellH
+
       for (let offY = 1; offY <= 2; offY += 1) {
         for (let offX = 1; offX <= 2; offX += 1) {
           data[((startY + offY) * dims.width + (startX + offX)) * 4 + 3] = 255
         }
       }
+
       if (row === 0 && col === 0 && cellW >= 8 && cellH >= 8) {
         data[
           ((startY + cellH - 1) * dims.width + (startX + cellW - 1)) * 4 + 3
@@ -60,19 +66,23 @@ function makeSheetPixels(dims, empty) {
       }
     }
   }
+
   return data
 }
 
 function cropBoxToJsonBuffer(dims, box, emptyMode) {
   const full = makeSheetPixels(dims, emptyMode)
   const out = Buffer.alloc(box.width * box.height * 4)
+
   for (let row = 0; row < box.height; row += 1) {
     for (let col = 0; col < box.width; col += 1) {
       const src = ((box.top + row) * dims.width + (box.left + col)) * 4
       const dst = (row * box.width + col) * 4
+
       full.copy(out, dst, src, src + 4)
     }
   }
+
   return Buffer.from(
     JSON.stringify({
       width: box.width,
@@ -94,6 +104,7 @@ function createAttacksSharpMock(writtenImages, emptyMode) {
       raw: () => chain,
       extract: (box) => {
         state.box = box
+
         return chain
       },
       resize: () => chain,
@@ -103,17 +114,21 @@ function createAttacksSharpMock(writtenImages, emptyMode) {
         if (opts?.resolveWithObject) {
           if (state.rawPayload) {
             const meta = JSON.parse(state.rawPayload.toString('utf8'))
+
             return {
               data: Buffer.from(meta.pixels),
               info: { width: meta.width, height: meta.height },
             }
           }
+
           const dims = attackSheetDims.get(state.sourceKey)
+
           return {
             data: makeSheetPixels(dims, emptyMode),
             info: { width: dims.width, height: dims.height },
           }
         }
+
         if (state.box) {
           return cropBoxToJsonBuffer(
             attackSheetDims.get(state.sourceKey),
@@ -121,12 +136,14 @@ function createAttacksSharpMock(writtenImages, emptyMode) {
             emptyMode,
           )
         }
+
         return Buffer.from('png')
       },
       toFile: async (dest) => {
         writtenImages.push(dest)
       },
     }
+
     return chain
   }
 }
@@ -184,6 +201,7 @@ function createAdibouSeedFiles() {
 
 async function runBuildGoonkAttacks({ hasMissile, emptyMode }) {
   vi.resetModules()
+
   const writtenFiles = new Map()
   const writtenImages = []
   const fakeSharp = createAttacksSharpMock(writtenImages, emptyMode)
@@ -205,6 +223,7 @@ async function runBuildGoonkAttacks({ hasMissile, emptyMode }) {
       { group: 20, frames: ['a'] },
     ],
   })
+
   vi.doMock('node:module', () => ({ createRequire: () => () => fakeSharp }))
   vi.doMock('node:fs', () => ({
     default: {
@@ -213,11 +232,13 @@ async function runBuildGoonkAttacks({ hasMissile, emptyMode }) {
         if (filePath === path.join(contentDir, 'config/creatures.json')) {
           return creaturesJson
         }
+
         if (
           filePath === path.join(contentDir, 'Sprites/goonk/fire-solar.json')
         ) {
           return solarJson
         }
+
         return realReadFileSync(filePath, encoding)
       },
       writeFileSync: (filePath, text) => {
@@ -227,6 +248,7 @@ async function runBuildGoonkAttacks({ hasMissile, emptyMode }) {
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
   await import('../../scripts/build-goonk-attacks.mjs')
+
   return { writtenFiles, writtenImages }
 }
 
@@ -271,6 +293,7 @@ describe('build-adibou and build-goonk-attacks coverage', () => {
     vi.doMock('../../scripts/build-adibou-dwelling.mjs', () => ({
       buildAdibouDwelling: dwellingSpy,
     }))
+
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
 
     await import('../../scripts/build-adibou.mjs')
@@ -278,6 +301,7 @@ describe('build-adibou and build-goonk-attacks coverage', () => {
     const creaturesOut = JSON.parse(
       writtenFiles.get(path.join(contentDir, 'config/creatures.json')),
     )
+
     expect(creaturesOut.adibou.upgrades).toEqual(['adibouRoyal'])
     expect(creaturesOut.adibouRoyal.abilities.royalHoot.type).toBe(
       'SPELL_AFTER_ATTACK',
@@ -294,14 +318,17 @@ describe('build-adibou and build-goonk-attacks coverage', () => {
       hasMissile: true,
       emptyMode: false,
     })
+
     expect(withMissile.writtenImages.length).toBeGreaterThan(200)
     expect(
       JSON.parse(withMissile.writtenFiles.get(solarPath)).sequences[2].frames,
     ).toHaveLength(5)
+
     const withoutMissile = await runBuildGoonkAttacks({
       hasMissile: false,
       emptyMode: false,
     })
+
     expect(withoutMissile.writtenFiles.has(solarPath)).toBe(true)
     await expect(
       runBuildGoonkAttacks({ hasMissile: true, emptyMode: true }),

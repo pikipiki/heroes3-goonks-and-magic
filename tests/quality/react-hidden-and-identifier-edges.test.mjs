@@ -19,6 +19,7 @@ function check(rule, source, messageId, count) {
     },
     { filename: 'probe.jsx' },
   )
+
   expect(diagnostics).toEqual(
     Array.from({ length: count }, () =>
       expect.objectContaining({ ruleId, messageId }),

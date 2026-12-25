@@ -9,11 +9,13 @@ function makeFakeSharpForPack() {
   const width = 16
   const height = 600
   const sheet = Buffer.alloc(width * height * 4)
+
   for (let col = 0; col < 4; col++) {
     sheet[(10 * width + col * 4 + 1) * 4 + 3] = 255
     sheet[(500 * width + col * 4 + 1) * 4 + 3] = 255
     sheet[(560 * width + col * 4 + 1) * 4 + 3] = 255
   }
+
   const chain = {
     ensureAlpha: () => chain,
     raw: () => chain,
@@ -30,15 +32,19 @@ function makeFakeSharpForPack() {
         ? { data: sheet, info: { width, height } }
         : Buffer.from('img'),
   }
+
   return () => chain
 }
 
 function makeFakeSharpForAdibou() {
   const rawBuffer = (width, height) => {
     const data = Buffer.alloc(width * height * 4)
+
     data[(Math.floor(height / 2) * width + Math.floor(width / 2)) * 4 + 3] = 255
+
     return data
   }
+
   return (input) => {
     const state = {
       width: input?.create?.width || 112,
@@ -57,11 +63,14 @@ function makeFakeSharpForAdibou() {
           const is2x = Buffer.isBuffer(input) && input.length === 2
           const width = is2x ? 224 : 112
           const height = is2x ? 274 : 137
+
           return { data: rawBuffer(width, height), info: { width, height } }
         }
+
         return state.width === 224 ? Buffer.from([1, 2]) : Buffer.from([1])
       },
     }
+
     return chain
   }
 }
@@ -77,6 +86,7 @@ afterEach(() => {
 it('covers pack-goonk-hd-portraits with and without optional solar portrait', async () => {
   const runPack = async (hasSolar) => {
     const writes = []
+
     vi.resetModules()
     vi.doMock('node:module', () => ({
       createRequire: () => () => makeFakeSharpForPack(),
@@ -88,19 +98,25 @@ it('covers pack-goonk-hd-portraits with and without optional solar portrait', as
       },
     }))
     await import('../../scripts/pack-goonk-hd-portraits.mjs')
+
     return writes
   }
 
   const withSolar = await runPack(true)
+
   expect(withSolar[0][1]).toContain('maillemaillesolar')
+
   const withoutSolar = await runPack(false)
+
   expect(withoutSolar[0][1]).not.toContain('maillemaillesolar')
 })
 
 it('covers build-adibou-dwelling export and CLI entrypoint without touching disk', async () => {
   const scriptPath = path.resolve(repoRoot, 'scripts/build-adibou-dwelling.mjs')
+
   const runAdibou = async (asCli) => {
     const writes = []
+
     vi.resetModules()
     vi.doMock('node:module', () => ({
       createRequire: () => () => makeFakeSharpForAdibou(),
@@ -118,12 +134,14 @@ it('covers build-adibou-dwelling export and CLI entrypoint without touching disk
               },
             })
           }
+
           return JSON.stringify({})
         },
         writeFileSync: (target, body) => writes.push([String(target), body]),
       },
     }))
     process.argv = [originalArgv[0], asCli ? scriptPath : 'other.mjs']
+
     return {
       mod: await import('../../scripts/build-adibou-dwelling.mjs'),
       writes,
@@ -131,10 +149,13 @@ it('covers build-adibou-dwelling export and CLI entrypoint without touching disk
   }
 
   const { mod, writes } = await runAdibou(false)
+
   await mod.buildAdibouDwelling()
+
   expect(writes.some(([target]) => target.endsWith('french.json'))).toBe(true)
 
   const cliRun = await runAdibou(true)
+
   expect(
     cliRun.writes.some(([target]) => target.endsWith('faction.json')),
   ).toBe(true)

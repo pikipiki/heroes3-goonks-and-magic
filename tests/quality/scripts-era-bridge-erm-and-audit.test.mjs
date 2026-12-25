@@ -20,16 +20,20 @@ function makeBaselineTown() {
 
 function makeAllTowns() {
   const towns = {}
+
   for (let idx = 0; idx < 9; idx++) {
     towns[`core:t${idx}`] = makeBaselineTown()
   }
+
   return towns
 }
 
 it('compiles declarative ERM definitions and rejects cycles, duplicates and invalid targets', () => {
   const resolveCreature = (num) =>
     ({ 1: 'core:a', 2: 'core:b', 3: 'core:c' })[num]
+
   const resolveTown = (num) => (num === 0 ? 'core:castle' : undefined)
+
   const compiled = compileErmDefinitions(
     [
       'ZVSE2',
@@ -49,6 +53,7 @@ it('compiles declarative ERM definitions and rejects cycles, duplicates and inva
       baselineTowns: { 'core:castle': makeBaselineTown() },
     },
   )
+
   expect(compiled.creatures['core:a'].upgrades).toEqual(['core:b'])
   expect(compiled.factions['core:castle'].town.creatures[0][1]).toBe('core:b')
 
@@ -119,15 +124,19 @@ it('compiles strict roster option blocks for 4th upgrades and 8th monsters', () 
   const blocks = originalRosterOptionBlocks(
     `${lines4th(-1)}\n\n${lines8th(10)}`,
   )
+
   expect(blocks).toHaveLength(2)
 
   const resolveTown = (num) => `core:t${num}`
+
   const resolveCreature = (num) => (num === 10 ? 'wog:eighth' : undefined)
+
   const skipped = compileRosterOptionBlock(lines4th(-1), {
     options: { WOG_OPT_4TH_UPGRADES: true },
     resolveTown,
     baselineTowns: makeAllTowns(),
   })
+
   expect(skipped.executed).toBe(false)
 
   const removed4th = compileRosterOptionBlock(lines4th(-1), {
@@ -135,17 +144,21 @@ it('compiles strict roster option blocks for 4th upgrades and 8th monsters', () 
     resolveTown,
     baselineTowns: makeAllTowns(),
   })
+
   expect(removed4th.factions['core:t0'].town.creatures[6]).toHaveLength(3)
 
   const sevenTiers = makeAllTowns()
+
   for (const key of Object.keys(sevenTiers))
     sevenTiers[key] = sevenTiers[key].slice(0, 7)
+
   const added8th = compileRosterOptionBlock(lines8th(10), {
     options: { WOG_OPT_8TH_MONSTERS: true },
     resolveTown,
     resolveCreature,
     baselineTowns: sevenTiers,
   })
+
   expect(added8th.factions['core:t0'].town.creatures[7]).toEqual(['wog:eighth'])
 
   const removed8th = compileRosterOptionBlock(lines8th(-1), {
@@ -153,12 +166,15 @@ it('compiles strict roster option blocks for 4th upgrades and 8th monsters', () 
     resolveTown,
     baselineTowns: makeAllTowns(),
   })
+
   expect(removed8th.factions['core:t0'].town.creatures).toHaveLength(7)
 })
 
 it('rejects malformed or incomplete roster option blocks', () => {
   const resolveTown = (num) => `core:t${num}`
+
   const resolveCreature = (num) => (num === 10 ? 'wog:eighth' : undefined)
+
   expect(() => compileRosterOptionBlock('!!HE-1:N;')).toThrow(
     /initialization blocks/,
   )
@@ -209,9 +225,13 @@ it('rejects malformed or incomplete roster option blocks', () => {
 
 it('rejects roster shape drift and unresolved creatures in option blocks', () => {
   const resolveTown = (num) => `core:t${num}`
+
   const resolveCreature = (num) => (num === 10 ? 'wog:eighth' : undefined)
+
   const extraTier = makeAllTowns()
+
   extraTier['core:t0'].push(['extra'])
+
   expect(() =>
     compileRosterOptionBlock(lines8th(-1), {
       options: { WOG_OPT_8TH_MONSTERS: true },
@@ -221,7 +241,9 @@ it('rejects roster shape drift and unresolved creatures in option blocks', () =>
   ).toThrow(/additional tiers/)
 
   const shortVariants = makeAllTowns()
+
   shortVariants['core:t0'][6] = ['a', 'b']
+
   expect(() =>
     compileRosterOptionBlock(lines4th(-1), {
       options: { WOG_OPT_4TH_UPGRADES: false },
@@ -240,7 +262,9 @@ it('rejects roster shape drift and unresolved creatures in option blocks', () =>
   ).toThrow(/Unclosed source creature/)
 
   const sparse = makeAllTowns()
+
   sparse['core:t0'] = makeBaselineTown().slice(0, 5)
+
   expect(() =>
     compileRosterOptionBlock(lines8th(10), {
       options: { WOG_OPT_8TH_MONSTERS: true },

@@ -12,7 +12,9 @@ function makeTempDir() {
   const dir = nodeFs.mkdtempSync(
     path.join(nodeOs.tmpdir(), 'goonk-transport-test-'),
   )
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
@@ -30,6 +32,7 @@ it('verifies direct, split, packed and >16-descriptor asset transports and detec
   const dir = makeTempDir()
   const directBytes = Buffer.from('direct-data')
   const directHash = sha256(directBytes)
+
   nodeFs.writeFileSync(path.join(dir, 'direct.bin'), directBytes)
 
   const packBytes = Buffer.concat([
@@ -38,14 +41,17 @@ it('verifies direct, split, packed and >16-descriptor asset transports and detec
   ])
   const partAHash = sha256(Buffer.from('part-a'))
   const partBHash = sha256(Buffer.from('part-b'))
+
   nodeFs.writeFileSync(path.join(dir, 'pack.bin'), packBytes)
   nodeFs.writeFileSync(path.join(dir, 'part-a.bin'), Buffer.from('part-a'))
 
   const extraFiles = []
+
   for (let index = 0; index < 17; index++) {
     const content = Buffer.from(`extra-${index}`)
     const fileName = `f-${index}.bin`
     const fileHash = sha256(content)
+
     nodeFs.writeFileSync(path.join(dir, fileName), content)
     extraFiles.push({
       path: `Mods/${fileName}`,
@@ -104,6 +110,7 @@ it('verifies direct, split, packed and >16-descriptor asset transports and detec
     },
     ...extraFiles,
   ])
+
   expect(summary.files).toBe(21)
   expect(summary.logicalBytes).toBeGreaterThan(0)
 })
@@ -117,12 +124,15 @@ it('verifies chunk-only transports and rejects path escape or conflicting direct
     Buffer.from('part-b'),
   ])
   const partAHash = sha256(Buffer.from('part-a'))
+
   nodeFs.writeFileSync(path.join(dir, 'direct.bin'), directBytes)
   nodeFs.writeFileSync(path.join(dir, 'pack.bin'), packBytes)
 
   const splitOnly = Buffer.from('chunk-only')
   const splitHash = sha256(splitOnly)
+
   nodeFs.writeFileSync(path.join(dir, 'chunk.bin'), splitOnly)
+
   expect(
     verifyAssetTransports(dir, [
       {
@@ -184,6 +194,7 @@ it('verifies chunk-only transports and rejects path escape or conflicting direct
 
 it('runs UI language audit over frontend sources', () => {
   const report = auditUILanguages()
+
   expect(report.files).toBeGreaterThan(100)
   expect(report.texts).toBeGreaterThan(100)
   expect(Array.isArray(report.findings)).toBe(true)

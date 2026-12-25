@@ -12,12 +12,15 @@ const savedEnv = Object.fromEntries(
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
 function writeTreeFile(root, rel, content) {
   const file = path.join(root, rel)
+
   nodeFs.mkdirSync(path.dirname(file), { recursive: true })
   nodeFs.writeFileSync(
     file,
@@ -31,6 +34,7 @@ function createSiteFixture(tmp, withGameData = false, badLoader = false) {
   const loaderBody = badLoader
     ? 'no-fetch-function'
     : 'async function fetchRemotePackage(x){}\n      var fetchPromise;\n'
+
   writeTreeFile(
     tmp,
     'work/vcmi-wasm/emscripten/html5/vcmiclient.data.js',
@@ -67,6 +71,7 @@ function createSiteFixture(tmp, withGameData = false, badLoader = false) {
   writeTreeFile(tmp, 'mod/goonk/dup.json', { name: 'Goonk' })
   writeTreeFile(tmp, 'maps/arena.vmap', 'map-bytes')
   writeTreeFile(tmp, 'maps/readme.txt', 'ignore')
+
   if (withGameData) {
     writeTreeFile(tmp, 'game-data/manifest.json', { files: [] })
     writeTreeFile(tmp, 'game-data/chunks/mapchunk.bin', 'small-map-bytes')
@@ -79,6 +84,7 @@ async function runBuildSite(envPatch = {}) {
     if (envPatch[key] === undefined) delete process.env[key]
     else process.env[key] = envPatch[key]
   }
+
   vi.resetModules()
   vi.doMock('node:child_process', () => ({ execFileSync: vi.fn() }))
   vi.doMock('../../scripts/build-creature-combat-profiles.mjs', () => ({
@@ -99,11 +105,13 @@ async function runBuildSite(envPatch = {}) {
         { path: 'Data/base.lod', size: 10, chunks: [{ hash: 'basechunk' }] },
         { path: 'Data/dup.lod', size: 10, chunks: [{ hash: 'basechunk' }] },
       ]
+
       for (const item of files) {
         for (const chunk of item.chunks) {
           onChunk(item, chunk, Buffer.from('chunk-data'))
         }
       }
+
       return { files }
     },
   }))
@@ -112,10 +120,12 @@ async function runBuildSite(envPatch = {}) {
 
 afterEach(() => {
   process.chdir(originalCwd)
+
   for (const key of envKeys) {
     if (savedEnv[key] === undefined) delete process.env[key]
     else process.env[key] = savedEnv[key]
   }
+
   vi.resetModules()
   vi.doUnmock('node:child_process')
   vi.doUnmock('../../scripts/base-game.mjs')
@@ -123,6 +133,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/publish-campaign-media.mjs')
   vi.doUnmock('../../scripts/page.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -131,6 +142,7 @@ afterEach(() => {
 it('covers build-site guards, bundled base game, packs, and audit output paths', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const tmp = makeTempDir('goonk-site-')
+
   process.chdir(tmp)
 
   await expect(
@@ -139,25 +151,32 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   await expect(runBuildSite()).rejects.toThrow(/Extraire le moteur/)
 
   createSiteFixture(tmp, false, true)
+
   await expect(runBuildSite()).rejects.toThrow(/Unsupported Emscripten/)
 
   createSiteFixture(tmp, false, false)
   await runBuildSite({ GOONK_TEST_ORIGIN: 'http://127.0.0.1:9999/game.html' })
+
   expect(nodeFs.existsSync(path.join(tmp, 'dist/coi-serviceworker.js'))).toBe(
     true,
   )
 
   createSiteFixture(tmp, true, false)
+
   const auditOut = path.join(nodeOs.tmpdir(), `goonk-audit-${Date.now()}`)
+
   temporaryDirs.push(auditOut)
   await runBuildSite({
     GOONK_ENGINE_DIR: path.join(tmp, 'work/vcmi-wasm/emscripten/html5'),
     GOONK_AUDIT_OUTPUT: auditOut,
   })
+
   expect(nodeFs.existsSync(path.join(auditOut, '.nojekyll'))).toBe(true)
+
   const catalogue = path.join(auditOut, 'asset-manifest.json')
   const { files } = JSON.parse(nodeFs.readFileSync(catalogue, 'utf8'))
   const arenas = files.filter((file) => file.path === 'Maps/arena.vmap')
+
   expect(arenas.map(({ size }) => size)).toEqual(['map-bytes'.length])
   expect(files.map((file) => file.path)).toContain('Maps/small.h3m')
   expect(logSpy).toHaveBeenCalled()

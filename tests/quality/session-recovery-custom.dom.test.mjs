@@ -25,14 +25,18 @@ it.each([
   'starts the custom game %s only within its limits: %s',
   (value, accepted) => {
     stubDialog()
+
     const command = vi.fn()
     const win = fakeWindow(
       `https://game.test/?custom-game=${encodeURIComponent(value)}`,
       { Module: { _vcmiMobileCommand: command, FS: fakeFs({}) } },
     )
     const { recovery, dispose } = installSessionRecovery({ win, doc: document })
+
     emitState(win, { mode: 'menu' })
+
     expect(recovery.phase === 'custom-opening').toBe(accepted)
+
     dispose()
   },
 )

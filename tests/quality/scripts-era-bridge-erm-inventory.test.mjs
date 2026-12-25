@@ -25,6 +25,7 @@ it('inventories ERM bytes, BOM, caret strings, triggers, post-triggers and diagn
   ])
 
   const result = inventoryErm(withBom, 'sample.erm')
+
   expect(result.sha256).toBe(sha256(withBom))
   expect(result.triggerCount).toBe(1)
   expect(result.postTriggerCount).toBe(1)
@@ -43,10 +44,12 @@ it('inventories ERM bytes, BOM, caret strings, triggers, post-triggers and diagn
   ])
 
   const noInit = inventoryErm('!?FU(Only);\n!!VRy1:S1;\n', 'only.erm')
+
   expect(noInit.events).toHaveLength(1)
   expect(noInit.events[0].kind).toBe('trigger')
 
   const emptyTriggers = inventoryErm('plain comment line', 'empty.erm')
+
   expect(emptyTriggers.events).toHaveLength(1)
   expect(emptyTriggers.events[0].kind).toBe('initialization')
 })
@@ -54,6 +57,7 @@ it('inventories ERM bytes, BOM, caret strings, triggers, post-triggers and diagn
 it('binds verified event evidence and rejects stale or incomplete bindings', () => {
   const inv = inventoryErm('!?FU(Test);\n!!VRy1:S1;\n', 'test.erm')
   const target = inv.events[0]
+
   const resolveFile = (file) => ({ file, sha: 'ok' })
 
   const bound = bindEvents(
@@ -92,6 +96,7 @@ it('binds verified event evidence and rejects stale or incomplete bindings', () 
     ],
     resolveFile,
   )
+
   expect(bound[0].status).toBe('validated')
   expect(bound[0].bindings).toHaveLength(3)
 })
@@ -99,7 +104,9 @@ it('binds verified event evidence and rejects stale or incomplete bindings', () 
 it('rejects stale, invalid or incomplete event bindings', () => {
   const inv = inventoryErm('!?FU(Test);\n!!VRy1:S1;\n', 'test.erm')
   const target = inv.events[0]
+
   const resolveFile = (file) => ({ file, sha: 'ok' })
+
   const base = {
     id: 'bad',
     file: 'test.erm',
@@ -109,6 +116,7 @@ it('rejects stale, invalid or incomplete event bindings', () => {
     scope: 'scope',
     implementation: ['impl.cpp'],
   }
+
   expect(() =>
     bindEvents(inv.events, [{ ...base, line: 99 }], resolveFile),
   ).toThrow(/Stale source binding/)

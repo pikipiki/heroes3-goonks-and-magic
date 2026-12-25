@@ -46,6 +46,7 @@ import {
 it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', async () => {
   let observeCallback
   const disconnect = vi.fn()
+
   vi.stubGlobal(
     'ResizeObserver',
     class MockResizeObserver {
@@ -58,11 +59,13 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
       }
     },
   )
+
   const host = await renderInGameTheme(
     createElement(FittedText, { maxFont: 14, minFont: 8 }, 'Long Name'),
   )
   const span = within(host).getByText('Long Name')
   let width = 80
+
   Object.defineProperty(span, 'clientWidth', {
     get: () => width,
     configurable: true,
@@ -78,21 +81,29 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
     observeCallback()
   })
   vi.stubGlobal('ResizeObserver', undefined)
+
   const added = vi.spyOn(window, 'addEventListener')
   const removed = vi.spyOn(window, 'removeEventListener')
+
   await rerenderInGameTheme(
     createElement(FittedText, { maxFont: 12 }, 'Fallback Resize'),
   )
+
   expect(disconnect).toHaveBeenCalledTimes(1)
+
   const [, resizeListener] = added.mock.calls.find(
     ([event]) => event === 'resize',
   )
+
   await act(async () => {
     width = 50
     signalWindow('resize')
   })
+
   expect(host.textContent).toContain('Fallback Resize')
+
   await rerenderInGameTheme(createElement('span', null, 'Replacement'))
+
   expect(removed).toHaveBeenCalledWith('resize', resizeListener)
 })
 
@@ -156,6 +167,7 @@ it('renders heroes-kit shell, panels, art, evolution, stats, tables and dialogs'
       ]),
     ),
   )
+
   expect(
     within(host).getByRole('table', { name: 'Scores', hidden: true }),
   ).not.toBeNull()
@@ -184,11 +196,17 @@ it('handles heroes-kit PurchaseSummary and QuantityControl numeric and slider in
     ]),
   )
   const inputs = within(host).getAllByRole('spinbutton')
+
   await setInputValue(inputs[0], '3')
+
   expect(onChange).toHaveBeenLastCalledWith(3)
+
   await setInputValue(inputs[1], 'abc')
+
   const sliders = within(host).getAllByRole('slider')
+
   await setInputValue(sliders[0], '4')
+
   expect(onChange).toHaveBeenLastCalledWith(4)
 })
 
@@ -229,9 +247,12 @@ it('renders shared game primitives in FR and EN and exports game-components barr
     ]),
     'fr',
   )
+
   expect(hostFr.textContent).toContain('Gratuit')
   expect(gameComponents.GameUIProvider).toBe(GameUIProvider)
+
   await chooseMuiSelectOption(within(hostFr).getByRole('combobox'), 'Castle')
+
   expect(onSelect).toHaveBeenCalledWith('castle')
 
   const hostEn = await renderInGameTheme(
@@ -243,12 +264,14 @@ it('renders shared game primitives in FR and EN and exports game-components barr
     ]),
     'en',
   )
+
   expect(hostEn.textContent).toContain('Free')
   expect(hostEn.textContent).toContain('Loading…')
 })
 
 it('renders and disposes radar-runtime chart cleanly', async () => {
   const host = document.createElement('div')
+
   document.body.append(host)
   disposeRadar(host)
   await act(async () => {
@@ -273,9 +296,12 @@ it('renders and disposes radar-runtime chart cleanly', async () => {
       label: 'Radar',
     })
   })
+
   expect(within(host).getByLabelText('Radar')).not.toBeNull()
+
   await act(async () => {
     disposeRadar(host)
   })
+
   expect(host.innerHTML).toBe('')
 })

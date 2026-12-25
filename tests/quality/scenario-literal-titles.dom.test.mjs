@@ -39,28 +39,37 @@ async function openLobby() {
 
 async function findTitles(browse, close) {
   await userEvent.click(await screen.findByRole('button', { name: browse }))
+
   const picker = within(screen.getByRole('dialog'))
   const search = picker.getByRole('searchbox')
   const found = []
+
   for (const title of titles) {
     await userEvent.clear(search)
     await userEvent.click(search)
     await userEvent.paste(title)
     found.push(titles.filter((candidate) => picker.queryByText(candidate)))
   }
+
   await userEvent.click(picker.getByRole('button', { name: close }))
+
   return found
 }
 
 it('shows and finds the real scenario titles in both languages', async () => {
   await openLobby()
+
   const alone = titles.map((title) => [title])
+
   expect(await findTitles(/Parcourir les cartes/u, 'Fermer')).toEqual(alone)
+
   const { setLanguage } = await import('../../web/i18n.mjs')
+
   setLanguage('en')
   sendState(
     { mode: 'lobby', lobbyReady: true, maps, selectedMap: titles[1] },
     environment,
   )
+
   expect(await findTitles(/Browse maps/u, 'Close')).toEqual(alone)
 })

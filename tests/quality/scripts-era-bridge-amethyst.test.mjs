@@ -28,6 +28,7 @@ it('parses Amethyst cfg files with comments, BOM, ranges and diagnostics', () =>
     { source: 'unit.cfg' },
   )
   const codes = parsed.diagnostics.map((item) => item.code)
+
   expect(codes).toEqual([
     'MALFORMED_PROPERTY',
     'MALFORMED_PROPERTY',
@@ -57,6 +58,7 @@ it('compiles built-in properties', () => {
       resolveCreature: () => 'core:archer',
     },
   )
+
   expect(compiled.definition.level).toBe(4)
   expect(compiled.definition.faction).toBe('core:castle')
   expect(compiled.definition.abilities.amethyst_Hate0007.val).toBe(25)
@@ -143,6 +145,7 @@ it('executes valid evidence contracts and merges nested JSON patches', () => {
         keys: ['Alpha', 'Beta'],
         compile(ctx) {
           const val = ctx.integer('Alpha', { min: 0, max: 100 })
+
           ctx.emit({
             keys: ['Alpha'],
             operation: 'emit alpha',
@@ -164,6 +167,7 @@ it('executes valid evidence contracts and merges nested JSON patches', () => {
       },
     ],
   })
+
   expect(result.definition.nested).toEqual({
     count: 10,
     flag: true,
@@ -201,6 +205,7 @@ it('rejects invalid, overlapping, async, malformed and conflicting evidence cont
       keys: ['AsyncKey'],
       compile(ctx) {
         leakedCtx = ctx
+
         return Promise.reject(new Error('late'))
       },
     },
@@ -231,6 +236,7 @@ it('rejects invalid, overlapping, async, malformed and conflicting evidence cont
   ]
 
   let caught = null
+
   try {
     compileAmethystCreature(
       [
@@ -246,6 +252,7 @@ it('rejects invalid, overlapping, async, malformed and conflicting evidence cont
   } catch (err) {
     caught = err
   }
+
   expect(caught).toBeInstanceOf(AmethystCompilationError)
   expect(() => leakedCtx.integer('AsyncKey')).toThrow(/synchronously/)
 })

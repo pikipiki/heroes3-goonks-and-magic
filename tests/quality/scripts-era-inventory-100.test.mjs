@@ -12,6 +12,7 @@ function makeBindings(sourceRoot, overrides = {}) {
     ermPath,
   )
   const boundEvt = parsed.events[1]
+
   return {
     dwellingParser: 'scripts/era-bridge/objects/objects.mjs',
     events: [
@@ -41,15 +42,20 @@ function makeBindings(sourceRoot, overrides = {}) {
 
 async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
   vi.resetModules()
+
   const baseDir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-inv-'))
+
   tempDirs.push(baseDir)
+
   const { projectRoot, sourceRoot } = seedCompatibilityWorkspace(baseDir, opts)
+
   vi.doMock(
     '../../scripts/era-bridge/objects/production-resolvers.mjs',
     async () => {
       const actual = await vi.importActual(
         '../../scripts/era-bridge/objects/production-resolvers.mjs',
       )
+
       return {
         ...actual,
         createProductionObjectResolvers: () => ({
@@ -65,12 +71,16 @@ async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
     parseReplacementScript: (_text, { source }) => {
       if (source.includes('bad-replacer-code')) {
         const err = new Error('coded')
+
         err.code = 'BAD_REPLACER'
+
         throw err
       }
+
       if (source.includes('bad-replacer-msg')) {
         throw new Error('plain-failure')
       }
+
       return {
         id: 'rep-1',
         targetType: 16,
@@ -84,8 +94,10 @@ async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
       { objectType: 17, objectSubtype: 0, creatureIds: [0, 99] },
     ],
   }))
+
   const { buildCompatibilityInventory } =
     await import('../../scripts/era-bridge/compatibility/inventory.mjs')
+
   return buildCompatibilityInventory({
     projectRoot,
     sourceRoot,
@@ -101,6 +113,7 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
     vi.doUnmock('../../scripts/era-bridge/objects/objects.mjs')
     vi.restoreAllMocks()
     vi.resetModules()
+
     while (tempDirs.length > 0) {
       nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
     }
@@ -108,6 +121,7 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
 
   it('builds complete compatibility inventories across full and minimal trees', async () => {
     const full = await runInventory(tempDirs, {})
+
     expect(full.summary.sourcePlugins).toBe(1)
     expect(full.summary.acceptedOfflineReplacers).toBe(1)
     expect(full.summary.registeredBanks).toBe(1)
@@ -123,6 +137,7 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
       omitObjects: true,
       badShield: true,
     })
+
     expect(minimal.summary.sourcePlugins).toBe(0)
     expect(minimal.summary.objectDefinitions).toBe(0)
     expect(minimal.artifacts.find((art) => art.sourceId === 157).active).toBe(

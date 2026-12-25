@@ -16,11 +16,13 @@ import {
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const user = userEvent.setup()
+
 const press = (area, name) =>
   user.click(within(area).getByRole('button', { name }))
 
 async function answer(title, reply) {
   const dialog = await screen.findByRole('dialog', { name: title })
+
   await press(dialog, reply)
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 }
@@ -50,6 +52,7 @@ it('renders CreatureDetails, EvolutionPicker, RecruitmentRoster and BuildingProj
     reason: 'Ready',
     canBuild: true,
   }
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(CreatureDetails, {
@@ -87,12 +90,19 @@ it('renders CreatureDetails, EvolutionPicker, RecruitmentRoster and BuildingProj
     ]),
   )
   await press(screen.getAllByRole('group', { name: 'Evolutions' })[0], /Angel/u)
+
   expect(onSelect).toHaveBeenLastCalledWith(1)
+
   await press(document.body, /Pikeman/u)
+
   expect(onSelect).toHaveBeenCalledTimes(2)
+
   await press(document.body, /^Fort/u)
+
   expect(onSelect).toHaveBeenLastCalledWith('fort')
+
   await press(document.body, 'Build')
+
   expect(onBuild).toHaveBeenCalledWith('fort')
 })
 
@@ -121,6 +131,7 @@ it('handles HeroHireCard tabs/dialogs and SpellPicker filtering, readOnly and on
     { id: 'all', name: 'All' },
     { id: 'air', name: 'Air' },
   ]
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(HeroHireCard, {
@@ -157,24 +168,38 @@ it('handles HeroHireCard tabs/dialogs and SpellPicker filtering, readOnly and on
   )
   await user.click(screen.getByRole('tab', { name: 'Equipment' }))
   await press(document.body, 'Hero details')
+
   expect(onInspect).toHaveBeenCalledOnce()
+
   await press(document.body, 'Recruit')
   await answer(/Recruit/u, 'Back')
+
   expect(onRecruit).not.toHaveBeenCalled()
+
   await press(document.body, 'Recruit')
   await answer(/Recruit/u, 'Recruit')
   await press(document.body, 'Reuse last spell')
   await user.click(screen.getAllByRole('tab', { name: 'All' })[0])
+
   expect(onSchool).toHaveBeenLastCalledWith('all')
+
   const [castable, readable] = screen.getAllByRole('button', { name: /Haste/u })
+
   await user.click(castable)
+
   expect(onChoose).toHaveBeenCalledTimes(1)
+
   await press(document.body, /^Choose target/u)
+
   expect(onChoose).toHaveBeenCalledTimes(2)
+
   await user.click(readable)
+
   expect(onChoose).toHaveBeenCalledTimes(2)
   expect(onSelect).toHaveBeenCalledTimes(2)
+
   await user.type(screen.getAllByRole('textbox')[0], 'missing')
+
   expect(screen.getAllByRole('button', { name: /Haste/u })).toEqual([readable])
   expect(onRecruit).toHaveBeenCalledWith(7)
   expect(onReuse).toHaveBeenCalledOnce()
@@ -183,6 +208,7 @@ it('handles HeroHireCard tabs/dialogs and SpellPicker filtering, readOnly and on
 it('handles SkillTree and UpgradeQuote cancel/confirm dialogs', async () => {
   const onSelect = vi.fn()
   const onUpgrade = vi.fn()
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(SkillTree, {
@@ -228,18 +254,25 @@ it('handles SkillTree and UpgradeQuote cancel/confirm dialogs', async () => {
     ]),
   )
   await press(screen.getAllByRole('group', { name: 'Skills' })[0], /Offense/u)
+
   expect(onSelect).toHaveBeenCalledExactlyOnceWith('root')
+
   const [upgradeAll] = screen.getAllByRole('button', { name: 'Upgrade all' })
+
   await user.click(upgradeAll)
   await answer(/Upgrade|Confirm/u, 'Back')
+
   expect(onUpgrade).not.toHaveBeenCalled()
+
   await user.click(upgradeAll)
   await answer(/Upgrade|Confirm/u, 'Confirm')
+
   expect(onUpgrade).toHaveBeenCalledTimes(1)
 })
 
 it('renders BattleHUD actions and BattleResult win/loss panels', async () => {
   const onAction = vi.fn()
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(BattleHUD, {
@@ -285,6 +318,7 @@ it('renders BattleHUD actions and BattleResult win/loss panels', async () => {
     ]),
   )
   await press(document.body, 'Wait')
+
   expect(screen.getByRole('button', { name: 'Defend' }).disabled).toBe(true)
   expect(screen.getByRole('heading', { name: 'Victory' })).toBeTruthy()
   expect(screen.getByRole('heading', { name: 'Defeat' })).toBeTruthy()

@@ -36,12 +36,14 @@ it.each([
   ],
 ])('explains %o in both languages', (state, english, french) => {
   const twoClicks = false
+
   expect(sceneHint(state, { language: 'en', twoClicks })).toMatch(english)
   expect(sceneHint(state, { language: 'fr', twoClicks })).toMatch(french)
 })
 
 it('explains the two presses only when the player chose them', () => {
   const options = { language: 'en', twoClicks: true }
+
   expect(sceneHint(turn, options)).toMatch(/^Tap a hex to preview the path/)
 })
 

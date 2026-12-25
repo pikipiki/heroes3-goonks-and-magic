@@ -12,7 +12,9 @@ const originalEnvPort = process.env.PORT
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
@@ -28,11 +30,14 @@ function minimalWasmReturningTwoAndOne() {
 
 function buildSyntheticDist(root) {
   const dist = path.join(root, 'dist')
+
   const write = (rel, content) => {
     const file = path.join(dist, rel)
+
     nodeFs.mkdirSync(path.dirname(file), { recursive: true })
     nodeFs.writeFileSync(file, content)
   }
+
   const glueName = 'vcmiclient.abcdef1234567890.js'
   const inlineCode = `window.boot=1;mainScriptUrlOrBlob: new URL('./${glueName}');import('./web/dyn.mjs?v=1');`
   const hash =
@@ -41,6 +46,7 @@ function buildSyntheticDist(root) {
   const wasmBytes = minimalWasmReturningTwoAndOne()
   const wasmHash = crypto.createHash('sha256').update(wasmBytes).digest('hex')
   const wasmName = 'vcmiclient.abcdef1234567890.wasm'
+
   write(wasmName, wasmBytes)
   write(
     glueName,
@@ -52,6 +58,7 @@ function buildSyntheticDist(root) {
   )
   write('index.html', `${csp}<script>${inlineCode}</script>`)
   write('storage.html', `${csp}<script>${inlineCode}</script>`)
+
   for (const rel of [
     'web/app.mjs',
     'web/dyn.mjs',
@@ -66,12 +73,15 @@ function buildSyntheticDist(root) {
   ]) {
     write(rel, 'ok-bytes')
   }
+
   const engine = {
     wasm: wasmName,
     sha256: wasmHash,
     mobile: { width: 800, height: 600 },
   }
+
   write('engine-build.json', JSON.stringify(engine))
+
   const requiredPaths = [
     'Data/H3bitmap.lod',
     'Data/H3sprite.lod',
@@ -95,6 +105,7 @@ function buildSyntheticDist(root) {
       ? { path: entry, chunks: [{ url: './assets/base/two.bin' }] }
       : { path: entry, url: './assets/base/one.bin', chunks: [{}] },
   )
+
   write(
     'asset-manifest.json',
     JSON.stringify({ requiresImport: false, engine, files }),
@@ -105,10 +116,13 @@ afterEach(() => {
   process.argv = originalArgv
   process.exitCode = undefined
   process.chdir(originalCwd)
+
   if (originalEnvKit === undefined) delete process.env.HEROES_KIT_OUTPUT
   else process.env.HEROES_KIT_OUTPUT = originalEnvKit
+
   if (originalEnvPort === undefined) delete process.env.PORT
   else process.env.PORT = originalEnvPort
+
   vi.resetModules()
   vi.doUnmock('node:fs')
   vi.doUnmock('node:http')
@@ -120,6 +134,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/build-design-system.mjs')
   vi.doUnmock('../../scripts/verify-asset-transports.mjs')
   vi.restoreAllMocks()
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -132,6 +147,7 @@ it('covers era-bridge cli audit, regeneration, cleanup and usage error paths', a
   const reportOut = path.join(tmp, 'out/report.json')
   const policyOut = path.join(tmp, 'out/policy.json')
   const cfgFile = path.join(tmp, 'unit.cfg')
+
   nodeFs.writeFileSync(cfgFile, 'RegenerationChance=100\n')
 
   const runCli = async (args, complete = false, failRename = false) => {
@@ -147,6 +163,7 @@ it('covers era-bridge cli audit, regeneration, cleanup and usage error paths', a
       }),
       mergeRuntimePolicies: (items) => items[items.length - 1],
     }))
+
     if (failRename) {
       vi.doMock('node:fs', () => ({
         default: {
@@ -159,22 +176,28 @@ it('covers era-bridge cli audit, regeneration, cleanup and usage error paths', a
     } else {
       vi.doUnmock('node:fs')
     }
+
     process.argv = [originalArgv[0], 'cli.mjs', ...args]
     await import('../../scripts/era-bridge/cli.mjs')
   }
 
   await runCli(['audit', tmp, reportOut], false)
+
   expect(process.exitCode).toBe(2)
+
   await runCli(['audit', tmp, reportOut], true)
+
   expect(process.exitCode).toBeUndefined()
 
   await runCli(['regeneration', cfgFile, 'mod:unit', policyOut])
   await runCli(['regeneration', cfgFile, 'mod:unit', policyOut])
+
   await expect(
     runCli(['regeneration', cfgFile, 'mod:unit', policyOut], false, true),
   ).rejects.toThrow(/rename fail/)
 
   await runCli(['unknown'])
+
   expect(process.exitCode).toBe(1)
   expect(logSpy).toHaveBeenCalled()
   expect(errSpy).toHaveBeenCalled()
@@ -186,6 +209,7 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
     runCppQualityGate: () => 0,
   }))
   await import('../../scripts/check-cpp-quality.mjs')
+
   expect(process.exitCode).toBe(0)
 
   for (const pass of [true, false]) {
@@ -194,10 +218,12 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
       runCoverageCheck: () => pass,
     }))
     await import('../../scripts/check-cpp-coverage.mjs')
+
     expect(process.exitCode).toBe(pass ? 0 : 1)
   }
 
   const writeSpy = vi.fn()
+
   vi.resetModules()
   vi.doMock('node:fs', () => ({
     default: {
@@ -207,6 +233,7 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
     },
   }))
   await import('../../scripts/pack-spell-icons.mjs')
+
   expect(writeSpy).toHaveBeenCalledWith(
     expect.any(URL),
     expect.stringContaining('"2":"data:image/png;base64,'),
@@ -216,6 +243,7 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
 it('covers build-design-system and serve-design-system HTTP routing and defaults', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const tmp = makeTempDir('goonk-ds-')
+
   nodeFs.mkdirSync(path.join(tmp, 'docs/design-prototypes/material3'), {
     recursive: true,
   })
@@ -233,29 +261,36 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
   process.chdir(tmp)
 
   const outDir = path.join(tmp, 'out-ds')
+
   for (const target of [outDir, undefined]) {
     if (target) process.env.HEROES_KIT_OUTPUT = target
     else delete process.env.HEROES_KIT_OUTPUT
+
     vi.resetModules()
     vi.doMock('../../scripts/build-ui.mjs', () => ({
       buildUI: vi.fn(async () => {}),
     }))
     await import('../../scripts/build-design-system.mjs')
   }
+
   expect(nodeFs.existsSync(path.join(outDir, 'design-system.html'))).toBe(true)
 
   const handlers = []
+
   const runServer = async (kitOut, portVal) => {
     if (kitOut) process.env.HEROES_KIT_OUTPUT = kitOut
     else delete process.env.HEROES_KIT_OUTPUT
+
     if (portVal) process.env.PORT = portVal
     else delete process.env.PORT
+
     vi.resetModules()
     vi.doMock('../../scripts/build-design-system.mjs', () => ({}))
     vi.doMock('node:http', () => ({
       default: {
         createServer: (handler) => {
           handlers.push(handler)
+
           return { listen: (_port, _host, onListen) => onListen() }
         },
       },
@@ -265,13 +300,16 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
 
   await runServer(outDir, '9123')
   await runServer(undefined, undefined)
+
   const handler = handlers[0]
+
   const sendReq = (url) => {
     const res = {
       status: 200,
       headers: {},
       writeHead(code) {
         this.status = code
+
         return this
       },
       setHeader(key, val) {
@@ -279,8 +317,10 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
       },
       end: vi.fn(),
     }
+
     vi.spyOn(nodeFs, 'createReadStream').mockReturnValueOnce({ pipe: vi.fn() })
     handler({ url }, res)
+
     return res
   }
 
@@ -298,6 +338,7 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
 it('covers verify-site against a synthetic valid dist bundle', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const tmp = makeTempDir('goonk-verify-site-')
+
   buildSyntheticDist(tmp)
   process.chdir(tmp)
 
@@ -306,14 +347,17 @@ it('covers verify-site against a synthetic valid dist bundle', async () => {
     verifyAssetTransports: () => ({ files: 16, transportBytes: 128 }),
   }))
   await import('../../scripts/verify-site.mjs')
+
   expect(logSpy).toHaveBeenCalledWith(
     expect.stringContaining('Catalogue vérifié'),
   )
 
   const manifestFile = path.join(tmp, 'dist/asset-manifest.json')
   const parsed = JSON.parse(nodeFs.readFileSync(manifestFile, 'utf8'))
+
   delete parsed.files[1].chunks
   nodeFs.writeFileSync(manifestFile, JSON.stringify(parsed))
   vi.resetModules()
+
   await expect(import('../../scripts/verify-site.mjs')).rejects.toThrow()
 })

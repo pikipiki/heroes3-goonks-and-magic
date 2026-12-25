@@ -13,8 +13,10 @@ import { inReact, reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const button = (name) => screen.getByRole('button', { name })
+
 const answer = async (user, name) => {
   const dialog = screen.getByRole('dialog')
+
   await user.click(within(dialog).getByRole('button', { name }))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 }
@@ -22,6 +24,7 @@ const answer = async (user, name) => {
 it('handles MarketTradePanel resource selects, quantity, cancel and confirm', async () => {
   const onChange = vi.fn()
   const onTrade = vi.fn()
+
   await renderInGameTheme(
     createElement(MarketTradePanel, {
       resources: [
@@ -42,21 +45,29 @@ it('handles MarketTradePanel resource selects, quantity, cancel and confirm', as
       onTrade,
     }),
   )
+
   const user = reactPlayer()
+
   const choose = async (field, option) => {
     await user.click(screen.getByRole('combobox', { name: field }))
     await user.click(screen.getByRole('option', { name: option }))
   }
+
   await choose('You give', 'Ore · 15')
   await choose('You receive', 'Ore · 15')
+
   const amount = screen.getByRole('spinbutton')
+
   await user.tripleClick(amount)
   await user.paste('3')
   await user.click(button('Exchange'))
   await answer(user, 'Back')
+
   expect(onTrade).not.toHaveBeenCalled()
+
   await user.click(button('Exchange'))
   await answer(user, 'Exchange')
+
   expect(onChange.mock.calls).toEqual([
     [{ give: 'ore', receive: 'gold', amount: 2 }],
     [{ give: 'wood', receive: 'ore', amount: 2 }],
@@ -68,6 +79,7 @@ it('handles MarketTradePanel resource selects, quantity, cancel and confirm', as
 it('handles KingdomRanking, StorageUsage and RuleOptionRow', async () => {
   const onChange = vi.fn()
   const onMetric = vi.fn()
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(KingdomRanking, {
@@ -133,9 +145,12 @@ it('handles KingdomRanking, StorageUsage and RuleOptionRow', async () => {
       }),
     ]),
   )
+
   const user = reactPlayer()
+
   await user.click(screen.getByRole('tab', { name: 'Army' }))
   await user.click(screen.getByRole('checkbox', { name: 'Fast combat' }))
+
   expect(onMetric).toHaveBeenCalledExactlyOnceWith('army')
   expect(onChange).toHaveBeenCalledExactlyOnceWith(true)
 })
@@ -145,6 +160,7 @@ it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/con
   const onExport = vi.fn()
   const onDelete = vi.fn()
   const onImport = vi.fn()
+
   await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(SaveRecoveryPanel, {
@@ -166,22 +182,33 @@ it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/con
       createElement(SaveRecoveryPanel, { key: 'sr2', saves: [] }),
     ]),
   )
+
   const user = reactPlayer()
+
   await user.click(button('Resume'))
   await user.click(button('Export'))
   await user.click(button('Delete'))
   await answer(user, 'Back')
+
   expect(onDelete).not.toHaveBeenCalled()
+
   await user.click(button('Delete'))
   await user.dblClick(
     within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }),
   )
+
   expect(onDelete).toHaveBeenCalledTimes(1)
+
   const fileInput = screen.getByLabelText('Import a save')
+
   inReact(clearFilePick, fileInput)
+
   expect(onImport).not.toHaveBeenCalled()
+
   const save = new File(['data'], 'save.vcgm')
+
   await user.upload(fileInput, save)
+
   expect(onResume).toHaveBeenCalledWith('s1')
   expect(onExport).toHaveBeenCalledWith('s1')
   expect(onDelete).toHaveBeenCalledWith('s1')

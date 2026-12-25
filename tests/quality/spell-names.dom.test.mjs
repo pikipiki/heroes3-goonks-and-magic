@@ -4,7 +4,9 @@ import { expect, it } from 'vitest'
 import { createTranslator } from '../../web/i18n.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
+
 const readText = (file) => readFile(resolve(root, file), 'utf8')
+
 const readJson = async (file) => JSON.parse(await readText(file))
 
 async function loadTranslator() {
@@ -18,6 +20,7 @@ async function loadTranslator() {
     ...Object.keys(aliases),
     ...Object.values(aliases),
   ])
+
   return { known, translate: createTranslator(dictionary, aliases) }
 }
 
@@ -36,10 +39,13 @@ it('translates a spell name whole or leaves it whole', async () => {
     ].map(readText),
   )
   const names = [...sources.flatMap(spellNames), 'Symbiosis with Trees']
+
   expect(names).toContain('Dispel Helpful Spells')
+
   const mixed = names.filter(
     (name) => !known.has(name) && translate(name, 'fr') !== name,
   )
+
   expect(mixed).toEqual([])
 })
 
@@ -52,6 +58,7 @@ it.each([
   ['Symbiosis with Trees', 'Symbiose avec les arbres'],
 ])('shows %s as %s in French', async (english, french) => {
   const { translate } = await loadTranslator()
+
   expect(translate(english, 'fr')).toBe(french)
   expect(translate(french, 'fr')).toBe(french)
   expect(translate(english, 'en')).toBe(english)

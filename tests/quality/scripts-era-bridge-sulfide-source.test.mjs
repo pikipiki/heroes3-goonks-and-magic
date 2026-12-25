@@ -26,11 +26,13 @@ const options = {
   contract: SOURCE_SULFIDE_CONTRACT,
   resolveSpell: (spell) => `core:spell${spell}`,
 }
+
 const read = (lines, changes) =>
   reviewedSulfide(lines.join('\r\n'), { ...options, ...changes })
 
 it('describes the reviewed dragon', () => {
   const dragon = read(reviewedLines)
+
   expect(dragon.abilities).toEqual({
     sourceToxic71: { type: 'SPELL_IMMUNITY', subtype: 'core:spell71', val: 0 },
     sourceToxic73: { type: 'SPELL_IMMUNITY', subtype: 'core:spell73', val: 0 },
@@ -51,6 +53,7 @@ it('describes the reviewed dragon', () => {
 
 it('asks for the explicit contract and creature', () => {
   const refusal = 'Explicit whole339 contract required'
+
   expect(() => reviewedSulfide(reviewedLines.join('\n'))).toThrow(refusal)
   expect(() => read(reviewedLines, { sourceId: 338 })).toThrow(refusal)
   expect(() => read(reviewedLines, { contract: 'other' })).toThrow(refusal)
@@ -58,7 +61,9 @@ it('asks for the explicit contract and creature', () => {
 
 it('refuses a configuration that was not reviewed', () => {
   const refusal = 'Unreviewed source339 CFG'
+
   const replaceLast = (line) => [...reviewedLines.slice(0, -1), line]
+
   expect(() => read(reviewedLines.slice(1))).toThrow(refusal)
   expect(() => read(replaceLast('Level=6'))).toThrow(refusal)
   expect(() => read(replaceLast('Unknown=1'))).toThrow(refusal)
@@ -68,6 +73,7 @@ it('refuses a configuration that was not reviewed', () => {
 
 it('refuses a spell that cannot be named', () => {
   const refusal = 'Unresolved Toxic15 spell71'
+
   expect(() => read(reviewedLines, { resolveSpell: undefined })).toThrow(
     refusal,
   )

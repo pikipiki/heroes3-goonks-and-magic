@@ -4,9 +4,12 @@ import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 it('keeps a save name as the player wrote it', async () => {
   vi.useFakeTimers()
+
   const environment = installMobileEnv({ language: 'fr' })
+
   await import('../../web/i18n.mjs')
   await import('../../web/mobile.mjs')
+
   const load = async (save, title) => {
     sendState(
       {
@@ -19,12 +22,15 @@ it('keeps a save name as the player wrote it', async () => {
       environment,
     )
     await vi.advanceTimersByTimeAsync(0)
+
     return screen.getAllByText(title, { ignore: 'option' })
   }
+
   const saves = [
     [{ name: 'Castle' }, 'Castle'],
     [{ name: 'Castle', scenario: 'Dragon Pass' }, 'Dragon Pass · Castle'],
   ]
+
   for (const [save, title] of saves) {
     const names = await load(save, title)
 
@@ -34,6 +40,7 @@ it('keeps a save name as the player wrote it', async () => {
 
     expect(screen.queryByText(/Château/u)).toBeNull()
   }
+
   vi.clearAllTimers()
   vi.useRealTimers()
   environment.restore()

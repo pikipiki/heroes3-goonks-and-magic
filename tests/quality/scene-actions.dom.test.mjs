@@ -8,6 +8,7 @@ const manual = { canAct: true, manualControl: true, round: 1 }
 
 function buttonsOf(state, options = {}, language = 'en') {
   const host = document.createElement('div')
+
   host.innerHTML = sceneActionsMarkup(
     {
       state,
@@ -23,6 +24,7 @@ function buttonsOf(state, options = {}, language = 'en') {
     },
     language,
   )
+
   return [...host.children].map((button) =>
     [
       button.dataset.ui,
@@ -68,7 +70,9 @@ test('shows the heroes before the map orders', () => {
     wording: wordingFor(false),
     onlineLobby: { active: false, classic: false },
   }
+
   host.innerHTML = sceneActionsMarkup(view, 'en')
+
   expect(host.firstElementChild.textContent).toContain('Orrin')
   expect(
     sceneActionsMarkup(
@@ -85,6 +89,7 @@ test('lists the town places and the workshop of the town', () => {
     buildings: [{ built: true, key: 'core:blacksmith' }],
     townWarMachine: { key: 'core:ballista', name: 'Ballista <b>' },
   })
+
   expect(town).toEqual([
     'town-fort|Recruitment hall|on',
     'army|Armies|on',
@@ -110,6 +115,7 @@ test('separates the tactics phase from the battle orders', () => {
     tacticsMode: true,
     canEndTactics: true,
   }
+
   expect(buttonsOf(tactics)).toEqual([
     'target|✓ Place|off',
     'end-tactics|⚔ Fight|on',
@@ -128,6 +134,7 @@ test('enables only the battle orders that the engine accepts', () => {
     heroHasSpellbook: true,
     battleCells: [{ ...point, hex: 20, actionLabel: 'Attack' }],
   }
+
   expect(buttonsOf(battle, { selectedPoint: point })).toEqual([
     'battle-action|Attack|on',
     'battle-magic|Magic|on',
@@ -156,6 +163,7 @@ test('enables only the battle orders that the engine accepts', () => {
 
 test('follows the online room from its creation to its start', () => {
   const lobby = { mode: 'online-lobby' }
+
   expect(buttonsOf({ ...lobby, onlineCanCreate: true })).toEqual([
     'online-create|Create game|on',
     'back|↩ Back|on',
@@ -165,7 +173,9 @@ test('follows the online room from its creation to its start', () => {
     'back|↩ Back|on',
   ])
   expect(buttonsOf({ ...lobby, onlineMatch: true })).toEqual(['back|↩ Back|on'])
+
   const host = { ...lobby, onlineMatch: true, onlineHost: true }
+
   expect(buttonsOf(host)).toEqual([
     'online-scenario|Choose a scenario|off',
     'online-timer|Turn timer · off|off',
@@ -184,7 +194,9 @@ test('follows the online room from its creation to its start', () => {
     'online-timer|Turn timer · 5 min|on',
     'begin|Start game|on',
   ])
+
   const saved = { ...host, onlineLoading: true, selectedMap: 'Arrogance' }
+
   expect(buttonsOf(saved)).toEqual(['begin|Resume game|off', 'back|↩ Back|on'])
   expect(
     buttonsOf({ ...saved, onlineSaveAvailable: true, onlineCanResume: true }),
@@ -197,6 +209,7 @@ test('follows the online room from its creation to its start', () => {
 
 test('returns to the mobile view from an original online screen', () => {
   const lobby = { mode: 'online-lobby' }
+
   expect(
     buttonsOf(lobby, { onlineLobby: { active: true, classic: true } }),
   ).toEqual(['online-mobile|Mobile view|on'])
@@ -233,6 +246,7 @@ test('keeps the original market and exchange screens usable', () => {
 
 test('confirms a recruitment only when creatures are chosen', () => {
   const recruit = { mode: 'recruit', turn: true }
+
   expect(buttonsOf(recruit)).toEqual([
     'confirm-recruit|Recruit|off',
     'max-recruit|All|off',

@@ -69,6 +69,7 @@ it('validates all supported creature runtime policies', () => {
       'tum-era:anyA': { artifactMimic: { artifact: 129 } },
     },
   }
+
   expect(validateRuntimePolicy(creaturePolicy)).toEqual(creaturePolicy)
 })
 
@@ -96,6 +97,7 @@ it('validates all supported artifact runtime policies', () => {
       },
     },
   }
+
   expect(validateRuntimePolicy(artifactPolicy)).toEqual(artifactPolicy)
 })
 
@@ -139,6 +141,7 @@ it('rejects malformed policies, conflicting effects and invalid artifact entries
     { 'tum-era:artifact202': { dailyConversions: [] } },
     { 'tum-era:artifact202': { openingSummons: [] } },
   ]
+
   for (const artifacts of badArtifacts) {
     expect(() =>
       validateRuntimePolicy({ schemaVersion: 1, creatures: {}, artifacts }),
@@ -167,6 +170,7 @@ it('merges compatible policies and rejects conflicting definitions', () => {
     },
   }
   const merged = mergeRuntimePolicies([first, second])
+
   expect(merged.creatures['core:a'].regeneration.hitPoints).toBe(10)
   expect(merged.artifacts['tum-era:artifact261']).toEqual({ exchangeCloak: {} })
 

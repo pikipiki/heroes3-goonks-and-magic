@@ -25,6 +25,7 @@ it('gives every Goonk creature the experience curve of its level', () => {
       archer: { faction: 'castle', level: 2 },
     },
   )
+
   expect(profiles['goonk:adibou']).toBe(kept)
   expect(profiles['goonk:archer']).toBeUndefined()
   expect(profiles['goonk:paingpaing']).toEqual({
@@ -42,11 +43,14 @@ it('gives every Goonk creature the experience curve of its level', () => {
 it('keeps the committed Goonk experience curves in step with the levels', () => {
   const creatures = readConfig('creatures')
   const profiles = readConfig('era-bridge-experience').creatures
+
   for (const [creatureId, creature] of Object.entries(creatures)) {
     expect(creature.stackExperience.length).toBeGreaterThan(4)
+
     const expected = creatureId.startsWith('adibou')
       ? expect.any(Object)
       : levelExperienceProfile(creature)
+
     expect(profiles['goonk:' + creatureId]).toEqual(expected)
   }
 })

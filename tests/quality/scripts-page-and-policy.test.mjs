@@ -32,7 +32,9 @@ function makeTempDir() {
   const dir = nodeFs.mkdtempSync(
     path.join(nodeOs.tmpdir(), 'goonk-scripts-test-'),
   )
+
   temporaryDirs.push(dir)
+
   return dir
 }
 
@@ -87,6 +89,7 @@ afterEach(() => {
     if (value === undefined) delete process.env[key]
     else process.env[key] = value
   }
+
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
@@ -94,6 +97,7 @@ afterEach(() => {
 
 it('renders game page with default, relay and hosted endpoints and validates untrusted URLs', () => {
   const dir = makeTempDir()
+
   nodeFs.writeFileSync(path.join(dir, 'game.html'), sampleGameHtml())
   delete process.env.GOONK_LOBBY_RELAY
   delete process.env.GOONK_HOSTED_ENDPOINT
@@ -102,19 +106,23 @@ it('renders game page with default, relay and hosted endpoints and validates unt
   delete process.env.GOONK_TEST_ORIGIN
 
   const baseHtml = renderPage(dir)
+
   expect(baseHtml).toContain('data-goonk-boot')
   expect(baseHtml).toContain('goonk-boot-style')
   expect(baseHtml).toContain("window.VCMI_WASM_URL = './vcmiclient.wasm';")
   expect(baseHtml).toContain('fitDesktopSelection')
 
   const validKey = 'A'.repeat(87)
+
   process.env.GOONK_LOBBY_RELAY = 'wss://relay.example/lobby'
   process.env.GOONK_HOSTED_ENDPOINT =
     'https://relay.example/hosted/turn-notifications'
   process.env.GOONK_HOSTED_POOL_ENDPOINT =
     'https://pool.example/hosted/turn-notifications'
   process.env.GOONK_PUSH_PUBLIC_KEY = validKey
+
   const configured = renderPage(dir)
+
   expect(configured).toContain('window.goonkOnlineConfigured = true')
   expect(configured).toContain('window.goonkHostedAlerts =')
 
@@ -124,25 +132,32 @@ it('renders game page with default, relay and hosted endpoints and validates unt
     'http://localhost:8080/hosted/turn-notifications'
   process.env.GOONK_HOSTED_POOL_ENDPOINT =
     'http://[::1]:8080/hosted/turn-notifications'
+
   expect(renderPage(dir)).toContain('ws://127.0.0.1:8080/lobby')
 
   delete process.env.GOONK_HOSTED_POOL_ENDPOINT
+
   expect(renderPage(dir)).toContain(
     'http://localhost:8080/hosted/turn-notifications',
   )
 
   process.env.GOONK_LOBBY_RELAY = 'http://evil.example/lobby'
+
   expect(() => renderPage(dir)).toThrow(/GOONK_LOBBY_RELAY/)
 
   process.env.GOONK_LOBBY_RELAY = 'wss://relay.example/lobby'
   delete process.env.GOONK_PUSH_PUBLIC_KEY
+
   expect(() => renderPage(dir)).toThrow(/VAPID/)
+
   process.env.GOONK_PUSH_PUBLIC_KEY = 'short'
+
   expect(() => renderPage(dir)).toThrow(/VAPID/)
 
   process.env.GOONK_PUSH_PUBLIC_KEY = validKey
   process.env.GOONK_HOSTED_POOL_ENDPOINT =
     'http://evil.example/hosted/turn-notifications'
+
   expect(() => renderPage(dir)).toThrow(/dedicated match creation/)
 })
 
@@ -157,19 +172,23 @@ const bundledFiles = ['hosting-bootstrap.mjs', 'vcmiclient.demo.js']
 
 it('allows the packaged scripts on both addresses of the current Deploy Preview', () => {
   const sources = bundledScriptSources(bundledFiles, netlifyContext)
+
   for (const prefix of ['deploy-preview-12', netlifyContext.DEPLOY_ID]) {
     const origin = `https://${prefix}--${netlifyDomain}`
+
     expect(sources.filter((source) => source.startsWith(origin))).toEqual([
       `${origin}/web/`,
       `${origin}/hosting-bootstrap.mjs`,
       `${origin}/vcmiclient.demo.js`,
     ])
   }
+
   expect(sources).not.toContain(`https://deploy-preview-12--${netlifyDomain}/`)
 })
 
 it('keeps production and non-Netlify builds limited to their configured paths', () => {
   const standardSources = bundledScriptSources(bundledFiles, {})
+
   expect(standardSources).toContain(`https://${netlifyDomain}/web/`)
   expect(standardSources).toContain(
     'https://pikipiki.github.io/heroes3-goonks-and-magic/web/',
@@ -210,17 +229,20 @@ it('inlines boot screen, computes CSP script policies and versions runtime impor
   const booted = inlineBootScreen(
     '<html><head></head><body class="dark"></body></html>',
   )
+
   expect(booted).toContain('<body class="dark" data-goonk-boot>')
   expect(booted).toContain('<style id="goonk-boot-style">')
 
   const rawHtml =
     '<head></head><script>console.log(1)</script><script>   </script><script src="./app.mjs" integrity="old"></script>'
   const inlineHashes = inlineScriptHashes(rawHtml)
+
   expect(inlineHashes).toHaveLength(1)
 
   const authorized = authorizeExternalScripts(rawHtml, (src) =>
     Buffer.from(`source:${src}`),
   )
+
   expect(authorized.hashes).toHaveLength(1)
   expect(authorized.html).toContain('integrity="sha256-')
 
@@ -232,6 +254,7 @@ it('inlines boot screen, computes CSP script policies and versions runtime impor
   ).toThrow(/External script must be bundled/)
 
   const policy = scriptPolicy([rawHtml], authorized.hashes, ["'self'"])
+
   expect(policy).toContain("worker-src 'self' blob:")
   expect(applyScriptPolicy('<head></head>', policy)).toContain(
     'Content-Security-Policy',
@@ -266,6 +289,7 @@ it('inlines boot screen, computes CSP script policies and versions runtime impor
     ['a.mjs', Buffer.from('a')],
     ['b.mjs', Buffer.from('b')],
   ])
+
   expect(versionA).toBe(versionB)
   expect(versionA).toHaveLength(16)
 })
@@ -274,18 +298,22 @@ it('copies public trees cleanly, replaces destination symlinks and rejects unsup
   const dir = makeTempDir()
   const source = path.join(dir, 'src')
   const destination = path.join(dir, 'dest')
+
   nodeFs.mkdirSync(path.join(source, 'sub'), { recursive: true })
   nodeFs.writeFileSync(path.join(source, 'sub', 'a.txt'), 'hello')
   nodeFs.symlinkSync(source, destination)
 
   copyPublicTree(source, destination)
+
   expect(nodeFs.lstatSync(destination).isDirectory()).toBe(true)
   expect(
     nodeFs.readFileSync(path.join(destination, 'sub', 'a.txt'), 'utf8'),
   ).toBe('hello')
 
   const originalStat = nodeFs.statSync
+
   nodeFs.statSync = () => ({ isDirectory: () => false, isFile: () => false })
+
   try {
     expect(() => copyPublicTree(source, destination)).toThrow(
       /Unsupported public source file/,
@@ -302,6 +330,7 @@ it('allows only configured hosted and relay connections with both secure and loc
     GOONK_HOSTED_POOL_ENDPOINT:
       'http://127.0.0.1:8765/hosted/turn-notifications',
   })
+
   expect(policy).toContain(
     "connect-src 'self' blob: wss://lobby.example https://matches.example wss://matches.example http://127.0.0.1:8765 ws://127.0.0.1:8765",
   )
