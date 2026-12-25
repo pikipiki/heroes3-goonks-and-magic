@@ -25,6 +25,10 @@ const lintSources = [
   'git-quality.mjs',
   'eslint.config.mjs',
   'dom-visibility.mjs',
+  'jsx-a11y-props.mts',
+  'require-image-alt.mts',
+  'no-click-only-static-control.mts',
+  'icon-button-name.mts',
   'no-hidden-native-markup.mjs',
   'no-hidden-native-template.mjs',
   'no-hidden-native-ui.mjs',
@@ -158,10 +162,9 @@ function execute(fixture, script, { qualityBase } = {}) {
 }
 
 function git(root, ...args) {
-  const env = gitEnvironment()
   const result = spawnSync('git', args, {
     cwd: root,
-    env,
+    env: gitEnvironment(),
     encoding: 'utf8',
     timeout: 5000,
   })
@@ -257,10 +260,6 @@ function setSuppressions(root, entries) {
   put(root, suppressions, JSON.stringify(entries))
 }
 
-function stage(root, paths) {
-  git(root, 'add', '--', ...paths)
-}
-
 function lintBaseline(root, policyExists, files, entries = {}) {
   initialize(root)
   setSuppressions(root, entries)
@@ -299,10 +298,10 @@ test('staged lint rejects growing suppression debt, but accepts unchanged nonrat
       { [file]: { 'id-length': { count: 1 } } },
     )
     put(root, file, 'export const x = 2\n')
-    stage(root, [file])
+    git(root, 'add', '--', file)
     assertClean(execute(fixture, lintSources[0]))
     setSuppressions(root, { [file]: { 'id-length': { count: 2 } } })
-    stage(root, [suppressions])
+    git(root, 'add', '--', suppressions)
     assertLintFailure(
       execute(fixture, lintSources[0]),
       `New lint suppression: ${file} (id-length)`,
@@ -324,7 +323,7 @@ test('staged lint grandfathers original fixed-wait and interaction debt only if 
       [file]: { [interaction]: { count: 1 }, [fixedWait]: { count: 1 } },
     })
     put(root, file, violations + 'export const fixtureValue = 2\n')
-    stage(root, [suppressions, file])
+    git(root, 'add', '--', suppressions, file)
     assertClean(execute(fixture, lintSources[0]))
     put(
       root,
@@ -332,7 +331,7 @@ test('staged lint grandfathers original fixed-wait and interaction debt only if 
       violations.replace('waitForTimeout(1)', 'waitForTimeout(2)') +
         'export const fixtureValue = 2\n',
     )
-    stage(root, [file])
+    git(root, 'add', '--', file)
     assertLintFailure(execute(fixture, lintSources[0]), `(${fixedWait})`)
   })
 })
@@ -346,10 +345,10 @@ test('staged lint accepts visibility suppressions only for the rule added on its
     const file = 'src/fixture.mjs'
 
     setSuppressions(root, { [file]: { [visibility]: { count: 1 } } })
-    stage(root, [suppressions, quality + 'no-hidden-native-ui.mjs'])
+    git(root, 'add', '--', suppressions, quality + 'no-hidden-native-ui.mjs')
     assertClean(execute(fixture, lintSources[0]))
     put(root, file, 'export const fixtureValue = 1\n')
-    stage(root, [file])
+    git(root, 'add', '--', file)
     assertLintFailure(
       execute(fixture, lintSources[0]),
       `New lint suppression: ${file} (${visibility})`,
@@ -364,7 +363,7 @@ test('staged lint reports fresh diagnostics including parser errors', () => {
     lintBaseline(root, true, {})
     put(root, 'src/short.mjs', 'export const x = 1\n')
     put(root, 'src/invalid.mjs', 'export const = 1\n')
-    stage(root, ['src'])
+    git(root, 'add', '--', 'src')
 
     const result = execute(fixture, lintSources[0])
 
