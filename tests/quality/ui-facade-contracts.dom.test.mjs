@@ -30,7 +30,9 @@ it.each(facades)(
       false,
       typescript.ScriptKind.JS,
     )
+
     expect(syntax.statements.length).toBeGreaterThan(0)
+
     for (const statement of syntax.statements) {
       if (typescript.isExportDeclaration(statement)) {
         expect(statement.moduleSpecifier?.kind).toBe(
@@ -53,9 +55,11 @@ it('preserves the original MUI and game components at the public entry points', 
 
 it('keeps the original and extended native entry points compatible', () => {
   expect(Object.keys(native).length).toBeGreaterThan(0)
+
   for (const [exportName, adapter] of Object.entries(native)) {
     expect(typeof adapter).toBe('function')
     expect(material[exportName]).toBe(adapter)
   }
+
   expect(material.renderMarkup).toBe(renderMarkup)
 })

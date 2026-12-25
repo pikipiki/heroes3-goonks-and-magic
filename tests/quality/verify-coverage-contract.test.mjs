@@ -16,10 +16,12 @@ function completeMetrics() {
 async function withFixture(metrics, verify, { useDefault = false } = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'coverage-contract-'))
   const previousArgv = process.argv
+
   try {
     const source = join(directory, 'fixture.mjs')
     const report = join(directory, 'fixture-report.json')
     const fixtureModule = pathToFileURL(source).href
+
     writeFileSync(source, 'export const fixture = 1\n')
     writeFileSync(report, JSON.stringify({ [source]: metrics }))
     vi.resetModules()
@@ -29,23 +31,28 @@ async function withFixture(metrics, verify, { useDefault = false } = {}) {
     process.argv = useDefault
       ? previousArgv.slice(0, 2)
       : [...previousArgv.slice(0, 2), report]
+
     if (useDefault) {
       const expected = new URL(
         './coverage/coverage-summary.json',
         import.meta.url,
       )
+
       vi.doMock('node:fs', async (importOriginal) => {
         const actual = await importOriginal()
+
         return {
           ...actual,
           readFileSync(filename, encoding) {
             expect(filename).toEqual(expected)
             expect(encoding).toBe('utf8')
+
             return actual.readFileSync(report, encoding)
           },
         }
       })
     }
+
     await verify(() => import('./verify-coverage.mjs'))
   } finally {
     process.argv = previousArgv
@@ -80,6 +87,7 @@ test.each([
   ['inconsistent percentage', 'functions', { total: 1, covered: 1, pct: 99 }],
 ])('rejects %s', async (_label, metric, value) => {
   const metrics = { ...completeMetrics(), [metric]: value }
+
   await withFixture(metrics, async (load) => {
     await expect(load()).rejects.toThrow(
       `Expected complete, nonempty ${metric} coverage`,

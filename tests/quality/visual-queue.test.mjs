@@ -30,6 +30,7 @@ describe('matrix plan', () => {
     const workflow =
       'node tests/quality/compare-screen-matrix.mjs "$R" "$O/a" market\nnode tests/quality/compare-screen-matrix.mjs "$R" "$O/b" market\nnode tests/quality/compare-screen-matrix.mjs "$R" "$O/c"'
     const steps = repeatedWorkflowSteps(workflow)
+
     expect(steps.repeated).toEqual([{ suite: 'market', total: 2 }])
     expect(steps.compared).toEqual(['market', 'gameplay'])
   })
@@ -37,6 +38,7 @@ describe('matrix plan', () => {
 
 describe('persistent queue', () => {
   let directory
+
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), 'visual-queue-'))
   })
@@ -52,7 +54,9 @@ describe('persistent queue', () => {
 
   it('survives a crash: running jobs go back to pending', () => {
     writeQueue(directory, { jobs: [job('a', 'running'), job('b')] })
+
     const queue = readQueue(directory)
+
     expect(recoverInterrupted(queue)).toBe(1)
     expect(nextJob(queue).id).toBe('a')
   })
@@ -65,6 +69,7 @@ describe('persistent queue', () => {
         job('other'),
       ],
     }
+
     expect(nextJob(queue).id).toBe('other')
     expect(queue.jobs[1].status).toBe('skipped')
     expect(requeue(queue, (entry) => entry.id === 'ref')).toBe(2)
@@ -73,7 +78,9 @@ describe('persistent queue', () => {
 
   it('refuses a second live runner but takes over a stale lock', () => {
     const unlock = lockRun(directory)
+
     expect(() => lockRun(directory)).not.toThrow()
+
     unlock()
   })
 })
@@ -135,6 +142,7 @@ describe('result analysis', () => {
       ],
     }
     const summary = analyzeRun(queue, '/run')
+
     expect(summary.verdict).toBe('échec')
     expect(summary.undeclared).toBe(1)
     expect(summary.flaky.map((entry) => entry.job)).toEqual(['m'])
@@ -152,13 +160,16 @@ describe('CI impact switch', () => {
       directory,
       (message) => messages.push(message),
     )
+
     rmSync(directory, { recursive: true, force: true })
+
     expect(result).toBeNull()
     expect(messages[0]).toMatch(/no commit/)
   })
 
   it('can be turned off with GOONK_VISUAL_IMPACT=0', async () => {
     process.env.GOONK_VISUAL_IMPACT = '0'
+
     try {
       expect(
         await screensToCapture(process.cwd(), 'market', '/x', () => {}),

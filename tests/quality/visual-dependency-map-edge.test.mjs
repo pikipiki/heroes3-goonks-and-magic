@@ -38,6 +38,7 @@ function impact(
 
 test('rejects unrelated filenames and out-of-inventory screens and deduplicates variants', () => {
   expect(parseImageName('matrix-before-chromium-one-fr-800.png')).toBeNull()
+
   const records = [
     record('one', ['web/a.mjs', 'web/b.mjs'], ['class:A', 'tag:ARTICLE']),
     record(
@@ -50,6 +51,7 @@ test('rejects unrelated filenames and out-of-inventory screens and deduplicates 
     { ...record('one', [], []), image: 'unrelated.png' },
   ]
   const result = buildDependencyMap(records, inventory)
+
   expect(result.dictionary).toEqual({
     files: ['web/a.mjs', 'web/b.mjs'],
     tokens: ['class:A', 'tag:ARTICLE'],
@@ -74,6 +76,7 @@ test('classifies neutral additions, unknown tooling and unavailable suite owners
     ],
     { full: new Set(), suitesByFile: new Map([[absent, ['absent']]]) },
   )
+
   expect(result.neutral).toEqual([added, neutral])
   expect(result.screens.size).toBe(0)
   expect(result.full).toBe(false)
@@ -83,10 +86,13 @@ test('uses CSS selectors for a targeted edit, then falls back to loaded files fo
   const path = 'web/example.css'
   const before = '.panel { color: red }'
   const targeted = impact([{ path, before, after: '.panel { color: blue }' }])
+
   expect([...targeted.screens.keys()]).toEqual(['fixture/one'])
   expect(targeted.screens.get('fixture/one')[0]).toContain('color:blue')
+
   for (const after of ['.panel {', null]) {
     const result = impact([{ path, before, after }])
+
     expect([...result.screens.keys()]).toEqual(['fixture/one', 'fixture/two'])
     expect(result.screens.get('fixture/one')).toEqual([
       `fichier chargé : ${path}`,
@@ -99,7 +105,9 @@ test('caps stored reasons at six while retaining all affected screens', () => {
   const result = impact(
     Array.from({ length: 8 }, () => ({ path, before: '', after: 'export {}' })),
   )
+
   expect([...result.screens.keys()]).toEqual(['fixture/one', 'fixture/two'])
+
   for (const reasons of result.screens.values()) {
     expect(reasons).toEqual(Array(6).fill(`fichier chargé : ${path}`))
   }
@@ -110,6 +118,7 @@ test('marks pnpm lock and workspace changes as full captures', () => {
     for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml']) {
       const path = `${prefix}${file}`
       const result = impact([{ path }])
+
       expect(result.full).toBe(true)
       expect(result.ignored).toEqual([])
       expect(result.neutral).toEqual([])

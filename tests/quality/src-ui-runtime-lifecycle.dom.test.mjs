@@ -15,21 +15,27 @@ afterEach(() => {
     disposeMaterialRoot(host, false)
     host.remove()
   }
+
   vi.restoreAllMocks()
 })
 
 it('preserves original ownership when moving buttons across roots and observes disabled and disconnection', async () => {
   const first = document.createElement('div')
   const second = document.createElement('div')
+
   document.body.append(first, second)
 
   renderMarkup(first, '<button type="button" id="moved">Move</button>')
+
   const button = screen.getByRole('button', { name: 'Move' })
+
   button.removeAttribute('class')
+
   expect(button.className).toBe('')
 
   button.setAttribute('disabled', '')
   await Promise.resolve()
+
   expect(button.classList.contains('Mui-disabled')).toBe(true)
 
   renderMarkup(second, '<span class="slot"></span>')
@@ -38,11 +44,13 @@ it('preserves original ownership when moving buttons across roots and observes d
 
   first.remove()
   await Promise.resolve()
+
   expect(second.isConnected).toBe(true)
 })
 
 it('handles default range/progress/rating/split-button/select/tooltip fallbacks', () => {
   const host = document.createElement('div')
+
   document.body.append(host)
   renderMarkup(
     host,
@@ -58,6 +66,7 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
   )
 
   const [bareRange, anyRange] = screen.getAllByRole('slider')
+
   act(() => {
     bareRange.removeAttribute('min')
     bareRange.removeAttribute('max')
@@ -67,21 +76,28 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
     anyRange.value = '4'
     syncMaterialFields(host)
   })
+
   expect(screen.getByRole('progressbar')).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Swap troop' })).toBeTruthy()
+
   const [emptySelect] = screen
     .getAllByRole('combobox', { hidden: true })
     .filter((field) => field.id === 'empty-select')
+
   expect(emptySelect.options).toHaveLength(0)
 })
 
 it('forwards Escape on dialog boundaries, ignores nested modals and supports fallback body container', async () => {
   const fragment = document.createDocumentFragment()
   const detachedRoot = document.createElement('section')
+
   detachedRoot.setAttribute('aria-label', 'Fallback label')
   fragment.append(detachedRoot)
+
   const ownButton = document.createElement('button')
+
   detachedRoot.append(ownButton)
+
   const onClose = vi.fn()
 
   const boundary = createMaterialDialogBoundary(detachedRoot, {
@@ -91,38 +107,51 @@ it('forwards Escape on dialog boundaries, ignores nested modals and supports fal
   const neverOpened = createMaterialDialogBoundary(
     document.createElement('section'),
   )
+
   neverOpened.dispose()
   neverOpened.dispose()
 
   const unlabeledRoot = document.createElement('section')
+
   document.body.append(unlabeledRoot)
+
   const unlabeled = createMaterialDialogBoundary(unlabeledRoot, {
     transitionDuration: 0,
   })
+
   unlabeled.setOpen(true)
   unlabeled.dispose()
 
   try {
     boundary.setOpen(true)
+
     expect(document.body.contains(boundary.dialogRoot)).toBe(true)
 
     const user = userEvent.setup()
+
     ownButton.focus()
     await user.keyboard('a')
+
     expect(onClose).not.toHaveBeenCalled()
 
     const nestedModal = document.createElement('div')
+
     nestedModal.className = 'MuiModal-root'
+
     const nestedKeys = []
+
     nestedModal.addEventListener('keydown', (event) => {
       nestedKeys.push(event)
       event.stopPropagation()
     })
+
     const nestedChild = document.createElement('button')
+
     nestedModal.append(nestedChild)
     detachedRoot.append(nestedModal)
     nestedChild.focus()
     await user.keyboard('{Escape}')
+
     expect(nestedKeys).toHaveLength(1)
     expect(nestedKeys[0].defaultPrevented).toBe(false)
     expect(onClose).not.toHaveBeenCalled()
@@ -130,6 +159,7 @@ it('forwards Escape on dialog boundaries, ignores nested modals and supports fal
     nestedModal.remove()
     ownButton.focus()
     await user.keyboard('{Escape}')
+
     expect(onClose).toHaveBeenCalledTimes(1)
   } finally {
     boundary.dispose()
@@ -144,30 +174,39 @@ it('ignores backdrop clicks and duplicate confirmations in prompts and cleans up
     cancelLabel: 'No',
   })
   const user = userEvent.setup()
+
   await user.click(screen.getAllByRole('presentation')[0].firstElementChild)
+
   const accept = screen.getByRole('button', { name: 'Yes' })
+
   await user.dblClick(accept)
+
   expect(await promise).toBe(true)
 
   const detachedButton = createMaterialElement('button')
   const connectedButton = createMaterialElement('button')
+
   detachedButton.removeAttribute('class')
+
   expect(detachedButton.className).toBe('')
 
   document.body.append(connectedButton)
   await Promise.resolve()
   connectedButton.remove()
   await Promise.resolve()
+
   expect(connectedButton.isConnected).toBe(false)
 })
 
 it('releases each confirmation portal and restores focus before opening another', async () => {
   const scene = document.createElement('main')
   const opener = document.createElement('button')
+
   opener.textContent = 'Manage army'
   scene.append(opener)
   document.body.append(scene)
   opener.focus()
+
   const user = userEvent.setup()
 
   for (const response of ['Cancel', 'Confirm', 'Cancel']) {
@@ -179,10 +218,12 @@ it('releases each confirmation portal and restores focus before opening another'
       cancelLabel: 'Cancel',
     })
     const dialog = screen.getByRole('dialog', { name: 'Manage army' })
+
     expect(dialog.contains(document.activeElement)).toBe(true)
     expect(screen.getAllByRole('dialog', { hidden: true })).toEqual([dialog])
 
     await user.click(within(dialog).getByRole('button', { name: response }))
+
     expect(await result).toBe(response === 'Confirm')
     expect(screen.queryByRole('dialog', { hidden: true })).toBeNull()
     expect([...scene.children]).toEqual([opener])

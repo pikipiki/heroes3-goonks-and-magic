@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const checkout = vi.hoisted(() => ({ repository: '', files: [] }))
+
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
@@ -23,6 +24,7 @@ const { countTextMarkup, markupBaseline, reportTextMarkup } =
 
 const source = 'src/browser/tavern.mts'
 const handwritten = 'web/mobile.mjs'
+
 const writeReference = (counts) =>
   writeFileSync(checkout.repository + markupBaseline, JSON.stringify(counts))
 
@@ -35,10 +37,13 @@ beforeEach(() => {
     'web/ui/mui-runtime.mjs',
     handwritten,
   ]
+
   for (const directory of ['tests/quality', 'src/browser', 'web/ui'])
     mkdirSync(checkout.repository + directory, { recursive: true })
+
   for (const file of checkout.files)
     writeFileSync(checkout.repository + file, "panel.innerHTML = '<b>1</b>'\n")
+
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -72,12 +77,15 @@ it('refuses a source it cannot read', () => {
 
 it('blocks new text markup in written sources and lowers the reference', () => {
   writeReference({})
+
   expect(reportTextMarkup([], undefined)).toBe(1)
   expect(console.error.mock.calls).toEqual([
     [`${source}: 1 text markup writers, 0 allowed`],
     [`${handwritten}: 1 text markup writers, 0 allowed`],
   ])
+
   writeReference({ [source]: 3, [handwritten]: 1 })
+
   expect(reportTextMarkup(['--prune-suppressions'], undefined)).toBe(0)
   expect(
     JSON.parse(readFileSync(checkout.repository + markupBaseline, 'utf8')),

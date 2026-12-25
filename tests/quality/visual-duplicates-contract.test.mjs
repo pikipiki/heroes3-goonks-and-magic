@@ -27,6 +27,7 @@ vi.mock('./visual/matrix-plan.mjs', () => {
     },
     extras: { phone: { screens: ['alpha', 'beta', 'missing'], widths: [320] } },
   }
+
   return {
     engines: ['chromium', 'webkit'],
     languages: ['en', 'fr'],
@@ -52,8 +53,11 @@ import {
 
 function image(root, suite, screen, width, tint) {
   mkdirSync(join(root, suite), { recursive: true })
+
   const png = new PNG({ width: 1, height: 1 })
+
   png.data.set([tint, 20, 30, 255])
+
   for (const engine of ['chromium', 'webkit'])
     for (const language of ['en', 'fr'])
       writeFileSync(
@@ -64,12 +68,14 @@ function image(root, suite, screen, width, tint) {
 
 it('only calls identical complete pixel sets duplicates and records missing captures', () => {
   const root = mkdtempSync(join(tmpdir(), 'duplicate-fixture-'))
+
   try {
     image(root, 'gameplay', 'alpha', 320, 10)
     image(root, 'gameplay', 'alpha', 640, 40)
     image(root, 'gameplay', 'setup', 320, 20)
     image(root, 'extras', 'alpha', 320, 10)
     image(root, 'extras', 'beta', 320, 50)
+
     expect(pixelDuplicates(root)).toEqual({
       duplicates: [['gameplay/alpha', 'extras/alpha']],
       incomplete: ['extras/missing'],
@@ -99,6 +105,7 @@ it('distinguishes duplicate identifiers from duplicate definitions and excludes 
 
 it('recognizes explicit and implicit workflow suites and identifies missing comparisons', () => {
   const command = 'node compare-screen-matrix.mjs "ref" "out"'
+
   expect(repeatedWorkflowSteps(`${command}\n${command} gameplay`)).toEqual({
     compared: ['gameplay'],
     repeated: [{ suite: 'gameplay', total: 2 }],
@@ -117,12 +124,14 @@ it('renders absence, incomplete results, duplicates and repeat warnings explicit
     workflow: { repeated: [], missing: [] },
     definitions: { sameId: [], sameDefinition: [] },
   }
+
   expect(renderDuplicates({ ...empty, pixels: null })).toContain(
     'Pas de références complètes',
   )
   expect(
     renderDuplicates({ ...empty, pixels: { duplicates: [], incomplete: [] } }),
   ).toContain('- Aucun.')
+
   const view = renderDuplicates({
     pixels: { duplicates: [['first', 'second']], incomplete: ['third'] },
     discarded: discardedCaptures(),
@@ -131,6 +140,7 @@ it('renders absence, incomplete results, duplicates and repeat warnings explicit
     ),
     definitions: definitionDuplicates(),
   })
+
   expect(view).toContain('first = second')
   expect(view).toContain('1 écran(s) non vérifiés')
   expect(view).toContain('gameplay/setup : 4 captures')

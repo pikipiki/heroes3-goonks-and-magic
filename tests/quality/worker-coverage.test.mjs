@@ -8,25 +8,34 @@ function fakeProtocol(respond) {
   const commands = []
   const send = vi.fn(async (method, params) => {
     if (method !== 'Target.sendMessageToTarget') return
+
     const command = JSON.parse(params.message)
+
     commands.push({ ...command, sessionId: params.sessionId })
+
     const response = await respond(command)
+
     session.emit('Target.receivedMessageFromTarget', {
       message: JSON.stringify({ id: command.id, ...response }),
     })
   })
+
   Object.assign(session, { detach, send })
+
   const newCDPSession = vi.fn().mockResolvedValue(session)
   const page = { context: () => ({ newCDPSession }) }
+
   const attach = (type, url, sessionId) =>
     session.emit('Target.attachedToTarget', {
       targetInfo: { type, url },
       sessionId,
     })
+
   const unsolicitedReply = (replyId) =>
     session.emit('Target.receivedMessageFromTarget', {
       message: JSON.stringify({ id: replyId, result: {} }),
     })
+
   return {
     page,
     newCDPSession,
@@ -51,12 +60,15 @@ it('collects only blob worker sources and detaches after reading precise coverag
         result: { result: [blobScript, { url: 'script.js', scriptId: '24' }] },
       }
     }
+
     if (method === 'Debugger.getScriptSource') {
       return { result: { scriptSource: 'writeSave()' } }
     }
+
     return { result: {} }
   })
   const coverage = await collectWorkerCoverage(protocol.page)
+
   expect(protocol.newCDPSession).toHaveBeenCalledExactlyOnceWith(protocol.page)
   expect(protocol.send).toHaveBeenCalledExactlyOnceWith(
     'Target.setAutoAttach',
@@ -71,6 +83,7 @@ it('collects only blob worker sources and detaches after reading precise coverag
   protocol.attach('worker', 'https://example.test/worker.js', 'script-worker')
   protocol.unsolicitedReply(200)
   protocol.attach('worker', 'blob:example/bridge', 'bridge')
+
   expect(await coverage.ready).toBe('bridge')
   expect(await coverage.read()).toEqual([
     { ...blobScript, source: 'writeSave()' },
@@ -125,6 +138,7 @@ it('propagates the error reported while enabling instrumentation for a blob work
       : { result: {} },
   )
   const coverage = await collectWorkerCoverage(protocol.page)
+
   protocol.attach('worker', 'blob:example/failure', 'bridge')
 
   await expect(coverage.ready).rejects.toThrow('Profiler is unavailable')
@@ -140,9 +154,12 @@ it('propagates an outer transport failure and ignores a callback after its reque
     throw new Error('Target disconnected')
   })
   const coverage = await collectWorkerCoverage(protocol.page)
+
   protocol.attach('worker', 'blob:example/disconnected', 'bridge')
 
   await expect(coverage.ready).rejects.toThrow('Target disconnected')
+
   protocol.unsolicitedReply(1)
+
   expect(protocol.commands).toHaveLength(2)
 })

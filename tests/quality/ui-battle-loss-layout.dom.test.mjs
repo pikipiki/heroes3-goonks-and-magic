@@ -19,6 +19,7 @@ it('moves a loss label beside its counter when its previous side is gone', () =>
     [counter],
     previous,
   )
+
   expect(placed.map((place) => [place.side, place.x])).toEqual([['right', 61]])
   expect(hidden).toEqual([])
 })
@@ -37,10 +38,13 @@ it('keeps separate labels and names the hidden ones on a crowded field', () => {
     { x: 0, y: 0, w: 120, h: 80 },
     counters,
   )
+
   expect([placed.length, hidden.length]).toEqual([8, 4])
+
   for (const label of placed) {
     const others = placed.filter((other) => other !== label)
     const taken = [...counters, ...others]
+
     expect(taken.some((box) => overlaps(label, box, 0))).toBe(false)
   }
 })
@@ -52,6 +56,7 @@ it('ignores a spell effect that the engine did not publish as whole numbers', ()
     spellTargeting: true,
     selectedSpellId: 5,
   }
+
   const labelsFor = (unitsDelta, hpDelta) =>
     spellUnitEstimates({
       ...casting,
@@ -63,6 +68,7 @@ it('ignores a spell effect that the engine did not publish as whole numbers', ()
         },
       ],
     }).map(({ label }) => label)
+
   expect(labelsFor(1.5, 3)).toEqual([])
   expect(labelsFor(1, Number.NaN)).toEqual([])
   expect(labelsFor(1, 3)).toEqual(['+1'])
@@ -99,6 +105,8 @@ it('paints the losses on a drawing surface without a transform', () => {
     ],
   }
   const field = { x: 0, y: 0, dx: 0, dy: 0, w: 400, h: 300, scale: 1 }
+
   paintEnemyLosses(ctx, state, field)
+
   expect(painted).toEqual(['(−2–4)'])
 })

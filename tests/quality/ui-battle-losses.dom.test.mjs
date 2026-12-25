@@ -100,9 +100,11 @@ it('computes enemy attack and spell loss estimates and descriptions across local
   ).toEqual([])
 
   const attackEntries = enemyLossEstimates(sampleBattleState(), true)
+
   expect(attackEntries.map((entry) => entry.label)).toEqual(['−2–4', '−3'])
 
   localeSession.language = 'en'
+
   expect(enemyLossDescription(sampleBattleState())).toContain(
     'Estimated enemy casualties',
   )
@@ -156,12 +158,16 @@ it('computes spell unit estimates and respects storage preference updates', () =
       },
     ],
   }
+
   expect(spellUnitEstimates({ mode: 'battle', turn: false })).toEqual([])
   expect(
     spellUnitEstimates({ mode: 'battle', turn: true, spellTargeting: true }),
   ).toEqual([])
+
   localeSession.language = 'fr'
+
   const spellEntries = enemyLossEstimates(spellState, true)
+
   expect(spellEntries.map((entry) => [entry.label, entry.kind])).toEqual([
     ['+30 PV', 'gain'],
     ['+2', 'gain'],
@@ -171,6 +177,7 @@ it('computes spell unit estimates and respects storage preference updates', () =
 
   setBattleLossEstimates(false)
   changeStorageElsewhere('heroes-goonk.battle-loss-estimates')
+
   expect(enemyLossEstimates(sampleBattleState())).toEqual([])
 })
 
@@ -186,14 +193,17 @@ it('lays out counter losses with history, collisions and paints rotated/cached c
     { unit: { stackId: 9 }, label: '(−1)', kind: 'loss', w: 20, h: 12 },
   ]
   const firstLayout = layoutCounterLosses(entries, bounds, counters)
+
   expect(firstLayout.placed).toHaveLength(2)
   expect(firstLayout.hidden).toHaveLength(1)
+
   const secondLayout = layoutCounterLosses(
     entries,
     bounds,
     counters,
     firstLayout.placed,
   )
+
   expect(secondLayout.placed).toHaveLength(2)
 
   const tightBounds = { x: 0, y: 0, w: 24, h: 13 }
@@ -208,6 +218,7 @@ it('lays out counter losses with history, collisions and paints rotated/cached c
       { stackId: 3, x: 0, y: 0, w: 24, h: 13 },
     ],
   )
+
   expect(tightResult.placed).toHaveLength(0)
 })
 
@@ -230,6 +241,7 @@ function createMockLossCtx(canvas) {
 
 it('paints enemy and spell losses onto rotated, cached and headless canvases', () => {
   const canvas = document.createElement('canvas')
+
   canvas.width = 400
   canvas.height = 300
   Object.defineProperty(canvas, 'clientWidth', {
@@ -245,11 +257,13 @@ it('paints enemy and spell losses onto rotated, cached and headless canvases', (
   const ctx = createMockLossCtx(canvas)
 
   const layout = { x: 0, y: 0, dx: 0, dy: 0, w: 400, h: 300, scale: 1 }
+
   expect(paintEnemyLosses(ctx, { mode: 'map' }, layout)).toEqual([])
 
   const state = sampleBattleState()
   const placedOne = paintEnemyLosses(ctx, state, layout)
   const placedTwo = paintEnemyLosses(ctx, state, layout)
+
   expect(placedOne).toHaveLength(2)
   expect(placedTwo).toHaveLength(2)
   expect(ctx.setTransform).toHaveBeenCalled()
@@ -285,20 +299,25 @@ it('paints enemy and spell losses onto rotated, cached and headless canvases', (
   const paintedSpell = paintEnemyLosses(headlessCtx, spellState, layout, {
     occlusion: [{ kind: 'count', stackId: 2, x: 50, y: 50, w: 24, h: 0 }],
   })
+
   expect(paintedSpell).toHaveLength(1)
 
   const zeroCanvas = document.createElement('canvas')
+
   zeroCanvas.width = 400
   zeroCanvas.height = 300
+
   const zeroCtx = {
     ...ctx,
     canvas: zeroCanvas,
     setTransform: vi.fn(),
   }
+
   paintEnemyLosses(zeroCtx, state, {
     ...layout,
     project: (point) => ({ x: point.x, y: point.y }),
   })
+
   expect(zeroCtx.setTransform).toHaveBeenCalledWith(1, 0, 0, 1, 0, 0)
 })
 
@@ -306,13 +325,20 @@ it('estimates nothing without units and falls back on unreadable spacing tokens'
   expect(
     spellUnitEstimates({ mode: 'battle', spellTargeting: true, round: 1 }),
   ).toEqual([])
+
   const canvas = document.createElement('canvas')
+
   canvas.style.setProperty('--ui-space-2', 'auto')
+
   const ctx = createMockLossCtx(canvas)
+
   document.body.append(canvas)
+
   const layout = { dx: 0, dy: 0, x: 0, y: 0, w: 800, h: 600, scale: 1 }
+
   expect(
     paintEnemyLosses(ctx, sampleBattleState(), layout).length,
   ).toBeGreaterThan(0)
+
   canvas.remove()
 })

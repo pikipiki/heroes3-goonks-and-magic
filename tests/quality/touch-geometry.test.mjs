@@ -14,12 +14,14 @@ function fixture(initialRect = rect) {
     clientHeight: 200,
     getBoundingClientRect: () => initialRect,
   };
+
   return {element, viewport, visualViewport};
 }
 
 describe('Touch coordinates', () => {
   it('uses the element’s current CSS scales', () => {
     const {element} = fixture();
+
     expect(localPointer(element, {clientX: 120, clientY: 110})).toEqual({x: 200, y: 100});
   });
 
@@ -29,6 +31,7 @@ describe('Touch coordinates', () => {
 
   it('derives rectangle dimensions from its edges when no window is attached', () => {
     const element = {getBoundingClientRect: () => ({left: 20, top: 60, right: 220, bottom: 160})};
+
     expect(touchGeometry(element)).toEqual({left: 20, top: 60, width: 200, height: 100, revision: 0});
   });
 
@@ -36,31 +39,47 @@ describe('Touch coordinates', () => {
     const movingRect = {...rect};
     const {element} = fixture(movingRect);
     const before = touchGeometry(element);
+
     expect(sameTouchGeometry(element, null)).toBe(false);
+
     movingRect.left += 0.5;
+
     expect(sameTouchGeometry(element, before)).toBe(true);
+
     movingRect.left += 0.5;
+
     expect(sameTouchGeometry(element, before)).toBe(false);
   });
 
   it('rejects a touch after visual viewport scrolling or orientation changes', () => {
     const {element, viewport, visualViewport} = fixture();
     const before = touchGeometry(element);
+
     viewport.dispatchEvent(new Event('resize'));
+
     expect(sameTouchGeometry(element, before)).toBe(true);
+
     visualViewport.offsetTop = 34;
     visualViewport.dispatchEvent(new Event('scroll'));
+
     expect(sameTouchGeometry(element, before)).toBe(false);
+
     const afterScroll = touchGeometry(element);
+
     viewport.dispatchEvent(new Event('orientationchange'));
+
     expect(sameTouchGeometry(element, afterScroll)).toBe(false);
   });
 
   it('detects an unannounced resize on browsers without VisualViewport', () => {
     const {element, viewport} = fixture();
+
     delete viewport.visualViewport;
+
     const before = touchGeometry(element);
+
     viewport.innerHeight = 700;
+
     expect(sameTouchGeometry(element, before)).toBe(false);
   });
 });

@@ -3,6 +3,7 @@ import { troopActionCapabilities } from '../../web/troop-actions.mjs'
 
 it('loads without browser images and keeps the last stack', () => {
   expect(globalThis.Image).toBeUndefined()
+
   const state = {
     turn: true,
     armies: [
@@ -13,6 +14,7 @@ it('loads without browser images and keeps the last stack', () => {
       },
     ],
   }
+
   expect(troopActionCapabilities(state, 8, 0)).toMatchObject({
     dismiss: false,
     leave: false,

@@ -8,6 +8,7 @@ afterEach(() => {
 
 function stubXhr(responses) {
   let callIndex = 0
+
   vi.stubGlobal(
     'XMLHttpRequest',
     class MockXhr {
@@ -21,6 +22,7 @@ function stubXhr(responses) {
       }
       send() {
         const next = responses[Math.min(callIndex, responses.length - 1)]
+
         callIndex += 1
         this.status = next.status
         this.responseText = next.responseText
@@ -37,6 +39,7 @@ it('reads binary slices via XHR, shifts around BOM slices, falls back to 200 and
     size: 10,
     chunks: [{ offset: 0, size: 10 }],
   }
+
   stubXhr([
     {
       status: 206,
@@ -49,8 +52,10 @@ it('reads binary slices via XHR, shifts around BOM slices, falls back to 200 and
       headers: { 'Content-Range': 'bytes 3-7/10' },
     },
   ])
+
   const reader = createTemporaryAssetReader({ maxBytes: 20, blockBytes: 4 })
   const out = new Uint8Array(4)
+
   expect(reader(archive, out, 0, 4, 4)).toBe(4)
   expect(String.fromCharCode(...out)).toBe('ABCD')
 
@@ -67,18 +72,22 @@ it('reads binary slices via XHR, shifts around BOM slices, falls back to 200 and
     },
     { status: 200, responseText: '0123456789' },
   ])
+
   const fallbackReader = createTemporaryAssetReader({
     maxBytes: 20,
     blockBytes: 4,
   })
+
   expect(fallbackReader(archive, out, 0, 4, 4)).toBe(4)
   expect(String.fromCharCode(...out)).toBe('4567')
 
   stubXhr([{ status: 404, responseText: '' }])
+
   const failingReader = createTemporaryAssetReader({
     maxBytes: 20,
     blockBytes: 4,
   })
+
   expect(() => failingReader(archive, out, 0, 4, 0)).toThrow('indisponible')
 })
 
@@ -107,6 +116,7 @@ it('caches blocks with LRU eviction, validates archive bounds and handles whole-
     onFetch,
   })
   const out = new Uint8Array(10)
+
   expect(reader(archive, out, 0, 4, 0)).toBe(4)
   expect(reader(archive, out, 0, 4, 0)).toBe(4)
   expect(reader(archive, out, 0, 4, 4)).toBe(4)
@@ -119,6 +129,7 @@ it('caches blocks with LRU eviction, validates archive bounds and handles whole-
     maxBytes: 12,
     blockBytes: 4,
   })
+
   expect(() => shortReader(archive, out, 0, 4, 0)).toThrow('incomplet')
   expect(() =>
     reader({ path: 'Data/bad.lod', size: 10, chunks: [] }, out, 0, 2, 0),
@@ -142,6 +153,7 @@ it('caches blocks with LRU eviction, validates archive bounds and handles whole-
     maxBytes: 4,
     blockBytes: 2,
   })
+
   expect(
     tinyBudget(
       {
@@ -165,6 +177,7 @@ it('refuses an asset without any address', () => {
     size: 4,
     chunks: [{ offset: 0, size: 4 }],
   }
+
   expect(() => reader(lost, new Uint8Array(4), 0, 4, 0)).toThrow(
     'Archive du jeu incomplète.',
   )

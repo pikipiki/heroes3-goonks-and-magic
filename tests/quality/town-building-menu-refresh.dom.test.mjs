@@ -73,15 +73,20 @@ it.each([
       language,
       initialState: sampleTownState({ buildings: [fort] }),
     })
+
     await view.menu.open()
     await view.player.user.click(
       within(view.body).getByRole('tab', {
         name: new RegExp(`^${built}`, 'u'),
       }),
     )
+
     expect(within(view.body).getByText(noneBuilt)).toBeTruthy()
+
     const field = await materialField(filter)
+
     await chooseOption(field, language === 'fr' ? 'Magie' : 'Magic')
+
     expect(within(view.body).getByText(noneFound)).toBeTruthy()
   },
 )
@@ -90,21 +95,31 @@ it('redraws the open menu when the screen changes size', async () => {
   const view = await openTownMenu({
     initialState: sampleTownState({ buildings: [fort] }),
   })
+
   expect(observed.map(({ target }) => target)).toEqual([view.app])
+
   await view.menu.open()
+
   const [{ resize }] = observed
+
   const rename = (name) =>
     view.setState(sampleTownState({ buildings: [{ ...fort, name }] }))
+
   rename('Rempart')
   view.app.dataset.sheet = 'army'
   resize()
+
   expect(view.tile('Rempart')).toBeNull()
+
   view.app.dataset.sheet = 'build'
   resize()
+
   expect(view.tile('Rempart')).toBeTruthy()
+
   view.sheet.hidden = true
   rename('Citadelle')
   resize()
   view.sheet.hidden = false
+
   expect(view.tile('Citadelle')).toBeNull()
 })

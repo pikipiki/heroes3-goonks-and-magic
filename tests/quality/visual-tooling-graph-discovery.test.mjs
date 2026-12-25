@@ -10,6 +10,7 @@ import {
 
 function write(root, rel, text) {
   const file = join(root, rel)
+
   mkdirSync(join(file, '..'), { recursive: true })
   writeFileSync(file, text)
 }
@@ -123,9 +124,11 @@ function writeDependencySources(root) {
 
 async function fixture(run) {
   const root = mkdtempSync(join(tmpdir(), 'mx-tooling-'))
+
   try {
     writeRunnerAndCaseSources(root)
     writeDependencySources(root)
+
     return await run(root)
   } finally {
     rmSync(root, { recursive: true, force: true })
@@ -142,6 +145,7 @@ const suites = {
 it('discovers case modules, ignores nonmatching names and non-array exports', () =>
   fixture(async (root) => {
     const found = await caseModuleSuites(root, suites)
+
     expect(Object.fromEntries(found)).toEqual({
       'work/browser-tests/alpha-screen-cases.mjs': ['alpha'],
       'work/browser-tests/material-screen-cases.mjs': ['material'],
@@ -155,6 +159,7 @@ it('discovers case modules, ignores nonmatching names and non-array exports', ()
       missing: ['not-a-case'],
       gamma: ['gamma-case'],
     })
+
     expect(Object.fromEntries(none)).toEqual({
       'work/browser-tests/gamma-screen-cases.mjs': ['gamma'],
     })
@@ -219,6 +224,7 @@ it('shared scoped dependency maps to every suite that reaches it', () =>
       right: ['right-case'],
       beta: ['beta-case'],
     }
+
     write(
       root,
       'work/browser-tests/left-screen-cases.mjs',
@@ -236,8 +242,10 @@ it('shared scoped dependency maps to every suite that reaches it', () =>
     `,
     )
     write(root, 'work/browser-tests/scoped-shared.mjs', `export const s = 1\n`)
+
     const caseSuites = await caseModuleSuites(root, suiteMap)
     const index = toolingIndex(root, caseSuites)
+
     expect(
       [
         ...classifyTooling('work/browser-tests/scoped-shared.mjs', index),

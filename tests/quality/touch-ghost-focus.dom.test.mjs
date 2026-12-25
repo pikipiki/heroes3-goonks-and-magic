@@ -10,6 +10,7 @@ function mountButtons(options) {
   document.body.innerHTML =
     '<main><button>Open</button><button>Demolish</button></main>'
   protectTouchClicks(screen.getByRole('main'), options)
+
   return ['Open', 'Demolish'].map((name) =>
     screen.getByRole('button', { name }),
   )
@@ -31,15 +32,18 @@ it('hides the late mouse press from the control revealed under the finger', asyn
   const user = userEvent.setup()
   const [opener, revealed] = mountButtons()
   const pressed = fn()
+
   revealed.addEventListener('mousedown', pressed)
 
   await user.pointer([
     { keys: '[TouchA>]', target: opener },
     { keys: '[/TouchA]', target: revealed },
   ])
+
   expect(pressed).not.toHaveBeenCalled()
 
   await user.pointer({ keys: '[TouchA]', target: revealed })
+
   expect(pressed).toHaveBeenCalledOnce()
 })
 
@@ -48,9 +52,11 @@ it('still focuses the control that receives the whole tap', async () => {
   const [opener, revealed] = mountButtons()
 
   await user.pointer({ keys: '[TouchA]', target: opener })
+
   expect(opener).toHaveFocus()
 
   await user.pointer({ keys: '[TouchA]', target: revealed })
+
   expect(revealed).toHaveFocus()
 })
 
@@ -59,6 +65,7 @@ it('hides the mouse press of a tap refused after a screen change', async () => {
   let context = 'map'
   const [opener, revealed] = mountButtons({ context: () => context })
   const [opened, pressed] = [fn(), fn()]
+
   opener.addEventListener('click', opened)
   revealed.addEventListener('mousedown', pressed)
 

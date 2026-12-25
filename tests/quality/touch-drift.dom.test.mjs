@@ -5,11 +5,13 @@ import { bindPress, protectTouchClicks } from '../../web/mobile-press.mjs'
 
 const place = { left: 10, top: 10, width: 100, height: 48 }
 const finger = { clientX: 60, clientY: 34 }
+
 const covers = ({ left, top, width, height }, horizontal, vertical) =>
   horizontal >= left &&
   horizontal <= left + width &&
   vertical >= top &&
   vertical <= top + height
+
 const initialWidth = window.innerWidth
 let places
 
@@ -41,6 +43,7 @@ function put(surface, rect) {
     right: places.get(surface).left + places.get(surface).width,
     bottom: places.get(surface).top + places.get(surface).height,
   })
+
   return surface
 }
 
@@ -60,27 +63,38 @@ const ways = {
 
 function addButton(root, label) {
   const added = document.createElement('button')
+
   added.textContent = label
   root.append(added)
+
   return put(added, place)
 }
 
 function mount(protect) {
   const root = document.createElement('main')
+
   document.body.append(root)
+
   const button = addButton(root, 'Towns')
   const activate = vi.fn()
+
   protect({ root, button, activate })
+
   const pressWhile = async (change, coords = finger) => {
     const user = userEvent.setup()
+
     await user.pointer({ keys: '[TouchA>]', target: button, coords })
     change()
+
     const target = button.isConnected
       ? button
       : document.elementFromPoint(coords.clientX, coords.clientY)
+
     await user.pointer({ keys: '[/TouchA]', target, coords })
   }
+
   const moveTo = (change) => places.set(button, { ...place, ...change })
+
   return { root, button, activate, pressWhile, moveTo }
 }
 
@@ -93,7 +107,9 @@ describe.each(Object.entries(ways))('%s, same button', (name, protect) => {
     ['lower by 4 px', { height: 44 }],
   ])('keeps a press that ends %s', async (label, change) => {
     const { activate, pressWhile, moveTo } = mount(protect)
+
     await pressWhile(() => moveTo(change))
+
     expect(activate).toHaveBeenCalledOnce()
   })
 
@@ -104,7 +120,9 @@ describe.each(Object.entries(ways))('%s, same button', (name, protect) => {
     ['shifted and resized by 8 px', { left: 14, width: 104 }],
   ])('refuses a press that ends %s', async (label, change) => {
     const { activate, pressWhile, moveTo } = mount(protect)
+
     await pressWhile(() => moveTo(change))
+
     expect(activate).not.toHaveBeenCalled()
   })
 
@@ -117,7 +135,9 @@ describe.each(Object.entries(ways))('%s, same button', (name, protect) => {
     'refuses a release past the current %s edge',
     async (label, position, change) => {
       const { activate, pressWhile, moveTo } = mount(protect)
+
       await pressWhile(() => moveTo(change), { ...finger, ...position })
+
       expect(activate).not.toHaveBeenCalled()
     },
   )
@@ -133,6 +153,7 @@ const obstacles = {
   },
   'a panel that covers it': () => {
     const panel = document.createElement('div')
+
     panel.setAttribute('role', 'status')
     document.body.append(put(panel, { ...place, width: 300, height: 300 }))
   },
@@ -149,7 +170,9 @@ describe.each(Object.entries(ways))('%s, other target', (name, protect) => {
     'refuses a press interrupted by %s',
     async (label, interrupt) => {
       const mounted = mount(protect)
+
       await mounted.pressWhile(() => interrupt(mounted))
+
       expect(mounted.activate).not.toHaveBeenCalled()
     },
   )
@@ -160,10 +183,12 @@ it.each(['protectTouchClicks', 'protectBattleControls'])(
   async (name) => {
     const { root, button, activate, pressWhile } = mount(ways[name])
     const replaced = vi.fn()
+
     await pressWhile(() => {
       button.remove()
       addButton(root, 'Demolish').addEventListener('click', replaced)
     })
+
     expect(activate).not.toHaveBeenCalled()
     expect(replaced).not.toHaveBeenCalled()
   },

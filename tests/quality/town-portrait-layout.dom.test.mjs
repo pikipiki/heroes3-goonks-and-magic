@@ -13,6 +13,7 @@ import {
 import { buildingSizes } from '../../web/town-building-sizes.mjs'
 
 const grailSize = buildingSizes.grail
+
 afterEach(() => {
   buildingSizes.grail = grailSize
 })
@@ -39,6 +40,7 @@ it('recognises Goonk and illustrated factions', () => {
 
 it('places the highest built Goonk variant of each site within the frame', () => {
   delete buildingSizes.grail
+
   const buildings = [
     goonk('fort', { id: 1 }),
     goonk('citadel', { id: 2, built: false }),
@@ -51,6 +53,7 @@ it('places the highest built Goonk variant of each site within the frame', () =>
     { id: 9 },
   ]
   const tall = townPortraitBuildings(390, 700, buildings)
+
   expect(tall.map((entry) => [entry.site, entry.key, entry.artKey])).toEqual([
     ['fort', 'fort', 'fort'],
     ['guild', 'mageGuild5', 'mageGuild4'],
@@ -60,14 +63,19 @@ it('places the highest built Goonk variant of each site within the frame', () =>
     ['dwelling7', 'dwellingUp3Lvl7', 'dwellingUpLvl7'],
     ['tavern', 'tavern', 'tavern'],
   ])
+
   for (const entry of tall) {
     expect(entry.x).toBeGreaterThanOrEqual(0)
     expect(entry.x + entry.w).toBeLessThanOrEqual(390.0001)
     expect(entry.hit.w).toBeGreaterThanOrEqual(44)
   }
+
   const grail = tall.find((entry) => entry.site === 'grail')
+
   expect(grail.w / grail.h).toBeCloseTo(0.9)
+
   const short = townPortraitBuildings(390, 400, buildings)
+
   expect(short.find((entry) => entry.site === 'dwelling4').h).toBeLessThan(
     tall.find((entry) => entry.site === 'dwelling4').h,
   )
@@ -81,14 +89,18 @@ it('selects card images for Goonk, illustrated and eighth dwellings', () => {
       : name === 'goonk/structure-tavern.png'
         ? 'structure.png'
         : ''
+
   const goonkState = { townFaction: 'goonk:goonk' }
+
   expect(townBuildingCardImage(goonkState, { key: 'goonk:fort' }, asset)).toBe(
     'card.png',
   )
   expect(
     townBuildingCardImage(goonkState, { key: 'goonk:tavern' }, asset),
   ).toBe('structure.png')
+
   const castle = { townFaction: 'core:castle' }
+
   expect(townBuildingCardImage(castle, { key: 'core:fort' }, asset)).toMatch(
     /town\/castle\/structures\/fort\.webp$/,
   )
@@ -116,14 +128,17 @@ it('finds the eighth dwelling recruitment only in towns with both dwellings', ()
     built: true,
     unlocksCreature: { id: 2 },
   }
+
   expect(eighthTownRecruitment({ mode: 'map' })).toBeNull()
   expect(eighthTownRecruitment({ mode: 'town' })).toBeNull()
   expect(eighthTownRecruitment({ mode: 'town', buildings: [base] })).toBeNull()
+
   const recruits = [
     { id: 7, level: 7 },
     { id: 8, level: 7, variant: 1 },
     { id: 9, level: 6, variant: 3 },
   ]
+
   expect(
     eighthTownRecruitment({
       mode: 'town',
@@ -195,6 +210,7 @@ it('lays out illustrated factions on terraces and a grid of families', () => {
     castle(13, 'marketplace'),
   ]
   const layout = factionPortraitBuildings(390, 700, buildings, 'castle')
+
   expect(layout.map((entry) => entry.site)).toEqual([
     'fort',
     'mageGuild1',
@@ -209,10 +225,13 @@ it('lays out illustrated factions on terraces and a grid of families', () => {
   expect(layout.find((entry) => entry.site === 'dwellingLvl1').key).toBe(
     'dwellingUpLvl1',
   )
+
   for (const entry of layout) expect(entry.hit.h).toBeGreaterThanOrEqual(44)
+
   const dense = factionPortraitBuildings(390, 300, buildings, 'castle', {
     minimumRowHeight: 120,
   })
+
   expect(dense.length).toBe(layout.length)
   expect(
     factionPortraitBuildings(390, 700, [goonk('fort', { id: 1 })], 'goonk')[0]
@@ -231,19 +250,23 @@ it('chooses the built eighth dwelling with its own illustration', () => {
     castle(1, 'fort'),
   ]
   const layout = factionPortraitBuildings(390, 700, eighth, 'castle')
+
   expect(layout.find((entry) => entry.site === 'dwellingLvl8')).toMatchObject({
     key: 'dwellingLvl8',
     artKey: 'dwellingLvl8',
   })
+
   const upgraded = factionPortraitBuildings(
     390,
     700,
     [{ ...eighth[0], built: false }, { ...eighth[1], built: true }, eighth[2]],
     'castle',
   )
+
   expect(upgraded.find((entry) => entry.site === 'dwellingLvl8').key).toBe(
     'dwellingUpLvl8',
   )
+
   const both = factionPortraitBuildings(
     390,
     700,
@@ -255,24 +278,29 @@ it('chooses the built eighth dwelling with its own illustration', () => {
     ],
     'necropolis',
   )
+
   expect(both.some((entry) => entry.site === 'dwellingLvl8')).toBe(true)
+
   const missing = factionPortraitBuildings(
     390,
     700,
     [castle(150, 'dwellingLvl8')],
     'unknownFaction',
   )
+
   expect(missing).toEqual([])
 })
 
 it('covers keyless records, fallback creatures and equal eighth dwellings', () => {
   expect(townPortraitBuildings(390, 700, [{ id: 1, built: true }])).toEqual([])
+
   const base = { id: 150, key: 'core:dwellingLvl8', unlocksCreature: { id: 1 } }
   const upgrade = {
     id: 151,
     key: 'core:dwellingUpLvl8',
     unlocksCreature: { id: 2 },
   }
+
   expect(
     eighthTownRecruitment({
       mode: 'town',
@@ -280,12 +308,14 @@ it('covers keyless records, fallback creatures and equal eighth dwellings', () =
       recruits: [{ id: 5, level: 3 }],
     }).unit.id,
   ).toBe(1)
+
   const twins = [
     castle(160, 'dwellingLvl8', { baseId: 150 }),
     castle(150, 'dwellingLvl8'),
     castle(1, 'fort'),
     castle(2, 'citadel', { baseId: 1 }),
   ]
+
   expect(
     factionPortraitBuildings(390, 700, twins, 'castle').find(
       (entry) => entry.site === 'fort',

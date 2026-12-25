@@ -38,6 +38,7 @@ describe('selector analysis', () => {
 
   it('cannot match when one required token is absent', () => {
     const screen = tokens('class:a', 'tag:div')
+
     expect(selectorMayMatch('div.a', screen)).toBe(true)
     expect(selectorMayMatch('div.a .missing', screen)).toBe(false)
   })
@@ -52,6 +53,7 @@ describe('stylesheet diff', () => {
   it('impacts only screens that can match a changed rule', () => {
     const before = '.market{color:red}.tavern{color:blue}'
     const after = '.market{color:green}.tavern{color:blue}'
+
     expect([
       ...stylesheetImpact(before, after, dependents).impacted.keys(),
     ]).toEqual(['suite/market'])
@@ -63,26 +65,31 @@ describe('stylesheet diff', () => {
       '/* x */\n.a {\n  color: red;\n}',
       dependents,
     )
+
     expect(impact.impacted.size).toBe(0)
   })
 
   it('treats reordering as a change because the cascade depends on order', () => {
     const before = flattenStylesheet('.market{color:red}.tavern{color:blue}')
     const after = flattenStylesheet('.tavern{color:blue}.market{color:red}')
+
     expect(changedItems(before, after).length).toBeGreaterThan(0)
   })
 
   it('analyses rules inside media queries and nested rules', () => {
     const before = '@media (width>500px){.market{color:red}}'
     const after = '@media (width>600px){.market{color:red}}'
+
     expect([
       ...stylesheetImpact(before, after, dependents).impacted.keys(),
     ]).toEqual(['suite/market'])
+
     const nested = stylesheetImpact(
       '.tavern{& .x{color:red}}',
       '.tavern{& .x{color:blue}}',
       dependents,
     )
+
     expect(nested.impacted.size).toBe(0)
   })
 
@@ -128,11 +135,13 @@ describe('impact analysis', () => {
       ['work/browser-tests/tavern-screen-cases.mjs', ['tavern']],
     ]),
   }
+
   const impact = (...changes) =>
     analyzeImpact({ map, changes, inventory, tooling })
 
   it('skips screens that never loaded a changed file', () => {
     const result = impact({ path: 'web/tavern.mjs', before: 'a', after: 'b' })
+
     expect([...result.screens.keys()]).toEqual([])
   })
 
@@ -142,6 +151,7 @@ describe('impact analysis', () => {
       before: 'a',
       after: 'b',
     })
+
     expect([...result.screens.keys()]).toEqual(['market/market-open'])
   })
 
@@ -153,11 +163,13 @@ describe('impact analysis', () => {
         after: 'b',
       }).screens.keys(),
     ]).toEqual(['tavern/tavern-open'])
+
     const full = impact({
       path: 'work/browser-tests/material-screen-matrix-e2e.mjs',
       before: 'a',
       after: 'b',
     })
+
     expect(full.full).toBe(true)
     expect(full.screens.size).toBe(2)
   })
@@ -166,12 +178,14 @@ describe('impact analysis', () => {
     expect(
       impact({ path: 'docs/a.md', before: 'a', after: 'b' }).ignored,
     ).toEqual(['docs/a.md'])
+
     const grown = analyzeImpact({
       map,
       changes: [],
       inventory: { ...inventory, tavern: ['tavern-open', 'tavern-new'] },
       tooling,
     })
+
     expect([...grown.screens.keys()]).toEqual(['tavern/tavern-new'])
   })
 })
@@ -179,6 +193,7 @@ describe('impact analysis', () => {
 describe('tooling classification', () => {
   it('classifies tooling outside the graph', () => {
     const index = { full: new Set(), suitesByFile: new Map() }
+
     expect(classifyTooling('package.json', index)).toBe('full')
     expect(classifyTooling('work/browser-tests/fixture.png', index)).toBe(
       'full',

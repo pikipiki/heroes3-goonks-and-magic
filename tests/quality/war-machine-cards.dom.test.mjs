@@ -6,13 +6,16 @@ import { warMachinesMarkup } from '../../web/war-machine-stats.mjs'
 
 const machine = (panel, name) =>
   within(panel).getByRole('heading', { name }).closest('.war-machine-card')
+
 const artwork = (panel, name) =>
   within(machine(panel, name)).getByRole('heading').closest('header')
     .children[0]
+
 const button = (panel, name) => within(panel).getByRole('button', { name })
 
 it('matches machine art to equipped slots and keeps the service action accessible', () => {
   const panel = document.createElement('div')
+
   panel.innerHTML = warMachinesMarkup(
     [
       { name: 'Ballista', artifact: 4, active: true },
@@ -31,9 +34,11 @@ it('matches machine art to equipped slots and keeps the service action accessibl
       ],
     },
   )
+
   const pictures = ['Ballista', 'Ammo Cart', 'First Aid Tent', 'Catapult'].map(
     (name) => artwork(panel, name),
   )
+
   expect(pictures.map((picture) => picture.dataset.artifactIcon)).toEqual([
     '31',
     undefined,
@@ -42,16 +47,20 @@ it('matches machine art to equipped slots and keeps the service action accessibl
   ])
   expect(pictures[0].ariaHidden).toBe('true')
   expect(pictures[3].ariaHidden).toBe('true')
+
   const catapult = within(machine(panel, 'Catapult')).getByRole('button')
+
   expect(catapult.disabled).toBe(false)
   expect(catapult.getAttribute('aria-label')).toContain('Catapult')
 })
 
 it('keeps service controls read-only when equipped slot data is absent', () => {
   const card = document.createElement('div')
+
   card.innerHTML = warMachinesMarkup([
     { name: 'Ballista', artifact: 4, active: true },
   ])
+
   expect(artwork(card, 'Ballista').tagName).not.toBe('CANVAS')
   expect(button(card, /Ballista/u).disabled).toBe(true)
 })
@@ -62,14 +71,20 @@ it('offers a separate destruction action for a capturable machine', () => {
     { name: 'Ballista', artifact: 4, active: true, discard: 4 },
     { name: 'Catapult', artifact: 3, active: true },
   ]
+
   card.innerHTML = warMachinesMarkup(machines, { canChange: true })
+
   expect(button(card, 'Destroy war machine').disabled).toBe(false)
+
   const originalLanguage = localeSession.language
+
   localeSession.language = 'fr'
+
   try {
     card.innerHTML = warMachinesMarkup(machines)
   } finally {
     localeSession.language = originalLanguage
   }
+
   expect(button(card, 'Détruire la machine').disabled).toBe(true)
 })

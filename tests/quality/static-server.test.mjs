@@ -41,17 +41,21 @@ async function loadServer(options = {}) {
       }),
     },
   }))
+
   let handler
   const listen = vi.fn((_port, _host, ready) => ready())
+
   vi.doMock('node:http', () => ({
     default: {
       createServer(callback) {
         handler = callback
+
         return { listen }
       },
     },
   }))
   await import('../../work/browser-tests/static-server.mjs')
+
   return { listen, handler }
 }
 
@@ -62,6 +66,7 @@ function request(handler, url, headers = {}) {
     writeHead(status, headers = {}) {
       this.status = status
       Object.assign(this.headers, headers)
+
       return this
     },
     setHeader(name, value) {
@@ -69,7 +74,9 @@ function request(handler, url, headers = {}) {
     },
     end() {},
   }
+
   handler({ url, headers }, response)
+
   return response
 }
 
@@ -84,8 +91,11 @@ afterEach(() => {
 
 it('serves the default release with isolation and handles paths resolved by the server', async () => {
   const { handler, listen } = await loadServer()
+
   expect(listen).toHaveBeenCalledWith(8767, '127.0.0.1', expect.any(Function))
+
   const index = request(handler, '/')
+
   expect(index.body).toBe('public index')
   expect(index.headers['Content-Type']).toBe('text/html')
   expect(index.headers['Cross-Origin-Opener-Policy']).toBe('same-origin')
@@ -103,13 +113,16 @@ it('serves a release prefix and exact byte ranges with optional isolation', asyn
     prefix: '/demo/',
     isolation: '0',
   })
+
   expect(listen).toHaveBeenCalledWith(8769, '127.0.0.1', expect.any(Function))
   expect(request(handler, '/demo')).toMatchObject({
     status: 302,
     headers: { Location: '/demo/' },
   })
   expect(request(handler, '/asset.bin').status).toBe(404)
+
   const whole = request(handler, '/demo/asset.bin')
+
   expect(whole.headers['Content-Type']).toBe('application/octet-stream')
   expect(whole.headers['Cross-Origin-Embedder-Policy']).toBeUndefined()
   expect(whole.body).toBe('original data')
@@ -126,6 +139,7 @@ it('serves a release prefix and exact byte ranges with optional isolation', asyn
   expect(
     request(handler, '/demo/engine.wasm', { range: 'bytes=7-50' }).body,
   ).toBe('789')
+
   for (const range of [
     'invalid',
     'bytes=9-3',

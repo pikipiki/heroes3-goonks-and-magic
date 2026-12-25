@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest'
 
 vi.mock('node:fs', async (importOriginal) => {
   const actual = await importOriginal()
+
   return {
     ...actual,
     readFileSync(path, ...args) {
@@ -10,6 +11,7 @@ vi.mock('node:fs', async (importOriginal) => {
         path.endsWith('/tests/quality/compare-screen-matrix.mjs')
       )
         return "const mobileScreens = ['alpha', 'setup',]"
+
       return actual.readFileSync(path, ...args)
     },
   }
@@ -27,6 +29,7 @@ vi.mock('../../work/browser-tests/material-screen-cases.mjs', () => ({
     ],
   },
 }))
+
 import {
   captureEnvironment,
   engines,
@@ -64,7 +67,9 @@ it('plans the declared matrix and adds the special desktop slot only to the base
   })
   expect(engines).toEqual(['chromium', 'webkit'])
   expect(languages).toEqual(['fr', 'en'])
+
   const files = expectedImages('gameplay')
+
   expect(files).toHaveLength(20)
   expect(new Set(files).size).toBe(20)
   expect(files).toContain(imageFile('webkit', 'hosted-home', 'en', 1200))
@@ -73,6 +78,7 @@ it('plans the declared matrix and adds the special desktop slot only to the base
 
 it('separates special labels and suppresses duplicate setup capture by default', () => {
   const list = ['alpha', 'setup', 'town-army-split', 'hosted-recovery-fixture']
+
   expect(screenGroups(list)).toEqual([
     { screens: ['alpha'], suffix: '' },
     { screens: ['setup'], suffix: '-setup' },
@@ -101,6 +107,7 @@ it('builds a capture environment without accidentally retaining optional values 
     captureSource: 'after',
   }
   const base = captureEnvironment(args)
+
   expect(base).toMatchObject({
     UI_CASES: 'alpha,beta',
     UI_FORMAT: 'phone',

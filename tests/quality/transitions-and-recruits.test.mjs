@@ -58,22 +58,31 @@ describe('hero-transition', () => {
       timeout: 1000,
       ready: () => isReady,
     });
+
     expect(transition.pending).toBe(false);
     expect(transition.frame()).toBe(false);
 
     transition.begin('map');
     transition.begin('map');
+
     expect(transition.pending).toBe(true);
     expect(transition.frame()).toBe(true);
+
     transition.receive({mode: 'map'}, 'map');
+
     expect(applied).toEqual([]);
 
     currentTime = 1200;
+
     expect(transition.frame()).toBe(false);
+
     transition.receive({mode: 'town'}, 'map');
     transition.receive({mode: 'town', tick: 2}, 'map');
+
     expect(transition.frame()).toBe(true);
+
     isReady = true;
+
     expect(transition.frame()).toBe(true);
     expect(transition.frame()).toBe(false);
     expect(applied).toEqual([{mode: 'town', tick: 2}]);
@@ -81,17 +90,23 @@ describe('hero-transition', () => {
     isReady = false;
     transition.receive({mode: 'hero'}, 'town');
     currentTime = 2000;
+
     expect(transition.frame()).toBe(false);
     expect(applied.at(-1)).toEqual({mode: 'hero'});
 
     transition.receive({mode: 'unknown'}, 'hero');
+
     expect(applied.at(-1)).toEqual({mode: 'unknown'});
 
     const defaultTransition = createHeroTransition((next) => applied.push(next));
+
     defaultTransition.receive({mode: 'map'}, 'map');
     defaultTransition.receive({mode: 'map', openTownHall: true}, 'town');
+
     expect(applied.at(-1)).toMatchObject({openTownHall: true});
+
     defaultTransition.begin('town');
+
     expect(defaultTransition.pending).toBe(true);
   });
 });
@@ -112,15 +127,19 @@ describe('map-click-preferences and town-action-icons', () => {
       },
     };
     const events = [];
+
     vi.stubGlobal('localStorage', undefined);
     vi.stubGlobal('dispatchEvent', (event) => events.push(event.type));
+
     expect(mapTwoClicks()).toBe(false);
     expect(setMapTwoClicks(false)).toBe(false);
     expect(setMapTwoClicks(true, storage)).toBe(true);
     expect(mapTwoClicks(storage)).toBe(true);
     expect(setMapTwoClicks(false, broken)).toBe(false);
     expect(mapTwoClicks(broken)).toBe(false);
+
     vi.stubGlobal('dispatchEvent', undefined);
+
     expect(setMapTwoClicks(true, storage)).toBe(true);
     expect(events).toEqual(['goonk-map-click-preference', 'goonk-map-click-preference', 'goonk-map-click-preference']);
 
@@ -131,10 +150,13 @@ describe('map-click-preferences and town-action-icons', () => {
     expect(townWarMachineIcon({})).toBe(townActionIcon('ballista'));
 
     let imageIndex = 0;
+
     vi.stubGlobal('Image', class {
       set src(value) {
         this._src = value;
+
         const step = imageIndex++;
+
         if (step === 0) {
           this.decode = () => Promise.resolve();
           this.onload();
@@ -159,23 +181,30 @@ describe('createWeeklyRecruits', () => {
       contains: (node) => node !== null && node === body.selector,
       querySelector: (selector) => (selector === 'select' ? body.selector : null),
     };
+
     vi.stubGlobal('document', {activeElement: null});
 
     const panel = createWeeklyRecruits(body);
+
     localeSession.language = 'fr';
     panel.open({weeklyRecruitsReady: false});
+
     expect(body.innerHTML).toContain('Chargement des recrues…');
+
     panel.update({weeklyRecruitsReady: false});
 
     localeSession.language = 'en';
     panel.update({weeklyRecruitsReady: false});
+
     expect(body.innerHTML).toContain('Loading recruits…');
 
     panel.update({weeklyRecruitsReady: true, towns: []});
+
     expect(body.innerHTML).toContain('No towns under your control.');
 
     localeSession.language = 'fr';
     panel.update({weeklyRecruitsReady: true});
+
     expect(body.innerHTML).toContain('Aucune ville sous ton contrôle.');
 
     const singleTownState = {
@@ -200,7 +229,9 @@ describe('createWeeklyRecruits', () => {
         ],
       }],
     };
+
     panel.open(singleTownState);
+
     expect(body.innerHTML).toContain('Goonk &lt;A&gt;');
     expect(body.innerHTML).toContain(
       '<aside data-ui-rail-context data-ui-header-calendar data-days="5" data-compact-title>',
@@ -210,6 +241,7 @@ describe('createWeeklyRecruits', () => {
     expect(body.innerHTML).toContain('—');
 
     localeSession.language = 'en';
+
     const multiTownState = {
       weeklyRecruitsReady: true,
       armyTownId: 2,
@@ -218,16 +250,21 @@ describe('createWeeklyRecruits', () => {
         {id: 2, name: 'Rampart'},
       ],
     };
+
     panel.open(multiTownState);
+
     expect(body.innerHTML).toContain('<select>');
+
     document.activeElement = body.selector;
     body.selector.value = '1';
     body.selector.listeners.get('change')();
+
     expect(body.innerHTML).toContain('Summoning portal');
     expect(body.selector.focused).toBe(true);
 
     localeSession.language = 'fr';
     panel.update(multiTownState);
+
     expect(body.innerHTML).toContain('Ville');
   });
 });

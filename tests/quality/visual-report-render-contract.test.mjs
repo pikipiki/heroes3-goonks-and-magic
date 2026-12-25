@@ -49,6 +49,7 @@ function tempRun() {
 
 it('renders a complete successful report and returns nothing-to-do guidance', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue([job()], {
       impact: {
@@ -80,12 +81,14 @@ it('renders a complete successful report and returns nothing-to-do guidance', ()
 
 it('renders differences, failures, flaky and unreferenced sections', () => {
   const runDir = tempRun()
+
   try {
     mkdirSync(join(runDir, 'logs'), { recursive: true })
     writeFileSync(
       join(runDir, 'logs', 'job-1.log'),
       'TimeoutError: waiting for selector\n',
     )
+
     const queue = makeQueue([
       job({
         status: 'failed',
@@ -132,6 +135,7 @@ it('renders differences, failures, flaky and unreferenced sections', () => {
 
 it('limits differences to 60 lines and suggests resume when incomplete', () => {
   const runDir = tempRun()
+
   try {
     const results = Array.from({ length: 65 }, (_entry, index) => ({
       status: 'écart',
@@ -160,6 +164,7 @@ it('limits differences to 60 lines and suggests resume when incomplete', () => {
 
 it('suggests declaring a visual change when only undeclared differences remain', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue([
       job({
@@ -179,6 +184,7 @@ it('suggests declaring a visual change when only undeclared differences remain',
 
 it('writes summary.json and summary.md into the run directory', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue([
       job({
@@ -190,9 +196,11 @@ it('writes summary.json and summary.md into the run directory', () => {
 
     expect(existsSync(join(runDir, 'summary.json'))).toBe(true)
     expect(existsSync(join(runDir, 'summary.md'))).toBe(true)
+
     const stored = JSON.parse(
       readFileSync(join(runDir, 'summary.json'), 'utf8'),
     )
+
     expect(stored).toEqual(summary)
     expect(readFileSync(join(runDir, 'summary.md'), 'utf8')).toBe(markdown)
     expect(markdown).toContain('# Validation visuelle — échec')
@@ -209,6 +217,7 @@ it('writes summary.json and summary.md into the run directory', () => {
 
 it('keeps declared differences out of the undeclared count', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue(
       [
@@ -234,9 +243,11 @@ it('keeps declared differences out of the undeclared count', () => {
 
 it('handles missing history classifications, log files and results', () => {
   const runDir = tempRun()
+
   try {
     mkdirSync(join(runDir, 'logs'))
     writeFileSync(join(runDir, 'logs', 'no-error.log'), 'operation completed\n')
+
     const queue = makeQueue(
       [
         job({
@@ -262,6 +273,7 @@ it('handles missing history classifications, log files and results', () => {
       },
     )
     const summary = analyzeRun(queue, runDir)
+
     expect(summary.failures).toHaveLength(2)
     expect(
       summary.failures.map((failure) => ({
@@ -274,7 +286,9 @@ it('handles missing history classifications, log files and results', () => {
       { error: '', classification: 'inconnu', missing: [] },
     ])
     expect(summary.totals.images).toBe(2)
+
     const view = renderMarkdown(summary)
+
     expect(view).toContain('courte (écrans impactés)')
     expect(view).toContain('Version complète : new fixture')
     expect(view).toContain('voir le journal')

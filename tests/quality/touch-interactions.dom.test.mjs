@@ -27,6 +27,7 @@ function stubButtonGeometry(
 
 function dispatchPointer(target, type, props = {}) {
   const event = new Event(type, { bubbles: true, cancelable: true })
+
   Object.assign(event, {
     pointerId: 1,
     button: 0,
@@ -36,25 +37,31 @@ function dispatchPointer(target, type, props = {}) {
     ...props,
   })
   target.dispatchEvent(event)
+
   return event
 }
 
 it('binds direct pointer release, keyboard fallback and guards compatibility clicks', () => {
   const button = document.createElement('button')
+
   document.body.append(button)
   stubButtonGeometry(button)
   button.setPointerCapture = vi.fn()
   button.hasPointerCapture = vi.fn(() => true)
   button.releasePointerCapture = vi.fn()
+
   let clickHandler = null
   const origAdd = button.addEventListener.bind(button)
+
   button.addEventListener = (type, listener, options) => {
     if (type === 'click') clickHandler = listener
+
     return origAdd(type, listener, options)
   }
 
   const now = 500
   let count = 0
+
   bindPress(
     button,
     () => {
@@ -62,18 +69,21 @@ it('binds direct pointer release, keyboard fallback and guards compatibility cli
     },
     { clock: () => now },
   )
+
   expect(button.dataset.directPress).toBe('true')
 
   dispatchPointer(button, 'pointerdown', { button: 2 })
   dispatchPointer(button, 'pointerdown')
   dispatchPointer(button, 'pointerup', { pointerId: 2 })
   dispatchPointer(button, 'pointerup')
+
   expect(count).toBe(1)
 
   button.dispatchEvent(
     new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }),
   )
   clickHandler({ detail: 0, isTrusted: true, stopPropagation: vi.fn() })
+
   expect(count).toBe(1)
 
   button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
@@ -81,6 +91,7 @@ it('binds direct pointer release, keyboard fallback and guards compatibility cli
   button.dispatchEvent(
     new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }),
   )
+
   expect(count).toBe(2)
 
   dispatchPointer(button, 'pointerdown')
@@ -91,9 +102,11 @@ it('binds direct pointer release, keyboard fallback and guards compatibility cli
   button.disabled = true
   dispatchPointer(button, 'pointerdown')
   button.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }))
+
   expect(count).toBe(2)
 
   const fallbackBtn = document.createElement('button')
+
   document.body.append(fallbackBtn)
   stubButtonGeometry(fallbackBtn)
   fallbackBtn.setPointerCapture = vi.fn(() => {
@@ -110,6 +123,7 @@ it('binds direct pointer release, keyboard fallback and guards compatibility cli
 it('protects delegated touch clicks across movement, context switches and blur', () => {
   const root = document.createElement('main')
   const button = document.createElement('button')
+
   root.append(button)
   document.body.append(root)
   stubButtonGeometry(button)
@@ -123,6 +137,7 @@ it('protects delegated touch clicks across movement, context switches and blur',
   const now = 100
   let contextKey = 'map'
   let clicked = 0
+
   button.addEventListener('click', () => {
     clicked += 1
   })
@@ -135,6 +150,7 @@ it('protects delegated touch clicks across movement, context switches and blur',
   dispatchPointer(button, 'pointerdown')
   dispatchPointer(button, 'pointerup', { pointerId: 99 })
   dispatchPointer(button, 'pointerup')
+
   expect(clicked).toBe(1)
 
   const blockedClick = new MouseEvent('click', {
@@ -142,7 +158,9 @@ it('protects delegated touch clicks across movement, context switches and blur',
     cancelable: true,
     detail: 1,
   })
+
   button.dispatchEvent(blockedClick)
+
   expect(blockedClick.defaultPrevented).toBe(true)
   expect(clicked).toBe(1)
 
@@ -150,6 +168,7 @@ it('protects delegated touch clicks across movement, context switches and blur',
   button.dispatchEvent(
     new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }),
   )
+
   expect(clicked).toBe(2)
 
   dispatchPointer(button, 'pointerdown')
@@ -161,11 +180,14 @@ it('protects delegated touch clicks across movement, context switches and blur',
   window.dispatchEvent(new Event('blur'))
   dispatchPointer(button, 'pointerup')
   dispatchPointer(root, 'pointerdown', { button: 2 })
+
   expect(clicked).toBe(2)
+
   guard.cancel()
 
   const defaultRoot = document.createElement('div')
   const defaultBtn = document.createElement('button')
+
   defaultRoot.append(defaultBtn)
   document.body.append(defaultRoot)
   stubButtonGeometry(defaultBtn)
@@ -174,6 +196,7 @@ it('protects delegated touch clicks across movement, context switches and blur',
   dispatchPointer(defaultBtn, 'pointerup')
 
   const noCaptureBtn = document.createElement('button')
+
   document.body.append(noCaptureBtn)
   stubButtonGeometry(noCaptureBtn)
   noCaptureBtn.hasPointerCapture = vi.fn(() => false)

@@ -23,61 +23,78 @@ afterEach(() => {
 
 it('shims native dialog show, showModal, close events and descriptor restoration', async () => {
   const nonDialog = document.createElement('div')
+
   expect(installNativeDialog(nonDialog, { setOpen: vi.fn() })).toBeNull()
 
   const dialog = document.createElement('dialog')
+
   const customShow = () => {}
+
   Object.defineProperty(dialog, 'show', {
     configurable: true,
     writable: true,
     value: customShow,
   })
+
   const callsA = []
   const callsB = []
   const shim = installNativeDialog(dialog, {
     setOpen: (val) => callsA.push(val),
   })
+
   expect(
     installNativeDialog(dialog, { setOpen: (val) => callsB.push(val) }),
   ).toBe(shim)
 
   expect(() => dialog.show()).toThrow('not connected')
+
   document.body.append(dialog)
   dialog.close()
+
   expect(callsB).toEqual([])
 
   const closeEvents = []
+
   dialog.addEventListener('close', () => closeEvents.push(dialog.returnValue))
   dialog.showModal()
+
   expect(dialog.open).toBe(true)
   expect(callsB).toEqual([true])
 
   dialog.close('ok')
+
   expect(dialog.open).toBe(false)
   expect(callsB).toEqual([true, false])
+
   await Promise.resolve()
+
   expect(closeEvents).toEqual(['ok'])
 
   dialog.show()
   dialog.close()
   await Promise.resolve()
+
   expect(closeEvents).toHaveLength(2)
 
   shim.dispose()
   shim.dispose()
+
   expect(dialog.show).toBe(customShow)
 })
 
 function mockCanvasMeasureText() {
   const origCreate = document.createElement.bind(document)
+
   vi.spyOn(document, 'createElement').mockImplementation((tag) => {
     const element = origCreate(tag)
+
     if (tag === 'canvas') {
       element.getContext = () => ({
         font: '',
         measureText: (txt) => ({ width: txt.length * 8 }),
       })
     }
+
     return element
   })
 }
@@ -86,23 +103,33 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
   mockCanvasMeasureText()
 
   const app = document.createElement('div')
+
   app.id = 'mobile-app'
   app.dataset.mode = 'town'
+
   const top = document.createElement('div')
+
   top.className = 'mobile-top'
+
   const resources = document.createElement('div')
+
   resources.className = 'mobile-resources'
   resources.innerHTML =
     '<span data-resource="gold" aria-label="Gold 500"><img src="g.png"><span class="resource-quantity">500</span></span>' +
     '<span data-resource="wood" aria-label="Wood 0"><img src="w.png" hidden></span>'
+
   const calendar = document.createElement('div')
+
   calendar.className = 'mobile-calendar'
   calendar.dataset.recruitDays = '4'
   top.append(resources, calendar)
 
   const sheet = document.createElement('section')
+
   sheet.className = 'mobile-sheet'
+
   const head = document.createElement('header')
+
   head.className = 'sheet-head'
   head.innerHTML = '<div class="ui-heading"><h2>Hall</h2></div>'
   Object.defineProperty(head, 'clientWidth', { configurable: true, value: 300 })
@@ -115,10 +142,12 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
 
   Object.defineProperty(app, 'clientWidth', { configurable: true, value: 390 })
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 844 })
+
   expect(usePurchaseContext(app)).toBe(false)
 
   Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
+
   expect(usePurchaseContext(app)).toBe(true)
   expect(
     within(head).getByRole('list', {
@@ -127,24 +156,31 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
     }),
   ).toBeTruthy()
   expect(head.dataset.purchaseCompactTitle).toBe('true')
+
   const cue = within(head).getByText(/Recruits|Recrues/)
 
   const provider = document.createElement('div')
+
   provider.setAttribute('data-ui-header-calendar', '')
   provider.dataset.days = '0'
   sheet.append(provider)
   usePurchaseContext(app)
+
   expect(within(head).queryByText(/Recruits|Recrues/)).toBeNull()
   expect(cue.isConnected).toBe(false)
 
   provider.dataset.days = '6'
   provider.setAttribute('data-compact-title', '')
   usePurchaseContext(app)
+
   expect(within(head).getByText(/Recruits|Recrues/)).not.toBe(cue)
 
   const prog = document.createElement('section')
+
   prog.className = 'progression-page'
+
   const progHead = document.createElement('header')
+
   progHead.innerHTML = '<div class="ui-heading"><h2>Up</h2><p>Sub</p></div>'
   Object.defineProperty(progHead, 'clientWidth', {
     configurable: true,
@@ -154,6 +190,7 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
   prog.append(progHead)
   app.append(prog)
   usePurchaseContext(app)
+
   expect(progHead.dataset.purchaseCompactTitle).toBe('false')
 
   progHead.innerHTML = ''
@@ -169,23 +206,37 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
 
 it('preserves purchase headers inside open MUI dialogs and cleans up when hidden', () => {
   mockCanvasMeasureText()
+
   const app = document.createElement('div')
+
   app.id = 'mobile-app'
   app.dataset.mode = 'town'
   Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
+
   const top = document.createElement('div')
+
   top.className = 'mobile-top'
+
   const resources = document.createElement('div')
+
   resources.className = 'mobile-resources'
   top.append(resources)
+
   const ariaWrap = document.createElement('div')
+
   ariaWrap.setAttribute('aria-hidden', 'true')
+
   const dlg = document.createElement('div')
+
   dlg.className = 'MuiDialog-root'
+
   const dlgSheet = document.createElement('section')
+
   dlgSheet.className = 'mobile-sheet'
+
   const dlgHead = document.createElement('header')
+
   dlgHead.className = 'sheet-head'
   dlgHead.innerHTML = '<h2>In Dialog</h2>'
   Object.defineProperty(dlgHead, 'clientWidth', {
@@ -200,10 +251,12 @@ it('preserves purchase headers inside open MUI dialogs and cleans up when hidden
   document.body.append(app)
 
   usePurchaseContext(app)
+
   expect(dlgHead.classList.contains('ui-purchase-header')).toBe(true)
 
   dlgSheet.hidden = true
   usePurchaseContext(app)
+
   expect(dlgHead.classList.contains('ui-purchase-header')).toBe(false)
 
   dlgSheet.hidden = false
@@ -212,6 +265,7 @@ it('preserves purchase headers inside open MUI dialogs and cleans up when hidden
   usePurchaseContext(app)
   dlgSheet.append(dlgHead)
   usePurchaseContext(app)
+
   expect(
     within(dlgHead).getAllByRole('list', {
       name: 'Available resources',
@@ -225,15 +279,22 @@ it('preserves purchase headers inside open MUI dialogs and cleans up when hidden
 
 it('renders available resource strips and recruit calendar cues idempotently', () => {
   const resources = document.createElement('div')
+
   resources.innerHTML =
     '<span data-resource="gold" aria-label="Gold 500"><img src="g.png"><span class="resource-quantity">500</span></span>' +
     '<span data-resource="wood" aria-label="Wood 0"><img src="w.png" hidden></span>'
+
   const host = document.createElement('div')
+
   renderAvailableResources(host, resources)
   renderAvailableResources(host, resources)
+
   const view = renderRecruitCalendar(host, null, 3)
+
   expect(renderRecruitCalendar(host, view, 3)).toBe(view)
+
   const cue = within(view).getByText(/3\s?(d|j)/)
+
   expect(renderRecruitCalendar(host, view, 0)).toBeNull()
   expect(renderRecruitCalendar(host, null, Number.NaN)).toBeNull()
   expect(view.parentElement).toBeNull()
@@ -242,21 +303,34 @@ it('renders available resource strips and recruit calendar cues idempotently', (
 
 it('manages MUI modal boundaries for dialogs, sheets, Escape closing and detachment', async () => {
   const plain = document.createElement('div')
+
   document.body.append(plain)
+
   expect(useModalBoundary(plain)).toBeUndefined()
 
   const app = document.createElement('div')
+
   app.id = 'mobile-app'
   app.dataset.sheet = 'recruit-all'
+
   const play = document.createElement('div')
+
   play.className = 'mobile-play'
+
   const sheet = document.createElement('section')
+
   sheet.className = 'mobile-sheet'
+
   const title = document.createElement('h2')
+
   title.textContent = 'Recruit'
+
   const closeBtn = document.createElement('button')
+
   closeBtn.dataset.ui = 'close-sheet'
+
   const closedClicks = []
+
   closeBtn.addEventListener('click', () => closedClicks.push('sheet'))
   sheet.append(title, closeBtn)
   app.append(play, sheet)
@@ -264,6 +338,7 @@ it('manages MUI modal boundaries for dialogs, sheets, Escape closing and detachm
   sheet.getClientRects = () => [{ width: 100, height: 100 }]
 
   const sheetBoundary = useModalBoundary(sheet)
+
   expect(sheetBoundary.open).toBe(true)
   expect(sheet.getAttribute('aria-labelledby')).toBe(title.id)
 
@@ -273,31 +348,44 @@ it('manages MUI modal boundaries for dialogs, sheets, Escape closing and detachm
     close: '[data-ui=close-sheet]',
   })
   await setupUser().keyboard('{Escape}')
+
   expect(closedClicks).toEqual(['sheet'])
+
   sheet.hidden = true
   await vi.waitFor(() => expect(sheetBoundary.open).toBe(false))
 
   sheet.style.visibility = 'hidden'
   sheet.hidden = false
   useModalBoundary(sheet)
+
   expect(sheetBoundary.open).toBe(false)
+
   sheet.style.visibility = ''
   sheet.style.display = 'none'
   useModalBoundary(sheet)
+
   expect(sheetBoundary.open).toBe(false)
+
   sheet.style.display = ''
 
   const hiddenAncestor = document.createElement('div')
+
   hiddenAncestor.hidden = true
+
   const dialog = document.createElement('dialog')
+
   dialog.getClientRects = () => [{ width: 100, height: 100 }]
   hiddenAncestor.append(dialog)
   document.body.append(hiddenAncestor)
+
   const dlgBoundary = useModalBoundary(dialog)
+
   expect(dlgBoundary.open).toBe(false)
+
   hiddenAncestor.hidden = false
   dialog.showModal()
   await Promise.resolve()
+
   expect(dlgBoundary.open).toBe(true)
 
   dialog.close()

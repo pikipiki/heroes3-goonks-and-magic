@@ -43,27 +43,33 @@ const gitOptions = [
   'commit.gpgsign=false',
 ]
 let directory, source, shallow, baseline, missing, first
+
 function git(root, ...args) {
   return execFileSync('git', [...gitOptions, ...args], {
     cwd: root,
     encoding: 'utf8',
   }).trim()
 }
+
 function write(path, content) {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, content)
 }
+
 function commit(root, message) {
   git(root, 'add', '.')
   git(root, 'commit', '-qm', message)
+
   return git(root, 'rev-parse', 'HEAD')
 }
+
 function record(screen, engine, lang, files) {
   write(
     join(baseline, `deps-matrix-after-${engine}-${screen}-${lang}-320.json`),
     JSON.stringify({ files, tokens: ['badge'] }),
   )
 }
+
 beforeAll(() => {
   directory = mkdtempSync(join(tmpdir(), 'ci-impact-contract-'))
   source = join(directory, 'origin')
@@ -74,6 +80,7 @@ beforeAll(() => {
   mkdirSync(missing)
   git(source, 'init', '-q', '--object-format=sha1')
   git(source, 'config', 'uploadpack.allowReachableSHA1InWant', 'true')
+
   for (const path of [
     'work/browser-tests/material-screen-matrix-e2e.mjs',
     'tests/quality/compare-screen-matrix.mjs',
@@ -81,6 +88,7 @@ beforeAll(() => {
   ]) {
     write(join(source, path), '// Original generic fixture\n')
   }
+
   write(join(source, 'web/generic.mjs'), 'export const value = 1\n')
   first = commit(source, 'baseline')
   write(join(source, 'web/generic.mjs'), 'export const value = 2\n')
@@ -98,6 +106,7 @@ beforeAll(() => {
     spawnSync('git', ['cat-file', '-e', `${first}^{commit}`], { cwd: shallow })
       .status,
   ).not.toBe(0)
+
   write(
     join(source, 'tests/quality/visual/matrix-plan.mjs'),
     '// Generic capture tool changed\n',
@@ -107,6 +116,7 @@ beforeAll(() => {
   write(join(baseline, 'ignored.txt'), 'not a dependency record')
   write(join(baseline, 'deps-not-json.txt'), 'not JSON')
   write(join(baseline, 'unrelated.json'), '{}')
+
   for (const engine of ['chromium', 'webkit']) {
     for (const lang of ['fr', 'en']) {
       record('alpha', engine, lang, ['web/generic.mjs'])
@@ -124,19 +134,26 @@ afterEach(() => vi.unstubAllEnvs())
 
 it('returns no incremental selection when disabled or when baseline directory is absent', async () => {
   const log = vi.fn()
+
   vi.stubEnv('GOONK_VISUAL_IMPACT', '0')
+
   expect(await screensToCapture(source, 'demo', baseline, log)).toBeNull()
+
   vi.stubEnv('GOONK_VISUAL_IMPACT', '1')
+
   expect(await screensToCapture(source, 'demo', null, log)).toBeNull()
   expect(log).not.toHaveBeenCalled()
 })
 it('rejects missing and malformed commit metadata without assuming an unchanged baseline', async () => {
   const log = vi.fn()
+
   expect(await screensToCapture(source, 'demo', missing, log)).toBeNull()
   expect(log).toHaveBeenLastCalledWith(
     'Impact analysis off: the reused screenshots carry no commit.',
   )
+
   write(join(missing, baselineShaFile), 'invalid\n')
+
   expect(await screensToCapture(source, 'demo', missing, log)).toBeNull()
   expect(log).toHaveBeenLastCalledWith(
     'Impact analysis off: commit invalid is unavailable.',
@@ -145,7 +162,9 @@ it('rejects missing and malformed commit metadata without assuming an unchanged 
 it('rejects unavailable commits even after a local-origin fetch attempt', async () => {
   const log = vi.fn()
   const unavailable = '0'.repeat(40)
+
   write(join(missing, baselineShaFile), `${unavailable}\n`)
+
   expect(await screensToCapture(shallow, 'demo', missing, log)).toBeNull()
   expect(log).toHaveBeenLastCalledWith(
     `Impact analysis off: commit ${unavailable} is unavailable.`,
@@ -153,6 +172,7 @@ it('rejects unavailable commits even after a local-origin fetch attempt', async 
 })
 it('fetches a missing baseline from a local origin and reselects changed or incompletely measured cases', async () => {
   const log = vi.fn()
+
   expect(await screensToCapture(shallow, 'demo', baseline, log)).toEqual(
     new Set(['beta', 'alpha']),
   )
@@ -172,6 +192,7 @@ it('fetches a missing baseline from a local origin and reselects changed or inco
 })
 it('requires a complete capture when generic capture tooling changed since an existing baseline', async () => {
   const log = vi.fn()
+
   expect(await screensToCapture(source, 'demo', baseline, log)).toBeNull()
   expect(log).toHaveBeenCalledWith(
     'Every screen is captured: outil de capture : tests/quality/visual/matrix-plan.mjs',
@@ -180,13 +201,16 @@ it('requires a complete capture when generic capture tooling changed since an ex
 
 it('reuses the deployed screenshots only while the capture tools are unchanged', async () => {
   const log = vi.fn()
+
   expect(await referenceIsReusable(shallow, 'demo', baseline, log)).toBe(true)
   expect(log).not.toHaveBeenCalled()
   expect(await referenceIsReusable(source, 'demo', baseline, log)).toBe(false)
   expect(log).toHaveBeenLastCalledWith(
     'Reference captured again: capture tool changed: tests/quality/visual/matrix-plan.mjs',
   )
+
   write(join(missing, baselineShaFile), 'invalid\n')
+
   expect(await referenceIsReusable(source, 'demo', missing, log)).toBe(false)
   expect(log).toHaveBeenLastCalledWith(
     'Impact analysis off: commit invalid is unavailable.',
@@ -201,11 +225,14 @@ it.each([
   'captures the reference again when %s changes the browser or its inputs',
   async (path, content) => {
     const clone = join(directory, path.replaceAll('/', '-'))
+
     git(directory, 'clone', '-q', pathToFileURL(source).href, clone)
     git(clone, 'checkout', '-q', 'HEAD~1')
     write(join(clone, path), content)
     commit(clone, 'browser change')
+
     const log = vi.fn()
+
     expect(await referenceIsReusable(clone, 'demo', baseline, log)).toBe(false)
     expect(log).toHaveBeenLastCalledWith(
       `Reference captured again: capture tool changed: ${path}`,
@@ -214,22 +241,30 @@ it.each([
 )
 it('captures the reference again when a file its screens asked for in vain now exists', async () => {
   const clone = join(directory, 'added-file')
+
   git(directory, 'clone', '-q', pathToFileURL(source).href, clone)
   git(clone, 'checkout', '-q', 'HEAD~1')
   write(join(clone, 'web/unrelated.mjs'), 'export const other = 1\n')
+
   const translation = 'mod/tum-era/content/translation/fixture.json'
+
   write(join(clone, translation), '{}')
   write(join(clone, 'README.md'), 'Fixture')
   commit(clone, 'unrelated files')
+
   const requested = join(directory, 'requested')
+
   write(join(requested, baselineShaFile), `${first}\n`)
+
   for (const engine of ['chromium', 'webkit'])
     for (const lang of ['fr', 'en'])
       write(
         join(requested, `deps-matrix-after-${engine}-alpha-${lang}-320.json`),
         JSON.stringify({ files: ['web/late.png'], tokens: [] }),
       )
+
   const log = vi.fn()
+
   expect(await referenceIsReusable(clone, 'demo', requested, log)).toBe(true)
   expect(
     await referenceIsReusable(clone, 'mithril-prices', requested, log),
@@ -237,8 +272,10 @@ it('captures the reference again when a file its screens asked for in vain now e
   expect(log).toHaveBeenLastCalledWith(
     `Reference captured again: capture tool changed: ${translation}`,
   )
+
   write(join(clone, 'web/late.png'), 'late')
   commit(clone, 'late file')
+
   expect(await referenceIsReusable(clone, 'demo', requested, log)).toBe(false)
   expect(log).toHaveBeenLastCalledWith(
     'Reference captured again: file missing from the reused screenshots: web/late.png',
@@ -250,11 +287,15 @@ it('names the comparisons of a Pages suite whose deployed screenshots are outdat
       - name: Compare ${folder}
         if: matrix.suite == '${owner}'
         run: node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/${folder}" demo`
+
   const root = join(directory, 'deployed')
   const actual = join(root, 'goonk-demo', 'actual')
+
   mkdirSync(join(root, 'goonk-demo'), { recursive: true })
   cpSync(baseline, actual, { recursive: true })
+
   const log = vi.fn()
+
   const inspect = (checkout, owner, folder = 'goonk-demo') =>
     outdatedReferences(
       checkout,

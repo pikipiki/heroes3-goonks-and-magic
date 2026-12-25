@@ -16,6 +16,7 @@ import {
 
 it('validates town building art, crops and sprite size tables', () => {
   expect(Object.keys(townBuildingArt)).toContain('castle')
+
   for (const buildings of Object.values(townBuildingArt)) {
     for (const entry of Object.values(buildings)) {
       expect(entry.width).toBeGreaterThan(0)
@@ -24,6 +25,7 @@ it('validates town building art, crops and sprite size tables', () => {
   }
 
   expect(Object.keys(townBuildingCrops)).toContain('goonk')
+
   for (const faction of Object.values(townBuildingCrops)) {
     for (const bounds of Object.values(faction)) {
       expect(bounds).toHaveLength(4)
@@ -33,6 +35,7 @@ it('validates town building art, crops and sprite size tables', () => {
   }
 
   expect(Object.keys(buildingSizes)).toContain('capitol')
+
   for (const [width, height] of Object.values(buildingSizes)) {
     expect(width).toBeGreaterThan(0)
     expect(height).toBeGreaterThan(0)
@@ -41,6 +44,7 @@ it('validates town building art, crops and sprite size tables', () => {
 
 it('validates spell icon, startup, hero portrait and campaign movie catalogs', () => {
   const spellKeys = Object.keys(spellIconsData)
+
   expect(spellKeys.length).toBeGreaterThan(50)
   expect(spellIconsData[spellKeys[0]]).toMatch(/^data:image\/png;base64,/)
 

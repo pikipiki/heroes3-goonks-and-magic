@@ -7,6 +7,7 @@ import {
 
 test('skips the second capture when nothing failed', async () => {
   const recapture = vi.fn()
+
   expect(await classifyFailures([], { recapture })).toEqual([])
   expect(recapture).not.toHaveBeenCalled()
 })
@@ -23,6 +24,7 @@ test('recaptures each failing screen once and flags unstable captures', async ()
     recapture,
     compare: async (file) => (file.includes('boot') ? 0 : 120),
   })
+
   expect(recapture).toHaveBeenCalledOnce()
   expect([...recapture.mock.calls[0][0]]).toEqual(['guild', 'boot'])
   expect(classified.map(({ unstable }) => unstable)).toEqual([
@@ -43,6 +45,7 @@ test('recaptures only stable mismatches and records fresh reference differences'
   const compare = vi.fn(async (file) => (file === 'matching.png' ? 0 : 800))
   const options = { screenOf: () => 'mithril-prices-open', recapture, compare }
   const unstable = { file: 'unstable.png', unstable: true }
+
   expect(await recheckCachedReference([unstable], options)).toEqual(new Map())
   expect(recapture).not.toHaveBeenCalled()
 
@@ -54,6 +57,7 @@ test('recaptures only stable mismatches and records fresh reference differences'
     ],
     options,
   )
+
   expect(recapture).toHaveBeenCalledExactlyOnceWith(
     new Set(['mithril-prices-open']),
   )
@@ -79,10 +83,12 @@ test('keeps the cached comparison when the fresh reference capture fails', async
       compare,
     },
   )
+
   expect(results).toEqual(new Map())
   expect(compare).not.toHaveBeenCalled()
   expect(warn).toHaveBeenCalledExactlyOnceWith(
     'Fresh reference capture failed, the cached reference is kept: Screen capture failed for phone-320-fr',
   )
+
   warn.mockRestore()
 })

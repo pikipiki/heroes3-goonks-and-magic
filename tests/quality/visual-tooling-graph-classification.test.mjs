@@ -19,6 +19,7 @@ it('returns full for paths in the full set before any scoped mapping', () => {
       'work/browser-tests/material-screen-cases.mjs': ['scoped-suite'],
     },
   })
+
   expect(
     classifyTooling('work/browser-tests/material-screen-cases.mjs', index),
   ).toBe('full')
@@ -31,6 +32,7 @@ it('returns the scoped suite list as-is for mapped paths', () => {
       'work/browser-tests/helper.mjs': ['suite-a'],
     },
   })
+
   expect(classifyTooling('work/browser-tests/screen-cases.mjs', index)).toEqual(
     ['suite-b', 'suite-a'],
   )
@@ -82,6 +84,7 @@ it('keeps index priority over external prefixes and full fallbacks', () => {
       'mod/tum-era/content/translation/mithril-prices/x.txt': ['custom-suite'],
     },
   })
+
   expect(
     classifyTooling(
       'mod/tum-era/content/translation/mithril-prices/x.txt',
@@ -102,5 +105,6 @@ it('invalidates every capture on lock or workspace changes in each pnpm project'
       expect(classifyTooling(`${prefix}${file}`, empty)).toBe('full')
     }
   }
+
   expect(classifyTooling('pnpm-workspace.txt', empty)).toBe('neutral')
 })

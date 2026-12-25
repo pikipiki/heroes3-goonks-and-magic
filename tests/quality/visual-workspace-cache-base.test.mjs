@@ -11,29 +11,36 @@ const dirs = []
 afterEach(() => {
   if (originalCache === undefined) delete process.env.GOONK_VISUAL_CACHE
   else process.env.GOONK_VISUAL_CACHE = originalCache
+
   while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true })
 })
 
 function makeRepo(branch = 'main') {
   const dir = mkdtempSync(join(tmpdir(), 'goonk-ws-'))
+
   dirs.push(dir)
+
   const run = (...args) => execFileSync('git', args, { cwd: dir })
+
   run('init', '--quiet', `--initial-branch=${branch}`)
   run('config', 'user.email', 'test@example.com')
   run('config', 'user.name', 'Test')
   run('config', 'commit.gpgsign', 'false')
   run('config', 'tag.gpgsign', 'false')
+
   return { dir, run }
 }
 
 describe('cacheRoot', () => {
   it('uses GOONK_VISUAL_CACHE when set', () => {
     process.env.GOONK_VISUAL_CACHE = '/tmp/goonk-custom-cache'
+
     expect(cacheRoot()).toBe('/tmp/goonk-custom-cache')
   })
 
   it('falls back to ~/.cache/goonk-visual', () => {
     delete process.env.GOONK_VISUAL_CACHE
+
     expect(cacheRoot()).toBe(join(homedir(), '.cache', 'goonk-visual'))
   })
 })
@@ -41,12 +48,14 @@ describe('cacheRoot', () => {
 describe('git', () => {
   it('returns trimmed stdout of the git command', () => {
     const { dir } = makeRepo()
+
     expect(git(dir, 'rev-parse', '--show-toplevel')).toBe(dir)
     expect(git(dir, 'rev-parse', '--is-inside-work-tree')).toBe('true')
   })
 
   it('throws for an unknown revision', () => {
     const { dir } = makeRepo()
+
     expect(() => git(dir, 'rev-parse', 'does-not-exist')).toThrow()
   })
 })
@@ -70,6 +79,7 @@ describe('resolveBase with explicit ref', () => {
       encoding: 'utf8',
     }).trim()
     const short = sha.slice(0, 8)
+
     expect(resolveBase(dir, short)).toEqual({ sha, source: short })
   })
 
@@ -97,12 +107,15 @@ describe('resolveBase with explicit ref', () => {
         encoding: 'utf8',
       },
     ).trim()
+
     run('update-ref', 'refs/heads/main', second)
+
     expect(resolveBase(dir, 'main')).toEqual({ sha: second, source: 'main' })
   })
 
   it('throws when the requested explicit ref is unknown', () => {
     const { dir } = makeRepo()
+
     expect(() => resolveBase(dir, 'missing-ref')).toThrow()
   })
 })

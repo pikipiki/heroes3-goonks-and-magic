@@ -42,6 +42,7 @@ function tempRun() {
 
 it('collects differences, unreferenced images and counts totals', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue(
       [
@@ -98,12 +99,14 @@ it('collects differences, unreferenced images and counts totals', () => {
 
 it('reports failed, pending and running jobs and marks run incomplete', () => {
   const runDir = tempRun()
+
   try {
     mkdirSync(join(runDir, 'logs'), { recursive: true })
     writeFileSync(
       join(runDir, 'logs', 'j-fail.log'),
       'noise\nAssertionError: expected true\nmore noise\n',
     )
+
     const queue = makeQueue([
       job({
         id: 'j-fail',
@@ -127,7 +130,9 @@ it('reports failed, pending and running jobs and marks run incomplete', () => {
     expect(summary.totals.pending).toBe(2)
     expect(summary.totals.skipped).toBe(0)
     expect(summary.failures).toHaveLength(1)
+
     const failure = summary.failures[0]
+
     expect(failure.job).toBe('j-fail')
     expect(failure.classification).toBe('assertion')
     expect(failure.attempts).toBe(2)
@@ -146,6 +151,7 @@ it('reports failed, pending and running jobs and marks run incomplete', () => {
 
 it('classifies flaky jobs that passed after a failure', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue([
       job({
@@ -171,10 +177,12 @@ it('classifies flaky jobs that passed after a failure', () => {
 
 it('fails gracefully with no jobs and empty context', () => {
   const runDir = tempRun()
+
   try {
     const queue = makeQueue([], {
       context: { declared: undefined, baselineDir: '/b' },
     })
+
     delete queue.context.declared
 
     const summary = analyzeRun(queue, runDir)

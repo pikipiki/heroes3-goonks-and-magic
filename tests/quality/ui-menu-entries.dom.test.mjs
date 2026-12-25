@@ -10,17 +10,24 @@ afterEach(() => {
 
 function entry(label, role) {
   const button = document.createElement('button')
+
   button.textContent = label
+
   if (role) button.setAttribute('role', role)
+
   return button
 }
 
 async function openEntries(role, entries) {
   const anchor = entry('Actions')
+
   document.body.append(anchor)
+
   const menu = createPopupMenu({ anchor, role })
+
   menu.setItems(entries)
   await userEvent.click(anchor)
+
   return menu
 }
 
@@ -32,6 +39,7 @@ it('announces every action of a menu as a menu entry', async () => {
     entry('Split'),
     entry('Compact view', 'menuitemcheckbox'),
   ])
+
   expect(
     labels(within(screen.getByRole('menu')).getAllByRole('menuitem')),
   ).toEqual(['Details', 'Split'])
@@ -42,9 +50,11 @@ it('announces every action of a menu as a menu entry', async () => {
 
   menu.setItems([entry('Dismiss')])
   await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
+
   expect(
     labels(within(screen.getByRole('menu')).getAllByRole('menuitem')),
   ).toEqual(['Dismiss'])
+
   menu.dispose()
 })
 
@@ -53,6 +63,7 @@ it('leaves the choices of a list untouched', async () => {
     entry('Castle', 'option'),
     entry('Reset'),
   ])
+
   expect(
     labels(within(screen.getByRole('listbox')).getAllByRole('option')),
   ).toEqual(['Castle'])
@@ -60,23 +71,31 @@ it('leaves the choices of a list untouched', async () => {
     within(screen.getByRole('listbox')).getByRole('button', { name: 'Reset' }),
   ).toBeTruthy()
   expect(within(screen.getByRole('listbox')).queryByRole('menuitem')).toBeNull()
+
   menu.dispose()
 })
 
 it('takes the focus from the previous control before the menu opens', async () => {
   const previous = entry('Selected troop')
   const anchor = entry('Actions')
+
   document.body.append(previous, anchor)
+
   const menu = createPopupMenu({ anchor })
+
   menu.setItems([entry('Manage')])
   previous.focus()
+
   const focused = []
+
   document.addEventListener(
     'focusin',
     ({ target }) => focused.push(target.textContent),
     { once: true },
   )
   menu.show()
+
   expect(focused).toEqual(['Actions'])
+
   menu.dispose()
 })

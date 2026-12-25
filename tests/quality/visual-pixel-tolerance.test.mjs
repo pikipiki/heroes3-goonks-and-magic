@@ -15,19 +15,23 @@ const middle = [130, 130, 130, 255]
 
 function picture(width, height, paint) {
   const image = new PNG({ width, height })
+
   for (let row = 0; row < height; row++)
     for (let column = 0; column < width; column++)
       image.data.set(paint(column, row), (row * width + column) * 4)
+
   return image
 }
 
 const edge = (column) => (column < 3 ? dark : light)
+
 const softenedEdge = (column) =>
   column < 3 ? dark : column === 3 ? middle : light
 
 test('recognises a softened edge between two flat areas as antialiasing', () => {
   const reference = picture(7, 5, edge)
   const current = picture(7, 5, softenedEdge)
+
   expect(isAntialiasingPixel(reference, current, 2 * 7 + 3)).toBe(true)
 })
 
@@ -36,18 +40,23 @@ test('does not treat a changed flat area or a lone line as antialiasing', () => 
   const spot = picture(5, 5, (column, row) =>
     column === 2 && row === 2 ? light : dark,
   )
+
   expect(isAntialiasingPixel(flat, spot, 12)).toBe(false)
+
   const line = picture(5, 5, (column) => (column === 2 ? light : dark))
   const ramp = picture(5, 5, (column, row) =>
     column === 2 ? light : row < 2 ? middle : dark,
   )
+
   expect(isAntialiasingPixel(line, ramp, 7)).toBe(false)
+
   const noise = picture(3, 3, (column, row) => [
     column * 60 + row * 7,
     column * 60 + row * 7,
     column * 60 + row * 7,
     255,
   ])
+
   expect(isAntialiasingPixel(noise, noise, 4)).toBe(false)
 })
 
@@ -62,12 +71,15 @@ test('tolerates a few scattered pixels but never a patch or a large change', () 
     { length: toleratedPixelBudget },
     (unused, step) => step * 3,
   )
+
   expect(isWithinTolerance(200, 1, scattered)).toBe(true)
   expect(isWithinTolerance(200, 1, [...scattered, 199])).toBe(false)
+
   const patch = Array.from(
     { length: toleratedClusterSize + 1 },
     (unused, step) => step,
   )
+
   expect(isWithinTolerance(200, 1, patch)).toBe(false)
 })
 
@@ -75,6 +87,7 @@ test('reports antialiasing and scattered noise as tolerated pixels', () => {
   const reference = PNG.sync.write(picture(7, 5, edge))
   const current = PNG.sync.write(picture(7, 5, softenedEdge))
   const result = compareStorybookPixels(reference, current)
+
   expect(result.changedPixels).toBe(0)
   expect(result.toleratedPixels).toBe(5)
   expect([...result.diff.data.subarray(12, 16)]).toEqual([255, 176, 0, 255])
@@ -88,6 +101,7 @@ test('blocks a changed block of the screen', () => {
     ),
   )
   const result = compareStorybookPixels(reference, current)
+
   expect(result.changedPixels).toBe(16)
   expect(result.toleratedPixels).toBe(0)
 })

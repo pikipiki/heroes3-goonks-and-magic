@@ -10,12 +10,14 @@ import { reactPlayer } from './react-player-fixtures.mjs'
 
 let originalStyleIterator
 const user = reactPlayer()
+
 const menuClosed = () =>
   waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
 
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
+
   if (!originalStyleIterator) {
     CSSStyleDeclaration.prototype[Symbol.iterator] = function* iterateStyles() {
       for (let index = 0; index < this.length; index++) {
@@ -27,28 +29,36 @@ beforeEach(() => {
 
 afterEach(() => {
   delete globalThis.IS_REACT_ACT_ENVIRONMENT
+
   if (originalStyleIterator === undefined) {
     delete CSSStyleDeclaration.prototype[Symbol.iterator]
   } else {
     CSSStyleDeclaration.prototype[Symbol.iterator] = originalStyleIterator
   }
+
   for (const element of [...document.body.children]) {
     disposeMaterialRoot(element, false)
     element.remove()
   }
+
   vi.restoreAllMocks()
 })
 
 it('renders native containers, data widgets, forms, tables and controls through renderMarkup', async () => {
   const template = document.createElement('template')
+
   renderMarkup(template, '<span>raw</span>')
+
   expect(template.innerHTML).toBe('<span>raw</span>')
 
   const select = document.createElement('select')
+
   renderMarkup(select, '<option value="a">A</option>')
+
   expect(select.options).toHaveLength(1)
 
   const host = document.createElement('div')
+
   document.body.append(host)
 
   renderMarkup(
@@ -83,38 +93,49 @@ it('renders native containers, data widgets, forms, tables and controls through 
   )
 
   const textInput = within(host).getByDisplayValue('abc')
+
   expect(textInput.value).toBe('abc')
+
   textInput.disabled = true
   syncMaterialFields(host)
 
   const choice = within(host).getByRole('radio', { name: 'One' })
+
   await user.click(choice)
   choice.checked = false
   syncMaterialFields(host)
 
   const range = within(host).getByRole('slider', { name: 'Vol' })
+
   range.value = '8'
   act(() => {
     syncMaterialFields(host)
     syncMaterialFields(host)
   })
+
   expect(range.value).toBe('8')
 
   const [progress] = within(host).getAllByRole('progressbar')
+
   act(() => {
     progress.value = 60
   })
+
   expect(progress.value).toBe(60)
 
   const primaryButton = within(host).getByRole('button', { name: 'Go' })
+
   primaryButton.className = 'primary extra-flag MuiButton-root css-123'
   primaryButton.className = 'primary extra-flag'
+
   expect(primaryButton.className).toContain('extra-flag')
+
   primaryButton.disabled = true
 })
 
 it('renders tabs, split buttons, steppers, accordions and handles stable updates and disposal', async () => {
   const host = document.createElement('div')
+
   document.body.append(host)
 
   renderMarkup(
@@ -140,52 +161,73 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
   )
 
   const second = within(host).getByRole('tab', { name: 'Second' })
+
   await user.click(second)
+
   expect(second.getAttribute('aria-selected')).toBe('true')
 
   const toggle = within(host).getByRole('button', { name: 'Pick' })
+
   await user.click(toggle)
+
   expect(screen.getByRole('menu')).toBeTruthy()
+
   await user.keyboard('{Escape}')
   await menuClosed()
   await user.click(toggle)
+
   const changeSpy = vi.fn()
+
   host.addEventListener('change', ({ target }) => changeSpy(target.value))
   await user.click(screen.getByRole('menuitem', { name: 'One' }))
+
   expect(changeSpy).toHaveBeenCalledExactlyOnceWith('one')
+
   await menuClosed()
 
   const summary = within(host).getByRole('button', { name: 'More' })
   const accordion = summary.closest('[data-ui-accordion]')
   const toggleSpy = vi.fn()
+
   accordion.addEventListener('toggle', toggleSpy)
+
   expect(accordion.open).toBe(true)
+
   accordion.open = true
   accordion.open = false
+
   expect(accordion.open).toBe(false)
   expect(toggleSpy).toHaveBeenCalledOnce()
+
   await user.click(summary)
+
   expect(accordion.open).toBe(true)
 
   const buttonHost = document.createElement('div')
+
   host.append(buttonHost)
   renderMarkup(
     buttonHost,
     '<button type="button" class="alpha">Click</button>',
     { stable: true },
   )
+
   const nestedButton = () => within(buttonHost).getByRole('button')
+
   const button = nestedButton()
+
   button.className = 'alpha extra'
   renderMarkup(
     buttonHost,
     '<button type="button" class="beta" disabled>Click</button>',
     { stable: true },
   )
+
   expect(nestedButton()).toBe(button)
   expect(button.disabled).toBe(true)
 
   const siblingHost = document.createElement('div')
+
   document.body.append(siblingHost)
   siblingHost.append(button)
   renderMarkup(siblingHost, '<span>Moved</span>', { stable: true })
@@ -197,7 +239,9 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
 
 it('retains the focused tab while native state changes the selected tab or action', async () => {
   const host = document.createElement('form')
+
   document.body.append(host)
+
   const applyNativeChoice = (choice) => {
     renderMarkup(
       host,
@@ -215,32 +259,47 @@ it('retains the focused tab while native state changes the selected tab or actio
       { stable: true },
     )
   }
+
   applyNativeChoice('army')
+
   const army = within(host).getByRole('tab', { name: 'Army' })
   const items = within(host).getByRole('tab', { name: 'Items' })
   const confirm = within(host).getByRole('button', { name: 'Confirm' })
+
   const currentValue = () => new FormData(host).get('choice')
+
   const chosen = vi.fn()
   const confirmed = vi.fn()
+
   host.addEventListener('change', () => chosen(currentValue()))
   confirm.addEventListener('click', () => confirmed(currentValue()))
+
   expect(army.getAttribute('aria-selected')).toBe('true')
 
   await user.tab()
+
   expect(document.activeElement).toBe(army)
+
   applyNativeChoice('items')
+
   expect(within(host).getByRole('tab', { name: 'Army' })).toBe(army)
   expect(document.activeElement).toBe(army)
   expect(items.getAttribute('aria-selected')).toBe('true')
   expect(currentValue()).toBe('items')
   expect(chosen).not.toHaveBeenCalled()
+
   await user.click(confirm)
+
   expect(confirmed).toHaveBeenCalledExactlyOnceWith('items')
 
   await user.click(within(host).getByRole('button', { name: 'Pick' }))
+
   const [first, second] = screen.getAllByRole('menuitem')
+
   expect(second.classList.contains('Mui-selected')).toBe(true)
+
   await user.click(first)
+
   expect(chosen).toHaveBeenCalledExactlyOnceWith('army')
   expect(currentValue()).toBe('army')
 })

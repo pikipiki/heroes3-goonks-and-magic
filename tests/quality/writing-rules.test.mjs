@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const checkout = vi.hoisted(() => ({ repository: '', files: [] }))
+
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
@@ -25,8 +26,10 @@ const source = 'src/browser/scene.mts'
 const tidySource = 'src/browser/tidy.mts'
 const component = 'src/components/Scene.tsx'
 const hook = 'src/hooks/useScene.ts'
+
 const rulesOf = (code, file = source) =>
   writingProblems(code, file).map(({ ruleId }) => ruleId)
+
 const writeReference = (counts) =>
   writeFileSync(checkout.repository + writingBaseline, JSON.stringify(counts))
 
@@ -35,8 +38,10 @@ beforeEach(() => {
   checkout.files = [source, 'src/browser/scene.d.mts', 'src/Scene.test.tsx']
   mkdirSync(checkout.repository + 'tests/quality', { recursive: true })
   mkdirSync(checkout.repository + 'src/browser', { recursive: true })
+
   for (const file of checkout.files)
     writeFileSync(checkout.repository + file, 'if (open) close()\n')
+
   checkout.files.push(tidySource)
   writeFileSync(checkout.repository + tidySource, 'close()\n')
   vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -126,6 +131,7 @@ it.each([
 it('keeps every import type together after the others', () => {
   const values = "import { load } from './load.mjs'\n"
   const types = "import type { Scene } from './scene.mjs'\n"
+
   expect(rulesOf(values + types + types.replace('Scene', 'Hero'))).toEqual([])
   expect(rulesOf(types + values)).toEqual(['goonk/groupedTypeImports'])
   expect(rulesOf("import { load, type Scene } from './scene.mjs'")).toEqual([
@@ -139,11 +145,14 @@ it('refuses a source it cannot read', () => {
 
 it('blocks a new problem in typed sources and lowers the reference', () => {
   writeReference({})
+
   expect(reportWritingRules([], undefined)).toBe(1)
   expect(console.error).toHaveBeenCalledExactlyOnceWith(
     `${source} curly: 1 writing rule problems, 0 allowed`,
   )
+
   writeReference({ [`${source} curly`]: 2 })
+
   expect(reportWritingRules(['--prune-suppressions'], undefined)).toBe(0)
   expect(
     JSON.parse(readFileSync(checkout.repository + writingBaseline, 'utf8')),

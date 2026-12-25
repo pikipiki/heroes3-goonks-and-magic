@@ -41,8 +41,11 @@ afterEach(() => {
 
 it('renders UI primitive markup helpers and decorates buttons across locales', () => {
   localeSession.language = 'fr'
+
   expect(uiText('Close', 'Fermer')).toBe('Fermer')
+
   localeSession.language = 'en'
+
   expect(uiText('Close', 'Fermer')).toBe('Close')
   expect(escapeUI(`a&<b>"'`)).toBe('a&amp;&lt;b&gt;&quot;&#39;')
   expect(escapeUI(undefined)).toBe('')
@@ -76,25 +79,35 @@ it('renders UI primitive markup helpers and decorates buttons across locales', (
   expect(noticeMarkup({ message: 'Info' })).toContain('role="status"')
 
   const iconBtn = document.createElement('button')
+
   decorateButton(iconBtn, { icon: true })
+
   expect(iconBtn.classList.contains('ui-icon-button')).toBe(true)
 
   const backBtn = document.createElement('button')
+
   backBtn.textContent = '← Retour'
   decorateButton(backBtn)
+
   expect(backBtn.dataset.uiVariant).toBe('tonal')
 
   const primaryBtn = document.createElement('button')
+
   primaryBtn.className = 'primary'
   primaryBtn.textContent = 'Confirm'
   decorateButton(primaryBtn)
+
   expect(primaryBtn.dataset.uiVariant).toBe('filled')
 
   const plainBtn = document.createElement('button')
+
   plainBtn.textContent = 'Details'
   decorateButton(plainBtn)
+
   expect(plainBtn.dataset.uiVariant).toBe('tonal')
+
   decorateButton(plainBtn, { variant: 'outlined' })
+
   expect(plainBtn.dataset.uiVariant).toBe('outlined')
 
   expect(
@@ -113,13 +126,17 @@ it('renders UI primitive markup helpers and decorates buttons across locales', (
 it('matches screen contracts and renders data display, commander, split button and tabs markup', () => {
   expect(screenContracts.length).toBeGreaterThan(10)
   expect(screenSelector).toContain('#storage-manager')
+
   const storageEl = document.createElement('section')
+
   storageEl.id = 'storage-manager'
+
   expect(screenContract(storageEl)?.name).toBe('storage')
 
   window.goonkAssetURLs = {
     resources: { gold: 'gold.png' },
   }
+
   const costHtml = resourceCostMarkup({
     values: [5, 0, 0, 0, 0, 0, 1200, 3],
     resourceTypes: [
@@ -133,10 +150,12 @@ it('matches screen contracts and renders data display, commander, split button a
       { key: 'customMod', name: 'Aether' },
     ],
   })
+
   expect(costHtml).toContain('1 200')
   expect(costHtml).toContain('Aether')
 
   delete window.goonkAssetURLs
+
   expect(resourceCostMarkup({ values: [0, 0, 0, 0, 0, 0, 50] })).toContain('50')
 
   expect(
@@ -166,6 +185,7 @@ it('matches screen contracts and renders data display, commander, split button a
     },
     { compact: true, className: 'extra' },
   )
+
   expect(fullStats).toContain('data-compact="true"')
   expect(fullStats).toContain('20/30')
 
@@ -180,6 +200,7 @@ it('matches screen contracts and renders data display, commander, split button a
       ],
     },
   )
+
   expect(minimalStats).toContain('10/10')
   expect(
     creatureStatsMarkup({ inCombat: true, health: 10, shooter: false }),

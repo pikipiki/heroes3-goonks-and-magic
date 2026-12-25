@@ -21,18 +21,23 @@ afterEach(() => {
 
 it('creates accordion and action tiles with and without cells or document', async () => {
   const parent = document.createElement('div')
+
   document.body.append(parent)
+
   const closed = createAccordion({
     parent,
     markup: '<summary>Closed</summary><p>One</p>',
   })
+
   expect(closed.textContent).toContain('Closed')
+
   const opened = createAccordion({
     parent,
     className: 'acc',
     markup: '<summary>Open</summary><p>Two</p>',
     open: true,
   })
+
   expect(opened.textContent).toContain('Open')
 
   const { parentElement: existingHost } = opened
@@ -47,7 +52,9 @@ it('creates accordion and action tiles with and without cells or document', asyn
 
   const clicked = vi.fn()
   const simple = createActionTile()
+
   expect(simple.root).toBe(simple.button)
+
   const wrapped = createActionTile({
     className: 'tile',
     cellClassName: 'cell',
@@ -58,11 +65,15 @@ it('creates accordion and action tiles with and without cells or document', asyn
     withCell: true,
     onClick: clicked,
   })
+
   document.body.append(wrapped.root)
   await userEvent.click(wrapped.button)
+
   expect(clicked).not.toHaveBeenCalled()
+
   wrapped.button.disabled = false
   await userEvent.click(wrapped.button)
+
   expect(clicked).toHaveBeenCalledTimes(1)
   expect(wrapped.root.classList.contains('ui-action-tile-cell')).toBe(true)
 
@@ -74,8 +85,11 @@ it('creates accordion and action tiles with and without cells or document', asyn
   }))
   vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
   vi.stubGlobal('document', undefined)
+
   const noDocTile = await import('../../web/ui/action-tile.mjs')
+
   expect(typeof noDocTile.createActionTile).toBe('function')
+
   vi.doUnmock('../../web/ui/mui-runtime.mjs')
   vi.doUnmock('../../web/ui/render.mjs')
 })
@@ -83,13 +97,17 @@ it('creates accordion and action tiles with and without cells or document', asyn
 it('mounts the last acknowledged spell only on the battlefield', async () => {
   const root = document.createElement('div')
   const play = document.createElement('div')
+
   play.className = 'mobile-play'
   root.append(play)
   document.body.append(root)
 
   const banner = createBattleLastSpell(root)
+
   const status = () => within(play).queryByRole('status', { hidden: true })
+
   banner.update({ mode: 'map' })
+
   expect(status()).toBeNull()
 
   banner.update({
@@ -100,6 +118,7 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
     mode: 'battle',
     battleCamera: { kind: 'spell', sequence: 1 },
   })
+
   expect(status()).toBeNull()
 
   localeSession.language = 'en'
@@ -107,29 +126,40 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
     mode: 'battle',
     battleCamera: { kind: 'spell', sequence: 2, label: '{Magic Arrow}' },
   })
+
   const original = status()
+
   expect(original.textContent).toContain('Last spell : Magic Arrow')
 
   banner.update({
     mode: 'battle',
     battleCamera: { kind: 'spell', sequence: 2, label: 'Ignored' },
   })
+
   expect(status()).toBe(original)
+
   localeSession.language = 'fr'
   banner.update({ mode: 'battle' }, { inBattle: true })
+
   expect(status().textContent).toContain('Dernier sort : Magic Arrow')
 
   for (let cycle = 0; cycle < 3; cycle += 1) {
     const previous = status()
+
     banner.update({ mode: 'spellbook' }, { inBattle: true })
+
     expect(status()).toBeNull()
     expect(previous.isConnected).toBe(false)
+
     banner.update({ mode: 'battle' })
+
     expect(status()).not.toBe(previous)
     expect(status().textContent).toContain('Magic Arrow')
   }
+
   banner.update({ mode: 'map' })
   banner.update({ mode: 'battle' })
+
   expect(status()).toBeNull()
 
   installScreenComponents().dispose()
@@ -140,18 +170,24 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
   }))
   vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
   vi.stubGlobal('document', undefined)
+
   const noDocSpell = await import('../../web/ui/battle-last-spell.mjs')
+
   expect(typeof noDocSpell.createBattleLastSpell).toBe('function')
+
   vi.doUnmock('../../web/ui/mui-runtime.mjs')
   vi.doUnmock('../../web/ui/render.mjs')
 })
 
 it('positions hero summary by orientation and synchronizes hero navigation select', async () => {
   const viewport = document.createElement('div')
+
   viewport.id = 'mobile-viewport'
+
   const root = document.createElement('section')
   const header = document.createElement('header')
   const stats = document.createElement('div')
+
   stats.className = 'hero-primary'
   root.append(header, stats)
   viewport.append(root)
@@ -168,6 +204,7 @@ it('positions hero summary by orientation and synchronizes hero navigation selec
   })
   useHeroSummary(root, header)
   useHeroSummary(root, header)
+
   expect(stats.parentElement).toBe(header)
 
   Object.defineProperty(viewport, 'clientWidth', {
@@ -180,29 +217,38 @@ it('positions hero summary by orientation and synchronizes hero navigation selec
   })
   useHeroSummary(root, header)
   useHeroSummary(root, header)
+
   expect(stats.parentElement).toBe(root)
 
   const standaloneRoot = document.createElement('section')
   const standaloneHeader = document.createElement('header')
   const standaloneStats = document.createElement('div')
+
   standaloneStats.className = 'hero-primary'
   standaloneRoot.append(standaloneHeader, standaloneStats)
   useHeroSummary(standaloneRoot, standaloneHeader)
+
   expect(standaloneStats.parentElement).toBe(standaloneHeader)
 
   useHeroNavigation(null)
+
   const nav = document.createElement('nav')
   const clicks = []
   const tabBtn = document.createElement('button')
+
   tabBtn.dataset.heroTab = 'worn'
   tabBtn.textContent = 'Equipment'
   tabBtn.setAttribute('aria-pressed', 'true')
   tabBtn.addEventListener('click', () => clicks.push('worn'))
+
   const classicBtn = document.createElement('button')
+
   classicBtn.dataset.heroClassic = ''
   classicBtn.textContent = 'Classic'
   classicBtn.addEventListener('click', () => clicks.push('classic'))
+
   const rebalanceBtn = document.createElement('button')
+
   rebalanceBtn.dataset.heroSourceRebalance = ''
   rebalanceBtn.textContent = 'Rebalance'
   rebalanceBtn.disabled = true
@@ -212,13 +258,17 @@ it('positions hero summary by orientation and synchronizes hero navigation selec
 
   useHeroNavigation(nav)
   useHeroNavigation(nav)
+
   const section = () => materialField(/section|hero/iu)
+
   expect((await section()).textContent).toContain('Equipment')
+
   await chooseOption(await section(), 'Classic')
   rebalanceBtn.disabled = false
   useHeroNavigation(nav)
   await chooseOption(await section(), 'Rebalance')
   await chooseOption(await section(), 'Equipment')
+
   expect(clicks).toEqual(['classic', 'rebalance', 'worn'])
 
   tabBtn.setAttribute('aria-pressed', 'false')

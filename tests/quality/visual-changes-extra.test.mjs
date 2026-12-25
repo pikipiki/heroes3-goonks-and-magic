@@ -9,9 +9,11 @@ afterEach(() => {
 test('declared visual change only permits the named matching suite', async () => {
   vi.stubEnv('GOONK_VISUAL_CHANGES', 'alpha, beta\n gamma')
   vi.resetModules()
+
   const { isDeclaredVisualChange, visualExitCode } =
     await import('./visual-changes.mjs')
   const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
   expect(isDeclaredVisualChange('alpha')).toBe(true)
   expect(isDeclaredVisualChange('beta')).toBe(true)
   expect(isDeclaredVisualChange('gamma')).toBe(true)
@@ -28,8 +30,10 @@ test('declared visual change only permits the named matching suite', async () =>
 test('without a declaration, a nonzero difference fails', async () => {
   vi.stubEnv('GOONK_VISUAL_CHANGES', undefined)
   vi.resetModules()
+
   const { isDeclaredVisualChange, visualExitCode } =
     await import('./visual-changes.mjs')
+
   expect(isDeclaredVisualChange('alpha')).toBe(false)
   expect(visualExitCode('alpha', 3)).toBe(1)
 })

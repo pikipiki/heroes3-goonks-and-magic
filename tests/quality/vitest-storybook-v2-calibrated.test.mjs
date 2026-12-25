@@ -4,6 +4,7 @@ import config from './vitest.storybook.config.mjs'
 describe('storybook vitest configuration', () => {
   it('dedupes react and react-dom for a single resolved copy', () => {
     const dedupe = config.resolve?.dedupe
+
     expect(Array.isArray(dedupe)).toBe(true)
     expect(dedupe).toContain('react')
     expect(dedupe).toContain('react-dom')
@@ -11,11 +12,14 @@ describe('storybook vitest configuration', () => {
 
   it('runs headless browser tests for chromium and webkit', () => {
     const browser = config.test?.browser
+
     expect(browser).toBeTypeOf('object')
     expect(browser.enabled).toBe(true)
     expect(browser.headless).toBe(true)
     expect(browser.provider).toBeTruthy()
+
     const names = (browser.instances ?? []).map((instance) => instance.browser)
+
     expect(names).toEqual(['chromium', 'webkit'])
     expect(new Set(names).size).toBe(names.length)
   })

@@ -17,16 +17,21 @@ afterEach(() => {
 
 it('handles popup menu opening, keyboard navigation and focus scrolling', async () => {
   const frames = []
+
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     frames.push(callback)
+
     return frames.length
   })
   vi.stubGlobal('cancelAnimationFrame', vi.fn())
 
   const container = document.createElement('div')
   const anchor = document.createElement('button')
+
   anchor.textContent = 'Actions'
+
   const anchorTwo = document.createElement('button')
+
   anchorTwo.textContent = 'Second'
   container.append(anchor, anchorTwo)
   document.body.append(container)
@@ -36,17 +41,25 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', async 
 
   anchor.disabled = true
   menuA.show()
+
   expect(menuA.open).toBe(false)
+
   anchor.disabled = false
 
   menuA.show()
+
   expect(menuA.open).toBe(true)
+
   menuA.show()
+
   expect(menuA.open).toBe(false)
 
   const itemOne = document.createElement('button')
+
   itemOne.textContent = 'Alpha'
+
   const itemTwo = document.createElement('button')
+
   itemTwo.textContent = 'Beta'
   itemTwo.setAttribute('aria-selected', 'true')
   Object.defineProperty(itemOne, 'offsetTop', { value: 0 })
@@ -62,6 +75,7 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', async 
   menuA.list.scrollTop = 20
   frames.shift()?.()
   itemTwo.focus()
+
   for (const [key, focused] of [
     ['ArrowUp', itemOne],
     ['ArrowDown', itemTwo],
@@ -71,21 +85,30 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', async 
     ['z', itemOne],
   ]) {
     await userEvent.keyboard(key.length > 1 ? `{${key}}` : key)
+
     expect(document.activeElement).toBe(focused)
     expect(menuA.open).toBe(true)
   }
+
   await userEvent.keyboard('{Enter}')
+
   expect(document.activeElement).toBe(anchor)
   expect(menuA.open).toBe(false)
+
   menuA.show()
+
   expect(menuA.list.contains(document.activeElement)).toBe(true)
+
   await userEvent.tab()
+
   expect(document.activeElement).toBe(anchor)
   expect(menuA.open).toBe(false)
 
   menuA.show()
   document.body.focus()
+
   const pendingFrame = frames.shift()
+
   menuA.close(false)
   pendingFrame?.()
   menuA.dispose()
@@ -94,55 +117,78 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', async 
 
 it('preserves the option focused before the opening frame runs', () => {
   const frames = vi.fn()
+
   vi.stubGlobal('requestAnimationFrame', frames)
+
   const { anchor } = makeAnchorPair()
   const menu = createPopupMenu({ anchor })
   const details = document.createElement('button')
   const manage = document.createElement('button')
+
   details.textContent = 'Details'
   manage.textContent = 'Manage troop'
   menu.setItems([details, manage])
   menu.show()
+
   expect(document.activeElement).toBe(details)
+
   manage.focus()
+
   const [openingFrame] = frames.mock.calls.at(-1)
+
   openingFrame()
+
   expect(document.activeElement).toBe(manage)
 
   const restoreFocus = vi.spyOn(details, 'focus')
   const activeElement = vi.spyOn(document, 'activeElement', 'get')
+
   activeElement.mockReturnValue(anchor)
   openingFrame()
   activeElement.mockRestore()
+
   expect(restoreFocus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+
   menu.dispose()
 })
 
 function makeAnchorPair() {
   const container = document.createElement('div')
   const anchor = document.createElement('button')
+
   anchor.textContent = 'Actions'
+
   const anchorTwo = document.createElement('button')
+
   anchorTwo.textContent = 'Second'
   container.append(anchor, anchorTwo)
   document.body.append(container)
+
   return { container, anchor, anchorTwo }
 }
 
 it('closes popup menus on backdrop, shield, dialog, resize and detached events', async () => {
   const user = userEvent.setup()
+
   const pressOn = (target) => user.pointer({ keys: '[MouseLeft>]', target })
+
   const sessionSymbol = Symbol.for('heroes-goonk.ui-menu')
+
   if (globalThis[sessionSymbol]) globalThis[sessionSymbol].installed = false
+
   const visualListeners = []
+
   vi.stubGlobal('visualViewport', {
     addEventListener: (name, callback) => visualListeners.push(callback),
   })
+
   const capturedClickListeners = []
   const origAddListener = document.addEventListener.bind(document)
+
   vi.spyOn(document, 'addEventListener').mockImplementation(
     (type, listener, options) => {
       if (type === 'click') capturedClickListeners.push(listener)
+
       return origAddListener(type, listener, options)
     },
   )
@@ -151,6 +197,7 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   const menuA = createPopupMenu({ anchor })
   const menuB = createPopupMenu({ anchor: anchorTwo, bindAnchor: false })
   const itemOne = document.createElement('button')
+
   itemOne.textContent = 'Alpha'
   menuA.setItems([itemOne])
 
@@ -158,41 +205,60 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   menuA.setItems([itemOne])
   menuA.show()
   menuB.show()
+
   expect(menuA.open).toBe(false)
   expect(menuB.open).toBe(true)
 
   await user.keyboard('{Escape}')
+
   expect(menuB.open).toBe(false)
 
   menuA.show()
+
   const hostChild = document.createElement('span')
+
   menuA.host.append(hostChild)
   await pressOn(hostChild)
+
   expect(menuA.open).toBe(true)
+
   await pressOn(menuA.host)
+
   expect(menuA.open).toBe(false)
 
   menuA.show()
+
   for (const listener of visualListeners) listener()
+
   expect(menuA.open).toBe(true)
+
   const trustedClick = {
     isTrusted: true,
     preventDefault: vi.fn(),
     stopImmediatePropagation: vi.fn(),
   }
+
   capturedClickListeners.at(-1)?.(trustedClick)
+
   expect(trustedClick.preventDefault).toHaveBeenCalledTimes(1)
+
   await user.click(itemOne)
+
   expect(menuA.open).toBe(false)
 
   menuA.show()
   signalWindow('resize')
+
   expect(menuA.open).toBe(false)
+
   menuA.show()
   await pressOn(document.body)
   capturedClickListeners.at(-1)?.(trustedClick)
+
   expect(trustedClick.preventDefault).toHaveBeenCalledTimes(1)
+
   for (const listener of visualListeners) listener()
+
   expect(menuA.open).toBe(false)
 
   menuA.show()
@@ -203,6 +269,7 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   anchor.remove()
   globalThis[sessionSymbol].active = null
   menuA.close(true)
+
   expect(menuA.open).toBe(false)
 
   menuA.dispose()
@@ -212,19 +279,26 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
 it('closes a popup menu only with the dialog that holds it', () => {
   const { container, anchor, anchorTwo } = makeAnchorPair()
   const menu = createPopupMenu({ anchor })
+
   menu.show()
+
   const dialogs = [
     [anchorTwo, true],
     [container, false],
   ]
+
   for (const [dialog, remains] of dialogs) {
     expect(requestDialogCancel(dialog)).toBe(remains)
     expect(menu.open).toBe(remains)
   }
+
   menu.show()
+
   for (const [dialog, remains] of dialogs) {
     announceDialogClosed(dialog)
+
     expect(menu.open).toBe(remains)
   }
+
   menu.dispose()
 })

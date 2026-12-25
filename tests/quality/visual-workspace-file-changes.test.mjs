@@ -27,6 +27,7 @@ function git(...args) {
 
 function write(path, text) {
   const target = join(root, path)
+
   mkdirSync(join(target, '..'), { recursive: true })
   writeFileSync(target, text)
 }
@@ -57,6 +58,7 @@ afterAll(() => {
 describe('fileChanges working tree mode', () => {
   it('reports before and after text for committed and untracked changes', () => {
     const changes = fileChanges(root, first)
+
     expect(changes).toEqual([
       { path: 'added.txt', before: null, after: 'new file\n' },
       { path: 'changed.txt', before: 'before\n', after: 'after\n' },
@@ -67,6 +69,7 @@ describe('fileChanges working tree mode', () => {
 
   it('excludes unchanged files', () => {
     const paths = fileChanges(root, first).map((change) => change.path)
+
     expect(paths).not.toContain('kept.txt')
   })
 })
@@ -74,6 +77,7 @@ describe('fileChanges working tree mode', () => {
 describe('fileChanges explicit target commit mode', () => {
   it('reads blobs from the target commit rather than the working tree', () => {
     const changes = fileChanges(root, first, second)
+
     expect(changes).toEqual([
       { path: 'added.txt', before: null, after: 'new file\n' },
       { path: 'changed.txt', before: 'before\n', after: 'after\n' },
@@ -83,6 +87,7 @@ describe('fileChanges explicit target commit mode', () => {
 
   it('omits untracked files when a target commit is given', () => {
     const paths = fileChanges(root, first, second).map((change) => change.path)
+
     expect(paths).not.toContain('untracked.txt')
   })
 

@@ -12,14 +12,20 @@ afterEach(() => {
 
 function mount(className, markup, kind) {
   const app = document.createElement('div')
+
   app.id = 'mobile-app'
+
   const root = document.createElement('section')
+
   root.className = className
+
   if (kind) root.dataset.kind = kind
+
   root.innerHTML = markup
   app.append(root)
   document.body.append(app)
   applyScreenComponents(root)
+
   return root
 }
 
@@ -31,16 +37,22 @@ it('ignores the synthetic close while its native exit is disabled or gone', () =
   )
   const clicks = []
   const exit = screen.getByText('OK')
+
   exit.addEventListener('click', () => clicks.push('confirm'))
+
   const close = within(lobby).getByRole('button', {
     name: /^(?:Close|Fermer)/u,
   })
+
   close.click()
+
   expect(clicks).toEqual(['confirm'])
+
   exit.disabled = true
   close.click()
   exit.remove()
   close.click()
+
   expect(clicks).toEqual(['confirm'])
 })
 
@@ -50,9 +62,12 @@ it('keeps a relabelled header return as the single close', () => {
     '<form><header><h2>Login</h2><button data-close>Back</button></header><button type="submit">Go</button></form>',
   )
   const close = within(login).getAllByRole('button')[0]
+
   expect(close.dataset.uiHeaderClose).toBe('true')
+
   close.textContent = 'Back'
   applyScreenComponents(login)
+
   expect(close.textContent).toBe('✕')
   expect(close.parentElement.tagName).toBe('HEADER')
 })
@@ -62,15 +77,20 @@ it('leaves docked returns and statuses in place on repeat', () => {
     'mobile-sheet',
     '<header class="sheet-head"><h2>Recruit</h2><button data-ui="close-sheet">✕</button></header><div class="wrap"><div class="recruit-batch-actions"><button data-ui="sheet-back">Back</button></div></div>',
   )
+
   applyScreenComponents(sheet)
+
   expect(screen.getAllByText('Back')).toHaveLength(1)
+
   const tavern = mount(
     'mobile-tavern',
     '<header class="tavern-header"><h2>Tavern</h2><button data-tavern-close>✕</button></header><div class="tavern-heroes"></div><p class="tavern-status">Status</p><div class="tavern-extras"></div>',
   )
   const status = within(tavern).getByText('Status')
   const dock = status.parentElement
+
   applyScreenComponents(tavern)
+
   expect(status.parentElement).toBe(dock)
   expect(dock.firstElementChild).toBe(status)
 })

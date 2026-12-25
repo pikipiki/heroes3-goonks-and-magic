@@ -68,17 +68,21 @@ it('selects project steps directly, sorts tied prerequisites and clears project 
     ],
   })
   const view = await openTownMenu({ initialState: state })
+
   await view.menu.open()
 
   await view.openBuilding('Château')
   await view.openStep('Fort')
+
   expect(view.title('Fort')).toBeTruthy()
 
   await view.openStep('Château')
   await view.player.press('Aller à Fort ›')
+
   expect(view.title('Fort')).toBeTruthy()
 
   await view.openStep('Château')
+
   const readyGoal = {
     ...state,
     buildings: state.buildings.map((item) =>
@@ -87,21 +91,26 @@ it('selects project steps directly, sorts tied prerequisites and clears project 
         : { ...item, built: true },
     ),
   }
+
   view.setState(readyGoal)
   view.menu.update(readyGoal)
   await view.player.press('Construire')
+
   const doneGoal = {
     ...readyGoal,
     buildings: readyGoal.buildings.map((item) =>
       item.id === 3 ? { ...item, built: true } : item,
     ),
   }
+
   view.setState(doneGoal)
   view.menu.update(doneGoal)
+
   expect(view.notify).toHaveBeenCalledWith('Bâtiment construit · Château')
 
   view.menu.cancel()
   await view.menu.open()
+
   expect(view.sheet.dataset.buildingView).toBe('list')
 })
 
@@ -121,6 +130,7 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
       return this._src
     }
   }
+
   vi.stubGlobal('Image', FallbackOnlyImage)
 
   const state = sampleTownState({
@@ -150,9 +160,13 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
     ],
   })
   const view = await openTownMenu({ initialState: state })
+
   expect(view.menu.warm({ mode: 'town' })).toHaveLength(8)
+
   await view.menu.open()
+
   const [artwork] = within(view.tile('Mystère')).getAllByRole('presentation')
+
   expect(artwork.getAttribute('src')).toContain('town-hall.png')
 
   await view.player.user.click(view.lockedGroup())
@@ -160,16 +174,21 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
   view.menu.update({ ...state, turn: false })
   view.setState({ ...state, turn: true })
   view.menu.update({ ...state, turn: true })
+
   expect(view.lockedGroupOpen()).toBe(true)
 
   const panel = view.body.firstElementChild
+
   await editUnrelatedField(view.player.user, panel)
+
   const category = await materialField(/^Catégorie de bâtiment/u)
+
   category.focus()
   await view.player.user.keyboard('{Enter}')
   screen.getByRole('option', { name: 'Spéciaux' }).click()
   panel.remove()
   await Promise.resolve()
+
   expect(view.body.childElementCount).toBe(0)
 })
 
@@ -177,11 +196,14 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   const view = await openTownMenu({
     initialState: sampleTownState({ armyTownId: null }),
   })
+
   await view.menu.open()
 
   await view.openBuilding('Château')
   await view.player.press('Aller à Fort ›')
+
   const extraButton = document.createElement('button')
+
   extraButton.type = 'button'
   view.body.firstElementChild.append(extraButton)
   await view.player.user.click(extraButton)
@@ -190,10 +212,12 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([
     new DOMRect(0, 0, 40, 40),
   ])
+
   expect(view.menu.back()).toBe(true)
   expect(document.activeElement.dataset.buildingId).toBe('3')
 
   const { app } = view
+
   app.dataset.sheet = 'other'
   MockResizeObserver.callbacks.forEach((callback) => callback())
   app.dataset.sheet = 'build'
@@ -203,7 +227,9 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   const { createTownBuildingMenu } =
     await import('../../web/town-building-menu.mjs')
   const detachedBody = document.createElement('div')
+
   document.body.append(detachedBody)
+
   const detached = createTownBuildingMenu({
     body: detachedBody,
     getState: () => sampleTownState({ buildings: undefined }),
@@ -214,13 +240,16 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
     command: vi.fn(),
     notify: vi.fn(),
   })
+
   await detached.open()
+
   expect(detached.cancel()).toBeNull()
 })
 
 it('handles stale clicks after state drift, missing buildings list and locked details sync', async () => {
   const { nextBuildingPrerequisite } =
     await import('../../web/town-building-menu.mjs')
+
   expect(
     nextBuildingPrerequisite(
       {},
@@ -229,17 +258,24 @@ it('handles stale clicks after state drift, missing buildings list and locked de
   ).toBeUndefined()
 
   const view = await openTownMenu()
+
   await view.menu.open()
   await view.player.user.click(view.lockedGroup())
+
   expect(view.lockedGroupOpen()).toBe(true)
+
   await view.openStep(/^À construire/u)
+
   expect(view.lockedGroupOpen()).toBe(false)
+
   view.body.replaceChildren()
   view.menu.update(sampleTownState({ turn: false }))
   view.menu.update(sampleTownState({ turn: true }))
 
   await view.openBuilding('Château')
+
   const stepButton = view.step('Fort')
+
   view.setState(
     sampleTownState({
       buildings: sampleTownState().buildings.map((item) =>
@@ -248,6 +284,7 @@ it('handles stale clicks after state drift, missing buildings list and locked de
     }),
   )
   await view.player.user.click(stepButton)
+
   expect(view.title('Château')).toBeTruthy()
 
   view.menu.cancel()
@@ -255,17 +292,21 @@ it('handles stale clicks after state drift, missing buildings list and locked de
   await view.openBuilding('Fort')
   view.setState(sampleTownState({ turn: false }))
   await view.player.press('Construire')
+
   expect(view.command).not.toHaveBeenCalled()
 
   view.menu.cancel()
+
   const builtState = sampleTownState({
     mode: 'fort',
     buildings: sampleTownState().buildings.map((item) =>
       item.id === 7 ? { ...item, built: true } : item,
     ),
   })
+
   view.setState(builtState)
   await view.menu.open({ id: 7 })
+
   expect(
     within(view.sheet)
       .getByText('Créature débloquée')
