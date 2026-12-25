@@ -51,7 +51,7 @@ const typeRestrictions = [
 
 const typedSources = (family, files = `src/${family}/**/*.mts`) => ({
   files: [files],
-  ignores: ['**/*.{test,stories}.{ts,tsx}'],
+  ignores: ['src/**/*.{test,stories}.{ts,tsx}'],
   languageOptions: {
     parserOptions: {project: `tsconfig.${family}.json`, tsconfigRootDir: fileURLToPath(new URL('../..', import.meta.url))},
   },
@@ -131,4 +131,12 @@ export default [{
       message: 'Write the element in JSX and give it to render().',
     }],
   },
-}, typedSources('browser'), typedSources('scripts'), typedSources('ui', 'src/{main,{components,containers,hooks,i18n,pages,providers}/**/*}.{ts,tsx}'), ...interactionPolicy];
+}, {
+  files: ['src/**/*.stories.tsx'],
+  rules: {
+    'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders, {
+      selector: 'ObjectPattern > Property[key.name="args"] > Identifier.value',
+      message: 'Name the properties that the story reads: ({ args: { onChoose } }).',
+    }],
+  },
+}, typedSources('browser'), typedSources('scripts'), typedSources('quality', 'tests/quality/**/*.mts'), typedSources('ui', 'src/{main,{components,containers,hooks,i18n,pages,providers}/**/*}.{ts,tsx}'), ...interactionPolicy];

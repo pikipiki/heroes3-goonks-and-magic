@@ -1,0 +1,76 @@
+import { resolve } from 'node:path'
+import { expect, it } from 'vitest'
+import { coveredModules } from './covered-modules.mjs'
+import publicConfig from './vitest.config.mjs'
+import config, { findRuntime, replaceImageTools } from './vitest-settings.mts'
+
+const ROOT = resolve(import.meta.dirname, '../..')
+const WORKER = '../opfs-worker.js'
+const MATERIAL = './web/ui/material-components.mjs'
+const BUILDER = '/fixture/work/browser-tests/build-goonk.mjs'
+
+it('is the configuration that Vitest reads', () => {
+  expect(publicConfig).toBe(config)
+})
+
+it('asks for complete coverage of every listed module', () => {
+  expect(config.test?.coverage).toMatchObject({
+    include: coveredModules,
+    thresholds: {
+      lines: 100,
+      statements: 100,
+      functions: 100,
+      branches: 100,
+      perFile: true,
+    },
+  })
+})
+
+it('cleans the page after each React test', () => {
+  expect(config.test?.projects).toMatchObject([
+    { test: { name: 'node' } },
+    { test: { name: 'dom', environment: 'jsdom' } },
+    {
+      test: {
+        name: 'react',
+        environment: 'jsdom',
+        include: ['src/**/*.test.{ts,tsx}'],
+        setupFiles: ['tests/quality/react-testing-setup.mts'],
+      },
+    },
+  ])
+})
+
+it.each(['storage-page.mjs', 'install.mjs', 'game-menu.mjs'])(
+  'finds the storage worker used by %s',
+  (name) => {
+    expect(findRuntime(WORKER, `/fixture/web/${name}`)).toBe(
+      resolve(ROOT, 'work/vcmi-wasm/lib/html5/opfs-worker.js'),
+    )
+  },
+)
+
+it('finds the components used before the page is ready', () => {
+  expect(findRuntime(MATERIAL, '/fixture/web/hosting-bootstrap.mjs')).toBe(
+    resolve(ROOT, 'web/ui/material-components.mjs'),
+  )
+})
+
+it.each([
+  [WORKER, undefined],
+  [WORKER, '/fixture/web/other.mjs'],
+  [MATERIAL, undefined],
+  [MATERIAL, '/fixture/web/other.mjs'],
+  ['./other.mjs', '/fixture/web/install.mjs'],
+])('leaves %s imported by %s to the usual resolution', (source, importer) => {
+  expect(findRuntime(source, importer)).toBeNull()
+})
+
+it('replaces the image tools of the site builder only', () => {
+  const code = "import sharp from 'sharp';\nimport JSON5 from 'json5';\n"
+  const replaced =
+    "import sharp from '../../tests/quality/vitest-sharp-stub.mjs';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mjs';\n"
+
+  expect(replaceImageTools(code, `${BUILDER}?source`)).toBe(replaced)
+  expect(replaceImageTools(code, '/fixture/other.mjs')).toBeNull()
+})

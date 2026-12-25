@@ -119,8 +119,12 @@ export const interactionPolicy = [
     },
   },
   {
-    files: ['tests/quality/react-testing-setup.mjs'],
+    files: ['tests/quality/react-testing-setup.mts'],
     rules: { 'testing-library/no-manual-cleanup': 'off' },
+  },
+  {
+    files: [`**/*.stories.${extensions}`],
+    rules: { 'testing-library/prefer-screen-queries': 'off' },
   },
   {
     files: [

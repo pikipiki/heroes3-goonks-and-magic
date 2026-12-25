@@ -46,7 +46,7 @@ import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from './theme.mjs';
-import {Themed} from './themed.mjs';
+import {themed} from './themed.mts';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
 import {optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
 import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
@@ -56,7 +56,7 @@ const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new Weak
 function remember(root){snapshots.set(root,[root,...root.querySelectorAll('*')].map(parent=>({parent,children:[...parent.childNodes].filter(child=>{const owner=owners.get(child);if(owner&&owner!==root)return false;owners.set(child,root);return true;})})));}
 function restore(root){for(const {parent,children}of snapshots.get(root))for(const child of children)parent.append(child);}
 function watch(){if(cleanup)return;cleanup=new MutationObserver(records=>{for(const change of records)if(change.type==='attributes'&&change.target.matches('button[data-mui-component]'))change.target.classList.toggle('Mui-disabled',change.target.disabled);for(const root of roots.keys())if(!isMaterialNodeAlive(root))disposeMaterialRoot(root);forgetDetachedPanels();});cleanup.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});}
-function render(root,element){watch();let react=roots.get(root);if(react)restoreReplacedText(snapshots.get(root));else{react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
+function render(root,element){watch();let react=roots.get(root);if(react)restoreReplacedText(snapshots.get(root));else{react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(themed(element)));remember(root);}
 export function renderScreen(root,screen){disposeMaterialRoot(root);render(root,screen);snapshots.set(root,[]);}
 const fields=new WeakMap();
 export function syncMaterialFields(root){for(const node of root.querySelectorAll('input[data-mui-field]'))fields.get(node)?.();}
@@ -247,7 +247,7 @@ export function createMaterialDialogBoundary(nativeRoot,initialOptions={}){
  });
  const renderDialog=()=>{
   if(!react)return;
-  flushSync(()=>react.render(h(Themed,null,h(Dialog,{
+  flushSync(()=>react.render(themed(h(Dialog,{
    open,container:container(),
    maxWidth:false,disableScrollLock:true,closeAfterTransition:false,
    'aria-labelledby':options.ariaLabelledby||nativeRoot.getAttribute('aria-labelledby')||undefined,
@@ -282,7 +282,7 @@ function requestMaterialPrompt({title,message,confirmLabel,cancelLabel,closeLabe
  return new Promise(resolve=>{
   const close=answer=>{if(settled)return;settled=true;value=answer;open=false;update();};
   const finish=()=>queueMicrotask(()=>{react.unmount();host.remove();resolve(confirmation?value:undefined);});
-  const update=()=>flushSync(()=>react.render(h(Themed,null,h(Dialog,{
+  const update=()=>flushSync(()=>react.render(themed(h(Dialog,{
    open,container,maxWidth:'sm',fullWidth:true,disableScrollLock:true,closeAfterTransition:false,onClose:(event,reason)=>{if(reason==='escapeKeyDown')close(false);},onTransitionExited:finish,
    slotProps:{root:{style:{position:'absolute',pointerEvents:open?'auto':'none'}},backdrop:{style:{position:'absolute',pointerEvents:open?'auto':'none'}}},
   },h(DialogTitle,null,title),h(DialogContent,null,h(DialogContentText,{sx:{whiteSpace:'pre-line'}},message)),h(DialogActions,null,
@@ -301,7 +301,7 @@ export function createMaterialElement(tag='div'){
  host.addEventListener=(type,handler,options)=>{listeners.push([type,handler,options]);listen(type,handler,options);};
  const react=createRoot(host);
  const component=tag==='button'?Button:tag==='a'?Link:Box;
- flushSync(()=>react.render(h(Themed,null,h(component,{...(component===Box?{component:tag}:{}),...(tag==='button'?{type:'button',variant:'outlined','data-mui-component':'Button'}:{})}))));
+ flushSync(()=>react.render(themed(h(component,{...(component===Box?{component:tag}:{}),...(tag==='button'?{type:'button',variant:'outlined','data-mui-component':'Button'}:{})}))));
  const node=host.firstElementChild;
  for(const [type,handler,options]of listeners)node.addEventListener(type,handler,options);
  if(tag==='button'){Object.defineProperty(node,'className',{configurable:true,get:()=>node.getAttribute('class')||'',set:value=>{
@@ -309,7 +309,7 @@ export function createMaterialElement(tag='div'){
   const {disabled,...props}=propsFor(node);props.className=custom.join(' ');props.variant='outlined';
   // Store adapter classes as actual MUI props. Ripple/focus renders then keep
   // the overflow trigger marker instead of overwriting imperative DOM classes.
-  flushSync(()=>react.render(h(Themed,null,h(Button,props))));
+  flushSync(()=>react.render(themed(h(Button,props))));
   node.classList.toggle('Mui-disabled',node.disabled);
  }});}
  isolated.set(node,{host,react,connected:false});

@@ -9,12 +9,13 @@ const eslint = new ESLint({
   ),
 })
 
-async function problemsIn(source) {
-  const [{ messages }] = await eslint.lintText(source, {
-    filePath: 'src/components/Scene/Scene.test.tsx',
-  })
+async function problemsIn(
+  source: string,
+  filePath = 'src/components/Scene/Scene.test.tsx',
+): Promise<(string | null)[]> {
+  const results = await eslint.lintText(source, { filePath })
 
-  return messages.map(({ ruleId }) => ruleId)
+  return results.flatMap(({ messages }) => messages.map(({ ruleId }) => ruleId))
 }
 
 it.each([
@@ -36,6 +37,20 @@ it('accepts React Testing Library', async () => {
   expect(
     await problemsIn(
       "import { render, screen } from '@testing-library/react'\nrender(<main />)\nscreen.getByRole('main')",
+    ),
+  ).toEqual([])
+})
+
+it('asks a story to name the properties it reads', async () => {
+  const story = 'src/components/Scene/Scene.stories.tsx'
+
+  expect(
+    await problemsIn('const show: Play = ({ args }) => args.onOpen()', story),
+  ).toEqual(['no-restricted-syntax'])
+  expect(
+    await problemsIn(
+      'const show: Play = ({ args: { onOpen } }) => onOpen()',
+      story,
     ),
   ).toEqual([])
 })

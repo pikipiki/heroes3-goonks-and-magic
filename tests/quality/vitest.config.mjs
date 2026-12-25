@@ -1,1 +1,1 @@
-export { default } from './vitest-settings.mjs'
+export { default } from './vitest-settings.mts'

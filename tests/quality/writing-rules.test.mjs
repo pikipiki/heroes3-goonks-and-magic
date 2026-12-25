@@ -14,7 +14,8 @@ vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
   },
-  git: () => checkout.files.join('\0'),
+  git: ([, , , folder]) =>
+    checkout.files.filter((file) => file.startsWith(folder)).join('\0'),
 }))
 
 const { reportWritingRules, writingBaseline, writingProblems } =
@@ -147,4 +148,11 @@ it('blocks a new problem in typed sources and lowers the reference', () => {
   expect(
     JSON.parse(readFileSync(checkout.repository + writingBaseline, 'utf8')),
   ).toEqual({ [`${source} curly`]: 1 })
+})
+
+it('checks the tools of tests/quality without their technical messages', () => {
+  const tool = 'tests/quality/scene.mts'
+
+  expect(rulesOf("throw new Missing('Choisis une troupe')", tool)).toEqual([])
+  expect(rulesOf('if (open) close()', tool)).toEqual(['curly'])
 })
