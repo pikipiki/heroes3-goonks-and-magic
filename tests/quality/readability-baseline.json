@@ -314,7 +314,7 @@
   "src/browser/hero-army-markup.mts goonk/explicitPredicates": 1,
   "src/browser/hero-army-markup.mts goonk/namedConditions": 1,
   "src/browser/hero-army-markup.mts goonk/simpleReturns": 1,
-  "src/browser/hero-army-view.mts goonk/plainReturnedObjects": 4,
+  "src/browser/hero-army-view.mts goonk/plainReturnedObjects": 3,
   "src/browser/hero-army-view.mts no-implicit-coercion": 1,
   "src/browser/hero-army-view.mts goonk/namedConditions": 1,
   "src/browser/hero-artifact-markup.mts goonk/namedConditions": 4,

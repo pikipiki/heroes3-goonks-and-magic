@@ -1,3 +1,4 @@
+import { HeroArmySlots } from './components/hero/HeroArmySlot/HeroArmySlot'
 import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
@@ -44,9 +45,17 @@ import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { StorageServices } from './browser/storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
+import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmySlot.types'
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showHeroArmySlots(
+  host: Element,
+  props: HeroArmySlotsProps,
+): void {
+  renderScreen(host, <HeroArmySlots {...props} />)
+}
 
 export function showBattleResult(
   host: Element,

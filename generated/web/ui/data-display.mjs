@@ -28,7 +28,7 @@ export function chipMarkup({ label, tone = '' }) {
 }
 const compactStatLabel = (label, short) =>
   `<span class="ui-stat-full">${escapeUI(label)}</span><abbr class="ui-stat-short" title="${escapeUI(label)}">${escapeUI(short)}</abbr>`
-function creatureStatRows(unit) {
+export function creatureStatRows(unit) {
   const language = getLanguage()
   const rows = [
     [
@@ -106,36 +106,6 @@ export function creatureStatsMarkup(
         `<div><dt>${short ? compactStatLabel(name, short) : escapeUI(name)}</dt><dd>${escapeUI(value)}</dd></div>`,
     )
     .join('')}</dl>`
-}
-function createStatTerm(name, short) {
-  const term = document.createElement('dt')
-  if (!short) {
-    term.textContent = name
-    return term
-  }
-  const full = document.createElement('span')
-  const abbreviation = document.createElement('abbr')
-  full.className = 'ui-stat-full'
-  full.textContent = name
-  abbreviation.className = 'ui-stat-short'
-  abbreviation.title = name
-  abbreviation.textContent = short
-  term.append(full, abbreviation)
-  return term
-}
-export function createCompactCreatureStats(unit) {
-  const list = document.createElement('dl')
-  list.className = 'creature-stats'
-  list.toggleAttribute('data-ui-creature-stats', true)
-  list.dataset['compact'] = 'true'
-  for (const [, name, short, value] of creatureStatRows(unit)) {
-    const rowElement = document.createElement('div')
-    const description = document.createElement('dd')
-    description.textContent = String(value)
-    rowElement.append(createStatTerm(name, short), description)
-    list.append(rowElement)
-  }
-  return list
 }
 export function statComparisonMarkup({
   rows,

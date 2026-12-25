@@ -572,7 +572,11 @@ function mount() {
     'error',
     (event) => {
       const image = event.target
-      if (image.matches?.('img[data-native-portrait]')) {
+      if (
+        image.matches?.(
+          'img[data-native-portrait]:not([data-react-hero-portrait])',
+        )
+      ) {
         const canvas = createCreaturePortraitNode({
           id: Number(image.dataset.nativePortrait),
           name: image.alt,

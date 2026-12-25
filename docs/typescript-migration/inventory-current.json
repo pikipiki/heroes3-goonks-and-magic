@@ -5733,6 +5733,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/HeroArmySlot/HeroArmySlot.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArmySlot/HeroArmySlot.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArmySlot/HeroArmySlot.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroArmySlot/HeroArmySlot.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/home/LaunchFailure/LaunchFailure.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",

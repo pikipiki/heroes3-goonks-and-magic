@@ -311,15 +311,14 @@ it('uses the HD canvas for Adibou and falls back when a native portrait fails', 
 
   const updatedPicture = within(guardCard).getByAltText('Guard')
 
-  expect(updatedPicture.getAttribute('src')).toBe(
-    '/assets/sprites2x/pikeman.png',
-  )
+  expect(updatedPicture).toBe(picture)
 
   failImage(updatedPicture)
 
-  expect(picture.isConnected).toBe(false)
+  const fallback = await within(guardCard).findByLabelText('Guard')
+
   expect(updatedPicture.isConnected).toBe(false)
-  expect(within(guardCard).getByLabelText('Guard').tagName).toBe('CANVAS')
+  expect(fallback.tagName).toBe('CANVAS')
 })
 
 it('keeps the army panel and restores focus after the engine confirms a move', async () => {
