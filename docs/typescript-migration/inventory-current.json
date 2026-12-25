@@ -779,6 +779,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/action-dock.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (read-only native action dock comparison)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/action-tile.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-q-2026-12-24.md",
     "owner": "migration",
@@ -2831,6 +2836,11 @@
   },
   "generated/web/ui/accordion.mjs": {
     "evidence": "src/browser/ui/accordion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/action-dock.mjs": {
+    "evidence": "src/browser/ui/action-dock.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5334,6 +5344,12 @@
   "src/browser/ui/accordion.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/action-dock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

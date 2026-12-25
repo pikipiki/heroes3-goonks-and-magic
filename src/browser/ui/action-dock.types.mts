@@ -1,3 +1,5 @@
+import type { PopupMenu } from './menu.mjs'
+
 export interface ActionDockOptions {
   readonly overflow?: boolean
   readonly limit?: number
@@ -8,9 +10,12 @@ export interface ActionDockOptions {
   readonly surface?: string
 }
 
-export declare function useActionDock(
-  dock: Element | null | undefined,
-  options?: ActionDockOptions,
-): void
-export declare function closeActionDockMenu(dock: Element): void
-export declare function restoreActionDock(dock: Element): void
+export interface DockOverflow {
+  readonly trigger: HTMLButtonElement
+  readonly menu: PopupMenu
+}
+
+export interface DockRecord {
+  buttons: HTMLButtonElement[]
+  overflow: DockOverflow | null
+}

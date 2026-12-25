@@ -20,6 +20,19 @@ const inside = (area, name) => within(area).queryByRole('button', { name })
 
 const moreIn = (area) => inside(area, /More actions|Autres actions/u)
 
+it('marks a dock whose owner uses the SVG namespace', () => {
+  const dock = document.createElementNS('http://www.w3.org/2000/svg', 'g')
+
+  useActionDock(dock, { surface: 'map' })
+  useActionDock(dock, { surface: '' })
+
+  expect(dock.classList.contains('ui-action-dock')).toBe(true)
+  expect(dock.getAttribute('data-ui-actions')).toBe('')
+  expect(dock.getAttribute('data-ui-surface')).toBe('map')
+
+  restoreActionDock(dock)
+})
+
 it('restores moved MUI action nodes and removes orphan docks during renderMarkup', () => {
   const root = document.createElement('section')
   const external = document.createElement('div')
