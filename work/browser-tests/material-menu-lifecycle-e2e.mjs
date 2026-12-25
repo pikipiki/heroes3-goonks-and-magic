@@ -42,7 +42,7 @@ async function replaceRoster(page, show, round, recruitAll) {
   const action = dialog.getByRole('button', { name: recruitAll, exact: true })
   const creature = dialog
     .getByRole('button', { name: /^Pikeman/u })
-    .filter({ has: dialog.getByText('Pikeman', { exact: true }) })
+    .filter({ has: page.getByText('Pikeman', { exact: true }) })
     .nth(round % 3)
 
   await expect(action).toBeEnabled()
