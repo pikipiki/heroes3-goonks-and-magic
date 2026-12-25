@@ -1841,3 +1841,11 @@ La correction automatique de la règle ajoute seulement des lignes vides. Aucun 
 - modules de M à Z : 119 fichiers.
 
 Mise à jour, 25 décembre, 1 h 40 : la branche reprend les outils du linter en TypeScript et la deuxième correction de la pull request 9.
+
+## Publication des pull requests 9 à 13, 25 décembre
+
+Le [contrôle complet 51699476576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51699476576) est vert sur `4d0dc033`. La publication change seulement les preuves de couverture de `pages.yml`, ce suivi et le tableau.
+
+Défaut connu, présent avant ce lot : une sauvegarde automatique peut être refusée pendant un combat rapide et afficher un message d’erreur sans effet sur la partie. Correction prévue dans le prochain moteur.
+
+Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l’essai iPhone. Prochaine action : pull request du menu d’accueil en React.
