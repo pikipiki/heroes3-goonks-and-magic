@@ -3,15 +3,26 @@ import type { SendOrder } from './order-codes.mjs'
 
 const STANDARD_GAME = 0
 
+function openNewGame(send: SendOrder, players = STANDARD_GAME): void {
+  send(orderCodes.openNewGame, players)
+}
+
+function openCampaigns(send: SendOrder): void {
+  send(orderCodes.openCampaigns)
+}
+
+function openOnlineLobby(send: SendOrder): void {
+  send(orderCodes.openOnlineLobby)
+}
+
 export const windowOrders = Object.freeze({
   cancel: (send: SendOrder) => send(orderCodes.cancel),
   confirm: (send: SendOrder) => send(orderCodes.confirm),
 })
 
 export const gameOrders = Object.freeze({
-  openNewGame: (send: SendOrder, players = STANDARD_GAME) =>
-    send(orderCodes.openNewGame, players),
-  openCampaigns: (send: SendOrder) => send(orderCodes.openCampaigns),
+  openNewGame,
+  openCampaigns,
   startGame: (send: SendOrder) => send(orderCodes.startGame),
   openSavedGames: (send: SendOrder) => send(orderCodes.openSavedGames),
   chooseSave: (send: SendOrder, index: number) =>
@@ -49,7 +60,7 @@ export const lobbyOrders = Object.freeze({
 })
 
 export const onlineOrders = Object.freeze({
-  open: (send: SendOrder) => send(orderCodes.openOnlineLobby),
+  open: openOnlineLobby,
   closeLogin: (send: SendOrder) => send(orderCodes.closeOnlineLogin),
   createRoom: (send: SendOrder) => send(orderCodes.createOnlineRoom),
   chooseSave: (send: SendOrder) => send(orderCodes.chooseOnlineSave),

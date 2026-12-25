@@ -40,17 +40,21 @@ it('offers multiplayer only while a way to play it is available', async () => {
   vi.stubGlobal('goonkOnlineConfigured', true)
   sendState({ mode: 'menu' }, environment)
   await user.click(await screen.findByRole('button', { name: 'Multiplayer' }))
+
   expect(button('Host device')).toBeTruthy()
   expect(button('Dedicated server')).toBeNull()
 
   vi.stubGlobal('goonkOnlineConfigured', false)
   vi.stubGlobal('goonkHostedAlerts', {})
   sendState({ mode: 'menu' }, environment)
+
   expect(
     await screen.findByRole('button', { name: 'Dedicated server' }),
   ).toBeTruthy()
+
   await user.click(button('Back'))
   await user.click(button('Multiplayer'))
+
   expect(button('Host device')).toBeNull()
   expect(button('Dedicated server')).toBeTruthy()
 })
@@ -59,8 +63,11 @@ it('keeps an update notice on screen until another message replaces it', () => {
   sendState(sampleMapState, environment)
   announceInstallNotice('Update')
   vi.advanceTimersByTime(60_000)
+
   expect(screen.getByText('Update')).toBeTruthy()
+
   announceInstallNotice('Ready')
+
   expect(screen.queryByText('Update')).toBeNull()
 })
 
@@ -71,6 +78,7 @@ it('names an unnamed target without printing a missing value', async () => {
     name: undefined,
   }))
   const root = screen.getByLabelText('Heroes Goonk tactile')
+
   openBattleSurface(environment, root, 'landscape', {
     ...battle,
     battleUnits: unnamed,
@@ -79,7 +87,9 @@ it('names an unnamed target without printing a missing value', async () => {
     screen.getAllByRole('button', { name: 'More actions' }).at(-1),
   )
   await user.click(screen.getByRole('menuitem', { name: /Targets/u }))
+
   const confirm = button(/^Attack/u)
+
   expect(confirm.textContent).toContain('Attack · 1.')
   expect(confirm.textContent).not.toContain('undefined')
 })
