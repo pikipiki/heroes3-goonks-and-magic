@@ -28,6 +28,7 @@ export function battleCapabilities(
     state.manualControl !== false &&
     !tactics &&
     (state.round ?? 0) > 0
+
   return {
     tactics,
     combatReady,

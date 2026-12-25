@@ -41,6 +41,7 @@ export function useChoiceTile<Control extends HTMLElement>(
   button.classList.add('ui-choice-tile')
   const { className } = button
   button.className = className
+
   return button
 }
 
@@ -50,20 +51,24 @@ export function useQuantityStepper<Stepper extends Element>(
   stepper.classList.add('ui-quantity-stepper')
   for (const button of stepper.querySelectorAll('button'))
     decorateButton(button)
+
   return stepper
 }
 
 function selectsOf(root: Element): MaterialSelects {
   const known = fields.get(root)
   if (known) return known
+
   const selects = createMaterialSelects(root)
   fields.set(root, selects)
+
   return selects
 }
 
 function styleInput(input: HTMLInputElement | HTMLTextAreaElement) {
   if (input.matches(managedInputs) || input.closest('.MuiInputBase-root'))
     return
+
   if (input.matches('[type=checkbox],[type=radio]')) {
     input.classList.add('ui-check-input')
     input.closest('label')?.classList.add('ui-check-field')
@@ -86,11 +91,13 @@ function translateHeroMove(button: HTMLElement) {
 
 function styleButton(button: HTMLElement) {
   if (button.matches(managedButtons)) return
+
   if (
     button.classList.contains('ui-icon-button') ||
     button.closest('.ui-popup')
   )
     return
+
   translateHeroMove(button)
   if (button.matches('.army-upgrade-all')) {
     button.classList.add('ui-action-tile')
@@ -117,9 +124,12 @@ export function useScreenControls(root: Element): void {
     HTMLInputElement | HTMLTextAreaElement
   >('input,textarea'))
     styleInput(input)
+
   for (const summary of root.querySelectorAll('summary'))
     summary.classList.add('ui-disclosure')
+
   for (const button of root.querySelectorAll('button')) styleButton(button)
+
   useTabGroups(root)
   for (const stepper of root.querySelectorAll(steppers))
     useQuantityStepper(stepper)
@@ -130,17 +140,22 @@ export function setClickHandler<
   Handler extends ClickHandler<Node> | null | undefined,
 >(node: Node, handler: Handler): Handler {
   const run = (event: MouseEvent) => handler?.call(node, event)
+
   const known = clicks.get(node)
   if (known) {
     known.run = run
+
     return handler
   }
+
   const slot: ClickSlot = { run }
   clicks.set(node, slot)
   node.addEventListener('click', (event) => {
     if (slot.run(event) !== false) return
+
     event.preventDefault()
     event.stopPropagation()
   })
+
   return handler
 }

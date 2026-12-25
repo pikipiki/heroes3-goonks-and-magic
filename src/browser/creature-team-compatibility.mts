@@ -30,6 +30,7 @@ function minArmySpeed(units: Units): number {
   const speeds = units
     .filter((unit) => unit.name && finiteNumber(unit.count) > 0)
     .map((unit) => Math.max(1, finiteNumber(unit.speed, 4)))
+
   return speeds.length ? Math.min(...speeds) : 0
 }
 
@@ -50,6 +51,7 @@ function moraleCompatibility(
       living.reduce((delta, unit) => {
         const before = finiteNumber(unit.morale, hadUndead ? -1 : 0)
         const after = before + step
+
         return (
           delta +
           scoreCreatureStack(unit).total *
@@ -93,6 +95,7 @@ function moraleCompatibility(
         : 'Compatible with team morale',
     })
   }
+
   return { synergyDelta, notes }
 }
 
@@ -114,6 +117,7 @@ function speedNotes(
             : `Slows map movement (min speed ${before} → ${after})`,
         },
       ]
+
     if (difference >= 2)
       return [
         {
@@ -124,6 +128,7 @@ function speedNotes(
         },
       ]
   }
+
   return []
 }
 
@@ -144,6 +149,7 @@ function shooterNotes(
           : 'Adds the army’s first ranged unit',
       },
     ]
+
   if (before > 0 && after === 0)
     return [
       {
@@ -153,6 +159,7 @@ function shooterNotes(
           : 'Would remove your only ranged unit',
       },
     ]
+
   return []
 }
 
@@ -168,6 +175,7 @@ export function teamCompatibility(
     resultingUnits,
     french,
   )
+
   return {
     synergyDelta,
     notes: [

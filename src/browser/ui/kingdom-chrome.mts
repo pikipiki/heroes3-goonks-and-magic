@@ -11,6 +11,7 @@ const isShortLandscape = ({ clientWidth, clientHeight }: HTMLElement) =>
 
 function followSize(root: HTMLElement) {
   if (observedRoots.has(root)) return
+
   observedRoots.add(root)
   new ResizeObserver(() => useKingdomChrome(root)).observe(root)
 }
@@ -28,6 +29,7 @@ export function useKingdomChrome(root: HTMLElement): void {
   useRailChrome(root)
   const hero = root.querySelector('.hero-equipment-page:not([hidden])')
   if (hero) useHeroSummary(hero, hero.querySelector('.hero-card-head'))
+
   const header = required(kingdom, 'kingdom header')
   shareChromeHeight(root, header)
   const { mode } = root.dataset

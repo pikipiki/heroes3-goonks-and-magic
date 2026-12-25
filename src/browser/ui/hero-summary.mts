@@ -4,6 +4,7 @@ export function useHeroSummary(
 ): void {
   const stats = root.querySelector('.hero-primary')
   if (!header || !stats) return
+
   const viewport = root.closest('#mobile-viewport') || root
   const portrait = viewport.clientHeight >= viewport.clientWidth
   header.classList.toggle('ui-hero-summary', portrait)

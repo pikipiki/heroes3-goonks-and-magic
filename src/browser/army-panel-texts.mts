@@ -80,5 +80,6 @@ export function statusText(
   unit?: NamedStack,
 ): string {
   if (readOnly) return unit ? stackOf(unit) : texts.waiting
+
   return unit ? texts.destination(unit) : texts.choose
 }

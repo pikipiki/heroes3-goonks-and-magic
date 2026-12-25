@@ -23,14 +23,17 @@ export async function downloadFetch(
       response = await fetcher(address, options)
     } catch (error) {
       if (attempt >= allowedRetries) throw error
+
       await pause(delay)
       continue
     }
+
     if (
       attempt >= allowedRetries ||
       !transientStatuses.includes(response.status)
     )
       return response
+
     await response.body?.cancel()
     await pause(delay)
   }

@@ -96,6 +96,7 @@ function onVisualViewportResize(): void {
 
 function installEvents(): void {
   if (session.installed) return
+
   session.installed = true
   document.addEventListener('pointerdown', releasePopupClickShield, true)
   document.addEventListener('keydown', onDocumentKeydown, true)
@@ -116,6 +117,7 @@ function focusItem(list: HTMLElement, index: number): void {
   const items = itemsOf(list)
   const item = items[Math.max(0, Math.min(index, items.length - 1))]
   if (!item) return
+
   item.focus({ preventScroll: true })
   const { offsetTop: top, offsetHeight: height } = item
   if (top < list.scrollTop) list.scrollTop = top
@@ -129,14 +131,18 @@ const focusedIndex = (items: readonly HTMLElement[]) =>
 function indexAfterKey(list: HTMLElement, key: string): number | null {
   const items = itemsOf(list)
   if (key === 'Home') return 0
+
   if (key === 'End') return items.length - 1
+
   if (key === 'ArrowDown') return focusedIndex(items) + 1
+
   return key === 'ArrowUp' ? focusedIndex(items) - 1 : null
 }
 
 function focusByLetter(list: HTMLElement, event: KeyboardEvent): void {
   if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey)
     return
+
   const items = itemsOf(list)
   const start = focusedIndex(items) + 1
   const letter = event.key.toLocaleLowerCase()
@@ -144,6 +150,7 @@ function focusByLetter(list: HTMLElement, event: KeyboardEvent): void {
     (item) => item.textContent.trim().toLocaleLowerCase().startsWith(letter),
   )
   if (match < 0) return
+
   event.preventDefault()
   focusItem(list, (start + match) % items.length)
 }
@@ -171,6 +178,7 @@ function createHost(container: Element | null, className: string) {
   host.className = `ui-menu-mount ${className}`
   host.style.display = 'contents'
   required(container, 'menu container').append(host)
+
   return host
 }
 
@@ -182,12 +190,14 @@ function announceItems(
   if (role === 'menu')
     for (const item of list.querySelectorAll('button:not([role])'))
       item.setAttribute('role', 'menuitem')
+
   list.setAttribute('aria-label', String(label))
 }
 
 function closeFromBackdrop(host: HTMLElement, close: () => void): void {
   host.addEventListener('pointerdown', (event) => {
     if (event.target !== host) return
+
     event.preventDefault()
     event.stopPropagation()
     close()
@@ -199,6 +209,7 @@ function focusSelected(list: HTMLElement, isOpen: () => boolean): number {
     (item) => item.getAttribute('aria-selected') === 'true',
   )
   focusItem(list, selected)
+
   return requestAnimationFrame(() => {
     if (isOpen() && !list.contains(document.activeElement))
       focusItem(list, selected)
@@ -233,21 +244,26 @@ export function createPopupMenu({
 
   function close(restore = true): void {
     if (!open) return
+
     open = false
     cancelAnimationFrame(focusFrame)
     session.shieldUntil = performance.now() + 900
     material.close()
     anchor.setAttribute('aria-expanded', 'false')
     if (session.active === menu) session.active = null
+
     if (restore && anchor.isConnected) anchor.focus({ preventScroll: true })
   }
 
   function show(): void {
     if (anchor.disabled) return
+
     if (open) {
       close()
+
       return
     }
+
     session.active?.close(false)
     anchor.focus({ preventScroll: true })
     open = true
@@ -263,6 +279,7 @@ export function createPopupMenu({
   list.addEventListener('click', () => close(false))
   followKeys(list, anchor, close)
   if (bindAnchor) bindPress(anchor, show)
+
   anchor.setAttribute('aria-haspopup', role)
   anchor.setAttribute('aria-expanded', 'false')
   const menu: PopupMenu = {
@@ -276,6 +293,7 @@ export function createPopupMenu({
     },
     setItems(items) {
       if (open) close(false)
+
       list.replaceChildren(...items)
     },
     dispose() {
@@ -284,5 +302,6 @@ export function createPopupMenu({
       host.remove()
     },
   }
+
   return menu
 }

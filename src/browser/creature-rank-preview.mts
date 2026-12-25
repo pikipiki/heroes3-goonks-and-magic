@@ -37,6 +37,7 @@ const maximumRank = 10
 
 export function rankNumberFormatter(isFrench: boolean): RankFormatter {
   const native = new Intl.NumberFormat(isFrench ? 'fr-FR' : 'en-US')
+
   return {
     format: (value) => native.format(value).replace(/[\u00a0\u202f]/g, ' '),
   }
@@ -50,11 +51,14 @@ function captionText({ current, preview, isFrench, formatter }: RankView) {
   const { rank } = preview
   if (rank === current.rank)
     return isFrench ? 'Valeurs actuelles' : 'Current values'
+
   if (rank < current.rank)
     return isFrench
       ? `Rang ${rank} · déjà dépassé`
       : `Rank ${rank} · already passed`
+
   const threshold = formatter.format(Number(preview.threshold))
+
   return isFrench
     ? `Aperçu au rang ${rank} · ${threshold} XP`
     : `Preview at rank ${rank} · ${threshold} XP`
@@ -80,12 +84,14 @@ function controlsMarkup(
         })),
       })
   const sliderLabel = isFrench ? 'Rang à prévisualiser' : 'Rank to preview'
+
   return `<input class="creature-rank__slider" type="range" min="0" max="${maximumRank}" step="1" value="${preview.rank}" data-rank-preview data-marks="labels" aria-label="${escapeUI(sliderLabel)}"><p class="creature-rank__caption" data-rank-caption></p><div class="creature-rank__workspace${integrated ? ' creature-rank__workspace--integrated' : ''}">${tabs}<div class="creature-rank__view" data-rank-panel></div></div>`
 }
 
 function createBox(name: string) {
   const box = createUIElement('div')
   box.classList.add(name)
+
   return box
 }
 
@@ -100,12 +106,15 @@ function createView({
   selection,
 }: RankPreviewOptions): RankView | null {
   if (!isRankList(ranks)) return null
+
   const current = ranks[currentRank]
   if (!current) return null
+
   const isFrench = language === 'fr'
   const chosen = selection
     ? Number(selection.rank)
     : Math.min(currentRank + 1, ranks.length - 1)
+
   return {
     ranks,
     current,
@@ -123,14 +132,19 @@ export function mountRankPreview(
 ) {
   const shown = createView(options)
   if (!host || !shown) return () => {}
+
   const { selection, radarHost } = options
+
   let disposeRadar = () => {}
+
   const controls = createBox('creature-rank')
   host.append(controls)
   renderMarkup(controls, controlsMarkup(shown, Boolean(selection)))
   const detail = createBox('creature-rank__detail')
   const radar = createBox('creature-rank__radar')
+
   const paintDetail = () => renderMarkup(detail, comparisonMarkup(shown))
+
   const paintRadar = () => {
     disposeRadar = useRadarChart(radar, radarModel(shown))
   }
@@ -140,34 +154,45 @@ export function mountRankPreview(
     const panel = elementIn(controls, '[data-rank-panel]')
     if (selection) {
       if (!panel.firstElementChild) panel.append(detail)
+
       if (!radar.parentElement) (radarHost ?? panel).append(radar)
+
       paintDetail()
       paintRadar()
+
       return
     }
+
     const active = view.view === 'radar' ? radar : detail
     if (panel.firstElementChild !== active) panel.replaceChildren(active)
+
     if (active === radar) paintRadar()
     else paintDetail()
   }
+
   controls.addEventListener('input', ({ target }) => {
     if (
       !(target instanceof HTMLInputElement) ||
       !target.matches('[data-rank-preview]')
     )
       return
+
     const preview = shown.ranks[Math.round(Number(target.value))]
     if (!preview || preview === shown.preview) return
+
     shown.preview = preview
     if (selection) selection.rank = preview.rank
+
     paint(shown)
   })
   controls.addEventListener('click', (event) => {
     const tab = closestTarget<HTMLElement>(event, '[data-rank-view]')
     if (!tab || tab.dataset.rankView === shown.view) return
+
     shown.view = tab.dataset.rankView
     paint(shown)
   })
   paint(shown)
+
   return () => disposeRadar()
 }

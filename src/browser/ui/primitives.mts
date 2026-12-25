@@ -69,6 +69,7 @@ export const escapeUI = (value: unknown): string =>
 function buttonIconMarkup(icon: string, iconSrc: string): string {
   if (iconSrc)
     return `<span class="ui-button-icon ui-button-art" aria-hidden="true"><img src="${escapeUI(iconSrc)}" width="24" height="24" alt=""></span>`
+
   return icon
     ? `<span class="ui-button-icon" aria-hidden="true">${escapeUI(icon)}</span>`
     : ''
@@ -123,6 +124,7 @@ export const noticeMarkup = ({
 
 function defaultVariant(button: HTMLElement): string {
   if (exitLabel.test(button.textContent.trim())) return 'tonal'
+
   return button.classList.contains('primary') ? 'filled' : 'tonal'
 }
 
@@ -137,6 +139,7 @@ export function decorateButton<Control extends HTMLElement>(
   const { className } = button
   button.className = className
   if (!icon) button.dataset.uiVariant = variant || defaultVariant(button)
+
   return button
 }
 

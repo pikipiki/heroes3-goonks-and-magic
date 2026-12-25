@@ -47,6 +47,7 @@ export declare function createAccordion(
   options: AccordionOptions,
 ): HTMLDetailsElement
 export declare const commanderSkillArt: (skillId: number) => string
+
 export declare function ratingMarkup(options: RatingOptions): string
 export interface MaterialSelects {
   readonly update: () => void

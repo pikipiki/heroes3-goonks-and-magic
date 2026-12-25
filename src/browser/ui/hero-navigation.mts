@@ -18,6 +18,7 @@ function heroTabName(button: HTMLButtonElement): string {
 
 function tabSelector(value: string): string {
   if (value === 'classic') return '[data-hero-classic]'
+
   return value === 'rebalance'
     ? '[data-hero-source-rebalance]'
     : `[data-hero-tab="${value}"]`
@@ -40,11 +41,13 @@ function createHeroNavigationRecord(nav: HTMLElement): HeroNavigationRecord {
     const value = select.value
     nav.querySelector<HTMLElement>(tabSelector(value))?.click()
   })
+
   return record
 }
 
 export function useHeroNavigation(nav?: HTMLElement | null): void {
   if (!nav) return
+
   const record = records.get(nav) ?? createHeroNavigationRecord(nav)
   nav.classList.add('ui-hero-navigation')
   nav.classList.remove('ui-tabs', 'ui-action-dock')
@@ -71,12 +74,15 @@ export function useHeroNavigation(nav?: HTMLElement | null): void {
         option.value = heroTabName(button)
         option.textContent = button.textContent.trim()
         option.disabled = button.disabled
+
         return option
       }),
     )
     record.signature = signature
   }
+
   if (selected) record.select.value = String(selected.dataset.heroTab)
+
   record.select.setAttribute(
     'aria-label',
     uiText('Hero sheet section', 'Rubrique de la fiche du héros'),

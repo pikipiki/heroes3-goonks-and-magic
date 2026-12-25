@@ -78,15 +78,18 @@ export function commanderAbilityState(
   tree: CommanderTree,
 ): AbilityState {
   if (ability.learned) return 'learned'
+
   const ready = ability.requires.every(
     (skillId) => rankOf(tree, skillId) >= tree.masterRank,
   )
+
   return ready ? 'ready' : 'locked'
 }
 
 function rankMarkup(skill: CommanderSkill | undefined, max: number) {
   const value = Math.min(skill?.rank ?? 0, max)
   const name = (skill && skillName(skill.id)) || ''
+
   return ratingMarkup({ value, max, label: `${name} : ${value}/${max}` })
 }
 
@@ -98,6 +101,7 @@ function toolbarMarkup(tree: CommanderTree, filter: number | null) {
       `<option value="${skill.id}" data-icon="${escapeUI(commanderSkillArt(skill.id))}" ${filter === skill.id ? 'selected' : ''}>${labelOf(skill)}</option>`,
   )
   const count = `${learned}/${abilities.length}`
+
   return `<div class="tree-toolbar"><label class="tree-filter"><span>${escapeUI(localized('Abilities', 'Capacités'))}</span><select data-tree-filter aria-label="${escapeUI(localized('Filter abilities', 'Filtrer les capacités'))}"><option value="all" ${filter === null ? 'selected' : ''}>${escapeUI(localized('All abilities', 'Toutes les capacités'))}</option>${options.join('')}</select></label><small class="tree-summary">${escapeUI(localized(`${count} learned`, `${count} acquises`))}</small></div><p class="tree-intro">${escapeUI(localized('Two Master skills unlock their shared ability.', 'Deux compétences Maître débloquent leur capacité commune.'))}</p>`
 }
 
@@ -117,6 +121,7 @@ function skillMarkup(skill: CommanderSkill, tree: CommanderTree) {
           : localized('Improve', 'Améliorer'),
       )
     : `<small>${skill.rank}/${maxRank}</small>`
+
   return `<div class="tree-mastery-row" data-tree-skill="${skill.id}">${iconMarkup(skill.id)}<span class="tree-rank-copy"><span>${labelOf(skill)}</span>${rankMarkup(skill, maxRank)}</span>${action}</div>`
 }
 
@@ -129,12 +134,15 @@ function masteryMarkup(tree: CommanderTree) {
     `${count} compétences Maître`,
   )
   const rows = skills.map((skill) => skillMarkup(skill, tree)).join('')
+
   return `<summary>${escapeUI(summary)}</summary><div class="tree-mastery-rows">${rows}</div>`
 }
 
 function statusLabel(ability: CommanderAbility, state: AbilityState) {
   if (ability.learned) return localized('Learned', 'Acquise')
+
   if (ability.selectable) return localized('Available', 'Disponible')
+
   return state === 'ready'
     ? localized('Unlocked', 'Débloquée')
     : localized('Locked', 'Verrouillée')
@@ -146,6 +154,7 @@ function abilityTexts({ name, description, requires }: CommanderAbility) {
     .filter(Boolean)
   const lines = first === undefined ? [] : [first, ...others]
   if (name) return { title: name, effect: lines.join('\n') }
+
   return first !== undefined && others.length
     ? { title: first, effect: others.join('\n') }
     : {
@@ -157,6 +166,7 @@ function abilityTexts({ name, description, requires }: CommanderAbility) {
 function prerequisiteMarkup(skillId: number, tree: CommanderTree) {
   const { masterRank } = tree
   const met = rankOf(tree, skillId) >= masterRank
+
   return `<div class="tree-prerequisite" data-met="${met}">${iconMarkup(skillId)}<span class="tree-rank-copy"><span>${escapeUI(skillName(skillId))}</span>${rankMarkup(findSkill(tree, skillId), masterRank)}</span></div>`
 }
 
@@ -181,12 +191,15 @@ function abilityMarkup(ability: CommanderAbility, tree: CommanderTree) {
             : localized('Choose this ability', 'Choisir cette capacité'),
         )
       : ''
+
   return `<summary><span class="tree-ability-heading"><span class="tree-combination">${requires.map(iconMarkup).join('')}</span><span class="tree-ability-title">${escapeUI(title)}</span>${chipMarkup({ label })}</span></summary><p class="tree-effect">${escapeUI(effect)}</p><div class="tree-prerequisites" aria-label="${escapeUI(localized('Master ranks required', 'Rangs Maître requis'))}">${prerequisites}</div>${action}`
 }
 
 function priorityOf(ability: CommanderAbility, tree: CommanderTree) {
   if (ability.selectable) return 0
+
   if (commanderAbilityState(ability, tree) === 'ready') return 1
+
   return ability.learned ? 2 : 3
 }
 
@@ -209,6 +222,7 @@ const orderedAbilities = (tree: CommanderTree, filter: number | null) =>
 
 function closeOthers(list: Element, opened: HTMLDetailsElement) {
   if (!opened.open) return
+
   for (const other of list.querySelectorAll<HTMLDetailsElement>(
     '[data-tree-ability]',
   ))
@@ -226,6 +240,7 @@ function createTree(tree: CommanderTree, filter: number | null) {
     ),
   )
   renderMarkup(root, toolbarMarkup(tree, filter))
+
   return root
 }
 
@@ -233,6 +248,7 @@ function createAbilityList(root: Element) {
   const list = document.createElement('div')
   list.className = 'tree-abilities'
   root.append(list)
+
   return list
 }
 
@@ -255,10 +271,12 @@ export function renderCommanderTree(
   field.addEventListener('change', () =>
     onFilter(field.value === 'all' ? null : Number(field.value)),
   )
+
   const bindChoice = (button: HTMLElement) =>
     setClickHandler(button, () =>
       onSelect(Number(button.dataset['treeChoose'])),
     )
+
   const mastery = createAccordion({
     parent: root,
     className: 'tree-mastery',
@@ -285,5 +303,6 @@ export function renderCommanderTree(
       .querySelectorAll<HTMLElement>('[data-tree-choose]')
       .forEach(bindChoice)
   }
+
   return root
 }

@@ -39,18 +39,23 @@ const measureTitles = () =>
 function compactPurchaseTitle(root: HTMLElement, header: HTMLElement) {
   if (!isLandscape(root) || header.clientWidth < narrowestTitledHeader)
     return false
+
   const title = header.querySelector(':scope>h2,:scope>.ui-heading h2')
   if (!title) return false
+
   const subtitle = header.querySelector(':scope>.ui-heading p')
   if (subtitle?.textContent.trim()) return false
+
   titleMeasure ??= measureTitles()
   titleMeasure.font = getComputedStyle(title).font
   const { width } = titleMeasure.measureText(title.textContent.trim())
+
   return width <= header.clientWidth - closeButtonReserve
 }
 
 function clearPurchaseHeader(header: OptionalElement) {
   if (!header) return
+
   header.classList.remove('ui-purchase-header')
   delete header.dataset['purchaseCompactTitle']
 }
@@ -58,9 +63,11 @@ function clearPurchaseHeader(header: OptionalElement) {
 function followStrip(root: HTMLElement, source: HTMLElement | null) {
   const watched = watchedStrips.get(root)
   if (watched?.source === source) return
+
   watched?.observer.disconnect()
   watchedStrips.delete(root)
   if (!source) return
+
   const observer = new MutationObserver(() => usePurchaseContext(root))
   observer.observe(source, {
     subtree: true,
@@ -73,16 +80,19 @@ function followStrip(root: HTMLElement, source: HTMLElement | null) {
 
 function isPurchaseScreen(root: HTMLElement) {
   const { sheet, mode = '' } = root.dataset
+
   return isLandscape(root) && (!!sheet || !otherModes.includes(mode))
 }
 
 function isActiveHeader(header: HTMLElement) {
   if (header.closest('[hidden],[inert]')) return false
+
   const concealed = header.closest('[aria-hidden="true"]')
   if (concealed) {
     const dialog = header.closest('.MuiDialog-root')
     if (!dialog || dialog.contains(concealed)) return false
   }
+
   return (
     getComputedStyle(header).visibility !== 'hidden' &&
     header.getBoundingClientRect().height > 0
@@ -97,6 +107,7 @@ const findPurchaseHeader = (root: HTMLElement) =>
 function releasePurchase(root: HTMLElement) {
   const record = records.get(root)
   if (!record) return
+
   record.host.remove()
   disposeRecruitCalendar(record.calendarHost)
   clearPurchaseHeader(record.header)
@@ -106,11 +117,13 @@ function releasePurchase(root: HTMLElement) {
 function openPurchase(root: HTMLElement): PurchaseRecord {
   const known = records.get(root)
   if (known) return known
+
   const host = createMaterialElement('div')
   host.classList.add('ui-purchase-resources')
   host.setAttribute('role', 'list')
   const record = { host, calendarHost: null, header: null }
   records.set(root, record)
+
   return record
 }
 
@@ -119,8 +132,10 @@ function mountResources(record: PurchaseRecord, header: HTMLElement) {
     clearPurchaseHeader(record.header)
     record.header = header
   }
+
   if (!header.classList.contains('ui-purchase-header'))
     header.classList.add('ui-purchase-header')
+
   if (record.host.parentElement !== header) header.append(record.host)
 }
 
@@ -141,6 +156,7 @@ function describeHeader(
   )
   if (header.dataset['purchaseCompactTitle'] !== compact)
     header.dataset['purchaseCompactTitle'] = compact
+
   record.calendarHost = renderRecruitCalendar(
     header,
     record.calendarHost,
@@ -157,15 +173,19 @@ export function usePurchaseContext(root: HTMLElement): boolean {
   const purchase = strip !== null && isPurchaseScreen(root)
   if (root.dataset['uiPurchase'] !== String(purchase))
     root.dataset['uiPurchase'] = String(purchase)
+
   const header = purchase ? findPurchaseHeader(root) : undefined
   if (!strip || !header) {
     releasePurchase(root)
+
     return purchase
   }
+
   const record = openPurchase(root)
   mountResources(record, header)
   renderAvailableResources(record.host, strip)
   describeHeader(root, record, header)
+
   return purchase
 }
 
@@ -176,6 +196,7 @@ function resourceMarkup(item: Element) {
     image && !image.hidden
       ? `<img src="${escapeUI(image.src)}" alt="" width="12" height="12">`
       : ''
+
   return `<span class="mobile-resource" role="listitem" data-resource="${escapeUI(item.getAttribute('data-resource'))}" aria-label="${escapeUI(item.getAttribute('aria-label'))}">${picture}<span class="resource-quantity">${escapeUI(quantity?.textContent || '0')}</span></span>`
 }
 
@@ -187,6 +208,7 @@ export function renderAvailableResources(host: Element, source: Element): void {
   )
   const markup = [...source.children].map(resourceMarkup).join('')
   if (drawnStrips.get(host) === markup && host.childElementCount) return
+
   drawnStrips.set(host, markup)
   renderMarkup(host, markup)
 }
@@ -197,6 +219,7 @@ export function renderRecruitCalendar(
   days: number,
 ): HTMLElement | null {
   if (!Number.isInteger(days) || days <= 0) return disposeRecruitCalendar(host)
+
   const calendar = host ?? createMaterialElement('div')
   calendar.classList.add('ui-header-calendar')
   const markup = `<span class="ui-header-recruits">${uiText('Recruits', 'Recrues')}</span><span class="ui-header-days">${days}${uiText('d', ' j')}</span>`
@@ -204,7 +227,9 @@ export function renderRecruitCalendar(
     drawnCalendars.set(calendar, markup)
     renderMarkup(calendar, markup)
   }
+
   if (calendar.parentElement !== parent) parent.append(calendar)
+
   return calendar
 }
 
@@ -213,5 +238,6 @@ export function disposeRecruitCalendar(host: OptionalElement): null {
     disposeMaterialRoot(host, false)
     host.remove()
   }
+
   return null
 }

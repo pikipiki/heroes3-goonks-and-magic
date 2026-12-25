@@ -43,6 +43,7 @@ export function fitNativeBattle(
   const base = Math.min(width / 800, height / 555)
   const close = view === 'close' || (view === 'auto' && height > width)
   const cover = Math.max(width / 800, height / 555)
+
   return fitRegion(
     width,
     height,
@@ -103,11 +104,13 @@ export function paintMovementRange(
   ctx.lineWidth = 1.5
   for (const cell of cells || []) {
     if (!cell.reachable || isCovered(cell, boxes)) continue
+
     ctx.beginPath()
     traceHex(ctx, cell, layout)
     ctx.fill()
     ctx.stroke()
   }
+
   ctx.restore()
 }
 
@@ -155,6 +158,7 @@ export function paintBattleGrid(
       unit.occupied?.includes(cell.hex),
     )
     const positions = [unit.x, ...occupied.map((cell) => cell.x)]
+
     return {
       left: Math.min(...positions) - 44,
       right: Math.max(...positions) + 44,
@@ -167,8 +171,10 @@ export function paintBattleGrid(
   ctx.beginPath()
   for (const cell of cells || []) {
     if (isCovered(cell, boxes)) continue
+
     traceHex(ctx, cell, layout)
   }
+
   ctx.strokeStyle = '#16160ed9'
   ctx.lineWidth = 2
   ctx.stroke()
@@ -181,6 +187,7 @@ export function paintBattleGrid(
 function engineSettings(value: unknown): EngineSettings {
   if (typeof value !== 'object' || value === null)
     throw new TypeError('The engine settings must be a JSON object.')
+
   return value
 }
 
@@ -192,6 +199,7 @@ export function configureMobileBattle(
   enabled: unknown,
 ): void {
   if (!enabled) return
+
   const path = '/home/web_user/.config/vcmi/settings.json'
   let parsed: unknown = {}
   try {
@@ -200,6 +208,7 @@ export function configureMobileBattle(
   } catch (error) {
     if (engineFiles.analyzePath(path).exists) throw error
   }
+
   const settings = engineSettings(parsed)
   const video = settingsSection(settings.video)
   settings.video = {
@@ -248,7 +257,9 @@ export function drawUnit(
       size,
       size,
     )
+
     return true
   }
+
   return false
 }

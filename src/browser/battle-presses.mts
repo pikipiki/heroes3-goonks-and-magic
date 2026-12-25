@@ -51,16 +51,20 @@ const cannotCast = {
 
 const pointOf = (choice: string): BattlePoint => {
   const [across = NaN, down = NaN] = choice.split(',').map(Number)
+
   return { x: across, y: down }
 }
 
 const spellPresses = (options: BattlePressOptions): PressTable => {
   const { getState, getCapabilities, send, notify, closeSheet } = options
+
   const cast = (order: (send: SendOrder) => void) => () => {
     if (!getCapabilities().magic) return
+
     closeSheet()
     order(send)
   }
+
   return {
     'battle-magic': () => {
       const state = getState()
@@ -77,10 +81,12 @@ const spellPresses = (options: BattlePressOptions): PressTable => {
 
 const teamPresses = (options: BattlePressOptions): PressTable => {
   const { getState, getCapabilities, cancelSpell, send } = options
+
   const stance = (action: number) => () => {
     if (canCancelSpell(getState())) cancelSpell(action)
     else options.takeStance(action)
   }
+
   return {
     'battle-auto': () => {
       const state = getState()
@@ -96,9 +102,12 @@ const teamPresses = (options: BattlePressOptions): PressTable => {
       const state = getState()
       if (canCancelSpell(state) && state.canRetreat === true) {
         cancelSpell(orderCodes.retreat)
+
         return
       }
+
       if (!getCapabilities().combatReady || state.canRetreat === false) return
+
       options.closeSheet()
       battleOrders.retreat(send)
     },
@@ -109,7 +118,9 @@ const teamPresses = (options: BattlePressOptions): PressTable => {
 
 const targetPresses = (options: BattlePressOptions): PressTable => {
   const { getState, picker } = options
+
   const showEnemies = () => picker.show('enemies')
+
   return {
     'battle-inspect': () => {
       if (canInspectBattle(getState())) options.showInspection()
@@ -122,6 +133,7 @@ const targetPresses = (options: BattlePressOptions): PressTable => {
       const choice = picker.getChoice()
       picker.close()
       if (!choice) return
+
       if (getState().tacticsMode) options.chooseTacticsPoint(pointOf(choice))
       else options.choosePoint(pointOf(choice))
     },
@@ -133,25 +145,32 @@ const isAllyAt = ({ battleUnits }: BattleState, point: BattlePoint) => {
     (candidate) =>
       Math.hypot(candidate.x - point.x, candidate.y - point.y) < reach,
   )
+
   return !!unit && !unit.enemy
 }
 
 const movePresses = (options: BattlePressOptions): PressTable => {
   const { getState, getCapabilities, getSelected, send } = options
+
   const canMove = () => !options.isCancellingSpell() && getCapabilities().move
+
   const inTactics = (press: () => void) => () => {
     if (getCapabilities().endTactics) press()
   }
+
   return {
     'battle-action': () => {
       const state = getState()
       if (canCancelSpell(state)) {
         options.cancelSpell()
+
         return
       }
+
       const point = getSelected()
       const action = contextualBattleAction(state, point)
       if (!canMove() || !point || !action.enabled) return
+
       options.confirmSelection(point)
       battleOrders.actOnHex(send, action.hex)
     },
@@ -159,6 +178,7 @@ const movePresses = (options: BattlePressOptions): PressTable => {
       const state = getState()
       const point = getSelected()
       if (!state.tacticsMode || !point || !canMove()) return
+
       if (!isAllyAt(state, point)) options.placeTacticsUnit(point)
     },
     'end-tactics': inTactics(() => {

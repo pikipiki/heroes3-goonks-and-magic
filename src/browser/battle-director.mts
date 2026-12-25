@@ -29,6 +29,7 @@ const distance = (first: BattlePoint, second: BattlePoint) =>
 function centerOf(points: readonly BattlePoint[]): BattlePoint {
   const across = points.map((point) => point.x)
   const down = points.map((point) => point.y)
+
   return {
     x: (Math.min(...across) + Math.max(...across)) / 2,
     y: (Math.min(...down) + Math.max(...down)) / 2 - 28,
@@ -55,6 +56,7 @@ function describeAction(
     (unit.canShootAt === true ||
       (isPlaced(unit) && distance(unit, actor) > meleeDistance))
   const weaponKind = isAttack ? 'attack' : 'move'
+
   return {
     kind: state.spellTargeting ? 'spell' : weaponKind,
     shot,
@@ -72,6 +74,7 @@ function resolveActor(
   live: boolean | undefined,
 ) {
   if (isPlaced(action.actor)) return action.actor
+
   return live && action.kind === 'spell' ? null : findActor(state)
 }
 
@@ -91,7 +94,9 @@ const resolveAction = (
 
 function isRangedAction(action: ResolvedAction | null, actor: BattleUnit) {
   if (action?.kind !== 'attack') return false
+
   const [target] = action.targets
+
   return Boolean(
     action.shot ||
     action.isRanged ||
@@ -111,9 +116,12 @@ function findPoints(
   isRanged: boolean,
 ): readonly BattleUnit[] {
   if (!action || action.kind === 'move') return [actor]
+
   if (isRanged) return action.targets.length ? action.targets : [actor]
+
   const arrival = isPlaced(action.destination) ? action.destination : actor
   const points = action.targets.length ? action.targets : [arrival]
+
   return action.kind === 'attack' &&
     isPlaced(actor) &&
     !points.some((point) => isSameUnit(point, actor))
@@ -129,10 +137,13 @@ function describeView(
   const targets = action?.targets || []
   if (action?.kind === 'spell')
     return `${action.label || 'Sort'} · ${targets.length > 1 ? `${targets.length} cibles` : 'Cible du sort'}`
+
   if (action?.kind === 'attack')
     return `${isRanged ? 'Tir' : 'Attaque'} · ${targets[0]?.name || 'Cible'}`
+
   if (action?.kind === 'move')
     return action.preview ? 'Destination préparée' : 'Déplacement en cours'
+
   return `À jouer · ${activeName || 'Créature active'}`
 }
 
@@ -145,6 +156,7 @@ function createView(
   const isRanged = isRangedAction(action, actor)
   const points = findPoints(action, actor, isRanged)
   const activeName = actor.name || state.activeUnit?.name
+
   return {
     ...action,
     focus: manual || centerOf(points),
@@ -179,6 +191,7 @@ export function createBattleDirector({
       state.activeStack !== pending.actor?.stackId
     )
       pending = null
+
     if (pending && clock() > pending.until) pending = null
   }
 
@@ -188,12 +201,15 @@ export function createBattleDirector({
   ): BattleView {
     if (state.mode !== 'battle') {
       reset()
+
       return { focus: { x: 400, y: 277 }, points: [], manual: false }
     }
+
     if (!wasBattle) {
       reset()
       wasBattle = true
     }
+
     const native = state.battleCamera
     const live =
       native?.active &&
@@ -202,14 +218,17 @@ export function createBattleDirector({
     if (native && native.sequence !== sequence) {
       sequence = native.sequence
       if (live) manual = null
+
       pending = null
     }
+
     dropExpired(state)
     const followsNative =
       live || (native?.kind && state.activeStack === undefined)
     const action = followsNative
       ? native
       : pending || (selected ? describeAction(state, selected) : null)
+
     return createView(
       state,
       action ? resolveAction(action, state, live) : null,

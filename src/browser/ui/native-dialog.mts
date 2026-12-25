@@ -30,6 +30,7 @@ function replaceMethods(
       writable: true,
       value,
     })
+
   return () => {
     for (const { name, descriptor } of previous)
       if (descriptor) Object.defineProperty(dialog, name, descriptor)
@@ -47,16 +48,21 @@ function mountDialog(
         'The dialog is not connected to a document.',
         'InvalidStateError',
       )
+
     dialog.setAttribute('open', '')
     record.boundary.setOpen(true)
   }
+
   const close = (value?: unknown) => {
     if (!dialog.open) return
+
     if (value !== undefined) dialog.returnValue = String(value)
+
     dialog.removeAttribute('open')
     record.boundary.setOpen(false)
     queueMicrotask(() => dialog.dispatchEvent(new Event('close')))
   }
+
   const restoreMethods = replaceMethods(dialog, {
     show,
     showModal: show,
@@ -67,12 +73,14 @@ function mountDialog(
     api: {
       dispose() {
         if (dialogs.get(dialog) !== record) return
+
         restoreMethods()
         dialogs.delete(dialog)
       },
     },
   }
   dialogs.set(dialog, record)
+
   return record.api
 }
 
@@ -81,8 +89,11 @@ export function installNativeDialog(
   boundary: NativeDialogBoundary,
 ): NativeDialogShim | null {
   if (!isDialog(root)) return null
+
   const existing = dialogs.get(root)
   if (!existing) return mountDialog(root, boundary)
+
   existing.boundary = boundary
+
   return existing.api
 }

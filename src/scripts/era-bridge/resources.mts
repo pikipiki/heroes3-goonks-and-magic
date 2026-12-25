@@ -61,6 +61,7 @@ function readArchiveDirectory(
   if (dirEnd > bytes.length) {
     fail('INVALID_DIRECTORY', 'Archive directory exceeds its size', source)
   }
+
   const entries = new Map<string, ArchiveEntry>()
   for (let index = 0; index < count; index++) {
     const position = 92 + index * 32
@@ -75,6 +76,7 @@ function readArchiveDirectory(
     if (!name || /[\\/]/.test(name) || entries.has(key)) {
       fail('INVALID_ENTRY', 'Empty, duplicate or unsafe entry ' + name, source)
     }
+
     if (
       offset < dirEnd ||
       offset + (compressed || size) > bytes.length ||
@@ -82,8 +84,10 @@ function readArchiveDirectory(
     ) {
       fail('INVALID_BOUNDS', 'Invalid bounds for ' + name, source)
     }
+
     entries.set(key, { name, offset, size, compressed })
   }
+
   return entries
 }
 
@@ -96,6 +100,7 @@ function extractArchiveEntry(
 ): Buffer {
   const entry = entries.get(name.toLowerCase())
   if (!entry) fail('MISSING_RESOURCE', 'No resource ' + name, source)
+
   let out = bytes.subarray(
     entry.offset,
     entry.offset + (entry.compressed || entry.size),
@@ -107,12 +112,14 @@ function extractArchiveEntry(
   } catch {
     fail('INVALID_COMPRESSION', 'Invalid compressed resource ' + name, source)
   }
+
   if (out.length !== entry.size)
     fail(
       'INVALID_LENGTH',
       'Resource length differs from directory: ' + name,
       source,
     )
+
   return out
 }
 
@@ -130,7 +137,9 @@ export function readEraArchive(
   ) {
     fail('INVALID_ARCHIVE', 'Expected a Heroes III LOD/PAC archive', source)
   }
+
   const entries = readArchiveDirectory(bytes, source, maxEntryBytes)
+
   return Object.freeze({
     source,
     sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
@@ -174,6 +183,7 @@ const signedColumns = new Set([7, 8, 10])
 
 function readCreatureColumns(numbers: readonly number[]): CreatureColumns {
   const column = (position: number) => Number(numbers[position])
+
   const damage = Object.freeze({ min: column(15), max: column(16) })
   const advMapAmount = Object.freeze({ min: column(19), max: column(20) })
   const invalidRange =
@@ -182,6 +192,7 @@ function readCreatureColumns(numbers: readonly number[]): CreatureColumns {
     ) ||
     damage.min > damage.max ||
     advMapAmount.min > advMapAmount.max
+
   return {
     invalidRange,
     cost: readCreatureCost(column),
@@ -211,10 +222,12 @@ export function readCreatureTable(
       !cells.slice(2, 23).every((value) => /^-?\d+$/.test(value.trim()))
     )
       continue
+
     const numbers = cells.slice(2, 23).map(Number)
     const location = source + ':' + (index + 1)
     if (numbers.some((value) => !Number.isSafeInteger(value)))
       fail('INVALID_STAT', 'Integer exceeds exact range', location)
+
     const { invalidRange, ...stats } = readCreatureColumns(numbers)
     rows.push(
       Object.freeze({
@@ -229,8 +242,10 @@ export function readCreatureTable(
       }),
     )
   }
+
   if (!rows.length)
     fail('EMPTY_CREATURE_TABLE', 'No creature statistic rows', source)
+
   return Object.freeze(rows)
 }
 
@@ -239,8 +254,10 @@ export function creatureStats(
 ): CreatureStats {
   if (!row || !Number.isInteger(row.eraId))
     fail('UNRESOLVED_CREATURE', 'Missing ERA creature row')
+
   if (row.invalidRange)
     fail('INVALID_STAT', 'Invalid creature statistic range', row.source)
+
   return {
     name: structuredClone(row.name),
     cost: structuredClone(row.cost),

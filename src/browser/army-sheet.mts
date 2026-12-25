@@ -112,11 +112,13 @@ function render(session: SheetSession) {
 function focusedTroop(): TroopFocus {
   const { army, slot } =
     document.querySelector<HTMLElement>(':focus')?.dataset ?? {}
+
   return { army, slot }
 }
 
 function focusTroop(body: Element, { army, slot }: TroopFocus) {
   if (army === undefined || slot === undefined) return
+
   body
     .querySelector<HTMLElement>(`[data-army="${army}"][data-slot="${slot}"]`)
     ?.focus({ preventScroll: true })
@@ -134,6 +136,7 @@ function refresh(session: SheetSession, recreate: boolean) {
     render(session)
     body.scrollTop = scrollTop
   }
+
   focusTroop(body, focus)
 }
 
@@ -145,6 +148,7 @@ export function createArmySheet(options: ArmySheetOptions): ArmySheet {
     receipt: null,
     target: null,
   }
+
   return {
     open() {
       options.openSheet('army', title)
@@ -154,9 +158,12 @@ export function createArmySheet(options: ArmySheetOptions): ArmySheet {
       const { signature, receipt } = session
       if (changedTurn || signature !== JSON.stringify(armiesOf(session))) {
         refresh(session, changedTurn)
+
         return
       }
+
       if (!receipt || Date.now() < receipt.deadline) return
+
       refresh(session, false)
       options.notify(receipt.message)
     },

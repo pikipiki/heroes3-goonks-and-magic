@@ -36,6 +36,7 @@ function paintRegion(
   source: CampaignSource,
 ) {
   if (!canvas || !region?.w) return
+
   const sourceScaleX = source.width / 800
   const sourceScaleY = source.height / 600
   const box = canvas.getBoundingClientRect()
@@ -46,6 +47,7 @@ function paintRegion(
     canvas.width = width
     canvas.height = height
   }
+
   const context = required(canvas.getContext('2d'), 'campaign canvas context')
   const scale = Math.min(width / region.w, height / region.h)
   const drawWidth = region.w * scale
@@ -76,6 +78,7 @@ function paintCampaign(
       region,
       source,
     )
+
   paint('.campaign-map', campaignScenario?.mapRect)
   paint('.campaign-video', rect || { x: 0, y: 0, w: 800, h: 600 })
   for (const bonus of campaignScenario?.bonuses || [])
@@ -86,6 +89,7 @@ function focusedSelect(active: Element | null) {
   const select = active?.closest(
     '.material-select-host',
   )?.previousElementSibling
+
   return campaignSelects.find((name) => select?.hasAttribute(name))
 }
 
@@ -96,6 +100,7 @@ function restoreFocus(
 ) {
   const focus = (selector: string) =>
     panel.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true })
+
   if (bonus !== undefined) focus(`[data-campaign-bonus="${bonus}"]`)
   else if (select) {
     useScreenComponents(panel)
@@ -117,6 +122,7 @@ function renderPanel(
   renderMarkup(panel, campaignMarkup(state, progress))
   const scroller = panel.querySelector('.campaign-scroll')
   if (scroller) scroller.scrollTop = scroll
+
   restoreFocus(panel, bonus, select)
 }
 
@@ -126,6 +132,7 @@ function createCampaignHost(
 ) {
   const play = root.querySelector('.mobile-play')
   let panel: HTMLElement | undefined
+
   return {
     get panel() {
       return panel
@@ -169,11 +176,15 @@ export function createCampaignSetup({ root, command }: CampaignOptions) {
   function click(event: Event) {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     if (button.hasAttribute('data-campaign-back')) windowOrders.cancel(command)
+
     if (button.hasAttribute('data-campaign-continue'))
       campaignOrders.skipScene(command)
+
     if (button.dataset.campaignBonus !== undefined)
       campaignOrders.chooseBonus(command, Number(button.dataset.campaignBonus))
+
     if (button.hasAttribute('data-campaign-start')) {
       starting = true
       render()
@@ -183,17 +194,20 @@ export function createCampaignSetup({ root, command }: CampaignOptions) {
 
   function change({ target }: Event) {
     if (!(target instanceof HTMLSelectElement)) return
+
     if (target.hasAttribute('data-campaign-scenario-select')) {
       requested = Number(target.value)
       campaignOrders.chooseScenario(command, requested)
       render('data-campaign-scenario-select')
     }
+
     if (target.hasAttribute('data-campaign-difficulty'))
       campaignOrders.setDifficulty(command, Number(target.value))
   }
 
   function close() {
     if (!host.panel) return
+
     host.unmount()
     key = ''
     starting = false
@@ -203,7 +217,9 @@ export function createCampaignSetup({ root, command }: CampaignOptions) {
   function refresh() {
     const { mode, campaignScenario } = state
     if (requested === campaignScenario?.selected) requested = null
+
     if (mode !== 'campaign-scenario') starting = false
+
     const signature = JSON.stringify([
       mode,
       campaignScenario,
@@ -212,6 +228,7 @@ export function createCampaignSetup({ root, command }: CampaignOptions) {
       getLanguage(),
     ])
     if (key === signature) return
+
     key = signature
     render()
   }
@@ -221,16 +238,21 @@ export function createCampaignSetup({ root, command }: CampaignOptions) {
       state = next
       if (!campaignModes.has(state.mode)) {
         close()
+
         return
       }
+
       if (!host.panel) host.mount()
+
       host.clearNav()
       queueMicrotask(host.clearNav)
       refresh()
     },
     paint(source: CampaignSource) {
       if (!host.panel) return false
+
       paintCampaign(host.panel, state, source)
+
       return true
     },
     get active() {

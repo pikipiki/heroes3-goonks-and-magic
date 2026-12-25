@@ -51,12 +51,15 @@ function readCommand(
     const glyph = text.charAt(offset)
     offset += 1
     if (glyph === '\n') line += 1
+
     if (glyph === '^') quoted = !quoted
+
     if (glyph === ';' && !quoted) {
       terminated = true
       break
     }
   }
+
   return { offset, line, isTerminated: terminated }
 }
 
@@ -67,6 +70,7 @@ export function scanTokens(text: string, file: string): ScanResult {
   let line = 1
   let eligible = true
   if (text.startsWith(byteOrderMark)) offset = byteOrderMark.length
+
   while (offset < text.length) {
     const glyph = text.charAt(offset)
     if (glyph === '\n') {
@@ -75,15 +79,18 @@ export function scanTokens(text: string, file: string): ScanResult {
       eligible = true
       continue
     }
+
     if (eligible && /[\t\r \uFEFF]/.test(glyph)) {
       offset += 1
       continue
     }
+
     if (!eligible || !/^![!?#$]/.test(text.slice(offset, offset + 2))) {
       eligible = false
       offset += 1
       continue
     }
+
     const start = offset
     const startLine = line
     const kind = text.charAt(offset + 1)
@@ -94,6 +101,7 @@ export function scanTokens(text: string, file: string): ScanResult {
     if (!result.isTerminated) {
       diagnostics.push({ file, line: startLine, code: 'unterminated-command' })
     }
+
     tokens.push({
       kind,
       line: startLine,
@@ -105,5 +113,6 @@ export function scanTokens(text: string, file: string): ScanResult {
     })
     eligible = result.isTerminated
   }
+
   return { tokens, diagnostics }
 }

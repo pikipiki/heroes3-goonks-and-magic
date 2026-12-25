@@ -45,15 +45,18 @@ function readRows(text: string): string[][] {
 
 function isReviewed(name: string, value: string | undefined): boolean {
   if (!Object.hasOwn(reviewedFields, name)) return false
+
   return Number(value) === reviewedFields[name]
 }
 
 function checkRows(rows: string[][]): void {
   if (rows.length !== Object.keys(reviewedFields).length)
     throw Error('Unreviewed source339 CFG')
+
   const names = rows.map(([name]) => name)
   if (new Set(names).size !== rows.length)
     throw Error('Unreviewed source339 CFG')
+
   for (const cells of rows) {
     const [name = '', value] = cells
     if (!isReviewed(name, value)) throw Error('Unreviewed source339 CFG')
@@ -67,12 +70,14 @@ function resolveAbilities(
   for (const spell of toxicSpells) {
     const key = resolveSpell?.(spell)
     if (!key?.includes(':')) throw Error('Unresolved Toxic15 spell' + spell)
+
     abilities['sourceToxic' + spell] = {
       type: 'SPELL_IMMUNITY',
       subtype: key,
       val: 0,
     }
   }
+
   return abilities
 }
 
@@ -82,9 +87,11 @@ export function reviewedSulfide(
 ) {
   if (sourceId !== reviewedCreature || contract !== SOURCE_SULFIDE_CONTRACT)
     throw Error('Explicit whole339 contract required')
+
   const rows = readRows(text)
   checkRows(rows)
   const abilities = resolveAbilities(resolveSpell)
+
   return {
     abilities,
     consumedKeys: [

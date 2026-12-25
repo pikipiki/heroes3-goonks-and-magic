@@ -23,8 +23,10 @@ function framedArea(points: readonly BattlePoint[]): FramedArea | null {
     (point) => Number.isFinite(point.x) && Number.isFinite(point.y),
   )
   if (framed.length < 2) return null
+
   const across = framed.map((point) => point.x)
   const down = framed.map((point) => point.y)
+
   return {
     left: Math.max(0, Math.min(...across) - 60),
     right: Math.min(800, Math.max(...across) + 60),
@@ -56,6 +58,7 @@ export function fitBattleDetail(
     scale,
   }
   if (!area) return layout
+
   return {
     ...layout,
     x: clamp(
@@ -80,7 +83,9 @@ export function battleOverviewPoint(
 ): BattlePoint | null {
   const layout = fitNativeBattle(width, height, null, 'whole')
   if (!clampToField) return scenePoint(viewX, viewY, layout)
+
   const { dx: left, dy: top, scale } = layout
+
   return scenePoint(
     clamp(viewX, left, left + layout.w * scale),
     clamp(viewY, top, top + layout.h * scale),
@@ -94,6 +99,7 @@ export function overviewCreature(
   scale: number,
 ): BattleUnit | null {
   if (!point) return null
+
   const [nearest] = (units || [])
     .map((unit) => ({
       unit,
@@ -104,6 +110,7 @@ export function overviewCreature(
     }))
     .filter(({ distance }) => distance <= Math.max(12, 36 * scale))
     .sort((first, second) => first.distance - second.distance)
+
   return nearest?.unit ?? null
 }
 
@@ -112,6 +119,8 @@ export function portraitBattleSplit(
   height: number,
 ): PortraitSplit | null {
   if (width <= 0 || height < 280) return null
+
   const overview = Math.round(Math.min((width * 555) / 800, height - 140))
+
   return { overview, detail: height - overview }
 }

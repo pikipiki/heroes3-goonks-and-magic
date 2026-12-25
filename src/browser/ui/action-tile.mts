@@ -44,7 +44,9 @@ export function createActionTile({
     : ''
   renderMarkup(button, `${icon}<span>${escapeUI(label)}</span>`)
   if (onClick) button.addEventListener('click', onClick)
+
   if (!withCell) return { root: button, button }
+
   const cell = document.createElement('div')
   cell.className = ['ui-action-tile-cell', cellClassName]
     .filter(Boolean)
@@ -56,5 +58,6 @@ export function createActionTile({
   caption.setAttribute('aria-hidden', 'true')
   caption.textContent = '\u00a0'
   cell.append(button, caption)
+
   return { root: cell, button }
 }

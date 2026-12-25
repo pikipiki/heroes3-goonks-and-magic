@@ -16,12 +16,14 @@ const eraRoots = [
 
 function collectCppFiles(directory: string): string[] {
   if (!nodeFs.existsSync(directory)) return []
+
   const files: string[] = []
   for (const entry of nodeFs.readdirSync(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name)
     if (entry.isDirectory()) files.push(...collectCppFiles(full))
     else if (/\.(?:h|hpp|cpp|cc)$/.test(entry.name)) files.push(full)
   }
+
   return files.sort()
 }
 
@@ -39,12 +41,14 @@ export function checkNoLintAnnotations(
       })
     }
   }
+
   return violations
 }
 
 function includesOf(file: string, known: ReadonlySet<string>): string[] {
   const text = nodeFs.readFileSync(file, 'utf8')
   const pattern = /^\s*#include\s+"([^"]+)"/gm
+
   return Array.from(text.matchAll(pattern), ([, ...groups]) =>
     path.resolve(path.dirname(file), groups.join('')),
   ).filter((target) => known.has(target))
@@ -58,6 +62,7 @@ export function findIncludeCycles(
   const state = new Map<string, number>()
   const stack: string[] = []
   const cycles: string[][] = []
+
   const visit = (node: string): void => {
     state.set(node, 1)
     stack.push(node)
@@ -74,12 +79,15 @@ export function findIncludeCycles(
         visit(next)
       }
     }
+
     stack.pop()
     state.set(node, 2)
   }
+
   for (const file of allFiles) {
     if (!state.get(file)) visit(file)
   }
+
   return cycles
 }
 
@@ -113,6 +121,7 @@ export function runStandaloneSanitizerTests(
       )
       execFileSync(binary, [], { stdio: 'inherit' })
     }
+
     return sources.length
   } finally {
     nodeFs.rmSync(outDir, { recursive: true, force: true })
@@ -133,20 +142,25 @@ export function runCppQualityGate(
   const nolints = checkNoLintAnnotations(options.roots)
   if (nolints.length) {
     log.error(`Forbidden NOLINT annotations:\n${nolints.join('\n')}`)
+
     return 1
   }
+
   const cycles = findIncludeCycles(options.headerRoots)
   if (cycles.length) {
     log.error(
       `Header include cycles detected:\n${cycles.map((chain) => chain.join(' -> ')).join('\n')}`,
     )
+
     return 1
   }
+
   const standaloneCount = argv.includes('--run-standalone')
     ? runStandaloneSanitizerTests(options.testDir)
     : 0
   log.log(
     `PASS C++ quality gate: 0 NOLINT, 0 include cycles, ${standaloneCount} standalone ASan/UBSan test(s) executed.`,
   )
+
   return 0
 }

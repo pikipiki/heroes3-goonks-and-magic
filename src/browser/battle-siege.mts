@@ -47,6 +47,7 @@ export function siegePickerTargets<Unit>(
       ? []
       : siegeTargets(state)
   if (!walls.length) return units
+
   return state.activeUnit?.key === 'core:catapult'
     ? walls
     : [...units, ...walls]
@@ -120,10 +121,12 @@ function paintWall(
     end.wallPart === 7
   )
     return
+
   const origin = start.projected
   const deltaX = end.projected.x - origin.x
   const deltaY = end.projected.y - origin.y
   if (Math.hypot(deltaX, deltaY) > 85 * scale) return
+
   ctx.fillStyle = '#2b221b'
   ctx.beginPath()
   ctx.moveTo(origin.x, origin.y)
@@ -166,6 +169,7 @@ export function paintVerticalFortifications(
     .sort((first, second) => first.projected.x - second.projected.x)
   const [first, ...rest] = cells
   if (!first) return
+
   const height = 25 * scale
   const depth = 9 * scale
   ctx.save()
@@ -174,13 +178,16 @@ export function paintVerticalFortifications(
     paintWall(ctx, previous, cell, scale, height, depth)
     previous = cell
   }
+
   const gate = cells.find((cell) => cell.wallPart === 7)
   if (gate) paintVerticalGate(ctx, gate, cells, scale, height, depth)
+
   if (atlas)
     for (const [index, part] of towerParts) {
       const piece = pieces.find((candidate) => candidate.index === index)
       const tower = cells.find((cell) => cell.wallPart === part)
       if (!piece || !tower) continue
+
       const size =
         (Math.min(125, Math.max(piece.w, piece.h)) * scale * 256) / 248
       ctx.drawImage(
@@ -195,5 +202,6 @@ export function paintVerticalFortifications(
         size,
       )
     }
+
   ctx.restore()
 }

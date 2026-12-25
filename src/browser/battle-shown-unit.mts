@@ -45,9 +45,12 @@ function detailsOf(
   shown: ShownUnit | undefined,
 ): BattleUnit | undefined {
   if (!shown) return undefined
+
   if (shown.stackId !== undefined)
     return units.find((unit) => unit.stackId === shown.stackId)
+
   if (shown.id === undefined) return undefined
+
   return units.find((unit) => unit.id === shown.id && !unit.enemy)
 }
 
@@ -58,6 +61,7 @@ export function shownUnits(
   const units = state.battleUnits ?? []
   const target = units.find((unit) => isSelectedUnit(unit, selected))
   const shown = target ?? state.activeUnit
+
   return { target, shown, details: detailsOf(units, shown) ?? shown }
 }
 
@@ -66,6 +70,7 @@ function healthText(unit: ShownUnit | undefined, french: boolean): string {
   const current = unit?.currentHealth ?? unit?.health
   if (current)
     return `${current}/${unit?.maximumHealth ?? unit?.health ?? current} ${label}`
+
   return unit?.health ? `${unit.health} ${label}` : ''
 }
 
@@ -76,6 +81,7 @@ export function unitSubtitle(
 ): string {
   const health = healthText(details, french)
   if (placing || !shown) return placing ? health : ''
+
   return [shown.count ? `× ${shown.count}` : '', health]
     .filter(Boolean)
     .join(' · ')
@@ -86,6 +92,7 @@ export function unitDisplayName(
   french: boolean,
 ): string {
   if (!unit?.commander) return unit?.name ?? ''
+
   return `👑 ${unit.name || (french ? 'Commandant' : 'Commander')}`
 }
 
@@ -94,6 +101,7 @@ export function damageText(
   separator: string,
 ): string {
   if (damageMin === undefined || damageMax === undefined) return unknownValue
+
   return damageMin === damageMax
     ? String(damageMin)
     : `${damageMin}${separator}${damageMax}`
@@ -106,8 +114,10 @@ export function unitStats(
   const attack = details?.attack ?? shown?.attack
   const defense = details?.defense ?? shown?.defense
   if (attack === undefined || defense === undefined) return []
+
   const speed = details?.speed ?? shown?.speed ?? unknownValue
   const damage = damageText(details ?? {}, '-')
+
   return [
     { title: french ? 'Attaque' : 'Attack', text: `⚔️ ${attack}` },
     { title: french ? 'Défense' : 'Defense', text: `🛡️ ${defense}` },
@@ -122,6 +132,7 @@ export function unitEffects(
 ): string {
   const lasting = (turns: number) =>
     turns <= 0 ? 'permanent' : `${turns} ${french ? 'tours' : 'rounds'}`
+
   return (unit?.spellEffects ?? [])
     .map(({ name, turns }) => `${name} · ${lasting(turns)}`)
     .join(' • ')

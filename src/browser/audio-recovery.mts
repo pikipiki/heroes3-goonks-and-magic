@@ -64,7 +64,9 @@ const gestures = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']
 export function configurePlaybackSession(nav?: PlaybackNavigator | null) {
   try {
     if (!nav?.audioSession) return false
+
     if (nav.audioSession.type !== 'playback') nav.audioSession.type = 'playback'
+
     return true
   } catch {
     return false
@@ -81,6 +83,7 @@ function disconnectQuietly(node: MixerNode) {
 
 function replaceMixer(context: SDLContext, audio: SDLAudio, node: MixerNode) {
   if (typeof node.onaudioprocess !== 'function') return false
+
   const outputs =
     audio.currentOutputBuffer?.numberOfChannels || node.channelCount || 2
   const replacement = context.createScriptProcessor?.(
@@ -89,6 +92,7 @@ function replaceMixer(context: SDLContext, audio: SDLAudio, node: MixerNode) {
     outputs,
   )
   if (!replacement) return false
+
   replacement.onaudioprocess = node.onaudioprocess
   try {
     replacement.connect(context.destination)
@@ -97,9 +101,11 @@ function replaceMixer(context: SDLContext, audio: SDLAudio, node: MixerNode) {
     replacement.disconnect()
     throw error
   }
+
   disconnectQuietly(node)
   node.onaudioprocess = null
   audio.scriptProcessorNode = replacement
+
   return true
 }
 
@@ -111,9 +117,11 @@ export function repairSDLAudio(
   const audio = module?.SDL2?.audio
   const node = audio?.scriptProcessorNode
   if (!node || !context || context.state === 'closed') return false
+
   try {
     if (!rebuild || !replaceMixer(context, audio, node))
       node.connect(context.destination)
+
     return true
   } catch {
     return false
@@ -122,9 +130,12 @@ export function repairSDLAudio(
 
 function contextPhase(context: SDLContext | null | undefined, muted: boolean) {
   if (muted) return 'muted'
+
   if (!context) return 'loading'
+
   if (context.state === 'running' || context.state === 'closed')
     return context.state
+
   return 'paused'
 }
 
@@ -133,6 +144,7 @@ const isRunning = (context: SDLContext) => context.state === 'running'
 function describeError(error: unknown) {
   const message =
     typeof error === 'object' && error && 'message' in error && error.message
+
   return String(message || error)
 }
 
@@ -149,9 +161,11 @@ export function createAudioRecovery({
   function report(phase: string, error = '') {
     const status = phase + error
     if (status === last) return
+
     last = status
     onChange({ phase, error })
   }
+
   function observe() {
     const context = getContext()
     if (context !== watched) {
@@ -159,10 +173,13 @@ export function createAudioRecovery({
       watched = context
       context?.addEventListener?.('statechange', observe)
     }
+
     const phase = contextPhase(context, isMuted())
     report(phase)
+
     return phase
   }
+
   function prepareQuietly(repair: boolean) {
     try {
       prepareOutput({ repair })
@@ -170,31 +187,41 @@ export function createAudioRecovery({
       return
     }
   }
+
   async function resume({ repair = false }: RepairOptions = {}) {
     const context = getContext()
     if (isMuted()) {
       observe()
+
       return false
     }
+
     prepareQuietly(repair)
     if (!context || context.state === 'closed') {
       observe()
+
       return false
     }
+
     if (isRunning(context)) {
       observe()
+
       return true
     }
+
     const token = ++attempt
     try {
       await context.resume()
       if (token === attempt) observe()
+
       return isRunning(context) && !isMuted()
     } catch (error) {
       if (token === attempt) report('paused', describeError(error))
+
       return false
     }
   }
+
   return { observe, resume }
 }
 
@@ -214,19 +241,24 @@ export function installAudioRecovery({
       repairSDLAudio(getModule(), { rebuild: repair })
     },
   })
+
   const resumeOnGesture = () => {
     void audio.resume()
   }
+
   const resumeWhenVisible = () => {
     if (doc.visibilityState !== 'hidden') resumeOnGesture()
   }
+
   for (const gesture of gestures)
     doc.addEventListener(gesture, resumeOnGesture, {
       capture: true,
       passive: true,
     })
+
   doc.addEventListener('visibilitychange', resumeWhenVisible)
   win.addEventListener('pageshow', resumeWhenVisible)
   win.addEventListener('focus', resumeWhenVisible)
+
   return audio
 }

@@ -69,6 +69,7 @@ function gateFrame(
     right && Math.abs(right.projected.x - center.x) < reach
       ? right.projected
       : { x: center.x + halfSpan, y: center.y }
+
   return {
     leftX: leftEnd.x,
     leftY: leftEnd.y,
@@ -156,10 +157,12 @@ function paintBridge(
   ctx.lineWidth = Math.max(1, scale)
   for (let plank = 1; plank <= 5; plank++)
     paintBridgeCrossing(ctx, bridge, scale, plank / 6)
+
   ctx.strokeStyle = destroyed ? '#5d6469' : '#8d98a1'
   ctx.lineWidth = Math.max(1.5, 2 * scale)
   for (const strap of [0.25, 0.75])
     paintBridgeCrossing(ctx, bridge, scale, strap)
+
   if (destroyed) paintRubble(ctx, bridge, scale)
 }
 
@@ -221,6 +224,7 @@ function paintDoorFace(
     )
     ctx.stroke()
   }
+
   ctx.strokeStyle = '#8e99a2'
   ctx.lineWidth = Math.max(1.5, 2.2 * scale)
   for (const band of [0.28, 0.72]) {
@@ -230,6 +234,7 @@ function paintDoorFace(
     ctx.lineTo(rightX, rightY + offsetY)
     ctx.stroke()
   }
+
   ctx.fillStyle = '#8b7857'
   ctx.beginPath()
   ctx.moveTo(leftX, leftY - gateHeight)
@@ -258,8 +263,10 @@ function paintDoorChains(
     ctx.moveTo(rightX - 2 * scale, rightY - pillarHeight + 3 * scale)
     ctx.lineTo(leftX + deltaX * 0.82, leftY + deltaY * 0.82 - gateHeight * 0.55)
     ctx.stroke()
+
     return
   }
+
   ctx.strokeStyle = '#140a04'
   ctx.lineWidth = Math.max(1.8, 2.4 * scale)
   ctx.beginPath()
@@ -303,6 +310,7 @@ export function paintVerticalGate(
   const opened = !destroyed && gate.kind === 0
   const damaged = gate.wallState === 1
   if (destroyed || opened) paintBridge(ctx, frame, destroyed)
+
   paintPillar(ctx, frame, frame.leftX, frame.leftY)
   paintPillar(ctx, frame, frame.rightX, frame.rightY)
   if (opened) paintLoweredChains(ctx, frame)

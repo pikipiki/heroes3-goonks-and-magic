@@ -19,9 +19,11 @@ function overlapsOverview(
   const overRect = overview.getBoundingClientRect()
   const inScene = button.parentElement === tools
   if (inScene && button.offsetWidth) sceneWidths.set(button, button.offsetWidth)
+
   const projectedRight =
     toolsRect.right +
     (inScene ? 0 : (sceneWidths.get(button) ?? defaultWidth) + toolGap)
+
   return (
     toolsRect.top < overRect.bottom &&
     toolsRect.bottom > overRect.top &&
@@ -32,6 +34,7 @@ function overlapsOverview(
 
 function leaveMenu(button: Element, nav: Element | null) {
   if (button.getAttribute('role') !== 'menuitem') return
+
   const dock = required(nav, 'map navigation')
   closeActionDockMenu(dock)
   returnedToMap.add(dock)
@@ -52,6 +55,7 @@ export function placeMithrilAction(root: HTMLElement): boolean {
   const nav = root.querySelector('.mobile-nav')
   const overview = root.querySelector('#mobile-overview')
   if (!button || !tools || !nav) return false
+
   const overlaps =
     root.dataset.mode === 'map' &&
     !!overview &&
@@ -62,5 +66,6 @@ export function placeMithrilAction(root: HTMLElement): boolean {
     leaveMenu(button, nav)
     tools.append(button)
   }
+
   return overlaps
 }

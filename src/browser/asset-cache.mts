@@ -55,6 +55,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 async function digestBytes(bytes: Uint8Array<ArrayBuffer>) {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+
   return Array.from(hash, (value) => value.toString(16).padStart(2, '0')).join(
     '',
   )
@@ -63,6 +64,7 @@ async function digestBytes(bytes: Uint8Array<ArrayBuffer>) {
 function readIndex(storage: SyncOptions['storage']): AssetIndex {
   try {
     const stored: unknown = JSON.parse(storage.getItem(indexKey) || '{}')
+
     return isRecord(stored) ? stored : {}
   } catch {
     return {}
@@ -85,19 +87,23 @@ function createDiskQueue(opfs: AssetDisk, storage: SyncOptions['storage']) {
   function run(action: () => Promise<unknown>) {
     const task = last.then(action)
     last = task.catch(() => {})
+
     return task
   }
+
   async function store(snapshot: string) {
     await run(() => opfs.flush(ROOT))
     try {
       storage.setItem(indexKey, snapshot)
     } catch {}
   }
+
   return {
     run,
     save(index: AssetIndex) {
       const snapshot = JSON.stringify(index)
       checkpoint = checkpoint.then(() => store(snapshot))
+
       return checkpoint
     },
   }
@@ -128,35 +134,43 @@ async function installAll({
 
   function save() {
     sinceSave = 0
+
     return disk.save(index)
   }
+
   async function install(file: ManifestFile) {
     const { path, size, hash } = file
     const item = progress.begin(file)
     if (!size)
       await disk.run(() => opfs.write(ROOT, path, 0, new Uint8Array(), 0))
+
     const read = open(file, item)
     for (const chunk of file.chunks) {
       if (failure) return
+
       const answer = read(chunk)
       const bytes = answer instanceof Uint8Array ? answer : await answer
       const { length } = bytes
       enter(item, 'verify')
       if (length !== chunk.size || (await digest(bytes)) !== chunk.hash)
         throw Error(damagedAsset(path))
+
       enter(item, 'write')
       await disk.run(() => opfs.write(ROOT, path, chunk.offset, bytes, size))
       counts.downloaded += length
       enter(item, 'download')
     }
+
     index[path] = { hash, size }
     sinceSave++
     progress.finish(file)
     if (sinceSave >= filesPerCheckpoint || size >= largeFile) await save()
   }
+
   async function work() {
     for (const file of queue) {
       if (failure) return
+
       try {
         await install(file)
       } catch (error) {
@@ -164,6 +178,7 @@ async function installAll({
       }
     }
   }
+
   const allowed = Math.max(1, Math.min(8, Math.floor(concurrency) || 1))
   const workers = Math.min(pending.length, allowed)
   await Promise.all(Array.from({ length: workers }, work))
@@ -195,6 +210,7 @@ export async function syncAssets({
       known.hash === file.hash &&
       existing[`${ROOT}/${file.path}`]?.length === file.size
     if (isInstalled) progress.reuse(file)
+
     return !isInstalled
   })
   const obsolete = opfs.unlink
@@ -202,12 +218,16 @@ export async function syncAssets({
         (path) => !paths.has(path) && /^(Mods|Maps)\//.test(path),
       )
     : []
+
   const finish = () => {
     emit('ready')
     const { downloaded, reused } = counts
+
     return { downloaded, reused, files: files.length }
   }
+
   if (!pending.length && !obsolete.length) return finish()
+
   const disk = createDiskQueue(opfs, storage)
   const options = { opfs, fetcher, digest, concurrency }
   emit()
@@ -218,8 +238,10 @@ export async function syncAssets({
       await disk.run(async () => opfs.unlink?.(ROOT, path))
       delete index[path]
     }
+
     emit('save')
     await disk.save(index)
+
     return finish()
   } finally {
     clearInterval(timer)

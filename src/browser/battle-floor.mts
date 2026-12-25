@@ -20,6 +20,7 @@ export function battleSpriteOcclusion(
   const boxes: OccludedBox[] = []
   for (const sprite of bounds || []) {
     if (!(sprite.w > 0 && sprite.h > 0)) continue
+
     const box = {
       left: sprite.x - 20,
       right: sprite.x + sprite.w + 20,
@@ -45,6 +46,7 @@ export function battleSpriteOcclusion(
       })
     }
   }
+
   return boxes
 }
 
@@ -63,9 +65,11 @@ export function paintBattleFloor(
     state.battleCamera?.active
   )
     return false
+
   const units = state.battleUnits || []
   const boxes = battleSpriteOcclusion(units, bounds)
   paintBattleGrid(ctx, state.battleCells, layout, units, boxes)
   paintMovementRange(ctx, battleGuidance(state).cells, layout, units, boxes)
+
   return true
 }

@@ -86,12 +86,15 @@ function awaitsReward(
   const { rewardWait, state } = session
   const adventure = next.mode === 'map' && !next.campaignPending
   if (!adventure) rewardWait.stop()
+
   if (settled || !adventure || state?.dialogKind !== 'source-campaign')
     return false
+
   if (!rewardWait.running) {
     session.adventure = next
     rewardWait.start()
   }
+
   return true
 }
 
@@ -107,6 +110,7 @@ function keepsInspection(
   next: NativeDialogState,
 ) {
   const { mode, dialogKind, windowToken, dialogPresentation: data } = next
+
   return (
     mode === lastMode &&
     (dialogKind === 'commander' || (!!data && isSummary(data))) &&
@@ -122,12 +126,16 @@ function createForm(
 ) {
   if (!scriptDialog) {
     session.draft = null
+
     return []
   }
+
   if (session.draft?.queryId !== scriptDialog.queryId)
     session.draft = campaignDialogDraft(scriptDialog)
+
   const confirm = () =>
     session.panel.querySelector<HTMLElement>('[data-dialog-confirm]')?.click()
+
   return [
     renderCampaignDialogForm(scriptDialog, session.draft, {
       icons,
@@ -164,6 +172,7 @@ function mountChoices(
 ) {
   renderMarkup(choices, choices.innerHTML)
   choices.scrollTop = scroll
+
   return [...choices.querySelectorAll('canvas')].map((canvas, index) => ({
     canvas,
     rect: icons[index]?.rect,
@@ -187,12 +196,16 @@ function drawDialog(
   content.append(...createForm(session, data, icons))
   if (state.dialogKind === 'shipyard' && data.confirmDisabled)
     content.append(createMissingResources())
+
   const actions = createActions(view)
   panel.append(header)
   if (!commanderTree || data.unit) panel.append(content)
+
   if (choices) panel.append(choices)
+
   panel.append(actions)
   if (commanderTree) showTree(session, commanderTree, memory, actions)
+
   painter.icons = icons
   const rects = (data.choices || []).map(({ rect }) => rect)
   painter.expect(
@@ -204,11 +217,14 @@ function drawDialog(
         `[data-dialog-choice="${memory.focusedChoice}"]`,
       )
       ?.focus({ preventScroll: true })
+
   renderMarkup(header, header.innerHTML)
   renderMarkup(actions, actions.innerHTML)
   if (choices) painter.icons = mountChoices(choices, icons, memory.choiceScroll)
+
   const tree = panel.querySelector('.commander-tree')
   if (tree) tree.scrollTop = memory.treeScroll
+
   painter.redraw()
 }
 
@@ -217,7 +233,9 @@ function showDialog(session: DialogSession, next: NativeDialogState) {
   const keepInspection = keepsInspection(session, next)
   if (next.mode !== session.lastMode || next.dialogKind !== 'commander')
     session.classic = false
+
   if (!keepInspection) session.inspect = 0
+
   session.state = next
   session.lastMode = next.mode
   const data = session.classic ? undefined : dialogDataOf(next)
@@ -228,10 +246,13 @@ function showDialog(session: DialogSession, next: NativeDialogState) {
     session.key = undefined
     session.draft = null
     painter.forget()
+
     return
   }
+
   const key = JSON.stringify(data)
   if (key === session.key) return
+
   closeCampaignMediaViewer()
   session.key = key
   const { inspect, treeOpen } = session
@@ -251,22 +272,28 @@ export function updateDialog(
     awaitsCampaign(session, next)
   ) {
     holdPanel(panel)
+
     return
   }
+
   session.replyingTo = null
   if (panel.dataset['waiting']) releasePanel(panel)
+
   if (progression.update(next)) {
     session.state = next
     session.key = undefined
     painter.icons = []
     mount.hide()
     root.setAttribute('data-dialog-presentation', '')
+
     return
   }
+
   if (!isCommander(next)) {
     session.treeOpen = false
     session.treeFilter = null
   }
+
   showDialog(session, next)
 }
 

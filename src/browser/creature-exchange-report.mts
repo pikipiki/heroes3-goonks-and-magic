@@ -50,15 +50,19 @@ function comparisonReasons(
     reasons.push(
       french ? 'dégâts par tour inférieurs' : 'lower damage per turn',
     )
+
   if (health > targetHealth * 1.15)
     reasons.push(french ? 'plus de PV cumulés' : 'more total HP')
   else if (health < targetHealth * 0.85)
     reasons.push(french ? 'moins de PV cumulés' : 'less total HP')
+
   if (speed >= targetSpeed + 2) reasons.push(french ? 'plus rapide' : 'faster')
   else if (speed <= targetSpeed - 2)
     reasons.push(french ? 'plus lent' : 'slower')
+
   if (candidate.score.attacksPerTurn > target.score.attacksPerTurn)
     reasons.push(french ? 'plus de frappes par tour' : 'more strikes per turn')
+
   return reasons
 }
 
@@ -67,10 +71,12 @@ function overallEffect(verdict: string, french: boolean): string {
     return french
       ? 'Renforce la puissance globale de votre armée.'
       : 'Strengthens your overall army power.'
+
   if (verdict === 'neutral')
     return french
       ? 'Puissance globale très proche de la troupe actuelle.'
       : 'Overall power is very close to your current stack.'
+
   return french
     ? 'Réduirait la puissance globale de votre armée.'
     : 'Would reduce your overall army power.'
@@ -87,8 +93,11 @@ export function whySummary(
   for (const note of notes)
     if (note.kind === 'good' || note.kind === 'warn')
       points.push(note.text.charAt(0).toLowerCase() + note.text.slice(1))
+
   if (!points.length) return overallEffect(verdict, french)
+
   const text = points.slice(0, 3).join(', ')
+
   return text.charAt(0).toUpperCase() + text.slice(1) + '.'
 }
 
@@ -106,6 +115,7 @@ function formatEffects(score: StackScore, french: boolean): string {
   const parts = score.tags.map((tag) => labels[tag])
   if (score.conditional)
     parts.push(french ? 'Effets conditionnels' : 'Conditional effects')
+
   return parts.length ? parts.join(', ') : '—'
 }
 
@@ -130,10 +140,13 @@ const effectsMeasure = (french: boolean): Measure => ({
 
 function comparisonMeasures(french: boolean): readonly Measure[] {
   const locale = localeOf(french)
+
   const whole = (value: number): string =>
     Math.round(value).toLocaleString(locale)
+
   const rate = (value: number): string =>
     value.toLocaleString(locale, { maximumFractionDigits: 2 })
+
   const measure = (
     key: string,
     frenchLabel: string,
@@ -146,7 +159,9 @@ function comparisonMeasures(french: boolean): readonly Measure[] {
     value,
     display: (stack) => format(value(stack)),
   })
+
   const count: Measure['value'] = ({ unit }) => finiteNumber(unit.count)
+
   return [
     measure(
       'score',
@@ -205,6 +220,7 @@ function comparisonMeasures(french: boolean): readonly Measure[] {
 
 function compareValues(own: number, other: number): ComparisonRow['diff'] {
   if (own > other) return 'better'
+
   return own < other ? 'worse' : 'equal'
 }
 
@@ -217,6 +233,7 @@ export function comparisonRows(
     ({ key, label, value, display, missing = 0 }) => {
       const own = value(candidate)
       const other = target ? value(target) || missing : own
+
       return {
         key,
         label,
@@ -254,6 +271,7 @@ export function detailReasons(
     reasons.push(
       (french ? 'Effets : ' : 'Effects: ') + formatEffects(score, french),
     )
+
   if (target) {
     const targetPower = target.score.total.toLocaleString(localeOf(french))
     reasons.push(
@@ -262,6 +280,8 @@ export function detailReasons(
         : `Compared to: ${target.unit.name} ×${target.unit.count} (score ${targetPower})`,
     )
   }
+
   for (const note of notes) reasons.push(note.text)
+
   return reasons
 }

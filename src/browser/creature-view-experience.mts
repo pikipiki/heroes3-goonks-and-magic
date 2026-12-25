@@ -32,6 +32,7 @@ const rankThreshold = (
   const threshold = experienceRanks?.find(
     ({ rank }) => rank === wanted,
   )?.threshold
+
   return Number.isInteger(threshold) ? threshold : undefined
 }
 
@@ -41,11 +42,14 @@ function progressMarkup(unit: ExperiencedUnit) {
   const goal = rankThreshold(unit, experienceRank + 1)
   if (experienceRank >= maximumRank)
     return `<span class="creature-rank__xp-text">${speak('Rang maximal atteint.', 'Maximum rank reached.')}</span>`
+
   const formatter = rankNumberFormatter(getLanguage() === 'fr')
   const experience = formatter.format(experiencePerUnit)
   if (goal === undefined)
     return `<span class="creature-rank__xp-text">${experience} XP</span>`
+
   const label = speak('XP vers le rang ', 'XP to rank ') + (experienceRank + 1)
+
   return `<span class="creature-rank__xp-text">${experience} / ${formatter.format(goal)} XP</span><progress class="creature-rank__xp" value="${Math.max(0, experiencePerUnit - start)}" max="${Math.max(1, goal - start)}" aria-label="${escapeUI(label)}"></progress>`
 }
 
@@ -66,6 +70,7 @@ function experienceSection(unit: ExperiencedUnit) {
     max: maximumRank,
     label,
   })
+
   return `<section class="creature-abilities creature-experience" data-creature-experience aria-label="${speak('Expérience de la troupe', 'Troop experience')}"><p class="creature-rank__head"><strong>${escapeUI(label)}</strong>${progressMarkup(unit)}</p>${rating}${bonuses}${preview}</section>`
 }
 
@@ -73,7 +78,9 @@ export function statisticsMarkup(unit: ExperiencedUnit): string {
   const experience = experienceSection(unit)
   if (!hasRankPreview(unit))
     return `<div class="creature-facts">${creatureStatsMarkup(unit)}${experience}</div>`
+
   const fields = ['currentHealth', 'remainingShots', 'remainingRetaliations']
   const facts = unit.inCombat ? creatureStatsMarkup(unit, { fields }) : ''
+
   return `<div class="creature-facts">${facts}${experience}</div><div class="creature-inspection__chart"></div>`
 }

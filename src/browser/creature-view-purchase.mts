@@ -17,6 +17,7 @@ const partOf = (panel: Element, selector: string) =>
 function refreshPicture(canvas: PreviewCanvas | undefined, unit: ShownUnit) {
   const unitId = String(unit?.id)
   if (!canvas || canvas.dataset['previewCreature'] === unitId) return
+
   canvas.dataset['previewCreature'] = unitId
   canvas._previewVersion = null
   canvas.setAttribute('aria-label', `Animated ${unit?.name || ''}`)
@@ -26,6 +27,7 @@ function refreshTitle(panel: Element, unit: ShownUnit) {
   const title = partOf(panel, '.creature-view-head h2')
   const name = unit?.name || ''
   if (shownTitles.get(title) === name) return
+
   shownTitles.set(title, name)
   title.textContent = name
 }
@@ -37,6 +39,7 @@ function refreshDescription(panel: Element, unit: ShownUnit) {
   const changed = description.dataset['unit'] !== unitId
   renderOnce(description, markup)
   if (!changed) return
+
   description.scrollTop = 0
   description.dataset['unit'] = unitId
 }
@@ -70,6 +73,7 @@ export function refreshPurchase(
   const stock = partOf(panel, '.recruit-stock strong')
   const count = String(unit?.count ?? 0)
   if (stock.textContent !== count) stock.textContent = count
+
   refreshChoices(panel, state, unit)
 }
 

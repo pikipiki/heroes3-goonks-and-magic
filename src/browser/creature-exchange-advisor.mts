@@ -78,6 +78,7 @@ function mergeAdvice<Unit extends ExchangeUnit>(
       ? 'Même créature : renfort gratuit sans prendre d’emplacement'
       : 'Same creature: free reinforcement using no extra slot',
   }
+
   return {
     verdict: 'recommended',
     action: 'merge',
@@ -105,10 +106,12 @@ function addHeadline(verdict: ExchangeVerdict, french: boolean): string {
     return french
       ? 'Conseillé : ajouter dans un emplacement libre'
       : 'Recommended: add to an empty slot'
+
   if (verdict === 'neutral')
     return french
       ? 'Mitigé : emplacement libre mais impact équipe'
       : 'Mixed: empty slot, but team trade-off'
+
   return french
     ? 'Déconseillé : pénalise trop votre équipe'
     : 'Not recommended: hurts team synergy'
@@ -116,7 +119,9 @@ function addHeadline(verdict: ExchangeVerdict, french: boolean): string {
 
 function addBadge(verdict: ExchangeVerdict, french: boolean): string {
   if (verdict === 'recommended') return french ? 'Ajouter' : 'Add'
+
   if (verdict === 'neutral') return french ? 'Mitigé' : 'Mixed'
+
   return french ? 'Éviter' : 'Skip'
 }
 
@@ -125,6 +130,7 @@ const gradeVerdict = (
   acceptable: boolean,
 ): ExchangeVerdict => {
   if (recommended) return 'recommended'
+
   return acceptable ? 'neutral' : 'not-recommended'
 }
 
@@ -148,6 +154,7 @@ function addAdvice<Unit extends ExchangeUnit>(
   const { total } = candidate.score
   const netDelta = total + synergyDelta
   const verdict = gradeVerdict(netDelta > 0, netDelta > -total * 0.15)
+
   return {
     verdict,
     action: 'add',
@@ -177,10 +184,12 @@ function swapHeadline(
     return french
       ? `Conseillé : échanger contre ${stack} (${percent} %)`
       : `Recommended: swap for ${stack} (${percent}%)`
+
   if (verdict === 'neutral')
     return french
       ? `Équilibré : proche de ${stack} (${percent} %)`
       : `Even trade: similar to ${stack} (${percent}%)`
+
   return french
     ? `Déconseillé : plus faible que ${stack} (${percent} %)`
     : `Not recommended: weaker than ${stack} (${percent}%)`
@@ -206,6 +215,7 @@ function swapAdvice<Unit extends ExchangeUnit>(
       const netDelta =
         candidate.score.total - slot.score.total + compatibility.synergyDelta
       const deltaPercent = percentOf(netDelta, slot.score.total)
+
       return { slot, compatibility, netDelta, deltaPercent }
     })
     .reduce((kept, option) => (option.netDelta > kept.netDelta ? option : kept))
@@ -218,6 +228,7 @@ function swapAdvice<Unit extends ExchangeUnit>(
     deltaPercent >= -threshold,
   )
   const percent = `${deltaPercent > 0 ? '+' : ''}${deltaPercent}`
+
   return {
     verdict,
     action: 'swap',
@@ -243,6 +254,7 @@ export function adviseCreatureExchange<Unit extends ExchangeUnit>(
 ): ExchangeAdvice<Unit> | null {
   const french = language === 'fr'
   if (!unit?.name || finiteNumber(unit.count) <= 0) return null
+
   const candidate = scored(unit)
   const occupied = heroRoster.flatMap((slot) =>
     slot?.name && finiteNumber(slot.count) > 0 ? [slot] : [],
@@ -253,18 +265,23 @@ export function adviseCreatureExchange<Unit extends ExchangeUnit>(
       : slot.name === unit.name,
   )
   if (sameCreature) return mergeAdvice(candidate, scored(sameCreature), french)
+
   const emptyIndex = heroRoster.findIndex(
     (slot) => !slot?.name || finiteNumber(slot.count) <= 0,
   )
   if (emptyIndex >= 0) {
     const targetSlot = heroRoster[emptyIndex]?.slot ?? emptyIndex
+
     return addAdvice(candidate, occupied, targetSlot, french)
   }
+
   if (heroRoster.length < 7) {
     const targetSlot = Array.from({ length: 7 }, (_slot, index) => index).find(
       (index) => !occupied.some((slot) => slot.slot === index),
     )
+
     return addAdvice(candidate, occupied, targetSlot, french)
   }
+
   return swapAdvice(candidate, occupied, french)
 }

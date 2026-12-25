@@ -36,7 +36,9 @@ export const sendOrder: SendOrder = (code, ...values) =>
 
 export function enableDisplay(display: number) {
   if (!window.Module?._vcmiMobileEnable) return false
+
   window.Module._vcmiMobileEnable(display)
+
   return true
 }
 

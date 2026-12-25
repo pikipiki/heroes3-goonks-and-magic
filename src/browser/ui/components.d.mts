@@ -21,6 +21,7 @@ export declare function useScreenComponents(root: Element): void
 export interface ScreenComponents {
   readonly dispose: () => void
 }
+
 export declare function refreshScreenComponents(root?: Element): void
 export declare function installScreenComponents(
   root?: Element,

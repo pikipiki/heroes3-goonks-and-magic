@@ -51,6 +51,7 @@ const progressWords = {
   en: { done: 'Completed', locked: 'Locked' },
 }
 const difficultyNames = ['Easy', 'Normal', 'Hard', 'Expert', 'Impossible']
+
 const literalName = (name: string) =>
   `<bdi translate="no">${escapeUI(name)}</bdi>`
 
@@ -62,6 +63,7 @@ function progressText(
 ) {
   const words = progressWords[named ? getLanguage() : 'en']
   if (completed) return ` · ${words.done}`
+
   return available ? '' : ` · ${words.locked}`
 }
 
@@ -72,6 +74,7 @@ function scenarioOption(
   const { id: scenarioId, name = '', available } = scenario
   const named = Boolean(name) && !name.startsWith('map.')
   const label = named ? name : `Scenario ${scenarioId + 1}`
+
   return `<option value="${scenarioId}" ${named ? 'translate="no"' : ''} ${scenarioId === selected ? 'selected' : ''} ${available ? '' : 'disabled'}>${escapeUI(label)}${progressText(scenario, named)}</option>`
 }
 
@@ -82,6 +85,7 @@ function headerMarkup({ name }: CampaignData, mode: string | undefined) {
     mode === 'campaign-scenario'
       ? '<button data-campaign-back>← Back</button>'
       : ''
+
   return `<header><div><small>Campaign</small><h1>${name ? literalName(name) : fallback}</h1></div>${back}</header>`
 }
 
@@ -97,10 +101,12 @@ const bonusMarkup = (
 function difficultyMarkup({ chooseDifficulty, difficulty }: CampaignData) {
   if (!chooseDifficulty)
     return `<span>${difficultyNames[difficulty ?? -1] || 'Normal'} · Set by the campaign</span>`
+
   const options = difficultyNames.map(
     (name, index) =>
       `<option value="${index}" ${index === difficulty ? 'selected' : ''}>${name}</option>`,
   )
+
   return `<select data-campaign-difficulty>${options.join('')}</select>`
 }
 
@@ -110,6 +116,7 @@ function scenarioMarkup(data: CampaignData) {
     scenarioOption(scenario, data.selected),
   )
   const cards = (bonuses || []).map((bonus) => bonusMarkup(bonus, data.bonus))
+
   return `<div class="campaign-body"><div class="campaign-regions"><canvas class="campaign-map" aria-label="Campaign regions"></canvas></div><div class="campaign-scroll"><label>Scenario<select data-campaign-scenario-select>${options.join('')}</select></label><h2>${scenarioName ? literalName(scenarioName) : ''}</h2><p class="campaign-description">${withoutBraces(data.scenarioDescription)}</p><h2>Starting bonus</h2><p class="campaign-bonus-help">${cards.length ? 'Choose a bonus to enable the start button.' : 'No starting bonus is required for this scenario.'}</p><div class="campaign-bonuses">${cards.join('')}</div><label>Difficulty${difficultyMarkup(data)}</label></div></div>`
 }
 
@@ -122,6 +129,7 @@ function startMarkup(
     : 'Select a starting bonus before continuing.'
   const status = waiting ? 'Updating scenario…' : ready
   const disabled = starting || waiting || !canStart
+
   return `<p role="status">${starting ? 'Starting scenario…' : status}</p><button class="primary" data-campaign-start ${disabled ? 'disabled' : ''} ${starting ? 'aria-busy="true"' : ''}>${starting ? 'Starting scenario…' : 'Start scenario'}</button>`
 }
 
@@ -133,7 +141,9 @@ export function campaignMarkup(
   const header = headerMarkup(data, mode)
   if (mode === 'campaign-loading')
     return `${header}${interludeMarkup(false)}<footer><p role="status">Loading the adventure…</p></footer>`
+
   if (mode === 'campaign-intro')
     return `${header}${interludeMarkup(true)}<footer><button class="primary" data-campaign-continue>Continue →</button></footer>`
+
   return `${header}${scenarioMarkup(data)}<footer>${startMarkup(data.canStart, progress)}</footer>`
 }

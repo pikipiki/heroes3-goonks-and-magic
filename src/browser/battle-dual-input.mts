@@ -45,6 +45,7 @@ function focusTouchedPoint(
 ) {
   const local = localPointer(canvas, event)
   if (!local) return
+
   const { clientWidth, clientHeight } = canvas
   const inside = battleOverviewPoint(
     local.x,
@@ -66,6 +67,7 @@ function moveFocus(
 ) {
   const step = arrowSteps.get(event.key)
   if (!step || !getLayout()) return
+
   event.preventDefault()
   const view = getDetail() ?? WHOLE_FIELD
   onFocus({
@@ -83,11 +85,14 @@ export function bindProjectionInput(
   const events = new AbortController()
   const listeners = { signal: events.signal }
   let press: Press | null = null
+
   const cancel = () => {
     press = null
   }
+
   const begin = (event: PointerEvent) => {
     if (event.isPrimary === false || event.button !== 0) return
+
     event.preventDefault()
     canvas.setPointerCapture(event.pointerId)
     press = {
@@ -98,18 +103,23 @@ export function bindProjectionInput(
       geometry: touchGeometry(canvas),
     }
   }
+
   const follow = (event: PointerEvent) => {
     if (press?.id !== event.pointerId) return
+
     if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 9)
       press.moved = true
   }
+
   const finish = (event: PointerEvent) => {
     if (press?.id !== event.pointerId) return
+
     const { moved, geometry } = press
     press = null
     if (!moved && sameTouchGeometry(canvas, geometry))
       focusTouchedPoint(canvas, event, input)
   }
+
   canvas.addEventListener('pointerdown', begin, listeners)
   canvas.addEventListener('pointermove', follow, listeners)
   canvas.addEventListener('pointerup', finish, listeners)
@@ -123,10 +133,12 @@ export function bindProjectionInput(
     (event) => moveFocus(event, input),
     listeners,
   )
+
   return () => {
     events.abort()
     if (press && canvas.hasPointerCapture?.(press.id))
       canvas.releasePointerCapture(press.id)
+
     cancel()
   }
 }

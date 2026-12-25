@@ -60,15 +60,18 @@ const classArtifactNames: readonly LocalizedText[] = [
 
 export function commanderCareerCopy(french: boolean) {
   const language = Number(french)
+
   return { title: careerTitles[language], prompt: careerPrompts[language] }
 }
 
 export function careerChoiceName(choice: CareerChoice, french: boolean) {
   const role = String(choice.career?.role)
+
   return careerNames[role]?.[Number(french)] ?? choice.label
 }
 
 export function artifactPieceName(name: string, french: boolean) {
   const localized = classArtifactNames.find((pair) => pair.includes(name))
+
   return localized?.[Number(french)] ?? translate(name, french ? 'fr' : 'en')
 }

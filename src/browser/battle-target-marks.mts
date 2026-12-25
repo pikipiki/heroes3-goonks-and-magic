@@ -33,6 +33,7 @@ function visiblePoints<Target extends MarkedTarget>(
   const { scale } = layout
   const right = layout.dx + layout.w * scale
   const bottom = layout.dy + layout.h * scale
+
   return targets
     .map((target) => ({
       target,
@@ -56,6 +57,7 @@ export function paintShotTargets(
   layout: FittedLayout,
 ): void {
   if (!targets.length) return
+
   const radius = Math.max(6, Math.min(10, 9 * layout.scale))
   clipToScene(ctx, layout)
   ctx.beginPath()
@@ -71,6 +73,7 @@ export function paintShotTargets(
     ctx.moveTo(sceneX, sceneY + radius - 3)
     ctx.lineTo(sceneX, sceneY + radius + 3)
   }
+
   ctx.strokeStyle = '#102735'
   ctx.lineWidth = 4
   ctx.stroke()
@@ -121,6 +124,7 @@ export function paintMeleeTargets(
   layout: FittedLayout,
 ): void {
   if (!targets.length) return
+
   const size = Math.max(7, Math.min(12, 10 * layout.scale))
   clipToScene(ctx, layout)
   for (const { sceneX, sceneY } of visiblePoints(targets, layout)) {
@@ -135,8 +139,10 @@ export function paintMeleeTargets(
     ctx.stroke()
     for (const angle of [-Math.PI / 4, Math.PI / 4])
       paintSword(ctx, size, angle)
+
     ctx.restore()
   }
+
   ctx.restore()
 }
 
@@ -173,6 +179,7 @@ export function paintSpellTargets(
   invalid = false,
 ): void {
   if (!targets.length) return
+
   const radius = Math.max(6, Math.min(10, 9 * layout.scale))
   clipToScene(ctx, layout)
   for (const { target, sceneX, sceneY } of visiblePoints(targets, layout)) {
@@ -187,5 +194,6 @@ export function paintSpellTargets(
     ctx.lineWidth = 2.5
     ctx.stroke()
   }
+
   ctx.restore()
 }

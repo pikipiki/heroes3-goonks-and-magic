@@ -13,6 +13,7 @@ if (typeof window !== 'undefined')
 export function paintArtifactIcons(panel: ParentNode) {
   const { atlas, cells: positions } = artifactPictures()
   if (!atlas || !positions) return
+
   for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
     '[data-artifact-icon]',
   )) {
@@ -20,6 +21,7 @@ export function paintArtifactIcons(panel: ParentNode) {
     const index = positions.get(icon)
     const key = `${icon}:${artifactVersion}`
     if (index === undefined || drawnIcons.get(canvas) === key) continue
+
     const context = required(canvas.getContext('2d'), 'artifact icon context')
     context.clearRect(0, 0, iconSize, iconSize)
     context.drawImage(

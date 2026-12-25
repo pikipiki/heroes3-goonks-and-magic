@@ -110,6 +110,7 @@ function paintMark(
     place.y - radius > endY
   )
     return
+
   ctx.beginPath()
   ctx.ellipse(
     place.x,
@@ -152,11 +153,13 @@ function paintArrow(
     from = tip
     tip = project(point)
   }
+
   const angle = Math.atan2(tip.y - from.y, tip.x - from.x)
   ctx.beginPath()
   ctx.moveTo(tip.x, tip.y)
   for (const turn of [angle - 0.5, angle + 0.5])
     ctx.lineTo(tip.x - 9 * Math.cos(turn), tip.y - 9 * Math.sin(turn))
+
   ctx.closePath()
   ctx.fillStyle = color
   ctx.fill()
@@ -175,12 +178,14 @@ function paintMarks(
       '#ffe19a',
       view.kind === 'move' ? null : 'Attaquant',
     )
+
   for (const [index, target] of targets.entries()) {
     const isAlly = target.enemy === false
     const label = isAlly ? 'Cible alliée' : 'Cible'
     const color = isAlly ? '#91e4e5' : '#ffad91'
     paintMark(brush, target, color, index === 0 ? label : null)
   }
+
   if (!targets.length && isPlaced(view.destination))
     paintMark(
       brush,
@@ -196,6 +201,7 @@ export function paintBattleAction(
   layout: ActionField,
 ): void {
   if (!view?.kind) return
+
   const project =
     layout.project ||
     ((point: BattlePoint) => ({
@@ -206,9 +212,11 @@ export function paintBattleAction(
   const actor = isPlaced(view.actor) ? view.actor : null
   ctx.save()
   if (view.kind === 'spell') paintSpellArea(brush, view.targets || [])
+
   const destination = view.targets?.[0] || view.destination
   if (actor && isPlaced(destination))
     paintArrow(brush, view, [actor, destination])
+
   paintMarks(brush, view, actor)
   ctx.restore()
 }

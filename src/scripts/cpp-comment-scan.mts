@@ -23,7 +23,9 @@ function rawDelimiter(
 ): { delimiter: string; open: number } | null {
   const before = source.slice(Math.max(0, index - 3), index)
   if (!/R$/.test(before) || !literalStart.test(before)) return null
+
   const open = source.indexOf('(', index + 1)
+
   return open < 0
     ? null
     : { delimiter: `)${source.slice(index + 1, open)}"`, open }
@@ -38,12 +40,14 @@ function quotedEnd(source: string, index: number, quote: string): number {
   ) {
     cursor += source[cursor] === '\\' ? 2 : 1
   }
+
   return cursor + 1
 }
 
 function isDigitSeparator(source: string, index: number): boolean {
   let start = index
   while (start > 0 && /[\w.]/.test(source.charAt(start - 1))) start -= 1
+
   return start < index && /\d/.test(source.charAt(start))
 }
 
@@ -51,8 +55,10 @@ function lineEnd(source: string, index: number): number {
   let cursor = index
   while (cursor < source.length) {
     if (source[cursor] === '\n' && source[cursor - 1] !== '\\') return cursor
+
     cursor += 1
   }
+
   return cursor
 }
 
@@ -62,19 +68,25 @@ function skipLiteral(source: string, index: number): number | null {
     const raw = rawDelimiter(source, index)
     if (raw) {
       const close = source.indexOf(raw.delimiter, raw.open)
+
       return close < 0 ? source.length : close + raw.delimiter.length
     }
+
     return quotedEnd(source, index, '"')
   }
+
   if (char === "'" && !isDigitSeparator(source, index))
     return quotedEnd(source, index, "'")
+
   return null
 }
 
 export function scanCppComments(source: string): CppComment[] {
   const comments: CppComment[] = []
+
   const lineOf = (offset: number): number =>
     source.slice(0, offset).split('\n').length
+
   let index = 0
   while (index < source.length) {
     const literalEnd = skipLiteral(source, index)
@@ -82,6 +94,7 @@ export function scanCppComments(source: string): CppComment[] {
       index = literalEnd
       continue
     }
+
     const pair = source.slice(index, index + 2)
     if (pair === '//' || pair === '/*') {
       const block = pair === '/*'
@@ -102,8 +115,10 @@ export function scanCppComments(source: string): CppComment[] {
       index = end
       continue
     }
+
     index += 1
   }
+
   return comments
 }
 
@@ -136,8 +151,10 @@ export function analyzeCppComments(source: string): {
       if (toolingPattern.test(comment.value)) tooling.add(line)
     }
   }
+
   const codeLines = masked.split('\n')
   const fullLines = [...lines].filter((line) => !codeLines[line - 1]?.trim())
+
   return {
     counts,
     metrics: {

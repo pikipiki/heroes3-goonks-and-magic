@@ -34,6 +34,7 @@ export function createRuntimeVersion(
       .update(name + '\0')
       .update(bytes)
       .update('\0')
+
   return hash.digest('hex').slice(0, 16)
 }
 

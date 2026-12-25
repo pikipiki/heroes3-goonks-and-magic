@@ -36,6 +36,7 @@ export function readCreatureAnimationTable(
     .split(/\r?\n/)
     .entries()) {
     if (index < 2 || !line.trim()) continue
+
     const fields = line.split('\t')
     const numbers = fields.slice(0, 24).map(Number)
     if (
@@ -48,7 +49,9 @@ export function readCreatureAnimationTable(
         'Expected 24 numeric animation columns',
         source + ':' + (index + 1),
       )
+
     const column = (position: number) => Number(numbers[position])
+
     const [timeBetweenFidgets, walk, attack] = [column(0), column(1), column(2)]
     const graphics: CreatureAnimation['graphics'] = {
       timeBetweenFidgets,
@@ -60,6 +63,7 @@ export function readCreatureAnimationTable(
         'Invalid animation timing',
         source + ':' + (index + 1),
       )
+
     if (numbers[10] !== 0 || numbers[23] !== 0)
       graphics.missile = {
         offset: {
@@ -73,6 +77,7 @@ export function readCreatureAnimationTable(
         frameAngles: numbers.slice(10, 22),
         attackClimaxFrame: column(23),
       }
+
     rows.push({
       eraId: rows.length,
       graphics,
@@ -80,7 +85,9 @@ export function readCreatureAnimationTable(
       source: source + ':' + (index + 1),
     })
   }
+
   if (!rows.length)
     fail('EMPTY_ANIMATION_TABLE', 'No creature animation rows', source)
+
   return rows
 }

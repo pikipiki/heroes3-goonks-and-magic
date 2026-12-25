@@ -30,6 +30,7 @@ export function creatureDetailTabsMarkup(selected: string, language: string) {
       attributes: `id="creature-tab-${tab}" data-creature-tab="${tab}" aria-controls="creature-tab-panel"`,
     })),
   })
+
   return `${tabs}
     <div id="creature-tab-panel" class="creature-inspection__panel" role="tabpanel" tabindex="0"></div>`
 }
@@ -43,6 +44,7 @@ export function mountCreatureDetailTabs(
     featured.querySelector<HTMLElement>('#creature-tab-panel'),
     'creature tab panel',
   )
+
   let disposeStatistics = () => {}
 
   function showTab() {
@@ -60,12 +62,14 @@ export function mountCreatureDetailTabs(
     const button = closestTarget<HTMLElement>(event, '[data-creature-tab]')
     const tab = button?.dataset.creatureTab
     if (tab === undefined || tab === selection.tab) return
+
     selection.tab = tab
     showTab()
   }
 
   featured.addEventListener('click', selectTab)
   showTab()
+
   return () => {
     disposeStatistics()
     featured.removeEventListener('click', selectTab)

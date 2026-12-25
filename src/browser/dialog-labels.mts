@@ -14,10 +14,12 @@ export const gameText = (value: unknown) => plainGameText(value || '')
 
 function headingOf({ title, lines = [] }: DialogData) {
   if (title !== 'Game message') return undefined
+
   for (const line of lines) {
     const heading = headingPattern.exec(String(line))
     if (heading) return heading[1]
   }
+
   return undefined
 }
 
@@ -26,8 +28,11 @@ export function dialogTitle(state: NativeDialogState, data: DialogData) {
     return state.dialogKind === 'commander'
       ? localized('Commander', 'Commandant')
       : localized('Commander level up', 'Progression du commandant')
+
   if (isSummary(data)) return localized('Artifacts received', 'Artefacts reçus')
+
   if (isHenchman(state)) return localized('Henchman', 'Compagnon')
+
   return headingOf(data) || data.title
 }
 
@@ -36,6 +41,7 @@ export function dialogLines(
   data: DialogData,
 ): string[] {
   if (dialogKind === 'commander') return []
+
   if (dialogKind === 'commander-level-up')
     return [
       localized(
@@ -43,15 +49,18 @@ export function dialogLines(
         'Choisis une compétence à améliorer.',
       ),
     ]
+
   const withHeading = headingOf(data) !== undefined
   const lines = (data.lines || []).map((line) =>
     gameText(withHeading ? String(line).replace(headingPattern, '') : line),
   )
+
   return [...new Set(lines.filter((line) => line && line !== 'or'))]
 }
 
 function campaignConfirm({ scriptDialog, cancel }: DialogData) {
   if (scriptDialog) return localized('✓ Confirm', '✓ Valider')
+
   return cancel
     ? localized('✓ Yes', '✓ Oui')
     : localized('✓ Continue', '✓ Continuer')
@@ -73,6 +82,7 @@ export function confirmLabel(
       return '← Back'
     case 'commander-level-up': {
       const chosen = data.choices?.find(({ selected }) => selected)
+
       return showTree && chosen
         ? `✓ ${gameText(chosen.label)}`
         : localized('Confirm skill', 'Valider la compétence')

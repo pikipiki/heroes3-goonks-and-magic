@@ -9,6 +9,7 @@ export function fortPreviewSources<Unit extends PreviewUnit>(
 ): Unit[] {
   const ready = (unit: Unit): number =>
     Number(!!uploadedRects?.has(unit.previewKey ?? unit.id))
+
   return [...(units || [])].sort(
     (first, second) => ready(first) - ready(second),
   )

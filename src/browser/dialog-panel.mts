@@ -33,6 +33,7 @@ export function rememberPanel(panel: Element, keepInspection: boolean) {
     focusedChoice: focused?.dataset['dialogChoice'],
   }
   if (choices) disposeMaterialRoot(choices, false)
+
   return memory
 }
 

@@ -60,6 +60,7 @@ function collectPoses(
 ): void {
   if (unit.error || !unit.nativeCrops?.length)
     throw Error('Missing measured poses for ' + unit.key)
+
   const key = unit.animation.toUpperCase()
   const poses = grouped.get(key) || new Map<string, Pose>()
   for (const pose of unit.nativeCrops) {
@@ -70,8 +71,10 @@ function collectPoses(
       pose[5] <= 0
     )
       throw Error('Invalid crop for ' + unit.key)
+
     if (POSE_GROUPS.includes(pose[0])) poses.set(pose[0] + ':' + pose[1], pose)
   }
+
   grouped.set(key, poses)
   if (unit.frameHashes) hashes.set(key, unit.frameHashes)
 }
@@ -88,15 +91,19 @@ function buildFocus(
   const basis = idle.length ? idle : poses.filter((pose) => pose[0] === 0)
   const [first] = basis
   if (!first) throw Error('Missing reference pose for ' + key)
+
   const reference = first.slice(2, 6)
   const centers: Record<string, (number[] | null)[]> = {}
   for (const [sequence, frame, , , , , centerX, centerY] of poses) {
     const group = centers[sequence] || (centers[sequence] = [])
     while (group.length <= frame) group.push(null)
+
     group[frame] = [centerX, centerY]
   }
+
   const draft: FocusDraft = { reference, origin: first.slice(6, 8), centers }
   if (hashes.has(key)) draft.poseHashes = hashes.get(key)
+
   return draft
 }
 
@@ -106,12 +113,14 @@ export function previewFocus(
   const grouped = new Map<string, Map<string, Pose>>()
   const hashes = new Map<string, unknown>()
   for (const unit of records) collectPoses(unit, grouped, hashes)
+
   const focus: Record<string, PreviewFocus> = {}
   for (const [key, map] of [...grouped].sort(([first], [second]) =>
     first.localeCompare(second),
   )) {
     focus[key] = buildFocus(key, map, hashes)
   }
+
   return focus
 }
 
@@ -121,6 +130,7 @@ export function referenceScale(
   height = 130,
 ): number {
   const [, , bodyWidth = NaN, bodyHeight = NaN] = entry.reference
+
   return Math.min((width * 0.95) / bodyWidth, (height * 0.8) / bodyHeight)
 }
 
@@ -146,6 +156,7 @@ function readParts(input: string): AuditPart[] {
   )
   if (!parts.length || complete.length !== parts.length)
     throw Error('The offline audit must be complete and pass.')
+
   return complete
 }
 
@@ -153,6 +164,7 @@ function readAnimated(input: string): AuditedCreature[] {
   const catalog: unknown = JSON.parse(
     filesystem.readFileSync(path.join(input, 'catalog-0.json'), 'utf8'),
   )
+
   return isCatalog(catalog)
     ? catalog.creatures.filter(({ animated }) => animated)
     : []
@@ -164,17 +176,21 @@ function writeFocus(
 ): void {
   if (!input || !output)
     throw Error('Usage: creature-preview-focus.mjs AUDIT_DIRECTORY OUTPUT_JSON')
+
   const records = readParts(input).flatMap(({ results }) => results)
   const catalog = readAnimated(input)
+
   const isMeasured = ({ key, animation }: AuditedCreature) =>
     records.some(
       (record) => record.key === key && record.animation === animation,
     )
+
   if (
     new Set(records.map(({ key }) => key)).size !== catalog.length ||
     !catalog.every(isMeasured)
   )
     throw Error('The audit does not cover the full animation catalog.')
+
   const focus = previewFocus(records)
   filesystem.writeFileSync(
     output,

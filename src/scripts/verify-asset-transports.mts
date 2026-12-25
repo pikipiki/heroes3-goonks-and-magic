@@ -29,24 +29,31 @@ export interface TransportSummary {
 
 function createOpenFiles(): OpenFiles {
   const descriptors = new Map<string, number>()
+
   const closeOldest = () => {
     for (const [file, descriptor] of descriptors) {
       filesystem.closeSync(descriptor)
       descriptors.delete(file)
+
       return
     }
   }
+
   return {
     open(file) {
       const known = descriptors.get(file)
       if (known !== undefined) {
         descriptors.delete(file)
         descriptors.set(file, known)
+
         return known
       }
+
       if (descriptors.size >= largestOpenCount) closeOldest()
+
       const descriptor = filesystem.openSync(file, 'r')
       descriptors.set(file, descriptor)
+
       return descriptor
     },
     closeAll() {
@@ -62,6 +69,7 @@ const digest = (bytes: Buffer) =>
 function targetOf(root: string, url: string, refusal: string): string {
   const target = path.resolve(root, decodeURIComponent(url))
   assert(target.startsWith(root + path.sep), refusal)
+
   return target
 }
 
@@ -98,6 +106,7 @@ function readChunk(
     assert(count > 0, 'Truncated asset: ' + url)
     read += count
   }
+
   return buffer.subarray(0, read)
 }
 
@@ -116,12 +125,14 @@ function verifyNativeFile(verification: Verification, file: AssetFile): number {
     full.update(part)
     position += part.length
   }
+
   assert.equal(position, file.size, 'Native file length changed: ' + file.path)
   assert.equal(
     full.digest('hex'),
     file.hash,
     'Native file changed: ' + file.path,
   )
+
   return position
 }
 
@@ -146,6 +157,7 @@ function verifyDirectFile(
     hash.update(buffer.subarray(0, count))
     position += count
   }
+
   assert.equal(
     hash.digest('hex'),
     file.hash,
@@ -159,15 +171,19 @@ function verifyDirectAddress(
 ): void {
   const { url, chunks } = file
   if (!url) return
+
   const { directFiles } = verification
   const key = file.hash + ':' + file.size
   const known = directFiles.get(url)
   if (known !== undefined) {
     assert.equal(known, key, 'Conflicting direct asset alias: ' + file.path)
+
     return
   }
+
   const alreadyRead = chunks.length > 0 && chunks.every((chunk) => !chunk.url)
   if (!alreadyRead) verifyDirectFile(verification, url, file)
+
   directFiles.set(url, key)
 }
 
@@ -191,7 +207,9 @@ export function verifyAssetTransports(
   } finally {
     verification.descriptors.closeAll()
   }
+
   const sizes = [...verification.transports.values()]
+
   return {
     files: files.length,
     logicalBytes,

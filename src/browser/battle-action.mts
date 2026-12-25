@@ -22,6 +22,7 @@ export function contextualBattleAction(
       enabled: cell?.spellTarget === true,
       hex: cell?.hex,
     }
+
   const ally =
     point &&
     (state.battleUnits || []).find(
@@ -32,6 +33,7 @@ export function contextualBattleAction(
     ally && state.creatureCanCast && state.creatureSpellName
       ? 'Cast ' + state.creatureSpellName
       : 'Move'
+
   return {
     label: cell?.actionLabel || fallback,
     enabled: !!cell?.actionLabel,

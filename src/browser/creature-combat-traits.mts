@@ -125,6 +125,7 @@ export function creatureCombatTraits(
       !bonus.propagator &&
       (!bonus.valueType || bonus.valueType === 'BASE_NUMBER'),
   )
+
   const sum: BonusSum = (type, ranged = false, subtype) =>
     unconditional
       .filter(
@@ -134,12 +135,15 @@ export function creatureCombatTraits(
           (subtype === undefined || bonus.subtype === subtype),
       )
       .reduce((total, bonus) => total + finiteNumber(bonus.val), 0)
+
   const flag = (name: CombatFlag | MoraleFlag, type: string): boolean => {
     const native = unit?.nativeFlags?.[name]
+
     return typeof native === 'boolean'
       ? native
       : unconditional.some((bonus) => bonus.type === type)
   }
+
   const flags = {
     shooter: flag('shooter', 'SHOOTER'),
     flying: flag('flying', 'FLYING'),
@@ -157,6 +161,7 @@ export function creatureCombatTraits(
     typeof unit?.shooter === 'boolean'
       ? unit.shooter
       : flags.shooter || finiteNumber(unit?.shots) > 0
+
   const attacks = (ranged: boolean): number =>
     Math.max(
       1,
@@ -165,6 +170,7 @@ export function creatureCombatTraits(
         1 + sum('ADDITIONAL_ATTACK', ranged),
       ),
     )
+
   return {
     source,
     bonuses: unconditional,

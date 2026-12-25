@@ -80,6 +80,7 @@ export function createAutosave({
   let next = 0
   let lastSaved: number | null = null
   let afterBattle = false
+
   const status = (phase: AutosaveStatus['phase'], error?: string) =>
     onStatus({
       phase,
@@ -89,6 +90,7 @@ export function createAutosave({
       interval: 10000,
       deferred: state.mode === 'battle',
     })
+
   const controller: AutosaveController = {
     update(value) {
       const previous = state.mode
@@ -98,10 +100,12 @@ export function createAutosave({
         pending = null
         status('waiting')
       }
+
       const entered =
         (!lastSaved && previous !== value.mode) ||
         (value.mode === 'map' && previous === 'lobby')
       if (!value.autosaveAllowed || !(entered || afterBattle)) return
+
       afterBattle = false
       queueMicrotask(() => controller.tick())
     },
@@ -110,11 +114,15 @@ export function createAutosave({
         pending = null
         status('error', 'La sauvegarde précédente ne s’est pas terminée.')
       }
+
       if (pending) return
+
       if (!state.autosaveAllowed || state.heroMoving) {
         status('waiting')
+
         return
       }
+
       const file = state.onlineGame ? 'goonk-online-auto' : 'goonk-auto'
       pending = { id: ++next, at: clock(), file }
       status('saving')
@@ -122,12 +130,15 @@ export function createAutosave({
     },
     accepted(answer) {
       if (pending?.id !== answer.id || answer.accepted) return
+
       pending = null
       status('waiting')
     },
     persisted(result) {
       if (!pending) return
+
       if (!result.path.toLowerCase().endsWith(`/${pending.file}.vsgm1`)) return
+
       pending = null
       if (result.ok) {
         lastSaved = clock()
@@ -135,6 +146,7 @@ export function createAutosave({
       } else status('error', result.error || 'Sauvegarde locale impossible.')
     },
   }
+
   return controller
 }
 
@@ -164,5 +176,6 @@ export function installAutosave(): AutosaveController {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) controller.tick()
   })
+
   return controller
 }

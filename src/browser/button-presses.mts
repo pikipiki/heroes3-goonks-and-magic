@@ -18,13 +18,16 @@ export function connectButtonPresses({
   root.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     for (const [name, press] of data) {
       const value = button.dataset[name]
       if (value) {
         press(value)
+
         return
       }
     }
+
     handlers.get(button.dataset['ui'] ?? '')?.()
   })
 }

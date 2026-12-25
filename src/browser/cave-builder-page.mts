@@ -50,6 +50,7 @@ function mountPanel(host: HTMLElement, press: (event: Event) => void) {
   panel.addEventListener('click', press)
   useScreenComponents(panel)
   const boundary = required(useModalBoundary(panel), 'builder boundary')
+
   return {
     element: panel,
     body,
@@ -69,17 +70,22 @@ function statusText(
   buildings: readonly BuilderBuilding[] | undefined,
 ) {
   if (pending) return 'En attente du jeu…'
+
   if (timedOut)
     return 'Aucun changement reçu. Vérifie les conditions avant de réessayer.'
+
   if (!choice) return 'Choisis une action.'
+
   const building = buildings?.find((item) => item.building === choice.selection)
   const warning =
     ruinWarning(building, buildings) || 'Confirme pour effectuer ce choix.'
+
   return `${choice.button.textContent} — ${warning}`
 }
 
 export function chosenAction(button: HTMLButtonElement): Choice {
   const { builderOp, selection, option } = button.dataset
+
   return {
     button,
     operation: Number(builderOp),
@@ -96,6 +102,7 @@ function paintProgress(
   const { choice, pending } = progress
   for (const button of body.querySelectorAll('[data-builder-op]'))
     button.setAttribute('aria-pressed', String(button === choice?.button))
+
   status.textContent = statusText(progress, data.buildings)
   confirm.disabled = !data.canAct || pending || !choice
 }
@@ -119,6 +126,7 @@ export function createBuilderPage(
     },
     showLauncher() {
       if (host.querySelector('[data-builder-open]')) return
+
       close()
       renderMarkup(host, launcherMarkup)
     },
@@ -128,9 +136,11 @@ export function createBuilderPage(
       const changed = key !== signature
       signature = key
       if (panel && !changed) return false
+
       panel ??= mountPanel(host, press)
       renderMarkup(panel.body, bodyMarkup(context))
       useScreenControls(panel.body)
+
       return changed
     },
     focusClose() {

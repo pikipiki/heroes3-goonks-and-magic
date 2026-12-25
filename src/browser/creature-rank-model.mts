@@ -89,8 +89,10 @@ const statNames = [
   'health',
   'speed',
 ]
+
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === 'object' && value !== null
+
 const isRankStats = (stats: unknown): stats is RankStats =>
   isRecord(stats) && statNames.every((name) => Number.isFinite(stats[name]))
 
@@ -109,6 +111,7 @@ function attributeScale(
   const values = ranks.map((entry) => definition.read(entry.stats))
   const lowest = Math.floor(Math.min(...values) * 0.8)
   const highest = Math.max(...values)
+
   return { lowest, highest: highest > lowest ? highest : lowest + 1 }
 }
 
@@ -130,14 +133,18 @@ function gainChip(
     const minimum = preview.damageMin - current.damageMin
     const maximum = preview.damageMax - current.damageMax
     if (!minimum && !maximum) return null
+
     const rising = minimum + maximum > 0
+
     return {
       label: `${rising ? '▲' : '▼'} ${Math.abs(minimum)}/${Math.abs(maximum)}`,
       tone: rising ? 'success' : 'error',
     }
   }
+
   const difference = definition.read(preview) - definition.read(current)
   if (!difference) return null
+
   return {
     label: `${difference > 0 ? '▲' : '▼'} ${Math.abs(difference)}`,
     tone: difference > 0 ? 'success' : 'error',
@@ -152,6 +159,7 @@ function bonusChanges({ current, preview, isFrench }: RankComparison) {
   const gained = after.filter((bonus) => !before.includes(bonus))
   const lost = before.filter((bonus) => !after.includes(bonus))
   if (!gained.length && !lost.length) return ''
+
   const chips = [
     ...gained.map((bonus) =>
       chipMarkup({ label: '▲ ' + plainBonus(bonus), tone: 'success' }),
@@ -161,6 +169,7 @@ function bonusChanges({ current, preview, isFrench }: RankComparison) {
     ),
   ].join('')
   const label = isFrench ? 'Capacités modifiées' : 'Changed abilities'
+
   return `<p class="creature-rank__bonuses" aria-label="${escapeUI(label)}">${chips}</p>`
 }
 
@@ -171,10 +180,12 @@ function shownStats(
 ): RankStats {
   const shown = (name: keyof RankStats) => {
     const known = unit?.[name]
+
     return known !== undefined && Number.isFinite(known)
       ? known + preview[name] - current[name]
       : preview[name]
   }
+
   return {
     attack: shown('attack'),
     defense: shown('defense'),
@@ -197,6 +208,7 @@ export function comparisonMarkup(comparison: RankComparison) {
     const before = scaled(definition.read(current), scale)
     const after = scaled(definition.read(preview), scale)
     const show = definition.show || definition.read
+
     return {
       name,
       short,
@@ -213,6 +225,7 @@ export function comparisonMarkup(comparison: RankComparison) {
     rows,
     label: isFrench ? 'Caractéristiques du rang' : 'Rank attributes',
   })
+
   return table + bonusChanges(comparison)
 }
 
@@ -233,6 +246,7 @@ function rankSeries(
         attributeDefinitions[dataIndex],
         'rank attribute',
       )
+
       return String((definition.show || definition.read)(stats))
     },
   }
@@ -256,6 +270,7 @@ export function radarModel(comparison: RankComparison): RadarModel {
       ),
       hideMark: false,
     })
+
   return {
     metrics: attributeDefinitions.map((definition) => ({
       name: (isFrench ? definition.fr : definition.en)[1],

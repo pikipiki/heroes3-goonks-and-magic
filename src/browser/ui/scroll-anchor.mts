@@ -34,6 +34,7 @@ function scrollPositions(root: Element): ScrollPosition[] {
         width: node.scrollWidth,
       })
   }
+
   return scroll
 }
 
@@ -44,6 +45,7 @@ function applyPosition({ node, top, left, height, width }: ScrollPosition) {
     Math.abs(node.scrollWidth - width) > 1
   )
     return
+
   node.scrollTop = top
   node.scrollLeft = left
 }
@@ -65,6 +67,7 @@ export function createScrollAnchor(root: HTMLElement): ScrollAnchor {
   function move(event: PointerEvent | TouchEvent) {
     const point = 'touches' in event ? event.touches[0] : event
     if (!pointer || !point) return
+
     const { x: startX, y: startY } = pointer
     if (
       Math.hypot(point.clientX - startX, point.clientY - startY) > dragDistance
@@ -99,10 +102,13 @@ export function createScrollAnchor(root: HTMLElement): ScrollAnchor {
     restore() {
       const saved = snapshot
       if (!saved) return
+
       const apply = () => {
         if (!root.isConnected || generation !== saved.id) return
+
         for (const position of saved.scroll) applyPosition(position)
       }
+
       apply()
       requestAnimationFrame(() => {
         apply()

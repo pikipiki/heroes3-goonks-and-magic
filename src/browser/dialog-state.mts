@@ -72,6 +72,7 @@ export const localized = (english: string, french: string) =>
 
 export function dialogDataOf(state: NativeDialogState): DialogData | undefined {
   if (state.mode !== 'dialog') return undefined
+
   return state.dialogKind === 'high-score'
     ? highScorePresentation(
         required(state.highScore, 'high score'),

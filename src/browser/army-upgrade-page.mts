@@ -105,6 +105,7 @@ export function armyUpgradeUnavailableMessage(
 ): string {
   const [english, french] =
     unavailableMessages[String(quote?.unavailableReason)] || nothingAvailable
+
   return language === 'fr' ? french : english
 }
 
@@ -114,12 +115,15 @@ function quoteStatus(quote: UpgradeQuote | null, affordable: boolean) {
       'Calculating the maximum available evolutions…',
       'Calcul des évolutions maximales disponibles…',
     )
+
   if (quote.error)
     return uiText(
       'The total cost exceeds the game limit.',
       'Le coût total dépasse la limite du jeu.',
     )
+
   if (!quote.units?.length) return armyUpgradeUnavailableMessage(quote)
+
   return affordable
     ? uiText(
         'Confirm the total cost for all intermediate evolutions.',
@@ -136,6 +140,7 @@ function upgradesMarkup({ quote, prices }: UpgradeView, portrait: Portrait) {
     (unit) =>
       `<article class="army-upgrade-unit">${portrait(unit)}<div><span>${escapeUI(unit.fromName)} × ${unit.count}</span><strong>→ ${escapeUI(unit.name)} × ${unit.count}</strong></div></article>`,
   )
+
   return `<p>${uiText('Maximum evolution available here, for each stack.', 'Évolution maximale disponible ici, pour chaque troupe.')}</p>${units.join('')}<div class="army-upgrade-cost"><strong>${uiText('Total cost', 'Coût total')}</strong>${prices || '—'}</div>`
 }
 
@@ -153,6 +158,7 @@ function panelMarkup(view: UpgradeView, portrait: Portrait) {
   const cancel = unavailable
     ? uiText('Back', 'Retour')
     : uiText('Cancel', 'Annuler')
+
   return `${header}<div class="progression-scroll">${unavailable ? status : upgradesMarkup(view, portrait)}</div><footer>${confirmation}<button data-army-upgrade-cancel ${pending ? 'disabled' : ''}>${cancel}</button></footer>`
 }
 
@@ -162,6 +168,7 @@ function createPanel() {
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
   panel.setAttribute('aria-labelledby', 'army-upgrades-title')
+
   return panel
 }
 
@@ -169,6 +176,7 @@ export function createUpgradePage(root: HTMLElement, portrait: Portrait) {
   const panel = createPanel()
   const opener = createDialogOpener()
   let signature = ''
+
   return {
     panel,
     mount() {
@@ -194,6 +202,7 @@ export function createUpgradePage(root: HTMLElement, portrait: Portrait) {
         getLanguage(),
       ])
       if (key === signature) return
+
       signature = key
       const affordable = armyUpgradeAffordable(quote, resources)
       const status = pending

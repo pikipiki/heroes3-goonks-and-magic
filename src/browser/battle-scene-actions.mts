@@ -26,6 +26,7 @@ export function tacticActions({
   wording,
 }: BattleActionsView): readonly SceneAction[] {
   const finished = !capabilities.endTactics
+
   return [
     {
       action: 'target',
@@ -60,7 +61,9 @@ function mainAction(view: BattleActionsView): SceneAction {
       label: wording('Annuler le sort', 'Cancel spell'),
       disabled: spellPending,
     }
+
   const order = contextualBattleAction(state, selectedPoint)
+
   return {
     ...main,
     label: translate(order.label),
@@ -70,7 +73,9 @@ function mainAction(view: BattleActionsView): SceneAction {
 
 function cannotCast({ state, capabilities, spellPending }: BattleActionsView) {
   if (spellPending) return true
+
   if (state.spellTargeting === true) return false
+
   return (
     !capabilities.magic ||
     !state.heroHasSpellbook ||
@@ -113,5 +118,6 @@ export function battleActions(view: BattleActionsView): readonly SceneAction[] {
       disabled: !canInspectBattle(state),
     },
   ]
+
   return buttons.map((button) => ({ ...button, keepLanguage: true }))
 }

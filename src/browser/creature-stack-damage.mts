@@ -36,6 +36,7 @@ function spellDamage(
   const key = spellKey(bonus.subtype)
   const spell = damageSpells[key]
   if (!spell) return null
+
   const mastery = clamp(
     Math.floor(
       finiteNumber(
@@ -52,6 +53,7 @@ function spellDamage(
         spellKey(candidate.subtype) === key,
     )
     .reduce((sum, candidate) => sum + finiteNumber(candidate.val), 0)
+
   return specific > 0
     ? specific * count
     : Math.floor((traits.sum('CREATURE_SPELL_POWER') * count) / 100) *
@@ -70,6 +72,7 @@ function attackSpells(
   )) {
     const mode = finiteNumber(infoAt(bonus.addInfo, 1))
     if (mode !== 0 && mode !== (ranged ? 1 : 2)) continue
+
     const key =
       spellKey(bonus.subtype) + ':' + finiteNumber(infoAt(bonus.addInfo, 2), -1)
     const previous = spells.get(key)
@@ -85,6 +88,7 @@ function attackSpells(
       ],
     })
   }
+
   return spells
 }
 
@@ -105,6 +109,7 @@ export function attackSpellDamage(
           ((damage * clamp(finiteNumber(bonus.val), 0, 100)) / 100) * attacks
     }
   }
+
   return { damage: total, unknown }
 }
 
@@ -120,9 +125,11 @@ export function castingDamage(
       .map((bonus) => {
         const estimate = spellDamage(traits, bonus, count)
         if (estimate === null) unknown = true
+
         return estimate || 0
       }),
   )
+
   return { damage, unknown }
 }
 
@@ -141,6 +148,7 @@ export function attackRates(
   const shootingTurns = shooter
     ? Math.min(horizon, Math.ceil(shots / traits.rangedAttacks))
     : 0
+
   return {
     ranged: shooter
       ? Math.min(shots, horizon * traits.rangedAttacks) / horizon
@@ -160,6 +168,7 @@ export function physicalDamage(
     !traits.bonuses.some((bonus) => bonus.type === 'NO_MELEE_PENALTY')
       ? 0.5
       : 1
+
   const modeBonus = (ranged: boolean): number =>
     traits.bonuses
       .filter(
@@ -169,6 +178,7 @@ export function physicalDamage(
           (bonus.subtype === undefined || bonus.subtype === (ranged ? 1 : 0)),
       )
       .reduce((value, bonus) => value + finiteNumber(bonus.val), 0)
+
   const damageBonus = (ranged: boolean): number =>
     1 +
     Math.max(
@@ -183,6 +193,7 @@ export function physicalDamage(
         ),
     ) /
       100
+
   return (
     totalDamage *
     (rates.ranged * damageBonus(true) +
@@ -193,5 +204,6 @@ export function physicalDamage(
 export function stackDamage(unit: CombatUnit, count: number): number {
   const damageMin = Math.max(0, finiteNumber(unit.damageMin, 1))
   const damageMax = Math.max(damageMin, finiteNumber(unit.damageMax, damageMin))
+
   return ((damageMin + damageMax) / 2) * count
 }

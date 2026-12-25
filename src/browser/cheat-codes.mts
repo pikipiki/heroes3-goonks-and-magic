@@ -73,16 +73,21 @@ export const cheatCodes: readonly CheatCode[] = [
     target: 'hero',
   },
 ]
+
 export function unavailableReason(
   cheat: Pick<CheatCode, 'target'>,
   state: CheatState = {},
 ): string {
   if (!state.cheatReady)
     return 'Disponible pendant ton tour, sur la carte ou dans une ville.'
+
   if (!state.cheatsAllowed)
     return 'Les codes sont désactivés dans cette partie.'
+
   if (cheat.target === 'hero' && !state.heroName) return 'Sélectionne un héros.'
+
   if (cheat.target === 'town' && !state.townName && !state.selectedTownName)
     return 'Ouvre ou sélectionne une ville.'
+
   return ''
 }

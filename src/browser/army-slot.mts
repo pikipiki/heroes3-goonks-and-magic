@@ -73,6 +73,7 @@ export function createArmySlot(
   count.textContent = countOf(unit)
   art.append(count)
   button.append(art, name)
+
   return {
     button,
     army: army.id,
@@ -89,6 +90,7 @@ function refreshArt(
 ): void {
   const art = entry.button.querySelector('.army-slot-art')
   if (!art) return
+
   const count = art.querySelector('.army-slot-count')
   const artKey = artKeyOf(unit)
   if (entry.artKey !== artKey) {
@@ -96,6 +98,7 @@ function refreshArt(
     renderMarkup(art, unit ? portrait(unit) : emptyArt)
     if (count) art.append(count)
   }
+
   if (count) count.textContent = countOf(unit)
 }
 
@@ -109,6 +112,7 @@ export function refreshArmySlot(
   const unit = army.slots?.[slot] || null
   const unitKey = unitKeyOf(unit)
   if (entry.unitKey === unitKey) return
+
   entry.unitKey = unitKey
   button.toggleAttribute('data-empty', !unit)
   describeSlot(button, army, slot, texts)

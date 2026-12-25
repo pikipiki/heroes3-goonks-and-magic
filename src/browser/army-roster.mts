@@ -49,6 +49,7 @@ function createTransferButton(
   bindPress(button, () => {
     if (source) transferFrom(button, source)
   })
+
   return button
 }
 
@@ -67,6 +68,7 @@ function createUpgradeTile(
     withCell: withVisitor,
   })
   bindPress(button, () => upgrade(army.id))
+
   return root
 }
 
@@ -92,16 +94,19 @@ export function appendArmyRoster(
         transfer(button, source, army),
       ),
     )
+
   for (let slot = 0; slot < 7; slot++) {
     const entry = createArmySlot(army, slot, texts, portrait)
     grid.append(entry.button)
     entries.push(entry)
     bindPress(entry.button, () => press(army.id, slot))
   }
+
   if (upgrade)
     (withVisitor ? grid : section).append(
       createUpgradeTile(options, army, upgrade),
     )
+
   return section
 }
 
@@ -131,6 +136,7 @@ export function refreshRosterActions(
     transfer.disabled = cannotReceive(source, army)
     transfer.removeAttribute('aria-busy')
   }
+
   const upgrade = section.querySelector<HTMLButtonElement>('.army-upgrade-all')
   if (upgrade) upgrade.disabled = !army.slots?.some(Boolean)
 }

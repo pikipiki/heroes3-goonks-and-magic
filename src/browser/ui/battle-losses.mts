@@ -63,9 +63,11 @@ interface LossTheme {
 }
 
 let enabled = battleLossEstimates()
+
 const refresh = () => {
   enabled = battleLossEstimates()
 }
+
 globalThis.addEventListener?.('goonk-battle-loss-preference', refresh)
 globalThis.addEventListener?.('storage', refresh)
 
@@ -93,12 +95,16 @@ export function enemyLossEstimates(
   show: boolean = enabled,
 ): LossEstimate[] {
   if (!show || state.mode !== 'battle' || state.animating) return []
+
   if (state.spellTargeting) return spellUnitEstimates(state)
+
   if (!battleCapabilities(state).combatReady) return []
+
   const { activeStack, activeUnit } = state
   const units = state.battleUnits ?? []
   const actor = units.find(({ stackId }) => stackId === activeStack)
   if (!actor || (activeUnit?.controlled ?? !actor.enemy) === false) return []
+
   return units.flatMap((unit) =>
     unit.attackLosses && hasNativeLosses(unit, activeStack)
       ? [{ unit, label: formatEnemyLosses(unit.attackLosses), kind: 'loss' }]
@@ -108,6 +114,7 @@ export function enemyLossEstimates(
 
 function spellChange(unitsDelta: number, hpDelta: number): string {
   if (unitsDelta > 0) return `+${unitsDelta}`
+
   return unitsDelta === 0 && hpDelta > 0
     ? `+${hpDelta} ${uiText('HP', 'PV')}`
     : `−${Math.abs(unitsDelta)}`
@@ -115,16 +122,22 @@ function spellChange(unitsDelta: number, hpDelta: number): string {
 
 export function spellUnitEstimates(state: BattleState): LossEstimate[] {
   if (!battleCapabilities(state).targeting) return []
+
   return (state.battleUnits ?? []).flatMap((unit) => {
     const { spellEstimate, count } = unit
     if (!spellEstimate || spellEstimate.spellId !== state.selectedSpellId)
       return []
+
     const { unitsDelta, hpDelta } = spellEstimate
     if (!Number.isSafeInteger(unitsDelta) || !Number.isSafeInteger(hpDelta))
       return []
+
     if (unitsDelta < 0 && count !== undefined && -unitsDelta > count) return []
+
     if (unitsDelta === 0 && hpDelta === 0) return []
+
     const gains = unitsDelta > 0 || (unitsDelta === 0 && hpDelta > 0)
+
     return [
       {
         unit,
@@ -148,6 +161,7 @@ export function formatEnemyLosses({
 export function enemyLossDescription(state: BattleState): string {
   const entries = enemyLossEstimates(state)
   if (!entries.length) return ''
+
   const title = state.spellTargeting
     ? uiText(
         'Estimated spell effect on each target (random effects excluded): ',
@@ -157,6 +171,7 @@ export function enemyLossDescription(state: BattleState): string {
         'Estimated enemy casualties per strike (random effects excluded): ',
         'Pertes ennemies estimées par frappe (hors effets aléatoires) : ',
       )
+
   return (
     title +
     entries.map(({ unit, label }) => `${unit.name} : ${label}`).join('; ')
@@ -173,9 +188,12 @@ function themeOf(ctx: CanvasRenderingContext2D): LossTheme {
   const { canvas } = ctx
   const known = canvas && themes.get(canvas)
   if (known) return known
+
   const css = canvas && globalThis.getComputedStyle?.(canvas)
+
   const token = (name: string, fallback: string) =>
     css?.getPropertyValue(`--ui-${name}`).trim() || fallback
+
   const font = token('font-body-small', ctx.font).replace(/\/[\d.]+(?:px)?/, '')
   const theme = {
     font,
@@ -186,11 +204,13 @@ function themeOf(ctx: CanvasRenderingContext2D): LossTheme {
     gutter: Number.parseFloat(token('space-2', '8px')) || 8,
   }
   if (css) themes.set(canvas, theme)
+
   return theme
 }
 
 function projectionOf(layout: LossField): (point: BattlePoint) => BattlePoint {
   if (layout.project) return layout.project
+
   return (point) => ({
     x: layout.dx + (point.x - layout.x) * layout.scale,
     y: layout.dy + (point.y - layout.y) * layout.scale,
@@ -202,11 +222,14 @@ function countersOf(
   layout: LossField,
 ): CounterBox[] {
   const project = projectionOf(layout)
+
   return units.flatMap(({ stackId, countBounds }) => {
     if (!countBounds) return []
+
     const { x: left, y: top } = project(countBounds)
     const width = countBounds.w * layout.scale
     const height = countBounds.h * layout.scale
+
     return [{ stackId, x: left, y: top, w: width, h: height }]
   })
 }
@@ -214,9 +237,11 @@ function countersOf(
 function keepUpright(ctx: CanvasRenderingContext2D) {
   const transform = ctx.getTransform?.()
   if (!transform) return
+
   const mirrored = transform.a < 0 || transform.d < 0
   const turned = Math.abs(transform.b) > 1e-6 || Math.abs(transform.c) > 1e-6
   if (!mirrored && !turned) return
+
   const { canvas } = ctx
   const { clientWidth, clientHeight } = canvas
   const across = clientWidth
@@ -241,6 +266,7 @@ function placeLosses(
     entries.map((entry) => [entry.unit.stackId, entry.label, entry.w, entry.h]),
   ])
   if (cached?.signature === signature) return cached.result
+
   const result = layoutCounterLosses(
     entries,
     bounds,
@@ -248,6 +274,7 @@ function placeLosses(
     cached?.result.placed,
   )
   if (canvas) layouts.set(canvas, { signature, result })
+
   return result
 }
 
@@ -287,6 +314,7 @@ export function paintEnemyLosses(
   const units = state.battleUnits ?? []
   const forecasts = enemyLossEstimates(state)
   if (!forecasts.length) return []
+
   const theme = themeOf(ctx)
   const bounds = {
     x: layout.dx + theme.gutter,
@@ -305,6 +333,7 @@ export function paintEnemyLosses(
   ctx.direction = 'ltr'
   const entries = forecasts.map((forecast) => {
     const label = `(${forecast.label})`
+
     return {
       ...forecast,
       label,
@@ -315,5 +344,6 @@ export function paintEnemyLosses(
   const { placed } = placeLosses(ctx, entries, bounds, boxes)
   paintLabels(ctx, placed, bounds, theme)
   ctx.restore()
+
   return placed
 }

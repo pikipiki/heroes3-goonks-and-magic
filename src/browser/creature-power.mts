@@ -72,6 +72,7 @@ const average = (values: readonly number[]): number =>
 
 export function attackDefenseFactor(attack: number, defense: number): number {
   const difference = attack - defense
+
   return difference >= 0
     ? 1 +
         Math.min(
@@ -93,12 +94,14 @@ export function moraleActionFactor(morale: unknown): number {
       Number(combatRules.goodMoraleChance[value - 1]) /
         combatRules.moraleDiceSize
     )
+
   if (value < 0)
     return (
       1 -
       Number(combatRules.badMoraleChance[-value - 1]) /
         combatRules.moraleDiceSize
     )
+
   return 1
 }
 
@@ -109,6 +112,7 @@ function outgoingDamageFactor(
   const attack = Math.max(0, finiteNumber(unit.attack))
   const defenseIgnored =
     clamp(traits.sum('ENEMY_DEFENCE_REDUCTION'), 0, 100) / 100
+
   return average(
     referenceStats.map((defense) =>
       attackDefenseFactor(attack, defense * (1 - defenseIgnored)),
@@ -121,6 +125,7 @@ function incomingDamageFactor(
   traits: CreatureCombatTraits,
 ): number {
   const defense = Math.max(0, finiteNumber(unit.defense))
+
   const reduction = (ranged: boolean): number =>
     clamp(
       traits.bonuses
@@ -136,6 +141,7 @@ function incomingDamageFactor(
       0,
       90,
     ) / 100
+
   return (
     average(
       referenceStats.map((attack) => attackDefenseFactor(attack, defense)),
@@ -145,6 +151,7 @@ function incomingDamageFactor(
 
 function stackHealth(unit: CombatUnit, count: number): number {
   const health = Math.max(1, finiteNumber(unit.health, 1))
+
   return Math.max(
     0,
     health * count -
@@ -177,6 +184,7 @@ export function scoreCreatureStack(
 ): StackScore {
   const count = Math.max(0, Math.floor(finiteNumber(unit?.count)))
   if (!unit?.name || !count) return emptyScore()
+
   const traits = creatureCombatTraits(unit)
   const totalDamage = stackDamage(unit, count)
   const totalHealth = stackHealth(unit, count)
@@ -218,8 +226,11 @@ export function scoreCreatureStack(
     .filter(([flag]) => traits.flags[flag])
     .map(([, tag]) => tag)
   if (attacksPerTurn > 1) tags.push('multiAttack')
+
   if (magicRoundDamage > 0) tags.push('attackSpell')
+
   const rank = finiteNumber(unit.experienceRank)
+
   return {
     total,
     unitPower: Math.round(total / count),

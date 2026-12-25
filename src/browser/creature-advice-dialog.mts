@@ -53,19 +53,24 @@ export function adviceTriggerMarkup({
 
 function verdictText({ verdict }: CreatureAdvice, french: boolean) {
   if (verdict === 'recommended') return french ? '✓ Conseillé' : '✓ Recommended'
+
   if (verdict === 'neutral') return french ? '≈ Mitigé' : '≈ Mixed'
+
   return french ? '✕ Déconseillé' : '✕ Not recommended'
 }
 
 function targetRole({ action }: CreatureAdvice, french: boolean) {
   if (action === 'merge') return french ? 'Votre pile' : 'Your stack'
+
   if (action === 'add') return french ? 'Votre plus faible' : 'Your weakest'
+
   return french ? 'À remplacer' : 'Replace'
 }
 
 function noteMarkup({ kind, text }: TeamNote) {
   const cautiousSymbol = kind === 'warn' ? '⚠' : '•'
   const symbol = kind === 'good' ? '✓' : cautiousSymbol
+
   return `<li class="exchange-advice-notes__item exchange-advice-notes__item--${kind}"><span aria-hidden="true">${symbol}</span><span>${escapeUI(text)}</span></li>`
 }
 
@@ -83,6 +88,7 @@ function tableMarkup(
    ${targetUnit ? `<td class="exchange-advice-table__val exchange-advice-table__val--target">${escapeUI(row.targetDisplay)}</td>` : ''}
   </tr>`,
   )
+
   return `<table class="exchange-advice-table">
     <thead>
      <tr>
@@ -102,6 +108,7 @@ function dialogMarkup({
   select,
 }: AdviceDialogOptions) {
   const notes = (advice.teamNotes || []).map(noteMarkup).join('')
+
   return `
   <header class="exchange-advice-dialog__header">
    <h1 id="exchange-advice-title" class="exchange-advice-dialog__title">${escapeUI(unit.name)} × ${unit.count}</h1>
@@ -129,17 +136,21 @@ function dialogMarkup({
 
 function dismissOutside(dialog: HTMLDialogElement) {
   let pressedOutside = false
+
   const outside = ({ clientX, clientY }: PointerEvent) => {
     const { left, right, top, bottom } = dialog.getBoundingClientRect()
+
     return (
       clientX < left || clientX > right || clientY < top || clientY > bottom
     )
   }
+
   dialog.addEventListener('pointerdown', (event) => {
     pressedOutside = outside(event)
   })
   dialog.addEventListener('pointerup', (event) => {
     if (pressedOutside && outside(event)) dialog.close()
+
     pressedOutside = false
   })
 }
@@ -155,6 +166,7 @@ export function openCreatureAdviceDialog(options: AdviceDialogOptions) {
   dialog.addEventListener('click', (event) => {
     const button = closestTarget(event, 'button')
     if (!button) return
+
     if (button.hasAttribute('data-advice-close')) dialog.close('close')
     else if (button.hasAttribute('data-advice-select') && select) {
       dialog.close('select')
@@ -167,5 +179,6 @@ export function openCreatureAdviceDialog(options: AdviceDialogOptions) {
   })
   container.append(dialog)
   dialog.showModal()
+
   return dialog
 }

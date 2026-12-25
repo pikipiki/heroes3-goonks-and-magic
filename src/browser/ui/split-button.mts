@@ -33,5 +33,6 @@ export function splitButtonMarkup({
         `<option value="${escapeUI(option.value ?? '')}" ${option.selected ? 'selected' : ''} ${option.disabled ? 'disabled' : ''}>${escapeUI(option.label ?? '')}</option>`,
     )
     .join('')
+
   return `<div class="${escapeUI(classes)}" data-ui-split-button data-menu-label="${escapeUI(menuLabel)}"><button type="button" class="primary" ${confirmAttributes} ${disabled ? 'disabled' : ''}>${confirmHtml}</button><select ${selectAttributes}>${optionMarkup}</select></div>`
 }

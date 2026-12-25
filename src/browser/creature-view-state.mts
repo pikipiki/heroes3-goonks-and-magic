@@ -122,6 +122,7 @@ export function viewSignature(
 ): string {
   const language = getLanguage()
   if (state.mode === 'fort') return JSON.stringify(['fort', language])
+
   if (state.mode === 'recruit')
     return JSON.stringify([
       'recruit',
@@ -132,6 +133,7 @@ export function viewSignature(
         choice?.upgradeRank,
       ]),
     ])
+
   return JSON.stringify([
     state.mode,
     unit?.id,

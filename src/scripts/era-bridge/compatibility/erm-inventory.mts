@@ -91,6 +91,7 @@ function listSections(tokens: readonly ErmToken[]): ErmSection[] {
       kind: 'initialization',
     })
   }
+
   for (const trigger of triggers) {
     sections.push({
       line: trigger.line,
@@ -99,6 +100,7 @@ function listSections(tokens: readonly ErmToken[]): ErmSection[] {
       kind: trigger.kind === '$' ? 'post-trigger' : 'trigger',
     })
   }
+
   return sections
 }
 
@@ -109,6 +111,7 @@ function collectCalls(commands: readonly ErmToken[]): readonly string[] {
     for (const [, ...groups] of masked.matchAll(/!!FU\(([^)]+)\)/g))
       names.push(...groups)
   }
+
   return [...new Set(names)].sort()
 }
 
@@ -130,6 +133,7 @@ function describeEvent(
       command.statement.slice(2).match(/^[A-Za-z]{2}/)?.[0] ?? '?'
     receivers[receiver] = (receivers[receiver] ?? 0) + 1
   }
+
   const blockText = own.map((token) => token.statement).join('\n')
   const maskedCode = own
     .map((token) => token.statement.replace(caretText, '<string>'))
@@ -138,11 +142,14 @@ function describeEvent(
   const platformDependencies: string[] = []
   if (/!!UN[^;]*:C/.test(maskedCode))
     platformDependencies.push('windows-memory')
+
   if (/!!SN[^;]*:[EK]/.test(maskedCode)) {
     platformDependencies.push('native-call-or-memory-copy')
   }
+
   const endLine =
     nextSection === undefined ? code.split('\n').length : nextSection.line - 1
+
   return {
     id: `erm:${file}:${trigger.kind}:${trigger.line}`,
     source: {
@@ -175,6 +182,7 @@ export function inventoryErm(
     describeEvent(code, file, tokens, section, sections[index + 1]),
   )
   const triggers = tokens.filter(opensSection)
+
   return {
     file,
     sha256: sha256(bytes),
@@ -209,12 +217,15 @@ export function bindEvents<Resolved>(
     if (!row || row.source.codeSha256 !== binding.codeSha256) {
       throw Error(`Stale source binding: ${binding.id}`)
     }
+
     if (!acceptedStatuses.includes(binding.status)) {
       throw Error(`Invalid coverage status: ${binding.id}`)
     }
+
     if (!binding.scope || !binding.implementation?.length) {
       throw Error(`Missing implementation scope: ${binding.id}`)
     }
+
     const implementation = binding.implementation.map(resolveFile)
     const evidence = (binding.evidence ?? []).map(resolveFile)
     if (
@@ -223,10 +234,12 @@ export function bindEvents<Resolved>(
     ) {
       throw Error(`Whole-event validation missing: ${binding.id}`)
     }
+
     row.bindings.push({ ...binding, implementation, evidence })
     if (binding.status === 'validated' || row.status === 'unassessed') {
       row.status = binding.status
     }
   }
+
   return rows
 }

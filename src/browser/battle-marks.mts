@@ -52,6 +52,7 @@ export function paintBattleMarks(
   paintMeleeTargets(ctx, guidance.meleeTargets, layout)
   paintActiveCreature(ctx, guidance, layout)
   if (!tracking.preview) paintBattleAction(ctx, tracking, layout)
+
   const helped = new Set([
     ...guidance.spellTargets,
     ...guidance.beneficialTargets,
@@ -72,6 +73,7 @@ function describedUnit(
       (unit) =>
         Math.hypot(unit.x - selected.x, unit.y - selected.y) < samePlace,
     )
+
   return (
     touched ||
     units.find((unit) => unit.stackId === state.activeStack) ||
@@ -87,6 +89,7 @@ function paintPreview(
 ) {
   const context = canvas.getContext('2d')
   if (!context) return
+
   context.clearRect(0, 0, side, side)
   const { atlas, cells } = battlePictures()
   if (unit) drawUnit(context, unit, atlas, cells, center, center, size)
@@ -101,6 +104,7 @@ export function paintBattlePreviews(
     '#battle-creature-detail',
   )
   if (detail) paintPreview(detail, describedUnit(state, selected), detailFrame)
+
   const previews = root.querySelectorAll<HTMLCanvasElement>(
     '[data-unit-preview]',
   )

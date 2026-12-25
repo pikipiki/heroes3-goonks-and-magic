@@ -36,14 +36,17 @@ export const showsPicker = ({ state, data, treeOpen }: DialogView) =>
 function createCanvas(width: number, height: number, className?: string) {
   const canvas = document.createElement('canvas')
   if (className) canvas.className = className
+
   canvas.width = width
   canvas.height = height
+
   return canvas
 }
 
 function createParagraph(text: string) {
   const paragraph = document.createElement('p')
   paragraph.textContent = text
+
   return paragraph
 }
 
@@ -52,6 +55,7 @@ function createButton(note: string, label: string) {
   button.type = 'button'
   button.dataset[note] = ''
   button.textContent = label
+
   return button
 }
 
@@ -67,10 +71,12 @@ function createChoice(
   )
   item.className = 'dialog-choice'
   if (item instanceof HTMLButtonElement) item.type = 'button'
+
   if (choice.selectable) {
     item.dataset['dialogChoice'] = String(index)
     item.setAttribute('aria-pressed', String(!!choice.selected))
   }
+
   if (inspectable) {
     item.dataset['dialogInfo'] = String(index)
     item.setAttribute('aria-controls', 'dialog-choice-description')
@@ -85,11 +91,13 @@ function createChoice(
         )
     item.setAttribute('aria-pressed', String(index === inspect))
   }
+
   const canvas = createCanvas(96, 96)
   canvas.setAttribute('aria-hidden', 'true')
   const label = document.createElement('strong')
   label.textContent = gameText(choice.label) || 'Reward'
   item.append(canvas, label)
+
   return { item, canvas }
 }
 
@@ -104,13 +112,16 @@ export function createChoices(view: DialogView, icons: CampaignIcon[]) {
         ? inspect
         : choices.findIndex((choice) => choice.selected)
     renderMarkup(list, commanderChoiceMarkup(choices, selected))
+
     return list
   }
+
   for (const [index, choice] of choices.entries()) {
     const { item, canvas } = createChoice(view, choice, index)
     list.append(item)
     icons.push({ canvas, rect: choice.rect })
   }
+
   return list
 }
 
@@ -129,6 +140,7 @@ export function createHeader({ state, data, treeOpen }: DialogView) {
     toggle.setAttribute('aria-pressed', String(treeOpen))
     header.append(toggle)
   }
+
   return header
 }
 
@@ -155,6 +167,7 @@ function createSummary(unit: DialogUnit) {
   )
   stats.style.display = 'contents'
   summary.append(preview, name, stats)
+
   return summary
 }
 
@@ -166,6 +179,7 @@ function createDescription(view: DialogView) {
     ? choices[inspect]
     : choices.find(({ selected }) => selected)
   if (!chosen?.description && !showsPicker(view)) return []
+
   const description = createParagraph(
     gameText(chosen?.description) ||
       localized(
@@ -176,13 +190,16 @@ function createDescription(view: DialogView) {
   description.className = 'dialog-choice-description'
   description.id = 'dialog-choice-description'
   description.setAttribute('aria-live', 'polite')
+
   return [description]
 }
 
 function createObjectPicture({ visitedObject, scriptDialog }: DialogData) {
   if (!visitedObject || scriptDialog?.kind === 'bitmap') return []
+
   const picture = createCanvas(192, 160, 'visited-object-art')
   picture.setAttribute('aria-label', visitedObject)
+
   return [picture]
 }
 
@@ -191,11 +208,13 @@ export function createCopy(view: DialogView) {
   const content = document.createElement('div')
   content.className = 'dialog-copy'
   if (data.unit) content.append(createSummary(data.unit))
+
   content.append(
     ...createObjectPicture(data),
     ...dialogLines(state, data).map(createParagraph),
     ...createDescription(view),
   )
+
   return content
 }
 
@@ -218,9 +237,11 @@ export function createActions(view: DialogView) {
   actions.append(confirm)
   if (commander && !treeOpen)
     actions.append(createButton('dialogClassic', 'Classic view'))
+
   const { scriptDialog } = data
   const canCancel = scriptDialog ? scriptDialog.canCancel : data.cancel
   if (canCancel && !commander)
     actions.append(createButton('dialogCancel', cancelLabel(state, data)))
+
   return actions
 }

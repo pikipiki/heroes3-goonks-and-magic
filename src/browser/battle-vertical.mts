@@ -79,17 +79,21 @@ function followSprites(
   now: number,
 ) {
   if (sprites === previousBounds) return
+
   const present = new Set(sprites.map((bounds) => bounds.stackId))
   for (const stackId of poses.keys())
     if (!present.has(stackId)) poses.delete(stackId)
+
   const duration = Math.max(25, Math.min(100, now - lastTime || 50))
   for (const bounds of sprites) {
     if (bounds.w <= 0 || bounds.h <= 0 || !ids.has(bounds.stackId)) continue
+
     const known = poses.get(bounds.stackId)
     const target = { x: bounds.renderX, y: bounds.renderY }
     const from = known ? positionOf(known, now) : target
     poses.set(bounds.stackId, { bounds, from, target, time: now, duration })
   }
+
   previousBounds = sprites
   lastTime = now
 }
@@ -101,12 +105,15 @@ function shownSprites(
   now: number,
 ): Sprite[] {
   const units = new Map((battleUnits || []).map((unit) => [unit.stackId, unit]))
+
   return [...poses.values()]
     .flatMap((pose) => {
       const { bounds } = pose
       const index = ids.get(bounds.stackId)
       if (index === undefined) return []
+
       const point = project(positionOf(pose, now))
+
       return [{ bounds, index, point, unit: units.get(bounds.stackId) }]
     })
     .sort((first, second) => first.point.y - second.point.y)
@@ -161,6 +168,7 @@ function paintSprite(
     size,
     size,
   )
+
   return {
     left: centerX - (bounds.w * scale) / 2,
     right: centerX + (bounds.w * scale) / 2,
@@ -181,9 +189,11 @@ function paintSprites(
     const { unit, point } = sprite
     const area = paintSprite(ctx, atlas, sprite, scale)
     if (!unit) continue
+
     areas.push({ unit, ...area })
     if (unit.stackId === activeStack) paintActiveStack(ctx, point, scale)
   }
+
   return areas
 }
 
@@ -224,6 +234,7 @@ export function paintVerticalBattle(
   tracking?: Parameters<typeof paintBattleAction>[1],
 ): VerticalGeometry | null {
   if (!planes?.ground || !atlas || !ids || !bounds?.length) return null
+
   const now = performance.now()
   followSprites(bounds, ids, now)
   const geometry = verticalBattleGeometry(width, height)
@@ -242,6 +253,7 @@ export function paintVerticalBattle(
   ctx.fillStyle = '#26351b'
   ctx.fillRect(0, 0, width, height)
   if (planes.background) paintBackdrop(ctx, planes.background, width, height)
+
   paintPlane(ctx, planes.ground, geometry)
   paintVerticalFortifications(
     ctx,
@@ -256,6 +268,7 @@ export function paintVerticalBattle(
   const sprites = shownSprites(state, ids, project, now)
   const units = paintSprites(ctx, atlas, sprites, state.activeStack, scale)
   if (planes.effects) paintPlane(ctx, planes.effects, geometry)
+
   paintBattleAction(ctx, tracking, field)
   const markers = paintTargetMarkers(ctx, guidance, geometry)
   paintSiegeTargets(ctx, state, project)
@@ -277,6 +290,7 @@ export function paintVerticalBattle(
     counters,
   })
   ctx.restore()
+
   return {
     ...geometry,
     units,

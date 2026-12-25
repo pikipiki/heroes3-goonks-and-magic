@@ -5,7 +5,9 @@ const stateEvent = 'goonk-state'
 export function watchState(receive: (state: EngineState) => void) {
   const listener = ({ detail }: WindowEventMap['goonk-state']) =>
     receive(detail)
+
   window.addEventListener(stateEvent, listener)
+
   return () => window.removeEventListener(stateEvent, listener)
 }
 

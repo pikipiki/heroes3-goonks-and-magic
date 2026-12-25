@@ -40,6 +40,7 @@ function createStatus({ texts, readOnly }: ArmyDockOptions): HTMLElement {
   status.className = 'army-selection'
   status.setAttribute('role', 'status')
   status.textContent = statusText(texts, readOnly)
+
   return status
 }
 
@@ -51,6 +52,7 @@ function createSplitToggle({ texts }: ArmyDockOptions) {
   input.type = 'checkbox'
   input.disabled = true
   label.append(element, texts.split)
+
   return { label, split: input }
 }
 
@@ -70,14 +72,17 @@ function createAmountField({ texts }: ArmyDockOptions) {
   input.setAttribute('aria-label', texts.amount)
   input.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return
+
     event.preventDefault()
     input.blur()
   })
+
   return { element, amount: input }
 }
 
 function createTroopActions(options: ArmyDockOptions): HTMLButtonElement[] {
   const { texts, readOnly, onManage, onInfo } = options
+
   const createAction = (label: string, run: TroopAction) => {
     const button = createUIElement('button')
     button.type = 'button'
@@ -87,11 +92,15 @@ function createTroopActions(options: ArmyDockOptions): HTMLButtonElement[] {
       const selection = options.selected()
       if (selection && !options.isPending()) run(selection.army, selection.slot)
     })
+
     return button
   }
+
   const actions: HTMLButtonElement[] = []
   if (!readOnly && onManage) actions.push(createAction(texts.manage, onManage))
+
   if (onInfo) actions.push(createAction(texts.details, onInfo))
+
   return actions
 }
 
@@ -113,6 +122,7 @@ function createOverflow(
     label: () => texts.troopActions,
   })
   menu.list.append(...[...actions].reverse())
+
   return { button, menu }
 }
 
@@ -128,6 +138,7 @@ export function createArmyDock(options: ArmyDockOptions): ArmyDock {
   const { element: amountElement, amount } = createAmountField(options)
   const actions = createTroopActions(options)
   if (!readOnly) tools.append(label, amountElement)
+
   const overflow = actions.length
     ? createOverflow(tools, actions, texts)
     : undefined
@@ -136,6 +147,7 @@ export function createArmyDock(options: ArmyDockOptions): ArmyDock {
     const selection = options.selected()
     amount.disabled = !split.checked || !selection || selection.unit.count < 2
   })
+
   return {
     element,
     status,
@@ -145,20 +157,24 @@ export function createArmyDock(options: ArmyDockOptions): ArmyDock {
       const count = selection ? selection.unit.count : 0
       split.disabled = count < 2
       if (split.disabled) split.checked = false
+
       amount.disabled = !split.checked
       amount.max = String(selection ? count - 1 : 1)
       amount.value = String(Math.max(1, Math.floor(count / 2)))
       for (const action of actions) action.disabled = !selection
+
       if (overflow) {
         overflow.button.disabled = !selection
         if (overflow.button.disabled) overflow.menu.close(false)
       }
+
       status.textContent = statusText(texts, readOnly, selection?.unit)
     },
     startMove() {
       split.disabled = true
       amount.disabled = true
       for (const action of actions) action.disabled = true
+
       status.textContent = texts.moving
     },
   }

@@ -24,5 +24,6 @@ export function createAccordion({
     `<details data-ui-accordion class="${escapeUI(className)}" ${open ? 'open' : ''}>${markup}</details>`,
   )
   if (host.parentElement !== parent) parent.append(host)
+
   return host.firstElementChild
 }

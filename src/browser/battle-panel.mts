@@ -63,6 +63,7 @@ function labelScene(scene: HTMLElement, label: string): void {
 
 function autoLabel(automatic: boolean, french: boolean): string {
   if (automatic) return french ? 'Arrêter l’autocombat' : 'Stop auto combat'
+
   return french ? 'Activer l’autocombat' : 'Start auto combat'
 }
 
@@ -94,6 +95,7 @@ function renderTeamActions(
 
 function inspectLabel(unit: ShownUnit | undefined, french: boolean): string {
   if (!unit?.name) return french ? 'Voir la fiche' : 'View details'
+
   return `${french ? 'Voir la fiche de ' : 'View details: '}${unit.name}`
 }
 
@@ -102,6 +104,7 @@ function statPill({ title, text }: UnitStat): HTMLElement {
   pill.className = 'battle-stat-pill'
   pill.title = title
   pill.textContent = text
+
   return pill
 }
 
@@ -109,12 +112,16 @@ function renderEffects(panel: HTMLElement, text: string): void {
   const line = panel.querySelector('.battle-spell-effects')
   if (!text) {
     line?.remove()
+
     return
   }
+
   if (line) {
     if (line.textContent !== text) line.textContent = text
+
     return
   }
+
   const added = document.createElement('p')
   added.className = 'battle-spell-effects'
   added.textContent = text
@@ -128,6 +135,7 @@ function describeSituation(
   { target }: ShownUnits,
 ): BattleSituation {
   const { state, effective, french, oneClick } = view
+
   return {
     state,
     french,
@@ -145,6 +153,7 @@ export function createBattlePanel(parts: BattlePanelParts): BattlePanel {
   const { panel, scene, stats } = parts
   let card = ''
   let shownStats = ''
+
   function followUnit(unit: ShownUnit | undefined, situation: BattleSituation) {
     const next = [
       unit?.stackId,
@@ -154,10 +163,12 @@ export function createBattlePanel(parts: BattlePanelParts): BattlePanel {
       situation.capabilities.tactics,
     ].join(':')
     if (card === next) return
+
     card = next
     panel.scrollTop = 0
     panel.scrollLeft = 0
   }
+
   function renderInspection(
     unit: ShownUnit | undefined,
     { state, french }: BattlePanelView,
@@ -173,13 +184,16 @@ export function createBattlePanel(parts: BattlePanelParts): BattlePanel {
     inspect.dataset.inspectStack = String(stack ?? unknownStack)
     inspect.setAttribute('aria-label', inspectLabel(unit, french))
   }
+
   function renderStats(values: readonly UnitStat[]) {
     parts.statsMount.toggle(values.length > 0)
     const next = JSON.stringify(values)
     if (!values.length || shownStats === next) return
+
     shownStats = next
     stats.replaceChildren(...values.map(statPill))
   }
+
   return {
     render(view) {
       const { state, french } = view

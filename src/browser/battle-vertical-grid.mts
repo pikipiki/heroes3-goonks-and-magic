@@ -22,6 +22,7 @@ export function traceCell(
     if (index) ctx.lineTo(point.x, point.y)
     else ctx.moveTo(point.x, point.y)
   }
+
   ctx.closePath()
 }
 
@@ -67,8 +68,10 @@ export function createVerticalGrid() {
       const page = ctx.canvas?.ownerDocument
       if (!page) {
         drawCells(ctx, cells, occupied, project)
+
         return
       }
+
       if (cells !== knownCells || units !== knownUnits) {
         signature = JSON.stringify([
           cells.map((cell) => [cell.hex, cell.x, cell.y, !!cell.reachable]),
@@ -77,6 +80,7 @@ export function createVerticalGrid() {
         knownCells = cells
         knownUnits = units
       }
+
       const density = ctx.getTransform()
       const pixelWidth = Math.max(1, Math.round(width * density.a))
       const pixelHeight = Math.max(1, Math.round(height * density.d))
@@ -84,13 +88,16 @@ export function createVerticalGrid() {
       if (!layer || layer.key !== key || layer.signature !== signature) {
         const canvas = layer?.canvas || page.createElement('canvas')
         if (canvas.width !== pixelWidth) canvas.width = pixelWidth
+
         if (canvas.height !== pixelHeight) canvas.height = pixelHeight
+
         const target = required(canvas.getContext('2d'), 'battle grid canvas')
         target.setTransform(density.a, 0, 0, density.d, 0, 0)
         target.clearRect(0, 0, width, height)
         drawCells(target, cells, occupied, project)
         layer = { canvas, key, signature }
       }
+
       ctx.drawImage(layer.canvas, 0, 0, width, height)
     },
   }

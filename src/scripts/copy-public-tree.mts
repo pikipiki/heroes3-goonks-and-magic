@@ -9,6 +9,7 @@ export function copyPublicTree(source: string, destination: string) {
       ?.isSymbolicLink()
   )
     filesystem.unlinkSync(destination)
+
   if (sourceStat.isDirectory()) {
     filesystem.mkdirSync(destination, { recursive: true })
     for (const name of filesystem.readdirSync(source))

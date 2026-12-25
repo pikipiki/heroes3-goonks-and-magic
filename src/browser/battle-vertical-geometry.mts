@@ -30,6 +30,7 @@ export function verticalBattleGeometry(
   const centeredTop = (height - 800 * scale) / 2
   const spare = height - 8 - (centeredTop + (800 - 58) * scale + 22)
   const top = centeredTop + Math.max(0, Math.min(32, spare))
+
   return {
     scale,
     left,
@@ -52,6 +53,7 @@ export function animatedBattlePosition(
   duration = 50,
 ): BattlePoint {
   const progress = Math.max(0, Math.min(1, elapsed / duration))
+
   return {
     x: previous.x + (next.x - previous.x) * progress,
     y: previous.y + (next.y - previous.y) * progress,
@@ -71,6 +73,7 @@ export function pickVerticalUnit(
     .filter((item) => item.distance <= item.r)
     .sort((first, second) => first.distance - second.distance)
   if (marker) return marker.unit
+
   return units.findLast(
     (area) =>
       point.x >= area.left &&

@@ -1821,3 +1821,9 @@ Franky a relu la pull request 9. Ses remarques sont appliquées et deviennent de
 Validations locales : 72 captures sur 72 identiques sous Chromium et WebKit, types, 983 tests Node réussis. Vitest : 3 052 réussis et les deux échecs déjà connus sur ce Mac, avant l’ajout de deux tests, puis 189 tests liés réussis avec eux.
 
 Prochaine action : contrôle complet des règles et de la pull request 9, puis fusion dans cet ordre. Le menu d’accueil attend cette fusion.
+
+## Lignes vides dans l’ancien TypeScript, 25 décembre
+
+La correction automatique de la règle ajoute seulement des lignes vides. Aucun fichier `.mjs` produit ne change. Le nombre d’écarts de référence baisse d’autant.
+
+- outils, moteur et modules de A à D : 152 fichiers.

@@ -35,6 +35,7 @@ const inspectionFields = [
 function createBox(tag: 'div' | 'section' | 'aside', name: string) {
   const box = createUIElement(tag)
   box.classList.add(name)
+
   return box
 }
 
@@ -48,18 +49,22 @@ function stackCount({
 }: CreatureViewState) {
   const count = creatureUnit?.count
   if (mode !== 'creature' || count === undefined || !(count > 0)) return ''
+
   if (creatureUpgrades?.length) return ''
+
   return ` <span class="creature-stack-count">× ${count}</span>`
 }
 
 export function headerMarkup(state: CreatureViewState, unit: ShownUnit) {
   if (state.mode === 'fort')
     return `<header class="creature-view-head"><h2>${speak('Salle de recrutement', 'Recruitment hall')}</h2><button class="primary" data-recruit-all>${speak('Tout recruter', 'Recruit all')}</button></header><footer class="hall-return-dock"><button class="back-button" data-presentation-close data-ui-dock-exit>${speak('Retour', 'Back')}</button></footer>`
+
   const name = escapeUI(unit?.name || speak('Créature', 'Creature'))
   const back =
     state.mode === 'creature'
       ? '<button class="primary" data-presentation-close aria-label="Back to previous screen">← Back</button>'
       : ''
+
   return `<header class="creature-view-head"><h2>${name}${stackCount(state)}</h2>${back}</header>`
 }
 
@@ -79,12 +84,14 @@ export function createFeatured(
 ) {
   const featured = createBox('div', 'featured-creature')
   if (isInspection) featured.classList.add('creature-inspection')
+
   const variant =
     isInspection && !hasTabs ? ' creature-details--description-only' : ''
   renderMarkup(
     featured,
     `<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${escapeUI(unit?.name)}"></canvas></div><div class="creature-details${variant}">${details}</div>`,
   )
+
   return featured
 }
 
@@ -106,6 +113,7 @@ function orderedChoices(state: CreatureViewState, unit: ShownUnit) {
         Number(first.creature.upgradeRank) -
         Number(second.creature.upgradeRank),
     )
+
   return choices
 }
 
@@ -114,6 +122,7 @@ function choiceMarkup({ creature, index }: Choice, unit: ShownUnit) {
   const rank = upgradeRank
     ? `<small class="variant-rank">${rankNames[upgradeRank] || upgradeRank}</small>`
     : ''
+
   return `<button data-variant="${index}" aria-pressed="${creature.id === unit?.id}">${creaturePortrait(creature)}<span class="variant-name">${escapeUI(creature.name)}</span>${rank}</button>`
 }
 
@@ -131,6 +140,7 @@ function createVariants(choices: readonly Choice[], unit: ShownUnit) {
     variants,
     choices.map((choice) => choiceMarkup(choice, unit)).join(''),
   )
+
   return variants
 }
 
@@ -146,6 +156,7 @@ export function arrangePurchase(
   const visual = createBox('div', 'recruit-visual')
   visual.append(partOf(panel, '.creature-stage'))
   if (choices.length > 1) visual.append(createVariants(choices, unit))
+
   const controls = createBox('section', 'recruit-controls')
   amount.prepend(partOf(panel, '.recruit-economy'))
   controls.append(amount)
@@ -169,11 +180,13 @@ export function createUpgrades(
   panel.setAttribute('aria-label', 'Creature upgrades')
   const options = upgrades.map((upgrade) => {
     const name = escapeUI(upgrade.name)
+
     return `<article class="creature-upgrade"><div class="upgrade-creature">${creaturePortrait(upgrade)}<strong>${name} × ${unit?.count ?? 1}</strong></div><div class="upgrade-price"><span>Total cost</span>${creaturePrices(upgrade, 1, resourceTypes)}</div><button data-upgrade="${upgrade.id}" aria-label="Upgrade to ${name}" ${upgrade.affordable ? '' : 'disabled'}>${upgrade.affordable ? 'Upgrade' : 'Not enough resources'}</button></article>`
   })
   renderMarkup(
     panel,
     `<h3>Upgrade this stack</h3><div class="upgrade-options" style="--upgrade-count:${upgrades.length}">${options.join('')}</div>`,
   )
+
   return panel
 }

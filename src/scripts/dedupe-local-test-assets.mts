@@ -61,6 +61,7 @@ const digest = (file: string): string => {
   } finally {
     filesystem.closeSync(descriptor)
   }
+
   return hash.digest('hex')
 }
 
@@ -85,6 +86,7 @@ const collectSiteFiles = (
 ): string[] => {
   const shell: string[] = []
   if (!includeSiteFiles) return shell
+
   const web = path.join(snapshot, 'web')
   for (const item of filesystem.readdirSync(snapshot, {
     withFileTypes: true,
@@ -100,17 +102,20 @@ const collectSiteFiles = (
     )
       shell.push(path.join(snapshot, item.name))
   }
+
   if (filesystem.existsSync(web) && filesystem.lstatSync(web).isDirectory()) {
     for (const file of walk(web)) {
       if (/\.(?:mjs|js|css|html|webp|png|bmp|svg|webmanifest)$/.test(file))
         shell.push(file)
     }
   }
+
   return shell
 }
 
 function contentAddress(assets: string, file: string): RegExpExecArray | null {
   const name = path.relative(assets, file).split(path.sep).join('/')
+
   return (
     /^(?:base|packs)\/([a-f0-9]{64})\.bin$/.exec(name) ||
     /^data\/([a-f0-9]{64})\/(?:Data|Maps|Mp3|Mods)\/.+/.exec(name)
@@ -125,7 +130,9 @@ function hashOf(
 ): string {
   const verified = verifiedInodes.get(inodeKey)
   if (verified && unchanged(verified.stat, before)) return verified.hash
+
   report.hashedFiles++
+
   return digest(file)
 }
 
@@ -158,6 +165,7 @@ function shareFile(
     filesystem.linkSync(source.path, temp)
     if (!unchanged(after, filesystem.lstatSync(file)))
       throw Error('Asset changed before replacement: ' + file)
+
     filesystem.renameSync(temp, file)
     verifiedInodes.set([source.dev, source.ino].join(':'), {
       stat: filesystem.lstatSync(file),
@@ -177,20 +185,24 @@ function processFile(
   const { report, canonical, verifiedInodes } = state
   const before = filesystem.lstatSync(file)
   if (!before.isFile()) return
+
   const inodeKey = [before.dev, before.ino].join(':')
   const actualHash = hashOf(file, before, inodeKey, state)
   checkNames(file, actualHash, address)
   const after = filesystem.lstatSync(file)
   if (!unchanged(before, after))
     throw Error('Asset changed during verification: ' + file)
+
   verifiedInodes.set(inodeKey, { stat: after, hash: actualHash })
   report.checkedFiles++
   const key = [before.dev, before.mode, before.size, actualHash].join(':')
   const first = canonical.get(key)
   if (!first) {
     canonical.set(key, { file, stat: after })
+
     return
   }
+
   const { dev, ino, mode, size, mtimeMs, ctimeMs } = filesystem.lstatSync(
     first.file,
   )
@@ -201,13 +213,17 @@ function processFile(
     mtimeMs !== first.stat.mtimeMs
   )
     throw Error('Canonical asset changed: ' + first.file)
+
   if (ino === after.ino) {
     report.alreadyShared++
+
     return
   }
+
   report.duplicateFiles++
   report.duplicateBytes += before.size
   if (!report.apply) return
+
   const source = { path: first.file, dev, ino, mode, size, mtimeMs, ctimeMs }
   shareFile(file, source, after, actualHash, state)
 }
@@ -232,6 +248,7 @@ export function dedupeLocalTestAssets(
   const resolvedRoot = path.resolve(root)
   if (filesystem.lstatSync(resolvedRoot).isSymbolicLink())
     throw Error('Snapshot root must be a real directory')
+
   const state: DedupeState = {
     report: {
       apply,
@@ -251,12 +268,14 @@ export function dedupeLocalTestAssets(
   entries.sort((first, second) => first.name.localeCompare(second.name))
   for (const entry of entries) {
     if (!entry.isDirectory() || !/^release\d+[a-z]?$/.test(entry.name)) continue
+
     const assets = path.join(resolvedRoot, entry.name, 'assets')
     if (
       !filesystem.existsSync(assets) ||
       filesystem.lstatSync(assets).isSymbolicLink()
     )
       continue
+
     state.report.snapshots++
     const snapshot = path.dirname(assets)
     const shell = collectSiteFiles(snapshot, includeSiteFiles)
@@ -265,8 +284,10 @@ export function dedupeLocalTestAssets(
       const address = contentAddress(assets, file)
       if (address || shellSet.has(file)) processFile(file, address, state)
     }
+
     onProgress({ ...state.report })
   }
+
   return state.report
 }
 
@@ -276,6 +297,7 @@ function runDedupe(args: readonly string[]): void {
     throw Error(
       'Usage: node scripts/dedupe-local-test-assets.mjs --root=work/campaign-validation217 [--include-site-files] [--apply] [--report=/tmp/report.json]',
     )
+
   const report = dedupeLocalTestAssets(rootPath, {
     apply: args.includes('--apply'),
     includeSiteFiles: args.includes('--include-site-files'),
@@ -284,6 +306,7 @@ function runDedupe(args: readonly string[]): void {
   const output = args.find((entry) => entry.startsWith('--report='))?.slice(9)
   if (output)
     filesystem.writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
+
   console.log(JSON.stringify(report))
 }
 

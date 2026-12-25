@@ -12,17 +12,20 @@ function fail(message: string): never {
 function readWord(bytes: Buffer, place: number): number {
   if (!Number.isInteger(place) || place < 0 || place + 4 > bytes.length)
     fail('32-bit read outside file')
+
   return bytes.readUInt32LE(place)
 }
 
 function readHalf(bytes: Buffer, place: number): number {
   if (place < 0 || place + 2 > bytes.length) fail('16-bit read outside file')
+
   return bytes.readUInt16LE(place)
 }
 
 function readByte(bytes: Buffer, place: number): number {
   const value = bytes[place]
   if (value === undefined) fail('byte outside file')
+
   return value
 }
 
@@ -36,11 +39,14 @@ function readDirectory(bytes: Buffer): FrameEntry[] {
   const entries: FrameEntry[] = []
   const groups = readWord(bytes, 12)
   if (groups > 1024) fail('too many groups')
+
   for (let group = 0; group < groups; group++) {
     const count = readWord(bytes, place + 4)
     if (count > 100000) fail('too many frames')
+
     place += 16
     if (place + 13 * count > bytes.length) fail('frame names outside file')
+
     const names: string[] = []
     for (let frame = 0; frame < count; frame++) {
       names.push(
@@ -50,11 +56,14 @@ function readDirectory(bytes: Buffer): FrameEntry[] {
           .replace(/\0.*$/, ''),
       )
     }
+
     place += 13 * count
     for (const [frame, name] of names.entries())
       entries.push({ name, offset: readWord(bytes, place + frame * 4) })
+
     place += count * 4
   }
+
   return entries
 }
 
@@ -92,6 +101,7 @@ function readHeader(
     height > 4096
   )
     fail('invalid dimensions or format')
+
   if (
     !legacyPortrait &&
     (left < 0 ||
@@ -100,6 +110,7 @@ function readHeader(
       height + top > fullHeight)
   )
     fail('frame outside canvas')
+
   return { format, fullWidth, fullHeight, width, height, left, top, base }
 }
 
@@ -107,15 +118,19 @@ function drawPixels(bytes: Buffer, header: FrameHeader, indices: Buffer): void {
   const { format, fullWidth, fullHeight, width, height, left, top, base } =
     header
   let cursor = base
+
   const put = (column: number, row: number, color: number): void => {
     const xpos = column + left
     const ypos = row + top
     if (xpos >= 0 && ypos >= 0 && xpos < fullWidth && ypos < fullHeight)
       indices[ypos * fullWidth + xpos] = color
   }
+
   for (let row = 0; row < height; row++) {
     if (format === 1) cursor = base + readWord(bytes, base + row * 4)
+
     if (format === 2 && row === 0) cursor = base + readHalf(bytes, base)
+
     let column = 0
     while (column < width) {
       if (format === 3 && column % 32 === 0)
@@ -125,10 +140,12 @@ function drawPixels(bytes: Buffer, header: FrameHeader, indices: Buffer): void {
             bytes,
             base + 2 * (row * Math.ceil(width / 32) + Math.floor(column / 32)),
           )
+
       if (format === 0) {
         put(column++, row, readByte(bytes, cursor++))
         continue
       }
+
       const codeByte = readByte(bytes, cursor++)
       const code = format === 1 ? codeByte : codeByte >> 5
       const count =
@@ -139,6 +156,7 @@ function drawPixels(bytes: Buffer, header: FrameHeader, indices: Buffer): void {
           Math.floor(column / 32) !== Math.floor((column + count - 1) / 32))
       )
         fail('run exceeds row/chunk')
+
       for (let step = 0; step < count; step++)
         put(
           column++,
@@ -183,6 +201,7 @@ function colorPixels(
   const rgba = Buffer.alloc(fullWidth * fullHeight * 4)
   for (const [position, color] of indices.entries()) {
     if (!color) continue
+
     const painted = bytes.subarray(16 + color * 3, 19 + color * 3)
     const reserved = legacyPortrait ? undefined : reservedColors[color]
     const opacity = position * 4 + 3
@@ -190,10 +209,12 @@ function colorPixels(
       rgba[opacity] = reserved.alpha
       continue
     }
+
     painted.copy(rgba, position * 4)
     rgba[opacity] =
       legacyPortrait && color < 8 ? Math.round((color / 8) * 255) : 255
   }
+
   return rgba
 }
 
@@ -209,19 +230,23 @@ export function readDefFrame(
     index < 0
   )
     fail('expected buffer and frame index')
+
   const entry = readDirectory(bytes)[index]
   if (entry === undefined) fail('missing frame ' + index)
+
   const { name, offset } = entry
   const header = readHeader(bytes, offset, legacyPortrait)
   const indices = Buffer.alloc(header.fullWidth * header.fullHeight)
   drawPixels(bytes, header, indices)
   const rgba = colorPixels(bytes, header, indices, legacyPortrait)
+
   return { width: header.fullWidth, height: header.fullHeight, rgba, name }
 }
 
 export function readCreaturePortrait(bytes: unknown, eraId: unknown): DefFrame {
   if (typeof eraId !== 'number' || !Number.isSafeInteger(eraId) || eraId < 0)
     throw new TypeError('Nonnegative ERA creature ID required')
+
   const image = readDefFrame(bytes, eraId + 2)
   if (
     eraId >= 197 &&
@@ -230,5 +255,6 @@ export function readCreaturePortrait(bytes: unknown, eraId: unknown): DefFrame {
     throw new Error(
       'Portrait name does not match ERA creature ' + eraId + ': ' + image.name,
     )
+
   return image
 }

@@ -45,6 +45,7 @@ const speedWindow = 1500
 function createSpeedometer(start: number) {
   let first: Sample = { time: start, loaded: 0 }
   const later: Sample[] = []
+
   return (time: number, loaded: number) => {
     later.push({ time, loaded })
     let [oldest] = later
@@ -53,6 +54,7 @@ function createSpeedometer(start: number) {
       later.shift()
       oldest = later[0]
     }
+
     return (loaded - first.loaded) / Math.max(0.1, (time - first.time) / 1000)
   }
 }
@@ -111,6 +113,7 @@ export function createAssetProgress(
       phase,
     })
   }
+
   function complete(file: SizedFile) {
     counts.completed++
     counts.completedBytes += file.size
@@ -133,6 +136,7 @@ export function createAssetProgress(
       }
       active.set(file.path, item)
       emit()
+
       return item
     },
     enter(item: AssetItem, state: AssetState) {

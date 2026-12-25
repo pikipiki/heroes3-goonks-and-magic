@@ -79,6 +79,7 @@ function addIcon(icons: CampaignIcon[], rect: DialogRect | undefined) {
   canvas.width = iconSize
   canvas.height = iconSize
   icons.push({ canvas, rect })
+
   return canvas
 }
 
@@ -101,6 +102,7 @@ function createTextField({ draft, saveDraft }: FormContext, caption: string) {
     saveDraft()
   })
   label.append(title, element)
+
   return label
 }
 
@@ -115,6 +117,7 @@ function createPictures({ model, icons }: FormContext) {
   pictures.className = 'campaign-dialog-pictures'
   for (const [index, picture] of (model.pictures || []).entries()) {
     if (!picture.rect || !isLoosePicture(model, index)) continue
+
     const frame = document.createElement('figure')
     const original = campaignMediaPicture(picture)
     if (original) frame.append(original)
@@ -123,8 +126,10 @@ function createPictures({ model, icons }: FormContext) {
       canvas.setAttribute('aria-label', picture.hint || picture.label || '')
       frame.append(canvas)
     }
+
     pictures.append(frame)
   }
+
   return pictures
 }
 
@@ -138,6 +143,7 @@ function createChoiceText(choice: CampaignChoice) {
     hint.textContent = plainGameText(choice.hint)
     copy.append(hint)
   }
+
   return copy
 }
 
@@ -166,8 +172,10 @@ function createChoiceField(
     if (!multiple) draft.selection = value
     else if (input.checked) draft.selection |= value
     else draft.selection &= ~value
+
     saveDraft()
   })
+
   return element
 }
 
@@ -191,8 +199,10 @@ function createChoices(
       canvas.setAttribute('aria-hidden', 'true')
       label.append(canvas)
     }
+
     fieldset.append(label)
   }
+
   return fieldset
 }
 
@@ -217,8 +227,11 @@ export function renderCampaignDialogForm(
     confirm()
   })
   if (model.inputLabel) form.append(createTextField(context, model.inputLabel))
+
   const pictures = createPictures(context)
   if (pictures.childElementCount) form.append(pictures)
+
   if (model.choices?.length) form.append(createChoices(context, model.choices))
+
   return form
 }

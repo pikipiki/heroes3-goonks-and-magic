@@ -71,14 +71,19 @@ function pressControl(
   const { root, command, hall } = session
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
+
   const { typeInfo, upgrade, variant, presentationClose } = button.dataset
   if (button.hasAttribute('data-recruit-all'))
     root.dispatchEvent(new CustomEvent('goonk-recruit-all'))
+
   if (typeInfo !== undefined) {
     if (session.state.mode === 'fort') hall.rememberScroll()
+
     creatureOrders.inspect(command, Number(typeInfo))
   }
+
   if (upgrade !== undefined) requestUpgrade(session, button)
+
   if (variant !== undefined) {
     const preview = session.state.previewUnits?.[Number(variant)]?.preview
     if (preview) {
@@ -86,6 +91,7 @@ function pressControl(
       pointer({ x: left + width / 2, y: top + height / 2 }, 1)
     }
   }
+
   if (presentationClose !== undefined)
     (session.state.mode === 'recruit'
       ? recruitmentOrders
@@ -110,6 +116,7 @@ function updatePurchase(session: ViewSession, unit: ShownUnit) {
   const { navigation, panel, canvases, state } = session
   navigation.classList.add('ui-recruit-actions')
   if (navigation.parentElement !== panel) panel.append(navigation)
+
   useScreenComponents(panel)
   refreshPurchase(panel, canvases[0], state, unit)
 }
@@ -123,19 +130,24 @@ function updateView(session: ViewSession, next: CreatureViewState) {
     navigation.classList.remove('ui-recruit-actions')
     root.append(navigation)
   }
+
   mount.toggle(isActive)
   root.dataset['creatureView'] = isActive ? mode : ''
   panel.classList.toggle('recruitment-view', mode === 'recruit')
   useCreatureOverview(panel, { mode })
   if (!isActive) {
     closeView(session)
+
     return
   }
+
   const unit = shownUnit(next)
   const signature = viewSignature(next, unit)
   resetSelection(session, unit)
   if (signature !== session.signature) renderView(session, unit, signature)
+
   if (mode === 'recruit') updatePurchase(session, unit)
+
   session.syncAdvice(next, unit)
   if (mode === 'fort') updateHall(session)
   else refreshPrice(panel, next, unit)
@@ -144,7 +156,9 @@ function updateView(session: ViewSession, next: CreatureViewState) {
 function paintView(session: ViewSession, source: PreviewSource) {
   const { mount, panel, state, canvases, iconsDirty, reducedMotion } = session
   if (!mount.mounted) return false
+
   if (document.hidden) return true
+
   const isFort = state.mode === 'fort'
   const frame = {
     source,
@@ -161,7 +175,9 @@ function paintView(session: ViewSession, source: PreviewSource) {
   let isComplete = true
   for (const canvas of canvases)
     isComplete = paintPreview(canvas, frame) && isComplete
+
   if (isFort && isComplete) session.iconsDirty = false
+
   return true
 }
 
@@ -211,16 +227,20 @@ export function createCreaturePresentation(
   panel.setAttribute('aria-label', 'Creature overview')
   const session = createSession(options, panel)
   detachUIPanel(session.amount, root)
+
   const markIcons = () => {
     session.iconsDirty = true
   }
+
   panel.addEventListener('scroll', markIcons, passive)
   window.addEventListener('resize', markIcons, { passive: true })
   for (const name of ['pointerup', 'click', 'focusin'])
     panel.addEventListener(name, markIcons, passive)
+
   panel.addEventListener('click', (event) =>
     pressControl(session, pointer, event),
   )
+
   return {
     focusHallUnit: session.hall.focusUnit,
     update: (next) => updateView(session, next),

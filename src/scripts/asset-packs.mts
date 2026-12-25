@@ -40,6 +40,7 @@ export function deduplicateAssetURLs(files: AssetFile[]): {
   for (const file of files) {
     const key = contentKey(file)
     if (!key || !file.url) continue
+
     const first = seen.get(key)
     if (first) {
       file.url = first.url
@@ -47,6 +48,7 @@ export function deduplicateAssetURLs(files: AssetFile[]): {
       bytesShared += file.size
     } else seen.set(key, file)
   }
+
   return { filesShared, bytesShared }
 }
 
@@ -63,8 +65,10 @@ export function packSmallAssets(
   let group: AssetFile[] = []
   let size = 0
   let packs = 0
+
   const flush = (): void => {
     if (!group.length) return
+
     const seen = new Map<string, { offset: number }>()
     const members: [AssetFile, number][] = []
     const parts: Uint8Array[] = []
@@ -76,11 +80,14 @@ export function packSmallAssets(
         members.push([file, first.offset])
         continue
       }
+
       if (key) seen.set(key, { offset })
+
       parts.push(readFile(file))
       members.push([file, offset])
       offset += file.size
     }
+
     const bytes = Buffer.concat(parts)
     const hash = crypto.createHash('sha256').update(bytes).digest('hex')
     const url = './assets/packs/' + hash + '.bin'
@@ -96,10 +103,12 @@ export function packSmallAssets(
           packSize: bytes.length,
         },
       ]
+
     group = []
     size = 0
     packs++
   }
+
   for (const file of files) {
     if (
       !include(file) ||
@@ -108,10 +117,14 @@ export function packSmallAssets(
       file.chunks.length !== 1
     )
       continue
+
     if (size + file.size > maxSize) flush()
+
     group.push(file)
     size += file.size
   }
+
   flush()
+
   return packs
 }

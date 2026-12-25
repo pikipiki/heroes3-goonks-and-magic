@@ -67,6 +67,7 @@ export function muiOnlyViolations(
     .filter((file) => muiFilePattern.test(file))
     .filter((file) => {
       const source = read(file)
+
       return nativeMarkupPattern.test(source)
     })
 }
@@ -97,7 +98,9 @@ export function violations(
 ): string[] {
   return files.filter((file) => {
     if (!isUiModule(file)) return false
+
     const source = read(file)
+
     return requiresUiLibrary(file, source) && !importsUiLibrary(source)
   })
 }
@@ -109,6 +112,7 @@ function runCheck(staged: boolean): void {
   const files = execFileSync('git', args, { encoding: 'utf8' })
     .split('\0')
     .filter(Boolean)
+
   const read: ReadSource = (file: string) =>
     staged
       ? execFileSync('git', ['show', ':' + file], {
@@ -116,6 +120,7 @@ function runCheck(staged: boolean): void {
           maxBuffer: 32 * 1024 * 1024,
         })
       : filesystem.readFileSync(file, 'utf8')
+
   const broken = [
     ...violations(files, read),
     ...muiOnlyViolations(files, read),
@@ -129,6 +134,7 @@ function runCheck(staged: boolean): void {
     )
     process.exitCode = 1
   }
+
   if (importantBroken.length) {
     console.error(
       'CSS : !important est interdit. Gère la priorité via les @layer et la spécificité :\n' +
@@ -136,6 +142,7 @@ function runCheck(staged: boolean): void {
     )
     process.exitCode = 1
   }
+
   if (
     !broken.length &&
     !importantBroken.length &&

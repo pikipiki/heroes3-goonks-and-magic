@@ -43,6 +43,7 @@ export function setDefaultBattleView(
 ): BattleView {
   const view = value === 'vertical' ? 'vertical' : 'classic'
   store(viewKey, view, storage)
+
   return view
 }
 
@@ -61,6 +62,7 @@ export function setBattleOneClick(
   movementFallback = !!value
   store(movementKey, String(movementFallback), storage)
   globalThis.dispatchEvent?.(new Event('goonk-battle-click-preference'))
+
   return movementFallback
 }
 
@@ -78,6 +80,7 @@ export function setSpellOneClick(
 ): boolean {
   spellFallback = !!value
   store(spellKey, String(spellFallback), storage)
+
   return spellFallback
 }
 
@@ -86,6 +89,7 @@ export function battleLossEstimates(
 ): boolean {
   try {
     const target = available(storage)
+
     return target ? target.getItem(lossesKey) !== 'false' : lossesFallback
   } catch {
     return lossesFallback
@@ -99,5 +103,6 @@ export function setBattleLossEstimates(
   lossesFallback = !!value
   store(lossesKey, String(lossesFallback), storage)
   globalThis.dispatchEvent?.(new Event('goonk-battle-loss-preference'))
+
   return lossesFallback
 }

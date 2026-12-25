@@ -81,6 +81,7 @@ function createTag(owner: Document, name: string, text: string): HTMLElement {
   tag.className = `battle-view-tag ${name}`
   tag.setAttribute('aria-hidden', 'true')
   tag.textContent = text
+
   return tag
 }
 
@@ -104,6 +105,7 @@ function createProjection(scene: HTMLElement): Projection {
   description.className = 'battle-detail-description'
   scene.before(strategic, closeTag, description)
   const ctx = canvas.getContext('2d')
+
   return { strategic, canvas, closeTag, description, ctx }
 }
 
@@ -114,11 +116,13 @@ function bindProjection(
   const created = createProjection(scene)
   const unbind = bindProjectionInput(created.canvas, input)
   scene.setAttribute('aria-describedby', created.description.id)
+
   return { ...created, unbind }
 }
 
 function overviewLayout(width: number, height: number): FittedLayout {
   const scale = Math.min(width / 800, height / 555)
+
   return {
     x: 0,
     y: 0,
@@ -159,11 +163,13 @@ function paintOverview(
   paintMeleeTargets(ctx, guidance.meleeTargets, layout)
   paintActiveCreature(ctx, guidance, layout)
   if (!view?.preview) paintBattleAction(ctx, view, layout)
+
   const friendly = guidance.beneficialTargets ?? []
   const legal = new Set([...guidance.spellTargets, ...friendly])
   paintSpellTargets(ctx, [...legal], layout)
   paintSpellTargets(ctx, guidance.invalidSpellTargets, layout, true)
   if (selected) paintSelectedTile(ctx, selected, layout, state, isMove)
+
   paintEnemyLosses(ctx, state, layout)
 }
 
@@ -184,6 +190,7 @@ function portraitSplit(root: HTMLElement) {
   const available = clientHeight || globalThis.window?.innerHeight || 700
   const height = playArea?.clientHeight || Math.max(0, available - 240)
   const split = portraitBattleSplit(clientWidth || 390, height)
+
   return clientWidth <= clientHeight ? split : null
 }
 
@@ -229,14 +236,18 @@ export function createBattleDualView({
     const shown =
       getState().mode === 'battle' && view === 'whole' ? split : null
     if (shown) reserveOverview(root, shown.overview)
+
     if (root.dataset.battleDualMode) delete root.dataset.battleDualMode
+
     const mode = shown ? 'dual' : 'native'
     if (root.dataset.battleLayout !== mode) root.dataset.battleLayout = mode
+
     if (shown) projection ??= bindProjection(scene, input)
     else if (projection) {
       unmount(projection)
       projection = undefined
     }
+
     return projection
   }
 
@@ -249,12 +260,15 @@ export function createBattleDualView({
   ) => {
     const shown = show()
     if (!shown) return
+
     const { canvas, description } = shown
     const text =
       view?.label || 'Vue rapprochée · Choisissez une case ou une cible'
     if (description.textContent !== text) description.textContent = text
+
     const { clientWidth, clientHeight } = canvas
     if (!clientWidth || !clientHeight) return
+
     const density = Math.min(devicePixelRatio || 1, 2)
     const pixels = surfaceSize.fit(canvas, clientWidth, clientHeight, density)
     const ctx = required(shown.ctx, 'battle drawing surface')

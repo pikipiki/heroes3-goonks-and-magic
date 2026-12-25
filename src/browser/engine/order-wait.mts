@@ -25,14 +25,18 @@ export function createOrderWait<Details extends object, State>({
   clock = () => Date.now(),
 }: OrderWaitOptions<Details, State>): OrderWait<Details, State> {
   let pending: SentOrder<Details> | null = null
+
   function outcomeOf(
     state: State,
     order: SentOrder<Details>,
   ): OrderOutcome | null {
     if (isAbandoned(state, order)) return 'abandoned'
+
     if (clock() - order.started > lifetime) return 'expired'
+
     return isObserved(state, order) ? 'observed' : null
   }
+
   return {
     get pending() {
       return pending
@@ -45,10 +49,13 @@ export function createOrderWait<Details extends object, State>({
     },
     settle(state) {
       if (!pending) return null
+
       const order = pending
       const outcome = outcomeOf(state, order)
       if (!outcome) return null
+
       pending = null
+
       return { outcome, order }
     },
   }

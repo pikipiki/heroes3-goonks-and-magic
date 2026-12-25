@@ -39,6 +39,7 @@ const twoFrames = () =>
 
 const engineProgressText = () => {
   const download = globalThis.goonkEngineProgress
+
   return download
     ? `${formatBytes(download.loaded)} / ${formatBytes(download.total)} · Engine data`
     : 'Downloading and compiling the engine…'
@@ -87,8 +88,10 @@ function showFailure(status: Element, error: unknown) {
 function createStage(status: Element) {
   const partOf = <Kind extends Element>(selector: string) =>
     required(status.querySelector<Kind>(selector), `boot ${selector}`)
+
   let bar: HTMLProgressElement | null = null
   let detail: Element | null = null
+
   return {
     get determinate() {
       return bar !== null
@@ -108,6 +111,7 @@ function createStage(status: Element) {
     },
     paint(percent: number, loaded: number) {
       if (!bar) return
+
       bar.value = percent
       required(detail, 'boot detail').textContent = downloadedText(
         percent,
@@ -144,26 +148,33 @@ export function createTemporaryBoot(status: Element) {
       watchdog.stop()
       if (!failed)
         stage.show(2, 'Chargement des données du jeu en mode temporaire…', true)
+
       paint()
+
       return twoFrames()
     },
     plan(bytes: number) {
       if (bytes > 0) expected = bytes
+
       paint()
     },
     launching() {
       if (!stage.determinate) return Promise.resolve()
+
       stage.rename('Démarrage du jeu…')
       paint()
+
       return twoFrames()
     },
     progress(bytes: number) {
       if (finished) return
+
       loaded += bytes
       paint()
     },
     ready() {
       if (finished) return
+
       finished = true
       stopWaiting()
       stage.paint(100, loaded)
@@ -171,6 +182,7 @@ export function createTemporaryBoot(status: Element) {
     },
     fail(error: unknown) {
       if (failed || !document.body.hasAttribute('data-goonk-boot')) return
+
       failed = true
       stopWaiting()
       showFailure(status, error)
@@ -182,6 +194,7 @@ export function createTemporaryBoot(status: Element) {
   stage.show(1, 'Chargement du moteur en mode temporaire…', false)
   if (globalThis.goonkEngineStartupError)
     queueMicrotask(() => api.fail(globalThis.goonkEngineStartupError))
+
   return api
 }
 
@@ -196,9 +209,11 @@ export function createBootHandoff({
 }: HandoffOptions) {
   let queued = false
   let done = false
+
   return {
     receive(state: NativeWindow | null | undefined) {
       if (queued || done || !isVisible(state)) return
+
       queued = true
       schedule(() =>
         schedule(() => {

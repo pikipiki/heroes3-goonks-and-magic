@@ -15,6 +15,7 @@ const placeOf = (path: readonly PropertyKey[]) =>
 
 function report(problem: string) {
   if (reported.has(problem)) return
+
   reported.add(problem)
   reportError(new TypeError(`Unexpected engine state: ${problem}`))
 }

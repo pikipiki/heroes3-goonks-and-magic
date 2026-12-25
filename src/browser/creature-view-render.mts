@@ -65,6 +65,7 @@ function detachAmount({ amount, root }: ViewSession) {
 
 export function closeView(session: ViewSession) {
   if (!session.signature) return
+
   session.disposeDetails()
   session.detailUnit = undefined
   session.hall.reset()
@@ -73,6 +74,7 @@ export function closeView(session: ViewSession) {
     canvas.width = 0
     canvas.height = 0
   }
+
   session.canvases = []
   session.panel.replaceChildren()
   session.signature = ''
@@ -86,6 +88,7 @@ export function resetSelection(session: ViewSession, unit: ShownUnit) {
     (session.selection.tab !== 'statistics' || hasCreatureExperience(unit))
   )
     return
+
   session.detailUnit = isInspection ? unit?.id : undefined
   session.selection = { tab: 'description' }
 }
@@ -123,6 +126,7 @@ function renderInspection(session: ViewSession, unit: ShownUnit) {
       statistics: () => statisticsMarkup(unit),
       mountStatistics: (target) => mountStatistics(session, unit, target),
     })
+
   const upgrades = state.creatureUpgrades || []
   if (upgrades.length)
     panel.append(createUpgrades(upgrades, unit, state.resourceTypes))
@@ -138,8 +142,10 @@ export function renderView(
   session.disposeDetails()
   session.disposeDetails = () => {}
   if (navigation.parentElement === panel) root.append(navigation)
+
   if (mode === 'fort' && panel.querySelector('.hall-layout'))
     hall.rememberScroll()
+
   session.signature = signature
   detachAmount(session)
   const pictures = keepPictures(session.canvases)
@@ -152,10 +158,12 @@ export function renderView(
     renderInspection(session, unit)
     useCreatureOverview(panel, { mode })
   }
+
   const close = panel.querySelector<HTMLButtonElement>(
     '[data-presentation-close]',
   )
   if (close) bindPress(close, () => creatureOrders.close(session.command))
+
   session.canvases = [
     ...panel.querySelectorAll<PreviewCanvas>('[data-preview-creature]'),
   ]

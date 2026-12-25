@@ -47,21 +47,26 @@ function namedEffect(
     return french
       ? 'Un lancer supplémentaire par combat'
       : 'One extra cast per battle'
+
   if (key === 'extraCast')
     return french
       ? '50 % de chance de gagner un lancer supplémentaire'
       : '50% chance of one extra cast'
+
   if (key === 'extraAttack')
     return french
       ? '25 % de chance d’attaquer une seconde fois'
       : '25% chance of an extra attack'
+
   const label = statNames[key]?.[language]
   if (!label) return uniqueEffects[key]?.[language]
+
   const signed = new Intl.NumberFormat(french ? 'fr-FR' : 'en-US', {
     signDisplay: 'always',
   }).format(amount)
   if (flatStats.has(key) && (!commander || key === 'flatSpeed'))
     return `${label} ${signed}`
+
   return `${label} ${signed}${french ? ' %' : '%'}`
 }
 
@@ -70,7 +75,9 @@ const effectList = (effects: readonly StatEffect[], language: Language) =>
 
 function pieceStatus({ equipped, owned }: ArtifactPiece, french: boolean) {
   if (equipped) return french ? 'Équipé' : 'Equipped'
+
   if (owned) return french ? 'Dans le sac' : 'In backpack'
+
   return french ? 'À trouver' : 'Missing'
 }
 
@@ -96,6 +103,7 @@ function setCard(set: ArtifactSet, language: Language) {
   const next = changedEffects.length
     ? `<section><h4>${french ? `Nouveaux totaux à ${set.nextCount} pièces` : `Changed totals at ${set.nextCount} pieces`}</h4>${effectList(changedEffects, language)}</section>`
     : ''
+
   return `<article class="artifact-set-card" translate="no">
    <h3 class="ui-card-title">${heading[language]}</h3>
    <details><summary>${french ? `${set.equipped}/${set.pieces.length} pièces équipées` : `${set.equipped}/${set.pieces.length} equipped`}</summary><ul>${pieces.join('')}</ul></details>
@@ -117,6 +125,7 @@ export function careerEffectsMarkup(
   french: boolean,
 ) {
   if (!career) return ''
+
   const language = french ? 1 : 0
   const modifiers = (career.stats ?? []).map((effect) =>
     namedEffect(effect, language, true),
@@ -125,6 +134,7 @@ export function careerEffectsMarkup(
     ?.map((key) => required(statNames[key], `growing stat ${key}`)[language])
     .join(', ')
   const unique = roleEffects[String(career.role)]?.[language]
+
   return `<span class="career-effects">
    <span>${french ? 'Profil de départ' : 'Starting profile'} · ${escapeUI(modifiers.join(' · '))}</span>
    ${growing ? `<span>${french ? 'Progresse avec les éliminations' : 'Improves with kills'} · ${escapeUI(growing)}</span>` : ''}

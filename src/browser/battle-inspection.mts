@@ -8,6 +8,7 @@ const entities: Readonly<Record<string, string>> = {
   '"': '&quot;',
   "'": '&#39;',
 }
+
 const escapeText = (value: unknown): string =>
   String(value ?? '').replace(/[&<>"']/g, (char) => String(entities[char]))
 
@@ -38,6 +39,7 @@ function rosterEntry(
   ready: boolean,
 ): string {
   const health = `${unit.currentHealth ?? unit.health ?? 0}/${unit.maximumHealth ?? unit.health ?? 0} ${french ? 'PV' : 'HP'}`
+
   return `<button type="button" data-inspect-stack="${unit.stackId}" ${ready ? '' : 'disabled'}>${portrait(unit)}<strong>${escapeText(unit.name)}</strong><span>× ${unit.count} · ${health}</span><small>${french ? 'Voir la fiche' : 'View details'}</small></button>`
 }
 
@@ -53,6 +55,7 @@ const waitingHelp = (french: boolean) =>
 
 function rosterTitle(enemy: boolean, french: boolean): string {
   if (enemy) return french ? 'Ennemis' : 'Enemies'
+
   return french ? 'Alliés' : 'Allies'
 }
 
@@ -70,7 +73,9 @@ export function battleInspectionMarkup(
       .filter((unit) => !!unit.enemy === enemy)
       .map((unit) => rosterEntry(unit, portrait, french, ready))
       .join('')
+
     return `<section class="battle-inspection-group"><h3>${title}</h3><div class="battle-inspection-roster">${roster}</div></section>`
   })
+
   return `<p class="battle-inspection-help">${help}</p>${groups.join('')}`
 }

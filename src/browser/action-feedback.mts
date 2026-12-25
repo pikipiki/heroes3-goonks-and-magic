@@ -124,6 +124,7 @@ export function createActionFeedback(root: FeedbackRoot) {
       waiting.button.disabled = false
       waiting.button.removeAttribute('aria-busy')
     }
+
     waiting = null
   }
 
@@ -131,7 +132,9 @@ export function createActionFeedback(root: FeedbackRoot) {
     begin(action: number, state: FeedbackState) {
       if (!slowActions.has(action) || !last?.isConnected || last.disabled)
         return
+
       if (waiting?.button === last) return
+
       clear()
       waiting = { button: last, state: fingerprint(state), action }
       queueMicrotask(() => {
@@ -145,9 +148,11 @@ export function createActionFeedback(root: FeedbackRoot) {
     },
     observe(state: FeedbackState) {
       if (!waiting) return
+
       const { action } = waiting
       if (action === orderCodes.startGame && !startedModes.has(state.mode))
         return
+
       const openedTownHall =
         action === orderCodes.openBuilding && state.openTownHall
       if (openedTownHall || fingerprint(state) !== waiting.state) clear()

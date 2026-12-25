@@ -32,6 +32,7 @@ function useMapDock(nav: Element) {
     keepButtons: keepCommands(kept),
   })
   if (!mithril) return
+
   const more = nav.querySelector(':scope>.ui-overflow-trigger')
   for (const command of kept) {
     const button = nav.querySelector(`:scope>[data-ui="${command}"]`)
@@ -41,8 +42,10 @@ function useMapDock(nav: Element) {
 
 function unfoldDock(nav: Element, returningMithril: boolean) {
   if (!nav.classList.contains('ui-action-dock')) return
+
   useActionDock(nav, { overflow: false })
   if (returningMithril) restoreActionDock(nav)
+
   nav.classList.remove('ui-action-dock')
 }
 
@@ -51,6 +54,7 @@ export function useNavigation(nav: HTMLElement): void {
   nav.classList.add('ui-navigation')
   for (const button of nav.querySelectorAll<HTMLElement>(':scope>button'))
     decorateButton(button)
+
   const root = nav.closest<HTMLElement>('#mobile-app')
   const compact = !!root && isCompactMap(root)
   nav.classList.toggle('ui-map-compact', compact)

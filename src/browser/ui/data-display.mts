@@ -73,6 +73,7 @@ export function resourceCostMarkup({
               .format(resource.value)
               .replace(/[\u00a0\u202f]/g, ' ')
           : String(resource.value)
+
       return `<span class="creature-price ui-resource-cost">${url ? `<img src="${escapeUI(url)}" alt="${escapeUI(resource.name)}">` : escapeUI(resource.name)} <strong>${escapeUI(amount)}</strong></span>`
     })
     .join('')
@@ -147,6 +148,7 @@ export function creatureStatsMarkup(
       unit.experienceRank,
     ])
   }
+
   if (unit.inCombat) {
     rows.push([
       'currentHealth',
@@ -162,6 +164,7 @@ export function creatureStatsMarkup(
         unit.remainingShots ?? 0,
       ])
     }
+
     rows.push([
       'remainingRetaliations',
       uiText('Retaliations', 'Ripostes'),
@@ -169,6 +172,7 @@ export function creatureStatsMarkup(
       unit.remainingRetaliations ?? 0,
     ])
   }
+
   return `<dl class="creature-stats ${escapeUI(className)}" data-ui-creature-stats ${compact ? 'data-compact="true"' : ''}>${rows
     .filter(([key]) => !fields || fields.includes(key))
     .map(
@@ -193,5 +197,6 @@ export function statComparisonMarkup({
     progress,
   }: StatComparisonRow) =>
     `<div><dt>${compactStatLabel(name, short)}</dt><dd>${escapeUI(value)}${gain ? chipMarkup(gain) : ''}</dd>${progress ? `<progress class="ui-stat-compare__gauge" value="${escapeUI(progress.value)}" data-buffer="${escapeUI(progress.buffer)}" max="100" aria-label="${escapeUI(progress.label)}"></progress>` : ''}</div>`
+
   return `<dl class="creature-stats ui-stat-compare" data-ui-creature-stats data-compact="true" aria-label="${escapeUI(label)}">${rows.map(rowMarkup).join('')}</dl>`
 }

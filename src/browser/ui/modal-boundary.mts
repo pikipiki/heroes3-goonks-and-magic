@@ -49,9 +49,12 @@ const windowOf = (element: Element) =>
 
 function isVisible({ root, parents, boundary }: ModalRecord): boolean {
   if (isConcealed(root) || parents.some(isConcealed)) return false
+
   if (root.closest('[hidden]')) return false
+
   const { display, visibility } = windowOf(root).getComputedStyle(root)
   if (display === 'none' || visibility === 'hidden') return false
+
   return boundary.open || root.getClientRects().length > 0
 }
 
@@ -62,6 +65,7 @@ function ancestorsOf(element: Element): Element[] {
     parents.push(parent)
     parent = parent.parentElement
   }
+
   return parents
 }
 
@@ -70,20 +74,26 @@ function containerOf({ root, home, contract }: ModalRecord): Element {
   const region =
     contract?.name === 'sheet' ? app?.querySelector(recruitmentRegion) : null
   if (region) return region
+
   if (home?.matches('.mobile-play,#mobile-app')) return home
+
   return app ?? home ?? root.ownerDocument.body
 }
 
 function rememberHome(record: ModalRecord) {
   const { root, boundary, home } = record
   if (!root.isConnected) return
+
   if (home && (boundary.open || root.closest('.MuiDialog-root'))) return
+
   if (home !== root.parentElement) {
     record.home = root.parentElement
     record.parents = ancestorsOf(root)
   }
+
   const container = containerOf(record)
   if (record.container === container) return
+
   record.container = container
   boundary.update({ container })
 }
@@ -91,11 +101,13 @@ function rememberHome(record: ModalRecord) {
 function wasReleased(record: ModalRecord): boolean {
   const alive = isMaterialNodeAlive(record.root)
   record.mounted ||= alive
+
   return record.mounted && !alive
 }
 
 function isAbandoned(record: ModalRecord): boolean {
   const { home, boundary } = record
+
   return (
     wasReleased(record) ||
     [home, boundary.anchor].some((node) => node && !isMaterialNodeAlive(node))
@@ -107,6 +119,7 @@ function forget(session: ModalSession, record: ModalRecord) {
   const removed = !root.isConnected
   boundary.dispose()
   if (removed) root.remove()
+
   shim?.dispose()
   session.records.delete(record)
   boundaries.delete(root)
@@ -123,6 +136,7 @@ function watch({ doc, observer }: ModalSession) {
 
 function synchronize(session: ModalSession) {
   if (session.syncing) return
+
   session.syncing = true
   session.observer.disconnect()
   try {
@@ -152,10 +166,12 @@ function openSession(doc: Document): ModalSession {
   const records = new Set<ModalRecord>()
   const observer = new MutationObserver((changes) => {
     if (session.syncing || session.queued) return
+
     const concerned = changes.some(({ target }) =>
       [...records].some((record) => touches(record, target)),
     )
     if (!concerned) return
+
     session.queued = true
     queueMicrotask(() => {
       session.queued = false
@@ -165,6 +181,7 @@ function openSession(doc: Document): ModalSession {
   const session = { doc, records, observer, syncing: false, queued: false }
   sessions.set(doc, session)
   watch(session)
+
   return session
 }
 
@@ -176,6 +193,7 @@ function nameFromTitle(root: HTMLElement) {
     root.hasAttribute('aria-label')
   )
     return
+
   title.id ||= `ui-dialog-title-${++nextTitle}`
   root.setAttribute('aria-labelledby', title.id)
 }
@@ -185,8 +203,10 @@ function cancelModal({ root, contract }: ModalRecord) {
     const { Event: WindowEvent } = windowOf(root)
     const cancel = new WindowEvent('cancel', { cancelable: true })
     if (root.dispatchEvent(cancel) && root.open) root.close()
+
     return
   }
+
   const selector = (contract ?? screenContract(root))?.close
   const button = selector
     ? root.querySelector<HTMLButtonElement>(selector)
@@ -203,6 +223,7 @@ function register(
   const boundary = createMaterialDialogBoundary(root, {
     onClose: (_event, reason) => {
       if (reason !== 'escapeKeyDown') return
+
       cancelModal(record)
       synchronize(session)
     },
@@ -225,6 +246,7 @@ function register(
   })
   boundaries.set(root, record)
   session.records.add(record)
+
   return record
 }
 
@@ -238,10 +260,13 @@ export function useModalBoundary(
     contract?.modal ||
     root.getAttribute('aria-modal') === 'true'
   if (!known && !modal) return undefined
+
   const doc = root.ownerDocument
   const session = sessions.get(doc) ?? openSession(doc)
   if (known && contract) known.contract = contract
+
   const { boundary } = known ?? register(root, contract, session)
   synchronize(session)
+
   return boundary
 }

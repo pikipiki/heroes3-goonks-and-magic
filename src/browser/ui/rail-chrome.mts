@@ -47,8 +47,10 @@ function createRecord(): RailRecord {
 function recordOf(app: HTMLElement): RailRecord {
   const known = records.get(app)
   if (known) return known
+
   const record = createRecord()
   records.set(app, record)
+
   return record
 }
 
@@ -63,6 +65,7 @@ function createRailClose(record: RailRecord): HTMLButtonElement {
     if (close.isConnected && source?.isConnected && !source.disabled)
       source.click()
   })
+
   return close
 }
 
@@ -82,6 +85,7 @@ function createModalBar(chrome: Element): ModalBar {
   const resources = createMaterialElement('div')
   resources.classList.add('ui-purchase-resources')
   bar.append(menu, resources)
+
   return { bar, resources }
 }
 
@@ -89,26 +93,31 @@ function findRailHeader(app: HTMLElement, chrome: Element): HTMLElement | null {
   const { sheet, mode } = app.dataset
   if (!isShown(chrome) || sheet || mode === 'map' || mode === 'battle')
     return null
+
   const headers = app.querySelectorAll<HTMLElement>(
     '.ui-rail-header,.hero-card-head',
   )
+
   return [...headers].filter(isShown).at(-1) ?? null
 }
 
 function followSource(record: RailRecord, source: HTMLButtonElement | null) {
   const { source: previous, sourceTabIndex } = record
   if (previous === source) return
+
   if (previous) {
     previous.removeAttribute('data-ui-rail-exit')
     if (sourceTabIndex === null) previous.removeAttribute('tabindex')
     else previous.setAttribute('tabindex', sourceTabIndex)
   }
+
   record.source = source
   record.sourceTabIndex = source?.getAttribute('tabindex') ?? null
 }
 
 function followHeader(record: RailRecord, header: HTMLElement | null) {
   if (record.header === header) return
+
   record.header?.classList.remove('ui-rail-title')
   record.header = header
 }
@@ -131,9 +140,11 @@ function useModalBar(record: RailRecord, chrome: Element): ModalBar {
   const { modal } = record
   if (modal?.bar.isConnected && modal.bar.contains(modal.resources))
     return modal
+
   releaseBar(record)
   const created = createModalBar(chrome)
   record.modal = created
+
   return created
 }
 
@@ -158,6 +169,7 @@ function mirrorResources(
       })
     }
   }
+
   if (source) renderAvailableResources(resources, source)
 }
 
@@ -172,9 +184,12 @@ function showInDialog(
   bar.dataset.uiPortrait = 'false'
   for (const other of paper.querySelectorAll(':scope>.ui-modal-rail-chrome'))
     if (other !== bar) other.remove()
+
   if (bar.parentElement !== paper) paper.append(bar)
+
   if (record.close && record.close.parentElement !== bar)
     bar.append(record.close)
+
   mirrorResources(record, modal, chrome.querySelector('.mobile-resources'))
   const calendar = chrome.querySelector<HTMLElement>('.mobile-calendar')
   const days = active ? NaN : Number(calendar?.dataset.recruitDays)
@@ -185,7 +200,9 @@ function showInDialog(
 function showInKingdom(record: RailRecord, chrome: Element) {
   if (record.close && record.close.parentElement !== chrome)
     chrome.append(record.close)
+
   if (!record.modal) return
+
   releaseBar(record)
   record.modal.bar.remove()
   record.modal = null
@@ -193,10 +210,12 @@ function showInKingdom(record: RailRecord, chrome: Element) {
 
 function replaceExit({ source, header, close }: RailRecord) {
   if (!source || !close) return
+
   source.setAttribute('data-ui-rail-exit', '')
   source.tabIndex = -1
   header?.classList.add('ui-rail-title')
   if (close.disabled !== source.disabled) close.disabled = source.disabled
+
   close.setAttribute('aria-label', uiText('Close', 'Fermer'))
 }
 
@@ -205,8 +224,10 @@ export function useRailChrome(app: HTMLElement): void {
   if (!chrome) {
     const known = records.get(app)
     if (known) known.calendar = disposeRecruitCalendar(known.calendar)
+
     return
   }
+
   const landscape = app.clientWidth > app.clientHeight
   const header = landscape ? findRailHeader(app, chrome) : null
   const source = header?.querySelector<HTMLButtonElement>(closeSelector) ?? null
@@ -218,5 +239,6 @@ export function useRailChrome(app: HTMLElement): void {
   const paper = header?.closest('.MuiDialog-paper')
   if (paper) showInDialog(record, chrome, paper, !!source)
   else showInKingdom(record, chrome)
+
   replaceExit(record)
 }

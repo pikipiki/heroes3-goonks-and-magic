@@ -49,6 +49,7 @@ const portraitColumns = 8
 
 function isCurrentIcon({ _hallPaint: painted }: PreviewCanvas) {
   const { version, atlas } = creatureIcons()
+
   return painted?.[1] === version && painted?.[2] === atlas
 }
 
@@ -63,11 +64,13 @@ const isOutside = (box: DOMRect, clip: DOMRect | null | undefined) =>
 
 function atlasRectOf(unit: PreviewCreature | undefined, unitId: number) {
   if (!unit?.previewAtlas) return null
+
   return creaturePreviews().rects?.get(unit.previewKey ?? unitId)
 }
 
 function resize(canvas: PreviewCanvas, { width, height }: Size) {
   if (canvas.width === width && canvas.height === height) return
+
   canvas.width = width
   canvas.height = height
   canvas._hallPaint = null
@@ -115,6 +118,7 @@ function drawPortrait(
   const { atlas, cells } = creatureIcons()
   const index = cells?.get(unitId)
   if (index === undefined || !atlas) return
+
   const size = Math.min(width, height)
   context.drawImage(
     atlas,
@@ -143,6 +147,7 @@ function draw(
     context.fillStyle = '#17130c'
     context.fillRect(0, 0, width, height)
   }
+
   if (rect) drawLive(context, source, picture, rect, size)
   else if (portrait) paintHDCreature(context, portrait, width, height)
   else drawPortrait(context, unitId, size)
@@ -158,7 +163,9 @@ function describePicture(
   const isIcon = hallIcon !== undefined
   const isStill = isIcon && !(hallActive === 'true' && !reducedMotion)
   if (isStill && !iconsDirty && isCurrentIcon(canvas)) return null
+
   const live = isStill ? null : unit?.preview
+
   return {
     unit,
     unitId,
@@ -174,16 +181,20 @@ export function paintPreview(
 ): boolean {
   const described = describePicture(canvas, frame)
   if (!described) return true
+
   const { unit, unitId, isIcon, rect, staticUnit } = described
   const box = canvas.getBoundingClientRect()
   if (isOutside(box, frame.clip)) return true
+
   const portrait = rect ? null : hdCreaturePortrait(staticUnit)
   const atlasRect = (rect && atlasRectOf(unit, unitId)) || null
   if (rect && unit?.previewAtlas && !atlasRect) return true
+
   const scale = Math.min(devicePixelRatio || 1, portrait ? 3 : 2)
   const width = Math.round(box.width * scale)
   const height = Math.round(box.height * scale)
   if (width < 1 || height < 1) return true
+
   resize(canvas, { width, height })
   const icons = creatureIcons()
   const paintKey = [
@@ -200,12 +211,15 @@ export function paintPreview(
     canvas._hallPaint?.every((value, index) => value === paintKey[index])
   )
     return true
+
   const isPainted = isStaticIcon && !!(portrait || icons.atlas)
   canvas._hallPaint = isPainted ? paintKey : null
   const { version } = creaturePreviews()
   if (atlasRect && canvas._previewVersion === version) return true
+
   canvas._previewVersion = atlasRect ? version : null
   const picture = { unitId, isIcon, rect, portrait, atlasRect }
   draw(canvas, frame.source, picture, { width, height })
+
   return isPainted || !isStaticIcon
 }

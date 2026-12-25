@@ -59,25 +59,33 @@ export function protectBattleControls(root: HTMLElement): {
 } {
   let held: BattlePress | null = null
   let activating = false
+
   const cancel = () => {
     held = null
   }
+
   const press = (event: PointerEvent) => {
     cancel()
     if (root.dataset['mode'] !== 'battle') return
+
     if (event.isPrimary === false) {
       consume(event)
       window.dispatchEvent(new Event('goonk-second-touch'))
+
       return
     }
+
     const button = elementOf(event.target)?.closest<HTMLButtonElement>(controls)
     if (!button || event.button > 0) return
+
     held = holdControl(button, event, contextOf(root))
     consume(event)
     capturePointer(button, event.pointerId)
   }
+
   const release = (event: PointerEvent) => {
     if (!held || event.pointerId !== held.pointerId) return
+
     const { button, disabledAtStart, context, geometry, clientX, clientY } =
       held
     cancel()
@@ -85,8 +93,11 @@ export function protectBattleControls(root: HTMLElement): {
     releaseCapturedPointer(button, event.pointerId)
     const travel = Math.hypot(event.clientX - clientX, event.clientY - clientY)
     if (disabledAtStart || context !== contextOf(root)) return
+
     if (travel > largestTravel) return
+
     if (!releasedOnSameButton(button, geometry, event)) return
+
     activating = true
     try {
       button.click()
@@ -94,12 +105,14 @@ export function protectBattleControls(root: HTMLElement): {
       activating = false
     }
   }
+
   root.addEventListener('pointerdown', press, true)
   root.addEventListener('pointerup', release, true)
   root.addEventListener(
     'pointercancel',
     (event) => {
       if (held?.pointerId !== event.pointerId) return
+
       cancel()
       consume(event)
     },
@@ -116,6 +129,7 @@ export function protectBattleControls(root: HTMLElement): {
     'click',
     (event) => {
       if (activating || !elementOf(event.target)?.closest('button')) return
+
       if (isPointerClick(event)) consume(event)
     },
     true,
@@ -123,5 +137,6 @@ export function protectBattleControls(root: HTMLElement): {
   window.addEventListener('blur', cancel)
   document.addEventListener('visibilitychange', cancel)
   loadStyles()
+
   return { cancel }
 }

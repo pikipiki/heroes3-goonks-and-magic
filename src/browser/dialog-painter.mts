@@ -60,6 +60,7 @@ function visibleArea(picture: HTMLCanvasElement): DialogRect {
   let bottom = 0
   for (const [index, alpha] of data.entries()) {
     if (index % 4 !== 3 || alpha <= visibleAlpha) continue
+
     const pixel = (index - 3) / 4
     const column = pixel % width
     const row = Math.floor(pixel / width)
@@ -68,6 +69,7 @@ function visibleArea(picture: HTMLCanvasElement): DialogRect {
     right = Math.max(right, column)
     bottom = Math.max(bottom, row)
   }
+
   return right >= left
     ? { x: left, y: top, w: right - left + 1, h: bottom - top + 1 }
     : { x: 0, y: 0, w: width, h: height }
@@ -76,15 +78,18 @@ function visibleArea(picture: HTMLCanvasElement): DialogRect {
 function createObjectPainter(panel: Element) {
   let measured: HTMLCanvasElement | undefined
   let area: DialogRect = { x: 0, y: 0, w: 0, h: 0 }
+
   return () => {
     const canvas = panel.querySelector<HTMLCanvasElement>('.visited-object-art')
     const picture = visitedObjectPicture()
     if (!canvas || !picture) return
+
     clear(canvas)
     if (measured !== picture) {
       measured = picture
       area = visibleArea(picture)
     }
+
     drawFitted(canvas, picture, area, objectMargin)
   }
 }
@@ -94,6 +99,7 @@ function paintCreature(panel: Element, previewKey: string | undefined) {
   const { atlas, rects } = creaturePreviews()
   const rect = previewKey === undefined ? undefined : rects?.get(previewKey)
   if (!canvas || !rect || !atlas) return
+
   clear(canvas)
   drawFitted(canvas, atlas, rect)
 }
@@ -111,6 +117,7 @@ export function createDialogPainter(panel: Element): DialogPainter {
   function draw() {
     for (const { canvas, rect } of painter.icons) {
       if (!rect || rect.w <= 0 || rect.h <= 0) continue
+
       contextOf(canvas).clearRect(0, 0, iconSize, iconSize)
       drawFitted(canvas, snapshot, rect)
     }
@@ -137,6 +144,7 @@ export function createDialogPainter(panel: Element): DialogPainter {
       paintCreature(panel, previewKey)
       paintObject()
       if (!waiting || performance.now() < captureAfter) return
+
       contextOf(snapshot).drawImage(source, 0, 0, 800, 600)
       draw()
       captured = true
@@ -144,5 +152,6 @@ export function createDialogPainter(panel: Element): DialogPainter {
       panel.setAttribute('aria-busy', 'false')
     },
   }
+
   return painter
 }

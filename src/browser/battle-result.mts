@@ -53,6 +53,7 @@ function createText<Tag extends keyof HTMLElementTagNameMap>(
 ) {
   const element = document.createElement(tag)
   element.textContent = plainGameText(value)
+
   return element
 }
 
@@ -63,6 +64,7 @@ function createLoss(loss: CreatureLoss) {
     createText('span', loss.name),
     createText('strong', `−${loss.count}`),
   )
+
   return row
 }
 
@@ -82,11 +84,13 @@ function createSide(side: BattleSide, index: number) {
   list.className = 'result-losses'
   list.append(...(side.losses || []).map(createLoss))
   if (!side.losses?.length) list.append(createText('p', 'No casualties'))
+
   section.append(
     heading,
     createText('h4', index === 0 ? 'Attacker losses' : 'Defender losses'),
     list,
   )
+
   return section
 }
 
@@ -122,6 +126,7 @@ function paintSide(
 ) {
   const region = report.sides?.[Number(canvas.dataset.resultSide)]?.portrait
   if (region?.length !== 4) return
+
   const [left, top, width, height] = region
   required(canvas.getContext('2d'), 'portrait drawing').drawImage(
     source,
@@ -156,6 +161,7 @@ export function createBattleResult({ root, command }: ResultOptions) {
       '[data-result-confirm]',
     )
     if (!button || pending) return
+
     pending = true
     button.disabled = true
     button.setAttribute('aria-busy', 'true')
@@ -168,6 +174,7 @@ export function createBattleResult({ root, command }: ResultOptions) {
       renderMarkup(panel, '')
       panel.remove()
     }
+
     key = ''
     pending = false
   }
@@ -178,11 +185,15 @@ export function createBattleResult({ root, command }: ResultOptions) {
       root.toggleAttribute('data-battle-result', Boolean(report))
       if (!report) {
         close()
+
         return
       }
+
       if (!panel.isConnected) root.append(panel)
+
       const signature = JSON.stringify(report)
       if (signature === key) return
+
       key = signature
       captureAfter = performance.now() + captureDelay
       renderBattleResult(panel, report, pending)
@@ -190,12 +201,15 @@ export function createBattleResult({ root, command }: ResultOptions) {
     },
     paint(source: HTMLCanvasElement) {
       if (!panel.isConnected || !report) return false
+
       if (performance.now() >= captureAfter)
         for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
           '[data-result-side]',
         ))
           paintSide(canvas, report, source)
+
       paintCreaturePortraits(panel)
+
       return true
     },
   }

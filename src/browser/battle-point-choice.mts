@@ -59,6 +59,7 @@ const isOutsideBoard = ({ x: across, y: down }: BattlePoint) =>
 function isTouched(unit: BattleUnit, point: BattlePoint, vertical: boolean) {
   if (vertical)
     return Math.hypot(unit.x - point.x, unit.y - point.y) < verticalReach
+
   return (
     Math.abs(unit.x - point.x) < unitTouch.side &&
     point.y >= unit.y - unitTouch.above &&
@@ -72,9 +73,11 @@ function chooseSpellPoint(
 ): BattlePointChoice {
   const cell = spellTargetCell(state, point)
   if (!cell) return { kind: 'aimed', point: null, notice: notices.spell }
+
   const target = { x: cell.x, y: cell.y }
   if (cell.spellTarget !== true || !Number.isInteger(cell.hex))
     return { kind: 'aimed', point: target }
+
   return {
     kind: 'ordered',
     order: 'spell',
@@ -89,9 +92,12 @@ function refusal(
   cell: BattleCell | undefined,
 ): string {
   if (cell?.actionLabel) return ''
+
   if (!unit) return cell && !cell.reachable ? notices.blocked : ''
+
   const unreachable =
     unit.enemy && unit.canShootAt === false && unit.canMeleeAt === false
+
   return unreachable ? notices.range : ''
 }
 
@@ -106,6 +112,7 @@ function chooseUnitOrCell(
   )
   const notice = refusal(unit, cell)
   if (notice) return { kind: 'refused', notice }
+
   const attacksWall = !!cell?.siegeTarget && cell.actionLabel === 'Attack'
   const moving = !attacksWall && (!unit || unit.stackId === state.activeStack)
   const confirmed =
@@ -113,6 +120,7 @@ function chooseUnitOrCell(
   const action = contextualBattleAction(state, selected)
   if (!action.enabled || (moving && !oneClick && !confirmed))
     return { kind: 'selected', point: selected, moving }
+
   return {
     kind: 'ordered',
     order: 'action',
@@ -126,14 +134,19 @@ export function chooseBattlePoint(view: BattlePointView): BattlePointChoice {
   const { state, capabilities, point, vertical } = view
   if (isOutsideBoard(point))
     return state.spellTargeting ? ignored : { kind: 'pressed', point }
+
   if (!capabilities.move) return ignored
+
   const unit = state.battleUnits?.find((candidate) =>
     isTouched(candidate, point, vertical),
   )
   const place = unit && { x: unit.x, y: unit.y }
   if (state.spellTargeting) return chooseSpellPoint(state, place ?? point)
+
   if (state.tacticsMode && unit && place)
     return unit.enemy ? ignored : { kind: 'pressed', point: place }
+
   const selected = place ?? battleHex(point)
+
   return selected ? chooseUnitOrCell(view, unit, selected) : ignored
 }

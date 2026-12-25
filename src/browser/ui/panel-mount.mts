@@ -16,16 +16,19 @@ export function createPanelMount(
   let mounted = false
   if (container.contains(panel)) panel.before(place)
   else container.append(place)
+
   detachMaterialPanel(panel, container)
 
   function show() {
     if (mounted) return
+
     mounted = true
     place.after(panel)
   }
 
   function hide() {
     if (!mounted) return
+
     mounted = false
     useModalBoundary(panel)?.setOpen(false)
     detachMaterialPanel(panel, container)

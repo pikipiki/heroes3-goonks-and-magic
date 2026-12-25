@@ -34,6 +34,7 @@ export function levelExperienceProfile(
   const [fullRank10, rank11Extra, battlePercent] = finalUpgrade
     ? finalUpgradeExperience
     : levelExperience[creature.level]
+
   return {
     fullRank10,
     rank11Extra,
@@ -53,5 +54,6 @@ export function addGoonkExperienceProfiles(
       profiles[key] = levelExperienceProfile(creature)
     }
   }
+
   return profiles
 }

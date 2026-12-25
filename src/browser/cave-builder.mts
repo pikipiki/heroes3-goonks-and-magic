@@ -35,6 +35,7 @@ const untouched: Progress = { choice: null, pending: false, timedOut: false }
 function contextOf(state: TownState): BuilderContext | null {
   const { mode, buildings, caveBuilder, resourceTypes } = state
   if (mode !== 'town' || !caveBuilder?.available) return null
+
   return {
     data: caveBuilder,
     extensions: (buildings || []).filter(
@@ -64,16 +65,22 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
   function patch() {
     if (!context) {
       host.remove()
+
       return
     }
+
     const mount = open ? root : scene
     if (host.parentElement !== mount) mount.append(host)
+
     host.classList.toggle('is-open', open)
     if (!open) {
       page.showLauncher()
+
       return
     }
+
     if (page.show(context)) reset()
+
     page.paint(progress, context.data)
   }
 
@@ -85,6 +92,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
   function press(event: Event) {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     if (button.hasAttribute('data-builder-close')) {
       open = false
       advance({ ...progress, choice: null })
@@ -99,6 +107,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
   function confirm(choice: Choice) {
     const { hero, town, canAct } = required(context, 'cave builder').data
     if (!canAct) return
+
     answer.start()
     advance({ ...progress, pending: true })
     townOrders.useCaveBuilder(command, hero, town, choice)
@@ -106,6 +115,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
 
   host.addEventListener('click', (event) => {
     if (!closestTarget(event, '[data-builder-open]')) return
+
     open = true
     advance({ ...progress, timedOut: false })
     page.focusClose()
@@ -119,6 +129,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
         reset()
         page.forget()
       }
+
       patch()
     },
   }

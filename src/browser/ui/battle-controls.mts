@@ -12,6 +12,7 @@ const keepAutomaticBattle = keepCommands(['battle-auto'])
 
 export function useBattleControls(root: HTMLElement): void {
   if (root.dataset.mode !== 'battle') return
+
   const nav = root.querySelector('.mobile-nav')
   const team = root.querySelector('.battle-team-actions')
   if (nav && !nav.querySelector('.target-picker-head'))
@@ -21,6 +22,7 @@ export function useBattleControls(root: HTMLElement): void {
       keepButtons: keepBattleCommands,
       moreLabel: uiText('More', 'Plus'),
     })
+
   if (team)
     useActionDock(team, {
       overflow: true,

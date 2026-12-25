@@ -35,9 +35,11 @@ function lendText(
 ) {
   const pointer = memory._malloc(size)
   if (!pointer) return false
+
   try {
     memory.HEAPU8.set(bytes, pointer)
     use(pointer)
+
     return true
   } finally {
     memory._free(pointer)
@@ -59,9 +61,11 @@ function sendAnswer(
   send: SendAnswer,
 ) {
   if (!isValidAnswer(answer)) return false
+
   const { queryId, selection, text } = answer
   const bytes = new TextEncoder().encode(text)
   if (bytes.length > answerLimit) return false
+
   return lendText(engine, bytes, bytes.length + 1, (pointer) => {
     engine.HEAPU8[pointer + bytes.length] = 0
     send(queryId, selection, pointer)
@@ -73,6 +77,7 @@ export function sendCampaignDialogReply(
   engine: CampaignModule | null | undefined = window.Module,
 ) {
   if (!engine?._vcmiMobileCampaignReply) return false
+
   return sendAnswer(answer, engine, engine._vcmiMobileCampaignReply)
 }
 
@@ -81,6 +86,7 @@ export function sendCampaignDialogDraft(
   engine: CampaignModule | null | undefined = window.Module,
 ) {
   if (!engine?._vcmiMobileCampaignDraft) return false
+
   return sendAnswer(answer, engine, engine._vcmiMobileCampaignDraft)
 }
 
@@ -88,6 +94,7 @@ export function sendPlayerName(name: string, beforeSending: () => void) {
   const bytes = new TextEncoder().encode(name)
   const engine = window.Module
   if (bytes.length > playerNameLimit || !engine?._vcmiOnlineLogin) return false
+
   return lendText(engine, bytes, bytes.length + 1, (pointer) => {
     beforeSending()
     engine._vcmiOnlineLogin?.(pointer, bytes.length)
@@ -100,6 +107,7 @@ export const canManageRooms = () =>
 export function sendOnlineRoomAction(action: number, targetId?: string) {
   const engine = window.Module
   if (!engine?._vcmiOnlineRoomAction) return
+
   const bytes = new TextEncoder().encode(targetId)
   lendText(engine, bytes, bytes.length, (pointer) =>
     engine._vcmiOnlineRoomAction?.(action, pointer, bytes.length),
@@ -112,6 +120,7 @@ export const canPreviewMaps = () =>
 export function requestMapPreview(name: string) {
   const engine = globalThis.Module
   if (!engine?._vcmiMobilePreviewMap) return
+
   const size = engine.lengthBytesUTF8(name) + 1
   const pointer = engine._malloc(size)
   try {

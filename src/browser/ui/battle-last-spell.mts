@@ -32,6 +32,7 @@ export function createBattleLastSpell(root: Element): BattleLastSpell {
   let name = ''
   let sequence: number | null | undefined = null
   let signature = ''
+
   return {
     update(
       state: LastSpellState,
@@ -41,6 +42,7 @@ export function createBattleLastSpell(root: Element): BattleLastSpell {
         name = ''
         sequence = null
       }
+
       const event = state.battleCamera
       if (
         inBattle &&
@@ -51,6 +53,7 @@ export function createBattleLastSpell(root: Element): BattleLastSpell {
         sequence = event.sequence
         name = plainGameText(event.label).trim()
       }
+
       if (state.mode !== 'battle' || !name) {
         if (host) {
           disposeMaterialRoot(host, false)
@@ -58,16 +61,20 @@ export function createBattleLastSpell(root: Element): BattleLastSpell {
           host = undefined
           signature = ''
         }
+
         return
       }
+
       if (!host) {
         host = document.createElement('div')
         host.className = 'ui-battle-last-spell'
         root.querySelector('.mobile-play')?.append(host)
       }
+
       const label = uiText('Last spell', 'Dernier sort'),
         next = JSON.stringify([label, name])
       if (next === signature) return
+
       signature = next
       renderMarkup(
         host,

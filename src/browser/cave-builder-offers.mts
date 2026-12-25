@@ -82,6 +82,7 @@ export const materials = [
   'Cristal',
   'Gemmes',
 ]
+
 const safeText = (value: unknown) =>
   escapeUI(plainGameText(String(value ?? '')))
 
@@ -95,6 +96,7 @@ export function ruinWarning(
   buildings: readonly BuilderBuilding[] = [],
 ) {
   if (!building) return ''
+
   const { ruinExtensionLosses, ruinStockLosses } = building
   const names = (ruinExtensionLosses || []).map(({ name }) => name)
   const stocks = (ruinStockLosses || [])
@@ -102,6 +104,7 @@ export function ruinWarning(
     .map(({ count, tier }) => `${count} recrues du niveau ${tier}`)
   const losses = [...names, ...stocks]
   const ruins = isHall(building) && buildings.filter(isHall).length === 1
+
   return (
     (ruins ? 'Cette démolition met la ville en ruine. ' : '') +
     (losses.length
@@ -123,6 +126,7 @@ function introductionMarkup({ data, extensions }: BuilderContext) {
   const warning = extensions.length
     ? `<p class="builder-ruin-warning">La mise en ruine supprimera aussi ${names} et leurs recrues en réserve, sans récupération.</p>`
     : ''
+
   return `<p>${Number(data.remaining)} démolitions restantes aujourd’hui. Vérifie les coûts et les ressources récupérées avant de confirmer.</p>${movement}${warning}`
 }
 
@@ -136,11 +140,13 @@ function ghostMarkup(offer: GhostOffer, resourceNames: readonly string[]) {
     )
     .filter(Boolean)
     .join(', ')
+
   return `<button type="button" data-builder-op="4" data-selection="${count}" ${enabledWhen(enabled)}>Recruter ${Number(count)} fantôme${count > 1 ? 's' : ''} (${price || 'gratuit'})</button>`
 }
 
 function ghostsMarkup({ data, resourceNames }: BuilderContext) {
   if (!data.ghosts) return ''
+
   const space =
     data.ghostArmySpace === false
       ? '<p>Libère une place dans ton armée pour les recruter.</p>'
@@ -148,6 +154,7 @@ function ghostsMarkup({ data, resourceNames }: BuilderContext) {
   const offers = (data.ghostRecruitment || []).map((offer) =>
     ghostMarkup(offer, resourceNames),
   )
+
   return `<p>${Number(data.ghosts)} fantômes restent dans la ruine.</p>${space}${offers.join('')}`
 }
 
@@ -156,6 +163,7 @@ function factionsMarkup(data: BuilderData) {
   const choices = factions.map((name, faction) => ({ name, faction }))
   if (Number.isInteger(goonks) && goonks >= firstGoonkFaction)
     choices.push({ name: 'Goonks', faction: goonks })
+
   return choices
     .filter(
       ({ faction }) =>
@@ -177,6 +185,7 @@ function ruinMarkup(context: BuilderContext) {
     data.rebuildMinimumExperience,
     data.rebuildMinimumArmyHealth,
   )
+
   return `<p>${data.rebuildReady ? 'Choisis la faction de la ville reconstruite.' : waiting}</p><p>Coût : ${Number(data.rebuildGold)} or.</p>${conditions}${ghostsMarkup(context)}${factionsMarkup(data)}`
 }
 
@@ -184,6 +193,7 @@ function demolitionMarkup(building: BuilderBuilding) {
   const { building: place, occupants, enabled, fightEnabled } = building
   if (!occupants)
     return `<button type="button" data-builder-op="0" data-selection="${place}" ${enabledWhen(enabled)}>Démolir ${safeText(building.name)}</button>`
+
   return `<p>${Number(occupants)} créatures occupent ce bâtiment.</p><button type="button" data-builder-op="0" data-selection="${place}" data-option="1" ${enabledWhen(enabled)}>Évacuer (${Number(building.evacuationGold)} or en plus) et démolir</button><button type="button" data-builder-op="1" data-selection="${place}" ${enabledWhen(fightEnabled)}>Combattre les occupants puis démolir</button>`
 }
 
@@ -202,6 +212,7 @@ function buildingMarkup(
   const grail = building.recoverGrailAvailable
     ? `<button type="button" data-builder-op="0" data-selection="26" data-option="1">Récupérer le Graal (${Number(building.recoverGrailGold)} or, aucun matériau)</button>`
     : ''
+
   return `<article><h3>${safeText(building.name)}</h3><p>Démolition : ${Number(building.gold)} or.</p>${conditionsMarkup(minimumExperience, minimumArmyHealth)}<p>Matériaux récupérés : ${salvage || 'aucune ressource'}.</p>${warning ? `<p class="builder-ruin-warning">${safeText(warning)}</p>` : ''}${reason ? `<p>${safeText(reason)}</p>` : ''}${demolitionMarkup(building)}${grail}</article>`
 }
 
@@ -210,5 +221,6 @@ export function bodyMarkup(context: BuilderContext) {
   const content = context.data.ruined
     ? ruinMarkup(context)
     : buildings.map((item) => buildingMarkup(item, buildings)).join('')
+
   return introductionMarkup(context) + content
 }

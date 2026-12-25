@@ -53,7 +53,9 @@ function applyOperation(
     operation?.armyId === army &&
     operation.hash === request.quote?.hash
   if (!answered) return false
+
   if (operation.status === 'running') request.running = true
+
   if (operation.status === 'failed') {
     request.failed = true
     request.quote = null
@@ -65,8 +67,10 @@ function applyOperation(
       ),
     )
   }
+
   const finished = operation.status === 'done' && request.running
   if (finished) request.pending = false
+
   return finished
 }
 
@@ -83,7 +87,9 @@ function applyQuote(request: UpgradeRequest, quote: UpgradeQuote) {
         'L’armée ou le coût a changé. Vérifie puis confirme à nouveau.',
       ),
     )
+
   if (!request.pending && !request.failed) request.quote = quote
+
   if (quote.status === 'unavailable' && request.pending)
     stopWaiting(
       request,
@@ -130,6 +136,7 @@ export function createArmyUpgrades({
 
   function close() {
     if (request.pending || army === null) return
+
     stopLimits()
     army = null
     page.unmount()
@@ -137,12 +144,14 @@ export function createArmyUpgrades({
 
   function reportMissingQuote() {
     if (request.quote) return
+
     request.message = missingQuote()
     render()
   }
 
   function reportRefusal() {
     if (!request.pending || request.running) return
+
     refuseUpgrade(request)
     render()
   }
@@ -158,6 +167,7 @@ export function createArmyUpgrades({
   page.panel.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     if (button.hasAttribute('data-army-upgrade-cancel')) close()
     else if (
       button.hasAttribute('data-army-upgrade-confirm') &&
@@ -170,6 +180,7 @@ export function createArmyUpgrades({
   return {
     show(armyId: number) {
       if (army !== null || !state.turn) return
+
       army = armyId
       Object.assign(request, untouched)
       page.mount()
@@ -185,10 +196,12 @@ export function createArmyUpgrades({
     update(next: UpgradeState) {
       state = next
       if (army === null) return
+
       const { armyUpgradeOperation, armyUpgradeQuote, turn } = state
       const finished = applyOperation(request, armyUpgradeOperation, army)
       if (!finished && armyUpgradeQuote?.armyId === army)
         applyQuote(request, armyUpgradeQuote)
+
       if (!finished && (turn || request.pending)) render()
       else close()
     },

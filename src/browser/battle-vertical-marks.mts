@@ -19,8 +19,10 @@ export function paintSelection(
   project: VerticalProjection['project'],
 ) {
   if (!selected) return
+
   const cell = (state.battleCells || []).find((item) => isNear(item, selected))
   if (!cell) return
+
   const target = (state.battleUnits || []).find((unit) =>
     isNear(unit, selected),
   )
@@ -97,6 +99,7 @@ export function paintTargetMarkers(
 ) {
   const markers: UnitMarker[] = []
   const radius = Math.max(7, 10 * scale)
+
   const paint = (unit: BattleUnit, kind: MarkKind, color: string) => {
     const point = project(unit)
     const center = { x: point.x + 18 * scale, y: point.y - 8 * scale }
@@ -114,14 +117,20 @@ export function paintTargetMarkers(
     ctx.stroke()
     ctx.restore()
   }
+
   for (const unit of guidance.shotTargets) paint(unit, 'shot', '#b2f5ff')
+
   for (const unit of guidance.meleeTargets) paint(unit, 'melee', '#ff6969')
+
   for (const unit of guidance.beneficialTargets) paint(unit, 'heal', '#b5f07a')
+
   for (const unit of guidance.spellTargets)
     if (unit.enemy) paint(unit, 'spell', '#ffc0ff')
     else paint(unit, 'heal', '#b9ff9a')
+
   for (const unit of guidance.invalidSpellTargets)
     paint(unit, 'invalid', '#c5c5c5')
+
   return markers
 }
 
@@ -149,6 +158,7 @@ export function paintCounter(
   ctx.textBaseline = 'middle'
   ctx.fillStyle = '#fff4cd'
   ctx.fillText(label, left + boxWidth / 2, top + 6.5)
+
   return {
     stackId: unit.stackId,
     kind: 'count',

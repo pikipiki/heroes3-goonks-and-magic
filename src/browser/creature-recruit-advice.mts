@@ -31,9 +31,12 @@ function candidateCount(state: AdviceState, unit: ViewUnit) {
   const { recruitAmount, recruitMaximum, advisorCandidateCount } = state
   if (state.mode === 'recruit') {
     if (isPositive(recruitAmount)) return recruitAmount
+
     return isPositive(recruitMaximum) ? recruitMaximum : unit.count
   }
+
   if (isPositive(advisorCandidateCount)) return advisorCandidateCount
+
   return isPositive(unit.count) ? unit.count : unit.growth
 }
 
@@ -44,16 +47,20 @@ export function creatureRecruitAdvice(
 ): RecruitAdvice | null {
   const army = state?.advisorArmy
   if (!army || !unit?.name || state.mode === 'fort') return null
+
   const roster = (army.slots || []).map((entry, slot) => ({ ...entry, slot }))
   if (roster.some((entry) => entry.name && entry.id === unit.id)) return null
+
   const count = candidateCount(state, unit)
   if (count === undefined || !(count > 0)) return null
+
   const candidate = { ...unit, count }
   const advice = adviseCreatureExchange<ExchangeUnit>(
     candidate,
     roster,
     language,
   )
+
   return advice && advice.action !== 'merge' ? { candidate, advice } : null
 }
 
@@ -73,18 +80,22 @@ export function createAdviceAnchor(panel: Element, container: Element) {
 
   function anchorIn(stage: Element, present: Element | null) {
     if (present) return present
+
     const anchor = createUIElement('div')
     anchor.classList.add('creature-advice-anchor')
     stage.classList.add('creature-stage--advice')
     stage.append(anchor)
+
     return anchor
   }
 
   function presentAnchor(stage: Element | null) {
     const anchor = panel.querySelector('.creature-advice-anchor')
     if (!anchor || (shown && anchor.parentElement === stage)) return anchor
+
     anchor.parentElement?.classList.remove('creature-stage--advice')
     anchor.remove()
+
     return null
   }
 
@@ -93,6 +104,7 @@ export function createAdviceAnchor(panel: Element, container: Element) {
     shown = stage ? creatureRecruitAdvice(state, unit, getLanguage()) : null
     const present = presentAnchor(stage)
     if (!stage || !shown) return
+
     const anchor = anchorIn(stage, present)
     const { candidate, advice } = shown
     const attrs = 'data-creature-advice'

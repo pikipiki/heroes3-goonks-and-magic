@@ -34,6 +34,7 @@ export function describeFile(file: string): FileDescription {
   const key = file + ':' + stat.size + ':' + stat.mtimeMs
   const cached = cache.get(key)
   if (cached !== undefined) return cached
+
   const descriptor = filesystem.openSync(file, 'r')
   const hash = crypto.createHash('sha256')
   const chunks: AssetChunk[] = []
@@ -51,12 +52,14 @@ export function describeFile(file: string): FileDescription {
   } finally {
     filesystem.closeSync(descriptor)
   }
+
   const result: FileDescription = {
     size: stat.size,
     hash: hash.digest('hex'),
     chunks,
   }
   cache.set(key, result)
+
   return result
 }
 
@@ -65,14 +68,17 @@ export function makeManifest(
   { includeBase = true }: { includeBase?: boolean } = {},
 ): AssetManifest {
   const files: AssetFile[] = []
+
   const walk = (directory: string): void => {
     const joined = path.join(data, directory)
     if (!filesystem.existsSync(joined)) return
+
     const entries = filesystem
       .readdirSync(joined, { withFileTypes: true })
       .sort((first, second) => first.name.localeCompare(second.name))
     for (const entry of entries) {
       if (entry.name.startsWith('.')) continue
+
       const relative = directory + '/' + entry.name
       if (entry.isDirectory()) walk(relative)
       else if (entry.isFile()) {
@@ -89,9 +95,11 @@ export function makeManifest(
       }
     }
   }
+
   const directories = includeBase
     ? ['Data', 'Maps', 'Mp3', 'Mods']
     : ['Maps', 'Mods']
   for (const directory of directories) walk(directory)
+
   return { version: 1, requiresImport: false, files }
 }

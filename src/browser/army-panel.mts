@@ -82,7 +82,9 @@ function refusedSplit(
   count: number,
 ): string | null {
   if (!dock.split.checked) return null
+
   if (occupied) return texts.chooseEmpty
+
   return !Number.isInteger(separated) || separated < 1 || separated >= count
     ? texts.chooseAmount(count - 1)
     : null
@@ -95,25 +97,32 @@ function pressSlot(
   slot: number,
 ): void {
   if (session.pending) return
+
   const { selection, dock } = session
   const unit =
     session.armies.find((candidate) => candidate.id === army)?.slots?.[slot] ||
     null
   if (!selection || handlers.readOnly) {
     if (unit) select(session, { army, slot, unit })
+
     return
   }
+
   if (selection.army === army && selection.slot === slot) {
     if (handlers.onInfo) handlers.onInfo(army, slot)
     else select(session, null)
+
     return
   }
+
   const amount = dock.split.checked ? Number(dock.amount.value) : 0
   const refusal = refusedSplit(session, !!unit, amount, selection.unit.count)
   if (refusal !== null) {
     handlers.onMessage(refusal)
+
     return
   }
+
   session.pending = true
   dock.startMove()
   handlers.onMove({
@@ -133,12 +142,14 @@ function startTransfer(session: PanelSession, button: HTMLButtonElement): void {
     HTMLButtonElement | HTMLInputElement
   >('button,input'))
     control.disabled = true
+
   dock.status.textContent = texts.transferring
 }
 
 function unlockControls(session: PanelSession): void {
   session.pending = false
   for (const { button } of session.entries) button.disabled = false
+
   for (const transfer of session.rosters.querySelectorAll('.army-transfer-all'))
     transfer.removeAttribute('aria-busy')
 }
@@ -162,6 +173,7 @@ function refresh(
     for (const entry of entries)
       if (entry.army === army.id) refreshArmySlot(entry, army, texts, portrait)
   }
+
   const unchanged =
     chosen &&
     entries.some(
@@ -202,6 +214,7 @@ function openSession(
     selection: null,
     pending: false,
   }
+
   return session
 }
 
@@ -222,6 +235,7 @@ function appendRosters(
         ? undefined
         : (button: HTMLButtonElement, source: Army, destination: Army) => {
             if (session.pending) return
+
             startTransfer(session, button)
             onTransferAll(source.id, destination.id)
           },
@@ -236,6 +250,7 @@ function appendRosters(
   }
   for (const army of armies)
     sections.set(army.id, appendArmyRoster(rosters, army, entries, options))
+
   if (withVisitor && armies.length < 2) appendMissingVisitor(rosters, texts)
 }
 
@@ -257,10 +272,13 @@ export function renderArmyPanel(options: ArmyPanelOptions): ArmyPanel {
   panel.append(rosters, dock.element)
   body.replaceChildren(panel)
   appendRosters(session, handlers, showVisitorPlaceholder)
+
   return Object.assign(panel, {
     refreshArmies(nextArmies: readonly Army[] = []) {
       if (!sameArmies(nextArmies, session.armies)) return false
+
       refresh(session, handlers, nextArmies)
+
       return true
     },
   })

@@ -63,27 +63,32 @@ export function compileEraBankGuardSlots(
   if (!['strict', 'native-original-slots'].includes(mode)) {
     fail('INVALID_GUARD_SLOTS_MODE', 'Unknown original guardian slots mode')
   }
+
   const patterns: number[][] = []
   for (const state of bank.states || []) {
     const guardians = state.guardians
     const types = readSlots(guardians?.type)
     const counts = readSlots(guardians?.count)
     if (types === null || counts === null) return undefined
+
     patterns.push(
       types.flatMap((cellId, slot) =>
         cellId >= 0 && Number(counts[slot]) > 0 ? [slot] : [],
       ),
     )
   }
+
   if (!patterns.some((item) => item.some((slot, index) => slot !== index))) {
     return undefined
   }
+
   if (mode !== 'native-original-slots') {
     fail(
       'UNSUPPORTED_GUARD_SLOTS',
       'Original sparse guardian slots require the native eraBankGuardSlots adapter; compression would lose their original world army slots',
     )
   }
+
   const first = patterns[0]
   if (
     first !== undefined &&
@@ -94,11 +99,13 @@ export function compileEraBankGuardSlots(
       'Original guardian slot pattern differs by state; no shared native policy is exact',
     )
   }
+
   return first
 }
 
 function supplied<Option>(option: Option | undefined, name: string): Option {
   if (option === undefined) throw new TypeError('Missing ' + name)
+
   return option
 }
 
@@ -125,6 +132,7 @@ function resolveOriginalLayout(
   ) {
     return undefined
   }
+
   return {
     layoutId: 'eraBank' + bankId + 'OriginalLayout',
     baseLayout: structuredClone(
@@ -146,8 +154,10 @@ function walkGuardStates(
       const era = state.guardians.type[slot]
       const count = state.guardians.count[slot]
       if (Number(era) < 0 || Number(count) <= 0) continue
+
       const native = supplied(resolveCreature, 'resolveCreature')(era)
       if (!native) return 'unresolved'
+
       const metadata = supplied(byNative, 'byNative').get(native)
       if (!metadata) {
         fail(
@@ -155,17 +165,20 @@ function walkGuardStates(
           'Registered native guardian metadata is absent',
         )
       }
+
       const source = metadata.doubleWide
         ? layouts.creatureBankWide
         : layouts.creatureBankNarrow
       const position = source.defenderUnits[ordinal]
       if (required.has(ordinal) && required.get(ordinal) !== position)
         return 'conflicting'
+
       required.set(ordinal, position)
       positions[ordinal] = position
       ++ordinal
     }
   }
+
   return 'placed'
 }
 
@@ -181,11 +194,14 @@ export function resolveEraBankGuardLayout(
   if (bank.troopPlacement) {
     return resolveOriginalLayout(bankId, bank.troopPlacement, options.layouts)
   }
+
   const layouts = supplied(options.layouts, 'layouts')
   const positions = [...layouts.creatureBankNarrow.defenderUnits]
   const walked = walkGuardStates(bank, layouts, options, positions)
   if (walked === 'unresolved') return 'creatureBankNarrow'
+
   if (walked === 'conflicting') return undefined
+
   if (
     positions.every(
       (item, index) => item === layouts.creatureBankNarrow.defenderUnits[index],
@@ -193,9 +209,11 @@ export function resolveEraBankGuardLayout(
   ) {
     return 'creatureBankNarrow'
   }
+
   const layout = {
     ...structuredClone(layouts.creatureBankNarrow),
     defenderUnits: positions,
   }
+
   return { layoutId: 'eraBank' + bankId + 'MixedLayout', layout }
 }

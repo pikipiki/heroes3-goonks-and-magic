@@ -52,6 +52,7 @@ function createSession(options: DialogOptions): DialogSession {
     replyingTo: null,
     draft: null,
   }
+
   return session
 }
 
@@ -74,6 +75,7 @@ function answerScript(
   const refusal = kind === 'extended' ? -1 : 0
   const answer = { queryId, selection: cancelled ? refusal : selection, text }
   if (scriptReply(answer)) return
+
   session.replyingTo = null
   releasePanel(session.panel)
 }
@@ -89,6 +91,7 @@ function answerDialog(
     session.replyingTo = required(data, 'dialog').queryId
     holdPanel(session.panel)
   }
+
   if (data?.scriptDialog)
     answerScript(options, session, data.scriptDialog, cancelled)
   else if (cancelled) windowOrders.cancel(options.command)
@@ -133,6 +136,7 @@ function selectSkill(
   const index = Number(field.value)
   const choice = session.state?.dialogPresentation?.choices?.[index]
   if (!choice) return
+
   if (choice.inspectable) {
     session.inspect = index
     session.key = undefined
@@ -157,6 +161,7 @@ export function createDialogPresentation(options: DialogOptions) {
     const button = target instanceof Element && target.closest('button')
     if (button && !button.disabled) pressButton(options, session, button)
   })
+
   return {
     update: (next: NativeDialogState) => updateDialog(session, next),
     get classic() {
@@ -169,9 +174,12 @@ export function createDialogPresentation(options: DialogOptions) {
     },
     paint(source: CanvasImageSource) {
       if (progression.paint()) return true
+
       if (!mount.mounted) return false
+
       if (!panel.dataset['waiting'])
         painter.paint(source, session.state?.previewUnits?.[0]?.previewKey)
+
       return true
     },
   }

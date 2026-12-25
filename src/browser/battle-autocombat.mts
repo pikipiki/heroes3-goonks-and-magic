@@ -32,14 +32,17 @@ export function createBattleAutocombat({
   timeout = 8000,
 }: BattleAutocombatOptions): BattleAutocombat {
   let pending: PendingAutocombat | null = null
+
   const send = (request: PendingAutocombat): void => {
     request.sent = clock()
     battleOrders.setAutoCombat(command, request.enabled)
   }
+
   const clear = (): void => {
     pending = null
     onChange(null)
   }
+
   return {
     request(state, enabled) {
       if (
@@ -51,6 +54,7 @@ export function createBattleAutocombat({
         )
       )
         return false
+
       pending = {
         enabled: !!enabled,
         started: clock(),
@@ -59,24 +63,32 @@ export function createBattleAutocombat({
       }
       onChange(pending.enabled)
       if (state.canAutoCombat === true) send(pending)
+
       return true
     },
     update(state) {
       if (!pending) return
+
       if (state.mode !== 'battle' || (state.round ?? 0) < pending.round) {
         clear()
+
         return
       }
+
       if (state.autoCombat === pending.enabled) {
         clear()
+
         return
       }
+
       const now = clock()
       if (now - pending.started >= timeout) {
         clear()
         onError('Autocombat did not respond. Try again.')
+
         return
       }
+
       if (
         state.canAutoCombat === true &&
         (pending.sent === null || now - pending.sent >= retry)

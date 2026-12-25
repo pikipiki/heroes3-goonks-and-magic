@@ -18,6 +18,7 @@ export function abilitySection(
 ): string {
   if (!abilities?.length)
     return `<p class="creature-no-abilities">${speak('Aucune capacité spéciale.', 'No special abilities.')}</p>`
+
   return `<section class="creature-abilities"><h4>${speak('Capacités spéciales', 'Special abilities')}</h4>${textList(abilities)}</section>`
 }
 
@@ -33,15 +34,19 @@ function naturalTraits(unit: ShownUnit) {
             'This creature moves on the ground.',
           ),
     )
+
   if (typeof unit?.shooter === 'boolean')
     parts.push(
       unit.shooter
         ? speak('Elle peut attaquer à distance.', 'It can attack at range.')
         : speak('Elle attaque au corps à corps.', 'It attacks in melee.'),
     )
+
   if (undead) parts.push(speak('Créature mort-vivante.', 'Undead creature.'))
+
   if (nonLiving)
     parts.push(speak('Créature non vivante.', 'Non-living creature.'))
+
   return parts.join(' ')
 }
 
@@ -57,11 +62,14 @@ const creatureNarrative = (unit: ShownUnit) =>
 
 function activeSpells(unit: ShownUnit) {
   if (!unit?.inCombat || !unit.spellEffects?.length) return ''
+
   const effects = unit.spellEffects.map(({ name, turns }) => {
     const duration =
       turns <= 0 ? 'permanent' : `${turns} ${speak('tours', 'rounds')}`
+
     return `<li>${escapeUI(name)} · ${duration}</li>`
   })
+
   return `<section class="creature-abilities"><h4>${speak('Sorts actifs', 'Active spells')}</h4><ul>${effects.join('')}</ul></section>`
 }
 
@@ -80,6 +88,7 @@ export function recruitNarrative(unit: ShownUnit): string {
   const description = unit?.description
     ? `<p>${escapeUI(unit.description)}</p>`
     : ''
+
   return traits + description + abilitySection(unit?.abilities)
 }
 
@@ -103,6 +112,7 @@ export function creaturePrices(
               .format(total)
               .replace(/[\u00a0\u202f]/g, ' ')
           : compactResource(total)
+
       return `<span class="creature-price">${icon}<span>${price}</span></span>`
     })
     .join('')

@@ -37,12 +37,14 @@ export function creaturePortrait(unit: PortraitUnit) {
   const creatureId = Number(unit.id)
   const key = String(unit.key || '').replace(/[^a-z0-9:_.-]/gi, '')
   const name = String(unit.name || 'Creature').replace(/[&<>"']/g, '')
+
   return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${key}" role="img" aria-label="${name}"></canvas>`
 }
 
 function watchRoot(root: ParentNode) {
   const known = watchedRoots.get(root)
   if (known) return known
+
   const record: WatchedRoot = { dirty: true, nodes: [] }
   record.observer = new MutationObserver(() => {
     record.dirty = true
@@ -54,6 +56,7 @@ function watchRoot(root: ParentNode) {
     attributeFilter: ['data-creature-portrait', 'data-creature-key'],
   })
   watchedRoots.set(root, record)
+
   return record
 }
 
@@ -63,6 +66,7 @@ function portraitCanvases(root: ParentNode) {
     typeof ResizeObserver === 'undefined'
   )
     return root.querySelectorAll<PortraitCanvas>(portraitSelector)
+
   const record = watchRoot(root)
   if (record.dirty) {
     const nodes = [...root.querySelectorAll<PortraitCanvas>(portraitSelector)]
@@ -72,35 +76,43 @@ function portraitCanvases(root: ParentNode) {
         resizeObserver?.unobserve(old)
         portraitSizes.delete(old)
       }
+
     record.nodes = nodes
     record.dirty = false
   }
+
   return record.nodes
 }
 
 function measure(canvas: HTMLCanvasElement) {
   const { width, height } = canvas.getBoundingClientRect()
+
   return Math.max(width, height)
 }
 
 function portraitSize(canvas: HTMLCanvasElement) {
   if (typeof ResizeObserver === 'undefined') return measure(canvas)
+
   resizeObserver ??= new ResizeObserver((entries) => {
     for (const { target } of entries) portraitSizes.delete(target)
   })
   const known = portraitSizes.get(canvas)
   if (known !== undefined) return known
+
   const size = measure(canvas)
   portraitSizes.set(canvas, size)
   resizeObserver.observe(canvas)
+
   return size
 }
 
 function detailedArtwork(canvas: PortraitCanvas): Artwork | null {
   const portrait = hdCreaturePortrait({ key: canvas.dataset['creatureKey'] })
   if (!portrait) return null
+
   const pixels = Math.ceil(portraitSize(canvas) * (devicePixelRatio || 1))
   const size = Math.min(largestPortrait, Math.max(atlasCell, pixels))
+
   return {
     source: portrait.image,
     size,
@@ -112,9 +124,11 @@ function atlasArtwork(creatureId: number): Artwork | null {
   const { atlas: source, cells } = creatureIcons()
   const index = cells?.get(creatureId)
   if (!source || index === undefined) return null
+
   const left = (index % atlasColumns) * atlasCell
   const top = Math.floor(index / atlasColumns) * atlasCell
   const cell = [atlasCell, atlasCell] satisfies [number, number]
+
   return {
     source,
     size: atlasCell,
@@ -127,6 +141,7 @@ function paintPortrait(canvas: PortraitCanvas) {
   const creatureId = Number(canvas.dataset['creaturePortrait'])
   const artwork = detailedArtwork(canvas) ?? atlasArtwork(creatureId)
   if (!artwork) return
+
   const { source, size, draw } = artwork
   const { version } = creatureIcons()
   if (
@@ -136,12 +151,15 @@ function paintPortrait(canvas: PortraitCanvas) {
     canvas.width === size
   )
     return
+
   if (canvas.width !== size || canvas.height !== size) {
     canvas.width = size
     canvas.height = size
   }
+
   const context = canvas.getContext('2d')
   if (!context) throw new TypeError('Canvas drawing is unavailable')
+
   context.clearRect(0, 0, size, size)
   draw(context)
   canvas._portraitSource = source

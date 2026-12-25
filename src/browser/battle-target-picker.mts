@@ -29,6 +29,7 @@ type Marks = readonly BattleUnit[]
 
 const isWall = (target: PickerTarget): target is SiegeTarget =>
   'siege' in target
+
 const holds = (units: Marks, target: PickerTarget) =>
   units.some((unit) => unit === target)
 
@@ -45,22 +46,28 @@ function targetBadge(
     text: french ? frenchText : englishText,
     ...(tone ? { tone } : {}),
   })
+
   if (holds(guidance.invalidSpellTargets, target))
     return badge('⊘ Sort impossible', '⊘ Cannot target')
+
   if (holds(guidance.spellTargets, target))
     return target.enemy
       ? badge('◇ Sort · Ennemi', '◇ Spell · Enemy', 'spell-enemy-indicator')
       : badge('+ Sort · Allié', '+ Spell · Ally', 'spell-ally-indicator')
+
   if (holds(guidance.beneficialTargets, target))
     return badge('+ Soin / Bénéfique', '+ Heal / Buff', 'spell-ally-indicator')
+
   if (holds(guidance.shotTargets, target))
     return badge(
       '◎ Tir sans déplacement',
       '◎ Shoot without moving',
       'ranged-indicator',
     )
+
   if (holds(guidance.meleeTargets, target))
     return badge('⚔ À portée d’épée', '⚔ Within sword range', 'melee-indicator')
+
   return null
 }
 
@@ -80,6 +87,7 @@ export function chooseTarget(
     targets.find((target) => !holds(guidance.invalidSpellTargets, target)) ??
     targets[0] ??
     null
+
   return { targets, picked }
 }
 
@@ -89,19 +97,25 @@ function actionLabel(
   french: boolean,
 ): string {
   if (casting) return french ? 'Lancer' : 'Cast'
+
   if (target.enemy) return french ? 'Attaquer' : 'Attack'
+
   return french ? 'Cibler' : 'Target'
 }
 
 function statsMarkup(target: PickerTarget): string {
   if (isWall(target) || target.attack === undefined) return ''
+
   const damage = damageText(target, '–')
+
   return `<small class="target-split-stats">⚔️ ${target.attack} 🛡️ ${target.defense} 💥 ${damage} 💨 ${target.speed}</small>`
 }
 
 function badgeMarkup(badge: TargetBadge | null): string {
   if (!badge) return ''
+
   const tone = badge.tone ? ` class="${badge.tone}"` : ''
+
   return `<small${tone}>${badge.text}</small>`
 }
 
@@ -113,12 +127,14 @@ function confirmMarkup({
   french,
 }: TargetPickerOptions): string {
   if (!picked) return `<span>${french ? 'Aucune cible' : 'No target'}</span>`
+
   const wall = isWall(picked)
   const picture = wall
     ? '<span class="siege-target-icon" aria-hidden="true">◎</span>'
     : `<canvas class="target-split-art" width="90" height="90" data-unit-preview="${picked.x},${picked.y}" aria-hidden="true"></canvas>`
   const name = `${targets.indexOf(picked) + 1}. ${escapeUI(picked.name)} ${wall ? '' : `× ${picked.count}`}`
   const badge = badgeMarkup(targetBadge(picked, guidance, french))
+
   return `${picture}<span class="target-split-copy"><strong>${actionLabel(picked, casting, french)} · ${name}</strong>${statsMarkup(picked)}${badge}</span>`
 }
 
@@ -129,9 +145,11 @@ function targetOptions({
   french,
 }: TargetPickerOptions) {
   const wall = french ? 'Rempart' : 'Wall'
+
   return targets.map((target, index) => {
     const amount = isWall(target) ? wall : `× ${target.count}`
     const badge = targetBadge(target, guidance, french)
+
     return {
       value: `${target.x},${target.y}`,
       label: `${index + 1}. ${target.name} ${amount}${badge ? ` · ${badge.text}` : ''}`,
@@ -157,5 +175,6 @@ export function targetPickerMarkup(options: TargetPickerOptions): string {
     options: targetOptions(options),
     disabled: !picked || holds(guidance.invalidSpellTargets, picked),
   })
+
   return `<div class="target-picker-head">${tabs}</div>${choice}`
 }

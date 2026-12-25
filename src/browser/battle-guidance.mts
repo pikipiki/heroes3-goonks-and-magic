@@ -32,10 +32,12 @@ export interface BattleGuidance {
 }
 
 const healerKeys = ['archangel', 'mastergenie', 'firstaidtent', 'ogremage']
+
 const position = (place: BattlePoint): string => place.x + ',' + place.y
 
 function canSupport(state: BattleState): boolean {
   const unit = state.activeUnit
+
   return (
     state.creatureCanCast === true ||
     unit?.canHealOrBuff === true ||
@@ -54,6 +56,7 @@ function supportedAllies(
   actor: BattleUnit | null | undefined,
 ): BattleUnit[] {
   const nativeActions = grid.some((cell) => Object.hasOwn(cell, 'actionLabel'))
+
   return units.filter(
     (unit) =>
       !unit.enemy &&
@@ -79,8 +82,10 @@ function spellMarks(
         ? grid.filter((cell) => cell.spellTarget === legal).map(position)
         : [],
     )
+
   const allowed = marked(true)
   const refused = marked(false)
+
   return {
     spellTargets: units.filter((unit) => allowed.has(position(unit))),
     invalidSpellTargets: units.filter((unit) => refused.has(position(unit))),
@@ -93,6 +98,7 @@ function isReady(
   capabilities: BattleCapabilities,
 ): boolean {
   const controlled = state.activeUnit?.controlled ?? !actor?.enemy
+
   return (
     !!actor &&
     controlled &&
@@ -113,6 +119,7 @@ export function battleGuidance(state: BattleState): BattleGuidance {
   const ready = isReady(state, actor, capabilities)
   const attacking = ready && capabilities.combatReady
   const occupied = new Set(units.flatMap((unit) => unit.occupied || []))
+
   return {
     actor,
     ready,
@@ -141,6 +148,7 @@ export function paintActiveCreature(
 ): void {
   const { actor, ready } = guidance
   if (!ready || !actor) return
+
   const { scale } = layout
   const sceneX = layout.dx + (actor.x - layout.x) * scale
   const sceneY = layout.dy + (actor.y - layout.y) * scale
@@ -151,6 +159,7 @@ export function paintActiveCreature(
     sceneY - 88 * scale > layout.dy + layout.h * scale
   )
     return
+
   ctx.save()
   ctx.beginPath()
   ctx.ellipse(
@@ -179,6 +188,7 @@ export function paintActiveCreature(
 function targetColors(isEnemy: boolean, isFriendly: boolean) {
   if (isEnemy)
     return { fillColor: 'rgba(235,40,40,0.55)', strokeColor: '#ff4d4d' }
+
   return isFriendly
     ? { fillColor: 'rgba(30,195,200,0.5)', strokeColor: '#50e6ff' }
     : { fillColor: 'rgba(255,230,0,0.6)', strokeColor: '#ffffff' }
@@ -192,9 +202,12 @@ export function paintSelectedTile(
   isMove: unknown = true,
 ): void {
   if (!selected || state.mode !== 'battle') return
+
   const { actor, meleeTargets, beneficialTargets } = battleGuidance(state)
+
   const isSelected = (unit: BattlePoint): boolean =>
     Math.hypot(unit.x - selected.x, unit.y - selected.y) < 16
+
   const target = (state.battleUnits || []).find(isSelected)
   const isEnemy = target?.enemy === true
   const isFriendly =
@@ -217,6 +230,7 @@ export function paintSelectedTile(
       layout.scale,
       isMelee ? '#ff4d4d' : '#ffe640',
     )
+
   paintSelectionHex(ctx, point, layout.scale, fillColor, strokeColor)
   paintReticle(ctx, point, layout.scale, strokeColor)
   ctx.restore()

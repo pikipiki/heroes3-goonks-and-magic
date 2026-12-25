@@ -15,6 +15,7 @@ let viewer: HTMLDialogElement | null = null
 
 export function closeCampaignMediaViewer() {
   if (!viewer) return
+
   const current = viewer
   viewer = null
   current.close()
@@ -32,6 +33,7 @@ function createHeader() {
   close.dataset.close = ''
   close.setAttribute('aria-label', getLanguage() === 'fr' ? 'Fermer' : 'Close')
   controls.append(title, close)
+
   return { controls, title, close }
 }
 
@@ -41,6 +43,7 @@ function createEnlargedPicture(image: HTMLImageElement) {
   scroll.tabIndex = 0
   scroll.append(image.cloneNode())
   required(scroll.querySelector('img'), 'enlarged picture').decoding = 'sync'
+
   return scroll
 }
 
@@ -58,6 +61,7 @@ function openViewer(button: HTMLButtonElement, image: HTMLImageElement) {
     'close',
     () => {
       if (viewer === dialog) viewer = null
+
       dialog.remove()
       if (button.isConnected) button.focus({ preventScroll: true })
     },
@@ -72,6 +76,7 @@ export function campaignMediaPicture(picture: CampaignPicture) {
   const key = String(picture.mediaKey)
   const media = campaignMedia[key] || campaignMovieMedia[key]
   if (!media) return null
+
   const button = createUIElement('button')
   button.type = 'button'
   button.className = 'campaign-media-thumbnail'
@@ -89,5 +94,6 @@ export function campaignMediaPicture(picture: CampaignPicture) {
   )
   button.append(image)
   button.addEventListener('click', () => openViewer(button, image))
+
   return button
 }

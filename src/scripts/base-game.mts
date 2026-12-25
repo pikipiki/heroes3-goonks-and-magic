@@ -59,14 +59,19 @@ const isChunkAt = (value: unknown, offset: number): value is AssetChunk =>
 function isCompleteFile(value: unknown): value is BaseGameFile {
   if (!isRecord(value) || !isGamePath(value['path']) || !isSize(value['size']))
     throw Error('Chemin ou taille incorrect dans les données intégrées')
+
   const { size, chunks } = value
   let offset = 0
   if (!Array.isArray(chunks)) throw Error('Morceau incorrect')
+
   for (const chunk of chunks) {
     if (!isChunkAt(chunk, offset)) throw Error('Morceau incorrect')
+
     offset += chunk.size
   }
+
   if (offset !== size) throw Error('Données intégrées incomplètes')
+
   return true
 }
 
@@ -97,17 +102,20 @@ function packFile(
   } finally {
     filesystem.closeSync(descriptor)
   }
+
   files.push({ path: name, size, hash: digest.digest('hex'), chunks })
 }
 
 function packFolder(packing: Packing, relative: string): void {
   const folder = path.join(packing.source, relative)
   if (!filesystem.existsSync(folder)) return
+
   const entries = filesystem
     .readdirSync(folder, { withFileTypes: true })
     .sort((first, second) => first.name.localeCompare(second.name))
   for (const entry of entries) {
     if (entry.name.startsWith('.')) continue
+
     const name = `${relative}/${entry.name}`
     if (entry.isDirectory()) packFolder(packing, name)
     else if (entry.isFile() && name !== 'Maps/000-Goonk.vmap')
@@ -127,17 +135,21 @@ export function packBaseGame(
   const packing = { source, destination, chunkSize, files, used }
   for (const directory of ['Data', 'Maps', 'Mp3'])
     packFolder(packing, directory)
+
   const packed = new Set(files.map((file) => file.path.toLowerCase()))
   if (!packed.has('data/h3bitmap.lod') || !packed.has('data/h3sprite.lod'))
     throw Error('Données Heroes III manquantes')
+
   for (const file of filesystem.readdirSync(folder))
     if (file.endsWith('.bin') && !used.has(file.slice(0, -'.bin'.length)))
       filesystem.unlinkSync(`${folder}/${file}`)
+
   const manifest = { version: 1, chunkSize, files }
   filesystem.writeFileSync(
     `${destination}/manifest.json`,
     JSON.stringify(manifest, null, 2) + '\n',
   )
+
   return manifest
 }
 
@@ -147,6 +159,7 @@ export function readBaseGame(directory: string): BaseGameManifest {
   )
   if (!isManifest(manifest))
     throw TypeError('Liste des données intégrées illisible')
+
   return manifest
 }
 
@@ -160,9 +173,11 @@ function visitFile(
     const bytes = filesystem.readFileSync(chunkPath(directory, chunk.hash))
     if (bytes.length !== chunk.size || hashOf(bytes) !== chunk.hash)
       throw Error('Morceau altéré : ' + file.path)
+
     digest.update(bytes)
     consume(file, chunk, bytes)
   }
+
   if (digest.digest('hex') !== file.hash)
     throw Error('Fichier altéré : ' + file.path)
 }
@@ -173,6 +188,7 @@ export function visitBaseGame(
 ): BaseGameManifest {
   const manifest = readBaseGame(directory)
   for (const file of manifest.files) visitFile(directory, file, consume)
+
   return manifest
 }
 
@@ -184,6 +200,7 @@ export function unpackBaseGame(directory: string, destination: string): void {
       describeFile(target).hash === file.hash
     )
       continue
+
     filesystem.mkdirSync(path.dirname(target), { recursive: true })
     const descriptor = filesystem.openSync(target, 'w')
     try {

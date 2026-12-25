@@ -16,14 +16,17 @@ export function bundledScriptSources(
   ]
   const testOrigin = env['GOONK_TEST_ORIGIN']
   if (testOrigin) bases.push(new URL(testOrigin).origin)
+
   if (env['NETLIFY'] === 'true' && env['CONTEXT'] === 'deploy-preview') {
     const reviewId = env['REVIEW_ID'] ?? ''
     const deployId = env['DEPLOY_ID'] ?? ''
     if (/^[1-9][0-9]*$/.test(reviewId))
       bases.push(`https://deploy-preview-${reviewId}--${netlifyHost}`)
+
     if (/^[0-9a-f]{24}$/.test(deployId))
       bases.push(`https://${deployId}--${netlifyHost}`)
   }
+
   return bases.flatMap((base) => [
     `${base}/web/`,
     ...rootScripts.map((name) => `${base}/${name}`),
@@ -38,8 +41,10 @@ export function inlineScriptHashes(html: string): string[] {
     const attributes = String(match[1])
     const body = String(match[2])
     if (/(?:^|\s)src\s*=/i.test(attributes) || !body.trim()) continue
+
     hashes.push("'" + digest(body) + "'")
   }
+
   return hashes
 }
 
@@ -54,12 +59,15 @@ export function authorizeExternalScripts(
       const matched = attrs.match(/(?:^|\s)src\s*=\s*(["'])(.*?)\1/i)
       const src = matched?.[2]
       if (!src) return tag
+
       if (/^(https?:)?\/\//i.test(src))
         throw Error(
           'External script must be bundled before authorization: ' + src,
         )
+
       const hash = digest(readFile(src))
       hashes.push("'" + hash + "'")
+
       return (
         '<script' +
         attrs.replace(/\s+integrity\s*=\s*(["']).*?\1/gi, '') +
@@ -69,6 +77,7 @@ export function authorizeExternalScripts(
       )
     },
   )
+
   return { html: replaced, hashes }
 }
 
@@ -87,6 +96,7 @@ export function scriptPolicy(
   for (const [setting, socket] of settings) {
     const value = env[setting]
     if (!value) continue
+
     const url = new URL(value)
     destinations.push(url.origin)
     if (!socket) {
@@ -94,7 +104,9 @@ export function scriptPolicy(
       destinations.push(url.origin)
     }
   }
+
   if (!env['GOONK_LOBBY_RELAY']) destinations.push('wss://cloud.dos.zone:8443')
+
   return (
     "script-src 'unsafe-eval' 'wasm-unsafe-eval' " +
     [
