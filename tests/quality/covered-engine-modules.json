@@ -27,5 +27,6 @@
   "generated/web/engine/state-store.mjs",
   "generated/web/engine/tavern-schema.mjs",
   "generated/web/engine/thieves-guild-schema.mjs",
-  "generated/web/engine/town-orders.mjs"
+  "generated/web/engine/town-orders.mjs",
+  "generated/web/engine/troop-deployment-schema.mjs"
 ]

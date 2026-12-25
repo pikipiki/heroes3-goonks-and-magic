@@ -17,6 +17,7 @@ import { safeParse } from './schema.mjs'
 import { spellbookSchema } from './spellbook-schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
+import { troopDeploymentSchema } from './troop-deployment-schema.mjs'
 import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
 const reported = new Set()
 const placeOf = (path) =>
@@ -92,4 +93,10 @@ export function readProgression(state) {
 }
 export function readRecruitmentHall(state) {
   return readScreen(recruitmentHallSchema, state)
+}
+export function readTroopDeployment(state) {
+  if (state === undefined || state === null) {
+    return null
+  }
+  return readScreen(troopDeploymentSchema, state)
 }
