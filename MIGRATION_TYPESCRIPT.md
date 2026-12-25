@@ -70,8 +70,8 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Mise à jour | 25 décembre 2026. Relais de Claude Code vers ChatGPT/Codex. |
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
 | Lot en cours | Les 390 modules de `generated/` sont en ligne sur `fee68dcf`. [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51823863144) et 390 fichiers servis vérifiés. [Essai iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51825689435) en file. |
-| Responsable actif | Codex sur `quality/hosted-hypnosis-duel-20261225`. |
-| Prochaine action | Qualifier le duel hébergé dédié à Hypnose sur GitHub Actions. Suivre en parallèle la publication de l’accessibilité dès le bilan complet vert. |
+| Responsable actif | Codex sur `diagnose/hosted-hypnosis-duel-20261225`. |
+| Prochaine action | Exécuter trois fois le témoin natif du SHA de la PR sur GitHub, puis intégrer le témoin aux qualifications complètes. Suivre en parallèle la publication de l’accessibilité dès le bilan complet vert. |
 | Lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
 | Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
