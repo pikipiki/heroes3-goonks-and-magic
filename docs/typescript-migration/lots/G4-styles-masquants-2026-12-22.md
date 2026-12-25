@@ -1875,3 +1875,4 @@ Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l�
 - **Vrai jeu :** sous Chromium et WebKit, ouvrir la liste vide, jouer, retrouver la sauvegarde, la choisir, la charger puis la supprimer. Aucune erreur.
 - **Validations locales :** Vitest complet, 46 stories, 983 tests Node, types et linter. Les parcours `lobby-picker-layout`, `setup-header-layout` et `menu-launch` passent dans les deux navigateurs.
 - **Reste à faire :** contrôle complet commun avec le menu d’accueil, puis le salon de départ.
+- **Tests plus stables :** les tests des fenêtres attendent leur fermeture complète, animation comprise. Le test des noms de sauvegarde vérifie la balise et `translate="no"`, sans dépendre des classes MUI.

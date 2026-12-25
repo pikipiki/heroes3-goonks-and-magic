@@ -27,9 +27,11 @@ it('keeps a save name as the player wrote it', async () => {
   ]
   for (const [save, title] of saves) {
     const names = await load(save, title)
-    expect(names.map((node) => node.outerHTML)).toEqual(
-      names.map(() => `<bdi translate="no">${title}</bdi>`),
-    )
+
+    expect(
+      names.map((node) => [node.localName, node.getAttribute('translate')]),
+    ).toEqual(names.map(() => ['bdi', 'no']))
+
     expect(screen.queryByText(/Château/u)).toBeNull()
   }
   vi.clearAllTimers()

@@ -57,7 +57,9 @@ it('asks the engine for another save and waits for its answer', async () => {
   )
 
   await waitFor(() =>
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    expect(
+      screen.queryByRole('dialog', { hidden: true }),
+    ).not.toBeInTheDocument(),
   )
 
   expect(
@@ -80,7 +82,9 @@ it('sends nothing when the player picks the current save again', async () => {
   await user.click(screen.getByRole('button', { name: /Dragon Pass/u }))
   await user.click(screen.getByRole('button', { name: 'Dragon Pass · Castle' }))
   await waitFor(() =>
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    expect(
+      screen.queryByRole('dialog', { hidden: true }),
+    ).not.toBeInTheDocument(),
   )
 
   expect(onChoose).not.toHaveBeenCalled()
@@ -101,7 +105,9 @@ it('closes the list without a choice', async () => {
   await user.click(screen.getByRole('button', { name: /Dragon Pass/u }))
   await user.click(screen.getByRole('button', { name: 'Close' }))
   await waitFor(() =>
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    expect(
+      screen.queryByRole('dialog', { hidden: true }),
+    ).not.toBeInTheDocument(),
   )
 })
 

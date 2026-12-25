@@ -1044,7 +1044,7 @@
   "tests/quality/runtime-controls.test.mjs goonk/blankLines": 37,
   "tests/quality/runtime-pages.dom.test.mjs goonk/blankLines": 61,
   "tests/quality/runtime-persistence.test.mjs goonk/blankLines": 82,
-  "tests/quality/save-names.dom.test.mjs goonk/blankLines": 8,
+  "tests/quality/save-names.dom.test.mjs goonk/blankLines": 7,
   "tests/quality/scenario-details.test.mjs goonk/blankLines": 1,
   "tests/quality/scenario-filter-rows.dom.test.mjs goonk/blankLines": 18,
   "tests/quality/scenario-filters.dom.test.mjs goonk/blankLines": 86,
