@@ -81,6 +81,7 @@ jobs:
           wasm="$(jq -er '.wasm | select(test("^vcmiclient\\.[0-9a-f]{16}\\.wasm$"))' dist/engine-build.json)"
           printf '%s  %s\n' "$GOONK_EXPECT_ENGINE_SHA" "dist/$wasm" | sha256sum --strict --check
       - name: Prove the untrained exchange then ranks 7–10
+        id: native_proof
         run: |
           witness="$RUNNER_TEMP/wasm-witness"
           export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
@@ -96,6 +97,52 @@ jobs:
           REVIEW_OUTPUT="$witness/trained" INQUISITOR_CASES=7,8,9,10 node work/browser-tests/inquisitor-exchange-native-e2e.mts
           jq -e --arg sha "$GOONK_EXPECT_ENGINE_SHA" '.engineBuild.sha256 == $sha and [.report[].rank] == [7,8,9,10]' \
             "$witness/trained/result.json"
+      - name: Pack the qualified engine for release
+        if: github.ref_name == 'qualify/wasm-proof/51819432527' && steps.native_proof.outcome == 'success'
+        run: |
+          witness="$RUNNER_TEMP/wasm-witness"
+          producer="${GOONK_ENGINE_DIR%/html5}"
+          archive_name="vcmi-wasm-goonk-0.4.337-inquisitor-exchange-engine.tar.gz"
+          staging="$(mktemp -d "$RUNNER_TEMP/wasm-release.XXXXXX")"
+          archive="$staging/$archive_name"
+          test -z "$(find "$GOONK_ENGINE_DIR" ! -type f ! -type d -print -quit)"
+          if LC_ALL=C grep -rlaF -e "$HOME" -e "$GITHUB_WORKSPACE" -e "$RUNNER_TEMP" "$GOONK_ENGINE_DIR"; then
+            echo '::error::The qualified engine contains a runner-local path.'
+            exit 1
+          elif [ "$?" -ne 1 ]; then
+            exit 1
+          fi
+
+          (
+            cd "$producer"
+            sha256sum --strict --check "$witness/engine-files.sha256"
+            tar --format=gnu --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+              -cf - html5 | gzip -n -9 > "$archive"
+          )
+          mkdir "$staging/replay"
+          tar -xzf "$archive" -C "$staging/replay"
+          (
+            cd "$staging/replay"
+            find html5 -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
+          ) > "$staging/extracted-engine.sha256"
+          cmp "$witness/engine-files.sha256" "$staging/extracted-engine.sha256"
+
+          wasm_sha="$(sha256sum "$staging/replay/html5/vcmiclient.wasm" | cut -d' ' -f1)"
+          test "$wasm_sha" = "$GOONK_EXPECT_ENGINE_SHA"
+          jq -e --arg sha "$wasm_sha" '.sha256 == $sha' "$witness/served-engine-build.json"
+          archive_sha="$(sha256sum "$archive" | cut -d' ' -f1)"
+          engine_revision="$(cat "$witness/source-revision.txt")"
+          producer_run="$(jq -er .id "$witness/producer-run.json")"
+          artifact_id="$(jq -er .id "$witness/engine-artifact.json")"
+          jq -n --arg archive "$archive_name" --arg archiveSha256 "$archive_sha" \
+            --arg wasmSha256 "$wasm_sha" --arg engineRevision "$engine_revision" \
+            --argjson producerRun "$producer_run" --argjson producerArtifact "$artifact_id" \
+            --argjson witnessRun "$GITHUB_RUN_ID" --arg witnessRevision "$GITHUB_SHA" \
+            '{archive: $archive, archiveSha256: $archiveSha256, wasmSha256: $wasmSha256,
+              engineRevision: $engineRevision, producerRun: $producerRun, producerArtifact: $producerArtifact,
+              witnessRun: $witnessRun, witnessRevision: $witnessRevision}' > "$staging/engine-release.json"
+
+          mv "$archive" "$staging/engine-release.json" "$witness/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
