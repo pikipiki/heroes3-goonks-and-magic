@@ -2009,6 +2009,12 @@ L’écran entier est en React TypeScript et MUI. L’ancien texte HTML est supp
 - **Reste à faire :** la forge, encore en texte HTML, et l’essai sur iPhone simulé après publication.
 - **Contrôle complet, premier essai :** le parcours du recrutement envoyait des sorts sans leur position. Le moteur l’envoie toujours, donc la vérification les refusait. Les données de deux parcours sont complétées. Le moteur 0.4.336 est publié avec ce lot, car la correction du test trop lent s’y trouve.
 
+## Publication du moteur 0.4.336, de `mobile.mjs` et des guildes, 25 décembre
+
+- **Contenu :** pull requests 23 à 27, réunies sur `lot/ecrans-reunis`.
+- **Preuve :** [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51740920313) sur `a37b1ebf`.
+- **Ensuite :** contrôler Pages, les fichiers servis, un vrai démarrage et le contrôle C++. Publier après le menu du jeu, pull requests 28 à 31, puis les lignes vides des tests, 32 à 36.
+
 ## Composants du menu du jeu (25 décembre)
 
 Première étape du menu du jeu en React. Rien de nouveau n’est encore monté à l’écran.
@@ -2054,3 +2060,9 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Partie 3 :** 94 fichiers, de `mobile-autosave-delete-success.dom.test.mjs` à `qualification-workflow.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 4 :** 94 fichiers, de `quality-cli-fixtures.test.mjs` à `src-ui-runtime-detached-slider.dom.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 5 :** 91 fichiers, de `src-ui-runtime-dialog-slots.dom.test.mjs` à `writing-rules.test.mjs`. Seules des lignes vides sont ajoutées.
+
+## Publication du menu du jeu et des lignes vides, 25 décembre
+
+- **Contenu :** pull requests 28 à 36.
+- **Preuve :** [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51744152522) sur `61eaf0c2`, réussi du premier coup.
+- **Ensuite :** contrôler Pages, les fichiers servis et un vrai démarrage, puis lancer l’essai iPhone.
