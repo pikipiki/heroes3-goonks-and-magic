@@ -28,6 +28,13 @@ const sourceTransitions = JSON.parse(
   ),
 )
 
+export function currentNativeSourceHash(file, historicalHash) {
+  const transition = sourceTransitions[file]
+  return transition?.previous.includes(historicalHash)
+    ? transition.current
+    : historicalHash
+}
+
 function assertRogueFrontendBinding(binding, file, bytes) {
   assert(rogueFrontend.passed)
   assert.deepEqual(rogueFrontend.errors, [])
@@ -40,7 +47,11 @@ function assertRogueFrontendBinding(binding, file, bytes) {
     cooldownVisits: 3,
     sequenceUnchanged: true,
   })
-  assert.equal(sha256(bytes), binding.sha256, file)
+  assert.equal(
+    sha256(bytes),
+    currentNativeSourceHash(file, binding.sha256),
+    file,
+  )
 }
 
 const revalidatedTests = new Map([
@@ -99,12 +110,7 @@ export function assertNativeSourceBindings(bindings) {
     ) {
       const [historicalHash, currentHash] = revalidatedTests.get(file) ?? []
       const expected = historicalHash === hash ? currentHash : hash
-      const transition = sourceTransitions[file]
-      assert.equal(
-        sha256(bytes),
-        transition?.previous.includes(expected) ? transition.current : expected,
-        file,
-      )
+      assert.equal(sha256(bytes), currentNativeSourceHash(file, expected), file)
       continue
     }
 
