@@ -1,63 +1,15 @@
 import { plainGameText } from './game-text.mjs'
 import { escapeUI } from './ui/material-components.mjs'
-
-export interface BuilderBuilding {
-  readonly building: number
-  readonly name?: string
-  readonly gold?: number
-  readonly minimumExperience?: number
-  readonly minimumArmyHealth?: number
-  readonly salvage?: readonly number[]
-  readonly ruinExtensionLosses?: readonly { readonly name: string }[]
-  readonly ruinStockLosses?: readonly {
-    readonly count: number
-    readonly tier: number
-  }[]
-  readonly reason?: string
-  readonly occupants?: number
-  readonly evacuationGold?: number
-  readonly enabled?: boolean
-  readonly fightEnabled?: boolean
-  readonly recoverGrailAvailable?: boolean
-  readonly recoverGrailGold?: number
-}
-
-interface GhostOffer {
-  readonly count: number
-  readonly enabled?: boolean
-  readonly cost?: readonly number[]
-}
-
-export interface BuilderData {
-  readonly available?: boolean
-  readonly canAct?: boolean
-  readonly hero: number
-  readonly town: number
-  readonly remaining?: number
-  readonly movementCost?: number
-  readonly ruined?: boolean
-  readonly buildings?: readonly BuilderBuilding[]
-  readonly rebuildReady?: boolean
-  readonly rebuildReason?: string
-  readonly rebuildReadyDay?: number
-  readonly rebuildGold?: number
-  readonly rebuildMinimumExperience?: number
-  readonly rebuildMinimumArmyHealth?: number
-  readonly rebuildFactions?: unknown
-  readonly goonkFaction?: number
-  readonly ghosts?: number
-  readonly ghostArmySpace?: boolean
-  readonly ghostRecruitment?: readonly GhostOffer[]
-}
-
-export interface NativeBuilding {
-  readonly id: number
-  readonly name?: string
-  readonly built?: boolean
-}
+import type {
+  BuilderBuilding,
+  BuilderData,
+  GhostOffer,
+  NativeBuilding,
+} from './engine/cave-builder-schema.mjs'
 
 export interface BuilderContext {
   readonly data: BuilderData
+  readonly revision: string
   readonly extensions: readonly NativeBuilding[]
   readonly resourceNames: readonly string[]
 }

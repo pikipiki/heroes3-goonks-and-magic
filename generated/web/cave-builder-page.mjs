@@ -60,7 +60,7 @@ function paintProgress({ body, status, confirm }, progress, data) {
   const { choice, pending } = progress
   for (const button of body.querySelectorAll('[data-builder-op]'))
     button.setAttribute('aria-pressed', String(button === choice?.button))
-  status.textContent = statusText(progress, data.buildings)
+  status.textContent = statusText(progress, data.buildings ?? undefined)
   confirm.disabled = !data.canAct || pending || !choice
 }
 export function createBuilderPage(host, press) {
@@ -81,10 +81,9 @@ export function createBuilderPage(host, press) {
       renderMarkup(host, launcherMarkup)
     },
     show(context) {
-      const { data, extensions } = context
-      const key = JSON.stringify([data, extensions.map((item) => item.id)])
-      const changed = key !== signature
-      signature = key
+      const { revision } = context
+      const changed = revision !== signature
+      signature = revision
       if (panel && !changed) return false
       panel ??= mountPanel(host, press)
       renderMarkup(panel.body, bodyMarkup(context))

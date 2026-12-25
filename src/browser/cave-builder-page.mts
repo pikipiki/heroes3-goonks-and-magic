@@ -1,10 +1,4 @@
-import {
-  bodyMarkup,
-  ruinWarning,
-  type BuilderBuilding,
-  type BuilderContext,
-  type BuilderData,
-} from './cave-builder-offers.mjs'
+import { bodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
 import { required } from './required-value.mjs'
 import {
   renderMarkup,
@@ -12,6 +6,11 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
+import type { BuilderContext } from './cave-builder-offers.mjs'
+import type {
+  BuilderBuilding,
+  BuilderData,
+} from './engine/cave-builder-schema.mjs'
 
 export interface Choice {
   readonly button: HTMLButtonElement
@@ -103,7 +102,7 @@ function paintProgress(
   for (const button of body.querySelectorAll('[data-builder-op]'))
     button.setAttribute('aria-pressed', String(button === choice?.button))
 
-  status.textContent = statusText(progress, data.buildings)
+  status.textContent = statusText(progress, data.buildings ?? undefined)
   confirm.disabled = !data.canAct || pending || !choice
 }
 
@@ -131,10 +130,9 @@ export function createBuilderPage(
       renderMarkup(host, launcherMarkup)
     },
     show(context: BuilderContext) {
-      const { data, extensions } = context
-      const key = JSON.stringify([data, extensions.map((item) => item.id)])
-      const changed = key !== signature
-      signature = key
+      const { revision } = context
+      const changed = revision !== signature
+      signature = revision
       if (panel && !changed) return false
 
       panel ??= mountPanel(host, press)

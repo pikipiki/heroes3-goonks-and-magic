@@ -1,25 +1,17 @@
+import { readBuilderTown } from './engine/state-check.mjs'
 import { townOrders } from './engine/town-orders.mjs'
-import {
-  materials,
-  type BuilderContext,
-  type BuilderData,
-  type NativeBuilding,
-} from './cave-builder-offers.mjs'
-import {
-  chosenAction,
-  createBuilderPage,
-  type Choice,
-  type Progress,
-} from './cave-builder-page.mjs'
+import { materials } from './cave-builder-offers.mjs'
+import { chosenAction, createBuilderPage } from './cave-builder-page.mjs'
 import { closestTarget } from './closest-target.mjs'
-import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
+import type { BuilderContext } from './cave-builder-offers.mjs'
+import type { Choice, Progress } from './cave-builder-page.mjs'
 
 interface TownState {
   readonly mode?: string
-  readonly resourceTypes?: readonly { readonly name: string }[]
-  readonly buildings?: readonly NativeBuilding[]
-  readonly caveBuilder?: BuilderData | null
+  readonly resourceTypes?: unknown
+  readonly buildings?: unknown
+  readonly caveBuilder?: unknown
 }
 
 interface BuilderOptions {
@@ -33,16 +25,29 @@ const defaultResources = [...materials, 'Or']
 const untouched: Progress = { choice: null, pending: false, timedOut: false }
 
 function contextOf(state: TownState): BuilderContext | null {
-  const { mode, buildings, caveBuilder, resourceTypes } = state
-  if (mode !== 'town' || !caveBuilder?.available) return null
+  const hasSnapshot =
+    state.caveBuilder !== null && state.caveBuilder !== undefined
 
-  return {
-    data: caveBuilder,
-    extensions: (buildings || []).filter(
-      (item) => item.built && item.id >= firstExtension,
-    ),
-    resourceNames: resourceTypes?.map(({ name }) => name) || defaultResources,
+  if (state.mode !== 'town' || !hasSnapshot) {
+    return null
   }
+
+  const frame = readBuilderTown(state)
+
+  if (!frame?.caveBuilder?.available) {
+    return null
+  }
+
+  const { caveBuilder: builder, buildings, resourceTypes } = frame
+  const extensions = (buildings ?? []).filter(
+    (building) => building.built && building.id >= firstExtension,
+  )
+  const resourceNames =
+    resourceTypes?.map(({ name }) => name) ?? defaultResources
+  const extensionIds = extensions.map(({ id: buildingId }) => buildingId)
+  const revision = JSON.stringify([state.caveBuilder, extensionIds])
+
+  return { data: builder, revision, extensions, resourceNames }
 }
 
 export function createCaveBuilder({ root, command }: BuilderOptions) {
@@ -54,6 +59,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
   )
   let progress = untouched
   let context: BuilderContext | null = null
+  let latest: TownState = {}
   let open = false
   host.className = 'cave-builder'
 
@@ -105,8 +111,17 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
   }
 
   function confirm(choice: Choice) {
-    const { hero, town, canAct } = required(context, 'cave builder').data
-    if (!canAct) return
+    const builder = readBuilderTown(latest)?.caveBuilder
+
+    if (!builder?.canAct) {
+      return
+    }
+
+    const { hero, town } = builder
+
+    if (hero === undefined || town === undefined) {
+      return
+    }
 
     answer.start()
     advance({ ...progress, pending: true })
@@ -123,6 +138,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
 
   return {
     update(state: TownState) {
+      latest = state
       context = contextOf(state)
       if (!context) {
         open = false

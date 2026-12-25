@@ -13,6 +13,7 @@ export {
   safeParse,
   string,
   tuple,
+  unknown,
 } from './schema-runtime.mjs'
 
 export type { infer, SchemaOf } from './schema-runtime.mjs'

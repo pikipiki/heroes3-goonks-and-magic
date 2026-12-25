@@ -276,7 +276,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
 
   const receipt = structuredClone(sampleTownState)
 
-  receipt.caveBuilder.remaining = 1
+  receipt.caveBuilder.dailyLimit = 4
 
   const command = vi.fn(() => builder.update(receipt))
   const { builder, player, open, close } = mountBuilder(root, command)
@@ -328,20 +328,58 @@ it('keeps the launcher in the town scene, away from the action dock', async () =
   expect(sceneLauncher()).toBeTruthy()
 })
 
-it('sends nothing when the turn ends between the choice and its confirmation', async () => {
-  const command = vi.fn()
-  const { builder, player, open } = mountBuilder(
-    document.createElement('main'),
-    command,
-  )
-  const state = structuredClone(sampleTownState)
+it.each(['canAct', 'hero', 'town', 'snapshot'])(
+  'sends nothing when the current snapshot loses %s before confirmation',
+  async (field) => {
+    const command = vi.fn()
+    const root = document.createElement('main')
+    const { builder, player, open } = mountBuilder(root, command)
+    const state = structuredClone(sampleTownState)
 
-  builder.update(state)
+    builder.update(state)
+    await open()
+    await player.user.click(evacuateHall())
+
+    if (field === 'snapshot') {
+      state.caveBuilder = null
+    } else if (field === 'canAct') {
+      state.caveBuilder.canAct = false
+    } else {
+      delete state.caveBuilder[field]
+    }
+
+    await player.press('Confirmer')
+
+    expect(command).not.toHaveBeenCalled()
+    expect(builderStatus()).not.toBe('En attente du jeu…')
+  },
+)
+
+it('clears the choice when the town changes and closes for null or absent snapshots', async () => {
+  const command = vi.fn()
+  const root = document.createElement('main')
+  const { builder, player, open } = mountBuilder(root, command)
+  const nextTown = structuredClone(sampleTownState)
+  const closedSnapshots = [
+    { mode: 'town', caveBuilder: null },
+    { mode: 'town' },
+    { mode: 'town', caveBuilder: { available: false } },
+  ]
+
+  nextTown.caveBuilder.town += 1
+  builder.update(sampleTownState)
   await open()
   await player.user.click(evacuateHall())
-  state.caveBuilder.canAct = false
-  await player.press('Confirmer')
+  builder.update(nextTown)
+
+  expect(control('Confirmer').disabled).toBe(true)
+
+  for (const snapshot of closedSnapshots) {
+    builder.update(snapshot)
+
+    expect(builderPanel()).toBeNull()
+    expect(launcher()).toBeNull()
+  }
 
   expect(command).not.toHaveBeenCalled()
-  expect(builderStatus()).not.toBe('En attente du jeu…')
 })

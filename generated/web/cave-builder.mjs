@@ -1,23 +1,32 @@
+import { readBuilderTown } from './engine/state-check.mjs'
 import { townOrders } from './engine/town-orders.mjs'
 import { materials } from './cave-builder-offers.mjs'
 import { chosenAction, createBuilderPage } from './cave-builder-page.mjs'
 import { closestTarget } from './closest-target.mjs'
-import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 const answerLimit = 5000
 const firstExtension = 44
 const defaultResources = [...materials, 'Or']
 const untouched = { choice: null, pending: false, timedOut: false }
 function contextOf(state) {
-  const { mode, buildings, caveBuilder, resourceTypes } = state
-  if (mode !== 'town' || !caveBuilder?.available) return null
-  return {
-    data: caveBuilder,
-    extensions: (buildings || []).filter(
-      (item) => item.built && item.id >= firstExtension,
-    ),
-    resourceNames: resourceTypes?.map(({ name }) => name) || defaultResources,
+  const hasSnapshot =
+    state.caveBuilder !== null && state.caveBuilder !== undefined
+  if (state.mode !== 'town' || !hasSnapshot) {
+    return null
   }
+  const frame = readBuilderTown(state)
+  if (!frame?.caveBuilder?.available) {
+    return null
+  }
+  const { caveBuilder: builder, buildings, resourceTypes } = frame
+  const extensions = (buildings ?? []).filter(
+    (building) => building.built && building.id >= firstExtension,
+  )
+  const resourceNames =
+    resourceTypes?.map(({ name }) => name) ?? defaultResources
+  const extensionIds = extensions.map(({ id: buildingId }) => buildingId)
+  const revision = JSON.stringify([state.caveBuilder, extensionIds])
+  return { data: builder, revision, extensions, resourceNames }
 }
 export function createCaveBuilder({ root, command }) {
   const scene = root.querySelector('.mobile-play') || root
@@ -28,6 +37,7 @@ export function createCaveBuilder({ root, command }) {
   )
   let progress = untouched
   let context = null
+  let latest = {}
   let open = false
   host.className = 'cave-builder'
   function reset() {
@@ -67,8 +77,14 @@ export function createCaveBuilder({ root, command }) {
       confirm(progress.choice)
   }
   function confirm(choice) {
-    const { hero, town, canAct } = required(context, 'cave builder').data
-    if (!canAct) return
+    const builder = readBuilderTown(latest)?.caveBuilder
+    if (!builder?.canAct) {
+      return
+    }
+    const { hero, town } = builder
+    if (hero === undefined || town === undefined) {
+      return
+    }
     answer.start()
     advance({ ...progress, pending: true })
     townOrders.useCaveBuilder(command, hero, town, choice)
@@ -81,6 +97,7 @@ export function createCaveBuilder({ root, command }) {
   })
   return {
     update(state) {
+      latest = state
       context = contextOf(state)
       if (!context) {
         open = false
