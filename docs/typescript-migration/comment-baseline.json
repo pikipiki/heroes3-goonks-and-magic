@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "c29875621c401e54c2897751bae0bec7a2c51662",
+  "sourceCommit": "3d60b36a84e9cdfafb4320e242ed9dcbfd4c4a70",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3842,
-    "comments": 1007,
-    "commentLines": 1211,
-    "fullCommentOnlyLines": 1191,
+    "files": 3512,
+    "comments": 1004,
+    "commentLines": 1208,
+    "fullCommentOnlyLines": 1188,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1191
+    "narrativeCandidateLines": 1188
   },
   "areas": {
     "docs": {
-      "files": 217,
+      "files": 218,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -29,31 +29,31 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 339,
+      "files": 341,
       "comments": 452,
       "fullCommentOnlyLines": 612,
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1033,
+      "files": 1081,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 986,
+      "files": 995,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 409,
-      "comments": 64,
-      "fullCommentOnlyLines": 63,
-      "narrativeCandidateLines": 63
+      "files": 18,
+      "comments": 61,
+      "fullCommentOnlyLines": 60,
+      "narrativeCandidateLines": 60
     },
     "work/browser-tests": {
-      "files": 857,
+      "files": 858,
       "comments": 405,
       "fullCommentOnlyLines": 435,
       "narrativeCandidateLines": 435
@@ -1222,11 +1222,6 @@
     },
     "web/creature-combat-profiles-data.mjs": {
       "ffcdd2728ab17d06fe9d98f6bee1e59fc1362ac731676d03758054beb655159b": 1
-    },
-    "web/engine-startup.mjs": {
-      "fbe3766b36896c142493d4201b93e1b3ad5b7fcf890dd9ed03281e5fe1cc20a8": 1,
-      "ab01e70306b7e12217aaaba699f955cddb14860e20a16edcaafd213d3e9187b7": 1,
-      "76ca8475a0f9b81ac4533a63eb76c49c36a765270435ec6177b7263d267a8b3f": 1
     },
     "web/goonk-hd-portraits-data.mjs": {
       "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
