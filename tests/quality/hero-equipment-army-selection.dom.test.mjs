@@ -174,6 +174,11 @@ it('keeps focus and clears the French controls when a selected troop disappears'
   expect(splitToggle().disabled).toBe(true)
   expect(button('Gérer la troupe').disabled).toBe(true)
 
+  equipment.update(armyState([{ ...pikemen, count: 9 }, single]))
+
+  expect(document.activeElement).toBe(slot)
+  expect(button('Pikeman × 9')).toBe(slot)
+
   await userEvent.click(inspect)
 
   expect(command).not.toHaveBeenCalled()

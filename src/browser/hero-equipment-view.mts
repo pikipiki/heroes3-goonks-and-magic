@@ -3,6 +3,7 @@ import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
 import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
 import type { ArmyView } from './hero-army-view.mjs'
+import type { TroopPortraitSource } from './hero-army-view.types.mjs'
 import {
   heroArmyOf,
   heroOf,
@@ -22,6 +23,7 @@ interface ViewOptions {
   readonly mount: PanelMount
   readonly session: HeroSession
   readonly portrait: HeroPortrait
+  readonly portraitSource: TroopPortraitSource
 }
 
 const gameWidth = 800

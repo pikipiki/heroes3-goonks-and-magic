@@ -15,7 +15,6 @@
   "src/browser/dialog-session.mts": 6,
   "src/browser/exchange-view.mts": 2,
   "src/browser/game-calendar.mts": 1,
-  "src/browser/hero-army-view.mts": 1,
   "src/browser/hero-equipment-view.mts": 3,
   "src/browser/hero-movement.mts": 1,
   "src/browser/hosted-castle-cards.mts": 3,
@@ -40,6 +39,6 @@
   "src/browser/ui/battle-last-spell.mts": 1,
   "src/browser/ui/purchase-context.mts": 2,
   "src/ui/runtime.mjs": 4,
-  "web/mobile.mjs": 8,
+  "web/mobile.mjs": 7,
   "web/ui/render.mjs": 1
 }

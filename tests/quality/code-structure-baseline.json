@@ -119,7 +119,7 @@
   "src/browser/creature-exchange-report.mts id-length": 4,
   "src/browser/creature-exchange-report.mts goonk/namedFunctions": 5,
   "src/browser/creature-exchange-report.mts no-restricted-syntax": 1,
-  "src/browser/creature-portraits.mts id-length": 3,
+  "src/browser/creature-portraits.mts id-length": 2,
   "src/browser/creature-portraits.mts goonk/namedFunctions": 2,
   "src/browser/creature-power.mts func-style": 3,
   "src/browser/creature-power.mts id-length": 3,

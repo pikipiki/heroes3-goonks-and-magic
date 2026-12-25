@@ -2,7 +2,7 @@ import { paintCreaturePortraits } from './creature-portraits.mjs'
 import {
   cannotSplit,
   cannotUpgrade,
-  heroSlotMarkup,
+  createHeroSlotContent,
   isArmyTarget,
   troopsOf,
 } from './hero-army-markup.mjs'
@@ -11,23 +11,8 @@ import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { renderMaterialNodes } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-import type { TroopPortrait } from './hero-army-markup.mjs'
+import type { ArmyViewOptions, DrawnArmy } from './hero-army-view.types.mjs'
 import type { HeroSession, TroopUnit } from './hero-sheet-data.mjs'
-import type { PanelMount } from './ui/material-components.mjs'
-
-interface DrawnArmy {
-  readonly heroKey: number | string | undefined
-  readonly french: boolean
-  readonly owned: boolean
-  readonly slots: readonly (TroopUnit | null)[]
-}
-
-interface ArmyViewOptions {
-  readonly panel: HTMLElement
-  readonly mount: PanelMount
-  readonly session: HeroSession
-  readonly portrait: TroopPortrait
-}
 
 const SLOT_CONTENT = '.hero-army-slot-content,.hero-army-empty-content'
 const DECREASE_SPLIT_QUANTITY = -1
@@ -88,7 +73,7 @@ function createSplitEditor(
 }
 
 function patchSlot(
-  { portrait, session }: ArmyViewOptions,
+  { portraitSource, session }: ArmyViewOptions,
   button: HTMLElement,
   previous: TroopUnit | null | undefined,
 ) {
@@ -108,11 +93,9 @@ function patchSlot(
       ? `${unit.name} × ${unit.count}`
       : translated(`Empty slot #${place}`, `Emplacement libre #${place}`),
   )
-  const template = document.createElement('template')
-  template.innerHTML = heroSlotMarkup(session, slot, unit, portrait)
-  partOf(button, SLOT_CONTENT).replaceWith(
-    partOf(template.content, SLOT_CONTENT),
-  )
+  const source = unit ? portraitSource(unit) : undefined
+  const content = createHeroSlotContent(unit, source)
+  partOf(button, SLOT_CONTENT).replaceWith(content)
 
   return true
 }

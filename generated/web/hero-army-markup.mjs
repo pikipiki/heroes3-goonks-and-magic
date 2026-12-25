@@ -1,3 +1,4 @@
+import { createCreaturePortraitNode } from './creature-portraits.mjs'
 import {
   armySlotNumbers,
   heroArmyOf,
@@ -6,7 +7,9 @@ import {
   isOwned,
   translated,
 } from './hero-sheet-data.mjs'
+import { createCompactCreatureStats } from './ui/data-display.mjs'
 import { creatureStatsMarkup, escapeUI } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 export function armySlotMarkup(
   slot,
   unit,
@@ -25,6 +28,7 @@ export function armySlotMarkup(
   const state = `${target ? ' can-target' : ''}${extraClass ? ` ${extraClass}` : ''}`
   const locked = disabled ? ' disabled' : ''
   if (!unit) {
+    const empty = readMessage('heroArmy.slot.empty', french ? 'fr' : 'en')
     const label =
       ariaLabel ||
       (french ? `Emplacement libre #${place}` : `Empty slot #${place}`)
@@ -32,11 +36,12 @@ export function armySlotMarkup(
    <span class="hero-army-slot-num">#${place}</span>
    <div class="hero-army-empty-content">
     <span class="hero-empty" aria-hidden="true">＋</span>
-    <span class="hero-army-empty-label">${french ? 'Libre' : 'Empty'}</span>
+    <span class="hero-army-empty-label">${escapeUI(empty)}</span>
    </div>
   </button>`
   }
   const label = ariaLabel || escapeUI(`${unit.name} × ${unit.count}`)
+  const ranged = readMessage('heroArmy.slot.ranged', french ? 'fr' : 'en')
   return `<button type="button" class="hero-army-slot${selected ? ' selected' : ''}${state}" ${attrs} aria-pressed="${selected}" aria-label="${label}"${locked}>
   <span class="hero-army-slot-num">#${place}</span>
   <div class="hero-army-slot-content">
@@ -47,12 +52,55 @@ export function armySlotMarkup(
    <div class="hero-army-slot-info">
     <div class="hero-army-slot-title">
      <span class="hero-army-slot-name">${escapeUI(unit.name)}</span>
-     ${unit.shooter ? '<span class="hero-army-shooter-badge" title="Ranged">🏹</span>' : ''}
+     ${unit.shooter ? `<span class="hero-army-shooter-badge" title="${escapeUI(ranged)}">🏹</span>` : ''}
     </div>
     ${creatureStatsMarkup(unit, { compact: true })}
    </div>
   </div>
  </button>`
+}
+function slotPart(tagName, className) {
+  const part = document.createElement(tagName)
+  part.className = className
+  return part
+}
+function createEmptySlotContent() {
+  const content = slotPart('div', 'hero-army-empty-content')
+  const sign = slotPart('span', 'hero-empty')
+  const label = slotPart('span', 'hero-army-empty-label')
+  sign.setAttribute('aria-hidden', 'true')
+  sign.textContent = '＋'
+  label.textContent = readMessage(
+    'heroArmy.slot.empty',
+    isFrench() ? 'fr' : 'en',
+  )
+  content.append(sign, label)
+  return content
+}
+export function createHeroSlotContent(unit, source) {
+  if (!unit) {
+    return createEmptySlotContent()
+  }
+  const content = slotPart('div', 'hero-army-slot-content')
+  const artwork = slotPart('div', 'hero-army-slot-art')
+  const count = slotPart('strong', 'hero-army-slot-count')
+  const details = slotPart('div', 'hero-army-slot-info')
+  const title = slotPart('div', 'hero-army-slot-title')
+  const name = slotPart('span', 'hero-army-slot-name')
+  const portrait = createCreaturePortraitNode(unit, source)
+  count.textContent = `× ${unit.count}`
+  name.textContent = unit.name
+  title.append(name)
+  if (unit.shooter) {
+    const badge = slotPart('span', 'hero-army-shooter-badge')
+    badge.title = readMessage('heroArmy.slot.ranged', isFrench() ? 'fr' : 'en')
+    badge.textContent = '🏹'
+    title.append(badge)
+  }
+  artwork.append(portrait, count)
+  details.append(title, createCompactCreatureStats(unit))
+  content.append(artwork, details)
+  return content
 }
 export const troopsOf = (session) => {
   const slots = heroArmyOf(session)?.slots || []
