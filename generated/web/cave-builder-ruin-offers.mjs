@@ -1,7 +1,7 @@
 const FIRST_GOONK_FACTION = 9
 const NO_GOONK_FACTION = -1
-function availableFactions(data) {
-  const { goonkFaction = NO_GOONK_FACTION, rebuildFactions } = data
+function availableFactions(snapshot) {
+  const { goonkFaction = NO_GOONK_FACTION, rebuildFactions } = snapshot
   const available = Array.isArray(rebuildFactions) ? rebuildFactions : null
   const choices = Array.from(
     { length: FIRST_GOONK_FACTION },
@@ -16,24 +16,24 @@ function availableFactions(data) {
     (faction) => available === null || available.includes(faction),
   )
 }
-function ruinGhosts(data) {
-  if (!data.ghosts) {
+function ruinGhosts(snapshot) {
+  if (!snapshot.ghosts) {
     return null
   }
-  const count = data.ghosts
-  const needsArmySpace = data.ghostArmySpace === false
-  const recruitment = data.ghostRecruitment ?? []
+  const count = snapshot.ghosts
+  const needsArmySpace = snapshot.ghostArmySpace === false
+  const recruitment = snapshot.ghostRecruitment ?? []
   return { count, needsArmySpace, recruitment }
 }
-export function ruinOffer(data) {
-  const rebuilding = data.rebuildReady === true
-  const readyDay = Number(data.rebuildReadyDay)
-  const reason = data.rebuildReason
-  const gold = Number(data.rebuildGold)
-  const minimumExperience = data.rebuildMinimumExperience
-  const minimumArmyHealth = data.rebuildMinimumArmyHealth
-  const factions = availableFactions(data)
-  const ghosts = ruinGhosts(data)
+export function ruinOffer(snapshot) {
+  const rebuilding = snapshot.rebuildReady === true
+  const readyDay = Number(snapshot.rebuildReadyDay)
+  const reason = snapshot.rebuildReason
+  const gold = Number(snapshot.rebuildGold)
+  const minimumExperience = snapshot.rebuildMinimumExperience
+  const minimumArmyHealth = snapshot.rebuildMinimumArmyHealth
+  const factions = availableFactions(snapshot)
+  const ghosts = ruinGhosts(snapshot)
   return {
     rebuilding,
     readyDay,

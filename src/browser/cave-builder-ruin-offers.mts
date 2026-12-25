@@ -7,8 +7,8 @@ import type { BuilderData } from './engine/cave-builder-schema.mjs'
 const FIRST_GOONK_FACTION = 9
 const NO_GOONK_FACTION = -1
 
-function availableFactions(data: BuilderData): number[] {
-  const { goonkFaction = NO_GOONK_FACTION, rebuildFactions } = data
+function availableFactions(snapshot: BuilderData): number[] {
+  const { goonkFaction = NO_GOONK_FACTION, rebuildFactions } = snapshot
   const available: readonly unknown[] | null = Array.isArray(rebuildFactions)
     ? rebuildFactions
     : null
@@ -27,27 +27,27 @@ function availableFactions(data: BuilderData): number[] {
   )
 }
 
-function ruinGhosts(data: BuilderData): RuinGhosts | null {
-  if (!data.ghosts) {
+function ruinGhosts(snapshot: BuilderData): RuinGhosts | null {
+  if (!snapshot.ghosts) {
     return null
   }
 
-  const count = data.ghosts
-  const needsArmySpace = data.ghostArmySpace === false
-  const recruitment = data.ghostRecruitment ?? []
+  const count = snapshot.ghosts
+  const needsArmySpace = snapshot.ghostArmySpace === false
+  const recruitment = snapshot.ghostRecruitment ?? []
 
   return { count, needsArmySpace, recruitment }
 }
 
-export function ruinOffer(data: BuilderData): RuinOffer {
-  const rebuilding = data.rebuildReady === true
-  const readyDay = Number(data.rebuildReadyDay)
-  const reason = data.rebuildReason
-  const gold = Number(data.rebuildGold)
-  const minimumExperience = data.rebuildMinimumExperience
-  const minimumArmyHealth = data.rebuildMinimumArmyHealth
-  const factions = availableFactions(data)
-  const ghosts = ruinGhosts(data)
+export function ruinOffer(snapshot: BuilderData): RuinOffer {
+  const rebuilding = snapshot.rebuildReady === true
+  const readyDay = Number(snapshot.rebuildReadyDay)
+  const reason = snapshot.rebuildReason
+  const gold = Number(snapshot.rebuildGold)
+  const minimumExperience = snapshot.rebuildMinimumExperience
+  const minimumArmyHealth = snapshot.rebuildMinimumArmyHealth
+  const factions = availableFactions(snapshot)
+  const ghosts = ruinGhosts(snapshot)
 
   return {
     rebuilding,
