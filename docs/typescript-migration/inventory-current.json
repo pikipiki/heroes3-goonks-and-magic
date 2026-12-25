@@ -219,6 +219,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/engine-startup.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (read-only engine loader comparison)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/faction-art.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -1554,6 +1559,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/engine-startup.mjs": {
+    "evidence": "src/browser/engine-startup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/engine/army-orders.mjs": {
     "evidence": "src/browser/engine/army-orders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1586,6 +1596,11 @@
   },
   "generated/web/engine/campaign-setup-schema.mjs": {
     "evidence": "src/browser/engine/campaign-setup-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/download-settings.mjs": {
+    "evidence": "src/browser/engine/download-settings.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3801,6 +3816,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine-startup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-startup.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/army-orders.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -3840,6 +3861,12 @@
   "src/browser/engine/campaign-setup-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/download-settings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-startup.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11605,6 +11632,11 @@
   },
   "web/download-fetch.mjs": {
     "evidence": "Déplacé vers generated/web/download-fetch.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/engine-startup.mjs": {
+    "evidence": "Déplacé vers generated/web/engine-startup.mjs. Le constructeur lit le module émis.",
     "owner": "frontend",
     "role": "removed"
   },
