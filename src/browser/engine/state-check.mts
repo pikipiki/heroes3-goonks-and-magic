@@ -2,13 +2,17 @@ import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
+import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
 import type { GameMenuState } from './game-menu-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
+import type { MageGuildState } from './mage-guild-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
+import type { ThievesGuildState } from './thieves-guild-schema.mjs'
 
 interface Issue {
   readonly path: readonly PropertyKey[]
@@ -63,4 +67,12 @@ export function readLobby(state: unknown): LobbyState | null {
 
 export function readGameMenu(state: unknown): GameMenuState | null {
   return readScreen(gameMenuSchema, state)
+}
+
+export function readMageGuild(state: unknown): MageGuildState | null {
+  return readScreen(mageGuildSchema, state)
+}
+
+export function readThievesGuild(state: unknown): ThievesGuildState | null {
+  return readScreen(thievesGuildSchema, state)
 }

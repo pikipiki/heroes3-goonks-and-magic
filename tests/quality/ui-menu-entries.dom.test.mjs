@@ -24,7 +24,6 @@ async function openEntries(role, entries) {
   return menu
 }
 
-const inside = (role) => within(screen.getByRole(role))
 const labels = (controls) => controls.map((control) => control.textContent)
 
 it('announces every action of a menu as a menu entry', async () => {
@@ -33,18 +32,19 @@ it('announces every action of a menu as a menu entry', async () => {
     entry('Split'),
     entry('Compact view', 'menuitemcheckbox'),
   ])
-  expect(labels(inside('menu').getAllByRole('menuitem'))).toEqual([
-    'Details',
-    'Split',
-  ])
-  expect(inside('menu').getByRole('menuitemcheckbox').textContent).toBe(
-    'Compact view',
-  )
-  expect(inside('menu').queryByRole('button')).toBeNull()
+  expect(
+    labels(within(screen.getByRole('menu')).getAllByRole('menuitem')),
+  ).toEqual(['Details', 'Split'])
+  expect(
+    within(screen.getByRole('menu')).getByRole('menuitemcheckbox').textContent,
+  ).toBe('Compact view')
+  expect(within(screen.getByRole('menu')).queryByRole('button')).toBeNull()
 
   menu.setItems([entry('Dismiss')])
   await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
-  expect(labels(inside('menu').getAllByRole('menuitem'))).toEqual(['Dismiss'])
+  expect(
+    labels(within(screen.getByRole('menu')).getAllByRole('menuitem')),
+  ).toEqual(['Dismiss'])
   menu.dispose()
 })
 
@@ -53,9 +53,13 @@ it('leaves the choices of a list untouched', async () => {
     entry('Castle', 'option'),
     entry('Reset'),
   ])
-  expect(labels(inside('listbox').getAllByRole('option'))).toEqual(['Castle'])
-  expect(inside('listbox').getByRole('button', { name: 'Reset' })).toBeTruthy()
-  expect(inside('listbox').queryByRole('menuitem')).toBeNull()
+  expect(
+    labels(within(screen.getByRole('listbox')).getAllByRole('option')),
+  ).toEqual(['Castle'])
+  expect(
+    within(screen.getByRole('listbox')).getByRole('button', { name: 'Reset' }),
+  ).toBeTruthy()
+  expect(within(screen.getByRole('listbox')).queryByRole('menuitem')).toBeNull()
   menu.dispose()
 })
 

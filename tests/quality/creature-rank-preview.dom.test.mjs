@@ -98,7 +98,6 @@ it('previews the attributes gained at another rank', async () => {
   await showTab('Expérience des troupes')
   const slider = () => screen.queryByRole('slider')
   const text = () => view.panel.textContent
-  const block = () => within(view.panel)
   expect(view.panel.textContent).toContain('32 000 / 36 000 XP')
   expect(text()).toContain('Valeurs actuelles')
   await slideTo(slider(), 6)
@@ -110,9 +109,9 @@ it('previews the attributes gained at another rank', async () => {
     '19▲ 9',
     '4',
   ])
-  expect(block().getByLabelText('Capacités modifiées').textContent).toBe(
-    '▲ Fearless',
-  )
+  expect(
+    within(view.panel).getByLabelText('Capacités modifiées').textContent,
+  ).toBe('▲ Fearless')
   await slideTo(slider(), 3)
   expect(text()).toContain('Rang 3 · déjà dépassé')
   expect(rankCells(view.panel)[0]).toBe('2▼ 2')
@@ -124,7 +123,7 @@ it('previews the attributes gained at another rank', async () => {
   expect(slider()).toBeNull()
   await showTab('Expérience des troupes')
   expect(slider().value).toBe('5')
-  expect(await block().findByLabelText(radarName)).toBeTruthy()
+  expect(await within(view.panel).findByLabelText(radarName)).toBeTruthy()
   expect(rankCells(view.panel)).toHaveLength(5)
 })
 

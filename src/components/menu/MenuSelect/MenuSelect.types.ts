@@ -1,8 +1,5 @@
-import type { SelectSettingProps } from '../../setup/SelectSetting/SelectSetting.types'
+import type { SelectFieldProps } from '../../setup/SelectField/SelectField.types'
 
-export interface MenuSelectProps extends SelectSettingProps {
+export interface MenuSelectProps extends SelectFieldProps {
   readonly className?: string
-  readonly disabled?: boolean
-  readonly onEnter?: () => void
-  readonly onLeave?: () => void
 }

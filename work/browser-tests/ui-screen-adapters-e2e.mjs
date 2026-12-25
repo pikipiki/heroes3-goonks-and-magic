@@ -85,7 +85,14 @@ const screens = {
       levels: 5,
       built: 1,
       spells: [
-        { id: 15, name: 'Magic Arrow', level: 1, description: longText },
+        {
+          id: 15,
+          name: 'Magic Arrow',
+          level: 1,
+          description: longText,
+          x: 0,
+          y: 0,
+        },
       ],
     },
   },

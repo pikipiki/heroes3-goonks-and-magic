@@ -1,5 +1,5 @@
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Portal } from '../../../ui/components.mjs'
+import { Box, Portal } from '../../../ui/components.mjs'
 import type { ReactNode } from 'react'
 import type { OnlineTurnContainerProps } from './OnlineTurnContainer.types'
 
@@ -17,9 +17,9 @@ export function OnlineTurnContainer({
 
   return (
     <Portal container={document.body}>
-      <p className="desktop-online-turn" role="status">
+      <Box component="p" className="desktop-online-turn" role="status">
         {translate('menu.otherTurn')}
-      </p>
+      </Box>
     </Portal>
   )
 }

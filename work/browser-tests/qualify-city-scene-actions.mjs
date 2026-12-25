@@ -29,12 +29,16 @@ const mageGuild = {
       level: 1,
       name: 'Magic Arrow',
       description: 'Deals damage to an enemy creature.',
+      x: 0,
+      y: 0,
     },
     {
       id: 16,
       level: 2,
       name: 'Ice Bolt',
       description: 'Deals cold damage to an enemy creature.',
+      x: 0,
+      y: 0,
     },
   ],
 }

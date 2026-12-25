@@ -1911,9 +1911,103 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Rendu :** 291 captures sur 384 identiques au pixel. Les autres montrent « Patiente… » en français, qui restait en anglais, le nom de joueur complet des données d’essai, et l’ombre de la croix, maintenant la même dans les deux fenêtres de choix.
 - **Défilement :** deux déplacements trouvés par les parcours et corrigés. Une fenêtre rouverte pendant sa fermeture repart du haut (`useOpeningCount`). Le message du bas garde sa ligne quand il change, ce qui évitait à WebKit de décaler la liste de 20 pixels.
 - **Parcours de la CI :** `lobby-setup-actions.mts` choisit la carte, règle WoG et départ comme un joueur. Cinq parcours l’utilisent à la place des anciennes listes natives.
-- **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe` règle ce cas, vérifié avec un cache vide.
+- **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe`, dans `.storybook/main.mjs`, règle ce cas, vérifié avec un cache vide. L’ancien outil `rule-recompose.mjs`, qui ne sert plus en CI, garde l’empreinte d’avant.
 - **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
 - **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.
+
+## Requêtes de test écrites directement, 25 décembre, 5 h 45
+
+- **Delta :** douze tests nommaient une fonction qui ne faisait que renvoyer `within(…)`. La requête est maintenant écrite là où elle est lue.
+- **Règle :** `goonk/directQueries` refuse cette forme dans les fichiers de test. Une fonction qui cherche un élément précis reste permise.
+- **Reste :** deux fichiers communs du menu du jeu, `game-menu-pages-fixtures.mjs` et `game-menu-player-fixtures.mjs`. Ils partent avec ce menu en React.
+- **Prochaine action :** contrôle complet avec le salon, puis publication commune.
+
+## Contrôle complet du salon, 25 décembre, 5 h 50
+
+- **Résultat du [contrôle 51722838842](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51722838842) :** deux échecs, tous deux dans les essais.
+- **Mesure de couverture :** la correction Storybook est passée dans `.storybook/main.mjs`, déjà noté plus haut.
+- **Parcours `bounded-concealment` :** il cherchait les listes cachées de l’ancien salon, supprimées avec le passage à React. Il vérifie maintenant qu’aucune liste cachée n’existe, puis que la difficulté, le château et le nombre de joueurs choisis s’affichent. Réussi dans Chromium et WebKit, en français et en anglais.
+
+## Publication du salon de départ, 25 décembre, 6 h 35
+
+- **Contrôle complet :** [51727521015](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51727521015), 41 parties réussies sur `4f026e95`. Aucune comparaison d’images ne change.
+- **Contenu :** pull requests 16 à 22. Le salon en HTML est supprimé.
+- **Écart avec la version contrôlée :** seulement les numéros de preuve de `pages.yml`, le point d’entrée et cette fiche.
+- **Essai iPhone de la publication précédente :** réussi au deuxième essai. Au premier, l’appui n’avait sans doute pas atteint la page.
+- **Suite :** moteur 0.4.336 (pull request 23), puis menu du jeu et guildes en React.
+
+## Mise en forme de `mobile.mjs`, 25 décembre, 7 h
+
+- **Demande de Franky :** ce fichier était illisible dans une pull request. Il avait 44 lignes de plus de 200 caractères.
+- **Delta :** Prettier met le fichier en forme. `update` et `frame` sont découpées en douze fonctions nommées, dans le même ordre d’appels. Les 27 noms d’une ou deux lettres sont remplacés par des noms parlants.
+- **Comportement :** inchangé. Aucun texte, aucune commande et aucun style ne change.
+- **Reste :** la fonction `mount` tient encore tout l’écran. Elle se réduit à chaque écran passé en React.
+- **Test trop lent :** un test des options WoG affichait 74 réglages pour en vérifier un seul. Il dépassait 20 secondes sur une machine GitHub lente. Les sept choix sont maintenant vérifiés directement dans `wogRuleChoices.test.ts`.
+
+## Moteur 0.4.336, cartes aléatoires et sauvegarde automatique, 25 décembre, 5 h 50
+
+**Générateur de cartes aléatoires bloqué**
+
+- **Constat :** un contrôle est resté bloqué plus de neuf minutes pendant la création de cartes aléatoires. Chez un joueur, la création d’une carte pouvait donc ne jamais finir.
+- **Reproduction :** serveur natif, modèle `4SM0g`, un blocage en 16 070 cartes. Les piles montrent un seul fil actif, qui attend dans `CMapGenerator::fillZones`. Tous les autres sont au repos.
+- **Cause :** une étape qui échoue avec une autre erreur que `rmgException` annule tout le groupe de tâches. Les étapes suivantes ne démarrent plus, et la boucle attend sans fin qu’elles se terminent.
+- **Correction :** la boucle s’arrête quand le groupe est annulé. L’erreur devient une `rmgException`, et le générateur recommence la carte avec un autre tirage, comme pour un château impossible à placer. L’étape en cause est écrite dans le journal du moteur.
+- **Preuve :** une erreur provoquée exprès dans une étape bloque l’ancien générateur dès la deuxième carte. Le nouveau recommence le tirage 26 fois et crée ses 20 cartes. Sans erreur provoquée, il a créé plus de 32 000 cartes `4SM0g` sans blocage.
+- **Reste :** l’étape qui échoue dans le cas réel n’est pas encore connue. Le journal du moteur la nommera.
+
+**Sauvegarde automatique pendant un combat rapide**
+
+- **Constat :** le jeu demandait parfois une sauvegarde pendant qu’un combat rapide se jouait. Le serveur la refusait avec un message d’erreur.
+- **Correction :** `CPlayerInterface::quickCombatOngoing` dit si un combat rapide est en cours. La sauvegarde automatique attend alors la fin du combat.
+- **Limite :** il reste un court instant entre l’arrivée du héros et le début du combat.
+
+**Outillage :** `random-map-towns-e2e.mjs` s’arrête après cinq minutes par série et dit combien de cartes ont été créées.
+
+## Composants communs avant les guildes (25 décembre)
+
+Aucun changement à l’écran.
+
+- **`SelectField` :** la liste de choix de `SelectSetting` devient un composant à part. Un écran peut l’utiliser sans titre de réglage.
+- **`GamePicture` :** une image décorative du jeu. Elle disparaît de la page si son fichier manque.
+- **Reste à faire :** les utiliser dans la guilde des mages.
+
+## Guilde des mages en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. L’ancien module en texte HTML est supprimé.
+
+- **Montage :** `mage-guild.mts` suit l’état du moteur et ouvre `MageGuildPage`. Le niveau, le sort et la vue choisis restent en place quand une autre fenêtre passe devant. `web/mobile.mjs` ne change pas.
+- **État vérifié :** `engine/mage-guild-schema.mts` décrit ce que le moteur envoie, avec Zod.
+- **Affichage :** `mageGuildView.ts` calcule les niveaux et les sorts à montrer, sans React. `RailHeader` porte le titre et la croix. `NativeSurface` reçoit le vrai canvas du jeu pour la vue classique.
+- **Rendu :** 288 captures par passage. Les écarts possibles viennent de WebKit : il garde parfois l’état de survol sur le bouton que l’essai vient de toucher. Seul ce bouton change alors, et son style survolé est le même dans les deux versions.
+- **Défaut corrigé :** après un appui sur « Vue classique » ou « Vue mobile », le bouton garde le focus. Avant, le focus se perdait.
+- **Tests :** `mage-guild.dom.test.mts` remplace l’ancien fichier et garde ses titres. `within(…)` est écrit là où la requête est lue.
+- **Parcours :** `native-viewport` est réécrit sans script dans la page. `hero-growth` passe sous Chromium dans le vrai jeu. Sous WebKit, il s’arrête sur ce Mac dans le salon, avec l’ancienne version aussi : la liste des cartes n’arrive pas.
+- **Anciens parcours manuels à réécrire ou à supprimer :** `mage-guild-rail-e2e.mjs`, `phone-shared-chrome-e2e.mjs` et `mobile-content-review-e2e.mjs`. Aucun contrôle GitHub ne les lance. Les deux premiers échouaient déjà avant ce lot. Ils cherchent encore les anciens boutons.
+- **Reste à faire :** la guilde des voleurs, faite dans le lot suivant.
+
+## Calculs de la guilde des voleurs (25 décembre)
+
+Ce lot prépare l’écran React de la guilde des voleurs. L’ancien écran reste en place et son affichage ne change pas.
+
+- **État décrit :** `engine/thieves-guild-schema.mts` donne la forme de ce que le moteur envoie. `record` s’ajoute aux outils Zod partagés.
+- **Calculs :** `thievesGuildView.ts` prépare les royaumes, les classements et le profil. `kingdomComparison.ts` prépare la comparaison et le radar. Ces deux fichiers n’utilisent pas React.
+- **Textes :** les mots de l’écran sont dans `fr.json` et `en.json`.
+- **Preuves :** sept tests, et 100 % des quatre mesures sur les deux fichiers de calcul.
+- **Reste à faire :** l’écran lui-même, dans le lot suivant.
+
+## Guilde des voleurs en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. L’ancien texte HTML est supprimé avec `thieves-guild-markup.mts`.
+
+- **Montage :** `thieves-guild-view.mts` a maintenant son propre panneau et ouvre `ThievesGuildPage`. `town-services.mts` garde la forge en HTML et appelle la guilde. `web/mobile.mjs` ne change pas.
+- **Ordres :** la croix envoie toujours l’ordre 1, comme avant. Celle de la forge envoie toujours l’ordre 0.
+- **Mémoire :** l’onglet, le royaume et la comparaison choisis restent en place après une mise à jour ou une fermeture. Une mise à jour identique ne redessine rien.
+- **Rendu :** 384 captures sur 384 identiques au pixel, dans deux navigateurs, deux langues et six tailles. La matrice officielle donne aussi 192 images identiques sur 192 pour les deux guildes, sans anomalie.
+- **Défaut corrigé :** le nom lu par un lecteur d’écran pour une créature ne contient plus les accolades du moteur, par exemple « Centaure {royal} ».
+- **Vrai jeu :** `guild-intelligence` et `mobile-services` passent sous Chromium et WebKit.
+- **Parcours manuel à réécrire ou à supprimer :** `guild-chrome-fit-e2e.mjs`. Il échouait déjà avant ce lot et aucun contrôle GitHub ne le lance.
+- **Reste à faire :** la forge, encore en texte HTML, et l’essai sur iPhone simulé après publication.
+- **Contrôle complet, premier essai :** le parcours du recrutement envoyait des sorts sans leur position. Le moteur l’envoie toujours, donc la vérification les refusait. Les données de deux parcours sont complétées. Le moteur 0.4.336 est publié avec ce lot, car la correction du test trop lent s’y trouve.
 
 ## Composants du menu du jeu (25 décembre)
 
@@ -1950,3 +2044,5 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Parcours des langues :** `language-matrix-e2e` s’arrête sur les titres de campagne en anglais de ses données d’essai, avant ce lot aussi. Sans ce cas, le menu passe dans les deux langues.
 - **Défaut ancien, à traiter à part :** si la guilde des voleurs s’ouvre sous le menu, elle garde le focus du clavier. Le menu reste au-dessus et se ferme au doigt. C’était déjà le cas avant ce lot.
 - **Reste à faire :** les pages des parties en ligne (`hosted-*.mts`) restent un écran à part, encore en HTML, affiché dans le menu. Plusieurs parcours manuels, que la CI ne lance pas, cherchent encore les anciens attributs du menu : `storage-e2e`, `autocombat-views-native-e2e`, `battle-loss-settings-e2e`, `mobile-settings-icons-e2e`, `modal-inventory-e2e`, `rotation-targets-e2e` et `goonk-max-projectiles-native-e2e`.
+
+- **Réunion du menu et des guildes :** `MenuSelect` utilise maintenant la liste commune `SelectField`.

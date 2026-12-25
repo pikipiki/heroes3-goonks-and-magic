@@ -9,6 +9,7 @@ const program = process.env.GOONK_MATCH_SERVER
 const mapStart = 'GOONK_RANDOM_MAP '
 const players = 2
 const outputLimit = 1 << 28
+const sweepPatience = 300_000
 const sweeps = [
   { template: '', maps: 200 },
   { template: 'vcmi:4SM0g', maps: 200 },
@@ -23,6 +24,8 @@ function drawMaps(folder, { template, maps }) {
       env: serverEnvironment(folder, ''),
       maxBuffer: outputLimit,
       encoding: 'utf8',
+      timeout: sweepPatience,
+      killSignal: 'SIGKILL',
     },
   )
   const drawn = stdout
@@ -30,7 +33,11 @@ function drawMaps(folder, { template, maps }) {
     .filter((line) => line.startsWith(mapStart))
     .map((line) => JSON.parse(line.slice(mapStart.length)))
   const label = template || 'any template'
-  assert.equal(status, 0, `${label}: ${signal} ${stderr.slice(-1000)}`)
+  assert.equal(
+    status,
+    0,
+    `${label}: ${signal} after ${drawn.length} maps ${stderr.slice(-1000)}`,
+  )
   assert.equal(drawn.length, maps, `${label}: every map is drawn`)
   return drawn
 }

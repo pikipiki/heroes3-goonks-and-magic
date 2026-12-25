@@ -56,8 +56,9 @@
     ]
   },
   "scripts/prepare-web.mjs": {
-    "current": "6a05a4c93efeb37452fee402d7fa5b9ce08f11545faee8b4cc9928c421d7ec0b",
+    "current": "117ebd4cfa4bb2eb3748d48936ecca7770984116ea926a13acec80a4aad12ff7",
     "previous": [
+      "6a05a4c93efeb37452fee402d7fa5b9ce08f11545faee8b4cc9928c421d7ec0b",
       "1d6de0c674714e8a434d66e4f20a65c95ec247bdfe933a24114b8e959a71991a",
       "7c5f539abbe3d73ee5bec4c08f7a12c5c85978e623ca91634f8b15a97f0bec08",
       "cf729f60fd3109313505f06f93c8e5811f5885672d7dd33be0e48ee5f2d2bdcd",
@@ -299,8 +300,10 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "6e97b27fd0d2119c4a07fb164aeb55c9c2b1de54f5d26bdbc8ec265ece380e95",
+    "current": "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
     "previous": [
+      "e5d35c1f11b3288c18852a6aab3e2ba169a326048d3608f9a7d0598309543614",
+      "6e97b27fd0d2119c4a07fb164aeb55c9c2b1de54f5d26bdbc8ec265ece380e95",
       "7af1dbc5e8c16fbf97736349287c038fae460aae59437bf4c6085894319a41c1",
       "180f8205df847f67b345aef9cfd7e16f8f1f32ec12ba925c6fa9102bf7965403",
       "5a8440fd68f0344f767a586b7719cb284f53a2ceee95d1855a6c44189f431ed0",
@@ -474,14 +477,16 @@
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {
-    "current": "539105f3629139cdb5f53e19ccf7df12c9318e656c9a99481aa2f7cdcf81c1b8",
+    "current": "3445c5e2d5a8c2f0b63e86b3af4dae737bd54b2129b78138dce6a8616d8db2d1",
     "previous": [
+      "539105f3629139cdb5f53e19ccf7df12c9318e656c9a99481aa2f7cdcf81c1b8",
       "393681e0a88fc9f53aed038cfd0941453020f2a44c01937acefd62556359b09d"
     ]
   },
   "work/vcmi-wasm/client/MobileBridge.cpp": {
-    "current": "718dd3e34aba9fd0ac782a0a63db57c2d4425f3cd09ef8d068b0ecb7af32d045",
+    "current": "81ea9e6bd825586cebd0fe32a64348e05638611923d75fc496afaf8f427ad926",
     "previous": [
+      "718dd3e34aba9fd0ac782a0a63db57c2d4425f3cd09ef8d068b0ecb7af32d045",
       "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
       "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
       "2275aa4c948bcfe6b643df008ddb3dd12eaa5ad28f97f2866d5ce886a41e458b",
@@ -1061,8 +1066,9 @@
     ]
   },
   "web/thieves-guild-view.mjs": {
-    "current": "30485895ee2a7c9e6cebea119a092a8d5d7fe91d86bb60350d5bf8ce8b458683",
+    "current": "16838ab95719e269237e36ef63ade056601f79ec21a3ea0dde3e3a7ea7c13458",
     "previous": [
+      "30485895ee2a7c9e6cebea119a092a8d5d7fe91d86bb60350d5bf8ce8b458683",
       "521b7c8e919abc928a72f00106db432f2a03a8456e70b0852a930e85744d2370",
       "6de153c800dc041014629a4a29ab3f8370ea31a35a412d6d6b812f5194999be4",
       "ccc73e5a83ec1818026b427399d28bc034f9c9004dab5f83e32b3a7f8fb31098"
@@ -1506,8 +1512,9 @@
     ]
   },
   "work/browser-tests/ui-screen-adapters-e2e.mjs": {
-    "current": "bf5ea81563b130ded0562961003278f552228c7e516907edcea39fbba7eec467",
+    "current": "b31cab7e852bf1f68498b9e0bd2ecc4fc6811af430b1d5e852da97d576fda3dd",
     "previous": [
+      "bf5ea81563b130ded0562961003278f552228c7e516907edcea39fbba7eec467",
       "d276f8be2fb2023764595173b7124375c2f92fdf62573822ab2fbf1e4d4af2b7"
     ]
   },
@@ -1532,12 +1539,14 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "9d75ef28b5c6c325234a1eb215677353acac49a3c52a9d6b253d9ce353ce2b1c",
+    "current": "bc9c801ce516fefa282f3de51d1fd6abc873f48c6deda09d8ac6814b61783f0a",
     "previous": [
+      "ea55511ea82b0c35bd096d0cb56b9ea76baa52f2c99dfa2338b56729a9d2999f",
       "01a93e8f100e47dc20fa1bc0ada693ff33128e5d44a6e28ff078bac11a3edc39",
       "f9ed2c0160ae53e41cb3846ba3833c6dd7c7a63e3a1e47ea0dac13b137c5901a",
       "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
-      "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
+      "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e",
+      "1f889666153c6cce4f28581804c20f0ab1f40608dcf18511374e35d6ddada08c"
     ]
   },
   "work/vcmi-wasm/client/NetPacksClient.cpp": {
@@ -1665,6 +1674,7 @@
   "src/ui/components.mjs": {
     "current": "8dbe45befbd25f5705649097182a2b61a537db8a85031f9ddaf8295fe8d658cf",
     "previous": [
+      "03c0e83e005982bd853bedf1e55a58b8de5c47104c902552e731e421a3a01860",
       "915d684aa40a8e986dea046247746c40b57e19171737209cf6ca4fbb1389464f",
       "be489d7bbb7e77bbf9be36cdd154b566983f87d04cd9eb859dcd8ddaed3869e3",
       "b2094fb642525c7da3de24767d29c556af20b7ac1e85d1d3955394794e4eaac7"

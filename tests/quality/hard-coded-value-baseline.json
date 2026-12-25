@@ -99,7 +99,7 @@
   "src/browser/town-portrait-overlay.mts": 1,
   "src/browser/town-portrait.mts": 1,
   "src/browser/town-recruitment.mts": 2,
-  "src/browser/town-services.mts": 15,
+  "src/browser/town-services.mts": 5,
   "src/browser/ui/battle-controls.mts": 1,
   "src/browser/ui/battle-losses.mts": 9,
   "src/browser/ui/commander-skill.mts": 1,

@@ -147,7 +147,14 @@ async function expectGoldSelection(selected, other) {
 
 async function checkSelections(scene) {
   const { page } = scene
-  const spell = (id, name) => ({ id, level: 1, name, description: name })
+  const spell = (id, name) => ({
+    id,
+    level: 1,
+    name,
+    description: name,
+    x: 0,
+    y: 0,
+  })
   const spells = [spell(1, 'Magic Arrow'), spell(2, 'Haste')]
   const mageGuild = { town: 1, levels: 5, built: 5, spells }
   await show(scene, { ...hall, mode: 'mage-guild', mageGuild })

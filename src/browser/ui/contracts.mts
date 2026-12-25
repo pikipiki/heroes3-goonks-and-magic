@@ -115,8 +115,7 @@ export const screenContracts: readonly ScreenContract[] = [
     body: '.mage-guild-library',
     header: ':scope>header',
     dock: ':scope>.ui-action-dock',
-    close: '[data-guild-close]',
-    headerActions: '[data-guild-view]',
+    close: '.ui-header-close-control',
   },
   {
     selector: '.town-service',
@@ -125,7 +124,7 @@ export const screenContracts: readonly ScreenContract[] = [
     railHeader: true,
     header: ':scope>header',
     dock: ':scope>footer',
-    close: '[data-service-back]',
+    close: '[data-service-back],.ui-header-close-control',
   },
   {
     selector: '.dialog-presentation[data-kind=commander]',

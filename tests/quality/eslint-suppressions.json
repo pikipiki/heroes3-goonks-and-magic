@@ -3283,9 +3283,6 @@
     }
   },
   "web/mobile.mjs": {
-    "id-length": {
-      "count": 25
-    },
     "max-lines": {
       "count": 1
     },
@@ -5778,7 +5775,7 @@
       "count": 9
     },
     "playwright/no-raw-locators": {
-      "count": 24
+      "count": 19
     }
   },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
@@ -6420,14 +6417,8 @@
     }
   },
   "work/browser-tests/native-viewport-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
     "id-length": {
-      "count": 6
+      "count": 1
     }
   },
   "work/browser-tests/netlify-badge-e2e.mjs": {
@@ -6751,7 +6742,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 20
+      "count": 17
     }
   },
   "work/browser-tests/progression-screen-cases.mjs": {
@@ -7380,7 +7371,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 26
+      "count": 23
     }
   },
   "work/browser-tests/town-hd-native-e2e.mjs": {
@@ -7447,7 +7438,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 18
+      "count": 16
     }
   },
   "work/browser-tests/troop-actions-layout-e2e.mjs": {

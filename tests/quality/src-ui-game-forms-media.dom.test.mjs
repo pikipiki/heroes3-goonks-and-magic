@@ -13,7 +13,6 @@ import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const user = reactPlayer()
 const area = (name) => screen.getByRole('region', { name })
-const inArea = (name) => within(area(name))
 const region = (name, element) =>
   createElement('section', { key: name, 'aria-label': name }, element)
 const completeValues = {
@@ -26,7 +25,7 @@ const completeValues = {
 }
 
 const submitWithEnter = async (name, field) => {
-  inArea(name).getByRole('textbox', { name: field }).focus()
+  within(area(name)).getByRole('textbox', { name: field }).focus()
   await user.keyboard('{Enter}')
 }
 
@@ -99,27 +98,26 @@ it('handles CopyCodeField clipboard success/fallback and ConsequenceSummary', as
       ),
     ]),
   )
+  const summary = area('Summary')
   const copy = (name) =>
-    user.click(inArea(name).getByRole('button', { name: 'Copy code' }))
+    user.click(within(area(name)).getByRole('button', { name: 'Copy code' }))
   vi.stubGlobal('navigator', {})
   await copy('Hosted')
   await copy('Shared')
-  expect((await inArea('Hosted').findByRole('status')).textContent).toBe(
-    'Code copied.',
-  )
-  expect((await inArea('Shared').findByRole('status')).textContent).toBe(
+  expect(await within(area('Hosted')).findByText('Code copied.')).toBeTruthy()
+  expect((await within(area('Shared')).findByRole('status')).textContent).toBe(
     'Automatic copy unavailable. Select and copy the code.',
   )
-  const code = inArea('Shared').getByRole('textbox')
+  const code = within(area('Shared')).getByRole('textbox')
   expect(document.activeElement).toBe(code)
   expect([code.selectionStart, code.selectionEnd]).toEqual([0, 3])
   const writeText = vi.fn().mockResolvedValue()
   vi.stubGlobal('navigator', { clipboard: { writeText } })
   await copy('Shared')
-  expect(await inArea('Shared').findByText('Code copied.')).toBeTruthy()
+  expect(await within(area('Shared')).findByText('Code copied.')).toBeTruthy()
   expect(writeText).toHaveBeenCalledExactlyOnceWith('DEF')
-  await user.click(inArea('Summary').getByRole('checkbox'))
-  await user.click(inArea('Summary').getByRole('button', { name: 'Confirm' }))
+  await user.click(within(summary).getByRole('checkbox'))
+  await user.click(within(summary).getByRole('button', { name: 'Confirm' }))
   expect(onCopy).toHaveBeenCalledWith('ABC')
   expect(onAck).toHaveBeenCalledWith(false)
   expect(onConfirm).toHaveBeenCalledTimes(1)
@@ -175,6 +173,7 @@ it('validates and updates NativeDialogForm across checkbox, radio, multiple, sel
     ]),
   )
   const form = within(area('Complete'))
+  const emptyArea = area('Empty')
   const agree = form.getByRole('checkbox', { name: 'Agree' })
   const confirm = form.getByRole('button', { name: 'Confirm' })
   await user.click(agree)
@@ -184,7 +183,7 @@ it('validates and updates NativeDialogForm across checkbox, radio, multiple, sel
   await user.click(form.getByRole('checkbox', { name: 'Alpha' }))
   expect(confirm.disabled).toBe(true)
   await user.click(form.getByRole('checkbox', { name: 'Beta' }))
-  await user.click(inArea('Empty').getByRole('checkbox', { name: 'Alpha' }))
+  await user.click(within(emptyArea).getByRole('checkbox', { name: 'Alpha' }))
   expect(onChange).toHaveBeenLastCalledWith({ multi: ['a'] })
   await user.click(form.getByRole('combobox'))
   await user.click(await screen.findByRole('option', { name: 'Option Y' }))
@@ -298,11 +297,13 @@ it('refuses unknown choices and empty required fields', async () => {
     ]),
   )
   for (const name of ['Unknown', 'Empty', 'Busy']) {
-    const confirm = inArea(name).getByRole('button', { name: 'Confirm' })
+    const confirm = within(area(name)).getByRole('button', { name: 'Confirm' })
     await submitWithEnter(name, 'Note')
     confirm.form.requestSubmit()
     expect(confirm.disabled).toBe(true)
   }
   expect(onSubmit).not.toHaveBeenCalled()
-  expect(inArea('Empty').queryByRole('radio', { checked: true })).toBeNull()
+  expect(
+    within(area('Empty')).queryByRole('radio', { checked: true }),
+  ).toBeNull()
 })

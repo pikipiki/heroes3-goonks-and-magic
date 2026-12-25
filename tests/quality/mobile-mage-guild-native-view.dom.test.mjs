@@ -47,7 +47,7 @@ it('reparents the same native mage guild surface and restores it on the next tow
       town: 1,
       levels: 5,
       built: 2,
-      spells: [{ id: 15, name: 'Projectile magique', level: 1 }],
+      spells: [{ id: 15, name: 'Projectile magique', level: 1, x: 1, y: 2 }],
     },
   }
   sendState(townState, environment)

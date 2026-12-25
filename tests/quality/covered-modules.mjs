@@ -218,7 +218,6 @@ export const coveredModules = [
   'web/temporary-asset-transport.mjs',
   'web/temporary-assets.mjs',
   'web/temporary-startup.mjs',
-  'web/thieves-guild-markup.mjs',
   'web/thieves-guild-view.mjs',
   'web/timed-wait.mjs',
   'web/touch-geometry.mjs',

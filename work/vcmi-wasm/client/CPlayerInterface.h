@@ -195,6 +195,7 @@ public: // public interface for use by client via GAME->interface() access
 	void waitForAllDialogs();
 	void openTownWindow(const CGTownInstance * town); //shows townscreen
 	bool mobileHeroMoving() const;
+	bool quickCombatOngoing() const;
 	void openHeroWindow(const CGHeroInstance * hero); //shows hero window with given hero
     void sourceConfluxUIClick();
 
