@@ -108,6 +108,12 @@ it('separates the steps of a test and keeps expectations together', () => {
   expect(correct(steps.join('\n'))).toBe(steps.join('\n'))
 })
 
+it('separates a step that contains no call in a test', () => {
+  expect(correct('const size = 1\ntotal = size', 'test')).toBe(
+    'const size = 1\n\ntotal = size',
+  )
+})
+
 it('leaves an empty choice and an empty block alone', () => {
   const code = 'switch (mode) {\n  case 1:\n  default:\n}'
 
