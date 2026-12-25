@@ -13,13 +13,14 @@ targets=("$@")
 export EMCC_CORES="$jobs" VCMI_WASM_JOBS="$jobs"
 mkdir -p "$build"
 cd "$build"
+build=$(pwd -P)
 if [ ! -f build.ninja ]; then
   emcmake cmake -GNinja -DCMAKE_BUILD_TYPE=MinSizeRel "$repo/work/vcmi-wasm"
 fi
 ports=(zlib freetype harfbuzz sdl2 sdl2_ttf sdl2_image sdl2_image:formats=bmp sdl2_mixer)
 embuilder build "${ports[@]}"
 embuilder build sdl2-mt harfbuzz-mt sdl2_ttf-mt
-export EMCC_CFLAGS="${EMCC_CFLAGS:+$EMCC_CFLAGS }-ffile-prefix-map=$repo=."
+export EMCC_CFLAGS="${EMCC_CFLAGS:+$EMCC_CFLAGS }\"-ffile-prefix-map=$repo=.\" \"-ffile-prefix-map=$build=.\""
 free_percent() {
   if [ -r /proc/meminfo ]; then
     awk '

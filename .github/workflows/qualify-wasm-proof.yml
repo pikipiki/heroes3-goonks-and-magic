@@ -98,10 +98,14 @@ jobs:
           jq -e --arg sha "$GOONK_EXPECT_ENGINE_SHA" '.engineBuild.sha256 == $sha and [.report[].rank] == [7,8,9,10]' \
             "$witness/trained/result.json"
       - name: Pack the qualified engine for release
-        if: github.ref_name == 'qualify/wasm-proof/51819432527' && steps.native_proof.outcome == 'success'
+        if: github.ref_name == 'qualify/wasm-proof/51833622890' && steps.native_proof.outcome == 'success'
+        env:
+          RELEASE_ENGINE_REVISION: eec75f7841cb62c4bc27b848e546325638f93ad2
         run: |
           witness="$RUNNER_TEMP/wasm-witness"
           producer="${GOONK_ENGINE_DIR%/html5}"
+          engine_revision="$(cat "$witness/source-revision.txt")"
+          test "$engine_revision" = "$RELEASE_ENGINE_REVISION"
           archive_name="vcmi-wasm-goonk-0.4.337-inquisitor-exchange-engine.tar.gz"
           staging="$(mktemp -d "$RUNNER_TEMP/wasm-release.XXXXXX")"
           archive="$staging/$archive_name"
@@ -131,7 +135,6 @@ jobs:
           test "$wasm_sha" = "$GOONK_EXPECT_ENGINE_SHA"
           jq -e --arg sha "$wasm_sha" '.sha256 == $sha' "$witness/served-engine-build.json"
           archive_sha="$(sha256sum "$archive" | cut -d' ' -f1)"
-          engine_revision="$(cat "$witness/source-revision.txt")"
           producer_run="$(jq -er .id "$witness/producer-run.json")"
           artifact_id="$(jq -er .id "$witness/engine-artifact.json")"
           jq -n --arg archive "$archive_name" --arg archiveSha256 "$archive_sha" \

@@ -42,6 +42,12 @@ jobs:
           for file in vcmiclient.wasm vcmiclient.js vcmiclient.data vcmiclient.data.js; do
             test -s "html5/$file"
           done
+          if LC_ALL=C grep -rlaF -e "$HOME" -e "$GITHUB_WORKSPACE" -e "$RUNNER_TEMP" html5; then
+            echo '::error::The compiled engine contains a runner-local path.'
+            exit 1
+          elif [ "$?" -ne 1 ]; then
+            exit 1
+          fi
           git -C "$GITHUB_WORKSPACE" rev-parse HEAD > source-revision.txt
           test "$(cat source-revision.txt)" = "$GITHUB_SHA"
           find html5 -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > engine-files.sha256
