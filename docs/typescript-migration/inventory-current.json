@@ -2829,6 +2829,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/resource-prices.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/resources.mts": {
     "control": "emitted",
     "evidence": "tests/quality/resources.test.mjs",
@@ -3601,6 +3607,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/PanelHeader/PanelHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/PanelHeader/PanelHeader.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/PanelHeader/PanelHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/layout/PanelHeader/PanelHeader.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/layout/RailHeader/RailHeader.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3934,6 +3956,22 @@
   "src/components/town/ForgeCard/ForgeCard.tsx": {
     "control": "vitest",
     "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/ResourcePrices/ResourcePrices.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/ResourcePrices/ResourcePrices.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/ResourcePrices/ResourcePrices.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/ResourcePrices/ResourcePrices.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9476,6 +9514,11 @@
   },
   "web/required-value.mjs": {
     "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/resource-prices.mjs": {
+    "evidence": "src/browser/resource-prices.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

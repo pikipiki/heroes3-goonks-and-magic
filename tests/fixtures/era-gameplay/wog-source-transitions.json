@@ -1644,8 +1644,9 @@
     ]
   },
   "web/mobile-tavern.mjs": {
-    "current": "989dde7cd1d4af52041b2522ecd58521af51b625ec32a485b73667f63d6cc2ac",
+    "current": "921669badf81c56bb341a9d7f518d0281591d0e65ceaf3cb66ef4a3682ab9a88",
     "previous": [
+      "989dde7cd1d4af52041b2522ecd58521af51b625ec32a485b73667f63d6cc2ac",
       "bad28e288b55a048669c32f41fe9cc1586ee766e0d39974c371cd3530a21fd48",
       "74e18f49987db0b18ae3fc97ec699b734b0216450ad1e7829bce32f9f353a4e0",
       "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea"

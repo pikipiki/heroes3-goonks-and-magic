@@ -11,6 +11,7 @@
   "src/components/home/MenuActions/MenuActions.tsx",
   "src/components/layout/GameDialog/GameDialog.tsx",
   "src/components/layout/NativeSurface/NativeSurface.tsx",
+  "src/components/layout/PanelHeader/PanelHeader.tsx",
   "src/components/layout/RailHeader/RailHeader.tsx",
   "src/components/layout/ScreenHeader/ScreenHeader.tsx",
   "src/components/layout/StatGrid/StatGrid.tsx",
@@ -42,6 +43,7 @@
   "src/components/setup/SetupPanel/SetupPanel.tsx",
   "src/components/setup/SetupSetting/SetupSetting.tsx",
   "src/components/town/ForgeCard/ForgeCard.tsx",
+  "src/components/town/ResourcePrices/ResourcePrices.tsx",
   "src/components/town/TavernHeroCard/TavernHeroCard.tsx",
   "src/components/town/TavernRumor/TavernRumor.tsx",
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx",
@@ -105,5 +107,6 @@
   "src/utils/townTile.ts",
   "src/utils/wogRuleChoices.ts",
   "web/blacksmith.mjs",
-  "web/native-area.mjs"
+  "web/native-area.mjs",
+  "web/resource-prices.mjs"
 ]

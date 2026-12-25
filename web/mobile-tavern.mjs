@@ -7,7 +7,6 @@ import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showTavern } from './ui/mui-runtime.mjs'
 const TITLE_ID = 'mobile-tavern-title'
-const PORTRAIT_SELECTOR = '[data-tavern-portrait]'
 const SINGLE_CLICK = 1
 const EMPTY_TAVERN = {}
 function createPanel() {
@@ -62,9 +61,9 @@ export function createMobileTavern({ root, command, pointer }) {
   }
   function paint(source) {
     const { tavernHeroes = {} } = state.read()
-    for (const canvas of panel.querySelectorAll(PORTRAIT_SELECTOR)) {
-      const hero = tavernHeroes[String(canvas.dataset['tavernPortrait'])]
-      if (hero) {
+    for (const [place, hero] of Object.entries(tavernHeroes)) {
+      const selector = `canvas[data-tavern-portrait="${place}"]`
+      for (const canvas of panel.querySelectorAll(selector)) {
         paintPortrait(canvas, hero, source)
       }
     }

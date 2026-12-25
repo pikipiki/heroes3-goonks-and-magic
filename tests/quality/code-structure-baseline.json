@@ -602,7 +602,7 @@
   "src/browser/ui/controls.mts id-length": 1,
   "src/browser/ui/controls.mts func-style": 1,
   "src/browser/ui/creature-overview.mts func-style": 1,
-  "src/browser/ui/data-display.mts id-length": 3,
+  "src/browser/ui/data-display.mts id-length": 2,
   "src/browser/ui/data-display.mts func-style": 2,
   "src/browser/ui/hero-navigation.mts id-length": 2,
   "src/browser/ui/kept-commands.mts func-style": 1,

@@ -1,4 +1,4 @@
-import { resourceDescriptors, resourceIconURL } from '../resources.mjs'
+import { resourcePrices } from '../resource-prices.mjs'
 import type { AssetLocation } from '../resources.mjs'
 import { escapeUI, uiText } from './primitives.mjs'
 
@@ -63,19 +63,11 @@ export function resourceCostMarkup({
   resourceTypes = [],
   assets = globalThis.window?.goonkAssetURLs || [],
 }: ResourceCostOptions) {
-  return resourceDescriptors(values, resourceTypes)
-    .filter((resource) => resource.value > 0)
-    .map((resource) => {
-      const url = resourceIconURL(resource, assets)
-      const amount =
-        resource.key === 'gold'
-          ? new Intl.NumberFormat('fr-FR')
-              .format(resource.value)
-              .replace(/[\u00a0\u202f]/g, ' ')
-          : String(resource.value)
-
-      return `<span class="creature-price ui-resource-cost">${url ? `<img src="${escapeUI(url)}" alt="${escapeUI(resource.name)}">` : escapeUI(resource.name)} <strong>${escapeUI(amount)}</strong></span>`
-    })
+  return resourcePrices({ values, resourceTypes, assets })
+    .map(
+      ({ name, picture, amount }) =>
+        `<span class="creature-price ui-resource-cost">${picture ? `<img src="${escapeUI(picture)}" alt="${escapeUI(name)}">` : escapeUI(name)} <strong>${escapeUI(amount)}</strong></span>`,
+    )
     .join('')
 }
 

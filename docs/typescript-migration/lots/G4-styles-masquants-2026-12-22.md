@@ -2033,3 +2033,4 @@ L’écran entier est en React TypeScript et MUI. `tavern-markup.mts` et `tavern
 - **Défaut corrigé :** quand l’état changeait pendant la lecture de la rumeur, le focus du clavier quittait le bouton. Il y reste maintenant.
 - **Parcours :** `tavern-actions.mts` cherche les boutons par rôle et par nom. Douze parcours l’utilisent à la place des attributs internes.
 - **Déjà rouge avant ce lot :** `tavern-touch-layout-e2e` à 568 × 320, car un bouton demande de faire défiler, et `modal-inventory-e2e`. Aucun des deux n’est dans le contrôle publié.
+- **Pièces partagées, pour le fort de la colline :** `resource-prices.mts` prépare les prix en ressources, aussi pour les écrans encore en texte HTML. `ResourcePrices` les affiche et `PanelHeader` montre le titre et la croix d’un panneau.

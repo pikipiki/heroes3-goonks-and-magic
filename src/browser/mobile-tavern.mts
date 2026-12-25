@@ -41,7 +41,6 @@ export interface MobileTavern {
 }
 
 const TITLE_ID = 'mobile-tavern-title'
-const PORTRAIT_SELECTOR = '[data-tavern-portrait]'
 const SINGLE_CLICK = 1
 const EMPTY_TAVERN: TavernState = {}
 
@@ -124,12 +123,12 @@ export function createMobileTavern({
   function paint(source: HTMLCanvasElement): boolean {
     const { tavernHeroes = {} } = state.read()
 
-    for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
-      PORTRAIT_SELECTOR,
-    )) {
-      const hero = tavernHeroes[String(canvas.dataset['tavernPortrait'])]
+    for (const [place, hero] of Object.entries(tavernHeroes)) {
+      const selector = `canvas[data-tavern-portrait="${place}"]`
 
-      if (hero) {
+      for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
+        selector,
+      )) {
         paintPortrait(canvas, hero, source)
       }
     }

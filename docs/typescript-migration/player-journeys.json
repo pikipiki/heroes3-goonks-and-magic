@@ -1868,9 +1868,10 @@
       "name": "Améliorer ses troupes au fort de la colline",
       "area": "Carte d’aventure",
       "code": [
-        "web/hill-fort.mjs",
+        "web/hill-fort-bridge.mjs",
         "web/hill-fort-markup.mjs",
-        "web/hill-fort-bridge.mjs"
+        "web/hill-fort.mjs",
+        "web/resource-prices.mjs"
       ],
       "success": {
         "proof": [

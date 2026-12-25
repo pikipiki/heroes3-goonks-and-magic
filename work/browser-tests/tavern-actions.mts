@@ -2,6 +2,9 @@ import type { Locator, Page } from 'playwright'
 
 const CLOSE = { name: /^(?:Close|Fermer)$/u }
 const RECRUIT_HEROES = { name: /^(?:Recruit heroes|Recruter des héros)$/u }
+const MORE_ACTIONS = {
+  name: /^(?:(?:Other|More) actions|Autres actions|Plus d’actions)$/u,
+}
 const EQUIPMENT = { name: /^(?:Equipment of|Équipement de) /u }
 const RECRUIT = { name: /^(?:Recruit|Recruter) /u }
 const THIEVES_GUILD = { name: /^(?:Thieves’ Guild|Guilde des voleurs)$/u }
@@ -25,6 +28,17 @@ export function tavernButtons(page: Page): TavernButtons {
 }
 
 export async function openTavern(page: Page): Promise<void> {
-  await page.getByRole('button', RECRUIT_HEROES).tap()
+  const direct = page.getByRole('button', RECRUIT_HEROES)
+  const more = page.getByRole('button', MORE_ACTIONS)
+
+  await direct.or(more).first().waitFor()
+
+  if (await direct.isVisible()) {
+    await direct.tap()
+  } else {
+    await more.tap()
+    await page.getByRole('menuitem', RECRUIT_HEROES).tap()
+  }
+
   await tavernButtons(page).close.waitFor()
 }
