@@ -5,6 +5,7 @@ import {
   renderMarkup,
   showBlacksmith,
   showCampaignCatalogue,
+  showCampaignSetup,
   showGameMenu,
   showHillFort,
   showHome,
@@ -308,4 +309,27 @@ it('shows a step of the recovery before the next instruction', () => {
   )
 
   expect(screen.getByRole('status').textContent).toBe('Arrogance')
+})
+
+it('shows the preparation of a campaign', () => {
+  document.body.replaceChildren(menu)
+
+  showCampaignSetup(menu, {
+    state: createStateStore({
+      stage: 'loading',
+      screen: {},
+      starting: false,
+      requested: null,
+    }),
+    actions: {
+      leave: vi.fn(),
+      skipIntroduction: vi.fn(),
+      chooseChapter: vi.fn(),
+      chooseBonus: vi.fn(),
+      chooseDifficulty: vi.fn(),
+      start: vi.fn(),
+    },
+  })
+
+  expect(screen.getByRole('status')).toBeTruthy()
 })

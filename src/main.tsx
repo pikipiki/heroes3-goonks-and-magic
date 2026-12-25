@@ -1,5 +1,6 @@
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
+import { CampaignSetupPage } from './pages/CampaignSetupPage/CampaignSetupPage'
 import { GameMenuPage } from './pages/GameMenuPage/GameMenuPage'
 import { HillFortPage } from './pages/HillFortPage/HillFortPage'
 import { HomePage } from './pages/HomePage/HomePage'
@@ -16,6 +17,7 @@ import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPag
 import { renderScreen } from './ui/runtime.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
+import type { CampaignSetupServices } from './browser/campaign-setup.mjs'
 import type { GameMenuServices } from './browser/game-menu-screen.mjs'
 import type { HillFortServices } from './browser/hill-fort.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
@@ -36,6 +38,13 @@ export function showCampaignCatalogue(
   services: CampaignCatalogueServices,
 ): void {
   renderScreen(host, <CampaignCataloguePage services={services} />)
+}
+
+export function showCampaignSetup(
+  host: Element,
+  services: CampaignSetupServices,
+): void {
+  renderScreen(host, <CampaignSetupPage services={services} />)
 }
 
 export function showGameMenu(host: Element, services: GameMenuServices): void {

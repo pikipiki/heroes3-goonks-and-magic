@@ -31,7 +31,11 @@ afterEach(() => {
 const campaign = {
   mode: 'campaign-scenario',
   campaignScenario: {
+    name: 'Long Live the Queen',
     selected: 0,
+    scenarioName: 'Homecoming',
+    scenarioDescription: '',
+    difficulty: 1,
     canStart: true,
     scenarios: [{ id: 0, name: 'Homecoming', available: true }],
     bonuses: [],

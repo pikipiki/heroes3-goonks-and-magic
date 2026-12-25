@@ -1448,8 +1448,9 @@
     ]
   },
   "web/campaign-setup.mjs": {
-    "current": "ccb1121b2f35fb5339ce76f240902b6a70a0bb54e507a6d75cfc38c2fac0c3d8",
+    "current": "b28a0eae30c62beb514138f0aacb42521325dada3202b2379955506cbde6cfad",
     "previous": [
+      "ccb1121b2f35fb5339ce76f240902b6a70a0bb54e507a6d75cfc38c2fac0c3d8",
       "ed8729b6e73758f360c279f652857f2856f9d06d42d5aa82759f599e73253a6f",
       "12ba41100cfe1bfe89d038bd5f522b3e19017de8f8f62d17703d39f3a088f952",
       "520727db4d8cf7e1ef845b22ba82f611aa64a54d10887186cec656d69ca41e77",
@@ -1541,8 +1542,9 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "7ffe439808b27a91d9279a5e9dab3b4ab44afe40a8c6a6588ca21f60dc31afba",
+    "current": "e936b0191f0313fcd40367102d80f0a27829e8ee021b39182bc2c99c834bd1f7",
     "previous": [
+      "7ffe439808b27a91d9279a5e9dab3b4ab44afe40a8c6a6588ca21f60dc31afba",
       "65f2fbc4e5611dda6e12688ae1606dd2097dea1d170374cdc1ec115a9e079f34",
       "93dc0ea710b054aa8c65271a45a4e3725ee8022e079674bb584318be9952542e",
       "ea55511ea82b0c35bd096d0cb56b9ea76baa52f2c99dfa2338b56729a9d2999f",

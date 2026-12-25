@@ -198,7 +198,7 @@ export const screenContracts: readonly ScreenContract[] = [
     body: '.campaign-body,.campaign-interlude',
     header: ':scope>header',
     dock: ':scope>footer',
-    close: '[data-campaign-back]',
+    close: '.ui-header-close-control',
   },
   {
     selector: '.mobile-tavern',

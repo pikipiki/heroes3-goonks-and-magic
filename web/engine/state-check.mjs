@@ -1,6 +1,7 @@
 import { battleSchema } from './battle-schema.mjs'
 import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { campaignScreenSchema } from './campaign-setup-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
 import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
@@ -34,6 +35,9 @@ function readScreen(schema, state) {
 }
 export function readCampaignCatalogue(state) {
   return readScreen(campaignCatalogueSchema, state)
+}
+export function readCampaignSetup(state) {
+  return readScreen(campaignScreenSchema, state)
 }
 export function readSavedGames(state) {
   return readScreen(savedGamesSchema, state)

@@ -1581,7 +1581,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/campaign-setup-markup.mts": {
+  "src/browser/campaign-pictures.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-views.dom.test.mjs",
     "owner": "frontend",
@@ -1860,6 +1860,12 @@
   "src/browser/engine/campaign-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-catalogue.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/campaign-setup-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3489,6 +3495,34 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/campaign/BonusChoices/BonusChoices.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/campaign/BonusChoices/BonusChoices.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/campaign/CampaignHeader/CampaignHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/campaign/CampaignInterlude/CampaignInterlude.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/campaign/CampaignInterlude/CampaignInterlude.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/campaign/CampaignList/CampaignList.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3502,6 +3536,12 @@
   "src/components/campaign/CampaignList/CampaignList.tsx": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/campaign/DifficultyChoice/DifficultyChoice.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4291,6 +4331,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/campaign/CampaignLaunchContainer/CampaignLaunchContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/campaign/CampaignPreparationContainer/CampaignPreparationContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/campaign/CampaignSetupContainer/CampaignSetupContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/guild/KingdomDetailsContainer/KingdomDetailsContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
@@ -4715,6 +4773,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/CampaignSetupPage/CampaignSetupPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/GameMenuPage/GameMenuPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -5074,6 +5143,23 @@
   "src/utils/blacksmithView.ts": {
     "control": "vitest",
     "evidence": "src/utils/blacksmithView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/campaignSetupView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/campaignSetupView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/campaignSetupView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/campaignStatus.ts": {
+    "control": "vitest",
+    "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9025,8 +9111,8 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/campaign-setup-markup.mjs": {
-    "evidence": "src/browser/campaign-setup-markup.mts (pnpm --dir tests/quality run build:browser)",
+  "web/campaign-pictures.mjs": {
+    "evidence": "src/browser/campaign-pictures.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9262,6 +9348,11 @@
   },
   "web/engine/campaign-schema.mjs": {
     "evidence": "src/browser/engine/campaign-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/campaign-setup-schema.mjs": {
+    "evidence": "src/browser/engine/campaign-setup-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

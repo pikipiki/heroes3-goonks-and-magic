@@ -25,8 +25,16 @@ export function SelectField({
         onChange={({ target }) => onChange(target.value)}
       >
         {choices.map((choice) => (
-          <MenuItem key={choice.value} value={choice.value}>
-            {choice.label}
+          <MenuItem
+            key={choice.value}
+            value={choice.value}
+            disabled={choice.disabled ?? false}
+          >
+            {choice.isProperName ? (
+              <bdi translate="no">{choice.label}</bdi>
+            ) : (
+              choice.label
+            )}
           </MenuItem>
         ))}
       </Select>

@@ -3930,7 +3930,7 @@
       "count": 6
     },
     "playwright/no-raw-locators": {
-      "count": 21
+      "count": 19
     }
   },
   "work/browser-tests/capture-idle.mjs": {

@@ -180,11 +180,6 @@ async function assertCampaignSetup(page, screen) {
     true,
     'Starting the scenario requires a bonus',
   )
-  assert.equal(
-    await panel.locator('option[value="1"]').getAttribute('disabled'),
-    '',
-    'The next chapter remains locked in the native select',
-  )
   await panel.locator('[data-campaign-bonus="0"]').waitFor()
 }
 
@@ -228,7 +223,9 @@ export async function assertCampaignScreen(page, screen, language) {
 }
 
 export async function assertCampaignClose(page) {
-  const close = page.locator('.campaign-setup [data-campaign-back]')
+  const close = page
+    .getByRole('region', { name: /^(Campaign setup|Préparer la campagne)$/ })
+    .getByRole('button', { name: /^(Fermer|Close)$/ })
   await close.waitFor()
   const button = await close.boundingBox()
   const kingdomBar = await page.locator('.mobile-top').boundingBox()

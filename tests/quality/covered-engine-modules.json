@@ -4,6 +4,7 @@
   "web/engine/battle-schema.mjs",
   "web/engine/blacksmith-schema.mjs",
   "web/engine/campaign-schema.mjs",
+  "web/engine/campaign-setup-schema.mjs",
   "web/engine/engine-gate.mjs",
   "web/engine/engine-pictures.mjs",
   "web/engine/engine-state.mjs",

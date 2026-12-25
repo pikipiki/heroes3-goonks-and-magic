@@ -1,6 +1,7 @@
 import { battleSchema } from './battle-schema.mjs'
 import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { campaignScreenSchema } from './campaign-setup-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
 import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
@@ -13,6 +14,7 @@ import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
 import type { BlacksmithState } from './blacksmith-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
+import type { CampaignScreenData } from './campaign-setup-schema.mjs'
 import type { GameMenuState } from './game-menu-schema.mjs'
 import type { HillFortState } from './hill-fort-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
@@ -65,6 +67,10 @@ export function readCampaignCatalogue(
   state: unknown,
 ): CampaignCatalogueState | null {
   return readScreen(campaignCatalogueSchema, state)
+}
+
+export function readCampaignSetup(state: unknown): CampaignScreenData | null {
+  return readScreen(campaignScreenSchema, state)
 }
 
 export function readSavedGames(state: unknown): SavedGamesState | null {

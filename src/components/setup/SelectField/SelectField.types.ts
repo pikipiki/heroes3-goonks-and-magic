@@ -1,6 +1,8 @@
 export interface SelectChoice {
   readonly value: string
   readonly label: string
+  readonly disabled?: boolean
+  readonly isProperName?: boolean
 }
 
 export interface SelectFieldProps {

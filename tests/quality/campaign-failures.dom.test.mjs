@@ -10,6 +10,9 @@ const scenario = {
   campaignScenario: {
     name: 'Long Live the Queen',
     selected: 0,
+    scenarioName: 'Homecoming',
+    scenarioDescription: '',
+    difficulty: 1,
     canStart: true,
     scenarios: [{ id: 0, name: 'Homecoming', available: true }],
   },
@@ -89,4 +92,18 @@ it('continues past an introduction whose picture never comes', async () => {
   setup.update({ mode: 'map' })
 
   expect(screen.queryByRole('region', { name: 'Campaign setup' })).toBeNull()
+})
+
+it('keeps the last campaign when the engine sends an incomplete one', () => {
+  const report = vi.fn()
+
+  vi.stubGlobal('reportError', report)
+  setup.update(scenario)
+  setup.update({ mode: 'campaign-scenario', campaignScenario: { name: 4 } })
+  vi.unstubAllGlobals()
+
+  expect(
+    within(campaign()).getByRole('heading', { name: 'Long Live the Queen' }),
+  ).toBeTruthy()
+  expect(report).toHaveBeenCalled()
 })

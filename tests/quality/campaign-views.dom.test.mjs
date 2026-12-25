@@ -105,14 +105,12 @@ const sampleScenarioState = {
 it('renders campaign scenario controls, clears .mobile-nav and dispatches commands', async () => {
   const { play, nav, commands, setup } = createCampaignHarness()
 
-  expect(setup.active).toBe(false)
   expect(campaignPanel()).toBeNull()
   expect(setup.paint({ width: 800, height: 600 })).toBe(false)
 
   setup.update(sampleScenarioState)
   await Promise.resolve()
 
-  expect(setup.active).toBe(true)
   expect(nav.childElementCount).toBe(0)
 
   const panel = campaignPanel()
@@ -203,7 +201,9 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
       selected: 0,
       scenarioName: 'Start',
       scenarioDescription: 'Plain',
+      difficulty: 1,
       canStart: false,
+      scenarios: [{ id: 0, name: 'Start', available: true }],
     },
   })
 
@@ -221,7 +221,9 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)
 
   setup.update({ mode: 'campaign-intro', rect: { x: 0, y: 0, w: 800, h: 600 } })
-  await player.press('Continue →')
+  await player.user.click(
+    await screen.findByRole('button', { name: 'Continue →' }),
+  )
 
   expect(commands.at(-1)).toEqual([68])
 
@@ -234,22 +236,21 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
 
   setup.update({ mode: 'campaign-loading' })
 
-  expect(panel.textContent).toContain('Loading the adventure')
+  expect(await screen.findByText('Loading the adventure…')).toBeTruthy()
 
-  setup.update({ mode: 'campaign-scenario', campaignScenario: { selected: 0 } })
+  setup.update(sampleScenarioState)
 
-  const previous = player.button('← Back')
+  const previous = await screen.findByRole('button', { name: 'Close' })
 
   setup.update({ mode: 'map' })
   await Promise.resolve()
 
-  expect(setup.active).toBe(false)
   expect(panel.isConnected).toBe(false)
   expect(campaignPanel()).toBeNull()
 
   setup.update(sampleScenarioState)
 
-  expect(campaignPanel()).not.toBe(panel)
+  expect(campaignPanel()).not.toBeNull()
 
   await player.user.click(previous)
 

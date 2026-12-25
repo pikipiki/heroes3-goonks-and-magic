@@ -9,6 +9,15 @@ const contentRoot = new URL(
 const bitmapKey = 'cmp.res/11_013.bmp'
 const movieKey = 'cmp.res/11_out.avi'
 const campaignName = 'Long Live the Queen'
+const campaign = {
+  name: campaignName,
+  selected: 0,
+  scenarioName: 'Homecoming',
+  scenarioDescription: '',
+  difficulty: 1,
+  canStart: false,
+  scenarios: [],
+}
 
 function campaignMediaState(mediaKey, queryId) {
   return {
@@ -41,11 +50,11 @@ export const campaignMediaScreenCases = [
   ['campaign-media-movie', campaignMediaState(movieKey, 75)],
   [
     'campaign-media-intro',
-    { mode: 'campaign-intro', campaignScenario: { name: campaignName } },
+    { mode: 'campaign-intro', campaignScenario: campaign },
   ],
   [
     'campaign-media-loading',
-    { mode: 'campaign-loading', campaignScenario: { name: campaignName } },
+    { mode: 'campaign-loading', campaignScenario: campaign },
   ],
 ]
 

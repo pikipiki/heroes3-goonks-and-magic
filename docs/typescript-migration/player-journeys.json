@@ -874,7 +874,7 @@
       "area": "Campagnes",
       "code": [
         "web/campaign-setup.mjs",
-        "web/campaign-setup-markup.mjs",
+        "web/campaign-pictures.mjs",
         "web/campaign-media.mjs",
         "web/campaign-media-data.mjs",
         "web/campaign-movie-data.mjs"
