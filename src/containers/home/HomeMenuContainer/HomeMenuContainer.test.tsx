@@ -45,7 +45,7 @@ it.each([
   expect(send).toHaveBeenCalledExactlyOnceWith(...order)
 })
 
-it('holds every choice while the engine opens the one that was pressed', () => {
+it('holds every game choice while the engine opens the one that was pressed', () => {
   const { state } = setupHome()
   const launch = { action: orderCodes.openCampaigns, at: 0, failed: false }
 
@@ -65,6 +65,27 @@ it('holds every choice while the engine opens the one that was pressed', () => {
   act(() => state.publish({ ...IDLE, launch: { ...launch, failed: true } }))
 
   expect(screen.queryByRole('button', { busy: true })).not.toBeInTheDocument()
+})
+
+it('keeps the way to the online menu and back while a game opens', async () => {
+  const launch = { action: orderCodes.openNewGame, at: 0, failed: false }
+  const online = { device: true, hosted: true }
+  const { user, send } = setupHome({ ...IDLE, launch, online })
+
+  await user.click(screen.getByRole('button', { name: 'Multijoueur' }))
+
+  expect(
+    screen.getByRole('button', { name: 'Appareil de l’hôte' }),
+  ).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Serveur dédié' })).toBeEnabled()
+
+  await user.click(screen.getByRole('button', { name: 'Retour' }))
+
+  expect(screen.getByRole('button', { name: 'Multijoueur' })).toHaveFocus()
+  expect(
+    screen.getByRole('button', { name: 'Charger une partie' }),
+  ).toBeDisabled()
+  expect(send).not.toHaveBeenCalled()
 })
 
 it('opens the online choices and returns to the button that led there', async () => {

@@ -43,4 +43,16 @@ const findHeldChoice: Story['play'] = async ({ canvas }) => {
 
 export const Disponible: Story = { play: openNewGame }
 
-export const Bloque: Story = { args: { disabled: true }, play: findHeldChoice }
+export const Bloque: Story = {
+  args: {
+    actions: [
+      {
+        name: 'saves',
+        label: 'Charger une partie',
+        disabled: true,
+        onChoose: fn(),
+      },
+    ],
+  },
+  play: findHeldChoice,
+}

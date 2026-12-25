@@ -5,6 +5,7 @@ export interface MenuAction {
   readonly label: string
   readonly tone?: MenuActionTone
   readonly busy?: boolean
+  readonly disabled?: boolean
   readonly focused?: boolean
   readonly attributes?: Readonly<Record<`data-${string}`, string>>
   readonly onChoose: () => void
@@ -14,6 +15,5 @@ export interface MenuActionsProps {
   readonly title: string
   readonly hints?: readonly string[]
   readonly titleFocused?: boolean
-  readonly disabled?: boolean
   readonly actions?: readonly MenuAction[]
 }

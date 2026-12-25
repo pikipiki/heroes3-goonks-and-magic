@@ -19,7 +19,6 @@ export function MenuActions({
   title,
   hints = [],
   titleFocused = false,
-  disabled = false,
   actions = [],
 }: MenuActionsProps): ReactNode {
   return (
@@ -49,6 +48,7 @@ export function MenuActions({
           label,
           tone = 'choice',
           busy,
+          disabled = false,
           focused,
           attributes,
           onChoose,

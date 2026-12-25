@@ -23,6 +23,7 @@ export function OnlineMenuContainer({
   const device: MenuAction = {
     name: 'device',
     label: translate('home.hostDevice'),
+    disabled: launch !== null,
     onChoose: openDevice,
   }
   const hosted: MenuAction = {
@@ -42,7 +43,6 @@ export function OnlineMenuContainer({
     <MenuActions
       title={translate('home.online')}
       titleFocused
-      disabled={launch !== null}
       actions={[
         ...(online.device ? [device] : []),
         ...(online.hosted ? [hosted] : []),
