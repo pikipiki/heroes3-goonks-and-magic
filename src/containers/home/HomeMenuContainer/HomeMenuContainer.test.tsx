@@ -6,7 +6,7 @@ import { createStateStore } from '../../../browser/engine/state-store.mjs'
 import { localeSession } from '../../../browser/locale-state.mjs'
 import { ScreenServicesProvider } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
 import { HomeMenuContainer } from './HomeMenuContainer'
-import type { HomeState } from '../../../browser/home-screen.mjs'
+import type { HomeState } from '../../../browser/home-screen.types.mjs'
 
 const OFFLINE = { device: false, hosted: false }
 const IDLE: HomeState = { connecting: false, launch: null, online: OFFLINE }

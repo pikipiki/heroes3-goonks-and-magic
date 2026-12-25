@@ -1,6 +1,6 @@
 import { getLanguage } from './locale-state.mjs'
 import type { RoomEntryState, RoomTranslate } from './online-room-entry.mjs'
-import type { ScenarioMap } from './scenario-matching.mjs'
+import type { ScenarioMap } from './scenario-matching.types.mjs'
 
 interface OnlineFaction {
   readonly id: number

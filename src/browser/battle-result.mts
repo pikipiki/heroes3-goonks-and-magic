@@ -12,7 +12,7 @@ import type {
   BattleSide,
 } from './engine/battle-result-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
 
 export interface BattleResultState {
   readonly report: BattleReport

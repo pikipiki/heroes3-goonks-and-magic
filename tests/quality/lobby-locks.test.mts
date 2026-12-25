@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { EMPTY_LOBBY, lobbyLocks } from '../../web/lobby-locks.mjs'
-import type { LobbyScreenState } from '../../src/browser/lobby-locks.mts'
+import type { LobbyScreenState } from '../../src/browser/lobby-locks.types.mjs'
 
 const READY: LobbyScreenState = {
   ...EMPTY_LOBBY,

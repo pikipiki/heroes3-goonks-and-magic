@@ -3,7 +3,7 @@ import { readMessage } from '../i18n/messages'
 import { progressionView } from './progressionView'
 import type { ProgressionChoice } from '../browser/engine/progression-schema.mjs'
 import type { CareerDescription } from '../browser/progression-choices.mjs'
-import type { ProgressionScreenState } from '../browser/progression-session.mjs'
+import type { ProgressionScreenState } from '../browser/progression-session.types.mjs'
 import type { MessageKey } from '../i18n/messages'
 import type { ProgressionView } from './progressionView.types'
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EMPTY_LOBBY } from '../browser/lobby-locks.mjs'
 import { lobbyView } from './lobbyView'
 import type { LobbyState } from '../browser/engine/lobby-schema.mjs'
-import type { LobbyScreenState } from '../browser/lobby-locks.mjs'
+import type { LobbyScreenState } from '../browser/lobby-locks.types.mjs'
 import type { LobbyProgress } from './lobbyView.types'
 
 const DRAGON_PASS = {

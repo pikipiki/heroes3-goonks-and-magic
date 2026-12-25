@@ -1,4 +1,4 @@
-import type { MarketScreenState } from '../browser/market-actions.mjs'
+import type { MarketScreenState } from '../browser/market-actions.types.mjs'
 import type { ResourceDescriptor } from '../browser/resources.mjs'
 import type { MessageKey } from '../i18n/messages'
 

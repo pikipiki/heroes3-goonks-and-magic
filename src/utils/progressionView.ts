@@ -1,23 +1,19 @@
 import { plainGameText } from '../browser/game-text.mjs'
 import type { ProgressionChoice } from '../browser/engine/progression-schema.mjs'
-import type {
-  CareerDescription,
-  ProgressionServices,
-} from '../browser/progression-choices.mjs'
-import type { ProgressionScreenState } from '../browser/progression-session.mjs'
+import type { CareerDescription } from '../browser/progression-choices.mjs'
+import type { ProgressionScreenState } from '../browser/progression-session.types.mjs'
 import type { Wording } from './gameText.types'
 import type {
   FamilyView,
   OfferView,
   ProgressionView,
+  Describe,
 } from './progressionView.types'
 
 const CAREER = 'commander-career'
 const LINE = '\n'
 const SEPARATOR = ' · '
 const PRICE_SEPARATOR = 'or'
-
-type Describe = ProgressionServices['describe']
 
 function effectLines(
   { effects }: CareerDescription,

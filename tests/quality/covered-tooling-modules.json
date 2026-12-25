@@ -128,6 +128,7 @@
   "tests/quality/structure-rules.mts",
   "tests/quality/test-interaction-policy.mjs",
   "tests/quality/text-markup.mjs",
+  "tests/quality/type-file-rules.mts",
   "tests/quality/verify-coverage.mjs",
   "tests/quality/visual-changes.mjs",
   "tests/quality/visual-queue.mjs",

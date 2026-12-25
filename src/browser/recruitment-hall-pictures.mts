@@ -3,13 +3,7 @@ import { paintPreview } from './creature-view-paint.mjs'
 import { creaturePreviews } from './engine/engine-pictures.mjs'
 import type { PreviewSource } from './creature-view-paint.mjs'
 import type { CreatureViewState } from './creature-view-state.mjs'
-
-export interface HallPictures {
-  readonly attach: (canvas: HTMLCanvasElement) => () => void
-  readonly refresh: () => void
-  readonly receive: (frame: CreatureViewState) => void
-  readonly paint: (source: PreviewSource) => void
-}
+import type { HallPictures } from './recruitment-hall-pictures.types.mjs'
 
 const PASSIVE = { capture: true, passive: true }
 const REFRESHING_EVENTS = ['scroll', 'pointerup', 'click', 'focusin']

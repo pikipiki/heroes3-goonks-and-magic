@@ -2,28 +2,12 @@ import { progressionOrders } from './engine/hero-orders.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
 import type { ProgressionState } from './engine/progression-schema.mjs'
-import type { StateSource, StateStore } from './engine/state-store.mjs'
-
-export interface ProgressionScreenState {
-  readonly dialog: ProgressionState
-  readonly family: number | null
-  readonly requested: number | null
-  readonly confirming: boolean
-  readonly query: string
-}
-
-export interface ProgressionActions {
-  readonly choose: (index: number) => void
-  readonly chooseFamily: (family: number) => void
-  readonly confirm: () => void
-  readonly cancel: () => void
-}
-
-export interface ProgressionSession {
-  readonly state: StateSource<ProgressionScreenState>
-  readonly actions: ProgressionActions
-  readonly receive: (dialog: ProgressionState, query: string) => void
-}
+import type { StateStore } from './engine/state-store.types.mjs'
+import type {
+  ProgressionActions,
+  ProgressionScreenState,
+  ProgressionSession,
+} from './progression-session.types.mjs'
 
 const NONE = -1
 

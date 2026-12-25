@@ -15,54 +15,15 @@ import { createStorageMeasure } from './menu-storage.mjs'
 import { spellIconURL } from './spell-icons.mjs'
 import { createTurnNotifications } from './turn-notifications.mjs'
 import { showGameMenu } from './ui/mui-runtime.mjs'
-import type { AutosaveStatus } from './autosave.mjs'
 import type { EngineState } from './engine/engine-state.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-import type { MenuNavigation } from './game-menu-navigation.mjs'
-import type { MenuRequests } from './game-menu-requests.mjs'
-import type { GameMenuScreenState } from './game-menu-state.mjs'
 import type { MapSettings } from './map-settings.mjs'
 import type { SoundNews } from './menu-sound.mjs'
-import type { ListFiles, StorageMeasure } from './menu-storage.mjs'
-
-export interface GameMenuActions
-  extends
-    Omit<MenuRequests, 'settleSave'>,
-    Pick<MenuNavigation, 'back' | 'close' | 'show'> {
-  readonly mountHostedMatch: (host: HTMLElement | null) => () => void
-}
-
-export interface GameMenuPictures {
-  readonly mapMovement: string
-  readonly enemyMovement: string
-  readonly battleMovement: string
-  readonly spellSelection: string
-}
-
-export interface GameMenuServices {
-  readonly root: Element
-  readonly state: StateSource<GameMenuScreenState>
-  readonly actions: GameMenuActions
-  readonly pictures: GameMenuPictures
-  readonly hostname: string
-}
-
-export interface GameMenuOptions {
-  readonly host: Element
-  readonly root: Element
-  readonly toggle: HTMLElement
-  readonly send: SendOrder
-  readonly listFiles: ListFiles
-}
-
-export interface GameMenuScreen {
-  readonly isReady: () => boolean
-  readonly observe: (state: EngineState) => void
-  readonly settleSave: (result: AutosaveStatus) => void
-  readonly openHome: () => void
-  readonly openHostedMatch: () => void
-}
+import type { StorageMeasure } from './menu-storage.types.mjs'
+import type {
+  GameMenuOptions,
+  GameMenuPictures,
+  GameMenuScreen,
+} from './game-menu-screen.types.mjs'
 
 const SETTING_SPELLS = {
   mapMovement: 8,

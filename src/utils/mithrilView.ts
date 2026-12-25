@@ -10,9 +10,8 @@ import type {
   MithrilPricesView,
   MithrilView,
   TerrainChoiceView,
+  Translate,
 } from './mithrilView.types'
-
-type Translate = (messageKey: MessageKey) => string
 
 const MINE_KIND = 0
 const TOWN_KIND = 8

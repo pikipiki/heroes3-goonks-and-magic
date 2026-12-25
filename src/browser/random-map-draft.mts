@@ -1,9 +1,4 @@
-export interface RandomMapDraft {
-  readonly players: number
-  readonly humans: number
-  readonly size: number
-  readonly underground: boolean
-}
+import type { RandomMapDraft } from './random-map-draft.types.mjs'
 
 export const MAP_SIZES = Object.freeze({
   small: 36,

@@ -6,8 +6,8 @@ import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
 import type { Mock } from 'vitest'
 import type { SendOrder } from '../../src/browser/engine/order-codes.mts'
-import type { GameMenuScreen } from '../../src/browser/game-menu-screen.mts'
-import type { ListFiles } from '../../src/browser/menu-storage.mts'
+import type { GameMenuScreen } from '../../src/browser/game-menu-screen.types.mjs'
+import type { ListFiles } from '../../src/browser/menu-storage.types.mjs'
 
 interface MenuOptions {
   readonly language?: 'en' | 'fr'

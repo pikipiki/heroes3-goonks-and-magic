@@ -6,25 +6,12 @@ import { createHallSession } from './recruitment-hall-session.mjs'
 import { creaturePurchasePrices } from './resource-prices.mjs'
 import type { PreviewSource } from './creature-view-paint.mjs'
 import type { CreatureViewState } from './creature-view-state.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
+import type { RecruitmentHallServices } from './recruitment-hall-session.types.mjs'
+import type { ResourcePrice } from './resource-prices.types.mjs'
 import type {
-  OpenBuildings,
-  RecruitmentHallServices,
-} from './recruitment-hall-session.mjs'
-import type { ResourcePrice } from './resource-prices.mjs'
-
-export interface RecruitmentHallOptions {
-  readonly root: HTMLElement
-  readonly command: SendOrder
-  readonly openBuildings: OpenBuildings
-}
-
-export interface RecruitmentHall {
-  readonly panel: HTMLElement
-  readonly update: (frame: CreatureViewState) => void
-  readonly paint: (source: PreviewSource) => boolean
-  readonly focusUnit: (unitId: number) => void
-}
+  RecruitmentHall,
+  RecruitmentHallOptions,
+} from './recruitment-hall.types.mjs'
 
 const HALL_MODE = 'fort'
 const RECRUIT_ALL_EVENT = 'goonk-recruit-all'

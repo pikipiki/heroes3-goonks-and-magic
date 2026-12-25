@@ -5,11 +5,11 @@ import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
 import { disposeMaterialRoot, showCampaignSetup } from './ui/mui-runtime.mjs'
-import type { CampaignSource } from './campaign-pictures.mjs'
+import type { CampaignSource } from './campaign-pictures.types.mjs'
 import type {
   CampaignSetupState,
   CampaignStage,
-} from './campaign-setup-actions.mjs'
+} from './campaign-setup-actions.types.mjs'
 import type { CampaignScreenData } from './engine/campaign-setup-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
 

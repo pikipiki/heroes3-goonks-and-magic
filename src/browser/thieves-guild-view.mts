@@ -7,7 +7,7 @@ import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showThievesGuild } from './ui/mui-runtime.mjs'
 import { useRadarChart } from './ui/radar-chart.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource, StateStore } from './engine/state-store.mjs'
+import type { StateSource, StateStore } from './engine/state-store.types.mjs'
 import type { ThievesGuildState } from './engine/thieves-guild-schema.mjs'
 import type { RadarModel } from './ui/radar-runtime.mjs'
 

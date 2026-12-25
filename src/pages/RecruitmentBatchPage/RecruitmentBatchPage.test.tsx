@@ -4,9 +4,9 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { RecruitmentBatchPage } from './RecruitmentBatchPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { BatchScreenState } from '../../browser/recruitment-batch.mjs'
-import type { RecruitedUnit } from '../../browser/recruitment-batch-rows.mjs'
+import type { RecruitedUnit } from '../../browser/recruitment-batch-rows.types.mjs'
 
 const PIKEMAN = { id: 1, key: 'core:pikeman', name: 'Pikeman', icon: 'p.png' }
 const ARCHER = { id: 4, key: 'core:archer', name: 'Archer', icon: '' }

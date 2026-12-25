@@ -8854,6 +8854,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/type-file-rules.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/type-file-rules.test.mts": {
+    "evidence": "Vitest checks each readability rule and its reference with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/typescript-strict.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

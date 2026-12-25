@@ -1,13 +1,8 @@
 import { createStateStore } from './engine/state-store.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-
-export type LoadedPictures = ReadonlyMap<string, boolean>
-
-export interface PictureLibrary {
-  readonly pictures: StateSource<LoadedPictures>
-  readonly load: (paths: readonly string[]) => Promise<void>
-  readonly warm: (paths: readonly string[]) => void
-}
+import type {
+  LoadedPictures,
+  PictureLibrary,
+} from './picture-library.types.mjs'
 
 async function decodePicture(path: string): Promise<boolean> {
   const picture = new Image()

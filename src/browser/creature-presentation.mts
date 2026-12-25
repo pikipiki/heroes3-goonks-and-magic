@@ -20,10 +20,7 @@ import {
   type ShownUnit,
 } from './creature-view-state.mjs'
 import { createPanelSwap } from './panel-swap.mjs'
-import {
-  createRecruitmentHall,
-  type RecruitmentHallOptions,
-} from './recruitment-hall.mjs'
+import { createRecruitmentHall } from './recruitment-hall.mjs'
 import { required } from './required-value.mjs'
 import {
   createPanelMount,
@@ -32,6 +29,7 @@ import {
   useCreatureOverview,
   useScreenComponents,
 } from './ui/material-components.mjs'
+import type { RecruitmentHallOptions } from './recruitment-hall.types.mjs'
 
 export { creatureRecruitAdvice }
 

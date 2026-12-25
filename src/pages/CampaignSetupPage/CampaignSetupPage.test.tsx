@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { CampaignSetupPage } from './CampaignSetupPage'
-import type { CampaignSetupState } from '../../browser/campaign-setup-actions.mjs'
+import type { CampaignSetupState } from '../../browser/campaign-setup-actions.types.mjs'
 import type { CampaignSetupData } from '../../browser/engine/campaign-setup-schema.mjs'
 
 const CAMPAIGN: CampaignSetupData = {

@@ -8,7 +8,7 @@ import { disposeMaterialRoot, showMageGuild } from './ui/mui-runtime.mjs'
 import { createNativeViewport } from './ui/native-viewport.mjs'
 import type { GuildPoint, MageGuildState } from './engine/mage-guild-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource, StateStore } from './engine/state-store.mjs'
+import type { StateSource, StateStore } from './engine/state-store.types.mjs'
 import type { TownAsset } from './town-portrait.mjs'
 import type { AttachNative } from './ui/native-viewport.mjs'
 

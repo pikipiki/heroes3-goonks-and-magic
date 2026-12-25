@@ -1,4 +1,4 @@
-const sourcePath = /^src\/(browser|scripts)\/(.+)(?<!\.d)\.mts$/u
+const sourcePath = /^src\/(browser|scripts)\/(.+)(?<!\.d|\.types)\.mts$/u
 const servedFolders = { browser: 'web', scripts: 'scripts' }
 
 export const isBrowserSource = (path) => sourcePath.test(path)

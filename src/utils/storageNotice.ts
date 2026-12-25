@@ -1,6 +1,6 @@
 import { formatStorage } from '../browser/game-storage.mjs'
 import { fillMessage } from './gameText'
-import type { StorageNotice } from '../browser/storage-cleanup.mjs'
+import type { StorageNotice } from '../browser/storage-cleanup.types.mjs'
 import type { Wording } from './gameText.types'
 
 export function storageNotice(

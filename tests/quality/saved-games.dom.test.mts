@@ -5,7 +5,7 @@ import { setLanguage } from '../../web/i18n.mjs'
 import { createSavedGames } from '../../web/saved-games.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
-import type { SavedGamesScreen } from '../../src/browser/saved-games.mts'
+import type { SavedGamesScreen } from '../../src/browser/saved-games.types.mjs'
 
 const SAVES = {
   lobbyReady: true,

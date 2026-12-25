@@ -6,7 +6,10 @@ import type {
   LobbyScenario,
   LobbyState,
 } from '../browser/engine/lobby-schema.mjs'
-import type { LobbyLocks, LobbyScreenState } from '../browser/lobby-locks.mjs'
+import type {
+  LobbyLocks,
+  LobbyScreenState,
+} from '../browser/lobby-locks.types.mjs'
 import type {
   LobbyProgress,
   LobbyRules,

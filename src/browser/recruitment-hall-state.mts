@@ -1,22 +1,10 @@
 import { createStateStore } from './engine/state-store.mjs'
 import { findUnit, recruitMaximum } from './recruitment-stock.mjs'
-import type { RecruitmentHallState } from './engine/recruitment-hall-schema.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-import type { HallUnit, RecruitmentFamily } from './recruitment-stock.mjs'
-
-export interface HallScreenState {
-  readonly hall: RecruitmentHallState
-  readonly families: readonly RecruitmentFamily[]
-  readonly selectedId: number | null
-  readonly amount: number
-  readonly typed: string | null
-  readonly pending: boolean
-}
-
-export interface HallStateStore extends StateSource<HallScreenState> {
-  readonly change: (next: Partial<HallScreenState>) => void
-  readonly reset: () => void
-}
+import type { HallUnit } from './recruitment-stock.mjs'
+import type {
+  HallScreenState,
+  HallStateStore,
+} from './recruitment-hall-state.types.mjs'
 
 const EMPTY_HALL: HallScreenState = {
   hall: { turn: false, resources: [], armies: [], buildings: [] },

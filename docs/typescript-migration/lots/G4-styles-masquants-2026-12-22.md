@@ -1,6 +1,13 @@
 # G4, styles qui masquent, 22 décembre 2026
 
 
+## Types dans leur propre fichier (25 décembre)
+
+- **Règle :** `goonk/typesInOwnFile` refuse un type déclaré dans un module de `src`. Un type lu depuis une valeur avec `typeof` peut rester avec elle.
+- **Appliquée :** 43 modules récents de `src/browser` ont leur fichier `.types.mts`. `src/utils` et `src/i18n` suivent la règle en entier.
+- **Preuve :** les fichiers `.mjs` produits pour le navigateur sont identiques, octet pour octet.
+- **Reste :** les anciens modules sont comptés dans `tests/quality/readability-baseline.json`.
+
 ## Règles de lisibilité (25 décembre)
 
 - **Ajouté :** sept contrôles dans `tests/quality/readability.mts` : étapes nommées, retours simples, objets renvoyés sans calcul, conditions nommées, conditions explicites, recherche directe dans un `Set`, fonctions peu imbriquées.

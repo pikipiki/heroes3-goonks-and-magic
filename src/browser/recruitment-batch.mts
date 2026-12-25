@@ -8,8 +8,11 @@ import { showRecruitmentBatch } from './ui/mui-runtime.mjs'
 import { uiText } from './ui/primitives.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
 import type { RecruitmentHallState } from './engine/recruitment-hall-schema.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-import type { RecruitedUnit, RecruitRow } from './recruitment-batch-rows.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
+import type {
+  RecruitedUnit,
+  RecruitRow,
+} from './recruitment-batch-rows.types.mjs'
 
 export type BatchStep = 'question' | 'result' | 'waiting'
 

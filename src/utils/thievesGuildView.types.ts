@@ -43,3 +43,5 @@ export interface KingdomProfile {
   readonly personality: string
   readonly skills: readonly HeroSkill[]
 }
+
+export type MessagePair = readonly [name: MessageKey, code: MessageKey]

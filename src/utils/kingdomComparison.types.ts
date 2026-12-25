@@ -7,3 +7,12 @@ export interface KingdomComparison {
   readonly facts: readonly string[]
   readonly chart: RadarModel | null
 }
+
+export interface ComparedKingdom extends GuildKingdom {
+  readonly place: number
+}
+
+export interface KnownLine {
+  readonly label: string
+  readonly ranks: readonly number[]
+}

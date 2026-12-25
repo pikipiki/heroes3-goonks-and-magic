@@ -1,22 +1,11 @@
 import { lobbyOrders } from './engine/game-orders.mjs'
 import type { LobbyPlayer, LobbyState } from './engine/lobby-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-
-type PlayerSetting = 'faction' | 'incomePercent'
-
-interface PendingChoice {
-  readonly color: number
-  readonly setting: PlayerSetting
-  readonly previous: number
-  readonly value: number
-}
-
-export interface PlayerChoices {
-  readonly show: (lobby: LobbyState) => LobbyState
-  readonly settle: (lobby: LobbyState) => void
-  readonly chooseTown: (color: number, town: number) => void
-  readonly chooseIncome: (color: number, income: number) => void
-}
+import type {
+  PendingChoice,
+  PlayerChoices,
+  PlayerSetting,
+} from './lobby-player-choices.types.mjs'
 
 export const FULL_INCOME = 100
 

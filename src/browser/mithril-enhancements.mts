@@ -11,7 +11,7 @@ import {
 import { disposeMaterialRoot, showMithril } from './ui/mui-runtime.mjs'
 import type { MithrilOffer, MithrilState } from './engine/mithril-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
 
 export interface MithrilSession {
   readonly panel: MithrilState

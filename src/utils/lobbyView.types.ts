@@ -2,8 +2,8 @@ import type {
   LobbyFaction,
   LobbyPlayer,
 } from '../browser/engine/lobby-schema.mjs'
-import type { LobbyLocks } from '../browser/lobby-locks.mjs'
-import type { ScenarioMap } from '../browser/scenario-matching.mjs'
+import type { LobbyLocks } from '../browser/lobby-locks.types.mjs'
+import type { ScenarioMap } from '../browser/scenario-matching.types.mjs'
 
 export type LobbyProgress =
   | 'applying'

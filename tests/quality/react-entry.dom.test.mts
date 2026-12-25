@@ -28,9 +28,9 @@ import { EMPTY_LOBBY } from '../../web/lobby-locks.mjs'
 import { createMarketSession } from '../../web/market-actions.mjs'
 import { createPictureLibrary } from '../../web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
-import type { StateSource } from '../../src/browser/engine/state-store.mjs'
+import type { StateSource } from '../../src/browser/engine/state-store.types.mjs'
 import type { RecoveryInfo } from '../../src/browser/recovery-progress.mjs'
-import type { PreviewState } from '../../src/browser/scenario-preview-source.mjs'
+import type { PreviewState } from '../../src/browser/scenario-preview-source.types.mjs'
 
 const menu = document.createElement('main')
 

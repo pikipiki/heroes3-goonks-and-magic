@@ -1,4 +1,4 @@
-import type { RecruitmentHallServices } from '../../../browser/recruitment-hall-session.mjs'
+import type { RecruitmentHallServices } from '../../../browser/recruitment-hall-session.types.mjs'
 import type { HallOfferView } from '../../../utils/recruitmentHallView.types'
 
 export interface HallOfferContainerProps extends Pick<

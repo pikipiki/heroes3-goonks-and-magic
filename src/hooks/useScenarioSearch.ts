@@ -4,7 +4,7 @@ import {
   filterFields,
   matchingScenarios,
 } from '../utils/scenarioFilters'
-import type { FilterName } from '../browser/scenario-matching.mjs'
+import type { FilterName } from '../browser/scenario-matching.types.mjs'
 import type { ScenarioChoice } from '../utils/lobbyView.types'
 import type { ScenarioSearch } from './useScenarioSearch.types'
 

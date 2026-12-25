@@ -1,11 +1,11 @@
 import { fillMessage } from './gameText'
 import { stockText } from './recruitmentHallView'
 import type { BatchScreenState } from '../browser/recruitment-batch.mjs'
-import type { RecruitRow } from '../browser/recruitment-batch-rows.mjs'
-import type { Wording } from './gameText.types'
-import type { RecruitmentBatchView } from './recruitmentBatchView.types'
-
-type Translate = Wording['translate']
+import type { RecruitRow } from '../browser/recruitment-batch-rows.types.mjs'
+import type {
+  RecruitmentBatchView,
+  Translate,
+} from './recruitmentBatchView.types'
 
 const SEPARATOR = ' · '
 

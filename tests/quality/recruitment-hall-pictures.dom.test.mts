@@ -7,7 +7,7 @@ import {
   PIKEMAN_ID,
   hallFrame,
 } from './recruitment-fixtures.mts'
-import type { HallPictures } from '../../src/browser/recruitment-hall-pictures.mts'
+import type { HallPictures } from '../../src/browser/recruitment-hall-pictures.types.mjs'
 
 const doubles = vi.hoisted(() => {
   const portraits = new Map<number, { readonly image: string }>()

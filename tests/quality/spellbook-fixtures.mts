@@ -2,7 +2,7 @@ import type {
   BookSpell,
   SpellbookState,
 } from '../../src/browser/engine/spellbook-schema.mts'
-import type { SpellbookFrame } from '../../src/browser/spellbook-session.mts'
+import type { SpellbookFrame } from '../../src/browser/spellbook-session.types.mjs'
 
 export const HERO_ID = 7
 

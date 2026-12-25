@@ -1,11 +1,7 @@
 import english from './wog-rules.en.json'
 import french from './wog-rules.fr.json'
 import type { Language } from '../browser/locale-state.mjs'
-
-export interface WogRuleText {
-  readonly title: string
-  readonly help: string
-}
+import type { WogRuleText } from './wog-rules.types'
 
 const rules: Readonly<Record<Language, readonly WogRuleText[]>> = {
   en: english,

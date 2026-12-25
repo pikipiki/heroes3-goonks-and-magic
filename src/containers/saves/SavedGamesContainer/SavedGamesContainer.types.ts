@@ -1,8 +1,8 @@
-import type { StateSource } from '../../../browser/engine/state-store.mjs'
+import type { StateSource } from '../../../browser/engine/state-store.types.mjs'
 import type {
   SavedGamesActions,
   SavedGamesScreenState,
-} from '../../../browser/saved-games.mjs'
+} from '../../../browser/saved-games.types.mjs'
 
 export interface SavedGamesContainerProps {
   readonly root: Element

@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { StoragePage } from './StoragePage'
-import type { StorageCleanupState } from '../../browser/storage-cleanup.mjs'
+import type { StorageCleanupState } from '../../browser/storage-cleanup.types.mjs'
 
 const MEASURED: StorageCleanupState = {
   measure: {

@@ -9,7 +9,7 @@ const FUNCTION_VALUES = /^(?:Arrow)?FunctionExpression$/u
 const COMPONENT_FILE =
   /(?:^|\/)src\/(?:components|containers|pages|providers)\/(?!.*\.(?:test|stories)\.).+\.tsx$/u
 
-const TYPES_FILE = /\.types\.ts$/u
+const TYPES_FILE = /\.types\.m?ts$/u
 const TYPE_STATEMENTS =
   /^(?:ImportDeclaration:type|TSInterfaceDeclaration|TSTypeAliasDeclaration)$/u
 

@@ -3,24 +3,18 @@ import type { BookSpell } from '../browser/engine/spellbook-schema.mjs'
 import type {
   RenewedRow,
   SpellbookScreenState,
-} from '../browser/spellbook-session.mjs'
-import type { SpellbookPages } from '../browser/spell-reuse.mjs'
+} from '../browser/spellbook-session.types.mjs'
+import type { SpellbookPages } from '../browser/spell-reuse.types.mjs'
 import type { MessageKey } from '../i18n/messages'
-import type { Wording } from './gameText.types'
 import type {
   CastView,
   SpellbookView,
   SpellDetailView,
   SpellReuseView,
   SpellTargetView,
+  TargetWords,
+  Translate,
 } from './spellbookView.types'
-
-type Translate = Wording['translate']
-
-interface TargetWords {
-  readonly symbol: string
-  readonly label: MessageKey
-}
 
 const NO_TARGET = 'none'
 const HIGHLIGHT_MARKS = /[{}]/gu

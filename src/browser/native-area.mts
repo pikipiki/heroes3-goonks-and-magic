@@ -1,11 +1,5 @@
 import { required } from './required-value.mjs'
-
-export interface NativeArea {
-  readonly x: number
-  readonly y: number
-  readonly w: number
-  readonly h: number
-}
+import type { NativeArea } from './native-area.types.mjs'
 
 const NATIVE_WIDTH = 800
 const NATIVE_HEIGHT = 600

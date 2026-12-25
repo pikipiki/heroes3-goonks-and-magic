@@ -3,23 +3,12 @@ import {
   resourceDescriptors,
   resourceIconURL,
 } from './resources.mjs'
-import type { AssetLocation, ResourceDescriptor } from './resources.mjs'
-
-export interface ResourcePrice {
-  readonly name: string
-  readonly picture: string
-  readonly amount: string
-}
-
-export interface PricedResources {
-  readonly values: unknown
-  readonly resourceTypes?: unknown
-  readonly assets?: readonly AssetLocation[]
-}
-
-export interface CreaturePurchase extends PricedResources {
-  readonly quantity: number
-}
+import type { ResourceDescriptor } from './resources.mjs'
+import type {
+  CreaturePurchase,
+  PricedResources,
+  ResourcePrice,
+} from './resource-prices.types.mjs'
 
 const GOLD = 'gold'
 const GOLD_FORMAT = new Intl.NumberFormat('fr-FR')

@@ -1,4 +1,4 @@
-import type { MenuAlerts } from '../../../browser/game-menu-state.mjs'
+import type { MenuAlerts } from '../../../browser/game-menu-state.types.mjs'
 
 export interface TurnAlertsContainerProps {
   readonly alerts: MenuAlerts

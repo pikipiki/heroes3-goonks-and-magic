@@ -5,7 +5,7 @@ import { orderCodes } from '../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { TavernPage } from './TavernPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { TavernState } from '../../browser/engine/tavern-schema.mjs'
 
 const GUILD_AREA = { x: 10, y: 20, w: 30, h: 10 }

@@ -6,7 +6,7 @@ import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { BlacksmithPage } from './BlacksmithPage'
 import type { BlacksmithState } from '../../browser/engine/blacksmith-schema.mjs'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 
 const BALLISTA: BlacksmithState = {
   unit: { name: 'Ballista' },

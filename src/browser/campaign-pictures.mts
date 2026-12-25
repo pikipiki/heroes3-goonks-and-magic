@@ -3,16 +3,7 @@ import type {
   CampaignScreenData,
   PictureArea,
 } from './engine/campaign-setup-schema.mjs'
-
-export type CampaignSource = CanvasImageSource & {
-  readonly width: number
-  readonly height: number
-}
-
-interface PictureSize {
-  readonly width: number
-  readonly height: number
-}
+import type { CampaignSource, PictureSize } from './campaign-pictures.types.mjs'
 
 const NATIVE_WIDTH = 800
 const NATIVE_HEIGHT = 600

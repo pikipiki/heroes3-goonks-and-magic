@@ -15,9 +15,9 @@ import type {
   FilterName,
   FilterValues,
   ScenarioMap,
-} from './scenario-matching.mjs'
+} from './scenario-matching.types.mjs'
 
-export type { ScenarioMap } from './scenario-matching.mjs'
+export type { ScenarioMap } from './scenario-matching.types.mjs'
 
 export type FieldValues = Readonly<
   Record<FilterName, { readonly value: string }>

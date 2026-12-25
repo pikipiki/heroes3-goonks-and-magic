@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { WeeklyRecruitsPage } from './WeeklyRecruitsPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { WeeklyRecruitsScreenState } from '../../browser/weekly-recruits.mjs'
 
 const PIKEMAN = { id: 0, key: 'core:pikeman', name: 'Pikeman', built: true }

@@ -1,4 +1,4 @@
-import type { NativeArea } from '../browser/native-area.mjs'
+import type { NativeArea } from '../browser/native-area.types.mjs'
 
 export type EntranceName = 'invite' | 'thievesGuild'
 

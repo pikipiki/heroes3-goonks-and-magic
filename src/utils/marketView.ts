@@ -1,7 +1,7 @@
 import { isLotCount, termsOf } from '../browser/market-exchange.mjs'
 import { compactResource, resourceDescriptors } from '../browser/resources.mjs'
 import type { Language } from '../browser/locale-state.mjs'
-import type { MarketSide } from '../browser/market-actions.mjs'
+import type { MarketSide } from '../browser/market-actions.types.mjs'
 import type { MarketDraft, MarketTerms } from '../browser/market-exchange.mjs'
 import type { ResourceDescriptor } from '../browser/resources.mjs'
 import type { MessageKey } from '../i18n/messages'

@@ -56,6 +56,7 @@ it('serves each typed source at its former address', () => {
 
   for (const path of [
     'src/browser/names.d.mts',
+    'src/browser/names.types.mts',
     'src/ui/names.mts',
     'web/names.mjs',
   ]) {

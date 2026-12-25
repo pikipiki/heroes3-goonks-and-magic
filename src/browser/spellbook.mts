@@ -8,13 +8,13 @@ import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showSpellbook } from './ui/mui-runtime.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-import type { HeroIdentity } from './spell-memory.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
+import type { HeroIdentity } from './spell-memory.types.mjs'
 import type {
   SpellbookActions,
   SpellbookFrame,
   SpellbookScreenState,
-} from './spellbook-session.mjs'
+} from './spellbook-session.types.mjs'
 
 export type DrawPicture = (canvas: HTMLCanvasElement | null) => void
 

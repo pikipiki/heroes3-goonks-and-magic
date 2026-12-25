@@ -6,9 +6,9 @@ import { CLOSED_MENU } from '../../browser/game-menu-state.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { GameMenuPage } from './GameMenuPage'
 import type { UserEvent } from '@testing-library/user-event'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
-import type { GameMenuActions } from '../../browser/game-menu-screen.mjs'
-import type { GameMenuScreenState } from '../../browser/game-menu-state.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
+import type { GameMenuActions } from '../../browser/game-menu-screen.types.mjs'
+import type { GameMenuScreenState } from '../../browser/game-menu-state.types.mjs'
 
 const PICTURES = {
   mapMovement: 'map.png',

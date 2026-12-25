@@ -4,37 +4,12 @@ import { readSavedGames } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { restartLaunchURL } from './menu-launch.mjs'
 import { showSavedGames } from './ui/mui-runtime.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
 import type { SavedGamesState } from './engine/saved-games-schema.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-
-export interface SavedGamesScreenState {
-  readonly saves: SavedGamesState
-  readonly requestedIndex: number | null
-}
-
-export interface SavedGamesActions {
-  readonly choose: (index: number) => void
-  readonly deleteAutosave: () => Promise<void>
-}
-
-export interface SavedGamesServices {
-  readonly root: Element
-  readonly state: StateSource<SavedGamesScreenState>
-  readonly send: SendOrder
-  readonly actions: SavedGamesActions
-}
-
-export interface SavedGamesOptions {
-  readonly root: Element
-  readonly menu: HTMLElement
-  readonly send: SendOrder
-  readonly deleteAutosave: () => Promise<void>
-}
-
-export interface SavedGamesScreen {
-  readonly update: (state: unknown) => void
-}
+import type {
+  SavedGamesOptions,
+  SavedGamesScreen,
+  SavedGamesScreenState,
+} from './saved-games.types.mjs'
 
 const SAVED_GAMES_KIND = 'load'
 

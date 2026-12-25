@@ -7,9 +7,9 @@ import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showTavern } from './ui/mui-runtime.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
 import type { TavernState } from './engine/tavern-schema.mjs'
-import type { NativeArea } from './native-area.mjs'
+import type { NativeArea } from './native-area.types.mjs'
 import type { NativeDialogState } from './native-dialog.mjs'
 
 interface ScenePoint {

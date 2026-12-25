@@ -1,3 +1,5 @@
+import type { ProgressionServices } from '../browser/progression-choices.mjs'
+
 export interface OfferView {
   readonly index: number
   readonly label: string
@@ -25,3 +27,5 @@ export interface ProgressionView {
   readonly confirmDisabled: boolean
   readonly leaveLabel: string | null
 }
+
+export type Describe = ProgressionServices['describe']

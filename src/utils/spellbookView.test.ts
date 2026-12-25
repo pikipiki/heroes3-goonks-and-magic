@@ -1,8 +1,11 @@
 import { expect, it } from 'vitest'
 import { readMessage } from '../i18n/messages'
 import { spellbookView } from './spellbookView'
-import type { SpellbookScreenState } from '../browser/spellbook-session.mjs'
-import type { ShownSpell, SpellbookPages } from '../browser/spell-reuse.mjs'
+import type { SpellbookScreenState } from '../browser/spellbook-session.types.mjs'
+import type {
+  ShownSpell,
+  SpellbookPages,
+} from '../browser/spell-reuse.types.mjs'
 import type { MessageKey } from '../i18n/messages'
 import type { SpellbookView } from './spellbookView.types'
 

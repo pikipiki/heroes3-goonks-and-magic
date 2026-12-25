@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
-import type { PreviewLibrary } from '../../browser/scenario-preview-source.mjs'
+import type { PreviewLibrary } from '../../browser/scenario-preview-source.types.mjs'
 import type { ScenarioPreviewProviderProps } from './ScenarioPreviewProvider.types'
 
 const PreviewContext = createContext<PreviewLibrary | null>(null)

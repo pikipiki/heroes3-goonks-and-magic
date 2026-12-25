@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { LobbyFaction } from '../../../browser/engine/lobby-schema.mjs'
-import type { PictureLibrary } from '../../../browser/picture-library.mjs'
+import type { PictureLibrary } from '../../../browser/picture-library.types.mjs'
 import type { TownPickerControl } from '../../../hooks/useTownPicker.types'
 
 export interface TownChoiceContainerProps {

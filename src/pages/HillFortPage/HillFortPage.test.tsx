@@ -5,9 +5,9 @@ import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { EMPTY_CHOICE } from '../../browser/hill-fort-choice.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { HillFortPage } from './HillFortPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
-import type { FortSession } from '../../browser/hill-fort-choice.mjs'
-import type { ResourcePrice } from '../../browser/resource-prices.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
+import type { FortSession } from '../../browser/hill-fort-choice.types.mjs'
+import type { ResourcePrice } from '../../browser/resource-prices.types.mjs'
 
 const GOLD_PRICE = 360
 const WOOD_PRICE = 2

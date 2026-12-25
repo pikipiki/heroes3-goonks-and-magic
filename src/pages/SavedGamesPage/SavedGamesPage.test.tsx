@@ -5,7 +5,7 @@ import { orderCodes } from '../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { SavedGamesPage } from './SavedGamesPage'
-import type { SavedGamesScreenState } from '../../browser/saved-games.mjs'
+import type { SavedGamesScreenState } from '../../browser/saved-games.types.mjs'
 
 const AUTOSAVE: SavedGamesScreenState = {
   saves: {

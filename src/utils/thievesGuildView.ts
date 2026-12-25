@@ -12,9 +12,8 @@ import type {
   InspectedKingdom,
   KingdomProfile,
   Translate,
+  MessagePair,
 } from './thievesGuildView.types'
-
-type MessagePair = readonly [name: MessageKey, code: MessageKey]
 
 export const UNKNOWN = '?'
 const ENGINE_LANGUAGE = 'en'

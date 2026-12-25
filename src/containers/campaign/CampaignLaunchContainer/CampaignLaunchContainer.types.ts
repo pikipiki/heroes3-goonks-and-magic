@@ -1,7 +1,7 @@
 import type {
   CampaignSetupActions,
   CampaignSetupState,
-} from '../../../browser/campaign-setup-actions.mjs'
+} from '../../../browser/campaign-setup-actions.types.mjs'
 
 export interface CampaignLaunchContainerProps {
   readonly setup: CampaignSetupState

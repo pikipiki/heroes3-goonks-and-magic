@@ -5,19 +5,8 @@ import {
   showSessionRecovery,
   updateScreen,
 } from './ui/mui-runtime.mjs'
-import type { StateSource } from './engine/state-store.mjs'
 import type { RecoveryInfo } from './recovery-progress.mjs'
-
-export interface SessionRecoveryServices {
-  readonly state: StateSource<RecoveryInfo>
-  readonly titleId: string
-  readonly dismiss: () => void
-}
-
-export interface RecoveryDialog {
-  readonly paint: (recovery: RecoveryInfo) => void
-  readonly dispose: () => void
-}
+import type { RecoveryDialog } from './recovery-dialog.types.mjs'
 
 const TITLE_ID = 'session-recovery-title'
 

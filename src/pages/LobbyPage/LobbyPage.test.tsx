@@ -9,10 +9,10 @@ import { createPictureLibrary } from '../../browser/picture-library.mjs'
 import { LobbyPage } from './LobbyPage'
 import type { UserEvent } from '@testing-library/user-event'
 import type { SendOrder } from '../../browser/engine/order-codes.mjs'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
-import type { LobbyScreenState } from '../../browser/lobby-locks.mjs'
-import type { LobbyActions } from '../../browser/lobby-requests.mjs'
-import type { PreviewState } from '../../browser/scenario-preview-source.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
+import type { LobbyScreenState } from '../../browser/lobby-locks.types.mjs'
+import type { LobbyActions } from '../../browser/lobby-requests.types.mjs'
+import type { PreviewState } from '../../browser/scenario-preview-source.types.mjs'
 
 const CASTLE = { id: 0, name: 'Castle', key: 'core:castle' }
 const RAMPART = { id: 1, name: 'Rampart', key: 'core:rampart' }

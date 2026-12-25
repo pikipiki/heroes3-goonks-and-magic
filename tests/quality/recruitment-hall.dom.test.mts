@@ -14,7 +14,7 @@ import {
   stockOf,
 } from './recruitment-fixtures.mts'
 import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
-import type { RecruitmentHall } from '../../src/browser/recruitment-hall.mts'
+import type { RecruitmentHall } from '../../src/browser/recruitment-hall.types.mjs'
 import type { HallFrame } from './recruitment-fixtures.mts'
 
 const PORTRAIT_SIZE = { width: 390, height: 844 }

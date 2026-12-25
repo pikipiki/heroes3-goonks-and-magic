@@ -5,15 +5,13 @@ import type {
   FortQuote,
   FortTroop,
 } from '../browser/engine/hill-fort-schema.mjs'
-import type { FortSession } from '../browser/hill-fort-choice.mjs'
-import type { Wording } from './gameText.types'
+import type { FortSession } from '../browser/hill-fort-choice.types.mjs'
 import type {
   FortButton,
   FortTroopView,
   HillFortView,
+  Translate,
 } from './hillFortView.types'
-
-type Translate = Wording['translate']
 
 const CHANGED = 'changed'
 const DONE = 'done'

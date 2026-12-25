@@ -4,7 +4,7 @@ import { orderCodes } from '../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { HomePage } from './HomePage'
-import type { HomeState } from '../../browser/home-screen.mjs'
+import type { HomeState } from '../../browser/home-screen.types.mjs'
 
 const actions = { openHostedMatch: vi.fn(), restart: vi.fn() }
 

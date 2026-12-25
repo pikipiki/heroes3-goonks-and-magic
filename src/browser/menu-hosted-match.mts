@@ -4,17 +4,11 @@ import { handlesOwnPress } from './menu-press.mjs'
 import { elementOf } from './press-target.mjs'
 import { required } from './required-value.mjs'
 import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
+import type { HostedMatchPage } from './menu-hosted-match.types.mjs'
 
 type HostedMatches = NonNullable<
   ReturnType<typeof mountHostedTurnNotifications>
 >
-
-export interface HostedMatchPage {
-  readonly request: (matchCode: string | null) => void
-  readonly mount: (host: HTMLElement | null) => () => void
-  readonly back: () => boolean
-  readonly dispose: () => void
-}
 
 function activateOnClick(
   host: HTMLElement,

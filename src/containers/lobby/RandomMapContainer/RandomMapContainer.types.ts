@@ -1,5 +1,5 @@
 import type { MessageKey } from '../../../i18n/messages'
-import type { RandomMapDraft } from '../../../browser/random-map-draft.mjs'
+import type { RandomMapDraft } from '../../../browser/random-map-draft.types.mjs'
 
 export interface RandomMapContainerProps {
   readonly generating: boolean

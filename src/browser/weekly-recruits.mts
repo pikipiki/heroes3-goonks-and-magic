@@ -2,7 +2,7 @@ import { readWeeklyRecruits } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { gameDate } from './game-calendar.mjs'
 import { showWeeklyRecruits } from './ui/mui-runtime.mjs'
-import type { StateSource } from './engine/state-store.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
 import type { WeeklyRecruitsState } from './engine/weekly-recruits-schema.mjs'
 
 export interface WeeklyRecruitsScreenState {

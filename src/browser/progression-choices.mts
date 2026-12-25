@@ -10,13 +10,13 @@ import { disposeMaterialRoot, showProgression } from './ui/mui-runtime.mjs'
 import type { CareerEffects } from './advanced-classes-details.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
 import type { ProgressionChoice } from './engine/progression-schema.mjs'
-import type { StateSource } from './engine/state-store.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
 import type { Language } from './locale-state.mjs'
 import type {
   ProgressionActions,
   ProgressionScreenState,
   ProgressionSession,
-} from './progression-session.mjs'
+} from './progression-session.types.mjs'
 
 export interface CareerDescription {
   readonly name: string

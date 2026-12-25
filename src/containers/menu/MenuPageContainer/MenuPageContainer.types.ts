@@ -1,9 +1,9 @@
 import type { RefCallback } from 'react'
-import type { GameMenuServices } from '../../../browser/game-menu-screen.mjs'
+import type { GameMenuServices } from '../../../browser/game-menu-screen.types.mjs'
 import type {
   GameMenuScreenState,
   MenuPage,
-} from '../../../browser/game-menu-state.mjs'
+} from '../../../browser/game-menu-state.types.mjs'
 
 export interface MenuPageContainerProps extends Pick<
   GameMenuServices,

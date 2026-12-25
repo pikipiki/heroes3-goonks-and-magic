@@ -2,30 +2,12 @@ import { createOrderWait } from './engine/order-wait.mjs'
 import { recruitmentOrders } from './engine/town-orders.mjs'
 import { selectedUnit } from './recruitment-hall-state.mjs'
 import { findUnit } from './recruitment-stock.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
-import type { HallPreview } from './recruitment-hall-preview.mjs'
+import type { HallScreenState } from './recruitment-hall-state.types.mjs'
 import type {
-  HallScreenState,
-  HallStateStore,
-} from './recruitment-hall-state.mjs'
-
-export interface HallPurchaseOptions {
-  readonly state: HallStateStore
-  readonly preview: HallPreview
-  readonly send: SendOrder
-}
-
-export interface HallPurchase {
-  readonly purchase: () => void
-  readonly settle: () => void
-  readonly forget: () => void
-}
-
-interface ExpectedPurchase {
-  readonly unitId: number
-  readonly count: number | undefined
-  readonly armies: string
-}
+  ExpectedPurchase,
+  HallPurchase,
+  HallPurchaseOptions,
+} from './recruitment-hall-purchase.types.mjs'
 
 const ANSWER_LIMIT = 5000
 

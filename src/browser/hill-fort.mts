@@ -13,9 +13,9 @@ import { resourcePrices } from './resource-prices.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showHillFort } from './ui/mui-runtime.mjs'
 import type { HillFortState } from './engine/hill-fort-schema.mjs'
-import type { StateSource, StateStore } from './engine/state-store.mjs'
-import type { FortSession } from './hill-fort-choice.mjs'
-import type { ResourcePrice } from './resource-prices.mjs'
+import type { StateSource, StateStore } from './engine/state-store.types.mjs'
+import type { FortSession } from './hill-fort-choice.types.mjs'
+import type { ResourcePrice } from './resource-prices.types.mjs'
 
 export type HillFortCommand = (
   action: number,

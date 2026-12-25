@@ -4,15 +4,8 @@ import {
   useScreenComponents,
 } from './ui/material-components.mjs'
 import { disposeMaterialRoot, showRecruitmentHall } from './ui/mui-runtime.mjs'
-import type { RecruitmentHallServices } from './recruitment-hall-session.mjs'
-
-export interface HallPanel {
-  readonly panel: HTMLElement
-  readonly isOpen: () => boolean
-  readonly open: (services: RecruitmentHallServices) => void
-  readonly close: () => void
-  readonly focusForm: (unitId: number) => boolean
-}
+import type { RecruitmentHallServices } from './recruitment-hall-session.types.mjs'
+import type { HallPanel } from './recruitment-hall-panel.types.mjs'
 
 export function createHallPanel(root: HTMLElement): HallPanel {
   const panel = document.createElement('section')

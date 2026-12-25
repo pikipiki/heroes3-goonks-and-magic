@@ -5,7 +5,7 @@ import { orderCodes } from '../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { MageGuildPage } from './MageGuildPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { MageGuildScreenState } from '../../browser/mage-guild.mjs'
 
 const ARROW = {

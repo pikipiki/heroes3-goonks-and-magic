@@ -5,7 +5,7 @@ import { orderCodes } from '../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { ThievesGuildPage } from './ThievesGuildPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { ThievesGuildScreenState } from '../../browser/thieves-guild-view.mjs'
 
 const RANKINGS: ThievesGuildScreenState = {

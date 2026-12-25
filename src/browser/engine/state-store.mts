@@ -1,11 +1,4 @@
-export interface StateSource<State> {
-  readonly read: () => State
-  readonly subscribe: (listener: () => void) => () => void
-}
-
-export interface StateStore<State> extends StateSource<State> {
-  readonly publish: (next: State) => void
-}
+import type { StateStore } from './state-store.types.mjs'
 
 export function createStateStore<State>(initial: State): StateStore<State> {
   const listeners = new Set<() => void>()

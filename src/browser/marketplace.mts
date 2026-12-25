@@ -6,7 +6,7 @@ import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showMarket } from './ui/mui-runtime.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { MarketActions, MarketSession } from './market-actions.mjs'
+import type { MarketActions, MarketSession } from './market-actions.types.mjs'
 import type { ResourceDescriptor } from './resources.mjs'
 
 export interface MarketServices {

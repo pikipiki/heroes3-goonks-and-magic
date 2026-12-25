@@ -6,7 +6,7 @@ import type {
   FortOperation,
   FortTroop,
 } from '../browser/engine/hill-fort-schema.mjs'
-import type { FortSession } from '../browser/hill-fort-choice.mjs'
+import type { FortSession } from '../browser/hill-fort-choice.types.mjs'
 import type { MessageKey } from '../i18n/messages'
 import type { HillFortView } from './hillFortView.types'
 

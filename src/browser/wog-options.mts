@@ -1,7 +1,7 @@
 import { lobbyOrders } from './engine/game-orders.mjs'
 import { createTimer } from './timed-wait.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { RuleRequest } from './lobby-locks.mjs'
+import type { RuleRequest } from './lobby-locks.types.mjs'
 
 export interface RuleRequests {
   readonly requestedRule: RuleRequest | null

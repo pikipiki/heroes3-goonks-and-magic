@@ -11,7 +11,7 @@ import { MenuNavigationContainer } from '../MenuNavigationContainer/MenuNavigati
 import { MenuPageContainer } from '../MenuPageContainer/MenuPageContainer'
 import { OnlineTurnContainer } from '../OnlineTurnContainer/OnlineTurnContainer'
 import type { ReactNode } from 'react'
-import type { MenuPage } from '../../../browser/game-menu-state.mjs'
+import type { MenuPage } from '../../../browser/game-menu-state.types.mjs'
 import type { GameMenuContainerProps } from './GameMenuContainer.types'
 
 const TITLE_ID = 'game-menu-title'

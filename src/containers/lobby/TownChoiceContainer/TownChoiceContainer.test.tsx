@@ -7,7 +7,7 @@ import { useTownPicker } from '../../../hooks/useTownPicker'
 import { townPictures } from '../../../utils/townTile'
 import { TownChoiceContainer } from './TownChoiceContainer'
 import type { ReactNode } from 'react'
-import type { PictureLibrary } from '../../../browser/picture-library.mjs'
+import type { PictureLibrary } from '../../../browser/picture-library.types.mjs'
 
 const CASTLE = { id: 0, name: 'Castle', key: 'core:castle' }
 const CONFLUX = { id: 8, name: 'Conflux', key: 'core:conflux' }

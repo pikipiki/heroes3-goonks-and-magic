@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { StateSource } from '../browser/engine/state-store.mjs'
+import type { StateSource } from '../browser/engine/state-store.types.mjs'
 
 export function useSource<State>({
   subscribe,

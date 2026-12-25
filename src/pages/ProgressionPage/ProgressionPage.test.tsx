@@ -5,9 +5,9 @@ import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { ProgressionPage } from './ProgressionPage'
 import type { ProgressionChoice } from '../../browser/engine/progression-schema.mjs'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { CareerDescription } from '../../browser/progression-choices.mjs'
-import type { ProgressionScreenState } from '../../browser/progression-session.mjs'
+import type { ProgressionScreenState } from '../../browser/progression-session.types.mjs'
 
 const TOWER: ProgressionScreenState = {
   dialog: {

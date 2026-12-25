@@ -1,6 +1,6 @@
 import { savedGameTitle } from '../browser/scenario-title.mjs'
 import type { SavedGame } from '../browser/engine/saved-games-schema.mjs'
-import type { SavedGamesScreenState } from '../browser/saved-games.mjs'
+import type { SavedGamesScreenState } from '../browser/saved-games.types.mjs'
 import type { SavedGamesView, SavesProgress } from './savedGamesView.types'
 
 const SOLO_AUTOSAVE = /^saves[\\/]goonk-auto(?:\.vsgm1)?$/iu

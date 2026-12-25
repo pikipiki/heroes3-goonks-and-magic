@@ -4,8 +4,8 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
 import { SpellbookPage } from './SpellbookPage'
-import type { StateStore } from '../../browser/engine/state-store.mjs'
-import type { SpellbookScreenState } from '../../browser/spellbook-session.mjs'
+import type { StateStore } from '../../browser/engine/state-store.types.mjs'
+import type { SpellbookScreenState } from '../../browser/spellbook-session.types.mjs'
 
 const ARROW = {
   id: 15,

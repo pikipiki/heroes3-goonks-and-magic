@@ -1,4 +1,4 @@
-import type { PreviewState } from '../../../browser/scenario-preview-source.mjs'
+import type { PreviewState } from '../../../browser/scenario-preview-source.types.mjs'
 import type { ScenarioChoice } from '../../../utils/lobbyView.types'
 
 export interface ScenarioTileProps {

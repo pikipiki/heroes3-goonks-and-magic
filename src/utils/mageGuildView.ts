@@ -9,9 +9,8 @@ import type {
   GuildShelf,
   MageGuildView,
   ShelfSpell,
+  SpellPicture,
 } from './mageGuildView.types'
-
-type SpellPicture = (spellId: number) => string
 
 function emptyReason(
   { built, levels }: MageGuildState,

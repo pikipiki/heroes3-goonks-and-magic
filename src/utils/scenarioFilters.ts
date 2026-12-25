@@ -11,7 +11,7 @@ import type {
   FilterName,
   FilterValues,
   ScenarioMap,
-} from '../browser/scenario-matching.mjs'
+} from '../browser/scenario-matching.types.mjs'
 import type { ScenarioChoice } from './lobbyView.types'
 import type { FilterField, ScenarioCriteria } from './scenarioFilters.types'
 

@@ -1,4 +1,4 @@
-import type { FilterName } from '../browser/scenario-matching.mjs'
+import type { FilterName } from '../browser/scenario-matching.types.mjs'
 import type { ScenarioChoice } from '../utils/lobbyView.types'
 import type { FilterField } from '../utils/scenarioFilters.types'
 

@@ -1,4 +1,4 @@
-import type { HomeState } from '../../../browser/home-screen.mjs'
+import type { HomeState } from '../../../browser/home-screen.types.mjs'
 
 export interface HomeChoicesContainerProps {
   readonly home: HomeState

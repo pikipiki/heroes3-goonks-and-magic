@@ -4,14 +4,7 @@ import {
   restoreScroll,
 } from './recruitment-hall-rows.mjs'
 import type { HallScroll } from './recruitment-hall-rows.mjs'
-
-export interface HallList {
-  readonly attach: (list: HTMLElement) => () => void
-  readonly resize: () => void
-  readonly remember: () => void
-  readonly restore: () => void
-  readonly forget: () => void
-}
+import type { HallList } from './recruitment-hall-list.types.mjs'
 
 const HALL_MODE = 'fort'
 const PASSIVE = { passive: true }

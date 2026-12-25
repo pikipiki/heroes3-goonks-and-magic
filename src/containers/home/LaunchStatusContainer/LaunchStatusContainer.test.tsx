@@ -5,7 +5,7 @@ import { orderCodes } from '../../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../../browser/engine/state-store.mjs'
 import { localeSession } from '../../../browser/locale-state.mjs'
 import { LaunchStatusContainer } from './LaunchStatusContainer'
-import type { HomeState } from '../../../browser/home-screen.mjs'
+import type { HomeState } from '../../../browser/home-screen.types.mjs'
 
 const LAUNCH = { action: orderCodes.openNewGame, at: 0, failed: false }
 

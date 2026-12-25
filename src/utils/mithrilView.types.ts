@@ -1,5 +1,6 @@
 import type { MithrilOffer } from '../browser/engine/mithril-schema.mjs'
 import type { SelectChoice } from '../components/setup/SelectField/SelectField.types'
+import type { MessageKey } from '../i18n/messages'
 
 export interface MithrilPricesView {
   readonly title: string
@@ -30,3 +31,5 @@ export interface MithrilView {
   readonly prices: MithrilPricesView | null
   readonly offers: readonly MithrilOfferView[] | null
 }
+
+export type Translate = (messageKey: MessageKey) => string

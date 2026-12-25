@@ -36,3 +36,5 @@ export interface MageGuildView {
   readonly levels: readonly number[]
   readonly shelf: GuildShelf
 }
+
+export type SpellPicture = (spellId: number) => string

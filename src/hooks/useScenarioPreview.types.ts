@@ -1,4 +1,4 @@
-import type { PreviewState } from '../browser/scenario-preview-source.mjs'
+import type { PreviewState } from '../browser/scenario-preview-source.types.mjs'
 
 export interface DescribedPreview {
   readonly preview: PreviewState | null

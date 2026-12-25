@@ -9,8 +9,8 @@ import { lobbyView } from '../../../utils/lobbyView'
 import { ScenarioChoiceContainer } from './ScenarioChoiceContainer'
 import type { UserEvent } from '@testing-library/user-event'
 import type { PropsWithChildren, ReactNode } from 'react'
-import type { StateSource } from '../../../browser/engine/state-store.mjs'
-import type { PreviewState } from '../../../browser/scenario-preview-source.mjs'
+import type { StateSource } from '../../../browser/engine/state-store.types.mjs'
+import type { PreviewState } from '../../../browser/scenario-preview-source.types.mjs'
 import type { LobbyView, ScenarioChoice } from '../../../utils/lobbyView.types'
 
 const SCREEN = {

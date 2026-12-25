@@ -1,3 +1,6 @@
+import type { MessageKey } from '../i18n/messages'
+import type { Wording } from './gameText.types'
+
 export interface SpellRowView {
   readonly id: number
   readonly rowKey: string
@@ -45,4 +48,11 @@ export interface SpellbookView {
   readonly detail: SpellDetailView | null
   readonly reuse: SpellReuseView
   readonly cast: CastView
+}
+
+export type Translate = Wording['translate']
+
+export interface TargetWords {
+  readonly symbol: string
+  readonly label: MessageKey
 }

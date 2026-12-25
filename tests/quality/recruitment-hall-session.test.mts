@@ -11,7 +11,7 @@ import {
   hallFrame,
   stockOf,
 } from './recruitment-fixtures.mts'
-import type { HallSession } from '../../src/browser/recruitment-hall-session.mts'
+import type { HallSession } from '../../src/browser/recruitment-hall-session.types.mjs'
 
 const PREVIEW_DELAY = 320
 const ANSWER_LIMIT = 5000

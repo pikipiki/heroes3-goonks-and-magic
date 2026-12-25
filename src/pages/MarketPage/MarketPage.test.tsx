@@ -7,7 +7,7 @@ import { localeSession } from '../../browser/locale-state.mjs'
 import { EMPTY_DRAFT } from '../../browser/market-exchange.mjs'
 import { MarketPage } from './MarketPage'
 import type { MarketState } from '../../browser/engine/market-schema.mjs'
-import type { MarketScreenState } from '../../browser/market-actions.mjs'
+import type { MarketScreenState } from '../../browser/market-actions.types.mjs'
 
 const WOOD = 0
 const GOLD = 6

@@ -8,6 +8,7 @@ import {
   setMembership,
 } from './readability-rules.mts'
 import { plainReturnedObjects, simpleReturns } from './return-rules.mts'
+import { typesInOwnFile } from './type-file-rules.mts'
 import type { TSESLint } from '@typescript-eslint/utils'
 
 export const READABILITY_BASELINE = 'tests/quality/readability-baseline.json'
@@ -32,6 +33,7 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
           plainReturnedObjects,
           setMembership,
           simpleReturns,
+          typesInOwnFile,
         },
       },
     },
@@ -42,6 +44,7 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
       'goonk/plainReturnedObjects': 'error',
       'goonk/setMembership': 'error',
       'goonk/simpleReturns': 'error',
+      'goonk/typesInOwnFile': 'error',
       'no-implicit-coercion': 'error',
     },
   },

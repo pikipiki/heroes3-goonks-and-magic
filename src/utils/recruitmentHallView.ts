@@ -6,13 +6,12 @@ import {
 } from '../browser/recruitment-stock.mjs'
 import { fillMessage } from './gameText'
 import type { RecruitmentHallState } from '../browser/engine/recruitment-hall-schema.mjs'
-import type { HallScreenState } from '../browser/recruitment-hall-state.mjs'
+import type { HallScreenState } from '../browser/recruitment-hall-state.types.mjs'
 import type {
   HallUnit,
   RecruitmentFamily,
 } from '../browser/recruitment-stock.mjs'
 import type { MessageKey } from '../i18n/messages'
-import type { Wording } from './gameText.types'
 import type {
   HallFamilyView,
   HallFormView,
@@ -21,9 +20,8 @@ import type {
   HallPurchaseView,
   RecruitmentHallView,
   StatLine,
+  Translate,
 } from './recruitmentHallView.types'
-
-type Translate = Wording['translate']
 
 const RANKS = ['I', 'II', 'III', 'IV', 'V', 'VI']
 

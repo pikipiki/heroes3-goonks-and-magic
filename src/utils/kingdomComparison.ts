@@ -1,21 +1,16 @@
 import { guildRankings, UNKNOWN } from './thievesGuildView'
 import type { RadarModel } from '../browser/ui/radar-runtime.mjs'
-import type { KingdomComparison } from './kingdomComparison.types'
+import type {
+  KingdomComparison,
+  ComparedKingdom,
+  KnownLine,
+} from './kingdomComparison.types'
 import type {
   ComparedKingdoms,
   GuildKingdom,
   RankingLine,
   Translate,
 } from './thievesGuildView.types'
-
-interface ComparedKingdom extends GuildKingdom {
-  readonly place: number
-}
-
-interface KnownLine {
-  readonly label: string
-  readonly ranks: readonly number[]
-}
 
 const FEWEST_RANKINGS = 3
 const CHART_VALUES = 'data'

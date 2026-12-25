@@ -1,3 +1,5 @@
+import type { Wording } from './gameText.types'
+
 export interface FortTroopView {
   readonly slot: number
   readonly name: string
@@ -24,3 +26,5 @@ export interface HillFortView {
   readonly primary: FortButton
   readonly closeDisabled: boolean
 }
+
+export type Translate = Wording['translate']

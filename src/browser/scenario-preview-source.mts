@@ -1,21 +1,10 @@
 import { createStateStore } from './engine/state-store.mjs'
 import { scenarioPreview } from './scenario-preview.mjs'
-import type { StateSource } from './engine/state-store.mjs'
 import type { PreviewOptions } from './scenario-preview.mjs'
-
-export type PreviewStatus = 'missing' | 'ready' | 'waiting'
-
-export interface PreviewState {
-  readonly status: PreviewStatus
-  readonly source?: string
-}
-
-type PreviewSource = StateSource<PreviewState>
-
-export type PreviewLibrary = (
-  path: string,
-  options?: PreviewOptions,
-) => PreviewSource
+import type {
+  PreviewSource,
+  PreviewState,
+} from './scenario-preview-source.types.mjs'
 
 const WAITING: PreviewState = { status: 'waiting' }
 const MISSING: PreviewState = { status: 'missing' }

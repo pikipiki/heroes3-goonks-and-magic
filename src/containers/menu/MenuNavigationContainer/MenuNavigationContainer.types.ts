@@ -1,9 +1,9 @@
 import type { RefCallback } from 'react'
-import type { GameMenuActions } from '../../../browser/game-menu-screen.mjs'
+import type { GameMenuActions } from '../../../browser/game-menu-screen.types.mjs'
 import type {
   GameMenuScreenState,
   MenuPage,
-} from '../../../browser/game-menu-state.mjs'
+} from '../../../browser/game-menu-state.types.mjs'
 
 export type MenuEntry = MenuPage | 'save'
 

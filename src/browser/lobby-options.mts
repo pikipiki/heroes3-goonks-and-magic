@@ -1,12 +1,12 @@
 import { lobbyLocks } from './lobby-locks.mjs'
 import { createMapRequest } from './lobby-map-request.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { LobbyScreenState } from './lobby-locks.mjs'
+import type { LobbyScreenState } from './lobby-locks.types.mjs'
 import type {
   MapRequestFailure,
   MapRequestState,
 } from './lobby-map-request.mjs'
-import type { RandomMapDraft } from './random-map-draft.mjs'
+import type { RandomMapDraft } from './random-map-draft.types.mjs'
 
 export interface LobbyOptionsSettings {
   readonly send: SendOrder

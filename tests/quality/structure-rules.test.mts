@@ -42,5 +42,8 @@ it.each([
   ['export type Size = number', []],
 ])('keeps only types in a types file: %s', (code, problems) => {
   expect(structureProblems(code, 'src/pages/Scene.types.ts')).toEqual(problems)
+  expect(structureProblems(code, 'src/browser/scene.types.mts')).toEqual(
+    problems,
+  )
   expect(structureProblems(code, 'src/pages/Scene.ts')).toEqual([])
 })

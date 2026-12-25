@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { readMessage } from '../i18n/messages'
 import { recruitmentHallView } from './recruitmentHallView'
-import type { HallScreenState } from '../browser/recruitment-hall-state.mjs'
+import type { HallScreenState } from '../browser/recruitment-hall-state.types.mjs'
 import type { HallUnit } from '../browser/recruitment-stock.mjs'
 import type { MessageKey } from '../i18n/messages'
 import type { HallPurchaseView } from './recruitmentHallView.types'

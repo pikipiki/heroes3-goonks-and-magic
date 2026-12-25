@@ -1,15 +1,8 @@
 import { readRecruitmentHall } from './engine/state-check.mjs'
 import { hasStockChanged, stockSignature } from './recruitment-batch-rows.mjs'
 import { createTimer } from './timed-wait.mjs'
-import type { RecruitRow } from './recruitment-batch-rows.mjs'
-
-export interface BatchAnswer {
-  readonly expected: () => readonly RecruitRow[] | null
-  readonly start: (asked: readonly RecruitRow[]) => void
-  readonly follow: (frame: unknown) => void
-  readonly rest: () => void
-  readonly forget: () => void
-}
+import type { RecruitRow } from './recruitment-batch-rows.types.mjs'
+import type { BatchAnswer } from './recruitment-batch-answer.types.mjs'
 
 const ANSWER_LIMIT = 2200
 const SETTLE_DELAY = 350

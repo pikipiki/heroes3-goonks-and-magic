@@ -1,7 +1,10 @@
 import { readMessage } from '../i18n/messages'
 import type { AutosaveStatus } from '../browser/autosave.mjs'
 import type { GameMenuState } from '../browser/engine/game-menu-schema.mjs'
-import type { MenuMovement, MenuStatus } from '../browser/game-menu-state.mjs'
+import type {
+  MenuMovement,
+  MenuStatus,
+} from '../browser/game-menu-state.types.mjs'
 import type { Language } from '../browser/locale-state.mjs'
 import type { MenuSound } from '../browser/menu-sound.mjs'
 import type { MessageKey } from '../i18n/messages'

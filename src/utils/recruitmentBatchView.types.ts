@@ -1,4 +1,5 @@
-import type { RecruitedUnit } from '../browser/recruitment-batch-rows.mjs'
+import type { RecruitedUnit } from '../browser/recruitment-batch-rows.types.mjs'
+import type { Wording } from './gameText.types'
 
 export interface BatchRowView {
   readonly level: number
@@ -18,3 +19,5 @@ export interface RecruitmentBatchView {
   readonly primary: BatchActionView
   readonly cancelLabel: string | null
 }
+
+export type Translate = Wording['translate']

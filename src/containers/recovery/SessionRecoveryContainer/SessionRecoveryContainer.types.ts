@@ -1,4 +1,4 @@
-import type { SessionRecoveryServices } from '../../../browser/recovery-dialog.mjs'
+import type { SessionRecoveryServices } from '../../../browser/recovery-dialog.types.mjs'
 
 export type SessionRecoveryContainerProps = Pick<
   SessionRecoveryServices,

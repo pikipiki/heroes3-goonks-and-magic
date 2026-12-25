@@ -1,4 +1,4 @@
-import type { CampaignSetupState } from '../browser/campaign-setup-actions.mjs'
+import type { CampaignSetupState } from '../browser/campaign-setup-actions.types.mjs'
 import type { MessageKey } from '../i18n/messages'
 
 export function campaignStatus({

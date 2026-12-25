@@ -9,8 +9,8 @@ import {
   HERO_ID,
 } from './spellbook-fixtures.mts'
 import type { SpellbookState } from '../../src/browser/engine/spellbook-schema.mts'
-import type { SpellbookSession } from '../../src/browser/spellbook-session.mts'
-import type { CastObservation } from '../../src/browser/spell-memory.mts'
+import type { SpellbookSession } from '../../src/browser/spellbook-session.types.mjs'
+import type { CastObservation } from '../../src/browser/spell-memory.types.mjs'
 
 const CLOSE = 0
 const CAST = 49

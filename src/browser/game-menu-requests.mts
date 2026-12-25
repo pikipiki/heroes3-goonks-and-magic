@@ -5,29 +5,13 @@ import { setLanguage } from './i18n.mjs'
 import { saveMenuPreferences } from './menu-preferences.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CheatCode } from './cheat-codes.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
-import type { MenuStatus } from './game-menu-state.mjs'
-import type { GameMenuStore, MenuInstruments } from './game-menu-store.mjs'
+import type { MenuStatus } from './game-menu-state.types.mjs'
 import type { MapSettings } from './map-settings.mjs'
-import type { MenuPreferences } from './menu-preferences.mjs'
-
-export interface MenuRequests {
-  readonly save: () => void
-  readonly settleSave: (result: AutosaveStatus) => void
-  readonly leaveGame: () => void
-  readonly useCheat: (cheat: CheatCode) => void
-  readonly toggleSound: () => void
-  readonly toggleAlerts: () => void
-  readonly changeMovement: (changes: Partial<MapSettings>) => void
-  readonly changePreferences: (changes: Partial<MenuPreferences>) => void
-  readonly changeLanguage: (language: string) => void
-  readonly manageStorage: () => void
-}
-
-export interface MenuRequestsOptions extends MenuInstruments {
-  readonly menu: GameMenuStore
-  readonly send: SendOrder
-}
+import type { MenuPreferences } from './menu-preferences.types.mjs'
+import type {
+  MenuRequests,
+  MenuRequestsOptions,
+} from './game-menu-requests.types.mjs'
 
 const SAVE_EVENT = 'goonk-save-now'
 

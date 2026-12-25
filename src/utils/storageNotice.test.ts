@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { readMessage } from '../i18n/messages'
 import { storageNotice } from './storageNotice'
-import type { StorageNotice } from '../browser/storage-cleanup.mjs'
+import type { StorageNotice } from '../browser/storage-cleanup.types.mjs'
 import type { Language } from '../browser/locale-state.mjs'
 import type { MessageKey } from '../i18n/messages'
 

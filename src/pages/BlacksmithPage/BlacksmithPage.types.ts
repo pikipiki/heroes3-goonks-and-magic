@@ -1,4 +1,4 @@
-import type { BlacksmithServices } from '../../browser/blacksmith.mjs'
+import type { BlacksmithServices } from '../../browser/blacksmith.types.mjs'
 
 export interface BlacksmithPageProps {
   readonly services: BlacksmithServices

@@ -1,4 +1,4 @@
-import type { FilterName } from '../browser/scenario-matching.mjs'
+import type { FilterName } from '../browser/scenario-matching.types.mjs'
 
 export interface FilterField {
   readonly name: FilterName

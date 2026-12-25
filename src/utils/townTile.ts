@@ -1,6 +1,6 @@
 import { factionArtPaths } from '../browser/faction-art.mjs'
 import type { LobbyFaction } from '../browser/engine/lobby-schema.mjs'
-import type { LoadedPictures } from '../browser/picture-library.mjs'
+import type { LoadedPictures } from '../browser/picture-library.types.mjs'
 import type { TownTile } from './townTile.types'
 
 export function townPictures(

@@ -5,7 +5,7 @@ import { createHomeScreen } from '../../web/home-screen.mjs'
 import { setLanguage } from '../../web/i18n.mjs'
 import { disposeMaterialRoot, renderMarkup } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
-import type { HomeScreen } from '../../src/browser/home-screen.mts'
+import type { HomeScreen } from '../../src/browser/home-screen.types.mjs'
 
 const LAUNCH = { action: orderCodes.openSavedGames, at: 0, failed: false }
 const FAILED = { ...LAUNCH, failed: true }

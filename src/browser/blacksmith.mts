@@ -6,29 +6,11 @@ import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import { disposeMaterialRoot, showBlacksmith } from './ui/mui-runtime.mjs'
 import type { BlacksmithState } from './engine/blacksmith-schema.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
-
-export interface BlacksmithServices {
-  readonly state: StateSource<BlacksmithState>
-  readonly send: SendOrder
-}
-
-export interface BlacksmithOptions {
-  readonly root: HTMLElement
-  readonly command: SendOrder
-}
-
-interface BlacksmithFrame {
-  readonly mode?: string
-  readonly dialogKind?: string
-  readonly blacksmith?: unknown
-}
-
-export interface BlacksmithScreen {
-  readonly update: (frame: BlacksmithFrame) => void
-  readonly paint: (source: HTMLCanvasElement) => boolean
-}
+import type {
+  BlacksmithFrame,
+  BlacksmithOptions,
+  BlacksmithScreen,
+} from './blacksmith.types.mjs'
 
 const BLACKSMITH_KIND = 'blacksmith'
 const DIALOG_MODE = 'dialog'

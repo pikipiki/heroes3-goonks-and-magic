@@ -7,7 +7,7 @@ import {
   statusText,
 } from './gameMenuTexts'
 import type { AutosaveStatus } from '../browser/autosave.mjs'
-import type { MenuMovement } from '../browser/game-menu-state.mjs'
+import type { MenuMovement } from '../browser/game-menu-state.types.mjs'
 import type { MenuSound } from '../browser/menu-sound.mjs'
 
 const SAVED_AT = Date.UTC(2026, 11, 4, 10)

@@ -1,23 +1,9 @@
 import { findUnit } from './recruitment-stock.mjs'
-import type { HallPreview } from './recruitment-hall-preview.mjs'
-import type { HallStateStore } from './recruitment-hall-state.mjs'
-
-export interface HallChoiceOptions {
-  readonly state: HallStateStore
-  readonly preview: HallPreview
-  readonly inspect: (unitId: number) => void
-}
-
-export interface HallChoice {
-  readonly select: (unitId: number) => void
-  readonly press: (unitId: number) => void
-  readonly forget: () => void
-}
-
-interface FormPress {
-  readonly unitId: number
-  readonly time: number
-}
+import type {
+  FormPress,
+  HallChoice,
+  HallChoiceOptions,
+} from './recruitment-hall-choice.types.mjs'
 
 const DOUBLE_PRESS_LIMIT = 450
 

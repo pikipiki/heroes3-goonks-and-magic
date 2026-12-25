@@ -1,3 +1,5 @@
+import type { Wording } from './gameText.types'
+
 export interface StatLine {
   readonly name: string
   readonly short: string
@@ -56,3 +58,5 @@ export interface RecruitmentHallView {
   readonly offer: HallOfferView | null
   readonly canRecruitAll: boolean
 }
+
+export type Translate = Wording['translate']

@@ -9,7 +9,7 @@ import { releasePopupClickShield } from './ui/menu.mjs'
 import { disposeMaterialRoot, showOnlineLogin } from './ui/mui-runtime.mjs'
 import type { OnlineLoginData } from './engine/online-login-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource } from './engine/state-store.mjs'
+import type { StateSource } from './engine/state-store.types.mjs'
 
 export interface OnlineLoginState {
   readonly login: OnlineLoginData
