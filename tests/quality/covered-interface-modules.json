@@ -3,6 +3,7 @@
   "src/components/layout/ScreenHeader/ScreenHeader.tsx",
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx",
   "src/hooks/useGameState.ts",
+  "src/hooks/useLanguage.ts",
   "src/hooks/useTranslation.ts",
   "src/i18n/messages.ts",
   "src/main.tsx",

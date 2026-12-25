@@ -1,41 +1,54 @@
-import { screen, userEvent } from 'storybook/test'
-import { expect, it, vi } from 'vitest'
-import { mountHost } from '../../../../tests/quality/screen-fixture.mjs'
+import { act, render, screen } from '@testing-library/react'
+import { userEvent } from '@testing-library/user-event'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { orderCodes } from '../../../browser/engine/order-codes.mjs'
 import { createStateStore } from '../../../browser/engine/state-store.mjs'
-import { showCampaignCatalogue } from '../../../main'
+import { localeSession } from '../../../browser/locale-state.mjs'
+import { ScreenServicesProvider } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
+import { CampaignCatalogueContainer } from './CampaignCatalogueContainer'
 import type { CampaignCatalogueState } from '../../../browser/engine/campaign-schema.mjs'
-import type { Language } from '../../../browser/locale-state.mjs'
 
-function openCatalogue() {
-  const state = createStateStore<CampaignCatalogueState>({})
-  const language = createStateStore<Language>('fr')
+const GELU = { index: 4, name: 'Gelu' }
+
+function renderCatalogue(initial: CampaignCatalogueState) {
+  const state = createStateStore(initial)
   const send = vi.fn()
-  showCampaignCatalogue(mountHost(), { state, language, send })
-  return { state, language, send }
+
+  render(
+    <ScreenServicesProvider services={{ state, send }}>
+      <CampaignCatalogueContainer />
+    </ScreenServicesProvider>,
+  )
+
+  return { state, send }
 }
 
-it('follows the engine state and sends the named orders', async () => {
-  const user = userEvent.setup()
-  const { state, send } = openCatalogue()
-  expect(
-    screen.getByText('Aucune campagne compatible n’est installée.'),
-  ).toBeTruthy()
-
-  state.publish({ campaigns: [{ index: 4, name: 'Gelu' }] })
-  await user.click(await screen.findByRole('button', { name: 'Gelu' }))
-  expect(send).toHaveBeenCalledExactlyOnceWith(52, 4)
-
-  send.mockClear()
-  await user.click(screen.getByRole('button', { name: 'Fermer' }))
-  expect(send).toHaveBeenCalledExactlyOnceWith(0)
+beforeEach(() => {
+  localeSession.language = 'fr'
 })
 
-it('keeps the same buttons when the engine repeats its state', async () => {
-  const { state, language } = openCatalogue()
-  state.publish({ campaigns: [{ index: 4, name: 'Gelu' }] })
-  const campaign = await screen.findByRole('button', { name: 'Gelu' })
-  state.publish({ campaigns: [{ index: 4, name: 'Gelu' }] })
-  language.publish('en')
-  expect(await screen.findByRole('heading', { name: 'Campaigns' })).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Gelu' })).toBe(campaign)
+it('sends the order of the chosen campaign, then closes the list', async () => {
+  const user = userEvent.setup()
+  const { send } = renderCatalogue({ campaigns: [GELU] })
+
+  await user.click(screen.getByRole('button', { name: 'Gelu' }))
+
+  expect(send).toHaveBeenLastCalledWith(orderCodes.chooseCampaign, 4)
+
+  await user.click(screen.getByRole('button', { name: 'Fermer' }))
+
+  expect(send).toHaveBeenLastCalledWith(orderCodes.cancel)
+  expect(send).toHaveBeenCalledTimes(2)
+})
+
+it('follows the engine state', () => {
+  const { state } = renderCatalogue({})
+
+  expect(
+    screen.getByText('Aucune campagne compatible n’est installée.'),
+  ).toBeInTheDocument()
+
+  act(() => state.publish({ campaigns: [GELU] }))
+
+  expect(screen.getByRole('button', { name: 'Gelu' })).toBeInTheDocument()
 })

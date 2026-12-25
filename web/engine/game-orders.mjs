@@ -36,8 +36,11 @@ export const onlineOrders = Object.freeze({
   setTurnLimit: (send, minutes) => send(orderCodes.setTurnLimit, minutes),
   allowCheats: (send, allowed) => send(orderCodes.allowCheats, flagOf(allowed)),
 })
+function chooseCampaign(send, index) {
+  send(orderCodes.chooseCampaign, index)
+}
 export const campaignOrders = Object.freeze({
-  choose: (send, index) => send(orderCodes.chooseCampaign, index),
+  choose: chooseCampaign,
   chooseScenario: (send, scenario) =>
     send(orderCodes.chooseCampaignScenario, scenario),
   chooseBonus: (send, bonus) => send(orderCodes.chooseCampaignBonus, bonus),

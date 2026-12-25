@@ -20,7 +20,7 @@ const metrics = ['lines', 'statements', 'functions', 'branches']
 const active = (role) => role === 'active_source' || role === 'active_tool'
 const unique = (values) => [...new Set(values)].sort()
 const trackedExtension =
-  /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d)\.mts|^src\/.+(?<!\.d)\.tsx?)$/u
+  /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d)\.mts|^src\/.+(?<!\.d|\.types)\.tsx?)$/u
 
 export function baselineEntries(csv) {
   const [header, ...lines] = csv.trimEnd().split(/\r?\n/u)

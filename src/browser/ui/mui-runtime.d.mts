@@ -1,4 +1,6 @@
-import type { ScreenServices } from '../screen-services.mjs'
+import type { CampaignCatalogueState } from '../engine/campaign-schema.mjs'
+import type { SendOrder } from '../engine/order-codes.mjs'
+import type { StateSource } from '../engine/state-store.mjs'
 
 export declare function renderMarkup(
   target: Element,
@@ -82,5 +84,8 @@ export declare function isMaterialNodeAlive(node: Node): boolean
 
 export declare function showCampaignCatalogue(
   host: Element,
-  services: ScreenServices,
+  services: {
+    readonly state: StateSource<CampaignCatalogueState>
+    readonly send: SendOrder
+  },
 ): void

@@ -4,6 +4,23 @@ import { coveredModules } from './covered-modules.mjs'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 
+const reactTestingLibrary =
+  '@testing-library/react/dist/@testing-library/react.esm.js'
+const qualityPackages = {
+  '@testing-library/react': reactTestingLibrary,
+  '@testing-library/user-event': '@testing-library/user-event',
+  'storybook/test': 'storybook/test',
+}
+
+function resolvePackages(packages) {
+  return Object.fromEntries(
+    Object.entries(packages).map(([name, entry]) => [
+      name,
+      fileURLToPath(import.meta.resolve(entry)),
+    ]),
+  )
+}
+
 function publicRuntimeAliases() {
   return {
     name: 'goonk-public-runtime-aliases',
@@ -22,6 +39,7 @@ function publicRuntimeAliases() {
           ),
         )
       }
+
       if (
         source === './web/ui/material-components.mjs' &&
         importer?.endsWith('/web/hosting-bootstrap.mjs')
@@ -30,6 +48,7 @@ function publicRuntimeAliases() {
           new URL('../../web/ui/material-components.mjs', import.meta.url),
         )
       }
+
       return null
     },
     transform(code, moduleId) {
@@ -38,6 +57,7 @@ function publicRuntimeAliases() {
       ) {
         return null
       }
+
       return code
         .replace(
           "import sharp from 'sharp';",
@@ -55,7 +75,7 @@ export default defineConfig({
   root: repoRoot,
   resolve: {
     alias: {
-      'storybook/test': fileURLToPath(import.meta.resolve('storybook/test')),
+      ...resolvePackages(qualityPackages),
       react: fileURLToPath(
         new URL('../../node_modules/react', import.meta.url),
       ),
@@ -89,8 +109,17 @@ export default defineConfig({
           include: [
             'tests/quality/loading-runtime.test.mjs',
             'tests/quality/*.dom.test.mjs',
-            'src/**/*.test.{ts,tsx}',
           ],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'react',
+          environment: 'jsdom',
+          include: ['src/**/*.test.{ts,tsx}'],
+          setupFiles: ['tests/quality/react-testing-setup.mjs'],
+          server: { deps: { inline: [reactTestingLibrary] } },
         },
       },
     ],

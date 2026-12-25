@@ -119,6 +119,10 @@ export const interactionPolicy = [
     },
   },
   {
+    files: ['tests/quality/react-testing-setup.mjs'],
+    rules: { 'testing-library/no-manual-cleanup': 'off' },
+  },
+  {
     files: [
       `tests/**/*.dom.test.${extensions}`,
       `src/**/*.test.${extensions}`,

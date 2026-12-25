@@ -4,8 +4,15 @@
     "jsx": "react-jsx",
     "skipLibCheck": true,
     "resolveJsonModule": true,
+    "types": ["./tests/quality/node_modules/@testing-library/jest-dom/vitest"],
     "paths": {
       "vitest": ["./tests/quality/node_modules/vitest"],
+      "@testing-library/react": [
+        "./tests/quality/node_modules/@testing-library/react"
+      ],
+      "@testing-library/user-event": [
+        "./tests/quality/node_modules/@testing-library/user-event"
+      ],
       "storybook/test": ["./tests/quality/node_modules/storybook/dist/test"]
     }
   },

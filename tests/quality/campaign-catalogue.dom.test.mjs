@@ -8,6 +8,7 @@ import { setupUser } from './mobile-user-fixtures.mjs'
 let menu
 let send
 let catalogue
+
 beforeEach(() => {
   vi.stubGlobal('reportError', vi.fn())
   setLanguage('fr')
@@ -22,24 +23,31 @@ afterEach(() => {
 })
 
 const campaigns = [{ index: 2, name: 'Dungeons and Devils' }]
+
 const view = () => within(menu)
 
 it('mounts once, follows the state and the language', async () => {
   catalogue.update({ campaigns })
+
   const campaign = view().getByRole('button', { name: 'Dungeons and Devils' })
+
   catalogue.update({ campaigns })
   setLanguage('en')
+
   expect(await view().findByRole('heading', { name: 'Campaigns' })).toBeTruthy()
   expect(view().getByRole('button', { name: 'Dungeons and Devils' })).toBe(
     campaign,
   )
+
   await setupUser().click(campaign)
+
   expect(send).toHaveBeenCalledExactlyOnceWith(52, 2)
 })
 
 it('reports a malformed catalogue and keeps the last valid one', () => {
   catalogue.update({ campaigns })
   catalogue.update({ campaigns: [{ index: 'two' }] })
+
   expect(
     view().getByRole('button', { name: 'Dungeons and Devils' }),
   ).toBeTruthy()
@@ -56,6 +64,7 @@ it('removes the header that another screen moved out of its place', () => {
   )
   menu.prepend(view().getByRole('banner'))
   catalogue.update({ campaigns })
+
   expect(
     view()
       .getAllByRole('heading')
@@ -67,12 +76,15 @@ it('gives the menu back to the other screens and returns to the list', () => {
   catalogue.update({ campaigns })
   menu.dataset.kind = 'menu'
   renderMarkup(menu, '<button data-ui="new-game">Nouvelle partie</button>')
+
   expect(
     view()
       .getAllByRole('button')
       .map((item) => item.textContent),
   ).toEqual(['Nouvelle partie'])
+
   catalogue.update({ campaigns })
+
   expect(
     view().getByRole('button', { name: 'Dungeons and Devils' }),
   ).toBeTruthy()

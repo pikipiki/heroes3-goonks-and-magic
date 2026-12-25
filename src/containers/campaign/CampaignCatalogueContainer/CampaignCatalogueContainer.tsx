@@ -13,6 +13,7 @@ export function CampaignCatalogueContainer(): ReactNode {
   const { campaigns = [] } = useGameState()
   const { send } = useScreenServices()
   const translate = useTranslation()
+
   return (
     <>
       <ScreenHeader

@@ -44,13 +44,13 @@ Le périmètre JS/TS suit `docs/typescript-migration/comment-policy.md` et l’A
 
 ## Taille et nommage des sources
 
-Limiter les nouveaux fichiers et fonctions à 300 et 80 lignes utiles et découper par composant ou responsabilité. Choisir des noms explicites pour les données et leurs variantes. Donner au moins trois caractères à chaque variable et paramètre, y compris en déstructuration. Les clés des contrats gardent leur orthographe. Lancer `npm --prefix tests/quality run lint` après l’installation du package de tests. Réduire les suppressions ESLint historiques lors des corrections de dette.
+Limiter les nouveaux fichiers et fonctions à 300 et 80 lignes utiles et découper par composant ou responsabilité. Choisir des noms explicites pour les données et leurs variantes. Donner au moins trois caractères à chaque variable et paramètre, y compris en déstructuration, et quatre dans les sources TypeScript. Les clés des contrats gardent leur orthographe. Lancer `npm --prefix tests/quality run lint` après l’installation du package de tests. Réduire les suppressions ESLint historiques lors des corrections de dette.
 
 Organiser le frontend React comme `goonk-country/src` avec `src/components` (présentation, dumb), `src/containers` (logique applicative, smart), `src/pages` (assemblage des écrans), `src/hooks`, `src/i18n`, `src/providers` et `src/utils`. Le [plan de migration](docs/typescript-migration/plan.md#arborescence-du-frontend-react) définit le rôle de chaque dossier et prévoit la suppression de `src/ui` à la fin de P05.
 
 Le nom de chaque composant de logique dans `src/containers/` se termine par `Container`, par exemple `RecruitmentContainer.tsx`.
 
-Colocaliser chaque composant React TypeScript avec ses styles, stories et tests dans un dossier portant son nom. Utiliser par exemple `src/components/recruitment/RecruitmentCard/RecruitmentCard.tsx`, `RecruitmentCard.css`, `RecruitmentCard.stories.tsx` et `RecruitmentCard.test.tsx`. Le composant importe sa feuille locale. Nommer les classes CSS créées ou renommées pendant la migration selon BEM (`block__element--modifier`). Storybook découvre les stories dans `src/components` et `src/containers`. Le thème MUI, les tokens, les styles partagés et la configuration Storybook restent communs.
+Colocaliser chaque composant React TypeScript avec ses styles, stories et tests dans un dossier portant son nom. Utiliser par exemple `src/components/recruitment/RecruitmentCard/RecruitmentCard.tsx`, `RecruitmentCard.types.ts`, `RecruitmentCard.css`, `RecruitmentCard.stories.tsx` et `RecruitmentCard.test.tsx`. Le composant importe sa feuille locale. Nommer les classes CSS créées ou renommées pendant la migration selon BEM (`block__element--modifier`). Storybook découvre les stories dans `src/components` et `src/containers`. Le thème MUI, les tokens, les styles partagés et la configuration Storybook restent communs.
 
 ### Règles d’écriture vérifiées par le linter
 
@@ -61,6 +61,15 @@ Ces règles valent pour les sources TypeScript de `src/`. Elles bloquent le nouv
 - **Imports** : les `import type` sont séparés et regroupés après les autres imports.
 - **Types de retour** : chaque fonction déclarée écrit le sien.
 - **Noms** : composant React, classe, type et interface en `PascalCase` ; fonction en `camelCase` ; hook en `use` suivi de `PascalCase` ; constante globale immuable en `UPPER_SNAKE_CASE`.
+- **Lignes vides** : une ligne vide après un bloc `if`, `for`, `while`, `switch`, `try` ou une classe, avant et après chaque fonction, et avant un `return` qui suit une autre instruction. Les constantes qui se suivent restent collées. Dans un test, une ligne vide sépare les constantes, les actions et les `expect` ; les `expect` qui se suivent restent collés.
+- **Fonctions** : une fonction nommée se déclare avec `function`, comme le recommande Google. Une constante fléchée reste permise si elle porte une annotation de type.
+- **Objets** : aucune fonction définie dans la valeur d’un objet, ni dans un `return { … }`. Déclarer la fonction avant, puis donner son nom à l’objet.
+- **Noms parlants** : au moins quatre lettres pour chaque variable et paramètre, y compris en déstructuration. `data`, `info`, `item`, `stuff` et `temp` sont refusés.
+- **Types d’un composant** : dans un fichier `Composant.types.ts` à côté du composant, jamais dans le `.tsx`. Un `.types.ts` ne contient que des types.
+
+- **Tests d’un composant React** : `render()` et `screen` de `@testing-library/react`, `userEvent.setup()` de `@testing-library/user-event`, et les assertions de `jest-dom` comme `toBeInTheDocument()`. Chercher d’abord par rôle et par nom. Ne pas importer `src/main.tsx`, `react-dom/client` ni un montage maison, et ne pas créer d’élément à la main : ESLint le refuse.
+
+Les règles de lignes vides, de fonctions, d’objets, de noms et de types ont leur propre référence, `tests/quality/code-structure-baseline.json`.
 
 Appliquer aussi SOLID avec mesure : une responsabilité par module, et des dépendances reçues par les propriétés ou les paramètres. Ne pas ajouter de classe ni d’interface seulement pour suivre le principe. Ce point se vérifie à la relecture.
 

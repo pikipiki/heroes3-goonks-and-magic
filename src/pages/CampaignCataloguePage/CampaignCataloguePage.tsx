@@ -2,16 +2,14 @@ import { CampaignCatalogueContainer } from '../../containers/campaign/CampaignCa
 import { ScreenServicesProvider } from '../../providers/ScreenServicesProvider/ScreenServicesProvider'
 import './CampaignCataloguePage.css'
 import type { ReactNode } from 'react'
-import type { ScreenServices } from '../../browser/screen-services.mjs'
+import type { CampaignCataloguePageProps } from './CampaignCataloguePage.types'
 
-export interface CampaignCataloguePageProps {
-  readonly services: ScreenServices
-}
-
-export const CampaignCataloguePage = ({
+export function CampaignCataloguePage({
   services,
-}: CampaignCataloguePageProps): ReactNode => (
-  <ScreenServicesProvider services={services}>
-    <CampaignCatalogueContainer />
-  </ScreenServicesProvider>
-)
+}: CampaignCataloguePageProps): ReactNode {
+  return (
+    <ScreenServicesProvider services={services}>
+      <CampaignCatalogueContainer />
+    </ScreenServicesProvider>
+  )
+}

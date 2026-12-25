@@ -18,7 +18,7 @@ export function checkBattleState(state) {
   reportIssues(safeParse(battleSchema, state).error?.issues)
 }
 export function readCampaignCatalogue(state) {
-  const { data, error } = safeParse(campaignCatalogueSchema, state)
-  reportIssues(error?.issues)
-  return data ?? null
+  const result = safeParse(campaignCatalogueSchema, state)
+  reportIssues(result.error?.issues)
+  return result.data ?? null
 }

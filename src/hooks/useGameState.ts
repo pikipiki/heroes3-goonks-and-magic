@@ -4,5 +4,6 @@ import type { CampaignCatalogueState } from '../browser/engine/campaign-schema.m
 
 export function useGameState(): CampaignCatalogueState {
   const { state } = useScreenServices()
+
   return useSyncExternalStore(state.subscribe, state.read)
 }

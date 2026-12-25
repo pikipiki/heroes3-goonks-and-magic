@@ -12,12 +12,17 @@ import { exportedI32Constant } from '../../scripts/wasm-constant.mjs'
 function encodeLebUnsigned(value) {
   const out = []
   let remaining = value
+
   do {
     let part = remaining & 127
+
     remaining >>>= 7
+
     if (remaining) part |= 128
+
     out.push(part)
   } while (remaining)
+
   return out
 }
 
@@ -41,8 +46,10 @@ function wasmModule(sections) {
 
 function exportSection(entries) {
   const payload = [...encodeLebUnsigned(entries.length)]
+
   for (const [name, kind, index] of entries) {
     const encoded = Buffer.from(name, 'utf8')
+
     payload.push(
       ...encodeLebUnsigned(encoded.length),
       ...encoded,
@@ -50,14 +57,17 @@ function exportSection(entries) {
       ...encodeLebUnsigned(index),
     )
   }
+
   return section(7, payload)
 }
 
 function codeSection(bodies) {
   const payload = [...encodeLebUnsigned(bodies.length)]
+
   for (const body of bodies) {
     payload.push(...encodeLebUnsigned(body.length), ...body)
   }
+
   return section(10, payload)
 }
 
@@ -73,18 +83,21 @@ it('decodes positive, negative, return-prefixed and imported-offset WASM i32 con
       [0x00, 0x41, 0x02, 0x0f, 0x0b],
     ]),
   ])
+
   expect(exportedI32Constant(positive, 'abi')).toBe(2)
 
   const negative = wasmModule([
     exportSection([['neg', 0, 3]]),
     codeSection([[0x00, 0x41, 0x7e, 0x0b]]),
   ])
+
   expect(exportedI32Constant(negative, 'neg', 3)).toBe(-2)
 
   const maxSigned = wasmModule([
     exportSection([['big', 0, 0]]),
     codeSection([[0x00, 0x41, 0xff, 0xff, 0xff, 0xff, 0x07, 0x0b]]),
   ])
+
   expect(exportedI32Constant(maxSigned, 'big')).toBe(2147483647)
 })
 
@@ -186,8 +199,10 @@ it('detects UI library, MUI-only, native action and !important violations', () =
   expect(
     requiresUiLibrary('web/ui/helper.mjs', 'root.innerHTML = "<button>"'),
   ).toBe(false)
+
   const page =
     "import { List } from '../containers/List'\nexport const Page = () => <List />"
+
   expect(requiresUiLibrary('src/pages/Page.tsx', page)).toBe(false)
   expect(requiresUiLibrary('src/pages/Page.tsx', `${page} <p>`)).toBe(true)
   expect(requiresUiLibrary('src/pages/Page.test.tsx', '<Page />')).toBe(false)
@@ -211,8 +226,11 @@ it('detects UI library, MUI-only, native action and !important violations', () =
     'src/ui/theme.mjs': 'export const theme = { border: "1px !important" }',
     'scripts/other.mjs': 'const ok = true',
   }
+
   const read = (file) => files[file]
+
   const list = Object.keys(files)
+
   expect(violations(list, read)).toEqual([
     'web/bad-screen.mjs',
     'web/native-btn.mjs',

@@ -11,5 +11,9 @@ const messages: Readonly<Record<Language, Messages>> = {
   fr: french,
 }
 
-export const readMessage = (key: MessageKey, language: Language): string =>
-  messages[language][key]
+export function readMessage(
+  messageKey: MessageKey,
+  language: Language,
+): string {
+  return messages[language][messageKey]
+}

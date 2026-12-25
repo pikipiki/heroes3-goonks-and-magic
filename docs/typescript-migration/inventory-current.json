@@ -2889,12 +2889,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/screen-services.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/campaign-catalogue.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/session-recovery.mts": {
     "control": "emitted",
     "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
@@ -3473,6 +3467,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/hooks/useLanguage.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useTranslation.ts": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
@@ -3495,6 +3495,11 @@
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/pages/CampaignCataloguePage/CampaignCataloguePage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.tsx": {
     "control": "vitest",
@@ -3931,6 +3936,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/blank-lines.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/code-structure.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/blank-lines.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/boot-install-fixture.mjs": {
     "evidence": "tests/quality/compare-temporary-boot.mjs:12 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4058,6 +4074,17 @@
   "tests/quality/cloneable-event-fixtures.mjs": {
     "evidence": "tests/quality/mithril-and-boot.dom.test.mjs:9 (import); tests/quality/react-player-fixtures.mjs:3 (import); tests/quality/town-views.dom.test.mjs:13 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/code-structure.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/code-structure.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/commander-and-town-layout.test.mjs": {
@@ -5743,6 +5770,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/react-entry.dom.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-hidden-and-identifier-edges.test.mjs": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
     "owner": "migration",
@@ -5751,6 +5783,16 @@
   "tests/quality/react-player-fixtures.mjs": {
     "evidence": "tests/quality/src-ui-controls.dom.test.mjs:12 (import); tests/quality/src-ui-game-forms-media.dom.test.mjs:14 (import); tests/quality/src-ui-game-services.dom.test.mjs:11 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/react-test-policy.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-testing-setup.mjs": {
+    "evidence": "tests/quality/vitest-settings.mjs : project react, setup file; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/recruitment-batch.test.mjs": {
@@ -5918,11 +5960,6 @@
   },
   "tests/quality/screen-capture-process.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/screen-fixture.mjs": {
-    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
     "owner": "quality",
     "role": "active_test"
   },
@@ -6355,6 +6392,17 @@
   },
   "tests/quality/storybook-pixels.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/structure-rules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/code-structure.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/structure-rules.test.mjs": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
     "role": "active_test"
   },
@@ -8476,11 +8524,6 @@
   },
   "web/screen-orders.mjs": {
     "evidence": "src/browser/screen-orders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/screen-services.mjs": {
-    "evidence": "src/browser/screen-services.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

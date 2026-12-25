@@ -200,7 +200,6 @@ export const coveredModules = [
   'web/scene-region.mjs',
   'web/scene-texts.mjs',
   'web/screen-orders.mjs',
-  'web/screen-services.mjs',
   'web/session-recovery.mjs',
   'web/setup-choice-icons.mjs',
   'web/spell-icons.mjs',
