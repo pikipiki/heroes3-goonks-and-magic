@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {findBrowserModuleFile} from '../../scripts/browser-module-resolution.mts';
 const root=process.env.GOONK_TEST_SITE_ROOT?path.resolve(process.env.GOONK_TEST_SITE_ROOT):fileURLToPath(new URL('../../dist/',import.meta.url));
 const base='/' + (process.env.BASE_PATH||'').split('/').filter(Boolean).join('/') + '/';
 const prefix=base==='//'?'/':base;
@@ -16,6 +17,7 @@ http.createServer((req,res)=>{
   let target;
   try{target=path.resolve(root,decodeURIComponent(pathname.slice(prefix.length))||'index.html');}catch{res.writeHead(400).end();return;}
   if(!target.startsWith(root)){res.writeHead(403).end();return;}
+  target=findBrowserModuleFile(root,target);
   if(process.env.ISOLATION_HEADERS!=='0'){
     res.setHeader('Cross-Origin-Opener-Policy','same-origin');
     res.setHeader('Cross-Origin-Embedder-Policy','require-corp');

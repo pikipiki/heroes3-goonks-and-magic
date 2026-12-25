@@ -3,20 +3,25 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
 const directory = fileURLToPath(new URL('../../dist', import.meta.url))
+const checkout = path.join(directory, 'checkout')
 const files = new Map([
   [path.join(directory, 'index.html'), 'public index'],
   [path.join(directory, 'engine.wasm'), '0123456789'],
   [path.join(directory, 'asset.bin'), 'original data'],
   [path.join(directory, 'folder'), null],
+  [path.join(checkout, 'generated/web/ui/native-dialog.mjs'), 'export {}'],
 ])
 
 async function loadServer(options = {}) {
+  const existsSync = (file) => files.has(file)
+
   vi.stubEnv('PORT', options.port)
   vi.stubEnv('BASE_PATH', options.prefix)
   vi.stubEnv('GOONK_TEST_SITE_ROOT', options.root)
   vi.stubEnv('ISOLATION_HEADERS', options.isolation)
   vi.spyOn(console, 'log').mockImplementation(() => {})
   vi.doMock('node:path', () => ({
+    ...path,
     default: {
       ...path,
       resolve: (...parts) =>
@@ -26,8 +31,9 @@ async function loadServer(options = {}) {
     },
   }))
   vi.doMock('node:fs', () => ({
+    existsSync,
     default: {
-      existsSync: (file) => files.has(file),
+      existsSync,
       statSync: (file) => ({
         isFile: () => files.get(file) !== null,
         size: files.get(file)?.length ?? 0,
@@ -151,4 +157,15 @@ it('serves a release prefix and exact byte ranges with optional isolation', asyn
       headers: { 'Content-Range': 'bytes */10' },
     })
   }
+})
+
+it('serves a generated module at its normal URL from a checkout', async () => {
+  const { handler } = await loadServer({ root: checkout })
+  const response = request(handler, '/web/ui/native-dialog.mjs?shim-prototype')
+
+  expect(response).toMatchObject({
+    status: 200,
+    body: 'export {}',
+    headers: { 'Content-Type': 'text/javascript' },
+  })
 })
