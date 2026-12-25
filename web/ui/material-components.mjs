@@ -5,7 +5,7 @@ export {useKingdomChrome} from './kingdom-chrome.mjs';
 export {renderMarkup,restoreMovedActions} from './render.mjs';
 export {setClickHandler} from './controls.mjs';
 
-export {createMaterialElement as createUIElement} from './mui-runtime.mjs';
+export {createMaterialElement as createUIElement,renderMaterialNodes} from './mui-runtime.mjs';
 export {createMaterialField as createUIField} from './mui-runtime.mjs';
 export {detachMaterialPanel as detachUIPanel} from './mui-runtime.mjs';
 export {requestMaterialConfirmation,requestMaterialNotice} from './mui-runtime.mjs';

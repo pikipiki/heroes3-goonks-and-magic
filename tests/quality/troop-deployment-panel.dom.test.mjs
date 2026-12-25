@@ -86,7 +86,15 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   const north = within(panel).getByRole('button', { name: 'N · 4, 5' })
   const directions = within(panel).getAllByRole('button', { pressed: false })
+  const quantity = within(panel).getByRole('spinbutton', { name: 'Quantité' })
+  const slider = within(panel).getByRole('slider', { name: 'Quantity' })
+  const takeBack = within(panel).getByRole('checkbox', {
+    name: 'Me permettre de récupérer cette troupe gratuitement',
+  })
 
+  expect(quantity.getAttribute('data-mui-field')).toBe('text')
+  expect(slider.getAttribute('data-mui-field')).toBe('range')
+  expect(takeBack.getAttribute('data-mui-field')).toBe('choice')
   expect(directions).toHaveLength(8)
 
   for (const direction of directions) {
@@ -111,11 +119,6 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   expect(countInput.value).toBe('3')
 
-  const returnTroop = () =>
-    screen.getByRole('checkbox', {
-      name: 'Me permettre de récupérer cette troupe gratuitement',
-    })
-
   await player.press('+')
   await player.press('Max')
   await player.user.click(north)
@@ -125,7 +128,7 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
   ).toBe(north)
   expect(commands).toEqual([])
 
-  await player.user.click(returnTroop())
+  await player.user.click(takeBack)
   await player.press('Laisser la troupe ici')
 
   expect(commands).toEqual([[110, 10, 0, 4, 0, 1]])
@@ -150,7 +153,7 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   expect(summary(/Dépôt non confirmé/u)).toBeTruthy()
 
-  await player.user.click(returnTroop())
+  await player.user.click(takeBack)
   await player.press('Laisser la troupe ici')
 
   expect(commands.at(-1)).toEqual([110, 10, 0, 4, 0, 0])
