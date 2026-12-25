@@ -74,11 +74,13 @@
   "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.tsx",
   "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx",
   "src/utils/keepFocus.ts",
+  "src/utils/kingdomComparison.ts",
   "src/utils/lobbyMessage.ts",
   "src/utils/lobbyView.ts",
   "src/utils/mageGuildView.ts",
   "src/utils/savedGamesView.ts",
   "src/utils/scenarioFilters.ts",
+  "src/utils/thievesGuildView.ts",
   "src/utils/townTile.ts",
   "src/utils/wogRuleChoices.ts"
 ]

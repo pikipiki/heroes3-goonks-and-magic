@@ -10,6 +10,7 @@ export {
   nullable,
   number,
   object,
+  record,
   safeParse,
   string,
   type infer,

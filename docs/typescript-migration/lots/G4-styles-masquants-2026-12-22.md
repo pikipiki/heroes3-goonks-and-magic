@@ -1930,9 +1930,19 @@ L’écran entier est en React TypeScript et MUI. L’ancien module en texte HTM
 - **Montage :** `mage-guild.mts` suit l’état du moteur et ouvre `MageGuildPage`. Le niveau, le sort et la vue choisis restent en place quand une autre fenêtre passe devant. `web/mobile.mjs` ne change pas.
 - **État vérifié :** `engine/mage-guild-schema.mts` décrit ce que le moteur envoie, avec Zod.
 - **Affichage :** `mageGuildView.ts` calcule les niveaux et les sorts à montrer, sans React. `RailHeader` porte le titre et la croix. `NativeSurface` reçoit le vrai canvas du jeu pour la vue classique.
-- **Rendu :** 288 captures sur 288 identiques au pixel dans la dernière comparaison. Dans la précédente, quatre images WebKit différaient sur le seul bouton du bas, saisi pendant son animation.
+- **Rendu :** 288 captures par passage. Les écarts possibles viennent de WebKit : il garde parfois l’état de survol sur le bouton que l’essai vient de toucher. Seul ce bouton change alors, et son style survolé est le même dans les deux versions.
 - **Défaut corrigé :** après un appui sur « Vue classique » ou « Vue mobile », le bouton garde le focus. Avant, le focus se perdait.
 - **Tests :** `mage-guild.dom.test.mts` remplace l’ancien fichier et garde ses titres. `within(…)` est écrit là où la requête est lue.
-- **Parcours :** `native-viewport` est réécrit sans script dans la page. `hero-growth` passe sous Chromium dans le vrai jeu. Sous WebKit, il s’arrête sur ce Mac avant le salon, avec l’ancienne version aussi : la liste des cartes n’arrive pas.
+- **Parcours :** `native-viewport` est réécrit sans script dans la page. `hero-growth` passe sous Chromium dans le vrai jeu. Sous WebKit, il s’arrête sur ce Mac dans le salon, avec l’ancienne version aussi : la liste des cartes n’arrive pas.
 - **Anciens parcours manuels à réécrire ou à supprimer :** `mage-guild-rail-e2e.mjs`, `phone-shared-chrome-e2e.mjs` et `mobile-content-review-e2e.mjs`. Aucun contrôle GitHub ne les lance. Les deux premiers échouaient déjà avant ce lot. Ils cherchent encore les anciens boutons.
-- **Reste à faire :** la guilde des voleurs.
+- **Reste à faire :** la guilde des voleurs, faite dans le lot suivant.
+
+## Calculs de la guilde des voleurs (25 décembre)
+
+Ce lot prépare l’écran React de la guilde des voleurs. L’ancien écran reste en place et son affichage ne change pas.
+
+- **État décrit :** `engine/thieves-guild-schema.mts` donne la forme de ce que le moteur envoie. `record` s’ajoute aux outils Zod partagés.
+- **Calculs :** `thievesGuildView.ts` prépare les royaumes, les classements et le profil. `kingdomComparison.ts` prépare la comparaison et le radar. Ces deux fichiers n’utilisent pas React.
+- **Textes :** les mots de l’écran sont dans `fr.json` et `en.json`.
+- **Preuves :** sept tests, et 100 % des quatre mesures sur les deux fichiers de calcul.
+- **Reste à faire :** l’écran lui-même, dans le lot suivant.

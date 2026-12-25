@@ -9,6 +9,7 @@ export {
   nullable,
   number,
   object,
+  record,
   safeParse,
   string,
 } from './schema-runtime.mjs'

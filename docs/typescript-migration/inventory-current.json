@@ -1935,6 +1935,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/thieves-guild-schema.mts": {
+    "control": "emitted",
+    "evidence": "src/utils/thievesGuildView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/town-orders.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -4368,6 +4374,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/kingdomComparison.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/kingdomComparison.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/kingdomComparison.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/utils/lobbyMessage.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4420,6 +4437,17 @@
   "src/utils/scenarioFilters.ts": {
     "control": "vitest",
     "evidence": "src/utils/scenarioFilters.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/thievesGuildView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/thievesGuildView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/thievesGuildView.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8491,6 +8519,11 @@
   },
   "web/engine/state-store.mjs": {
     "evidence": "src/browser/engine/state-store.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/thieves-guild-schema.mjs": {
+    "evidence": "src/browser/engine/thieves-guild-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

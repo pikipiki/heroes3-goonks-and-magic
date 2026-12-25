@@ -17,5 +17,6 @@
   "web/engine/schema.mjs",
   "web/engine/state-check.mjs",
   "web/engine/state-store.mjs",
+  "web/engine/thieves-guild-schema.mjs",
   "web/engine/town-orders.mjs"
 ]
