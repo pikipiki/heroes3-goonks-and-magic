@@ -1803,10 +1803,11 @@ Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont �
 ## Suite des règles d’écriture, 25 décembre, 1 h
 
 - **Delta :** cinq règles demandées par Franky en relisant la pull request 9 : lignes vides, `function` pour les fonctions nommées, aucune fonction dans la valeur d’un objet, noms d’au moins quatre lettres, types dans un `.types.ts` à côté du composant. Elles sont décrites dans `AGENTS.md`.
-- **Fonctionnement :** `code-structure.mjs` compte les écarts de chaque fichier de `src/` et les lignes vides des tests de `tests/quality/`. La référence ne peut que baisser. Un nouveau fichier doit être sans écart.
+- **Fonctionnement :** `code-structure.mts` compte les écarts de chaque fichier de `src/` et les lignes vides des tests de `tests/quality/`. La référence ne peut que baisser. Un nouveau fichier doit être sans écart.
 - **Aucun changement dans le jeu.**
 - **Validations :** tests des règles et 100 % de couverture sur les quatre modules touchés.
 - **Reste à faire :** appliquer ces règles à la pull request 9, y ajouter React Testing Library, puis ajouter les lignes vides partout dans `src/` par correction automatique.
+- **TypeScript partout, 25 décembre, 1 h 30 :** Franky demande de bannir les `.mjs`. Ces outils et leurs tests sont maintenant en TypeScript strict, sans `any` ni conversion de type, et vérifiés par `tsconfig.quality.json`. `handwritten-javascript.mts` refuse tout nouveau fichier JavaScript écrit à la main et compte les anciens par dossier. Les règles d’écriture et de structure valent aussi pour les `.mts` de `tests/quality/`.
 
 ## Corrections de la liste des campagnes, 25 décembre, 1 h
 
@@ -1815,15 +1816,21 @@ Franky a relu la pull request 9. Ses remarques sont appliquées et deviennent de
 - `src/browser/screen-services.mts` est supprimé. Le contexte React fournit l’état du jeu et l’envoi des ordres. `useLanguage` lit la langue courante.
 - Les types de chaque composant sont dans son fichier `.types.ts`, qui ne contient que des types.
 - Les tests utilisent `render()` de React Testing Library. `tests/quality/screen-fixture.mjs` est supprimé. ESLint refuse un montage maison, `src/main.tsx` et `react-dom/client` dans un test de composant.
-- `react-entry.dom.test.mjs` vérifie à part l’entrée `src/main.tsx` et le retrait de l’écran précédent.
-- Le nettoyage est appelé dans `react-testing-setup.mjs` seulement, car Vitest n’expose pas `afterEach` globalement ici. La règle `no-manual-cleanup` reste active partout ailleurs.
+- `react-entry.dom.test.mts` vérifie à part l’entrée `src/main.tsx` et le retrait de l’écran précédent.
+- Le nettoyage est appelé dans `react-testing-setup.mts` seulement, car Vitest n’expose pas `afterEach` globalement ici. La règle `no-manual-cleanup` reste active partout ailleurs.
 
 Validations locales : 72 captures sur 72 identiques sous Chromium et WebKit, types, 983 tests Node réussis. Vitest : 3 052 réussis et les deux échecs déjà connus sur ce Mac, avant l’ajout de deux tests, puis 189 tests liés réussis avec eux.
 
 Prochaine action : contrôle complet des règles et de la pull request 9, puis fusion dans cet ordre. Le menu d’accueil attend cette fusion.
+
+Deuxième relecture, 25 décembre, 1 h 30 : la story de `CampaignList` utilise les types `Meta` et `StoryObj` de Storybook. Elle nomme les propriétés qu’elle lit au lieu de recevoir `args` entier, et ESLint le vérifie. Les cinq nouveaux fichiers de tests et de réglages, ainsi que `src/ui/themed.mts`, sont en TypeScript. Validations locales : types, 3 060 tests Vitest réussis et les deux échecs déjà connus sur ce Mac, 14 stories, 983 tests Node. Les captures sont à refaire dans le contrôle complet.
+
+La règle des stories est écrite dans `AGENTS.md`.
 
 ## Lignes vides dans l’ancien TypeScript, 25 décembre
 
 La correction automatique de la règle ajoute seulement des lignes vides. Aucun fichier `.mjs` produit ne change. Le nombre d’écarts de référence baisse d’autant.
 
 - outils, moteur et modules de A à D : 152 fichiers.
+
+Mise à jour, 25 décembre, 1 h 40 : la branche reprend les outils du linter en TypeScript et la deuxième correction de la pull request 9.

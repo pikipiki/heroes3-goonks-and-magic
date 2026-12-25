@@ -54,7 +54,7 @@ Colocaliser chaque composant React TypeScript avec ses styles, stories et tests 
 
 ### Règles d’écriture vérifiées par le linter
 
-Ces règles valent pour les sources TypeScript de `src/`. Elles bloquent le nouveau code. L’ancien code garde une référence, `tests/quality/writing-rule-baseline.json`, qui ne peut que baisser.
+Ces règles valent pour les sources TypeScript de `src/` et de `tests/quality/`. Elles bloquent le nouveau code. L’ancien code garde une référence, `tests/quality/writing-rule-baseline.json`, qui ne peut que baisser.
 
 - **Textes affichés** : ils sont dans `src/i18n/fr.json` et `src/i18n/en.json`, jamais dans le code. Un composant demande un texte par sa clé.
 - **Accolades** : tout `if`, `else`, `for` ou `while` a ses accolades. Prettier fixe la mise en forme.
@@ -68,8 +68,11 @@ Ces règles valent pour les sources TypeScript de `src/`. Elles bloquent le nouv
 - **Types d’un composant** : dans un fichier `Composant.types.ts` à côté du composant, jamais dans le `.tsx`. Un `.types.ts` ne contient que des types.
 
 - **Tests d’un composant React** : `render()` et `screen` de `@testing-library/react`, `userEvent.setup()` de `@testing-library/user-event`, et les assertions de `jest-dom` comme `toBeInTheDocument()`. Chercher d’abord par rôle et par nom. Ne pas importer `src/main.tsx`, `react-dom/client` ni un montage maison, et ne pas créer d’élément à la main : ESLint le refuse.
+- **Stories** : `Meta` et `StoryObj` de `@storybook/react-vite` donnent les types, sans interface écrite à la main. Une story nomme les propriétés qu’elle lit, par exemple `({ args: { onChoose }, canvas, userEvent })`, et ne reçoit jamais `args` entier : ESLint le refuse.
 
 Les règles de lignes vides, de fonctions, d’objets, de noms et de types ont leur propre référence, `tests/quality/code-structure-baseline.json`.
+
+**Aucun nouveau JavaScript écrit à la main.** Tout nouveau fichier est en TypeScript : code du jeu, tests, outils et parcours de navigateur. Le linter refuse un nouveau `.mjs`, `.js`, `.cjs` ou `.jsx`. Il compte les anciens par dossier dans `tests/quality/handwritten-javascript-baseline.json`, et ce nombre ne peut que baisser. Seule exception : les `.mjs` que la construction produit à partir de `src/browser` et de `src/scripts`, car le navigateur ne lit que du JavaScript. Node 22.18 et plus lance directement un outil `.mts` ; ses types se vérifient avec `tsconfig.quality.json`.
 
 Appliquer aussi SOLID avec mesure : une responsabilité par module, et des dépendances reçues par les propriétés ou les paramètres. Ne pas ajouter de classe ni d’interface seulement pour suivre le principe. Ce point se vérifie à la relecture.
 

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.browser.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "typeRoots": ["./tests/quality/node_modules/@types"],
+    "types": ["node"]
+  },
+  "include": ["tests/quality/**/*.mts"],
+  "exclude": ["tests/quality/node_modules"]
+}
