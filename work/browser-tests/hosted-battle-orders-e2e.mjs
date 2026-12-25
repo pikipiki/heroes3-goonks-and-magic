@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { changeTypes } from './native-match-messages.mjs'
 import { orders } from './native-match-orders.mjs'
 import { sitDown } from './native-match-seat.mjs'
 import { openNativeMatchServer } from './native-match-server.mjs'
@@ -24,7 +25,10 @@ const noUnit = -1
 const units = Array.from({ length: 16 }, (empty, index) => index)
 const dialogs = Array.from({ length: 40 }, (empty, index) => index)
 const rounds = Array.from({ length: 6 }, (empty, index) => index)
-const [griffins, archers] = [2, 3]
+const griffins = 2
+const hypnosisArchers = 1
+const hypnosisDuel = { scenario: 'hypnosis-duel', row: 9, defender: 11 }
+const seats = { red: 'PlayerOrAI', blue: 'PlayerOrAI' }
 const freeHex = 116
 const journalLength = 60
 const duels = [
@@ -62,10 +66,31 @@ function installMap(game) {
     ],
   )
   const objects = [...heroes, placeTown(['villageHall', 'fort'])]
-  const seats = { red: 'PlayerOrAI', blue: 'PlayerOrAI' }
   writeFileSync(
     path.join(game, 'Maps/duels.vmap'),
     buildServicesMap('Duels', objects, [], seats),
+  )
+}
+
+function installHypnosisMap(game) {
+  const { row, defender, scenario } = hypnosisDuel
+  const heroes = [
+    placeHero('christian', [defender + 1, row], {
+      ...magician,
+      owner: 'red',
+      army: troops(['pikeman', 200]),
+      spellBook: ['core:hypnotize'],
+      secondarySkills: [{ skill: 'core:airMagic', level: 'expert' }],
+    }),
+    placeHero('valeska', [defender, row], {
+      owner: 'blue',
+      army: troops(['archer', 5]),
+      secondarySkills: [],
+    }),
+  ]
+  writeFileSync(
+    path.join(game, `Maps/${scenario}.vmap`),
+    buildServicesMap('Hypnosis duel', heroes, [], seats),
   )
 }
 
@@ -136,8 +161,22 @@ async function checkSides(match, battle) {
 
 async function checkHypnosis(match, battle) {
   const [host, guest] = [match[red], match[blue]]
-  await accepted(host, cast(battle, red, 'hypnotize', archers), 'Own spell')
-  const order = (side) => give(battle, side, actions.defend, { unit: archers })
+  await untilTurnOf(match, battle, red)
+  const spell = cast(battle, red, 'hypnotize', hypnosisArchers)
+  const { accepted: spellAccepted, changes } = await host.follow(spell)
+
+  assert.equal(spellAccepted, true, 'Own spell on the five blue archers')
+  assert(
+    changes.includes(changeTypes.battleSpellCast),
+    'The server cast Hypnosis',
+  )
+  assert(
+    changes.includes(changeTypes.stackEffect),
+    'The server applied Hypnosis',
+  )
+
+  const order = (side) =>
+    give(battle, side, actions.defend, { unit: hypnosisArchers })
   for (const round of rounds) {
     await defendOnce(guest, battle, blue)
     await refused(guest, order(blue), `Hypnotized in round ${round}`)
@@ -152,34 +191,50 @@ async function closeBattle(match) {
     for (const dialog of dialogs) await seat.ask(orders.answer(dialog, 0))
 }
 
-const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
-try {
-  installMap(engine.game)
-  await engine.start({
-    scenario: 'MAPS/duels',
-    factions: [null, null],
-    seats: [red, blue],
-  })
-  const match = [sitDown(engine, red), sitDown(engine, blue)]
-  for (const seat of match) await accepted(seat, orders.ready(), 'The map')
-  const attack = ({ row, defender }, hero) =>
-    accepted(match[red], orders.move(hero, [defender, row]), 'The attack')
-  await attack(duels[0], 0)
+async function openDuel(install, scenario, check) {
+  const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
+  const match = []
+  try {
+    install(engine.game)
+    await engine.start({
+      scenario: `MAPS/${scenario}`,
+      factions: [null, null],
+      seats: [red, blue],
+    })
+    match.push(sitDown(engine, red), sitDown(engine, blue))
+    for (const seat of match) await accepted(seat, orders.ready(), 'The map')
+    await check(match)
+  } catch (error) {
+    console.error(engine.journal.slice(-journalLength).join('\n'))
+    throw error
+  } finally {
+    for (const seat of match) seat.leave()
+    await engine.stop()
+    engine.remove()
+  }
+}
+
+function attack(match, { row, defender }, hero) {
+  return accepted(match[red], orders.move(hero, [defender, row]), 'The attack')
+}
+
+async function checkBattleOrders(match) {
+  await attack(match, duels[0], 0)
   await checkTactics(match, 0)
   await checkSides(match, 0)
-  await checkHypnosis(match, 0)
   await untilTurnOf(match, 0, blue)
   await accepted(match[blue], give(0, blue, actions.retreat), 'Own retreat')
   await closeBattle(match)
-  await attack(duels[1], 2)
+  await attack(match, duels[1], 2)
   await untilTurnOf(match, 1, red)
   await accepted(match[red], give(1, red, actions.surrender), 'Own surrender')
-  for (const seat of match) seat.leave()
-  console.log('PASS each battle order comes from the player of that side')
-} catch (error) {
-  console.error(engine.journal.slice(-journalLength).join('\n'))
-  throw error
-} finally {
-  await engine.stop()
-  engine.remove()
 }
+
+async function checkHypnosisDuel(match) {
+  await attack(match, hypnosisDuel, 0)
+  await checkHypnosis(match, 0)
+}
+
+await openDuel(installMap, 'duels', checkBattleOrders)
+await openDuel(installHypnosisMap, hypnosisDuel.scenario, checkHypnosisDuel)
+console.log('PASS each battle order comes from the player of that side')
