@@ -2170,3 +2170,10 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Tests :** `storage-page.dom.test.mts` remplace deux anciens tests JavaScript. Il ajoute l'avancement, le refus d'un autre onglet et le second essai. `react-entry` ouvre aussi les recrues de la semaine et cette page.
 - **Images :** 64 comparaisons avec l'ancienne page, Chromium et WebKit, français et anglais, quatre tailles. Aucun pixel ne change.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts, puis lancer un contrôle complet.
+
+## Publication des écrans de la ville, 25 décembre
+
+- **Delta :** PR 37 à 46, forge, taverne, fort de la colline, marché, recrues et page de stockage en React.
+- **Validation :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51757046462) sur `149fb948`. Seuls le tableau de suivi, cette fiche et les preuves de couverture changent ensuite.
+- **Publication précédente :** `66f712a5` en ligne, 371 fichiers identiques et vrai démarrage réussi.
+- **Prochaine action :** vérifier Pages, puis publier la reprise de partie, la campagne et le résultat de combat.
