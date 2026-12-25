@@ -5568,6 +5568,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/campaign/CampaignHeader/CampaignHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/campaign/CampaignHeader/CampaignHeader.tsx": {
     "control": "vitest",
     "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
@@ -5600,6 +5605,11 @@
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/campaign/DifficultyChoice/DifficultyChoice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/campaign/DifficultyChoice/DifficultyChoice.tsx": {
     "control": "vitest",
@@ -6203,11 +6213,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/recruitment/CreaturePrice/CreaturePrice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/recruitment/CreaturePrice/CreaturePrice.tsx": {
     "control": "vitest",
     "evidence": "src/pages/RecruitmentHallPage/RecruitmentHallPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/recruitment/CreatureStats/CreatureStats.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/recruitment/CreatureStats/CreatureStats.tsx": {
     "control": "vitest",
@@ -6265,11 +6285,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/recruitment/RecruitLine/RecruitLine.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/recruitment/RecruitLine/RecruitLine.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/recruitment/RecruitPortrait/RecruitPortrait.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/recruitment/RecruitPortrait/RecruitPortrait.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
@@ -6535,6 +6565,11 @@
     "evidence": "src/pages/SpellbookPage/SpellbookPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/spells/SpellIcon/SpellIcon.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/spells/SpellIcon/SpellIcon.tsx": {
     "control": "vitest",
