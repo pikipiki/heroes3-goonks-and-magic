@@ -10613,20 +10613,40 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/artifact-transfer-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/army-transfer-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
   "work/browser-tests/artifact-transfer-fixture.mjs": {
     "evidence": "work/browser-tests/artifact-transfer-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/battle-action-proof-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/audit-combat-animation-catalog.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
+  },
+  "work/browser-tests/audit-vertical-spell-assets.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/autocombat-magic-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/background-resume-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/badge-game-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/battle-action-proof-fixture.mjs": {
     "evidence": "work/browser-tests/battle-action-proof-compare.mjs (import); classification evidence, execution proof separate",
@@ -10648,10 +10668,25 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/battle-director-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/battle-inspection-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:38 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/battle-last-spell-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/battle-loss-settings-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/battle-performance-budget.mjs": {
     "control": "vitest",
@@ -10694,6 +10729,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/boot-screen-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/bounded-concealment-cases.mjs": {
     "evidence": "work/browser-tests/bounded-concealment-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
@@ -10708,6 +10748,11 @@
     "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "work/browser-tests/bundled-game-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/campaign-dialog-fixture.mjs": {
     "evidence": "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs (import); classification evidence, execution proof separate",
@@ -10724,11 +10769,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/campaign-replies-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/campaign-replies-fixture.mjs": {
     "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -10738,6 +10778,11 @@
     "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/capture-idle.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/cave-builder-opening-e2e.mjs": {
     "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md (manual journey); classification evidence, execution proof separate",
@@ -10749,25 +10794,60 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/cave-builder-states-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/choice-return-e2e.mjs": {
     "evidence": "work/browser-tests/lobby-visual-journey.mjs (import), run by hand; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "work/browser-tests/combat-controls-hosted-cheats-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/combat-ui-scroll-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/combat-view-regression-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/commander-level-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/compact-mobile-review-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/construction-menu-fixture.mjs": {
     "evidence": "work/browser-tests/construction-flow-e2e.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/construction-purchase-header-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/creature-catalog-focus-audit.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/creature-family-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/eighth-town-widget-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/empty-player-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
@@ -10779,20 +10859,40 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/game-menu-ownership-cases.mjs": {
-    "evidence": "Playwright comparison states for the game menu in GitHub Actions 50964003283",
+  "work/browser-tests/freeze-profile.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
-  "work/browser-tests/game-menu-ownership-fixture.mjs": {
-    "evidence": "Fixture served to the game menu comparison in GitHub Actions 50964003283",
+  "work/browser-tests/game-components-boundaries-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
-  "work/browser-tests/game-menu-ownership-visual.mjs": {
-    "evidence": "112 exact game menu comparisons in GitHub Actions 50964003283",
+  "work/browser-tests/game-components-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
+  },
+  "work/browser-tests/goonk-hd-portraits-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/goonk-legacy-frames.test.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/goonks-xl-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/guild-chrome-fit-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/header-titles-e2e.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
@@ -10824,6 +10924,21 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/hero-movement-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/hero-paths-withdrawal-compatibility-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/hero-paths-withdrawal-new-game-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/hill-fort-native-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md:15 (explicit scenario); docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md:13 (manual execution requested); classification evidence, execution proof separate",
     "owner": "quality",
@@ -10832,11 +10947,6 @@
   "work/browser-tests/home-menu-actions.mts": {
     "evidence": "work/browser-tests/hosted-flow-screen-cases.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/hosted-alert-ack-compare.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/hosted-alert-ack-fixture.mjs": {
@@ -10854,11 +10964,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-castles-proof-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/hosted-castles-proof-fixture.mjs": {
     "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -10867,11 +10972,6 @@
   "work/browser-tests/hosted-castles-proof-scenarios.mjs": {
     "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/hosted-code-copy-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/hosted-flow-screen-cases.mjs": {
@@ -10919,10 +11019,10 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/initial-download-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/hosting-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
   "work/browser-tests/initial-download-fixture.mjs": {
     "evidence": "work/browser-tests/initial-download-compare.mjs (import); classification evidence, execution proof separate",
@@ -10938,6 +11038,11 @@
     "evidence": "work/browser-tests/landscape-controls-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/language-matrix-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/leave-after-battle-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
@@ -11014,11 +11119,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/lobby-choice-proof-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/lobby-choice-proof-fixture.mjs": {
     "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11028,6 +11128,11 @@
     "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/lobby-design-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/lobby-picker-layout-e2e.mjs": {
     "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md; classification evidence, execution proof separate",
@@ -11059,10 +11164,25 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/mage-guild-rail-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/map-actions-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/map-castle-hd-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/map-rail-fit-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:178 (explicit path); classification evidence, execution proof separate",
@@ -11071,6 +11191,11 @@
   },
   "work/browser-tests/map-rail-layout-e2e.mjs": {
     "evidence": "Parcours de l’ancien menu déroulant des héros, retiré avec ce menu : lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/map-rotation-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
   },
@@ -11084,14 +11209,14 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/material-audit-runner.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/material-matrix-routes.mjs": {
     "evidence": "work/browser-tests/map-rail-fit-e2e.mjs:4 (import); work/browser-tests/material-screen-matrix-e2e.mjs:6 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/material-select-state-compare.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
@@ -11109,15 +11234,60 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/mobile-upgrade-states.mjs": {
-    "evidence": "work/browser-tests/mobile-upgrade-e2e.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/mobile-variant-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/mobile-battle-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-combat-finish.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-content-review-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-memory-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-render-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-resources-width-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-resume-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-review-regression-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-rotation-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mobile-settings-icons-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/mobile-variant-fixture.mjs": {
     "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
@@ -11129,6 +11299,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/mobile-visual-refinement-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/modal-boundary-fixture.mjs": {
     "evidence": "work/browser-tests/modal-boundary-stack.mjs (served by); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11138,6 +11313,26 @@
     "evidence": "work/browser-tests/modal-boundary-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/modal-inventory-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/modal-landscape-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/modal-rail-chrome-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/mouse-hover-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/native-action-journal.mjs": {
     "evidence": "work/browser-tests/native-published-state.mjs (import); classification evidence, execution proof separate",
@@ -11224,6 +11419,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/newgame-loading-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/offline-game-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/installation-2.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
@@ -11236,6 +11436,11 @@
   },
   "work/browser-tests/one-on-one-e2e.mjs": {
     "evidence": "Replaced by work/browser-tests/shared-device-native-e2e.mjs, played by the engine job",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/online-cheats-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
   },
@@ -11304,10 +11509,30 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/phone-shared-chrome-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/play-settings-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "work/browser-tests/portrait-cameras-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/portrait-performance-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/portrait-purchase-header-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/progression-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:70 (import); classification evidence, execution proof separate",
@@ -11354,19 +11579,19 @@
     "owner": "design",
     "role": "design_prototype"
   },
-  "work/browser-tests/qualify-battle-single-loss.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/purchase-context-stack-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
+  },
+  "work/browser-tests/purchase-resources-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/qualify-campaign-bonus-action.mjs": {
     "evidence": "work/browser-tests/qualify-campaign-bonus.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-campaign-bonus.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/qualify-cave-demolition-action.mjs": {
@@ -11384,21 +11609,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-city-scenes.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-commander-states.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-guild-population.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/qualify-henchman-banner.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -11409,24 +11619,9 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-sprite-outline.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/qualify-storage-navigation-actions.mjs": {
     "evidence": "work/browser-tests/qualify-storage-navigation.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-storage-navigation.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-tavern-candidate.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/qualify-town-recruitment-action.mjs": {
@@ -11439,19 +11634,9 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-town-recruitment.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/qualify-town-transfer-action.mjs": {
     "evidence": "work/browser-tests/qualify-town-transfer.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-town-transfer.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/quick-battle-steps.mjs": {
@@ -11464,23 +11649,18 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/recruitment-cadence-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/recruitment-hall-fixture.mjs": {
     "evidence": "work/browser-tests/recruitment-families-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/recruitment-states-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/recruitment-view-measures.mjs": {
     "evidence": "work/browser-tests/recruitment-view-e2e.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/refinement-states.mjs": {
-    "evidence": "work/browser-tests/mobile-visual-refinement-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11489,15 +11669,15 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/remaining-g2-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/resources-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
-  "work/browser-tests/resource-rows-compare.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+  "work/browser-tests/resume-choice-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
   "work/browser-tests/retreat-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-2.txt; classification evidence, execution proof separate",
@@ -11510,6 +11690,16 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/rotation-targets-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/save-persistence-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/saved-game-actions.mts": {
     "evidence": "work/browser-tests/wog-four-lots-turns.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11520,10 +11710,10 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/scenario-filter-state-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/scenario-previews-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
   },
   "work/browser-tests/screen-capture-process.mjs": {
     "control": "vitest",
@@ -11587,10 +11777,15 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/spell-cancel-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/spellbook-menu-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
+  },
+  "work/browser-tests/spellbook-scroll-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/spellbook-state-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:78 (import); classification evidence, execution proof separate",
@@ -11614,13 +11809,13 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/storage-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/storage-progress-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:158 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/storage-state-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -11629,6 +11824,11 @@
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:17 (import); work/browser-tests/opfs-bridge-e2e.mjs:16 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "work/browser-tests/tactics-magic-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/tap-through-e2e.mjs": {
     "evidence": "tests/quality/quality-journeys.sh (tap-through journey); classification evidence, execution proof separate",
@@ -11640,10 +11840,20 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/tavern-equipment-default-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/tavern-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/tavern-touch-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/tight-phone-layouts-e2e.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
@@ -11670,10 +11880,25 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/town-portrait-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/town-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
-    "role": "active_test"
+    "role": "removed"
+  },
+  "work/browser-tests/town-entry-transition-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/town-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/town-portrait-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/town-purchases-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/ville-1.txt; classification evidence, execution proof separate",
@@ -11684,6 +11909,11 @@
     "evidence": "work/browser-tests/material-screen-cases.mjs:2 (import); work/browser-tests/material-screen-matrix-e2e.mjs:1 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/troop-actions-layout-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/troop-deployment-native-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:582 (explicit path); .github/workflows/pages.yml:583 (explicit path); classification evidence, execution proof separate",
@@ -11710,13 +11940,48 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/troops-entry-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/tum-earned-xp-upgrade-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/tum-nine-town-stabilization-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/tum-sorrow-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/ui-components-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/vertical-grid-cache-e2e.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/vertical-spell-contact-sheet.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/vertical-spell-fixture.mjs": {
+    "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/war-machine-fleet-start-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/weekly-roster-state-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

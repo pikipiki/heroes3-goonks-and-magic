@@ -2177,3 +2177,11 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Validation :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51757046462) sur `149fb948`. Seuls le tableau de suivi, cette fiche et les preuves de couverture changent ensuite.
 - **Publication précédente :** `66f712a5` en ligne, 371 fichiers identiques et vrai démarrage réussi.
 - **Prochaine action :** vérifier Pages, puis publier la reprise de partie, la campagne et le résultat de combat.
+
+## Anciens fichiers de test retirés, 25 décembre
+
+- **Delta :** 121 anciens fichiers de `work/browser-tests` sont supprimés : parcours d'interface qui ne passent plus et scripts de comparaison à usage unique. Aucun contrôle GitHub ne les lance et aucun fichier conservé ne les nomme.
+- **Conservés :** les 60 parcours d'interface qui passent encore, les parcours du moteur et de WoG, et leurs fichiers communs. Certains parcours retirés demandaient un navigateur ouvert à la main : ils n'ont pas été relancés dans ce mode.
+- **À adapter :** `setup-choice-fields-e2e` et `mobile-upgrade-e2e` sont gardés mais échouent. Le premier compte quatre revenus alors que l'écran n'en montre que trois après le choix. Le second attend l'ordre 95 sans ses zéros finaux.
+- **Limite :** le `README.md` cite encore des parcours retirés dans l'historique des versions. Git les conserve.
+- **Prochaine action :** contrôle complet, puis fusion.

@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "c015b0cae14fadee0507846b888f9b26651d4f82",
+  "sourceCommit": "cab35840720f87104f92c4a3c383241add7f28e4",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3402,
-    "comments": 1042,
-    "commentLines": 1246,
-    "fullCommentOnlyLines": 1225,
-    "mixedLines": 21,
+    "files": 3614,
+    "comments": 1004,
+    "commentLines": 1208,
+    "fullCommentOnlyLines": 1188,
+    "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1225
+    "narrativeCandidateLines": 1188
   },
   "areas": {
     "docs": {
@@ -35,28 +35,28 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 538,
+      "files": 873,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 975,
+      "files": 969,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 393,
+      "files": 394,
       "comments": 64,
       "fullCommentOnlyLines": 63,
       "narrativeCandidateLines": 63
     },
     "work/browser-tests": {
-      "files": 939,
-      "comments": 440,
-      "fullCommentOnlyLines": 469,
-      "narrativeCandidateLines": 469
+      "files": 821,
+      "comments": 402,
+      "fullCommentOnlyLines": 432,
+      "narrativeCandidateLines": 432
     }
   },
   "files": {
@@ -1312,10 +1312,6 @@
     "work/browser-tests/audit-native-animation.mjs": {
       "430aa677573dd90a70e3b7ad0e85fc563d183d5cace7f652970fcbf53483ce02": 1
     },
-    "work/browser-tests/background-resume-e2e.mjs": {
-      "78132ceb7edff6bf760c4e48a2daa080c1fbb416eac549ce6ff9f10ab714886f": 1,
-      "2e5f197ba3aac345ceb3553098cf3c824cda017cd2b04583bf5d3f9c08e01ea6": 1
-    },
     "work/browser-tests/bank185-actors-overlay.mjs": {
       "2c0d9ec05afc1ecc397bbdb634865fe74d9a5045ee9f603450cb9f8883e353b0": 1
     },
@@ -1333,9 +1329,6 @@
     },
     "work/browser-tests/battle-entry-memory-native-e2e.mjs": {
       "06ae0090db2b71269db4645d2b10b7e9cef338c7329660953f37ae4893409ec0": 1
-    },
-    "work/browser-tests/battle-loss-settings-e2e.mjs": {
-      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
     },
     "work/browser-tests/build-creature-icons.mjs": {
       "93d3e3cc5a3deec447a9b51072c59c8cae4c3d28baddfb59d62ba1b8ce6386ea": 1,
@@ -1394,12 +1387,6 @@
     "work/browser-tests/combat-stress-20-native-e2e.mjs": {
       "c4fcb423cede04d450e55191f675e41c98b58c73d246e853def0d79c93cec5f3": 1
     },
-    "work/browser-tests/combat-ui-scroll-e2e.mjs": {
-      "d3a4c9c9bc01c99142de39044c9fee7b6e5de4b7565076430d16e4232b5027ad": 1
-    },
-    "work/browser-tests/combat-view-regression-e2e.mjs": {
-      "a59bbcaa97d4f2a488dec60396dcd507c71757f0c53909d84292997a0a04c2fe": 1
-    },
     "work/browser-tests/combat168-cases.mjs": {
       "92b217243c736da5136f31ada5327974fe5e9f115f2c84c6d4e2a68f7833a1da": 1,
       "1bf9091334f11c6933acb1debc89d72ac05ba7d6165c4479107da1bc5b42331e": 1,
@@ -1426,9 +1413,6 @@
     },
     "work/browser-tests/construction-catalogue.mjs": {
       "5760234c33a6026bd9db0d32881d092c67ba94ba3aacaf901a16b2ed0edfd724": 1
-    },
-    "work/browser-tests/construction-purchase-header-e2e.mjs": {
-      "e7d3d1400d3958173b5ea180a2aed69458ddfc0a7e5eddb037837868ce972a81": 1
     },
     "work/browser-tests/duplicate-green-witness174-cases.mjs": {
       "8cbe0bee7fcca7317ea8cfda46437d71997734ee1779ab68f94e605d1378d18c": 1
@@ -1597,9 +1581,6 @@
     "work/browser-tests/eighth-town-save-overlay.mjs": {
       "60cb569d860fe46319a60ff6d2975e74aa3d95e9749894fad2e61cdf5a3b3d1e": 1
     },
-    "work/browser-tests/eighth-town-widget-e2e.mjs": {
-      "4d0bc45100c21c591f743b7cc2de7aba55936e1cda35adfb4b849260c81fc54e": 1
-    },
     "work/browser-tests/eighth-ward134-cases.mjs": {
       "9c26d5521cdcd47bb7965ac1e0507b56031b99be141c229862b3a995ab234048": 1
     },
@@ -1686,10 +1667,6 @@
     "work/browser-tests/game-components-boundaries.jsx": {
       "d1a9c39c3ebb4cd81fced810efb012a29562db51fe0655ddc7838e25a559d0ba": 1
     },
-    "work/browser-tests/game-components-e2e.mjs": {
-      "cec7b3842f12621f8304f392ad94afdcb296ad1097fc210220d62ae976ecd4a0": 1,
-      "d5e24caf5c7c5c1c58361f33d97bffb5f437402e6fad354b6a308d50a0526fd0": 1
-    },
     "work/browser-tests/goonk-animation-profiles.mjs": {
       "1fc89c287103453342afdda5eabf957cf94ce75855760484841a0e0dd0a1bada": 1,
       "08098cf9c0a0428dc89b0147ec4d375120c1e32c4e1cfc1aba7779949e28118a": 1,
@@ -1720,12 +1697,6 @@
     "work/browser-tests/leaf174-battle-layout.mjs": {
       "cbaa8c3bce159e40e8a29621ff04cd44551a8e9f36c15c022395f8dd262fa9de": 1
     },
-    "work/browser-tests/lobby-design-e2e.mjs": {
-      "0f119862a01b2c2b370c80711811d6898cf241283927aedf72e392de60798b1a": 1
-    },
-    "work/browser-tests/mage-guild-rail-e2e.mjs": {
-      "95861032849c8c60074f18142b0f06d12ee84207a0c9bae22f5fa39bfb6dfb28": 1
-    },
     "work/browser-tests/map-rotation-native-e2e.mjs": {
       "2f59650831fb9c11d4a9a3afde3be56759ffa47a2bad3efe644de3a24ff386e8": 1
     },
@@ -1744,15 +1715,8 @@
     "work/browser-tests/mobile-garrison-native-e2e.mjs": {
       "795fe88c5d4300836fb60ae060e9ba287fde0be8399415cd431ee8e872f2747f": 1
     },
-    "work/browser-tests/mobile-memory-e2e.mjs": {
-      "c1af3c73ea6278f52fa3a1293c81f32669920d62a75f07d136b949a05915e841": 1,
-      "f7783d8ac1466a2d4bc4f8298725978153a05b52a2bb71a8ca52bfbf9f5583d6": 1
-    },
     "work/browser-tests/mobile-refinement-native-e2e.mjs": {
       "4a7684825c4fe703ea5f61a2aea9211cb89661351493384e90150c13d8dcf3c0": 1
-    },
-    "work/browser-tests/mobile-review-regression-e2e.mjs": {
-      "a0db51f9a6696cd5c7f59571fb6c7e6d652b05fe85621cbd59886114b461efbc": 1
     },
     "work/browser-tests/mobile-review-spells-native-e2e.mjs": {
       "00f346bd52839c7defff2a42d70344bbd7e0e44f2062ead297d90fe1aa78de30": 1,
@@ -1763,20 +1727,11 @@
       "526f4b436dac9a64190d085ceba1e944d43844aa89bbe43e1639901b82bf9fde": 1,
       "84909ad16e9c6ec46810ce20e57208145b2f8af06d4d8e5b267dc39ea5ec4784": 1
     },
-    "work/browser-tests/mobile-rotation-e2e.mjs": {
-      "c2fb357c6e0d01825623eafc01f35dc4e8d40684927034d23a32f5eea5b1a50f": 1
-    },
     "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
       "a2dc4b07e4f74e2606b5446ab17685bea679f1d9848d6504d9b36663d1a339c7": 1,
       "080a18ca5b1f18a36ce0bc23f3d16851a874e7fb308bce0af73d89000361b54e": 1,
       "a438667ad1e827d1b3fb269e9ef6d9eb6b709303233a1d322d6e76c00bd5e0c9": 1,
       "e273eb69af2aedde91fd25761b99649e4d5127d079667fd7868b890da1699703": 1
-    },
-    "work/browser-tests/modal-inventory-e2e.mjs": {
-      "dd388ed809ed64d9685138dbb2f3a62be43b33f4b7d404a721701750f4a59115": 1,
-      "cfd2660fbbf31fbae2a6096f8a9a027e7450cd9253196ca07c079108f2a8cd33": 1,
-      "963e000de86e4d9d432447ce9ddc9f4587ece4991f4132f1a6aad6a33b87891b": 1,
-      "84e3347f413044b099103ea8e84322c6cff0a5a8238dbc783e41151df7386e59": 1
     },
     "work/browser-tests/native-battle-e2e.mjs": {
       "7292c659d92caa0cdfe8888107f1f2ca2c39f7212daecef502a0d920021f46c6": 1
@@ -1812,9 +1767,6 @@
     "work/browser-tests/online-scenarios-native-e2e.mjs": {
       "0b49babdee8d5d1dce6a4ce134adb367c43604dff46356208ccd4f373bb4aec6": 1
     },
-    "work/browser-tests/portrait-cameras-e2e.mjs": {
-      "3ce255d5841608e37cec16aa8c078621e3dbae41299ae7db360e1313c3768dc6": 1
-    },
     "work/browser-tests/primordial-clone-cases.mjs": {
       "bd3cf634b526b98637af77c5ba6a34fede8d949d246c926f3c3f264c4812b2db": 1
     },
@@ -1845,10 +1797,6 @@
     "work/browser-tests/primordial-whole-overlay.mjs": {
       "a82f2ed22306e4a0d0949318d000c9b07a0d7e1206614e86d676c6dec5e1fb33": 1
     },
-    "work/browser-tests/purchase-resources-e2e.mjs": {
-      "a80ac30eef56d2fe1fa9a2b8d4ab84f37cceaa114d9699ce5ebf52f56e1b62c3": 1,
-      "d20c4e61b5dbed3dbf6c145c01e5c84599fe7f7b7f1526556d5833a20a9c4ab5": 1
-    },
     "work/browser-tests/random-map-native-e2e.mjs": {
       "072b29d939f229ce8dd68b370b58849da0de5acf8d23f3fddf303582d362077e": 1,
       "3ba8e5b02ab5c0e3e922b1a78599d5c81ed7c7df636fada1211f867d3028cb07": 1,
@@ -1861,17 +1809,11 @@
     "work/browser-tests/resident-hero-native-e2e.mjs": {
       "e2efdb6e878af3c60c66e71b15d223024ad8c8d0f88a2499360c4c12ffb29b5b": 1
     },
-    "work/browser-tests/resume-choice-e2e.mjs": {
-      "b11505f4aee473fc5f75007d7c02e1f205788562ba2e0097b7e85013670ce6de": 1
-    },
     "work/browser-tests/retal355-controls.mjs": {
       "982eb5bbf69c20369c9efcf0faa4811a0e42f0a0eea3543c6d5189f5df8b57ac": 1
     },
     "work/browser-tests/reviewed-artifact-overlay.mjs": {
       "d41b38808f5e500bd697c155b2e311b4d0b69c1a2af98a296c7483389528adb5": 1
-    },
-    "work/browser-tests/rotation-targets-e2e.mjs": {
-      "38899b0cdee167984b9bfbe9b24c1b9a279909e6f406ea9c997129acfd043229": 1
     },
     "work/browser-tests/server.mjs": {
       "64a29d206661ef1f50b24dc5b2ce2ecab23189bdc1d4a3471550f20d8183af1b": 1
@@ -1902,27 +1844,8 @@
     "work/browser-tests/stock185-private-overlay.mjs": {
       "55ce3022e0ca3e81f92073a57ed93a1b3cc89050192b4266f9cbaf1d12d6198f": 1
     },
-    "work/browser-tests/storage-e2e.mjs": {
-      "65f9ef4160f69eea497c63847a83f9a46468574e688527d17f771ceeaa0283af": 1,
-      "4464662806821ac4a1cb5d9ff3b93d94f97e4306d4aea7dd4a761ac43d88af4d": 1,
-      "c1f5ee410d9b541ef6300c6acd9f478aca358fffe94127025cb026b218d3cb75": 1
-    },
-    "work/browser-tests/tactics-magic-e2e.mjs": {
-      "0227b2925be96f3e4a9d32395eb1c5c962401718a4a8e8c19ace848c56c6ec58": 1
-    },
-    "work/browser-tests/tavern-equipment-default-e2e.mjs": {
-      "bb6b018afeb600613ae4b02262b362dbb06c8c0540fd501c22b5ad3ee2bc275e": 1,
-      "5f0ac04e794f3d361926f993bf123ba5880f804cae9f103b9a8ad873749cfe91": 1
-    },
     "work/browser-tests/town-hd-native-e2e.mjs": {
       "24a35bb9f1cac662a977547260d697ae0d3ac8e214c034e25cf2f08a15b1fe93": 1
-    },
-    "work/browser-tests/town-layout-e2e.mjs": {
-      "316d1c5c635c4a14f48e6351d6c20f42158648026acffbca936a6d9386f32f4b": 1
-    },
-    "work/browser-tests/tum-earned-xp-upgrade-e2e.mjs": {
-      "20a27d5474bd320d1b7d9db5232e45c5614935e39a9707c1ae7b3606c75d1ac8": 1,
-      "e7cf2a6987293041df4bd304efe87b9745b47a042bb0f8adc6508b98f86d1a72": 1
     },
     "work/browser-tests/tum-fixture-preinit.mjs": {
       "6f1c55d7af107e2bc1b702d8a72febe1f24ee9738d89e6bf19198b4fa0e9edb4": 1
@@ -1937,10 +1860,6 @@
     "work/browser-tests/tum-native-guard-roster.mjs": {
       "b2a6f3b4a3f78d4e555b4cc69c08993d00ea3f0fc0430b0b766413d9c83d3afc": 1
     },
-    "work/browser-tests/tum-nine-town-stabilization-e2e.mjs": {
-      "20a27d5474bd320d1b7d9db5232e45c5614935e39a9707c1ae7b3606c75d1ac8": 1,
-      "e7cf2a6987293041df4bd304efe87b9745b47a042bb0f8adc6508b98f86d1a72": 1
-    },
     "work/browser-tests/tum-objects-e2e.mjs": {
       "f36d241d308a21a717dd15d5aa518ace12288004105d6651fb557f5eb3049266": 1,
       "c41bda006934d171b720be723da9452e983bafbf37d83cabfc9fcd3aec10db5e": 1,
@@ -1949,16 +1868,9 @@
     "work/browser-tests/tum-third-upgrade-cost-order.mjs": {
       "eeb79059d2f62abb744298f2836589f2d39c0033b4ff5a1f56b6693bbed5704a": 1
     },
-    "work/browser-tests/ui-components-e2e.mjs": {
-      "f9b19213f984a65ae616bbef8d0b4afe8e16c3c052bc699ed1119a0eddc6ac3f": 1
-    },
     "work/browser-tests/ui-native-controls-e2e.mjs": {
       "f5c808a0284beb15d93d5d5bfd164499b1a1e3ba19fe701b48c5a84a456bed83": 1,
       "4839a77f28cec644be3d75f8d9225ecb40ecf26c6dfa3d5dea8a60f60a3adb7e": 1
-    },
-    "work/browser-tests/vertical-spell-fixture.mjs": {
-      "5e707b05e8fcd0dae5895dd3d7a8c9857c85c5808301aed6e2953bcf761e5d49": 1,
-      "0bc9f149af7efb3eeecd96049c26a7078aef240e79567cbb10b16f87d45052fb": 1
     },
     "work/browser-tests/wog-admitted-campaigns-native-e2e.mjs": {
       "ee0db6fd3db11fb1c163f776bce5154fae3944c33c88c980ba69003ee691f496": 1
