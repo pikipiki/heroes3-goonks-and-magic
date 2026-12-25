@@ -8078,6 +8078,12 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/browser-facade.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/scope-reconcile-browser.test.mjs",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/browser-module-paths.mts": {
     "control": "vitest",
     "evidence": "tests/quality/scope-reconcile.mjs (import)",

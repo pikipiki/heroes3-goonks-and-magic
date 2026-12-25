@@ -83,3 +83,82 @@ describe('typed browser sources', () => {
       })
   })
 })
+
+describe('emitted browser facades', () => {
+  const source = 'src/browser/facade.mts'
+  const generated = 'generated/web/facade.mjs'
+  const sourceText = `import type { Options } from './options.mjs'
+    export type { Settings } from './settings.mjs'
+    export { run } from './run.mjs'
+    export * from './read.mjs'`
+  const outputText = `export { run } from './run.mjs'
+    export * from './read.mjs'`
+  const facade = { ...active, control: 'facade' }
+  const emitted = { ...active, control: 'emitted' }
+  const reproducible = {
+    role: 'generated_reproducible',
+    owner: 'ui',
+    evidence: source,
+  }
+  const candidate = {
+    root: '/checkout',
+    historical: {},
+    current: { [source]: facade, [generated]: reproducible },
+    tracked: [source, generated],
+    selected: [],
+    report: {},
+  }
+
+  function readBoth(path) {
+    return path === source ? sourceText : outputText
+  }
+
+  it('accepts a reproducible TypeScript facade with no executable statements', () => {
+    expect(
+      reconcileScope({ ...candidate, readModule: readBoth }),
+    ).toMatchObject({
+      ok: true,
+      otherProof: [{ path: source, control: 'facade' }],
+    })
+  })
+
+  it.each([
+    [source, ''],
+    [source, `export { } from './side-effect.mjs'`],
+    [source, `import { run } from './run.mjs'\n${sourceText}`],
+    [source, `${sourceText}\nrun()`],
+    [source, `export {`],
+    [generated, `${outputText}\nrun()`],
+    [generated, `import './side-effect.mjs'\n${outputText}`],
+    [generated, `import type { Options } from './options.mjs'\n${outputText}`],
+    [generated, `export type { Options } from './options.mjs'`],
+    [generated, `export type * from './options.mjs'`],
+  ])('refuses executable or invalid content in %s', (file, replacement) => {
+    const readModule = (path) => (path === file ? replacement : readBoth(path))
+
+    expect(reconcileScope({ ...candidate, readModule })).toMatchObject({
+      ok: false,
+      unservedSources: [source],
+    })
+  })
+
+  it('requires both ASTs, the canonical output and its reproducible classification', () => {
+    const withProof = { ...candidate, readModule: readBoth }
+
+    for (const result of [
+      reconcileScope(candidate),
+      reconcileScope({ ...withProof, tracked: [source] }),
+      reconcileScope({
+        ...withProof,
+        current: { [source]: facade, [generated]: active },
+      }),
+      reconcileScope({
+        ...withProof,
+        current: { [source]: emitted, [generated]: reproducible },
+      }),
+    ]) {
+      expect(result.ok).toBe(false)
+      expect(result.unservedSources).toEqual([source])
+    }
+  })
+})
