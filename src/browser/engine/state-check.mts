@@ -1,9 +1,12 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { lobbySchema } from './lobby-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
+import type { LobbyState } from './lobby-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
+import type { ZodMiniType } from './schema.mjs'
 
 interface Issue {
   readonly path: readonly PropertyKey[]
@@ -32,18 +35,26 @@ export function checkBattleState(state: unknown): void {
   reportIssues(safeParse(battleSchema, state).error?.issues)
 }
 
-export function readCampaignCatalogue(
+function readScreen<State>(
+  schema: ZodMiniType<State>,
   state: unknown,
-): CampaignCatalogueState | null {
-  const result = safeParse(campaignCatalogueSchema, state)
+): State | null {
+  const result = safeParse(schema, state)
   reportIssues(result.error?.issues)
 
   return result.data ?? null
 }
 
-export function readSavedGames(state: unknown): SavedGamesState | null {
-  const result = safeParse(savedGamesSchema, state)
-  reportIssues(result.error?.issues)
+export function readCampaignCatalogue(
+  state: unknown,
+): CampaignCatalogueState | null {
+  return readScreen(campaignCatalogueSchema, state)
+}
 
-  return result.data ?? null
+export function readSavedGames(state: unknown): SavedGamesState | null {
+  return readScreen(savedGamesSchema, state)
+}
+
+export function readLobby(state: unknown): LobbyState | null {
+  return readScreen(lobbySchema, state)
 }

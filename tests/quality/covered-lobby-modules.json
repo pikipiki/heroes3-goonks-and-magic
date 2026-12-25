@@ -30,12 +30,16 @@
   "web/lobby-choice-picker.mjs",
   "web/lobby-choice-source.mjs",
   "web/lobby-faction-cards.mjs",
+  "web/lobby-locks.mjs",
   "web/lobby-map-request.mjs",
+  "web/lobby-player-choices.mjs",
   "web/lobby-player-options.mjs",
   "web/online-lobby-panel.mjs",
   "web/online-lobby-state.mjs",
   "web/online-lobby-view.mjs",
   "web/online-room-markup.mjs",
   "web/online-scenario-list.mjs",
-  "web/scenario-filter-fields.mjs"
+  "web/random-map-draft.mjs",
+  "web/scenario-filter-fields.mjs",
+  "web/scenario-matching.mjs"
 ]

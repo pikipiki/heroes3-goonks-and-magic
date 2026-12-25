@@ -445,6 +445,7 @@
         "web/home-screen.mjs",
         "web/saved-games.mjs",
         "web/search-key.mjs",
+        "web/scenario-matching.mjs",
         "web/mobile.mjs",
         "web/screen-orders.mjs",
         "web/root-size.mjs",

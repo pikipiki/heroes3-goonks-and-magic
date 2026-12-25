@@ -23,11 +23,13 @@
   "src/hooks/useSource.ts",
   "src/hooks/useTranslation.ts",
   "src/i18n/messages.ts",
+  "src/i18n/wog-rules.ts",
   "src/main.tsx",
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.tsx",
   "src/pages/HomePage/HomePage.tsx",
   "src/pages/LaunchStatusPage/LaunchStatusPage.tsx",
   "src/pages/SavedGamesPage/SavedGamesPage.tsx",
   "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx",
+  "src/utils/lobbyView.ts",
   "src/utils/savedGamesView.ts"
 ]

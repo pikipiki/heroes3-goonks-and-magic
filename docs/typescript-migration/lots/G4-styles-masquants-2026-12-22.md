@@ -1875,3 +1875,13 @@ Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l�
 - **Vrai jeu :** sous Chromium et WebKit, ouvrir la liste vide, jouer, retrouver la sauvegarde, la choisir, la charger puis la supprimer. Aucune erreur.
 - **Validations locales :** Vitest complet, 46 stories, 983 tests Node, types et linter. Les parcours `lobby-picker-layout`, `setup-header-layout` et `menu-launch` passent dans les deux navigateurs.
 - **Reste à faire :** contrôle complet commun avec le menu d’accueil, puis le salon de départ.
+
+## Règles du salon de départ (25 décembre)
+
+Première étape du salon en React. Aucun changement à l’écran.
+
+- **État reçu :** `engine/lobby-schema.mts` décrit ce que le moteur envoie au salon.
+- **Règles pures :** filtres des cartes (`scenario-matching.mts`), choix par joueur (`lobby-player-choices.mts`), brouillon de carte aléatoire (`random-map-draft.mts`), commandes bloquées (`lobby-locks.mts`).
+- **Vue :** `src/utils/lobbyView.ts` calcule ce que l’écran affichera. Les textes des 92 options WoG sont dans `src/i18n/wog-rules.fr.json` et `wog-rules.en.json`.
+- **Déjà utilisé :** le panneau de filtres actuel partage les règles de `scenario-matching.mts`. La demande de carte aléatoire donne aussi la raison de son échec.
+- **Reste à faire :** composants du salon, puis montage de l’écran et retrait de l’ancien code.

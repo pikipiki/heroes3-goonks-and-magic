@@ -29,6 +29,8 @@ interface ListedFaction {
   readonly id: number
 }
 
+export type MapRequestFailure = 'launch' | 'preparation' | 'slow'
+
 export interface MapRequestState {
   readonly mode?: string
   readonly sessionState?: number
@@ -75,23 +77,25 @@ const isWhole = (value: number | undefined): value is number =>
 const translated = (english: string, french: string) =>
   getLanguage() === 'fr' ? french : english
 
-const preparationError = () =>
-  translated(
-    'Could not prepare the custom map. Try again.',
-    'Impossible de préparer la carte personnalisée. Réessaie.',
-  )
-
-const launchError = () =>
-  translated(
-    'The random map could not start. Check the game message, then retry.',
-    'La carte aléatoire n’a pas pu démarrer. Vérifie le message du jeu, puis réessaie.',
-  )
-
-const slowLaunchError = () =>
-  translated(
-    'Starting took too long. You can retry.',
-    'Le lancement prend trop de temps. Tu peux réessayer.',
-  )
+function failureText(failure: MapRequestFailure): string {
+  switch (failure) {
+    case 'preparation':
+      return translated(
+        'Could not prepare the custom map. Try again.',
+        'Impossible de préparer la carte personnalisée. Réessaie.',
+      )
+    case 'launch':
+      return translated(
+        'The random map could not start. Check the game message, then retry.',
+        'La carte aléatoire n’a pas pu démarrer. Vérifie le message du jeu, puis réessaie.',
+      )
+    case 'slow':
+      return translated(
+        'Starting took too long. You can retry.',
+        'Le lancement prend trop de temps. Tu peux réessayer.',
+      )
+  }
+}
 
 const hasStarted = ({ mode, sessionState, day, heroId }: MapRequestState) =>
   playingModes.has(mode) ||
@@ -120,7 +124,7 @@ const hasPreferences = (
 interface RequestStore<State> {
   request: MapRequest | null
   lastState: State | null
-  error: string
+  failure: MapRequestFailure | null
   limit?: TimedWait
 }
 
@@ -130,21 +134,24 @@ interface RequestContext<State extends MapRequestState> {
   readonly onChange: MapRequestOptions<State>['onChange']
 }
 
-function finish(store: RequestStore<unknown>, message = '') {
+function finish(
+  store: RequestStore<unknown>,
+  failure: MapRequestFailure | null = null,
+): void {
   store.limit?.cancel()
   store.request = null
-  store.error = message
+  store.failure = failure
 }
 
 function limitTo<State extends MapRequestState>(
   { store, onChange }: RequestContext<State>,
   duration: number,
-  message: () => string,
+  failure: MapRequestFailure,
 ) {
   const limit = startWait(duration)
   store.limit = limit
   void limit.finished.then(() => {
-    finish(store, message())
+    finish(store, failure)
     onChange(store.lastState)
   })
 }
@@ -217,7 +224,7 @@ function restoreRules(
 function observeStart(store: RequestStore<unknown>, state: MapRequestState) {
   if (hasStarted(state)) finish(store)
   else if (state.mode === 'dialog' && state.sessionState !== 5)
-    finish(store, launchError())
+    finish(store, 'launch')
 
   return false
 }
@@ -242,7 +249,7 @@ function start<State extends MapRequestState>(
 ) {
   request.phase = 'starting'
   context.store.limit?.cancel()
-  limitTo(context, startLimit, slowLaunchError)
+  limitTo(context, startLimit, 'slow')
   gameOrders.startGame(context.command)
 }
 
@@ -258,7 +265,7 @@ function observeRequest<State extends MapRequestState>(
   if (phase === 'starting') return observeStart(store, state)
 
   if (state.mode === 'dialog') {
-    finish(store, preparationError())
+    finish(store, 'preparation')
 
     return false
   }
@@ -294,7 +301,7 @@ export function createMapRequest<State extends MapRequestState>({
   const store: RequestStore<State> = {
     request: null,
     lastState: null,
-    error: '',
+    failure: null,
   }
   const context = { store, command, onChange }
 
@@ -315,9 +322,9 @@ export function createMapRequest<State extends MapRequestState>({
       reopening,
       phase: reopening ? 'closing' : 'configuring',
     }
-    store.error = ''
+    store.failure = null
     onChange()
-    limitTo(context, preparationLimit, preparationError)
+    limitTo(context, preparationLimit, 'preparation')
     if (reopening) windowOrders.cancel(command)
     else configure(store, command)
   }
@@ -333,7 +340,10 @@ export function createMapRequest<State extends MapRequestState>({
       return store.request?.phase === 'starting'
     },
     get error() {
-      return store.error
+      return store.failure ? failureText(store.failure) : ''
+    },
+    get failure() {
+      return store.failure
     },
   }
 }

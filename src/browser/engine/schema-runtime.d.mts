@@ -9,4 +9,5 @@ export {
   safeParse,
   string,
   type infer,
+  type ZodMiniType,
 } from 'zod/mini'

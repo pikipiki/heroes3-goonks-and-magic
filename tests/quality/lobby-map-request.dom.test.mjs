@@ -95,3 +95,17 @@ it('names an income that the engine adds to the usual choices', () => {
   show(137)
   expect(screen.getByRole('option', { name: '137 %' }).selected).toBe(true)
 })
+
+it('tells why the request stopped until the next one', () => {
+  const { request } = requestMap(lobbyState)
+
+  expect(request.failure).toBeNull()
+
+  request.observe({ mode: 'dialog' })
+
+  expect(request.failure).toBe('preparation')
+
+  request.generate(values)
+
+  expect(request.failure).toBeNull()
+})
