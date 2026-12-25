@@ -99,13 +99,23 @@ Avant chaque réunion :
 3. Rejouer sur un serveur libre les échecs obtenus sur une machine surchargée avant de les classer.
 4. Lancer un seul contrôle complet pour les lots réunis, puis publier. Ne retirer aucun test pour gagner du temps.
 
+### Passer un lot par des pull requests
+
+1. **Découper.** Viser 500 lignes de code par pull request, hors tests. L’ordre habituel est : composants, logique, écran, puis passage à React. Chaque branche part de la précédente.
+2. **Nommer.** Le titre commence par `[critique]` ou `[non critique]`. La description dit ce qui change, par quel fichier commencer et ce qui est prouvé.
+3. **Vérifier l’affichage.** Ouvrir l’onglet des fichiers sur GitHub. Seuls les fichiers supprimés ou produits par un outil peuvent être repliés.
+4. **Contrôler une seule fois.** Pousser la dernière branche de la pile sur `qualify/<nom>`. Ce contrôle vaut pour toutes les pull requests qu’elle contient.
+5. **Fusionner ensemble.** Après un contrôle vert, donner `main` comme base à chaque pull request, puis pousser la dernière branche sur `main`. GitHub les marque toutes comme fusionnées.
+6. **Limiter l’écart.** Le commit publié ne diffère du commit contrôlé que par le suivi, la fiche et les numéros de preuve de `pages.yml`.
+7. **Attendre la publication précédente.** Les comparaisons d’images prennent pour référence la dernière version en ligne.
+
 ## Essayer le jeu sur un iPhone simulé
 
 Playwright couvre Chromium et WebKit. L’iPhone simulé montre en plus l’encoche, les barres de Safari, la rotation et le vrai toucher. Il ne sert pas à refaire tous les tests.
 
 - **Où :** `.github/workflows/iphone-simulator.yml`, sur un Mac de GitHub, après une publication réussie. Il ne la retarde pas.
 - **Quoi :** `work/browser-tests/iphone-simulator.mjs`. Il pilote Safari avec `safaridriver`, sans script dans la page.
-- **État :** premier passage à qualifier le 24 décembre 2026. Tant qu’il n’est pas vert, faire l’essai à la main.
+- **État :** l’essai passe depuis le 24 décembre 2026. Il lance une partie, ouvre la ville et le menu, finit un tour et tourne l’écran. Il ne joue pas encore de combat.
 - **Sur le Mac du propriétaire :** aucun son. Servir une copie du jeu dont la sortie audio reste suspendue, vérifier le silence, puis éteindre le simulateur. Les boutons de volume ne suffisent pas.
 - **Limite :** un simulateur ne remplace pas un vrai iPhone pour la vitesse et la mémoire.
 

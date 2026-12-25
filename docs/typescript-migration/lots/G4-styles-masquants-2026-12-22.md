@@ -2066,3 +2066,8 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Contenu :** pull requests 28 à 36.
 - **Preuve :** [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51744152522) sur `61eaf0c2`, réussi du premier coup.
 - **Ensuite :** contrôler Pages, les fichiers servis et un vrai démarrage, puis lancer l’essai iPhone.
+
+## Documents de reprise, 25 décembre
+
+- **Contenu :** le tableau « État courant » décrit de nouveau le chantier réel. Le guide de coordination explique comment passer un lot par des pull requests.
+- **Code :** aucun changement.
