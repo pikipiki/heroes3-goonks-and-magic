@@ -1,106 +1,120 @@
-import type { renderLoanBank } from './market-loan-bank.mjs'
-import type { MarketDeal, MarketQuote } from './market-total.mjs'
-import { required } from './required-value.mjs'
 import { resourceDescriptors } from './resources.mjs'
+import type { MarketState } from './engine/market-schema.mjs'
+import type { TradeOffer } from './engine/town-orders.mjs'
 
-export type LoanMarket = Parameters<typeof renderLoanBank>[1]
+export type MarketStatus = '' | 'success' | 'timeout' | 'waiting'
 
-export interface MarketState {
-  readonly mode?: string
-  readonly turn?: boolean
-  readonly resources?: unknown
-  readonly resourceTypes?: unknown
-  readonly marketQuotes?: readonly MarketQuote[]
-  readonly loanBank?: LoanMarket['loanBank'] | null
+export interface MarketDraft {
+  readonly give: number | null
+  readonly receive: number | null
+  readonly lots: number
+  readonly typed: string | null
+  readonly status: MarketStatus
 }
 
-export interface Draft {
-  give: number | null
-  receive: number | null
-  lots: number
-  status: MarketDeal['status']
-  pending: ExpectedStock | null
+export interface MarketTerms {
+  readonly price: number
+  readonly amount: number
+  readonly max: number
 }
 
-interface ExpectedStock {
+export interface ExpectedStock {
   readonly give: number
   readonly receive: number
   readonly source: number
   readonly target: number
 }
 
-export interface Market {
-  readonly draft: Draft
-  state: MarketState
-  classic: boolean
+export interface MarketTrade {
+  readonly offer: TradeOffer
+  readonly expected: ExpectedStock
 }
 
-const largestAmount = 2147483647
-export const untouched: Draft = {
+const LARGEST_AMOUNT = 2147483647
+
+export const EMPTY_DRAFT: MarketDraft = {
   give: null,
   receive: null,
   lots: 1,
+  typed: null,
   status: '',
-  pending: null,
 }
 
-export const rowsOf = ({ resources, resourceTypes }: MarketState) =>
-  resourceDescriptors(resources, resourceTypes)
+function stockOf(
+  { resources, resourceTypes }: MarketState,
+  resourceId: number,
+): number {
+  const rows = resourceDescriptors(resources, resourceTypes)
 
-const stockOf = (state: MarketState, resourceId: number | null) =>
-  rowsOf(state).find((resource) => resource.id === resourceId)?.value
+  return rows.find((entry) => entry.id === resourceId)?.value ?? 0
+}
 
-export function termsOf(state: MarketState, { give, receive }: Draft) {
-  const quote = state.marketQuotes?.find(
+export function termsOf(
+  market: MarketState,
+  { give, receive }: MarketDraft,
+): MarketTerms | null {
+  const quote = market.marketQuotes.find(
     ([given, received]) => given === give && received === receive,
   )
-  const stock = stockOf(state, give)
-  if (!quote || stock === undefined) return { quote, max: 0 }
 
-  const [, , price, amount] = quote
-  const largestTrade = Math.floor(largestAmount / Math.max(price, amount))
+  if (!quote) {
+    return null
+  }
 
-  return { quote, max: Math.min(Math.floor(stock / price), largestTrade) }
+  const [given, , price, amount] = quote
+  const affordable = Math.floor(stockOf(market, given) / price)
+  const largestTrade = Math.floor(LARGEST_AMOUNT / Math.max(price, amount))
+
+  return { price, amount, max: Math.min(affordable, largestTrade) }
 }
 
-export const isSettled = (state: MarketState, expected: ExpectedStock) =>
-  stockOf(state, expected.give) === expected.source &&
-  stockOf(state, expected.receive) === expected.target
+export function isLotCount(typed: string, limit: number): boolean {
+  const lots = Number(typed)
 
-export function expectedStock(
-  state: MarketState,
-  [give, receive, price, amount]: MarketQuote,
-  lots: number,
-): ExpectedStock {
-  const paid = required(stockOf(state, give), 'traded resource')
-  const received = required(stockOf(state, receive), 'traded resource')
+  return Number.isInteger(lots) && lots >= 1 && lots <= limit
+}
+
+export function withValidLots(
+  market: MarketState,
+  draft: MarketDraft,
+): MarketDraft {
+  const limit = termsOf(market, draft)?.max ?? 0
+
+  return { ...draft, lots: Math.max(1, Math.min(limit, draft.lots)) }
+}
+
+export function tradeOf(
+  market: MarketState,
+  draft: MarketDraft,
+): MarketTrade | null {
+  const { give, receive, lots, status } = draft
+  const terms = termsOf(market, draft)
+  const isReady = market.turn && status !== 'waiting'
+
+  if (give === null || receive === null || !terms || !isReady) {
+    return null
+  }
+
+  const { price, amount } = terms
+
+  if (lots > terms.max) {
+    return null
+  }
 
   return {
-    ...{ give, receive },
-    source: paid - lots * price,
-    target: received + lots * amount,
+    offer: { give, receive, lots, price, amount },
+    expected: {
+      give,
+      receive,
+      source: stockOf(market, give) - lots * price,
+      target: stockOf(market, receive) + lots * amount,
+    },
   }
 }
 
-export const contentKey = (state: MarketState) =>
-  JSON.stringify([
-    state.resources,
-    state.resourceTypes,
-    state.turn,
-    state.marketQuotes,
-    state.loanBank,
-  ])
-
-export function dealOf({ state, draft }: Market): MarketDeal {
-  const { quote, max } = termsOf(state, draft)
-  if (max) draft.lots = Math.min(max, Math.max(1, draft.lots))
-
-  const { give, receive, lots, status, pending } = draft
-
-  return {
-    ...{ rows: rowsOf(state), give, receive, quote, max, lots, status },
-    pending: pending !== null,
-    turn: Boolean(state.turn),
-    bank: Boolean(state.loanBank),
-  }
+export function isSettled(
+  market: MarketState,
+  { give, receive, source, target }: ExpectedStock,
+): boolean {
+  return stockOf(market, give) === source && stockOf(market, receive) === target
 }

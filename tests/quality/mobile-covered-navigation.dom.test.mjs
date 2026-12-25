@@ -7,6 +7,7 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { marketFrame } from './market-fixtures.mts'
 
 let environment
 const screen = within(document.body)
@@ -37,7 +38,7 @@ it.each([
   async (language, classicView, mobileView) => {
     localeSession.language = language
     sendState({ mode: 'map', turn: true }, environment)
-    sendState({ mode: 'market', turn: true }, environment)
+    sendState(marketFrame(), environment)
 
     expect(labels()).toEqual([])
 

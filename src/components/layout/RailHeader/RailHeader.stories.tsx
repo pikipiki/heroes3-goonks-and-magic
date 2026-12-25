@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test'
+import { Button } from '../../../ui/components.mjs'
 import { RailHeader } from './RailHeader'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -29,3 +30,14 @@ const closeScreen: Story['play'] = async ({
 }
 
 export const Titre: Story = { play: closeScreen }
+
+const findAction: Story['play'] = async ({ canvas }) => {
+  await expect(
+    canvas.getByRole('button', { name: 'Banque de prêts' }),
+  ).toBeVisible()
+}
+
+export const AvecAction: Story = {
+  args: { action: <Button type="button">Banque de prêts</Button> },
+  play: findAction,
+}

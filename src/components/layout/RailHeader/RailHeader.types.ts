@@ -5,6 +5,7 @@ export interface RailHeaderProps {
   readonly title: string
   readonly titleId: string
   readonly picture?: ReactNode
+  readonly action?: ReactNode
   readonly closeLabel: string
   readonly closeDisabled?: boolean
   readonly children?: ReactNode

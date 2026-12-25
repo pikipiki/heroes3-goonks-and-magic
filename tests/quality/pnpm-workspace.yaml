@@ -6,5 +6,3 @@ overrides:
   "@joshwooding/vite-plugin-react-docgen-typescript>glob": "15.0.5"
   "eslint@10.16.0>minimatch": "11.0.10"
   "@eslint/config-array@0.23.7>minimatch": "11.0.10"
-allowBuilds:
-  esbuild: set this to true or false

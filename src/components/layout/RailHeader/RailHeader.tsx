@@ -7,6 +7,7 @@ export function RailHeader({
   title,
   titleId,
   picture,
+  action,
   closeLabel,
   closeDisabled = false,
   children,
@@ -33,6 +34,7 @@ export function RailHeader({
       >
         ✕
       </IconButton>
+      {action}
     </Toolbar>
   )
 }

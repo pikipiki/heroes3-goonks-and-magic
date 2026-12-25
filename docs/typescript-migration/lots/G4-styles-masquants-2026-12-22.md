@@ -2101,6 +2101,29 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Partie 4 :** 94 fichiers, de `quality-cli-fixtures.test.mjs` à `src-ui-runtime-detached-slider.dom.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 5 :** 91 fichiers, de `src-ui-runtime-dialog-slots.dom.test.mjs` à `writing-rules.test.mjs`. Seules des lignes vides sont ajoutées.
 
+## Composants du marché (25 décembre)
+
+Première étape du marché en React. Rien de nouveau n’est encore monté à l’écran.
+
+- **Composants :** le choix d’une ressource, le total, le nombre de lots et le formulaire de prêt, dans `src/components/market`, avec leurs types, leurs stories et leurs tests.
+- **Noms des ressources :** le nom lu par un lecteur d’écran contient maintenant la quantité affichée. La quantité exacte reste dans l’infobulle.
+- **En-tête commun :** `RailHeader` accepte une classe et une commande supplémentaire.
+- **Reste à faire :** l’état, les règles et le montage de l’écran.
+
+## Marché et banque de prêts en React (25 décembre)
+
+Dernière étape : le marché, l’échange de ressources et la banque de prêts passent en entier en React TypeScript et MUI. Quatre modules en texte HTML disparaissent : `market-view`, `market-loan-bank`, `market-labels` et `market-total`.
+
+- **Montage :** `marketplace.mts` suit le moteur et ouvre `MarketPage`. `market-actions.mts` porte les choix et l’échange en attente. `market-exchange.mts` ne contient plus que les règles. Les ordres envoyés au moteur sont les mêmes.
+- **État vérifié :** `engine/market-schema.mts` décrit ce que l’écran lit. Un état inattendu garde le dernier marché connu.
+- **« Sans réponse » corrigé :** l’attente commençait après l’envoi de l’ordre. Une réponse reçue pendant l’envoi était ensuite remplacée par « Impossible de confirmer ». L’attente commence maintenant avant l’envoi, et un test le couvre.
+- **Fond sombre corrigé :** au retour de la banque, le fond de la fenêtre restait affiché sur le marché.
+- **Rendu :** 508 images comparées, sous Chromium et WebKit, dans six tailles et deux langues. La seule différence voulue est ce retour de la banque (28 images). 14 autres images viennent de trois captures instables : survol après un toucher, champ ramené à l’écran, liste ouverte pendant un défilement forcé, toutes sous WebKit. L’ancienne version comparée à elle-même varie sur les trois mêmes captures.
+- **Validations locales :** Vitest, 100 % de couverture des fichiers du marché, stories sous les deux navigateurs, 983 tests Node, types et linter. Dans le vrai jeu sous Chromium : échange, prêt et remboursement.
+- **WebKit dans le vrai jeu, non prouvé ici :** sur ce Mac, `town-purchases-native-e2e` s’arrête dans la liste des scénarios, avant le marché. L’ancienne version s’y arrête aussi. La CI doit le confirmer.
+- **Parcours déjà en échec avant ce lot :** `phone-shared-chrome-e2e` et `purchase-resources-e2e` s’arrêtent à la guilde des mages, et `modal-inventory-e2e` expire. Les données du marché de `phone-shared-chrome-e2e` restent à compléter.
+- **Limite connue :** si le moteur refuse un échange sans le dire, ou répond après quatre secondes, l’écran affiche encore « Impossible de confirmer ».
+
 ## Délai maximal des stories, 25 décembre
 
 - **Cause :** la première publication des guildes s’est arrêtée sur une story de `ChoicePicker`. Sous WebKit chargé, la fenêtre a mis plus d’une seconde à apparaître.
@@ -2123,3 +2146,8 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Relecture :** code, schémas comparés au C++ et parcours relus en entier. Les achats de la forge ne retirent l’or qu’une fois.
 - **Rangement :** le type `Wording` est dans `gameText.types.ts`, car les trois écrans l’utilisent.
 - **À simplifier plus tard :** `ScreenHeader`, `DialogHeader`, `PanelHeader` et `RailHeader` se ressemblent. Les réunir demande de comparer les écrans qui les utilisent.
+
+## Réunion du marché avec les écrans de ville, 25 décembre
+
+- **Relecture :** code, schéma comparé au C++, stories et parcours. Une valeur calculée mais jamais lue est retirée.
+- **En-tête commun :** `RailHeader` réunit les options de la forge et du marché.

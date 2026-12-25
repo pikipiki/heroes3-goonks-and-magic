@@ -13,5 +13,6 @@ export {
   record,
   safeParse,
   string,
+  tuple,
   type infer,
 } from 'zod/mini'

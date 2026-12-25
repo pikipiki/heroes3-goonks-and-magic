@@ -6742,7 +6742,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 17
+      "count": 14
     }
   },
   "work/browser-tests/progression-screen-cases.mjs": {
@@ -9877,11 +9877,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 3
-    }
-  },
-  "work/browser-tests/wog-loan-bank-cases.mjs": {
-    "playwright/no-raw-locators": {
-      "count": 5
     }
   },
   "work/browser-tests/wog-machine-fleets-cases.mjs": {
