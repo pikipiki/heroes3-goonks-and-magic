@@ -3075,7 +3075,10 @@
       "code": [
         "web/cave-builder.mjs",
         "web/cave-builder-page.mjs",
-        "web/cave-builder-offers.mjs"
+        "web/cave-builder-offers.mjs",
+        "web/cave-builder-session.mjs",
+        "web/cave-builder-intact-offers.mjs",
+        "web/cave-builder-ruin-offers.mjs"
       ],
       "success": {
         "proof": [
