@@ -1927,3 +1927,11 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Résultat du [contrôle 51722838842](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51722838842) :** deux échecs, tous deux dans les essais.
 - **Mesure de couverture :** la correction Storybook est passée dans `.storybook/main.mjs`, déjà noté plus haut.
 - **Parcours `bounded-concealment` :** il cherchait les listes cachées de l’ancien salon, supprimées avec le passage à React. Il vérifie maintenant qu’aucune liste cachée n’existe, puis que la difficulté, le château et le nombre de joueurs choisis s’affichent. Réussi dans Chromium et WebKit, en français et en anglais.
+
+## Publication du salon de départ, 25 décembre, 6 h 35
+
+- **Contrôle complet :** [51727521015](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51727521015), 41 parties réussies sur `4f026e95`. Aucune comparaison d’images ne change.
+- **Contenu :** pull requests 16 à 22. Le salon en HTML est supprimé.
+- **Écart avec la version contrôlée :** seulement les numéros de preuve de `pages.yml`, le point d’entrée et cette fiche.
+- **Essai iPhone de la publication précédente :** réussi au deuxième essai. Au premier, l’appui n’avait sans doute pas atteint la page.
+- **Suite :** moteur 0.4.336 (pull request 23), puis menu du jeu et guildes en React.
