@@ -7498,6 +7498,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/ThievesGuildPage/ThievesGuildPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
