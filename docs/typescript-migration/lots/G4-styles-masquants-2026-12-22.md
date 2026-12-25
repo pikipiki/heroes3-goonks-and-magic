@@ -1880,3 +1880,22 @@ Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l�
 - **Essai iPhone 51706881298 :** le pilote Appium fermait la session après 60 s sans commande, juste après le deuxième jour. Délai porté à 600 s (`newCommandTimeout`).
 - **Contrôle complet 51713367209 :** vert sur `ac124d29`. Une seule relance, le générateur de cartes aléatoires du serveur natif, resté bloqué une fois sans lien avec ces écrans. Sa cause reste à trouver.
 - **Publication :** pull requests 14 et 15 ensemble. Les preuves de couverture de `pages.yml` viennent de ce contrôle. Reste à vérifier : Pages, fichiers servis, vrai démarrage et essai iPhone.
+
+## Moteur 0.4.336, cartes aléatoires et sauvegarde automatique, 25 décembre, 5 h 50
+
+**Générateur de cartes aléatoires bloqué**
+
+- **Constat :** un contrôle est resté bloqué plus de neuf minutes pendant la création de cartes aléatoires. Chez un joueur, la création d’une carte pouvait donc ne jamais finir.
+- **Reproduction :** serveur natif, modèle `4SM0g`, un blocage en 16 070 cartes. Les piles montrent un seul fil actif, qui attend dans `CMapGenerator::fillZones`. Tous les autres sont au repos.
+- **Cause :** une étape qui échoue avec une autre erreur que `rmgException` annule tout le groupe de tâches. Les étapes suivantes ne démarrent plus, et la boucle attend sans fin qu’elles se terminent.
+- **Correction :** la boucle s’arrête quand le groupe est annulé. L’erreur devient une `rmgException`, et le générateur recommence la carte avec un autre tirage, comme pour un château impossible à placer. L’étape en cause est écrite dans le journal du moteur.
+- **Preuve :** une erreur provoquée exprès dans une étape bloque l’ancien générateur dès la deuxième carte. Le nouveau recommence le tirage 26 fois et crée ses 20 cartes. Sans erreur provoquée, il a créé plus de 32 000 cartes `4SM0g` sans blocage.
+- **Reste :** l’étape qui échoue dans le cas réel n’est pas encore connue. Le journal du moteur la nommera.
+
+**Sauvegarde automatique pendant un combat rapide**
+
+- **Constat :** le jeu demandait parfois une sauvegarde pendant qu’un combat rapide se jouait. Le serveur la refusait avec un message d’erreur.
+- **Correction :** `CPlayerInterface::quickCombatOngoing` dit si un combat rapide est en cours. La sauvegarde automatique attend alors la fin du combat.
+- **Limite :** il reste un court instant entre l’arrivée du héros et le début du combat.
+
+**Outillage :** `random-map-towns-e2e.mjs` s’arrête après cinq minutes par série et dit combien de cartes ont été créées.

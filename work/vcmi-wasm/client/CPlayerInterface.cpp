@@ -1945,6 +1945,11 @@ void CPlayerInterface::proposeQuickLoadingGame()
 	GAME->interface()->showYesNoDialog(LIBRARY->generaltexth->translate("vcmi.adventureMap.confirmQuickLoadGame"), onYes, nullptr);
 }
 
+bool CPlayerInterface::quickCombatOngoing() const
+{
+	return isAutoFightOn && !battleInt;
+}
+
 bool CPlayerInterface::capturedAllEvents()
 {
 	if(movementController->isHeroMoving())
@@ -1954,9 +1959,8 @@ bool CPlayerInterface::capturedAllEvents()
 	}
 
 	bool needToLockAdventureMap = adventureInt && adventureInt->isActive() && GAME->map().hasOngoingAnimations();
-	bool quickCombatOngoing = isAutoFightOn && !battleInt;
 
-	if (ignoreEvents || needToLockAdventureMap || quickCombatOngoing )
+	if (ignoreEvents || needToLockAdventureMap || quickCombatOngoing())
 	{
 		ENGINE->input().ignoreEventsUntilInput();
 		return true;

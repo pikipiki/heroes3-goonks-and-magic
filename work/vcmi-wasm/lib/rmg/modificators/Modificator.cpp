@@ -90,6 +90,11 @@ void Modificator::run()
 		{
 			logGlobal->error("Modificator %s, exception: %s", getName(), e.what());
 		}
+		catch(const std::exception & e)
+		{
+			logGlobal->error("Modificator %s stopped the map draw: %s", getName(), e.what());
+			throw;
+		}
 #ifdef RMG_DUMP
 		dump();
 #endif

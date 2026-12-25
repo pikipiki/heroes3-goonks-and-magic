@@ -56,8 +56,9 @@
     ]
   },
   "scripts/prepare-web.mjs": {
-    "current": "6a05a4c93efeb37452fee402d7fa5b9ce08f11545faee8b4cc9928c421d7ec0b",
+    "current": "117ebd4cfa4bb2eb3748d48936ecca7770984116ea926a13acec80a4aad12ff7",
     "previous": [
+      "6a05a4c93efeb37452fee402d7fa5b9ce08f11545faee8b4cc9928c421d7ec0b",
       "1d6de0c674714e8a434d66e4f20a65c95ec247bdfe933a24114b8e959a71991a",
       "7c5f539abbe3d73ee5bec4c08f7a12c5c85978e623ca91634f8b15a97f0bec08",
       "cf729f60fd3109313505f06f93c8e5811f5885672d7dd33be0e48ee5f2d2bdcd",
@@ -468,14 +469,16 @@
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {
-    "current": "539105f3629139cdb5f53e19ccf7df12c9318e656c9a99481aa2f7cdcf81c1b8",
+    "current": "3445c5e2d5a8c2f0b63e86b3af4dae737bd54b2129b78138dce6a8616d8db2d1",
     "previous": [
+      "539105f3629139cdb5f53e19ccf7df12c9318e656c9a99481aa2f7cdcf81c1b8",
       "393681e0a88fc9f53aed038cfd0941453020f2a44c01937acefd62556359b09d"
     ]
   },
   "work/vcmi-wasm/client/MobileBridge.cpp": {
-    "current": "718dd3e34aba9fd0ac782a0a63db57c2d4425f3cd09ef8d068b0ecb7af32d045",
+    "current": "81ea9e6bd825586cebd0fe32a64348e05638611923d75fc496afaf8f427ad926",
     "previous": [
+      "718dd3e34aba9fd0ac782a0a63db57c2d4425f3cd09ef8d068b0ecb7af32d045",
       "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
       "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
       "2275aa4c948bcfe6b643df008ddb3dd12eaa5ad28f97f2866d5ce886a41e458b",
