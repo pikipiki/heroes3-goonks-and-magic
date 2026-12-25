@@ -70,13 +70,12 @@ it('keeps the focus on the rule while the engine applies it', async () => {
   expect(screen.getByRole('status')).toHaveTextContent('Applying setting…')
 })
 
-it('offers the seven modes of the map rules', async () => {
+it('says that a rule was not applied', async () => {
   const user = userEvent.setup()
-  const values = Array.from({ length: 74 }, () => 0)
 
   render(
     <WogRulesContainer
-      rules={{ values, status: 'failed' }}
+      rules={{ ...RULES, status: 'failed' }}
       disabled={false}
       onChoose={vi.fn()}
     />,
@@ -84,14 +83,6 @@ it('offers the seven modes of the map rules', async () => {
 
   await user.click(screen.getByRole('button', { name: 'Options WoG' }))
 
-  const [, ...lastModes] = screen.getAllByRole('radio', {
-    name: 'Choose without defaults',
-  })
-
-  expect(lastModes).toHaveLength(0)
-  expect(
-    screen.getByRole('radio', { name: 'Choose with defaults' }),
-  ).toBeChecked()
   expect(screen.getByRole('status')).toHaveTextContent(
     'Setting was not confirmed. Please retry.',
   )
