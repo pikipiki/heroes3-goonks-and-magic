@@ -24,11 +24,15 @@ it('removes closed town selection content and restores focus on repeated opens',
   vi.useFakeTimers()
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
+
   const root = mobileShell()
+
   sendState(sampleMapState, environment)
+
   const actions = battlePlayer()
   const player = playerControls(root)
   const command = environment.runtime._vcmiMobileCommand
+
   command.mockClear()
 
   for (const towns of [
@@ -37,13 +41,18 @@ it('removes closed town selection content and restores focus on repeated opens',
   ]) {
     sendState({ ...sampleMapState, towns }, environment)
     await actions.pressMore(/^(?:Villes|Towns)$/u)
+
     expect(root.dataset.sheet).toBe('towns')
+
     const names = new RegExp(towns.map(({ name }) => name).join('|'), 'u')
     const rows = screen.getAllByRole('button', { name: names })
+
     expect(rows.map((row) => row.textContent)).toEqual(
       towns.map(({ name }) => name),
     )
+
     await player.press(/^(?:Fermer|Close)/u)
+
     expect(root.dataset.sheet).toBeUndefined()
     expect(rows.every((row) => !row.isConnected)).toBe(true)
     expect(screen.queryAllByRole('button', { name: names })).toEqual([])
@@ -51,5 +60,6 @@ it('removes closed town selection content and restores focus on repeated opens',
       actions.button(/^(?:Autres actions|More actions)$/u),
     )
   }
+
   expect(command).not.toHaveBeenCalled()
 })

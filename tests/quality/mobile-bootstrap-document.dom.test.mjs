@@ -20,30 +20,42 @@ afterEach(() => {
 it('mounts after the document is ready even without the optional town backdrop', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv()
+
   const { promise: assetsReady, resolve: finishLoading } =
     Promise.withResolvers()
+
   vi.stubGlobal('goonkAssetsReady', assetsReady)
   vi.stubGlobal('goonkAssetURLs', undefined)
+
   const readiness = vi.spyOn(document, 'readyState', 'get')
+
   readiness.mockReturnValue('loading')
+
   const mounted = vi.fn()
+
   window.addEventListener('goonk-mobile-mounted', mounted, { once: true })
 
   await import('../../web/mobile.mjs')
+
   expect(screen.queryByRole('region')).toBeNull()
   expect(mounted).not.toHaveBeenCalled()
   expect(environment.runtime._vcmiMobileEnable).not.toHaveBeenCalled()
 
   readiness.mockReturnValue('interactive')
   announceDocumentReady()
+
   const action = (name) => within(mobileShell()).queryByRole('button', { name })
+
   const start = action('Nouvelle aventure')
+
   expect(mounted).toHaveBeenCalledOnce()
   expect(start.disabled).toBe(false)
 
   finishLoading()
   await assetsReady
+
   const menu = start.closest('.mobile-menu')
+
   expect(menu.style.getPropertyValue('--welcome-image')).toBe('')
   expect(action('Charger une partie').disabled).toBe(false)
 })

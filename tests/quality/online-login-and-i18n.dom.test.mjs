@@ -27,13 +27,19 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
       listeners[type] = handler
     },
   }
+
   guardOnlineNameKeyboard(fakeWindow)
 
   const deploy = document.createElement('section')
+
   deploy.className = 'troop-deployment-page'
+
   const backBtn = document.createElement('button')
+
   backBtn.dataset.deployBack = ''
+
   const backClicks = []
+
   backBtn.addEventListener('click', () => backClicks.push('back'))
   deploy.append(backBtn)
   document.body.append(deploy)
@@ -44,7 +50,9 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
     preventDefault: vi.fn(),
     stopImmediatePropagation: vi.fn(),
   }
+
   listeners.keydown(escDown)
+
   expect(escDown.stopImmediatePropagation).toHaveBeenCalledTimes(1)
   expect(backClicks).toEqual(['back'])
 
@@ -54,7 +62,9 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
     preventDefault: vi.fn(),
     stopImmediatePropagation: vi.fn(),
   }
+
   listeners.keyup(escUp)
+
   expect(backClicks).toEqual(['back'])
 
   const letterDown = {
@@ -63,13 +73,19 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
     preventDefault: vi.fn(),
     stopImmediatePropagation: vi.fn(),
   }
+
   listeners.keydown(letterDown)
+
   expect(letterDown.preventDefault).not.toHaveBeenCalled()
 
   deploy.hidden = true
+
   const login = document.createElement('section')
+
   login.className = 'online-login'
+
   const input = document.createElement('input')
+
   input.dataset.onlineName = ''
   login.append(input)
   document.body.append(login)
@@ -80,16 +96,21 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
     key: 'a',
     stopImmediatePropagation: vi.fn(),
   }
+
   listeners.keydown(focusedEvt)
+
   expect(focusedEvt.stopImmediatePropagation).toHaveBeenCalledTimes(1)
 
   input.blur()
+
   const idleEvt = {
     type: 'keydown',
     key: 'a',
     stopImmediatePropagation: vi.fn(),
   }
+
   listeners.keydown(idleEvt)
+
   expect(idleEvt.stopImmediatePropagation).not.toHaveBeenCalled()
 })
 
@@ -98,12 +119,15 @@ it.each(['Enter', ' '])(
   async (key) => {
     const listeners = {}
     const announced = vi.fn()
+
     vi.resetModules()
     vi.doMock('../../web/mobile-press.mjs', async (load) => ({
       ...(await load()),
       notifyProtectedKeyboardActivation: announced,
     }))
+
     const login = await import('../../web/online-login.mjs')
+
     vi.doUnmock('../../web/mobile-press.mjs')
     login.guardOnlineNameKeyboard({
       document,
@@ -111,23 +135,32 @@ it.each(['Enter', ' '])(
         listeners[type] = handler
       },
     })
+
     const app = document.createElement('main')
+
     app.id = 'mobile-app'
     app.innerHTML =
       '<div class="hero-army-dock-tools"><button>Armée</button></div>'
     document.body.append(app)
+
     const button = screen.getByRole('button', { name: 'Armée' })
+
     button.focus()
+
     const received = {
       key,
       target: button,
       preventDefault: vi.fn(),
       stopImmediatePropagation: vi.fn(),
     }
+
     listeners.keydown({ ...received, type: 'keydown' })
+
     expect(announced.mock.calls.map(([root]) => root)).toEqual([app])
+
     announced.mockClear()
     listeners.keyup({ ...received, type: 'keyup' })
+
     expect(announced).not.toHaveBeenCalled()
     expect(received.stopImmediatePropagation).toHaveBeenCalledTimes(2)
     expect(received.preventDefault).not.toHaveBeenCalled()
@@ -139,6 +172,7 @@ it('translates phrases, protects localized names, swaps HP/PV and observes DOM m
     { Attaque: 'Attack', 'Points de vie': 'Health' },
     { Hit: 'Frappe' },
   )
+
   expect(translatePhrase(undefined, 'en')).toBe('')
   expect(translatePhrase('Attack', 'en')).toBe('Attack')
   expect(translatePhrase('Attaque', 'en')).toBe('Attack')
@@ -154,33 +188,42 @@ it('translates phrases, protects localized names, swaps HP/PV and observes DOM m
     'Health & Attack',
   )
   expect(translatePhrase('Health & Attaque', 'en')).toBe('Health & Attack')
+
   const overlapTranslator = createTranslator({
     'Points de vie': 'Health',
     'de vie': 'Life',
   })
+
   expect(overlapTranslator('Points de vie!', 'en')).toBe('Health!')
   expect(translatePhrase('Hit')).toBe('Hit')
 
   expect(translate('Test')).toBe('Test')
   expect(setLanguage('fr')).toBe('fr')
   expect(setLanguage('en')).toBe('en')
+
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('quota')
   })
+
   expect(setLanguage('fr')).toBe('fr')
+
   vi.restoreAllMocks()
 
   const prevObserver = localeSession.observer
   const prevRedraw = localeSession.redraw
+
   prevObserver?.disconnect()
   localeSession.observer = null
   localeSession.pendingStart = false
 
   const box = document.createElement('div')
+
   box.setAttribute('aria-label', 'HP')
   box.innerHTML =
     '<span>10 HP</span><code translate="no">HP</code><!-- note -->'
+
   const codeText = document.createTextNode('Back')
+
   document.body.append(box)
   screen.getByText('HP', { selector: 'code' }).append(codeText)
   vi.stubGlobal(
@@ -194,17 +237,24 @@ it('translates phrases, protects localized names, swaps HP/PV and observes DOM m
     })),
   )
   vi.resetModules()
+
   const freshI18n = await import('../../web/i18n.mjs')
+
   freshI18n.setLanguage('fr')
   freshI18n.setLanguage('en')
   freshI18n.setLanguage('fr')
+
   expect(box.getAttribute('aria-label')).toBe('PV')
+
   const added = document.createElement('p')
+
   added.textContent = 'Back'
   document.body.append(added)
   box.setAttribute('title', 'Back')
   await Promise.resolve()
+
   expect(added.textContent).toBe('Retour')
+
   codeText.nodeValue = 'HP'
   await Promise.resolve()
   localeSession.observer?.disconnect()
@@ -215,6 +265,7 @@ it('translates phrases, protects localized names, swaps HP/PV and observes DOM m
 it('handles i18n cache overflow, loading DOMContentLoaded, fetch failure and headless globals', async () => {
   const prevObserver = localeSession.observer
   const prevRedraw = localeSession.redraw
+
   prevObserver?.disconnect()
   localeSession.observer = null
   localeSession.pendingStart = false
@@ -223,15 +274,21 @@ it('handles i18n cache overflow, loading DOMContentLoaded, fetch failure and hea
     'fetch',
     vi.fn(async () => ({ ok: false, status: 404 })),
   )
+
   const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
   Object.defineProperty(document, 'readyState', {
     value: 'loading',
     configurable: true,
   })
   vi.resetModules()
+
   const loadingI18n = await import('../../web/i18n.mjs')
+
   expect(errorSpy).toHaveBeenCalled()
+
   const fakeObserver = { disconnect: vi.fn() }
+
   localeSession.observer = fakeObserver
   announceDocumentReady()
   localeSession.observer = null
@@ -240,23 +297,31 @@ it('handles i18n cache overflow, loading DOMContentLoaded, fetch failure and hea
     value: 'complete',
     configurable: true,
   })
+
   const overflow = document.createElement('div')
+
   for (let index = 0; index < 3005; index += 1) {
     const span = document.createElement('span')
+
     span.textContent = `item-${index}`
     overflow.append(span)
   }
+
   document.body.append(overflow)
   loadingI18n.setLanguage('fr')
   loadingI18n.setLanguage('fr')
 
   const savedWindow = globalThis.window
   const savedDocument = globalThis.document
+
   vi.stubGlobal('window', undefined)
   vi.stubGlobal('document', undefined)
   vi.resetModules()
+
   const headlessI18n = await import('../../web/i18n.mjs')
+
   expect(headlessI18n.setLanguage('en')).toBe('en')
+
   vi.stubGlobal('window', savedWindow)
   vi.stubGlobal('document', savedDocument)
   localeSession.observer?.disconnect()

@@ -17,6 +17,7 @@ beforeAll(async () => {
   const game = await openGame({
     prepare: () => (localeSession.language = 'en'),
   })
+
   env = game.env
   player = game.player
   navigation = playerControls(game.navigation)
@@ -45,25 +46,35 @@ it('routes commander choices and closing to the native engine across view change
       ],
     },
   }
+
   sendState(state, env)
+
   expect(commander()).not.toBeNull()
+
   command.mockClear()
   pointer.mockClear()
 
   await chooseOption(await materialField(/skill|Commander/iu), 'Speed')
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(26, 26, 1)
   expect(command).not.toHaveBeenCalled()
 
   await player.press(/Classic/u)
+
   expect(commander()).toBeNull()
+
   await navigation.press('Mobile view')
+
   expect(commander()).not.toBeNull()
+
   await player.press(/^(?:OK|Close|Confirm)/u)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 })
 
 it('closes the classic commander with the mobile back command only once', async () => {
   const command = env.runtime._vcmiMobileCommand
+
   sendState({ mode: 'map', turn: true }, env)
   sendState(
     {
@@ -74,12 +85,17 @@ it('closes the classic commander with the mobile back command only once', async 
     env,
   )
   await player.press(/Classic/u)
+
   const classicBack = navigation.button(/Back/u)
+
   expect(classicBack.disabled).toBe(false)
+
   command.mockClear()
   await navigation.user.click(classicBack)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 
   sendState({ mode: 'hero', turn: true, heroWindow: { id: 8 } }, env)
+
   expect(classicBack.isConnected).toBe(false)
 })

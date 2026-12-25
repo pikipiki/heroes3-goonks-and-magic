@@ -15,14 +15,21 @@ afterEach(() => {
 it('leaves the native canvas in place when the desktop layout is selected', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv()
+
   const { canvas, runtime } = environment
+
   vi.stubGlobal('goonkMobileActive', false)
+
   const mobileMounted = vi.fn()
+
   window.addEventListener('goonk-mobile-mounted', mobileMounted)
+
   try {
     const shell = [...document.body.children]
+
     await import('../../web/mobile.mjs')
     vi.advanceTimersByTime(600)
+
     expect(
       screen.queryByRole('region', { name: 'Heroes Goonk tactile' }),
     ).toBeNull()

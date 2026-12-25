@@ -34,22 +34,33 @@ afterAll(() => {
 it('gives the saved games back when the chosen one cannot be loaded', async () => {
   const player = playerControls(mobileShell())
   const command = environment.runtime._vcmiMobileCommand
+
   const launches = () => command.mock.calls.filter(([code]) => code === launch)
+
   sendState(menu, environment)
   sendState(saves, environment)
   await player.press('Load game')
+
   expect(launches()).toHaveLength(1)
+
   sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
+
   expect(screen.getByRole('progressbar').isConnected).toBe(true)
 
   sendState({ ...menu, sessionState: 3 }, environment)
+
   expect(screen.queryByRole('progressbar')).toBeNull()
   expect(screen.getByText(/could not start.*back at the menu/u)).toBeTruthy()
 
   sendState({ ...saves, windowToken: 4 }, environment)
+
   expect(player.button('Load game').disabled).toBe(false)
+
   await player.press('Load game')
+
   expect(launches()).toHaveLength(2)
+
   sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
+
   expect(screen.getByLabelText('Touch game scene').isConnected).toBe(true)
 })

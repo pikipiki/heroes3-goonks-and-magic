@@ -20,13 +20,16 @@ const mapRail = 'work/browser-tests/map-rail-fit-e2e.mjs'
 
 function altered(change) {
   const copy = structuredClone(matrix)
+
   change(copy)
+
   return matrixProblems(copy, context)
 }
 
 function alteredFile(path, change) {
   const read = (name) =>
     name === path ? change(context.read(name)) : context.read(name)
+
   return matrixProblems(matrix, { ...context, read })
 }
 
@@ -40,13 +43,16 @@ it('never opens more gaps than the reviewed ones', () => {
 
 it('refuses a missing file, an unknown test and a journey outside the CI', () => {
   const [{ success }] = matrix.journeys
+
   const replace = (proof) =>
     altered(({ journeys: [journey] }) => {
       journey.success = { proof: [{ ...success.proof[0], ...proof }] }
     }).join('\n')
+
   const missing = 'work/browser-tests/absent-e2e.mjs'
   const orphan = 'work/browser-tests/shipyard-native-e2e.mjs'
   const test = 'tests/quality/marketplace.dom.test.mjs'
+
   expect(replace({ file: missing })).toContain(`${missing} does not exist`)
   expect(replace({ file: orphan })).toContain(
     `${orphan} is not called by qualify-lot.yml/packaged`,
@@ -62,19 +68,27 @@ it('refuses a hidden, an undeclared and an already closed gap', () => {
   const undeclared = altered(({ journeys: [journey] }) => {
     journey.engine = { missing: 'Aucun contrôle ne joue cette fonction.' }
   })
+
   expect(undeclared).toEqual([`${name} / engine: this gap is not declared`])
+
   const silent = altered(({ journeys: [journey] }) => delete journey.failure)
+
   expect(silent.join('\n')).toContain('needs one proof, reason or gap')
+
   const vague = altered(({ journeys: [journey] }) => {
     journey.failure = { notApplicable: 'non' }
   })
+
   expect(vague.join('\n')).toContain('needs an explained reason')
+
   const closed = altered((copy) => copy.acceptedGaps.push('Fini / success'))
+
   expect(closed).toEqual(['Fini / success: this declared gap is closed'])
 })
 
 it('refuses a game module that no player function claims', () => {
   const modules = [...context.modules, 'web/new-screen.mjs']
+
   expect(matrixProblems(matrix, { ...context, modules })).toEqual([
     'web/new-screen.mjs belongs to no player function',
   ])
@@ -84,16 +98,21 @@ it('notices a journey removed from the scripts or a removed CI step', () => {
   const unlisted = alteredFile(suitePath, (text) =>
     text.replace(' map-rail ', ' '),
   )
+
   expect(unlisted.join('\n')).toContain(
     `${mapRail} is not called by qualify-lot.yml/journeys`,
   )
+
   const commented = alteredFile(suitePath, (text) =>
     text.replace('  map-rail)', '#  map-rail)'),
   )
+
   expect(commented.join('\n')).toContain(`${mapRail} is not called by`)
+
   const removed = alteredFile('.github/workflows/qualify-lot.yml', (text) =>
     text.replace('      - run: pnpm test\n', ''),
   )
+
   expect(removed.join('\n')).toContain(
     'is not called by qualify-lot.yml/suites',
   )
@@ -107,6 +126,7 @@ it('follows package scripts and Vitest filters to the called files', () => {
     ),
     context,
   )
+
   expect(lifecycle('work/browser-tests/modal-boundary-e2e.mjs')).toBe(true)
   expect(lifecycle('tests/quality/ui-panel-mount.dom.test.mjs')).toBe(true)
   expect(lifecycle('tests/quality/marketplace.dom.test.mjs')).toBe(false)
@@ -116,8 +136,10 @@ it('follows package scripts and Vitest filters to the called files', () => {
 it('finds a real engine journey only in the lists of the engine job', () => {
   const file = 'work/browser-tests/new-game-in-session-e2e.mjs'
   const workflow = context.read('.github/workflows/qualify-lot.yml')
+
   const calls = (job, change = {}) =>
     calledControls(workflowJob(workflow, job), { ...context, ...change })(file)
+
   expect(calls('engine')).toBe(true)
   expect(calls('packaged')).toBe(false)
   expect(calls('engine', { engineLists: () => '' })).toBe(false)
@@ -132,5 +154,6 @@ it('reads only the tests that really run', () => {
     describe.skip('group', () => { it('nested', run) })
     describe('open', () => { it(\`inner\`, run) })
   `
+
   expect([...activeTestTitles(source)]).toEqual(['plain', 'repeated', 'inner'])
 })

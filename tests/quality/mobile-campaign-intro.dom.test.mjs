@@ -16,13 +16,18 @@ it('gives the campaign introduction the native video frame before restoring the 
   const { env, root, scene, player } = await openGame({
     prepare: () => (localeSession.language = 'en'),
   })
+
   environment = env
+
   const overview = () => screen.queryByLabelText(/de la carte|map overview/iu)
+
   const scenePaint = scene.getContext('2d').drawImage
   const engine = environment.runtime._vcmiMobileCommand
+
   setElementSize(root, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   sendState(sampleMapState, environment)
+
   expect(scenePaint).toHaveBeenCalled()
   expect(overview()).toBeTruthy()
 
@@ -31,8 +36,11 @@ it('gives the campaign introduction the native video frame before restoring the 
     { mode: 'campaign-intro', rect: { x: 120, y: 80, w: 360, h: 240 } },
     environment,
   )
+
   const introduction = () => screen.queryByLabelText('Campaign introduction')
+
   const video = introduction()
+
   setElementSize(video, 300, 240)
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
@@ -53,10 +61,13 @@ it('gives the campaign introduction the native video frame before restoring the 
 
   engine.mockClear()
   await player.press(/^Continue/u)
+
   expect(engine).toHaveBeenCalledExactlyOnceWith(68, 0, 0, 0, 0, 0)
+
   sendState(sampleMapState, environment)
   vi.advanceTimersByTime(450)
   environment.runFrame(960)
+
   expect(video.isConnected).toBe(false)
   expect(introduction()).toBeNull()
   expect(overview()).toBeTruthy()

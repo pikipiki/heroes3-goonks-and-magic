@@ -83,21 +83,30 @@ it('returns from a building detail to the list before closing the construction s
     env,
   )
   flushTownTransition()
+
   const limits = controlNetworkLimits()
+
   await player.press('Construire')
   limits[0].expire()
   await vi.advanceTimersByTimeAsync(1700)
+
   expect(root.dataset.sheet).toBe('build')
+
   const list = within(sheet())
+
   await player.user.click(list.getByRole('button', { name: /^Taverne/u }))
+
   expect(list.queryByRole('button', { name: /^Taverne/u })).toBeNull()
   expect(list.getByText('Taverne')).toBeTruthy()
 
   await player.pressKey(list.getByRole('button', { name: 'Retour' }))
+
   expect(root.dataset.sheet).toBe('build')
   expect(list.getByRole('button', { name: /^Taverne/u })).toBeTruthy()
   expect(list.queryByRole('button', { name: 'Retour' })).toBeNull()
+
   await player.user.click(list.getByRole('button', { name: 'Fermer' }))
+
   expect(root.dataset.sheet).toBeUndefined()
 })
 
@@ -116,10 +125,15 @@ it('closes the exchange sheet with its cross alone after the construction sheet'
     env,
   )
   await player.choose(gameNavigation(root), 'Échanger')
+
   expect(root.dataset.sheet).toBe('exchange-partner')
+
   const exchange = within(sheet())
+
   expect(exchange.queryByRole('button', { name: 'Retour' })).toBeNull()
+
   await player.user.click(exchange.getByRole('button', { name: 'Fermer' }))
+
   expect(root.dataset.sheet).toBeUndefined()
 })
 
@@ -132,6 +146,7 @@ it('rejects a queued adventure action when the hero and castle disappear', () =>
     towns: [{ index: 0, name: 'Steadwick' }],
     exchangePartners: [{ id: 9, name: 'Orrin' }],
   }
+
   sendState(snapshot, env)
   sendState(
     {
@@ -143,12 +158,15 @@ it('rejects a queued adventure action when the hero and castle disappear', () =>
     },
     env,
   )
+
   const command = env.runtime._vcmiMobileCommand
+
   command.mockClear()
 
   pressStaleButton(root, 'hero-exchange')
   pressStaleButton(root, 'center-town')
   pressStaleButton(root, 'heroes')
+
   expect(command).not.toHaveBeenCalled()
   expect(root.dataset.sheet).toBeUndefined()
   expect(within(root).getByText('Select a hero on the map first.')).toBeTruthy()
@@ -169,38 +187,52 @@ it('checks current availability before handling queued town and recruitment acti
     recruitMaximum: 10,
     recruitUnit: { id: 1, name: 'Piquier' },
   }
+
   const deliverControl = (previous) => {
     const button = previous.cloneNode(false)
+
     button.disabled = false
     root.append(button)
     button.click()
     button.remove()
   }
+
   const command = env.runtime._vcmiMobileCommand
+
   sendState(town, env)
   vi.advanceTimersByTime(450)
   env.runFrame(500)
   await player.openMore(navigation)
+
   const forge = within(navigation).getByRole('menuitem', {
     name: 'Machine de guerre',
   })
+
   expect(forge.disabled).toBe(false)
+
   sendState({ ...town, buildings: [] }, env)
   vi.advanceTimersByTime(450)
   env.runFrame(550)
   command.mockClear()
   deliverControl(forge)
+
   expect(command).not.toHaveBeenCalled()
 
   sendState(offer, env)
+
   const recruit = player.button('Recruter')
   const maximum = player.button('Tout')
+
   expect(recruit.disabled).toBe(false)
   expect(maximum.disabled).toBe(false)
+
   sendState({ ...offer, turn: false, recruitMaximum: undefined }, env)
   deliverControl(recruit)
+
   expect(command).not.toHaveBeenCalled()
+
   deliverControl(maximum)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(31, 0, 0, 0, 0, 0)
 })
 
@@ -211,21 +243,32 @@ it('does not focus the original adventure command after its owner removes it', a
     heroName: 'Catherine',
     hasPath: true,
   }
+
   sendState(snapshot, env)
+
   const move = player.button('Marcher')
+
   move.focus()
+
   expect(document.activeElement).toBe(move)
+
   requestArmySheet(root)
+
   expect(root.dataset.sheet).toBe('army')
+
   renderMarkup(move.parentElement, '')
+
   expect(move.isConnected).toBe(false)
+
   const restore = vi.spyOn(move, 'focus')
 
   await player.user.click(
     within(sheet()).getByRole('button', { name: 'Fermer' }),
   )
+
   expect(root.dataset.sheet).toBeUndefined()
   expect(restore).not.toHaveBeenCalled()
+
   restore.mockRestore()
   sendState({ ...snapshot, hasPath: false }, env)
 })
@@ -238,10 +281,12 @@ it('offers commander recruitment in both languages when the visiting hero is eli
     townFaction: 'core:castle',
     buildings: [{ id: 5, key: 'core:tavern', built: true }],
   }
+
   const action = () =>
     within(navigation).queryByRole('menuitem', {
       name: /^(?:Hire a commander|Engager un commandant)$/u,
     })
+
   const command = env.runtime._vcmiMobileCommand
   const previous = localeSession.language
 
@@ -254,14 +299,19 @@ it('offers commander recruitment in both languages when the visiting hero is eli
       sendState(town, env)
       flushTownTransition()
       await player.openMore(navigation)
+
       expect(action()).toBeNull()
 
       sendState({ ...town, townCommanderRecruitment: true }, env)
       flushTownTransition()
+
       if (!action()) await player.openMore(navigation)
+
       expect(action().textContent).toBe(label)
+
       command.mockClear()
       await player.user.click(action())
+
       expect(command).toHaveBeenCalledExactlyOnceWith(123, 0, 0, 0, 0, 0)
     }
   } finally {

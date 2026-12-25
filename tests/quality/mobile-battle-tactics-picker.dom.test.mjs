@@ -35,16 +35,21 @@ it('selects a troop for tactics through both native roster controls', async () =
   })
   const archer = battle.activeUnit
   const pikeman = { ...archer, name: 'Pikeman', stackId: 6, x: 212, y: 306 }
+
   battle.battleUnits.push(pikeman)
   openBattleSurface(environment, root, 'landscape', battle)
+
   const pointer = environment.runtime._vcmiMobilePointer
   const command = environment.runtime._vcmiMobileCommand
 
   await player.pressMore('Army')
   await player.chooseTarget(/Pikeman/u)
+
   expect(pointer.mock.calls.every((call) => call[2] === 0)).toBe(true)
+
   pointer.mockClear()
   await player.user.click(player.targetConfirmation())
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(pikeman.x, pikeman.y, 1)
   expect(root.dataset.targetPicker).toBeUndefined()
   expect(command).not.toHaveBeenCalled()
@@ -61,20 +66,29 @@ it('keeps tactics confirmation disabled until the native roster arrives', async 
     activeUnit: undefined,
     battleUnits: undefined,
   }
+
   openBattleSurface(environment, root, 'landscape', withoutRoster)
   await player.pressMore('Army')
+
   const confirmation = player.targetConfirmation
+
   expect(confirmation().textContent).toBe('No target')
   expect(confirmation().disabled).toBe(true)
+
   await player.user.click(confirmation())
+
   const pointer = environment.runtime._vcmiMobilePointer
+
   expect(pointer).not.toHaveBeenCalled()
 
   sendState(battle, environment)
+
   expect(confirmation().disabled).toBe(false)
   expect(confirmation().textContent).toContain(battle.activeUnit.name)
+
   pointer.mockClear()
   await player.user.click(confirmation())
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     battle.activeUnit.x,
     battle.activeUnit.y,
@@ -84,28 +98,39 @@ it('keeps tactics confirmation disabled until the native roster arrives', async 
 
 it('refreshes inspection rights and removes defeated stacks while the sheet is open', async () => {
   const battle = buildRichBattleState()
+
   openBattleSurface(environment, root, 'landscape', battle)
+
   const inspect = (stackId) =>
     screen
       .queryAllByRole('button')
       .find((button) => button.dataset.inspectStack === String(stackId)) ?? null
+
   await player.pressMore('Inspect')
+
   const defeated = inspect(2)
+
   expect(defeated.disabled).toBe(false)
 
   const remaining = battle.battleUnits.filter((unit) => unit.stackId !== 2)
+
   sendState({ ...battle, canAct: false, battleUnits: remaining }, environment)
+
   expect(root.dataset.sheet).toBe('battle-inspection')
   expect(inspect(2)).toBeNull()
   expect(defeated.isConnected).toBe(false)
   expect(inspect(1).disabled).toBe(true)
+
   await player.user.click(defeated)
   await player.user.click(inspect(1))
+
   const command = environment.runtime._vcmiMobileCommand
+
   expect(command).not.toHaveBeenCalled()
 
   sendState({ ...battle, battleUnits: remaining }, environment)
   await player.user.click(inspect(1))
+
   expect(command).toHaveBeenCalledExactlyOnceWith(114, 1, 0, 0, 0, 0)
 })
 
@@ -113,19 +138,28 @@ it('previews a melee target and waits for confirmation after the target picker c
   const battle = buildRichBattleState()
   const melee = { ...battle.activeUnit, name: 'Swordsman', shooter: false }
   const [, enemy, blockedEnemy] = battle.battleUnits
+
   openBattleSurface(environment, root, 'landscape', {
     ...battle,
     activeUnit: melee,
     battleUnits: [melee, enemy, blockedEnemy],
   })
+
   const command = environment.runtime._vcmiMobileCommand
+
   await player.pressMore('Targets')
+
   const picker = player.targetConfirmation()
+
   expect(picker.textContent).toContain(enemy.name)
+
   await player.press('Back')
+
   expect(root.dataset.targetPicker).toBeUndefined()
   expect(screen.getByText('Melee attack · Confirm to strike.')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
+
   await player.user.click(player.action())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, 25, 0, 0, 0)
 })

@@ -88,6 +88,7 @@ describe('the Pages workflow', () => {
       'gameplay',
       'packaged-game',
     ])
+
     for (const suite of suites)
       expect(jobs.build).toContain(`matrix.suite == '${suite}'`)
   })
@@ -139,6 +140,7 @@ printf changed > "$SANDBOX/browser-packages/${altered}"`,
 
   it('removes an altered package of the same size before the installation', () => {
     expect('changed').toHaveLength('trusted'.length)
+
     const result = restore()
     const log = readFileSync(join(sandbox, 'sudo.log'), 'utf8')
 

@@ -39,28 +39,41 @@ afterAll(() => {
 it('keeps the classic exchange until the engine allows the mobile view', async () => {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
   const command = environment.runtime._vcmiMobileCommand
+
   const panel = () => screen.queryByRole('region', { name: 'Hero exchange' })
+
   const mobileView = () => screen.queryByRole('button', { name: 'Mobile view' })
+
   sendState(
     { ...exchange, heroExchange: { heroes, classicOnly: true } },
     environment,
   )
+
   expect(panel()).toBeNull()
   expect(mobileView()).not.toBeNull()
   expect(screen.getByRole('button', { name: 'Close exchange' })).not.toBeNull()
+
   command.mockClear()
 
   await user.click(mobileView())
+
   expect(panel()).toBeNull()
+
   sendState(exchange, environment)
   await user.click(mobileView())
+
   const active = panel()
+
   expect(active).not.toBeNull()
   expect(mobileView()).toBeNull()
   expect(command).not.toHaveBeenCalled()
+
   await user.click(within(active).getByRole('button', { name: 'Close' }))
+
   expect(command).toHaveBeenCalledExactlyOnceWith(93, 0, 0, 0, 0, 0)
+
   sendState(sampleMapState, environment)
+
   expect(active.isConnected).toBe(false)
 })
 
@@ -71,23 +84,36 @@ it('keeps a native garrison exchange on screen while the campaign is loading', a
     ...exchange,
     heroExchange: { heroes, troopsOnly: true, garrison: true },
   }
+
   sendState(garrison, environment)
+
   const panel = screen.getByRole('region', { name: 'Arrange army' })
+
   const close = () =>
     within(panel).getByRole('button', { name: 'Finish arranging army' })
+
   expect(close().disabled).toBe(false)
+
   command.mockClear()
 
   sendState({ ...sampleMapState, campaignPending: true }, environment)
+
   expect(panel.isConnected).toBe(true)
   expect(close().disabled).toBe(true)
+
   await user.click(close())
+
   expect(command).not.toHaveBeenCalled()
 
   sendState(garrison, environment)
+
   expect(close().disabled).toBe(false)
+
   await user.click(close())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(1, 0, 0, 0, 0, 0)
+
   sendState(sampleMapState, environment)
+
   expect(panel.isConnected).toBe(false)
 })

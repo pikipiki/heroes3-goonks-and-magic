@@ -15,7 +15,9 @@ let navigation
 let player
 
 const act = (name) => player.choose(navigation, name)
+
 const confirmation = () => screen.getByRole('dialog')
+
 const toast = () =>
   screen
     .getAllByRole('status')
@@ -33,6 +35,7 @@ async function writeRecruits(amount) {
   const field = within(root).getByRole('spinbutton', {
     name: 'Quantité à recruter',
   })
+
   await player.user.clear(field)
   await player.user.type(field, amount)
 }
@@ -68,6 +71,7 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   await player.user.click(
     within(confirmation()).getByRole('button', { name: /Map "B"/u }),
   )
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
   sendState({
@@ -77,25 +81,33 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
     selectedMap: 'goonk-auto',
     maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
   })
+
   const deleteBtn = player.button('Supprimer la sauvegarde automatique')
+
   await player.user.click(deleteBtn)
+
   expect(screen.getAllByRole('dialog')).toHaveLength(1)
+
   await clickDialogButton('Annuler')
+
   expect(deleteBtn.disabled).toBe(false)
 
   await player.user.click(deleteBtn)
   await clickDialogButton('Supprimer')
   await clickDialogButton('Fermer')
+
   expect(deleteBtn.disabled).toBe(false)
 
   window.goonkOnlineConfigured = false
   window.goonkHostedAlerts = false
   sendState({ mode: 'menu' })
   await screen.findByRole('button', { name: 'Nouvelle aventure' })
+
   expect(screen.queryByRole('button', { name: 'Multijoueur' })).toBeNull()
 
   await player.press('Nouvelle aventure')
   vi.advanceTimersByTime(26000)
+
   expect(
     await screen.findByRole('button', { name: 'Redémarrer et réessayer' }),
   ).toBeTruthy()
@@ -135,36 +147,60 @@ function buildMapState() {
 
 it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callbacks', async () => {
   const mapState = buildMapState()
+
   sendState(mapState, env)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(4, 0, 0, 0, 0, 0)
+
   await player.press('Quitter la vue aérienne et revenir au héros')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(87, 0, 0, 0, 0, 0)
 
   sendState({ ...mapState, worldView: false, heroName: 'Catherine' }, env)
   await player.press(/^Orrin/u)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(4, 1, 0, 0, 0, 0)
+
   await act('Villes')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
+
   await act('Échanger')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(91, 9, 0, 0, 0, 0)
+
   await player.press('Recentrer sur le château')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(56, 0, 0, 0, 0, 0)
+
   requestArmySheet(root)
+
   expect(root.dataset.sheet).toBe('army')
+
   await player.press('Recentrer sur le héros')
+
   expect(root.dataset.sheet).toBeUndefined()
+
   await act('Troupes')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(55, 0, 0, 0, 0, 0)
 
   pressStaleButton(root, 'save')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(7, 0, 0, 0, 0, 0)
+
   pressStaleButton(root, 'weekly-recruits')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(88, 1, 0, 0, 0, 0)
+
   await player.press('Fermer')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(88, 0, 0, 0, 0, 0)
 
   requestArmySheet(root)
+
   const brokenImg = document.createElement('img')
+
   brokenImg.dataset.nativePortrait = '2'
   brokenImg.alt = 'Archer'
   root.append(brokenImg)
@@ -188,7 +224,9 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   )
   sendState({ mode: 'creature', creatureUnit: { id: 1, name: 'Pikeman' } }, env)
   sendState({ ...mapState, worldView: false, heroName: 'Catherine' }, env)
+
   expect(root.dataset.sheet).toBe('army')
+
   await player.press('Fermer')
   vi.advanceTimersByTime(3000)
 })
@@ -208,17 +246,22 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     armies: [{ id: 10, slots: [{ id: 1, name: 'Pikeman', count: 4 }] }],
     recruits: [],
   }
+
   sendState(townState, env)
   finishTransition(env)
   await act('Recruter des héros')
+
   expect(toast()).toContain('interdite')
 
   const command = env.runtime._vcmiMobileCommand
+
   command.mockClear()
   await act('Recrutement')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(54, 0, 0, 0, 0, 0)
 
   const hallTroop = { level: 1, id: 1, name: 'Pikeman', count: 5, built: true }
+
   sendState(
     {
       ...townState,
@@ -229,6 +272,7 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
   )
   command.mockClear()
   await player.pressKey(player.button(/^(?:Recruter|Acheter|Recruit|Buy)/u))
+
   expect(command.mock.calls).toEqual([
     [60, 1, 1, 0, 0, 0],
     [61, 1, 1, 1, 0, 0],
@@ -244,14 +288,18 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     },
     env,
   )
+
   expect(screen.getByText(/Garde loyal\./u)).toBeTruthy()
 
   await writeRecruits('99')
   await act('Recruter')
+
   expect(toast()).toContain('entre 1')
+
   await writeRecruits('2')
   env.runtime._vcmiMobileCommand.mockClear()
   await act('Recruter')
+
   expect(env.runtime._vcmiMobileCommand.mock.calls).toEqual([
     [31, 2, 0, 0, 0, 0],
     [32, 0, 0, 0, 0, 0],
@@ -266,6 +314,7 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     env,
   )
   finishTransition(env)
+
   expect(toast()).toContain('Recrutement confirmé')
 })
 
@@ -280,6 +329,7 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     selectedMap: 'Duel',
   })
   await act('Dernière partie en ligne')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenLastCalledWith(
     80,
     0,
@@ -305,15 +355,20 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     env,
   )
   await player.press(/^(?:Fermer|Close)/u)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(93, 0, 0, 0, 0, 0)
 
   for (const kind of ['fort', 'commander', 'blacksmith', 'thieves-guild']) {
     sendState({ mode: 'dialog', dialogKind: kind }, env)
   }
+
   for (const mode of ['hero', 'fort', 'custom-unknown'])
     sendState({ mode }, env)
+
   const actions =
     'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back commander-mobile'
+
   for (const uiName of actions.split(' ')) pressStaleButton(root, uiName)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(43, 0, 0, 0, 0, 0)
 })

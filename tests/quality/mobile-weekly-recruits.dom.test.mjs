@@ -15,6 +15,7 @@ beforeAll(async () => {
   const game = await openGame({
     prepare: () => (localeSession.language = 'en'),
   })
+
   environment = game.env
   app = game.root
   player = game.player
@@ -25,18 +26,25 @@ beforeAll(async () => {
 afterAll(() => closeGame(environment))
 
 const calendarName = /recruit/iu
+
 const closeSheet = () =>
   playerControls(screen.getByRole('dialog')).press('Close')
 
 it('keeps the weekly forecast subscribed while open and restores focus on close', async () => {
   const map = { ...sampleMapState, day: 3, weeklyRecruitsReady: false }
+
   sendState(map, environment)
+
   const calendar = player.button(calendarName)
   const command = environment.runtime._vcmiMobileCommand
+
   command.mockClear()
   await player.pressKey(calendar)
+
   expect(app.dataset.sheet).toBe('weekly-recruits')
+
   const body = within(screen.getByRole('dialog'))
+
   expect(body.getByRole('status').textContent).toBe('Loading recruits…')
   expect(command).toHaveBeenCalledExactlyOnceWith(88, 1, 0, 0, 0, 0)
 
@@ -52,11 +60,14 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
     towns: [town],
     monsterWeekDetails: 'Next week will favor <Archangels>.',
   }
+
   sendState(forecast, environment)
+
   const growth = () =>
     within(body.getByRole('table', { name: 'Recruits by level' }))
       .getAllByRole('cell')
       .at(-1).textContent
+
   expect(
     within(body.getByRole('table', { name: 'Recruits by level' })).getByRole(
       'rowheader',
@@ -64,6 +75,7 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
   ).toContain('Adibou')
   expect(growth()).toBe('+1')
   expect(body.getByText('Next week will favor <Archangels>.')).toBeTruthy()
+
   sendState(
     {
       ...forecast,
@@ -74,11 +86,13 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
     },
     environment,
   )
+
   expect(growth()).toBe('+2')
   expect(body.getByText('Monster week: Archangels.')).toBeTruthy()
 
   await closeSheet()
   environment.runFrame(550)
+
   expect(app.dataset.sheet).toBeUndefined()
   expect(document.activeElement).toBe(calendar)
   expect(command.mock.calls).toEqual([
@@ -89,24 +103,32 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
 
 it('preserves the town selection sheet when the forecast shortcut is activated', async () => {
   sendState({ ...sampleMapState, day: 3 }, environment)
+
   const command = environment.runtime._vcmiMobileCommand
   const calendar = player.button(calendarName)
+
   command.mockClear()
   await navigation.choose(navigationArea, /Towns|Castles/u)
+
   expect(app.dataset.sheet).toBe('towns')
+
   const firstTown = within(screen.getByRole('dialog')).getByRole('button', {
     name: 'Steadwick',
   })
+
   expect(firstTown.textContent).toBe('Steadwick')
 
   await player.user.click(calendar)
+
   expect(app.dataset.sheet).toBe('towns')
   expect(firstTown.isConnected).toBe(true)
   expect(command).not.toHaveBeenCalled()
 
   await closeSheet()
   await player.user.click(calendar)
+
   expect(app.dataset.sheet).toBe('weekly-recruits')
   expect(command).toHaveBeenCalledExactlyOnceWith(88, 1, 0, 0, 0, 0)
+
   await closeSheet()
 })

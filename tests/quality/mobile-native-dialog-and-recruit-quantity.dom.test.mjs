@@ -23,9 +23,12 @@ let scene
 let player
 
 const quantityField = () => screen.getByLabelText('Quantité à recruter')
+
 const summary = () => screen.getByText(/^Chargement du recrutement/u)
+
 const cancelButtons = () =>
   within(root).queryAllByRole('button', { name: /^(?:Retour|Back)$/u })
+
 const enterQuantity = async (value) => {
   await player.user.clear(quantityField())
   await player.user.type(quantityField(), value)
@@ -58,10 +61,12 @@ afterAll(() => {
 
 it('draws the native dialog in its published bounds when there is no mobile presentation', () => {
   const context = scene.getContext('2d')
+
   context.drawImage.mockClear()
   sendState({ mode: 'dialog', rect: { x: 110, y: 145, w: 360, h: 240 } }, env)
   vi.advanceTimersByTime(500)
   env.runFrame(550)
+
   expect(context.drawImage.mock.lastCall?.slice(0, 5)).toEqual([
     env.canvas,
     110,
@@ -74,24 +79,36 @@ it('draws the native dialog in its published bounds when there is no mobile pres
 it('zooms a native dialog in place and preserves its original canvas bounds', async () => {
   const context = scene.getContext('2d')
   const command = env.runtime._vcmiMobileCommand
+
   const canvasFrame = () =>
     context.drawImage.mock.calls.findLast(([source]) => source === env.canvas)
+
   sendState({ mode: 'map', turn: false }, env)
   sendState({ mode: 'dialog', rect: { x: 110, y: 145, w: 360, h: 240 } }, env)
   vi.advanceTimersByTime(450)
   env.runFrame(560)
+
   const original = canvasFrame()
+
   command.mockClear()
+
   expect(original.slice(1, 5)).toEqual([110, 145, 360, 240])
 
   const zoomIn = screen.getByText('＋ Zoom')
+
   for (let press = 0; press < 4; press += 1) await player.user.click(zoomIn)
+
   env.runFrame(580)
+
   expect(canvasFrame()[3]).toBeLessThan(original[3])
   expect(canvasFrame()[4]).toBeLessThan(original[4])
+
   const zoomOut = screen.getByText('− Zoom')
+
   for (let press = 0; press < 4; press += 1) await player.user.click(zoomOut)
+
   env.runFrame(600)
+
   expect(canvasFrame()).toEqual(original)
   expect(command).not.toHaveBeenCalled()
 })
@@ -104,24 +121,36 @@ it('ignores recruitment quantities outside the available stock', async () => {
     recruitMaximum: 5,
     recruitUnit: { id: 1, name: 'Piquier' },
   }
+
   sendState(recruiting, env)
+
   const [renderedSummary] = summary().childNodes
+
   expect(renderedSummary).toBeDefined()
+
   sendState({ ...recruiting }, env)
+
   expect(summary().childNodes[0]).toBe(renderedSummary)
+
   const command = env.runtime._vcmiMobileCommand
+
   command.mockClear()
   await enterQuantity('6')
   await enterQuantity('1.5')
+
   const quantities = command.mock.calls.map(([, amount]) => amount)
+
   expect([...new Set(quantities)]).toEqual([0, 1])
+
   command.mockClear()
   await enterQuantity('5')
+
   expect(command).toHaveBeenLastCalledWith(31, 5, 0, 0, 0, 0)
 })
 
 it('keeps only the active cancellation control while recruiting', async () => {
   const command = env.runtime._vcmiMobileCommand
+
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
   sendState(
     {
@@ -133,13 +162,18 @@ it('keeps only the active cancellation control while recruiting', async () => {
     },
     env,
   )
+
   expect(cancelButtons()).toHaveLength(1)
+
   const [close] = cancelButtons()
+
   command.mockClear()
   await player.user.click(close)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(33, 0, 0, 0, 0, 0)
 
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
+
   expect(close.isConnected).toBe(false)
 })
 
@@ -148,21 +182,27 @@ it('zooms the native castle panorama and restores the entire town', async () => 
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
   vi.advanceTimersByTime(450)
   env.runFrame(500)
+
   const draws = scene.getContext('2d').drawImage.mock.calls
+
   const nativeFrame = () =>
     draws.findLast(([source]) => source === env.canvas).slice(1, 5)
+
   expect(nativeFrame()).toEqual([0, 0, 800, 374])
 
   const zoom = player.button('＋ Zoom in')
   const command = env.runtime._vcmiMobileCommand
+
   command.mockClear()
   await player.user.click(zoom)
   env.runFrame(520)
+
   expect(nativeFrame()[2]).toBeLessThan(800)
   expect(zoom.textContent).toBe('− Zoom out')
 
   await player.user.click(zoom)
   env.runFrame(540)
+
   expect(nativeFrame()).toEqual([0, 0, 800, 374])
   expect(zoom.textContent).toBe('＋ Zoom in')
   expect(command).not.toHaveBeenCalled()
@@ -188,6 +228,7 @@ it.each([
     localeSession.language = language
     setElementSize(root, 390, 844)
     setElementSize(scene, 390, 620, 48, 0)
+
     const slots = [
       { ...adibou, count: 2 },
       { ...royalAdibou, count: 6 },
@@ -201,14 +242,19 @@ it.each([
       recruitAmount: 1,
       recruitMaximum: 5,
     }
+
     const confirm = () => player.button(purchase)
+
     const max = () => player.button(maximum)
+
     const command = env.runtime._vcmiMobileCommand
+
     const showTown = (snapshot) => {
       sendState(snapshot, env)
       vi.advanceTimersByTime(450)
       env.runFrame(500)
       env.runFrame(520)
+
       expect(root.dataset.mode).toBe('town')
     }
 
@@ -217,30 +263,42 @@ it.each([
       { ...shop, turn: false, recruitAmount: 0, recruitMaximum: 0 },
       env,
     )
+
     expect(confirm().textContent).toBe(purchase)
     expect(confirm().disabled).toBe(true)
     expect(max().textContent).toBe(maximum)
     expect(max().disabled).toBe(true)
+
     const amount = quantityField()
+
     expect(amount.disabled).toBe(true)
 
     sendState(shop, env)
     await vi.advanceTimersByTimeAsync(50)
+
     expect(amount.disabled).toBe(false)
     expect(amount.max).toBe('5')
+
     await enterQuantity('2.5')
     sendState({ ...shop, recruitAmount: 2 }, env)
+
     expect(amount.value).toBe('2.5')
+
     command.mockClear()
     await player.user.click(confirm())
+
     expect(command).not.toHaveBeenCalled()
+
     await enterQuantity('0')
     command.mockClear()
     await player.user.click(confirm())
+
     expect(command).not.toHaveBeenCalled()
+
     await enterQuantity('2')
     command.mockClear()
     await player.user.click(confirm())
+
     expect(command.mock.calls).toEqual([
       [31, 2, 0, 0, 0, 0],
       [32, 0, 0, 0, 0, 0],
@@ -259,12 +317,18 @@ it.each([
         },
       ],
     })
+
     showTown(receipt(6))
+
     expect(screen.queryByText(/^Recrutement confirmé/u)).toBeNull()
+
     showTown(receipt(7))
+
     expect(screen.getByText(/Recrutement confirmé : 2 Adibou/u)).toBeTruthy()
+
     vi.advanceTimersByTime(3000)
     showTown(receipt(7))
+
     expect(screen.queryByText(/^Recrutement confirmé/u)).toBeNull()
   },
 )

@@ -21,6 +21,7 @@ it('previews the base health of a fallen ally before sending resurrection to its
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
+
   const root = mobileShell()
   const player = battlePlayer()
   const battle = buildRichBattleState()
@@ -50,20 +51,28 @@ it('previews the base health of a fallen ally before sending resurrection to its
       targetCell,
     ],
   }
+
   openBattleSurface(environment, root, 'landscape', targeting)
+
   const command = environment.runtime._vcmiMobileCommand
 
   await player.pressMore('Targets')
+
   expect(player.targetConfirmation().textContent).toContain('Pikeman')
+
   await player.press('Back')
+
   const panel = within(root)
+
   expect(panel.getByRole('heading', { name: 'Pikeman' })).toBeTruthy()
   expect(panel.getByText('10 HP')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
 
   await player.pressMore('Targets')
   await player.user.click(player.targetConfirmation())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, 25, 0, 0, 0)
+
   sendState(
     {
       ...targeting,
@@ -72,6 +81,7 @@ it('previews the base health of a fallen ally before sending resurrection to its
     },
     environment,
   )
+
   expect(root.dataset.targetPicker).toBeUndefined()
   expect(command).toHaveBeenCalledTimes(1)
 })

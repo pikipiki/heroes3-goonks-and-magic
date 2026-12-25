@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const checkout = vi.hoisted(() => ({ repository: '', git: undefined }))
+
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
@@ -22,15 +23,19 @@ const { countPageScripts, reportPageScripts, scriptBaseline } =
 
 const scripted = 'work/browser-tests/scripted-e2e.mjs'
 const base = 'a'.repeat(40)
+
 const writeReference = (counts) =>
   writeFileSync(checkout.repository + scriptBaseline, JSON.stringify(counts))
+
 const readReference = () =>
   JSON.parse(readFileSync(checkout.repository + scriptBaseline, 'utf8'))
 
 beforeEach(() => {
   checkout.repository = mkdtempSync(join(tmpdir(), 'page-scripts-')) + '/'
+
   for (const directory of ['tests/quality', 'work/browser-tests'])
     mkdirSync(checkout.repository + directory, { recursive: true })
+
   writeFileSync(
     checkout.repository + scripted,
     "const markup = '<script>document.title</script>'\n",
@@ -69,16 +74,21 @@ it('refuses a source it cannot read', () => {
 
 it('blocks additions and a raised reference', () => {
   writeReference({})
+
   expect(reportPageScripts([], undefined)).toBe(1)
   expect(console.error).toHaveBeenCalledExactlyOnceWith(
     `${scripted}: 2 page script accesses, 0 allowed`,
   )
+
   writeReference({ [scripted]: 2 })
+
   expect(reportPageScripts([], undefined)).toBe(0)
+
   checkout.git = ([action]) =>
     ({ 'ls-files': `${scripted}\0`, 'ls-tree': scriptBaseline, show: '{}' })[
       action
     ]
+
   expect(reportPageScripts([], base)).toBe(1)
   expect(console.error).toHaveBeenLastCalledWith(
     `${scripted}: the reference may only decrease`,
@@ -87,10 +97,13 @@ it('blocks additions and a raised reference', () => {
 
 it('lowers the reference on request but never raises it', () => {
   writeReference({ [scripted]: 5 })
+
   expect(reportPageScripts([], undefined)).toBe(1)
   expect(reportPageScripts(['--prune-suppressions'], undefined)).toBe(0)
   expect(readReference()).toEqual({ [scripted]: 2 })
+
   writeReference({})
+
   expect(reportPageScripts(['--prune-suppressions'], undefined)).toBe(1)
   expect(readReference()).toEqual({})
 })

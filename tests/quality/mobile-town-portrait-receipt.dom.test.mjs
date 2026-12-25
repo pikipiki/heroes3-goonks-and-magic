@@ -30,12 +30,16 @@ afterEach(() => {
 
 it('releases the new building focus after opening that building in the town portrait', async () => {
   vi.useFakeTimers()
+
   const limits = controlNetworkLimits()
+
   environment = installMobileEnv()
   vi.stubGlobal('Image', FakeImage)
   await import('../../web/mobile.mjs')
+
   const application = gameShell()
   const player = playerControls(application)
+
   setElementSize(application, 390, 844)
   setElementSize(gameScene(application), 390, 620, 48, 0)
 
@@ -52,31 +56,43 @@ it('releases the new building focus after opening that building in the town port
     openTownHall: true,
     buildings: [guild],
   })
+
   sendState({ ...town, openTownHall: false }, environment)
   await loadAll()
   await vi.advanceTimersByTimeAsync(450)
   environment.runFrame(450)
+
   expect(application.dataset.sheet).toBeUndefined()
+
   await player.press('Construire')
   await loadAll()
+
   for (const limit of limits.splice(0)) limit.expire()
+
   await vi.advanceTimersByTimeAsync(1600)
+
   expect(application.dataset.sheet).toBe('build')
+
   await player.press(/^Guilde des mages/u)
   await player.user.click(
     within(screen.getByRole('dialog')).getByRole('button', {
       name: 'Construire',
     }),
   )
+
   const command = environment.runtime._vcmiMobileCommand
+
   expect(command).toHaveBeenLastCalledWith(8, 1, 0, 0, 0, 0)
 
   sendState({ ...town, openTownHall: false }, environment)
+
   expect(application.dataset.sheet).toBe('build')
   expect(screen.queryByText(/^New building:/u)).toBeNull()
 
   const commandCount = command.mock.calls.length
+
   sendState({ ...town, buildings: undefined }, environment)
+
   expect(window.goonkMobileState.buildings).toBeUndefined()
   expect(application.dataset.sheet).toBe('build')
   expect(screen.queryByText(/^New building:/u)).toBeNull()
@@ -86,19 +102,25 @@ it('releases the new building focus after opening that building in the town port
     ...town,
     buildings: [{ ...guild, allowed: false, built: true, state: 2 }],
   }
+
   sendState(builtTown, environment)
   await loadAll()
   await vi.advanceTimersByTimeAsync(450)
   environment.runFrame(2050)
   environment.runFrame(2070)
+
   expect(application.dataset.townLayout).toBe('portrait')
   expect(application.dataset.sheet).toBeUndefined()
 
   await player.press(/Guilde des mages/u)
+
   expect(command).toHaveBeenLastCalledWith(39, 1, 0, 0, 0, 0)
 
   sendState(builtTown, environment)
+
   for (const limit of limits.splice(0)) limit.expire()
+
   await vi.advanceTimersByTimeAsync(1600)
+
   expect(application.dataset.sheet).toBe('build')
 })

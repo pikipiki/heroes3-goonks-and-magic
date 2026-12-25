@@ -27,9 +27,11 @@ it('snaps an overview tap on a creature to its native hex before confirming move
   vi.useFakeTimers()
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
+
   const app = mobileShell()
   const scene = mobileScene()
   const bounds = { width: 400, height: 278, top: 60, left: 0 }
+
   setElementSize(app, bounds.width, 860)
   setElementSize(scene, bounds.width, 420, 341, 0)
 
@@ -48,6 +50,7 @@ it('snaps an overview tap on a creature to its native hex before confirming move
     reachable: true,
     actionLabel: 'Move',
   }
+
   sendState(
     {
       mode: 'battle',
@@ -61,6 +64,7 @@ it('snaps an overview tap on a creature to its native hex before confirming move
     },
     environment,
   )
+
   const overview = readyStrategicSurface(
     app,
     bounds.width,
@@ -68,24 +72,31 @@ it('snaps an overview tap on a creature to its native hex before confirming move
     bounds.top,
     bounds.left,
   )
+
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
   environment.runFrame(520)
+
   expect(app.dataset.battleLayout).toBe('dual')
   expect(overview.isConnected).toBe(true)
 
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     environment.runtime
+
   pointer.mockClear()
   command.mockClear()
   await tapAt(overview, bounds.left + 110, bounds.top + 105)
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(pikeman.x, pikeman.y, 0)
   expect(command).not.toHaveBeenCalled()
 
   await tapAt(overview, bounds.left + 194, bounds.top + 119)
+
   expect(pointer).toHaveBeenLastCalledWith(destination.x, destination.y, 0)
   expect(command).not.toHaveBeenCalled()
+
   await battlePlayer().user.click(battlePlayer().action())
+
   expect(command).toHaveBeenCalledExactlyOnceWith(
     14,
     4,

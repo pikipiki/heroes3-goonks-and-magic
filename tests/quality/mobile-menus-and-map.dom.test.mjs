@@ -53,11 +53,15 @@ it.each([
   ({ language, waiting, route, routeWithoutDuration, preview, exchange }) => {
     const previousLanguage = localeSession.language
     const previousPreference = mapTwoClicks()
+
     try {
       localeSession.language = language
       setMapTwoClicks(true)
+
       const state = { ...sampleMapState, exchangePartners: [], hasPath: false }
+
       sendState({ ...state, turn: false, turnRemainingMs: 65_200 }, env)
+
       expect(screen.getByText('1:06 · ' + waiting)).toBeTruthy()
 
       sendState(
@@ -70,9 +74,11 @@ it.each([
         },
         env,
       )
+
       expect(screen.getByText('0:01 · ' + route)).toBeTruthy()
 
       sendState({ ...state, turn: true, hasPath: true, pathTurns: 0 }, env)
+
       expect(screen.getByText('2:05 · ' + routeWithoutDuration)).toBeTruthy()
 
       sendState(
@@ -83,9 +89,11 @@ it.each([
         },
         env,
       )
+
       expect(screen.getByText('2:05 · ' + exchange)).toBeTruthy()
 
       sendState({ ...state, turn: true, turnRemainingMs: undefined }, env)
+
       expect(screen.getByText(preview)).toBeTruthy()
     } finally {
       localeSession.language = previousLanguage
@@ -101,18 +109,28 @@ const menuButtons = () =>
 
 it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menus', async () => {
   const command = env.runtime._vcmiMobileCommand
+
   expect(root).toBeTruthy()
+
   vi.advanceTimersByTime(300)
+
   expect(env.runtime._vcmiMobileEnable).toHaveBeenCalledWith(1)
 
   sendState({ mode: 'menu' }, env)
+
   const hostedEvent = vi.fn()
+
   window.addEventListener('goonk-open-hosted-match', hostedEvent)
   await player.pressKey(player.button('Multijoueur'))
+
   expect(screen.getByRole('heading', { name: 'Multijoueur' })).toBeTruthy()
+
   await player.press('Serveur dédié')
+
   expect(hostedEvent).toHaveBeenCalledOnce()
+
   await player.pressKey(player.button('Retour'))
+
   expect(screen.queryByRole('heading', { name: 'Multijoueur' })).toBeNull()
   expect(document.activeElement).toBe(player.button('Multijoueur'))
 
@@ -120,28 +138,39 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   await screen.findByRole('heading', {
     name: 'Ouverture des options de partie',
   })
+
   expect(menuButtons()).toEqual([])
 
   sendState({ mode: 'campaign' })
+
   const campaignList = within(screen.getByLabelText('Campagnes disponibles'))
   const noCampaign = 'Aucune campagne compatible n’est installée.'
+
   expect(campaignList.queryByRole('button')).toBeNull()
   expect(campaignList.getByText(noCampaign)).toBeTruthy()
+
   command.mockClear()
 
   const campaigns = {
     mode: 'campaign',
     campaigns: [{ index: 0, name: 'Long Live the Queen' }],
   }
+
   sendState(campaigns)
+
   const campaign = await campaignList.findByRole('button', {
     name: 'Long Live the Queen',
   })
+
   expect(campaignList.queryByText(noCampaign)).toBeNull()
+
   sendState(campaigns)
+
   expect(campaignList.getByRole('button')).toBe(campaign)
   expect(command).not.toHaveBeenCalled()
+
   await player.user.click(campaign)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(52, 0, 0, 0, 0, 0)
 
   const lobby = {
@@ -157,11 +186,14 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
       { index: 1, name: 'XL Map', width: 144, castleChoice: true },
     ],
   }
+
   sendState(lobby)
   await vi.advanceTimersByTimeAsync(0)
+
   expect(command).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
   await player.user.click(screen.getByRole('radio', { name: 'Difficile' }))
+
   expect(command).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
 
   sendState({ ...lobby, selectedMap: 'XL Map', difficulty: 2 }, env)
@@ -173,6 +205,7 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
       name: /Aléatoire/u,
     }),
   )
+
   expect(command).toHaveBeenCalledWith(37, -1, 0, 0, 0, 0)
 
   sendState({
@@ -182,6 +215,7 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
     selectedMap: 'goonk-auto',
     maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
   })
+
   expect(player.button('Supprimer la sauvegarde automatique')).toBeTruthy()
 })
 
@@ -190,83 +224,116 @@ it('reuses launch status until the requested screen is ready and then unmounts i
     screen
       .queryByRole('progressbar', { name: 'Ouverture des options de partie' })
       ?.closest('[role=status]') ?? null
+
   const command = env.runtime._vcmiMobileCommand
+
   sendState({ mode: 'menu' }, env)
   command.mockClear()
+
   expect(status()).toBeNull()
+
   await player.press('Charger une partie')
+
   const waiting = status()
+
   expect(waiting).not.toBeNull()
   expect(command).toHaveBeenCalledExactlyOnceWith(23, 0, 0, 0, 0, 0)
 
   sendState({ mode: 'connecting', launchAction: 23 }, env)
+
   expect(status()).toBe(waiting)
+
   sendState({ mode: 'load', lobbyReady: true }, env)
+
   expect(status()).toBeNull()
 
   sendState({ mode: 'menu' }, env)
   await player.press('Nouvelle aventure')
+
   expect(status()).not.toBeNull()
   expect(status()).not.toBe(waiting)
+
   sendState({ mode: 'dialog', dialogKind: 'message' }, env)
+
   expect(status()).toBeNull()
 })
 
 it('handles map actions, sheets, pointers, overview and wake lifecycle', async () => {
   const command = env.runtime._vcmiMobileCommand
+
   sendState(sampleMapState, env)
 
   await act('Marcher')
+
   expect(command).toHaveBeenCalledWith(2, 0, 0, 0, 0, 0)
 
   await act('Villes')
+
   expect(root.dataset.sheet).toBe('towns')
+
   await player.pressKey(
     within(screen.getByRole('dialog')).getByRole('button', {
       name: 'Steadwick',
     }),
   )
+
   expect(command).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
 
   await act('Échanger')
+
   expect(root.dataset.sheet).toBe('exchange-partner')
+
   await player.pressKey(
     within(screen.getByRole('dialog')).getByRole('button', { name: 'Orrin' }),
   )
+
   expect(command).toHaveBeenCalledWith(91, 2, 0, 0, 0, 0)
 
   await player.press('Recentrer sur le château')
+
   expect(root.dataset.sheet).toBe('town-focus')
+
   await player.press('Fermer')
 
   await player.press('Recentrer sur le héros')
   await act('Fin tour')
+
   expect(command).toHaveBeenCalledWith(3, 0, 0, 0, 0, 0)
 
   requestArmySheet(root)
+
   expect(root.dataset.sheet).toBe('army')
+
   await player.press('Fermer')
 
   vi.advanceTimersByTime(2100)
   env.runFrame(2200)
   controlPointerCapture(scene, false)
+
   const touch = touchGestures(player.user, scene)
+
   await touch.press(120, 180)
   await touch.move(122, 182)
   await touch.release(122, 182)
+
   const overviewPointer = env.runtime._vcmiMobilePointer
+
   expect(overviewPointer).toHaveBeenCalled()
 
   const overview = screen.getByLabelText(/^Vue d’ensemble/u)
+
   overviewPointer.mockClear()
   await player.user.pointer({
     keys: '[TouchA]',
     target: overview,
     coords: { clientX: 50, clientY: 50 },
   })
+
   expect(overviewPointer).toHaveBeenCalledExactlyOnceWith(640, 27, 5)
+
   overview.focus()
   await player.user.keyboard('{ArrowRight}')
+
   expect(overviewPointer).toHaveBeenCalledTimes(2)
   expect(overviewPointer).toHaveBeenLastCalledWith(
     expect.any(Number),
@@ -281,18 +348,26 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', async (
 
 it('ends only the active turn and restores the map from the world view', async () => {
   const command = env.runtime._vcmiMobileCommand
+
   sendState({ ...sampleMapState, turn: false }, env)
   command.mockClear()
+
   const endTurn = () =>
     within(navigation).getByRole('button', { name: 'Fin tour' })
+
   expect(endTurn().disabled).toBe(true)
+
   await player.user.click(endTurn())
+
   expect(command).not.toHaveBeenCalled()
 
   sendState({ ...sampleMapState, worldView: true }, env)
+
   expect(endTurn().disabled).toBe(false)
+
   await player.press('Quitter la vue aérienne et revenir au héros')
   await player.user.click(endTurn())
+
   expect(command.mock.calls).toEqual([
     [87, 0, 0, 0, 0, 0],
     [3, 0, 0, 0, 0, 0],
@@ -301,26 +376,34 @@ it('ends only the active turn and restores the map from the world view', async (
 
 it('centers directly on a single castle and waits for a choice when there are two', async () => {
   const command = env.runtime._vcmiMobileCommand
+
   const centerTown = () => player.press('Recentrer sur le château')
+
   sendState({ ...sampleMapState, towns: [sampleMapState.towns[1]] }, env)
   command.mockClear()
   await centerTown()
+
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')
 
   sendState(sampleMapState, env)
   command.mockClear()
   await centerTown()
+
   expect(root.dataset.sheet).toBe('town-focus')
   expect(command).not.toHaveBeenCalled()
+
   const towns = within(screen.getByRole('dialog'))
     .getAllByRole('button')
     .filter((town) => town.getAttribute('aria-label') !== 'Fermer')
+
   expect(towns.map((town) => town.textContent)).toEqual([
     'Steadwick',
     'Brettonia',
   ])
+
   await player.pressKey(towns[1])
+
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')
 })

@@ -9,21 +9,27 @@ import {
 function makeFakeWindow(overrides = {}) {
   const listeners = new Map()
   const docListeners = new Map()
+
   const emit = (map, name) => {
     for (const handler of map.get(name) || []) handler()
   }
+
   const addTo = (map) => (name, handler) => {
     const list = map.get(name) || []
+
     list.push(handler)
     map.set(name, list)
   }
+
   const removeFrom = (map) => (name, handler) => {
     const list = map.get(name) || []
+
     map.set(
       name,
       list.filter((item) => item !== handler),
     )
   }
+
   const probe = {
     style: {},
     setAttribute() {},
@@ -53,6 +59,7 @@ function makeFakeWindow(overrides = {}) {
     document: doc,
     requestAnimationFrame: (callback) => {
       callback()
+
       return 1
     },
     addEventListener: addTo(listeners),
@@ -60,7 +67,9 @@ function makeFakeWindow(overrides = {}) {
     emit: (name) => emit(listeners, name),
     ...overrides,
   }
+
   if (overrides.document) Object.assign(doc, overrides.document)
+
   return win
 }
 
@@ -76,8 +85,10 @@ afterEach(() => {
 
 it('uses default requestAnimationFrame schedulers and ignores subpixel zero pans', () => {
   const frames = []
+
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     frames.push(callback)
+
     return frames.length
   })
 
@@ -86,17 +97,23 @@ it('uses default requestAnimationFrame schedulers and ignores subpixel zero pans
     () => ({ width: 320, height: 568 }),
     (size) => applied.push(size),
   )
+
   trigger()
   frames.shift()()
+
   expect(applied).toEqual([{ width: 320, height: 568 }])
 
   const sent = []
   const pan = createMapPan((delta) => sent.push(delta))
+
   pan.add(0.1, 0.1)
   frames.shift()()
+
   expect(sent).toEqual([])
+
   pan.add(1.4, -0.2)
   frames.shift()()
+
   expect(sent).toEqual([{ x: 2, y: 0 }])
 
   expect(typeof isLandscapeOrientation()).toBe('boolean')
@@ -112,10 +129,12 @@ it('handles hidden documents, zero sizes, missing probe/viewport/timers and wake
     document: { hidden: true },
   })
   const handle = anchorMobileViewport(root, win)
+
   expect(root.style.width).toBeUndefined()
 
   win.document.hidden = false
   handle.update()
+
   expect(root.style.width).toBeUndefined()
 
   win.innerWidth = 400
@@ -132,7 +151,9 @@ it('handles hidden documents, zero sizes, missing probe/viewport/timers and wake
   vi.advanceTimersByTime(60)
   win.document.hidden = false
   vi.advanceTimersByTime(2600)
+
   expect(root.style.width).toBe('400px')
+
   handle.dispose()
 })
 
@@ -147,6 +168,7 @@ it('handles portrait repair, css viewport clamp, auto-scaling, Android clamps an
     visualViewport: { width: 800, height: 400, scale: 1, offsetTop: 0 },
   })
   const handle = anchorMobileViewport(root, win)
+
   expect(root.dataset.orientation).toBe('portrait')
   expect(root.dataset.notchSide).toBe('top')
 
@@ -174,8 +196,10 @@ it('handles portrait repair, css viewport clamp, auto-scaling, Android clamps an
     visualViewport: { width: 800, height: 350, scale: 1, offsetTop: 0 },
   })
   const cssHandle = anchorMobileViewport(root, cssWin)
+
   expect(root.style.height).toBe('350px')
   expect(root.dataset.notchSide).toBe('right')
+
   cssHandle.dispose()
 
   const autoWin = makeFakeWindow({
@@ -186,11 +210,14 @@ it('handles portrait repair, css viewport clamp, auto-scaling, Android clamps an
     visualViewport: { width: 800, height: 400, scale: 0.5, offsetTop: 0 },
   })
   const autoHandle = anchorMobileViewport(root, autoWin)
+
   expect(root.dataset.orientation).toBe('landscape')
 
   Object.assign(autoWin.visualViewport, { width: 400, height: 700, scale: 0.5 })
   autoHandle.update()
+
   expect(root.style.height).toBe('350px')
+
   autoHandle.dispose()
 })
 
@@ -210,6 +237,7 @@ it('handles zoomed rotation, Android portrait/oversized clamps and non-overlappi
     visualViewport: { width: 500, height: 900, scale: 1, offsetTop: 0 },
   })
   const androidHandle = anchorMobileViewport(root, androidWin)
+
   expect(root.style.width).toBe('390px')
   expect(root.style.height).toBe('844px')
 
@@ -223,6 +251,7 @@ it('handles zoomed rotation, Android portrait/oversized clamps and non-overlappi
     getBoundingClientRect: () => ({ top: 20, bottom: 60 }),
   }
   androidHandle.update()
+
   expect(root.style.top).toBe('0px')
 
   androidWin.document.activeElement = null
@@ -237,7 +266,9 @@ it('handles zoomed rotation, Android portrait/oversized clamps and non-overlappi
     scale: 2,
   })
   androidHandle.update()
+
   expect(root.dataset.notchSide).toBe('right')
+
   androidHandle.dispose()
 })
 
@@ -250,9 +281,11 @@ it('falls back to the physical orientation when the device viewport is inverted 
     visualViewport: { width: 380, height: 710, scale: 1 },
   })
   const handle = anchorMobileViewport(root, browser)
+
   expect(root.dataset.orientation).toBe('landscape')
   expect(root.style.width).toBe('710px')
   expect(root.style.height).toBe('380px')
+
   handle.dispose()
 })
 
@@ -265,19 +298,23 @@ it('uses the landscape viewport when rotating with the troop experience slider f
     visualViewport: { width: 390, height: 844, scale: 1 },
   })
   const handle = anchorMobileViewport(root, browser)
+
   browser.document.activeElement = { tagName: 'INPUT', type: 'range' }
   browser.orientation = 90
   browser.innerWidth = 844
   browser.innerHeight = 390
   Object.assign(browser.visualViewport, { width: 844, height: 370 })
   browser.emit('orientationchange')
+
   expect(root.dataset.orientation).toBe('landscape')
   expect(root.style.width).toBe('844px')
   expect(root.style.height).toBe('370px')
 
   Object.assign(probeRect, { width: 844, height: 390 })
   browser.emit('resize')
+
   expect(root.style.height).toBe('370px')
+
   handle.dispose()
 })
 
@@ -290,6 +327,7 @@ it('drops the remembered landscape dimensions when the keyboard stays open after
     visualViewport: { width: 820, height: 390, scale: 1 },
   })
   const handle = anchorMobileViewport(root, browser)
+
   expect(root.style.width).toBe('820px')
 
   browser.document.activeElement = { tagName: 'INPUT' }
@@ -298,9 +336,11 @@ it('drops the remembered landscape dimensions when the keyboard stays open after
   browser.innerHeight = 844
   Object.assign(browser.visualViewport, { width: 390, height: 600 })
   browser.emit('orientationchange')
+
   expect(root.dataset.orientation).toBe('portrait')
   expect(root.style.width).toBe('390px')
   expect(root.style.height).toBe('600px')
+
   handle.dispose()
 })
 
@@ -308,20 +348,25 @@ it('ignores wake events in a background tab and resumes anchoring when it become
   const root = { style: {}, dataset: {} }
   const browser = makeFakeWindow({ scrollTo: vi.fn() })
   const handle = anchorMobileViewport(root, browser)
+
   browser.document.hidden = true
   browser.innerWidth = 360
   browser.emit('pageshow')
+
   expect(browser.scrollTo).not.toHaveBeenCalled()
   expect(root.style.width).toBe('390px')
 
   browser.document.hidden = false
   browser.document.emit('visibilitychange')
+
   expect(browser.scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0)
   expect(root.style.width).toBe('360px')
+
   handle.dispose()
 })
 
 it('allows orientation detection without a browser global', () => {
   vi.stubGlobal('window', undefined)
+
   expect(isLandscapeOrientation()).toBe(false)
 })

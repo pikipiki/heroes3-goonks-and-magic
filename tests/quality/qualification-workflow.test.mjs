@@ -6,9 +6,12 @@ import { workflowJob } from './player-journeys-fixtures.mjs'
 import { pagesComparisons } from './visual/matrix-plan.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
+
 const read = (path) => readFileSync(`${root}/${path}`, 'utf8')
+
 const pages = read('.github/workflows/pages.yml')
 const qualification = read('.github/workflows/qualify-lot.yml')
+
 const list = (script, ...args) =>
   execFileSync('bash', [`tests/quality/${script}`, '--list', ...args], {
     cwd: root,
@@ -16,7 +19,9 @@ const list = (script, ...args) =>
   })
     .trim()
     .split('\n')
+
 const steps = pages.split(/^ {6}- /mu)
+
 const stepWith = (text) => steps.filter((step) => step.includes(text))
 
 it('plays each packaged check once, in the publication and in the qualification', () => {
@@ -24,6 +29,7 @@ it('plays each packaged check once, in the publication and in the qualification'
   const parts = matrix.split(', ').map((part) => part.slice(1, -1).split(' '))
   const everything = list('packaged-checks.sh', '1', '2', '3', 'classic')
   const qualified = parts.flatMap((part) => list('packaged-checks.sh', ...part))
+
   expect(everything).toHaveLength(26)
   expect(new Set(everything).size).toBe(26)
   expect(qualified.toSorted()).toEqual(everything.toSorted())
@@ -36,23 +42,32 @@ it('plays every listed journey with the real engine in both workflows', () => {
   const lines = readdirSync(`${root}/${folder}`).flatMap((file) =>
     read(`${folder}/${file}`).trimEnd().split('\n'),
   )
+
   for (const line of lines) {
     expect(line).toMatch(/^[\w ,-]+\|[\w-]+-e2e\|(?:[A-Z_]+=\S+ ?)*$/u)
+
     const [, script] = line.split('|')
+
     expect(existsSync(`${root}/work/browser-tests/${script}.mjs`)).toBe(true)
   }
+
   const names = list('engine-journeys.sh')
+
   expect(names).toEqual(lines.map((line) => line.split('|')[0]))
   expect(new Set(names).size).toBe(names.length)
+
   const parts = execFileSync(
     'bash',
     ['tests/quality/engine-journeys.sh', '--parts'],
     { cwd: root, encoding: 'utf8' },
   )
+
   expect(JSON.parse(parts).map((part) => `${part}.txt`)).toEqual(
     readdirSync(`${root}/${folder}`),
   )
+
   const job = workflowJob(qualification, 'engine')
+
   expect(job).toContain('fromJSON(needs.packages.outputs.engine_parts)')
   expect(job).toContain('        timeout-minutes: 12\n')
   expect(job).toContain('engine-journeys.sh ${{ matrix.part }}\n')
@@ -68,15 +83,21 @@ it('plays every listed journey with the real engine in both workflows', () => {
 
 it('plays each journey of the publication during the qualification', () => {
   const journeys = list('quality-journeys.sh')
+
   expect(journeys.length).toBeGreaterThan(0)
+
   for (const journey of journeys) {
     const found = stepWith(`quality-journeys.sh ${journey}\n`)
+
     expect(found, journey).toHaveLength(1)
     expect(found[0]).toContain("matrix.suite == 'quality'")
   }
+
   expect(qualification).toContain('quality-journeys.sh all\n')
+
   for (const command of ['check:types', 'test:storybook', 'test:lifecycle'])
     expect(qualification).toContain(`tests/quality run ${command}\n`)
+
   expect(qualification).toContain('compare-storybook-reference.sh\n')
 })
 
@@ -85,12 +106,14 @@ it('names every reusable comparison after its own suite', () => {
     const [line] = pages
       .split('\n')
       .filter((text) => text.includes(`qualified.sh screens-${suite} `))
+
     expect(line, suite).toMatch(
       suite === 'gameplay'
         ? /compare-screen-matrix\.mjs "[^"]+" "[^"]+"$/u
         : new RegExp(`compare-screen-matrix\\.mjs .* ${suite}$`, 'u'),
     )
   }
+
   expect(pages).toContain(
     'qualified.sh screens-hosted-library bash tests/quality/compare-hosted-library.sh',
   )
@@ -113,7 +136,9 @@ it('always plays the checks that the publication cannot take over', () => {
       expect(step).not.toContain('qualified.sh')
       expect(step).toContain('matrix.suite ==')
     }
+
   const [acceptance] = stepWith('accept-qualified-results.sh')
+
   expect(acceptance).toContain('continue-on-error: true')
   expect(steps.indexOf(acceptance)).toBeGreaterThan(
     steps.findIndex((step) => step.includes('GOONK_VISUAL_REFERENCE_SHA=')),

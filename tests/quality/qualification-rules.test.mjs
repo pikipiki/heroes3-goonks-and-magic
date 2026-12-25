@@ -28,6 +28,7 @@ const read = (name) =>
     new URL(`../../.github/workflows/${name}.yml`, import.meta.url),
     'utf8',
   )
+
 const pages = read('pages')
 const pin = { run: 51264131410, sha: 'a'.repeat(40) }
 const context = { sha: pin.sha, reference, declared: [] }
@@ -36,6 +37,7 @@ const names = Array.from({ length: 9 }, (entry, index) => `check ${index}`)
 
 it('reads the qualification named by the publication', () => {
   const { run, sha } = readEvidencePin(pages)
+
   expect(run).toBeGreaterThan(0)
   expect(sha).toMatch(/^[\da-f]{40}$/u)
   expect(() => readEvidencePin('jobs: {}')).toThrow('names no qualification')
@@ -53,8 +55,10 @@ it('accepts new evidence numbers in pages.yml and nothing else', () => {
     .replace(/coveredModules\.length,\d+/u, 'coveredModules.length,999')
   const workflows = { qualified: pages, published }
   const path = '.github/workflows/pages.yml'
+
   expect(published).not.toBe(pages)
   expect(changeRefusals([path], workflows)).toEqual([])
+
   for (const altered of [
     published.replace('set -euo pipefail', 'set -uo pipefail'),
     published.replace('fail-fast: false', 'fail-fast: true'),
@@ -64,6 +68,7 @@ it('accepts new evidence numbers in pages.yml and nothing else', () => {
     expect(
       changeRefusals([path], { qualified: pages, published: altered }),
     ).toEqual([`${path} changed since the qualification`])
+
   expect(() => withoutEvidencePins('jobs: {}')).toThrow('no single coverage')
   expect(() => withoutEvidencePins(pages + pages)).toThrow('no single coverage')
 })
@@ -82,6 +87,7 @@ it('accepts lot documentation and refuses every other changed file', () => {
     'docs/typescript-migration/g2-proofs.json',
     '.github/workflows/qualify-lot.yml',
   ]
+
   expect(changeRefusals([...accepted, ...refused], {})).toEqual(
     refused.map((path) => `${path} changed since the qualification`),
   )
@@ -90,7 +96,9 @@ it('accepts lot documentation and refuses every other changed file', () => {
 it('accepts only a successful qualification of the same revision and repository', () => {
   const run = qualificationRun(pin)
   const facts = { run, jobs: qualificationJobs, pin, repository }
+
   expect(runRefusals(facts)).toEqual([])
+
   for (const change of [
     { id: 1 },
     { head_sha: 'c'.repeat(40) },
@@ -106,6 +114,7 @@ it('accepts only a successful qualification of the same revision and repository'
     expect(runRefusals({ ...facts, run: { ...run, ...change } })).toHaveLength(
       1,
     )
+
   expect(
     runRefusals({
       ...facts,
@@ -125,22 +134,28 @@ it('finds one authenticated artifact of the qualification', () => {
     digest: `sha256:${fingerprint}`,
     workflow_run: { id: pin.run, head_sha: pin.sha },
   }
+
   const find = (...artifacts) =>
     findArtifact(artifacts, 'qualified-results', pin)
+
   expect(find(artifact)).toEqual({ id: 7, digest: fingerprint })
   expect(() => find()).toThrow('0 artifacts')
   expect(() => find(artifact, artifact)).toThrow('2 artifacts')
+
   const attempt = (number, hour) => ({
     ...artifact,
     id: number,
     created_at: `2026-12-23T${hour}:00:00Z`,
   })
+
   const [failed, rerun] = [attempt(8, 14), attempt(9, 15)]
+
   expect(find(failed, rerun).id).toBe(9)
   expect(find(rerun, failed).id).toBe(9)
   expect(() => find(rerun, attempt(10, 15))).toThrow('2 artifacts')
   expect(() => find(failed, { ...rerun, expired: true })).toThrow('has expired')
   expect(() => find({ ...artifact, expired: true })).toThrow('has expired')
+
   for (const origin of [
     undefined,
     { id: 1, head_sha: pin.sha },
@@ -149,17 +164,21 @@ it('finds one authenticated artifact of the qualification', () => {
     expect(() => find({ ...artifact, workflow_run: origin })).toThrow(
       'another run',
     )
+
   for (const digest of [undefined, 'sha256:12'])
     expect(() => find({ ...artifact, digest })).toThrow('no digest')
 })
 
 it('accepts complete comparisons made against the same reference', () => {
   const records = comparisonRecords(parts, pin.sha)
+
   expect(comparisonRefusals(records, context)).toEqual([])
+
   const refusals = (change, wanted = context) =>
     comparisonRefusals([{ ...records[0], ...change }, ...records.slice(1)], {
       ...wanted,
     })
+
   expect(refusals({ revision: 'c'.repeat(40) })).toEqual([
     'gameplay:1/4: another revision',
   ])
@@ -184,6 +203,7 @@ it('requires the declared suites to be exactly the changed ones', () => {
     tavern: { compared: false },
     campaigns: { differences: undefined },
   })
+
   expect(suiteRefusals('market', records, ['market'])).toEqual([])
   expect(suiteRefusals('henchman', records, ['market'])).toEqual([])
   expect(suiteRefusals('market', records, [])).toEqual([
@@ -205,6 +225,7 @@ it('requires the declared suites to be exactly the changed ones', () => {
 
 it('accepts a journey only when it passed on the qualified revision', () => {
   const checks = checkRecords(names, pin.sha)
+
   expect(journeyRefusals('journey-wog-setup', checks, context)).toEqual([])
   expect(journeyRefusals('journey-map-rail', checks, context)).toHaveLength(1)
   expect(
@@ -220,8 +241,11 @@ it('accepts the real engine journeys only with every check on one package', () =
     checks,
   }))
   const [first, second] = halves
+
   const refusals = (records) => engineRefusals(records, names, context)
+
   const packaged = { ...record, name: 'packaged-0', checks: ['other'] }
+
   expect(refusals([...halves, packaged])).toEqual([])
   expect(refusals([first])).toEqual([
     'engine journeys: other checks were qualified',
@@ -229,10 +253,12 @@ it('accepts the real engine journeys only with every check on one package', () =
   expect(refusals([first, { ...second, revision: 'other' }])).toEqual([
     'engine-part-1: another revision',
   ])
+
   for (const other of ['e'.repeat(64), ''])
     expect(refusals([first, { ...second, fingerprint: other }])).toEqual([
       'engine journeys: no single fingerprint',
     ])
+
   expect(refusals([])).toEqual([
     'engine journeys: other checks were qualified',
     'engine journeys: no single fingerprint',
@@ -241,8 +267,10 @@ it('accepts the real engine journeys only with every check on one package', () =
 
 it('accepts the packaged game only with every check on one package', () => {
   const [first, second, journeys] = checkRecords(names, pin.sha)
+
   const refusals = (records, wanted = context) =>
     packagedRefusals(records, names, wanted)
+
   expect(refusals([first, second, journeys])).toEqual([])
   expect(refusals([first, { ...second, reference: 'other' }])).toEqual([
     'packaged-1: another visual reference',
@@ -253,21 +281,27 @@ it('accepts the packaged game only with every check on one package', () => {
   expect(
     refusals([first, { ...second, checks: [...names.slice(6), 'other'] }]),
   ).toEqual(['packaged game: other checks were qualified'])
+
   for (const other of ['e'.repeat(64), ''])
     expect(refusals([first, { ...second, fingerprint: other }])).toEqual([
       'packaged game: no single fingerprint',
     ])
+
   expect(
     refusals([
       { ...first, fingerprint: '' },
       { ...second, fingerprint: '' },
     ]),
   ).toEqual(['packaged game: no single fingerprint'])
+
   const changed = { ...second, temporaryBootDifferences: 2 }
+
   expect(refusals([first, changed])).toEqual([
     'temporary-boot: changes and declaration differ',
   ])
+
   const declared = ['temporary-boot']
+
   expect(
     refusals(
       [
@@ -277,6 +311,7 @@ it('accepts the packaged game only with every check on one package', () => {
       { ...context, declared },
     ),
   ).toEqual([])
+
   for (const count of [null, 'many'])
     expect(
       refusals([first, { ...second, temporaryBootDifferences: count }]),

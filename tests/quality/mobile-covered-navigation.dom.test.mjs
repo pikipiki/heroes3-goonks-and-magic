@@ -38,17 +38,22 @@ it.each([
     localeSession.language = language
     sendState({ mode: 'map', turn: true }, environment)
     sendState({ mode: 'market', turn: true }, environment)
+
     expect(labels()).toEqual([])
+
     const command = environment.runtime._vcmiMobileCommand
 
     await user.click(screen.getByRole('button', { name: classicView }))
+
     expect(labels()).toEqual([mobileView, '↩ Back'])
+
     command.mockClear()
     await user.click(
       within(
         screen.getByRole('navigation', { name: 'Actions du jeu' }),
       ).getByRole('button', { name: '↩ Back' }),
     )
+
     expect(command).toHaveBeenCalledOnce()
 
     await user.click(
@@ -56,7 +61,9 @@ it.each([
         screen.getByRole('navigation', { name: 'Actions du jeu' }),
       ).getByRole('button', { name: mobileView }),
     )
+
     expect(labels()).toEqual([])
+
     localeSession.language = 'en'
   },
 )
@@ -68,25 +75,33 @@ it('leaves no game action under the mobile online lobby', async () => {
     onlineCanCreate: true,
     onlineAccount: 'Guest',
   }
+
   sendState(lobby, environment)
+
   expect(labels(), 'an engine without rooms keeps its own actions').toContain(
     'Create game',
   )
+
   environment.runtime._vcmiOnlineRoomAction = vi.fn()
   sendState(lobby, environment)
+
   expect(labels()).toEqual([])
 
   await user.click(screen.getByRole('button', { name: 'More actions' }))
   await user.click(screen.getByRole('menuitem', { name: 'Classic view' }))
+
   expect(labels()).toContain('Create game')
+
   await user.click(
     within(
       screen.getByRole('navigation', { name: 'Actions du jeu' }),
     ).getByRole('button', { name: 'Mobile view' }),
   )
+
   expect(labels()).toEqual([])
 
   sendState({ mode: 'map', turn: true }, environment)
+
   expect(labels()).not.toEqual([])
 })
 
@@ -94,17 +109,24 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
   'keeps the game scene out of the %s screen and restores the same canvas',
   (mode) => {
     const label = 'Touch game scene'
+
     sendState({ mode: 'map', turn: true }, environment)
+
     const scene = screen.getByLabelText(label)
+
     expect(scene.isConnected).toBe(true)
 
     sendState({ mode }, environment)
+
     expect(screen.queryByLabelText(label)).toBeNull()
     expect([scene.width, scene.height]).toEqual([0, 0])
+
     sendState({ mode }, environment)
+
     expect(screen.queryByLabelText(label)).toBeNull()
 
     sendState({ mode: 'map', turn: true }, environment)
+
     expect(screen.getByLabelText(label)).toBe(scene)
   },
 )
@@ -113,10 +135,13 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
   'keeps the loading artwork while the engine still reports the %s screen',
   (mode) => {
     const label = 'Touch game scene'
+
     sendState({ mode }, environment)
+
     expect(screen.queryByLabelText(label)).toBeNull()
 
     sendState({ mode, sessionState: 5 }, environment)
+
     expect(
       screen.getByRole('progressbar', { name: 'Loading adventure…' })
         .isConnected,
@@ -124,7 +149,9 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
     expect(screen.getByLabelText(label).isConnected).toBe(true)
 
     sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
+
     expect(screen.getByLabelText(label).isConnected).toBe(true)
+
     sendState({ mode, sessionState: 0 }, environment)
   },
 )
@@ -152,20 +179,25 @@ const launchLobby = {
 
 it('draws the loading artwork as soon as the launch button is pressed', async () => {
   sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
+
   const scene = screen.getByLabelText('Touch game scene')
   const { drawImage } = scene.getContext('2d')
+
   setElementSize(scene, 390, 844)
   sendState({ mode: 'menu', sessionState: 0 }, environment)
   sendState({ ...launchLobby, sessionState: 3, windowToken: 2 }, environment)
+
   expect(scene.isConnected).toBe(false)
 
   vi.stubGlobal('goonkNativeWindowToken', 3)
+
   try {
     await user.click(
       await screen.findByRole('button', { name: 'Start adventure' }),
     )
     drawImage.mockClear()
     sendState({ mode: 'menu', sessionState: 5, windowToken: 2 }, environment)
+
     expect(scene.isConnected).toBe(true)
     expect(drawImage).toHaveBeenCalled()
     expect(drawImage.mock.calls[0][0]).toBe(environment.canvas)
@@ -182,23 +214,29 @@ it.each([
   'gives the menu back with a message when a launch fails in %s',
   async (language, start, message) => {
     localeSession.language = language
+
     const menu = { mode: 'menu', sessionState: 0, windowToken: 1 }
+
     sendState(menu, environment)
     sendState({ ...launchLobby, sessionState: 3, windowToken: 2 }, environment)
     await user.click(await screen.findByRole('button', { name: start }))
     sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
+
     expect(screen.getByRole('progressbar').isConnected).toBe(true)
     expect(screen.queryByText(message)).toBeNull()
 
     sendState({ ...menu, sessionState: 3 }, environment)
+
     expect(screen.queryByRole('progressbar')).toBeNull()
     expect(screen.getByText(message).isConnected).toBe(true)
     expect(window.goonkMobileState.mode).toBe('menu')
 
     sendState({ ...launchLobby, sessionState: 3, windowToken: 4 }, environment)
+
     const restart = await screen.findByRole('button', { name: start })
 
     expect(restart.disabled).toBe(false)
+
     localeSession.language = 'en'
   },
 )
@@ -206,8 +244,10 @@ it.each([
 it('frees the map generator when a random map fails to launch', async () => {
   const menu = { mode: 'menu', sessionState: 0, windowToken: 1 }
   const lobby = { ...launchLobby, sessionState: 3, windowToken: 2 }
+
   const generate = () =>
     screen.findByRole('button', { name: 'Generate and start' })
+
   sendState(menu, environment)
   sendState(lobby, environment)
   await user.click(
@@ -222,12 +262,17 @@ it('frees the map generator when a random map fails to launch', async () => {
     },
     environment,
   )
+
   expect(environment.runtime._vcmiMobileCommand.mock.lastCall[0]).toBe(22)
+
   sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
+
   expect(screen.getByRole('progressbar').isConnected).toBe(true)
 
   sendState({ ...menu, sessionState: 7 }, environment)
+
   expect(screen.queryByRole('progressbar')).toBeNull()
+
   sendState(lobby, environment)
   await user.click(
     await screen.findByRole('button', { name: 'Random map generator' }),

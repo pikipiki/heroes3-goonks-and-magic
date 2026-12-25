@@ -49,18 +49,25 @@ it('keeps the scenario list closed until the lobby catalogue arrives', async () 
 
 it('keeps recruitment controls unavailable until stock arrives from the engine', async () => {
   const command = environment.runtime._vcmiMobileCommand
+
   sendState({ mode: 'town', turn: true }, environment)
   sendState(
     { mode: 'recruit', turn: true, recruitUnit: { id: 2 } },
     environment,
   )
   command.mockClear()
+
   const player = playerControls(mobileActions())
+
   const buy = () => player.button('Recruit')
+
   const quantity = () => screen.getByLabelText('Quantité à recruter')
+
   expect(quantity().disabled).toBe(true)
   expect(buy().disabled).toBe(true)
+
   await player.user.click(buy())
+
   expect(command).not.toHaveBeenCalled()
 
   sendState(
@@ -73,10 +80,13 @@ it('keeps recruitment controls unavailable until stock arrives from the engine',
     },
     environment,
   )
+
   expect(quantity().disabled).toBe(false)
   expect(quantity().max).toBe('4')
   expect(buy().disabled).toBe(false)
+
   await player.user.click(buy())
+
   expect(command.mock.calls).toEqual([
     [31, 2, 0, 0, 0, 0],
     [32, 0, 0, 0, 0, 0],

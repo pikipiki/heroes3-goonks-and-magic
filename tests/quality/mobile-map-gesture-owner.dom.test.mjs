@@ -19,7 +19,9 @@ beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
+
   const root = mobileShell()
+
   scene = mobileScene()
   setElementSize(root, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
@@ -50,26 +52,35 @@ it.each(['release', 'cancel'])(
     sendState({ mode: 'menu' }, environment)
     sendState({ ...sampleMapState, hasPath: false }, environment)
     environment.runFrame(500)
+
     const pointer = environment.runtime._vcmiMobilePointer
     const command = environment.runtime._vcmiMobileCommand
+
     pointer.mockClear()
     command.mockClear()
 
     await fingers.press(200, height)
+
     const stranger = touchGestures(user, document.body)
+
     await stranger.press(200, height, 'TouchB')
+
     if (unrelated === 'cancel') fingers.cancel('TouchB')
     else await fingers.release(200, height, 'TouchB')
+
     expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
 
     await fingers.release(200, height)
+
     expect(pointer).toHaveBeenCalledExactlyOnceWith(
       expect.any(Number),
       expect.any(Number),
       4,
     )
+
     if (unrelated === 'cancel') await fingers.release(200, height, 'TouchB')
+
     expect(pointer).toHaveBeenCalledOnce()
     expect(command).not.toHaveBeenCalled()
   },
@@ -82,8 +93,10 @@ it.each(['move', 'release'])(
     setElementSize(scene, 390, 620, 48, 0)
     sendState({ ...sampleMapState, hasPath: false }, environment)
     environment.runFrame(500)
+
     const pointer = environment.runtime._vcmiMobilePointer
     const pan = environment.runtime._vcmiMobilePan
+
     pointer.mockClear()
     pan.mockClear()
 
@@ -91,11 +104,14 @@ it.each(['move', 'release'])(
     setElementSize(scene, 380, 600, 60, 0)
     await fingers[nextEvent](201, height)
     environment.runFrame(520)
+
     if (nextEvent === 'move') await fingers.release(200, height)
+
     expect(pointer).not.toHaveBeenCalled()
     expect(pan).not.toHaveBeenCalled()
 
     await tapMap()
+
     expect(pointer).toHaveBeenCalledExactlyOnceWith(
       expect.any(Number),
       expect.any(Number),
@@ -109,8 +125,10 @@ it('does not turn a remaining pinch contact into a map drag or click', async () 
   setElementSize(scene, 390, 620, 48, 0)
   sendState({ ...sampleMapState, hasPath: false }, environment)
   environment.runFrame(500)
+
   const pointer = environment.runtime._vcmiMobilePointer
   const pan = environment.runtime._vcmiMobilePan
+
   pointer.mockClear()
   pan.mockClear()
 
@@ -121,10 +139,12 @@ it('does not turn a remaining pinch contact into a map drag or click', async () 
   await fingers.move(160, height)
   await fingers.release(160, height)
   environment.runFrame(520)
+
   expect(pan).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
   await tapMap()
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -137,8 +157,10 @@ it('leaves a pinch in progress when a third finger taps the map', async () => {
   setElementSize(scene, 390, 620, 48, 0)
   sendState({ ...sampleMapState, hasPath: false }, environment)
   environment.runFrame(500)
+
   const pointer = environment.runtime._vcmiMobilePointer
   const pan = environment.runtime._vcmiMobilePan
+
   pointer.mockClear()
   pan.mockClear()
 
@@ -146,6 +168,7 @@ it('leaves a pinch in progress when a third finger taps the map', async () => {
   await fingers.press(220, height, 'TouchB')
   await fingers.press(180, height, 'TouchC')
   await fingers.release(180, height, 'TouchC')
+
   expect(pointer).not.toHaveBeenCalled()
 
   await fingers.move(250, height, 'TouchB')
@@ -153,10 +176,12 @@ it('leaves a pinch in progress when a third finger taps the map', async () => {
   await fingers.release(100, height)
   await fingers.release(280, height, 'TouchB')
   environment.runFrame(520)
+
   expect(pan).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
   await tapMap()
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -169,8 +194,10 @@ it('does not turn a cancelled two-finger gesture into a map drag', async () => {
   setElementSize(scene, 390, 620, 48, 0)
   sendState({ ...sampleMapState, hasPath: false }, environment)
   environment.runFrame(500)
+
   const pointer = environment.runtime._vcmiMobilePointer
   const pan = environment.runtime._vcmiMobilePan
+
   pointer.mockClear()
   pan.mockClear()
 
@@ -181,10 +208,12 @@ it('does not turn a cancelled two-finger gesture into a map drag', async () => {
   await fingers.release(275, height, 'TouchB')
   await fingers.release(100, height)
   environment.runFrame(520)
+
   expect(pan).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
   await tapMap()
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -195,30 +224,40 @@ it('does not turn a cancelled two-finger gesture into a map drag', async () => {
 it('cancels the map contact when the canvas collapses before release', async () => {
   sendState({ mode: 'menu' }, environment)
   setElementSize(scene, 390, 620, 48, 0)
+
   const baseRect = scene.getBoundingClientRect
   let renderedHeight = 0.75
+
   scene.getBoundingClientRect = () => ({
     ...baseRect(),
     top: 223.75,
     height: renderedHeight,
     bottom: 223.75 + renderedHeight,
   })
+
   try {
     sendState({ ...sampleMapState, hasPath: false }, environment)
     environment.runFrame(500)
+
     const pointer = environment.runtime._vcmiMobilePointer
     const pan = environment.runtime._vcmiMobilePan
+
     pointer.mockClear()
     pan.mockClear()
     scene.setPointerCapture.mockClear()
 
     renderedHeight = 0
     await fingers.press(200, height)
+
     expect(scene.setPointerCapture).not.toHaveBeenCalled()
+
     await fingers.release(200, height)
     renderedHeight = 0.75
+
     const contact = await fingers.press(200, height)
+
     expect(scene.setPointerCapture).toHaveBeenCalledExactlyOnceWith(contact)
+
     renderedHeight = 0
     await fingers.move(201, height)
     renderedHeight = 0.75
@@ -234,8 +273,10 @@ it('cancels the map contact when the canvas collapses before release', async () 
   } finally {
     scene.getBoundingClientRect = baseRect
   }
+
   environment.runFrame(520)
   await tapMap()
+
   expect(
     environment.runtime._vcmiMobilePointer,
   ).toHaveBeenCalledExactlyOnceWith(expect.any(Number), expect.any(Number), 4)
@@ -246,32 +287,46 @@ it('opens the native map context action from the overview without panning', asyn
   const mapOverview = { rect: { x: 610, y: 26, w: 144, h: 144 } }
   const overviewName = /^(?:Vue d’ensemble|Map overview|Town overview)/u
   const browserMenu = vi.fn((event) => event.defaultPrevented)
+
   window.addEventListener('contextmenu', browserMenu)
+
   const openContext = async () => {
     const overview = screen.getByLabelText(overviewName)
+
     await setupUser().pointer({ keys: '[MouseRight]', target: overview })
+
     return browserMenu.mock.results.at(-1).value
   }
+
   try {
     pointer.mockClear()
     sendState({ mode: 'map', turn: true, mapOverview }, environment)
+
     expect(await openContext()).toBe(true)
     expect(pointer).toHaveBeenCalledExactlyOnceWith(682, 98, 2)
 
     sendState({ mode: 'map', turn: false, mapOverview }, environment)
+
     expect(await openContext()).toBe(false)
+
     sendState({ mode: 'map', turn: true })
+
     expect(await openContext()).toBe(false)
+
     sendState({ mode: 'town', townId: 1 }, environment)
+
     expect(await openContext()).toBe(false)
     expect(browserMenu).toHaveBeenCalledTimes(4)
+
     for (const screenState of [
       { mode: 'map', turn: true },
       { mode: 'dialog', dialogKind: 'other' },
     ]) {
       sendState(screenState, environment)
+
       expect(screen.queryByLabelText(overviewName)).toBeNull()
     }
+
     expect(pointer).toHaveBeenCalledTimes(1)
   } finally {
     window.removeEventListener('contextmenu', browserMenu)
@@ -288,9 +343,12 @@ it('forgets a contact when a menu removes the scene under the finger', async () 
 
   sendState({ ...sampleMapState, hasPath: false }, environment)
   environment.runFrame(520)
+
   const pointer = environment.runtime._vcmiMobilePointer
+
   pointer.mockClear()
   await tapMap()
+
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),

@@ -2051,3 +2051,4 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 
 - **Partie 1 :** 94 fichiers, de `advanced-classes-details.test.mjs` à `game-storage.dom.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 2 :** 94 fichiers, de `generic-cumulative-303.test.mjs` à `mobile-autosave-cancel-selection.dom.test.mjs`. Seules des lignes vides sont ajoutées.
+- **Partie 3 :** 94 fichiers, de `mobile-autosave-delete-success.dom.test.mjs` à `qualification-workflow.test.mjs`. Seules des lignes vides sont ajoutées.

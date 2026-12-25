@@ -54,8 +54,10 @@ let player
 
 beforeEach(() => {
   vi.useFakeTimers()
+
   const root = document.createElement('main')
   const play = document.createElement('div')
+
   play.className = 'mobile-play'
   root.append(play)
   document.body.append(root)
@@ -82,6 +84,7 @@ function publishAfter(milliseconds, state = room) {
 async function chooseDuel(text) {
   await player.press(text.pick)
   await player.press(/Duel/u)
+
   expect(command).toHaveBeenLastCalledWith(84, 1)
 }
 
@@ -89,23 +92,36 @@ it.each(languages)(
   'lets the host start again when a scenario choice is not confirmed in %s',
   async (language) => {
     localeSession.language = language
+
     const text = words[language]
+
     lobby.update(room)
+
     expect(player.button(text.start).disabled).toBe(false)
+
     await chooseDuel(text)
     publishAfter(answerLimit - 1)
+
     expect(notify).not.toHaveBeenCalled()
+
     publishAfter(1)
     publishAfter(1000)
+
     expect(notify).toHaveBeenCalledExactlyOnceWith(text.refused)
 
     expect(player.button(/Duel/u).disabled).toBe(false)
+
     await player.press(text.back)
+
     expect(player.button(text.start).disabled).toBe(false)
+
     await player.press(text.start)
+
     expect(command).toHaveBeenLastCalledWith(22)
     expect(player.button(text.starting).disabled).toBe(true)
+
     publishAfter(answerLimit)
+
     expect(notify).toHaveBeenLastCalledWith(text.silent)
     expect(player.button(text.start).disabled).toBe(false)
   },
@@ -115,19 +131,26 @@ it.each(languages)(
   'releases the room when the suggested scenario is not confirmed in %s',
   (language) => {
     localeSession.language = language
+
     const text = words[language]
     const suggested = { ...scenarios[1], width: 36, castleChoice: true }
     const suggestedRoom = {
       ...room,
       onlineScenarios: [scenarios[0], suggested],
     }
+
     lobby.update(suggestedRoom)
+
     expect(command).toHaveBeenCalledExactlyOnceWith(84, 1)
     expect(player.button(text.start).disabled).toBe(true)
+
     publishAfter(answerLimit, suggestedRoom)
+
     expect(notify).toHaveBeenCalledExactlyOnceWith(text.refused)
     expect(player.button(text.start).disabled).toBe(false)
+
     publishAfter(answerLimit, suggestedRoom)
+
     expect(notify).toHaveBeenCalledOnce()
     expect(command).toHaveBeenCalledOnce()
   },
@@ -136,15 +159,18 @@ it.each(languages)(
 it('stays quiet when the scenario is confirmed or the room is left in time', async () => {
   const confirmed = { ...room, onlineScenarioIndex: 1, selectedMap: 'Duel' }
   const browser = { mode: 'online-lobby', onlinePage: 'browser' }
+
   lobby.update(room)
   await chooseDuel(words.en)
   publishAfter(answerLimit, confirmed)
   publishAfter(answerLimit, confirmed)
+
   expect(player.button(words.en.start).disabled).toBe(false)
 
   lobby.update(room)
   await chooseDuel(words.en)
   publishAfter(answerLimit, browser)
   publishAfter(answerLimit, browser)
+
   expect(notify).not.toHaveBeenCalled()
 })

@@ -9,6 +9,7 @@ let app
 
 beforeAll(async () => {
   const game = await openGame({ wide: true })
+
   environment = game.env
   app = game.root
 })
@@ -23,6 +24,7 @@ it.each([
   (language, durationLabel) => {
     localeSession.language = language
     sendState({ mode: 'map' }, environment)
+
     const troop = {
       stackId: 7,
       id: 1,
@@ -40,8 +42,11 @@ it.each([
       activeUnit: troop,
       battleUnits: [troop],
     }
+
     const effects = () => within(app).queryByText(/ · permanent$/u)
+
     sendState(battle, environment)
+
     expect(effects()).toBeNull()
 
     const enchanted = {
@@ -56,20 +61,30 @@ it.each([
         },
       ],
     }
+
     sendState(enchanted, environment)
+
     const firstLine = effects()
+
     expect(firstLine.textContent).toBe(
       `Shield · 2 ${durationLabel} • Blind · permanent`,
     )
+
     sendState({ ...enchanted, round: 3 }, environment)
+
     expect(effects()).toBe(firstLine)
 
     sendState({ ...enchanted, autoCombat: true }, environment)
+
     expect(effects()).toBeNull()
+
     sendState(enchanted, environment)
+
     expect(effects().textContent).toBe(firstLine.textContent)
     expect(effects()).not.toBe(firstLine)
+
     sendState(battle, environment)
+
     expect(effects()).toBeNull()
   },
 )
@@ -109,6 +124,7 @@ it.each([
   }) => {
     localeSession.language = language
     sendState({ mode: 'map' }, environment)
+
     const waiting = {
       mode: 'battle',
       round: 0,
@@ -116,26 +132,33 @@ it.each([
       canAct: false,
       battleUnits: [],
     }
+
     const titled = (name) =>
       within(app).queryAllByRole('heading', { level: 2, name }).length === 1
+
     const inspect = () =>
       within(app).getByRole('button', {
         name: /^(?:View details|Voir la fiche)/u,
       })
 
     sendState(waiting, environment)
+
     expect(titled(preparing)).toBe(true)
     expect(inspect().disabled).toBe(true)
     expect(inspect().getAttribute('aria-label')).toBe(
       language === 'fr' ? 'Voir la fiche' : 'View details',
     )
     expect(screen.queryByTitle(damage)).toBeNull()
+
     sendState(
       { ...waiting, tacticsMode: true, canEndTactics: true },
       environment,
     )
+
     expect(titled(tactics)).toBe(true)
+
     sendState({ ...waiting, round: 1 }, environment)
+
     expect(titled(fighting)).toBe(true)
 
     const unit = {
@@ -151,6 +174,7 @@ it.each([
       x: 124,
       y: 238,
     }
+
     sendState(
       {
         ...waiting,
@@ -162,6 +186,7 @@ it.each([
       },
       environment,
     )
+
     expect(titled(`👑 ${commander}`)).toBe(true)
     expect(within(app).getByText(`× 1 · 15/15 ${health}`)).not.toBeNull()
     expect(screen.getByTitle(damage).textContent).toBe('💥 4')

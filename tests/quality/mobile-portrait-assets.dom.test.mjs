@@ -11,11 +11,13 @@ afterEach(() => closeGame(environment))
 
 it('refreshes army portraits after the asset registry becomes available', async () => {
   const game = await openGame()
+
   environment = game.env
   vi.stubGlobal('goonkAssetURLs', undefined)
 
   const hero = { id: 7, name: 'Catherine', owned: true }
   const unit = { id: 1, name: 'Guard', count: 8, icon: 'Guard.pcx' }
+
   sendState(
     {
       mode: 'hero',
@@ -25,39 +27,54 @@ it('refreshes army portraits after the asset registry becomes available', async 
     },
     environment,
   )
+
   const sheet = screen.getByRole('region', { name: 'Hero equipment' })
   const { user } = playerControls(sheet)
+
   const openTab = (name) =>
     user.click(within(sheet).getByRole('button', { name }))
+
   const portrait = () => within(sheet).getByRole('img', { name: 'Guard' })
+
   const reopenArmy = async () => {
     await openTab(/^(?:Équipement|Equipment)/u)
     await openTab(/^(?:Armée|Army)/u)
   }
+
   const silhouettes = () =>
     within(sheet)
       .getAllByRole('presentation')
       .filter((image) => image.src?.endsWith('/hero-silhouette.svg'))
+
   await openTab(/^(?:Armée|Army)/u)
+
   expect(portrait()).toBeInstanceOf(HTMLCanvasElement)
 
   const standard = {
     path: '/sprites/guard.pcx',
     url: '/assets/guard-standard.png',
   }
+
   window.goonkAssetURLs = [standard]
   await reopenArmy()
+
   expect(portrait().getAttribute('src')).toBe(standard.url)
 
   const highResolution = {
     path: '/sprites2x/GUARD.PCX',
     url: '/assets/guard-hd.png',
   }
+
   window.goonkAssetURLs = [standard, highResolution]
   await reopenArmy()
+
   expect(portrait().getAttribute('src')).toBe(highResolution.url)
+
   await openTab(/^(?:Équipement|Equipment)/u)
+
   const [silhouette] = silhouettes()
+
   failImage(silhouette)
+
   expect(silhouettes()).toEqual([silhouette])
 })

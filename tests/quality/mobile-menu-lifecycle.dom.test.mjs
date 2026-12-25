@@ -8,6 +8,7 @@ let app
 
 beforeAll(async () => {
   const game = await openGame()
+
   environment = game.env
   app = game.root
 })
@@ -19,6 +20,7 @@ const difficulties = () =>
     hidden: true,
     name: /^(?:Facile|Normale|Difficile|Expert|Impossible)/u,
   })
+
 const newGame = () =>
   screen.queryAllByRole('button', { name: 'Nouvelle aventure' })
 

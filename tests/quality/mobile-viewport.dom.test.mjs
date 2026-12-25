@@ -15,6 +15,7 @@ afterEach(() => {
 
 function attachEmitter(target) {
   const map = new Map()
+
   target.addEventListener = (event, handler) => {
     map.set(event, [...(map.get(event) || []), handler])
   }
@@ -27,6 +28,7 @@ function attachEmitter(target) {
   target.emit = (event, payload = {}) => {
     for (const handler of [...(map.get(event) || [])]) handler(payload)
   }
+
   return target
 }
 
@@ -83,6 +85,7 @@ function makeFakeWindow(overrides = {}) {
     clearInterval: vi.fn(),
     ...overrides.window,
   })
+
   return {
     fakeWin,
     fakeDoc,
@@ -104,6 +107,7 @@ it('coalesces viewport resize, accumulates fractional map pan and detects orient
     (size) => applied.push(size),
     { schedule: (callback) => (frame = callback) },
   )
+
   trigger()
   trigger()
   frame()
@@ -112,6 +116,7 @@ it('coalesces viewport resize, accumulates fractional map pan and detects orient
   dims = { w: 200, h: 100 }
   trigger()
   frame()
+
   expect(applied).toEqual([
     { w: 100, h: 200 },
     { w: 200, h: 100 },
@@ -121,13 +126,17 @@ it('coalesces viewport resize, accumulates fractional map pan and detects orient
   const pan = createMapPan((delta) => sent.push(delta), {
     schedule: (callback) => (frame = callback),
   })
+
   pan.add(0.4, 0)
   pan.add(0.4, 0.6)
   frame()
+
   expect(sent).toEqual([{ x: 1, y: 1 }])
+
   pan.add(5, 5)
   pan.cancel()
   frame()
+
   expect(sent).toHaveLength(1)
 
   expect(isLandscapeOrientation({ orientation: 90 })).toBe(true)
@@ -173,6 +182,7 @@ it('coalesces viewport resize, accumulates fractional map pan and detects orient
 
 it('anchors viewport across inverted sizes, CSS dvh, auto-scaling, Android memory, keyboard editing and wake timers', () => {
   vi.useFakeTimers()
+
   const root = { style: {}, dataset: {} }
   const env = makeFakeWindow({
     probeRect: { width: 844, height: 390 },
@@ -190,12 +200,14 @@ it('anchors viewport across inverted sizes, CSS dvh, auto-scaling, Android memor
     visualViewport: { width: 390, height: 844, scale: 1 },
   })
   const controller = anchorMobileViewport(root, env.fakeWin)
+
   expect(root.dataset.orientation).toBe('landscape')
   expect(root.dataset.notchSide).toBe('right')
 
   env.probeRect.width = 900
   env.probeRect.height = 500
   env.fakeWin.emit('resize')
+
   expect(root.style.width).toBe('844px')
 
   env.fakeVp.scale = 0.8
@@ -216,6 +228,7 @@ it('anchors viewport across inverted sizes, CSS dvh, auto-scaling, Android memor
     getBoundingClientRect: () => ({ top: 150, bottom: 260 }),
   }
   env.fakeWin.emit('resize')
+
   expect(parseFloat(root.style.top)).toBeLessThan(0)
 
   env.fakeDoc.activeElement = null
@@ -232,15 +245,20 @@ it('anchors viewport across inverted sizes, CSS dvh, auto-scaling, Android memor
   env.fakeDoc.hidden = true
   env.fakeWin.emit('visibilitychange')
   controller.dispose()
+
   expect(env.fakeWin.clearInterval).toHaveBeenCalledWith(42)
 })
 
 it('requests fullscreen on trusted play click and respects standalone/failure guards', async () => {
   const env = makeFakeWindow()
+
   enableFullscreenOnPlay(env.fakeWin)
+
   const playBtn = { disabled: false }
   const clickTarget = { closest: () => playBtn }
+
   env.fakeDoc.emit('click', { isTrusted: false, target: clickTarget })
+
   expect(env.fakeDoc.documentElement.requestFullscreen).not.toHaveBeenCalled()
 
   env.fakeDoc.emit('click', {
@@ -253,6 +271,7 @@ it('requests fullscreen on trusted play click and respects standalone/failure gu
   env.fakeDoc.emit('click', { isTrusted: true, target: clickTarget })
   await Promise.resolve()
   env.fakeDoc.emit('click', { isTrusted: true, target: clickTarget })
+
   expect(env.fakeDoc.documentElement.requestFullscreen).toHaveBeenCalledTimes(2)
 
   const standaloneEnv = makeFakeWindow({
@@ -261,8 +280,11 @@ it('requests fullscreen on trusted play click and respects standalone/failure gu
       matchMedia: () => ({ matches: false }),
     },
   })
+
   enableFullscreenOnPlay(standaloneEnv.fakeWin)
+
   const noFsEnv = makeFakeWindow({ document: { fullscreenEnabled: false } })
+
   enableFullscreenOnPlay(noFsEnv.fakeWin)
 })
 
@@ -274,6 +296,7 @@ it('repairs a square visual viewport after a wake rotation and writes each size 
       set(target, name, value) {
         writes.push(name)
         target[name] = value
+
         return true
       },
     },
@@ -286,11 +309,16 @@ it('repairs a square visual viewport after a wake rotation and writes each size 
     window: { orientation: 90, innerWidth: 932, innerHeight: 430 },
   })
   const controller = anchorMobileViewport(root, env.fakeWin)
+
   expect([root.style.width, root.style.height]).toEqual(['932px', '430px'])
   expect(root.dataset.orientation).toBe('landscape')
+
   const firstWrites = writes.length
+
   env.fakeWin.emit('resize')
   env.flushRaf()
+
   expect(writes).toHaveLength(firstWrites)
+
   controller.dispose()
 })

@@ -13,8 +13,11 @@ let navigation
 let player
 
 const act = (name) => player.choose(navigation, name)
+
 const team = () => screen.getByRole('group', { name: 'Commandes de l’équipe' })
+
 const autocombat = () => player.button(/ l’autocombat$/u)
+
 const confirmation = () =>
   within(navigation).getByRole('button', { name: /^(?:Attaquer|Lancer) · / })
 
@@ -54,10 +57,12 @@ it('opens town services for the buildings confirmed by the engine', async () => 
   await act('Marché')
   await act('Recruter des héros')
   await act('Baliste')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(54, 0, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 1, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 4, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 5, 0, 0, 0, 0)
+
   for (const unavailableBuilding of [2, 3, 6]) {
     expect(env.runtime._vcmiMobileCommand).not.toHaveBeenCalledWith(
       39,
@@ -85,25 +90,33 @@ it('handles recruitment, online lobby and dialog controls', async () => {
     },
     env,
   )
+
   const numberInput = within(root).getByRole('spinbutton', {
     name: 'Quantité à recruter',
   })
   const actions = within(navigation).getAllByRole('button')
+
   expect(actions.map((action) => action.textContent)).toEqual([
     'Recruter',
     'Tout',
     'Retour',
   ])
   expect(numberInput.value).toBe('3')
+
   await player.user.clear(numberInput)
   await player.user.type(numberInput, '5')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(31, 5, 0, 0, 0, 0)
+
   await act('Recruter')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(32, 0, 0, 0, 0, 0)
+
   await act('Tout')
   await act('Retour')
 
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
+
   expect(numberInput.isConnected).toBe(false)
 
   sendState({
@@ -123,11 +136,14 @@ it('handles recruitment, online lobby and dialog controls', async () => {
     onlineTurnMinutes: 1,
   })
   await act(/^Chrono/u)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(79, 2, 0, 0, 0, 0)
 
   sendState({ mode: 'market' }, env)
   pressStaleButton(root, 'market-back')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(74, 0, 0, 0, 0, 0)
+
   sendState({ mode: 'dialog', dialogKind: 'commander-level-up' }, env)
   await act(/Valider la compétence/u)
 })
@@ -195,27 +211,39 @@ it('handles battle tactics, combat panel, target picker, inspection and stances'
   )
   await act('Suivante')
   await act(/Combattre/u)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(35, 0, 0, 0, 0, 0)
 
   sendState(sampleBattleState, env)
+
   expect(within(root).getByRole('heading', { name: 'Archer' })).toBeTruthy()
 
   await act('Cibles')
+
   expect(root.dataset.targetPicker).toBe('true')
+
   await player.press('Allies')
   await player.press('Enemies')
   await player.user.click(confirmation())
 
   await act('Inspecter')
+
   expect(root.dataset.sheet).toBe('battle-inspection')
+
   await player.press('Fermer')
 
   await act('Magie')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(14, 0, 0, 0, 0, 0)
+
   await act('Attendre')
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(12, 1, 1, 0, 0, 0)
+
   await act(/Défendre/u)
+
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(13, 1, 1, 0, 0, 0)
+
   await player.user.click(autocombat())
   await player.press('Changer la vue du combat')
 
@@ -231,40 +259,52 @@ it('handles battle tactics, combat panel, target picker, inspection and stances'
 
 it('waits for spell cancellation and native readiness before switching to autocombat', async () => {
   sendState({ mode: 'map', turn: false }, env)
+
   const command = env.runtime._vcmiMobileCommand
   const manualBattle = { ...sampleBattleState, autoCombat: false }
   const spellBattle = { ...manualBattle, spellTargeting: true }
+
   sendState(spellBattle, env)
   command.mockClear()
 
   await player.user.click(autocombat())
+
   expect(command.mock.calls).toEqual([[14, 2, 0, 0, 0, 0]])
   expect(autocombat().disabled).toBe(true)
   expect(autocombat().getAttribute('aria-busy')).toBe('true')
 
   sendState({ ...spellBattle, canAutoCombat: true }, env)
   sendState(manualBattle, env)
+
   expect(command).toHaveBeenCalledTimes(1)
 
   const readyBattle = { ...manualBattle, canAutoCombat: true }
+
   sendState(readyBattle, env)
+
   expect(command.mock.calls).toEqual([
     [14, 2, 0, 0, 0, 0],
     [44, 1, 0, 0, 0, 0],
   ])
 
   sendState({ ...readyBattle, autoCombat: true }, env)
+
   const autoButton = autocombat()
+
   expect(autoButton.getAttribute('aria-busy')).toBe('false')
   expect(autoButton.getAttribute('aria-pressed')).toBe('true')
+
   await player.user.click(autoButton)
+
   expect(command).toHaveBeenLastCalledWith(44, 0, 0, 0, 0, 0)
+
   sendState(readyBattle, env)
 })
 
 it('blocks an invalid spell selection and confirms a legal target without duplicating the command', async () => {
   vi.advanceTimersByTime(600)
   sendState({ mode: 'map', turn: true }, env)
+
   const command = env.runtime._vcmiMobileCommand
   const unavailable = {
     ...sampleBattleState,
@@ -275,11 +315,15 @@ it('blocks an invalid spell selection and confirms a legal target without duplic
       { hex: 25, x: sampleEnemy.x, y: sampleEnemy.y, spellTarget: false },
     ],
   }
+
   sendState(unavailable, env)
   await act('Cibles')
+
   expect(confirmation().disabled).toBe(true)
+
   command.mockClear()
   await player.user.click(confirmation())
+
   expect(command).not.toHaveBeenCalled()
   expect(root.dataset.targetPicker).toBe('true')
 
@@ -293,31 +337,44 @@ it('blocks an invalid spell selection and confirms a legal target without duplic
     },
     env,
   )
+
   expect(confirmation().disabled).toBe(true)
+
   await player.press('Choisir la cible')
   await player.user.click(screen.getByRole('menuitem', { name: /Gobelin/u }))
+
   expect(confirmation().disabled).toBe(false)
   expect(within(navigation).getByDisplayValue('620,260')).toBeTruthy()
+
   const legalConfirmation = confirmation()
+
   await player.user.dblClick(legalConfirmation)
+
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, 25, 0, 0, 0)
   expect(root.dataset.targetPicker).toBeUndefined()
 })
 
 it('discards a queued stance when a spell cancellation crosses a round boundary', async () => {
   const manualBattle = { ...sampleBattleState, round: 3 }
+
   sendState({ ...manualBattle, spellTargeting: true }, env)
+
   const command = env.runtime._vcmiMobileCommand
+
   command.mockClear()
 
   await act(/Défendre/u)
+
   expect(command.mock.calls).toEqual([[14, 2, 0, 0, 0, 0]])
   expect(
     within(navigation).getByRole('button', { name: /Défendre/u }).disabled,
   ).toBe(true)
 
   sendState({ ...manualBattle, round: 4 }, env)
+
   expect(command).toHaveBeenCalledTimes(1)
+
   await act(/Défendre/u)
+
   expect(command).toHaveBeenLastCalledWith(13, 1, 4, 0, 0, 0)
 })

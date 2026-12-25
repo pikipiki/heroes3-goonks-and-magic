@@ -17,6 +17,7 @@ it('returns from the portrait battle overview when the final order ends the batt
   const { env, root, scene, player } = await openGame({
     prepare: () => (localeSession.language = 'en'),
   })
+
   environment = env
   setElementSize(scene, 390, 460)
 
@@ -43,14 +44,20 @@ it('returns from the portrait battle overview when the final order ends the batt
   }
   const landing = { mode: 'map', turn: true, heroId: 1, heroName: 'Catherine' }
   const command = environment.runtime._vcmiMobileCommand
+
   command.mockImplementation((category, operation) => {
     if (category === 14 && operation === 4) sendState(landing, environment)
   })
   vi.advanceTimersByTime(500)
+
   expect(within(root).queryByLabelText(strategicLabel)).toBeNull()
+
   sendState(battle, environment)
+
   const overview = readyStrategicSurface(root, 390, 270)
+
   environment.runFrame(520)
+
   expect(root.dataset.battleLayout).toBe('dual')
   expect(within(root).getByLabelText(strategicLabel)).toBe(overview)
 
@@ -58,6 +65,7 @@ it('returns from the portrait battle overview when the final order ends the batt
   const clientX = geometry.dx + (enemy.x - geometry.x) * geometry.scale
   const clientY = geometry.dy + (enemy.y - 30 - geometry.y) * geometry.scale
   const finger = touchGestures(player.user, overview)
+
   await finger.press(clientX, clientY)
   await finger.release(clientX, clientY)
 

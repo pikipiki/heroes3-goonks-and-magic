@@ -23,6 +23,7 @@ beforeAll(async () => {
       vi.stubGlobal('devicePixelRatio', undefined)
     },
   })
+
   environment = game.env
   app = game.root
   scene = game.scene
@@ -35,9 +36,11 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
   setElementSize(app, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   sendState(sampleMapState, environment)
+
   expect(scene.width).toBe(390)
   expect(scene.height).toBe(620)
   expect(scene.getContext('2d').drawImage).toHaveBeenCalled()
+
   for (let time = 100; time <= 700; time += 200) {
     vi.advanceTimersByTime(200)
     environment.runFrame(time)
@@ -50,6 +53,7 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
   environment.runFrame(900)
   vi.advanceTimersByTime(200)
   environment.runFrame(1100)
+
   expect(app.style.getPropertyValue('--mobile-top-height')).toBe('64px')
   expect(scene.width).toBe(620)
   expect(scene.height).toBe(300)
@@ -65,40 +69,53 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
 
 it('drops a held button press when the window is resized', async () => {
   sendState(sampleMapState, environment)
+
   const button = within(within(app).getByRole('navigation'))
     .getAllByRole('button')
     .find((control) => !control.disabled)
   const { _vcmiMobileCommand: command } = environment.runtime
+
   const hold = () => player.user.pointer({ keys: '[TouchA>]', target: button })
+
   const release = () =>
     player.user.pointer({ keys: '[/TouchA]', target: button })
+
   command.mockClear()
   await hold()
   signalWindow('resize')
   await release()
+
   expect(command).not.toHaveBeenCalled()
+
   await hold()
   await release()
+
   expect(command).toHaveBeenCalledOnce()
 })
 
 it('keeps painting at CSS size when switching to the portrait battle projection', async () => {
   sendState({ mode: 'map', turn: true }, environment)
   openBattleSurface(environment, app, 'portrait', buildRichBattleState())
+
   const width = scene.clientWidth
   const height = scene.clientHeight
+
   await player.press('Changer la vue du combat')
   environment.runFrame(560)
   vi.advanceTimersByTime(200)
   environment.runFrame(760)
+
   expect(app.dataset.verticalBattle).toBe('true')
   expect(scene.width).toBe(width)
   expect(scene.height).toBe(height)
+
   setElementSize(scene, 410, 520, 48, 0)
+
   for (let time = 800; time <= 1400; time += 200) {
     vi.advanceTimersByTime(200)
     environment.runFrame(time)
   }
+
   expect(scene.width).toBe(410)
   expect(scene.height).toBe(520)
   expect(scene.getContext('2d').setTransform).toHaveBeenLastCalledWith(

@@ -50,18 +50,26 @@ it('reparents the same native mage guild surface and restores it on the next tow
       spells: [{ id: 15, name: 'Projectile magique', level: 1, x: 1, y: 2 }],
     },
   }
+
   sendState(townState, environment)
   command.mockClear()
   await battlePlayer().pressMore('Guilde des mages')
+
   expect(command).toHaveBeenCalledExactlyOnceWith(39, 22, 0, 0, 0, 0)
+
   sendState(guildState, environment)
 
   const guildView = () => screen.queryByLabelText('Tour de magie')
+
   const guild = guildView()
   const player = playerControls(guild)
+
   const spell = () => player.findButton(/Projectile magique/u)
+
   expect(spell()).not.toBeNull()
+
   await player.press('Vue classique')
+
   expect(mobile.dataset.mageGuildView).toBe('classic')
   expect(within(guild).getByLabelText('Scène de jeu tactile')).toBe(scene)
   expect(scene.closest('.mage-guild-native-viewport')).not.toBeNull()
@@ -69,11 +77,16 @@ it('reparents the same native mage guild surface and restores it on the next tow
   expect(command).toHaveBeenCalledTimes(1)
 
   await player.press('Fermer')
+
   expect(command).toHaveBeenLastCalledWith(0, 0, 0, 0, 0, 0)
+
   sendState(townState, environment)
+
   expect(scene.parentElement).toBe(sceneHome)
   expect(guildView()).toBeNull()
+
   sendState(guildState, environment)
+
   expect(mobile.dataset.mageGuildView).toBe('mobile')
   expect(spell()).not.toBeNull()
 })

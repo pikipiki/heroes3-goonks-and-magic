@@ -15,6 +15,7 @@ describe('Tavern close target', () => {
 
   it('maps the original icon to a centered touch target at the current scale', () => {
     const view = {x: 10, y: 20, dx: 5, dy: 7, scale: 2};
+
     expect(canCloseTavern(tavern)).toBe(true);
     expect(nativeCloseTarget(tavern, view, 200, 150)).toEqual({x: 95, y: 35, w: 44, h: 44});
   });

@@ -40,6 +40,7 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
 
   let resizeCallback = null
   const observed = new Set()
+
   class StubResizeObserver {
     constructor(callback) {
       resizeCallback = callback
@@ -51,11 +52,13 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
       observed.delete(target)
     }
   }
+
   vi.stubGlobal('ResizeObserver', StubResizeObserver)
   vi.stubGlobal('devicePixelRatio', 2)
 
   const root = document.createElement('div')
   const castleKey = Object.keys(castlePortraits)[0]
+
   root.innerHTML =
     creaturePortrait({ id: 1, key: 'core:unknown', name: 'A' }) +
     creaturePortrait({ id: 2, key: castleKey, name: 'B' }) +
@@ -63,6 +66,7 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
   document.body.append(root)
 
   const draws = []
+
   for (const canvas of ['A', 'B', 'C'].map((name) =>
     screen.getByLabelText(name),
   )) {
@@ -79,9 +83,11 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
   window.goonkPortraitIds = new Map([[1, 3]])
   paintCreaturePortraits(root)
   paintCreaturePortraits(root)
+
   expect(draws).toHaveLength(1)
 
   const firstCanvas = screen.getByLabelText('A')
+
   firstCanvas.remove()
   await Promise.resolve()
   paintCreaturePortraits(root)
@@ -93,13 +99,16 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
 
   vi.resetModules()
   vi.stubGlobal('window', undefined)
+
   const noWinPortraits = await import('../../web/creature-portraits.mjs')
+
   expect(typeof noWinPortraits.paintCreaturePortraits).toBe('function')
 })
 
 it('paints HD creature portraits with and without ResizeObserver', async () => {
   const castleKey = Object.keys(castlePortraits)[0]
   let hdResizeCallback = null
+
   class StubHdResizeObserver {
     constructor(callback) {
       hdResizeCallback = callback
@@ -107,6 +116,7 @@ it('paints HD creature portraits with and without ResizeObserver', async () => {
     observe() {}
     unobserve() {}
   }
+
   vi.stubGlobal('ResizeObserver', StubHdResizeObserver)
   vi.stubGlobal('devicePixelRatio', 2)
   vi.stubGlobal(
@@ -122,38 +132,50 @@ it('paints HD creature portraits with and without ResizeObserver', async () => {
     },
   )
   vi.resetModules()
+
   const hdPortraitsMod = await import('../../web/creature-portraits.mjs')
   const hdRoot = document.createElement('div')
+
   hdRoot.innerHTML = hdPortraitsMod.creaturePortrait({
     id: 2,
     key: castleKey,
     name: 'Pikeman',
   })
   document.body.append(hdRoot)
+
   const hdCanvas = screen.getByLabelText('Pikeman')
+
   Object.defineProperty(hdCanvas, 'getBoundingClientRect', {
     value: () => ({ width: 128, height: 128 }),
   })
+
   const hdDraws = []
+
   hdCanvas.getContext = () => ({
     clearRect: vi.fn(),
     drawImage: (...args) => hdDraws.push(args),
   })
   hdPortraitsMod.paintCreaturePortraits(hdRoot)
   hdPortraitsMod.paintCreaturePortraits(hdRoot)
+
   expect(hdDraws).toHaveLength(1)
+
   hdResizeCallback?.([{ target: hdCanvas }])
   hdPortraitsMod.paintCreaturePortraits(hdRoot)
 
   vi.stubGlobal('ResizeObserver', undefined)
   vi.stubGlobal('devicePixelRatio', 0)
+
   const noObserverRoot = document.createElement('div')
+
   noObserverRoot.innerHTML = hdPortraitsMod.creaturePortrait({
     id: 2,
     key: castleKey,
     name: 'Pikeman',
   })
+
   const noObsCanvas = noObserverRoot.firstElementChild
+
   Object.defineProperty(noObsCanvas, 'getBoundingClientRect', {
     value: () => ({ width: 100, height: 100 }),
   })

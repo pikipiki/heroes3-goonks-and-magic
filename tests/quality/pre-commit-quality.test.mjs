@@ -21,6 +21,7 @@ function command(...args) {
 
 function write(filename, source) {
   const file = join(fixtureRoot, filename)
+
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, source)
 }
@@ -36,7 +37,9 @@ function qualityCheck(script, environment = process.env) {
 beforeEach(() => {
   fixtureRoot = mkdtempSync(join(tmpdir(), 'goonk-precommit-'))
   command('init', '-q')
+
   const quality = 'tests/quality'
+
   write(quality + '/eslint-suppressions.json', '{}\n')
   write(quality + '/browser-signal-baseline.json', '{}\n')
   write('web/legacy.mjs', 'export const roster={alpha:1}\n')
@@ -45,6 +48,7 @@ beforeEach(() => {
     quality + '/eslint.config.mjs',
     'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n',
   )
+
   for (const file of [
     'prettier.config.mjs',
     quality + '/git-quality.mjs',
@@ -55,6 +59,7 @@ beforeEach(() => {
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
   }
+
   symlinkSync(
     join(checkout, quality, 'node_modules'),
     join(fixtureRoot, quality, 'node_modules'),
@@ -80,11 +85,15 @@ it('rejects ESLint errors in the index even after the working copy is fixed', ()
   write('web/staged.mjs', 'const xx = 1\n')
   command('add', 'web/staged.mjs')
   write('web/staged.mjs', 'const roster = 1\n')
+
   const failure = qualityCheck('check-staged-lint')
+
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('(id-length)')
+
   command('add', 'web/staged.mjs')
   write('web/staged.mjs', 'const xx = 1\n')
+
   expect(qualityCheck('check-staged-lint').status).toBe(0)
 })
 
@@ -94,7 +103,9 @@ it('blocks newly introduced suppressions', () => {
     '{"web/staged.mjs":{"id-length":{"count":1}}}\n',
   )
   command('add', 'tests/quality/eslint-suppressions.json')
+
   const failure = qualityCheck('check-staged-lint')
+
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('New lint suppression')
 })
@@ -103,17 +114,21 @@ it('rejects new timers in staged React components and Node scripts', () => {
   const config = pathToFileURL(
     join(checkout, 'tests/quality/eslint.config.mjs'),
   )
+
   write(
     'tests/quality/eslint.config.mjs',
     `export { default } from ${JSON.stringify(config.href)}\n`,
   )
+
   const component = 'src/TimerProbe.tsx'
   const script = 'scripts/timer-probe.mts'
+
   write(component, 'globalThis["set" + "Timeout"](reportReady, 50)\n')
   write(script, 'import { setTimeout as delay } from "node:timers/promises"\n')
   command('add', component, script)
 
   const failure = qualityCheck('check-staged-lint')
+
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain(component)
   expect(failure.stderr).toContain(script)
@@ -122,6 +137,7 @@ it('rejects new timers in staged React components and Node scripts', () => {
   write(component, 'document.addEventListener("game-ready", reportReady)\n')
   write(script, 'export const deadline = AbortSignal.timeout(50)\n')
   command('add', component, script)
+
   expect(qualityCheck('check-staged-lint').status).toBe(0)
 })
 
@@ -131,6 +147,7 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
   )
   const file = 'web/legacy.mjs'
   const baseline = 'tests/quality/eslint-suppressions.json'
+
   write(
     'tests/quality/eslint.config.mjs',
     `export { default } from ${JSON.stringify(config.href)}\n`,
@@ -151,6 +168,7 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
     '-qm',
     'Inherit a timer',
   )
+
   const environment = {
     ...process.env,
     QUALITY_BASE: command('rev-parse', 'HEAD').toString().trim(),
@@ -161,6 +179,7 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
     'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\nsetTimeout(reportReady, 50)\n\nready()\n',
   )
   command('add', file)
+
   expect(qualityCheck('check-staged-lint').status).toBe(0)
   expect(qualityCheck('lint', environment).status).toBe(0)
 
@@ -169,6 +188,7 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
     'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\n\nready()\nwindow["set" + "Timeout"](reload, 10)\n',
   )
   command('add', file)
+
   for (const result of [
     qualityCheck('check-staged-lint'),
     qualityCheck('lint', environment),
@@ -183,6 +203,7 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
     'const schedulerName = "set" + "Timeout"\nglobalThis[schedulerName](ready)\n\nready()\n',
   )
   command('add', file)
+
   for (const result of [
     qualityCheck('check-staged-lint'),
     qualityCheck('lint', environment),
@@ -196,17 +217,21 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
 it('allows initial native visibility suppressions only with unchanged application sources', () => {
   const rule = 'tests/quality/no-hidden-native-ui.mjs'
   const baseline = 'tests/quality/eslint-suppressions.json'
+
   write(rule, 'export default {}\n')
   write(
     baseline,
     '{"web/legacy.mjs":{"goonk/no-hidden-native-ui":{"count":1}}}\n',
   )
   command('add', rule, baseline)
+
   expect(qualityCheck('check-staged-lint').status).toBe(0)
 
   write('web/staged.mjs', 'panel.hidden = true\n')
   command('add', 'web/staged.mjs')
+
   const failure = qualityCheck('check-staged-lint')
+
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('New lint suppression')
 })
@@ -214,12 +239,16 @@ it('allows initial native visibility suppressions only with unchanged applicatio
 it('requires formatting for new and already clean files while allowing edits to older formatting', () => {
   write('web/legacy.mjs', 'export const roster={alpha:2}\n')
   command('add', 'web/legacy.mjs')
+
   expect(qualityCheck('check-format').status).toBe(0)
+
   write('web/formatted.mjs', 'export const roster={alpha:2}\n')
   write('web/new-layout.css', '.roster{color:red}\n')
   command('add', 'web/formatted.mjs', 'web/new-layout.css')
   write('web/new-layout.css', '.roster {\n  color: red;\n}\n')
+
   const failure = qualityCheck('check-format')
+
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('Prettier: web/formatted.mjs')
   expect(failure.stderr).toContain('Prettier: web/new-layout.css')
