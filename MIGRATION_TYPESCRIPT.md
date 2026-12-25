@@ -69,7 +69,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
 | Lot en cours | Rangement des 390 modules navigateur dans `generated/`. Copie vers le site vérifiée localement dans la [PR 63](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/63). Chemins de stockage, lint, Vitest et serveur de prévisualisation dans la [PR 64](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/64). Déplacement complet dans les PR [65](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/65), [66](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/66) et [67](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/67). |
 | Responsable actif | Codex sur `quality/generated-20261225`. |
-| Prochaine action | Suivre la [qualification corrigée du déplacement complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51803203552) et son prochain passage après les corrections de couverture, avant toute fusion. |
+| Prochaine action | Suivre la [qualification corrigée du déplacement complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51804542846) avant toute fusion. |
 | Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | 815 modules à 100 % sur les quatre mesures, dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51787817962) de `62429f063`. |
