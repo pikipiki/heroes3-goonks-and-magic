@@ -1,7 +1,7 @@
 import { getLanguage } from './locale-state.mjs'
 import { buttonMarkup, escapeUI, statGridMarkup } from './ui/components.mjs'
 
-export type MachineStats = Readonly<Record<string, number | null | undefined>>
+type MachineStats = Readonly<Record<string, number | null | undefined>>
 
 export interface WarMachine {
   readonly name: string
@@ -38,34 +38,27 @@ const french = {
   manaPerRound: 'Mana par round',
 }
 
-export function warMachineStatsMarkup(
-  current?: MachineStats | null,
-  next?: MachineStats | null,
+function statsMarkup(
+  stats: MachineStats | null | undefined,
+  label: string,
 ): string {
-  if (!current) return ''
+  if (!stats) {
+    return ''
+  }
 
   const isFrench = getLanguage() === 'fr'
   const labels = isFrench ? french : english
   const number = new Intl.NumberFormat(isFrench ? 'fr-FR' : 'en-US')
-  const stats = Object.entries(labels)
-    .filter(([key]) => Number.isInteger(current[key]))
-    .map(([key, name]) => {
-      const suffix = key === 'damagePercent' ? '%' : ''
-      const before = number.format(Number(current[key])) + suffix
-      const value = next
-        ? `${before} → ${number.format(Number(next[key]))}${suffix}`
-        : before
+  const entries = Object.entries(labels)
+    .filter(([key]) => Number.isInteger(stats[key]))
+    .map(([key, name]) => ({
+      name,
+      value:
+        number.format(Number(stats[key])) +
+        (key === 'damagePercent' ? '%' : ''),
+    }))
 
-      return { name, value }
-    })
-  const levels = isFrench
-    ? 'Niveau actuel et niveau suivant'
-    : 'Current and next levels'
-  const statistics = isFrench
-    ? 'Statistiques de la machine'
-    : 'War machine stats'
-
-  return statGridMarkup(stats, { label: next ? levels : statistics })
+  return statGridMarkup(entries, { label })
 }
 
 const activeWords = (isFrench: boolean) =>
@@ -118,6 +111,10 @@ export function warMachinesMarkup(
       .map(({ name, icon }): [string | undefined, unknown] => [name, icon]),
   )
 
+  const statistics = isFrench
+    ? 'Statistiques de la machine'
+    : 'War machine stats'
+
   return machines
     .map((machine) => {
       const { name, level, stats, count } = machine
@@ -147,7 +144,7 @@ export function warMachinesMarkup(
             ${quantity}
           </div>
         </header>
-        ${warMachineStatsMarkup(stats)}
+        ${statsMarkup(stats, statistics)}
         ${control}
         ${discard}
       </section>`

@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
   renderMarkup,
+  showBlacksmith,
   showCampaignCatalogue,
   showHome,
   showLaunchStatus,
@@ -144,4 +145,15 @@ it('shows the thieves guild', () => {
   })
 
   expect(screen.getAllByRole('tab')).toHaveLength(3)
+})
+
+it('shows the forge', () => {
+  document.body.replaceChildren(menu)
+
+  showBlacksmith(menu, {
+    state: createStateStore({ unit: { name: 'Ballista' }, canBuy: true }),
+    send: vi.fn(),
+  })
+
+  expect(screen.getByRole('button', { name: 'Buy Ballista' })).toBeTruthy()
 })

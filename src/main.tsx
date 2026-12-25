@@ -1,3 +1,4 @@
+import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
 import { HomePage } from './pages/HomePage/HomePage'
 import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
@@ -6,6 +7,7 @@ import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { renderScreen } from './ui/runtime.mjs'
+import type { BlacksmithServices } from './browser/blacksmith.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'
 import type { LobbyServices } from './browser/lobby-setup.mjs'
@@ -53,4 +55,11 @@ export function showThievesGuild(
   services: ThievesGuildServices,
 ): void {
   renderScreen(host, <ThievesGuildPage services={services} />)
+}
+
+export function showBlacksmith(
+  host: Element,
+  services: BlacksmithServices,
+): void {
+  renderScreen(host, <BlacksmithPage services={services} />)
 }

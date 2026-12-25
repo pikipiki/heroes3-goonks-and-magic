@@ -1,10 +1,12 @@
 import { battleSchema } from './battle-schema.mjs'
+import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
+import type { BlacksmithState } from './blacksmith-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { MageGuildState } from './mage-guild-schema.mjs'
@@ -69,4 +71,8 @@ export function readMageGuild(state: unknown): MageGuildState | null {
 
 export function readThievesGuild(state: unknown): ThievesGuildState | null {
   return readScreen(thievesGuildSchema, state)
+}
+
+export function readBlacksmith(state: unknown): BlacksmithState | null {
+  return readScreen(blacksmithSchema, state)
 }

@@ -2844,17 +2844,22 @@
     {
       "name": "Acheter et gérer les machines de guerre",
       "area": "Ville",
-      "code": ["web/town-services.mjs", "web/war-machine-stats.mjs"],
+      "code": [
+        "web/blacksmith.mjs",
+        "web/native-area.mjs",
+        "web/town-services.mjs",
+        "web/war-machine-stats.mjs"
+      ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "renders blacksmith and thieves guild town services and paints previews"
           },
           {
             "job": "vitest",
-            "file": "tests/quality/town-machine-fleets.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "shows stock and supports buying an extra machine in %s"
           }
         ]
@@ -2863,7 +2868,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "explains why a machine upgrade is blocked in French (%s, %s)"
           }
         ]
@@ -2881,7 +2886,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "releases the service commands on exit and restores the current service on return"
           }
         ]
@@ -3036,7 +3041,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-services.dom.test.mjs",
+            "file": "tests/quality/town-services.dom.test.mts",
             "test": "renders blacksmith and thieves guild town services and paints previews"
           }
         ]

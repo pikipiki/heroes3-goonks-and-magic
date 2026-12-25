@@ -1545,6 +1545,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/blacksmith.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-services.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/boot-screen.mts": {
     "control": "emitted",
     "evidence": "tests/quality/boot-screen.dom.test.mjs",
@@ -1842,6 +1848,12 @@
   "src/browser/engine/battle-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-schema.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/blacksmith-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-services.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2613,6 +2625,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/native-area.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-services.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/native-dialog.test.mjs",
@@ -3191,7 +3209,7 @@
   },
   "src/browser/town-services.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/town-services.dom.test.mjs",
+    "evidence": "tests/quality/town-services.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3611,6 +3629,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/StatGrid/StatGrid.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/StatGrid/StatGrid.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/lobby/PlayersPanel/PlayersPanel.tsx": {
     "control": "vitest",
     "evidence": "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx",
@@ -3903,6 +3932,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/ForgeCard/ForgeCard.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4096,6 +4136,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/town/BlacksmithContainer/BlacksmithContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useLanguage.ts": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
@@ -4169,6 +4215,17 @@
   "src/main.tsx": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/BlacksmithPage/BlacksmithPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/BlacksmithPage/BlacksmithPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4454,6 +4511,28 @@
   "src/ui/themed.mts": {
     "control": "vitest",
     "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/blacksmithView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/blacksmithView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/blacksmithView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/gameText.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/gameText.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/gameText.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5594,6 +5673,11 @@
   },
   "tests/quality/hero-movement.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-war-machines.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7402,11 +7486,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-machine-fleets.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/town-menu-player-fixtures.mjs": {
     "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mts:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7437,7 +7516,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-services.dom.test.mjs": {
+  "tests/quality/town-services.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8281,6 +8360,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/blacksmith.mjs": {
+    "evidence": "src/browser/blacksmith.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/boot-screen.mjs": {
     "evidence": "src/browser/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8533,6 +8617,11 @@
   },
   "web/engine/battle-schema.mjs": {
     "evidence": "src/browser/engine/battle-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/blacksmith-schema.mjs": {
+    "evidence": "src/browser/engine/blacksmith-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9173,6 +9262,11 @@
   },
   "web/mobile-tavern.mjs": {
     "evidence": "src/browser/mobile-tavern.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/native-area.mjs": {
+    "evidence": "src/browser/native-area.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

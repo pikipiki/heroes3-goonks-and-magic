@@ -1,4 +1,5 @@
 import { battleSchema } from './battle-schema.mjs'
+import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
@@ -40,4 +41,7 @@ export function readMageGuild(state) {
 }
 export function readThievesGuild(state) {
   return readScreen(thievesGuildSchema, state)
+}
+export function readBlacksmith(state) {
+  return readScreen(blacksmithSchema, state)
 }

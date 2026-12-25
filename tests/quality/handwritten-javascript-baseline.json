@@ -34,7 +34,7 @@
   "tests/fixtures/era-gameplay/henchmen-math": 2,
   "tests/fixtures/package-manager-proof": 1,
   "tests/quality/.storybook": 2,
-  "tests/quality": 584,
+  "tests/quality": 582,
   "tests/quality/native-fixtures": 13,
   "tests/quality/qualification": 2,
   "tests/quality/stories": 2,

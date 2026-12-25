@@ -35,8 +35,13 @@ export async function testMachineFleets({
     assert.equal(blacksmith.fleet.owned, owned)
     assert.equal(blacksmith.fleet.stock, 2 - owned)
     assert.equal(blacksmith.canBuy, owned < 2)
-    if (owned < 2) await page().locator('[data-service-buy]').tap()
-    else await command(0)
+    if (owned < 2) {
+      await page()
+        .getByRole('button', {
+          name: /^(?:Buy one unit|Acheter un exemplaire)$/u,
+        })
+        .tap()
+    } else await command(0)
     await wait(() => goonkMobileState.mode === 'town')
   }
   assert.equal((await state()).resources[6], startingGold - 3000)

@@ -6221,7 +6221,7 @@
       "count": 13
     },
     "playwright/no-raw-locators": {
-      "count": 21
+      "count": 20
     }
   },
   "work/browser-tests/mobile-rotation-e2e.mjs": {
@@ -9895,7 +9895,7 @@
   },
   "work/browser-tests/wog-machine-fleets-cases.mjs": {
     "playwright/no-raw-locators": {
-      "count": 2
+      "count": 1
     }
   },
   "work/browser-tests/wog-machine-participation-cases.mjs": {
@@ -9920,9 +9920,6 @@
   "work/browser-tests/wog-machine-upgrades-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
     }
   },
   "work/browser-tests/wog-map-army-growth-cases.mjs": {
@@ -11100,7 +11097,7 @@
       "count": 8
     },
     "playwright/no-raw-locators": {
-      "count": 4
+      "count": 3
     }
   },
   "work/browser-tests/wog-wayfarer260-native-e2e.mjs": {

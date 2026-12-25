@@ -191,7 +191,7 @@ async function purchaseMachine(page, machine) {
   assert.equal(blacksmith.cost, machine.cost)
   assert.equal(blacksmith.canBuy, true)
   assert.equal(blacksmith.upgrade, undefined)
-  const buy = page.locator('[data-service-buy]')
+  const buy = page.getByRole('button', { name: /^(?:Buy|Acheter) /u })
   assert.match(await buy.innerText(), new RegExp(machine.name, 'i'))
   await buy.tap()
   await page.waitForFunction(

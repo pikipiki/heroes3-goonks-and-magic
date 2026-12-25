@@ -1537,8 +1537,9 @@
     ]
   },
   "web/ui/contracts.mjs": {
-    "current": "ea55511ea82b0c35bd096d0cb56b9ea76baa52f2c99dfa2338b56729a9d2999f",
+    "current": "76e01c12994809a4568581db869f06de8c121fb415a7a6f74307bee52d09acb4",
     "previous": [
+      "ea55511ea82b0c35bd096d0cb56b9ea76baa52f2c99dfa2338b56729a9d2999f",
       "1f889666153c6cce4f28581804c20f0ab1f40608dcf18511374e35d6ddada08c",
       "01a93e8f100e47dc20fa1bc0ada693ff33128e5d44a6e28ff078bac11a3edc39",
       "f9ed2c0160ae53e41cb3846ba3833c6dd7c7a63e3a1e47ea0dac13b137c5901a",

@@ -1,3 +1,4 @@
+import type { BlacksmithServices } from '../blacksmith.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
 import type { HomeServices } from '../home-screen.mjs'
 import type { LobbyServices } from '../lobby-setup.mjs'
@@ -106,4 +107,8 @@ export declare function showMageGuild(
 export declare function showThievesGuild(
   host: Element,
   services: ThievesGuildServices,
+): void
+export declare function showBlacksmith(
+  host: Element,
+  services: BlacksmithServices,
 ): void

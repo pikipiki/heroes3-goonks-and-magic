@@ -2007,3 +2007,16 @@ L’écran entier est en React TypeScript et MUI. L’ancien texte HTML est supp
 - **Vrai jeu :** `guild-intelligence` et `mobile-services` passent sous Chromium et WebKit.
 - **Parcours manuel à réécrire ou à supprimer :** `guild-chrome-fit-e2e.mjs`. Il échouait déjà avant ce lot et aucun contrôle GitHub ne le lance.
 - **Reste à faire :** la forge, encore en texte HTML, et l’essai sur iPhone simulé après publication.
+
+## Forge en React (25 décembre)
+
+L’écran entier est en React TypeScript et MUI. L’ancien texte HTML de `town-services.mts` est supprimé.
+
+- **Montage :** `blacksmith.mts` a son propre panneau et ouvre `BlacksmithPage`. `town-services.mts` choisit entre la forge et la guilde des voleurs. `web/mobile.mjs` ne change pas.
+- **État décrit :** `engine/blacksmith-schema.mts` donne la forme de ce que le moteur envoie. `blacksmithView.ts` prépare les textes, sans React.
+- **Dessin :** `native-area.mts` recopie une partie de l’image du jeu dans un canvas. Il servira aussi à la taverne et au fort de la colline.
+- **Défauts corrigés, en français :** le bouton disait « Buy Baliste » et dit maintenant « Acheter Baliste ». Le prix était écrit « 2,500 » et s’écrit maintenant « 2 500 ». Le texte lu pour l’image de l’or est « Or ».
+- **Rendu :** 312 captures dans deux navigateurs, deux langues et six tailles. Les 156 captures anglaises sont identiques au pixel. Les 156 françaises ne changent que par ces deux textes : elles sont identiques à l’ancienne forge où seuls ces textes ont été corrigés.
+- **Fiche du héros :** `war-machine-stats.mts` reste, car elle est encore en texte HTML.
+- **Tests :** `town-services.dom.test.mts` remplace deux anciens fichiers et garde leurs titres. Les deux essais sur la fiche du héros sont dans `hero-war-machines.dom.test.mts`.
+- **Changement visuel à déclarer :** la forge, pour ces deux textes en français.
