@@ -7,9 +7,7 @@ import {
   engineBuildSchema,
   fetchJson,
   fixtureAssets,
-  HERO,
   INQUISITOR,
-  PARTNER,
   SCENARIO,
   selectedCases,
   waitForSnapshot,
@@ -23,6 +21,11 @@ import {
   separateRouteAndMove,
   tapBesideHero,
 } from './native-journey.mjs'
+import {
+  confirmExchange,
+  experiencePublished,
+  recordSettlement,
+} from './inquisitor-exchange-native-check.mts'
 import { serveWithMaps } from './native-map-overlay.mjs'
 import { followPublishedState } from './native-published-state.mjs'
 import { openSavedProfile } from './saved-profile.mjs'
@@ -35,7 +38,6 @@ import type {
   RankProof,
   RunConfig,
   SavedProfileSession,
-  Stack,
 } from './inquisitor-exchange-fixture.types.mts'
 
 const DEFAULT_ORIGIN = 'http://127.0.0.1:8767'
@@ -48,34 +50,6 @@ const TROOP_EXPERIENCE_OPTION = 1
 const RULE_ENABLED = 1
 const ATTACK_TILE = { right: 2, down: 0 }
 const VIEWPORT = { width: 844, height: 390 }
-const EPSILON = 0.000001
-
-function verifyStack(
-  stack: Stack | null | undefined,
-  sample: RankCase,
-  owner: string,
-): void {
-  assert(stack, `${owner}: the Inquisitor occupies the first army slot`)
-  assert.equal(stack.key, INQUISITOR)
-  assert.equal(stack.experienceRank, sample.rank, `${owner}: actual stack rank`)
-  assert.equal(
-    stack.experiencePerUnit,
-    sample.cap,
-    `${owner}: actual XP per unit`,
-  )
-
-  const reduction = stack.physicalDamageReduction
-
-  assert(reduction, `${owner}: the engine publishes physicalDamageReduction`)
-  assert(
-    Math.abs(reduction.melee - sample.reduction) < EPSILON,
-    `${owner}: melee ${reduction.melee}%`,
-  )
-  assert(
-    Math.abs(reduction.ranged - sample.reduction) < EPSILON,
-    `${owner}: ranged ${reduction.ranged}%`,
-  )
-}
 
 function ableToFight(snapshot: NativeSnapshot): boolean {
   const available = snapshot.canAct === true || snapshot.canEndTactics === true
@@ -99,7 +73,11 @@ function battleClosed(snapshot: NativeSnapshot): boolean {
   return onMap || nextDialog
 }
 
-async function trainArmy(journey: NativeJourney): Promise<void> {
+async function trainArmy(
+  journey: NativeJourney,
+  sample: RankCase,
+  trace: string[],
+): Promise<void> {
   const { engine, page } = journey
 
   await separateRouteAndMove(journey)
@@ -139,8 +117,18 @@ async function trainArmy(journey: NativeJourney): Promise<void> {
     .tap({ timeout: COMBAT_LIMIT })
   const closing = await waitForSnapshot(
     engine,
-    battleClosed,
-    'The native battle closes',
+    (snapshot) => {
+      if (snapshot.mode === 'map') {
+        const stack = snapshot.armies?.[0]?.slots[0]
+
+        recordSettlement(trace, 'after victory', stack)
+
+        return battleClosed(snapshot) && experiencePublished(stack, sample)
+      }
+
+      return battleClosed(snapshot)
+    },
+    'The native results close with published stack experience or a game message',
   )
 
   if (closing.mode === 'dialog') {
@@ -151,55 +139,6 @@ async function trainArmy(journey: NativeJourney): Promise<void> {
       .first()
       .tap()
   }
-}
-
-function exchangeAvailable(snapshot: NativeSnapshot): boolean {
-  const onMap = snapshot.mode === 'map' && snapshot.heroMoving !== true
-  const nearby = snapshot.exchangePartners?.some(({ name }) => name === PARTNER)
-
-  return onMap && nearby === true
-}
-
-async function confirmExchange(
-  journey: NativeJourney,
-  sample: RankCase,
-): Promise<RankProof> {
-  const { engine, page } = journey
-  const map = await waitForSnapshot(
-    engine,
-    exchangeAvailable,
-    'The hero can meet the adjacent exchange partner',
-  )
-
-  verifyStack(map.armies?.[0]?.slots[0], sample, 'Native map army')
-  await chooseAction(journey, 'Exchange')
-  const exchange = await waitForSnapshot(
-    engine,
-    ({ mode, heroExchange }) =>
-      mode === 'hero-exchange' && heroExchange?.heroes.length === 2,
-    'The native hero exchange opens',
-  )
-
-  await page
-    .getByRole('dialog', { name: 'Hero exchange', exact: true })
-    .waitFor()
-  const source = exchange.heroExchange?.heroes.find(({ name }) => name === HERO)
-  const target = exchange.heroExchange?.heroes.find(
-    ({ name }) => name === PARTNER,
-  )
-
-  assert(source && target, 'Both real heroes are present in the exchange')
-  verifyStack(source.army.slots[0], sample, 'Native exchange army')
-  assert.equal(source.army.slots[1], null)
-  assert.equal(target.army.slots[0]?.key, 'core:pikeman')
-  assert.deepEqual(target.army.slots[0]?.physicalDamageReduction, {
-    melee: 0,
-    ranged: 0,
-  })
-
-  const { rank } = sample
-
-  return { rank, source, target }
 }
 
 async function enableTrainingExperience(journey: NativeJourney): Promise<void> {
@@ -269,6 +208,7 @@ async function runCase(
     })
     const page = await session.context.newPage()
     const errors: string[] = []
+    const settlementTrace: string[] = []
     const engine: NativeEngine = await followPublishedState(page)
     const journey: NativeJourney = { page, engine, words: phrases.en }
 
@@ -276,10 +216,10 @@ async function runCase(
     try {
       await openGame(journey, origin, sample)
       if (sample.rank > 0) {
-        await trainArmy(journey)
+        await trainArmy(journey, sample, settlementTrace)
       }
 
-      const proof = await confirmExchange(journey, sample)
+      const proof = await confirmExchange(journey, sample, settlementTrace)
 
       assert.deepEqual(errors, [])
 
@@ -288,7 +228,7 @@ async function runCase(
       const latest: unknown = engine.current()
       const failure = String(error)
       const details = JSON.stringify(
-        { engineBuild, sample, latest, errors, failure },
+        { engineBuild, sample, latest, errors, settlementTrace, failure },
         null,
         2,
       )

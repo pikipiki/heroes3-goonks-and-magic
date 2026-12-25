@@ -37,6 +37,7 @@ const reductionSchema = z.object({ melee: PROTECTION, ranged: PROTECTION })
 
 export const stackSchema = z.object({
   key: z.string(),
+  count: z.number().int().nonnegative(),
   experienceRank: z.number().int().min(0).max(10),
   experiencePerUnit: z.number().int().nonnegative(),
   physicalDamageReduction: reductionSchema.optional(),
