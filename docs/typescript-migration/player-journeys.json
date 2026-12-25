@@ -2134,7 +2134,10 @@
     {
       "name": "Déposer une troupe sur la carte",
       "area": "Héros et armées",
-      "code": ["web/troop-deployment.mjs"],
+      "code": [
+        "web/troop-deployment.mjs",
+        "web/troop-deployment-selection.mjs"
+      ],
       "success": {
         "proof": [
           {

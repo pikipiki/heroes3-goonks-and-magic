@@ -1,6 +1,7 @@
 import {createUIElement,renderMarkup} from './ui/material-components.mjs';
 import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage} from './locale-state.mjs';
+import {chooseDeploymentSlot,clampDeploymentCount,isValidDeploymentCount} from './troop-deployment-selection.mjs';
 const tr=(en,fr)=>getLanguage()==='fr'?fr:en;
 export function createTroopDeployment({root,command}){
  const panel=document.createElement('section');panel.className='progression-page troop-deployment-page';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','troop-deployment-title');
@@ -42,7 +43,7 @@ export function createTroopDeployment({root,command}){
   text('label',tr('Troop','Troupe'));text('rule',tr('One creature must remain with the hero. The troops left on the map become a neutral group.','Le héros doit garder au moins une créature. La troupe laissée sur la carte devient un groupe neutre.'));
   text('quantity-label',tr('Quantity','Quantité'));text('target-label',tr('Choose an adjacent empty land tile','Choisis une case de terre libre adjacente'));text('return-label',tr('Allow me to take these troops back for free','Me permettre de récupérer cette troupe gratuitement'));text('back',tr('← Back to hero','← Retour au héros'));text('confirm',tr('Leave troops here','Laisser la troupe ici'));
   const select=node('troop'),key=JSON.stringify(data.troops.map(u=>[u.slot,u.name,u.count,u.maximum]));if(select._key!==key){select._key=key;select.replaceChildren(...data.troops.map(u=>{const o=document.createElement('option');o.value=u.slot;o.textContent=`${u.name} × ${u.count}`;o.disabled=u.maximum<1;return o;}));}select.value=String(slot);
-  count=Math.max(1,Math.min(count,Math.max(1,t.maximum)));
+  count=clampDeploymentCount(count,t.maximum);
   for(const name of ['count','range']){const input=node(name);input.max=String(Math.max(1,t.maximum));if(document.activeElement!==input&&input.value!==String(count))input.value=String(count);input.disabled=!!pending||t.maximum<1;}
   const names=tr(['N','NE','E','SE','S','SW','W','NW'],['N','NE','E','SE','S','SO','O','NO']);
   for(const button of panel.querySelectorAll('button[data-deploy-direction]')){
@@ -58,13 +59,16 @@ export function createTroopDeployment({root,command}){
    button.setAttribute('aria-pressed',String(direction===index));
   }
   for(const n of [select,node('return'),...panel.querySelectorAll('[data-deploy-delta],[data-deploy-max]')])n.disabled=!!pending;
-  const draft=Number(node('count').value),validDraft=Number.isInteger(draft)&&draft>=1&&draft<=t.maximum;node('confirm').disabled=!!pending||!validDraft||t.maximum<1||!target()?.available;node('back').disabled=!!pending;
+  const draft=Number(node('count').value),validDraft=isValidDeploymentCount(draft,t.maximum);node('confirm').disabled=!!pending||!validDraft||t.maximum<1||!target()?.available;node('back').disabled=!!pending;
   text('summary',pending?tr('Waiting for the game…','En attente du jeu…'):message||(!t.maximum?tr('This troop cannot be left here.','Cette troupe ne peut pas être laissée ici.'):target()?.available?`${t.name} × ${count} → ${target().x}, ${target().y}`:tr('Select a destination.','Sélectionne une destination.')));
  }
  panel.addEventListener('input',e=>{if(pending)return;if(e.target.matches('[data-deploy-count],[data-deploy-range]')){const value=Number(e.target.value);if(Number.isInteger(value)&&value>=1&&value<=troop().maximum)count=value;paint();}});
  panel.addEventListener('change',e=>{if(pending)return;if(e.target===node('troop')){slot=Number(e.target.value);count=1;message='';}if(e.target===node('count'))e.target.value=String(count);paint();});
  panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||pending)return;if(b===node('back')){close();return;}if(b.dataset.deployDirection!==undefined)direction=Number(b.dataset.deployDirection);if(b.dataset.deployDelta!==undefined)count=Math.max(1,Math.min(troop().maximum,count+Number(b.dataset.deployDelta)));if(b===node('max'))count=Math.max(1,troop().maximum);if(b===node('confirm')){if(!target()?.available||Number(node('count').value)!==count||count<1||count>troop().maximum)return;pending={revision:data.revision};timer=setTimeout(()=>{pending=null;message=tr('Deployment not confirmed. Check the destination and try again.','Dépôt non confirmé. Vérifie la destination puis réessaie.');paint();},5000);command(110,heroId,slot,count,direction,node('return').checked?1:0);}paint();});
- return{show(selectedSlot){if(!data?.troops?.some(t=>t.maximum>0))return;heroId=data.heroId;slot=data.troops.some(t=>t.slot===selectedSlot&&t.maximum>0)?selectedSlot:data.troops.find(t=>t.maximum>0).slot;count=1;direction=null;message='';
+ return{show(selectedSlot){
+  const nextSlot=chooseDeploymentSlot(data?.troops,selectedSlot);
+  if(nextSlot===undefined)return;
+  heroId=data.heroId;slot=nextSlot;count=1;direction=null;message='';
   if(!open)mountPanel();
   node('return').checked=false;
   open=true;paint();useModalBoundary(panel);},update(next){const updated=next.mode==='hero'&&next.turn?next.troopDeployment:null;if(!updated||open&&updated.heroId!==heroId){data=updated;close();return;}if(pending){if(updated.revision!==pending.revision){data=updated;close();}return;}data=updated;paint();},paint(){return open;}};

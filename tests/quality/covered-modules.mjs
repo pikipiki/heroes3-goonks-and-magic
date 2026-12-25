@@ -229,6 +229,7 @@ export const coveredModules = [
   'generated/web/town/later-building-crops.mjs',
   'generated/web/town/neutral-building-names.mjs',
   'generated/web/troop-actions.mjs',
+  'generated/web/troop-deployment-selection.mjs',
   'web/troop-deployment.mjs',
   'generated/web/troop-equipment-page.mjs',
   'generated/web/troop-equipment.mjs',
