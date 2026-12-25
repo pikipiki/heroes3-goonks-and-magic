@@ -1587,6 +1587,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/campaign-setup-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/campaign-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/campaign-setup.mts": {
     "control": "emitted",
     "evidence": "tests/quality/campaign-views.dom.test.mjs",
@@ -9169,6 +9175,11 @@
   },
   "web/campaign-pictures.mjs": {
     "evidence": "src/browser/campaign-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/campaign-setup-actions.mjs": {
+    "evidence": "src/browser/campaign-setup-actions.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

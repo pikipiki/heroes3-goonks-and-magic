@@ -1448,8 +1448,9 @@
     ]
   },
   "web/campaign-setup.mjs": {
-    "current": "b28a0eae30c62beb514138f0aacb42521325dada3202b2379955506cbde6cfad",
+    "current": "fd14c777cf99aece5cf39023100cb042403f99e08b51c80d1f9455af7c4653e9",
     "previous": [
+      "b28a0eae30c62beb514138f0aacb42521325dada3202b2379955506cbde6cfad",
       "ccb1121b2f35fb5339ce76f240902b6a70a0bb54e507a6d75cfc38c2fac0c3d8",
       "ed8729b6e73758f360c279f652857f2856f9d06d42d5aa82759f599e73253a6f",
       "12ba41100cfe1bfe89d038bd5f522b3e19017de8f8f62d17703d39f3a088f952",

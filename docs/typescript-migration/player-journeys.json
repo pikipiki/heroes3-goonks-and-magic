@@ -875,6 +875,7 @@
       "code": [
         "web/campaign-setup.mjs",
         "web/campaign-pictures.mjs",
+        "web/campaign-setup-actions.mjs",
         "web/campaign-media.mjs",
         "web/campaign-media-data.mjs",
         "web/campaign-movie-data.mjs"
