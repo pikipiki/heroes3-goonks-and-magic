@@ -49,17 +49,17 @@ const mount = () => {
   doubles.hall = hallDouble()
   return mountPresentation(createCreaturePresentation)
 }
-const area = (view) => within(view.panel)
-const button = (view, name) => area(view).queryByRole('button', { name })
+const button = (view, name) =>
+  within(view.panel).queryByRole('button', { name })
 const press = (view, name) =>
-  userEvent.click(area(view).getByRole('button', { name }))
+  userEvent.click(within(view.panel).getByRole('button', { name }))
 const title = (view) =>
-  area(view).getByRole('heading', { level: 2 }).textContent
+  within(view.panel).getByRole('heading', { level: 2 }).textContent
 const pressed = (view, name) => button(view, name).getAttribute('aria-pressed')
 const follows = (view, label) =>
-  area(view).getByText(label).nextElementSibling.textContent
+  within(view.panel).getByText(label).nextElementSibling.textContent
 const variants = (view) =>
-  area(view)
+  within(view.panel)
     .getAllByRole('button')
     .filter((control) => control.dataset.variant !== undefined)
 
@@ -86,7 +86,7 @@ it('builds the recruitment screen with sorted variants and updates it in place',
   expect(pressed(view, pikemanName)).toBe('true')
   expect(follows(view, 'Available')).toBe('12')
   expect(
-    area(view).getByText('Cost per creature').parentElement.textContent,
+    within(view.panel).getByText('Cost per creature').parentElement.textContent,
   ).toMatch(/Cost per creature60/)
   const navigation = within(view.root).getByRole('navigation')
   expect(navigation.parentElement).toBe(view.panel)
@@ -94,7 +94,7 @@ it('builds the recruitment screen with sorted variants and updates it in place',
   expect(view.pointer).toHaveBeenCalledWith({ x: 25, y: 40 }, 1)
   await press(view, /^Halberdier/u)
   expect(view.pointer).toHaveBeenCalledOnce()
-  const canvas = area(view).getByLabelText(/^Animated/u)
+  const canvas = within(view.panel).getByLabelText(/^Animated/u)
   view.presentation.update(
     recruitState({
       ...halberdier,
@@ -104,10 +104,10 @@ it('builds the recruitment screen with sorted variants and updates it in place',
       description: 'Tall',
     }),
   )
-  expect(area(view).getByLabelText(/^Animated/u)).toBe(canvas)
+  expect(within(view.panel).getByLabelText(/^Animated/u)).toBe(canvas)
   expect(canvas.dataset.previewCreature).toBe('2')
   expect(title(view)).toBe('Halberdier')
-  expect(area(view).getByText('Flying').parentElement.textContent).toBe(
+  expect(within(view.panel).getByText('Flying').parentElement.textContent).toBe(
     'FlyingRanged',
   )
   expect(follows(view, 'Available')).toBe('3')
@@ -124,7 +124,7 @@ it('builds the recruitment screen with sorted variants and updates it in place',
   view.presentation.update(
     recruitState({ ...halberdier, nativeFlags: { flying: false } }),
   )
-  expect(area(view).getByText('Ground').parentElement.textContent).toBe(
+  expect(within(view.panel).getByText('Ground').parentElement.textContent).toBe(
     'Ground',
   )
   view.presentation.update({ mode: 'creature', creatureUnit: pikeman })
@@ -139,17 +139,17 @@ it('shows a single recruit without a variant chooser, in French', async () => {
     recruitUnit: { ...pikeman, nativeFlags: { flying: true }, shooter: true },
   })
   expect(variants(view)).toEqual([])
-  expect(area(view).queryAllByRole('heading', { level: 3 })).toEqual([])
-  expect(area(view).getByText('Volante').parentElement.textContent).toBe(
-    'VolanteTir à distance',
-  )
+  expect(within(view.panel).queryAllByRole('heading', { level: 3 })).toEqual([])
+  expect(
+    within(view.panel).getByText('Volante').parentElement.textContent,
+  ).toBe('VolanteTir à distance')
   expect(follows(view, 'Stock')).toBe('12')
-  expect(area(view).getByText('Coût par créature')).toBeTruthy()
+  expect(within(view.panel).getByText('Coût par créature')).toBeTruthy()
   view.presentation.update({
     mode: 'recruit',
     recruitUnit: { ...pikeman, id: 11, nativeFlags: { flying: false } },
   })
-  expect(area(view).getByText('Au sol').parentElement.textContent).toBe(
+  expect(within(view.panel).getByText('Au sol').parentElement.textContent).toBe(
     'Au sol',
   )
   view.presentation.update({
@@ -230,6 +230,6 @@ it('runs the fort gallery commands and remembers its scroll', async () => {
   disabled.dataset.typeInfo = '1'
   view.panel.append(disabled)
   disabled.click()
-  await userEvent.click(area(view).getByRole('heading', { level: 2 }))
+  await userEvent.click(within(view.panel).getByRole('heading', { level: 2 }))
   expect(view.command).toHaveBeenCalledTimes(2)
 })

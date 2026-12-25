@@ -67,7 +67,7 @@ Ces règles valent pour les sources TypeScript de `src/` et de `tests/quality/`.
 - **Noms parlants** : au moins quatre lettres pour chaque variable et paramètre, y compris en déstructuration. `data`, `info`, `item`, `stuff` et `temp` sont refusés.
 - **Types d’un composant** : dans un fichier `Composant.types.ts` à côté du composant, jamais dans le `.tsx`. Un `.types.ts` ne contient que des types.
 
-- **Tests d’un composant React** : `render()` et `screen` de `@testing-library/react`, `userEvent.setup()` de `@testing-library/user-event`, et les assertions de `jest-dom` comme `toBeInTheDocument()`. Chercher d’abord par rôle et par nom. Ne pas importer `src/main.tsx`, `react-dom/client` ni un montage maison, et ne pas créer d’élément à la main : ESLint le refuse.
+- **Tests d’un composant React** : `render()` et `screen` de `@testing-library/react`, `userEvent.setup()` de `@testing-library/user-event`, et les assertions de `jest-dom` comme `toBeInTheDocument()`. Chercher d’abord par rôle et par nom. Écrire `within(menu)` là où la requête est lue, sans fonction qui ne fait que le renvoyer. Ne pas importer `src/main.tsx`, `react-dom/client` ni un montage maison, et ne pas créer d’élément à la main : ESLint le refuse.
 - **Stories** : `Meta` et `StoryObj` de `@storybook/react-vite` donnent les types, sans interface écrite à la main. Une story nomme les propriétés qu’elle lit, par exemple `({ args: { onChoose }, canvas, userEvent })`, et ne reçoit jamais `args` entier : ESLint le refuse.
 
 Les règles de lignes vides, de fonctions, d’objets, de noms et de types ont leur propre référence, `tests/quality/code-structure-baseline.json`.

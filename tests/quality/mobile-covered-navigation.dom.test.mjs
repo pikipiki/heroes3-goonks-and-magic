@@ -24,10 +24,8 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-const navigation = () =>
-  within(screen.getByRole('navigation', { name: 'Actions du jeu' }))
 const labels = () =>
-  navigation()
+  within(screen.getByRole('navigation', { name: 'Actions du jeu' }))
     .queryAllByRole('button')
     .map((button) => button.textContent)
 
@@ -46,10 +44,18 @@ it.each([
     await user.click(screen.getByRole('button', { name: classicView }))
     expect(labels()).toEqual([mobileView, '↩ Back'])
     command.mockClear()
-    await user.click(navigation().getByRole('button', { name: '↩ Back' }))
+    await user.click(
+      within(
+        screen.getByRole('navigation', { name: 'Actions du jeu' }),
+      ).getByRole('button', { name: '↩ Back' }),
+    )
     expect(command).toHaveBeenCalledOnce()
 
-    await user.click(navigation().getByRole('button', { name: mobileView }))
+    await user.click(
+      within(
+        screen.getByRole('navigation', { name: 'Actions du jeu' }),
+      ).getByRole('button', { name: mobileView }),
+    )
     expect(labels()).toEqual([])
     localeSession.language = 'en'
   },
@@ -73,7 +79,11 @@ it('leaves no game action under the mobile online lobby', async () => {
   await user.click(screen.getByRole('button', { name: 'More actions' }))
   await user.click(screen.getByRole('menuitem', { name: 'Classic view' }))
   expect(labels()).toContain('Create game')
-  await user.click(navigation().getByRole('button', { name: 'Mobile view' }))
+  await user.click(
+    within(
+      screen.getByRole('navigation', { name: 'Actions du jeu' }),
+    ).getByRole('button', { name: 'Mobile view' }),
+  )
   expect(labels()).toEqual([])
 
   sendState({ mode: 'map', turn: true }, environment)

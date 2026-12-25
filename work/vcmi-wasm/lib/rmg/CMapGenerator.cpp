@@ -456,9 +456,10 @@ void CMapGenerator::fillZones()
 	}
 	else
 	{
-		tbb::task_group pool;
+		tbb::task_group_context poolContext;
+		tbb::task_group pool(poolContext);
 
-		while (!allJobs.empty())
+		while (!allJobs.empty() && !poolContext.is_group_execution_cancelled())
 		{
 			for (auto it = allJobs.begin(); it != allJobs.end();)
 			{
@@ -486,7 +487,14 @@ void CMapGenerator::fillZones()
 		}
 
 		//Wait for all the tasks
-		pool.wait();
+		try
+		{
+			pool.wait();
+		}
+		catch(const std::exception & e)
+		{
+			throw rmgException(e.what());
+		}
 	}
 
 	for (const auto& it : map->getZones())

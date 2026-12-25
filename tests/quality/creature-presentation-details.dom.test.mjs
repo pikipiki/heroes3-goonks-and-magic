@@ -51,13 +51,14 @@ const creatureState = (unit, extra = {}) => ({
   creatureUnit: unit,
   ...extra,
 })
-const area = (view) => within(view.panel)
-const button = (view, name) => area(view).queryByRole('button', { name })
+const abilitiesTitle = 'Capacités spéciales'
+const button = (view, name) =>
+  within(view.panel).queryByRole('button', { name })
 const press = (view, name) =>
-  userEvent.click(area(view).getByRole('button', { name }))
-const title = (view) => area(view).getByRole('heading', { level: 2 })
+  userEvent.click(within(view.panel).getByRole('button', { name }))
+const title = (view) => within(view.panel).getByRole('heading', { level: 2 })
 const paragraphs = (view) =>
-  area(view)
+  within(view.panel)
     .getAllByRole('paragraph')
     .map((paragraph) => paragraph.textContent)
 const narrative = (view) => paragraphs(view)[0]
@@ -78,18 +79,18 @@ it('explains stack experience and refreshes it even when the rank stays the same
     ],
   }
   const experience = () =>
-    area(view).queryByRole('region', {
+    within(view.panel).queryByRole('region', {
       name: /^(?:Troop experience|Expérience de la troupe)$/u,
     })
   view.presentation.update(creatureState(unit))
   expect(experience()).toBeNull()
   expect(narrative(view)).toBe('The attributes above describe this creature.')
-  const experienceTab = area(view).getByRole('tab', {
+  const experienceTab = within(view.panel).getByRole('tab', {
     name: 'Troop experience',
   })
   await userEvent.click(experienceTab)
   await userEvent.click(experienceTab)
-  expect(area(view).queryByText(/describe this creature/u)).toBeNull()
+  expect(within(view.panel).queryByText(/describe this creature/u)).toBeNull()
   expect(experience().textContent).toContain('Rank 4 / 10')
   expect(experience().textContent).toContain('80 / 110 XP')
   const [bonus] = within(experience()).getAllByRole('listitem')
@@ -129,13 +130,15 @@ it('explains stack experience and refreshes it even when the rank stays the same
   expect(experience().textContent).toContain('Rang 10 / 10')
   view.presentation.update(creatureState({ ...unit, experienceEnabled: false }))
   expect(experience()).toBeNull()
-  expect(area(view).queryByRole('tablist')).toBeNull()
+  expect(within(view.panel).queryByRole('tablist')).toBeNull()
   expect(narrative(view)).toBe(
     'Les caractéristiques ci-dessus décrivent cette créature.',
   )
   view.presentation.update(creatureState(unit))
   expect(experience()).toBeNull()
-  expect(area(view).getByRole('tab', { name: 'Description' })).toBeTruthy()
+  expect(
+    within(view.panel).getByRole('tab', { name: 'Description' }),
+  ).toBeTruthy()
 })
 
 it('describes a creature from its flags, abilities and active spells', () => {
@@ -155,7 +158,7 @@ it('describes a creature from its flags, abilities and active spells', () => {
   expect(narrative(view)).toBe(
     'This creature can fly. It can attack at range. Undead creature. Non-living creature.',
   )
-  const [ability] = area(view).getAllByRole('listitem')
+  const [ability] = within(view.panel).getAllByRole('listitem')
   expect(within(ability).getByText('twice').tagName).toBe('STRONG')
   view.presentation.update(
     creatureState({
@@ -172,8 +175,8 @@ it('describes a creature from its flags, abilities and active spells', () => {
     creatureState({ ...pikeman, description: 'Brave <soldier>' }),
   )
   expect(narrative(view)).toBe('Brave <soldier>')
-  expect(area(view).getAllByRole('definition')).toHaveLength(5)
-  expect(area(view).queryByRole('tablist')).toBeNull()
+  expect(within(view.panel).getAllByRole('definition')).toHaveLength(5)
+  expect(within(view.panel).queryByRole('tablist')).toBeNull()
   view.presentation.update(
     creatureState({
       ...pikeman,
@@ -233,7 +236,7 @@ it('describes a creature in French', () => {
     'Cette créature se déplace au sol. Elle attaque au corps à corps.',
   )
   expect(
-    area(view).getByRole('heading', { level: 4, name: 'Capacités spéciales' }),
+    within(view.panel).getByRole('heading', { level: 4, name: abilitiesTitle }),
   ).toBeTruthy()
   view.presentation.update(creatureState(undefined))
   expect(title(view).textContent).toBe('Créature')
@@ -256,7 +259,7 @@ it('offers upgrades, closes the sheet and keeps an unchanged render', async () =
   view.presentation.update(
     creatureState(pikeman, { creatureUpgrades: upgrades }),
   )
-  const options = area(view).getAllByRole('article')
+  const options = within(view.panel).getAllByRole('article')
   expect(options).toHaveLength(2)
   expect(options[0].textContent).toMatch(/Halberdier × 12/)
   const guardUpgrade = button(view, 'Upgrade to Guard')
@@ -280,7 +283,7 @@ it('offers upgrades, closes the sheet and keeps an unchanged render', async () =
       creatureUpgrades: [{ ...upgrades[0], cost: undefined }],
     }),
   )
-  expect(area(view).getByText('Halberdier × 1')).toBeTruthy()
+  expect(within(view.panel).getByText('Halberdier × 1')).toBeTruthy()
   view.presentation.update({ mode: 'map' })
   expect(view.panel.childElementCount).toBe(0)
   const resets = hall.current.reset.mock.calls.length
@@ -292,7 +295,7 @@ it('keeps painted previews across a re-render', () => {
   const view = mount()
   view.presentation.update(creatureState(pikeman))
   context.drawImage.mockClear()
-  const preview = () => area(view).getByLabelText(/^Animated/u)
+  const preview = () => within(view.panel).getByLabelText(/^Animated/u)
   const canvas = preview()
   expect(canvas.dataset.previewCreature).toBe('1')
   canvas.width = 50

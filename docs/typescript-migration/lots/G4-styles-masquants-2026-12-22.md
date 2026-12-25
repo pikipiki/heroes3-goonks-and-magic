@@ -1911,9 +1911,49 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Rendu :** 291 captures sur 384 identiques au pixel. Les autres montrent « Patiente… » en français, qui restait en anglais, le nom de joueur complet des données d’essai, et l’ombre de la croix, maintenant la même dans les deux fenêtres de choix.
 - **Défilement :** deux déplacements trouvés par les parcours et corrigés. Une fenêtre rouverte pendant sa fermeture repart du haut (`useOpeningCount`). Le message du bas garde sa ligne quand il change, ce qui évitait à WebKit de décaler la liste de 20 pixels.
 - **Parcours de la CI :** `lobby-setup-actions.mts` choisit la carte, règle WoG et départ comme un joueur. Cinq parcours l’utilisent à la place des anciennes listes natives.
-- **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe` règle ce cas, vérifié avec un cache vide.
+- **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe`, dans `.storybook/main.mjs`, règle ce cas, vérifié avec un cache vide. L’ancien outil `rule-recompose.mjs`, qui ne sert plus en CI, garde l’empreinte d’avant.
 - **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
 - **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.
+
+## Requêtes de test écrites directement, 25 décembre, 5 h 45
+
+- **Delta :** douze tests nommaient une fonction qui ne faisait que renvoyer `within(…)`. La requête est maintenant écrite là où elle est lue.
+- **Règle :** `goonk/directQueries` refuse cette forme dans les fichiers de test. Une fonction qui cherche un élément précis reste permise.
+- **Reste :** deux fichiers communs du menu du jeu, `game-menu-pages-fixtures.mjs` et `game-menu-player-fixtures.mjs`. Ils partent avec ce menu en React.
+- **Prochaine action :** contrôle complet avec le salon, puis publication commune.
+
+## Contrôle complet du salon, 25 décembre, 5 h 50
+
+- **Résultat du [contrôle 51722838842](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51722838842) :** deux échecs, tous deux dans les essais.
+- **Mesure de couverture :** la correction Storybook est passée dans `.storybook/main.mjs`, déjà noté plus haut.
+- **Parcours `bounded-concealment` :** il cherchait les listes cachées de l’ancien salon, supprimées avec le passage à React. Il vérifie maintenant qu’aucune liste cachée n’existe, puis que la difficulté, le château et le nombre de joueurs choisis s’affichent. Réussi dans Chromium et WebKit, en français et en anglais.
+
+## Publication du salon de départ, 25 décembre, 6 h 35
+
+- **Contrôle complet :** [51727521015](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51727521015), 41 parties réussies sur `4f026e95`. Aucune comparaison d’images ne change.
+- **Contenu :** pull requests 16 à 22. Le salon en HTML est supprimé.
+- **Écart avec la version contrôlée :** seulement les numéros de preuve de `pages.yml`, le point d’entrée et cette fiche.
+- **Essai iPhone de la publication précédente :** réussi au deuxième essai. Au premier, l’appui n’avait sans doute pas atteint la page.
+- **Suite :** moteur 0.4.336 (pull request 23), puis menu du jeu et guildes en React.
+
+## Moteur 0.4.336, cartes aléatoires et sauvegarde automatique, 25 décembre, 5 h 50
+
+**Générateur de cartes aléatoires bloqué**
+
+- **Constat :** un contrôle est resté bloqué plus de neuf minutes pendant la création de cartes aléatoires. Chez un joueur, la création d’une carte pouvait donc ne jamais finir.
+- **Reproduction :** serveur natif, modèle `4SM0g`, un blocage en 16 070 cartes. Les piles montrent un seul fil actif, qui attend dans `CMapGenerator::fillZones`. Tous les autres sont au repos.
+- **Cause :** une étape qui échoue avec une autre erreur que `rmgException` annule tout le groupe de tâches. Les étapes suivantes ne démarrent plus, et la boucle attend sans fin qu’elles se terminent.
+- **Correction :** la boucle s’arrête quand le groupe est annulé. L’erreur devient une `rmgException`, et le générateur recommence la carte avec un autre tirage, comme pour un château impossible à placer. L’étape en cause est écrite dans le journal du moteur.
+- **Preuve :** une erreur provoquée exprès dans une étape bloque l’ancien générateur dès la deuxième carte. Le nouveau recommence le tirage 26 fois et crée ses 20 cartes. Sans erreur provoquée, il a créé plus de 32 000 cartes `4SM0g` sans blocage.
+- **Reste :** l’étape qui échoue dans le cas réel n’est pas encore connue. Le journal du moteur la nommera.
+
+**Sauvegarde automatique pendant un combat rapide**
+
+- **Constat :** le jeu demandait parfois une sauvegarde pendant qu’un combat rapide se jouait. Le serveur la refusait avec un message d’erreur.
+- **Correction :** `CPlayerInterface::quickCombatOngoing` dit si un combat rapide est en cours. La sauvegarde automatique attend alors la fin du combat.
+- **Limite :** il reste un court instant entre l’arrivée du héros et le début du combat.
+
+**Outillage :** `random-map-towns-e2e.mjs` s’arrête après cinq minutes par série et dit combien de cartes ont été créées.
 
 ## Composants communs avant les guildes (25 décembre)
 

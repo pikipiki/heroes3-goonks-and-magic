@@ -3,6 +3,7 @@ import { TSESLint } from '@typescript-eslint/utils'
 import { blankLines } from './blank-lines.mts'
 import { countedFiles, reportCounts } from './browser-signals.mjs'
 import {
+  directQueries,
   namedFunctions,
   onlyTypes,
   typesBesideComponent,
@@ -29,7 +30,13 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
     linterOptions: { noInlineConfig: true },
     plugins: {
       goonk: {
-        rules: { blankLines, namedFunctions, onlyTypes, typesBesideComponent },
+        rules: {
+          blankLines,
+          directQueries,
+          namedFunctions,
+          onlyTypes,
+          typesBesideComponent,
+        },
       },
     },
     rules: { 'goonk/blankLines': 'error' },
@@ -48,7 +55,10 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
   },
   {
     files: ['**/*.test.{mjs,mts,ts,tsx}'],
-    rules: { 'goonk/blankLines': ['error', 'test'] },
+    rules: {
+      'goonk/blankLines': ['error', 'test'],
+      'goonk/directQueries': 'error',
+    },
   },
 ]
 
