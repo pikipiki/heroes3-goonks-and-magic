@@ -40,6 +40,9 @@ it('mounts split controls only while enabled and keeps keyboard focus on the tog
 
   expect(document.activeElement).toBe(splitToggle())
   expect(quantity().value).toBe('5')
+  expect(quantity().min).toBe('1')
+  expect(quantity().max).toBe('9')
+  expect(quantity().getAttribute('data-mui-field')).toBe('text')
 
   await press('Increase quantity')
 

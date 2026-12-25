@@ -7,9 +7,13 @@ import {
   troopsOf,
 } from './hero-army-markup.mjs'
 import { heroOf, isFrench, isOwned, translated } from './hero-sheet-data.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
-const slotContent = '.hero-army-slot-content,.hero-army-empty-content'
+import { renderMaterialNodes } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+const SLOT_CONTENT = '.hero-army-slot-content,.hero-army-empty-content'
+const DECREASE_SPLIT_QUANTITY = -1
+const INCREASE_SPLIT_QUANTITY = 1
 export const partOf = (root, selector) =>
   required(root.querySelector(selector), selector)
 const copyTroops = (session) =>
@@ -17,16 +21,33 @@ const copyTroops = (session) =>
 export function focusPart(root, selector) {
   root.querySelector(selector)?.focus({ preventScroll: true })
 }
+function createSplitStep(amount, caption, label) {
+  const control = document.createElement('button')
+  control.type = 'button'
+  control.dataset['heroSplitDelta'] = String(amount)
+  control.textContent = caption
+  control.setAttribute('aria-label', label)
+  return control
+}
 function createSplitEditor(panel, { splitAmount }) {
   const editor = document.createElement('div')
+  const input = document.createElement('input')
+  const language = getLanguage()
+  const decrease = readMessage('heroArmy.split.decrease', language)
+  const increase = readMessage('heroArmy.split.increase', language)
+  const quantity = readMessage('heroArmy.split.quantity', language)
   editor.className = 'hero-army-split-amount'
+  input.type = 'number'
+  input.id = 'hero-army-split-num'
+  input.min = '1'
+  input.defaultValue = String(splitAmount)
+  input.setAttribute('aria-label', quantity)
   partOf(panel, '.hero-army-split-toggle').after(editor)
-  renderMarkup(
-    editor,
-    `<button type="button" data-hero-split-delta="-1" aria-label="${translated('Decrease quantity', 'Diminuer la quantité')}">−</button>
-    <input type="number" id="hero-army-split-num" aria-label="${translated('Split quantity', 'Quantité à scinder')}" min="1" value="${splitAmount}">
-    <button type="button" data-hero-split-delta="1" aria-label="${translated('Increase quantity', 'Augmenter la quantité')}">+</button>`,
-  )
+  renderMaterialNodes(editor, [
+    createSplitStep(DECREASE_SPLIT_QUANTITY, '−', decrease),
+    input,
+    createSplitStep(INCREASE_SPLIT_QUANTITY, '+', increase),
+  ])
   return editor
 }
 function patchSlot({ portrait, session }, button, previous) {
@@ -47,7 +68,9 @@ function patchSlot({ portrait, session }, button, previous) {
   )
   const template = document.createElement('template')
   template.innerHTML = heroSlotMarkup(session, slot, unit, portrait)
-  partOf(button, slotContent).replaceWith(partOf(template.content, slotContent))
+  partOf(button, SLOT_CONTENT).replaceWith(
+    partOf(template.content, SLOT_CONTENT),
+  )
   return true
 }
 export function createArmyView(options) {
