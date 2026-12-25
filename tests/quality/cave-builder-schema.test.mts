@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { intactBuildingOffer } from '../../src/browser/cave-builder-intact-offers.mts'
+import { ruinOffer } from '../../src/browser/cave-builder-ruin-offers.mts'
 import { readBuilderTown } from '../../src/browser/engine/state-check.mts'
 
 vi.mock('../../src/browser/engine/schema.mts', () => import('zod/mini'))
@@ -88,5 +89,39 @@ it('projects intact costs, ordered salvage and independent occupation actions', 
     enabled: false,
     occupation: null,
     grailGold: 1000,
+  })
+})
+
+it('projects the admitted rebuild factions and the ghost recruitment limit', () => {
+  const ruinedTown = {
+    ruined: true,
+    rebuildReady: false,
+    rebuildGold: 2000,
+    rebuildReadyDay: 14,
+    rebuildReason: 'Blocked',
+    rebuildMinimumExperience: 500,
+    rebuildMinimumArmyHealth: 200,
+    rebuildFactions: [11, 3, 0, '5'],
+    goonkFaction: 11,
+    ghosts: 6,
+    ghostArmySpace: false,
+    ghostRecruitment: [{ count: 2, enabled: false, cost: null }],
+  }
+
+  const offer = ruinOffer(ruinedTown)
+
+  expect(offer).toEqual({
+    rebuilding: false,
+    gold: 2000,
+    readyDay: 14,
+    reason: 'Blocked',
+    minimumExperience: 500,
+    minimumArmyHealth: 200,
+    factions: [0, 3, 11],
+    ghosts: {
+      count: 6,
+      needsArmySpace: true,
+      recruitment: [{ count: 2, enabled: false, cost: null }],
+    },
   })
 })

@@ -1374,6 +1374,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/cave-builder-ruin-offers.mjs": {
+    "evidence": "src/browser/cave-builder-ruin-offers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/cave-builder-session.mjs": {
     "evidence": "src/browser/cave-builder-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3595,6 +3600,12 @@
     "role": "active_source"
   },
   "src/browser/cave-builder-page.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-ruin-offers.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder.dom.test.mjs",
     "owner": "frontend",

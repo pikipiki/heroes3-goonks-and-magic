@@ -2,9 +2,9 @@ import {
   intactBuildingOffer,
   MATERIALS,
 } from './cave-builder-intact-offers.mjs'
+import { ruinOffer } from './cave-builder-ruin-offers.mjs'
 import { plainGameText } from './game-text.mjs'
 import { escapeUI } from './ui/material-components.mjs'
-const firstGoonkFaction = 9
 const factions = [
   'Château',
   'Rempart',
@@ -62,43 +62,35 @@ function ghostMarkup(offer, resourceNames) {
     .join(', ')
   return `<button type="button" data-builder-op="4" data-selection="${count}" ${enabledWhen(enabled)}>Recruter ${Number(count)} fantôme${count > 1 ? 's' : ''} (${price || 'gratuit'})</button>`
 }
-function ghostsMarkup({ data, resourceNames }) {
-  if (!data.ghosts) return ''
-  const space =
-    data.ghostArmySpace === false
-      ? '<p>Libère une place dans ton armée pour les recruter.</p>'
-      : ''
-  const offers = (data.ghostRecruitment || []).map((offer) =>
-    ghostMarkup(offer, resourceNames),
-  )
-  return `<p>${Number(data.ghosts)} fantômes restent dans la ruine.</p>${space}${offers.join('')}`
+function ghostsMarkup(ghosts, resourceNames) {
+  if (!ghosts) {
+    return ''
+  }
+  const { count, needsArmySpace, recruitment } = ghosts
+  const space = needsArmySpace
+    ? '<p>Libère une place dans ton armée pour les recruter.</p>'
+    : ''
+  const offers = recruitment.map((offer) => ghostMarkup(offer, resourceNames))
+  return `<p>${count} fantômes restent dans la ruine.</p>${space}${offers.join('')}`
 }
-function factionsMarkup(data) {
-  const { goonkFaction: goonks = -1, rebuildFactions, rebuildReady } = data
-  const choices = factions.map((name, faction) => ({ name, faction }))
-  if (Number.isInteger(goonks) && goonks >= firstGoonkFaction)
-    choices.push({ name: 'Goonks', faction: goonks })
-  return choices
-    .filter(
-      ({ faction }) =>
-        !Array.isArray(rebuildFactions) || rebuildFactions.includes(faction),
-    )
-    .map(
-      ({ name, faction }) =>
-        `<button type="button" data-builder-op="2" data-selection="${faction}" ${enabledWhen(rebuildReady)}>${name}</button>`,
-    )
-    .join('')
+function factionsMarkup({ factions: available, rebuilding }) {
+  const buttons = available.map((faction) => {
+    const name = factions[faction] ?? 'Goonks'
+    return `<button type="button" data-builder-op="2" data-selection="${faction}" ${enabledWhen(rebuilding)}>${name}</button>`
+  })
+  return buttons.join('')
 }
-function ruinMarkup(context) {
-  const { data } = context
+function ruinMarkup({ data, resourceNames }) {
+  const offer = ruinOffer(data)
+  const { reason, readyDay, gold, rebuilding, ghosts } = offer
   const waiting =
-    data.rebuildReason ||
-    `Reconstruction disponible au prochain tour indiqué : ${Number(data.rebuildReadyDay)}.`
+    reason ||
+    `Reconstruction disponible au prochain tour indiqué : ${readyDay}.`
   const conditions = conditionsMarkup(
-    data.rebuildMinimumExperience,
-    data.rebuildMinimumArmyHealth,
+    offer.minimumExperience,
+    offer.minimumArmyHealth,
   )
-  return `<p>${data.rebuildReady ? 'Choisis la faction de la ville reconstruite.' : waiting}</p><p>Coût : ${Number(data.rebuildGold)} or.</p>${conditions}${ghostsMarkup(context)}${factionsMarkup(data)}`
+  return `<p>${rebuilding ? 'Choisis la faction de la ville reconstruite.' : waiting}</p><p>Coût : ${gold} or.</p>${conditions}${ghostsMarkup(ghosts, resourceNames)}${factionsMarkup(offer)}`
 }
 function demolitionMarkup(offer) {
   const { selection, occupation, enabled, name } = offer
