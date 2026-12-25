@@ -154,14 +154,13 @@ export function createHeroView(options) {
       return
     }
     settleHenchman(session)
-    army.removeSplitEditor()
     renderMarkup(panel, heroSheetMarkup(session, portrait))
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
     if (tab === 'army') {
       renderMaterialNodes(grid, [createHeroArmyPanel(session)])
       army.mountSlots()
-      army.updateSplitEditor(unit)
+      army.mountDock(grid, unit)
       paintCreaturePortraits(panel)
     }
     grid.scrollTop = scrollPositions.get(tab) ?? 0
@@ -170,9 +169,9 @@ export function createHeroView(options) {
   }
   return {
     render,
-    refreshSplit() {
+    refreshDock() {
       if (session.tab === 'army')
-        army.updateSplitEditor(selectedTroop(session, heroArmyOf(session)))
+        army.refreshDock(selectedTroop(session, heroArmyOf(session)))
     },
     forgetScroll() {
       for (const tab of ['worn', 'backpack', 'skills', 'army'])
@@ -180,7 +179,6 @@ export function createHeroView(options) {
     },
     release() {
       session.destination = null
-      army.removeSplitEditor()
       if (panel.firstChild) {
         saveScroll()
         renderMarkup(panel, '')

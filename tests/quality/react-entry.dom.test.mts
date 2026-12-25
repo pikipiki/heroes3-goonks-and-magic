@@ -6,6 +6,7 @@ import {
   showBlacksmith,
   showCampaignCatalogue,
   showGameMenu,
+  showHeroArmyDock,
   showHeroArmySlots,
   showHillFort,
   showHome,
@@ -29,6 +30,7 @@ import { EMPTY_LOBBY } from '../../generated/web/lobby-locks.mjs'
 import { createMarketSession } from '../../generated/web/market-actions.mjs'
 import { createPictureLibrary } from '../../generated/web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
+import { AVAILABLE_ARMY_DOCK } from './hero-army-dock-fixtures.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.types.mjs'
 import type { RecoveryInfo } from '../../src/browser/recovery-progress.mjs'
 import type { PreviewState } from '../../src/browser/scenario-preview-source.types.mjs'
@@ -55,6 +57,15 @@ afterEach(() => {
 
 it('replaces the previous screen with the campaigns', () => {
   const state = createStateStore({ campaigns: [{ index: 4, name: 'Gelu' }] })
+  const dock = { ...AVAILABLE_ARMY_DOCK, showEquipment: false, canSplit: false }
+  const actions = {
+    onEquipment: vi.fn(),
+    onManage: vi.fn(),
+    onInspect: vi.fn(),
+    onToggleSplit: vi.fn(),
+    onTypeSplit: vi.fn(),
+    onStepSplit: vi.fn(),
+  }
   const slots = createStateStore([
     {
       slot: 0,
@@ -70,9 +81,14 @@ it('replaces the previous screen with the campaigns', () => {
 
   document.body.replaceChildren(menu)
   renderMarkup(menu, '<button>Load game</button>')
-  showHeroArmySlots(menu, { state: slots })
+  showHeroArmyDock(menu, { state: createStateStore(dock), actions })
 
   expect(screen.queryByRole('button', { name: 'Load game' })).toBeNull()
+  expect(screen.getByRole('checkbox', { name: dock.labels.split })).toBeTruthy()
+
+  showHeroArmySlots(menu, { state: slots })
+
+  expect(screen.queryByRole('checkbox', { name: dock.labels.split })).toBeNull()
   expect(screen.getByRole('button', { name: 'Empty slot #1' })).toBeTruthy()
 
   showCampaignCatalogue(menu, { state, send: vi.fn() })

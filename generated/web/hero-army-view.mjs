@@ -4,8 +4,8 @@ import {
   paintCreaturePortrait,
 } from './creature-portraits.mjs'
 import { createStateStore } from './engine/state-store.mjs'
+import { describeHeroArmyDock } from './hero-army-dock-state.mjs'
 import {
-  cannotSplit,
   cannotUpgrade,
   heroSlotLabel,
   isArmyTarget,
@@ -15,48 +15,18 @@ import { heroOf, isFrench, isOwned } from './hero-sheet-data.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { creatureStatRows } from './ui/data-display.mjs'
-import { renderMaterialNodes } from './ui/material-components.mjs'
 import {
   readMessage,
+  showHeroArmyDock,
   showHeroArmySlots,
   updateScreen,
 } from './ui/mui-runtime.mjs'
 const ARMY_SLOTS = '.hero-army-slots'
-const DECREASE_SPLIT_QUANTITY = -1
-const INCREASE_SPLIT_QUANTITY = 1
+const SPLIT_EDITOR = '.hero-army-split-amount'
 export const partOf = (root, selector) =>
   required(root.querySelector(selector), selector)
 export function focusPart(root, selector) {
   root.querySelector(selector)?.focus({ preventScroll: true })
-}
-function createSplitStep(amount, caption, label) {
-  const control = document.createElement('button')
-  control.type = 'button'
-  control.dataset['heroSplitDelta'] = String(amount)
-  control.textContent = caption
-  control.setAttribute('aria-label', label)
-  return control
-}
-function createSplitEditor(panel, { splitAmount }) {
-  const editor = document.createElement('div')
-  const input = document.createElement('input')
-  const language = getLanguage()
-  const decrease = readMessage('heroArmy.split.decrease', language)
-  const increase = readMessage('heroArmy.split.increase', language)
-  const quantity = readMessage('heroArmy.split.quantity', language)
-  editor.className = 'hero-army-split-amount'
-  input.type = 'number'
-  input.id = 'hero-army-split-num'
-  input.min = '1'
-  input.defaultValue = String(splitAmount)
-  input.setAttribute('aria-label', quantity)
-  partOf(panel, '.hero-army-split-toggle').after(editor)
-  renderMaterialNodes(editor, [
-    createSplitStep(DECREASE_SPLIT_QUANTITY, '−', decrease),
-    input,
-    createSplitStep(INCREASE_SPLIT_QUANTITY, '+', increase),
-  ])
-  return editor
 }
 function slotPortrait(unit, portraitSource) {
   const source = portraitSource(unit)
@@ -104,9 +74,12 @@ function describeSlot({ session, portraitSource }, troop, slot, emptyLabel) {
   }
 }
 export function createArmyView(options) {
-  const { mount, panel, session } = options
+  const { dockActions, mount, panel, session } = options
   const slotSource = createStateStore([])
-  let splitEditor
+  const dockSource = createStateStore(
+    describeHeroArmyDock(session, null, false, 0),
+  )
+  let dockRevision = 0
   let drawn
   const heroKey = () => heroOf(session).id ?? heroOf(session).name
   function readSlots() {
@@ -125,37 +98,34 @@ export function createArmyView(options) {
       owned: isOwned(heroOf(session)),
     }
   }
-  function removeSplitEditor() {
-    splitEditor?.remove()
-    splitEditor = undefined
+  function readDock(selected) {
+    dockRevision += 1
+    return describeHeroArmyDock(session, selected, mount.mounted, dockRevision)
   }
-  function updateSplitEditor(selected) {
-    if (!session.splitActive || !mount.mounted) {
-      removeSplitEditor()
-      return
-    }
-    splitEditor ??= createSplitEditor(panel, session)
-    const quantity = partOf(splitEditor, 'input')
-    quantity.max = String(required(selected, 'selected troop').count - 1)
-    quantity.value = String(session.splitAmount)
+  function mountDock(grid, selected) {
+    const host = document.createElement('div')
+    host.className = 'hero-army-dock-tools ui-action-dock'
+    host.toggleAttribute('data-ui-actions', true)
+    host.toggleAttribute('data-react-hero-army-dock', true)
+    grid.after(host)
+    dockSource.publish(readDock(selected))
+    showHeroArmyDock(host, { state: dockSource, actions: dockActions })
   }
-  function patchDock(selected) {
-    partOf(panel, '[data-hero-upgrade-all]').disabled = cannotUpgrade(session)
-    const manage = panel.querySelector('[data-hero-manage-troops]')
-    if (manage) manage.disabled = !selected || !session.state.turn
-    const split = partOf(panel, '#hero-army-split')
-    split.checked = session.splitActive
-    split.disabled = cannotSplit(session, selected)
-    updateSplitEditor(selected)
-    partOf(panel, '[data-hero-army-details]').disabled = !selected
+  function refreshDock(selected) {
+    const dock = readDock(selected)
+    updateScreen(() => dockSource.publish(dock))
+  }
+  function editsSplit() {
+    const editor = panel.querySelector(SPLIT_EDITOR)
+    return editor?.contains(document.activeElement) ?? false
   }
   return {
     heroKey,
-    removeSplitEditor,
-    updateSplitEditor,
     drewAnotherHero: () => drawn?.heroKey !== heroKey(),
-    editsSplit: () => !!splitEditor?.contains(document.activeElement),
+    editsSplit,
+    mountDock,
     mountSlots,
+    refreshDock,
     patch(selected) {
       const container = panel.querySelector(ARMY_SLOTS)
       if (
@@ -167,8 +137,12 @@ export function createArmyView(options) {
       )
         return false
       const slots = readSlots()
-      updateScreen(() => slotSource.publish(slots))
-      patchDock(selected)
+      const dock = readDock(selected)
+      updateScreen(() => {
+        slotSource.publish(slots)
+        dockSource.publish(dock)
+      })
+      partOf(panel, '[data-hero-upgrade-all]').disabled = cannotUpgrade(session)
       return true
     },
   }

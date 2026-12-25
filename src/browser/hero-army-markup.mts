@@ -4,7 +4,6 @@ import {
   heroOf,
   isFrench,
   isOwned,
-  translated,
 } from './hero-sheet-data.mjs'
 import { creatureStatsMarkup, escapeUI } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
@@ -148,29 +147,4 @@ export function createHeroArmyPanel(session: HeroSession): HTMLDivElement {
   panel.append(slots, createArmyUpgradeButton(session))
 
   return panel
-}
-
-export function armyDockMarkup(
-  session: HeroSession,
-  unit: TroopUnit | null,
-): string {
-  const { splitActive, state } = session
-  const equipment = state.troopEquipment
-    ? `<button type="button" data-hero-troop-equipment title="${translated('Equip a troop with an item from your backpack', 'Équiper une troupe avec un objet du sac')}">${translated('Troop items', 'Objets de troupe')}</button>`
-    : ''
-  const manage = isOwned(heroOf(session))
-    ? `<button type="button" data-hero-manage-troops ${!unit || !state.turn ? 'disabled' : ''}>${translated('Manage troop', 'Gérer la troupe')}</button>`
-    : ''
-
-  return `
-    <div class="hero-army-dock-tools">
-     ${equipment}
-     ${manage}
-     <label class="hero-army-split-toggle">
-      <input type="checkbox" id="hero-army-split" ${splitActive ? 'checked' : ''} ${cannotSplit(session, unit) ? 'disabled' : ''}>
-      <span>${translated('Split', 'Scinder')}</span>
-     </label>
-     <div class="ui-action-group hero-army-dock__details"><button type="button" class="hero-army-details-btn" data-hero-army-details ${unit ? '' : 'disabled'} title="${translated('View creature details', 'Voir la fiche détaillée de la créature')}">${translated('🔍 Details', '🔍 Fiche')}</button></div>
-    </div>
-   `
 }

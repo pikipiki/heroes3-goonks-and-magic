@@ -14,16 +14,15 @@ import {
 } from './hero-sheet-data.mjs'
 import type { HeroSession } from './hero-sheet-data.mjs'
 import type { TroopEquipment } from './troop-equipment.mjs'
+import type { HeroArmyDockActions } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
 
 export interface SheetActionOptions {
   readonly panel: HTMLElement
   readonly session: HeroSession
   readonly army: ArmyActions
   readonly swapReturn: ArtifactSwapReturn
-  readonly troopEquipment: TroopEquipment
   readonly command: (action: number, ...values: number[]) => void
   readonly notify: (message: string) => void
-  readonly onManage: (army: number, slot: number) => void
   readonly onUpgradeAll: (army: number) => void
   readonly render: () => void
   readonly showClassic: () => void
@@ -33,6 +32,44 @@ type SheetAction = (button: HTMLButtonElement, event: Event) => void
 type NamedActions = readonly (readonly [string, SheetAction])[]
 
 const spellbookSlot = 17
+
+export function createHeroArmyDockActions(
+  session: HeroSession,
+  army: ArmyActions,
+  manage: (army: number, slot: number) => void,
+  troopEquipment: TroopEquipment,
+): HeroArmyDockActions {
+  const {
+    changeSplit: onStepSplit,
+    showDetails: onInspect,
+    toggleSplit: onToggleSplit,
+  } = army
+
+  function onEquipment(trigger: HTMLElement): void {
+    troopEquipment.show(session.armySlot, trigger)
+  }
+
+  function onManage(): void {
+    const troops = heroArmyOf(session)
+    const { armySlot } = session
+    if (troops && armySlot !== null) {
+      manage(troops.id, armySlot)
+    }
+  }
+
+  function onTypeSplit(rawValue: string): void {
+    army.typeSplit(Number(rawValue))
+  }
+
+  return {
+    onEquipment,
+    onManage,
+    onInspect,
+    onToggleSplit,
+    onTypeSplit,
+    onStepSplit,
+  }
+}
 
 function heroActions(options: SheetActionOptions): NamedActions {
   const { command, notify, render, session } = options
@@ -100,7 +137,7 @@ function heroActions(options: SheetActionOptions): NamedActions {
 }
 
 function sheetActions(options: SheetActionOptions): NamedActions {
-  const { army, command, render, session, troopEquipment } = options
+  const { army, command, render, session } = options
 
   return [
     [
@@ -109,18 +146,6 @@ function sheetActions(options: SheetActionOptions): NamedActions {
         const troops = heroArmyOf(session)
         if (troops) options.onUpgradeAll(troops.id)
       },
-    ],
-    [
-      'data-hero-manage-troops',
-      () => {
-        const troops = heroArmyOf(session)
-        const { armySlot } = session
-        if (troops && armySlot !== null) options.onManage(troops.id, armySlot)
-      },
-    ],
-    [
-      'data-hero-troop-equipment',
-      (button) => troopEquipment.show(session.armySlot, button),
     ],
     ['data-hero-commander', () => heroOrders.openCommander(command)],
     ['data-hero-classic', options.showClassic],
@@ -134,11 +159,6 @@ function sheetActions(options: SheetActionOptions): NamedActions {
         render()
       },
     ],
-    [
-      'data-hero-split-delta',
-      ({ dataset }) => army.changeSplit(Number(dataset['heroSplitDelta'])),
-    ],
-    ['data-hero-army-details', army.showDetails],
     [
       'data-army-slot',
       ({ dataset }, { target }) =>

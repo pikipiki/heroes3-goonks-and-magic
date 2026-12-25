@@ -1,5 +1,6 @@
 import type { HeroSession, TroopUnit } from './hero-sheet-data.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
+import type { HeroArmyDockActions } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
 
 export type TroopPortraitSource = (unit: TroopUnit) => string | undefined
 
@@ -14,4 +15,5 @@ export interface ArmyViewOptions {
   readonly mount: PanelMount
   readonly session: HeroSession
   readonly portraitSource: TroopPortraitSource
+  readonly dockActions: HeroArmyDockActions
 }
