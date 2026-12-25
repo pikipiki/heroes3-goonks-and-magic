@@ -52,6 +52,7 @@ export interface StackScore {
   readonly conditional: boolean
 }
 
+const PERCENT_SCALE = 100
 const referenceStats: readonly number[] = [5, 15, 25]
 const ALL_DAMAGE_SUBTYPES = new Set<CombatBonus['subtype']>([
   -1,
@@ -126,6 +127,34 @@ function outgoingDamageFactor(
   )
 }
 
+function isReductionPercent(value: unknown): value is number {
+  if (typeof value !== 'number') {
+    return false
+  }
+
+  return value >= 0 && value <= PERCENT_SCALE
+}
+
+function readPhysicalDamageReduction(
+  value: unknown,
+): { readonly melee: number; readonly ranged: number } | undefined {
+  if (typeof value !== 'object' || value === null) {
+    return undefined
+  }
+
+  if (!('melee' in value) || !('ranged' in value)) {
+    return undefined
+  }
+
+  const { melee, ranged } = value
+
+  if (!isReductionPercent(melee) || !isReductionPercent(ranged)) {
+    return undefined
+  }
+
+  return { melee, ranged }
+}
+
 function incomingDamageFactor(
   unit: CombatUnit,
   traits: CreatureCombatTraits,
@@ -148,12 +177,16 @@ function incomingDamageFactor(
         .reduce((value, bonus) => value + finiteNumber(bonus.val), 0),
       0,
       90,
-    ) / 100
+    ) / PERCENT_SCALE
+
+  const measured = readPhysicalDamageReduction(unit.physicalDamageReduction)
+  const melee = measured ? measured.melee / PERCENT_SCALE : reduction(false)
+  const ranged = measured ? measured.ranged / PERCENT_SCALE : reduction(true)
 
   return (
     average(
       referenceStats.map((attack) => attackDefenseFactor(attack, defense)),
-    ) * average([1 - reduction(false), 1 - reduction(true)])
+    ) * average([1 - melee, 1 - ranged])
   )
 }
 

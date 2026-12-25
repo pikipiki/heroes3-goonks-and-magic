@@ -291,3 +291,24 @@ it('sizes the recruit candidate from the screen state', () => {
     ),
   ).toBeNull()
 })
+
+it('uses the native reduction of the army and ignores it on a projected recruit', () => {
+  const settings = { mode: 'recruit', recruitAmount: 3, advisorArmy: angelArmy }
+  const baseline = creatureRecruitAdvice(settings, pikeman, 'en')
+  const measured = { melee: 80, ranged: 80 }
+  const army = {
+    slots: angelArmy.slots.map((stack) => ({
+      ...stack,
+      physicalDamageReduction: measured,
+    })),
+  }
+  const advice = creatureRecruitAdvice(
+    { ...settings, advisorArmy: army },
+    { ...pikeman, physicalDamageReduction: measured },
+    'en',
+  )
+
+  expect(advice.candidate.count).toBe(3)
+  expect(advice.advice.candidateScore).toBe(baseline.advice.candidateScore)
+  expect(advice.advice.targetScore).toBeGreaterThan(baseline.advice.targetScore)
+})

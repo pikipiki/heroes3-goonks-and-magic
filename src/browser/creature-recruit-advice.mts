@@ -55,6 +55,7 @@ export function creatureRecruitAdvice(
   if (count === undefined || !(count > 0)) return null
 
   const candidate = { ...unit, count }
+  delete candidate.physicalDamageReduction
   const advice = adviseCreatureExchange<ExchangeUnit>(
     candidate,
     roster,
