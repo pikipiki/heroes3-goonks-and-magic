@@ -3225,11 +3225,6 @@
       "count": 1
     }
   },
-  "tests/web-modules-syntax.test.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "tests/wog-priority-port.test.mjs": {
     "id-length": {
       "count": 24

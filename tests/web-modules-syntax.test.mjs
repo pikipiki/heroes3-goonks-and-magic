@@ -1,12 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import filesystem from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 
 test('All client modules parse before publication', () => {
  for (const folder of ['web', 'generated/web']) {
-  const files = fs.readdirSync(folder, {recursive: true}).filter(file => /\.m?js$/u.test(file));
+  const files = filesystem.readdirSync(folder, {recursive: true}).filter(file => /\.m?js$/u.test(file));
 
   for (const file of files) {
    const filePath = path.join(folder, file);
