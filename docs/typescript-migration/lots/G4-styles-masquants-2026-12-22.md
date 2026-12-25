@@ -2198,3 +2198,9 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Tests :** 9 essais nouveaux ou adaptés, et quatre histoires Storybook. Un essai couvre aussi un écran sans zone d’actions.
 - **Images :** 120 comparaisons avec l'ancien écran, toutes identiques, avec Chromium et WebKit.
 - **Prochaine action :** contrôle complet de la reprise, de la campagne et du combat, avec le recrutement s’il est prêt.
+
+## Publication de la reprise, de la campagne et du combat, 25 décembre
+
+- **Delta :** PR 47 à 49, fenêtre de reprise, préparation d'une campagne et résultat d'un combat en React.
+- **Validation :** [contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51764184499) sur `ec6329b0`. Seuls le tableau de suivi, cette fiche et les preuves de couverture changent ensuite.
+- **Prochaine action :** vérifier Pages, puis qualifier la connexion en ligne, le mithril, le livre de sorts, la progression et le recrutement.
