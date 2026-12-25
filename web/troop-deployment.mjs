@@ -1,4 +1,4 @@
-import {renderMarkup} from './ui/material-components.mjs';
+import {createUIElement,renderMarkup} from './ui/material-components.mjs';
 import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage} from './locale-state.mjs';
 const tr=(en,fr)=>getLanguage()==='fr'?fr:en;
@@ -9,10 +9,20 @@ export function createTroopDeployment({root,command}){
  renderMarkup(panel,'<header><h2 id="troop-deployment-title"></h2></header><div class="progression-scroll"><label class="progression-family"><span data-deploy-label></span><select data-deploy-troop></select></label><p data-deploy-rule></p><label class="deployment-quantity"><span data-deploy-quantity-label></span><input data-deploy-count type="number" inputmode="numeric" min="1" step="1"></label><div class="deployment-quantity-tools"><button data-deploy-delta="-1">−</button><input data-deploy-range type="range" min="1" step="1" aria-label="Quantity"><button data-deploy-delta="1">+</button><button data-deploy-max>Max</button></div><p data-deploy-target-label></p><div class="deployment-targets"></div><label class="deployment-return"><input type="checkbox" data-deploy-return><span data-deploy-return-label></span></label></div><footer><p aria-live="polite" data-deploy-summary></p><button class="primary" data-deploy-confirm></button><button data-deploy-back></button></footer>');
   const grid=panel.querySelector('.deployment-targets'),layout=[7,0,1,6,null,2,5,4,3];
   for(const direction of layout){
-   const cell=document.createElement(direction===null?'span':'button');
-   if(direction===null){cell.className='deployment-origin';cell.textContent='◆';}
-   else{cell.type='button';cell.dataset.deployDirection=direction;}
-   grid.append(cell);
+   if(direction===null){
+    const origin=document.createElement('span');
+    origin.className='deployment-origin';
+    origin.textContent='◆';
+    grid.append(origin);
+    continue;
+   }
+
+   const button=createUIElement('button');
+   button.dataset.deployDirection=String(direction);
+   const label=document.createElement('span');
+   label.setAttribute('data-deploy-direction-label','');
+   button.append(label);
+   grid.append(button);
   }
  }
  const node=name=>panel.querySelector('[data-deploy-'+name+']'),text=(name,value)=>{const n=node(name);if(n.textContent!==value)n.textContent=value;};
@@ -35,7 +45,18 @@ export function createTroopDeployment({root,command}){
   count=Math.max(1,Math.min(count,Math.max(1,t.maximum)));
   for(const name of ['count','range']){const input=node(name);input.max=String(Math.max(1,t.maximum));if(document.activeElement!==input&&input.value!==String(count))input.value=String(count);input.disabled=!!pending||t.maximum<1;}
   const names=tr(['N','NE','E','SE','S','SW','W','NW'],['N','NE','E','SE','S','SO','O','NO']);
-  for(const b of panel.querySelectorAll('button[data-deploy-direction]')){const d=Number(b.dataset.deployDirection),p=data.targets.find(p=>p.direction===d);const label=p?`${names[d]} · ${p.x}, ${p.y}`:names[d];if(b.textContent!==label)b.textContent=label;b.disabled=!!pending||!p?.available;b.setAttribute('aria-pressed',String(direction===d));}
+  for(const button of panel.querySelectorAll('button[data-deploy-direction]')){
+   const index=Number(button.dataset.deployDirection);
+   const tile=data.targets.find(tile=>tile.direction===index);
+   const label=button.querySelector('[data-deploy-direction-label]');
+   const caption=tile?`${names[index]} · ${tile.x}, ${tile.y}`:names[index];
+   if(label.textContent!==caption){
+    label.textContent=caption;
+   }
+
+   button.disabled=!!pending||!tile?.available;
+   button.setAttribute('aria-pressed',String(direction===index));
+  }
   for(const n of [select,node('return'),...panel.querySelectorAll('[data-deploy-delta],[data-deploy-max]')])n.disabled=!!pending;
   const draft=Number(node('count').value),validDraft=Number.isInteger(draft)&&draft>=1&&draft<=t.maximum;node('confirm').disabled=!!pending||!validDraft||t.maximum<1||!target()?.available;node('back').disabled=!!pending;
   text('summary',pending?tr('Waiting for the game…','En attente du jeu…'):message||(!t.maximum?tr('This troop cannot be left here.','Cette troupe ne peut pas être laissée ici.'):target()?.available?`${t.name} × ${count} → ${target().x}, ${target().y}`:tr('Select a destination.','Sélectionne une destination.')));
