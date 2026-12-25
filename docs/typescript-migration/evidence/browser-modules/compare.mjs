@@ -54,9 +54,17 @@ function prepareReference() {
     'web/ui/tokens.css',
     'web/boot-screen.css',
   ]
+  const generatedWeb = execFileSync(
+    'git',
+    ['ls-tree', '--name-only', base, 'generated/web'],
+    { cwd: root, encoding: 'utf8' },
+  )
+
+  if (generatedWeb.trim()) served.push(':(glob)generated/web/**/*.mjs')
   const options = ['archive', '-o', archive, base, '--', ...served]
   execFileSync('git', options, { cwd: root })
   execFileSync('tar', ['-xf', archive, '-C', sides.before])
+  copyWebDependencies(sides.before, sides.before)
   for (const name of generated)
     if (existsSync(join(root, 'web', name)))
       cpSync(join(root, 'web', name), join(sides.before, 'web', name))
@@ -67,16 +75,43 @@ function prepareReference() {
   writeFileSync(join(sides.before, 'package.json'), '{"type":"module"}')
 }
 
+function copyWebDependencies(source, target) {
+  const options = {
+    recursive: true,
+    force: false,
+    filter: (path) => !extname(path) || path.endsWith('.mjs'),
+  }
+  const generatedWeb = join(source, 'generated/web')
+
+  if (source !== target)
+    cpSync(join(source, 'web'), join(target, 'web'), options)
+  if (existsSync(generatedWeb))
+    cpSync(generatedWeb, join(target, 'web'), options)
+}
+
 function prepareCandidate() {
   cpSync(sides.before, sides.after, { recursive: true })
-  for (const name of new Set([...extended, ...names]))
-    cpSync(join(candidate, pathOf(name)), join(sides.after, pathOf(name)))
-  for (const folder of ['web', 'scripts/era-bridge'])
-    cpSync(join(candidate, folder), join(sides.after, folder), {
+  for (const name of new Set([...extended, ...names])) {
+    const servedPath = pathOf(name)
+    const sourcePath = join(candidate, servedPath)
+    const storedPath = join(candidate, 'generated', servedPath)
+    const existsAtPublicPath = existsSync(sourcePath)
+    const isScript = name.startsWith('scripts/')
+    const source = existsAtPublicPath || isScript ? sourcePath : storedPath
+
+    cpSync(source, join(sides.after, servedPath))
+  }
+
+  copyWebDependencies(candidate, sides.after)
+  cpSync(
+    join(candidate, 'scripts/era-bridge'),
+    join(sides.after, 'scripts/era-bridge'),
+    {
       recursive: true,
       force: false,
       filter: (path) => !extname(path) || path.endsWith('.mjs'),
-    })
+    },
+  )
 }
 
 const addressOf = (side, name) =>

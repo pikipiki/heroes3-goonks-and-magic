@@ -275,7 +275,9 @@ function makeInventoryExample(root) {
   let csv = inventoryHeader
 
   for (const [path, content] of Object.entries(sources)) {
-    put(root, path, content)
+    const stored = path.startsWith('web/') ? `generated/${path}` : path
+
+    put(root, stored, content)
     csv += row(path, content)
   }
 
@@ -283,7 +285,7 @@ function makeInventoryExample(root) {
   put(
     root,
     `${quality}covered-modules.mjs`,
-    "export const coveredModules = ['scripts/complete.mjs']\n",
+    "export const coveredModules = ['scripts/complete.mjs', 'generated/web/unused.mjs']\n",
   )
   put(
     root,
@@ -293,7 +295,7 @@ function makeInventoryExample(root) {
   put(
     root,
     `${quality}fixture.test.mjs`,
-    "import { expect, test } from 'vitest'\nimport { complete } from '../../scripts/complete.mjs'\nimport { choose } from '../../src/partial.mjs'\ntest('fixture',()=>{expect(complete).toBe(5);expect(choose(true)).toBe(1)})\n",
+    "import { expect, test } from 'vitest'\nimport { complete } from '../../scripts/complete.mjs'\nimport { choose } from '../../src/partial.mjs'\nimport { unused } from '../../generated/web/unused.mjs'\ntest('fixture',()=>{expect(complete).toBe(5);expect(choose(true)).toBe(1);expect(unused).toBe(2)})\n",
   )
 }
 
@@ -318,9 +320,7 @@ test('coverage inventory builds its actual report from real tiny fixture coverag
     expect(report.scopes.src.incomplete.map(({ file }) => file)).toEqual([
       'src/partial.mjs',
     ])
-    expect(report.scopes.web.incomplete.map(({ file }) => file)).toEqual([
-      'web/unused.mjs',
-    ])
+    expect(report.scopes.web.incomplete).toEqual([])
     expect(report.scopes['work/browser-tests'].fileCount).toBe(0)
   })
 })

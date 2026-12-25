@@ -34,6 +34,13 @@ function makeResponse() {
   }
 }
 
+function usesFakeDataFile(target) {
+  const isLegacyData =
+    target.includes('vcmi/data-ok.txt') || target.includes('vcmi/legacy.txt')
+
+  return isLegacyData || target.endsWith('/generated/web/preview-module.mjs')
+}
+
 async function mountPreviewServer(config) {
   const { engineEnv, portEnv, fakeDataFile, state, handlers } = config
 
@@ -58,11 +65,7 @@ async function mountPreviewServer(config) {
         if (text.endsWith('vcmiclient.wasm') && state.hideWasmCheck)
           return false
 
-        if (
-          text.endsWith('/generated/web/preview-module.mjs') ||
-          text.includes('vcmi/data-ok.txt') ||
-          text.includes('vcmi/legacy.txt')
-        ) {
+        if (usesFakeDataFile(text)) {
           return true
         }
 
@@ -71,11 +74,7 @@ async function mountPreviewServer(config) {
       statSync: (target) => {
         const text = String(target)
 
-        if (
-          text.endsWith('/generated/web/preview-module.mjs') ||
-          text.includes('vcmi/data-ok.txt') ||
-          text.includes('vcmi/legacy.txt')
-        ) {
+        if (usesFakeDataFile(text)) {
           return nodeFs.statSync(fakeDataFile)
         }
 

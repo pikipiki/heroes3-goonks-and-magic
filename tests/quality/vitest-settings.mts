@@ -1,7 +1,14 @@
+import { existsSync } from 'node:fs'
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import { coveredModules } from './covered-modules.mjs'
 import type { Plugin } from 'vitest/config'
+
+const WEB_PREFIX = `web${sep}`
+const GENERATED_PREFIX = `generated${sep}`
+const GENERATED_WEB_PREFIX = GENERATED_PREFIX + WEB_PREFIX
+const MODULE_SPECIFIER = /^([^?#]+\.mjs)([?#].*)?$/u
 
 const STORAGE_PAGES = /\/web\/(?:storage-cleanup|install|game-menu)\.mjs$/u
 const SITE_BUILDER = /\/work\/browser-tests\/build-goonk\.mjs(?:\?|$)/u
@@ -29,6 +36,47 @@ function resolvePackages(
   )
 }
 
+export function findStoredWebModule(
+  source: string,
+  importer: string,
+  repository: string,
+): string | null {
+  const match = MODULE_SPECIFIER.exec(source)
+  const specifier = match?.[1]
+
+  if (!specifier) {
+    return null
+  }
+
+  const isLocal = isAbsolute(specifier) || specifier.startsWith('./')
+  const isRelative = specifier.startsWith('../')
+
+  if (!isLocal && !isRelative) {
+    return null
+  }
+
+  const imported = resolve(dirname(importer), specifier)
+  const repositoryPath = relative(repository, imported)
+  let alternate: string
+
+  if (repositoryPath.startsWith(WEB_PREFIX)) {
+    alternate = resolve(repository, GENERATED_PREFIX + repositoryPath)
+  } else if (repositoryPath.startsWith(GENERATED_WEB_PREFIX)) {
+    alternate = resolve(
+      repository,
+      repositoryPath.slice(GENERATED_PREFIX.length),
+    )
+  } else {
+    return null
+  }
+
+  if (existsSync(imported) || !existsSync(alternate)) {
+    return null
+  }
+
+  return alternate + (match?.[2] ?? '')
+}
+
 export function findRuntime(source: string, importer = ''): string | null {
   if (source === '../opfs-worker.js' && STORAGE_PAGES.test(importer)) {
     return pathOf('work/vcmi-wasm/lib/html5/opfs-worker.js')
@@ -41,7 +89,9 @@ export function findRuntime(source: string, importer = ''): string | null {
     return pathOf('web/ui/material-components.mjs')
   }
 
-  return null
+  const repository = pathOf('')
+
+  return findStoredWebModule(source, importer, repository)
 }
 
 export function replaceImageTools(

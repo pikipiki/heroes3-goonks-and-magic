@@ -12,6 +12,7 @@ const inventoryPath = join(
   'docs/typescript-migration/inventory-baseline.csv',
 )
 const metrics = ['lines', 'statements', 'functions', 'branches']
+const covered = new Set(coveredModules)
 
 function readActiveFiles() {
   const [header, ...entries] = readFileSync(inventoryPath, 'utf8')
@@ -39,9 +40,17 @@ function readActiveFiles() {
     })
 }
 
+function measuredPath(file) {
+  const generated = `generated/${file}`
+  const moved = file.startsWith('web/') && covered.has(generated)
+
+  return moved ? generated : file
+}
+
 function reportScope(files, coverage) {
   const measurements = files.map((file) => {
-    const stats = coverage[resolve(projectRoot, file)]
+    const measured = measuredPath(file)
+    const stats = coverage[resolve(projectRoot, measured)]
     if (!stats) throw new Error(`No coverage measurement for ${file}`)
     return { file, stats }
   })
@@ -67,7 +76,8 @@ function reportScope(files, coverage) {
 }
 
 const activeFiles = readActiveFiles()
-const files = [...new Set([...activeFiles, ...coveredModules])]
+const activeMeasurements = activeFiles.map(measuredPath)
+const files = [...new Set([...activeMeasurements, ...coveredModules])]
 const directory = mkdtempSync(join(tmpdir(), 'goonk-coverage-inventory.'))
 const reportPath = join(directory, 'coverage-summary.json')
 const options = { cwd: projectRoot, stdio: 'inherit' }

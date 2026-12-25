@@ -1,8 +1,14 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { coveredModules } from './covered-modules.mjs'
 import publicConfig from './vitest.config.mjs'
-import config, { findRuntime, replaceImageTools } from './vitest-settings.mts'
+import config, {
+  findRuntime,
+  findStoredWebModule,
+  replaceImageTools,
+} from './vitest-settings.mts'
 
 const ROOT = resolve(import.meta.dirname, '../..')
 const WORKER = '../opfs-worker.js'
@@ -73,4 +79,33 @@ it('replaces the image tools of the site builder only', () => {
 
   expect(replaceImageTools(code, `${BUILDER}?source`)).toBe(replaced)
   expect(replaceImageTools(code, '/fixture/other.mjs')).toBeNull()
+})
+
+it('resolves relocated test imports at the tracked file and preserves query strings', () => {
+  const repository = mkdtempSync(resolve(tmpdir(), 'goonk-runtime-imports-'))
+  const generated = resolve(repository, 'generated/web')
+  const browser = resolve(repository, 'web')
+  const importer = resolve(repository, 'tests/example.test.mts')
+  const screen = resolve(generated, 'screen.mjs')
+  const controls = resolve(browser, 'controls.mjs')
+  const expectedScreen = screen + '?fixture'
+
+  try {
+    mkdirSync(generated, { recursive: true })
+    mkdirSync(browser)
+    writeFileSync(screen, 'export {}\n')
+    writeFileSync(controls, 'export {}\n')
+
+    expect(
+      findStoredWebModule('../web/screen.mjs?fixture', importer, repository),
+    ).toBe(expectedScreen)
+    expect(findStoredWebModule(screen, importer, repository)).toBeNull()
+    expect(findStoredWebModule('./controls.mjs', screen, repository)).toBe(
+      controls,
+    )
+    expect(findStoredWebModule('./missing.mjs', screen, repository)).toBeNull()
+    expect(findStoredWebModule('dependency.mjs', screen, repository)).toBeNull()
+  } finally {
+    rmSync(repository, { recursive: true, force: true })
+  }
 })
