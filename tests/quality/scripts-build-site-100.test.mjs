@@ -182,6 +182,20 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
     nodeFs.readFileSync(path.join(auditOut, 'hosting-bootstrap.mjs'), 'utf8'),
   ).toBe('export const boot = 2;\n')
 
+  const hostingHtml = nodeFs.readFileSync(
+    path.join(auditOut, 'index.html'),
+    'utf8',
+  )
+
+  expect(hostingHtml).toContain('name="goonk-hosting-messages-fr"')
+  expect(hostingHtml).toContain('name="goonk-hosting-messages-en"')
+  expect(hostingHtml).toContain(
+    '&quot;hosting.startup.retry&quot;:&quot;Réessayer&quot;',
+  )
+  expect(hostingHtml).toContain(
+    '&quot;hosting.startup.retry&quot;:&quot;Try again&quot;',
+  )
+
   const catalogue = path.join(auditOut, 'asset-manifest.json')
   const { files } = JSON.parse(nodeFs.readFileSync(catalogue, 'utf8'))
   const arenas = files.filter((file) => file.path === 'Maps/arena.vmap')
