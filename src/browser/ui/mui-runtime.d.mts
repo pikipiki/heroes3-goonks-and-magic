@@ -1,3 +1,5 @@
+export { readMessage } from '../../i18n/messages'
+
 import type { BattleResultServices } from '../battle-result.mjs'
 import type { BlacksmithServices } from '../blacksmith.types.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.types.mjs'
@@ -21,6 +23,11 @@ import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 
+export declare function renderMaterialNodes(
+  target: Element,
+  nodes: readonly Node[],
+  options?: { readonly stable?: boolean },
+): void
 export declare function renderMarkup(
   target: Element,
   markup: string,
