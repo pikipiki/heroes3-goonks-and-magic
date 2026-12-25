@@ -35,18 +35,25 @@ const isGameSnapshot = ({ mode, day, heroId, townId }: NativeState) =>
 
 function openFromMenu(settings: Settings, progress: Progress) {
   const { custom, campaign, newGame, manual, command } = settings
+
   const dismissWith = (action: number) => {
     progress.enter('dismissed')
     command(action)
+
     return true
   }
+
   if (custom) {
     progress.enter('custom-opening')
     gameOrders.openNewGame(command, custom[1])
+
     return true
   }
+
   if (campaign) return dismissWith(orderCodes.openCampaigns)
+
   if (newGame) return dismissWith(orderCodes.openNewGame)
+
   return manual && dismissWith(orderCodes.openSavedGames)
 }
 
@@ -65,8 +72,10 @@ function createSaveChoice(settings: Settings, progress: Progress) {
           'Aucune sauvegarde locale compatible. Choisis une partie manuellement.',
         ),
       )
+
       return
     }
+
     progress.enter('selecting')
     gameOrders.chooseSave(command, entry.index)
   }
@@ -76,21 +85,29 @@ function createSaveChoice(settings: Settings, progress: Progress) {
       candidates = listSaves().filter(({ name }) => name !== onlineSave)
       if (!candidates.length) {
         progress.enter('done')
+
         return
       }
+
       progress.enter('opening')
       gameOrders.openSavedGames(command)
     },
     advance(state: NativeState) {
       if (state.mode !== 'load' || !state.lobbyReady) return
+
       if (progress.phase === 'opening') {
         select(state)
+
         return
       }
+
       if (state.selectedIndex !== progress.chosen?.index) return
+
       if (progress.phase === 'selecting') progress.enter('ready')
+
       if (progress.phase !== 'ready' || progress.elapsed() < choiceDuration)
         return
+
       progress.requireRestart()
       progress.enter('starting')
       gameOrders.startGame(command)
@@ -104,22 +121,29 @@ function configureCustomGame(
   progress: Progress,
 ) {
   if (mode !== 'lobby' || !lobbyReady) return
+
   if (progress.phase === 'custom-configuring') {
     if (customMap) progress.enter('dismissed')
+
     return
   }
+
   progress.enter('custom-configuring')
   lobbyOrders.setRandomMap(command, required(custom, 'custom game'))
 }
 
 function createReturn({ command }: Settings, progress: Progress) {
   let closingScreen: string | undefined
+
   return (mode: string | undefined) => {
     if (mode === 'menu' && closingScreen) {
       progress.enter('dismissed')
+
       return
     }
+
     if (!mode || !closableModes.includes(mode) || closingScreen === mode) return
+
     closingScreen = mode
     windowOrders.cancel(command)
   }
@@ -155,14 +179,17 @@ export function createSessionRecovery(options: RecoveryOptions) {
 
   function begin({ mode }: NativeState) {
     if (mode === 'menu' && openFromMenu(settings, progress)) return
+
     if (skipResume || hosted || mode !== 'menu') progress.enter('done')
     else attempt(saveChoice.open)
   }
 
   function leaveToMenu() {
     if (lastState?.mode !== 'menu') return false
+
     progress.enter('dismissed')
     onMenu(lastState)
+
     return true
   }
 
@@ -189,21 +216,27 @@ export function createSessionRecovery(options: RecoveryOptions) {
       const { phase } = progress
       const returning = phase === 'returning'
       if (progress.elapsed() <= longestPhase) return
+
       if (!returning && !resumePhases.includes(phase)) return
+
       if (returning && leaveToMenu()) return
+
       if (returning) progress.requireRestart()
+
       progress.enter('failed', slowMessage(returning))
     },
     wake: progress.wake,
     dismiss() {
       const { phase } = progress
       if (phase === 'starting' || phase === 'returning') return false
+
       checked = true
       if (progress.restartNeeded) onRestart()
       else if (phase !== 'failed' || !leaveToMenu()) {
         progress.enter('returning')
         returnToMenu(lastState?.mode)
       }
+
       return true
     },
     get intercept() {

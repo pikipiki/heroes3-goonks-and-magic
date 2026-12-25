@@ -46,6 +46,7 @@ function pressedPoint(
   map: OverviewState['mapOverview'],
 ) {
   const box = overview.getBoundingClientRect()
+
   return mapOverviewTarget(
     map,
     event.clientX - box.left - overview.clientLeft,
@@ -66,14 +67,17 @@ export function connectOverviewControls({
   const center = (point: LayoutPoint | null) => {
     if (point) onCenter(point)
   }
+
   overview.addEventListener('pointerdown', (event) => {
     const state = getState()
     if (state.mode !== 'map') {
       const box = overview.getBoundingClientRect()
       const across = (event.clientX - box.left) / box.width
       onTownFocus({ x: across * townWidth, y: townFocusY })
+
       return
     }
+
     event.preventDefault()
     event.stopPropagation()
     if (event.button !== secondaryButton)
@@ -83,6 +87,7 @@ export function connectOverviewControls({
     const { mode, turn, mapOverview } = getState()
     const box = mode === 'map' ? mapOverview?.rect : undefined
     if (!box || !turn) return
+
     event.preventDefault()
     onInspect({
       x: Math.round(box.x + box.w / 2),
@@ -93,6 +98,7 @@ export function connectOverviewControls({
     const { mode, mapOverview } = getState()
     const move = mode === 'map' ? arrowSteps.get(event.key) : undefined
     if (!move) return
+
     event.preventDefault()
     event.stopPropagation()
     const area = mapOverviewViewport(
@@ -102,6 +108,7 @@ export function connectOverviewControls({
       keyboardSide,
     )
     if (!area) return
+
     const point = mapOverviewTarget(
       mapOverview,
       insideOverview(area.x + area.w / 2 + move.x),

@@ -22,6 +22,7 @@ function mountParts(panel: Element) {
   const footer = document.createElement('div')
   footer.className = 'ui-action-group'
   elementIn(panel, 'footer').append(footer)
+
   return {
     header,
     body,
@@ -55,6 +56,7 @@ function createHeaderActions() {
     },
     restoreClassic({ footer }: PanelParts) {
       if (!classic) return
+
       restoreMovedActions(footer)
       required(closeButton, 'online close button').before(classic)
     },
@@ -67,6 +69,7 @@ function createHeaderActions() {
         closeButton.textContent = '✕'
         header.append(closeButton)
       }
+
       closeButton.setAttribute('aria-label', translate('Close', 'Fermer'))
       closeButton.disabled = disabled
     },
@@ -77,6 +80,7 @@ function createHeaderActions() {
         classic.dataset.roomAction = 'classic'
         required(closeButton, 'online close button').before(classic)
       }
+
       classic.textContent = translate('Classic view', 'Vue classique')
     },
   }
@@ -93,7 +97,9 @@ export function createLobbyPanel(root: Element) {
 
   function write(element: HTMLElement, markup: string) {
     if (element.dataset.markup === markup) return
+
     if (parts && element === parts.footer) actions.restoreClassic(parts)
+
     element.dataset.markup = markup
     renderMarkup(element, markup)
   }
@@ -128,13 +134,16 @@ export function createLobbyPanel(root: Element) {
       )
       if (!message) {
         current?.remove()
+
         return
       }
+
       const slot = current ?? document.createElement('div')
       if (!current) {
         slot.className = 'online-lobby__notice'
         parent.append(slot)
       }
+
       write(slot, `<p ${attribute}>${escapeUI(message)}</p>`)
     },
   }

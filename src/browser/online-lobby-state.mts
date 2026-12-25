@@ -82,11 +82,13 @@ export function changePage(session: OnlineSession, page: string) {
   session.defaultScenario = false
   session.requested.clear()
   if (!page) session.classicMode = false
+
   if (page === 'create') {
     session.limit = 2
     session.privateRoom = true
     session.loadGame = false
   }
+
   session.page = page
 }
 

@@ -85,16 +85,22 @@ export function townBuildingLabel(
 ): string {
   const given = building.label || building.name
   if (given) return given
+
   const key = String(building.key || '').replace(/^.*:/s, ''),
     french = language === 'fr'
   if (/^mageGuild\d+$/.test(key)) return french ? 'Guilde' : 'Mage guild'
+
   const dwelling = key.match(/^dwelling(?:Up\d?)?Lvl(\d+)$/)
   if (dwelling) return (french ? 'Troupes ' : 'Troops ') + dwelling[1]
+
   if (faction === 'goonk') {
     if (key === 'special1') return french ? 'Phare' : 'Lighthouse'
+
     if (key === 'special2') return french ? 'Écuries' : 'Stables'
+
     if (key === 'special3') return french ? 'Taverne' : 'Tavern'
   }
+
   return genericNames[key]?.[french ? 1 : 0] || building.name || key
 }
 
@@ -103,11 +109,13 @@ const intersects = (first: Rect, second: Rect): boolean =>
   second.x < first.x + first.w &&
   first.y < second.y + second.h &&
   second.y < first.y + first.h
+
 const contains = (outer: Rect, inner: Rect): boolean =>
   outer.x <= inner.x &&
   outer.y <= inner.y &&
   outer.x + outer.w >= inner.x + inner.w &&
   outer.y + outer.h >= inner.y + inner.h
+
 const estimatedWidth: MeasureText = (text) => text.length * 4.7
 
 export function wrapTownBuildingLabel(
@@ -123,17 +131,22 @@ export function wrapTownBuildingLabel(
       line = next
       continue
     }
+
     if (line) {
       lines.push(line)
       line = ''
     }
+
     if (measure(word) <= width) {
       line = word
       continue
     }
+
     line = word
   }
+
   if (line) lines.push(line)
+
   return lines.length ? lines : ['']
 }
 
@@ -168,6 +181,7 @@ function measureCells<Building extends PreparedSprite>(
         ) *
           12 +
         2
+
     return {
       building,
       index,
@@ -183,6 +197,7 @@ function measureCells<Building extends PreparedSprite>(
 
 function cellSize(strategy: number, { h: height, w: width }: Cell<unknown>) {
   if (strategy === 1) return width * height
+
   return strategy === 2 ? height : Math.max(width, height)
 }
 
@@ -200,6 +215,7 @@ function findPosition(
   let best: (Rect & { readonly score: number }) | null = null
   for (const rect of free) {
     if (item.w > rect.w || item.h > rect.h) continue
+
     const short = Math.min(rect.w - item.w, rect.h - item.h),
       long = Math.max(rect.w - item.w, rect.h - item.h)
     const score =
@@ -207,6 +223,7 @@ function findPosition(
     if (!best || score < best.score)
       best = { x: rect.x, y: rect.y, w: item.w, h: item.h, score }
   }
+
   return best
 }
 
@@ -217,14 +234,18 @@ function remainingSpace(free: readonly Rect[], best: Rect): Rect[] {
       next.push(rect)
       continue
     }
+
     if (best.x > rect.x) next.push({ ...rect, w: best.x - rect.x })
+
     if (best.x + best.w < rect.x + rect.w)
       next.push({
         ...rect,
         x: best.x + best.w,
         w: rect.x + rect.w - best.x - best.w,
       })
+
     if (best.y > rect.y) next.push({ ...rect, h: best.y - rect.y })
+
     if (best.y + best.h < rect.y + rect.h)
       next.push({
         ...rect,
@@ -232,6 +253,7 @@ function remainingSpace(free: readonly Rect[], best: Rect): Rect[] {
         h: rect.y + rect.h - best.y - best.h,
       })
   }
+
   return next.filter(
     (rect, index) =>
       !next.some(
@@ -259,6 +281,7 @@ function pack<Building extends PreparedSprite>(
   for (const item of cells) {
     const best = findPosition(free, item, strategy)
     if (!best) return null
+
     free = remainingSpace(free, best)
     const hit = { x: best.x, y: best.y, w: item.w - gap, h: item.h - gap }
     placed.push({
@@ -273,6 +296,7 @@ function pack<Building extends PreparedSprite>(
       _order: item.index,
     })
   }
+
   return placed.sort((first, second) => first._order - second._order)
 }
 
@@ -299,6 +323,7 @@ export function denseTownBuildings<Building extends TownBuildingSprite>(
           label,
         ]),
       ]
+
     return {
       ...building,
       crop,
@@ -314,5 +339,6 @@ export function denseTownBuildings<Building extends TownBuildingSprite>(
       if (result) return result
     }
   }
+
   return records
 }

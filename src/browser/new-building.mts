@@ -18,6 +18,7 @@ interface Point {
 const covers = ({ x: left, y: top, w: width, h: height }: BuildingArea) =>
   function contains({ x: across, y: down }: Point) {
     const inWidth = across >= left && across <= left + width
+
     return inWidth && down >= top && down <= top + height
   }
 
@@ -26,10 +27,12 @@ export function createNewBuilding(
 ) {
   let current: (NewBuilding & { readonly town: number | undefined }) | null =
     null
+
   function forget() {
     current = null
     onHighlight(null)
   }
+
   return {
     forget,
     get shown() {

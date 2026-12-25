@@ -19,7 +19,9 @@ export function setMapTwoClicks(
   try {
     ;(storage ?? globalThis.localStorage)?.setItem(key, String(fallback))
   } catch {}
+
   const target: { dispatchEvent?: (evt: Event) => boolean } = globalThis
   target.dispatchEvent?.(new Event('goonk-map-click-preference'))
+
   return fallback
 }

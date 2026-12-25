@@ -222,5 +222,6 @@ export function localizedTownBuildingName(
   const name = String(building.name || '').replace(/[{}]/g, '')
   if (!names || (name && name !== names.en && name !== names.fr))
     return translate(name, language)
+
   return language === 'fr' ? names.fr : names.en
 }

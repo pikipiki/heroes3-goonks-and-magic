@@ -78,7 +78,9 @@ export function compactResource(value: unknown): string {
   const amount = amountOf(value)
   const size = Math.abs(amount)
   if (size < 1000) return String(amount)
+
   const [divisor, suffix] = size >= 1e6 ? [1e6, 'M'] : [1e3, 'k']
+
   return formatNumber(Math.trunc((amount / divisor) * 10) / 10, 1) + suffix
 }
 
@@ -89,7 +91,9 @@ function resourceLabel(
   french: boolean,
 ) {
   if (baseline) return french ? baseline.french : baseline.english
+
   const fallback = `${french ? 'Ressource' : 'Resource'} ${index + 1}`
+
   return textOf(native['name']) || fallback
 }
 
@@ -101,11 +105,13 @@ export function resourceDescriptors(
   const amounts = listOf(values)
   const types = listOf(metadata)
   const length = Math.max(amounts.length, types.length)
+
   return Array.from({ length }, (_item, index) => {
     const type = types[index]
     const native = isFields(type) ? type : {}
     const nativeId = native['id']
     const baseline = baselines[index]
+
     return {
       index,
       id:
@@ -125,9 +131,11 @@ export function resourceDescriptors(
 function baselineIconURL(key: string) {
   const known = baselineIcons.get(key)
   if (known !== undefined) return known
+
   const path = `./h3-theme/resource-${key}.png`
   const address = new URL(path, import.meta.url).href
   baselineIcons.set(key, address)
+
   return address
 }
 
@@ -136,14 +144,18 @@ export function resourceIconURL(
   entries: readonly AssetLocation[] = [],
 ): string {
   if (resource.baseline) return baselineIconURL(resource.key)
+
   if (!resource.icon) return ''
+
   const known = resolvedIcons.get(entries) || new Map<string, string>()
   resolvedIcons.set(entries, known)
   const cacheKey = `${resource.scope || ''}\n${resource.icon}`
   const cached = known.get(cacheKey)
   if (cached !== undefined) return cached
+
   const address = findResourceIcon(resource, entries)
   known.set(cacheKey, address)
+
   return address
 }
 
@@ -153,6 +165,7 @@ function findResourceIcon(
 ) {
   const file = icon.replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase()
   if (file.split('/').includes('..')) return ''
+
   const owner = scope
     ? `/mods/${scope.toLowerCase().split('.').join('/mods/')}/content`
     : ''
@@ -163,6 +176,7 @@ function findResourceIcon(
     )
     if (match?.url) return match.url
   }
+
   return ''
 }
 
@@ -171,6 +185,7 @@ export function formatResourceCost(
   metadata: unknown = [],
 ): string {
   if (!Array.isArray(values)) return ''
+
   return resourceDescriptors(values, metadata)
     .filter(({ value }) => value !== 0)
     .map(
@@ -185,6 +200,7 @@ function createResourceName(name: string) {
   fallback.className = 'resource-name'
   fallback.textContent = name
   fallback.setAttribute('aria-hidden', 'true')
+
   return fallback
 }
 
@@ -209,15 +225,18 @@ function createResourceItem(row: ResourceRow) {
   item.setAttribute('role', 'listitem')
   if (row.url) createResourceIcon(item, row)
   else item.append(createResourceName(row.name))
+
   const quantity = document.createElement('span')
   quantity.className = 'resource-quantity'
   quantity.setAttribute('aria-hidden', 'true')
   item.append(quantity)
+
   return item
 }
 
 function displayedAmount({ key, value }: ResourceRow) {
   if (key === 'gold') return goldInteger.format(value)
+
   return Math.abs(value) <= largestFullAmount
     ? formatNumber(value, 0)
     : compactResource(value)
@@ -227,6 +246,7 @@ function updateResourceItem(item: Element | undefined, row: ResourceRow) {
   const quantity = item?.lastElementChild
   if (!item || !quantity)
     throw new TypeError(`Resource row is missing: ${row.key}`)
+
   const label = `${row.name} : ${formatNumber(row.value, 0)}`
   item.setAttribute('title', label)
   item.setAttribute('aria-label', label)
@@ -245,8 +265,10 @@ export function renderResources(
   if (!Array.isArray(values) || values.length < baselines.length) {
     container.replaceChildren()
     delete container.dataset['resourceSignature']
+
     return false
   }
+
   const rows = resourceDescriptors(values, metadata).map((row) => ({
     ...row,
     url: resourceIconURL(row, assets),
@@ -269,10 +291,13 @@ export function renderResources(
   if (container.dataset['resourceSignature'] !== signature) {
     container.replaceChildren()
     for (const row of rows) container.append(createResourceItem(row))
+
     container.dataset['resourceSignature'] = signature
   }
+
   rows.forEach((row, index) =>
     updateResourceItem(container.children[index], row),
   )
+
   return true
 }

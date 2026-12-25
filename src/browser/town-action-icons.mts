@@ -42,7 +42,9 @@ export function townWarMachineIcon(
 ): string {
   const key = String(machine?.key || '').toLowerCase()
   if (/ammo|cart/.test(key)) return townActionIcon('ammo')
+
   const isTent = /tent|firstaid|first-aid/.test(key)
+
   return townActionIcon(isTent ? 'tent' : 'ballista')
 }
 

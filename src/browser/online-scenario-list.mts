@@ -30,6 +30,7 @@ function showSelectedPreview(
   const index = matches.findIndex(({ map }) => map.index === selected)
   const row = list.children[index]
   if (!row || row.querySelector('img')) return
+
   const image = document.createElement('img')
   image.width = image.height = 80
   row.prepend(image)
@@ -59,6 +60,7 @@ export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
     const french = getLanguage() === 'fr'
     const markup = scenarios.map((map) => rowMarkup(map, french)).join('')
     if (markup === list.dataset.markup) return
+
     list.dataset.markup = markup
     let stable = false
     const entries = scenarios.map((map) => ({
@@ -89,6 +91,7 @@ export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
         )
         filters = mountScenarioFilters<ScenarioRow>(body)
       }
+
       const mapsLoading = Boolean(session.state.mapsLoading)
       const scenarios = offeredScenarios(session)
       const list = elementIn(body, '[data-online-scenarios]')

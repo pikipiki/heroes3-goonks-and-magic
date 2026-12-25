@@ -43,6 +43,7 @@ const troopAt = (data: EquipmentData | null | undefined, slot: number) =>
 
 function isAnswered(data: EquipmentData, { slot, expected }: PendingChange) {
   const troop = data.troops.find((unit) => unit.slot === slot)
+
   return !troop || (troop.equipped?.id ?? null) === expected
 }
 
@@ -52,12 +53,14 @@ function createPanel() {
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
   panel.setAttribute('aria-labelledby', 'troop-equipment-title')
+
   return panel
 }
 
 function createEquipmentPage(root: HTMLElement, handlers: PageHandlers) {
   const opener = createDialogOpener()
   let panel: HTMLElement | null = null
+
   return {
     get panel() {
       return panel
@@ -102,6 +105,7 @@ function viewOf(
   pending: boolean,
 ): EquipmentView | null {
   const troop = troopAt(data, slot)
+
   return data && troop ? { ...choice, data, troop, pending } : null
 }
 
@@ -109,6 +113,7 @@ function choiceFrom(button: HTMLButtonElement): Choice | null {
   const { troopItem } = button.dataset
   if (troopItem !== undefined)
     return { picked: Number(troopItem), removing: false }
+
   return button.hasAttribute('data-troop-remove')
     ? { picked: null, removing: true }
     : null
@@ -153,6 +158,7 @@ export function createTroopEquipment({ root, command }: EquipmentOptions) {
     const view = currentView()
     const change = view?.data.canAct && !pending ? plannedChange(view) : null
     if (!view || !change) return
+
     const { panel } = page
     const { backpackSlot, itemId, expected } = change
     const equipped = view.troop.equipped?.id ?? -1
@@ -176,7 +182,9 @@ export function createTroopEquipment({ root, command }: EquipmentOptions) {
     show(selectedSlot: number | null, trigger?: HTMLElement | null) {
       const [first] = data?.troops || []
       if (!data || !first) return
+
       if (!page.panel) page.mount(trigger)
+
       const selected = data.troops.find((unit) => unit.slot === selectedSlot)
       changeTroop((selected || first).slot)
     },
@@ -185,19 +193,24 @@ export function createTroopEquipment({ root, command }: EquipmentOptions) {
       const heroId = data?.heroId
       data = next.mode === 'hero' ? next.troopEquipment : null
       if (!panel) return
+
       if (!data || data.heroId !== heroId) {
         close()
+
         return
       }
+
       if (pending && isAnswered(data, pending)) {
         pending = null
         choice = untouched
         answer.stop()
       }
+
       patch()
     },
     paint() {
       if (page.panel) paintProgressionArtifacts(page.panel)
+
       return page.panel !== null
     },
   }

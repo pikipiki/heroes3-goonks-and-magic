@@ -16,7 +16,10 @@ export interface SceneRegionState {
 
 export function sceneRegion(state: SceneRegionState): LayoutRegion {
   if (state.mode === 'map') return state.mapOverview?.view ?? defaultMapRegion
+
   if (state.mode === 'town') return TOWN_REGION
+
   if (state.mode === 'battle') return NATIVE_BATTLE_REGION
+
   return state.rect && state.rect.w > 0 ? state.rect : BATTLE_REGION
 }

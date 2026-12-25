@@ -40,7 +40,9 @@ export function isGoonkTown(state: TownState) {
 
 export function portraitTownFaction(state: TownState) {
   if (isGoonkTown(state)) return 'goonk'
+
   const key = localKey({ key: state.townFaction })
+
   return townBuildingArt[key] ? key : null
 }
 
@@ -49,11 +51,13 @@ export const supportsTownPortrait = (state: TownState) =>
 
 const townFile = (path: string) => {
   const address = `./town/${path}`
+
   return new URL(address, import.meta.url).href
 }
 
 function buildingSprite(faction: string, key: string) {
   const eighth = isEighthDwelling.test(key) ? eighthTownArt[faction] : undefined
+
   return townFile(
     eighth ? `eighth/${eighth.file}` : `${faction}/structures/${key}.webp`,
   )
@@ -68,7 +72,9 @@ export function townBuildingCardImage(
   const faction = portraitTownFaction(state)
   if (faction === 'goonk')
     return asset(`goonk/card-${key}.png`) || asset(`goonk/structure-${key}.png`)
+
   const town = String(faction)
+
   return townBuildingArt[town]?.[key] || isEighthDwelling.test(key)
     ? buildingSprite(town, key)
     : ''
@@ -89,6 +95,7 @@ function createArtwork(
   pictures: ReturnType<typeof createPictures>,
 ) {
   const layoutFor = createLayout()
+
   return (state: TownState, width: number, height: number, faction: string) => {
     const goonk = faction === 'goonk'
     const background = pictures.load(
@@ -97,6 +104,7 @@ function createArtwork(
     const buildings = layoutFor(state, width, height, faction)
     const artwork = buildings.map((building): Artwork => {
       const { artKey } = building
+
       return {
         building,
         picture: pictures.find(
@@ -109,6 +117,7 @@ function createArtwork(
           : null,
       }
     })
+
     return { background, buildings, artwork }
   }
 }
@@ -121,8 +130,10 @@ function drawHovered(
 ) {
   if (outline) {
     drawTownBuilding(ctx, outline, building)
+
     return
   }
+
   ctx.save()
   ctx.shadowColor = '#ffe78a'
   ctx.shadowBlur = 8
@@ -171,6 +182,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
       activeFaction = faction
       overlay.clear()
     }
+
     return artworkFor(state, width, height, faction)
   }
 
@@ -180,8 +192,10 @@ export function createTownPortrait(options: TownPortraitOptions) {
   ) {
     const image = pictures.ready(picture)
     if (!image) return
+
     drawTownBuilding(ctx, image, building)
     if (newBuilding === building.id) paintNewOutline(ctx, image, building)
+
     if (overlay.hovered === building.id)
       drawHovered(ctx, image, building, pictures.ready(outline))
   }
@@ -190,9 +204,11 @@ export function createTownPortrait(options: TownPortraitOptions) {
     prepare(state: TownState, enabled = true) {
       const faction = portraitTownFaction(state)
       if (!enabled || state.mode !== 'town' || !faction) return true
+
       const width = scene.clientWidth || root.clientWidth
       const height = scene.clientHeight || root.clientHeight
       const { background, artwork } = assets(state, width, height, faction)
+
       return (
         pictures.settled(background) &&
         artwork.every(({ picture }) => pictures.settled(picture))
@@ -212,22 +228,29 @@ export function createTownPortrait(options: TownPortraitOptions) {
       if (!enabled || state.mode !== 'town' || !faction) {
         overlay.release()
         delete root.dataset.townLayout
+
         return false
       }
+
       const shown = assets(state, width, height, faction)
       if (!pictures.settled(shown.background)) {
         overlay.release()
+
         return true
       }
+
       overlay.show(faction, width, height)
       const background = pictures.ready(shown.background)
       if (background) drawBackground(ctx, background, width, height)
+
       for (const item of shown.artwork) drawArtwork(ctx, item)
+
       overlay.sync(
         overlayKey(shown.buildings, faction, width, height),
         shown.buildings,
         faction,
       )
+
       return true
     },
   }

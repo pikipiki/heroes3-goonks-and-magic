@@ -50,6 +50,7 @@ function formMarkup(
   const info = built
     ? `<span class="hall-form-price">${prices(unit, 1, resourceTypes)}</span>`
     : '<span class="hall-lock-mark"><span aria-hidden="true">🔒</span> Locked</span>'
+
   return `<button class="hall-form" data-family-select="${unitId}" ${built ? '' : 'data-locked'} aria-pressed="false" aria-label="${name}, form ${rank}${built ? ', unlocked' : ', locked'}"><span class="hall-rank" aria-hidden="true">${rank}</span><span class="hall-art"><canvas data-hall-icon="${unitId}" aria-hidden="true"></canvas></span><span class="hall-form-name">${name}</span><span class="hall-quick-info">${info}</span></button>`
 }
 
@@ -63,17 +64,21 @@ export function hallMarkup(
     const forms = variants.map((unit) =>
       formMarkup(unit, prices, resourceTypes),
     )
+
     return `<section class="hall-family"><div class="hall-family-label"><h3>${title}</h3><span data-family-stock="${level}"></span></div><div class="hall-forms" style="--forms:${variants.length}">${forms.join('')}</div></section>`
   })
+
   return `<div class="hall-families" aria-label="Creature evolution families">${sections.join('')}</div><section class="hall-detail" aria-label="Selected creature recruitment"></section>`
 }
 
 export function detailMarkup(unit: HallUnit, stats: string): string {
   const name = escapeUI(unit.name)
+
   return `<div class="hall-feature"><div><div class="hall-feature-title"><h3 title="${name}">${name}</h3><span class="hall-unit-price"></span></div>${shortStats(stats)}</div></div><div class="hall-quantity"><button data-hall-less aria-label="Decrease quantity">−</button><label class="hall-number"><input type="number" min="0" inputmode="numeric" aria-label="Recruit quantity"></label><button data-hall-more aria-label="Increase quantity">+</button><button data-hall-max>Max</button></div><div class="hall-actions"><button data-type-info="${unit.id}">Details</button></div>`
 }
 
 export function stockText(count: number | undefined): string {
   if (getLanguage() !== 'fr') return `${count} available`
+
   return `${count}${count === 1 ? ' disponible' : ' disponibles'}`
 }

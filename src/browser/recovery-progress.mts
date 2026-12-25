@@ -71,6 +71,7 @@ export const activePhases: readonly RecoveryPhase[] = [
   'custom-configuring',
   'returning',
 ]
+
 const ignore = () => undefined
 
 export const settingsOf = (options: RecoveryOptions): Settings => ({
@@ -92,6 +93,7 @@ export function createProgress({ onStatus, clock }: Settings) {
   let changed = clock()
   let restartNeeded = false
   let chosen: SaveEntry | undefined
+
   return {
     get phase() {
       return phase

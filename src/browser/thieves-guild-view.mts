@@ -38,6 +38,7 @@ function comparedPlayers({ color, comparison, data }: GuildScreen) {
   const other = players.find(
     (player) => player.color === comparison && player.color !== color,
   )
+
   return [inspected, other].flatMap((player) => (player ? [player] : []))
 }
 
@@ -48,11 +49,13 @@ function knownRows(
   selected: readonly GuildPlayer[],
 ): readonly GuildRow[] {
   const last = countPlayers(data)
+
   return (data.rows || []).filter(
     ({ ranks }) =>
       selected.length > 0 &&
       selected.every(({ color }) => {
         const rank = ranks?.[color]
+
         return (
           rank !== undefined &&
           Number.isInteger(rank) &&
@@ -70,7 +73,9 @@ function radarModel(
 ) {
   const text = translator(screen)
   const last = countPlayers(screen.data)
+
   const mirrored = (rank: number) => last + 1 - rank
+
   return {
     metrics: rows.map((row) => ({
       name: rowName(screen, row),
@@ -126,9 +131,11 @@ function drawRadarFacts(
     const ranks = selected.map(
       ({ color }, index) => `${names[index]} ${row.ranks?.[color] ?? '?'} `,
     )
+
     return `<li>${gameMarkup(rowName(screen, row))}: ${ranks.join(' ; ')}</li>`
   })
   renderMarkup(summary, `<ul>${facts.join('')}</ul>`)
+
   return summary
 }
 
@@ -147,6 +154,7 @@ function createRadar(panel: Element) {
     const rows = knownRows(screen, selected)
     const summary = drawRadarFacts(panel, screen, rows, selected)
     if (rows.length < enoughRankings) return
+
     const host = document.createElement('div')
     host.className = 'guild-radar-chart'
     host.dataset['guildRadar'] = ''
@@ -169,8 +177,10 @@ function showProfile(panel: Element, screen: GuildScreen) {
       'Aucun renseignement disponible.',
     )
     renderMarkup(container, `<p>${nothing}</p>`)
+
     return
   }
+
   renderMarkup(container, profileMarkup(screen, player))
   const terms = container.querySelectorAll<HTMLElement>('.ui-stat-grid dt')
   for (const [index, name] of primarySkillNames(screen).entries()) {
@@ -190,8 +200,10 @@ function markView(panel: Element, view: GuildScreen['view']) {
 
 function readScreen(previous: GuildScreen, data: GuildData): GuildScreen {
   const players = data.players || []
+
   const listed = (color: number | null) =>
     players.some((player) => player.color === color)
+
   const color = listed(previous.color)
     ? previous.color
     : (players[0]?.color ?? null)
@@ -200,6 +212,7 @@ function readScreen(previous: GuildScreen, data: GuildData): GuildScreen {
       ? previous.comparison
       : null
   const { view } = previous
+
   return { data, language: getLanguage(), view, color, comparison }
 }
 
@@ -219,7 +232,9 @@ export function createThievesGuildView(panel: HTMLElement) {
     radar.release()
     renderMarkup(partOf(panel, '.guild-workspace'), sectionMarkup(screen))
     if (screen.view === 'intelligence') showProfile(panel, screen)
+
     if (screen.view === 'radar') radar.show(screen)
+
     selects ??= createMaterialSelects(panel)
     selects.update()
     useScreenComponents(panel)
@@ -236,10 +251,12 @@ export function createThievesGuildView(panel: HTMLElement) {
       '[data-guild-compare]',
     )
     if (repeated && compare) compare.value = ''
+
     for (const field of panel.querySelectorAll<HTMLSelectElement>(
       '[data-guild-player]',
     ))
       field.value = String(color)
+
     selects?.update()
     if (screen.view === 'radar') radar.show(screen)
     else showProfile(panel, screen)
@@ -251,6 +268,7 @@ export function createThievesGuildView(panel: HTMLElement) {
       '.guild-view-tabs [data-guild-view]',
     )
     if (!tab || panel.dataset['kind'] !== 'thieves-guild') return
+
     const view = guildViews.find((name) => name === tab.dataset['guildView'])
     screen = { ...screen, view: required(view, 'guild view') }
     showView()
@@ -264,8 +282,10 @@ export function createThievesGuildView(panel: HTMLElement) {
       const comparison = compare.value === '' ? null : Number(compare.value)
       screen = { ...screen, comparison }
       radar.show(screen)
+
       return
     }
+
     const field = closestTarget<HTMLSelectElement>(event, '[data-guild-player]')
     if (field) inspect(Number(field.value))
   })

@@ -1828,3 +1828,4 @@ La correction automatique de la règle ajoute seulement des lignes vides. Aucun 
 
 - outils, moteur et modules de A à D : 152 fichiers.
 - modules de E à L : 87 fichiers.
+- modules de M à Z : 119 fichiers.

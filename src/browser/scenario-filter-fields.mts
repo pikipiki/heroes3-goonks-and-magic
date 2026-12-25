@@ -59,6 +59,7 @@ export function humansFor(
 
 function factionKind({ castleChoices = NaN }: ScenarioMap) {
   if (castleChoices > 0) return 'choice'
+
   return castleChoices === 0 ? 'fixed' : ''
 }
 
@@ -92,8 +93,10 @@ export function createFilterPanel(search: Element, apply: () => void) {
     <div class="scenario-filter-status"><span role="status"></span></div>`,
   )
   panel.addEventListener('change', apply)
+
   const field = (name: FieldName) =>
     elementIn<HTMLSelectElement>(panel, `select[data-filter=${name}]`)
+
   const fields: Fields = {
     size: field('size'),
     players: field('players'),
@@ -101,6 +104,7 @@ export function createFilterPanel(search: Element, apply: () => void) {
     computers: field('computers'),
     faction: field('faction'),
   }
+
   return {
     panel,
     summary: elementIn<HTMLElement>(panel, '[data-ui-accordion-summary]'),
@@ -125,6 +129,7 @@ function setOptions(
 ) {
   const key = JSON.stringify([label, defaultLabel, options])
   if (select.dataset.options === key) return
+
   const selected = select.value
   select.dataset.options = key
   required(select.previousElementSibling, 'filter label').textContent = label
@@ -146,11 +151,13 @@ export function fillFields(
   const ordered = standardSizes
     .filter((value) => sizes.includes(value))
     .concat(sizes.filter((value) => !standardSizes.includes(value)))
+
   const fill = (
     select: HTMLSelectElement,
     label: string,
     options: readonly FieldOption[],
   ) => setOptions(select, label, translate('Any', 'Indifférent'), options)
+
   fill(
     size,
     translate('Size', 'Taille'),
@@ -191,5 +198,6 @@ export function showCount(
     translate('Filters', 'Filtres') + (active ? ` (${active})` : '')
   const word = translate('map', 'carte')
   count.textContent = `${visible} ${word}${visible === 1 ? '' : 's'}`
+
   return active
 }

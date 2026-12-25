@@ -7,6 +7,7 @@ const icons = Array.from({ length: 5 }, (_unused, index) => {
     (_gem, position) =>
       `<path d="M${offset + position * 14 + 2} 10l6-8 6 8-6 8z"/>`,
   ).join('')
+
   return (
     'data:image/svg+xml,' +
     encodeURIComponent(
@@ -25,6 +26,7 @@ export const warmSetupChoiceIcons = (): Promise<unknown> =>
     icons.map((src) => {
       const image = new Image()
       image.src = src
+
       return image.decode().catch(() => {})
     }),
   ))

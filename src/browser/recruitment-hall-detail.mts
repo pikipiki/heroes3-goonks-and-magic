@@ -41,11 +41,13 @@ function buildDetail(
   context.classList.add('hall-purchase-context')
   context.append(find(detail, '.hall-feature'), find(detail, '.hall-quantity'))
   detail.prepend(context)
+
   const press = (
     selector: string,
     change: (amount: number, maximum: number) => number,
   ) =>
     bindPress(find<HTMLButtonElement>(detail, selector), () => adjust(change))
+
   press('[data-hall-less]', (amount) => Math.max(0, amount - 1))
   press('[data-hall-more]', (amount, maximum) => Math.min(maximum, amount + 1))
   press('[data-hall-max]', (_amount, maximum) => maximum)
@@ -71,6 +73,7 @@ function showPrice(
     shownPrices.set(price, markup)
     renderMarkup(price, markup)
   }
+
   const totalLabel = french ? 'Coût total' : 'Total cost'
   const unitLabel = french ? 'Coût unitaire' : 'Unit cost'
   price.setAttribute('aria-label', isTotal ? totalLabel : unitLabel)
@@ -87,6 +90,7 @@ function purchaseControl(
   )
   const action = canUnlock ? 'hallBuild' : 'hallBuy'
   if (current && Object.hasOwn(current.dataset, action)) return current
+
   current?.remove()
   const control = createUIElement('button')
   control.classList.add('primary')
@@ -100,8 +104,10 @@ function purchaseControl(
       arrow,
     )
   } else control.prepend('')
+
   dock.prepend(control)
   bindPress(control, () => activate(canUnlock))
+
   return control
 }
 
@@ -114,11 +120,17 @@ function purchaseTexts({
   hasRoom,
 }: HallOffer): readonly [english: string, french: string] {
   if (pending) return ['Recruiting…', 'Recrutement…']
+
   if (!turn) return ['Available on your turn', 'Disponible à ton tour']
+
   if (!unit.built) return ['Dwelling required', 'Bâtiment requis']
+
   if (!hasRoom) return ['Garrison full', 'Garnison pleine']
+
   if (!unit.count) return ['Sold out', 'Stock épuisé']
+
   if (!maximum) return ['Not enough resources', 'Ressources insuffisantes']
+
   return [`Recruit ${amount}`, `Recruter ${amount}`]
 }
 
@@ -128,6 +140,7 @@ function showPurchase(control: HTMLButtonElement, offer: HallOffer): void {
   const text = getLanguage() === 'fr' ? french : english
   const label = required(control.firstChild, 'purchase label')
   if (label.textContent !== text) label.textContent = text
+
   control.disabled = pending || !turn || !maximum || !amount || !hasRoom
   control.toggleAttribute('aria-busy', pending)
 }
@@ -140,13 +153,16 @@ export function showDetail(
   const { unit, amount, maximum, pending, canUnlock } = offer
   if (detail.dataset['unit'] !== String(unit.id))
     buildDetail(detail, unit, actions)
+
   showPrice(detail, offer, actions.prices)
   detail.dataset['locked'] = String(!unit.built)
   const input = find<HTMLInputElement>(detail, 'input')
   input.max = String(maximum)
   if (document.activeElement !== input) input.value = String(amount)
+
   const control = purchaseControl(detail, canUnlock, actions.activate)
   if (!canUnlock) showPurchase(control, offer)
+
   for (const selector of [
     '[data-hall-less]',
     '[data-hall-more]',

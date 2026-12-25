@@ -66,14 +66,17 @@ const secondsPerMinute = 60
 
 function modeTitle(state: SceneTitleState): string | undefined {
   if (state.mode === 'battle' && state.autoCombat) return 'Autocombat'
+
   if (state.mode === 'recruit')
     return `Recruter ${state.recruitUnit?.name || ''}`
+
   return undefined
 }
 
 export function sceneTitle(state: SceneTitleState): string {
   const creature =
     state.mode === 'creature' ? state.creatureUnit?.name : undefined
+
   return (
     creature ||
     state.dialogTitle ||
@@ -88,9 +91,11 @@ export function sceneTitle(state: SceneTitleState): string {
 
 export function turnCountdown(state: SceneHintState): string {
   if (state.mode !== 'map' || state.turnRemainingMs === undefined) return ''
+
   const seconds = Math.ceil(Math.max(0, state.turnRemainingMs) / second)
   const minutes = Math.floor(seconds / secondsPerMinute)
   const rest = String(seconds % secondsPerMinute).padStart(2, '0')
+
   return `${minutes}:${rest} · `
 }
 
@@ -100,11 +105,15 @@ export function sceneHint(
 ): string {
   const texts = hints[language]
   if (state.mode !== 'map') return texts.scene
+
   if (!state.turn) return texts.waiting
+
   if (state.hasPath)
     return texts.path(
       state.pathTurns ? ` · ${state.pathTurns} ${texts.day}` : '',
     )
+
   if (state.exchangePartners?.length) return texts.exchange
+
   return twoClicks ? texts.preview : texts.move
 }

@@ -14,6 +14,7 @@ function playersMarkup({
   const names = (onlinePlayers ?? []).map(
     (name) => `<li>${escapeUI(name)}</li>`,
   )
+
   return `<section><h3>${translate('Players in the room', 'Joueurs dans le salon')} · ${seats}</h3>
         ${names.length ? `<ul>${names.join('')}</ul>` : ''}
         ${count < 2 ? `<p>${translate('Waiting for another player to join.', 'En attente d’un autre joueur.')}</p>` : ''}
@@ -26,6 +27,7 @@ function factionMarkup({
   onlineFaction,
 }: OnlineLobbyState) {
   if (!onlineFactions || onlineFactions.length <= 1) return ''
+
   const random = { id: -1, name: translate('Random', 'Aléatoire') }
   const options = [...(onlineRandomFaction ? [random] : []), ...onlineFactions]
     .map(
@@ -33,6 +35,7 @@ function factionMarkup({
         `<option value="${faction}"${faction === onlineFaction ? ' selected' : ''}>${escapeUI(name)}</option>`,
     )
     .join('')
+
   return `<label>${translate('Your castle', 'Ton château')}<select data-online-faction>${options}</select></label>`
 }
 
@@ -44,6 +47,7 @@ function hostScenarioMarkup({
   selectedMap,
 }: OnlineLobbyState) {
   if (!onlineHost || onlineLoading) return ''
+
   const timer = onlineTurnMinutes
     ? `${onlineTurnMinutes} min`
     : translate('Off', 'Désactivé')
@@ -57,6 +61,7 @@ function hostScenarioMarkup({
     'timer',
     { disabled: !selectedMap },
   )
+
   return `<div class="online-pair">${choose}${limit}</div>`
 }
 
@@ -80,6 +85,7 @@ export function roomMarkup(state: OnlineLobbyState) {
           'save',
         )
       : ''
+
   return `${playersMarkup(state)}
         <section><h3>${translate('Scenario', 'Scénario')}</h3>${scenario}
         ${factionMarkup(state)}
@@ -95,6 +101,7 @@ export function startMarkup(
 ) {
   if (!state.onlineHost)
     return `<p>${translate('Waiting for the host to start.', 'En attente du lancement par l’hôte.')}</p>`
+
   const ready = state.onlineLoading
     ? state.onlineCanResume
     : state.onlineScenarioFits !== false
@@ -106,6 +113,7 @@ export function startMarkup(
   const idle = state.onlineLoading
     ? translate('Resume game', 'Reprendre')
     : translate('Start game', 'Commencer')
+
   return onlineRoomButton(
     sending ? translate('Starting…', 'Démarrage…') : idle,
     'start',

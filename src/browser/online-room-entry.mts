@@ -56,6 +56,7 @@ export function onlineRoomTitle(view: string, translate: RoomTranslate) {
     invite: translate('Invite players', 'Inviter des joueurs'),
     scenario: translate('Choose a scenario', 'Choisir un scénario'),
   }
+
   return titles[view]
 }
 
@@ -119,6 +120,7 @@ export function onlineInviteMarkup(
         .includes(search),
   )
   const currentTime = Date.now()
+
   return {
     hasMatches: candidates.length > 0,
     content: candidates
@@ -128,6 +130,7 @@ export function onlineInviteMarkup(
         const status = player.invited
           ? translate('Invited', 'Invité')
           : progress
+
         return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(
           status ? `${player.name} · ${status}` : player.name,
           'send-invite',
@@ -141,6 +144,7 @@ export function onlineInviteMarkup(
 function browserMarkup({ state, translate }: RoomEntry) {
   const invitations = roomList(state.onlineInvites || [], true, translate)
   const rooms = roomList(state.onlineRooms || [], false, translate)
+
   return {
     body: `<section><h3>${translate('Invitations', 'Invitations')}</h3><div class="online-list">${invitations || `<p>${translate('Invitations from your friends will appear here.', 'Les invitations de tes amis apparaîtront ici.')}</p>`}</div></section>
         <section><h3>${translate('Public rooms', 'Salons publics')}</h3><div class="online-list">${rooms || `<p>${translate('No public rooms available.', 'Aucun salon public disponible.')}</p>`}</div></section>`,
@@ -157,12 +161,14 @@ function creationMarkup(entry: RoomEntry) {
   const busy = state.onlineCreating || Boolean(sending)
   const seats = Array.from({ length: 7 }, (_unused, index) => {
     const count = index + 2
+
     return onlineRoomButton(count, 'limit', {
       pressed: limit === count,
       disabled: busy,
       id: String(count),
     })
   }).join('')
+
   return {
     body: `<section><h3>${translate('Players, including you', 'Joueurs, toi compris')}</h3><div class="online-player-count">${seats}</div></section>
         <section><h3>${translate('Room access', 'Accès au salon')}</h3><div class="online-pair">${onlineRoomButton(translate('Private', 'Privé'), 'private', { pressed: privateRoom, disabled: busy })}${onlineRoomButton(translate('Public', 'Public'), 'public', { pressed: !privateRoom, disabled: busy })}</div></section>
@@ -179,6 +185,7 @@ function creationMarkup(entry: RoomEntry) {
 
 function previewMarkup({ state, translate, sending }: RoomEntry) {
   const room = state.onlinePreview
+
   return {
     body: `<section><h3>${escapeUI(room?.name || room?.host || '')}</h3><p>${escapeUI(room ? `${room.host} · ${room.size}/${room.limit}` : '')}</p><p role="status">${escapeUI(state.onlineJoinError || translate('Ready to join.', 'Tu peux rejoindre le salon.'))}</p></section>`,
     footer: onlineRoomButton(
@@ -196,6 +203,8 @@ function previewMarkup({ state, translate, sending }: RoomEntry) {
 
 export function onlineRoomEntryMarkup(view: string, entry: RoomEntry) {
   if (view === 'browser') return browserMarkup(entry)
+
   if (view === 'create') return creationMarkup(entry)
+
   return previewMarkup(entry)
 }

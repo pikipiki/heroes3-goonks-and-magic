@@ -26,6 +26,7 @@ import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
 
 const clearDescription =
   '<p>Le jeu, les cartes et les mods seront à télécharger lors de la prochaine ouverture. Tes sauvegardes et réglages restent sur cet appareil.</p>'
+
 const pageMarkup = () =>
   `<header><h1>${GAME_NAME}</h1><p>Stockage sur cet appareil</p></header>${storageGuide(location.hostname)}<dl class="storage-sizes"><div><dt>Fichiers du jeu</dt><dd id="game-size">Calcul en cours…</dd></div><div><dt>Sauvegardes à conserver</dt><dd id="save-size">Calcul en cours…</dd></div></dl><p id="storage-status" role="status" aria-live="polite"></p><section id="storage-actions"></section><a class="storage-return" href="./game.html">Ouvrir le jeu</a>`
 
@@ -41,12 +42,14 @@ function arrangePage(root: HTMLElement) {
   for (const child of [...root.children])
     if (child.tagName !== 'HEADER' && !child.matches('.storage-return'))
       content.append(child)
+
   const footer = document.createElement('footer')
   const link = elementIn<HTMLAnchorElement>(root, '.storage-return')
   decorateButton(link)
   footer.append(link)
   root.append(content, footer)
   useScreenComponents(root)
+
   return content
 }
 
@@ -68,6 +71,7 @@ function installBrowserHelp(root: HTMLElement, content: HTMLElement) {
       renderMarkup(help, storageHelp())
       button.setAttribute('aria-controls', help.id)
     }
+
     button.setAttribute('aria-expanded', String(Boolean(help)))
   })
 }
@@ -84,6 +88,7 @@ let busy = false
 function replaceStorageActions(markup: string) {
   for (const action of actions.querySelectorAll('button'))
     setClickHandler(action, null)
+
   renderMarkup(actions, markup)
   for (const action of actions.querySelectorAll('button'))
     decorateButton(action)
@@ -132,6 +137,7 @@ async function refresh() {
       'Le stockage du jeu est indisponible depuis cette page. Utilise les réglages du navigateur indiqués ci-dessous.'
     canClear = false
   }
+
   if (clearButton) clearButton.disabled = !canClear
 }
 
@@ -152,6 +158,7 @@ async function removeDownloads() {
   })
   await removeOfflineShell()
   clearStorageFailed(localStorage, sessionStorage)
+
   return removed
 }
 
@@ -160,6 +167,7 @@ const messageOf = (error: unknown) =>
 
 async function clearGame() {
   if (busy) return
+
   busy = true
   setConfirmationDisabled(true)
   status.textContent = 'Suppression des fichiers du jeu…'

@@ -11,7 +11,9 @@ export function createPreview(
   command: (action: number, level: number, unit: number) => void,
 ): HallPreview {
   let wait: TimedWait | undefined
+
   const cancel = () => wait?.cancel()
+
   return {
     schedule({ level, id: unitId }) {
       cancel()

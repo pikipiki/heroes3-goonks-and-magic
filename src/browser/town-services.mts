@@ -61,6 +61,7 @@ interface TownServicesOptions {
 }
 
 const guildAtlases = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>()
+
 const escapeText = (value: unknown) => escapeUI(plainGameText(value))
 
 function blacksmithDetails(data: Blacksmith | null | undefined) {
@@ -74,6 +75,7 @@ function blacksmithDetails(data: Blacksmith | null | undefined) {
       : 'The blacksmith is out of stock.'
     const tooExpensive = french ? 'Or insuffisant.' : 'Not enough gold.'
     const status = fleet.stock <= 0 ? outOfStock : tooExpensive
+
     return {
       machine,
       description: '',
@@ -81,6 +83,7 @@ function blacksmithDetails(data: Blacksmith | null | undefined) {
       status,
     }
   }
+
   if (!upgrade) {
     return {
       machine,
@@ -98,6 +101,7 @@ function blacksmithDetails(data: Blacksmith | null | undefined) {
     status = french
       ? `Héros de niveau ${level} requis.`
       : `Requires a level ${level} hero.`
+
   if (upgrade.remaining <= 0)
     status = french
       ? 'La forge a atteint sa limite quotidienne.'
@@ -115,22 +119,27 @@ function blacksmithDetails(data: Blacksmith | null | undefined) {
 
 function fleetDetails(fleet: MachineFleet | null | undefined) {
   if (!fleet) return ''
+
   const french = getLanguage() === 'fr'
+
   return `<p>${french ? 'En stock' : 'In stock'} · ${fleet.stock}</p><p>${french ? 'Détenues par le héros' : 'Owned by the hero'} · ${fleet.owned}</p>`
 }
 
 function fleetAction(data: Blacksmith | null | undefined) {
   const fleet = data?.fleet
   if (!fleet || !data.upgrade) return ''
+
   const french = getLanguage() === 'fr'
   const cost = new Intl.NumberFormat(french ? 'fr-FR' : 'en-US').format(
     fleet.cost,
   )
+
   return `<button type="button" data-service-fleet-buy ${fleet.canBuy ? '' : 'disabled'}>${french ? 'Acheter un exemplaire' : 'Buy one unit'} · ${cost} ${french ? 'or' : 'gold'}</button>`
 }
 
 function blacksmithMarkup(data: Blacksmith | null | undefined) {
   const { machine, description, action, status } = blacksmithDetails(data)
+
   return `<header><h2>Blacksmith</h2><button type="button" data-service-back aria-label="Close">✕</button></header><div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3>${description ? `<p>${escapeText(description)}</p>` : ''}${fleetDetails(data?.fleet)}${warMachineStatsMarkup(data?.upgrade?.currentStats, data?.upgrade?.nextStats)}<div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${escapeText(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button>${fleetAction(data)}</footer>`
 }
 
@@ -153,6 +162,7 @@ export function createTownServices({ root, command }: TownServicesOptions) {
   panel.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     if (button.hasAttribute('data-service-buy')) windowOrders.confirm(command)
     else if (button.hasAttribute('data-service-fleet-buy'))
       townOrders.buyMachineFleet(command)
@@ -164,6 +174,7 @@ export function createTownServices({ root, command }: TownServicesOptions) {
 
   function close() {
     if (!panel.isConnected) return
+
     required(useModalBoundary(panel), 'town service boundary').setOpen(false)
     guildView.deactivate()
     renderMarkup(panel, '')
@@ -178,12 +189,16 @@ export function createTownServices({ root, command }: TownServicesOptions) {
       root.toggleAttribute('data-town-service', Boolean(kind))
       if (!kind) {
         close()
+
         return
       }
+
       if (!panel.isConnected) required(playArea, 'game area').append(panel)
+
       const data = kind === 'blacksmith' ? next.blacksmith : next.thievesGuild
       const signature = JSON.stringify([kind, data, getLanguage()])
       if (signature === key) return
+
       key = signature
       panel.dataset.kind = kind
       if (kind === 'blacksmith') {
@@ -193,6 +208,7 @@ export function createTownServices({ root, command }: TownServicesOptions) {
       } else {
         guildView.update(next.thievesGuild)
       }
+
       required(panel.querySelector('h2'), 'town service title').id =
         'town-service-title'
       useScreenComponents(panel)
@@ -205,6 +221,7 @@ export function createTownServices({ root, command }: TownServicesOptions) {
 
 function paintGuildIcon(canvas: HTMLCanvasElement, atlas: HTMLCanvasElement) {
   if (guildAtlases.get(canvas) === atlas) return
+
   const index = Number(canvas.dataset.guildIcon)
   const context = required(canvas.getContext('2d'), 'guild icon canvas')
   context.clearRect(0, 0, 48, 48)
@@ -229,16 +246,20 @@ function paintServicePreview(
   captureAt: number,
 ) {
   if (!panel.isConnected) return false
+
   const atlas = heroIconAtlas()
   if (state.dialogKind === 'thieves-guild' && atlas)
     for (const canvas of panel.querySelectorAll<HTMLCanvasElement>(
       '[data-guild-icon]',
     ))
       paintGuildIcon(canvas, atlas)
+
   if (state.dialogKind !== 'blacksmith' || performance.now() < captureAt)
     return true
+
   const preview = state.blacksmith?.preview
   if (!preview?.w || !preview.h) return true
+
   const canvas = required(panel.querySelector('canvas'), 'war machine canvas')
   required(canvas.getContext('2d'), 'war machine drawing').drawImage(
     source,
@@ -251,5 +272,6 @@ function paintServicePreview(
     canvas.width,
     canvas.height,
   )
+
   return true
 }

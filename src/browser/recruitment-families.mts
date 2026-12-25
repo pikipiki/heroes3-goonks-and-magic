@@ -142,8 +142,10 @@ function activatePurchase(session: HallSession, canUnlock: boolean): void {
   if (canUnlock) {
     const building = required(unlockBuilding(session, unit), 'dwelling')
     openBuildings?.(building.id, unit.name, unit.id)
+
     return
   }
+
   preview.cancel()
   recruitmentOrders.selectCreature(command, unit.level, unit.id)
   session.pending = {
@@ -163,6 +165,7 @@ function activatePurchase(session: HallSession, canUnlock: boolean): void {
 
 function select(session: HallSession, unitId: number): void {
   if (session.selectedId === unitId) return
+
   session.selectedId = unitId
   session.amount = 1
   session.preview.schedule(selectedUnit(session))
@@ -180,8 +183,10 @@ function pressForm(session: HallSession, button: HTMLButtonElement): void {
   if (!isDoubleTap) {
     session.lastTap = { id: unitId, time }
     select(session, unitId)
+
     return
   }
+
   session.lastTap = null
   session.savedScroll = readScroll(required(listOf(panel), 'families'))
   preview.cancel()
@@ -194,6 +199,7 @@ function bindLayout(session: HallSession): void {
     bindPress(button, () => pressForm(session, button))
     button.addEventListener('focus', () => select(session, formUnit(button)))
   }
+
   const list = required(listOf(panel), 'families')
   list.addEventListener(
     'scroll',
@@ -216,11 +222,13 @@ function rebuildLayout(session: HallSession): HallScroll | null {
     : session.savedScroll
   if (old) removeHallLayout(old)
   else session.savedScroll = null
+
   const layout = createUIElement('div')
   layout.classList.add('hall-layout')
   panel.append(layout)
   renderMarkup(layout, hallMarkup(families, prices, state.resourceTypes))
   bindLayout(session)
+
   return scroll
 }
 
@@ -236,8 +244,10 @@ function showSelection(session: HallSession): void {
   const { families, selectedId } = session
   if (findUnit(families, selectedId)) {
     renderSelection(session)
+
     return
   }
+
   const unit = preferredUnit(families)
   if (unit) select(session, unit.id)
 }
@@ -253,12 +263,14 @@ function updateHall(session: HallSession, next: HallState): void {
   session.families = recruitmentFamilies(next)
   if (session.pending && isAnswered(session, session.pending))
     session.pending = null
+
   const signature = signatureOf(session.families)
   let scroll: HallScroll | null = null
   if (signature !== session.signature || !panel.querySelector('.hall-layout')) {
     session.signature = signature
     scroll = rebuildLayout(session)
   }
+
   showStock(panel, session.families)
   showSelection(session)
   resizeHallRows(panel)
@@ -283,6 +295,7 @@ export function createRecruitmentHall(
     pending: null,
     savedScroll: null,
   }
+
   return {
     update: (next) => updateHall(session, next),
     focusUnit(unitId) {
@@ -290,6 +303,7 @@ export function createRecruitmentHall(
         `[data-family-select="${unitId}"]`,
       )
       if (!button) return
+
       select(session, unitId)
       button.focus({ preventScroll: true })
     },

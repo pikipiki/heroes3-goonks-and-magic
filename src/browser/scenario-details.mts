@@ -22,6 +22,7 @@ const mapSizes = new Map([
 
 export function scenarioSize({ width = NaN, height = NaN }: MapSize): string {
   if (!(width > 0 && height > 0)) return ''
+
   return (width === height && mapSizes.get(width)) || `${width} × ${height}`
 }
 
@@ -41,7 +42,9 @@ function factionChoice(
   french: boolean,
 ): string {
   if (castleChoices === 0) return french ? 'Faction imposée' : 'Fixed faction'
+
   const choice = french ? 'Faction au choix' : 'Faction choice'
+
   return castleChoices === humanSeats
     ? choice
     : `${choice} (${castleChoices}/${humanSeats})`
@@ -61,13 +64,17 @@ export function scenarioDetails(
   const details: string[] = []
   const size = scenarioSize({ width, height })
   if (size) details.push(size)
+
   if (players > 0) {
     const player = french ? 'joueur' : 'player'
     details.push(`${players} ${player}${players === 1 ? '' : 's'}`)
   }
+
   if (Number.isInteger(humans) && players >= humans)
     details.push(playerBreakdown(humans, players - humans, french))
+
   if (Number.isInteger(castleChoices))
     details.push(factionChoice(castleChoices, humanSeats, french))
+
   return details.join(' · ')
 }

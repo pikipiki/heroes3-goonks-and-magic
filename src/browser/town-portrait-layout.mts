@@ -56,8 +56,10 @@ const clamp = (value: number, limit: number) =>
 
 function goonkArtKey(key: string) {
   if (buildingSizes[key]) return key
+
   const firstUpgrade = key.replace(/Up[23]/, 'Up')
   if (buildingSizes[firstUpgrade]) return firstUpgrade
+
   return key === 'mageGuild5' ? 'mageGuild4' : key
 }
 
@@ -75,6 +77,7 @@ export function townPortraitBuildings(
         )
         .find(Boolean)
       if (!building) return []
+
       const key = localKey(building)
       const artKey = goonkArtKey(key)
       const [spriteWidth, spriteHeight] = buildingSizes[artKey] || [90, 100]
@@ -90,6 +93,7 @@ export function townPortraitBuildings(
       const top = clamp(height * baseline - shownHeight, height - shownHeight)
       const hitWidth = Math.max(44, shownWidth)
       const hitHeight = Math.max(44, shownHeight)
+
       return [
         {
           ...building,
@@ -122,6 +126,7 @@ function catalogOf(
     catalog.dwellingLvl8 = eighth
     catalog.dwellingUpLvl8 = eighth
   }
+
   return catalog
 }
 
@@ -134,6 +139,7 @@ function createFamilies(buildings: readonly TownBuilding[]) {
     const key = localKey(byId.get(building.baseId) || building)
     families.set(key, [...(families.get(key) ?? []), building])
   }
+
   const depth = (building: TownBuilding) => {
     const seen = new Set<number>()
     let current: TownBuilding | undefined = building
@@ -141,16 +147,20 @@ function createFamilies(buildings: readonly TownBuilding[]) {
       seen.add(current.id)
       current = byId.get(current.upgradeId)
     }
+
     return seen.size
   }
+
   return { families, depth }
 }
 
 function compareFamilies(first: string, second: string) {
   const rank = (key: string) => {
     const index = familyOrder.indexOf(key)
+
     return index < 0 ? 100 : index
   }
+
   return rank(first) - rank(second) || first.localeCompare(second)
 }
 
@@ -173,10 +183,13 @@ function createCells(
     { x: width * 0.01, w: width * 0.22 },
     { x: width * 0.77, w: width * 0.22 },
   ]
+
   return (index: number): Rect => {
     const top = topCells[index]
     if (top) return { ...top, y: 4, h: topHeight - 5 }
+
     const position = index - 3
+
     return {
       x: ((position % columns) * width) / columns + 3,
       y: topHeight + Math.floor(position / columns) * rowHeight,
@@ -201,6 +214,7 @@ function placeInCell(
   const shownHeight = sprite.height * scale
   const hitWidth = Math.max(44, cell.w)
   const hitHeight = Math.max(44, cell.h)
+
   return {
     x: cell.x + (cell.w - shownWidth) / 2,
     y: cell.y + cell.h - shownHeight,
@@ -234,6 +248,7 @@ function shownBuilding(
           ? first.id - second.id
           : second.id - first.id),
     )
+
   return shown
 }
 
@@ -246,6 +261,7 @@ export function factionPortraitBuildings(
 ): PlacedTownBuilding[] {
   if (faction === 'goonk')
     return townPortraitBuildings(width, height, buildings)
+
   const catalog = catalogOf(faction, buildings)
   const { families, depth } = createFamilies(buildings)
   const shownFamilies = [...families]
@@ -257,9 +273,11 @@ export function factionPortraitBuildings(
     shownFamilies.length,
     minimumRowHeight,
   )
+
   return shownFamilies.flatMap(([family, records], index) => {
     const building = shownBuilding(family, records, depth)
     if (!building) return []
+
     const key = localKey(building)
     const artKey = required(
       [
@@ -274,6 +292,7 @@ export function factionPortraitBuildings(
     )
     const sprite = required(catalog[artKey], `portrait art ${artKey}`)
     const placement = placeInCell(cellAt(index), sprite, width, height)
+
     return [{ ...building, key, artKey, site: family, ...placement }]
   })
 }

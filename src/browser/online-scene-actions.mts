@@ -18,6 +18,7 @@ function entryActions(
       wording('Invitation de ', 'Invitation from ') + state.onlineInvitation,
     primary: true,
   }
+
   return [
     ...(state.onlineCanCreate ? [create] : []),
     ...(state.onlineInvitation ? [invitation] : []),
@@ -31,6 +32,7 @@ function scenarioActions(
 ): readonly SceneAction[] {
   const minutes = state.onlineTurnMinutes || 0
   const duration = minutes ? `${minutes} min` : wording('désactivé', 'off')
+
   return [
     {
       action: 'online-scenario',
@@ -50,6 +52,7 @@ function savedGameActions(
   wording: Wording,
 ): readonly SceneAction[] {
   if (!state.onlineSaveAvailable) return []
+
   return [
     {
       action: 'online-save',
@@ -63,8 +66,10 @@ function matchActions(
   wording: Wording,
 ): readonly SceneAction[] {
   if (!state.onlineHost) return [back]
+
   const loading = !!state.onlineLoading
   const choices = loading ? savedGameActions : scenarioActions
+
   return [
     ...choices(state, wording),
     {
@@ -85,5 +90,6 @@ export function onlineActions(
 ): readonly SceneAction[] | null {
   if (state.onlineCanCreate || state.onlineInvitation)
     return entryActions(state, wording)
+
   return state.onlineMatch ? matchActions(state, wording) : null
 }

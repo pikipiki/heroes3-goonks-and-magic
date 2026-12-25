@@ -7,6 +7,7 @@ export const spellIconURL = (spellId: number | string) =>
 
 export function warmSpellIcons() {
   if (typeof Image === 'undefined' || decoded.size) return
+
   for (const [spellId, address] of Object.entries(icons)) {
     const image = new Image()
     decoded.set(spellId, image)

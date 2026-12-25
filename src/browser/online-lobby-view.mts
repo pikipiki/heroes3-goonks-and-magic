@@ -63,6 +63,7 @@ function renderInvite(context: ViewContext) {
       `<section><label>${translate('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
           <div class="online-list" data-online-players></div></section>`,
     )
+
   filterPlayers(context)
   view.write(footer, backToRoom())
 }
@@ -92,6 +93,7 @@ function renderHeader({ view, session }: ViewContext, name: string) {
   const busy = Boolean(state.onlineCreating || sending)
   if (nested) actions.removeClose()
   else actions.showClose(parts, name === 'create' && busy)
+
   panel.dataset.onlineView = name
   parts.title.textContent = onlineRoomTitle(name, translate) ?? null
   parts.account.textContent = state.onlineAccount || ''
@@ -117,13 +119,17 @@ export function createLobbyView(root: Element, session: OnlineSession) {
     const { mounted } = view
     if (!active) {
       if (mounted) unmount()
+
       return
     }
+
     if (!mounted) view.mount()
+
     const name = viewOf(session)
     renderHeader(context, name)
     renderBody(context, name)
     if (mounted) return
+
     view.parts.body.scrollTop = scrollTop
     useScreenComponents(view.panel)
   }
@@ -140,6 +146,7 @@ export function createLobbyView(root: Element, session: OnlineSession) {
     },
     resetScroll() {
       if (view.body) view.body.scrollTop = 0
+
       scrollTop = 0
     },
   }

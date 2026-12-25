@@ -4,5 +4,6 @@ export function required<Value>(
 ): Value {
   if (value === null || value === undefined)
     throw new TypeError(`Missing ${name}`)
+
   return value
 }

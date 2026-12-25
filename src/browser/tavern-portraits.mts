@@ -20,6 +20,7 @@ export function findPortraits(
   const canvases = panel.querySelectorAll<HTMLCanvasElement>(
     '[data-tavern-portrait]',
   )
+
   return [...canvases].map((canvas, index) => ({
     canvas,
     context: canvas.getContext('2d'),
@@ -33,7 +34,9 @@ function matchDisplayDensity(canvas: HTMLCanvasElement) {
   const width = Math.max(1, Math.ceil(canvas.clientWidth * ratio))
   const height = Math.max(1, Math.ceil(canvas.clientHeight * ratio))
   if (!bounds.width || !bounds.height) return
+
   if (canvas.width === width && canvas.height === height) return
+
   canvas.width = width
   canvas.height = height
 }

@@ -72,6 +72,7 @@ function createByteStore(maxBytes: number) {
     cache.delete(key)
     cachedBytes -= bytes.length
   }
+
   const replacedBy = (key: string) =>
     [...cache].filter(
       ([stored]) =>
@@ -87,6 +88,7 @@ function createByteStore(maxBytes: number) {
         cache.delete(key)
         cache.set(key, bytes)
       }
+
       return bytes
     },
     remember(
@@ -95,6 +97,7 @@ function createByteStore(maxBytes: number) {
       reserveBytes: number | null = null,
     ) {
       if (bytes.length > maxBytes) return false
+
       const replaced = replacedBy(key)
       const freed = replaced.reduce((sum, [, part]) => sum + part.length, 0)
       if (
@@ -103,13 +106,18 @@ function createByteStore(maxBytes: number) {
           Math.max(0, maxBytes - reserveBytes)
       )
         return false
+
       for (const [stored, part] of replaced) remove(stored, part)
+
       for (const [oldest, part] of cache) {
         if (cachedBytes + bytes.length <= maxBytes) break
+
         remove(oldest, part)
       }
+
       cache.set(key, bytes)
       cachedBytes += bytes.length
+
       return true
     },
   }
@@ -126,6 +134,7 @@ function locate(
     ({ offset, size }) => offset <= position && position < offset + size,
   )
   if (!chunk) throw Error('Archive du jeu incomplète.')
+
   const isArchive = /^Data\/[^/]+\.(lod|snd)$/i.test(file.path ?? '')
   const url = chunk.url || file.url
   const size = chunk.packSize || (chunk.url ? chunk.size : file.size)
@@ -134,13 +143,16 @@ function locate(
   const count = chunk.offset + chunk.size - position
   if (!url || start < 0 || start + count > size)
     throw Error('Archive du jeu incomplète.')
+
   const step = isArchive && size >= 2 * blockBytes ? blockBytes : size
+
   return { url, size, start, count, step }
 }
 
 function blockAt({ url, size, step }: BlockPosition, position: number) {
   const start = Math.floor(position / step) * step
   const end = Math.min(start + step, size)
+
   return { url, key: `${url}#${start}`, size, start, end }
 }
 
@@ -159,10 +171,13 @@ function planBlocks(
     const length = block.end - block.start
     if (plan.has(block.key) || plan.has(block.url) || isStored(store, block))
       continue
+
     if (planned + length > budget) continue
+
     plan.set(length === block.size ? block.url : block.key, block)
     planned += length
   }
+
   return { planned, blocks: [...plan.values()] }
 }
 
@@ -183,6 +198,7 @@ function createPrefetch(
     const previous = downloads.get(url) || Promise.resolve()
     const task = previous.catch(() => {}).then(action)
     downloads.set(url, task)
+
     return task
   }
 
@@ -199,6 +215,7 @@ function createPrefetch(
     const byPath = new Map(files.map((file) => [file.path, file]))
     const positions = [...entries].flatMap(([path, position]) => {
       const file = byPath.get(path)
+
       return file && position < file.size
         ? [locate(file, position, blockBytes)]
         : []
@@ -208,24 +225,32 @@ function createPrefetch(
     onPlan(planned)
     const queue = blocks.values()
     const skipped = new Set<string>()
+
     const isSettled = (block: AssetBlock) =>
       skipped.has(block.url) || isStored(store, block)
+
     const reserved = trackProgress ? null : reserveBytes
 
     async function download(block: AssetBlock) {
       if (isSettled(block)) return
+
       const { url, key, size, start, end } = block
       const bytes = await fetchBlock(url, size, start, end)
       if (trackProgress) onFetch(bytes.length)
+
       if (bytes.length !== size && bytes.length !== end - start) return
+
       const name = bytes.length === size ? url : key
       if (!store.remember(name, bytes, reserved)) skipped.add(url)
     }
+
     async function work() {
       for (const block of queue) {
         if (isSettled(block)) continue
+
         const needed = store.bytes() + block.end - block.start
         if (!trackProgress && needed > maxBytes - reserveBytes) break
+
         const task = queueDownload(block.url, () => download(block))
         try {
           await task
@@ -236,6 +261,7 @@ function createPrefetch(
         }
       }
     }
+
     const workers = Math.min(concurrency, blocks.length)
     await Promise.all(Array.from({ length: workers }, work))
   }
@@ -253,16 +279,22 @@ export function createTemporaryAssetReader({
   function source({ url, key, size, start, end }: AssetBlock) {
     const whole = store.touch(url)
     if (whole) return whole.subarray(start, end)
+
     const block = store.touch(key)
     if (block) return block
+
     const bytes = read(url, size, start, end)
     onFetch(bytes.length)
     if (bytes.length === size) {
       store.remember(url, bytes)
+
       return bytes.subarray(start, end)
     }
+
     if (bytes.length !== end - start) throw Error('Fichier du jeu incomplet.')
+
     store.remember(key, bytes)
+
     return bytes
   }
 
@@ -287,9 +319,12 @@ export function createTemporaryAssetReader({
       target.set(source(block).subarray(from, from + size), offset + copied)
       copied += size
     }
+
     return total
   }
+
   const options = { fetchBlock, maxBytes, blockBytes, onFetch }
+
   return Object.assign(readFile, { prefetch: createPrefetch(store, options) })
 }
 
@@ -307,7 +342,9 @@ export function mountTemporaryAssets(
       read(file, ...request),
     )
   }
+
   fileSystem.mkdirTree(`${ROOT}/Saves`)
+
   return {
     prefetch: (entries: Iterable<AssetRead>, options?: PrefetchOptions) =>
       read.prefetch(entries, files, options),

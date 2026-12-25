@@ -86,12 +86,14 @@ function buildingMarkup(
   const project = projectMarkup(view, state, building, isWide(body))
   const detail = detailMarkup(artwork, view, state, building)
   const side = sideMarkup(artwork, state, building, completed)
+
   return `<div class="building-content">${project}${detail}</div>${side}`
 }
 
 function canGoBack(view: ConstructionView, completed: string) {
   const { unlockRoute, project, selected } = view
   if (completed) return false
+
   return !unlockRoute || (project !== null && selected !== project.id)
 }
 
@@ -101,6 +103,7 @@ function createDock(sheet: HTMLElement, markup: string) {
   renderMarkup(dock, markup)
   sheet.append(dock)
   useActionDock(dock, { surface: 'plain' })
+
   return dock
 }
 
@@ -119,7 +122,9 @@ function watchToggles(
   )
   const locked = panel.querySelector<HTMLDetailsElement>('.building-locked')
   if (!locked) return
+
   if (locked.open !== view.lockedOpen) locked.open = view.lockedOpen
+
   locked.addEventListener(
     'toggle',
     () => {
@@ -163,6 +168,7 @@ function panelFor(body: HTMLElement, building: BuildingCard | undefined) {
       : null
   const panel = known || document.createElement('div')
   panel.className = 'building-menu'
+
   return panel
 }
 
@@ -192,11 +198,13 @@ export function createBuildingPanel(
 
   function changeCategory({ target, currentTarget }: Event) {
     if (!(target instanceof HTMLSelectElement)) return
+
     view.filter = target.value
     view.lockedOpen = false
     queueMicrotask(() => {
       if (!(currentTarget instanceof Element && currentTarget.isConnected))
         return
+
       render(getState())
       listOf(body).scrollTop = 0
       requestAnimationFrame(() =>
@@ -231,10 +239,13 @@ export function createBuildingPanel(
     removeDock()
     const sheet = sheetOf(body)
     if (sheet) describeSheet(sheet, panel, building, view, completed)
+
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
+
     useScreenControls(panel)
     if (building && sheet)
       dock = createDock(sheet, actionsMarkup(artwork, view, state, building))
+
     panel.addEventListener('change', changeCategory, { signal })
     watchToggles(panel, view, signal)
     panel.addEventListener('click', handleClick, { signal })

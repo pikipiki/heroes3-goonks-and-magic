@@ -46,12 +46,15 @@ export function recruitmentFamilies(
   state: FamilySource,
 ): readonly RecruitmentFamily[] {
   if (state.fortFamilies?.length) return state.fortFamilies
+
   const fortRows = state.fortRows || []
   const recruits = state.recruits || []
+
   return fortRows.map(({ level, count }) => {
     const variants = recruits
       .filter((unit) => unit.level === level)
       .map((unit, rank) => ({ ...unit, rank, built: true }))
+
     return {
       level,
       count,
@@ -67,10 +70,12 @@ export function recruitMaximum(
   resources: readonly number[] = [],
 ): number {
   if (!unit?.built) return 0
+
   let count = Math.max(0, Math.floor(unit.count || 0))
   for (const [index, cost] of (unit.cost || []).entries())
     if (cost > 0)
       count = Math.min(count, Math.floor((resources[index] || 0) / cost))
+
   return count
 }
 
@@ -97,6 +102,7 @@ export function preferredUnit(
   const family =
     families.find(({ variants }) => variants.some((unit) => unit.built)) ||
     families[0]
+
   return (
     family?.variants.filter((unit) => unit.built).at(-1) || family?.variants[0]
   )

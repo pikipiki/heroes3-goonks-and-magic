@@ -15,6 +15,7 @@ function fitPicture(
   { width, height }: typeof mapPicture,
 ) {
   if (canvas.width === width && canvas.height === height) return
+
   canvas.width = width
   canvas.height = height
 }

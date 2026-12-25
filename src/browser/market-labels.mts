@@ -67,6 +67,7 @@ export function createImage(url: string, name: string) {
   const icon = document.createElement('img')
   icon.src = url
   icon.alt = name
+
   return icon
 }
 
@@ -76,5 +77,6 @@ export function createLabel(
 ) {
   const label = document.createElement(tag)
   label.className = className
+
   return label
 }

@@ -33,7 +33,9 @@ const escape = (value: unknown) => escapeUI(plainGameText(value))
 
 function priceOf({ cost }: TavernOffer): string {
   if (typeof cost !== 'number' || !Number.isFinite(cost)) return ''
+
   const locale = translate('fr-FR', 'en-US')
+
   return new Intl.NumberFormat(locale).format(cost)
 }
 
@@ -43,7 +45,9 @@ function refusalOf(state: TavernState, tavern: TavernOffer, offered: boolean) {
       'Recrutement disponible à ton tour.',
       'You can recruit on your turn.',
     )
+
   if (tavern.canRecruit || !offered) return ''
+
   return (
     tavern.recruitReason ||
     translate('Recrutement indisponible.', 'Recruitment unavailable.')
@@ -82,6 +86,7 @@ export function tavernMarkup(state: TavernState, rumorOpen: boolean): string {
   const reason = refusalOf(state, tavern, heroes.length > 0)
   const amount = priceOf(tavern)
   const extras = extrasMarkup(tavern, rumorOpen)
+
   return `<header class="tavern-header"><h2 id="mobile-tavern-title">${translate('Taverne', 'Tavern')}</h2>
       ${amount ? `<span class="tavern-cost"><img src="./web/h3-theme/resource-gold.png" alt="">${amount} ${translate('or par héros', 'gold per hero')}</span>` : ''}
       <button type="button" data-tavern-close aria-label="${translate('Fermer la taverne', 'Close tavern')}">✕</button></header>

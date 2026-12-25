@@ -43,10 +43,12 @@ export function nativeDialogTarget(
   height: number,
 ): NativeRect | null {
   if (!layout || !rect || rect.w <= 0 || rect.h <= 0) return null
+
   const centerX = layout.dx + (rect.x + rect.w / 2 - layout.x) * layout.scale
   const centerY = layout.dy + (rect.y + rect.h / 2 - layout.y) * layout.scale
   if (centerX < 0 || centerY < 0 || centerX > width || centerY > height)
     return null
+
   const targetWidth = Math.min(
     width,
     Math.max(minimumTouchSize, rect.w * layout.scale),
@@ -55,6 +57,7 @@ export function nativeDialogTarget(
     height,
     Math.max(minimumTouchSize, rect.h * layout.scale),
   )
+
   return {
     x: Math.max(0, Math.min(width - targetWidth, centerX - targetWidth / 2)),
     y: Math.max(0, Math.min(height - targetHeight, centerY - targetHeight / 2)),

@@ -62,6 +62,7 @@ export function sceneControlVisibility(
     mode === 'dialog' &&
     root.dataset.dialogPresentation === undefined &&
     root.dataset.mobileTavern === undefined
+
   return {
     title:
       !resources && !untitledModes.has(mode) && (portrait || mode !== 'town'),
@@ -84,6 +85,7 @@ export function createSceneControls({ root, rootSize }: SceneControlOptions) {
     mount: createPanelMount(root.querySelector(controlSelectors[name]), root),
   }))
   let resources = false
+
   return {
     setResources(value: boolean) {
       resources = value

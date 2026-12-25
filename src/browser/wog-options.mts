@@ -24,6 +24,7 @@ const isLobby = ({ mode }: WogLobbyState) => mode === 'lobby'
 
 function editableChoices(state: WogLobbyState) {
   const { wogOptions, wogOptionsEditable } = state
+
   return isLobby(state) &&
     wogOptionsEditable &&
     wogOptions &&
@@ -47,6 +48,7 @@ export function createWogOptions({
 
   function finish(message = '') {
     if (pending) panel.beginAnchor()
+
     answer.stop()
     pending = null
     error = message
@@ -54,6 +56,7 @@ export function createWogOptions({
 
   function choose(request: RuleRequest) {
     if (pending) return
+
     pending = request
     error = ''
     answer.start()
@@ -74,8 +77,10 @@ export function createWogOptions({
       const choices = editableChoices(state)
       if (!choices) {
         panel.unmount(isLobby(state))
+
         return
       }
+
       const blocked = busy || !state.lobbyReady
       panel.paint({ choices, blocked, pending, error })
     },

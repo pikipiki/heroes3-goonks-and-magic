@@ -67,12 +67,14 @@ function powerText({ inCombat, heroSpellPower: power }: HeroSpellBook) {
     power.original === power.effective
   )
     return ''
+
   return `${isFrench() ? 'Puissance' : 'Power'} ${power.original} → ${power.effective}`
 }
 
 function headerMarkup(book: HeroSpellBook) {
   const limit = Number.isFinite(book.manaLimit) ? ` / ${book.manaLimit}` : ''
   const power = powerText(book)
+
   return `<header>
     <h2>Spellbook <small>${book.mana ?? 0}${limit} mana</small>${power ? `<small class="spell-effective-power">${escapeUI(power)}</small>` : ''}</h2>
     <button data-close-book aria-label="Close spellbook">✕</button>
@@ -82,10 +84,12 @@ function headerMarkup(book: HeroSpellBook) {
 function reuseMarkup({ book, previous, reusing }: SpellbookView) {
   if (book.readOnly)
     return `<p class="spell-top-actions spell-inspection-note">${isFrench() ? 'Grimoire du héros à recruter · consultation uniquement.' : 'Hero for hire spellbook · read only.'}</p>`
+
   const usable = !lacksMana(book, previous) && !reusing ? previous : undefined
   const label = usable
     ? `<img class="last-spell-icon" decoding="sync" src="${spellIconURL(usable.id)}" alt=""><span><strong>${escapeUI(usable.name)}</strong><small>${usable.cost} mana</small></span>`
     : 'Reuse last spell'
+
   return `<div class="spell-top-actions">
     <button data-reuse ${usable ? '' : 'disabled'} ${reusing ? 'aria-busy="true"' : ''} title="${escapeUI(previous ? previous.name : 'No spell used yet')}">
      ${label}
@@ -120,6 +124,7 @@ function schoolsMarkup({ school }: HeroSpellBook) {
     (label, index) =>
       `<option value="${index}" ${spellSchoolIds[index] === school ? 'selected' : ''}>${label}</option>`,
   )
+
   return `<label class="spell-school-picker"><select data-school-select aria-label="${isFrench() ? 'École de magie' : 'Magic school'}">${options.join('')}</select></label>`
 }
 
@@ -131,15 +136,18 @@ function listMarkup({ spells, active }: SpellbookView) {
       ${iconMarkup(spell)}<strong>${escapeUI(spell.name)}</strong><small>${spell.cost} mana</small>
      </button>`,
   )
+
   return rows.join('') || '<p>No spells in this category.</p>'
 }
 
 function selectionMarkup({ book, active }: SpellbookView) {
   if (!active) return '<p>Select a spell to see its effects.</p>'
+
   const target = targets[String(active.target)]
   const warning = lacksMana(book, active)
     ? 'Not enough mana'
     : 'Spell unavailable now'
+
   return `<div class="spell-illumination">${iconMarkup(active)}<div><h3>${escapeUI(active.name)}</h3>
       <small>Level ${active.level} · ${active.cost} mana</small>
       ${target ? `<p class="spell-target" data-spell-target="${active.target}"><span aria-hidden="true">${target[0]}</span> ${target[1]}</p>` : ''}</div></div>
@@ -150,6 +158,7 @@ function selectionMarkup({ book, active }: SpellbookView) {
 function castLabel(book: HeroSpellBook, active: BookSpell | undefined) {
   if (book.inCombat === false)
     return book.combatSpells ? 'View spell' : 'Cast spell'
+
   return active?.target === 'none' ? 'Cast spell' : 'Choose target'
 }
 
@@ -162,6 +171,7 @@ const footerMarkup = ({ book, active }: SpellbookView) =>
 
 export function spellbookMarkup(view: SpellbookView) {
   const { book } = view
+
   return `
    ${headerMarkup(book)}
    ${reuseMarkup(view)}

@@ -20,6 +20,7 @@ export interface SaveEntry {
 
 const saveRoot = '/home/web_user/.local/share/vcmi/Saves'
 const saveExtension = /\.vsgm1$/i
+
 const saveName = (value: string | undefined) =>
   (value || '')
     .replace(/\\/g, '/')
@@ -29,9 +30,11 @@ const saveName = (value: string | undefined) =>
 
 export function listLocalSaves(files: SaveFiles | undefined): LocalSave[] {
   if (!files) return []
+
   const describe = (name: string) => {
     try {
       const { size, mtime } = files.stat(`${saveRoot}/${name}`)
+
       return size > 0
         ? [{ name: saveName(name), modified: Number(mtime) || 0 }]
         : []
@@ -39,6 +42,7 @@ export function listLocalSaves(files: SaveFiles | undefined): LocalSave[] {
       return []
     }
   }
+
   try {
     return files
       .readdir(saveRoot)

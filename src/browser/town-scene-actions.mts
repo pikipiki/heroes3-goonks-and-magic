@@ -24,6 +24,7 @@ export function townActions(
     wording('Engager un commandant', 'Hire a commander'),
     'heroes',
   )
+
   return [
     townAction('town-fort', wording('Recrutement', 'Recruitment hall'), 'hall'),
     townAction('army', wording('Armées', 'Armies'), 'armies'),

@@ -77,6 +77,7 @@ export function notifyProtectedKeyboardActivation(
 
 function compatibilityClickGuard(clock: () => number): ClickGuard {
   let until = 0
+
   return {
     start() {
       until = clock() + compatibilityDelay
@@ -96,6 +97,7 @@ function edgesOf({ left, top, width, height }: TouchGeometry) {
 function hasMoved(now: TouchGeometry, before: TouchGeometry) {
   const edges = edgesOf(now)
   const start = edgesOf(before)
+
   return (
     now.revision !== before.revision ||
     Math.abs(edges.left - start.left) > largestDrift ||
@@ -111,11 +113,14 @@ export function releasedOnSameButton(
   { clientX, clientY }: Point,
 ): boolean {
   if (!button.isConnected || button.disabled) return false
+
   const now = touchGeometry(button)
   if (hasMoved(now, before)) return false
+
   const { left, top, right, bottom } = edgesOf(now)
   if (clientX < left || clientX > right || clientY < top || clientY > bottom)
     return false
+
   return button.contains(
     button.ownerDocument.elementFromPoint(clientX, clientY),
   )
@@ -125,12 +130,16 @@ function keepReleaseOn(button: HTMLButtonElement, clicks: ClickGuard) {
   const doc = button.ownerDocument
   const gesture = new AbortController()
   const options = { capture: true, signal: gesture.signal }
+
   const finish = () => gesture.abort()
+
   const keep = (event: MouseEvent) => {
     if (button.contains(nodeOf(event.target))) return
+
     event.preventDefault()
     event.stopImmediatePropagation()
   }
+
   doc.addEventListener('pointerdown', finish, options)
   doc.addEventListener('keydown', finish, options)
   doc.addEventListener('mousedown', keep, options)
@@ -138,6 +147,7 @@ function keepReleaseOn(button: HTMLButtonElement, clicks: ClickGuard) {
     'click',
     (event) => {
       if (!clicks.matches(event)) return
+
       finish()
       keep(event)
     },
@@ -157,6 +167,7 @@ export function bindPress(
   clickGuards.set(button, clicks)
   button.addEventListener('pointerdown', (event) => {
     if (button.disabled || isSecondary(event)) return
+
     clicks.start()
     press = createPress(button, event)
     capturePointer(button, event.pointerId)
@@ -166,6 +177,7 @@ export function bindPress(
   })
   button.addEventListener('pointerup', (event) => {
     if (!press || press.pointerId !== event.pointerId) return
+
     const start = press
     press = null
     releaseCapturedPointer(button, event.pointerId)
@@ -174,6 +186,7 @@ export function bindPress(
       !releasedOnSameButton(button, start.geometry, event)
     )
       return
+
     event.preventDefault()
     event.stopPropagation()
     keepReleaseOn(button, clicks)
@@ -187,11 +200,14 @@ export function bindPress(
 
 function keepChoiceOnPress(root: HTMLElement, clicks: ClickGuard) {
   let pressed: (Point & { readonly label: HTMLLabelElement }) | null = null
+
   const release = () => {
     const choice = pressed
     pressed = null
+
     return choice
   }
+
   root.addEventListener(
     'pointerdown',
     ({ target, clientX, clientY }) => {
@@ -206,9 +222,12 @@ function keepChoiceOnPress(root: HTMLElement, clicks: ClickGuard) {
     'click',
     (event) => {
       if (!clicks.matches(event)) return
+
       const choice = release()
       if (!choice || choice.label.contains(nodeOf(event.target))) return
+
       if (travelBetween(choice, event) > largestTravel) return
+
       event.preventDefault()
       event.stopImmediatePropagation()
       if (choice.label.isConnected) choice.label.control?.click()
@@ -239,6 +258,7 @@ function keepMouseOnTap(root: HTMLElement) {
     'mousedown',
     (event) => {
       if (!tapped || tapped.contains(nodeOf(event.target))) return
+
       event.preventDefault()
       event.stopPropagation()
     },
@@ -259,9 +279,11 @@ export function protectTouchClicks(
   let held: TouchPress | null = null
   let activating = false
   const clicks = compatibilityClickGuard(clock)
+
   const cancel = () => {
     held = null
   }
+
   clickGuards.set(root, clicks)
   keepChoiceOnPress(root, clicks)
   root.addEventListener('keydown', (event) => clicks.keydown(event), true)
@@ -270,10 +292,13 @@ export function protectTouchClicks(
     'pointerdown',
     (event) => {
       if (isSecondary(event)) return
+
       clicks.start()
       const button = elementOf(event.target)?.closest('button')
       if (!button || !root.contains(button) || button.disabled) return
+
       if (button.dataset['directPress'] === 'true') return
+
       held = { ...createPress(button, event), context: context() }
       capturePointer(button, event.pointerId)
     },
@@ -284,6 +309,7 @@ export function protectTouchClicks(
     'pointerup',
     (event) => {
       if (!held || held.pointerId !== event.pointerId) return
+
       const press = held
       held = null
       event.preventDefault()
@@ -295,6 +321,7 @@ export function protectTouchClicks(
         !releasedOnSameButton(press.button, press.geometry, event)
       )
         return
+
       keepReleaseOn(press.button, clicks)
       activating = true
       try {
@@ -309,12 +336,15 @@ export function protectTouchClicks(
     'click',
     (event) => {
       if (activating || !elementOf(event.target)?.closest('button')) return
+
       if (!clicks.matches(event)) return
+
       event.preventDefault()
       event.stopImmediatePropagation()
     },
     true,
   )
   watchInterruptions(cancel)
+
   return { cancel }
 }

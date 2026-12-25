@@ -61,17 +61,21 @@ function familyMarkup(choices: readonly ProgressionChoice[]) {
   const families = new Map<number, string | undefined>()
   for (const { familyId, familyName } of choices)
     if (isFamily(familyId)) families.set(familyId, familyName)
+
   if (!families.size) return ''
+
   const options = [...families].map(
     ([familyId, name]) =>
       `<option value="${familyId}">${escapeUI(name)}</option>`,
   )
+
   return `<label class="progression-family">${uiText('Goonk family', 'Famille de Goonks')}<select data-progression-family>${options.join('')}</select></label>`
 }
 
 function shellTexts(data: ProgressionData) {
   if (data.progression === careerKind) {
     const copy = commanderCareerCopy(isFrench())
+
     return {
       title: copy.title,
       introduction: `<p>${escapeUI(copy.prompt)}</p>`,
@@ -80,8 +84,10 @@ function shellTexts(data: ProgressionData) {
       closeAttributes: 'data-progression-cancel',
     }
   }
+
   const lines = (data.lines || []).filter((line) => line !== 'or')
   const rules = plainGameText(lines.join('\n'))
+
   return {
     title: data.visitedObject || data.title,
     introduction: `<details class="progression-rules"><summary>${uiText('Rules and price', 'Règles et coût')}</summary><p>${escapeUI(rules)}</p></details>`,
@@ -116,12 +122,14 @@ function offerMarkup(
   const { familyId, icon, career } = choice
   const inFamily = isFamily(familyId)
   if (inFamily && familyId !== family) return ''
+
   const label = inFamily
     ? choice.label.split('\n').slice(1).join('\n')
     : careerChoiceName(choice, isFrench())
   const canvas = Number.isInteger(icon)
     ? `<canvas width="64" height="64" data-progression-icon="${icon}" aria-hidden="true"></canvas>`
     : ''
+
   return `<button type="button" data-progression-choice="${index}" class="progression-offer">${canvas}<span>${escapeUI(label)}</span>${careerEffectsMarkup(career, isFrench())}<strong class="progression-choice-status"></strong></button>`
 }
 
@@ -162,11 +170,13 @@ function summaryText(
   choice: ProgressionChoice | undefined,
 ) {
   if (requested !== null) return uiText('Selecting…', 'Sélection…')
+
   const name =
     choice &&
     (data.progression === careerKind
       ? careerChoiceName(choice, isFrench())
       : translate(choice.label))
+
   return name || uiText('Choose an improvement.', 'Choisis une amélioration.')
 }
 
@@ -177,6 +187,7 @@ export function patchPanel(panel: Element, view: ProgressionView) {
     '[data-progression-family]',
   )
   if (field && document.activeElement !== field) field.value = String(family)
+
   patchOffers(panel, data.choices)
   writeText(elementIn(panel, '.progression-summary'), summaryText(view, choice))
   elementIn<HTMLButtonElement>(panel, '[data-progression-confirm]').disabled =
@@ -199,6 +210,7 @@ export function mountPanel(
   panel.addEventListener('click', handleClick)
   root.append(panel)
   useScreenComponents(panel)
+
   return panel
 }
 
@@ -212,5 +224,6 @@ export function structureOf({ progression, choices }: ProgressionData) {
       career,
     ],
   )
+
   return JSON.stringify([getLanguage(), progression, offers])
 }

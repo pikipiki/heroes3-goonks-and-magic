@@ -44,27 +44,34 @@ const zoomLabels = { whole: '＋ Zoom in', close: '− Zoom out' }
 
 function labelOverview(overview: HTMLElement, mode: string) {
   if (mode === 'town') overview.setAttribute('aria-label', overviewLabels.town)
+
   if (mode === 'map') {
     overview.setAttribute('aria-label', overviewLabels.map)
     overview.setAttribute('role', 'group')
     overview.tabIndex = 0
+
     return
   }
+
   overview.removeAttribute('role')
   overview.removeAttribute('tabindex')
 }
 
 export function createSceneLabels(options: SceneLabelsOptions) {
   const { center, castle, overview, townZoom } = options
+
   function labelCenter({ mode, worldView }: LabelledState) {
     const isWorldView = mode === 'map' && !!worldView
     const { text, description } =
       centerLabels[getLanguage()][isWorldView ? 'worldView' : 'hero']
     if (center.textContent !== text) center.textContent = text
+
     if (center.getAttribute('aria-label') !== description)
       center.setAttribute('aria-label', description)
+
     center.classList.toggle('map-view-air-active', isWorldView)
   }
+
   return {
     labelCenter,
     update(state: LabelledState) {

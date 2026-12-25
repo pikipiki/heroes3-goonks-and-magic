@@ -56,8 +56,10 @@ export function termsOf(state: MarketState, { give, receive }: Draft) {
   )
   const stock = stockOf(state, give)
   if (!quote || stock === undefined) return { quote, max: 0 }
+
   const [, , price, amount] = quote
   const largestTrade = Math.floor(largestAmount / Math.max(price, amount))
+
   return { quote, max: Math.min(Math.floor(stock / price), largestTrade) }
 }
 
@@ -72,6 +74,7 @@ export function expectedStock(
 ): ExpectedStock {
   const paid = required(stockOf(state, give), 'traded resource')
   const received = required(stockOf(state, receive), 'traded resource')
+
   return {
     ...{ give, receive },
     source: paid - lots * price,
@@ -91,7 +94,9 @@ export const contentKey = (state: MarketState) =>
 export function dealOf({ state, draft }: Market): MarketDeal {
   const { quote, max } = termsOf(state, draft)
   if (max) draft.lots = Math.min(max, Math.max(1, draft.lots))
+
   const { give, receive, lots, status, pending } = draft
+
   return {
     ...{ rows: rowsOf(state), give, receive, quote, max, lots, status },
     pending: pending !== null,

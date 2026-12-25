@@ -67,6 +67,7 @@ const isTouchClick = (event: MouseEvent) =>
 
 function createShield(clock: () => number): ClickShield {
   let until = -Infinity
+
   return {
     raise() {
       until = clock() + shieldDuration
@@ -107,12 +108,16 @@ function handleClicks(
     (event) => {
       if (shield.stops(event)) {
         consume(event)
+
         return
       }
+
       const button = elementOf(event.target)?.closest('button')
       if (!button || !root.contains(button) || handlesOwnPress(button)) return
+
       consume(event)
       if (button.disabled) return
+
       if (nativeClick || !isPointerClick(event) || keepsNativeClick(button))
         activate(button)
     },
@@ -131,10 +136,12 @@ export function protectMenuButtons(
 ): { cancel: () => void } {
   let held: MenuPress | null = null
   const shield = createShield(clock)
+
   const cancel = () => {
     held = null
     shield.raise()
   }
+
   const hold = (button: HTMLButtonElement, event: PointerEvent) => {
     const { pointerId, clientX, clientY } = event
     const { disabled } = button
@@ -150,6 +157,7 @@ export function protectMenuButtons(
     }
     capturePointer(button, pointerId)
   }
+
   shieldPage(root, shield)
   root.addEventListener(
     'pointerdown',
@@ -157,8 +165,10 @@ export function protectMenuButtons(
       shield.lower()
       const button = elementOf(event.target)?.closest('button')
       if (!button || !root.contains(button) || event.button > 0) return
+
       if (nativeClick || keepsNativeClick(button) || handlesOwnPress(button))
         return
+
       consume(event)
       if (event.isPrimary === false) cancel()
       else hold(button, event)
@@ -169,6 +179,7 @@ export function protectMenuButtons(
     'pointerup',
     (event) => {
       if (!held || held.pointerId !== event.pointerId) return
+
       const press = held
       held = null
       shield.raise()
@@ -179,7 +190,9 @@ export function protectMenuButtons(
         event.clientY - press.clientY,
       )
       if (press.disabled || press.context !== context()) return
+
       if (travel > largestTravel) return
+
       if (releasedOnSameButton(press.button, press.geometry, event))
         activate(press.button)
     },
@@ -195,5 +208,6 @@ export function protectMenuButtons(
   )
   handleClicks(root, activate, shield, nativeClick)
   keepEventsInside(root)
+
   return { cancel }
 }

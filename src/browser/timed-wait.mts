@@ -17,6 +17,7 @@ export function startWait(duration: number): TimedWait {
       { once: true },
     )
   })
+
   return {
     finished,
     cancel: () => {
@@ -27,6 +28,7 @@ export function startWait(duration: number): TimedWait {
 
 export function createTimer(duration: number, action: () => void) {
   let cancel: (() => void) | undefined
+
   return {
     get running() {
       return cancel !== undefined

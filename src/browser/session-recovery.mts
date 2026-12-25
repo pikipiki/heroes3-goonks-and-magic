@@ -23,12 +23,15 @@ interface RecoveryEnvironment {
 
 const tickPeriod = 1000
 const mapSizes = [36, 72, 108, 144]
+
 const isWhole = (value: unknown): value is number => Number.isInteger(value)
 
 function isCustomGame(value: unknown): value is CustomGame {
   if (!Array.isArray(value) || value.length !== 5 || !value.every(isWhole))
     return false
+
   const [players = 0, humans = 0, size = 0] = value
+
   return (
     players >= 2 &&
     players <= 8 &&
@@ -41,6 +44,7 @@ function isCustomGame(value: unknown): value is CustomGame {
 function parseCustomGame(text: string | null) {
   try {
     const value: unknown = JSON.parse(text ?? 'null')
+
     return isCustomGame(value) ? value : null
   } catch {
     return null
@@ -50,14 +54,19 @@ function parseCustomGame(text: string | null) {
 function readRequest({ location, history }: Window) {
   const url = new URL(location.href)
   const { searchParams } = url
+
   const consume = (name: string, present: boolean) => {
     if (!present) return false
+
     searchParams.delete(name)
     history.replaceState(null, '', url.href)
+
     return true
   }
+
   const consumeFlag = (name: string) =>
     consume(name, searchParams.get(name) === '1')
+
   const campaign = consumeFlag('new-campaign')
   const newGame = consumeFlag('new-game')
   const manual = consumeFlag('choose-save')
@@ -67,23 +76,28 @@ function readRequest({ location, history }: Window) {
     'skip-autoresume',
     searchParams.has('skip-autoresume'),
   )
+
   return { campaign, newGame, manual, custom, skipResume, search: url.search }
 }
 
 function recoveryMessage({ error, phase, scenario }: RecoveryInfo) {
   if (error) return error
+
   if (phase === 'returning')
     return uiText('Returning to the main menu…', 'Retour au menu principal…')
+
   if (phase === 'custom-opening' || phase === 'custom-configuring')
     return uiText(
       'Preparing game options…',
       'Préparation des options de la partie…',
     )
+
   if (phase === 'starting')
     return uiText(
       'Loading your latest save…',
       'Chargement de la dernière sauvegarde…',
     )
+
   if (phase === 'ready')
     return scenario
       ? scenarioTitle(scenario)
@@ -91,6 +105,7 @@ function recoveryMessage({ error, phase, scenario }: RecoveryInfo) {
           'Resuming your latest save…',
           'Reprise de la dernière sauvegarde…',
         )
+
   return uiText(
     'Looking for the latest save on this device…',
     'Recherche de la dernière sauvegarde enregistrée sur cet appareil…',
@@ -106,6 +121,7 @@ function createDismissButton(dialog: HTMLElement, dismiss: () => void) {
     const mounted = required(footer.querySelector('button'), 'recovery button')
     setClickHandler(mounted, dismiss)
     useScreenComponents(dialog)
+
     return mounted
   }
 
@@ -115,9 +131,12 @@ function createDismissButton(dialog: HTMLElement, dismiss: () => void) {
         setClickHandler(button, null)
         renderMarkup(footer, '')
       }
+
       button = null
+
       return
     }
+
     button ??= mount()
     required(button.querySelector('span'), 'recovery label').textContent =
       requiresReload
@@ -152,6 +171,7 @@ function createRecoveryDialog(doc: Document, dismiss: () => void) {
   dialog.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') event.stopPropagation()
   })
+
   return {
     paint(info: RecoveryInfo) {
       const { busy, phase, scenario, canDismiss, requiresReload } = info
@@ -199,6 +219,7 @@ export function installSessionRecovery({
   const { signal } = lifecycle
   interceptState(win, signal, (state) => {
     recovery.update(required(state, 'native state'))
+
     return recovery.intercept
   })
   const timer = win.setInterval(() => {
@@ -212,6 +233,7 @@ export function installSessionRecovery({
     { signal },
   )
   win.addEventListener('pageshow', () => recovery.wake(), { signal })
+
   return {
     recovery,
     dispose() {

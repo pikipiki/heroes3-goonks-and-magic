@@ -5,12 +5,14 @@ export function createPictures() {
   const images = new Map<string, HTMLImageElement>()
   const decoded = new WeakSet<HTMLImageElement>()
   const failed = new WeakSet<HTMLImageElement>()
+
   const isReady = (picture: HTMLImageElement) =>
     picture.complete && picture.naturalWidth > 0 && decoded.has(picture)
 
   function load(url: string) {
     const known = images.get(url)
     if (known) return known
+
     const picture = new Image()
     picture.addEventListener('error', () => failed.add(picture), {
       once: true,
@@ -29,6 +31,7 @@ export function createPictures() {
     )
     picture.src = url
     images.set(url, picture)
+
     return picture
   }
 
@@ -50,8 +53,10 @@ export function drawTownBuilding(
   const { x: left, y: top, w: width, h: height, crop } = building
   if (!crop) {
     ctx.drawImage(picture, left, top, width, height)
+
     return
   }
+
   const [cropLeft, cropTop, cropWidth, cropHeight] = crop
   ctx.drawImage(
     picture,

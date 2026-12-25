@@ -68,6 +68,7 @@ function bankMarkup(outstanding: boolean) {
   const body = outstanding
     ? '<p role="status" data-loan-balance></p>'
     : `<form class="loan-bank__form" data-loan-form><label>${text.resource}<select name="resource"></select></label><label>${text.amount}<input name="amount" type="number" min="1" inputmode="numeric" required></label><output aria-live="polite"></output><button type="submit" class="primary">${text.borrow}</button></form>`
+
   return `<header class="market-header"><h2 id="market-title">${text.title}</h2><button type="button" data-market="close" aria-label="${text.close}">×</button></header><section class="loan-bank__body"><p>${text.terms}</p>${body}</section><footer class="market-view-actions"><button type="button" data-market="loan-back">${text.back}</button></footer>`
 }
 
@@ -99,6 +100,7 @@ function bindLoanForm(
   const submit = elementIn<HTMLButtonElement>(form, 'button')
   fillOffers(selector, offers, resourceName)
   amount.value = '1'
+
   const renderTerms = () => {
     const offer = offers.find((row) => row.resource === Number(selector.value))
     amount.max = String(offer?.limit ?? 0)
@@ -111,6 +113,7 @@ function bindLoanForm(
     const total = principal + Math.floor((principal * 30) / 100)
     output.textContent = valid ? `${text.due} ${number.format(total)}` : ''
   }
+
   form.addEventListener('change', renderTerms)
   form.addEventListener('input', renderTerms)
   form.addEventListener('submit', (event) => {
@@ -130,8 +133,10 @@ export function renderLoanBank(
   const { loan } = state.loanBank
   const number = new Intl.NumberFormat(getLanguage())
   const debt = loan && loan.balance > 0 ? loan : null
+
   const resourceName = (resourceId: number) =>
     resources.find((resource) => resource.id === resourceId)?.name ?? ''
+
   renderMarkup(panel, bankMarkup(debt !== null))
   if (debt)
     elementIn(panel, '[data-loan-balance]').textContent =
@@ -143,5 +148,6 @@ export function renderLoanBank(
       resourceName,
       command,
     )
+
   useScreenComponents(panel)
 }

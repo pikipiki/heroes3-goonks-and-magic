@@ -19,6 +19,7 @@ export function markSelectedForm(
     const active = String(formUnit(button) === selectedId)
     if (button.getAttribute('aria-pressed') !== active)
       button.setAttribute('aria-pressed', active)
+
     const canvas = required(button.querySelector('canvas'), 'creature canvas')
     if (canvas.dataset['hallActive'] !== active)
       canvas.dataset['hallActive'] = active

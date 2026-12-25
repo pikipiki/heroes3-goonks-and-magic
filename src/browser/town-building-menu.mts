@@ -49,6 +49,7 @@ function watchSize(session: Session) {
   const { body, getState } = session.options
   const viewport = body.closest<HTMLElement>('#mobile-app')
   if (!viewport || typeof ResizeObserver === 'undefined') return
+
   const observer = new ResizeObserver(() => {
     if (viewport.dataset['sheet'] === 'build' && !sheetOf(body)?.hidden)
       update(session, getState())
@@ -64,6 +65,7 @@ export function createTownBuildingMenu(
   const { view, artwork, projects, panel } = session
   let pending: symbol | null = null
   watchSize(session)
+
   return {
     warm: artwork.warm,
     artURL: artwork.artURL,
@@ -72,14 +74,18 @@ export function createTownBuildingMenu(
     async open(route = null) {
       const state = getState()
       if (!canOpen(route) || pending) return
+
       const request = Symbol('opening')
       pending = request
       const entries = artwork.warm(state)
       if (entries.some(({ ready }) => !ready)) await finishLoading(entries)
+
       if (pending !== request) return
+
       pending = null
       const current = getState()
       if (!canOpen(route) || current.townName !== state.townName) return
+
       show(session, current, route)
     },
     cancel(resetProjects = false) {
@@ -87,12 +93,14 @@ export function createTownBuildingMenu(
       panel.stop()
       const sheet = sheetOf(body)
       if (sheet) for (const name of sheetNotes) delete sheet.dataset[name]
+
       clearConstruction(session)
       panel.removeDock()
       const route = view.unlockRoute
       view.unlockRoute = null
       view.project = null
       if (resetProjects) projects.clear()
+
       return route
     },
   }

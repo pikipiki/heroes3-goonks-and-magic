@@ -92,6 +92,7 @@ export const localName = (key: string | undefined) =>
 export function category({ key }: Named): string {
   const local = localName(key)
   const rule = categoryRules.find(([pattern]) => pattern.test(local))
+
   return rule ? rule[1] : 'Spéciaux'
 }
 
@@ -100,6 +101,7 @@ const buildingText = (text: unknown) =>
 
 function nameOf(building: Named) {
   const value = buildingText(building.name)
+
   return value === localName(building.key)
     ? value.replace(/([a-z])([A-Z])/g, '$1 $2')
     : value
@@ -129,25 +131,31 @@ export function buildingCards(
   buildings: readonly ConstructionBuilding[],
 ): BuildingCard[] {
   const groups = new Map<string, ConstructionBuilding[]>()
+
   return buildings.flatMap((building): BuildingCard[] => {
     const label = nameOf(building)
     if (!building.built || !label) return [building]
+
     const key = label.toLocaleLowerCase()
     const variants = groups.get(key)
     if (!variants) {
       const first = [building]
       groups.set(key, first)
+
       return [{ ...building, variants: first }]
     }
+
     const text = descriptionOf(building)
     if (!variants.some((variant) => descriptionOf(variant) === text))
       variants.push(building)
+
     return []
   })
 }
 
 function routePriority({ allowed, state }: ConstructionBuilding) {
   if (allowed) return 0
+
   return state === 6 || state === 5 ? 1 : 2
 }
 
@@ -159,7 +167,9 @@ export function routeBuildings(
   target: ConstructionBuilding | undefined,
 ): ConstructionBuilding[] {
   if (!target || target.built) return []
+
   const missing = new Set(target.missingPrerequisites)
+
   return (state.buildings || [])
     .filter(
       (building) =>
@@ -181,6 +191,7 @@ export function prerequisites(
   building: ConstructionBuilding | undefined,
 ): ConstructionBuilding[] {
   if (!building || !isLocked(building)) return []
+
   return routeBuildings(state, building).filter(
     (step) => step.id !== building.id,
   )
@@ -207,6 +218,8 @@ export const findBuilding = (
 export function isWide(body: Element): boolean {
   const viewport = body.closest('#mobile-app')
   if (!viewport) return false
+
   const { clientWidth, clientHeight } = viewport
+
   return clientWidth > clientHeight && clientWidth >= 640
 }

@@ -59,6 +59,7 @@ function createPanel() {
     panel,
     '<header><h2 id="mithril-title">Mithril</h2><button data-mithril-close aria-label="Fermer">✕</button></header><div class="mithril-content"></div>',
   )
+
   return panel
 }
 
@@ -116,6 +117,7 @@ function createContent(panel: HTMLElement) {
         pricesOpen,
       ])
       if (signature === next) return
+
       signature = next
       draw(state, mithril, revision !== undefined)
     },
@@ -140,19 +142,24 @@ function bindPanel(
       '[data-mithril-terrain]',
     )
     if (!select || select.disabled) return
+
     content.selectTerrain(select)
     redraw()
   })
   panel.addEventListener('click', (event) => {
     if (closestTarget(event, '[data-mithril-close]')) {
       close()
+
       return
     }
+
     if (closestTarget(event, '[data-mithril-prices]')) {
       content.togglePrices()
       redraw()
+
       return
     }
+
     const buy = closestTarget<HTMLButtonElement>(event, '[data-mithril-buy]')
     if (buy && !buy.disabled && !isPending()) purchase(buy)
   })
@@ -180,6 +187,7 @@ export function createMithrilEnhancements({ root, command }: MithrilOptions) {
 
   function render() {
     if (!open || !state.mithril) return
+
     mount.show()
     content.render(state, state.mithril, pending?.revision)
   }
@@ -203,8 +211,10 @@ export function createMithrilEnhancements({ root, command }: MithrilOptions) {
 
   function settlePurchase({ mithril }: MithrilState) {
     if (!pending || mithril?.revision === pending.revision) return false
+
     const { kind, revision } = pending
     pending = null
+
     return kind === exploreKind && Number(mithril?.revision) > revision
   }
 
@@ -221,8 +231,11 @@ export function createMithrilEnhancements({ root, command }: MithrilOptions) {
     root.dataset['mithrilOpen'] = 'true'
     heroOrders.showMithrilPanel(command, true)
   })
+
   const isPending = () => !!pending
+
   bindPanel(panel, content, { close, isPending, purchase, redraw })
+
   return {
     update(next: MithrilState) {
       state = next

@@ -41,6 +41,7 @@ const comparedEdges: readonly ('left' | 'top' | 'width' | 'height')[] = [
 
 function viewportKey(view: Window): string {
   const visual = view.visualViewport
+
   return [
     view.innerWidth,
     view.innerHeight,
@@ -55,13 +56,16 @@ function viewportKey(view: Window): string {
 function refresh(view: Window, state: ViewportState): void {
   const next = viewportKey(view)
   if (next === state.key) return
+
   state.key = next
   state.value++
 }
 
 function watchViewport(view: Window): ViewportState {
   const state = { key: viewportKey(view), value: 0 }
+
   const changed = () => refresh(view, state)
+
   viewports.set(view, state)
   view.addEventListener('resize', changed)
   view.addEventListener('orientationchange', () => {
@@ -70,18 +74,22 @@ function watchViewport(view: Window): ViewportState {
   })
   view.visualViewport?.addEventListener('resize', changed)
   view.visualViewport?.addEventListener('scroll', changed)
+
   return state
 }
 
 function revision(view: Window | null | undefined): number {
   if (!view) return 0
+
   const state = viewports.get(view) ?? watchViewport(view)
   refresh(view, state)
+
   return state.value
 }
 
 export function touchGeometry(element: TouchTarget): TouchGeometry {
   const bounds = element.getBoundingClientRect()
+
   return {
     left: bounds.left,
     top: bounds.top,
@@ -96,7 +104,9 @@ export function sameTouchGeometry(
   before: TouchGeometry | null | undefined,
 ): boolean {
   if (!before) return false
+
   const now = touchGeometry(element)
+
   return (
     now.revision === before.revision &&
     comparedEdges.every((edge) => Math.abs(now[edge] - before[edge]) < 1)
@@ -109,6 +119,7 @@ export function localPointer(
 ): { x: number; y: number } | null {
   const bounds = element.getBoundingClientRect()
   if (!bounds.width || !bounds.height) return null
+
   return {
     x: (event.clientX - bounds.left) * (element.clientWidth / bounds.width),
     y: (event.clientY - bounds.top) * (element.clientHeight / bounds.height),

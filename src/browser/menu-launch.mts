@@ -33,6 +33,7 @@ const destinations = new Map<unknown, string>([
   [orderCodes.openSavedGames, 'load'],
   [orderCodes.openCampaigns, 'campaign'],
 ])
+
 const isLaunchAction = (action: unknown): action is LaunchAction =>
   destinations.has(action)
 
@@ -42,16 +43,21 @@ export function createMenuLaunch({
   timeout = 25000,
 }: MenuLaunchOptions = {}): MenuLaunch {
   let pending: PendingLaunch | null = null
+
   const clear = (): void => {
     pending = null
     onChange(null)
   }
+
   return {
     begin(action, mode) {
       if (!isLaunchAction(action) || mode !== 'menu') return true
+
       if (pending) return false
+
       pending = { action, at: clock(), failed: false }
       onChange(pending)
+
       return true
     },
     observe(state) {
@@ -65,7 +71,9 @@ export function createMenuLaunch({
         }
         onChange(pending)
       }
+
       if (!pending) return
+
       if (
         (state.mode === destinations.get(pending.action) && state.lobbyReady) ||
         (pending.action === orderCodes.openCampaigns &&
@@ -93,11 +101,13 @@ export function restartLaunchURL(href: string, action: number): string {
   const url = new URL(href)
   for (const key of ['new-game', 'choose-save', 'new-campaign', 'custom-game'])
     url.searchParams.delete(key)
+
   const newGame =
     action === orderCodes.openCampaigns ? 'new-campaign' : 'new-game'
   url.searchParams.set(
     action === orderCodes.openSavedGames ? 'choose-save' : newGame,
     '1',
   )
+
   return url.href
 }

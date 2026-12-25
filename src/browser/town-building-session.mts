@@ -51,6 +51,7 @@ const createView = (): ConstructionView => ({
 
 function createProjects(view: ConstructionView) {
   const projects = new Map<number | undefined, BuildingProject>()
+
   return {
     clear: () => projects.clear(),
     recall: (state: ConstructionState) =>
@@ -59,6 +60,7 @@ function createProjects(view: ConstructionView) {
       view.project = project
       const { armyTownId } = state
       if (view.unlockRoute || !Number.isInteger(armyTownId)) return
+
       if (project) projects.set(armyTownId, project)
       else projects.delete(armyTownId)
     },
@@ -84,16 +86,20 @@ export function clearConstruction({ confirmation, view }: Session) {
 function completeConstruction(session: Session, state: ConstructionState) {
   const { options, view, projects } = session
   if (view.construction === undefined) return
+
   const completed = findBuilding(state, view.construction)
   if (!completed?.built) return
+
   clearConstruction(session)
   if (view.project) {
     const goal = view.project.id
     view.selected = goal
     if (!view.unlockRoute && completed.id === goal)
       projects.remember(state, null)
+
     options.body.scrollTop = 0
   }
+
   options.notify(`Bâtiment construit · ${plainGameText(completed.name)}`)
 }
 
@@ -109,6 +115,7 @@ function renderInPlace({ panel }: Session, state: ConstructionState) {
   panel.render(state)
   panel.restoreScroll(positions)
   if (!attribute) return
+
   const controls = panel.controls(`[${attribute}]`)
   focus(controls.find((node) => node.getAttribute(attribute) === value))
 }
@@ -120,6 +127,7 @@ export function update(session: Session, state: ConstructionState) {
   const wide = isWide(session.options.body)
   const next = JSON.stringify([turn, buildings, construction, wide])
   if (next === session.signature) return
+
   session.signature = next
   renderInPlace(session, state)
 }
@@ -146,12 +154,17 @@ export function goBack(session: Session) {
   const { body, getState } = options
   const { selected, project } = view
   if (selected === null) return false
+
   if (project && selected !== project.id) {
     select(session, getState(), project.id)
+
     return true
   }
+
   if (view.unlockRoute) return false
+
   if (project) projects.remember(getState(), null)
+
   view.selected = null
   panel.render(getState())
   body.scrollTop = listScroll
@@ -159,6 +172,7 @@ export function goBack(session: Session) {
   const tile = body.querySelector(`[data-building-id="${selected}"]`)
   const grail = '[data-building-grail]'
   focus(tile?.getClientRects().length ? tile : body.querySelector(grail))
+
   return true
 }
 
@@ -194,6 +208,7 @@ function createCommands(
     showBuilding(state, buildingId) {
       view.selected = buildingId ?? null
       if (view.selected === null) return
+
       const session = getSession()
       session.listScroll = listOf(options.body).scrollTop
       showFromTop(session, state, '.building-detail h3')
@@ -226,12 +241,14 @@ export function createSession(options: TownBuildingMenuOptions): Session {
     signature: undefined,
     listScroll: 0,
   }
+
   return session
 }
 
 function recallProject({ view, projects }: Session, state: ConstructionState) {
   view.project = projects.recall(state)
   if (!view.project) return
+
   const goal = findBuilding(state, view.project.id)
   if (!goal || goal.built) projects.remember(state, null)
 }
@@ -244,9 +261,11 @@ export function show(
   const { options, view } = session
   const target = route && findBuilding(state, route.id)
   if (route && !target) return
+
   view.unlockRoute = route
   if (target) view.project = projectFor(state, target)
   else recallProject(session, state)
+
   view.tab = 'unbuilt'
   view.filter = ''
   view.selected = view.project?.id ?? null

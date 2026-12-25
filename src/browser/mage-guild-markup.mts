@@ -46,6 +46,7 @@ export function guildHeader(
   const viewLabel = classic
     ? text('Vue mobile', 'Mobile view')
     : text('Vue classique', 'Classic view')
+
   return `<header>${illustration ? `<img class="mage-guild-title-art" src="${escapeText(illustration)}" alt="">` : ''}<h2>${text('Tour de magie', 'Mage Guild')}</h2><button type="button" data-guild-view>${viewLabel}</button>
       <button type="button" data-guild-close aria-label="${text('Fermer', 'Close')}">✕</button></header>`
 }
@@ -59,8 +60,10 @@ export function guildShell(
   const levelLabel = text('Niveau', 'Level')
   const options = Array.from({ length: count }, (_shelf, index) => {
     const number = index + 1
+
     return `<option value="${number}" ${number === level ? 'selected' : ''}>${levelLabel} ${number}</option>`
   })
+
   return `${header}
         <div class="mage-guild-level-field" translate="no"><select data-guild-level-select aria-label="${text('Niveau de magie', 'Spell level')}">${options.join('')}</select></div>
         <div class="mage-guild-library"><section class="mage-guild-shelf"></section></div>`
@@ -69,6 +72,7 @@ export function guildShell(
 function emptyShelfText(guild: GuildState, level: number, text: Translator) {
   if (level <= guildLevels(guild).built)
     return text('Aucun sort à ce niveau.', 'No spells at this level.')
+
   return level <= Number(guild.levels)
     ? text(
         'Construis ce niveau de la guilde pour découvrir ses sorts.',
@@ -94,6 +98,7 @@ function detailMarkup(
       ? `<button type="button" data-guild-inspect="${selected.id}">
                   ${canResearch ? text('Rechercher', 'Research') : text('Voir le sort', 'View spell')}</button>`
       : ''
+
   return `<div class="mage-guild-detail" aria-live="polite"><h4>${escapeText(selected.name)}</h4>
                 ${selected.description ? `<p>${escapeText(selected.description)}</p>` : ''}
                 ${action}
@@ -110,12 +115,14 @@ export function guildShelf(
     return `
           <div class="mage-guild-empty"><button type="button" data-guild-all>${text('Tous les sorts', 'All spells')}</button></div>
 `
+
   const spells = (guild.spells || []).filter((spell) => spell.level === level)
   const selected = spells.find((spell) => spell.id === selectedId) || spells[0]
   if (!selected)
     return `
           <p class="mage-guild-empty">${emptyShelfText(guild, level, text)}</p>
 `
+
   return `
           <div class="mage-guild-archive">
               <div class="mage-guild-spells">

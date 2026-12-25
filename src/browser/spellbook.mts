@@ -32,8 +32,10 @@ function replaceBrokenIcon(image: Element, spell: BookSpell | undefined) {
   const original = document.querySelector<HTMLCanvasElement>('#canvas')
   if (!original || !isFiniteNumber(spell?.x) || !isFiniteNumber(spell.y)) {
     image.remove()
+
     return
   }
+
   const canvas = document.createElement('canvas')
   canvas.width = 65
   canvas.height = 64
@@ -61,12 +63,17 @@ function navigate(
   if (spellContext !== undefined) {
     model.selected = null
     spellbookOrders.chooseContext(command, Number(spellContext))
+
     return
   }
+
   if (school !== undefined || page !== undefined) leaveCategory(model)
+
   if (school !== undefined)
     spellbookOrders.chooseSchool(command, Number(school))
+
   if (page !== undefined) spellbookOrders.turnPage(command, Number(page))
+
   if (closeBook !== undefined) {
     model.pending = null
     windowOrders.cancel(command)
@@ -76,6 +83,7 @@ function navigate(
 function press(model: SpellbookModel, event: Event) {
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
+
   const { dataset } = button
   if (dataset.spell !== undefined) selectSpell(model, Number(dataset.spell))
   else if (dataset.castSpell !== undefined) {
@@ -102,6 +110,7 @@ function connect(model: SpellbookModel) {
       !target.matches('[data-school-select]')
     )
       return
+
     leaveCategory(model)
     spellbookOrders.chooseSchool(command, Number(target.value))
   })
@@ -114,6 +123,7 @@ function close(model: SpellbookModel) {
     renderMarkup(panel, '')
     panel.remove()
   }
+
   model.signature = ''
   model.reusing = null
   model.selected = null
@@ -150,9 +160,12 @@ export function createMobileSpellbook({ root, command }: SpellbookOptions) {
       settlePending(model, next, wasBook)
       if (next.mode !== 'spellbook') {
         close(model)
+
         return
       }
+
       if (!panel.isConnected) required(playArea, 'game area').append(panel)
+
       model.book = model.scrollBook.accept(next.spellbook || {}, heroOf(model))
       const key = JSON.stringify([
         model.book,
@@ -160,6 +173,7 @@ export function createMobileSpellbook({ root, command }: SpellbookOptions) {
         model.reusing,
       ])
       if (key === model.signature) return
+
       model.signature = key
       render(model)
       useScreenComponents(panel)

@@ -62,11 +62,13 @@ const buildingPresses = ({
     getState().buildings?.filter(
       (building) => building.built && names.has(nameOf(building)),
     ) ?? []
+
   const openLast = (names: ReadonlySet<string>) => () => {
     const building = builtAmong(names).at(-1)
     if (building) townOrders.openBuilding(send, building.id)
     else notify(notices.missing)
   }
+
   return {
     'town-blacksmith': () => {
       const [building] = builtAmong(new Set(['blacksmith']))
@@ -91,6 +93,7 @@ const buildingPresses = ({
 
 const recruitPresses = (options: TownPressOptions): PressTable => {
   const { getState, send, notify } = options
+
   return {
     'confirm-recruit-all': options.onRecruitAll,
     'weekly-recruits': () => {
@@ -100,6 +103,7 @@ const recruitPresses = (options: TownPressOptions): PressTable => {
     'confirm-recruit': () => {
       const { turn, recruitUnit, recruitMaximum } = getState()
       if (!turn) return
+
       const amount = options.getRecruitAmount()
       const refused =
         !Number.isInteger(amount) ||
@@ -107,8 +111,10 @@ const recruitPresses = (options: TownPressOptions): PressTable => {
         amount > Number(recruitMaximum)
       if (!recruitUnit || refused) {
         notify(`Choisis une quantité entre 1 et ${recruitMaximum}`)
+
         return
       }
+
       options.onRecruit({
         id: recruitUnit.id,
         name: recruitUnit.name,

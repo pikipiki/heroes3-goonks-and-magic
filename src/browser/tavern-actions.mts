@@ -27,6 +27,7 @@ function openExtra(
 ) {
   const area = tavern?.[extra]
   if (!area) return
+
   const point = {
     x: Math.floor(area.x + area.w / 2),
     y: Math.floor(area.y + area.h / 2),
@@ -41,6 +42,7 @@ export function pressTavern(
 ): void {
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
+
   const { tavernEquipment, tavernRecruit, tavernExtra } = button.dataset
   if (button.hasAttribute('data-tavern-close'))
     tavernOrders.close(orders.command)

@@ -118,6 +118,7 @@ function playerFieldMarkup(screen: GuildScreen, compare = false) {
   const label = compare
     ? text('Compare with', 'Comparer avec')
     : text('Kingdom to inspect', 'Royaume à consulter')
+
   return `<label class="guild-player-field"><select ${compare ? 'data-guild-compare' : 'data-guild-player'} aria-label="${label}" ${players.length ? '' : 'disabled'}>${nobody}${options.join('')}</select></label>`
 }
 
@@ -127,16 +128,20 @@ function rankingsMarkup(screen: GuildScreen) {
   const codes = kingdomCodes[screen.language]
   const headings = players.map((player) => {
     const name = gameMarkup(kingdomName(screen, player))
+
     return `<th scope="col" aria-label="${name}"><span class="kingdom-flag" data-color="${player.color}" aria-hidden="true"></span><abbr title="${name}">${codes[player.color] || '?'}</abbr></th>`
   })
   const unknown = `<span aria-label="${text('Unknown', 'Inconnu')}">?</span>`
   const rows = (screen.data.rows || []).map((row) => {
     const cells = players.map(({ color }) => {
       const rank = row.ranks?.[color]
+
       return `<td>${rank ? `<span class="guild-rank">${gameMarkup(rank)}</span>` : unknown}</td>`
     })
+
     return `<tr><th scope="row">${gameMarkup(rowName(screen, row))}</th>${cells.join('')}</tr>`
   })
+
   return `<section id="guild-rankings" class="guild-rankings" data-guild-section="rankings" role="tabpanel" aria-labelledby="guild-tab-rankings"><table aria-label="${text('Kingdom rankings', 'Classements des royaumes')}"><thead><tr><th scope="col">${text('Kingdoms', 'Royaumes')}</th>${headings.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></section>`
 }
 
@@ -148,6 +153,7 @@ function radarMarkup(screen: GuildScreen) {
     'Compare known kingdom rankings. Points farther from the centre indicate a better rank.',
     'Compare les classements connus des royaumes. Les points éloignés du centre indiquent un meilleur rang.',
   )
+
   return `<section id="guild-radar" class="guild-radar" data-guild-section="radar" role="tabpanel" aria-labelledby="guild-tab-radar"><div class="guild-radar-controls">${playerFieldMarkup(screen)}${playerFieldMarkup(screen, true)}</div><p class="guild-radar-explanation">${explanation}</p><p class="guild-radar-status" role="status"></p><p class="guild-radar-legend"></p><div id="guild-radar-summary" class="guild-radar-summary"></div></section>`
 }
 
@@ -186,6 +192,7 @@ export function guildMarkup(screen: GuildScreen): string {
   const dock = actionDockMarkup(
     `<p class="guild-help" translate="no">${text('? = unknown', '? = inconnu')}</p>`,
   )
+
   return `${header}${tabs}<div class="guild-workspace" translate="no"></div>${dock}`
 }
 
@@ -238,5 +245,6 @@ export function profileMarkup(
       'Caractéristiques du meilleur héros',
     ),
   })
+
   return `<article class="guild-profile-card"><h3>${text('Best hero', 'Meilleur héros')}</h3><div class="guild-profile-identity">${iconMarkup(player.heroPortrait, player.hero || '?')}<strong>${gameMarkup(player.hero || '?')}</strong></div></article><article class="guild-profile-card"><h3>${text('Strongest creature', 'Créature la plus puissante')}</h3><div class="guild-profile-identity">${portrait}<strong>${gameMarkup(player.creature || '?')}</strong></div><p class="guild-personality"><span>${text('Personality', 'Personnalité')}</span> ${gameMarkup(character)}</p></article>${stats}`
 }

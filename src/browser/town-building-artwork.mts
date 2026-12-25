@@ -43,6 +43,7 @@ const amountText = ({ key, value }: ResourceDescriptor) =>
 
 function createImages() {
   const images = new Map<string, PreparedImage>()
+
   function request(url: string): PreparedImage {
     const image = new Image()
     const entry = { ready: false }
@@ -51,20 +52,25 @@ function createImages() {
         entry.ready = image.naturalWidth > 0
         resolve()
       }
+
       image.onload = finish
       image.onerror = finish
       image.src = url
       if (image.complete) finish()
     })
+
     return Object.assign(entry, { done })
   }
+
   return {
     ready: (url: string) => images.get(url)?.ready,
     preload(url: string): PreparedImage {
       const known = images.get(url)
       if (known) return known
+
       const entry = request(url)
       images.set(url, entry)
+
       return entry
     },
   }
@@ -80,12 +86,14 @@ export function createBuildingArtwork(asset: TownAsset): BuildingArtwork {
     const key = `${state.townFaction}/${building.key}`
     const known = urls.get(key)
     if (known !== undefined) return known
+
     const base = findBuilding(state, building.baseId)
     const url =
       townBuildingCardImage(state, building, asset) ||
       (base && townBuildingCardImage(state, base, asset)) ||
       fallback
     urls.set(key, url)
+
     return url
   }
 
@@ -93,9 +101,11 @@ export function createBuildingArtwork(asset: TownAsset): BuildingArtwork {
     artURL,
     warm(state) {
       if (state.mode !== 'town' && state.mode !== 'fort') return []
+
       const { townFaction, buildings, resourceTypes } = state
       const next = `${townFaction || ''}:${buildings?.length || 0}:${resourceTypes?.length || 0}`
       if (next === signature) return entries
+
       signature = next
       const icons = resourceDescriptors([0, 0, 0, 0, 0, 0, 0], resourceTypes)
         .map(iconURL)
@@ -107,10 +117,12 @@ export function createBuildingArtwork(asset: TownAsset): BuildingArtwork {
           images.preload(artURL(state, building)),
         ),
       ]
+
       return entries
     },
     picture(state, building) {
       const shown = [artURL(state, building), fallback].find(images.ready)
+
       return shown
         ? `<img class="building-card-image" src="${escapeUI(shown)}" alt="">`
         : '<span class="building-card-image"></span>'
@@ -122,10 +134,12 @@ export function createBuildingArtwork(asset: TownAsset): BuildingArtwork {
           const url = iconURL(resource)
           const name = escapeUI(resource.name)
           const value = amountText(resource)
+
           return images.ready(url)
             ? `<span role="img" aria-label="${value} ${name}" title="${name}"><img src="${escapeUI(url)}" alt="">${value}</span>`
             : `<span>${value} ${name}</span>`
         })
+
       return rows.length
         ? `<span class="building-cost">${rows.join('')}</span>`
         : ''

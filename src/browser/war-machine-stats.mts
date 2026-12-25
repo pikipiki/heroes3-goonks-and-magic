@@ -55,6 +55,7 @@ export function warMachineStatsMarkup(
       const value = next
         ? `${before} → ${number.format(Number(next[key]))}${suffix}`
         : before
+
       return { name, value }
     })
   const levels = isFrench
@@ -63,6 +64,7 @@ export function warMachineStatsMarkup(
   const statistics = isFrench
     ? 'Statistiques de la machine'
     : 'War machine stats'
+
   return statGridMarkup(stats, { label: next ? levels : statistics })
 }
 
@@ -90,6 +92,7 @@ function participationMarkup(
     : 'This setting applies to field battles.'
   const note = fieldOnly ? fieldNote : ''
   const attributes = `data-war-machine="${artifact}" data-war-machine-active="${active ? 0 : 1}" aria-label="${escapeUI(`${action} · ${name}`)}"`
+
   return `<div class="war-machine-card__service">
     <div class="war-machine-card__status">
       <p>${status}</p>
@@ -114,6 +117,7 @@ export function warMachinesMarkup(
       )
       .map(({ name, icon }): [string | undefined, unknown] => [name, icon]),
   )
+
   return machines
     .map((machine) => {
       const { name, level, stats, count } = machine
@@ -134,6 +138,7 @@ export function warMachinesMarkup(
       const quantity = Number.isInteger(count)
         ? `<p class="war-machine-card__quantity">${isFrench ? 'Quantité' : 'Quantity'} · ${count}</p>`
         : ''
+
       return `<section class="hero-specialty war-machine-card">
         <header class="war-machine-card__header">
           ${Number.isInteger(icon) ? `<canvas class="war-machine-card__image" width="64" height="64" data-artifact-icon="${icon}" aria-hidden="true"></canvas>` : ''}

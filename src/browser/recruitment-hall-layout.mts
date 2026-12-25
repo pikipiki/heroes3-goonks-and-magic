@@ -9,6 +9,7 @@ import { escapeUI } from './ui/primitives.mjs'
 
 export function restoreHallHeader(panel: Element, leave: () => void): void {
   if (!panel.querySelector('.hall-return-dock')) return
+
   const title = required(
     panel.querySelector('.creature-view-head h2'),
     'hall title',
@@ -50,5 +51,6 @@ export function removeHallLayout(layout: Element): void {
     canvas.width = 0
     canvas.height = 0
   }
+
   layout.remove()
 }

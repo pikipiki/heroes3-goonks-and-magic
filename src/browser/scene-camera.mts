@@ -36,6 +36,7 @@ export function mapZoom(
     ),
   )
   const scale = landscape ? Math.max(across, down) : portrait
+
   return (zoom * scale) / Math.min(across, down)
 }
 
@@ -45,9 +46,11 @@ export function followTarget(
   still: boolean,
 ): CameraPoint {
   if (!camera) return { ...target }
+
   const factor = still ? 1 : followSpeed
   camera.x += (target.x - camera.x) * factor
   camera.y += (target.y - camera.y) * factor
+
   return camera
 }
 
@@ -58,9 +61,11 @@ export function createDetailCamera(): (
   still: boolean,
 ) => FittedLayout {
   let shown = 1
+
   return ({ width, height }, focus, points, still) => {
     const next = fitBattleDetail(width, height, focus, points)
     shown += (next.scale - shown) * (still ? 1 : scaleSpeed)
+
     return fitBattleDetail(width, height, focus, points, shown)
   }
 }

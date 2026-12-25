@@ -44,6 +44,7 @@ const range = (values: readonly number[]) =>
 
 function spread(pointers: ReadonlyMap<number, ScenePoint>): number {
   const points = [...pointers.values()]
+
   return Math.hypot(
     range(points.map((point) => point.x)),
     range(points.map((point) => point.y)),
@@ -83,15 +84,19 @@ function press(session: TouchSession, event: PointerEvent) {
   const { scene } = options
   event.preventDefault()
   if (!options.acceptsTouch() || pointers.size >= fingers) return
+
   const point = contact(options, event)
   if (!point) return
+
   scene.setPointerCapture(event.pointerId)
   pointers.set(event.pointerId, point)
   if (pointers.size === fingers) {
     session.distance = spread(pointers)
     session.gesture = null
+
     return
   }
+
   session.gesture = {
     start: point,
     last: point,
@@ -104,8 +109,10 @@ function press(session: TouchSession, event: PointerEvent) {
 function pinch(session: TouchSession) {
   const { options, pointers, distance } = session
   if (!options.canPinch()) return
+
   const next = spread(pointers)
   if (distance > 0) options.onPinch(next, distance)
+
   session.distance = next
 }
 
@@ -117,7 +124,9 @@ function drag(
   const { start, last } = gesture
   if (Math.hypot(point.x - start.x, point.y - start.y) > slop)
     gesture.moved = true
+
   if (!canDrag()) return
+
   gesture.last = point
   if (gesture.moved) onDrag(point.x - last.x, point.y - last.y)
 }
@@ -125,11 +134,14 @@ function drag(
 function move(session: TouchSession, event: PointerEvent) {
   const { options, pointers, gesture } = session
   if (!pointers.has(event.pointerId)) return
+
   const point = contact(options, event)
   if (!point) {
     options.onLost()
+
     return
   }
+
   pointers.set(event.pointerId, point)
   if (pointers.size === fingers) pinch(session)
   else if (gesture && options.isPainted()) drag(options, gesture, point)
@@ -138,6 +150,7 @@ function move(session: TouchSession, event: PointerEvent) {
 function lift(session: TouchSession, event: PointerEvent) {
   const { options, pointers, gesture } = session
   if (!pointers.delete(event.pointerId)) return
+
   session.distance = 0
   const point =
     gesture &&
@@ -147,8 +160,10 @@ function lift(session: TouchSession, event: PointerEvent) {
       : null
   if (!gesture || !point) {
     options.onLost()
+
     return
   }
+
   session.gesture = null
   if (!gesture.moved) options.onTap(point, Date.now() - gesture.time > holdTime)
 }
@@ -172,10 +187,12 @@ export function connectSceneGestures(
   window.addEventListener('goonk-second-touch', () => {
     if (session.gesture) session.gesture.moved = true
   })
+
   return {
     release() {
       for (const finger of session.pointers.keys())
         releaseCapture(scene, finger)
+
       session.pointers.clear()
       stop(session)
     },

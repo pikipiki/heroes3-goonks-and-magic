@@ -35,8 +35,10 @@ function captionMarkup(
 ) {
   if (building.built) {
     const variants = building.variants?.length ?? 0
+
     return variants > 1 ? `<small>${variants} variantes</small>` : ''
   }
+
   return building.allowed
     ? artwork.cost(state, building)
     : `<small>${escapeUI(constructionReason(building))}</small>`
@@ -52,6 +54,7 @@ function tileMarkup(
     state.townFaction,
     getLanguage(),
   )
+
   return `<button type="button" class="building-tile" data-building-id="${building.id}">${artwork.picture(state, building)}
       <strong>${escapeUI(displayName(building))}</strong>
       <span class="building-summary">${escapeUI(summary)}</span>
@@ -65,7 +68,9 @@ function groupMarkup(
   buildings: readonly BuildingCard[],
 ) {
   if (!buildings.length) return ''
+
   const tiles = buildings.map((item) => tileMarkup(artwork, state, item))
+
   return `<section class="building-group"><h3>${count(label, buildings.length)}</h3>
       <div class="building-cards">${tiles.join('')}</div></section>`
 }
@@ -76,6 +81,7 @@ function tabsMarkup(tab: string, builtCount: number, total: number) {
     selected: tab === key,
     attributes: `id="building-tab-${key}" aria-controls="construction-building-list" data-building-tab="${key}"`,
   })
+
   return verticalTabsMarkup({
     className: 'building-tabs',
     label: uiText('Building status', 'État des bâtiments'),
@@ -94,10 +100,12 @@ function tabsMarkup(tab: string, builtCount: number, total: number) {
 function filterMarkup(filter: string) {
   const labelOf = (value: string) =>
     value ? uiText(categoryLabels[value], value) : uiText('All', 'Toutes')
+
   const options = ['', ...categories].map(
     (value) =>
       `<option value="${value}" ${value === filter ? 'selected' : ''}>${labelOf(value)}</option>`,
   )
+
   return `<label class="building-category-filter"><select data-building-category aria-label="${uiText('Building category', 'Catégorie de bâtiment')}">${options.join('')}</select></label>`
 }
 
@@ -107,6 +115,7 @@ function emptyMessage({ filter, tab }: ConstructionView) {
       'No buildings in this category.',
       'Aucun bâtiment dans cette catégorie.',
     )
+
   return tab === 'built'
     ? uiText('No buildings constructed yet.', 'Aucun bâtiment construit.')
     : uiText(
@@ -122,16 +131,20 @@ export function buildingListMarkup(
   buildings: readonly BuildingCard[],
 ): string {
   const { tab, filter, lockedOpen } = view
+
   const group = (label: string, items: readonly BuildingCard[]) =>
     groupMarkup(artwork, state, label, items)
+
   const visible = buildings.filter(
     (building) =>
       Boolean(building.built) === (tab === 'built') &&
       (!filter || category(building) === filter),
   )
   const builtCount = buildings.filter(({ built }) => built).length
+
   const isAvailable = ({ allowed }: BuildingCard) =>
     tab === 'unbuilt' && state.turn && allowed
+
   const available = visible.filter(isAvailable)
   const other = visible.filter((building) => !isAvailable(building))
   const grouped = categories
@@ -146,6 +159,7 @@ export function buildingListMarkup(
     available.length && other.length && !filter
       ? `<details class="building-locked" ${lockedOpen ? 'open' : ''}><summary>${count(uiText('To unlock', 'À débloquer'), other.length)}</summary>${grouped}</details>`
       : grouped
+
   return `<div class="building-controls">
       ${tabsMarkup(tab, builtCount, buildings.length)}
       ${filterMarkup(filter)}

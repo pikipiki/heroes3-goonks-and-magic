@@ -56,6 +56,7 @@ function describeResources(
     .map((resource) => {
       const grouped = groupGold && resource.key === 'gold'
       const quantity = grouped ? groupedGold(resource.value) : resource.value
+
       return `${quantity} ${translate(resource.name, language).toLowerCase()}`
     })
     .join(' + ')
@@ -63,6 +64,7 @@ function describeResources(
 
 function completeCost(unit?: RecruitableUnit | null) {
   const cost = unit?.cost
+
   return Array.isArray(cost) && cost.length >= minimumCostLength ? cost : null
 }
 
@@ -83,6 +85,7 @@ function offerDetails(offer: Offer, cost: readonly number[], compact: boolean) {
       (french ? 'Total : ' : 'Total: ') + (describe(total, compact) || free),
     )
   }
+
   return details
 }
 
@@ -92,7 +95,9 @@ function refusalReason(
   owned: readonly number[] | null | undefined,
 ) {
   if (!stock) return french ? 'Stock épuisé.' : 'Out of stock.'
+
   if (maximum) return null
+
   const missing = describe(
     cost.map((value, index) => Math.max(0, value - (owned?.[index] || 0))),
   )
@@ -100,6 +105,7 @@ function refusalReason(
     return french
       ? `Il manque ${missing} pour une unité.`
       : `Missing ${missing} for one unit.`
+
   return french
     ? 'Recrutement indisponible pour le moment.'
     : 'Recruitment unavailable at this time.'
@@ -115,6 +121,7 @@ export function recruitmentSummary(
   const cost = completeCost(unit)
   if (!cost)
     return french ? 'Chargement du recrutement…' : 'Loading recruitment…'
+
   const offer: Offer = {
     french,
     stock: Math.max(0, unit?.count || 0),
@@ -124,6 +131,7 @@ export function recruitmentSummary(
       describeResources(values, state.resourceTypes, language, groupGold),
   }
   const reason = refusalReason(offer, cost, state.resources)
+
   return [
     ...offerDetails(offer, cost, compact),
     ...(reason === null ? [] : [reason]),
@@ -150,6 +158,7 @@ function priceMarkup(
   const icon = address
     ? `<img src="${escapeHTML(address)}" alt="${name}" width="16" height="16">`
     : `<span>${name}</span>`
+
   return `<span class="creature-price" data-total-resource="${escapeHTML(resource.key)}">${icon}<span>${escapeHTML(quantity)}</span></span>`
 }
 
@@ -161,6 +170,7 @@ export function recruitmentSummaryMarkup(
   const cost = completeCost(state.recruitUnit)
   if (!cost)
     return escapeHTML(recruitmentSummary(state, language, { compact: true }))
+
   const amount = Math.max(0, state.recruitAmount || 0)
   const prices = payable(cost, state.resourceTypes, language)
     .map((resource) => priceMarkup(resource, amount, assets))
@@ -172,5 +182,6 @@ export function recruitmentSummaryMarkup(
   const refusal = reason
     ? `<span class="recruit-unavailable">${escapeHTML(reason)}</span>`
     : ''
+
   return `<span class="recruit-total-label">Total</span>${prices || free}${refusal}`
 }

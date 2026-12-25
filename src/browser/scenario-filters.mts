@@ -56,6 +56,7 @@ const elementIn = <Kind extends Element>(parent: Element, selector: string) =>
 function mountNativeRows(list: Element) {
   const owner = document.createComment('rows')
   list.after(owner)
+
   return {
     show(rows: readonly ScenarioEntry[], matches: readonly ScenarioEntry[]) {
       const visible = new Set(matches)
@@ -63,6 +64,7 @@ function mountNativeRows(list: Element) {
       for (const entry of rows) {
         const row = required(entry.row, 'scenario row')
         if (row === next) next = row.nextSibling
+
         if (!visible.has(entry)) detachUIPanel(row, owner)
         else if (row.parentNode !== list) list.insertBefore(row, next)
       }
@@ -75,6 +77,7 @@ function mountNativeRows(list: Element) {
 
 function createEmptyStatus(list: Element) {
   let status: HTMLElement | undefined
+
   return {
     remove() {
       status?.remove()
@@ -85,6 +88,7 @@ function createEmptyStatus(list: Element) {
         status = document.createElement('div')
         list.after(status)
       }
+
       if (status.textContent !== text)
         renderMarkup(status, `<p class="lobby-picker-empty">${text}</p>`)
     },
@@ -93,19 +97,23 @@ function createEmptyStatus(list: Element) {
 
 function createResetAction(nativeClick: boolean, onReset: () => void) {
   let button: HTMLButtonElement | null = null
+
   return {
     show(count: Element, label: string) {
       if (!button) {
         button = createUIElement('button')
         button.dataset.filterReset = ''
         if (nativeClick) button.dataset.nativeClick = ''
+
         button.addEventListener('click', onReset)
         required(count.parentElement, 'scenario status').append(button)
       }
+
       if (button.textContent !== label) button.textContent = label
     },
     remove() {
       if (!button) return
+
       button.removeEventListener('click', onReset)
       button.remove()
       button = null
@@ -122,6 +130,7 @@ function createRowView<Entry extends ScenarioEntry>(list: Element) {
   function showNativeRows(): ShowMatches<Entry> {
     const mounted = mountNativeRows(list)
     nativeRows = mounted
+
     return (matches) => mounted.show(rows, matches)
   }
 
@@ -146,6 +155,7 @@ function createRowView<Entry extends ScenarioEntry>(list: Element) {
         matches.every((entry, index) => entry === shown?.[index])
       )
         return
+
       shown = matches
       showRows?.(matches)
     },
@@ -186,6 +196,7 @@ function createStatusView(
       showEmpty(session)
       const { controls, translate } = session
       if (!controls) return
+
       if (showCount(controls, translate, count) || query)
         reset.show(controls.count, translate('Reset', 'Réinitialiser'))
       else reset.remove()
@@ -202,6 +213,7 @@ function matchingRows<Entry extends ScenarioEntry>(
     const humanCount = humansFor(map, fields)
     const match = name.includes(query) && fitsFields(map, fields, humanCount)
     if (match) showComposition?.(humanCount)
+
     return match
   })
 }
@@ -218,6 +230,7 @@ export function mountScenarioFilters<Entry extends ScenarioEntry>(
   const session: FilterSession = {
     translate: (english, french) => (frenchLanguage ? french : english),
   }
+
   const currentFields = () => session.controls?.fields ?? inactiveFields
 
   function apply() {
@@ -232,6 +245,7 @@ export function mountScenarioFilters<Entry extends ScenarioEntry>(
     search.value = ''
     for (const field of Object.values(session.controls?.fields ?? {}))
       field.value = ''
+
     apply()
   }
 
@@ -258,6 +272,7 @@ export function mountScenarioFilters<Entry extends ScenarioEntry>(
     matchingHumans: (map: ScenarioMap) => humansFor(map, currentFields()),
     get compositionFiltered() {
       const { humans, computers } = currentFields()
+
       return Boolean(humans.value || computers.value)
     },
     reset: resetFilters,
@@ -271,8 +286,10 @@ export function mountScenarioFilters<Entry extends ScenarioEntry>(
       view.replace(entries, show)
       if (!enabled) {
         closeControls()
+
         return
       }
+
       session.controls ??= createFilterPanel(search, apply)
       const maps = view.rows.map(({ map }) => map)
       fillFields(session.controls.fields, maps, session.translate)

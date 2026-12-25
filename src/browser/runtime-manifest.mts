@@ -29,6 +29,7 @@ export function assertRuntimeManifest(
 ): RuntimeEngine {
   const engine = isPresent(manifest) ? manifest.engine : undefined
   if (!isRuntimeEngine(engine)) fail()
+
   const [, digest] =
     engine.wasm.match(/^vcmiclient\.([a-f0-9]{16})\.wasm$/) ?? []
   if (
@@ -37,12 +38,15 @@ export function assertRuntimeManifest(
     typeof wasmURL !== 'string'
   )
     fail()
+
   let filename: string | undefined
   try {
     filename = new URL(wasmURL, baseURL).pathname.split('/').pop()
   } catch {
     fail()
   }
+
   if (filename !== engine.wasm) fail()
+
   return engine
 }

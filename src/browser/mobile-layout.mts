@@ -48,6 +48,7 @@ export function fitRegion(
   const height = Math.min(region.h, viewHeight / scale)
   const centerX = focus?.x ?? region.x + region.w / 2
   const centerY = focus?.y ?? region.y + region.h / 2
+
   return {
     x: Math.max(
       region.x,
@@ -77,6 +78,7 @@ export function scenePoint(
     viewY > layout.dy + layout.h * layout.scale
   )
     return null
+
   return {
     x: Math.round(layout.x + (viewX - layout.dx) / layout.scale),
     y: Math.round(layout.y + (viewY - layout.dy) / layout.scale),
@@ -95,6 +97,7 @@ export function affordable(
     if (cost > 0)
       max = Math.min(max, Math.floor((resources[index] || 0) / cost))
   })
+
   return Math.max(0, max)
 }
 
@@ -121,6 +124,7 @@ export function battleHex(point: LayoutPoint): LayoutPoint | undefined {
         distance = delta
       }
     }
+
   return best
 }
 
@@ -135,5 +139,6 @@ export function fitTown(
   const region = TOWN_REGION
   const base = Math.min(width / region.w, height / region.h)
   const cover = Math.max(width / region.w, height / region.h)
+
   return fitRegion(width, height, region, whole ? 1 : cover / base, focus)
 }

@@ -45,6 +45,7 @@ export function spellTargetCell(
   point: BattlePoint | null | undefined,
 ): BattleCell | null {
   if (!point) return null
+
   let nearest: BattleCell | null = null
   let distance = Infinity
   for (const cell of state.battleCells || []) {
@@ -54,6 +55,7 @@ export function spellTargetCell(
       distance = delta
     }
   }
+
   return nearest?.spellTarget === false ? null : nearest
 }
 
@@ -63,8 +65,11 @@ function actionReady(
 ): boolean {
   if (pending.action === orderCodes.setAutoCombat)
     return state.canAutoCombat === true
+
   if (!battleCapabilities(state).combatReady) return false
+
   if (pending.action === orderCodes.retreat) return state.canRetreat === true
+
   return pending.actor === undefined || state.activeStack === pending.actor
 }
 
@@ -87,9 +92,11 @@ export function createSpellTargetingRecovery({
       state.mode !== 'battle' || !!state.tacticsMode || state.round !== round,
     isObserved: isCancelled,
   })
+
   return {
     request(state, action = null, value = 0) {
       if (wait.pending || !canCancelSpell(state)) return false
+
       wait.begin({
         action,
         value,
@@ -98,15 +105,18 @@ export function createSpellTargetingRecovery({
       })
       battleOrders.stopAiming(command)
       onChange()
+
       return true
     },
     update(state) {
       const settled = wait.settle(state)
       if (!settled) return
+
       const { outcome, order } = settled
       onChange()
       if (outcome === 'expired')
         onError('Spell cancellation was not confirmed. Try Cancel spell again.')
+
       if (outcome === 'observed' && order.action !== null)
         command(order.action, order.value)
     },

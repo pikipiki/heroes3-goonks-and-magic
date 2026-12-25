@@ -42,6 +42,7 @@ export function createMobileTavern({
     panel.setAttribute('aria-labelledby', 'mobile-tavern-title')
     panel.addEventListener('click', handleAction)
     required(play, 'tavern screen').append(panel)
+
     return panel
   }
 
@@ -70,17 +71,22 @@ export function createMobileTavern({
       root.toggleAttribute('data-mobile-tavern', active)
       if (!active) {
         if (panel) unmountPanel(panel)
+
         return
       }
+
       const mounted = panel ?? mountPanel()
       const key = signatureOf(next)
       if (key === signature) return
+
       signature = key
       render(mounted)
     },
     paint(source) {
       if (!panel) return false
+
       for (const portrait of portraits) paintPortrait(portrait, source)
+
       return true
     },
   }

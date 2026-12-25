@@ -82,6 +82,7 @@ export function createTurnNotifications({
     async toggle() {
       if (!notification?.requestPermission || !api.supported || pending)
         return false
+
       pending = true
       try {
         enabled = api.enabled
@@ -90,6 +91,7 @@ export function createTurnNotifications({
         try {
           storage.setItem(preference, String(enabled))
         } catch {}
+
         return enabled
       } catch {
         return false
@@ -102,18 +104,22 @@ export function createTurnNotifications({
       const notify = turn && !hadTurn && hidden() && api.enabled
       hadTurn = turn
       if (!notify) return Promise.resolve(false)
+
       return (async () => {
         try {
           if (!serviceWorker) return false
+
           const registration = await serviceWorker.getRegistration()
           if (!registration?.active || !hadTurn || !api.enabled || !hidden())
             return false
+
           await registration.showNotification('Heroes Goonk', {
             body:
               language() === 'fr' ? 'C’est à toi de jouer.' : 'It’s your turn.',
             icon: new URL('../dosvcmi.png', import.meta.url).href,
             tag,
           })
+
           return true
         } catch {
           return false
@@ -121,5 +127,6 @@ export function createTurnNotifications({
       })()
     },
   }
+
   return api
 }

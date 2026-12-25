@@ -25,6 +25,7 @@ export function ruleMarkup(index: number) {
       attributes: `data-wog-option="${index}"`,
     })),
   })
+
   return `<legend id="wog-rule-title-${index}"></legend><p class="lobby-help"></p>${choices}`
 }
 

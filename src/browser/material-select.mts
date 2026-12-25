@@ -16,8 +16,11 @@ function labelFor(select: HTMLSelectElement) {
   const label = select.labels[0]?.cloneNode(true)
   if (!(label instanceof Element))
     return select.getAttribute('aria-label') || select.name
+
   for (const node of label.querySelectorAll(labelControls)) node.remove()
+
   const text = (label.textContent || '').trim()
+
   return select.getAttribute('aria-label') || text || select.name
 }
 
@@ -26,6 +29,7 @@ const isDisabled = (option: HTMLOptionElement) =>
 
 const directionOf = ({ dataset }: HTMLSelectElement) => {
   const { uiMenuDirection } = dataset
+
   return uiMenuDirection === 'up' || uiMenuDirection === 'down'
     ? uiMenuDirection
     : 'auto'
@@ -60,6 +64,7 @@ function createRecord(select: HTMLSelectElement): SelectRecord {
 
   function onChange(value: string) {
     if (select.value === value) return
+
     select.value = value
     sync()
     select.dispatchEvent(new Event('input', { bubbles: true }))
@@ -70,6 +75,7 @@ function createRecord(select: HTMLSelectElement): SelectRecord {
     const description = describe(select)
     const key = JSON.stringify(description)
     if (painted === key) return
+
     painted = key
     renderMaterialSelect(host, { ...description, select, onChange })
   }
@@ -82,6 +88,7 @@ function closeMenu({ host }: SelectRecord) {
     .querySelector('[role=combobox]')
     ?.getAttribute('aria-controls')
   if (!listId) return
+
   document
     .getElementById(listId)
     ?.dispatchEvent(
@@ -95,6 +102,7 @@ export function createMaterialSelects(root: Element) {
   function release(select: HTMLSelectElement, { host }: SelectRecord) {
     records.delete(select)
     if (select.isConnected) return
+
     disposeMaterialRoot(host)
     host.remove()
     sharedRecords.delete(select)
@@ -103,9 +111,11 @@ export function createMaterialSelects(root: Element) {
   function adopt(select: HTMLSelectElement) {
     const known = records.get(select) || sharedRecords.get(select)
     if (known) return known
+
     const record = createRecord(select)
     sharedRecords.set(select, record)
     select.addEventListener('change', record.sync)
+
     return record
   }
 
@@ -113,10 +123,12 @@ export function createMaterialSelects(root: Element) {
     update() {
       for (const [select, record] of records)
         if (!root.contains(select)) release(select, record)
+
       for (const select of root.querySelectorAll<HTMLSelectElement>(
         'select:not([multiple])',
       )) {
         if (select.size > 1) continue
+
         const record = adopt(select)
         records.set(select, record)
         record.sync()

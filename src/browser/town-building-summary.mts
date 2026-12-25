@@ -86,10 +86,14 @@ const namedEffects = new Map<string, Effect>([
 
 function effectOf(key: string, faction: string): Effect {
   if (key.startsWith('dwelling')) return 'creatures'
+
   if (key.startsWith('mageGuild')) return 'spells'
+
   if (key.startsWith('horde')) return 'growth'
+
   if (/^special\d+$/.test(key))
     return specials[faction]?.[Number(key.slice(7)) - 1] || 'generic'
+
   return namedEffects.get(key) ?? 'generic'
 }
 
@@ -103,5 +107,6 @@ export function buildingFunctionSummary(
       .split(':')
       .at(-1),
   )
+
   return effects[effectOf(key, faction ?? '')][language === 'fr' ? 1 : 0]
 }

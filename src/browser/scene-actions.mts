@@ -88,6 +88,7 @@ const mapActions: ScreenActions = ({ state, wording }) => {
     prefix: '⇄',
     primary: true,
   }
+
   return [
     {
       action: 'move',
@@ -127,6 +128,7 @@ const marketActions: ScreenActions = ({ wording }) => [
 
 const exchangeActions: ScreenActions = ({ classicExchange, wording }) => {
   if (!classicExchange) return none
+
   return [
     { action: 'exchange-mobile', label: wording('Vue mobile', 'Mobile view') },
     {
@@ -139,10 +141,12 @@ const exchangeActions: ScreenActions = ({ classicExchange, wording }) => {
 
 const dialogActions: ScreenActions = ({ state, classicDialog, wording }) => {
   if (canCloseTavern(state)) return none
+
   if (state.dialogKind === 'fort')
     return [
       { action: 'back', label: wording('Retour au château', 'Back to castle') },
     ]
+
   if (state.dialogKind === 'commander')
     return [
       { action: 'presentation-back', label: '↩ Back' },
@@ -150,6 +154,7 @@ const dialogActions: ScreenActions = ({ state, classicDialog, wording }) => {
         ? [{ action: 'commander-mobile', label: 'Mobile view' }]
         : []),
     ]
+
   if (state.dialogKind === 'commander-level-up')
     return [
       {
@@ -159,6 +164,7 @@ const dialogActions: ScreenActions = ({ state, classicDialog, wording }) => {
       },
       ...zoomActions,
     ]
+
   return acceptActions(wording)
 }
 
@@ -197,16 +203,22 @@ const screens = new Map<string, ScreenActions>([
 function screenActions(view: SceneActionsView): readonly SceneAction[] {
   const { state, onlineLobby, classicMarket, wording } = view
   if (state.dialogKind === 'battle-result' && state.battleResult) return none
+
   if (state.mode === 'map') return mapActions(view)
+
   if (onlineLobby.active || (state.mode === 'market' && !classicMarket))
     return none
+
   const actions = screens.get(state.mode)
+
   return actions ? actions(view) : acceptActions(wording)
 }
 
 function usesOwnControls({ state, classicDialog }: SceneActionsView): boolean {
   if (ownControls.has(state.mode)) return true
+
   if (ownDialogs.has(state.dialogKind ?? '')) return true
+
   return !!state.dialogPresentation && !classicDialog
 }
 
@@ -219,6 +231,7 @@ function sceneActions(view: SceneActionsView): readonly SceneAction[] {
   }
   const extra = online ? [mobileView] : none
   if (usesOwnControls(view)) return extra
+
   return [
     ...screenActions(view),
     ...(state.mode === 'town' ? townExitActions(state, wording) : none),
@@ -235,5 +248,6 @@ export function sceneActionsMarkup(
     view.state.mode === 'map' && buttons
       ? heroMovementSummary(view.state, language)
       : ''
+
   return roster + buttons
 }

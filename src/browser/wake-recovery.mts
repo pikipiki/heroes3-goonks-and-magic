@@ -24,27 +24,34 @@ export function connectWakeRecovery({
   onSettled,
 }: WakeRecoveryOptions): void {
   let settling = false
+
   const finish = () => {
     settling = false
   }
+
   const finishWhileTyping = () => {
     if (isTyping()) finish()
   }
+
   const undoScroll = () => {
     finishWhileTyping()
     if (settling) resetDocumentScroll(root)
   }
+
   const wake = () => {
     settling = !document.hidden
     onChange()
     if (document.hidden) return
+
     onReturn()
     resetDocumentScroll(root)
     onSettled()
   }
+
   document.addEventListener('scroll', undoScroll, passiveCapture)
   for (const action of ['pointerdown', 'keydown'])
     document.addEventListener(action, finish, passiveCapture)
+
   document.addEventListener('focusin', finishWhileTyping)
   window.addEventListener('focus', wake)
   window.addEventListener('pageshow', wake)

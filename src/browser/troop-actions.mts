@@ -104,6 +104,7 @@ export function troopActionCapabilities(
     deploy?.heroId === armyId &&
     deploy.troops.some((troop) => troop.slot === slot && troop.maximum > 0) &&
     deploy.targets.some((target) => target.available)
+
   return { army, unit, dismiss, leave }
 }
 
@@ -112,6 +113,7 @@ const confirmationMarkup = () =>
 
 function lastStackNote({ army, unit }: TroopView) {
   if (!army.needsLastStack || stackCount(army) !== 1) return ''
+
   const reason =
     unit.count > 1
       ? uiText(
@@ -122,11 +124,13 @@ function lastStackNote({ army, unit }: TroopView) {
           'The hero must keep their last creature.',
           'Le héros doit garder sa dernière créature.',
         )
+
   return `<p>${reason}</p>`
 }
 
 function leaveNote({ leave, inTown }: TroopView) {
   if (leave) return ''
+
   const reason = inTown
     ? uiText(
         'Close the town and open the hero army to leave troops on the map.',
@@ -136,6 +140,7 @@ function leaveNote({ leave, inTown }: TroopView) {
         'Leaving troops requires a hero on land, an eligible troop and an empty adjacent tile.',
         'Pour laisser une troupe : un héros à terre, une troupe autorisée et une case adjacente libre.',
       )
+
   return `<p>${reason}</p>`
 }
 
@@ -153,6 +158,7 @@ function footerMarkup({ confirming, pending, dismiss, message }: TroopView) {
   const back = confirming
     ? uiText('Cancel', 'Annuler')
     : uiText('Back', 'Retour')
+
   return `<footer><p role="status">${escapeUI(status)}</p>${confirm}<button data-troop-action="back" ${pending ? 'disabled' : ''}>${back}</button></footer>`
 }
 
@@ -162,6 +168,7 @@ function panelMarkup(view: TroopView) {
     title: uiText('Manage troop', 'Gérer la troupe'),
     titleId: 'troop-actions-title',
   })
+
   return `${header}<div class="progression-scroll">
    <article class="troop-action-unit"><div><h3>${escapeUI(unit.name)} × ${unit.count}</h3><p>${escapeUI(army.name)}</p></div></article>
    ${confirming ? confirmationMarkup() : choiceMarkup(view)}
@@ -177,6 +184,7 @@ function createTroopPanel(root: HTMLElement) {
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
   panel.setAttribute('aria-labelledby', 'troop-actions-title')
+
   return {
     element: panel,
     mount() {
@@ -193,6 +201,7 @@ function createTroopPanel(root: HTMLElement) {
     paint(view: TroopView, context: unknown) {
       const key = JSON.stringify([view, context, getLanguage()])
       if (key === signature) return
+
       signature = key
       root.setAttribute('data-troop-actions', '')
       renderMarkup(panel, panelMarkup(view))
@@ -209,6 +218,7 @@ function viewOf(
 ): TroopView {
   const { army, slot } = selection
   const current = troopActionCapabilities(state, army, slot)
+
   return {
     ...current,
     ...progress,
@@ -241,6 +251,7 @@ export function createTroopActions({
 
   function close() {
     if (!selection) return
+
     selection = null
     answer.stop()
     panel.unmount()
@@ -296,7 +307,9 @@ export function createTroopActions({
     show(army: number, slot: number) {
       const { unit } = troopActionCapabilities(state, army, slot)
       if (!unit) return
+
       if (!selection) panel.mount()
+
       const { id: unitId, count } = unit
       selection = { army, slot, id: unitId, count, mode: state.mode }
       progress = idle
@@ -307,6 +320,7 @@ export function createTroopActions({
     update(next: TroopActionState) {
       state = next
       if (!selection) return
+
       const { army, slot } = selection
       const { unit } = troopActionCapabilities(state, army, slot)
       if (isSelected(state, unit, selection)) render()

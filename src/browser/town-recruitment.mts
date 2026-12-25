@@ -52,6 +52,7 @@ function createPanel() {
   const grid = document.createElement('div')
   grid.className = 'native-fort-grid'
   panel.append(help, grid)
+
   return { panel, grid }
 }
 
@@ -61,6 +62,7 @@ function resizeCanvas(
   height: number,
 ) {
   if (canvas.width === width && canvas.height === height) return
+
   canvas.width = width
   canvas.height = height
 }
@@ -75,6 +77,7 @@ function paintCard({ area, canvas }: FortCard, source: HTMLCanvasElement) {
     !area.h
   )
     return
+
   const scaleX = source.width / 800
   const scaleY = source.height / 600
   const density = Math.min(scaleX, scaleY, devicePixelRatio || 1, 2)
@@ -110,6 +113,7 @@ export function createNativeFort({
   function recruit(index: number) {
     const latest = getState()
     if (!isNativeFort(latest) || !latest.turn) return
+
     const area = latest.fortAreas[index]
     if (area) pointer({ x: area.x + area.w / 2, y: area.y + area.h / 2 }, 1)
   }
@@ -129,13 +133,16 @@ export function createNativeFort({
       event.stopPropagation()
       recruit(index)
     })
+
     return { area, button, canvas }
   }
 
   function close() {
     delete root.dataset.nativeFort
     if (!cards.length) return
+
     for (const { canvas } of cards) resizeCanvas(canvas, 0, 0)
+
     grid.replaceChildren()
     cards = []
     signature = ''
@@ -147,20 +154,25 @@ export function createNativeFort({
       const state = getState()
       if (!isNativeFort(state)) {
         close()
+
         return hillFort.paint(source)
       }
+
       root.dataset.nativeFort = 'true'
       if (play && panel.parentElement !== play) play.append(panel)
+
       const key = JSON.stringify(state.fortAreas)
       if (key !== signature) {
         signature = key
         grid.replaceChildren()
         cards = state.fortAreas.map(createCard)
       }
+
       for (const card of cards) {
         card.button.disabled = !state.turn
         paintCard(card, source)
       }
+
       return true
     },
   }

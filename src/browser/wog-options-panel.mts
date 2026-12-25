@@ -43,9 +43,11 @@ function paintRule(
   disabled: boolean,
 ) {
   if (field.disabled !== disabled) field.disabled = disabled
+
   for (const input of field.querySelectorAll('input')) {
     const checked = Number(input.value) === chosen
     if (input.checked !== checked) input.checked = checked
+
     if (input.disabled !== disabled) input.disabled = disabled
   }
 }
@@ -70,6 +72,7 @@ function paintStatus(form: HTMLElement, { pending, error }: WogOptionsView) {
   const status = elementIn(form, '[role=status]')
   const message = error || statusText(pending !== null)
   if (status.textContent !== message) status.textContent = message
+
   const busy = String(pending !== null)
   if (form.getAttribute('aria-busy') !== busy)
     form.setAttribute('aria-busy', busy)
@@ -78,6 +81,7 @@ function paintStatus(form: HTMLElement, { pending, error }: WogOptionsView) {
 function createFields() {
   const fields: HTMLFieldSetElement[] = []
   let language: Language | null = null
+
   return {
     forget() {
       fields.length = 0
@@ -87,6 +91,7 @@ function createFields() {
         disposeMaterialRoot(field, false)
         field.remove()
       }
+
       const container = elementIn(form, '.wog-rules')
       for (let index = fields.length; index < length; index++) {
         const field = document.createElement('fieldset')
@@ -98,6 +103,7 @@ function createFields() {
     },
     translate(form: HTMLElement) {
       if (language === getLanguage()) return
+
       language = getLanguage()
       translateForm(form, fields)
     },
@@ -128,7 +134,9 @@ export function createWogOptionsPanel(
       fields.forget()
       mounted = undefined
     }
+
     if (preserveHost) return
+
     host?.remove()
     host = undefined
   }
@@ -136,6 +144,7 @@ export function createWogOptionsPanel(
   function mount(): MountedForm {
     const parent = elementIn(menu, '.lobby-extra-options')
     if (host?.parentElement !== parent) unmount(false)
+
     const form = createAccordion({
       parent,
       existingHost: host,
@@ -153,11 +162,13 @@ export function createWogOptionsPanel(
           'input[data-wog-option]',
         )
         if (!input || input.disabled) return
+
         const index = Number(input.dataset['wogOption'])
         choose({ index, value: Number(input.value) })
       },
       { signal: events.signal },
     )
+
     return { host, form, events, anchor: createScrollAnchor(form) }
   }
 
@@ -166,11 +177,13 @@ export function createWogOptionsPanel(
     beginAnchor: () => mounted?.anchor.begin(),
     paint(view: WogOptionsView) {
       if (!mounted?.form.isConnected) mounted = mount()
+
       const { form, anchor } = mounted
       fields.resize(form, Math.min(view.choices.length, wogRuleCount))
       const busy = String(view.pending !== null)
       const feedbackChanged = form.getAttribute('aria-busy') !== busy
       if (feedbackChanged) anchor.begin()
+
       fields.translate(form)
       fields.paint(view)
       syncMaterialFields(form)

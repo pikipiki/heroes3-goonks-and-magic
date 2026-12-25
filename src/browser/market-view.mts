@@ -29,6 +29,7 @@ const warmedIcons = new Map<string, HTMLImageElement>()
 
 export function warmIcon(url: string) {
   if (!url || warmedIcons.has(url)) return
+
   const image = new Image()
   warmedIcons.set(url, image)
   image.src = url
@@ -47,6 +48,7 @@ export function mountMarketView(panel: HTMLElement) {
   renderMarkup(panel, markup)
   useScreenComponents(panel)
   const sides = [...panel.querySelectorAll<HTMLElement>('[data-side]')]
+
   return {
     amount: elementIn<HTMLInputElement>(panel, 'input'),
     total: elementIn(panel, '.market-total'),
@@ -76,8 +78,10 @@ function createResourceButton(resource: ResourceDescriptor, selling: boolean) {
   const url = iconOf(resource)
   warmIcon(url)
   if (url) button.append(createImage(url, ''))
+
   button.append(createLabel('span', 'market-resource-name'))
   if (selling) button.append(createLabel('small', 'market-resource-amount'))
+
   return button
 }
 
@@ -85,14 +89,17 @@ function paintBankLink(panel: Element, available: boolean) {
   const existing = panel.querySelector<HTMLElement>('[data-market=loan-bank]')
   if (!available) {
     existing?.remove()
+
     return
   }
+
   const link = existing ?? createUIElement('button')
   if (!existing) {
     link.setAttribute('type', 'button')
     link.dataset['market'] = 'loan-bank'
     elementIn(panel, '.market-header').append(link)
   }
+
   link.textContent = marketBankTitle()
 }
 
@@ -120,6 +127,7 @@ function paintControls(view: MarketView, deal: MarketDeal) {
   amount.max = String(Math.max(1, deal.max))
   if (document.activeElement !== amount)
     amount.value = deal.max ? String(lots) : ''
+
   trade.disabled = !turn || blocked
   amount.disabled = blocked
   minus.disabled = blocked || lots <= 1
@@ -144,6 +152,7 @@ function paintResource(
   if (selling)
     elementIn(button, '.market-resource-amount').textContent =
       stockText(resource)
+
   elementIn(button, '.market-resource-name').textContent = name
   button.title = selling ? `${name} · ${resource.value}` : name
   button.setAttribute('aria-label', button.title)
@@ -167,6 +176,7 @@ function paintGrids(panel: Element, view: MarketView, deal: MarketDeal) {
       grid.replaceChildren(
         ...rows.map((resource) => createResourceButton(resource, selling)),
       )
+
     const buttons = grid.querySelectorAll<HTMLButtonElement>(
       ':scope > [data-resource-id]',
     )
@@ -193,8 +203,10 @@ export function paintMarketView(
   paintGrids(panel, view, deal)
   if (!status && quote && max) {
     paintMarketTotal(view, deal, quote)
+
     return
   }
+
   const advice = quote ? text.shortage : text.prompt
   view.totalKey = ''
   delete view.total.dataset['trade']

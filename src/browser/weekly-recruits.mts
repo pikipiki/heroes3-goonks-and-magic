@@ -74,6 +74,7 @@ function formMarkup(unit: RecruitForm, text: RecruitText) {
   const lock = unit.built
     ? ''
     : ` <span role="img" aria-label="${text.locked}">🔒</span>`
+
   return `<li class="${unit.built ? '' : 'weekly-locked'}"><span>${escapeUI(unit.name)}</span>${lock}</li>`
 }
 
@@ -81,11 +82,13 @@ function rowMarkup(row: RecruitRow, text: RecruitText) {
   const forms = row.forms || []
   const [first] = forms
   if (!first) return ''
+
   const names = forms.map((unit) => formMarkup(unit, text)).join('')
   const portal = row.summoned
     ? `<li class="weekly-locked">${text.portal}</li>`
     : ''
   const growth = Number.isInteger(row.growth) ? `+${row.growth}` : '—'
+
   return `<tr><th scope="row"><div class="weekly-creatures">${creaturePortrait(first)}<ul>${names}${portal}</ul></div></th><td>${row.count}</td><td class="weekly-incoming">${growth}</td></tr>`
 }
 
@@ -95,10 +98,12 @@ function townControlMarkup(
   text: RecruitText,
 ) {
   if (towns.length <= 1) return `<h3>${escapeUI(town.name)}</h3>`
+
   const options = towns.map(
     (item) =>
       `<option value="${item.id}" ${item.id === town.id ? 'selected' : ''}>${escapeUI(item.name)}</option>`,
   )
+
   return `<label class="weekly-town">${text.town} <select>${options.join('')}</select></label>`
 }
 
@@ -111,6 +116,7 @@ function rosterMarkup(
   const control = townControlMarkup(town, towns, text)
   const rows = (town.weeklyRecruits || []).map((row) => rowMarkup(row, text))
   const days = gameDate(state.day)?.untilNextWeek || 0
+
   return `<section class="weekly-roster ui-context-layout" data-ui-close-only><aside data-ui-rail-context data-ui-header-calendar data-days="${days}" data-compact-title>${control}</aside><div data-ui-main-panel>
    ${weekMarkup(state)}<table aria-label="${text.table}"><thead><tr><th scope="col">${text.creatures}</th><th scope="col">${text.stock}</th><th scope="col">${text.next}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
    <div data-ui-rail-notes><p class="weekly-note">${text.lockedNote}</p>
@@ -151,6 +157,7 @@ export function createWeeklyRecruits(body: Element) {
       update(state)
     })
     if (focused) selector?.focus({ preventScroll: true })
+
     body.scrollTop = scroll
   }
 
@@ -160,6 +167,7 @@ export function createWeeklyRecruits(body: Element) {
     townId = town?.id
     const next = signatureOf(state, towns, town)
     if (signature === next) return
+
     signature = next
     const text = getLanguage() === 'fr' ? french : english
     if (!state.weeklyRecruitsReady)

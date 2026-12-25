@@ -31,6 +31,7 @@ export function isMobileLayout(win: MobileWindow = window) {
   const mobileDevice =
     win.navigator?.userAgentData?.mobile ||
     /Android/i.test(win.navigator?.userAgent || '')
+
   return (win.goonkMobileActive ??=
     choice === '1' ||
     (choice !== '0' && (mobileDevice || win.matchMedia(narrowOrTouch).matches)))
@@ -53,6 +54,7 @@ export function configureMobileSource(
       ? isMobileLayout()
       : mobile
   if (!enabled || !canvas || configured.has(canvas)) return
+
   const getContext = canvas.getContext.bind(canvas)
   Object.assign(canvas, {
     getContext: (type: string, options?: object) =>
@@ -71,6 +73,7 @@ export function configureMobileSource(
     )
     canvas.addEventListener('webglcontextrestored', redrawEngine, false)
   }
+
   configured.add(canvas)
 }
 
@@ -80,6 +83,7 @@ export function createCanvasSizer({
   maxPixels = 2000000,
 }: SizerOptions = {}) {
   const sizes = new WeakMap<Surface, SurfaceSize>()
+
   return {
     fit(canvas: Surface, cssWidth: number, cssHeight: number, ratio = 1) {
       const density = Math.min(
@@ -96,15 +100,19 @@ export function createCanvasSizer({
         size = { width, height, since: now }
         sizes.set(canvas, size)
       }
+
       if (fresh || now - size.since >= settleMs) {
         if (canvas.width !== width) canvas.width = width
+
         if (canvas.height !== height) canvas.height = height
       }
+
       return { x: canvas.width / cssWidth, y: canvas.height / cssHeight }
     },
     release(canvas: Surface) {
       sizes.delete(canvas)
       if (canvas.width) canvas.width = 0
+
       if (canvas.height) canvas.height = 0
     },
   }

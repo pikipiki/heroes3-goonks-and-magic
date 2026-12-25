@@ -42,6 +42,7 @@ const createLobbyWait = (setting: 'selectedFaction' | 'difficulty') =>
   })
 
 export const createFactionWait = () => createLobbyWait('selectedFaction')
+
 export const createDifficultyWait = () => createLobbyWait('difficulty')
 
 interface MapState {
@@ -81,6 +82,7 @@ export function finishedBuilding(
   { town, id: wanted }: Construction,
 ) {
   if (mode !== 'town' || town !== armyTownId) return undefined
+
   return buildings?.find((building) => building.id === wanted && building.built)
 }
 

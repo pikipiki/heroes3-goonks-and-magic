@@ -48,6 +48,7 @@ if (typeof document !== 'undefined') {
 export function paintProgressionArtifacts(root: ParentNode): void {
   const { atlas, cells } = artifactPictures()
   if (!atlas || !cells) return
+
   for (const canvas of root.querySelectorAll<ArtifactCanvas>(
     '[data-progression-icon]',
   )) {
@@ -55,6 +56,7 @@ export function paintProgressionArtifacts(root: ParentNode): void {
     const cell = cells.get(artifact)
     const painted = canvas._atlas === atlas && canvas._id === artifact
     if (cell === undefined || painted) continue
+
     required(canvas.getContext('2d'), 'artifact canvas').drawImage(
       atlas,
       (cell % atlasColumns) * atlasCell,
@@ -121,6 +123,7 @@ function openChoices(
 
   function select(index: number) {
     if (!data.choices[index]?.selectable) return
+
     requested = selectedIndex(data) === index ? null : index
     progressionOrders.select(command, index, data.queryId)
     patch()
@@ -132,16 +135,19 @@ function openChoices(
       '[data-progression-family]',
     )
     if (!field) return
+
     family = Number(field.value)
     renderOffers(panel, data.choices, family)
     const index = data.choices.findIndex((choice) => choice.familyId === family)
     if (index >= 0) select(index)
+
     patch()
   }
 
   function press(event: Event) {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     const { progressionChoice } = button.dataset
     const selected = selectedIndex(data)
     if (progressionChoice !== undefined) select(Number(progressionChoice))
@@ -161,6 +167,7 @@ function openChoices(
     panel,
     changeLanguage() {
       if (!panel.isConnected || data.progression !== careerKind) return
+
       buildPanel(panel, data, family)
       patch()
     },
@@ -172,12 +179,15 @@ function openChoices(
         requested = null
         signature = ''
       }
+
       if (requested === selectedIndex(data)) requested = null
+
       const structure = structureOf(data)
       if (signature !== structure) {
         signature = structure
         buildPanel(panel, data, family)
       }
+
       patch()
     },
     close() {
@@ -192,6 +202,7 @@ function openChoices(
 export function createProgressionChoices(options: ProgressionOptions) {
   let session: ReturnType<typeof openChoices> | null = null
   window.addEventListener('goonk-language', () => session?.changeLanguage())
+
   return {
     update(next: DialogState) {
       const data = progressionOf(next)
@@ -199,14 +210,18 @@ export function createProgressionChoices(options: ProgressionOptions) {
       if (!data) {
         session?.close()
         session = null
+
         return false
       }
+
       session ??= openChoices(options, data)
       session.receive(data, `${next.windowToken}:${data.queryId}`)
+
       return true
     },
     paint() {
       if (session) paintProgressionArtifacts(session.panel)
+
       return session !== null
     },
   }

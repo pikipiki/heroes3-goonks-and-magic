@@ -58,8 +58,10 @@ function render(model: GuildModel) {
   if (classic) {
     renderMarkup(panel, header)
     viewport.mount(panel)
+
     return
   }
+
   const shellKey = JSON.stringify([
     french,
     count,
@@ -74,6 +76,7 @@ function render(model: GuildModel) {
     renderMarkup(panel, guildShell(header, count, level, text))
     panel.dataset.guildShell = shellKey
   }
+
   required(
     panel.querySelector<HTMLSelectElement>(levelSelector),
     'guild level selector',
@@ -107,18 +110,23 @@ function inspect({ guild, level, pointer }: GuildModel, spellId: number) {
 function handleClick(model: GuildModel, event: Event) {
   const button = closestTarget<HTMLButtonElement>(event, 'button')
   if (!button || button.disabled) return
+
   if (button.hasAttribute('data-guild-close'))
     windowOrders.cancel(model.command)
+
   if (button.hasAttribute('data-guild-view')) switchView(model)
+
   const { allSpells } = model.guild
   if (button.hasAttribute('data-guild-all') && allSpells)
     model.pointer(allSpells, 1)
+
   const { guildSpell, guildInspect } = button.dataset
   if (guildSpell !== undefined) {
     model.selectedId = Number(guildSpell)
     render(model)
     focusIn(model.panel, '[data-guild-spell][aria-pressed=true]')
   }
+
   if (guildInspect !== undefined) inspect(model, Number(guildInspect))
 }
 
@@ -133,6 +141,7 @@ function bindControls(model: GuildModel) {
       !target.matches(levelSelector)
     )
       return
+
     model.level = Number(target.value)
     model.selectedId = undefined
     render(model)
@@ -177,7 +186,9 @@ export function createMageGuild(options: MageGuildOptions) {
       panel.remove()
       signature = ''
     }
+
     if (mode === 'town') model.classic = false
+
     delete root.dataset.mageGuildView
   }
 
@@ -185,8 +196,10 @@ export function createMageGuild(options: MageGuildOptions) {
     update(state: MageGuildState) {
       if (state.mode !== 'mage-guild') {
         close(state.mode)
+
         return
       }
+
       root.dataset.mageGuildView = model.classic ? 'classic' : 'mobile'
       const next = required(state.mageGuild, 'mage guild state')
       if (
@@ -196,6 +209,7 @@ export function createMageGuild(options: MageGuildOptions) {
         model.level = 1
         model.selectedId = undefined
       }
+
       model.guild = next
       const key = JSON.stringify([next, getLanguage()])
       if (!panel.isConnected) {
@@ -203,12 +217,16 @@ export function createMageGuild(options: MageGuildOptions) {
         render(model)
         useScreenComponents(panel)
         signature = key
+
         return
       }
+
       if (key === signature) {
         if (model.classic) viewport.mount(panel)
+
         return
       }
+
       signature = key
       render(model)
     },

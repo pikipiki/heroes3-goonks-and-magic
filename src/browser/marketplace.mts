@@ -33,10 +33,12 @@ interface MarketOptions {
 }
 
 const answerLimit = 4000
+
 function createPanel() {
   const panel = document.createElement('section')
   panel.className = 'market-page'
   panel.setAttribute('aria-labelledby', 'market-title')
+
   return panel
 }
 
@@ -60,6 +62,7 @@ function createDisplay(
   let view: MarketView | null = null
   let bankOpen = false
   let bankKey = ''
+
   const mountedView = () => required(view, 'market view')
 
   function mount() {
@@ -84,6 +87,7 @@ function createDisplay(
   function paintBank(bank: LoanMarket) {
     const key = JSON.stringify([bank.loanBank, bank.turn, getLanguage()])
     if (key === bankKey) return
+
     bankKey = key
     renderLoanBank(panel, bank, rowsOf(market.state), command)
   }
@@ -102,19 +106,25 @@ function createDisplay(
       const open = state.mode === 'market'
       const mobile = open && !classic
       if (mobile && !panel.isConnected) mount()
+
       if (!mobile && panel.isConnected) unmount()
+
       if (open) root.dataset['marketView'] = classic ? 'classic' : 'mobile'
       else delete root.dataset['marketView']
     },
     render() {
       if (!panel.isConnected) return
+
       const { state } = market
       const { loanBank } = state
       if (bankOpen && loanBank) {
         paintBank({ ...state, loanBank })
+
         return
       }
+
       if (bankOpen) mount()
+
       paintMarketView(panel, mountedView(), dealOf(market))
     },
     anchor: (side: string | undefined) =>
@@ -145,6 +155,7 @@ function createExchange(
     clear,
     settle() {
       if (!draft.pending || !isSettled(market.state, draft.pending)) return
+
       clear()
       draft.status = 'success'
       draft.lots = 1
@@ -154,6 +165,7 @@ function createExchange(
       const { quote, max } = termsOf(state, draft)
       const { lots, pending } = draft
       if (!state.turn || pending || !quote || lots < 1 || lots > max) return
+
       const [give, receive, price, amount] = quote
       const anchor = display.anchor('give')
       draft.pending = expectedStock(state, quote, lots)
@@ -186,7 +198,9 @@ function chooseResource(
 
 function changeLots(action: string | undefined, { state, draft }: Market) {
   if (action === 'minus') draft.lots--
+
   if (action === 'plus') draft.lots++
+
   if (action === 'max') draft.lots = termsOf(state, draft).max
 }
 
@@ -210,7 +224,9 @@ export function createMarketplace(options: MarketOptions) {
       refresh()
     } else {
       if (action === 'loan-bank') display.openBank()
+
       if (action === 'loan-back') display.mount()
+
       changeLots(action, market)
       render()
     }
@@ -222,8 +238,10 @@ export function createMarketplace(options: MarketOptions) {
     const { max } = termsOf(market.state, draft)
     if (!Number.isInteger(typed) || typed < 1 || typed > max) {
       trade.disabled = true
+
       return
     }
+
     draft.lots = typed
     draft.status = ''
     render()
@@ -237,6 +255,7 @@ export function createMarketplace(options: MarketOptions) {
   panel.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
+
     if (button.dataset['resourceId'] === undefined)
       press(button.dataset['market'])
     else chooseResource(button, draft, display)
@@ -266,8 +285,10 @@ export function createMarketplace(options: MarketOptions) {
         Object.assign(draft, untouched)
         market.classic = false
       }
+
       display.show()
       if (next.mode !== 'market') return
+
       exchange.settle()
       if (repaint) render()
     },

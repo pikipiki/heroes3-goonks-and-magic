@@ -135,7 +135,9 @@ function listedOffers(
       listed.push(offer)
       continue
     }
+
     if (seenTowns.has(offer.id)) continue
+
     seenTowns.add(offer.id)
     const terrainChoices = offers.filter(
       (row) => row.kind === terrainKind && row.id === offer.id,
@@ -146,6 +148,7 @@ function listedOffers(
       ) || offer
     listed.push({ ...selected, terrainChoices })
   }
+
   return listed
 }
 
@@ -158,26 +161,32 @@ function effectMarkup(offer: ListedOffer, text: MithrilText) {
   const terrain =
     kind === terrainKind ? ` · ${text.terrains[choiceOf(offer)]}` : ''
   const upgrade = upgradeText(offer)
+
   return `<p>${escapeUI(effect)}${terrain}${upgrade ? ` · ${escapeUI(upgrade)}` : ''}</p>`
 }
 
 function incomeMarkup(offer: ListedOffer, text: MithrilText) {
   const { dailyIncome, incomePercent, resource } = offer
   if (dailyIncome === undefined) return ''
+
   const handicap =
     incomePercent !== undefined && incomePercent !== 100
       ? ` · ${text.handicap} (${incomePercent} %)`
       : ''
+
   return `<p>${dailyIncome} ${escapeUI(resource)} / ${text.day}${handicap}</p>`
 }
 
 function terrainMarkup(offer: ListedOffer, text: MithrilText, locked: boolean) {
   if (!offer.terrainChoices) return ''
+
   const options = offer.terrainChoices.map((row) => {
     const choice = choiceOf(row)
     const selected = choice === choiceOf(offer) ? 'selected' : ''
+
     return `<option value="${choice}" ${selected}>${escapeUI(text.terrains[choice])} · ${row.cost} Mithril</option>`
   })
+
   return `<label>${text.terrain}<select data-mithril-terrain="${offer.id}" ${locked ? 'disabled' : ''}>${options.join('')}</select></label>`
 }
 
@@ -188,7 +197,9 @@ function purchaseMarkup(
 ) {
   if (offer.active)
     return `<p>${offer.days ? `${offer.days} ${text.remaining}` : text.enhanced}</p>`
+
   const disabled = locked || !offer.available ? 'disabled' : ''
+
   return `<button data-mithril-buy="${offer.id}" data-mithril-choice="${choiceOf(offer)}" ${disabled}>${text.enhance} · ${offer.cost} Mithril</button>`
 }
 
@@ -214,6 +225,7 @@ export function renderMithrilOffers(
   const offers = listedOffers(data.offers || [], selectedTerrains)
   const amount = data.information ? '' : `<p>${data.amount ?? 0} Mithril</p>`
   const articles = offers.map((offer) => offerMarkup(offer, text, locked))
+
   return `${amount}<div class="mithril-offers">${articles.join('')}</div>${data.offers?.length ? '' : `<p>${text.none}</p>`}`
 }
 
@@ -222,6 +234,7 @@ export function mithrilInformationMarkup(
   pricesOpen: boolean,
 ) {
   if (!information) return ''
+
   const { help, prices, title, total } = information
   const priceList =
     pricesOpen && prices?.length
@@ -231,5 +244,6 @@ export function mithrilInformationMarkup(
   const toggle = prices?.length
     ? `<button data-mithril-prices aria-expanded="${Boolean(priceList)}"${attributes}>${escapeUI(title)}</button>`
     : ''
+
   return `<section class="mithril-information"><p>${escapeUI(total)}</p>${toggle}${priceList}</section>`
 }

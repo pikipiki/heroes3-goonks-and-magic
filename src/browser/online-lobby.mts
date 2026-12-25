@@ -47,7 +47,9 @@ function begin(
 function openScenarios({ session, view }: LobbyContext) {
   const { onlineHost, onlineLoading, onlineRoomLimit } = session.state
   if (session.page !== 'match' || !onlineHost) return
+
   if (onlineLoading || !onlineRoomLimit) return
+
   session.classicMode = false
   session.roomView = 'scenario'
   view.render()
@@ -67,8 +69,10 @@ function chooseScenario(context: LobbyContext, roomId: string | undefined) {
   if (index === session.state.onlineScenarioIndex) {
     session.roomView = ''
     view.render()
+
     return
   }
+
   session.pendingScenario = index
   begin(context, 'choose-scenario', orderCodes.chooseOnlineMap, index)
 }
@@ -155,6 +159,7 @@ function changeOption({ session, command }: LobbyContext, target: unknown) {
     target.matches('[data-online-faction]')
   )
     lobbyOrders.chooseTown(command, Number(target.value))
+
   if (
     target instanceof HTMLInputElement &&
     target.matches('[data-online-cheats]') &&
@@ -169,6 +174,7 @@ function listen(context: LobbyContext) {
   view.panel.addEventListener('click', (event) => {
     const target = closestTarget<HTMLButtonElement>(event, '[data-room-action]')
     if (!view.mounted || !target || target.disabled) return
+
     const { roomAction, roomId } = target.dataset
     roomActions.get(roomAction)?.(context, roomId)
   })
@@ -187,16 +193,20 @@ function listen(context: LobbyContext) {
 function chooseDefaultScenario({ session, command }: LobbyContext) {
   const { state } = session
   if (session.page !== 'match' || session.defaultScenario) return
+
   if (!state.onlineHost || state.onlineLoading || !state.onlineRoomLimit) return
+
   const visible = (state.onlineScenarios || []).filter(isVisibleScenario)
   const preferred = visible.find((map) => map.width === 36 && map.castleChoice)
   if (!preferred && state.mapsLoading) return
+
   session.defaultScenario = true
   const unusable =
     !state.onlineScenarioFits ||
     !isVisibleScenario({ name: state.selectedMap ?? '' })
   const chosen = preferred ?? (unusable ? visible[0] : undefined)
   if (!chosen || chosen.index === state.onlineScenarioIndex) return
+
   session.pendingScenario = chosen.index
   session.answerDeadline = Date.now() + answerLimit
   command(orderCodes.chooseOnlineMap, chosen.index)
@@ -235,6 +245,7 @@ export function createOnlineLobby(
         changePage(session, page)
         view.resetScroll()
       }
+
       const { pendingScenario } = session
       if (
         pendingScenario !== undefined &&
@@ -243,6 +254,7 @@ export function createOnlineLobby(
         forgetAnswer(session)
         session.roomView = ''
       }
+
       if (Date.now() >= session.answerDeadline) {
         notify(
           onlineUnconfirmedMessage(
@@ -252,6 +264,7 @@ export function createOnlineLobby(
         )
         forgetAnswer(session)
       }
+
       chooseDefaultScenario(context)
       view.render()
     },

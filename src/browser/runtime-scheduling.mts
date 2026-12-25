@@ -108,6 +108,7 @@ export function createSaveScheduler({
   let running = false
   let scheduled = false
   const pending = new Map<string, PendingSave>()
+
   async function flush() {
     scheduled = false
     running = true
@@ -124,11 +125,14 @@ export function createSaveScheduler({
       kick()
     }
   }
+
   function kick() {
     if (running || scheduled || !pending.size) return
+
     scheduled = true
     schedule(flush)
   }
+
   return (path: string) =>
     new Promise<void>((resolve, reject) => {
       const previous = pending.get(path)
@@ -158,6 +162,7 @@ const isSaveWorker = (
 
 function savesMount(files: Pick<SaveFiles, 'lookupPath'>) {
   const { mount } = files.lookupPath(saveRoot).node
+
   return mount?.opts?.root === saveRoot && !mount.opts.folder ? mount : null
 }
 
@@ -166,24 +171,31 @@ export async function persistSaveFiles(
   paths: readonly string[],
 ): Promise<unknown> {
   if (module.goonkTemporaryStorage) return undefined
+
   const { FS: files, OPFS: worker } = module
+
   const synchronize = () => storageCall((done) => files.syncfs(false, done))
+
   if (
     !isSaveWorker(worker) ||
     !paths.every((path) => autosavePaths.has(path.toLowerCase()))
   )
     return synchronize()
+
   const mount = savesMount(files)
   if (!mount) return synchronize()
+
   for (const path of paths) {
     const entry = await storageCall((done) => worker.loadLocalEntry(path, done))
     await storageCall((done) =>
       worker.storeRemoteEntry(mount, path, entry, done),
     )
   }
+
   await storageCall((done) =>
     worker.callWorker('flush', { root: saveRoot }, done),
   )
+
   return undefined
 }
 
@@ -196,13 +208,17 @@ export async function deleteSoloAutosave(
     .readdir(folder)
     .find((name) => name.toLowerCase() === soloAutosave)
   if (!file) return
+
   const path = `${folder}/${file}`
   if (module.goonkTemporaryStorage) {
     files.unlink(path)
+
     return
   }
+
   const mount = savesMount(files)
   if (!mount) throw new Error('Autosave storage is unavailable')
+
   await storageCall((done) => worker.removeRemoteEntry(mount, path, done))
   await storageCall((done) =>
     worker.callWorker('flush', { root: saveRoot }, done),
@@ -220,7 +236,9 @@ function readCloudKey() {
 async function copyToCloud(module: SaveModule, path: string) {
   const key = readCloudKey()
   if (module.goonkTemporaryStorage || !module.fsUpdate) return
+
   if (typeof key !== 'string' || key.length !== cloudKeyLength) return
+
   const bytes = module.FS.readFile(path)
   const encoded = new TextEncoder().encode(`${path}\0`)
   const name = module._malloc(encoded.length)
@@ -271,8 +289,10 @@ export function installRuntimeScheduling(module: SaveModule): void {
   let cancelToast: (() => void) | undefined
   module.persistLocalSave = (path) => {
     const toast = document.querySelector('#save-toast')
+
     const describe = (text: string) =>
       toast?.querySelector('.save-toast__subtitle')?.replaceChildren(text)
+
     let failed = false
     cancelToast?.()
     const limit = startWait(toastDuration)
@@ -282,9 +302,11 @@ export function installRuntimeScheduling(module: SaveModule): void {
     describe('Enregistrement sur cet appareil…')
     if (module.goonkTemporaryStorage)
       describe('Sauvegarde temporaire dans cet onglet…')
+
     return persist(path)
       .then(() => {
         announceSave({ path, ok: true })
+
         return copyToCloud(module, path)
       })
       .catch((error: unknown) => {

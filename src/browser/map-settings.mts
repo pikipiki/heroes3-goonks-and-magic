@@ -30,6 +30,7 @@ function isMapSpeed(input: unknown): input is number {
 
 function requireSender(send: SendSettings | undefined): SendSettings {
   if (!send) throw new TypeError('send is not a function')
+
   return send
 }
 
@@ -40,7 +41,9 @@ export function parseMapSettings(value: unknown): MapSettings | null {
     if (!isRecord(parsed)) {
       return null
     }
+
     const { moveTime, hideEnemyMoves } = parsed
+
     return isMapSpeed(moveTime) && typeof hideEnemyMoves === 'boolean'
       ? { moveTime, hideEnemyMoves }
       : null
@@ -58,14 +61,17 @@ export function createMapSettings({
 } = {}) {
   const store = (): Pick<Storage, 'getItem' | 'setItem'> =>
     storage || globalThis.localStorage
+
   let saved: MapSettings | null = null
   try {
     const raw: string | null | undefined = store()?.getItem(MAP_SETTINGS_KEY)
     saved = parseMapSettings(raw)
   } catch {}
+
   let value: MapSettings = saved || { moveTime: 150, hideEnemyMoves: false }
   let pending: MapSettings | null = null
   let ready = false
+
   return {
     get current() {
       return { ...value, ready, pending: !!pending }
@@ -74,6 +80,7 @@ export function createMapSettings({
       if (!isRecord(native)) {
         return
       }
+
       const { moveTime: nativeMoveTime, enemyMoveTime: nativeEnemyMoveTime } =
         native
       if (
@@ -81,6 +88,7 @@ export function createMapSettings({
         !isFiniteNumber(nativeEnemyMoveTime)
       )
         return
+
       const actual: MapSettings = {
         moveTime: MAP_SPEEDS.some((speed) => speed.value === nativeMoveTime)
           ? nativeMoveTime
@@ -95,8 +103,10 @@ export function createMapSettings({
         } else {
           value = actual
         }
+
         return
       }
+
       if (pending) {
         if (
           nativeMoveTime === pending.moveTime &&
@@ -114,6 +124,7 @@ export function createMapSettings({
       if (!ready || !next) {
         return false
       }
+
       value = next
       pending = { ...next }
       let persisted = true
@@ -122,7 +133,9 @@ export function createMapSettings({
       } catch {
         persisted = false
       }
+
       requireSender(send)(next)
+
       return persisted
     },
   }

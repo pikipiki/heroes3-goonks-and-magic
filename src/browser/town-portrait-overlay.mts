@@ -44,6 +44,7 @@ function placeButton(
   const label = required(button.querySelector('span'), 'town building name')
   const caption = (building.labelLines || [name]).join('\n')
   if (label.textContent !== caption) label.textContent = caption
+
   label.style.width = `${hit.w}px`
   label.style.height = `${building.labelHeight || 14}px`
   label.style.left = '0px'
@@ -70,6 +71,7 @@ function selectBuilding(
     !buildings?.some((record) => record.id === building.id && record.built)
   )
     return
+
   hover.building = building.id
   if (isEighthDwelling.test(building.key))
     townOrders.openDwelling(command, eighthDwelling)
@@ -91,12 +93,15 @@ function createButton(
   label.className = 'town-building-name'
   label.translate = false
   button.append(label)
+
   const enter = () => {
     hover.building = building.id
   }
+
   const leave = () => {
     hover.building = null
   }
+
   button.addEventListener('pointerenter', enter, { signal })
   button.addEventListener('pointerleave', leave, { signal })
   button.addEventListener('focus', enter, { signal })
@@ -109,6 +114,7 @@ function createButton(
     },
     { signal },
   )
+
   return { button, listeners }
 }
 
@@ -120,6 +126,7 @@ function removeMissing(
   const active = new Set(buildings.map((building) => building.id))
   for (const [buildingId, { button, listeners }] of buttons) {
     if (active.has(buildingId)) continue
+
     listeners.abort()
     button.remove()
     buttons.delete(buildingId)
@@ -132,6 +139,7 @@ function attachOverlay(root: HTMLElement) {
   overlay.className = 'town-portrait-buildings'
   overlay.setAttribute('aria-label', 'Bâtiments de la ville')
   required(root.querySelector('.mobile-play'), 'game area').append(overlay)
+
   return overlay
 }
 
@@ -144,6 +152,7 @@ export function createTownOverlay(options: OverlayOptions) {
 
   function clear() {
     for (const { listeners } of buttons.values()) listeners.abort()
+
     buttons.clear()
     overlay?.replaceChildren()
     hover.building = null
@@ -157,6 +166,7 @@ export function createTownOverlay(options: OverlayOptions) {
     },
     release() {
       if (!overlay) return
+
       clear()
       overlay.remove()
       overlay = undefined
@@ -174,6 +184,7 @@ export function createTownOverlay(options: OverlayOptions) {
       faction: string,
     ) {
       if (signature === key) return
+
       signature = key
       removeMissing(buttons, buildings, hover)
       for (const building of buildings) {
@@ -183,6 +194,7 @@ export function createTownOverlay(options: OverlayOptions) {
           buttons.set(building.id, record)
           overlay?.append(record.button)
         }
+
         placeButton(record.button, building, faction)
       }
     },

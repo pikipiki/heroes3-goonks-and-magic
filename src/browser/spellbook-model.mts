@@ -48,6 +48,7 @@ export const findSpell = (
 export function choose(model: SpellbookModel, spell: BookSpell) {
   const { book, command, scrollBook } = model
   if (model.pending || book.readOnly) return
+
   const page = spell.nativePage ?? book.page
   model.pending = {
     ...spell,
@@ -80,6 +81,7 @@ export function render(model: SpellbookModel) {
   const spells = book.spells || []
   if (!findSpell(model, model.selected))
     model.selected = (spells.find((spell) => spell.enabled) || spells[0])?.id
+
   panel.dataset.hasReuse = String(!book.readOnly && !!previous)
   renderMarkup(
     panel,
@@ -102,15 +104,19 @@ export function leaveCategory(model: SpellbookModel) {
 export function advanceReuse(model: SpellbookModel) {
   const { book, command, reusing } = model
   if (!reusing) return
+
   const position = JSON.stringify(book)
   if (position === model.navigation) return
+
   model.navigation = position
   const spell = findSpell(model, reusing.id)
   if (spell) {
     if (spell.enabled) choose(model, spell)
     else model.reusing = null
+
     return
   }
+
   const { school, combatSpells } = reusing
   if (
     book.inCombat === false &&
@@ -118,17 +124,23 @@ export function advanceReuse(model: SpellbookModel) {
     book.combatSpells !== combatSpells
   ) {
     spellbookOrders.chooseContext(command, combatSpells ? 1 : 0)
+
     return
   }
+
   if (book.school !== school) {
     spellbookOrders.chooseSchool(command, spellSchoolIndex(school))
+
     return
   }
+
   const page = Number(reusing.page)
   if (book.page !== reusing.page && page < Number(book.pages)) {
     spellbookOrders.turnPage(command, Number(book.page) < page ? 1 : -1)
+
     return
   }
+
   model.reusing = null
 }
 
@@ -136,6 +148,7 @@ export function selectSpell(model: SpellbookModel, spellId: number) {
   const { book, panel } = model
   const spell = findSpell(model, spellId)
   if (!spell) return
+
   model.selected = spell.id
   if (
     book.inCombat === true &&
@@ -144,8 +157,10 @@ export function selectSpell(model: SpellbookModel, spellId: number) {
     spell.enabled
   ) {
     choose(model, spell)
+
     return
   }
+
   model.signature = ''
   render(model)
   panel
@@ -157,6 +172,7 @@ export function reuseSpell(model: SpellbookModel) {
   const { book, used } = model
   const previous = used.get(heroOf(model))
   if (book.readOnly || !previous || lacksMana(book, previous)) return
+
   model.reusing = { ...previous }
   model.navigation = null
   model.signature = ''
@@ -170,6 +186,7 @@ export function settlePending(
 ) {
   const { pending, used } = model
   if (!pending) return
+
   const mana = next.spellbook?.mana ?? next.heroMana
   const sameHero = heroOf(model) === pending.hero
   if (
@@ -181,8 +198,10 @@ export function settlePending(
     used.set(pending.hero, { ...pending })
     model.pending = null
     model.signature = ''
+
     return
   }
+
   const reopened = next.mode === 'spellbook' && !wasBook
   if (
     !sameHero ||

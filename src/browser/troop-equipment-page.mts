@@ -92,6 +92,7 @@ function selectionStatus(choice: InventoryItem, troop: EquipmentTroop) {
       equipped.name +
       uiText(' with ', ' par ')
     : uiText('Equip ', 'Équiper ')
+
   return action + choice.name
 }
 
@@ -101,11 +102,13 @@ function inventoryStatus(items: readonly InventoryItem[]) {
       'There are no troop items in this hero’s backpack. Ordinary hero artifacts go in hero equipment. Find a WoG troop item or buy a banner from the banner outfitter.',
       'Ce héros n’a aucun objet de troupe dans son sac. Les artefacts de héros s’équipent sur le héros. Trouve un objet de troupe WoG ou achète une bannière au marchand.',
     )
+
   if (!items.some((item) => item.allowed))
     return uiText(
       'None of these items can be equipped on this troop. Select another troop to check its equipment.',
       'Aucun de ces objets ne peut être équipé sur cette troupe. Choisis une autre troupe pour vérifier son équipement.',
     )
+
   return uiText(
     'Select an available item, then confirm.',
     'Choisis un objet disponible, puis confirme.',
@@ -120,18 +123,22 @@ function equipmentStatus({
   pending,
 }: EquipmentView) {
   if (pending) return uiText('Waiting for the game…', 'En attente du jeu…')
+
   if (!data.canAct)
     return uiText(
       'You can change equipment during your turn.',
       'Tu peux changer l’équipement pendant ton tour.',
     )
+
   if (removing)
     return uiText(
       'The item returns to your backpack.',
       'L’objet retourne dans ton sac.',
     )
+
   const items = troop.inventory || []
   const choice = items.find((item) => item.id === picked)
+
   return choice?.allowed
     ? selectionStatus(choice, troop)
     : inventoryStatus(items)
@@ -151,20 +158,24 @@ function statsText(troop: EquipmentTroop) {
     lines.push(
       `${uiText('Magic damage −', 'Dégâts magiques −')}${magicDamageReduction}%`,
     )
+
   if (physicalDamageBonus)
     lines.push(
       `${uiText('Physical bonus +', 'Bonus physique +')}${physicalDamageBonus}%`,
     )
+
   if (shooter && rangedDamageBonus)
     lines.push(
       `${uiText('Ranged bonus +', 'Bonus aux tirs +')}${rangedDamageBonus}%`,
     )
+
   return lines.join('\n')
 }
 
 function equippedMarkup(item: EquippedItem | null | undefined) {
   if (!item)
     return `<p>${uiText('No item equipped. One item per troop.', 'Aucun objet équipé. Un objet par troupe.')}</p>`
+
   return `<canvas width="64" height="64" data-progression-icon="${item.icon}" aria-hidden="true"></canvas><strong>${escapeUI(item.name)}</strong><p>${escapeUI(plainGameText(item.description))}</p><button data-troop-remove>${uiText('Return to backpack', 'Remettre dans le sac')}</button>`
 }
 
@@ -177,10 +188,12 @@ function paintTroops(panel: Element, { data, troop }: EquipmentView) {
       const option = document.createElement('option')
       option.value = String(slot)
       option.textContent = name
+
       return option
     })
     selector.replaceChildren(...options)
   }
+
   if (document.activeElement !== selector) selector.value = String(troop.slot)
 }
 
@@ -190,8 +203,10 @@ function paintCurrent(panel: Element, { troop }: EquipmentView) {
   const key = JSON.stringify([slot, equipped, getLanguage()])
   if (current._key === key) {
     writeText(elementIn(current, '.troop-effective'), statsText(troop))
+
     return
   }
+
   current._key = key
   renderMarkup(
     current,
@@ -207,6 +222,7 @@ function createOffer(item: InventoryItem) {
     offer,
     `<canvas width="64" height="64" data-progression-icon="${item.icon}" aria-hidden="true"></canvas><strong>${escapeUI(item.name)}</strong><span>${escapeUI(plainGameText(item.description))}</span>`,
   )
+
   return offer
 }
 
@@ -218,6 +234,7 @@ function paintInventory(panel: Element, view: EquipmentView) {
     '[data-troop-item]',
   ))
     if (!kept.has(offer.dataset['troopItem'])) offer.remove()
+
   for (const item of items) {
     let offer = inventory.querySelector<HTMLButtonElement>(
       `[data-troop-item="${item.id}"]`,
@@ -226,6 +243,7 @@ function paintInventory(panel: Element, view: EquipmentView) {
       offer = createOffer(item)
       inventory.append(offer)
     }
+
     offer.disabled = view.pending || !item.allowed
     offer.setAttribute('aria-pressed', String(view.picked === item.id))
   }
@@ -241,7 +259,9 @@ export function plannedChange({
     return equipped && canRemove
       ? { backpackSlot: -1, itemId: equipped.id, expected: null }
       : null
+
   const item = inventory?.find((entry) => entry.id === picked)
+
   return item?.allowed
     ? { backpackSlot: item.backpackSlot, itemId: item.id, expected: item.id }
     : null
