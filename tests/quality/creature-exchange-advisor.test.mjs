@@ -153,3 +153,26 @@ describe('adviseCreatureExchange full-army swap flows', () => {
     expect(weaklingEn.why).toContain('Lower damage per turn');
   });
 });
+
+it('compares both sides of a merge estimate without carrying native reduction into it', () => {
+  const candidate = makeUnit({ count: 5 })
+  const target = makeUnit({ slot: 2 })
+  const realCandidate = {
+    ...candidate,
+    physicalDamageReduction: { melee: 80, ranged: 80 },
+  }
+  const realTarget = {
+    ...target,
+    physicalDamageReduction: { melee: 60, ranged: 60 },
+  }
+  const estimate = adviseCreatureExchange(candidate, [target], 'en')
+  const advice = adviseCreatureExchange(realCandidate, [realTarget], 'en')
+
+  expect(advice.action).toBe('merge')
+  expect(advice.targetUnit).toBe(realTarget)
+  expect(advice.targetScore).toBeGreaterThan(estimate.targetScore)
+  expect(advice.candidateScore).toBeGreaterThan(estimate.candidateScore)
+  expect(advice.netDelta).toBe(estimate.netDelta)
+  expect(advice.deltaPercent).toBe(estimate.deltaPercent)
+  expect(advice.netDelta).toBeGreaterThan(0)
+})

@@ -151,3 +151,121 @@ describe('scoreCreatureStack casters and morale-immune units', () => {
     expect(unlimitedShooter.conditional).toBe(false);
   });
 });
+
+it.each([
+  ['damageTypeMelee', 0, false],
+  ['damageTypeRanged', 1, true],
+  ['damageTypeAll', -1, false],
+])('uses the engine subtype %s for physical damage', (symbol, numeric, shooter) => {
+  const creature = {
+    name: 'Training stack',
+    count: 10,
+    damageMin: 5,
+    damageMax: 5,
+    health: 20,
+    shooter,
+  };
+
+  function withSubtype(subtype) {
+    const abilities = [
+      {type: 'GENERAL_DAMAGE_REDUCTION', val: 20, subtype},
+      {type: 'PERCENTAGE_DAMAGE_BOOST', val: 20, subtype},
+    ];
+
+    return scoreCreatureStack({...creature, combatTraits: {abilities}});
+  }
+
+  const baseline = scoreCreatureStack(creature);
+  const symbolic = withSubtype(symbol);
+  const historical = withSubtype(numeric);
+
+  expect(symbolic).toEqual(historical);
+  expect(symbolic.total).toBeGreaterThan(baseline.total);
+
+  if (symbol === 'damageTypeAll') {
+    expect(symbolic.physicalRoundDamage).toBe(baseline.physicalRoundDamage);
+  } else {
+    expect(symbolic.physicalRoundDamage).toBeGreaterThan(baseline.physicalRoundDamage);
+  }
+});
+
+const REDUCTION_UNIT = {
+  name: 'Archer',
+  count: 10,
+  attack: 15,
+  defense: 15,
+  damageMin: 5,
+  damageMax: 5,
+  health: 20,
+  speed: 8,
+}
+const CATALOGUE_REDUCTION = {
+  abilities: [
+    { type: 'GENERAL_DAMAGE_REDUCTION', val: 40, subtype: 'damageTypeAll' },
+  ],
+}
+
+describe('native physical damage reduction', () => {
+  it('uses the measured melee and ranged values without adding the catalogue', () => {
+    const expected = scoreCreatureStack({
+      ...REDUCTION_UNIT,
+      combatTraits: CATALOGUE_REDUCTION,
+    })
+    const measured = scoreCreatureStack({
+      ...REDUCTION_UNIT,
+      combatTraits: {
+        abilities: [{ type: 'GENERAL_DAMAGE_REDUCTION', val: 10 }],
+      },
+      physicalDamageReduction: { melee: 60, ranged: 20 },
+    })
+
+    expect(measured.total).toBe(expected.total)
+  })
+
+  it('lets a pair of measured zeroes override a nonzero catalogue reduction', () => {
+    const expected = scoreCreatureStack(REDUCTION_UNIT)
+    const measured = scoreCreatureStack({
+      ...REDUCTION_UNIT,
+      combatTraits: CATALOGUE_REDUCTION,
+      physicalDamageReduction: { melee: 0, ranged: 0 },
+    })
+
+    expect(measured.total).toBe(expected.total)
+  })
+
+  it('accepts the upper limit on the native pair', () => {
+    const partial = scoreCreatureStack({
+      ...REDUCTION_UNIT,
+      physicalDamageReduction: { melee: 90, ranged: 90 },
+    })
+    const complete = scoreCreatureStack({
+      ...REDUCTION_UNIT,
+      physicalDamageReduction: { melee: 100, ranged: 100 },
+    })
+
+    expect(complete.total).toBeGreaterThan(partial.total)
+  })
+
+  it.each([
+    undefined,
+    null,
+    [],
+    '0',
+    { ranged: 20 },
+    { melee: 0 },
+    { melee: '0', ranged: 20 },
+    { melee: -1, ranged: 20 },
+    { melee: 101, ranged: 20 },
+    { melee: 0, ranged: Number.NaN },
+    { melee: 0, ranged: Number.POSITIVE_INFINITY },
+  ])('uses the catalogue for an absent or invalid pair %j', (measurement) => {
+    const unit = { ...REDUCTION_UNIT, combatTraits: CATALOGUE_REDUCTION }
+    const expected = scoreCreatureStack(unit)
+    const measured = scoreCreatureStack({
+      ...unit,
+      physicalDamageReduction: measurement,
+    })
+
+    expect(measured.total).toBe(expected.total)
+  })
+})

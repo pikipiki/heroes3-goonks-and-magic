@@ -26,6 +26,7 @@ export function creatureRecruitAdvice(state, unit, language) {
   const count = candidateCount(state, unit)
   if (count === undefined || !(count > 0)) return null
   const candidate = { ...unit, count }
+  delete candidate.physicalDamageReduction
   const advice = adviseCreatureExchange(candidate, roster, language)
   return advice && advice.action !== 'merge' ? { candidate, advice } : null
 }
