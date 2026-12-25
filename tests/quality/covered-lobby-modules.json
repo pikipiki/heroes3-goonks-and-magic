@@ -40,6 +40,8 @@
   "web/panel-swap.mjs",
   "web/picture-library.mjs",
   "web/random-map-draft.mjs",
+  "web/recruitment-batch-answer.mjs",
+  "web/recruitment-batch-rows.mjs",
   "web/recruitment-hall-choice.mjs",
   "web/recruitment-hall-list.mjs",
   "web/recruitment-hall-panel.mjs",

@@ -7,6 +7,7 @@ import type { LobbyServices } from '../lobby-setup.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
 import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
+import type { RecruitmentBatchServices } from '../recruitment-batch.mjs'
 import type { RecruitmentHallServices } from '../recruitment-hall-session.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
@@ -142,4 +143,8 @@ export declare function showWeeklyRecruits(
 export declare function showRecruitmentHall(
   host: Element,
   services: RecruitmentHallServices,
+): void
+export declare function showRecruitmentBatch(
+  host: Element,
+  services: RecruitmentBatchServices,
 ): void

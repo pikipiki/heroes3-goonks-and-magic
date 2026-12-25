@@ -17,7 +17,6 @@ beforeEach(() => {
     'notify',
     'onRecruit',
     'onRecruitCancelled',
-    'onRecruitAll',
     'showWeeklyRecruits',
   ]
 
@@ -129,7 +128,6 @@ test('chooses the largest quantity or gives up', () => {
     ['onRecruitCancelled'],
     ['send', closeRecruitment],
   ])
-  expect(press('confirm-recruit-all')).toEqual([['onRecruitAll']])
 })
 
 test('shows the recruits of the week when nothing else is open', () => {

@@ -6742,7 +6742,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 14
+      "count": 12
     }
   },
   "work/browser-tests/progression-screen-cases.mjs": {

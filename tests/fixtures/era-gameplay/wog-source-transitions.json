@@ -300,8 +300,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
+    "current": "fe3505ee37f7a848c992e3966206eb94d44473b7d8b48912c7f356f60478ff72",
     "previous": [
+      "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
       "e5d35c1f11b3288c18852a6aab3e2ba169a326048d3608f9a7d0598309543614",
       "6e97b27fd0d2119c4a07fb164aeb55c9c2b1de54f5d26bdbc8ec265ece380e95",
       "7af1dbc5e8c16fbf97736349287c038fae460aae59437bf4c6085894319a41c1",
@@ -1426,8 +1427,9 @@
     ]
   },
   "web/recruitment-batch.css": {
-    "current": "a73ca10b92664efd1399c128ba1b5e15f4d8e68c4ce13aff609ababd4fe1ec27",
+    "current": "5e614b8401e5b80e7ab608830cd7a17b8a96ca9e77163b8c741e1a6e28c31051",
     "previous": [
+      "a73ca10b92664efd1399c128ba1b5e15f4d8e68c4ce13aff609ababd4fe1ec27",
       "d44d81f19cc01b57d8d9b4dd2ad69bae07bb6fd6613217d498798a938b4fcbed"
     ]
   },

@@ -2694,13 +2694,17 @@
     {
       "name": "Recruter toutes les créatures d’un coup",
       "area": "Ville",
-      "code": ["web/recruitment-batch.mjs"],
+      "code": [
+        "web/recruitment-batch.mjs",
+        "web/recruitment-batch-answer.mjs",
+        "web/recruitment-batch-rows.mjs"
+      ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/recruitment-batch.test.mjs",
-            "test": "opens confirmation with highest built evolutions and ignores invalid triggers"
+            "file": "tests/quality/recruitment-batch.dom.test.mts",
+            "test": "recruits the best built forms once and reports the stock left"
           }
         ]
       },
@@ -2708,8 +2712,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/recruitment-batch.test.mjs",
-            "test": "falls back to the 2200ms timer when stock is unchanged or after leaving fort temporarily"
+            "file": "tests/quality/recruitment-batch.dom.test.mts",
+            "test": "answers after a while when the stock did not move"
           }
         ]
       },
@@ -2717,8 +2721,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/recruitment-batch.test.mjs",
-            "test": "aborts pending batches on menu/lobby/load transitions or if the sheet closes early"
+            "file": "tests/quality/recruitment-batch.dom.test.mts",
+            "test": "sends nothing when the player cancels"
           }
         ]
       },
@@ -2726,8 +2730,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/recruitment-batch.test.mjs",
-            "test": "settles partial recruitment bursts after 350ms and renders singular/plural results in FR and EN"
+            "file": "tests/quality/recruitment-batch.dom.test.mts",
+            "test": "waits for the hall to come back before the report"
           }
         ]
       },

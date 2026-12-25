@@ -53,8 +53,16 @@ export function requestDialogCancel(dialog) {
   return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
 }
 
+function requestSheet(root, name) {
+  root.dispatchEvent(new CustomEvent(name))
+}
+
 export function requestArmySheet(root) {
-  root.dispatchEvent(new Event('goonk-open-army'))
+  requestSheet(root, 'goonk-open-army')
+}
+
+export function requestGroupRecruitment(root) {
+  requestSheet(root, 'goonk-recruit-all')
 }
 
 const gameEvents = new Set([

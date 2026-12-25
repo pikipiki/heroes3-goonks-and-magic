@@ -50,7 +50,6 @@
   "tests/quality/portraits-and-previews.dom.test.mjs": 3,
   "tests/quality/progression-and-portraits.dom.test.mjs": 3,
   "tests/quality/rank-slider-fixtures.mjs": 1,
-  "tests/quality/recruitment-batch.test.mjs": 10,
   "tests/quality/root-size.dom.test.mjs": 3,
   "tests/quality/runtime-controls.test.mjs": 1,
   "tests/quality/session-recovery-fixtures.mjs": 3,
