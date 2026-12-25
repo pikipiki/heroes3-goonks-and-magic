@@ -1,9 +1,6 @@
-import typescriptParser from '@typescript-eslint/parser'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
-import { TSESLint } from '@typescript-eslint/utils'
 import { expect, it } from 'vitest'
-import { iconButtonName } from './icon-button-name.mts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const FILE = fileURLToPath(
@@ -15,34 +12,30 @@ const FILE = fileURLToPath(
 const RULE = 'goonk/icon-button-name'
 const FROM_FACADE =
   "import { IconButton, Tooltip, SvgIcon, Toolbar } from '../../ui/components.mjs'"
-const LINTER = new TSESLint.Linter({ cwd: ROOT })
-const CONFIGURATION: TSESLint.FlatConfig.ConfigArray = [
-  {
-    files: ['**/*.tsx'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    plugins: { goonk: { rules: { 'icon-button-name': iconButtonName } } },
-    rules: { [RULE]: 'error' },
-  },
-]
+const ESLINT = new ESLint({
+  cwd: ROOT,
+  overrideConfigFile: fileURLToPath(
+    new URL('./eslint.config.mjs', import.meta.url),
+  ),
+})
 
-function diagnostics(imports: string, snippet: string): (string | null)[] {
+async function diagnostics(
+  imports: string,
+  snippet: string,
+): Promise<(string | null)[]> {
   const source = imports + '\n' + snippet
-  const messages = LINTER.verify(source, CONFIGURATION, FILE)
+  const results = await ESLINT.lintText(source, { filePath: FILE })
 
-  return messages.map(({ ruleId }) => ruleId)
+  expect(results).toHaveLength(1)
+
+  const messages = results.flatMap(({ messages }) => messages)
+  const diagnosticRules = messages.map(({ ruleId }) => ruleId)
+
+  return diagnosticRules.filter((ruleId) => ruleId === RULE || ruleId === null)
 }
 
 it('registers the icon rule with the other UI checks', async () => {
-  const eslint = new ESLint({
-    cwd: ROOT,
-    overrideConfigFile: fileURLToPath(
-      new URL('./eslint.config.mjs', import.meta.url),
-    ),
-  })
-  const results = await eslint.lintText(FROM_FACADE + '\n<IconButton />', {
+  const results = await ESLINT.lintText(FROM_FACADE + '\n<IconButton />', {
     filePath: FILE,
   })
 
@@ -148,8 +141,10 @@ it.each([
     FROM_FACADE,
     '<Tooltip title="Close" describeChild={true}><IconButton /></Tooltip>',
   ],
-])('reports %s', (_case, imports, snippet) => {
-  expect(diagnostics(imports, snippet)).toEqual([RULE])
+])('reports %s', async (_case, imports, snippet) => {
+  const problems = await diagnostics(imports, snippet)
+
+  expect(problems).toEqual([RULE])
 })
 
 it.each([
@@ -289,6 +284,8 @@ it.each([
     FROM_FACADE,
     '<span hidden="until-found"><IconButton /></span>',
   ],
-])('defers or accepts %s', (_case, imports, snippet) => {
-  expect(diagnostics(imports, snippet)).toEqual([])
+])('defers or accepts %s', async (_case, imports, snippet) => {
+  const problems = await diagnostics(imports, snippet)
+
+  expect(problems).toEqual([])
 })

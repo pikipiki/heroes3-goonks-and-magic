@@ -1,9 +1,6 @@
 import { fileURLToPath } from 'node:url'
-import typescriptParser from '@typescript-eslint/parser'
-import { TSESLint } from '@typescript-eslint/utils'
 import { ESLint } from 'eslint'
 import { expect, it } from 'vitest'
-import { noClickOnlyStaticControl } from './no-click-only-static-control.mts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ESLINT = new ESLint({
@@ -15,27 +12,15 @@ const ESLINT = new ESLint({
 const FILE = 'src/components/map/TownTile/TownTile.stories.tsx'
 const RULE = 'goonk/no-click-only-static-control'
 
-const LINTER = new TSESLint.Linter({ cwd: ROOT })
-const CONFIGURATION: TSESLint.FlatConfig.ConfigArray = [
-  {
-    files: ['**/*.tsx'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    plugins: {
-      goonk: {
-        rules: { 'no-click-only-static-control': noClickOnlyStaticControl },
-      },
-    },
-    rules: { [RULE]: 'error' },
-  },
-]
+async function diagnostics(source: string): Promise<(string | null)[]> {
+  const results = await ESLINT.lintText(source, { filePath: FILE })
 
-function diagnostics(source: string): (string | null)[] {
-  const messages = LINTER.verify(source, CONFIGURATION, FILE)
+  expect(results).toHaveLength(1)
 
-  return messages.map(({ ruleId }) => ruleId)
+  const messages = results.flatMap(({ messages }) => messages)
+  const diagnosticRules = messages.map(({ ruleId }) => ruleId)
+
+  return diagnosticRules.filter((ruleId) => ruleId === RULE || ruleId === null)
 }
 
 it('registers the rule with the other UI checks', async () => {
@@ -139,8 +124,10 @@ it.each([
     'a keyboard handler that just guards the event',
     '<span onClick={choose} onKeyDown={(event) => event.stopPropagation()} />',
   ],
-])('reports %s', (_case, source) => {
-  expect(diagnostics(source)).toEqual([RULE])
+])('reports %s', async (_case, source) => {
+  const problems = await diagnostics(source)
+
+  expect(problems).toEqual([RULE])
 })
 
 it.each([
@@ -194,6 +181,8 @@ it.each([
     'a key callback expression',
     '<span onKeyUp={() => choose()} onClick={choose} />',
   ],
-])('leaves %s to the runtime checks', (_case, source) => {
-  expect(diagnostics(source)).toEqual([])
+])('leaves %s to the runtime checks', async (_case, source) => {
+  const problems = await diagnostics(source)
+
+  expect(problems).toEqual([])
 })
