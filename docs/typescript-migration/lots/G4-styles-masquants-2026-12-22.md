@@ -2180,7 +2180,7 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 
 ## Préparation d'une campagne en React, 25 décembre
 
-- **Delta :** scénario, bonus, difficulté, introduction et chargement passent dans `CampaignSetupPage`. `campaign-setup-markup` est supprimé. `campaign-pictures` dessine la carte, les bonus et la vidéo. Les données du moteur sont vérifiées avec Zod.
+- **Delta :** scénario, bonus, difficulté, introduction et chargement passent dans `CampaignSetupPage`. `campaign-setup-markup` est supprimé. `campaign-pictures` dessine la carte, les bonus et la vidéo. `campaign-setup-actions` envoie les ordres. Les données du moteur sont vérifiées avec Zod.
 - **Tests :** 24 essais nouveaux ou adaptés. Le parcours `campaign-setup-e2e` passe avec Chromium et WebKit.
 - **Images :** 264 comparaisons, 240 identiques. Les 24 autres montrent le bouton après le lancement : il prend l'aspect normal d'un bouton arrêté, au lieu de garder le reflet du doigt.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts.

@@ -1,5 +1,5 @@
 import { paintCampaign } from './campaign-pictures.mjs'
-import { campaignOrders, windowOrders } from './engine/game-orders.mjs'
+import { createActions } from './campaign-setup-actions.mjs'
 import { readCampaignSetup } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
@@ -22,36 +22,6 @@ function createPanel() {
   panel.className = 'campaign-setup'
   panel.setAttribute('aria-label', PANEL_LABEL)
   return panel
-}
-function createActions(state, send) {
-  function leave() {
-    windowOrders.cancel(send)
-  }
-  function skipIntroduction() {
-    campaignOrders.skipScene(send)
-  }
-  function chooseChapter(chapterId) {
-    campaignOrders.chooseScenario(send, chapterId)
-    state.publish({ ...state.read(), requested: chapterId })
-  }
-  function chooseBonus(bonusId) {
-    campaignOrders.chooseBonus(send, bonusId)
-  }
-  function chooseDifficulty(level) {
-    campaignOrders.setDifficulty(send, level)
-  }
-  function start() {
-    state.publish({ ...state.read(), starting: true })
-    campaignOrders.start(send)
-  }
-  return {
-    leave,
-    skipIntroduction,
-    chooseChapter,
-    chooseBonus,
-    chooseDifficulty,
-    start,
-  }
 }
 function keepProgress({ starting, requested }, stage, screen) {
   const isConfirmed = requested === screen.campaignScenario?.selected

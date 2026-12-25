@@ -1,37 +1,17 @@
 import { paintCampaign } from './campaign-pictures.mjs'
-import { campaignOrders, windowOrders } from './engine/game-orders.mjs'
+import { createActions } from './campaign-setup-actions.mjs'
 import { readCampaignSetup } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
 import { disposeMaterialRoot, showCampaignSetup } from './ui/mui-runtime.mjs'
 import type { CampaignSource } from './campaign-pictures.mjs'
+import type {
+  CampaignSetupState,
+  CampaignStage,
+} from './campaign-setup-actions.mjs'
 import type { CampaignScreenData } from './engine/campaign-setup-schema.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
-import type { StateSource, StateStore } from './engine/state-store.mjs'
-
-export type CampaignStage = 'introduction' | 'loading' | 'preparation'
-
-export interface CampaignSetupState {
-  readonly stage: CampaignStage
-  readonly screen: CampaignScreenData
-  readonly starting: boolean
-  readonly requested: number | null
-}
-
-export interface CampaignSetupActions {
-  readonly leave: () => void
-  readonly skipIntroduction: () => void
-  readonly chooseChapter: (chapterId: number) => void
-  readonly chooseBonus: (bonusId: number) => void
-  readonly chooseDifficulty: (level: number) => void
-  readonly start: () => void
-}
-
-export interface CampaignSetupServices {
-  readonly state: StateSource<CampaignSetupState>
-  readonly actions: CampaignSetupActions
-}
 
 export interface CampaignSetupOptions {
   readonly root: Element
@@ -71,46 +51,6 @@ function createPanel(): HTMLElement {
   panel.setAttribute('aria-label', PANEL_LABEL)
 
   return panel
-}
-
-function createActions(
-  state: StateStore<CampaignSetupState>,
-  send: SendOrder,
-): CampaignSetupActions {
-  function leave(): void {
-    windowOrders.cancel(send)
-  }
-
-  function skipIntroduction(): void {
-    campaignOrders.skipScene(send)
-  }
-
-  function chooseChapter(chapterId: number): void {
-    campaignOrders.chooseScenario(send, chapterId)
-    state.publish({ ...state.read(), requested: chapterId })
-  }
-
-  function chooseBonus(bonusId: number): void {
-    campaignOrders.chooseBonus(send, bonusId)
-  }
-
-  function chooseDifficulty(level: number): void {
-    campaignOrders.setDifficulty(send, level)
-  }
-
-  function start(): void {
-    state.publish({ ...state.read(), starting: true })
-    campaignOrders.start(send)
-  }
-
-  return {
-    leave,
-    skipIntroduction,
-    chooseChapter,
-    chooseBonus,
-    chooseDifficulty,
-    start,
-  }
 }
 
 function keepProgress(

@@ -17,7 +17,7 @@ import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPag
 import { renderScreen } from './ui/runtime.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
-import type { CampaignSetupServices } from './browser/campaign-setup.mjs'
+import type { CampaignSetupServices } from './browser/campaign-setup-actions.mjs'
 import type { GameMenuServices } from './browser/game-menu-screen.mjs'
 import type { HillFortServices } from './browser/hill-fort.mjs'
 import type { HomeServices } from './browser/home-screen.mjs'

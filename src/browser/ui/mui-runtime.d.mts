@@ -1,6 +1,6 @@
 import type { BlacksmithServices } from '../blacksmith.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
-import type { CampaignSetupServices } from '../campaign-setup.mjs'
+import type { CampaignSetupServices } from '../campaign-setup-actions.mjs'
 import type { HillFortServices } from '../hill-fort.mjs'
 import type { GameMenuServices } from '../game-menu-screen.mjs'
 import type { HomeServices } from '../home-screen.mjs'
