@@ -2163,3 +2163,10 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Pull requests :** 39 à 45, à lire dans cet ordre : forge, taverne, prix communs, fort de la colline, composants du marché, marché, recrues.
 - **Images :** 192 images de la matrice comparées sous Chromium. La forge change en français, comme voulu : « Buy Chariot » devient « Acheter Chariot » et « 1,000 » devient « 1 000 ». La suite `gameplay` est donc déclarée. Le marché diffère parfois par sa position de défilement ; l'ancienne version varie autant d'un essai à l'autre.
 - **Reste :** contrôle complet sur GitHub, puis publication.
+
+## Page de gestion du stockage en React, 25 décembre
+
+- **Delta :** `storage.html` affiche `StoragePage`. La mesure, la confirmation et la suppression sont dans `storage-cleanup.mts`, sans élément de page. Les textes sont dans `fr.json` et `en.json`. `storageGuide` et `storageHelp`, deux textes HTML, sont supprimés.
+- **Tests :** `storage-page.dom.test.mts` remplace deux anciens tests JavaScript. Il ajoute l'avancement, le refus d'un autre onglet et le second essai.
+- **Images :** 64 comparaisons avec l'ancienne page, Chromium et WebKit, français et anglais, quatre tailles. Aucun pixel ne change.
+- **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts, puis lancer un contrôle complet.

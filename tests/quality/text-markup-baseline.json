@@ -43,7 +43,6 @@
   "src/browser/session-recovery.mts": 3,
   "src/browser/spellbook-model.mts": 1,
   "src/browser/spellbook.mts": 1,
-  "src/browser/storage-page.mts": 3,
   "src/browser/town-building-panel.mts": 2,
   "src/browser/troop-actions.mts": 1,
   "src/browser/troop-equipment-page.mts": 2,

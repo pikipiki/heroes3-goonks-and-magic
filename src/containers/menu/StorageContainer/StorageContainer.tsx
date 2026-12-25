@@ -6,6 +6,7 @@ import {
 } from '../../../browser/game-storage.mjs'
 import { MenuButton } from '../../../components/menu/MenuButton/MenuButton'
 import { StorageSizes } from '../../../components/menu/StorageSizes/StorageSizes'
+import { StorageIdentity } from '../../../components/storage/StorageIdentity/StorageIdentity'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { Box, Typography } from '../../../ui/components.mjs'
@@ -50,15 +51,11 @@ export function StorageContainer({
 
   return (
     <>
-      <Box component="section" className="storage-identity">
-        <Box component="strong">{GAME_NAME}</Box>
-        <Typography component="p" variant="body2">
-          {translate('storage.place')}
-        </Typography>
-        <Box component="code" className="storage-site">
-          {hostname}
-        </Box>
-      </Box>
+      <StorageIdentity
+        name={GAME_NAME}
+        place={translate('storage.place')}
+        hostname={hostname}
+      />
       <Typography component="p" variant="body2">
         {translate('storage.search')}
       </Typography>

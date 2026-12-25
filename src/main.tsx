@@ -8,6 +8,7 @@ import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
+import { StoragePage } from './pages/StoragePage/StoragePage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
@@ -22,6 +23,7 @@ import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
+import type { StorageServices } from './browser/storage-cleanup.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 
@@ -80,6 +82,10 @@ export function showBlacksmith(
   services: BlacksmithServices,
 ): void {
   renderScreen(host, <BlacksmithPage services={services} />)
+}
+
+export function showStorage(host: Element, services: StorageServices): void {
+  renderScreen(host, <StoragePage services={services} />)
 }
 
 export function showTavern(host: Element, services: TavernServices): void {

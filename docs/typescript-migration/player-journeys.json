@@ -254,6 +254,7 @@
       "code": [
         "web/menu-storage.mjs",
         "web/storage-page.mjs",
+        "web/storage-cleanup.mjs",
         "web/game-storage.mjs"
       ],
       "success": {
@@ -265,8 +266,8 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/runtime-pages.dom.test.mjs",
-            "test": "renders storage manager page, toggles help, clears game data and handles errors"
+            "file": "tests/quality/storage-page.dom.test.mts",
+            "test": "deletes the game files once and keeps the saved games"
           }
         ]
       },
@@ -283,8 +284,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/runtime-pages.dom.test.mjs",
-            "test": "renders storage manager page, toggles help, clears game data and handles errors"
+            "file": "tests/quality/storage-page.dom.test.mts",
+            "test": "asks again before deleting and gives the focus back when cancelled"
           }
         ]
       },

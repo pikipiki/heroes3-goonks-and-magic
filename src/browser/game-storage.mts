@@ -324,18 +324,3 @@ export async function withStorageMaintenance<Result>(
     },
   )
 }
-
-const escapeHTML = (value: unknown) =>
-  String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-
-export function storageGuide(hostname: string) {
-  return `<section class="storage-identity"><strong>${GAME_NAME}</strong><p>Stocké sur cet appareil dans ton navigateur</p><code class="storage-site">${escapeHTML(hostname)}</code></section><p>Recherche cette adresse dans les données des sites du navigateur. Le jeu n’est pas enregistré dans un dossier Téléchargements.</p><button data-menu="storage-help">Où le supprimer dans les réglages ?</button>`
-}
-
-export const storageHelp = () =>
-  `<section class="storage-help"><p><strong>iPhone / iPad · Safari</strong><br>Réglages → Apps → Safari → Avancé → Données de sites. Recherche l’adresse ci-dessus, puis supprime son entrée.</p><p><strong>Android · Chrome</strong><br>Chrome → Paramètres → Paramètres des sites → Tous les sites. Recherche l’adresse ci-dessus, puis efface ses données.</p><p><strong>PC · Chrome / Edge</strong><br>Ouvre les informations du site à gauche de son adresse → Paramètres du site → Supprimer les données.</p><p><strong>Mac · Safari</strong><br>Safari → Réglages → Confidentialité → Gérer les données de sites web. Recherche l’adresse ci-dessus, puis supprime-la.</p><p>Effacer toutes les données du site dans le navigateur efface aussi les sauvegardes locales. Pour les garder, utilise la suppression des fichiers du jeu proposée ici.</p><p>Netlify et GitHub Pages ont chacun leur stockage. Si tu as joué sur les deux adresses, leurs fichiers se suppriment séparément. Sur GitHub Pages, plusieurs projets du même domaine peuvent partager cette entrée.</p><p><a href="https://support.apple.com/en-gb/105082" target="_blank" rel="noopener">Aide Apple iPhone</a> · <a href="https://support.google.com/chrome/answer/95647?hl=fr" target="_blank" rel="noopener">Aide Chrome</a></p></section>`

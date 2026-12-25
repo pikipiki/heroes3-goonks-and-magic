@@ -3039,9 +3039,15 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/storage-cleanup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/storage-page.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/storage-page.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/runtime-pages.dom.test.mjs",
+    "evidence": "tests/quality/storage-page.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4175,6 +4181,28 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/storage/ClearConfirmation/ClearConfirmation.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/storage/ClearConfirmation/ClearConfirmation.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/StoragePage/StoragePage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/storage/StorageIdentity/StorageIdentity.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/storage/StorageIdentity/StorageIdentity.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/StoragePage/StoragePage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -4541,6 +4569,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/storage/ClearStorageContainer/ClearStorageContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/StoragePage/StoragePage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/storage/StoragePageContainer/StoragePageContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/StoragePage/StoragePage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/town/BlacksmithContainer/BlacksmithContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
@@ -4748,6 +4788,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/StoragePage/StoragePage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/StoragePage/StoragePage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/StoragePage/StoragePage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5127,6 +5178,17 @@
   "src/utils/scenarioFilters.ts": {
     "control": "vitest",
     "evidence": "src/utils/scenarioFilters.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/storageNotice.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/storageNotice.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/storageNotice.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7876,7 +7938,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/storage-page-refusal.dom.test.mjs": {
+  "tests/quality/storage-page.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10146,6 +10208,11 @@
   },
   "web/spellbook.mjs": {
     "evidence": "src/browser/spellbook.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/storage-cleanup.mjs": {
+    "evidence": "src/browser/storage-cleanup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

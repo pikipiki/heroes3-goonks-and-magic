@@ -19,8 +19,6 @@ import {
   removeOfflineShell,
   holdGameStorage,
   withStorageMaintenance,
-  storageGuide,
-  storageHelp,
 } from '../../web/game-storage.mjs'
 import { ROOT } from '../../web/asset-cache.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -115,8 +113,6 @@ it('checks device detection, failure flags, quota and storage formatting helpers
   expect(formatStorageFiles(2, 'fr')).toContain('fichiers')
   expect(formatStorageFiles(1, 'en')).toContain('file')
   expect(formatStorageFiles(2, 'en')).toContain('files')
-  expect(storageGuide('example.com<&>')).toContain('&lt;&amp;&gt;')
-  expect(storageHelp()).toContain('Safari')
 })
 
 it('summarizes, removes game data and cleans offline shell caches', async () => {

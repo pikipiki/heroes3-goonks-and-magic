@@ -8,6 +8,7 @@ import type { MageGuildServices } from '../mage-guild.mjs'
 import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
+import type { StorageServices } from '../storage-cleanup.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 
@@ -124,6 +125,10 @@ export declare function showThievesGuild(
 export declare function showBlacksmith(
   host: Element,
   services: BlacksmithServices,
+): void
+export declare function showStorage(
+  host: Element,
+  services: StorageServices,
 ): void
 export declare function showTavern(
   host: Element,

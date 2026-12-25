@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config'
 import { coveredModules } from './covered-modules.mjs'
 import type { Plugin } from 'vitest/config'
 
-const STORAGE_PAGES = /\/web\/(?:storage-page|install|game-menu)\.mjs$/u
+const STORAGE_PAGES = /\/web\/(?:storage-cleanup|install|game-menu)\.mjs$/u
 const SITE_BUILDER = /\/work\/browser-tests\/build-goonk\.mjs(?:\?|$)/u
 
 const REACT_TESTING_LIBRARY =

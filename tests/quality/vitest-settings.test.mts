@@ -41,7 +41,7 @@ it('cleans the page after each React test', () => {
   ])
 })
 
-it.each(['storage-page.mjs', 'install.mjs', 'game-menu.mjs'])(
+it.each(['storage-cleanup.mjs', 'install.mjs', 'game-menu.mjs'])(
   'finds the storage worker used by %s',
   (name) => {
     expect(findRuntime(WORKER, `/fixture/web/${name}`)).toBe(
