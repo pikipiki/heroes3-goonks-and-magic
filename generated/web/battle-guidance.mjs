@@ -9,6 +9,7 @@ export {
   paintShotTargets,
   paintSpellTargets,
 } from './battle-target-marks.mjs'
+const NATIVE_SUPPORT_ACTION = /^(?:Heal$|Cast \S)/u
 const healerKeys = ['archangel', 'mastergenie', 'firstaidtent', 'ogremage']
 const position = (place) => place.x + ',' + place.y
 function canSupport(state) {
@@ -24,8 +25,11 @@ function canSupport(state) {
     )
   )
 }
-function supportedAllies(units, grid, actor) {
+function supportedAllies(state, units, grid, actor) {
   const nativeActions = grid.some((cell) => Object.hasOwn(cell, 'actionLabel'))
+  if (!nativeActions && !canSupport(state)) {
+    return []
+  }
   return units.filter(
     (unit) =>
       !unit.enemy &&
@@ -34,7 +38,7 @@ function supportedAllies(units, grid, actor) {
             (cell) =>
               cell.x === unit.x &&
               cell.y === unit.y &&
-              /^(Cast |Heal)/.test(cell.actionLabel || ''),
+              NATIVE_SUPPORT_ACTION.test(cell.actionLabel ?? ''),
           )
         : unit.stackId !== actor?.stackId),
   )
@@ -89,8 +93,9 @@ export function battleGuidance(state) {
         )
       : [],
     ...spellMarks(units, grid, capabilities.targeting),
-    beneficialTargets:
-      attacking && canSupport(state) ? supportedAllies(units, grid, actor) : [],
+    beneficialTargets: attacking
+      ? supportedAllies(state, units, grid, actor)
+      : [],
     label: capabilities.tactics ? 'À placer' : 'À jouer',
   }
 }
