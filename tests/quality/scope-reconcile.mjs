@@ -104,22 +104,22 @@ const otherProofs = (entries, trackedSet) =>
     .map(([path, entry]) => ({ path, control: entry.control }))
 
 function unservedSources(entries, selectedSet, generatedWeb, readModule) {
-  return [...entries]
-    .filter(([path, { control }]) => {
-      const usesFacade = control === 'facade' && isBrowserSource(path)
-      if (control !== 'emitted' && !usesFacade) return false
+  const unserved = [...entries].filter(([path, { control }]) => {
+    const usesFacade = control === 'facade' && isBrowserSource(path)
+    if (control !== 'emitted' && !usesFacade) return false
 
-      const target = storedModule(path, generatedWeb)
-      if (entries.get(target)?.role !== 'generated_reproducible') return true
-      if (!usesFacade) return !selectedSet.has(target)
-      if (!readModule) return true
+    const target = storedModule(path, generatedWeb)
+    if (entries.get(target)?.role !== 'generated_reproducible') return true
+    if (!usesFacade) return !selectedSet.has(target)
+    if (!readModule) return true
 
-      return (
-        !isBrowserFacade(readModule(path), path) ||
-        !isBrowserFacade(readModule(target), target)
-      )
-    })
-    .map(([path]) => path)
+    return (
+      !isBrowserFacade(readModule(path), path) ||
+      !isBrowserFacade(readModule(target), target)
+    )
+  })
+
+  return unserved.map(([path]) => path)
 }
 
 function checkMeasurements(report, root, paths) {

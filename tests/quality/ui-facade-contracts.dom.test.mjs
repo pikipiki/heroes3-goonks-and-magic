@@ -54,7 +54,7 @@ it('preserves the original MUI and game components at the public entry points', 
 })
 
 it('keeps the original and extended native entry points compatible', () => {
-  expect(Object.keys(native).length).toBeGreaterThan(0)
+  expect(Object.keys(native)).toHaveLength(26)
 
   for (const [exportName, adapter] of Object.entries(native)) {
     expect(typeof adapter).toBe('function')

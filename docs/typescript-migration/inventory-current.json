@@ -804,6 +804,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/components.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (native UI facade identity)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/contracts.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-y-2026-12-24.md",
     "owner": "migration",
@@ -2861,6 +2866,11 @@
   },
   "generated/web/ui/commander-skill.mjs": {
     "evidence": "src/browser/ui/commander-skill.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/components.mjs": {
+    "evidence": "src/browser/ui/components.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5370,6 +5380,12 @@
   "src/browser/ui/commander-skill.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/components.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12050,10 +12066,9 @@
     "role": "removed"
   },
   "web/ui/components.mjs": {
-    "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "Déplacé vers generated/web/ui/components.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "removed"
   },
   "web/ui/contracts.mjs": {
     "evidence": "Déplacé vers generated/web/ui/contracts.mjs, URL publique inchangée.",
