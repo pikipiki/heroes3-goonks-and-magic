@@ -1464,11 +1464,6 @@
       "count": 4
     }
   },
-  "scripts/install-ui-hook.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "scripts/localize-goonk.mjs": {
     "id-length": {
       "count": 6

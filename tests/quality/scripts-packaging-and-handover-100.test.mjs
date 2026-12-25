@@ -8,6 +8,8 @@ const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const temporaryDirs = []
 const originalArgv = process.argv
 const originalCwd = process.cwd()
+const hookPermissions = 0o755
+const permissionsMask = 0o777
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
@@ -276,6 +278,13 @@ it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conf
   expect(nodeFs.existsSync(path.join(hooksDir, 'pre-commit.before-ui'))).toBe(
     true,
   )
+  expect(
+    nodeFs.statSync(path.join(hooksDir, 'pre-commit')).mode & permissionsMask,
+  ).toBe(hookPermissions)
+  expect(
+    nodeFs.statSync(path.join(hooksDir, 'pre-commit.before-ui')).mode &
+      permissionsMask,
+  ).toBe(hookPermissions)
 
   nodeFs.writeFileSync(
     path.join(hooksDir, 'pre-commit'),
