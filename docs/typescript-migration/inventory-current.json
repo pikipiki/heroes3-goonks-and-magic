@@ -3167,6 +3167,11 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/install-ui-hook.mjs": {
+    "evidence": "src/scripts/install-ui-hook.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/mod-assets.mjs": {
     "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -7480,6 +7485,12 @@
   "src/scripts/goonk-experience-profiles.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-goonk-experience-profiles.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/install-ui-hook.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-packaging-and-handover-100.test.mjs et preuve synthétique scripts/install-ui-hook",
     "owner": "tooling",
     "role": "active_tool"
   },
