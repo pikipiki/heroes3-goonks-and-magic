@@ -2198,3 +2198,10 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Tests :** 9 essais nouveaux ou adaptés, et quatre histoires Storybook. Un essai couvre aussi un écran sans zone d’actions.
 - **Images :** 120 comparaisons avec l'ancien écran, toutes identiques, avec Chromium et WebKit.
 - **Prochaine action :** contrôle complet de la reprise, de la campagne et du combat, avec le recrutement s’il est prêt.
+
+## Connexion au jeu en ligne en React, 25 décembre
+
+- **Delta :** la saisie du nom, l'attente et le message du serveur passent dans `OnlineLoginPage`. Les données du moteur sont vérifiées avec Zod. La garde du clavier ne change pas.
+- **Tests :** 6 essais nouveaux ou adaptés, deux histoires Storybook.
+- **Images :** 120 comparaisons avec l'ancien écran, toutes identiques, avec Chromium et WebKit.
+- **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts.

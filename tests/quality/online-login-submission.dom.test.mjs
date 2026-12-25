@@ -1,4 +1,4 @@
-import { within } from 'storybook/test'
+import { waitForElementToBeRemoved, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLogin } from '../../web/online-login.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -9,7 +9,6 @@ import { playerControls } from './mobile-user-fixtures.mjs'
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
-  vi.useRealTimers()
   installScreenComponents().dispose()
   localeSession.language = defaultLanguage
   document.body.innerHTML = ''
@@ -18,6 +17,7 @@ afterEach(() => {
 
 const readyState = {
   mode: 'online-login',
+  onlineHasAccount: false,
   onlineStatus: 'Ready',
   onlinePending: false,
 }
@@ -66,8 +66,6 @@ function mountLogin() {
 }
 
 it('validates names before calling the engine and accepts Enter', async () => {
-  vi.useFakeTimers()
-
   const view = mountLogin()
   const { play, player, engine, login } = view
 
@@ -131,8 +129,6 @@ it('validates names before calling the engine and accepts Enter', async () => {
 })
 
 it('gives control back on a new login snapshot from WASM and keeps the typed name', async () => {
-  vi.useFakeTimers()
-
   const view = mountLogin()
   const { play, player, login } = view
 
@@ -160,7 +156,9 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
 
   login.update({ ...readyState, onlineStatus: 'Connection refused' })
 
-  expect(player.button('Connect')).toBe(submit)
+  expect(await within(play).findByRole('button', { name: 'Connect' })).toBe(
+    submit,
+  )
   expect(submit.disabled).toBe(false)
 
   const status = within(play).getByRole('status')
@@ -168,6 +166,7 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
   expect(status.textContent).toBe('Connection refused')
 
   login.update({ mode: 'online-login', onlineHasAccount: true })
+  await waitForElementToBeRemoved(input)
 
   expect(view.nameField()).toBeNull()
 
@@ -193,4 +192,18 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
   expect(view.nameField().value).toBe('Hero1234')
 
   login.update({ mode: 'map' })
+})
+
+it('keeps the last sign in when the engine sends an incomplete one', () => {
+  const report = vi.fn()
+  const { play, login } = mountLogin()
+
+  localeSession.language = 'en'
+  vi.stubGlobal('reportError', report)
+  login.update(readyState)
+  login.update({ mode: 'online-login' })
+  vi.unstubAllGlobals()
+
+  expect(report).toHaveBeenCalled()
+  expect(within(play).getByRole('status').textContent).toBe('Ready')
 })

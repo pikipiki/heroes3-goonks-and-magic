@@ -7,6 +7,7 @@ export function DialogHeader({
   titleId,
   titleRef,
   closeLabel,
+  closeDisabled = false,
   closeAttributes = {},
   onClose,
 }: DialogHeaderProps): ReactNode {
@@ -29,6 +30,7 @@ export function DialogHeader({
         type="button"
         className="ui-header-close-control ui-icon-button"
         aria-label={closeLabel}
+        disabled={closeDisabled}
         onClick={onClose}
         {...closeAttributes}
       >

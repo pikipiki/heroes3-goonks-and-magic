@@ -8,6 +8,7 @@ import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { marketSchema } from './market-schema.mjs'
+import { onlineLoginSchema } from './online-login-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
@@ -22,6 +23,7 @@ import type { HillFortState } from './hill-fort-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { MageGuildState } from './mage-guild-schema.mjs'
 import type { MarketState } from './market-schema.mjs'
+import type { OnlineLoginData } from './online-login-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
 import type { TavernState } from './tavern-schema.mjs'
@@ -97,6 +99,10 @@ export function readMageGuild(state: unknown): MageGuildState | null {
 
 export function readMarket(state: unknown): MarketState | null {
   return readScreen(marketSchema, state)
+}
+
+export function readOnlineLogin(state: unknown): OnlineLoginData | null {
+  return readScreen(onlineLoginSchema, state)
 }
 
 export function readThievesGuild(state: unknown): ThievesGuildState | null {

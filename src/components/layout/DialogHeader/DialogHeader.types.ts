@@ -5,6 +5,7 @@ export interface DialogHeaderProps {
   readonly titleId: string
   readonly titleRef?: Ref<HTMLHeadingElement>
   readonly closeLabel: string
+  readonly closeDisabled?: boolean
   readonly closeAttributes?: Readonly<Record<`data-${string}`, string>>
   readonly onClose: () => void
 }

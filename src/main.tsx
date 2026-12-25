@@ -9,6 +9,7 @@ import { LaunchStatusPage } from './pages/LaunchStatusPage/LaunchStatusPage'
 import { LobbyPage } from './pages/LobbyPage/LobbyPage'
 import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
+import { OnlineLoginPage } from './pages/OnlineLoginPage/OnlineLoginPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { SessionRecoveryPage } from './pages/SessionRecoveryPage/SessionRecoveryPage'
 import { StoragePage } from './pages/StoragePage/StoragePage'
@@ -27,6 +28,7 @@ import type { LobbyServices } from './browser/lobby-setup.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
 import type { MarketServices } from './browser/marketplace.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
+import type { OnlineLoginServices } from './browser/online-login.mjs'
 import type { SessionRecoveryServices } from './browser/recovery-dialog.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
 import type { StorageServices } from './browser/storage-cleanup.mjs'
@@ -88,6 +90,13 @@ export function showMageGuild(
 
 export function showMarket(host: Element, services: MarketServices): void {
   renderScreen(host, <MarketPage services={services} />)
+}
+
+export function showOnlineLogin(
+  host: Element,
+  services: OnlineLoginServices,
+): void {
+  renderScreen(host, <OnlineLoginPage services={services} />)
 }
 
 export function showThievesGuild(

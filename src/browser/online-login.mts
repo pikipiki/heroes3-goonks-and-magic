@@ -1,17 +1,46 @@
 import { sendPlayerName } from './engine/engine-texts.mjs'
 import { onlineOrders } from './engine/game-orders.mjs'
-import { closestTarget } from './closest-target.mjs'
-import { required } from './required-value.mjs'
-import { useScreenComponents, renderMarkup } from './ui/material-components.mjs'
-import { getLanguage } from './locale-state.mjs'
+import { readOnlineLogin } from './engine/state-check.mjs'
+import { createStateStore } from './engine/state-store.mjs'
 import { notifyProtectedKeyboardActivation } from './mobile-press.mjs'
+import { required } from './required-value.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
 import { releasePopupClickShield } from './ui/menu.mjs'
+import { disposeMaterialRoot, showOnlineLogin } from './ui/mui-runtime.mjs'
+import type { OnlineLoginData } from './engine/online-login-schema.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
+import type { StateSource } from './engine/state-store.mjs'
 
-interface OnlineState {
+export interface OnlineLoginState {
+  readonly login: OnlineLoginData
+  readonly playerName: string
+  readonly submitting: boolean
+}
+
+export interface OnlineLoginServices {
+  readonly state: StateSource<OnlineLoginState>
+  readonly rename: (playerName: string) => void
+  readonly connect: () => void
+  readonly leave: () => void
+}
+
+export interface OnlineLoginScreen {
+  readonly active: boolean
+  readonly update: (frame: OnlineFrame) => void
+}
+
+interface OnlineFrame {
   readonly mode?: string
-  readonly onlineHasAccount?: boolean
-  readonly onlinePending?: boolean
-  readonly onlineStatus?: string
+  readonly onlinePending?: unknown
+}
+
+const LOGIN_MODE = 'online-login'
+const PLAYER_NAME = /^[A-Za-z0-9]{4,20}$/u
+
+const FIRST_STATE: OnlineLoginState = {
+  login: { onlineHasAccount: false },
+  playerName: '',
+  submitting: false,
 }
 
 const keyboardEvents: readonly ('keydown' | 'keypress' | 'keyup')[] = [
@@ -68,139 +97,104 @@ export function guardOnlineNameKeyboard(window: KeyboardWindow) {
   }
 }
 
-function loginMarkup(asksName: boolean) {
-  const nameMarkup = asksName
-    ? '<label><span></span><input name="player-name" data-online-name type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="online-name-help" minlength="4" maxlength="20" pattern="[A-Za-z0-9]+" required><small id="online-name-help"></small></label>'
-    : ''
+function createPanel(): HTMLElement {
+  const panel = document.createElement('section')
 
-  return `<form class="ui-screen-layout"><header><h2>Connexion</h2><button type="button" data-close aria-label="Back">✕</button></header>
-    <div class="ui-screen-content online-login-content"><p>L’hôte doit garder le jeu ouvert pendant la partie.</p>
-    ${nameMarkup}<p role="status" aria-live="polite"></p></div><footer class="ui-action-dock"><button type="submit" class="primary"></button></footer></form>`
-}
+  panel.className = 'online-login'
 
-const elementIn = <Kind extends HTMLElement>(
-  panel: Element,
-  selector: string,
-) => required(panel.querySelector<Kind>(selector), `online ${selector}`)
-
-function writeText(element: Element, text: string) {
-  if (element.textContent !== text) element.textContent = text
-}
-
-function renderNameField(panel: Element, french: boolean, pending: boolean) {
-  const input = panel.querySelector<HTMLInputElement>('[data-online-name]')
-  if (!input) return
-
-  const label = required(input.closest('label'), 'player name label')
-  writeText(elementIn(label, 'span'), french ? 'Nom de joueur' : 'Player name')
-  writeText(
-    elementIn(panel, '#online-name-help'),
-    french
-      ? '4 à 20 lettres (A–Z) ou chiffres, sans espaces.'
-      : '4–20 letters (A–Z) or digits, no spaces.',
-  )
-  input.disabled = pending
-}
-
-function renderOnlineLogin(
-  panel: Element,
-  state: OnlineState,
-  submitting: boolean,
-) {
-  const french = getLanguage() === 'fr'
-  const pending = Boolean(submitting || state.onlinePending)
-  const submit = elementIn<HTMLButtonElement>(panel, '[type=submit]')
-  const waiting = french ? 'Connexion…' : 'Connecting…'
-  const ready = french ? 'Se connecter' : 'Connect'
-  elementIn(panel, 'h2').textContent = french ? 'Connexion' : 'Sign in'
-  renderNameField(panel, french, pending)
-  elementIn<HTMLButtonElement>(panel, '[data-close]').disabled = pending
-  submit.disabled = pending
-  submit.textContent = pending ? waiting : ready
-  submit.setAttribute('aria-busy', String(pending))
-  elementIn(panel, '[role=status]').textContent = state.onlineStatus || ''
+  return panel
 }
 
 export function createOnlineLogin(
   root: Element,
-  command: (action: number) => void,
-) {
-  const playArea = root.querySelector('.mobile-play')
-  const panel = document.createElement('section')
-  panel.className = 'online-login'
-  let state: OnlineState = {}
-  let submitting = false
-  let draft = ''
+  command: SendOrder,
+): OnlineLoginScreen {
+  const panel = createPanel()
+  const state = createStateStore(FIRST_STATE)
+  let lastFrame: OnlineFrame | null = null
 
-  const nameInput = () =>
-    panel.querySelector<HTMLInputElement>('[data-online-name]')
-
-  const render = () => renderOnlineLogin(panel, state, submitting)
-
-  const rememberDraft = () => {
-    const input = nameInput()
-    if (input) draft = input.value
+  function change(changes: Partial<OnlineLoginState>): void {
+    state.publish({ ...state.read(), ...changes })
   }
 
-  panel.addEventListener('click', (event) => {
-    if (closestTarget(event, '[data-close]')) onlineOrders.closeLogin(command)
-  })
-  panel.addEventListener('submit', (event) => {
-    event.preventDefault()
-    if (submitting || state.onlinePending) return
+  function rename(playerName: string): void {
+    change({ playerName })
+  }
 
-    const name = state.onlineHasAccount
-      ? ''
-      : required(nameInput(), 'player name').value.trim()
-    if (!state.onlineHasAccount && !/^[A-Za-z0-9]{4,20}$/u.test(name)) return
+  function leave(): void {
+    onlineOrders.closeLogin(command)
+  }
 
-    const sent = sendPlayerName(name, () => {
-      submitting = true
-    })
-    if (sent) render()
-  })
-  window.addEventListener('goonk-language', () => {
-    if (panel.isConnected) render()
-  })
+  function lockForm(): void {
+    change({ submitting: true })
+  }
+
+  function connect(): void {
+    const { login, playerName, submitting } = state.read()
+
+    if (submitting || login.onlinePending) {
+      return
+    }
+
+    const sentName = login.onlineHasAccount ? '' : playerName.trim()
+
+    if (login.onlineHasAccount || PLAYER_NAME.test(sentName)) {
+      sendPlayerName(sentName, lockForm)
+    }
+  }
+
+  function open(): void {
+    required(root.querySelector('.mobile-play'), 'online play area').append(
+      panel,
+    )
+    showOnlineLogin(panel, { state, rename, connect, leave })
+    useScreenComponents(panel)
+  }
+
+  function close(): void {
+    if (panel.isConnected) {
+      disposeMaterialRoot(panel, false)
+      panel.remove()
+      change({ submitting: false })
+    }
+
+    lastFrame = null
+  }
+
+  function receive(frame: OnlineFrame): void {
+    const login = readOnlineLogin(frame)
+
+    if (!login) {
+      return
+    }
+
+    const isWaiting = login.onlinePending === undefined
+
+    change({ login, submitting: state.read().submitting && isWaiting })
+  }
+
+  function update(frame: OnlineFrame): void {
+    if (frame.mode !== LOGIN_MODE) {
+      close()
+
+      return
+    }
+
+    if (frame !== lastFrame) {
+      receive(frame)
+    }
+
+    lastFrame = frame
+
+    if (!panel.isConnected) {
+      open()
+    }
+  }
 
   return {
-    get active() {
+    get active(): boolean {
       return panel.isConnected
     },
-    update(next: OnlineState) {
-      const accountChanged =
-        Boolean(next.onlineHasAccount) !== Boolean(state.onlineHasAccount)
-      if (
-        next.mode !== 'online-login' ||
-        (next !== state && typeof next.onlinePending === 'boolean')
-      ) {
-        submitting = false
-      }
-
-      state = next
-      if (next.mode !== 'online-login') {
-        if (panel.isConnected) {
-          rememberDraft()
-          renderMarkup(panel, '')
-          panel.remove()
-        }
-
-        return
-      }
-
-      if (!panel.isConnected || accountChanged) {
-        rememberDraft()
-        if (!panel.isConnected)
-          required(playArea, 'online play area').append(panel)
-
-        renderMarkup(panel, loginMarkup(!state.onlineHasAccount))
-        const input = nameInput()
-        if (input) input.value = draft
-
-        useScreenComponents(panel)
-      }
-
-      render()
-    },
+    update,
   }
 }

@@ -1947,6 +1947,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/online-login-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/online-login-submission.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/order-codes.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -4064,6 +4070,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/PlayerNameField/PlayerNameField.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/recruitment/RecruitLine/RecruitLine.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
@@ -4650,6 +4667,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/online/OnlineLoginContainer/OnlineLoginContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/recovery/SessionRecoveryContainer/SessionRecoveryContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SessionRecoveryPage/SessionRecoveryPage.test.tsx",
@@ -4920,6 +4943,17 @@
   "src/pages/MarketPage/MarketPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MarketPage/MarketPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/OnlineLoginPage/OnlineLoginPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7511,6 +7545,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/react-entry-adventure.dom.test.mts": {
+    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry.dom.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
@@ -9480,6 +9519,11 @@
   },
   "web/engine/market-schema.mjs": {
     "evidence": "src/browser/engine/market-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/online-login-schema.mjs": {
+    "evidence": "src/browser/engine/online-login-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
