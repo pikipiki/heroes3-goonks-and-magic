@@ -1,0 +1,42 @@
+import { execFileSync } from 'node:child_process'
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
+import { join } from 'node:path'
+
+const hooksDirectory = execFileSync(
+  'git',
+  ['rev-parse', '--git-path', 'hooks'],
+  {
+    encoding: 'utf8',
+  },
+).trim()
+const targetPath = join(hooksDirectory, 'pre-commit')
+const sourceText = readFileSync('.githooks/pre-commit', 'utf8')
+const signatureText = '# Installed by scripts/install-ui-hook.mjs;'
+const installedText = existsSync(targetPath)
+  ? readFileSync(targetPath, 'utf8')
+  : ''
+
+if (existsSync(targetPath) && !installedText.includes(signatureText)) {
+  const backupPath = `${targetPath}.before-ui`
+  if (existsSync(backupPath)) {
+    throw new Error(
+      'Existing UI hook backup must be reviewed before installation',
+    )
+  }
+  copyFileSync(targetPath, backupPath)
+  chmodSync(backupPath, 0o755)
+}
+
+mkdirSync(hooksDirectory, { recursive: true })
+writeFileSync(targetPath, sourceText)
+chmodSync(targetPath, 0o755)
+console.log(
+  'Pre-commit checks for handover, UI, ESLint and Prettier installed; existing Graphify hooks preserved.',
+)

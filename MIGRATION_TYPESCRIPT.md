@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-Branche de preuve des secondes corrections P08. Le témoin Node précise les sorties historiques quand le lien indexé « Dernier relais » est absent ou que Git lève une valeur hors `Error`. Les sources des deux scripts et les seuils restent identiques. Qualifier les candidats sur cette base après réception, puis vérifier G0 avant intégration.
+Branche de diagnostic des secondes corrections P08. GitHub reçoit le candidat exact de l’installateur comme donnée de test et exécute les deux règles G0 concernées. L’artefact doit lier les diagnostics au SHA du fichier et du commit avant le retour à DeepSeek.
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |

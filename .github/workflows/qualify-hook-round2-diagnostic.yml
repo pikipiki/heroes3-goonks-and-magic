@@ -1,0 +1,71 @@
+name: Reproduce the hook candidate writing diagnostics
+
+on:
+  push:
+    branches: ['quality/deepseek-hook-round2-diagnostic-20261225']
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: G0 writing rules for the exact formatted hook candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Confirm the exact source and run the two G0 rules
+        run: |
+          set -euo pipefail
+          candidate='src/scripts/install-ui-hook.mts'
+          test ! -e "$candidate"
+          cp docs/typescript-migration/evidence/hook-round2/candidate.txt "$candidate"
+          printf '%s  %s\n' '83d55ca5f2efa4f4c000fa89c11bbd108c050c007d4213cc47dd81f627dcc4e7' "$candidate" |
+            sha256sum --check
+          proof="$RUNNER_TEMP/hook-lint-proof"
+          mkdir "$proof"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/head-sha.txt"
+          sha256sum "$candidate" > "$proof/formatted-candidate.sha256"
+
+          node --input-type=module - "$proof/diagnostic.txt" <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import { createRequire } from 'node:module'
+          import { blankLines } from './tests/quality/blank-lines.mts'
+          import { constantNames } from './tests/quality/naming-rules.mjs'
+
+          const requireQuality = createRequire(new URL('./tests/quality/package.json', import.meta.url))
+          const { Linter } = requireQuality('eslint')
+          const parser = requireQuality('@typescript-eslint/parser')
+          const filePath = 'src/scripts/install-ui-hook.mts'
+          const source = readFileSync(filePath, 'utf8')
+          const configuration = [{
+            files: ['**/*.mts'],
+            languageOptions: { parser },
+            linterOptions: { noInlineConfig: true },
+            plugins: { goonk: { rules: { blankLines, constantNames } } },
+            rules: { 'goonk/constantNames': 'error', 'goonk/blankLines': 'error' },
+          }]
+          const problems = new Linter().verify(source, configuration, filePath)
+          if (problems.some(problem => problem.fatal)) {
+            throw new Error('The hook candidate could not be parsed.')
+          }
+          const lines = problems.map(({ line, column, ruleId, message }) =>
+            `${filePath}:${line}:${column} ${ruleId}: ${message}`)
+          const output = lines.length === 0 ? '' : `${lines.join('\n')}\n`
+          writeFileSync(process.argv[2], output)
+          process.stderr.write(output)
+          process.exitCode = Number(problems.length > 0)
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hook-lint-proof
+          path: ${{ runner.temp }}/hook-lint-proof
+          if-no-files-found: error
