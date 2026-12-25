@@ -2,7 +2,7 @@ import { paintCreaturePortraits } from './creature-portraits.mjs'
 import {
   cannotSplit,
   cannotUpgrade,
-  heroSlotMarkup,
+  createHeroSlotContent,
   isArmyTarget,
   troopsOf,
 } from './hero-army-markup.mjs'
@@ -50,7 +50,7 @@ function createSplitEditor(panel, { splitAmount }) {
   ])
   return editor
 }
-function patchSlot({ portrait, session }, button, previous) {
+function patchSlot({ portraitSource, session }, button, previous) {
   const slot = Number(button.dataset['armySlot'])
   const unit = troopsOf(session)[slot] ?? null
   const selected = session.armySlot === slot
@@ -66,11 +66,9 @@ function patchSlot({ portrait, session }, button, previous) {
       ? `${unit.name} × ${unit.count}`
       : translated(`Empty slot #${place}`, `Emplacement libre #${place}`),
   )
-  const template = document.createElement('template')
-  template.innerHTML = heroSlotMarkup(session, slot, unit, portrait)
-  partOf(button, SLOT_CONTENT).replaceWith(
-    partOf(template.content, SLOT_CONTENT),
-  )
+  const source = unit ? portraitSource(unit) : undefined
+  const content = createHeroSlotContent(unit, source)
+  partOf(button, SLOT_CONTENT).replaceWith(content)
   return true
 }
 export function createArmyView(options) {
