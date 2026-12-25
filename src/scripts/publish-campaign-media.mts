@@ -12,17 +12,22 @@ const MEDIA_CONTRACT = 'source-campaign-media-v1'
 const IMAGE_PATH = /^data\/(?:zvs\/cmp\.res\/)?[a-z0-9_]+\.bmp$/
 const MEDIA_DIRECTORY = 'campaign-media'
 const WEB_DIRECTORY = 'web'
-const MANIFEST_ERROR = 'Invalid campaign media manifest'
-const IMAGE_PATH_ERROR = 'Invalid campaign image path'
-const IMAGE_INTEGRITY_ERROR = 'Changed original campaign image'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
+function invalidManifestError(): Error {
+  return new Error('Invalid campaign media manifest')
+}
+
+function invalidImagePathError(): Error {
+  return new Error('Invalid campaign image path')
+}
+
 function imageRecords(manifest: unknown): readonly unknown[] {
   if (!isRecord(manifest)) {
-    throw Error(MANIFEST_ERROR)
+    throw invalidManifestError()
   }
 
   const { schemaVersion, contract, images } = manifest
@@ -30,7 +35,7 @@ function imageRecords(manifest: unknown): readonly unknown[] {
     schemaVersion === SCHEMA_VERSION && contract === MEDIA_CONTRACT
 
   if (!hasContract || !Array.isArray(images)) {
-    throw Error(MANIFEST_ERROR)
+    throw invalidManifestError()
   }
 
   return images
@@ -38,7 +43,7 @@ function imageRecords(manifest: unknown): readonly unknown[] {
 
 function publishImage(distro: string, record: unknown): void {
   if (!isRecord(record)) {
-    throw Error(IMAGE_PATH_ERROR)
+    throw invalidImagePathError()
   }
 
   const {
@@ -49,19 +54,19 @@ function publishImage(distro: string, record: unknown): void {
   } = record
 
   if (typeof inputPath !== 'string' || typeof outputUrl !== 'string') {
-    throw Error(IMAGE_PATH_ERROR)
+    throw invalidImagePathError()
   }
 
   const expectedUrl = `${MEDIA_DIRECTORY}/${String(expectedDigest)}.bmp`
 
   if (!IMAGE_PATH.test(inputPath) || outputUrl !== expectedUrl) {
-    throw Error(IMAGE_PATH_ERROR)
+    throw invalidImagePathError()
   }
 
   const bytes = filesystem.readFileSync(path.join(mediaRoot, inputPath))
 
   if (bytes.length !== expectedSize || sha256(bytes) !== expectedDigest) {
-    throw Error(IMAGE_INTEGRITY_ERROR)
+    throw new Error('Changed original campaign image')
   }
 
   const target = path.join(distro, WEB_DIRECTORY, outputUrl)
