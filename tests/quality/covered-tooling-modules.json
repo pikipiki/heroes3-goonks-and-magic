@@ -207,5 +207,6 @@
   "work/browser-tests/storage-worker-bootstrap.mjs",
   "work/browser-tests/wog-options-slow-repro.mjs",
   "tests/quality/jsx-a11y-props.mts",
-  "tests/quality/require-image-alt.mts"
+  "tests/quality/require-image-alt.mts",
+  "tests/quality/no-click-only-static-control.mts"
 ]

@@ -9,6 +9,7 @@ import noFixedTestWait from './no-fixed-test-wait.mjs';
 import noSetTimeout from './no-set-timeout.mjs';
 import noUseEffect from './no-use-effect.mjs';
 import {requireImageAlt} from './require-image-alt.mts';
+import {noClickOnlyStaticControl} from './no-click-only-static-control.mts';
 import {interactionPolicy, testInteractionRules} from './test-interaction-policy.mjs';
 
 const explicitBinding = {
@@ -84,6 +85,7 @@ export default [{
       'no-set-timeout': noSetTimeout,
       'no-fixed-test-wait': noFixedTestWait,
       'require-image-alt': requireImageAlt,
+      'no-click-only-static-control': noClickOnlyStaticControl,
       ...testInteractionRules,
     }},
   },
@@ -110,6 +112,9 @@ export default [{
 }, {
   files: ['src/**/*.{jsx,tsx}'],
   rules: {'goonk/no-hidden-react-ui': 'error', 'goonk/require-image-alt': 'error'},
+}, {
+  files: ['src/**/*.tsx'],
+  rules: {'goonk/no-click-only-static-control': 'error'},
 }, {
   files: ['**/*.{ts,mts,cts,tsx}'],
   languageOptions: {parser: typescriptParser},
