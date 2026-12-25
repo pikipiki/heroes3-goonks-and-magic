@@ -195,16 +195,19 @@ it('refuses to launch when creation returns an invalid personal code', async () 
   vi.stubGlobal('fetch', fetchMatch)
   window.Module = runtime
   mounted = mountHosted({ language: 'en' })
+
   const { controller, onJoining } = mounted
+
   controller.activate(screen.getByRole('button', { name: 'Create new game' }))
   await flushAsync()
   controller.activate(
     screen.getByRole('button', { name: 'Create match and get code' }),
   )
   await flushAsync()
-  expect(fetchMatch).toHaveBeenCalledTimes(2)
-  fetchMatch.mockClear()
 
+  expect(fetchMatch).toHaveBeenCalledTimes(2)
+
+  fetchMatch.mockClear()
   controller.activate(screen.getByRole('button', { name: 'Launch game' }))
   await flushAsync()
 
