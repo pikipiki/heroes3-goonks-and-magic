@@ -1921,3 +1921,9 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Règle :** `goonk/directQueries` refuse cette forme dans les fichiers de test. Une fonction qui cherche un élément précis reste permise.
 - **Reste :** deux fichiers communs du menu du jeu, `game-menu-pages-fixtures.mjs` et `game-menu-player-fixtures.mjs`. Ils partent avec ce menu en React.
 - **Prochaine action :** contrôle complet avec le salon, puis publication commune.
+
+## Contrôle complet du salon, 25 décembre, 5 h 50
+
+- **Résultat du [contrôle 51722838842](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51722838842) :** deux échecs, tous deux dans les essais.
+- **Mesure de couverture :** la correction Storybook est passée dans `.storybook/main.mjs`, déjà noté plus haut.
+- **Parcours `bounded-concealment` :** il cherchait les listes cachées de l’ancien salon, supprimées avec le passage à React. Il vérifie maintenant qu’aucune liste cachée n’existe, puis que la difficulté, le château et le nombre de joueurs choisis s’affichent. Réussi dans Chromium et WebKit, en français et en anglais.
