@@ -53,10 +53,15 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
     monsterWeekDetails: 'Next week will favor <Archangels>.',
   }
   sendState(forecast, environment)
-  const table = () =>
+  const growth = () =>
     within(body.getByRole('table', { name: 'Recruits by level' }))
-  const growth = () => table().getAllByRole('cell').at(-1).textContent
-  expect(table().getByRole('rowheader').textContent).toContain('Adibou')
+      .getAllByRole('cell')
+      .at(-1).textContent
+  expect(
+    within(body.getByRole('table', { name: 'Recruits by level' })).getByRole(
+      'rowheader',
+    ).textContent,
+  ).toContain('Adibou')
   expect(growth()).toBe('+1')
   expect(body.getByText('Next week will favor <Archangels>.')).toBeTruthy()
   sendState(

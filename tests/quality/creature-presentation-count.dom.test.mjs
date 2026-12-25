@@ -45,8 +45,7 @@ const creatureState = (creatureUnit, extra = {}) => ({
   creatureUnit,
   ...extra,
 })
-const area = (view) => within(view.panel)
-const title = (view) => area(view).getByRole('heading', { level: 2 })
+const title = (view) => within(view.panel).getByRole('heading', { level: 2 })
 
 it.each([
   ['fr', 1],
@@ -69,5 +68,5 @@ it('keeps the name alone when there is no troop or upgrades repeat it', () => {
     creatureState(pikeman, { creatureUpgrades: [upgrade] }),
   )
   expect(title(view).textContent).toBe('Pikeman <A>')
-  expect(area(view).getByText('Halberdier × 12')).toBeTruthy()
+  expect(within(view.panel).getByText('Halberdier × 12')).toBeTruthy()
 })

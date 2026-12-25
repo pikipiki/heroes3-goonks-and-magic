@@ -17,12 +17,13 @@ const start = () => player.button(/^(?:Start adventure|Load game)$/u)
 const mapCard = () =>
   player.button(/(?:Browse maps|Choose save) ›$|Please wait…$/u)
 const setting = (control) => control.closest('[aria-busy]')
-const picker = () => within(screen.getByRole('dialog'))
 
 async function pickFrom(card, name) {
   await player.user.click(card)
   await vi.advanceTimersByTimeAsync(100)
-  await player.user.click(picker().getByRole('button', { name }))
+  await player.user.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name }),
+  )
 }
 
 beforeAll(async () => {

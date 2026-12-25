@@ -1914,3 +1914,10 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe`, dans `.storybook/main.mjs`, règle ce cas, vérifié avec un cache vide. L’ancien outil `rule-recompose.mjs`, qui ne sert plus en CI, garde l’empreinte d’avant.
 - **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
 - **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.
+
+## Requêtes de test écrites directement, 25 décembre, 5 h 45
+
+- **Delta :** douze tests nommaient une fonction qui ne faisait que renvoyer `within(…)`. La requête est maintenant écrite là où elle est lue.
+- **Règle :** `goonk/directQueries` refuse cette forme dans les fichiers de test. Une fonction qui cherche un élément précis reste permise.
+- **Reste :** deux fichiers communs du menu du jeu, `game-menu-pages-fixtures.mjs` et `game-menu-player-fixtures.mjs`. Ils partent avec ce menu en React.
+- **Prochaine action :** contrôle complet avec le salon, puis publication commune.
