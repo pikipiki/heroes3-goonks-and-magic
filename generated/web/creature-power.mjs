@@ -4,6 +4,7 @@ import {
   creatureCombatTraits,
   finiteNumber,
   modeApplies,
+  physicalDamageSubtypeApplies,
 } from './creature-combat-traits.mjs'
 import {
   attackRates,
@@ -15,6 +16,7 @@ import {
 } from './creature-stack-damage.mjs'
 export { creatureCombatTraits }
 const referenceStats = [5, 15, 25]
+const ALL_DAMAGE_SUBTYPES = new Set([-1, 'damageTypeAll'])
 const flagTags = [
   ['shooter', 'shooter'],
   ['flying', 'flying'],
@@ -77,14 +79,15 @@ function incomingDamageFactor(unit, traits) {
   const reduction = (ranged) =>
     clamp(
       traits.bonuses
-        .filter(
-          (bonus) =>
+        .filter((bonus) => {
+          const reductionApplies =
             bonus.type === 'GENERAL_DAMAGE_REDUCTION' &&
-            modeApplies(bonus, ranged) &&
-            (bonus.subtype === undefined ||
-              bonus.subtype === -1 ||
-              bonus.subtype === (ranged ? 1 : 0)),
-        )
+            modeApplies(bonus, ranged)
+          const matchingSubtype =
+            ALL_DAMAGE_SUBTYPES.has(bonus.subtype) ||
+            physicalDamageSubtypeApplies(bonus.subtype, ranged)
+          return reductionApplies && matchingSubtype
+        })
         .reduce((value, bonus) => value + finiteNumber(bonus.val), 0),
       0,
       90,
