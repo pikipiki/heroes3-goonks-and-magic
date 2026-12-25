@@ -1845,6 +1845,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/battle-result-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-result.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/battle-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-schema.test.mjs",
@@ -3495,6 +3501,28 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/battle/LossRow/LossRow.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/battle/LossRow/LossRow.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BattleResultPage/BattleResultPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/battle/ResultSide/ResultSide.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/battle/ResultSide/ResultSide.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BattleResultPage/BattleResultPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/campaign/BonusChoices/BonusChoices.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3728,6 +3756,17 @@
   "src/components/layout/StatGrid/StatGrid.tsx": {
     "control": "vitest",
     "evidence": "src/pages/BlacksmithPage/BlacksmithPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/layout/TitleHeader/TitleHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/TitleHeader/TitleHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/SessionRecoveryPage/SessionRecoveryPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4320,6 +4359,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/battle/BattleResultContainer/BattleResultContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BattleResultPage/BattleResultPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -4748,6 +4793,17 @@
   "src/main.tsx": {
     "control": "vitest",
     "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/BattleResultPage/BattleResultPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/BattleResultPage/BattleResultPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/BattleResultPage/BattleResultPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9333,6 +9389,11 @@
   },
   "web/engine/battle-orders.mjs": {
     "evidence": "src/browser/engine/battle-orders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/engine/battle-result-schema.mjs": {
+    "evidence": "src/browser/engine/battle-result-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

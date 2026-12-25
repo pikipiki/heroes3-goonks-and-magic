@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
   renderMarkup,
+  showBattleResult,
   showBlacksmith,
   showCampaignCatalogue,
   showCampaignSetup,
@@ -332,4 +333,19 @@ it('shows the preparation of a campaign', () => {
   })
 
   expect(screen.getByRole('status')).toBeTruthy()
+})
+
+it('shows the result of a battle', () => {
+  document.body.replaceChildren(menu)
+
+  showBattleResult(menu, {
+    state: createStateStore({
+      report: { won: true, description: 'A glorious victory!', sides: [] },
+      confirming: false,
+    }),
+    titleId: 'battle-result-title',
+    confirm: vi.fn(),
+  })
+
+  expect(screen.getByText('A glorious victory!')).toBeTruthy()
 })

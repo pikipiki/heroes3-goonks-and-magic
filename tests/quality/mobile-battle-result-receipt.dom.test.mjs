@@ -27,7 +27,7 @@ it('confirms the battle result once and returns to the map after the native rece
   const snapshot = {
     mode: 'dialog',
     dialogKind: 'battle-result',
-    battleResult: { won: true },
+    battleResult: { won: true, description: '', sides: [] },
   }
 
   expect(result()).toBeNull()

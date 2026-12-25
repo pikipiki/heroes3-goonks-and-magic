@@ -1,7 +1,6 @@
 {
   "src/browser/army-slot.mts": 2,
   "src/browser/army-upgrade-page.mts": 1,
-  "src/browser/battle-result.mts": 4,
   "src/browser/boot-screen.mts": 2,
   "src/browser/campaign-setup.mts": 1,
   "src/browser/cave-builder-page.mts": 4,

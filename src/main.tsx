@@ -1,3 +1,4 @@
+import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
 import { CampaignSetupPage } from './pages/CampaignSetupPage/CampaignSetupPage'
@@ -15,6 +16,7 @@ import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
 import { renderScreen } from './ui/runtime.mjs'
+import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.mjs'
 import type { CampaignSetupServices } from './browser/campaign-setup.mjs'
@@ -32,6 +34,13 @@ import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 
 export * from './ui/runtime.mjs'
+
+export function showBattleResult(
+  host: Element,
+  services: BattleResultServices,
+): void {
+  renderScreen(host, <BattleResultPage services={services} />)
+}
 
 export function showCampaignCatalogue(
   host: Element,

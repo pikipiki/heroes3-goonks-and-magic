@@ -195,7 +195,6 @@ export const screenContracts = [
     body: '.result-content',
     header: ':scope>header',
     dock: ':scope>.ui-action-dock',
-    extraActions: ':scope>[data-result-confirm]',
   },
   {
     selector: '.mithril-panel',

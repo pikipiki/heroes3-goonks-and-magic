@@ -1,3 +1,4 @@
+import type { BattleResultServices } from '../battle-result.mjs'
 import type { BlacksmithServices } from '../blacksmith.mjs'
 import type { CampaignCatalogueServices } from '../campaign-catalogue.mjs'
 import type { CampaignSetupServices } from '../campaign-setup.mjs'
@@ -96,6 +97,10 @@ export declare function isMaterialNodeAlive(node: Node): boolean
 
 export declare function updateScreen(update: () => void): void
 
+export declare function showBattleResult(
+  host: Element,
+  services: BattleResultServices,
+): void
 export declare function showCampaignSetup(
   host: Element,
   services: CampaignSetupServices,

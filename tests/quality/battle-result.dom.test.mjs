@@ -31,7 +31,7 @@ const victory = {
       portrait: [10, 20, 58, 64],
       losses: [{ id: 0, name: 'Pikeman', count: 3 }],
     },
-    { name: 'Hero B', winner: false, portrait: null },
+    { name: 'Hero B', winner: false },
   ],
 }
 
@@ -119,9 +119,9 @@ describe('createBattleResult', () => {
     expect(confirmation().disabled).toBe(true)
     expect(confirmation().getAttribute('aria-busy')).toBe('true')
 
-    view.update(resultState({ won: false, description: 'Lost' }))
+    view.update(resultState({ won: false, description: 'Lost', sides: [] }))
 
-    expect(text('heading', 'Defeat')).toBe('Defeat')
+    expect(await screen.findByRole('heading', { name: 'Defeat' })).toBeTruthy()
     expect(confirmation().disabled).toBe(true)
 
     view.update({ mode: 'map' })
@@ -142,6 +142,6 @@ describe('createBattleResult', () => {
     elapse(80)
     getContext.mockReturnValue(null)
 
-    expect(() => view.paint(source)).toThrow('Missing portrait drawing')
+    expect(() => view.paint(source)).toThrow('Missing native picture')
   })
 })

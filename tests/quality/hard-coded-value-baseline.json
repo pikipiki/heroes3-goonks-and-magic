@@ -15,7 +15,6 @@
   "src/browser/battle-dual-view.mts": 13,
   "src/browser/battle-floor.mts": 4,
   "src/browser/battle-guidance.mts": 11,
-  "src/browser/battle-result.mts": 1,
   "src/browser/battle-scene.mts": 30,
   "src/browser/battle-selection-marks.mts": 27,
   "src/browser/battle-siege-gate.mts": 71,

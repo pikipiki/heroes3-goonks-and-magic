@@ -1,3 +1,4 @@
+import { battleResultSchema } from './battle-result-schema.mjs'
 import { battleSchema } from './battle-schema.mjs'
 import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
@@ -32,6 +33,9 @@ function readScreen(schema, state) {
   const result = safeParse(schema, state)
   reportIssues(result.error?.issues)
   return result.data ?? null
+}
+export function readBattleResult(state) {
+  return readScreen(battleResultSchema, state)
 }
 export function readCampaignCatalogue(state) {
   return readScreen(campaignCatalogueSchema, state)

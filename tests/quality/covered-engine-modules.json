@@ -1,6 +1,7 @@
 [
   "web/engine/army-orders.mjs",
   "web/engine/battle-orders.mjs",
+  "web/engine/battle-result-schema.mjs",
   "web/engine/battle-schema.mjs",
   "web/engine/blacksmith-schema.mjs",
   "web/engine/campaign-schema.mjs",

@@ -1,3 +1,4 @@
+import { battleResultSchema } from './battle-result-schema.mjs'
 import { battleSchema } from './battle-schema.mjs'
 import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
@@ -12,6 +13,7 @@ import { safeParse } from './schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
+import type { BattleReport } from './battle-result-schema.mjs'
 import type { BlacksmithState } from './blacksmith-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
 import type { CampaignScreenData } from './campaign-setup-schema.mjs'
@@ -61,6 +63,10 @@ function readScreen<State>(
   reportIssues(result.error?.issues)
 
   return result.data ?? null
+}
+
+export function readBattleResult(state: unknown): BattleReport | null {
+  return readScreen(battleResultSchema, state)
 }
 
 export function readCampaignCatalogue(

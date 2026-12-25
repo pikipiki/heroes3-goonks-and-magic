@@ -2184,3 +2184,10 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Tests :** 24 essais nouveaux ou adaptés. Le parcours `campaign-setup-e2e` passe avec Chromium et WebKit.
 - **Images :** 264 comparaisons, 240 identiques. Les 24 autres montrent le bouton après le lancement : il prend l'aspect normal d'un bouton arrêté, au lieu de garder le reflet du doigt.
 - **Prochaine action :** réunir ce lot avec le recrutement et le livre de sorts.
+
+## Résultat d'un combat en React, 25 décembre
+
+- **Delta :** victoire ou défaite, texte, portraits et pertes des deux camps passent dans `BattleResultPage`. Les données du moteur sont vérifiées avec Zod. `TitleHeader` sert aussi à la fenêtre de reprise.
+- **Tests :** 6 essais nouveaux ou adaptés, et trois histoires Storybook.
+- **Images :** 120 comparaisons avec l'ancien écran, toutes identiques, avec Chromium et WebKit.
+- **Prochaine action :** réunir ce lot avec la campagne, le recrutement et le livre de sorts.
