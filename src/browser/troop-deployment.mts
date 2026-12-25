@@ -230,12 +230,12 @@ function editQuantity(session: DeploymentSession, event: Event): void {
 
   const { count, range } = draft.page.controls
   const { target } = event
-  if (target !== count && target !== range) {
+  const field = [count, range].find((input) => input === target)
+  if (!field) {
     return
   }
 
-  const input = target === count ? count : range
-  const value = Number(input.value)
+  const value = Number(field.value)
   if (isValidDeploymentCount(value, selectedMaximum(session, draft))) {
     draft.count = value
   }
