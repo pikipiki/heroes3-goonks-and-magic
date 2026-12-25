@@ -127,7 +127,7 @@ export const coveredModules = [
   'generated/web/hosted-match-create.mjs',
   'generated/web/hosted-match-request.mjs',
   'generated/web/hosted-turn-notifications.mjs',
-  'web/hosting-bootstrap.mjs',
+  'generated/web/hosting-bootstrap.mjs',
   'generated/web/i18n.mjs',
   'generated/web/image-outline.mjs',
   'generated/web/install.mjs',

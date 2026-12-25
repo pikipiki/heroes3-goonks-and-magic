@@ -162,6 +162,12 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   )
 
   createSiteFixture(tmp, true, false)
+  nodeFs.rmSync(path.join(tmp, 'web/hosting-bootstrap.mjs'))
+  writeTreeFile(
+    tmp,
+    'generated/web/hosting-bootstrap.mjs',
+    'export const boot = 2;\n',
+  )
 
   const auditOut = path.join(nodeOs.tmpdir(), `goonk-audit-${Date.now()}`)
 
@@ -172,6 +178,9 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   })
 
   expect(nodeFs.existsSync(path.join(auditOut, '.nojekyll'))).toBe(true)
+  expect(
+    nodeFs.readFileSync(path.join(auditOut, 'hosting-bootstrap.mjs'), 'utf8'),
+  ).toBe('export const boot = 2;\n')
 
   const catalogue = path.join(auditOut, 'asset-manifest.json')
   const { files } = JSON.parse(nodeFs.readFileSync(catalogue, 'utf8'))
