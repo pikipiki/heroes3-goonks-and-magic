@@ -4551,6 +4551,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/wogRuleChoices.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "src/utils/wogRuleChoices.ts": {
     "control": "vitest",
     "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",

@@ -1936,6 +1936,14 @@ Dernière étape du salon en React : l’écran est monté et l’ancien code re
 - **Essai iPhone de la publication précédente :** réussi au deuxième essai. Au premier, l’appui n’avait sans doute pas atteint la page.
 - **Suite :** moteur 0.4.336 (pull request 23), puis menu du jeu et guildes en React.
 
+## Mise en forme de `mobile.mjs`, 25 décembre, 7 h
+
+- **Demande de Franky :** ce fichier était illisible dans une pull request. Il avait 44 lignes de plus de 200 caractères.
+- **Delta :** Prettier met le fichier en forme. `update` et `frame` sont découpées en douze fonctions nommées, dans le même ordre d’appels. Les 27 noms d’une ou deux lettres sont remplacés par des noms parlants.
+- **Comportement :** inchangé. Aucun texte, aucune commande et aucun style ne change.
+- **Reste :** la fonction `mount` tient encore tout l’écran. Elle se réduit à chaque écran passé en React.
+- **Test trop lent :** un test des options WoG affichait 74 réglages pour en vérifier un seul. Il dépassait 20 secondes sur une machine GitHub lente. Les sept choix sont maintenant vérifiés directement dans `wogRuleChoices.test.ts`.
+
 ## Moteur 0.4.336, cartes aléatoires et sauvegarde automatique, 25 décembre, 5 h 50
 
 **Générateur de cartes aléatoires bloqué**

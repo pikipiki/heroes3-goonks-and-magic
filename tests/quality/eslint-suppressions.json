@@ -3283,9 +3283,6 @@
     }
   },
   "web/mobile.mjs": {
-    "id-length": {
-      "count": 25
-    },
     "max-lines": {
       "count": 1
     },
