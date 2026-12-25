@@ -62,12 +62,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 25 décembre 2026, 9 h. Le tableau de suivi en haut de cette page donne les publications et leurs preuves. |
-| Lot en cours | P05 et P06 : passage des écrans en React TypeScript, un écran entier à la fois. |
-| Écrans en React | Accueil, reprise de partie, campagnes, salon de départ, guildes des mages et des voleurs, menu du jeu. Il reste 121 écritures de HTML en texte dans 64 modules, comptées par `tests/quality/text-markup-baseline.json`. |
-| Avancement du code | Les modules du navigateur sont en TypeScript strict dans `src/browser`. Restent en JavaScript `mobile.mjs`, `mobile-viewport.mjs`, `troop-deployment.mjs`, le démarrage, les données et une partie de `web/ui`. En comptant les tests et les outils, il reste 2 465 fichiers JavaScript écrits à la main. |
-| Responsable actif | Claude Code. Un seul assistant écrit à la fois. |
-| Prochaine action | Relire puis publier les services de ville (forge, taverne, fort de la colline) et le marché. Convertir ensuite les recrues de la semaine avec le calendrier, puis l’équipement du héros. Lots réunis : tous ceux publiés jusqu’à la pull request 36, documents de reprise. Ils sont déjà intégrés dans la branche. |
+| Mise à jour | 24 décembre 2026, 2 h 45. Premier lot TypeScript [qualifié en entier](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51479981581) à `26fd9dec`, moteur 0.4.331, envoyé en publication. G0 à G5 [validées ensemble](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. |
+| Lot en cours | P02 — [chaîne TypeScript et trois modules pilotes](docs/typescript-migration/lots/P02-2026-12-24.md) réunis avec le moteur 0.4.331, en qualification sur `qualify/agents-20261222`. [Minuteries héritées](docs/typescript-migration/lots/TIMERS-2026-12-22.md) : 32 appels restants dans `web/`, dont ceux qui demandent un acquittement du moteur C++. |
+| Publication plus courte | La qualification joue aussi le jeu assemblé et les parcours de `quality`. La publication reprend les contrôles déjà verts sur le même code, selon les [conditions de reprise](docs/visual-comparisons.md#résultats-repris-de-la-qualification). À confirmer sur une qualification puis une publication réelles. |
+| Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
+| Prochaine action | Qualifier puis publier le moteur 0.4.331, avec la chaîne TypeScript et trois modules pilotes, en remplaçant la preuve de couverture épinglée dans `pages.yml`. Relire ensuite `quality/agent-p03-20261224` puis `quality/agent-p04-ab-20261224`, et regrouper dix à quinze modules simples par contrôle complet. Lots réunis : délai maximal des stories, tous ceux publiés jusqu’à la pull request 36, documents de reprise, suite du 25 décembre. Ils sont déjà intégrés dans la branche. |
 | Dernier relais | [Styles et contrôles qui masquent](docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | 691 modules à 100 % sur les quatre mesures, dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51744152522) de `61eaf0c2`. |

@@ -2061,6 +2061,12 @@ Dernière étape : le menu ouvert pendant une partie passe en entier en React Ty
 - **Partie 4 :** 94 fichiers, de `quality-cli-fixtures.test.mjs` à `src-ui-runtime-detached-slider.dom.test.mjs`. Seules des lignes vides sont ajoutées.
 - **Partie 5 :** 91 fichiers, de `src-ui-runtime-dialog-slots.dom.test.mjs` à `writing-rules.test.mjs`. Seules des lignes vides sont ajoutées.
 
+## Délai maximal des stories, 25 décembre
+
+- **Cause :** la première publication des guildes s’est arrêtée sur une story de `ChoicePicker`. Sous WebKit chargé, la fenêtre a mis plus d’une seconde à apparaître.
+- **Correction :** les stories attendent jusqu’à dix secondes, et continuent dès que l’élément est visible.
+- **Preuve :** un élément affiché après 2,5 secondes échoue sans ce réglage et passe avec, sous Chromium et WebKit.
+
 ## Publication du menu du jeu et des lignes vides, 25 décembre
 
 - **Contenu :** pull requests 28 à 36.
