@@ -1808,6 +1808,7 @@ Reste à faire : contrôle complet, puis essai iPhone. Trois essais iPhone ont �
 - **Validations :** tests des règles et 100 % de couverture sur les quatre modules touchés.
 - **Reste à faire :** appliquer ces règles à la pull request 9, y ajouter React Testing Library, puis ajouter les lignes vides partout dans `src/` par correction automatique.
 - **TypeScript partout, 25 décembre, 1 h 30 :** Franky demande de bannir les `.mjs`. Ces outils et leurs tests sont maintenant en TypeScript strict, sans `any` ni conversion de type, et vérifiés par `tsconfig.quality.json`. `handwritten-javascript.mts` refuse tout nouveau fichier JavaScript écrit à la main et compte les anciens par dossier. Les règles d’écriture et de structure valent aussi pour les `.mts` de `tests/quality/`.
+- **Contrôle complet [51695524516](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51695524516), 25 décembre :** une branche de `blank-lines.mts` n’était couverte sur GitHub que par hasard. Un test direct la couvre.
 
 ## Corrections de la liste des campagnes, 25 décembre, 1 h
 
@@ -1826,6 +1827,8 @@ Prochaine action : contrôle complet des règles et de la pull request 9, puis f
 Deuxième relecture, 25 décembre, 1 h 30 : la story de `CampaignList` utilise les types `Meta` et `StoryObj` de Storybook. Elle nomme les propriétés qu’elle lit au lieu de recevoir `args` entier, et ESLint le vérifie. Les cinq nouveaux fichiers de tests et de réglages, ainsi que `src/ui/themed.mts`, sont en TypeScript. Validations locales : types, 3 060 tests Vitest réussis et les deux échecs déjà connus sur ce Mac, 14 stories, 983 tests Node. Les captures sont à refaire dans le contrôle complet.
 
 La règle des stories est écrite dans `AGENTS.md`.
+
+Le contrôle des types construit maintenant l’interface avant de lire les tests : sur une machine neuve, `web/ui/mui-runtime.mjs` n’existait pas encore et le contrôle échouait.
 
 ## Lignes vides dans l’ancien TypeScript, 25 décembre
 
