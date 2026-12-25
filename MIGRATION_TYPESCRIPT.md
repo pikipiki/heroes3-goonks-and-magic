@@ -67,9 +67,9 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | --- | --- |
 | Mise à jour | 25 décembre 2026. Relais de Claude Code vers ChatGPT/Codex. |
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
-| Lot en cours | Pull requests [50](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/50) à [62](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/62), voir la ligne « Règles de lisibilité » du [suivi commun](#suivi-commun-à-codex-claude-et-antigravity). |
-| Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil. |
-| Prochaine action | Séparer les chemins de stockage des URL publiques pour le lot `generated`. |
+| Lot en cours | Rangement des 390 modules navigateur dans `generated/`. Préparation de la copie vers le site. |
+| Responsable actif | Codex sur `quality/generated-20261225`. |
+| Prochaine action | Valider la copie de `generated/web` vers `dist/web`, puis déplacer les fichiers suivis et adapter les consommateurs locaux. |
 | Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | 815 modules à 100 % sur les quatre mesures, dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51787817962) de `62429f063`. |
