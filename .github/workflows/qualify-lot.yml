@@ -1,7 +1,7 @@
 name: Qualify a migration lot before publication
 on:
   push:
-    branches: ['qualify/**', '!qualify/wasm-*']
+    branches: ['qualify/**', '!qualify/wasm-*', '!qualify/wasm-proof/**']
 permissions:
   contents: read
   actions: read

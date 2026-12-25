@@ -1,0 +1,106 @@
+name: Qualify native Inquisitor exchange values
+
+on:
+  push:
+    branches: ['qualify/wasm-proof/**']
+
+permissions:
+  actions: read
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the producing run and download its engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          witness="$RUNNER_TEMP/wasm-witness"
+          producer="$RUNNER_TEMP/verified-engine"
+          mkdir -p "$witness" "$producer"
+          revision="$(git rev-parse HEAD)"
+          printf '%s\n' "$revision" > "$witness/witness-revision.txt"
+          [[ "$GITHUB_REF_NAME" =~ ^qualify/wasm-proof/([0-9]+)$ ]]
+          producer_run="${BASH_REMATCH[1]}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$producer_run" > "$witness/producer-run.json"
+          engine_revision="$(jq -er --arg repository "$GITHUB_REPOSITORY" '
+            select(.status == "completed" and .conclusion == "success"
+            and .event == "push" and .path == ".github/workflows/qualify-wasm.yml"
+            and .head_repository.full_name == $repository
+            and (.head_branch | startswith("qualify/wasm-")))
+            | .head_sha | select(test("^[0-9a-f]{40}$"))
+          ' "$witness/producer-run.json")"
+          if ! git cat-file -e "$engine_revision^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$engine_revision"
+          fi
+          git diff --quiet "$engine_revision" "$revision" -- work/vcmi-wasm scripts/wasm-native
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$producer_run/artifacts" > "$witness/producer-artifacts.json"
+          jq -e --arg name "wasm-engine-$engine_revision" '
+            [.artifacts[] | select(.name == $name and .expired == false)]
+            | select(length == 1) | .[0] | select(.digest | test("^sha256:[0-9a-f]{64}$"))
+          ' "$witness/producer-artifacts.json" > "$witness/engine-artifact.json"
+          artifact_id="$(jq -er .id "$witness/engine-artifact.json")"
+          digest="$(jq -er '.digest | sub("^sha256:"; "")' "$witness/engine-artifact.json")"
+          archive="$RUNNER_TEMP/engine-artifact.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$archive"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum --strict --check
+          unzip -q "$archive" -d "$producer"
+          test "$(cat "$producer/source-revision.txt")" = "$engine_revision"
+          (cd "$producer" && sha256sum --strict --check engine-files.sha256)
+          cp "$producer/engine-files.sha256" "$producer/source-revision.txt" "$witness/"
+          wasm_sha="$(sha256sum "$producer/html5/vcmiclient.wasm" | cut -d' ' -f1)"
+          printf 'GOONK_ENGINE_DIR=%s\nGOONK_EXPECT_ENGINE_SHA=%s\n' "$producer/html5" "$wasm_sha" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - name: Check TypeScript and install Chromium
+        run: |
+          pnpm --dir tests/quality exec tsc -p ../../tsconfig.quality.json
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Assemble and verify the site with the downloaded engine
+        run: |
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web
+          jq -e --arg sha "$GOONK_EXPECT_ENGINE_SHA" '.sha256 == $sha' dist/engine-build.json
+          wasm="$(jq -er '.wasm | select(test("^vcmiclient\\.[0-9a-f]{16}\\.wasm$"))' dist/engine-build.json)"
+          printf '%s  %s\n' "$GOONK_EXPECT_ENGINE_SHA" "dist/$wasm" | sha256sum --strict --check
+      - name: Prove the untrained exchange then ranks 7–10
+        run: |
+          witness="$RUNNER_TEMP/wasm-witness"
+          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+          node work/browser-tests/static-server.mjs > "$witness/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error \
+            "$GOONK_TEST_ORIGIN/engine-build.json" > "$witness/served-engine-build.json"
+          cmp dist/engine-build.json "$witness/served-engine-build.json"
+          REVIEW_OUTPUT="$witness/untrained" INQUISITOR_CASES=0 node work/browser-tests/inquisitor-exchange-native-e2e.mts
+          jq -e --arg sha "$GOONK_EXPECT_ENGINE_SHA" '.engineBuild.sha256 == $sha and [.report[].rank] == [0]' \
+            "$witness/untrained/result.json"
+          REVIEW_OUTPUT="$witness/trained" INQUISITOR_CASES=7,8,9,10 node work/browser-tests/inquisitor-exchange-native-e2e.mts
+          jq -e --arg sha "$GOONK_EXPECT_ENGINE_SHA" '.engineBuild.sha256 == $sha and [.report[].rank] == [7,8,9,10]' \
+            "$witness/trained/result.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: inquisitor-native-proof-${{ github.sha }}
+          path: ${{ runner.temp }}/wasm-witness
+          if-no-files-found: error
+          retention-days: 7
