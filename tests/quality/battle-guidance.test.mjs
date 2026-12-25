@@ -67,7 +67,7 @@ it('computes battleGuidance across tactics, ranged/melee targets, spells and ben
       { stackId: 4, enemy: true, x: 200, y: 100, canMeleeAt: true },
     ],
     battleCells: [
-      { hex: 1, x: 150, y: 100, actionLabel: 'Heal ally' },
+      { hex: 1, x: 150, y: 100, actionLabel: 'Heal' },
       { hex: 2, x: 100, y: 100 },
     ],
   })
@@ -109,6 +109,50 @@ it('computes battleGuidance across tactics, ranged/melee targets, spells and ben
 
   expect(spellState.spellTargets).toHaveLength(1)
   expect(spellState.invalidSpellTargets).toHaveLength(1)
+})
+
+it('uses native ally actions when the creature has no casting flag or recognized ability', () => {
+  const actor = { stackId: 1, enemy: false, x: 100, y: 100 }
+  const wounded = { stackId: 2, enemy: false, x: 150, y: 100 }
+  const blessed = { stackId: 3, enemy: false, x: 200, y: 100 }
+  const ineligible = { stackId: 4, enemy: false, x: 250, y: 100 }
+  const occupied = { stackId: 5, enemy: false, x: 300, y: 100 }
+  const enemy = { stackId: 6, enemy: true, x: 350, y: 100 }
+  const battle = {
+    mode: 'battle',
+    canAct: true,
+    round: 1,
+    activeStack: actor.stackId,
+    activeUnit: { controlled: true, key: 'mod:unknown-creature' },
+    creatureCanCast: false,
+    battleUnits: [actor, wounded, blessed, ineligible, occupied, enemy],
+    battleCells: [
+      { hex: 1, x: actor.x, y: actor.y, actionLabel: 'Heal' },
+      { hex: 2, x: wounded.x, y: wounded.y, actionLabel: 'Heal' },
+      { hex: 3, x: blessed.x, y: blessed.y, actionLabel: 'Cast Bless' },
+      { hex: 4, x: ineligible.x, y: ineligible.y, actionLabel: '' },
+      { hex: 5, x: occupied.x, y: occupied.y, actionLabel: 'Move' },
+      { hex: 6, x: enemy.x, y: enemy.y, actionLabel: 'Cast Blind' },
+      { hex: 7, x: 400, y: 100, actionLabel: 'Cast Bless' },
+    ],
+  }
+
+  const inactive = { ...battle, canAct: false }
+  const missingActions = { ...battle, battleCells: [] }
+  const illegalActions = {
+    ...battle,
+    activeUnit: { controlled: true, key: 'archangel' },
+    battleCells: [{ hex: 1, x: wounded.x, y: wounded.y, actionLabel: '' }],
+  }
+
+  expect(battleGuidance(battle).beneficialTargets).toEqual([
+    actor,
+    wounded,
+    blessed,
+  ])
+  expect(battleGuidance(inactive).beneficialTargets).toEqual([])
+  expect(battleGuidance(missingActions).beneficialTargets).toEqual([])
+  expect(battleGuidance(illegalActions).beneficialTargets).toEqual([])
 })
 
 it('paints active creature, shot/melee/spell markers and selected tile variants with clipping', () => {

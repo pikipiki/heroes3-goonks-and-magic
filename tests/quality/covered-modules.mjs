@@ -234,7 +234,7 @@ export const coveredModules = [
   'generated/web/troop-equipment.mjs',
   'generated/web/turn-notifications.mjs',
   'generated/web/ui/accordion.mjs',
-  'web/ui/action-dock.mjs',
+  'generated/web/ui/action-dock.mjs',
   'generated/web/ui/action-tile.mjs',
   'generated/web/ui/battle-controls.mjs',
   'generated/web/ui/battle-last-spell.mjs',
