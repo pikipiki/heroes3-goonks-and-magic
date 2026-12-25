@@ -61,5 +61,5 @@ it('reports the end of its closing', async () => {
 
   await waitFor(() => expect(onClosed).toHaveBeenCalledOnce())
 
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument()
 })

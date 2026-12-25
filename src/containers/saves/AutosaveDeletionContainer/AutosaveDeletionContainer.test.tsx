@@ -50,7 +50,9 @@ it('keeps the autosave when the player cancels', async () => {
   await user.click(screen.getByRole('button', { name: 'Delete autosave' }))
   await user.click(screen.getByRole('button', { name: 'Cancel' }))
   await waitFor(() =>
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    expect(
+      screen.queryByRole('dialog', { hidden: true }),
+    ).not.toBeInTheDocument(),
   )
 
   expect(onDelete).not.toHaveBeenCalled()
@@ -80,7 +82,9 @@ it('explains a deletion that failed and gives the screen back', async () => {
 
   await user.click(await screen.findByRole('button', { name: 'Close' }))
   await waitFor(() =>
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    expect(
+      screen.queryByRole('dialog', { hidden: true }),
+    ).not.toBeInTheDocument(),
   )
 })
 
