@@ -4,6 +4,7 @@ import { createTroopDeployment } from '../../web/troop-deployment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
+import { passTime, simulateTime } from './simulated-time-fixture.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -61,7 +62,7 @@ async function writeCount(user, amount) {
 }
 
 it('manages troop deployment selection, quantity inputs, confirm, timeout and closure', async () => {
-  vi.useFakeTimers()
+  simulateTime()
 
   const commands = []
   const { deployment, player } = mountDeployment((...args) =>
@@ -145,7 +146,7 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   deployment.update(sampleDeployState({ revision: 1 }))
 
-  vi.advanceTimersByTime(5000)
+  await passTime(5000)
 
   expect(summary(/Dépôt non confirmé/u)).toBeTruthy()
 
@@ -233,7 +234,7 @@ it('handles troop deployment edge cases, invalid confirms and hero switching', a
 })
 
 it('keeps a second deployment pending for its own deadline after synchronous native acceptance', async () => {
-  vi.useFakeTimers()
+  simulateTime()
   localeSession.language = 'en'
 
   let state = sampleDeployState()
@@ -255,19 +256,44 @@ it('keeps a second deployment pending for its own deadline after synchronous nat
 
   expect(page()).toBeNull()
 
-  vi.advanceTimersByTime(2000)
+  await passTime(2000)
 
   await confirmDeployment()
-  vi.advanceTimersByTime(3000)
+  await passTime(3000)
 
   expect(summary('Waiting for the game…')).toBeTruthy()
   expect(player.button('Leave troops here').disabled).toBe(true)
 
-  vi.advanceTimersByTime(2000)
+  await passTime(2000)
 
   expect(summary(/Deployment not confirmed/u)).toBeTruthy()
   expect(command.mock.calls).toEqual([
     [110, 10, 0, 1, 0, 0],
     [110, 10, 0, 1, 0, 0],
   ])
+})
+
+it('ignores a queued expiration when the engine acknowledges the same deployment', async () => {
+  const firstDeadline = new AbortController()
+  const nextDeadline = new AbortController()
+  const command = vi.fn()
+  const { deployment, player } = mountDeployment(command)
+
+  localeSession.language = 'en'
+  vi.spyOn(AbortSignal, 'timeout')
+    .mockReturnValueOnce(firstDeadline.signal)
+    .mockReturnValue(nextDeadline.signal)
+  deployment.update(sampleDeployState())
+  deployment.show(0)
+  await player.press('N · 4, 5')
+  await player.press('Leave troops here')
+
+  firstDeadline.abort()
+  deployment.update(sampleDeployState({ revision: 2 }))
+  deployment.show(0)
+  await player.press('N · 4, 5')
+
+  expect(summary('Pikeman × 1 → 4, 5')).toBeTruthy()
+  expect(player.button('Leave troops here').disabled).toBe(false)
+  expect(command).toHaveBeenCalledTimes(1)
 })
