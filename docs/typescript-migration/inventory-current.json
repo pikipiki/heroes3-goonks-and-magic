@@ -3585,6 +3585,60 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/CounterSetting/CounterSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/CounterSetting/CounterSetting.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/CounterSetting/CounterSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/PickerDialog/PickerDialog.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/PickerDialog/PickerDialog.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/PickerDialog/PickerDialog.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/PickerDialog/PickerDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/RadioChoices/RadioChoices.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/RadioSetting/RadioSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/RadioSetting/RadioSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/RadioSetting/RadioSetting.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/RadioSetting/RadioSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/RadioSetting/RadioSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/SetupChoiceCard/SetupChoiceCard.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3646,6 +3700,12 @@
   "src/components/setup/SetupPanel/SetupPanel.tsx": {
     "control": "vitest",
     "evidence": "src/components/setup/SetupPanel/SetupPanel.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SetupSetting/SetupSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4006,6 +4066,12 @@
   "src/ui/themed.mts": {
     "control": "vitest",
     "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/keepFocus.ts": {
+    "control": "vitest",
+    "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },

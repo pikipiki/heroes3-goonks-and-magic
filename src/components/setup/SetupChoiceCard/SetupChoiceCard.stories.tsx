@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test'
+import { Box } from '../../../ui/components.mjs'
 import { SetupChoiceCard } from './SetupChoiceCard'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -10,7 +11,14 @@ const meta = {
     summary: 'Partie sauvegardée',
     choice: 'Le col du dragon',
     hint: 'Choisir une sauvegarde ›',
-    picture: './web/h3-theme/adventure-map.svg',
+    picture: (
+      <Box
+        component="img"
+        className="lobby-map-emblem"
+        src="./web/h3-theme/adventure-map.svg"
+        alt=""
+      />
+    ),
     onOpen: fn(),
   },
 } satisfies Meta<typeof SetupChoiceCard>

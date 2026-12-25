@@ -7,10 +7,15 @@
   "src/components/layout/GameDialog/GameDialog.tsx",
   "src/components/layout/ScreenHeader/ScreenHeader.tsx",
   "src/components/setup/ChoicePicker/ChoicePicker.tsx",
+  "src/components/setup/CounterSetting/CounterSetting.tsx",
+  "src/components/setup/PickerDialog/PickerDialog.tsx",
+  "src/components/setup/RadioChoices/RadioChoices.tsx",
+  "src/components/setup/RadioSetting/RadioSetting.tsx",
   "src/components/setup/SetupChoiceCard/SetupChoiceCard.tsx",
   "src/components/setup/SetupFooter/SetupFooter.tsx",
   "src/components/setup/SetupHeader/SetupHeader.tsx",
   "src/components/setup/SetupPanel/SetupPanel.tsx",
+  "src/components/setup/SetupSetting/SetupSetting.tsx",
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx",
   "src/containers/home/HomeChoicesContainer/HomeChoicesContainer.tsx",
   "src/containers/home/HomeMenuContainer/HomeMenuContainer.tsx",
@@ -30,6 +35,7 @@
   "src/pages/LaunchStatusPage/LaunchStatusPage.tsx",
   "src/pages/SavedGamesPage/SavedGamesPage.tsx",
   "src/providers/ScreenServicesProvider/ScreenServicesProvider.tsx",
+  "src/utils/keepFocus.ts",
   "src/utils/lobbyView.ts",
   "src/utils/savedGamesView.ts"
 ]

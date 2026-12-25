@@ -1887,3 +1887,9 @@ Première étape du salon en React. Aucun changement à l’écran.
 - **Déjà utilisé :** le panneau de filtres actuel partage les règles de `scenario-matching.mts`. La demande de carte aléatoire donne aussi la raison de son échec.
 - **Reste à faire :** composants du salon, puis montage de l’écran et retrait de l’ancien code.
 - **Noms :** quatre lettres au moins, comme le linter le demande.
+
+## Composants du salon de départ (25 décembre)
+
+Deuxième étape du salon en React, en plusieurs pull requests. Rien n’est encore monté à l’écran, sauf la carte de choix déjà utilisée par « Reprendre la partie ».
+
+- **Réglages :** choix unique (`RadioSetting`), compteur (`CounterSetting`) et fenêtre de choix (`PickerDialog`), chacun avec ses types, ses stories et ses tests. `SetupSetting` porte le titre et l’attente communs.
