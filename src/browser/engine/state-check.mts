@@ -6,6 +6,7 @@ import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
 import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { marketSchema } from './market-schema.mjs'
+import { recruitmentHallSchema } from './recruitment-hall-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
@@ -18,6 +19,7 @@ import type { HillFortState } from './hill-fort-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
 import type { MageGuildState } from './mage-guild-schema.mjs'
 import type { MarketState } from './market-schema.mjs'
+import type { RecruitmentHallState } from './recruitment-hall-schema.mjs'
 import type { SavedGamesState } from './saved-games-schema.mjs'
 import type { SchemaOf } from './schema.mjs'
 import type { TavernState } from './tavern-schema.mjs'
@@ -105,4 +107,10 @@ export function readHillFort(state: unknown): HillFortState | null {
 
 export function readWeeklyRecruits(state: unknown): WeeklyRecruitsState | null {
   return readScreen(weeklyRecruitsSchema, state)
+}
+
+export function readRecruitmentHall(
+  state: unknown,
+): RecruitmentHallState | null {
+  return readScreen(recruitmentHallSchema, state)
 }

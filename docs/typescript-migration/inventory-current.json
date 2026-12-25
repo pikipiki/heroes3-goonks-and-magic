@@ -1941,6 +1941,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/recruitment-hall-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/saved-games-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/saved-games.dom.test.mts",
@@ -2781,6 +2787,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-hall-choice.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-hall-detail.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-families.dom.test.mjs",
@@ -2805,15 +2817,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-hall-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-pictures.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-hall-preview.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-hall.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-hall-purchase.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-hall-rows.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-hall.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-session.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-hall-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-hall-session.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5170,6 +5206,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/recruitmentHallView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/recruitmentHallView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/recruitmentHallView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/utils/savedGamesView.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -7369,6 +7416,26 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/recruitment-fixtures.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-hall-pictures.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-hall-session.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-stock.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/recruitment-summary.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -9296,6 +9363,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/recruitment-hall-schema.mjs": {
+    "evidence": "src/browser/engine/recruitment-hall-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/saved-games-schema.mjs": {
     "evidence": "src/browser/engine/saved-games-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9996,6 +10068,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/recruitment-hall-choice.mjs": {
+    "evidence": "src/browser/recruitment-hall-choice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-hall-detail.mjs": {
     "evidence": "src/browser/recruitment-hall-detail.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -10016,13 +10093,33 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/recruitment-hall-pictures.mjs": {
+    "evidence": "src/browser/recruitment-hall-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-hall-preview.mjs": {
     "evidence": "src/browser/recruitment-hall-preview.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/recruitment-hall-purchase.mjs": {
+    "evidence": "src/browser/recruitment-hall-purchase.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/recruitment-hall-rows.mjs": {
     "evidence": "src/browser/recruitment-hall-rows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-session.mjs": {
+    "evidence": "src/browser/recruitment-hall-session.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/recruitment-hall-state.mjs": {
+    "evidence": "src/browser/recruitment-hall-state.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },

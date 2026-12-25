@@ -151,6 +151,7 @@
   "src/utils/lobbyView.ts",
   "src/utils/mageGuildView.ts",
   "src/utils/marketView.ts",
+  "src/utils/recruitmentHallView.ts",
   "src/utils/savedGamesView.ts",
   "src/utils/scenarioFilters.ts",
   "src/utils/tavernView.ts",

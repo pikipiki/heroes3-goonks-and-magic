@@ -2623,6 +2623,11 @@
       "code": [
         "web/town-recruitment.mjs",
         "web/recruitment-families.mjs",
+        "web/recruitment-hall-choice.mjs",
+        "web/recruitment-hall-pictures.mjs",
+        "web/recruitment-hall-purchase.mjs",
+        "web/recruitment-hall-session.mjs",
+        "web/recruitment-hall-state.mjs",
         "web/recruitment-stock.mjs",
         "web/recruitment-hall-rows.mjs",
         "web/recruitment-hall-preview.mjs",

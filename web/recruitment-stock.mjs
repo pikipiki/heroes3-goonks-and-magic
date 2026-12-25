@@ -43,3 +43,12 @@ export function preferredUnit(families) {
     family?.variants.filter((unit) => unit.built).at(-1) || family?.variants[0]
   )
 }
+
+export function missingBuildingOf(
+  { buildings = [] },
+  { built, requiredBuildingId },
+) {
+  return built
+    ? undefined
+    : buildings.find((building) => building.id === requiredBuildingId)?.id
+}
