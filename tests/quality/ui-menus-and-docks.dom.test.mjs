@@ -7,6 +7,7 @@ import {
   useActionDock,
 } from '../../web/ui/action-dock.mjs'
 import { useBattleControls } from '../../web/ui/battle-controls.mjs'
+import { prepareNativeRender } from '../../generated/web/ui/render-lifecycle.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 afterEach(() => {
@@ -91,6 +92,23 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
   expect(otherRoot.contains(movedX)).toBe(true)
   expect(otherRoot.contains(movedY)).toBe(true)
   expect(secondBtn).toBeTruthy()
+})
+
+it('preserves an action whose recorded parent is detached', () => {
+  const root = document.createElement('section')
+
+  document.body.append(root)
+  renderMarkup(root, '<div class="slot"><button>Play</button></div>')
+
+  const button = inside(root, 'Play')
+  const formerParent = button.parentElement
+
+  root.append(button)
+  formerParent.remove()
+  prepareNativeRender(root)
+
+  expect(inside(root, 'Play')).toBe(button)
+  expect(formerParent.isConnected).toBe(false)
 })
 
 it('manages action dock overflow menus, groups, replacement and restoration', async () => {
