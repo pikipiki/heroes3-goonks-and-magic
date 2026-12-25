@@ -109,11 +109,18 @@ async function accepted(seat, order, label) {
   assert.equal(await seat.ask(order), true, label)
 }
 
-async function defendOnce(seat, battle, side) {
+async function defendOnce(seat, battle, side, excludedUnit = noUnit) {
   const played = []
-  for (const unit of units)
-    if (await seat.ask(give(battle, side, actions.defend, { unit })))
+  for (const unit of units) {
+    if (unit === excludedUnit) {
+      continue
+    }
+
+    if (await seat.ask(give(battle, side, actions.defend, { unit }))) {
       played.push(unit)
+    }
+  }
+
   return played
 }
 
@@ -178,10 +185,10 @@ async function checkHypnosis(match, battle) {
   const order = (side) =>
     give(battle, side, actions.defend, { unit: hypnosisArchers })
   for (const round of rounds) {
-    await defendOnce(guest, battle, blue)
+    await defendOnce(guest, battle, blue, hypnosisArchers)
     await refused(guest, order(blue), `Hypnotized in round ${round}`)
     if (await host.ask(order(blue))) return
-    await defendOnce(host, battle, red)
+    await defendOnce(host, battle, red, hypnosisArchers)
   }
   throw new Error('The hypnotized troop never obeyed')
 }

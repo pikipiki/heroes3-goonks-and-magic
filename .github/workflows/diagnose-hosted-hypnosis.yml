@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 30
     env:
       CANDIDATE_SHA: 28b09f223d198b6fc352f1a48a240067f00db580
+      DUEL_BLOB: 574a84ecd826efb73d9bdc5c98219518ba3c08f2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -21,7 +22,8 @@ jobs:
       - name: Verify the exact candidate inputs
         run: |
           git merge-base --is-ancestor "$CANDIDATE_SHA" HEAD
-          git diff --exit-code "$CANDIDATE_SHA" HEAD -- . ':!.github/workflows/diagnose-hosted-hypnosis.yml' ':!MIGRATION_TYPESCRIPT.md' ':!docs/typescript-migration/lots/RELAIS-2026-12-25.md'
+          test "$(git rev-parse HEAD:work/browser-tests/hosted-battle-orders-e2e.mjs)" = "$DUEL_BLOB"
+          git diff --exit-code "$CANDIDATE_SHA" HEAD -- . ':!.github/workflows/diagnose-hosted-hypnosis.yml' ':!MIGRATION_TYPESCRIPT.md' ':!docs/typescript-migration/lots/RELAIS-2026-12-25.md' ':!work/browser-tests/hosted-battle-orders-e2e.mjs'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
