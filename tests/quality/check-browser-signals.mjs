@@ -1,5 +1,6 @@
 import { reportBrowserSignals } from './browser-signals.mjs'
-import { reportCodeStructure } from './code-structure.mjs'
+import { reportCodeStructure } from './code-structure.mts'
+import { reportHandwrittenJavascript } from './handwritten-javascript.mts'
 import { reportHardCodedValues } from './hard-coded-values.mjs'
 import { reportPageScripts } from './page-scripts.mjs'
 import { reportTextMarkup } from './text-markup.mjs'
@@ -13,5 +14,6 @@ process.exitCode = Math.max(
     reportTextMarkup,
     reportWritingRules,
     reportCodeStructure,
+    reportHandwrittenJavascript,
   ].map((report) => report(process.argv, process.env.QUALITY_BASE)),
 )

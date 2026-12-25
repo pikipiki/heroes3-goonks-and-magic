@@ -1,25 +1,25 @@
 import typescriptParser from '@typescript-eslint/parser'
-import { Linter } from 'eslint'
-import { blankLines } from './blank-lines.mjs'
+import { TSESLint } from '@typescript-eslint/utils'
+import { blankLines } from './blank-lines.mts'
 import { countedFiles, reportCounts } from './browser-signals.mjs'
 import {
   namedFunctions,
   onlyTypes,
   typesBesideComponent,
-} from './structure-rules.mjs'
+} from './structure-rules.mts'
 
-export const structureBaseline = 'tests/quality/code-structure-baseline.json'
-const typedSource = /(?<!\.d)\.(?:mts|tsx?)$/u
-const testSource = /\.test\.mjs$/u
-const linter = new Linter()
+export const STRUCTURE_BASELINE = 'tests/quality/code-structure-baseline.json'
+const TYPED_SOURCE = /(?<!\.d)\.(?:mts|tsx?)$/u
+const TEST_SOURCE = /(?:(?<!\.d)\.mts|\.test\.mjs)$/u
+const linter = new TSESLint.Linter()
 
-const shortBinding = {
+const SHORT_BINDING = {
   selector:
     'ObjectPattern > Property[shorthand=true] > Identifier.value[name=/^.{1,3}$/u]',
   message: 'Give the destructured value a name of at least four letters',
 }
 
-const configuration = [
+const configuration: TSESLint.FlatConfig.ConfigArray = [
   {
     files: ['**/*.{mjs,mts,ts,tsx}'],
     languageOptions: {
@@ -43,47 +43,63 @@ const configuration = [
       'goonk/typesBesideComponent': 'error',
       'id-denylist': ['error', 'data', 'info', 'item', 'stuff', 'temp'],
       'id-length': ['error', { min: 4, properties: 'never' }],
-      'no-restricted-syntax': ['error', shortBinding],
+      'no-restricted-syntax': ['error', SHORT_BINDING],
     },
   },
   {
-    files: ['**/*.test.{mjs,ts,tsx}'],
+    files: ['**/*.test.{mjs,mts,ts,tsx}'],
     rules: { 'goonk/blankLines': ['error', 'test'] },
   },
 ]
 
-export function structureProblems(source, filePath) {
+export function structureProblems(source: string, filePath: string): string[] {
   const messages = linter.verify(source, configuration, filePath)
   const broken = messages.find(({ fatal }) => fatal)
-  if (broken) throw new Error(`${filePath}: ${broken.message}`)
 
-  return messages.map(({ ruleId }) => ruleId)
+  if (broken) {
+    throw new Error(`${filePath}: ${broken.message}`)
+  }
+
+  return messages.map(({ ruleId }) => String(ruleId))
 }
 
-function countRules(source, file) {
-  const rules = Map.groupBy(structureProblems(source, file), (rule) => rule)
+function countDirectory(
+  directory: string,
+  pattern: RegExp,
+): Map<string, number> {
+  const counts = new Map<string, number>()
 
-  return rules.size ? rules : 0
+  function countRules(source: string, file: string): number {
+    const rules = structureProblems(source, file)
+
+    for (const rule of rules) {
+      const name = `${file} ${rule}`
+
+      counts.set(name, (counts.get(name) ?? 0) + 1)
+    }
+
+    return rules.length
+  }
+
+  countedFiles(directory, countRules, pattern)
+
+  return counts
 }
 
-function countDirectory(directory, pattern) {
-  return Object.entries(countedFiles(directory, countRules, pattern)).flatMap(
-    ([file, rules]) =>
-      [...rules].map(([rule, { length }]) => [`${file} ${rule}`, length]),
-  )
-}
-
-export function currentStructureProblems() {
+export function currentStructureProblems(): Record<string, number> {
   return Object.fromEntries([
-    ...countDirectory('src', typedSource),
-    ...countDirectory('tests/quality', testSource),
+    ...countDirectory('src', TYPED_SOURCE),
+    ...countDirectory('tests/quality', TEST_SOURCE),
   ])
 }
 
-export function reportCodeStructure(options, base) {
+export function reportCodeStructure(
+  options: readonly string[],
+  base: string | undefined,
+): number {
   return reportCounts(
     {
-      baseline: structureBaseline,
+      baseline: STRUCTURE_BASELINE,
       label: 'code structure problems',
       current: currentStructureProblems(),
     },

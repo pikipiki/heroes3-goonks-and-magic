@@ -13,9 +13,12 @@
       "@testing-library/user-event": [
         "./tests/quality/node_modules/@testing-library/user-event"
       ],
+      "@storybook/react-vite": [
+        "./tests/quality/node_modules/@storybook/react-vite/dist"
+      ],
       "storybook/test": ["./tests/quality/node_modules/storybook/dist/test"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/**/*.d.mts"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/**/*.mts"],
   "exclude": ["src/browser", "src/scripts"]
 }
