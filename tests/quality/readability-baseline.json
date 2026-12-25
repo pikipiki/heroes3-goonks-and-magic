@@ -160,7 +160,7 @@
   "src/browser/cave-builder-offers.mts goonk/namedConditions": 1,
   "src/browser/cave-builder-offers.mts goonk/explicitPredicates": 2,
   "src/browser/cave-builder-offers.mts goonk/simpleReturns": 2,
-  "src/browser/cave-builder-page.mts goonk/typesInOwnFile": 2,
+  "src/browser/cave-builder-page.mts goonk/typesInOwnFile": 1,
   "src/browser/cave-builder-page.mts goonk/plainReturnedObjects": 9,
   "src/browser/cave-builder.mts goonk/typesInOwnFile": 2,
   "src/browser/cave-builder.mts goonk/plainReturnedObjects": 1,

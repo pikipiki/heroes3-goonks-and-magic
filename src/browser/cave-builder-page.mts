@@ -7,6 +7,7 @@ import {
 } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import type { BuilderContext } from './cave-builder-offers.mjs'
+import type { BuilderProgress } from './cave-builder-session.types.mjs'
 import type {
   BuilderBuilding,
   BuilderData,
@@ -17,12 +18,6 @@ export interface Choice {
   readonly operation: number
   readonly selection: number
   readonly option: number
-}
-
-export interface Progress {
-  readonly choice: Choice | null
-  readonly pending: boolean
-  readonly timedOut: boolean
 }
 
 const launcherMarkup =
@@ -65,7 +60,7 @@ function mountPanel(host: HTMLElement, press: (event: Event) => void) {
 type BuilderPanel = ReturnType<typeof mountPanel>
 
 function statusText(
-  { choice, pending, timedOut }: Progress,
+  { choice, pending, timedOut }: BuilderProgress<Choice>,
   buildings: readonly BuilderBuilding[] | undefined,
 ) {
   if (pending) return 'En attente du jeu…'
@@ -95,7 +90,7 @@ export function chosenAction(button: HTMLButtonElement): Choice {
 
 function paintProgress(
   { body, status, confirm }: BuilderPanel,
-  progress: Progress,
+  progress: BuilderProgress<Choice>,
   data: BuilderData,
 ) {
   const { choice, pending } = progress
@@ -145,7 +140,7 @@ export function createBuilderPage(
       const mounted = required(panel, 'builder panel')
       elementIn(mounted.element, '[data-builder-close]').focus()
     },
-    paint: (progress: Progress, data: BuilderData) =>
+    paint: (progress: BuilderProgress<Choice>, data: BuilderData) =>
       paintProgress(required(panel, 'builder panel'), progress, data),
   }
 }

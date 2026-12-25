@@ -58,6 +58,7 @@ export const coveredModules = [
   'generated/web/castle-hd-portraits-data.mjs',
   'generated/web/cave-builder-offers.mjs',
   'generated/web/cave-builder-page.mjs',
+  'generated/web/cave-builder-session.mjs',
   'generated/web/cave-builder.mjs',
   'generated/web/cheat-codes.mjs',
   'generated/web/choice-cards.mjs',
