@@ -15,7 +15,7 @@
   "outputs/native-evidence/towns038": 1,
   "outputs/wog-priorities-0.4.147": 2,
   ".": 1,
-  "scripts": 34,
+  "scripts": 33,
   "scripts/audit": 2,
   "scripts/era-bridge": 10,
   "scripts/era-bridge/artifacts": 71,
