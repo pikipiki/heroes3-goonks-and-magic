@@ -1,6 +1,8 @@
 [
   "web/campaign-pictures.mjs",
   "web/campaign-setup-actions.mjs",
+  "web/engine/progression-schema.mjs",
+  "web/engine/spellbook-schema.mjs",
   "web/engine/weekly-recruits-schema.mjs",
   "web/hosted-alerts.mjs",
   "web/hosted-claim.mjs",
@@ -38,10 +40,14 @@
   "web/online-room-markup.mjs",
   "web/online-scenario-list.mjs",
   "web/picture-library.mjs",
+  "web/progression-session.mjs",
   "web/random-map-draft.mjs",
   "web/recovery-dialog.mjs",
   "web/scenario-filter-fields.mjs",
   "web/scenario-matching.mjs",
   "web/scenario-preview-source.mjs",
+  "web/spell-memory.mjs",
+  "web/spell-reuse.mjs",
+  "web/spellbook-session.mjs",
   "web/storage-cleanup.mjs"
 ]

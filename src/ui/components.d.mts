@@ -73,11 +73,12 @@ export interface VerticalTabEntry<Value extends string> {
   readonly id?: string
   readonly controls?: string
   readonly disabled?: boolean
+  readonly onClick?: () => void
 }
 
 export interface VerticalTabsProps<Value extends string> {
   readonly value: Value
-  readonly onChange: (event: SyntheticEvent, value: Value) => void
+  readonly onChange?: (event: SyntheticEvent, value: Value) => void
   readonly items: readonly VerticalTabEntry<Value>[]
   readonly label: string
   readonly className?: string

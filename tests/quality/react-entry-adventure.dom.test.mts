@@ -6,8 +6,13 @@ import {
   showCampaignSetup,
   showMithril,
   showOnlineLogin,
+  showProgression,
+  showSpellbook,
 } from '../../src/main.tsx'
 import { createStateStore } from '../../web/engine/state-store.mjs'
+import { createProgressionSession } from '../../web/progression-session.mjs'
+import { createSpellbookSession } from '../../web/spellbook-session.mjs'
+import { towerOf } from './progression-fixtures.mts'
 
 const menu = document.createElement('main')
 
@@ -85,4 +90,29 @@ it('shows the sites that mithril improves', () => {
   })
 
   expect(screen.getByText('12 Mithril')).toBeTruthy()
+})
+
+it('shows the spellbook', () => {
+  const { state, actions } = createSpellbookSession(vi.fn())
+
+  showSpellbook(menu, {
+    state,
+    actions,
+    pictures: { icon: vi.fn(() => ''), findNative: vi.fn(() => null) },
+  })
+
+  expect(screen.getByRole('heading', { name: /^Spellbook/u })).toBeTruthy()
+})
+
+it('shows the progression choices', () => {
+  const { state, actions } = createProgressionSession(vi.fn(), towerOf(), '5:9')
+
+  showProgression(menu, {
+    state,
+    actions,
+    describe: vi.fn(() => ({ name: '', effects: null })),
+    paintIcon: vi.fn(),
+  })
+
+  expect(screen.getByRole('heading', { name: 'Emerald <Tower>' })).toBeTruthy()
 })

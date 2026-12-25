@@ -8,8 +8,11 @@ import {
 } from './advanced-classes-names.mjs'
 import { required } from './required-value.mjs'
 import { escapeUI } from './ui/primitives.mjs'
+import type { CareerProfile } from './engine/progression-schema.mjs'
 
 type Language = 0 | 1
+
+const EFFECT_SEPARATOR = ' · '
 
 interface StatEffect {
   readonly key: string
@@ -32,9 +35,9 @@ export interface ArtifactSet {
 }
 
 export interface CareerEffects {
-  readonly role?: number
-  readonly stats?: readonly StatEffect[] | null
-  readonly growth?: readonly string[] | null
+  readonly modifiers: string
+  readonly growing: string
+  readonly unique: string
 }
 
 function namedEffect(
@@ -120,24 +123,19 @@ export function artifactSetsMarkup(
   return `<div class="artifact-set-list">${sets.map((set) => setCard(set, french ? 1 : 0)).join('')}</div>`
 }
 
-export function careerEffectsMarkup(
-  career: CareerEffects | null | undefined,
+export function careerEffects(
+  { role, stats = [], growth = [] }: CareerProfile,
   french: boolean,
-) {
-  if (!career) return ''
-
+): CareerEffects {
   const language = french ? 1 : 0
-  const modifiers = (career.stats ?? []).map((effect) =>
-    namedEffect(effect, language, true),
-  )
-  const growing = career.growth
-    ?.map((key) => required(statNames[key], `growing stat ${key}`)[language])
-    .join(', ')
-  const unique = roleEffects[String(career.role)]?.[language]
 
-  return `<span class="career-effects">
-   <span>${french ? 'Profil de départ' : 'Starting profile'} · ${escapeUI(modifiers.join(' · '))}</span>
-   ${growing ? `<span>${french ? 'Progresse avec les éliminations' : 'Improves with kills'} · ${escapeUI(growing)}</span>` : ''}
-   ${unique ? `<span>${escapeUI(unique)}</span>` : ''}
-  </span>`
+  return {
+    modifiers: stats
+      .map((effect) => namedEffect(effect, language, true))
+      .join(EFFECT_SEPARATOR),
+    growing: growth
+      .map((key) => required(statNames[key], `growing stat ${key}`)[language])
+      .join(', '),
+    unique: roleEffects[String(role)]?.[language] ?? '',
+  }
 }

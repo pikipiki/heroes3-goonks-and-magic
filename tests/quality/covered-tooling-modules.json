@@ -179,8 +179,6 @@
   "web/menu-preferences.mjs",
   "web/menu-sound.mjs",
   "web/menu-storage.mjs",
-  "web/spellbook-markup.mjs",
-  "web/spellbook-model.mjs",
   "web/town-building-artwork.mjs",
   "web/town-building-commands.mjs",
   "web/town-building-detail.mjs",

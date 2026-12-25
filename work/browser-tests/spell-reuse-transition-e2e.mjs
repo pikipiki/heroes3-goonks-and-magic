@@ -4,6 +4,8 @@ import { forEachBrowser, openEngineBridge } from './engine-bridge-fixture.mjs'
 const arrow = {
   id: 15,
   name: 'Magic Arrow',
+  description: 'Deals damage.',
+  level: 1,
   cost: 5,
   enabled: true,
   target: 'enemy',
@@ -11,13 +13,19 @@ const arrow = {
 const bolt = {
   id: 16,
   name: 'Ice Bolt',
+  description: 'Slows down.',
+  level: 2,
   cost: 5,
   enabled: true,
   target: 'enemy',
 }
 const emptyBook = {
+  readOnly: false,
   inCombat: true,
+  combatSpells: true,
+  scrollable: true,
   mana: 30,
+  manaLimit: 40,
   school: -1,
   page: 0,
   pages: 1,

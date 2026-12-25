@@ -13,12 +13,14 @@ const towerChoices = [
     familyId: 2,
     familyName: 'DioupDioup',
     selectable: true,
+    selected: false,
   },
   {
     label: 'DioupDioup\nWard\n3 000 gold',
     familyId: 2,
     familyName: 'DioupDioup',
     selectable: false,
+    selected: false,
   },
 ]
 
@@ -48,8 +50,8 @@ export const progressionScreenCases = [
   [
     'progression-banners',
     progressionState('banners', 'Banner Outfitter', [
-      { label: 'Assault Banner', selectable: true },
-      { label: 'Warding Banner', selectable: false },
+      { label: 'Assault Banner', selectable: true, selected: false },
+      { label: 'Warding Banner', selectable: false, selected: false },
     ]),
   ],
 ]
@@ -106,7 +108,7 @@ export async function assertProgressionReceipt(page, state) {
   }
   const retained = await panel.evaluate((section, current) => {
     const option = '[data-progression-choice="1"]'
-    const field = '[data-progression-family]'
+    const field = '.progression-family [role=combobox]'
     const choice = section.querySelector(option)
     const select = section.querySelector(field)
     const scroller = section.querySelector('.progression-scroll')

@@ -146,13 +146,15 @@ async function spellsInBook({ command, page, state, wait }) {
   await wait(() => goonkMobileState.mode === 'hero')
   await page().locator('[data-hero-slot="17"]').tap()
   await wait(() => goonkMobileState.mode === 'spellbook')
-  await page().locator('[data-spell-context="1"]').tap()
+  await page()
+    .getByRole('tab', { name: /^(?:Combat spells|Sorts de combat)$/ })
+    .tap()
   await wait(() => goonkMobileState.spellbook?.combatSpells)
   const spells = ((await state()).spellbook.spells ?? []).map(
     (spell) => spell.id,
   )
   await page()
-    .locator('[data-close-book]:visible, [data-ui-rail-close]:visible')
+    .getByRole('button', { name: /^(?:Close|Fermer)$/ })
     .tap()
   await wait(() => goonkMobileState.mode === 'hero')
   await command(63)

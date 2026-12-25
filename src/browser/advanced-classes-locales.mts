@@ -7,15 +7,6 @@ interface CareerChoice {
   readonly label: string
 }
 
-const careerTitles: LocalizedText = [
-  'Commander career',
-  'Carrière du commandant',
-]
-const careerPrompts: LocalizedText = [
-  'Choose a specialization for your commander.',
-  'Choisis une spécialisation pour ton commandant.',
-]
-
 const careerNames: Readonly<Record<string, LocalizedText>> = {
   1: ['Fighter', 'Combattant'],
   2: ['Ranger', 'Rôdeur'],
@@ -57,12 +48,6 @@ const classArtifactNames: readonly LocalizedText[] = [
   ['Commander’s Brooch', 'Broche du commandant'],
   ['Royal Armor', 'Armure royale'],
 ]
-
-export function commanderCareerCopy(french: boolean) {
-  const language = Number(french)
-
-  return { title: careerTitles[language], prompt: careerPrompts[language] }
-}
 
 export function careerChoiceName(choice: CareerChoice, french: boolean) {
   const role = String(choice.career?.role)

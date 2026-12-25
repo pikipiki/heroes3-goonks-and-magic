@@ -6,14 +6,16 @@ async function readSpellbook({ command, page, state, wait }) {
   await wait(() => goonkMobileState.mode === 'hero')
   await page().locator('[data-hero-slot="17"]').tap()
   await wait(() => goonkMobileState.mode === 'spellbook')
-  await page().locator('[data-spell-context="1"]').tap()
+  await page()
+    .getByRole('tab', { name: /^(?:Combat spells|Sorts de combat)$/ })
+    .tap()
   await wait(() => goonkMobileState.spellbook?.combatSpells)
   const spell = (await state()).spellbook.spells.find(
     (entry) => entry.id === 15,
   )
   assert.ok(spell)
   await page()
-    .locator('[data-close-book]:visible, [data-ui-rail-close]:visible')
+    .getByRole('button', { name: /^(?:Close|Fermer)$/ })
     .tap()
   await wait(() => goonkMobileState.mode === 'hero')
   await command(63)
@@ -34,7 +36,11 @@ async function winWithMagicArrow(context) {
   await command(14, 0)
   await wait(() => goonkMobileState.mode === 'spellbook')
   await page().locator('[data-spell="15"]').tap()
-  await page().locator('[data-cast-spell]').tap()
+  await page()
+    .getByRole('button', {
+      name: /^(?:Cast spell|Choose target|View spell|Lancer le sort|Choisir une cible|Voir le sort)/,
+    })
+    .tap()
   await wait(() => goonkMobileState.selectedSpellId === 15)
   await command(14, 3, target.occupied[0])
   await wait(

@@ -1,7 +1,7 @@
-import type { Ref } from 'react'
+import type { ReactNode, Ref } from 'react'
 
 export interface DialogHeaderProps {
-  readonly title: string
+  readonly title: ReactNode
   readonly titleId: string
   readonly titleRef?: Ref<HTMLHeadingElement>
   readonly closeLabel: string

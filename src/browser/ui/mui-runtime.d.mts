@@ -11,8 +11,10 @@ import type { MarketServices } from '../marketplace.mjs'
 import type { TavernServices } from '../mobile-tavern.mjs'
 import type { MithrilServices } from '../mithril-enhancements.mjs'
 import type { OnlineLoginServices } from '../online-login.mjs'
+import type { ProgressionServices } from '../progression-choices.mjs'
 import type { SessionRecoveryServices } from '../recovery-dialog.mjs'
 import type { SavedGamesServices } from '../saved-games.mjs'
+import type { SpellbookServices } from '../spellbook.mjs'
 import type { StorageServices } from '../storage-cleanup.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
@@ -169,4 +171,12 @@ export declare function showHillFort(
 export declare function showWeeklyRecruits(
   host: Element,
   services: WeeklyRecruitsServices,
+): void
+export declare function showSpellbook(
+  host: Element,
+  services: SpellbookServices,
+): void
+export declare function showProgression(
+  host: Element,
+  services: ProgressionServices,
 ): void

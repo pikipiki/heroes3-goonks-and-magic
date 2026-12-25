@@ -27,7 +27,7 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
    await send({mode:'map',turn:true});await p.locator('.battle-result').waitFor({state:'hidden'});
   }
   const spells=Array.from({length:40},(_,i)=>({id:15+i,name:'Combat spell '+i,cost:5,level:1,enabled:true,target:'none',description:'Description of spell '+i}));
-  const state={mode:'spellbook',heroId:1,turn:true,spellbook:{inCombat:true,scrollable:true,mana:100,page:0,pages:1,school:-1,spells}};
+  const state={mode:'spellbook',heroId:1,turn:true,spellbook:{readOnly:false,combatSpells:true,manaLimit:100,inCombat:true,scrollable:true,mana:100,page:0,pages:1,school:-1,spells}};
   await send(state);await p.waitForTimeout(80);assert.equal(await p.locator('[data-page],.spell-pagination').count(),0,'No page controls in combat');assert.equal(await p.locator('.spell-row').count(),40);
   assert(await p.locator('.spell-list').evaluate(e=>e.scrollHeight>e.clientHeight),'All forty spells use scrolling');
   if(name==='chromium'&&width===320){
@@ -40,7 +40,7 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
   await send({mode:'battle',heroId:1,heroMana:95,canAct:true});await p.locator('.mobile-spellbook').waitFor({state:'hidden'});await send({...state,spellbook:{...state.spellbook,mana:95}});await p.locator('[data-reuse]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[49,54],'Reuse casts directly without paging');
   await p.screenshot({path:out+`/${name}-book-${width}x${height}.png`});await send({mode:'map',turn:true});await p.locator('.mobile-spellbook').waitFor({state:'hidden'});
  }
- await send({mode:'spellbook',heroId:1,turn:true,spellbook:{inCombat:false,combatSpells:false,mana:100,page:0,pages:2,school:-1,spells:[{id:0,name:'Adventure spell',cost:5,level:1,enabled:true}]}});
+ await send({mode:'spellbook',heroId:1,turn:true,spellbook:{readOnly:false,scrollable:false,manaLimit:100,inCombat:false,combatSpells:false,mana:100,page:0,pages:2,school:-1,spells:[{id:0,name:'Adventure spell',description:'',cost:5,level:1,enabled:true}]}});
  await p.locator('[data-page="1"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[50,1],'Adventure pagination is preserved');
  assert.deepEqual(errors,[]);console.log('PASS' ,name,'six layouts, zero/one/many losses, optional CSS failure, single confirmation and forty scrollable combat spells');
  }catch(error){await p.screenshot({path:out+'/'+name+'-failure.png'}).catch(()=>{});throw error;}finally{await browser.close();}

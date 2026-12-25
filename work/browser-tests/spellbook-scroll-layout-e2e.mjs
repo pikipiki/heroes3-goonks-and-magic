@@ -11,7 +11,7 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
  for(const language of['fr','en'])for(const viewport of[{width:320,height:568},{width:430,height:932},{width:568,height:280},{width:716,height:279}]){
  await p.setViewportSize(viewport);await p.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}})));await p.locator('.mobile-spellbook').waitFor({state:'hidden'});await p.evaluate(async language=>{
   (await import('/web/i18n.mjs')).setLanguage(language);
-  window.calls=[];window.book={mana:30,manaLimit:10,school:-1,page:0,pages:3,inCombat:false,combatSpells:true};
+  window.calls=[];window.book={readOnly:false,scrollable:false,mana:30,manaLimit:10,school:-1,page:0,pages:3,inCombat:false,combatSpells:true};
   window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'spellbook',heroId:1,spellbook:{...book,spells:Array.from({length:3},(_,i)=>({id:15+book.page*3+i,name:'Magic '+(book.page*3+i),cost:5,level:1,target:'enemy',enabled:true,description:'A long spell description. '.repeat(45)}))}}}));
   Module._vcmiMobileCommand=(id,value)=>{calls.push([id,value]);if(id===50){book.page+=value;queueMicrotask(send);}if(id===51){book.school=[-1,0,2,1,3][value];book.page=0;queueMicrotask(send);}};send();
  },language);
@@ -19,7 +19,7 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
  assert.equal(await p.locator('.mobile-spellbook [data-page]').count(),0,'No pagination controls');
  assert.equal(await p.locator('.mobile-spellbook [role=combobox]').count(),1,'One school selector, no duplicate');
  await p.locator('.mobile-spellbook [role=combobox]').tap();await p.getByRole('option',{name:language==='fr'?'Feu':'Fire',exact:true}).tap();
- await p.waitForFunction(()=>document.querySelector('[data-school-select]').value==='3');
+ await p.getByRole('combobox',{name:language==='fr'?'École de magie':'Magic school'}).filter({hasText:language==='fr'?'Feu':'Fire'}).waitFor();
  assert.equal(await p.evaluate(()=>calls.filter(([id,v])=>id===51&&v===3).length),1,'One native school command per selection');
  try{await p.waitForFunction(()=>document.querySelectorAll('.spell-row').length===9,{},{timeout:5000});}catch(error){throw new Error(JSON.stringify({errors,state:await p.evaluate(()=>({calls,book,count:document.querySelectorAll('.spell-row').length,mode:document.querySelector('#mobile-app')?.dataset.mode}))}));}
  if(viewport.width>viewport.height){

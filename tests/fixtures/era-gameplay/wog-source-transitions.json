@@ -1059,8 +1059,9 @@
     ]
   },
   "web/mithril-enhancements.mjs": {
-    "current": "265136970cb06ddda5588a1c3b75f78f41302bc91e0e85cd9909583cdd3d5a93",
+    "current": "69b1be76b3d586cd1b2ea5aa1477d993d6cf2fdb614f1f6bee21283ab6155fbc",
     "previous": [
+      "265136970cb06ddda5588a1c3b75f78f41302bc91e0e85cd9909583cdd3d5a93",
       "4a3998e227c39fee501bcd64f9edca1866ee012069b1bd1eccab9ce765ec6b24",
       "14318bfe37512bfe70c0fa44cf1fb18023321732a47c4ac534ba222e7ac97695",
       "d560dd1d24aa0e442bf27f31227be68fe9f99170aecb796879306686e4cf1739"

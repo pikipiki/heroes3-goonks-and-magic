@@ -3,7 +3,6 @@ import type { CommanderTree } from './commander-tree.mjs'
 import type { HighScore } from './high-score-presentation.mjs'
 import { highScorePresentation } from './high-score-presentation.mjs'
 import { getLanguage } from './locale-state.mjs'
-import type { DialogPresentation } from './progression-choices.mjs'
 import { required } from './required-value.mjs'
 import type { CommanderChoice } from './ui/commander-skill.mjs'
 import type { CreatureStatsUnit } from './ui/data-display.mjs'
@@ -30,6 +29,7 @@ export interface ScriptDialog extends CampaignDialogModel {
 }
 
 export interface DialogData {
+  readonly progression?: string | null | undefined
   readonly title?: string
   readonly queryId?: number | undefined
   readonly lines?: readonly unknown[]
@@ -51,7 +51,7 @@ export interface NativeDialogState {
   readonly rect?: DialogRect
   readonly highScore?: HighScore
   readonly previewUnits?: readonly { readonly previewKey: string }[]
-  readonly dialogPresentation?: DialogData & DialogPresentation
+  readonly dialogPresentation?: DialogData
 }
 
 const isOneOf =

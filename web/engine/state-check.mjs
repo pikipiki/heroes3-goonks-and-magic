@@ -10,8 +10,10 @@ import { mageGuildSchema } from './mage-guild-schema.mjs'
 import { marketSchema } from './market-schema.mjs'
 import { mithrilSchema } from './mithril-schema.mjs'
 import { onlineLoginSchema } from './online-login-schema.mjs'
+import { progressionSchema } from './progression-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
+import { spellbookSchema } from './spellbook-schema.mjs'
 import { tavernSchema } from './tavern-schema.mjs'
 import { thievesGuildSchema } from './thieves-guild-schema.mjs'
 import { weeklyRecruitsSchema } from './weekly-recruits-schema.mjs'
@@ -80,4 +82,10 @@ export function readHillFort(state) {
 }
 export function readWeeklyRecruits(state) {
   return readScreen(weeklyRecruitsSchema, state)
+}
+export function readSpellbook(state) {
+  return readScreen(spellbookSchema, state)
+}
+export function readProgression(state) {
+  return readScreen(progressionSchema, state)
 }

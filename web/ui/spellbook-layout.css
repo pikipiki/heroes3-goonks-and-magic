@@ -6,7 +6,7 @@
  #mobile-app .mobile-spellbook h2{font:var(--ui-font-title-compact);margin:0;min-width:0}
  #mobile-app .mobile-spellbook h2 small{font:var(--ui-font-body-small)}
  #mobile-app .mobile-spellbook .spell-contexts{grid-area:contexts;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-self:center}
- #mobile-app .mobile-spellbook [data-spell-context]{height:48px;min-height:48px;font:var(--ui-font-body-small);padding:4px}
+ #mobile-app .spell-contexts .MuiTab-root{height:48px;min-height:48px;font:var(--ui-font-body-small);padding:4px}
  #mobile-app .mobile-spellbook .spell-school-picker{grid-area:schools;display:block;min-width:0;height:48px;margin:0;align-self:center}
  #mobile-app .mobile-spellbook .spell-school-picker .material-select-host{display:block;width:100%;height:48px}
  #mobile-app .mobile-spellbook .spell-school-picker .material-select-trigger{height:48px;min-height:48px;font:var(--ui-font-label)}

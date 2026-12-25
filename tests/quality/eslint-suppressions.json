@@ -3693,7 +3693,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 7
+      "count": 6
     },
     "playwright/no-wait-for-selector": {
       "count": 1
@@ -5385,7 +5385,7 @@
       "count": 5
     },
     "playwright/no-raw-locators": {
-      "count": 20
+      "count": 17
     }
   },
   "work/browser-tests/goonk-sound-e2e.mjs": {
@@ -5551,13 +5551,13 @@
   },
   "work/browser-tests/hero-transition-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 12
+      "count": 9
     },
     "goonk/no-fixed-test-wait": {
       "count": 2
     },
     "id-length": {
-      "count": 9
+      "count": 5
     },
     "playwright/no-raw-locators": {
       "count": 5
@@ -6194,7 +6194,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 16
+      "count": 15
     }
   },
   "work/browser-tests/mobile-review139-native-e2e.mjs": {
@@ -7182,7 +7182,7 @@
       "count": 4
     },
     "playwright/no-raw-locators": {
-      "count": 9
+      "count": 8
     }
   },
   "work/browser-tests/static-server.mjs": {
@@ -7242,7 +7242,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 21
+      "count": 18
     }
   },
   "work/browser-tests/tavern-equipment-default-e2e.mjs": {
@@ -9286,7 +9286,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 3
+      "count": 1
     }
   },
   "work/browser-tests/wog-enhanced-secondary-combat-cases.mjs": {
@@ -9636,7 +9636,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 3
     }
   },
   "work/browser-tests/wog-henchmen-ai-no-actor-cases.mjs": {
@@ -10939,7 +10939,7 @@
   },
   "work/browser-tests/wog-spell-training-cases.mjs": {
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 2
     }
   },
   "work/browser-tests/wog-stock-banks185-native-e2e.mjs": {

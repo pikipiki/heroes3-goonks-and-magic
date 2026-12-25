@@ -76,7 +76,7 @@ try{
    assert(await page.locator('.hero-equipment-page').isVisible(),'Ordinary book close preserves the hero sheet');
    await page.locator('[data-hero-slot="17"]').tap();await wait(()=>goonkMobileState.mode==='spellbook');
    if(await page.evaluate(()=>goonkMobileState.spellbook.combatSpells)){
-    await page.locator('[data-spell-context="0"]').tap();await wait(()=>!goonkMobileState.spellbook.combatSpells);
+    await page.getByRole('tab',{name:/^(?:Adventure spells|Sorts d’aventure)$/}).tap();await wait(()=>!goonkMobileState.spellbook.combatSpells);
    }
    await wait(()=>goonkMobileState.spellbook.spells.some(spell=>spell.id===1));
    await page.locator('[data-spell="1"]').tap();

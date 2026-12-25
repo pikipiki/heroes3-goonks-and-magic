@@ -11,8 +11,10 @@ import { MageGuildPage } from './pages/MageGuildPage/MageGuildPage'
 import { MarketPage } from './pages/MarketPage/MarketPage'
 import { MithrilPage } from './pages/MithrilPage/MithrilPage'
 import { OnlineLoginPage } from './pages/OnlineLoginPage/OnlineLoginPage'
+import { ProgressionPage } from './pages/ProgressionPage/ProgressionPage'
 import { SavedGamesPage } from './pages/SavedGamesPage/SavedGamesPage'
 import { SessionRecoveryPage } from './pages/SessionRecoveryPage/SessionRecoveryPage'
+import { SpellbookPage } from './pages/SpellbookPage/SpellbookPage'
 import { StoragePage } from './pages/StoragePage/StoragePage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
@@ -31,8 +33,10 @@ import type { MarketServices } from './browser/marketplace.mjs'
 import type { MithrilServices } from './browser/mithril-enhancements.mjs'
 import type { TavernServices } from './browser/mobile-tavern.mjs'
 import type { OnlineLoginServices } from './browser/online-login.mjs'
+import type { ProgressionServices } from './browser/progression-choices.mjs'
 import type { SessionRecoveryServices } from './browser/recovery-dialog.mjs'
 import type { SavedGamesServices } from './browser/saved-games.mjs'
+import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { StorageServices } from './browser/storage-cleanup.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
@@ -143,4 +147,18 @@ export function showWeeklyRecruits(
   services: WeeklyRecruitsServices,
 ): void {
   renderScreen(host, <WeeklyRecruitsPage services={services} />)
+}
+
+export function showSpellbook(
+  host: Element,
+  services: SpellbookServices,
+): void {
+  renderScreen(host, <SpellbookPage services={services} />)
+}
+
+export function showProgression(
+  host: Element,
+  services: ProgressionServices,
+): void {
+  renderScreen(host, <ProgressionPage services={services} />)
 }

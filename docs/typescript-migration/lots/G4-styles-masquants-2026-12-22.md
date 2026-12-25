@@ -2158,6 +2158,23 @@ Dernière étape : le marché, l’échange de ressources et la banque de prêts
 - **Relecture :** code, schéma comparé au C++, stories et parcours. Une valeur calculée mais jamais lue est retirée.
 - **En-tête commun :** `RailHeader` réunit les options de la forge et du marché.
 
+## Livre de sorts en React, 25 décembre
+
+- **Règles du livre :** `spellbook-session` porte le sort choisi, les filtres et l’envoi des ordres. `spell-memory` retient le dernier sort payé par héros. `spell-reuse` retrouve ce sort par type, école et page. L’état reçu est vérifié par `spellbook-schema`.
+- **Écran :** le livre est en entier en React TypeScript et MUI, en combat, en aventure et en lecture seule. `spellbook-markup` et `spellbook-model` disparaissent. `mobile.mjs` garde la même interface.
+- **Ordres :** l’ancien et le nouveau livre ont reçu les mêmes 1 840 actions tirées au hasard, sous Chromium et WebKit, avec des réponses tardives, des doubles appuis et des changements de langue. Les ordres envoyés sont identiques.
+- **Rendu :** 480 images comparées dans six tailles et deux langues. Seules des captures instables sous WebKit diffèrent, et l’ancien livre comparé à lui-même diffère sur les mêmes états.
+- **Améliorations voulues :** le focus reste sur le sort ou le filtre choisi, et la liste des écoles suit la langue tout de suite.
+- **Défauts anciens gardés :** certains noms de sorts restent en anglais. `spellbook-menu-e2e` échoue déjà sous WebKit sur ce Mac.
+
+## Progression en React, 25 décembre
+
+- **Règles du choix :** `progression-session` porte la famille, le choix en attente et l’envoi des ordres 98, 99 et 100. L’état reçu est vérifié par `progression-schema`, comparé au C++.
+- **Écran :** la tour, la boutique de bannières et la carrière du commandant sont en entier en React TypeScript et MUI. `progression-page` disparaît. `advanced-classes-details` rend des textes et non plus du HTML pour la carrière.
+- **Ordres :** l’ancien et le nouvel écran ont reçu les mêmes actions tirées au hasard, sous Chromium et WebKit, avec des réponses tardives, des refus, des doubles appuis et des changements de langue. Les ordres envoyés sont identiques.
+- **Rendu :** 13 états comparés dans six tailles et deux langues. Chromium est identique au pixel près. Sous WebKit, seuls changent le survol du dernier bouton touché et une ouverture de panneau encore en cours.
+- **Amélioration voulue :** un changement de langue garde le focus et la position de lecture.
+
 ## Contrôle des cinq écrans de ville réunis, 25 décembre
 
 - **Pull requests :** 39 à 45, à lire dans cet ordre : forge, taverne, prix communs, fort de la colline, composants du marché, marché, recrues.

@@ -149,14 +149,24 @@ const exchangeScreens = [
     state: {
       mode: 'spellbook',
       spellbook: {
+        readOnly: false,
+        scrollable: false,
         mana: 10,
+        manaLimit: 20,
         page: 0,
         pages: 1,
         school: -1,
         inCombat: false,
         combatSpells: false,
         spells: [
-          { id: 15, name: 'Magic Arrow', cost: 5, level: 1, enabled: true },
+          {
+            id: 15,
+            name: 'Magic Arrow',
+            description: 'Deals damage.',
+            cost: 5,
+            level: 1,
+            enabled: true,
+          },
         ],
       },
     },

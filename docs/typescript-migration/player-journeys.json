@@ -2378,15 +2378,15 @@
       "area": "Héros et armées",
       "code": [
         "web/progression-choices.mjs",
-        "web/progression-page.mjs",
+        "web/progression-session.mjs",
         "web/commander-tree.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/progression-choices.dom.test.mjs",
-            "test": "renders progression choices, handles families, selection, confirm, cancel and artifact icons"
+            "file": "tests/quality/progression-choices.dom.test.mts",
+            "test": "sends the family, the improvement, the purchase and the departure"
           },
           {
             "job": "vitest",
@@ -2399,8 +2399,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/progression-choices.dom.test.mjs",
-            "test": "handles invalid family selection and focused select in progression choices"
+            "file": "tests/quality/progression-choices.dom.test.mts",
+            "test": "keeps the last question when the engine sends something else"
           }
         ]
       },
@@ -2408,8 +2408,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/progression-choices.dom.test.mjs",
-            "test": "renders progression choices, handles families, selection, confirm, cancel and artifact icons"
+            "file": "tests/quality/progression-choices.dom.test.mts",
+            "test": "sends the family, the improvement, the purchase and the departure"
           }
         ]
       },
@@ -3172,8 +3172,9 @@
       "area": "Sorts",
       "code": [
         "web/spellbook.mjs",
-        "web/spellbook-markup.mjs",
-        "web/spellbook-model.mjs",
+        "web/spellbook-session.mjs",
+        "web/spell-memory.mjs",
+        "web/spell-reuse.mjs",
         "web/spell-scroll.mjs",
         "web/spell-schools.mjs",
         "web/spell-icons.mjs",
@@ -3183,8 +3184,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/spellbook-render.dom.test.mjs",
-            "test": "renders adventure browsing, French labels, empty books and read-only inspection"
+            "file": "tests/quality/spellbook-session.dom.test.mts",
+            "test": "gathers the pages of the adventure book, then turns back to cast"
           },
           {
             "job": "node",
@@ -3197,8 +3198,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/spellbook-render.dom.test.mjs",
-            "test": "selects spells, warns about mana or availability and casts"
+            "file": "tests/quality/spellbook-session.dom.test.mts",
+            "test": "never casts an unavailable spell or from a book for reading only"
           }
         ]
       },
@@ -3206,8 +3207,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/spellbook-reuse.dom.test.mjs",
-            "test": "sends navigation commands and closes the book"
+            "file": "tests/quality/spellbook.dom.test.mts",
+            "test": "sends every choice of the player to the engine"
           }
         ]
       },
@@ -3215,8 +3216,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/spellbook-reuse.dom.test.mjs",
-            "test": "drops a pending spell after cancellation, hero change or reopening without debit"
+            "file": "tests/quality/spellbook-session.dom.test.mts",
+            "test": "forgets the waiting spell when the player closes the book"
           }
         ]
       },
@@ -3234,8 +3235,9 @@
       "area": "Sorts",
       "code": [
         "web/spellbook.mjs",
-        "web/spellbook-markup.mjs",
-        "web/spellbook-model.mjs",
+        "web/spellbook-session.mjs",
+        "web/spell-memory.mjs",
+        "web/spell-reuse.mjs",
         "web/spell-targeting.mjs"
       ],
       "success": {

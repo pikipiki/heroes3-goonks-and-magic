@@ -38,8 +38,8 @@ try{
  await p.locator('.spell-row').first().tap();assert(await p.locator('.spell-selection h3').textContent());
  await cmd(49,previewBook.spells[0].id);await p.waitForTimeout(150);assert.equal((await state()).mode,'spellbook','Native cast commands cannot launch a candidate spell');assert.equal((await state()).spellbook.mana,previewBook.mana);
  for(const size of [{width:390,height:844},{width:844,height:390},{width:1024,height:768}]){await p.setViewportSize(size);await p.waitForTimeout(150);const r=await p.locator('[data-close-book]').boundingBox();assert(r&&r.x>=0&&r.y>=0&&r.x+r.width<=size.width+1&&r.y+r.height<=size.height+1);await p.screenshot({path:path.join(out,'spellbook-'+size.width+'x'+size.height+'.png')});}
- await p.locator('[data-spell-context="0"]').tap();await wait(()=>goonkMobileState.spellbook?.combatSpells===false);assert.equal(await p.locator('[data-cast-spell]').count(),0);
- await p.locator('[data-spell-context="1"]').tap();await wait(()=>goonkMobileState.spellbook?.combatSpells===true);
+ await p.getByRole('tab',{name:/^(?:Adventure spells|Sorts d’aventure)$/}).tap();await wait(()=>goonkMobileState.spellbook?.combatSpells===false);assert.equal(await p.getByRole('button',{name:/^(?:Cast spell|Choose target|View spell|Lancer le sort|Choisir une cible|Voir le sort)/}).count(),0);
+ await p.getByRole('tab',{name:/^(?:Combat spells|Sorts de combat)$/}).tap();await wait(()=>goonkMobileState.spellbook?.combatSpells===true);
  await p.locator('[data-close-book]').tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.owned===false);
  assert.equal((await state()).resources[6],gold,'Spellbook inspection does not spend gold');assert.equal((await state()).heroes.length,count);
  assert(Number.isInteger((await state()).heroWindow.commanderIcon),'A hero for hire exposes its native commander icon');

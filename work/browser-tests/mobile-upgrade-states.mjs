@@ -75,9 +75,14 @@ export const battle = {
   battleCells: [{ hex: 19, x: 146, y: 112, reachable: true }],
 }
 export const spellbook = {
+  readOnly: false,
+  inCombat: true,
+  combatSpells: true,
+  scrollable: true,
   page: 0,
   pages: 2,
   mana: 20,
+  manaLimit: 40,
   school: -1,
   spells: [
     {

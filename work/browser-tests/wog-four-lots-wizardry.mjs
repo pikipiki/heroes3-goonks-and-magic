@@ -60,13 +60,15 @@ export async function verifyWizardryScroll(page, command) {
   assert.deepEqual(await heroGear(page, command), { book: true, scrolls: 0 })
   await command(page, 62, 17)
   await page.waitForFunction(() => goonkMobileState.mode === 'spellbook')
-  await page.locator('[data-spell-context="1"]').tap()
+  await page
+    .getByRole('tab', { name: /^(?:Combat spells|Sorts de combat)$/ })
+    .tap()
   await page.waitForFunction(() =>
     goonkMobileState.spellbook?.spells?.some(
       ({ id: spellId }) => spellId === 53,
     ),
   )
-  await page.locator('[data-close-book]').tap()
+  await page.getByRole('button', { name: /^(?:Close|Fermer)$/ }).tap()
   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
   await command(page, 63)
   await waitForMap(page)

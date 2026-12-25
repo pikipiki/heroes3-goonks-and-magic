@@ -1,149 +1,101 @@
-import { spellbookOrders } from './engine/battle-orders.mjs'
-import { windowOrders } from './engine/game-orders.mjs'
-import { closestTarget } from './closest-target.mjs'
+import { readSpellbook } from './engine/state-check.mjs'
+import { drawNativeArea } from './native-area.mjs'
 import { required } from './required-value.mjs'
-import { warmSpellIcons } from './spell-icons.mjs'
-import { createSpellScroll } from './spell-scroll.mjs'
-import {
-  advanceReuse,
-  choose,
-  findSpell,
-  heroOf,
-  leaveCategory,
-  render,
-  reuseSpell,
-  selectSpell,
-  settlePending,
-} from './spellbook-model.mjs'
-import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
+import { spellIconURL, warmSpellIcons } from './spell-icons.mjs'
+import { shownSchoolIndex } from './spell-schools.mjs'
+import { createSpellbookSession } from './spellbook-session.mjs'
+import { useScreenComponents } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-const isFiniteNumber = (value) => Number.isFinite(value)
-function replaceBrokenIcon(image, spell) {
-  const original = document.querySelector('#canvas')
-  if (!original || !isFiniteNumber(spell?.x) || !isFiniteNumber(spell.y)) {
-    image.remove()
-    return
-  }
-  const canvas = document.createElement('canvas')
-  canvas.width = 65
-  canvas.height = 64
-  canvas.setAttribute('aria-hidden', 'true')
-  required(canvas.getContext('2d'), 'spell icon canvas').drawImage(
-    original,
-    spell.x,
-    spell.y,
-    65,
-    64,
-    0,
-    0,
-    65,
-    64,
-  )
-  image.replaceWith(canvas)
+import { disposeMaterialRoot, showSpellbook } from './ui/mui-runtime.mjs'
+const NAME_ID = 'spellbook-name'
+const SPELLBOOK_MODE = 'spellbook'
+const UNKNOWN_HERO = 'current'
+const NATIVE_SCREEN = '#canvas'
+const PICTURE_WIDTH = 65
+const PICTURE_HEIGHT = 64
+function heroOf({ heroId, heroName }) {
+  return heroId ?? heroName ?? UNKNOWN_HERO
 }
-function navigate(model, { spellContext, school, page, closeBook }) {
-  const { command } = model
-  model.reusing = null
-  if (spellContext !== undefined) {
-    model.selected = null
-    spellbookOrders.chooseContext(command, Number(spellContext))
-    return
-  }
-  if (school !== undefined || page !== undefined) leaveCategory(model)
-  if (school !== undefined)
-    spellbookOrders.chooseSchool(command, Number(school))
-  if (page !== undefined) spellbookOrders.turnPage(command, Number(page))
-  if (closeBook !== undefined) {
-    model.pending = null
-    windowOrders.cancel(command)
-  }
-}
-function press(model, event) {
-  const button = closestTarget(event, 'button')
-  if (!button || button.disabled) return
-  const { dataset } = button
-  if (dataset.spell !== undefined) selectSpell(model, Number(dataset.spell))
-  else if (dataset.castSpell !== undefined) {
-    const spell = findSpell(model, model.selected)
-    if (spell?.enabled) choose(model, spell)
-  } else if (dataset.reuse !== undefined) reuseSpell(model)
-  else navigate(model, dataset)
-}
-function connect(model) {
-  const { panel, command } = model
-  panel.addEventListener(
-    'error',
-    ({ target }) => {
-      if (target instanceof HTMLImageElement && target.matches('.spell-icon'))
-        replaceBrokenIcon(target, findSpell(model, Number(target.dataset.icon)))
-    },
-    true,
-  )
-  panel.addEventListener('click', (event) => press(model, event))
-  panel.addEventListener('change', ({ target }) => {
-    if (
-      !(target instanceof HTMLSelectElement) ||
-      !target.matches('[data-school-select]')
+function createPictures(state) {
+  function findNative(spellId) {
+    const screen = document.querySelector(NATIVE_SCREEN)
+    const { spells } = state.read().book
+    const [area] = spells.flatMap(({ id: shownId, x: left, y: top }) =>
+      shownId === spellId && left !== undefined && top !== undefined
+        ? [{ x: left, y: top, w: PICTURE_WIDTH, h: PICTURE_HEIGHT }]
+        : [],
     )
-      return
-    leaveCategory(model)
-    spellbookOrders.chooseSchool(command, Number(target.value))
-  })
-}
-function close(model) {
-  const { panel, scrollBook } = model
-  if (panel.isConnected) {
-    required(useModalBoundary(panel), 'spellbook boundary').setOpen(false)
-    renderMarkup(panel, '')
-    panel.remove()
+    if (!screen || !area) {
+      return null
+    }
+    return (canvas) => {
+      if (canvas) {
+        drawNativeArea(canvas, screen, area)
+      }
+    }
   }
-  model.signature = ''
-  model.reusing = null
-  model.selected = null
-  scrollBook.reset()
+  return { icon: spellIconURL, findNative }
 }
-export function createMobileSpellbook({ root, command }) {
-  warmSpellIcons()
-  const playArea = root.querySelector('.mobile-play')
+function createPanel() {
   const panel = document.createElement('section')
   panel.className = 'mobile-spellbook'
-  panel.setAttribute('aria-label', 'Spellbook')
-  const model = {
-    panel,
-    command,
-    scrollBook: createSpellScroll((action, value) => command(action, value)),
-    used: new Map(),
-    state: {},
-    book: {},
-    signature: '',
-    pending: null,
-    reusing: null,
-    navigation: null,
-    selected: null,
+  panel.setAttribute('aria-labelledby', NAME_ID)
+  return panel
+}
+function describePanel(panel, { book, previous }) {
+  const { dataset } = panel
+  dataset['browsing'] = String(!book.inCombat)
+  dataset['scrolling'] = String(book.inCombat)
+  dataset['readOnly'] = String(book.readOnly)
+  dataset['spellPalette'] = String(shownSchoolIndex(book.school))
+  dataset['hasReuse'] = String(!book.readOnly && previous !== null)
+}
+export function createMobileSpellbook({ root, command }) {
+  const panel = createPanel()
+  const session = createSpellbookSession(command)
+  const { state, actions } = session
+  const pictures = createPictures(state)
+  let wasOpen = false
+  function open() {
+    required(root.querySelector('.mobile-play'), 'game area').append(panel)
+    showSpellbook(panel, { state, actions, pictures })
+    useScreenComponents(panel)
   }
-  connect(model)
+  function close() {
+    session.forget()
+    if (panel.isConnected) {
+      required(useModalBoundary(panel), 'spellbook boundary').setOpen(false)
+      disposeMaterialRoot(panel, false)
+      panel.remove()
+    }
+  }
+  function update(frame) {
+    const { mode, heroMana } = frame
+    const isOpen = mode === SPELLBOOK_MODE
+    const book = isOpen ? readSpellbook(frame.spellbook) : null
+    const hero = heroOf(frame)
+    session.settle({
+      hero,
+      mode,
+      mana: book?.mana ?? heroMana,
+      reopened: isOpen && !wasOpen,
+    })
+    wasOpen = isOpen
+    if (!isOpen) {
+      close()
+      return
+    }
+    if (book) {
+      session.receive(book, hero)
+    }
+    if (!panel.isConnected) {
+      open()
+    }
+  }
+  warmSpellIcons()
+  state.subscribe(() => describePanel(panel, state.read()))
   return {
-    update(next) {
-      const wasBook = model.state.mode === 'spellbook'
-      model.state = next
-      settlePending(model, next, wasBook)
-      if (next.mode !== 'spellbook') {
-        close(model)
-        return
-      }
-      if (!panel.isConnected) required(playArea, 'game area').append(panel)
-      model.book = model.scrollBook.accept(next.spellbook || {}, heroOf(model))
-      const key = JSON.stringify([
-        model.book,
-        model.used.get(heroOf(model)),
-        model.reusing,
-      ])
-      if (key === model.signature) return
-      model.signature = key
-      render(model)
-      useScreenComponents(panel)
-      if (model.reusing) queueMicrotask(() => advanceReuse(model))
-    },
+    update,
     get active() {
       return panel.isConnected
     },
