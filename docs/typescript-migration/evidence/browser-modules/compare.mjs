@@ -25,7 +25,7 @@ if (!base || !candidate)
 const available = readdirSync(join(import.meta.dirname, 'cases'), {
   recursive: true,
 })
-  .filter((name) => name.endsWith('.mjs'))
+  .filter((name) => /\.m[jt]s$/u.test(name))
   .map((name) => name.slice(0, -'.mjs'.length))
   .sort()
 const names = selection.length ? selection : available
@@ -184,7 +184,12 @@ const shape = (module) =>
   )
 
 async function compare(name) {
-  const { default: cases, prepare } = await import(`./cases/${name}.mjs`)
+  const directory = join(import.meta.dirname, 'cases')
+  const legacyCase = join(directory, `${name}.mjs`)
+  const caseFile = existsSync(legacyCase)
+    ? legacyCase
+    : join(directory, `${name}.mts`)
+  const { default: cases, prepare } = await import(pathToFileURL(caseFile).href)
   await prepare?.()
   const [before, after] = [
     await load('before', name),
