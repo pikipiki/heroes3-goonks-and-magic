@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
+import { chooseScenario, startAdventure } from './lobby-setup-actions.mts'
 
 const engineName = process.env.UI_ENGINE || 'chromium'
 const language = process.env.UI_LANGUAGE || 'fr'
@@ -85,21 +86,14 @@ async function startScenario() {
       goonkMobileState.maps?.some((entry) => entry.name === name),
     scenarioName,
   )
-  const index = await page.evaluate(
-    (name) => goonkMobileState.maps.find((entry) => entry.name === name).index,
-    scenarioName,
-  )
   console.log('PASS recovery scenario is in the native catalogue')
-  await page
-    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
-    .tap()
-  await page.locator(`.lobby-picker [data-choice-value="${index}"]`).tap()
+  await chooseScenario(page, scenarioName)
   await wait(
     (name) =>
       goonkMobileState.selectedMap === name && goonkMobileState.lobbyReady,
     scenarioName,
   )
-  await page.locator('.lobby-footer [data-ui=begin]').tap()
+  await startAdventure(page)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.heroName)
   console.log('PASS native game started')
 }

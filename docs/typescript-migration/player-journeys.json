@@ -445,6 +445,8 @@
         "web/home-screen.mjs",
         "web/saved-games.mjs",
         "web/search-key.mjs",
+        "web/scenario-matching.mjs",
+        "web/lobby-requests.mjs",
         "web/mobile.mjs",
         "web/screen-orders.mjs",
         "web/root-size.mjs",
@@ -570,23 +572,23 @@
       "area": "Menu principal et préparation",
       "code": [
         "web/lobby-choices.mjs",
-        "web/lobby-faction-cards.mjs",
-        "web/lobby-choice-source.mjs",
-        "web/lobby-choice-picker.mjs",
-        "web/lobby-choice-fields.mjs",
         "web/scenario-details.mjs",
         "web/scenario-filters.mjs",
         "web/scenario-filter-fields.mjs",
         "web/scenario-preview.mjs",
         "web/scenario-title.mjs",
-        "web/setup-choice-icons.mjs"
+        "web/setup-choice-icons.mjs",
+        "web/lobby-setup.mjs",
+        "web/lobby-locks.mjs",
+        "web/picture-library.mjs",
+        "web/scenario-preview-source.mjs"
       ],
       "success": {
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-choices.dom.test.mjs",
-            "test": "opens the map picker, applies a selected map and closes with the lobby"
+            "file": "tests/quality/lobby-setup.dom.test.mts",
+            "test": "holds the start until the engine confirms the scenario"
           },
           {
             "job": "vitest",
@@ -604,8 +606,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-choices.dom.test.mjs",
-            "test": "shows native map metadata and leaves unavailable maps unselectable"
+            "file": "tests/quality/lobby-setup.dom.test.mts",
+            "test": "keeps the last lobby when the engine sends something else"
           },
           {
             "job": "vitest",
@@ -618,8 +620,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-choices.dom.test.mjs",
-            "test": "waits for castle artwork before opening and discards an opening after leaving the lobby"
+            "file": "tests/quality/lobby-setup.dom.test.mts",
+            "test": "forgets the requests when the lobby closes"
           }
         ]
       },
@@ -627,8 +629,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-choices-refresh.dom.test.mjs",
-            "test": "keeps the scenario picker usable while awaiting map metadata"
+            "file": "tests/quality/lobby-choices.test.mts",
+            "test": "starts again after the lobby closes"
           }
         ]
       },
@@ -646,8 +648,8 @@
       "area": "Menu principal et préparation",
       "code": [
         "web/lobby-options.mjs",
-        "web/lobby-player-options.mjs",
-        "web/lobby-map-request.mjs"
+        "web/lobby-map-request.mjs",
+        "web/random-map-draft.mjs"
       ],
       "success": {
         "proof": [
@@ -658,8 +660,8 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-options.dom.test.mjs",
-            "test": "drives reopen, map selection, custom map configuration, wog rule sync and start flow"
+            "file": "tests/quality/lobby-setup.dom.test.mts",
+            "test": "names a random map without protecting its words"
           }
         ]
       },
@@ -676,8 +678,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-options.dom.test.mjs",
-            "test": "frees the map generator when the launch is abandoned"
+            "file": "tests/quality/lobby-setup.dom.test.mts",
+            "test": "prepares a random map and says why it stopped"
           }
         ]
       },
@@ -685,8 +687,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-options.dom.test.mjs",
-            "test": "renders custom map accordion, restores drafts, handles player castle/income changes and language switches"
+            "file": "tests/quality/random-map-draft.dom.test.mts",
+            "test": "prefers the draft of the address"
           }
         ]
       },
@@ -702,13 +704,7 @@
     {
       "name": "Régler les options WoG de la partie",
       "area": "Menu principal et préparation",
-      "code": [
-        "web/wog-options.mjs",
-        "web/wog-first-rules.mjs",
-        "web/wog-further-rules.mjs",
-        "web/wog-options-markup.mjs",
-        "web/wog-options-panel.mjs"
-      ],
+      "code": ["web/wog-options.mjs"],
       "success": {
         "proof": [
           {
@@ -717,8 +713,8 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/wog-options.dom.test.mjs",
-            "test": "applies a rule, waits for the engine and confirms it"
+            "file": "tests/quality/lobby-setup.dom.test.mts",
+            "test": "shows the requested rule while the engine applies it"
           }
         ]
       },
@@ -726,8 +722,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/wog-options.dom.test.mjs",
-            "test": "reports an unconfirmed rule after ten seconds, in French"
+            "file": "tests/quality/wog-options.test.mts",
+            "test": "says when the engine does not answer, until the next choice"
           }
         ]
       },
@@ -735,8 +731,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/wog-options-lifecycle.dom.test.mjs",
-            "test": "preserves a temporary lobby selection and resets it after leaving the lobby"
+            "file": "tests/quality/wog-options.test.mts",
+            "test": "forgets the limit once the engine has answered"
           }
         ]
       },
@@ -744,8 +740,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/wog-options-lifecycle.dom.test.mjs",
-            "test": "recreates options after the same preceding panel and after a replaced lobby shell"
+            "file": "tests/quality/wog-options.test.mts",
+            "test": "sends one rule at a time and waits for its value"
           }
         ]
       },
@@ -767,13 +763,9 @@
       "area": "Menu principal et préparation",
       "code": [
         "web/lobby-options.mjs",
-        "web/lobby-player-options.mjs",
         "web/lobby-map-request.mjs",
         "web/lobby-choices.mjs",
-        "web/lobby-faction-cards.mjs",
-        "web/lobby-choice-source.mjs",
-        "web/lobby-choice-picker.mjs",
-        "web/lobby-choice-fields.mjs"
+        "web/lobby-player-choices.mjs"
       ],
       "success": {
         "proof": [
@@ -793,8 +785,8 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/lobby-choices.dom.test.mjs",
-            "test": "keeps player counts inside the choices accepted by the source control"
+            "file": "tests/quality/random-map-draft.dom.test.mts",
+            "test": "returns to one human when the players no longer hold them all"
           }
         ]
       },

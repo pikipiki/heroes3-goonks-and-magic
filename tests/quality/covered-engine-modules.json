@@ -9,6 +9,7 @@
   "web/engine/engine-texts.mjs",
   "web/engine/game-orders.mjs",
   "web/engine/hero-orders.mjs",
+  "web/engine/lobby-schema.mjs",
   "web/engine/order-codes.mjs",
   "web/engine/order-wait.mjs",
   "web/engine/saved-games-schema.mjs",

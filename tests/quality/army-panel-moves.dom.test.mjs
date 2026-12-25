@@ -13,10 +13,9 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const inPanel = (view) => within(view.panel)
-const splitBox = (view) => inPanel(view).queryByRole('checkbox')
+const splitBox = (view) => within(view.panel).queryByRole('checkbox')
 const amountBox = (view) =>
-  inPanel(view).getByRole('spinbutton', {
+  within(view.panel).getByRole('spinbutton', {
     name: 'Number of creatures to split',
   })
 const enterAmount = async (view, amount) => {
@@ -104,14 +103,14 @@ it('keeps the split amount editable until Enter confirms it', async () => {
 it('opens details and management from the More menu, in French', async () => {
   localeSession.language = 'fr'
   const view = mountArmy(renderArmyPanel)
-  const more = inPanel(view).getByRole('button', { name: 'Plus' })
+  const more = within(view.panel).getByRole('button', { name: 'Plus' })
   expect(more.disabled).toBe(true)
   await userEvent.click(view.slot(1, 0))
   expect(more.disabled).toBe(false)
   expect(view.status()).toBe('Pikemen × 12 · Choisis la destination.')
   await userEvent.click(more)
-  const details = inPanel(view).getByRole('menuitem', { name: 'Fiche' })
-  const manage = inPanel(view).getByRole('menuitem', { name: 'Gérer' })
+  const details = within(view.panel).getByRole('menuitem', { name: 'Fiche' })
+  const manage = within(view.panel).getByRole('menuitem', { name: 'Gérer' })
   await userEvent.click(details)
   expect(view.onInfo).toHaveBeenCalledWith(1, 0)
   await userEvent.click(manage)
@@ -130,7 +129,7 @@ it('omits controls with no command handler', async () => {
     onInfo: undefined,
   })
   const commands = () =>
-    inPanel(view)
+    within(view.panel)
       .getAllByRole('button')
       .map((button) => button.textContent)
       .filter((label) => /^(?:More|Details|Manage)$/u.test(label))

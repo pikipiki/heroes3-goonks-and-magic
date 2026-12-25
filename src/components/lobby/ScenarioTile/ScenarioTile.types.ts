@@ -1,0 +1,9 @@
+import type { PreviewState } from '../../../browser/scenario-preview-source.mjs'
+import type { ScenarioChoice } from '../../../utils/lobbyView.types'
+
+export interface ScenarioTileProps {
+  readonly scenario: ScenarioChoice
+  readonly preview: PreviewState | null
+  readonly description: string
+  readonly onChoose: (scenario: ScenarioChoice) => void
+}

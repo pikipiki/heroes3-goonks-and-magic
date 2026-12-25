@@ -1887,6 +1887,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine/lobby-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-schema.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/order-codes.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -2421,51 +2427,45 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/lobby-choice-fields.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/lobby-choice-picker.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/lobby-choice-source.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/lobby-choices.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "evidence": "tests/quality/lobby-choices.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/lobby-faction-cards.mts": {
+  "src/browser/lobby-locks.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs",
+    "evidence": "tests/quality/lobby-locks.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/lobby-map-request.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/lobby-options.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/lobby-player-options.mts": {
+  "src/browser/lobby-player-choices.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/lobby-options.dom.test.mjs",
+    "evidence": "tests/quality/lobby-player-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-requests.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/lobby-setup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/lobby-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2679,6 +2679,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/picture-library.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/picture-library.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/press-target.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
@@ -2694,6 +2700,12 @@
   "src/browser/progression-page.mts": {
     "control": "emitted",
     "evidence": "tests/quality/progression-choices.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/random-map-draft.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/random-map-draft.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -2832,6 +2844,18 @@
   "src/browser/scenario-filters.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scenario-filters.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-matching.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-matching.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-preview-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scenario-preview-source.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3417,33 +3441,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/wog-first-rules.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/wog-further-rules.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options-classic.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/wog-options-markup.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/wog-options-panel.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/wog-options.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/wog-options.dom.test.mjs",
+    "evidence": "tests/quality/wog-options.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3539,6 +3539,86 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/lobby/PlayersPanel/PlayersPanel.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/ScenarioFilters/ScenarioFilters.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/ScenarioName/ScenarioName.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/ScenarioPicker/ScenarioPicker.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/lobby/ScenarioPicker/ScenarioPicker.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/ScenarioPicture/ScenarioPicture.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/ScenarioTile/ScenarioTile.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/TownArt/TownArt.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/lobby/TownPicker/TownPicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/TownPicker/TownPicker.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/lobby/TownPicker/TownPicker.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/lobby/TownPicker/TownPicker.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/lobby/TownPicker/TownPicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/lobby/WogRule/WogRule.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/lobby/WogRule/WogRule.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/CheckboxSetting/CheckboxSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/ChoicePicker/ChoicePicker.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3555,6 +3635,77 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/CounterSetting/CounterSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/CounterSetting/CounterSetting.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/CounterSetting/CounterSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/PickerDialog/PickerDialog.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/PickerDialog/PickerDialog.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/PickerDialog/PickerDialog.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/PickerDialog/PickerDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/RadioChoices/RadioChoices.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/RadioChoices/RadioChoices.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/RadioSetting/RadioSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/RadioSetting/RadioSetting.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/RadioSetting/RadioSetting.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/RadioSetting/RadioSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/RadioSetting/RadioSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SearchField/SearchField.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/ChoicePicker/ChoicePicker.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SelectSetting/SelectSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/SetupChoiceCard/SetupChoiceCard.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3568,6 +3719,12 @@
   "src/components/setup/SetupChoiceCard/SetupChoiceCard.tsx": {
     "control": "vitest",
     "evidence": "src/components/setup/SetupChoiceCard/SetupChoiceCard.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/setup/SetupDisclosure/SetupDisclosure.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3619,6 +3776,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/SetupSetting/SetupSetting.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3664,6 +3827,96 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/lobby/AdventureSettingsContainer/AdventureSettingsContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/LobbyPage/LobbyPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/DifficultyContainer/DifficultyContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/DifficultyContainer/DifficultyContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/DifficultyContainer/DifficultyContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/LobbyContainer/LobbyContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/LobbyPage/LobbyPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/PlayersContainer/PlayersContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/PlayersContainer/PlayersContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/RandomMapContainer/RandomMapContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/RandomMapContainer/RandomMapContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/ScenarioPickerContainer/ScenarioPickerContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/ScenarioTileContainer/ScenarioTileContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/lobby/WogRulesContainer/WogRulesContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/saves/AutosaveDeletionContainer/AutosaveDeletionContainer.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3698,9 +3951,39 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/hooks/useLastShown.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useOpeningCount.ts": {
+    "control": "vitest",
+    "evidence": "src/components/layout/GameDialog/GameDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useScenarioPreview.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useScenarioSearch.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/ScenarioChoiceContainer/ScenarioChoiceContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/hooks/useSource.ts": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useTownPicker.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/TownChoiceContainer/TownChoiceContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3718,6 +4001,17 @@
   "src/i18n/messages.ts": {
     "control": "vitest",
     "evidence": "src/i18n/messages.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/i18n/wog-rules.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/i18n/wog-rules.ts": {
+    "control": "vitest",
+    "evidence": "src/i18n/wog-rules.test.ts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3760,6 +4054,17 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/LobbyPage/LobbyPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/pages/LobbyPage/LobbyPage.tsx": {
+    "control": "vitest",
+    "evidence": "src/pages/LobbyPage/LobbyPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/SavedGamesPage/SavedGamesPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3768,6 +4073,17 @@
   "src/pages/SavedGamesPage/SavedGamesPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.tsx": {
+    "control": "vitest",
+    "evidence": "src/providers/ScenarioPreviewProvider/ScenarioPreviewProvider.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3968,6 +4284,34 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/keepFocus.ts": {
+    "control": "vitest",
+    "evidence": "src/components/setup/CounterSetting/CounterSetting.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/lobbyMessage.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/lobbyMessage.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/lobbyMessage.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/lobbyView.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/lobbyView.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/lobbyView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/utils/savedGamesView.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -3976,6 +4320,34 @@
   "src/utils/savedGamesView.ts": {
     "control": "vitest",
     "evidence": "src/utils/savedGamesView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/scenarioFilters.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/scenarioFilters.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/scenarioFilters.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/townTile.test.ts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/utils/townTile.ts": {
+    "control": "vitest",
+    "evidence": "src/utils/townTile.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/wogRuleChoices.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/lobby/WogRulesContainer/WogRulesContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4260,7 +4632,7 @@
     "role": "active_test"
   },
   "tests/quality/browser-signal-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -5060,7 +5432,7 @@
     "role": "active_test"
   },
   "tests/quality/hosted-player-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -5225,22 +5597,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/lobby-choices-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices-refresh.dom.test.mjs:2 (import); tests/quality/lobby-choices.dom.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-choices-focus.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/lobby-choices.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/lobby-choices-refresh.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/lobby-locks.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/lobby-choices.dom.test.mjs": {
+  "tests/quality/lobby-map-request-limits.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -5250,18 +5617,23 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/lobby-options.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/lobby-picker-lists.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/lobby-player-choices.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/lobby-return-state.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/lobby-schema.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/lobby-setup.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -5964,6 +6336,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/picture-library.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/player-journeys-fixtures.mjs": {
     "evidence": "tests/quality/player-journeys.test.mjs:4 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6053,6 +6430,11 @@
   },
   "tests/quality/radar-runtime-pointer.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/random-map-draft.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -6193,8 +6575,18 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/scenario-matching.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scenario-names.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scenario-preview-source.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -6810,7 +7202,7 @@
     "role": "active_test"
   },
   "tests/quality/town-menu-player-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7280,23 +7672,8 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/wog-options-classic.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/wog-options-dom-fixture.mjs": {
-    "evidence": "tests/quality/wog-options-classic.dom.test.mjs:3 (import); tests/quality/wog-options.dom.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/wog-options-lifecycle.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/wog-options.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/wog-options.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -7988,6 +8365,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/engine/lobby-schema.mjs": {
+    "evidence": "src/browser/engine/lobby-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/engine/order-codes.mjs": {
     "evidence": "src/browser/engine/order-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8433,28 +8815,13 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/lobby-choice-fields.mjs": {
-    "evidence": "src/browser/lobby-choice-fields.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-choice-picker.mjs": {
-    "evidence": "src/browser/lobby-choice-picker.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/lobby-choice-source.mjs": {
-    "evidence": "src/browser/lobby-choice-source.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "web/lobby-choices.mjs": {
     "evidence": "src/browser/lobby-choices.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/lobby-faction-cards.mjs": {
-    "evidence": "src/browser/lobby-faction-cards.mts (pnpm --dir tests/quality run build:browser)",
+  "web/lobby-locks.mjs": {
+    "evidence": "src/browser/lobby-locks.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8468,8 +8835,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/lobby-player-options.mjs": {
-    "evidence": "src/browser/lobby-player-options.mts (pnpm --dir tests/quality run build:browser)",
+  "web/lobby-player-choices.mjs": {
+    "evidence": "src/browser/lobby-player-choices.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-requests.mjs": {
+    "evidence": "src/browser/lobby-requests.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/lobby-setup.mjs": {
+    "evidence": "src/browser/lobby-setup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8648,6 +9025,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "web/picture-library.mjs": {
+    "evidence": "src/browser/picture-library.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "web/press-target.mjs": {
     "evidence": "src/browser/press-target.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -8660,6 +9042,11 @@
   },
   "web/progression-page.mjs": {
     "evidence": "src/browser/progression-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/random-map-draft.mjs": {
+    "evidence": "src/browser/random-map-draft.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -8775,6 +9162,16 @@
   },
   "web/scenario-filters.mjs": {
     "evidence": "src/browser/scenario-filters.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-matching.mjs": {
+    "evidence": "src/browser/scenario-matching.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "web/scenario-preview-source.mjs": {
+    "evidence": "src/browser/scenario-preview-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -9275,26 +9672,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "web/wog-first-rules.mjs": {
-    "evidence": "src/browser/wog-first-rules.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wog-further-rules.mjs": {
-    "evidence": "src/browser/wog-further-rules.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wog-options-markup.mjs": {
-    "evidence": "src/browser/wog-options-markup.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "web/wog-options-panel.mjs": {
-    "evidence": "src/browser/wog-options-panel.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "web/wog-options.mjs": {
     "evidence": "src/browser/wog-options.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -9738,6 +10115,11 @@
   },
   "work/browser-tests/lobby-picker-layout-e2e.mjs": {
     "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md; classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/lobby-setup-actions.mts": {
+    "evidence": "work/browser-tests/session-recovery-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

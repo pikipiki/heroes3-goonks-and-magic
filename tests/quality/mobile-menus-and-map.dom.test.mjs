@@ -20,7 +20,6 @@ let scene
 let player
 
 const act = (name) => player.choose(navigation, name)
-const openSheet = () => within(screen.getByRole('dialog'))
 
 beforeAll(async () => {
   ;({ env, root, navigation, scene, player } = await openGame())
@@ -159,16 +158,20 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
     ],
   }
   sendState(lobby)
+  await vi.advanceTimersByTimeAsync(0)
   expect(command).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
   await player.user.click(screen.getByRole('radio', { name: 'Difficile' }))
   expect(command).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
 
   sendState({ ...lobby, selectedMap: 'XL Map', difficulty: 2 }, env)
-  await player.press(/Choose castle/u)
+  await vi.advanceTimersByTimeAsync(0)
+  await player.press(/Choisir le château/u)
   await vi.advanceTimersByTimeAsync(100)
   await player.user.click(
-    openSheet().getByRole('button', { name: /Aléatoire/u }),
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: /Aléatoire/u,
+    }),
   )
   expect(command).toHaveBeenCalledWith(37, -1, 0, 0, 0, 0)
 
@@ -218,12 +221,18 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', async (
 
   await act('Villes')
   expect(root.dataset.sheet).toBe('towns')
-  await player.pressKey(openSheet().getByRole('button', { name: 'Steadwick' }))
+  await player.pressKey(
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: 'Steadwick',
+    }),
+  )
   expect(command).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
 
   await act('Échanger')
   expect(root.dataset.sheet).toBe('exchange-partner')
-  await player.pressKey(openSheet().getByRole('button', { name: 'Orrin' }))
+  await player.pressKey(
+    within(screen.getByRole('dialog')).getByRole('button', { name: 'Orrin' }),
+  )
   expect(command).toHaveBeenCalledWith(91, 2, 0, 0, 0, 0)
 
   await player.press('Recentrer sur le château')
@@ -304,7 +313,7 @@ it('centers directly on a single castle and waits for a choice when there are tw
   await centerTown()
   expect(root.dataset.sheet).toBe('town-focus')
   expect(command).not.toHaveBeenCalled()
-  const towns = openSheet()
+  const towns = within(screen.getByRole('dialog'))
     .getAllByRole('button')
     .filter((town) => town.getAttribute('aria-label') !== 'Fermer')
   expect(towns.map((town) => town.textContent)).toEqual([

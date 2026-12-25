@@ -22,29 +22,28 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('keeps the scenario list empty until the lobby catalogue arrives', () => {
-  sendState({ mode: 'lobby', lobbyReady: false }, environment)
-  const map = screen.getByRole('combobox', { name: 'Carte' })
+it('keeps the scenario list closed until the lobby catalogue arrives', async () => {
   const command = environment.runtime._vcmiMobileCommand
+
+  sendState({ mode: 'lobby', lobbyReady: false }, environment)
   command.mockClear()
-  expect(map.options).toHaveLength(0)
-  expect(map.disabled).toBe(true)
-  expect(command).not.toHaveBeenCalled()
+
+  const waiting = await screen.findByRole('button', {
+    name: /Loading scenarios/u,
+  })
+
+  expect(waiting.disabled).toBe(true)
 
   const selectedMap = 'The King and Queen'
-  sendState(
-    {
-      mode: 'lobby',
-      lobbyReady: true,
-      selectedMap,
-      maps: [{ index: 0, name: selectedMap }],
-    },
-    environment,
-  )
-  expect(map.options).toHaveLength(1)
-  expect(map.value).toBe('0')
-  expect(map.selectedOptions[0].textContent).toBe(selectedMap)
-  expect(map.disabled).toBe(false)
+  const maps = [{ index: 0, name: selectedMap }]
+
+  sendState({ mode: 'lobby', lobbyReady: true, selectedMap, maps }, environment)
+  await vi.advanceTimersByTimeAsync(0)
+
+  const browse = screen.getByRole('button', { name: /Browse maps/u })
+
+  expect(browse.textContent).toContain(selectedMap)
+  expect(browse.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
 

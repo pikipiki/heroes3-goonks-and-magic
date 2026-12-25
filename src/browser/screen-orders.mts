@@ -29,22 +29,6 @@ export const createRecruitmentWait = () =>
       troopCount(troops, creature) >= before + amount,
   })
 
-interface LobbyState {
-  readonly mode: string
-  readonly selectedFaction?: number
-  readonly difficulty?: number
-}
-
-const createLobbyWait = (setting: 'selectedFaction' | 'difficulty') =>
-  createOrderWait<{ readonly value: number }, LobbyState>({
-    isAbandoned: ({ mode }) => mode !== 'lobby',
-    isObserved: (state, { value }) => state[setting] === value,
-  })
-
-export const createFactionWait = () => createLobbyWait('selectedFaction')
-
-export const createDifficultyWait = () => createLobbyWait('difficulty')
-
 interface MapState {
   readonly mode: string
   readonly turn?: boolean

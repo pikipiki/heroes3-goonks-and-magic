@@ -1,10 +1,16 @@
 import { required } from './required-value.mjs'
-import { scenarioSize } from './scenario-details.mjs'
+import {
+  computerChoices,
+  fitsFilters,
+  humanChoices,
+  humansFor as humansForValues,
+  playerChoices,
+  sizeChoices,
+} from './scenario-matching.mjs'
 import {
   createMaterialSelects,
   renderMarkup,
 } from './ui/material-components.mjs'
-const standardSizes = ['S', 'M', 'L', 'XL', 'H', 'XH', 'G']
 const inactiveField = { value: '' }
 export const inactiveFields = {
   size: inactiveField,
@@ -15,31 +21,21 @@ export const inactiveFields = {
 }
 const elementIn = (parent, selector) =>
   required(parent.querySelector(selector), `scenario ${selector}`)
-const isWhole = (value) => Number.isInteger(value)
-const countsFor = ({ humanCounts, humans }) =>
-  humanCounts ?? (isWhole(humans) ? [humans] : [])
-const computersFor = (map, humans) => (map.players ?? NaN) - humans
-export function humansFor(map, { humans, computers }) {
-  return countsFor(map).find(
-    (value) =>
-      (!humans.value || Number(humans.value) === value) &&
-      (!computers.value ||
-        Number(computers.value) === computersFor(map, value)),
-  )
+function valuesOf({ size, players, humans, computers, faction }) {
+  return {
+    size: size.value,
+    players: players.value,
+    humans: humans.value,
+    computers: computers.value,
+    faction: faction.value,
+  }
 }
-function factionKind({ castleChoices = NaN }) {
-  if (castleChoices > 0) return 'choice'
-  return castleChoices === 0 ? 'fixed' : ''
+export function humansFor(map, fields) {
+  return humansForValues(map, valuesOf(fields))
 }
-export const fitsFields = (
-  map,
-  { size, players, humans, computers, faction },
-  humanCount,
-) =>
-  (!size.value || size.value === scenarioSize(map)) &&
-  (!players.value || Number(players.value) === map.players) &&
-  ((!humans.value && !computers.value) || humanCount !== undefined) &&
-  (!faction.value || faction.value === factionKind(map))
+export function fitsFields(map, fields, humanCount) {
+  return fitsFilters(map, valuesOf(fields), humanCount)
+}
 export function createFilterPanel(search, apply) {
   const panel = document.createElement('div')
   panel.className = 'scenario-filters'
@@ -76,10 +72,9 @@ export function createFilterPanel(search, apply) {
     selects: createMaterialSelects(panel),
   }
 }
-const countOptions = (values) =>
-  [...new Set(values.filter(isWhole))]
-    .sort((first, second) => first - second)
-    .map((value) => [value, value])
+function optionsFor(values) {
+  return values.map((value) => [value, value])
+}
 function setOptions(select, label, defaultLabel, options) {
   const key = JSON.stringify([label, defaultLabel, options])
   if (select.dataset.options === key) return
@@ -99,35 +94,19 @@ export function fillFields(
   maps,
   translate,
 ) {
-  const sizes = [...new Set(maps.map(scenarioSize).filter(Boolean))]
-  const ordered = standardSizes
-    .filter((value) => sizes.includes(value))
-    .concat(sizes.filter((value) => !standardSizes.includes(value)))
   const fill = (select, label, options) =>
     setOptions(select, label, translate('Any', 'Indifférent'), options)
-  fill(
-    size,
-    translate('Size', 'Taille'),
-    ordered.map((value) => [value, value]),
-  )
+  fill(size, translate('Size', 'Taille'), optionsFor(sizeChoices(maps)))
   fill(
     players,
     translate('Players', 'Joueurs'),
-    countOptions(maps.map((map) => map.players ?? NaN)),
+    optionsFor(playerChoices(maps)),
   )
-  fill(
-    humans,
-    translate('Humans', 'Humains'),
-    countOptions(maps.flatMap(countsFor)),
-  )
+  fill(humans, translate('Humans', 'Humains'), optionsFor(humanChoices(maps)))
   fill(
     computers,
     translate('Computers', 'Ordinateurs'),
-    countOptions(
-      maps.flatMap((map) =>
-        countsFor(map).map((value) => computersFor(map, value)),
-      ),
-    ),
+    optionsFor(computerChoices(maps)),
   )
   fill(faction, 'Faction', [
     ['choice', translate('Choice', 'Au choix')],

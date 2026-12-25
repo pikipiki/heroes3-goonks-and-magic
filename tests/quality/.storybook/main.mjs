@@ -9,6 +9,6 @@ export default {
   addons: ['@storybook/addon-vitest', '@storybook/addon-a11y', '@storybook/addon-docs'],
   staticDirs: [{from: '../../../web/h3-theme', to: '/web/h3-theme'}],
   viteFinal(config) {
-    return mergeConfig(config, {resolve: {dedupe: ['react', 'react-dom']}});
+    return mergeConfig(config, {resolve: {dedupe: ['react', 'react-dom', 'storybook']}});
   },
 };

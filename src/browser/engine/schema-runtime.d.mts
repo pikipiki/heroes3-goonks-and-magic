@@ -1,3 +1,7 @@
+import type { ZodMiniType } from 'zod/mini'
+
+export type SchemaOf<Value> = ZodMiniType<Value>
+
 export {
   array,
   boolean,

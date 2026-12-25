@@ -1,28 +1,30 @@
 import { required } from './required-value.mjs'
-import { scenarioSize } from './scenario-details.mjs'
+import {
+  computerChoices,
+  fitsFilters,
+  humanChoices,
+  humansFor as humansForValues,
+  playerChoices,
+  sizeChoices,
+} from './scenario-matching.mjs'
 import {
   createMaterialSelects,
   renderMarkup,
 } from './ui/material-components.mjs'
+import type {
+  FilterName,
+  FilterValues,
+  ScenarioMap,
+} from './scenario-matching.mjs'
 
-export interface ScenarioMap {
-  readonly width?: number | undefined
-  readonly height?: number | undefined
-  readonly players?: number | undefined
-  readonly castleChoices?: number | undefined
-  readonly humans?: number | undefined
-  readonly humanCounts?: readonly number[] | undefined
-}
+export type { ScenarioMap } from './scenario-matching.mjs'
 
-type FieldName = 'size' | 'players' | 'humans' | 'computers' | 'faction'
 export type FieldValues = Readonly<
-  Record<FieldName, { readonly value: string }>
+  Record<FilterName, { readonly value: string }>
 >
-type Fields = Readonly<Record<FieldName, HTMLSelectElement>>
+type Fields = Readonly<Record<FilterName, HTMLSelectElement>>
 export type Translate = (english: string, french: string) => string
 type FieldOption = readonly [value: string | number, text: string | number]
-
-const standardSizes = ['S', 'M', 'L', 'XL', 'H', 'XH', 'G']
 
 const inactiveField = { value: '' }
 export const inactiveFields: FieldValues = {
@@ -36,42 +38,36 @@ export const inactiveFields: FieldValues = {
 const elementIn = <Kind extends Element>(parent: Element, selector: string) =>
   required(parent.querySelector<Kind>(selector), `scenario ${selector}`)
 
-const isWhole = (value: number | undefined): value is number =>
-  Number.isInteger(value)
-
-const countsFor = ({ humanCounts, humans }: ScenarioMap) =>
-  humanCounts ?? (isWhole(humans) ? [humans] : [])
-
-const computersFor = (map: ScenarioMap, humans: number) =>
-  (map.players ?? NaN) - humans
+function valuesOf({
+  size,
+  players,
+  humans,
+  computers,
+  faction,
+}: FieldValues): FilterValues {
+  return {
+    size: size.value,
+    players: players.value,
+    humans: humans.value,
+    computers: computers.value,
+    faction: faction.value,
+  }
+}
 
 export function humansFor(
   map: ScenarioMap,
-  { humans, computers }: FieldValues,
-) {
-  return countsFor(map).find(
-    (value) =>
-      (!humans.value || Number(humans.value) === value) &&
-      (!computers.value ||
-        Number(computers.value) === computersFor(map, value)),
-  )
+  fields: FieldValues,
+): number | undefined {
+  return humansForValues(map, valuesOf(fields))
 }
 
-function factionKind({ castleChoices = NaN }: ScenarioMap) {
-  if (castleChoices > 0) return 'choice'
-
-  return castleChoices === 0 ? 'fixed' : ''
-}
-
-export const fitsFields = (
+export function fitsFields(
   map: ScenarioMap,
-  { size, players, humans, computers, faction }: FieldValues,
+  fields: FieldValues,
   humanCount: number | undefined,
-) =>
-  (!size.value || size.value === scenarioSize(map)) &&
-  (!players.value || Number(players.value) === map.players) &&
-  ((!humans.value && !computers.value) || humanCount !== undefined) &&
-  (!faction.value || faction.value === factionKind(map))
+): boolean {
+  return fitsFilters(map, valuesOf(fields), humanCount)
+}
 
 export function createFilterPanel(search: Element, apply: () => void) {
   const panel = document.createElement('div')
@@ -94,7 +90,7 @@ export function createFilterPanel(search: Element, apply: () => void) {
   )
   panel.addEventListener('change', apply)
 
-  const field = (name: FieldName) =>
+  const field = (name: FilterName) =>
     elementIn<HTMLSelectElement>(panel, `select[data-filter=${name}]`)
 
   const fields: Fields = {
@@ -116,10 +112,9 @@ export function createFilterPanel(search: Element, apply: () => void) {
 
 export type FilterPanel = ReturnType<typeof createFilterPanel>
 
-const countOptions = (values: readonly number[]): FieldOption[] =>
-  [...new Set(values.filter(isWhole))]
-    .sort((first, second) => first - second)
-    .map((value) => [value, value])
+function optionsFor(values: readonly FieldOption[0][]): FieldOption[] {
+  return values.map((value) => [value, value])
+}
 
 function setOptions(
   select: HTMLSelectElement,
@@ -147,40 +142,23 @@ export function fillFields(
   maps: readonly ScenarioMap[],
   translate: Translate,
 ) {
-  const sizes = [...new Set(maps.map(scenarioSize).filter(Boolean))]
-  const ordered = standardSizes
-    .filter((value) => sizes.includes(value))
-    .concat(sizes.filter((value) => !standardSizes.includes(value)))
-
   const fill = (
     select: HTMLSelectElement,
     label: string,
     options: readonly FieldOption[],
   ) => setOptions(select, label, translate('Any', 'Indifférent'), options)
 
-  fill(
-    size,
-    translate('Size', 'Taille'),
-    ordered.map((value) => [value, value]),
-  )
+  fill(size, translate('Size', 'Taille'), optionsFor(sizeChoices(maps)))
   fill(
     players,
     translate('Players', 'Joueurs'),
-    countOptions(maps.map((map) => map.players ?? NaN)),
+    optionsFor(playerChoices(maps)),
   )
-  fill(
-    humans,
-    translate('Humans', 'Humains'),
-    countOptions(maps.flatMap(countsFor)),
-  )
+  fill(humans, translate('Humans', 'Humains'), optionsFor(humanChoices(maps)))
   fill(
     computers,
     translate('Computers', 'Ordinateurs'),
-    countOptions(
-      maps.flatMap((map) =>
-        countsFor(map).map((value) => computersFor(map, value)),
-      ),
-    ),
+    optionsFor(computerChoices(maps)),
   )
   fill(faction, 'Faction', [
     ['choice', translate('Choice', 'Au choix')],

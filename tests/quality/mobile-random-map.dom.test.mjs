@@ -35,17 +35,27 @@ const lobby = {
   maps: [{ index: 0, name: 'Starter Map', width: 144 }],
 }
 
+async function receive(state) {
+  sendState(state, environment)
+  await vi.advanceTimersByTimeAsync(0)
+}
+
+async function click(control) {
+  await player.user.click(control)
+  await vi.advanceTimersByTimeAsync(0)
+}
+
 const start = () => player.button('Start adventure')
 
 it('locks random map actions until native confirmation and recovers from timeout', async () => {
-  sendState(lobby, environment)
+  await receive(lobby)
   const command = environment.runtime._vcmiMobileCommand
   const generate = () => player.button('Generate and start')
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
   command.mockClear()
 
-  await player.user.click(generate())
+  await click(generate())
   expect(command).toHaveBeenCalledExactlyOnceWith(48, 2, 1, 144, 0, -1)
   expect(generate().disabled).toBe(true)
   expect(start().disabled).toBe(true)
@@ -60,16 +70,13 @@ it('locks random map actions until native confirmation and recovers from timeout
     screen.getByText('Could not prepare the custom map. Try again.'),
   ).toBeTruthy()
 
-  await player.user.click(generate())
+  await click(generate())
   expect(command).toHaveBeenNthCalledWith(2, 48, 2, 1, 144, 0, -1)
-  sendState(
-    {
-      ...lobby,
-      customMap: true,
-      customMapOptions: { players: 2, humans: 1, size: 144, levels: 1 },
-    },
-    environment,
-  )
+  await receive({
+    ...lobby,
+    customMap: true,
+    customMapOptions: { players: 2, humans: 1, size: 144, levels: 1 },
+  })
   expect(command).toHaveBeenNthCalledWith(3, 22, 0, 0, 0, 0, 0)
   expect(generate().disabled).toBe(true)
 
@@ -90,7 +97,7 @@ it('keeps the adventure locked until a WoG rule is acknowledged by the engine', 
     wogOptionsEditable: true,
     wogOptions: [-1, -1, -1, -1, -1, -1],
   }
-  sendState(wogLobby, environment)
+  await receive(wogLobby)
   const command = environment.runtime._vcmiMobileCommand
   const choice = (rule, value) =>
     within(
@@ -103,15 +110,15 @@ it('keeps the adventure locked until a WoG rule is acknowledged by the engine', 
   expect(start().disabled).toBe(false)
   command.mockClear()
 
-  await player.user.click(eightTiers)
+  await click(eightTiers)
   expect(command).toHaveBeenCalledExactlyOnceWith(109, 5, 1, 0, 0, 0)
   expect(form.getAttribute('aria-busy')).toBe('true')
   expect(start().disabled).toBe(true)
   expect(commander.disabled).toBe(true)
-  await player.user.click(commander)
+  await click(commander)
   expect(command).toHaveBeenCalledOnce()
 
-  sendState({ ...wogLobby, wogOptions: [-1, -1, -1, -1, -1, 1] }, environment)
+  await receive({ ...wogLobby, wogOptions: [-1, -1, -1, -1, -1, 1] })
   expect(form.getAttribute('aria-busy')).toBe('false')
   expect(eightTiers.checked).toBe(true)
   expect(start().disabled).toBe(false)

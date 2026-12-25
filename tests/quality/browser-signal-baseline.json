@@ -22,8 +22,6 @@
   "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": 2,
   "tests/quality/hosted-turn-notifications-fixtures.mjs": 2,
   "tests/quality/hosted-turn-notifications-views.dom.test.mjs": 1,
-  "tests/quality/lobby-choices.dom.test.mjs": 1,
-  "tests/quality/lobby-options.dom.test.mjs": 2,
   "tests/quality/mage-guild.dom.test.mjs": 2,
   "tests/quality/market-loan-bank.dom.test.mjs": 1,
   "tests/quality/mobile-and-battle-controls.dom.test.mjs": 6,
@@ -40,7 +38,6 @@
   "tests/quality/mobile-fixtures.mjs": 2,
   "tests/quality/mobile-hero-carousel.dom.test.mjs": 2,
   "tests/quality/mobile-map-preview.dom.test.mjs": 1,
-  "tests/quality/mobile-menu-lifecycle.dom.test.mjs": 1,
   "tests/quality/mobile-menus-and-map.dom.test.mjs": 3,
   "tests/quality/mobile-portrait-assets.dom.test.mjs": 1,
   "tests/quality/mobile-town-command-guards.dom.test.mjs": 1,
@@ -78,6 +75,5 @@
   "tests/quality/ui-battle-losses.dom.test.mjs": 2,
   "tests/quality/ui-layout-adapters.dom.test.mjs": 2,
   "tests/quality/ui-popup-menu.dom.test.mjs": 3,
-  "tests/quality/ui-screen-composition.dom.test.mjs": 3,
-  "tests/quality/wog-options-dom-fixture.mjs": 1
+  "tests/quality/ui-screen-composition.dom.test.mjs": 3
 }

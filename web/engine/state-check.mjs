@@ -1,5 +1,6 @@
 import { battleSchema } from './battle-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
+import { lobbySchema } from './lobby-schema.mjs'
 import { savedGamesSchema } from './saved-games-schema.mjs'
 import { safeParse } from './schema.mjs'
 const reported = new Set()
@@ -18,13 +19,17 @@ function reportIssues(issues = []) {
 export function checkBattleState(state) {
   reportIssues(safeParse(battleSchema, state).error?.issues)
 }
-export function readCampaignCatalogue(state) {
-  const result = safeParse(campaignCatalogueSchema, state)
+function readScreen(schema, state) {
+  const result = safeParse(schema, state)
   reportIssues(result.error?.issues)
   return result.data ?? null
 }
+export function readCampaignCatalogue(state) {
+  return readScreen(campaignCatalogueSchema, state)
+}
 export function readSavedGames(state) {
-  const result = safeParse(savedGamesSchema, state)
-  reportIssues(result.error?.issues)
-  return result.data ?? null
+  return readScreen(savedGamesSchema, state)
+}
+export function readLobby(state) {
+  return readScreen(lobbySchema, state)
 }

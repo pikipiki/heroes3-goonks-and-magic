@@ -134,6 +134,7 @@ export const coveredModules = [
   'web/loading.mjs',
   'web/lobby-choices.mjs',
   'web/lobby-options.mjs',
+  'web/lobby-requests.mjs',
   'web/locale-state.mjs',
   'web/mage-guild.mjs',
   'web/map-click-preferences.mjs',

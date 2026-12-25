@@ -53,7 +53,14 @@ export function SaveChoiceContainer({
         }
         busyMessage={busy ? busyMessage : null}
         hint={translate(busy ? 'setup.wait' : 'saves.browse')}
-        picture={MAP_PICTURE}
+        picture={
+          <Box
+            component="img"
+            className="lobby-map-emblem"
+            src={MAP_PICTURE}
+            alt=""
+          />
+        }
         disabled={locked || saves.length === 0}
         onOpen={() => setOpen(true)}
       />

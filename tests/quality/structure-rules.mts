@@ -96,3 +96,28 @@ export const onlyTypes: StructureRule<'types'> = {
   },
   create: checkTypesFile,
 }
+
+const WITHIN_CALL = 'CallExpression[callee.name="within"]'
+
+function checkQueryWrappers(
+  context: StructureContext<'direct'>,
+): TSESLint.RuleListener {
+  function refuseWrapper(node: TSESTree.Node): void {
+    context.report({ node, messageId: 'direct' })
+  }
+
+  return {
+    [`ArrowFunctionExpression > ${WITHIN_CALL}.body`]: refuseWrapper,
+    [`:function > BlockStatement[body.length=1] > ReturnStatement > ${WITHIN_CALL}`]:
+      refuseWrapper,
+  }
+}
+
+export const directQueries: StructureRule<'direct'> = {
+  meta: {
+    type: 'suggestion',
+    schema: [],
+    messages: { direct: 'Write within(…) where the query is read' },
+  },
+  create: checkQueryWrappers,
+}

@@ -1,28 +1,10 @@
 import { gameOrders, lobbyOrders, windowOrders } from './engine/game-orders.mjs'
-import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { startWait } from './timed-wait.mjs'
 const preparationLimit = 30000
 const startLimit = 90000
 const playingModes = new Set(['map', 'town', 'battle'])
 const isWhole = (value) => Number.isInteger(value)
-const translated = (english, french) =>
-  getLanguage() === 'fr' ? french : english
-const preparationError = () =>
-  translated(
-    'Could not prepare the custom map. Try again.',
-    'Impossible de préparer la carte personnalisée. Réessaie.',
-  )
-const launchError = () =>
-  translated(
-    'The random map could not start. Check the game message, then retry.',
-    'La carte aléatoire n’a pas pu démarrer. Vérifie le message du jeu, puis réessaie.',
-  )
-const slowLaunchError = () =>
-  translated(
-    'Starting took too long. You can retry.',
-    'Le lancement prend trop de temps. Tu peux réessayer.',
-  )
 const hasStarted = ({ mode, sessionState, day, heroId }) =>
   playingModes.has(mode) ||
   (sessionState === 6 && (day !== undefined || heroId !== undefined))
@@ -41,16 +23,16 @@ function isConfigured(
 const hasPreferences = ({ selectedFaction, difficulty }, request) =>
   (request.faction === null || selectedFaction === request.faction) &&
   (!isWhole(request.difficulty) || difficulty === request.difficulty)
-function finish(store, message = '') {
+function finish(store, failure = null) {
   store.limit?.cancel()
   store.request = null
-  store.error = message
+  store.failure = failure
 }
-function limitTo({ store, onChange }, duration, message) {
+function limitTo({ store, onChange }, duration, failure) {
   const limit = startWait(duration)
   store.limit = limit
   void limit.finished.then(() => {
-    finish(store, message())
+    finish(store, failure)
     onChange(store.lastState)
   })
 }
@@ -106,7 +88,7 @@ function restoreRules(request, { wogOptions }, command) {
 function observeStart(store, state) {
   if (hasStarted(state)) finish(store)
   else if (state.mode === 'dialog' && state.sessionState !== 5)
-    finish(store, launchError())
+    finish(store, 'launch')
   return false
 }
 function observeReopening(context, request, state) {
@@ -120,7 +102,7 @@ function observeReopening(context, request, state) {
 function start(context, request) {
   request.phase = 'starting'
   context.store.limit?.cancel()
-  limitTo(context, startLimit, slowLaunchError)
+  limitTo(context, startLimit, 'slow')
   gameOrders.startGame(context.command)
 }
 function observeRequest(context, state) {
@@ -130,7 +112,7 @@ function observeRequest(context, state) {
   const { phase, values, reopening } = store.request
   if (phase === 'starting') return observeStart(store, state)
   if (state.mode === 'dialog') {
-    finish(store, preparationError())
+    finish(store, 'preparation')
     return false
   }
   if (phase === 'closing' || phase === 'opening')
@@ -152,7 +134,7 @@ export function createMapRequest({ getState, isBlocked, command, onChange }) {
   const store = {
     request: null,
     lastState: null,
-    error: '',
+    failure: null,
   }
   const context = { store, command, onChange }
   function generate(values) {
@@ -170,24 +152,30 @@ export function createMapRequest({ getState, isBlocked, command, onChange }) {
       reopening,
       phase: reopening ? 'closing' : 'configuring',
     }
-    store.error = ''
+    store.failure = null
     onChange()
-    limitTo(context, preparationLimit, preparationError)
+    limitTo(context, preparationLimit, 'preparation')
     if (reopening) windowOrders.cancel(command)
     else configure(store, command)
   }
+  function observe(state) {
+    return observeRequest(context, state)
+  }
+  function abandon() {
+    finish(store)
+  }
   return {
-    observe: (state) => observeRequest(context, state),
+    observe,
     generate,
-    abandon: () => finish(store),
+    abandon,
     get pending() {
       return Boolean(store.request)
     },
     get starting() {
       return store.request?.phase === 'starting'
     },
-    get error() {
-      return store.error
+    get failure() {
+      return store.failure
     },
   }
 }

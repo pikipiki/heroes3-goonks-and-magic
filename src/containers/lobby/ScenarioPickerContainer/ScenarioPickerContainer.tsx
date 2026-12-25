@@ -1,0 +1,83 @@
+import { ScenarioPicker } from '../../../components/lobby/ScenarioPicker/ScenarioPicker'
+import { useScenarioSearch } from '../../../hooks/useScenarioSearch'
+import { useTranslation } from '../../../hooks/useTranslation'
+import { ScenarioTileContainer } from '../ScenarioTileContainer/ScenarioTileContainer'
+import type { ReactNode } from 'react'
+import type { LabelledFilter } from '../../../components/lobby/ScenarioFilters/ScenarioFilters.types'
+import type { SelectChoice } from '../../../components/setup/SelectSetting/SelectSetting.types'
+import type { FilterField } from '../../../utils/scenarioFilters.types'
+import type { ScenarioPickerContainerProps } from './ScenarioPickerContainer.types'
+
+export function ScenarioPickerContainer({
+  root,
+  open,
+  scenarios,
+  onChoose,
+  onClose,
+  onClosed,
+}: ScenarioPickerContainerProps): ReactNode {
+  const translate = useTranslation()
+  const { query, fields, matches, filtersOpen, ...actions } =
+    useScenarioSearch(scenarios)
+  const active = fields.filter(({ value }) => value).length
+  const found = matches.length
+
+  function factionLabel(choice: string): string {
+    return translate(choice === 'fixed' ? 'filters.fixed' : 'filters.choice')
+  }
+
+  function labelled({ name, value, choices }: FilterField): LabelledFilter {
+    const named: readonly SelectChoice[] = choices.map((choice) => ({
+      value: choice,
+      label: name === 'faction' ? factionLabel(choice) : choice,
+    }))
+
+    return {
+      name,
+      value,
+      label: translate(`filters.${name}`),
+      choices: [{ value: '', label: translate('filters.any') }, ...named],
+    }
+  }
+
+  return (
+    <ScenarioPicker
+      open={open}
+      container={root}
+      labels={{
+        title: translate('scenarios.title'),
+        close: translate('common.close'),
+        back: translate('common.back'),
+      }}
+      search={{
+        label: translate('picker.search'),
+        field: translate('picker.searchField'),
+        hint: translate('picker.searchHint'),
+        value: query,
+        onChange: actions.search,
+      }}
+      filters={{
+        title: `${translate('filters.title')}${active ? ` (${active})` : ''}`,
+        fields: fields.map(labelled),
+        count: `${found} ${translate(found === 1 ? 'scenarios.one' : 'scenarios.many')}`,
+        resetLabel: translate('filters.reset'),
+        resettable: active > 0 || query.trim() !== '',
+        open: filtersOpen,
+        onToggle: actions.toggleFilters,
+        onFilter: actions.filter,
+        onReset: actions.reset,
+      }}
+      emptyMessage={found === 0 ? translate('filters.empty') : null}
+      onClose={onClose}
+      onClosed={onClosed}
+    >
+      {matches.map((scenario) => (
+        <ScenarioTileContainer
+          key={scenario.index}
+          scenario={scenario}
+          onChoose={onChoose}
+        />
+      ))}
+    </ScenarioPicker>
+  )
+}

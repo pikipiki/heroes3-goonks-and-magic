@@ -1,0 +1,370 @@
+[
+  {
+    "title": "Commanders",
+    "help": "A commander accompanies each eligible hero."
+  },
+  {
+    "title": "Troop experience",
+    "help": "Troops gain ranks and their associated abilities."
+  },
+  {
+    "title": "WoG map replacements",
+    "help": "Apply the source replacement rules when a new adventure starts."
+  },
+  {
+    "title": "Two buildings per day",
+    "help": "Each town can construct up to two buildings a day."
+  },
+  {
+    "title": "Fourth creature upgrades",
+    "help": "Enable the fourth level-seven variant in the nine original towns."
+  },
+  {
+    "title": "Eighth creature families",
+    "help": "Enable the additional creature tier in the nine original towns."
+  },
+  {
+    "title": "Mithril enhancements",
+    "help": "Spend mithril to enhance sites and towns."
+  },
+  {
+    "title": "Daily magic plains",
+    "help": "Heroes create magic plains each day on eligible tiles."
+  },
+  {
+    "title": "All creatures attack twice",
+    "help": "Eligible creatures gain a second attack."
+  },
+  {
+    "title": "Double hero movement",
+    "help": "Double hero movement on land and at sea."
+  },
+  {
+    "title": "Mines change resources weekly",
+    "help": "Mines change their resource at the start of each new week."
+  },
+  {
+    "title": "Multiple Capitols",
+    "help": "Allow a Capitol in every town."
+  },
+  {
+    "title": "Breath attacks for all creatures",
+    "help": "Eligible creatures strike through two adjacent hexes."
+  },
+  {
+    "title": "Daily army growth",
+    "help": "Original hero stacks grow by 4% each day, up to 100,000 creatures."
+  },
+  {
+    "title": "Grails in all towns",
+    "help": "Build Grails at the start, only if the map contains no Conflux town."
+  },
+  {
+    "title": "Monthly site visits",
+    "help": "Original heroes can revisit stat sites, schools and knowledge sites each month."
+  },
+  {
+    "title": "Boars in dwellings",
+    "help": "Add twelve boars to eligible original dwellings at the start."
+  },
+  {
+    "title": "Grounded fliers without retaliation",
+    "help": "Flying creatures lose their natural flight and their attacks cannot be retaliated against."
+  },
+  {
+    "title": "Inverted creature speeds",
+    "help": "Invert base speeds around the fastest eligible creature at the start."
+  },
+  {
+    "title": "Weekly mithril in gardens and mills",
+    "help": "Gardens and windmills can yield mithril each Monday. Enhanced mills double their stored weekly reward."
+  },
+  {
+    "title": "Mithril piles and campfires",
+    "help": "Place mithril among eligible resource piles and campfires at the start."
+  },
+  {
+    "title": "Mithril information",
+    "help": "Show your mithril total. Enhancements also enable the price list."
+  },
+  {
+    "title": "Towns start without fortifications",
+    "help": "Remove Castles, Citadels and Forts once at the start of the adventure."
+  },
+  {
+    "title": "Preserve AI fortifications",
+    "help": "Keep AI towns fortified when starting without forts. Neutral towns still lose their fortifications."
+  },
+  {
+    "title": "Double artifact pickups",
+    "help": "Find a second copy of artifacts present at the start when you do not already own one."
+  },
+  {
+    "title": "Half-price creatures on Sundays",
+    "help": "From day two, gold prices are halved on human Sundays and every AI turn. War machines keep their price."
+  },
+  {
+    "title": "Automatic level-eight upgrades",
+    "help": "From day two, original heroes automatically convert their improved level-seven creatures to the corresponding level-eight creatures."
+  },
+  {
+    "title": "Melee shooters with more health",
+    "help": "Natural shooters lose shooting and gain 50% base health. Shooting abilities from troop experience are removed when troop experience is enabled."
+  },
+  {
+    "title": "Perpetual darkness",
+    "help": "Explored ground returns to fog after a human hero moves. Owned locations keep their sight."
+  },
+  {
+    "title": "Artifacts at each level",
+    "help": "Heroes receive artifacts for gained levels, using the original separate reward classes for humans and AI."
+  },
+  {
+    "title": "Banners in front of towns",
+    "help": "Place banners in front of towns of the nine original factions. Their guardians grow over the weeks."
+  },
+  {
+    "title": "Roving ambushes",
+    "help": "Bands can ambush heroes at eligible sites, once a day per player. Victories on land yield gold."
+  },
+  {
+    "title": "Enhanced First Aid",
+    "help": "The First Aid Tent can revive some fallen creatures after a victory."
+  },
+  {
+    "title": "Enhanced Artillery",
+    "help": "A hero with Artillery can fire the ballista before the first round."
+  },
+  {
+    "title": "Enhanced war machines II",
+    "help": "Ballistics deploys field catapults. Machines cost 1,000 gold, the Ballista has 4–6 base damage, and tents and carts have 150 base health. Tents can restore fallen units in a surviving stack during combat. An equipped cart restores 10 movement points per step on land."
+  },
+  {
+    "title": "Hero companions",
+    "help": "Choose a creature from the hero’s army as a companion. It fights and gains experience on its own."
+  },
+  {
+    "title": "War machine upgrades",
+    "help": "Buy upgrades for an equipped ballista, First Aid Tent or Ammo Cart at a town that sells it."
+  },
+  {
+    "title": "Heroes start at level five",
+    "help": "Starting heroes and the first tavern recruits have at least 5,000 experience."
+  },
+  {
+    "title": "Life without towns",
+    "help": "Players can remain in the game beyond seven days without a town."
+  },
+  {
+    "title": "Paid neutral recruitment",
+    "help": "Neutral troops charge gold to join, except stacks set to always join."
+  },
+  {
+    "title": "Larger neutral stacks",
+    "help": "Eligible neutral stacks start with more creatures. Their normal growth rate still applies."
+  },
+  {
+    "title": "Neutral stack experience",
+    "help": "Neutral defenders gain combat ranks based on difficulty, date, and the attacking hero’s level."
+  },
+  {
+    "title": "Longer battles",
+    "help": "Creatures have more defence, adjusted health, fewer shots and lower speed. Some upgrades cost rare resources."
+  },
+  {
+    "title": "Universal creature upgrades",
+    "help": "An upgraded dwelling lets the town upgrade visiting troops of the same tier from other factions."
+  },
+  {
+    "title": "Commander sanctuary",
+    "help": "A sanctuary can revive a fallen commander for two gems or crystals."
+  },
+  {
+    "title": "Loan bank",
+    "help": "Borrow at your marketplace with 30% interest. Half of the available resource pays the debt each day."
+  },
+  {
+    "title": "Town improvements",
+    "help": "Invest in city halls, capitols and upgraded dwellings to raise income or weekly recruitment."
+  },
+  {
+    "title": "First Aid II",
+    "help": "First Aid summons extra tents that cast Cure as they heal. Expert tents cast Mass Cure."
+  },
+  {
+    "title": "Warfare",
+    "help": "Artillery, Ballistics and First Aid share one skill slot and apply their effects at the highest learned rank."
+  },
+  {
+    "title": "Multiple war machines",
+    "help": "Buy extra ballistae, tents and ammo carts when they are in stock. They fight as stacks and can take losses."
+  },
+  {
+    "title": "Commander lessons at witch huts",
+    "help": "Witch huts can improve a commander’s attributes or teach a special ability, depending on the lesson they offer."
+  },
+  {
+    "title": "Enhanced Commanders",
+    "help": "Commanders gain different stats, a starting ability and revised spells. Power Stones teach skills and abilities."
+  },
+  {
+    "title": "Choose the commander class",
+    "help": "A visiting hero can hire a commander from any faction in a town with a tavern."
+  },
+  {
+    "title": "Enhanced commander artifacts",
+    "help": "Heroes can wear commander artifacts for primary stat bonuses and an extra skill rank. Expert rank is permanent."
+  },
+  {
+    "title": "Altar of Transformation",
+    "help": "Offer mana once a week to transform your troops into creatures of a chosen faction."
+  },
+  {
+    "title": "Mysterious Creature Dwelling",
+    "help": "Each hero can buy a new army of seven stacks with a mix of base and upgraded creatures."
+  },
+  {
+    "title": "Hire freelancers",
+    "help": "At a Freelancers’ Guild, pay a group to hunt an enemy hero or player. The group starts moving two days later."
+  },
+  {
+    "title": "Enhanced Sorcery",
+    "help": "Damage spells deal 10%, 20% or 30% more damage at Basic, Advanced or Expert."
+  },
+  {
+    "title": "Enhanced Armorer",
+    "help": "Troops take 10%, 15% or 20% less physical damage at Basic, Advanced or Expert."
+  },
+  {
+    "title": "Enhanced Learning",
+    "help": "From day two, heroes with Learning gain 100, 200 or 300 experience per day while at least two players remain."
+  },
+  {
+    "title": "Enhanced Navigation",
+    "help": "While the hero is aboard a boat, their combat units gain 1, 2 or 3 attack and defense according to skill rank."
+  },
+  {
+    "title": "Enhanced Pathfinding",
+    "help": "For daily movement on land, an army whose slowest unit has a speed below 8 counts as speed 6, 7 or 8 according to skill rank."
+  },
+  {
+    "title": "Enhanced Estates",
+    "help": "Estates adds 5, 10 or 15 gold per hero level each day. Each rank also grants one recurring resource every week."
+  },
+  {
+    "title": "Enhanced Scholar",
+    "help": "Every week, heroes with a spellbook have a 40%, 50% or 60% chance to learn an allowed spell within their Scholar and Wisdom ranks."
+  },
+  {
+    "title": "Enhanced Luck",
+    "help": "At the start of battle, up to 1, 2 or 3 stacks each have a 10%, 20% or 30% chance to gain +2 attack and defense and receive Fortune."
+  },
+  {
+    "title": "Enhanced Mysticism",
+    "help": "In a battle between heroes, the opponent temporarily loses 20%, 30% or 40% of their mana according to skill rank."
+  },
+  {
+    "title": "Enhanced Resistance",
+    "help": "Troops gain 10%, 20% or 30% magic resistance according to skill rank. The three resistance artifacts together add 20 percentage points unless either hero equips the Orb of Vulnerability."
+  },
+  {
+    "title": "Enhanced Eagle Eye",
+    "help": "Counters beneficial enemy casts with a 10%, 20% or 30% chance. The three Eagle Eye artifacts can bring this to 80% at Expert."
+  },
+  {
+    "title": "Enhanced Scouting",
+    "help": "Every step on open land has a 1%, 1.5% or 2% chance of uncovering a resource, a bonus or an encounter."
+  },
+  {
+    "title": "Week of Monsters",
+    "help": "The weekly calendar changes creature statistics and recruitment or doubles the income of one resource from mines."
+  },
+  {
+    "title": "Enhanced hero specialties",
+    "help": "Give specialists new effects in combat, including opening spells, temporary mana and commander abilities."
+  },
+  {
+    "title": "Advanced Classes promotions",
+    "help": "Earn class points and unlock Master and Grandmaster ranks for the skills supported by this port."
+  },
+  {
+    "title": "Spell training",
+    "help": "Heroes improve supported spells by casting them in combat. The spellbook shows how often each has been cast and its training bonus."
+  },
+  {
+    "title": "Map rule selection",
+    "help": "Choose how the map rules are selected. Random modes draw up to two eligible rules at the start of the game."
+  },
+  {
+    "title": "Weekly resource piles",
+    "help": "Resource weeks place piles of the announced resource."
+  },
+  {
+    "title": "Weekly wandering monsters",
+    "help": "Creature weeks can add roaming groups of the featured creature."
+  },
+  {
+    "title": "Weekly stationary monsters",
+    "help": "Creature weeks can add stationary groups of the featured creature."
+  },
+  {
+    "title": "Weekly refugee camp recruitment",
+    "help": "Refugee camps offer the featured creature when it is eligible."
+  },
+  {
+    "title": "Trained AI heroes",
+    "help": "When an AI hero gains a level, it may gain a second primary skill point based on its class. The chance is 0%, 25%, 50%, 75% or 100% according to the difficulty."
+  },
+  {
+    "title": "AI team resources",
+    "help": "At the end of its turn, an AI player passes its resources to the next active AI player on the same team."
+  },
+  {
+    "title": "Capture war machines",
+    "help": "After a victory, capture surviving enemy ballistae, tents and carts if a matching slot is free."
+  },
+  {
+    "title": "Depleting mines",
+    "help": "Owned mines lose one day of reserves after each day of production. Exhausted mines close."
+  },
+  {
+    "title": "Neutral monster artifacts",
+    "help": "Some neutral stacks carry an artifact. Its rarity depends on the initial recruitment value of the stack."
+  },
+  {
+    "title": "Neutral monster resources",
+    "help": "After defeating a neutral group or letting it flee, collect treasure by spending up to 500 movement points."
+  },
+  {
+    "title": "Market of Time",
+    "help": "Visit the Market of Time to forget a secondary skill for 2,000 gold and 500 movement points."
+  },
+  {
+    "title": "Battle Academy",
+    "help": "Train attack, defense, or a combat skill, or buy the artifact of the day."
+  },
+  {
+    "title": "School of Wizardry",
+    "help": "Train magic attributes and skills, learn a spell, or copy a scroll into your spellbook."
+  },
+  {
+    "title": "Sorcery I: remote visits",
+    "help": "Expert Sorcery lets heroes visit visible sites from a distance. Right-click or long-press an eligible site."
+  },
+  {
+    "title": "Karmic battles",
+    "help": "Wandering monsters may gain battlefield reinforcements that scale with the hero’s previous karmic battles."
+  },
+  {
+    "title": "Piercing shot",
+    "help": "Marksmen become Crossbowmen and trade their second shot for a bolt that can hit an enemy behind the target. Archers and Crossbowmen ignore part of the target’s defense."
+  },
+  {
+    "title": "Scouting III: espionage",
+    "help": "Heroes with Scouting train a spy on leveling up. Order infiltration, reports, theft, sabotage or counter-espionage from the hero’s Skills tab."
+  },
+  {
+    "title": "Bounty hunting",
+    "help": "Outlaw heroes may appear under a free banner. Defeat their leader to claim the reward or recruit them."
+  }
+]

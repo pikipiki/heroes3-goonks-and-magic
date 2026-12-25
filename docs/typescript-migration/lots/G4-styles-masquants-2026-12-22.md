@@ -1881,6 +1881,61 @@ Reste à faire : vérifier Pages, les fichiers servis, un vrai démarrage et l�
 - **Contrôle complet 51713367209 :** vert sur `ac124d29`. Une seule relance, le générateur de cartes aléatoires du serveur natif, resté bloqué une fois sans lien avec ces écrans. Sa cause reste à trouver.
 - **Publication :** pull requests 14 et 15 ensemble. Les preuves de couverture de `pages.yml` viennent de ce contrôle. Reste à vérifier : Pages, fichiers servis, vrai démarrage et essai iPhone.
 
+## Règles du salon de départ (25 décembre)
+
+Première étape du salon en React. Aucun changement à l’écran.
+
+- **État reçu :** `engine/lobby-schema.mts` décrit ce que le moteur envoie au salon.
+- **Règles pures :** filtres des cartes (`scenario-matching.mts`), choix par joueur (`lobby-player-choices.mts`), brouillon de carte aléatoire (`random-map-draft.mts`), commandes bloquées (`lobby-locks.mts`).
+- **Vue :** `src/utils/lobbyView.ts` calcule ce que l’écran affichera. Les textes des 92 options WoG sont dans `src/i18n/wog-rules.fr.json` et `wog-rules.en.json`.
+- **Déjà utilisé :** le panneau de filtres actuel partage les règles de `scenario-matching.mts`. La demande de carte aléatoire donne aussi la raison de son échec.
+- **Reste à faire :** composants du salon, puis montage de l’écran et retrait de l’ancien code.
+- **Noms :** quatre lettres au moins, comme le linter le demande.
+
+## Composants du salon de départ (25 décembre)
+
+Deuxième étape du salon en React, en plusieurs pull requests. Rien n’est encore monté à l’écran, sauf la carte de choix déjà utilisée par « Reprendre la partie ».
+
+- **Réglages :** choix unique (`RadioSetting`), compteur (`CounterSetting`) et fenêtre de choix (`PickerDialog`), chacun avec ses types, ses stories et ses tests. `SetupSetting` porte le titre et l’attente communs.
+- **Châteaux :** `TownChoiceContainer` montre la carte et ouvre `TownPicker`. Le nom et l’image changent ensemble, une fois l’image décodée (`picture-library.mts`). Une seule liste s’ouvre, la dernière demandée.
+- **Choix de la carte :** `ScenarioChoiceContainer` montre la carte, `ScenarioPickerContainer` la recherche et les cinq filtres. Recherche et filtres restent en place d’une ouverture à l’autre, comme avant. L’aperçu vient de `scenario-preview-source.mts`, demandé seulement quand la carte est montrée. `SearchField`, `SelectSetting` et `SetupDisclosure` sont communs.
+- **Joueurs, difficulté, règles WoG et carte aléatoire :** quatre conteneurs. Une règle en cours d’envoi bloque les autres et garde le focus sur son titre. Le titre « Options WoG » reste identique en anglais, comme avant.
+
+## Écran complet du salon de départ (25 décembre)
+
+Dernière étape du salon en React : l’écran est monté et l’ancien code retiré.
+
+- **Montage :** `lobby-setup.mts` suit l’état du moteur et ouvre `LobbyPage`. `LobbyContainer` assemble les réglages, les joueurs, les règles WoG et la carte aléatoire. Neuf modules en texte HTML disparaissent.
+- **Aperçus :** `ScenarioPreviewProvider` donne la source des aperçus par le contexte React. Le module n’est plus chargé deux fois.
+- **Bouton « Commencer » du salon en ligne :** gardé tel quel. Seuls les écrans React gèrent leur propre attente.
+- **Rendu :** 291 captures sur 384 identiques au pixel. Les autres montrent « Patiente… » en français, qui restait en anglais, le nom de joueur complet des données d’essai, et l’ombre de la croix, maintenant la même dans les deux fenêtres de choix.
+- **Défilement :** deux déplacements trouvés par les parcours et corrigés. Une fenêtre rouverte pendant sa fermeture repart du haut (`useOpeningCount`). Le message du bas garde sa ligne quand il change, ce qui évitait à WebKit de décaler la liste de 20 pixels.
+- **Parcours de la CI :** `lobby-setup-actions.mts` choisit la carte, règle WoG et départ comme un joueur. Cinq parcours l’utilisent à la place des anciennes listes natives.
+- **Storybook plus stable :** la recherche des dépendances échouait sur `storybook/test`, importé depuis `src`. Vite les préparait alors pendant les essais et rechargeait la page. `dedupe`, dans `.storybook/main.mjs`, règle ce cas, vérifié avec un cache vide. L’ancien outil `rule-recompose.mjs`, qui ne sert plus en CI, garde l’empreinte d’avant.
+- **Validations locales :** Vitest complet, 64 stories, 983 tests Node, types et linter. Dans le vrai jeu, sous Chromium et WebKit : reprise de session, construction en ville, seconde aventure avec carte aléatoire, deux joueurs sur un appareil et salon en ligne. Le parcours classique WoG et le témoin des Hommes de main passent aussi.
+- **Reste à faire :** contrôle complet des pull requests 16 à 21, publication, puis essai iPhone.
+
+## Requêtes de test écrites directement, 25 décembre, 5 h 45
+
+- **Delta :** douze tests nommaient une fonction qui ne faisait que renvoyer `within(…)`. La requête est maintenant écrite là où elle est lue.
+- **Règle :** `goonk/directQueries` refuse cette forme dans les fichiers de test. Une fonction qui cherche un élément précis reste permise.
+- **Reste :** deux fichiers communs du menu du jeu, `game-menu-pages-fixtures.mjs` et `game-menu-player-fixtures.mjs`. Ils partent avec ce menu en React.
+- **Prochaine action :** contrôle complet avec le salon, puis publication commune.
+
+## Contrôle complet du salon, 25 décembre, 5 h 50
+
+- **Résultat du [contrôle 51722838842](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51722838842) :** deux échecs, tous deux dans les essais.
+- **Mesure de couverture :** la correction Storybook est passée dans `.storybook/main.mjs`, déjà noté plus haut.
+- **Parcours `bounded-concealment` :** il cherchait les listes cachées de l’ancien salon, supprimées avec le passage à React. Il vérifie maintenant qu’aucune liste cachée n’existe, puis que la difficulté, le château et le nombre de joueurs choisis s’affichent. Réussi dans Chromium et WebKit, en français et en anglais.
+
+## Publication du salon de départ, 25 décembre, 6 h 35
+
+- **Contrôle complet :** [51727521015](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51727521015), 41 parties réussies sur `4f026e95`. Aucune comparaison d’images ne change.
+- **Contenu :** pull requests 16 à 22. Le salon en HTML est supprimé.
+- **Écart avec la version contrôlée :** seulement les numéros de preuve de `pages.yml`, le point d’entrée et cette fiche.
+- **Essai iPhone de la publication précédente :** réussi au deuxième essai. Au premier, l’appui n’avait sans doute pas atteint la page.
+- **Suite :** moteur 0.4.336 (pull request 23), puis menu du jeu et guildes en React.
+
 ## Moteur 0.4.336, cartes aléatoires et sauvegarde automatique, 25 décembre, 5 h 50
 
 **Générateur de cartes aléatoires bloqué**

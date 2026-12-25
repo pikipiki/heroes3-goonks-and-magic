@@ -35,11 +35,6 @@
   "src/browser/hosted-mode-buttons.mts": 2,
   "src/browser/loading-state.mts": 1,
   "src/browser/loading.mts": 2,
-  "src/browser/lobby-choice-fields.mts": 3,
-  "src/browser/lobby-choice-picker.mts": 3,
-  "src/browser/lobby-faction-cards.mts": 2,
-  "src/browser/lobby-options.mts": 1,
-  "src/browser/lobby-player-options.mts": 3,
   "src/browser/mage-guild.mts": 4,
   "src/browser/market-loan-bank.mts": 1,
   "src/browser/market-view.mts": 1,
@@ -72,9 +67,8 @@
   "src/browser/ui/battle-last-spell.mts": 1,
   "src/browser/ui/purchase-context.mts": 2,
   "src/browser/weekly-recruits.mts": 3,
-  "src/browser/wog-options-panel.mts": 1,
   "src/ui/runtime.mjs": 4,
-  "web/mobile.mjs": 11,
+  "web/mobile.mjs": 8,
   "web/troop-deployment.mjs": 1,
   "web/ui/render.mjs": 1
 }

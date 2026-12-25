@@ -8,16 +8,22 @@ let environment
 let application
 let player
 
+async function receive(state) {
+  sendState(state, environment)
+  await vi.advanceTimersByTimeAsync(0)
+}
+
 const start = () => player.button(/^(?:Start adventure|Load game)$/u)
 const mapCard = () =>
   player.button(/(?:Browse maps|Choose save) ›$|Please wait…$/u)
 const setting = (control) => control.closest('[aria-busy]')
-const picker = () => within(screen.getByRole('dialog'))
 
 async function pickFrom(card, name) {
   await player.user.click(card)
   await vi.advanceTimersByTimeAsync(100)
-  await player.user.click(picker().getByRole('button', { name }))
+  await player.user.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name }),
+  )
 }
 
 beforeAll(async () => {
@@ -31,7 +37,7 @@ beforeAll(async () => {
 
 afterAll(() => closeGame(environment))
 
-it('waits for the scenario catalogue before defaulting to a smaller map', () => {
+it('waits for the scenario catalogue before defaulting to a smaller map', async () => {
   const command = environment.runtime._vcmiMobileCommand
   const scenario = { index: 4, name: 'Dragon Pass', width: 72 }
   const lobby = {
@@ -41,19 +47,19 @@ it('waits for the scenario catalogue before defaulting to a smaller map', () => 
     selectedMap: '',
     difficulty: 1,
   }
-  sendState({ mode: 'menu' }, environment)
+  await receive({ mode: 'menu' })
   command.mockClear()
 
-  sendState({ ...lobby, mapsLoading: true }, environment)
+  await receive({ ...lobby, mapsLoading: true })
   expect(start().disabled).toBe(true)
   const footer = within(application).getByRole('contentinfo')
   expect(within(footer).getByText('Loading scenarios…')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
 
-  sendState({ ...lobby, mapsLoading: false }, environment)
+  await receive({ ...lobby, mapsLoading: false })
   expect(command).toHaveBeenCalledExactlyOnceWith(24, 4, 0, 0, 0, 0)
   expect(start().disabled).toBe(true)
-  sendState({ ...lobby, selectedMap: scenario.name }, environment)
+  await receive({ ...lobby, selectedMap: scenario.name })
   expect(start().disabled).toBe(false)
   expect(within(mapCard()).getByText('Dragon Pass')).toBeTruthy()
   expect(command).toHaveBeenCalledTimes(1)
@@ -73,8 +79,8 @@ it('waits for the native difficulty and faction receipts independently', async (
       { id: 1, name: 'Rampart' },
     ],
   }
-  sendState(lobby, environment)
-  const hard = () => screen.getByRole('radio', { name: 'Difficile' })
+  await receive(lobby)
+  const hard = () => screen.getByRole('radio', { name: 'Hard' })
   const castle = () => player.button(/^Starting faction/u)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
@@ -85,7 +91,7 @@ it('waits for the native difficulty and faction receipts independently', async (
     [25, 2, 0, 0, 0, 0],
     [37, 1, 0, 0, 0, 0],
   ])
-  sendState(lobby, environment)
+  await receive(lobby)
   expect(setting(hard()).getAttribute('aria-busy')).toBe('true')
   expect(setting(castle()).getAttribute('aria-busy')).toBe('true')
   expect(hard().checked).toBe(true)
@@ -93,13 +99,13 @@ it('waits for the native difficulty and faction receipts independently', async (
   expect(mapCard().disabled).toBe(true)
   expect(start().disabled).toBe(true)
 
-  sendState({ ...lobby, selectedFaction: 1 }, environment)
+  await receive({ ...lobby, selectedFaction: 1 })
   expect(setting(castle()).getAttribute('aria-busy')).toBe('false')
   expect(castle().disabled).toBe(false)
   expect(hard().disabled).toBe(true)
   expect(start().disabled).toBe(true)
 
-  sendState({ ...lobby, selectedFaction: 1, difficulty: 2 }, environment)
+  await receive({ ...lobby, selectedFaction: 1, difficulty: 2 })
   expect(setting(hard()).getAttribute('aria-busy')).toBe('false')
   expect(hard().disabled).toBe(false)
   expect(mapCard().disabled).toBe(false)
@@ -120,8 +126,8 @@ it('keeps the random map form on screen during native hotseat setup', async () =
     factions: [{ id: 0, name: 'Castle' }],
   }
   sessionStorage.removeItem('heroes-goonk.lobby-draft')
-  sendState({ mode: 'menu' }, environment)
-  sendState(lobby, environment)
+  await receive({ mode: 'menu' })
+  await receive(lobby)
   const command = environment.runtime._vcmiMobileCommand
   await player.press('Random map generator')
   const generate = player.button('Generate and start')
@@ -133,26 +139,23 @@ it('keeps the random map form on screen during native hotseat setup', async () =
   expect(command).toHaveBeenCalledExactlyOnceWith(0, 0, 0, 0, 0, 0)
   expect(generate.disabled).toBe(true)
 
-  sendState({ mode: 'menu' }, environment)
+  await receive({ mode: 'menu' })
   expect(application.dataset.mode).toBe('lobby')
   expect(player.button('Generate and start')).toBe(generate)
   expect(command).toHaveBeenLastCalledWith(20, 2, 0, 0, 0, 0)
-  sendState({ ...lobby, lobbyHumanCount: 2, selectedMap: '' }, environment)
+  await receive({ ...lobby, lobbyHumanCount: 2, selectedMap: '' })
   expect(command).toHaveBeenLastCalledWith(24, map.index, 0, 0, 0, 0)
   expect(within(humans).getByRole('status').textContent).toMatch(/^2/u)
 
-  sendState({ ...lobby, lobbyHumanCount: 2 }, environment)
+  await receive({ ...lobby, lobbyHumanCount: 2 })
   expect(command).toHaveBeenLastCalledWith(48, 2, 2, 144, 0, 0)
-  sendState(
-    {
-      ...lobby,
-      customMap: true,
-      customMapOptions: { players: 2, humans: 2, size: 144, levels: 1 },
-    },
-    environment,
-  )
+  await receive({
+    ...lobby,
+    customMap: true,
+    customMapOptions: { players: 2, humans: 2, size: 144, levels: 1 },
+  })
   expect(command).toHaveBeenLastCalledWith(22, 0, 0, 0, 0, 0)
-  sendState({ mode: 'map', turn: true }, environment)
+  await receive({ mode: 'map', turn: true })
   expect(application.dataset.mode).toBe('map')
   expect(command).toHaveBeenCalledTimes(5)
   sessionStorage.removeItem('heroes-goonk.lobby-draft')
@@ -167,15 +170,12 @@ it('keeps the save picker usable after an automatic save cannot be deleted', asy
       throw new Error('Storage write failed')
     }),
   }
-  sendState(
-    {
-      mode: 'load',
-      lobbyReady: true,
-      selectedIndex: 0,
-      maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
-    },
-    environment,
-  )
+  await receive({
+    mode: 'load',
+    lobbyReady: true,
+    selectedIndex: 0,
+    maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
+  })
   const removeSave = player.button('Delete autosave')
   const dialog = () => screen.queryByRole('dialog')
   const answer = (name) =>
@@ -202,16 +202,13 @@ it('keeps the save picker usable after an automatic save cannot be deleted', asy
 
 it('keeps a standard adventure launch pending through a superseded menu snapshot', async () => {
   const map = { index: 4, name: 'Dragon Pass', width: 144, castleChoice: true }
-  sendState({ mode: 'menu' }, environment)
-  sendState(
-    {
-      mode: 'lobby',
-      lobbyReady: true,
-      selectedMap: map.name,
-      maps: [map],
-    },
-    environment,
-  )
+  await receive({ mode: 'menu' })
+  await receive({
+    mode: 'lobby',
+    lobbyReady: true,
+    selectedMap: map.name,
+    maps: [map],
+  })
   const command = environment.runtime._vcmiMobileCommand
   const launch = start()
   command.mockClear()
@@ -219,19 +216,19 @@ it('keeps a standard adventure launch pending through a superseded menu snapshot
   await Promise.resolve()
   expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
   expect(launch.getAttribute('aria-busy')).toBe('true')
-  sendState({ mode: 'menu' }, environment)
+  await receive({ mode: 'menu' })
   expect(application.dataset.mode).toBe('lobby')
   expect(launch.disabled).toBe(true)
   await player.user.click(launch)
 
-  sendState({ mode: 'map', turn: true, day: 1 }, environment)
+  await receive({ mode: 'map', turn: true, day: 1 })
   expect(application.dataset.mode).toBe('map')
   expect(launch.hasAttribute('aria-busy')).toBe(false)
   expect(command).toHaveBeenCalledOnce()
 })
 
 it('offers a single restart for a stalled menu launch once the game is visible again', async () => {
-  sendState({ mode: 'menu' }, environment)
+  await receive({ mode: 'menu' })
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
   const newGame = player.button('New adventure')
@@ -266,35 +263,8 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   )
   expect(command).toHaveBeenCalledOnce()
 
-  sendState({ mode: 'map', turn: true }, environment)
+  await receive({ mode: 'map', turn: true })
   expect(retry()).toBeNull()
   await player.user.click(restart)
   expect(assign).toHaveBeenCalledOnce()
-})
-
-it('ignores a cleared scenario choice', async () => {
-  const command = environment.runtime._vcmiMobileCommand
-  const scenario = { index: 4, name: 'Dragon Pass', width: 144 }
-  sendState({ mode: 'menu' }, environment)
-  sendState(
-    {
-      mode: 'lobby',
-      lobbyReady: true,
-      difficulty: 1,
-      maps: [scenario],
-      selectedMap: scenario.name,
-    },
-    environment,
-  )
-  command.mockClear()
-
-  const field = within(application).getByRole('combobox', { name: 'Carte' })
-  field.append(new Option())
-  await player.user.selectOptions(field, '')
-  expect(field.value).toBe('')
-  expect(command).not.toHaveBeenCalled()
-  expect(setting(mapCard()).getAttribute('aria-busy')).toBe('false')
-
-  await pickFrom(mapCard(), /Dragon Pass/u)
-  expect(command).toHaveBeenCalledExactlyOnceWith(24, 4, 0, 0, 0, 0)
 })

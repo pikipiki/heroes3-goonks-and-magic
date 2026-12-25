@@ -24,10 +24,8 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-const navigation = () =>
-  within(screen.getByRole('navigation', { name: 'Actions du jeu' }))
 const labels = () =>
-  navigation()
+  within(screen.getByRole('navigation', { name: 'Actions du jeu' }))
     .queryAllByRole('button')
     .map((button) => button.textContent)
 
@@ -46,10 +44,18 @@ it.each([
     await user.click(screen.getByRole('button', { name: classicView }))
     expect(labels()).toEqual([mobileView, '↩ Back'])
     command.mockClear()
-    await user.click(navigation().getByRole('button', { name: '↩ Back' }))
+    await user.click(
+      within(
+        screen.getByRole('navigation', { name: 'Actions du jeu' }),
+      ).getByRole('button', { name: '↩ Back' }),
+    )
     expect(command).toHaveBeenCalledOnce()
 
-    await user.click(navigation().getByRole('button', { name: mobileView }))
+    await user.click(
+      within(
+        screen.getByRole('navigation', { name: 'Actions du jeu' }),
+      ).getByRole('button', { name: mobileView }),
+    )
     expect(labels()).toEqual([])
     localeSession.language = 'en'
   },
@@ -73,7 +79,11 @@ it('leaves no game action under the mobile online lobby', async () => {
   await user.click(screen.getByRole('button', { name: 'More actions' }))
   await user.click(screen.getByRole('menuitem', { name: 'Classic view' }))
   expect(labels()).toContain('Create game')
-  await user.click(navigation().getByRole('button', { name: 'Mobile view' }))
+  await user.click(
+    within(
+      screen.getByRole('navigation', { name: 'Actions du jeu' }),
+    ).getByRole('button', { name: 'Mobile view' }),
+  )
   expect(labels()).toEqual([])
 
   sendState({ mode: 'map', turn: true }, environment)
@@ -151,7 +161,9 @@ it('draws the loading artwork as soon as the launch button is pressed', async ()
 
   vi.stubGlobal('goonkNativeWindowToken', 3)
   try {
-    await user.click(screen.getByRole('button', { name: 'Start adventure' }))
+    await user.click(
+      await screen.findByRole('button', { name: 'Start adventure' }),
+    )
     drawImage.mockClear()
     sendState({ mode: 'menu', sessionState: 5, windowToken: 2 }, environment)
     expect(scene.isConnected).toBe(true)
@@ -164,16 +176,16 @@ it('draws the loading artwork as soon as the launch button is pressed', async ()
 })
 
 it.each([
-  ['en', /could not start.*back at the menu/u],
-  ['fr', /n’a pas pu démarrer.*retour au menu/u],
+  ['en', 'Start adventure', /could not start.*back at the menu/u],
+  ['fr', 'Commencer l’aventure', /n’a pas pu démarrer.*retour au menu/u],
 ])(
   'gives the menu back with a message when a launch fails in %s',
-  async (language, message) => {
+  async (language, start, message) => {
     localeSession.language = language
     const menu = { mode: 'menu', sessionState: 0, windowToken: 1 }
     sendState(menu, environment)
     sendState({ ...launchLobby, sessionState: 3, windowToken: 2 }, environment)
-    await user.click(screen.getByRole('button', { name: 'Start adventure' }))
+    await user.click(await screen.findByRole('button', { name: start }))
     sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
     expect(screen.getByRole('progressbar').isConnected).toBe(true)
     expect(screen.queryByText(message)).toBeNull()
@@ -184,9 +196,9 @@ it.each([
     expect(window.goonkMobileState.mode).toBe('menu')
 
     sendState({ ...launchLobby, sessionState: 3, windowToken: 4 }, environment)
-    expect(
-      screen.getByRole('button', { name: 'Start adventure' }).disabled,
-    ).toBe(false)
+    const restart = await screen.findByRole('button', { name: start })
+
+    expect(restart.disabled).toBe(false)
     localeSession.language = 'en'
   },
 )
@@ -195,11 +207,13 @@ it('frees the map generator when a random map fails to launch', async () => {
   const menu = { mode: 'menu', sessionState: 0, windowToken: 1 }
   const lobby = { ...launchLobby, sessionState: 3, windowToken: 2 }
   const generate = () =>
-    screen.getByRole('button', { name: 'Generate and start' })
+    screen.findByRole('button', { name: 'Generate and start' })
   sendState(menu, environment)
   sendState(lobby, environment)
-  await user.click(screen.getByText('Random map generator'))
-  await user.click(generate())
+  await user.click(
+    await screen.findByRole('button', { name: 'Random map generator' }),
+  )
+  await user.click(await generate())
   sendState(
     {
       ...lobby,
@@ -215,5 +229,9 @@ it('frees the map generator when a random map fails to launch', async () => {
   sendState({ ...menu, sessionState: 7 }, environment)
   expect(screen.queryByRole('progressbar')).toBeNull()
   sendState(lobby, environment)
-  expect(generate().disabled).toBe(false)
+  await user.click(
+    await screen.findByRole('button', { name: 'Random map generator' }),
+  )
+
+  expect((await generate()).disabled).toBe(false)
 })

@@ -32,6 +32,7 @@ sys.stdout.buffer.write(out.getvalue())
 ])
 
 const engine = process.env.BROWSER || 'chromium'
+import { chooseScenario, startAdventure } from './lobby-setup-actions.mts'
 assert(
   ['chromium', 'webkit'].includes(engine),
   `Unsupported browser: ${engine}`,
@@ -88,19 +89,12 @@ async function openTown() {
       goonkMobileState.maps?.some((map) => map.name === name),
     scenario,
   )
-  const index = await page.evaluate(
-    (name) => goonkMobileState.maps.find((map) => map.name === name).index,
-    scenario,
-  )
-  await page
-    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
-    .tap()
-  await page.locator(`.lobby-picker [data-choice-value="${index}"]`).tap()
+  await chooseScenario(page, scenario)
   await wait(
     (name) => window.constructionTestState?.selectedMap === name,
     scenario,
   )
-  await page.locator('.lobby-footer [data-ui=begin]').tap()
+  await startAdventure(page)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.heroName)
   await command(5, 0)
   await wait(() => goonkMobileState.mode === 'town')

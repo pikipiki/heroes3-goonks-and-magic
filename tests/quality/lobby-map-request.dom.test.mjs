@@ -1,8 +1,5 @@
-import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMapRequest } from '../../web/lobby-map-request.mjs'
-import { updatePlayerOptions } from '../../web/lobby-player-options.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 const values = [2, 1, 72, 0, -1]
@@ -22,8 +19,6 @@ const configured = {
 
 afterEach(() => {
   vi.restoreAllMocks()
-  installScreenComponents().dispose()
-  document.body.replaceChildren()
   sessionStorage.clear()
 })
 
@@ -80,18 +75,16 @@ it('restores one rule at a time and waits for the difficulty', () => {
   expect(command).toHaveBeenLastCalledWith(22)
 })
 
-it('names an income that the engine adds to the usual choices', () => {
-  const menu = document.createElement('div')
-  menu.innerHTML = '<div class="lobby-extra-options"></div>'
-  document.body.append(menu)
-  const show = (incomePercent) =>
-    updatePlayerOptions(
-      menu,
-      [{ color: 0, name: 'Ada', faction: -1, factions: [], incomePercent }],
-      vi.fn(),
-      false,
-    )
-  show(100)
-  show(137)
-  expect(screen.getByRole('option', { name: '137 %' }).selected).toBe(true)
+it('tells why the request stopped until the next one', () => {
+  const { request } = requestMap(lobbyState)
+
+  expect(request.failure).toBeNull()
+
+  request.observe({ mode: 'dialog' })
+
+  expect(request.failure).toBe('preparation')
+
+  request.generate(values)
+
+  expect(request.failure).toBeNull()
 })

@@ -15,10 +15,8 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const roster = (view, name) =>
-  within(within(view.panel).getByRole('region', { name }))
 const transferButton = (view, name) =>
-  roster(view, name).getByRole('button', {
+  within(within(view.panel).getByRole('region', { name })).getByRole('button', {
     name: /^(?:Transfer all: |Tout transférer : |No visiting hero$|Aucun héros en visite$)/u,
   })
 const upgradeButtons = (panel) =>

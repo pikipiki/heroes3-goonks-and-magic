@@ -11,13 +11,6 @@ export const createRecruitmentWait = () =>
     isObserved: (troops, { id: creature, before, amount }) =>
       troopCount(troops, creature) >= before + amount,
   })
-const createLobbyWait = (setting) =>
-  createOrderWait({
-    isAbandoned: ({ mode }) => mode !== 'lobby',
-    isObserved: (state, { value }) => state[setting] === value,
-  })
-export const createFactionWait = () => createLobbyWait('selectedFaction')
-export const createDifficultyWait = () => createLobbyWait('difficulty')
 export const createHeroMoveWait = () =>
   createOrderWait({
     lifetime: heroMoveLifetime,

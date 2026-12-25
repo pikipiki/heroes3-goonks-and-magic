@@ -8,15 +8,6 @@ interface SavedGame extends NamedItem {
   readonly scenario?: string
 }
 
-interface SelectionKind {
-  readonly customMap?: boolean
-}
-
-interface SelectionTitle {
-  readonly scenario: string
-  readonly detail: string
-}
-
 const cyrillicDecoder = new TextDecoder('windows-1251')
 const hiddenGoonkScenarios: readonly unknown[] = [
   '000 - Château Goonk',
@@ -46,25 +37,4 @@ export function savedGameTitle(save?: SavedGame | null) {
   return save?.scenario
     ? `${scenarioTitle(save.scenario)} · ${name}`
     : name || ''
-}
-
-export function selectionTitle(
-  { customMap }: SelectionKind,
-  item?: NamedItem | null,
-  fallback = '',
-): SelectionTitle {
-  if (customMap) return { scenario: '', detail: fallback }
-
-  return { scenario: scenarioTitle(item?.name ?? fallback), detail: '' }
-}
-
-export function writeSelectionTitle(
-  node: Element,
-  { scenario, detail }: SelectionTitle,
-  suffix = '',
-) {
-  const name = document.createElement('bdi')
-  name.setAttribute('translate', 'no')
-  name.textContent = scenario
-  node.replaceChildren(...(scenario ? [name] : []), detail + suffix)
 }

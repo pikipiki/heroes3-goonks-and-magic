@@ -103,6 +103,28 @@ it.each([
   expect(structureProblems(code, SCENE)).toEqual([rule])
 })
 
+it.each([
+  ['const view: View = () => within(menu)'],
+  ['function view(): Queries { return within(menu) }'],
+])('asks the test to query the element directly: %s', (code) => {
+  expect(structureProblems(code, SCENE_TEST)).toEqual(['goonk/directQueries'])
+})
+
+it('accepts a named query and a query prepared in several steps', () => {
+  expect(
+    structureProblems(
+      "const title: Title = () => within(menu).getByRole('heading')",
+      SCENE_TEST,
+    ),
+  ).toEqual([])
+  expect(
+    structureProblems(
+      'function view(): Queries {\n  open()\n\n  return within(menu)\n}',
+      SCENE_TEST,
+    ),
+  ).toEqual([])
+})
+
 it('accepts a function that follows a declared type', () => {
   expect(structureProblems('const show: Show = () => 1', SCENE)).toEqual([])
 })

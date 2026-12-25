@@ -107,25 +107,22 @@ async function expectSetupChoices({ page, show, app, words }) {
     factions: [castle, { id: 1, key: 'core:rampart', name: 'Rampart' }],
     maps: [scenario, { ...scenario, index: 1, name: 'Second scenario' }],
   }
-  const native = (name) =>
-    app.getByRole('combobox', { name, exact: true, includeHidden: true })
-  const [scenarioName, castleName, difficultyName] = words.choices
+  const lists = app.getByRole('combobox', { includeHidden: true })
+  const castleCard = app.getByRole('button', { name: /^(Faction de|Starting)/ })
+  const level = app.getByRole('radio', { name: 'Expert' })
+
   await show(state)
-  await expect(app.getByRole('combobox')).toHaveCount(0)
-  for (const name of [...words.choices, words.players]) {
-    await expect(native(name), name).toHaveCount(2)
-    await expectOutOfReach(native(name).first(), name)
-    await expectOutOfReach(native(name).last(), name)
-  }
-  await app.getByRole('radio', { name: 'Expert' }).check()
+  await expect(castleCard).toBeVisible()
+  await expect(lists).toHaveCount(0)
+  await level.check()
   await expectCommands(page, [[25, 3]], 'difficulty')
-  await expect(native(difficultyName).first()).toHaveValue('3')
+  await expect(level).toBeChecked()
 
   await show({ ...state, difficulty: 3 })
-  await app.getByRole('button', { name: /^(Faction de|Starting)/ }).tap()
+  await castleCard.tap()
   await page.getByRole('button', { name: /^(Rampart|Rempart)/ }).tap()
   await expectCommands(page, [[37, 1]], 'castle')
-  await expect(native(castleName).first()).toHaveValue('1')
+  await expect(castleCard).toHaveAccessibleName(/Rampart|Rempart/)
 
   await show({ ...state, difficulty: 3, selectedFaction: 1 })
   await app.getByRole('button', { name: /The King and Queen/ }).tap()
@@ -134,9 +131,10 @@ async function expectSetupChoices({ page, show, app, words }) {
 
   await app.getByRole('button', { name: words.generator }).tap()
   await app.getByRole('button', { name: words.increase, exact: true }).tap()
-  await expect(native(words.players).first()).toHaveValue('3')
+  await expect(app.getByRole('status').filter({ hasText: '3' })).toBeVisible()
+  await expect(lists).toHaveCount(0)
   await show(caseState('map'))
-  await expect(native(scenarioName)).toHaveCount(0)
+  await expect(castleCard).toHaveCount(0)
 }
 
 async function openArmies({ page, app, show, words }) {

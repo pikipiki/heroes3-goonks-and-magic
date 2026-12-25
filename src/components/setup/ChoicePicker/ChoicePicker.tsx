@@ -1,25 +1,10 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { searchKey } from '../../../browser/search-key.mjs'
-import {
-  Box,
-  Button,
-  IconButton,
-  InputBase,
-  Stack,
-  Toolbar,
-  Typography,
-} from '../../../ui/components.mjs'
-import { GameDialog } from '../../layout/GameDialog/GameDialog'
-import './ChoicePicker.css'
+import { Box, Button, Typography } from '../../../ui/components.mjs'
+import { PickerDialog } from '../PickerDialog/PickerDialog'
+import { SearchField } from '../SearchField/SearchField'
 import type { ReactNode } from 'react'
 import type { ChoicePickerProps, ChoiceSearchProps } from './ChoicePicker.types'
-
-const PICKER_ATTRIBUTES = {
-  className: 'lobby-picker choice-picker',
-  'data-kind': 'map',
-  'data-ui-app': 'heroes',
-  'data-ui-screen': 'scenario-picker',
-}
 
 function ChoiceSearch({
   labels,
@@ -34,18 +19,14 @@ function ChoiceSearch({
   )
 
   return (
-    <Box className="lobby-picker-content">
-      <label className="lobby-picker-search">
-        {labels.search}
-        <InputBase
-          type="search"
-          className="ui-native-input-root"
-          placeholder={labels.searchHint}
-          slotProps={{ input: { 'aria-label': labels.searchField } }}
-          value={query}
-          onChange={({ target }) => setQuery(target.value)}
-        />
-      </label>
+    <>
+      <SearchField
+        label={labels.search}
+        field={labels.searchField}
+        hint={labels.searchHint}
+        value={query}
+        onChange={setQuery}
+      />
       <Box className="lobby-picker-grid" role="group" aria-label={labels.title}>
         {matches.map((choice) => (
           <Button
@@ -76,7 +57,7 @@ function ChoiceSearch({
           {labels.empty}
         </Typography>
       )}
-    </Box>
+    </>
   )
 }
 
@@ -90,51 +71,20 @@ export function ChoicePicker({
   onClose,
   onClosed,
 }: ChoicePickerProps): ReactNode {
-  const titleId = useId()
-
   return (
-    <GameDialog
+    <PickerDialog
       open={open}
       container={container}
-      labelledBy={titleId}
-      surface={PICKER_ATTRIBUTES}
+      labels={labels}
       onClose={onClose}
       onClosed={onClosed}
     >
-      <Toolbar
-        component="header"
-        variant="dense"
-        disableGutters
-        className="ui-screen-header"
-      >
-        <Typography component="h2" variant="h2" id={titleId}>
-          {labels.title}
-        </Typography>
-        <IconButton
-          type="button"
-          className="ui-header-close-control ui-icon-button"
-          aria-label={labels.close}
-          onClick={onClose}
-        >
-          ✕
-        </IconButton>
-      </Toolbar>
       <ChoiceSearch
         labels={labels}
         picture={picture}
         choices={choices}
         onChoose={onChoose}
       />
-      <Stack component="footer" className="ui-action-dock">
-        <Button
-          type="button"
-          className="ui-button back-button"
-          data-ui-variant="tonal"
-          onClick={onClose}
-        >
-          {labels.back}
-        </Button>
-      </Stack>
-    </GameDialog>
+    </PickerDialog>
   )
 }

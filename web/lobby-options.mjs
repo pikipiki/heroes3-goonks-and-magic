@@ -1,122 +1,33 @@
+import { lobbyLocks } from './lobby-locks.mjs'
 import { createMapRequest } from './lobby-map-request.mjs'
-import { updatePlayerOptions } from './lobby-player-options.mjs'
-import { getLanguage } from './locale-state.mjs'
-import { required } from './required-value.mjs'
-import {
-  createAccordion,
-  renderMarkup,
-  setClickHandler,
-} from './ui/material-components.mjs'
-const draftKey = 'heroes-goonk.lobby-draft'
-const mapSizes = [36, 72, 108, 144]
-const formMarkup = `<summary>Random map generator</summary><div class="lobby-panel-body"><p class="lobby-help">Choose your options above, then generate and start a new adventure.</p><label>Players on the new map<select data-custom-players>${[2, 3, 4, 5, 6, 7, 8].map((count) => `<option>${count}</option>`).join('')}</select></label><label>Human players on the new map (hotseat)<select data-custom-humans><option>1</option><option>2</option></select></label><label>Map size<select data-custom-size><option value=36>Small</option><option value=72>Medium</option><option value=108>Large</option><option value=144 selected>XL</option></select></label><label class="lobby-checkbox"><input type=checkbox data-custom-underground><span>Underground level</span></label><p class="lobby-help">Terrain is generated when the adventure starts. This starts a new game using these settings.</p><button type=button class=primary data-custom-generate>Generate and start</button></div>`
-const elementIn = (parent, selector) =>
-  required(parent.querySelector(selector), `lobby ${selector}`)
-const listOf = (value) => (Array.isArray(value) ? value : [])
-const between = (low, value, high) => Math.max(low, Math.min(high, value))
-function createMapForm(menu) {
-  const form = createAccordion({
-    parent: menu.querySelector('.lobby-extra-options') || menu,
-    className: 'custom-game-options lobby-panel',
-    markup: formMarkup,
+const RANDOM_TOWN = -1
+export function createLobbyOptions({ send, readScreen, readEngine, onChange }) {
+  const request = createMapRequest({
+    getState: readEngine,
+    isBlocked,
+    command: send,
+    onChange,
   })
-  const players = elementIn(form, '[data-custom-players]')
-  const humans = elementIn(form, '[data-custom-humans]')
-  const size = elementIn(form, '[data-custom-size]')
-  const underground = elementIn(form, '[data-custom-underground]')
-  function fillHumans() {
-    const previous = humans.value
-    renderMarkup(
-      humans,
-      Array.from(
-        { length: Number(players.value) },
-        (_unused, index) => `<option>${index + 1}</option>`,
-      ).join(''),
-    )
-    humans.value = Number(previous) <= humans.options.length ? previous : '1'
+  function isBlocked() {
+    return lobbyLocks(readScreen()).generate
   }
-  function restoreDraft() {
-    try {
-      const saved =
-        new URL(location.href).searchParams.get('custom-game') ||
-        sessionStorage.getItem(draftKey) ||
-        'null'
-      const draft = listOf(JSON.parse(saved))
-      if (draft.length < 4) return
-      const count = between(2, Number(draft[0]) || 2, 8)
-      players.value = String(count)
-      fillHumans()
-      humans.value = String(between(1, Number(draft[1]) || 1, count))
-      if (mapSizes.includes(Number(draft[2]))) size.value = String(draft[2])
-      underground.checked = Number(draft[3]) === 1
-    } catch {}
+  function read() {
+    return { generating: request.pending, failure: request.failure }
   }
-  players.onchange = fillHumans
-  restoreDraft()
-  return {
-    form,
-    generate: elementIn(form, '[data-custom-generate]'),
-    values: () => [
-      Number(players.value),
-      Number(humans.value),
-      Number(size.value),
-      underground.checked ? 1 : 0,
-    ],
+  function isStarting() {
+    return request.starting
   }
-}
-function translateForm({ form, generate }) {
-  const french = getLanguage() === 'fr'
-  const label = french ? 'Générer et commencer' : 'Generate and start'
-  if (generate.textContent !== label) generate.textContent = label
-  elementIn(form, '.lobby-panel-body > .lobby-help').textContent = french
-    ? 'Choisis les options ci-dessus, puis génère une carte et commence une nouvelle aventure.'
-    : 'Choose your options above, then generate and start a new adventure.'
-  required(generate.previousElementSibling, 'random map note').textContent =
-    french
-      ? 'Le terrain est généré au lancement. Cette action commence une nouvelle partie avec ces réglages.'
-      : 'Terrain is generated when the adventure starts. This starts a new game using these settings.'
-}
-export function createLobbyOptions({ menu, getState, command, onChange }) {
-  const isBlocked = () => elementIn(menu, '[data-ui=begin]').disabled
-  const request = createMapRequest({ getState, isBlocked, command, onChange })
-  let mapForm = null
-  function mountForm() {
-    const mounted = createMapForm(menu)
-    setClickHandler(mounted.generate, () => {
-      const faction = menu.querySelector('#mobile-faction-select')
-      request.generate([...mounted.values(), Number(faction?.value || -1)])
-    })
-    return mounted
+  function generate(draft) {
+    const { players, humans, size, underground } = draft
+    const { lobby, requestedTown } = readScreen()
+    const town = requestedTown ?? lobby.selectedFaction ?? RANDOM_TOWN
+    request.generate([players, humans, size, underground ? 1 : 0, town])
   }
   return {
+    read,
+    isStarting,
     observe: request.observe,
     abandon: request.abandon,
-    get pending() {
-      return request.pending
-    },
-    get starting() {
-      return request.starting
-    },
-    get error() {
-      return request.error
-    },
-    update(state, changingScenario = false) {
-      if (state.mode !== 'lobby') return
-      const current = mapForm?.form.isConnected ? mapForm : mountForm()
-      mapForm = current
-      const { form, generate } = current
-      const { pending } = request
-      generate.disabled = pending || !state.lobbyReady || isBlocked()
-      translateForm(current)
-      generate.setAttribute('aria-busy', String(pending))
-      for (const input of form.querySelectorAll('select,input'))
-        input.disabled = pending
-      updatePlayerOptions(
-        menu,
-        state.players,
-        command,
-        pending || changingScenario || !state.lobbyReady,
-      )
-    },
+    generate,
   }
 }
