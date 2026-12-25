@@ -262,6 +262,7 @@ export const coveredModules = [
   'generated/web/ui/rail-chrome.mjs',
   'web/ui/render.mjs',
   'web/ui/screen.mjs',
+  'generated/web/ui/render-lifecycle.mjs',
   'generated/web/ui/scroll-anchor.mjs',
   'generated/web/ui/split-button.mjs',
   'generated/web/ui/vertical-tabs.mjs',

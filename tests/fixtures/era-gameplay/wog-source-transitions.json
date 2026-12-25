@@ -379,9 +379,11 @@
     ]
   },
   "web/ui/action-dock.mjs": {
-    "current": "174a24293f3ace06298afe30f0f62bb72ea87b88c39ce8c559d32af30ed50a9f",
+    "current": "db878d63ed3d54ed8ed784c6fb687e0befce2143da8fc350dec105bfd88e1485",
     "previous": [
-      "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232"
+      "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
+      "174a24293f3ace06298afe30f0f62bb72ea87b88c39ce8c559d32af30ed50a9f",
+      "744d02e80bae9d8a7b1e309d3814c7f8d47f6b0483ba79d20fad6afc8ae39423"
     ]
   },
   "web/ui/controls.mjs": {

@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "c29875621c401e54c2897751bae0bec7a2c51662",
+  "sourceCommit": "e41ae9e61604103127170f1b0ca9f4f004e53e7c",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3842,
-    "comments": 1007,
-    "commentLines": 1211,
-    "fullCommentOnlyLines": 1191,
+    "files": 3513,
+    "comments": 1001,
+    "commentLines": 1205,
+    "fullCommentOnlyLines": 1185,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1191
+    "narrativeCandidateLines": 1185
   },
   "areas": {
     "docs": {
-      "files": 217,
+      "files": 219,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -29,31 +29,31 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 339,
+      "files": 341,
       "comments": 452,
       "fullCommentOnlyLines": 612,
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1033,
+      "files": 1081,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 986,
+      "files": 995,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 409,
-      "comments": 64,
-      "fullCommentOnlyLines": 63,
-      "narrativeCandidateLines": 63
+      "files": 18,
+      "comments": 58,
+      "fullCommentOnlyLines": 57,
+      "narrativeCandidateLines": 57
     },
     "work/browser-tests": {
-      "files": 857,
+      "files": 858,
       "comments": 405,
       "fullCommentOnlyLines": 435,
       "narrativeCandidateLines": 435
@@ -1283,19 +1283,9 @@
     "web/troop-deployment.mjs": {
       "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
     },
-    "web/ui/action-dock.mjs": {
-      "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
-    },
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,
       "43e30345b838b59a70a715032a9d8893cfab28c35539b3551d18a87fc2bbafc9": 1
-    },
-    "web/ui/render.mjs": {
-      "f0d4542905c4f1a81d6499bf01104b808d9a33cce430339f20804cf32ed9aefe": 1,
-      "44cbe81e20c6f972ca0132d9104ea2c0ddd2639b7958fe6205fd62f3300b8f8d": 1,
-      "793a39d8de5cceb84c53feaea531b3adc2d0dcb69b56d654a79af1f6c863fb3c": 1,
-      "b249da737c53b921f977a47a059693aff29541d706d3fec854ed99b3bf186fd8": 1,
-      "e3e63ba5fcc7c4b699c2bf654f8ba8a7bc77c8fe67b5dd186c4ee409136da825": 1
     },
     "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
       "fd9023c991662a9a369f97ec4de53d3d9d60a1b82e6faea5528766c60608ac41": 1
