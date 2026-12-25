@@ -7248,6 +7248,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/HomePage/HomePage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/pages/HomePage/HomePage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -7363,6 +7368,11 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/SavedGamesPage/SavedGamesPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/pages/SavedGamesPage/SavedGamesPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -7373,6 +7383,11 @@
     "evidence": "src/pages/SavedGamesPage/SavedGamesPage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/pages/SessionRecoveryPage/SessionRecoveryPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/pages/SessionRecoveryPage/SessionRecoveryPage.test.tsx": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
