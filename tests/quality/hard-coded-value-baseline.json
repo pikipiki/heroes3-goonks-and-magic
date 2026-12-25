@@ -31,7 +31,7 @@
   "src/browser/commander-tree.mts": 1,
   "src/browser/creature-exchange-advisor.mts": 8,
   "src/browser/creature-exchange-report.mts": 5,
-  "src/browser/creature-power.mts": 13,
+  "src/browser/creature-power.mts": 12,
   "src/browser/creature-rank-model.mts": 4,
   "src/browser/creature-stack-damage.mts": 8,
   "src/browser/creature-team-compatibility.mts": 1,

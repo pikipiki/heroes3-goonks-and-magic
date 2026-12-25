@@ -37,6 +37,7 @@ export interface CombatUnit {
   readonly remainingShots?: unknown
   readonly remainingCasts?: unknown
   readonly experienceRank?: unknown
+  readonly physicalDamageReduction?: unknown
   readonly physicalDamageBonus?: unknown
   readonly rangedDamageBonus?: unknown
   readonly meleeDamageBonus?: unknown

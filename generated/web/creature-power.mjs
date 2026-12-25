@@ -15,6 +15,7 @@ import {
   stackDamage,
 } from './creature-stack-damage.mjs'
 export { creatureCombatTraits }
+const PERCENT_SCALE = 100
 const referenceStats = [5, 15, 25]
 const ALL_DAMAGE_SUBTYPES = new Set([-1, 'damageTypeAll'])
 const flagTags = [
@@ -74,6 +75,25 @@ function outgoingDamageFactor(unit, traits) {
     ),
   )
 }
+function isReductionPercent(value) {
+  if (typeof value !== 'number') {
+    return false
+  }
+  return value >= 0 && value <= PERCENT_SCALE
+}
+function readPhysicalDamageReduction(value) {
+  if (typeof value !== 'object' || value === null) {
+    return undefined
+  }
+  if (!('melee' in value) || !('ranged' in value)) {
+    return undefined
+  }
+  const { melee, ranged } = value
+  if (!isReductionPercent(melee) || !isReductionPercent(ranged)) {
+    return undefined
+  }
+  return { melee, ranged }
+}
 function incomingDamageFactor(unit, traits) {
   const defense = Math.max(0, finiteNumber(unit.defense))
   const reduction = (ranged) =>
@@ -91,11 +111,14 @@ function incomingDamageFactor(unit, traits) {
         .reduce((value, bonus) => value + finiteNumber(bonus.val), 0),
       0,
       90,
-    ) / 100
+    ) / PERCENT_SCALE
+  const measured = readPhysicalDamageReduction(unit.physicalDamageReduction)
+  const melee = measured ? measured.melee / PERCENT_SCALE : reduction(false)
+  const ranged = measured ? measured.ranged / PERCENT_SCALE : reduction(true)
   return (
     average(
       referenceStats.map((attack) => attackDefenseFactor(attack, defense)),
-    ) * average([1 - reduction(false), 1 - reduction(true)])
+    ) * average([1 - melee, 1 - ranged])
   )
 }
 function stackHealth(unit, count) {
