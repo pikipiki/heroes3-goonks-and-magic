@@ -8250,6 +8250,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/cave-builder-entrypoints.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet DOM)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/cave-builder-schema.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
