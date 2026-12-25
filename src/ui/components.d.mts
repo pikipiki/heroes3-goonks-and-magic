@@ -1,3 +1,6 @@
+import type { SelectProps } from '@mui/material/Select'
+import type { ComponentType } from 'react'
+
 export { default as Button } from '@mui/material/Button'
 export { default as IconButton } from '@mui/material/IconButton'
 export { default as MenuItem } from '@mui/material/MenuItem'
@@ -55,4 +58,9 @@ export { default as Stepper } from '@mui/material/Stepper'
 export { default as Step } from '@mui/material/Step'
 export { default as StepButton } from '@mui/material/StepButton'
 export { default as StepLabel } from '@mui/material/StepLabel'
+export { default as SvgIcon } from '@mui/material/SvgIcon'
 export { RadarChart } from '@mui/x-charts/RadarChart'
+
+export declare const Select: ComponentType<
+  SelectProps<string> & { readonly menuDirection?: 'auto' | 'down' | 'up' }
+>

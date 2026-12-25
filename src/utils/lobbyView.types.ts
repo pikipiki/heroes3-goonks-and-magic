@@ -1,9 +1,9 @@
 import type {
   LobbyFaction,
   LobbyPlayer,
-  LobbyScenario,
 } from '../browser/engine/lobby-schema.mjs'
 import type { LobbyLocks } from '../browser/lobby-locks.mjs'
+import type { ScenarioMap } from '../browser/scenario-matching.mjs'
 
 export type LobbyProgress =
   | 'applying'
@@ -14,9 +14,17 @@ export type LobbyProgress =
   | 'ready'
   | 'selecting'
 
+export interface ScenarioChoice {
+  readonly index: number
+  readonly title: string
+  readonly details: string
+  readonly path?: string | undefined
+  readonly seats: ScenarioMap
+}
+
 export interface LobbyView {
-  readonly scenarios: readonly LobbyScenario[]
-  readonly scenario: LobbyScenario | undefined
+  readonly scenarios: readonly ScenarioChoice[]
+  readonly scenario: ScenarioChoice | undefined
   readonly scenarioName: string
   readonly scenarioDetails: string
   readonly scenarioBusy: boolean

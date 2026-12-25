@@ -7,7 +7,11 @@ import type {
   LobbyState,
 } from '../browser/engine/lobby-schema.mjs'
 import type { LobbyLocks, LobbyScreenState } from '../browser/lobby-locks.mjs'
-import type { LobbyProgress, LobbyView } from './lobbyView.types'
+import type {
+  LobbyProgress,
+  LobbyView,
+  ScenarioChoice,
+} from './lobbyView.types'
 
 const NORMAL_DIFFICULTY = 1
 
@@ -46,15 +50,29 @@ function readProgress(
   return locks.start ? 'applying' : 'ready'
 }
 
+function scenarioChoice(
+  scenario: LobbyScenario,
+  lobbyHumanCount: number | undefined,
+  french: boolean,
+): ScenarioChoice {
+  const seats = lobbySeats(scenario, lobbyHumanCount)
+
+  return {
+    index: scenario.index,
+    title: scenarioTitle(scenario.name),
+    details: scenarioDetails(seats, french),
+    path: scenario.path,
+    seats,
+  }
+}
+
 function detailsOf(
-  { customMap, customMapOptions, lobbyHumanCount }: LobbyState,
-  scenario: LobbyScenario | undefined,
+  { customMap, customMapOptions }: LobbyState,
+  scenario: ScenarioChoice | undefined,
   french: boolean,
 ): string {
   if (!customMap) {
-    return scenario
-      ? scenarioDetails(lobbySeats(scenario, lobbyHumanCount), french)
-      : ''
+    return scenario?.details ?? ''
   }
 
   if (!customMapOptions) {
@@ -74,15 +92,18 @@ export function lobbyView(
     screen
   const { maps = [], selectedMap = '', customMap = false } = lobby
   const locks = lobbyLocks(screen)
-  const scenarios = maps.filter(isVisibleScenario)
+  const visible = maps.filter(isVisibleScenario)
+  const scenarios = visible.map((entry) =>
+    scenarioChoice(entry, lobby.lobbyHumanCount, french),
+  )
   const wanted = requestedScenario ?? (customMap ? null : selectedMap)
-  const scenario = scenarios.find(({ name }) => name === wanted)
+  const scenario = scenarios[visible.findIndex(({ name }) => name === wanted)]
   const selection = customMap ? selectedMap : scenarioTitle(selectedMap)
 
   return {
     scenarios,
     scenario,
-    scenarioName: customMap ? selectedMap : scenarioTitle(scenario?.name),
+    scenarioName: customMap ? selectedMap : (scenario?.title ?? ''),
     scenarioDetails: detailsOf(lobby, scenario, french),
     scenarioBusy:
       requestedScenario !== null ||

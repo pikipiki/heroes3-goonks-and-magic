@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { searchKey } from '../../../browser/search-key.mjs'
-import { Box, Button, InputBase, Typography } from '../../../ui/components.mjs'
+import { Box, Button, Typography } from '../../../ui/components.mjs'
 import { PickerDialog } from '../PickerDialog/PickerDialog'
+import { SearchField } from '../SearchField/SearchField'
 import type { ReactNode } from 'react'
 import type { ChoicePickerProps, ChoiceSearchProps } from './ChoicePicker.types'
 
@@ -19,17 +20,13 @@ function ChoiceSearch({
 
   return (
     <>
-      <label className="lobby-picker-search">
-        {labels.search}
-        <InputBase
-          type="search"
-          className="ui-native-input-root"
-          placeholder={labels.searchHint}
-          slotProps={{ input: { 'aria-label': labels.searchField } }}
-          value={query}
-          onChange={({ target }) => setQuery(target.value)}
-        />
-      </label>
+      <SearchField
+        label={labels.search}
+        field={labels.searchField}
+        hint={labels.searchHint}
+        value={query}
+        onChange={setQuery}
+      />
       <Box className="lobby-picker-grid" role="group" aria-label={labels.title}>
         {matches.map((choice) => (
           <Button

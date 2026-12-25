@@ -1,0 +1,29 @@
+import { Box } from '../../../ui/components.mjs'
+import type { ReactNode } from 'react'
+import type { ScenarioPictureProps } from './ScenarioPicture.types'
+
+const EMBLEM = './web/h3-theme/adventure-map.svg'
+
+export function ScenarioPicture({
+  preview,
+  description,
+  emblem = false,
+}: ScenarioPictureProps): ReactNode {
+  const classes = [
+    emblem && 'lobby-map-emblem',
+    preview && 'scenario-terrain-preview',
+  ]
+
+  return (
+    <Box
+      component="img"
+      className={classes.filter(Boolean).join(' ')}
+      src={preview?.source ?? EMBLEM}
+      alt={description}
+      title={preview?.status === 'missing' ? description : undefined}
+      loading="lazy"
+      decoding="async"
+      data-preview-ready={preview?.status === 'ready' || undefined}
+    />
+  )
+}

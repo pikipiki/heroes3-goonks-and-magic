@@ -15,6 +15,11 @@ const DRAGON_PASS = {
   castleChoice: true,
 }
 const RIVER = { index: 1, name: 'River', width: 72, height: 72, players: 2 }
+const RIVER_CHOICE = {
+  index: 1,
+  title: 'River',
+  details: 'M · 2 joueurs · 1 humain · 1 ordinateur',
+}
 const HIDDEN = { index: 2, name: 'Goonks' }
 
 const OPENED: LobbyState = {
@@ -30,8 +35,8 @@ const RULE = { index: 4, value: 1 }
 describe('the chosen scenario', () => {
   it('describes the scenario that the engine holds', () => {
     expect(lobbyView(SCREEN, false)).toMatchObject({
-      scenarios: [DRAGON_PASS, RIVER],
-      scenario: DRAGON_PASS,
+      scenarios: [{ title: 'Dragon Pass' }, { title: 'River' }],
+      scenario: { index: 0, title: 'Dragon Pass' },
       scenarioName: 'Dragon Pass',
       scenarioDetails:
         'XL · 5 players · 1 human · 4 computers · Faction choice',
@@ -52,7 +57,7 @@ describe('the chosen scenario', () => {
     }
 
     expect(lobbyView(requested, true)).toMatchObject({
-      scenario: RIVER,
+      scenario: RIVER_CHOICE,
       scenarioName: 'River',
       scenarioBusy: true,
       selection: 'Dragon Pass',

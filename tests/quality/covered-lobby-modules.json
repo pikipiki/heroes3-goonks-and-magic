@@ -42,5 +42,6 @@
   "web/picture-library.mjs",
   "web/random-map-draft.mjs",
   "web/scenario-filter-fields.mjs",
-  "web/scenario-matching.mjs"
+  "web/scenario-matching.mjs",
+  "web/scenario-preview-source.mjs"
 ]

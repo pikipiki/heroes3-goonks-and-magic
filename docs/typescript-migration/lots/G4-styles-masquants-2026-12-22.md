@@ -1894,3 +1894,4 @@ Deuxième étape du salon en React, en plusieurs pull requests. Rien n’est enc
 
 - **Réglages :** choix unique (`RadioSetting`), compteur (`CounterSetting`) et fenêtre de choix (`PickerDialog`), chacun avec ses types, ses stories et ses tests. `SetupSetting` porte le titre et l’attente communs.
 - **Châteaux :** `TownChoiceContainer` montre la carte et ouvre `TownPicker`. Le nom et l’image changent ensemble, une fois l’image décodée (`picture-library.mts`). Une seule liste s’ouvre, la dernière demandée.
+- **Choix de la carte :** `ScenarioChoiceContainer` montre la carte, `ScenarioPickerContainer` la recherche et les cinq filtres. Recherche et filtres restent en place d’une ouverture à l’autre, comme avant. L’aperçu vient de `scenario-preview-source.mts`, demandé seulement quand la carte est montrée. `SearchField`, `SelectSetting` et `SetupDisclosure` sont communs.
