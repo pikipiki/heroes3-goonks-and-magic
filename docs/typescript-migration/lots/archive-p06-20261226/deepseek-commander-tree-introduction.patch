@@ -1,0 +1,77 @@
+diff --git a/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.stories.tsx b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.stories.tsx
+new file mode 100644
+index 000000000..1f1fce498
+--- /dev/null
++++ b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.stories.tsx
+@@ -0,0 +1,21 @@
++import { CommanderTreeIntroduction } from './CommanderTreeIntroduction'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Introduction de l’arbre du commandant',
++  component: CommanderTreeIntroduction,
++  args: {
++    introduction: 'Deux compétences Maître débloquent leur capacité commune.',
++  },
++} satisfies Meta<typeof CommanderTreeIntroduction>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Introduction: Story = {
++  args: {
++    introduction: 'Deux compétences Maître débloquent leur capacité commune.',
++  },
++}
+diff --git a/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.test.tsx b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.test.tsx
+new file mode 100644
+index 000000000..886c40b9f
+--- /dev/null
++++ b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.test.tsx
+@@ -0,0 +1,15 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { CommanderTreeIntroduction } from './CommanderTreeIntroduction'
++
++it('renders the prelocalized introduction in the tree intro paragraph', () => {
++  const introduction = 'Présentation déjà traduite pour l’arbre.'
++
++  render(<CommanderTreeIntroduction introduction={introduction} />)
++
++  const paragraph = screen.getByRole('paragraph')
++
++  expect(paragraph.tagName).toBe('P')
++  expect(paragraph).toHaveClass('tree-intro')
++  expect(paragraph).toHaveTextContent(introduction)
++})
+diff --git a/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.tsx b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.tsx
+new file mode 100644
+index 000000000..9374a9719
+--- /dev/null
++++ b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.tsx
+@@ -0,0 +1,14 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { CommanderTreeIntroductionProps } from './CommanderTreeIntroduction.types'
++
++export function CommanderTreeIntroduction({
++  introduction,
++}: CommanderTreeIntroductionProps): ReactNode {
++  return (
++    <Typography component="p" className="tree-intro">
++      {introduction}
++    </Typography>
++  )
++}
+diff --git a/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.types.ts b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.types.ts
+new file mode 100644
+index 000000000..7fc6f22a3
+--- /dev/null
++++ b/src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.types.ts
+@@ -0,0 +1,3 @@
++export interface CommanderTreeIntroductionProps {
++  readonly introduction: string
++}

@@ -1,0 +1,152 @@
+diff --git a/src/components/town/TownBuildingCost/TownBuildingCost.stories.tsx b/src/components/town/TownBuildingCost/TownBuildingCost.stories.tsx
+new file mode 100644
+index 000000000..e35d37538
+--- /dev/null
++++ b/src/components/town/TownBuildingCost/TownBuildingCost.stories.tsx
+@@ -0,0 +1,29 @@
++import { TownBuildingCost } from './TownBuildingCost'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Ville/Coût du bâtiment',
++  component: TownBuildingCost,
++  args: {
++    rows: [
++      {
++        resourceKey: 'gold',
++        amount: '1 000',
++        label: 'Or',
++        iconUrl: '/assets/resources/gold.png',
++      },
++      {
++        resourceKey: 'wood',
++        amount: '5',
++        label: 'Bois',
++      },
++    ],
++  },
++} satisfies Meta<typeof TownBuildingCost>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Default: Story = {}
+diff --git a/src/components/town/TownBuildingCost/TownBuildingCost.test.tsx b/src/components/town/TownBuildingCost/TownBuildingCost.test.tsx
+new file mode 100644
+index 000000000..c817d64ae
+--- /dev/null
++++ b/src/components/town/TownBuildingCost/TownBuildingCost.test.tsx
+@@ -0,0 +1,46 @@
++import { render, screen, within } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TownBuildingCost } from './TownBuildingCost'
++
++it('shows a ready icon with a labeled amount and name tooltip', () => {
++  const iconUrl = '/assets/resources/gold.png'
++  const rows = [
++    {
++      resourceKey: 'gold',
++      amount: '1 000',
++      label: 'Or',
++      iconUrl,
++    },
++  ]
++
++  render(<TownBuildingCost rows={rows} />)
++
++  const costRow = screen.getByRole('img', { name: '1 000 Or' })
++  const icon = within(costRow).getByAltText('')
++
++  expect(costRow).toBeInTheDocument()
++  expect(costRow).toHaveAttribute('title', 'Or')
++  expect(costRow).toHaveTextContent('1 000')
++  expect(icon).toHaveAttribute('src', iconUrl)
++})
++
++it('groups the amount and label without an icon', () => {
++  const rows = [
++    {
++      resourceKey: 'wood',
++      amount: '5',
++      label: 'Bois',
++    },
++  ]
++
++  render(<TownBuildingCost rows={rows} />)
++
++  expect(screen.getByText('5 Bois')).toBeInTheDocument()
++  expect(screen.queryByRole('img')).not.toBeInTheDocument()
++})
++
++it('omits the cost wrapper when there are no rows', () => {
++  const { container } = render(<TownBuildingCost rows={[]} />)
++
++  expect(container).toBeEmptyDOMElement()
++})
+diff --git a/src/components/town/TownBuildingCost/TownBuildingCost.tsx b/src/components/town/TownBuildingCost/TownBuildingCost.tsx
+new file mode 100644
+index 000000000..7b8bbf0d5
+--- /dev/null
++++ b/src/components/town/TownBuildingCost/TownBuildingCost.tsx
+@@ -0,0 +1,43 @@
++import { Box } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TownBuildingCostProps } from './TownBuildingCost.types'
++
++export function TownBuildingCost({ rows }: TownBuildingCostProps): ReactNode {
++  if (rows.length === 0) {
++    return null
++  }
++
++  const costRows = rows.map((costRow) => {
++    const { resourceKey, amount, label, iconUrl } = costRow
++    const accessibleLabel = `${amount} ${label}`
++    const hasIcon = iconUrl !== undefined && iconUrl !== ''
++
++    if (!hasIcon) {
++      return (
++        <Box component="span" key={resourceKey}>
++          {accessibleLabel}
++        </Box>
++      )
++    }
++
++    return (
++      <Box
++        key={resourceKey}
++        component="span"
++        role="img"
++        aria-label={accessibleLabel}
++        title={label}
++      >
++        <img src={iconUrl} alt="" />
++        {amount}
++      </Box>
++    )
++  })
++
++  return (
++    <Box component="span" className="building-cost">
++      {costRows}
++    </Box>
++  )
++}
+diff --git a/src/components/town/TownBuildingCost/TownBuildingCost.types.ts b/src/components/town/TownBuildingCost/TownBuildingCost.types.ts
+new file mode 100644
+index 000000000..57b0fa483
+--- /dev/null
++++ b/src/components/town/TownBuildingCost/TownBuildingCost.types.ts
+@@ -0,0 +1,10 @@
++export interface TownBuildingCostRow {
++  readonly resourceKey: string
++  readonly amount: string
++  readonly label: string
++  readonly iconUrl?: string
++}
++
++export interface TownBuildingCostProps {
++  readonly rows: readonly TownBuildingCostRow[]
++}
