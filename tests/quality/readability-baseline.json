@@ -801,7 +801,7 @@
   "src/ui/heroes-kit.mjs goonk/simpleReturns": 4,
   "src/ui/heroes-kit.mjs goonk/namedSteps": 2,
   "src/ui/heroes-kit.mjs goonk/namedConditions": 2,
-  "src/ui/runtime.mjs goonk/namedSteps": 3,
+  "src/ui/runtime.mjs goonk/namedSteps": 2,
   "src/ui/runtime.mjs max-nested-callbacks": 2,
   "src/ui/runtime.mjs goonk/namedConditions": 9,
   "src/ui/runtime.mjs goonk/outerFunctions": 1,
