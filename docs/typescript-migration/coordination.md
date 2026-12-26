@@ -139,6 +139,13 @@ Durées relevées le 26 décembre 2026 sur deux contrôles verts, puis simulées
 | Lancer `suites` avant les tâches longues | Elle échoue en trois à quatre minutes | Quatre minutes de plus sur un contrôle vert, presque tout le calcul évité sur un contrôle rouge |
 | Capturer Chromium et WebKit en même temps | `material-screen-matrix-e2e.mjs` les traite l’un après l’autre et accepte déjà `UI_ENGINE` | Environ 40 minutes de calcul en moins. À garder seulement si les images restent identiques sur trois essais |
 
+Ces quatre changements mènent vers 20 minutes. Pour descendre plus bas, deux autres viennent ensuite :
+
+- **Découper toutes les tâches de plus de 7 minutes**, Vitest avec couverture et jeu empaqueté compris. La simulation donne 16 à 20 minutes avec 20 machines et 10 à 13 minutes avec 40. Le forfait GitHub Pro, qui passe de 20 à 40 tâches, ne devient utile qu’après ce découpage. Son achat revient à Franky.
+- **Ne pas rejouer les écrans quand le jeu servi est identique.** Sur 55 pull requests ouvertes, une dizaine ne change que des documents, des tests ou des scripts. Comparer le contenu construit de `web/`, l’archive du moteur, les données et les outils de capture avec un contrôle vert. Si tout est identique, garder seulement `suites` et la couverture. Au moindre doute, tout rejouer. Le contrôle complet reste obligatoire avant chaque publication.
+
+Choisir les écrans un par un ne fait presque rien gagner aujourd’hui. Le jeu charge tous ses modules au démarrage : sur ces 55 pull requests, un module modifié fait rejouer 132 ou 133 écrans sur les 133 étudiés. Ce choix deviendra utile quand les écrans React seront chargés à la demande.
+
 Les images de référence sont déjà réutilisées quand rien ne les a changées. Le premier contrôle après un changement large les reprend toutes : il double le temps des comparaisons.
 
 ## Essayer le jeu sur un iPhone simulé
