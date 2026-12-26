@@ -342,7 +342,7 @@ jobs:
       matrix:
         part: ['1', '2', '3 classic']
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.part == '3 classic' && 75 || 60 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -374,6 +374,10 @@ jobs:
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: node scripts/verify-web-inputs.mjs && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
+      - name: Compare army upgrade quote layouts
+        if: matrix.part == '3 classic'
+        timeout-minutes: 20
+        run: bash tests/quality/visual-reference.sh --compare tests/quality/compare-army-upgrade-quotes.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-army-quote-comparison"
       - name: Stage the package for native browser tests
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
@@ -402,6 +406,7 @@ jobs:
             ${{ runner.temp }}/hero-army-details-native
             ${{ runner.temp }}/adibou-native
             ${{ runner.temp }}/army-upgrade-native
+            ${{ runner.temp }}/goonk-army-quote-comparison
             ${{ runner.temp }}/troop-deployment-native
             ${{ runner.temp }}/troop-equipment-native
             ${{ runner.temp }}/battle-performance.json

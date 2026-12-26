@@ -532,7 +532,7 @@ function mount() {
   const armyUpgrades = createArmyUpgrades({
     root,
     command,
-    portrait: (unit) => portrait(unit),
+    portraitSource: (unit) => portraitSource(unit),
   })
   const heroEquipment = createHeroEquipment({
     root,

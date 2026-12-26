@@ -115,7 +115,7 @@ it('handles army upgrade dialog lifecycle and timers', async () => {
         }
       }
     },
-    portrait: (unit) => `<span data-p="${unit.id}"></span>`,
+    portraitSource: (unit) => `/portraits/${unit.id}.png`,
   })
   let acknowledgeUpgrade = false
 
@@ -162,6 +162,9 @@ it('handles army upgrade dialog lifecycle and timers', async () => {
   await passLimits(limits)
 
   expect(panel.textContent).toContain('Ressources insuffisantes')
+  expect(within(panel).getByAltText('Familiar').getAttribute('src')).toBe(
+    '/portraits/2.png',
+  )
 
   upgrades.update({
     turn: true,
@@ -328,10 +331,7 @@ it('handles army upgrade failures, stale quotes, unavailable status and error qu
 
   await player.user.click(within(panel).getByRole('heading', { level: 2 }))
 
-  const extraBtn = document.createElement('button')
-
-  panel.append(extraBtn)
-  await player.user.click(extraBtn)
+  expect(quotePage()).toBe(panel)
 
   upgrades.update({
     ...richState,

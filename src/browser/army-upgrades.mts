@@ -2,16 +2,18 @@ import { armyOrders } from './engine/army-orders.mjs'
 import {
   armyUpgradeAffordable,
   createUpgradePage,
-  type Portrait,
-  type UpgradeOperation,
-  type UpgradeQuote,
-  type UpgradeRequest,
-  type UpgradeState,
 } from './army-upgrade-page.mjs'
-import { closestTarget } from './closest-target.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
-import { uiText, useScreenComponents } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+import type {
+  UpgradeOperation,
+  UpgradePortraitSource,
+  UpgradeQuote,
+  UpgradeRequest,
+  UpgradeState,
+} from './army-upgrade-page.types.mjs'
 
 export {
   armyUpgradeAffordable,
@@ -21,7 +23,7 @@ export {
 interface UpgradeOptions {
   readonly root: HTMLElement
   readonly command: (action: number, ...values: number[]) => void
-  readonly portrait?: Portrait
+  readonly portraitSource?: UpgradePortraitSource
 }
 
 const answerLimit = 5000
@@ -59,13 +61,7 @@ function applyOperation(
   if (operation.status === 'failed') {
     request.failed = true
     request.quote = null
-    stopWaiting(
-      request,
-      uiText(
-        'Upgrade interrupted. Already completed evolutions are retained. Close and check the army.',
-        'Amélioration interrompue. Les évolutions déjà effectuées sont conservées. Ferme et vérifie l’armée.',
-      ),
-    )
+    stopWaiting(request, readMessage('armyUpgrade.interrupted', getLanguage()))
   }
 
   const finished = operation.status === 'done' && request.running
@@ -80,47 +76,29 @@ function applyQuote(request: UpgradeRequest, quote: UpgradeQuote) {
     quote.status !== 'ready' &&
     quote.hash !== request.quote?.hash
   )
-    stopWaiting(
-      request,
-      uiText(
-        'The army or cost changed. Review and confirm again.',
-        'L’armée ou le coût a changé. Vérifie puis confirme à nouveau.',
-      ),
-    )
+    stopWaiting(request, readMessage('armyUpgrade.changed', getLanguage()))
 
   if (!request.pending && !request.failed) request.quote = quote
 
   if (quote.status === 'unavailable' && request.pending)
     stopWaiting(
       request,
-      uiText(
-        'Upgrade unavailable. Check the army and resources.',
-        'Amélioration indisponible. Vérifie l’armée et les ressources.',
-      ),
+      readMessage('armyUpgrade.quoteUnavailable', getLanguage()),
     )
 }
 
 const refuseUpgrade = (request: UpgradeRequest) =>
-  stopWaiting(
-    request,
-    uiText(
-      'Upgrade not accepted. Close and request a new quote.',
-      'Amélioration non acceptée. Ferme et demande un nouveau devis.',
-    ),
-  )
+  stopWaiting(request, readMessage('armyUpgrade.refused', getLanguage()))
 
 const missingQuote = () =>
-  uiText(
-    'No quote received. Close and try again.',
-    'Devis non reçu. Ferme puis réessaie.',
-  )
+  readMessage('armyUpgrade.missingQuote', getLanguage())
 
 export function createArmyUpgrades({
   root,
   command,
-  portrait = () => '',
+  portraitSource,
 }: UpgradeOptions) {
-  const page = createUpgradePage(root, portrait)
+  const page = createUpgradePage(root, { confirm, close }, portraitSource)
   const quoteLimit = createTimer(answerLimit, reportMissingQuote)
   const upgradeLimit = createTimer(answerLimit, reportRefusal)
   const request: UpgradeRequest = { ...untouched }
@@ -164,18 +142,19 @@ export function createArmyUpgrades({
     if (army !== null) render()
   }
 
-  page.panel.addEventListener('click', (event) => {
-    const button = closestTarget<HTMLButtonElement>(event, 'button')
-    if (!button || button.disabled) return
+  function confirm(): void {
+    const { quote, pending } = request
+    const armyId = army
+    const allowed = Boolean(state.turn) && state.heroWindow?.owned !== false
+    if (pending || !allowed) {
+      return
+    }
 
-    if (button.hasAttribute('data-army-upgrade-cancel')) close()
-    else if (
-      button.hasAttribute('data-army-upgrade-confirm') &&
-      armyUpgradeAffordable(request.quote, state.resources) &&
-      state.turn
-    )
-      confirmUpgrade(required(army, 'army'), required(request.quote, 'quote'))
-  })
+    const available = armyId !== null && quote !== null
+    if (available && armyUpgradeAffordable(quote, state.resources)) {
+      confirmUpgrade(armyId, quote)
+    }
+  }
 
   return {
     show(armyId: number) {
@@ -185,7 +164,6 @@ export function createArmyUpgrades({
       Object.assign(request, untouched)
       page.mount()
       render()
-      useScreenComponents(page.panel)
       required(
         page.panel.querySelector<HTMLElement>('[data-army-upgrade-cancel]'),
         'upgrade cancel button',

@@ -92,7 +92,7 @@ it.each([
     )
     expect(quote.findButton(confirmName)).toBeNull()
 
-    await quote.press('Retour')
+    await quote.press('Fermer')
 
     expect(findQuote()).toBeNull()
     expect(command).toHaveBeenCalledTimes(1)

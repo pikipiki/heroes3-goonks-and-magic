@@ -2,6 +2,7 @@ import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
+  showArmyUpgradePage,
   showBattleResult,
   showCampaignSetup,
   showMithril,
@@ -45,6 +46,30 @@ it('shows the preparation of a campaign', () => {
   })
 
   expect(screen.getByRole('status')).toBeTruthy()
+})
+
+it('mounts the army upgrade view through the browser entry', () => {
+  const state = createStateStore({
+    rows: [],
+    prices: [],
+    status: 'Calculating evolutions',
+    unavailable: false,
+    pending: false,
+    canConfirm: false,
+  })
+
+  showArmyUpgradePage(menu, {
+    state,
+    actions: { confirm: vi.fn(), close: vi.fn() },
+    paintCanvas: vi.fn(),
+  })
+
+  expect(screen.getByRole('status').textContent).toBe('Calculating evolutions')
+  expect(
+    screen.getByRole('button', {
+      name: /Confirm upgrades|Confirmer les améliorations/u,
+    }),
+  ).toHaveProperty('disabled', true)
 })
 
 it('shows the result of a battle', () => {

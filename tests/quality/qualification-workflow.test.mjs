@@ -46,6 +46,14 @@ it('plays each packaged check once, in the publication and in the qualification'
   expect(qualified.toSorted()).toEqual(everything.toSorted())
   expect(stepWith('packaged-checks.sh 1 2 3\n')).toHaveLength(1)
   expect(stepWith('packaged-checks.sh classic\n')).toHaveLength(1)
+
+  const quoteSteps = qualification
+    .split(/^ {6}- /mu)
+    .filter((step) => step.includes('compare-army-upgrade-quotes.mjs'))
+
+  expect(quoteSteps).toHaveLength(1)
+  expect(quoteSteps[0]).toContain("if: matrix.part == '3 classic'")
+  expect(quoteSteps[0]).toContain('"$GOONK_VISUAL_REFERENCE"')
 })
 
 it('plays every listed journey with the real engine in both workflows', () => {
