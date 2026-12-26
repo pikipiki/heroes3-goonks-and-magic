@@ -1,4 +1,5 @@
 {
+  "adventureLoading.message": "Chargement de l’aventure…",
   "alerts.help": "Alertes en multijoueur quand le jeu tourne en arrière-plan. Sur iPhone, ouvre le jeu depuis l’écran d’accueil.",
   "alerts.off": "Activer les notifications",
   "alerts.on": "Notifications activées",

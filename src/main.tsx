@@ -1,3 +1,4 @@
+import { AdventureLoadingMessage } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage'
 import { TroopEquipmentCurrent } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent'
 import { CommanderTreeToolbar } from './components/hero/CommanderTreeView/CommanderTreeToolbar'
 import { CommanderTreeView } from './components/hero/CommanderTreeView/CommanderTreeView'
@@ -35,6 +36,7 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
 import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
@@ -71,6 +73,13 @@ import type { CreatureRankPreviewContainerProps } from './containers/creature/Cr
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showAdventureLoadingMessage(
+  host: Element,
+  props: AdventureLoadingMessageProps,
+): void {
+  renderScreen(host, <AdventureLoadingMessage {...props} />)
+}
 
 export function showTroopEquipmentCurrent(
   host: Element,

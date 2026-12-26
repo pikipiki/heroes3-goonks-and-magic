@@ -1,5 +1,9 @@
 import { getLanguage } from './locale-state.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  readMessage,
+  showAdventureLoadingMessage,
+} from './ui/mui-runtime.mjs'
 
 export interface LoadingSource {
   readonly mode?: string
@@ -33,13 +37,9 @@ function showMessage(status: HTMLElement) {
   const language = getLanguage() === 'fr' ? 'fr' : 'en'
   if (status.dataset.language === language) return
 
-  const message =
-    language === 'fr' ? 'Chargement de l’aventure…' : 'Loading adventure…'
+  const message = readMessage('adventureLoading.message', language)
   status.dataset.language = language
-  renderMarkup(
-    status,
-    `<p>${message}</p><progress aria-label="${message}"></progress>`,
-  )
+  showAdventureLoadingMessage(status, { message })
 }
 
 function createReturnWatcher() {
@@ -104,6 +104,7 @@ export function createLoadingState(root: HTMLElement) {
         status ??= createStatus(root)
         showMessage(status)
       } else {
+        disposeMaterialRoot(status, false)
         status?.remove()
         status = null
       }

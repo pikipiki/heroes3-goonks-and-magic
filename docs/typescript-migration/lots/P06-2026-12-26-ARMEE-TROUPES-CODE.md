@@ -269,6 +269,16 @@ Créatures et calendrier est sauvegardé à `d1168630b` sur `backup/p06-creature
 
 Les PR Bâtiments #160, #161 et #162 sont sauvegardées. La PR 162 porte l’inventaire du futur groupe. Le commandant passe ses parcours Chromium/WebKit, 25 tests et onze modules à 100 %. Ses fichiers restent dans `/private/tmp/goonk-p06-commander-tree.current` avant sauvegarde GitHub. Les quatre modules d’équipement ont passé les contrôles, dont trois au premier essai. Les patches acceptés sont archivés et le modèle intègre les règles des refus.
 
-## Équipement actuel des troupes préparé
+## Préparation des lots suivants à 21 h 36 CET
 
-La vue React affiche les statistiques, l’objet et son portrait avec les composants proposés par DeepSeek. Le magasin réutilise la même vue quand les statistiques changent et la démonte à la fermeture. Le contrôleur natif conserve la sélection et la confirmation. Treize tests ciblés couvrent cinq modules à 100 % aux quatre mesures. Le parcours du moteur reste à rejouer lors de la qualification de ce groupe.
+Armée #137 à #139 et #141 est bloqué sur [51998216505](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505). Résultat terminal avec 87 tâches vertes, 14 en échec et trois annulées. Deux fabrications de la référence Pages étaient encore bloquées. La réparation `6929ffd42`, sauvegardée sur `backup/p06-army-second-label-and-registry-20261226`, inscrit quatre tests et restaure le nom accessible français du menu. Les six captures Équipement à 320 pixels passent sur Chromium et WebKit. Le témoin natif local a échoué avant le menu du jeu. Poursuivre la reprise Armée avec les captures et le témoin natif dans un contrôle ultérieur.
+
+Créatures et calendrier #128, #158 et #159 tourne sur [52004625576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) à `1551854ad4d7ea001f00e4df2f5f94d5504ac8d5`, sur la version en ligne `00e662a67`. Un seul lanceur l’attend. La première tentative [52004025155](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004025155) demandait deux références de dette diminuées pour les échanges. Le lint complet et le format passent depuis la correction. Les commandes de publication Créatures sont dans les lanceurs archivés.
+
+Bâtiments #160 à #162 est sauvegardé sur `backup/p06-buildings-on-creatures-20261226` à `e325c0647`. Son registre passe et 63 essais couvrent 14 modules à 100 % aux quatre mesures. Le parcours de construction passe en Chromium et WebKit. Le lanceur sur Pages est archivé. Le composant de portrait commun a été repris de la branche Armée pour cette projection. Les brouillons [Commandant #163](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/163) et [Équipement #164](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/164) sont sauvegardés et attendent une qualification complète.
+
+DeepSeek a accepté les quatre composants de chargement lors des vagues 52004057815 et 52004671255. Trois ont passé au premier essai. La réponse du démarrage temporaire a atteint sa limite et la correction compacte est acceptée. Les quatre patches sont archivés et le [modèle enrichi](archive-p06-20261226/DEEPSEEK-MODELE-P06.md) conserve les règles de prévention. Le dernier audit après Équipement donnait 182 envois et 2,177720952 USD. Cinq envois réglés depuis, sans avertissement à 80 %.
+
+## Message de chargement d’aventure préparé
+
+La notification utilise le composant DeepSeek et la barre MUI en français et en anglais. Le contrôleur d’origine décide quand la montrer et démonte la racine à la fin. Douze essais ciblés couvrent deux modules à 100 % aux quatre mesures. Le parcours de démarrage complet reste à vérifier avec le lot prévu.

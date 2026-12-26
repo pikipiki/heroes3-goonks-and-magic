@@ -1,4 +1,5 @@
 {
+  "adventureLoading.message": "Loading adventure…",
   "alerts.help": "Alerts during online games while the game is running in the background. On iPhone, open the game from the Home Screen.",
   "alerts.off": "Enable notifications",
   "alerts.on": "Notifications on",

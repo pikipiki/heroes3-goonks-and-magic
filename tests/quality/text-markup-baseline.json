@@ -18,7 +18,6 @@
   "src/browser/hosted-map-picker.mts": 2,
   "src/browser/hosted-match-form.mts": 2,
   "src/browser/hosted-mode-buttons.mts": 2,
-  "src/browser/loading-state.mts": 1,
   "src/browser/loading.mts": 2,
   "src/browser/online-lobby-panel.mts": 3,
   "src/browser/online-scenario-list.mts": 1,
