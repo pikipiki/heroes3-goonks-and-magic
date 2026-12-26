@@ -27,6 +27,7 @@ jobs:
           cases=docs/typescript-migration/evidence/browser-modules/cases/scripts
           tests/quality/node_modules/.bin/tsc --noEmit --strict --module nodenext --target es2024 --types node \
             --typeRoots tests/quality/node_modules/@types "$cases/"*.mts
+      - run: pnpm run build:ui
       - name: Compare all new fixtures and two existing browser fixtures without launching a browser
         env:
           REFERENCE: 03d9b6e654f7b8f1d3bae31d6033d17de4d09854
