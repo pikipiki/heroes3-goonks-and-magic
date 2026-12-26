@@ -11,6 +11,8 @@ const patience = 300_000
 const downloadPatience = 900_000
 const lobbyTapLimit = 3
 const lobbyTapInterval = 10_000
+const menuOpenPatience = 10_000
+const menuAttempts = []
 mkdirSync(folder, { recursive: true })
 
 async function call(method, address, body) {
@@ -79,7 +81,7 @@ async function shown(using) {
 const passing =
   /stale element|not interactable|intercepted|debugger did not respond/
 
-async function until(name, probe, limit = patience) {
+async function poll(probe, limit) {
   const deadline = Date.now() + limit
   while (Date.now() < deadline) {
     const found = await probe().catch((error) => {
@@ -87,6 +89,12 @@ async function until(name, probe, limit = patience) {
     })
     if (found) return found
   }
+  return null
+}
+
+async function until(name, probe, limit = patience) {
+  const found = await poll(probe, limit)
+  if (found) return found
   throw new Error(`Nothing on the screen for ${name}: ${lastSeen}`)
 }
 
@@ -157,12 +165,45 @@ async function openLobby() {
   })
 }
 
+async function pressGameMenu(orientation, attempt, buttonElement) {
+  menuAttempts.push({ orientation, attempt })
+  writeFileSync(
+    path.join(folder, 'game-menu-attempts.json'),
+    JSON.stringify(menuAttempts),
+  )
+  console.log(orientation, 'Game menu press', attempt)
+  await touch(buttonElement)
+}
+
+async function openGameMenu(orientation) {
+  await pressGameMenu(orientation, 1, await button('Game menu'))
+  const settings = await poll(
+    () => shown(buttonNamed('Settings')),
+    menuOpenPatience,
+  )
+  if (settings) return settings
+
+  const target = await until(
+    'Settings or Game menu',
+    async () => {
+      const opened = await shown(buttonNamed('Settings'))
+      if (opened) return { opened }
+      const menuButton = await shown(buttonNamed('Game menu'))
+      return menuButton && { menuButton }
+    },
+    menuOpenPatience,
+  )
+  if (target.opened) return target.opened
+
+  await pressGameMenu(orientation, 2, target.menuButton)
+  return button('Settings', menuOpenPatience)
+}
+
 async function checkOrientation(orientation) {
   await session('POST', '/orientation', { orientation })
   await button('End turn')
   await picture('map-' + orientation.toLowerCase())
-  await tap('Game menu')
-  const settings = await button('Settings')
+  const settings = await openGameMenu(orientation)
   const { x: left } = await session('GET', `/element/${settings}/rect`)
   await picture('menu-' + orientation.toLowerCase())
   if (orientation === 'LANDSCAPE')

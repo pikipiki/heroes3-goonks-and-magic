@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06 reprend avec les PR 155, 156, 154 et 122, composées sur `ab1b7054`. Les 59 essais ciblés et les quatre configurations TypeScript passent. Les six modules applicatifs mesurés atteignent 100 % aux quatre mesures. Le prochain contrôle est la qualification complète de ce groupe avant Pages.
+P06 reprend avec les PR 155, 156, 154 et 122, composées sur `ab1b7054`. Les 59 essais ciblés et les quatre configurations TypeScript passent. Les sept modules applicatifs mesurés atteignent 100 % aux quatre mesures. La qualification complète du groupe est lancée. Le contrôle Safari consigne chaque appui sur le menu et réessaie une fois si les réglages restent absents.
 
 La première tentative du [contrôle 51922181358](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51922181358) a atteint 100 tâches vertes. Le job grimoire a atteint sa limite lors de la préparation de la référence Pages. L’assemblage a refusé la preuve empaquetée incomplète. Seul ce job et son assemblage ont été relancés sur 611beb6e.
 
