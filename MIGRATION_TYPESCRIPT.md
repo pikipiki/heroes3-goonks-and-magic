@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Armée #133 à #136 est en ligne sur `00e662a67` après les neuf tâches Pages. L’essai Safari est en cours. Le deuxième sous-lot Armée et le groupe Créatures sont sauvegardés.
+
 P06. Point de contexte à environ 10 %. Pages vérifie le premier sous-lot Armée et le relais contient le prochain contrôle exact. Le patch Créatures en validation reste sur la branche de relais.
 
 P06. Pages vérifie le premier sous-lot Armée. Le second sous-lot est prêt. Le relais conserve la correction en contrôle du cycle de vie du conseil et les commandes de reprise.
