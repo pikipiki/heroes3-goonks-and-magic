@@ -6,6 +6,20 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les cinq essais du comparateur de devis Armée passent à 100 % aux quatre mesures. Le parcours réel de comparaison et ses seuils restent dans la qualification.
+
+P06. Rejoindre est en ligne et Safari sur iPhone 17 passe les deux orientations du premier appui. Le contrôle complet Armée #133 à #136 est en cours. Les PR 128, 158 et 159 préparent le groupe Créatures et calendrier.
+
+P06. Rejoindre reste en ligne. L’essai Safari GitHub s’arrête au téléchargement et le repli local se poursuit. Le premier sous-lot Armée repart en contrôle complet.
+
+P06. La première mesure DeepSeek compte dix premières réponses acceptées sur vingt. Les candidats utiles sont archivés et le registre compte 167 envois pour 2,051811564 USD.
+
+P06. Armée passe les 717 essais ciblés et les dix modules modifiés à 100 %. Son contrôle complet attend la validation iPhone de Rejoindre. Le conseil de créature, le rang et le calendrier passent leurs parcours ciblés sur Chromium et WebKit.
+
+P06. Rejoindre avec un code est en ligne sur `6b3ab462a`. Pages est vert. Safari iPhone est en cours, puis vient la qualification complète du premier sous-lot Armée.
+
+P06. Rejoindre réussit ses 104 tâches sur les 840 modules attendus. La publication `6b3ab462a` est poussée. Pages et Safari sont en vérification avant la qualification du premier sous-lot Armée.
+
 P06. Les trois contrôles ciblés Armée sont verts. Rejoindre rejoue son combat WebKit et le rapprochement sur le même commit. Le registre DeepSeek garde les plafonds de 1 000 envois et 10 USD.
 
 P06. Les contrôles Rejoindre et Armée ciblé sont actifs. Les candidats Armée sont sauvegardés sur les branches `backup/p06-army-exposed-20261226` et `backup/p06-army-second-exposed-20261226`.
