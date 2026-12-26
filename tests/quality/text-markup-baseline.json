@@ -41,6 +41,5 @@
   "src/browser/ui/purchase-context.mts": 2,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 8,
-  "web/troop-deployment.mjs": 1,
   "web/ui/render.mjs": 1
 }
