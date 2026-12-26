@@ -89,9 +89,12 @@ it.each([true, false])(
     expect(disabled ? cancelButton : confirmButton).toHaveFocus()
 
     await user.keyboard('{Enter}')
+
     if (!disabled) {
       await user.tab()
+
       expect(cancelButton).toHaveFocus()
+
       await user.keyboard('{Enter}')
     }
 

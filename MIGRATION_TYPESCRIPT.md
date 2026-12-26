@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
-| En cours | Témoin Storybook du cartouche HeroArtifactCard. | Le témoin compose le détail et sa zone d’actions avec Box de la bibliothèque MUI. La story est formatée et les témoins des actions désactivées passent par la navigation clavier. |
+| En cours | Témoin Storybook du cartouche HeroArtifactCard. | Le témoin compose le détail et sa zone d’actions avec Box de la bibliothèque MUI. La story est formatée et les témoins des actions désactivées séparent les actions clavier et les assertions de focus. |
 | Validé et publié | Prérequis G0 à G5 sur `aabf4236`. P02 autorisée selon le journal du 24 décembre à 00 h 08. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) et [journal de progression](docs/typescript-migration/progress.log). |
 | Validé et publié | Premier lot P02 à `23a07a33` : pilote TypeScript, moteur 0.4.331, parcours réparés. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51485167144), vrai démarrage vérifié le 24 décembre à 3 h 13. |
 | Validé et publié | Deuxième lot à `96cc7d4a` : déclarations P03, dix modules des menus et de la ville, moteur 0.4.332. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51494253242), vrai démarrage vérifié. |
