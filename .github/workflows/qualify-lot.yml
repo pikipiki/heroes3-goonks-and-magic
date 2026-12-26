@@ -550,7 +550,8 @@ jobs:
           - battle-camera
           - hero-exchange-split
           - commander-level
-          - market
+          - market:1/2
+          - market:2/2
           - mithril-prices
           - battle-inspection
           - hosted-library
@@ -659,7 +660,10 @@ jobs:
             checks: tavern army details on chromium|hero army details on chromium
           - part: '2'
             slice: '7'
-            checks: hero spellbook on chromium|town construction on chromium
+            checks: hero spellbook on chromium
+          - part: '2'
+            slice: '12'
+            checks: town construction on chromium
           - part: '3'
             slice: '8'
             checks: startup images|main menu launch in both browsers|tavern army details on webkit|hero army details on webkit|hero spellbook on webkit
