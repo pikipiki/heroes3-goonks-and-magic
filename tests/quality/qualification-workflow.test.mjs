@@ -35,6 +35,28 @@ const steps = pages.split(/^ {6}- /mu)
 
 const stepWith = (text) => steps.filter((step) => step.includes(text))
 
+it('holds long qualification jobs until suites passes', () => {
+  for (const job of ['measure', 'packages']) {
+    expect(workflowJob(qualification, job)).toMatch(/^ {4}needs: suites$/mu)
+  }
+
+  for (const job of [
+    'compare',
+    'packaged',
+    'engine',
+    'journeys',
+    'source127',
+    'compared',
+  ]) {
+    const definition = workflowJob(qualification, job)
+
+    expect(definition).toMatch(/^ {4}needs: \[[^\n]+, suites\]$/mu)
+    expect(definition).toContain(
+      "if: ${{ !cancelled() && needs.suites.result == 'success' }}",
+    )
+  }
+})
+
 it('plays each packaged check once, in the publication and in the qualification', () => {
   const [, matrix] = /\n {8}part: \[(.+)\]\n/u.exec(qualification)
   const parts = matrix.split(', ').map((part) => part.slice(1, -1).split(' '))
