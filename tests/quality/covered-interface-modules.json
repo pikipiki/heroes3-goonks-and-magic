@@ -54,6 +54,7 @@
   "src/components/layout/StatGrid/StatGrid.tsx",
   "src/components/layout/TitleHeader/TitleHeader.tsx",
   "src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.tsx",
+  "src/components/loading/TemporaryBootFailure/TemporaryBootFailure.tsx",
   "src/components/lobby/PlayersPanel/PlayersPanel.tsx",
   "src/components/lobby/ScenarioFilters/ScenarioFilters.tsx",
   "src/components/lobby/ScenarioName/ScenarioName.tsx",

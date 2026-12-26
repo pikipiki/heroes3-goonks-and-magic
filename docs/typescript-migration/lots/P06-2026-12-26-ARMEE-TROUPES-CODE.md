@@ -311,6 +311,16 @@ Commandant, Équipement et Chargement est sauvegardé sur `backup/p06-commander-
 
 Deux composants DeepSeek ont réussi après une correction. Le modèle a un exemple supplémentaire de séparation entre rendu, déclaration issue de `screen` et assertion. Les deux patches acceptés sont archivés. Le registre confirme 191 envois, 187 reçus, quatre imputations au maximum, aucune réservation en attente et 2,240908200 USD dépensés. Aucun avertissement à 80 %.
 
-## Commandant, Équipement et Chargement sur la version en ligne
+## Bâtiments conservé et contrôle suivant ouvert
 
-Les PR 163 à 165 sont projetées sur Pages `ca8eabba5` pendant la reprise de Bâtiments. La projection conserve le rail Armée publié et les montages Créatures. Les 45 tests ciblés, dont le registre des parcours, passent. Les 16 modules visés sont à 100 % aux quatre mesures. Les types UI et le registre des fichiers passent. Bâtiments est conservé sur `backup/p06-buildings-player-journeys-20261226` à `47a28e2f8`. Son contrôle a signalé des écarts visuels sur la liste et les bâtiments construits, ainsi que l’attente d’un appui sur Hypnose en Chromium et un déplacement de héros en anglais dans le jeu classique.
+[Le contrôle Bâtiments 52011838803](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) se termine avec 94 tâches vertes, huit en échec et deux sautées. Les quatre parties Construction divergent de la référence Pages et leur agrégation échoue. Deux parcours moteur échouent. Le registre de trois modules Bâtiments est corrigé sur `backup/p06-buildings-player-journeys-20261226` à `47a28e2f8` et ses neuf tests passent. Les seuils restent inchangés.
+
+Le seul [contrôle complet 52014333654](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52014333654) vérifie Commandant, Équipement et Chargement sur `764ac4491`, après la version Pages Créatures. Les 45 tests ciblés, les quatre mesures à 100 % sur 16 modules, le lint et le format passent. La commande 35074 suit le résultat dans `/private/tmp/goonk-p06-commander-equipment-loading-qualification`.
+
+Le dernier sort est sauvegardé à `207b069e4` sur `backup/p06-battle-last-spell-20261226`. Les flèches du roster sont sauvegardées à `85ad57eeb` sur `backup/p06-hero-roster-arrow-20261226`. Chromium passe. WebKit reproduit le même déplacement sur le roster d’origine. La projection Armée 137 à 139 et 141 est en cours de reprise sur ce groupe dans le checkout indiqué par `/private/tmp/goonk-p06-army-second-on-command.current`. Le sélecteur français du menu a été aligné dans son test, qui passe localement avec le registre des parcours.
+
+DeepSeek a validé quatre composants de présentation du salon et du choix des cartes au premier essai. Les patches sont archivés. Deux composants supplémentaires sont en cours pendant le contrôle du groupe 163 à 165.
+
+## Échec du démarrage temporaire en React
+
+Le message d’échec et le bouton de reprise sont assemblés avec le composant DeepSeek accepté. L’action appelle le rechargement existant. Les textes sont déplacés dans les deux catalogues avec le libellé déjà testé. Les six assertions ciblées passent, dont la reprise après échec et le délai d’initialisation. La première écriture HTML de `boot-screen.mts` est retirée. La branche est à regrouper avec les autres écrans de chargement local après les contrôles du groupe courant.

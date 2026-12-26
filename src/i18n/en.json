@@ -702,5 +702,7 @@
   "weeklyRecruits.noTown": "No towns under your control.",
   "weeklyRecruits.portal": "Summoning portal",
   "weeklyRecruits.stock": "In stock",
-  "weeklyRecruits.town": "Town"
+  "weeklyRecruits.town": "Town",
+  "temporaryBoot.failure": "The engine could not finish loading. Check your connection, then retry.",
+  "temporaryBoot.retry": "Réessayer"
 }

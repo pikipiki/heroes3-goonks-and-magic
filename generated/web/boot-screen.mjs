@@ -1,5 +1,6 @@
 import { watchState } from './engine/engine-state.mjs'
 import { formatBytes } from './loading.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 import {
@@ -7,6 +8,7 @@ import {
   escapeUI,
   renderMarkup,
 } from './ui/material-components.mjs'
+import { readMessage, showTemporaryBootFailure } from './ui/mui-runtime.mjs'
 export const TEMPORARY_STARTUP_BYTES = 405 * 1024 * 1024
 const engineLimit = 180000
 const readyDuration = 6000
@@ -47,16 +49,19 @@ function announceReady() {
   dismissal.start()
   const stopFollowing = watchState(followGame)
 }
+function retryStartup() {
+  location.reload()
+}
 function showFailure(status, error) {
   console.error('Temporary game startup failed', error)
-  renderMarkup(
-    status,
-    '<p>The engine could not finish loading. Check your connection, then retry.</p><button type="button">Réessayer</button>',
-  )
-  required(status.querySelector('button'), 'retry button').addEventListener(
-    'click',
-    () => location.reload(),
-  )
+  const language = getLanguage()
+  const message = readMessage('temporaryBoot.failure', language)
+  const retryLabel = readMessage('temporaryBoot.retry', language)
+  showTemporaryBootFailure(status, {
+    message,
+    retryLabel,
+    onRetry: retryStartup,
+  })
 }
 function createStage(status) {
   const partOf = (selector) =>

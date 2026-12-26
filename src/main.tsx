@@ -1,3 +1,4 @@
+import { TemporaryBootFailure } from './components/loading/TemporaryBootFailure/TemporaryBootFailure'
 import { AdventureLoadingMessage } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage'
 import { TroopEquipmentCurrent } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent'
 import { CommanderTreeToolbar } from './components/hero/CommanderTreeView/CommanderTreeToolbar'
@@ -33,6 +34,7 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { TemporaryBootFailureProps } from './components/loading/TemporaryBootFailure/TemporaryBootFailure.types'
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
@@ -67,6 +69,13 @@ import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmy
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showTemporaryBootFailure(
+  host: Element,
+  props: TemporaryBootFailureProps,
+): void {
+  renderScreen(host, <TemporaryBootFailure {...props} />)
+}
 
 export function showAdventureLoadingMessage(
   host: Element,

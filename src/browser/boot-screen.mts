@@ -1,6 +1,6 @@
-import type { EngineState } from './engine/engine-state.mjs'
 import { watchState } from './engine/engine-state.mjs'
 import { formatBytes } from './loading.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 import {
@@ -8,6 +8,9 @@ import {
   escapeUI,
   renderMarkup,
 } from './ui/material-components.mjs'
+import { readMessage, showTemporaryBootFailure } from './ui/mui-runtime.mjs'
+
+import type { EngineState } from './engine/engine-state.mjs'
 
 interface NativeWindow {
   readonly mode?: string
@@ -73,16 +76,20 @@ function announceReady() {
   const stopFollowing = watchState(followGame)
 }
 
-function showFailure(status: Element, error: unknown) {
+function retryStartup(): void {
+  location.reload()
+}
+
+function showFailure(status: Element, error: unknown): void {
   console.error('Temporary game startup failed', error)
-  renderMarkup(
-    status,
-    '<p>The engine could not finish loading. Check your connection, then retry.</p><button type="button">Réessayer</button>',
-  )
-  required(status.querySelector('button'), 'retry button').addEventListener(
-    'click',
-    () => location.reload(),
-  )
+  const language = getLanguage()
+  const message = readMessage('temporaryBoot.failure', language)
+  const retryLabel = readMessage('temporaryBoot.retry', language)
+  showTemporaryBootFailure(status, {
+    message,
+    retryLabel,
+    onRetry: retryStartup,
+  })
 }
 
 function createStage(status: Element) {
