@@ -21,7 +21,7 @@ import {
   inherited,
   qualificationJobs,
   qualificationRun,
-  qualifiedParts,
+  partsWithSharedHostedArtifact,
   reference,
   repository,
   write,
@@ -35,7 +35,9 @@ const workspace = fileURLToPath(new URL('../..', import.meta.url))
 const source = (path) => readFileSync(join(workspace, path), 'utf8')
 
 const pagesPath = '.github/workflows/pages.yml'
-const jobs = qualifiedParts(source('.github/workflows/qualify-lot.yml'))
+const jobs = partsWithSharedHostedArtifact(
+  source('.github/workflows/qualify-lot.yml'),
+)
 const folders = pagesComparisons(source(pagesPath))
 
 const names = (...command) =>
