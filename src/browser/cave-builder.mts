@@ -6,7 +6,6 @@ import {
   EMPTY_BUILDER_PROGRESS,
   advanceBuilderProgress,
 } from './cave-builder-session.mjs'
-import { closestTarget } from './closest-target.mjs'
 import { createTimer } from './timed-wait.mjs'
 import type { BuilderContext } from './cave-builder-offers.mjs'
 import type { Choice } from './cave-builder-page.mjs'
@@ -86,18 +85,6 @@ function createBuilderMount(root: HTMLElement): {
   return { scene, host }
 }
 
-function offerFromEvent(event: Event): Choice | null {
-  const button = closestTarget<HTMLButtonElement>(
-    event,
-    'button[data-builder-op]',
-  )
-  if (!button || button.disabled) {
-    return null
-  }
-
-  return chosenAction(button)
-}
-
 export function createCaveBuilder({ root, command }: BuilderOptions) {
   const { host, scene } = createBuilderMount(root)
   const page = createBuilderPage(host, {
@@ -145,7 +132,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
   }
 
   function selectOffer(event: Event): void {
-    const choice = offerFromEvent(event)
+    const choice = chosenAction(event)
     if (choice && !progress.pending) {
       advance({ kind: 'choose', choice })
     }
