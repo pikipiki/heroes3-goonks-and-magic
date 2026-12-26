@@ -67,6 +67,8 @@ it('joins every Vitest shard before applying the coverage gate', () => {
   expect(plan).toContain('name: measure-previous')
   expect(measure).toContain('vitest run --shard=')
   expect(measure).toContain('--reporter=blob')
+  expect(measure).toContain('qualify-coverage-files.mts')
+  expect(measure).not.toContain('vitest list --filesOnly --shard')
   expect(assembled).toContain('vitest run --merge-reports=')
   expect(assembled).toContain('vitest list --filesOnly')
   expect(assembled).toContain('name: measure-${{ matrix.revision }}')
