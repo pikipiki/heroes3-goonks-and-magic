@@ -2136,6 +2136,7 @@
       "area": "Héros et armées",
       "code": [
         "web/troop-deployment.mjs",
+        "web/troop-deployment-controls.mjs",
         "web/troop-deployment-page.mjs",
         "web/troop-deployment-selection.mjs"
       ],

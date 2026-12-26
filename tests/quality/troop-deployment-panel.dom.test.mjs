@@ -1,6 +1,6 @@
 import { it, expect, vi, afterEach } from 'vitest'
 import { screen, within } from 'storybook/test'
-import { createTroopDeployment } from '../../web/troop-deployment.mjs'
+import { createTroopDeployment } from '../../generated/web/troop-deployment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
@@ -147,11 +147,23 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   expect(page()).toBe(panel)
 
-  deployment.update(sampleDeployState({ revision: 1 }))
+  const sameRevision = sampleDeployState({
+    revision: 1,
+    troops: [],
+    targets: [],
+  })
+
+  deployment.update(sameRevision)
+
+  expect(summary('En attente du jeu…')).toBeTruthy()
 
   await passTime(5000)
 
   expect(summary(/Dépôt non confirmé/u)).toBeTruthy()
+  expect(within(panel).getByRole('spinbutton', { name: 'Quantité' })).toBe(
+    countInput,
+  )
+  expect(north.disabled).toBe(false)
 
   await player.user.click(takeBack)
   await player.press('Laisser la troupe ici')
@@ -182,6 +194,10 @@ it('handles troop deployment edge cases, invalid confirms and hero switching', a
   deployment.show(2)
 
   const panel = page()
+
+  deployment.show(2)
+
+  expect(page()).toBe(panel)
 
   await player.user.selectOptions(
     screen.getByRole('combobox', { name: 'Troop' }),
@@ -230,6 +246,12 @@ it('handles troop deployment edge cases, invalid confirms and hero switching', a
   deployment.update(sampleDeployState({ heroId: 99 }))
 
   expect(panel.isConnected).toBe(false)
+
+  deployment.update(state)
+  deployment.show(0)
+  deployment.update({ ...state, turn: false })
+
+  expect(page()).toBeNull()
 
   deployment.update({ mode: 'map', turn: true })
 

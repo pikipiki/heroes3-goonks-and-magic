@@ -2849,6 +2849,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/troop-deployment-controls.mjs": {
+    "evidence": "src/browser/troop-deployment-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/troop-deployment-page.mjs": {
     "evidence": "src/browser/troop-deployment-page.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2856,6 +2861,11 @@
   },
   "generated/web/troop-deployment-selection.mjs": {
     "evidence": "src/browser/troop-deployment-selection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/troop-deployment.mjs": {
+    "evidence": "src/browser/troop-deployment.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5400,6 +5410,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/troop-deployment-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/troop-deployment-panel.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/troop-deployment-page.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-deployment-panel.dom.test.mjs",
@@ -5409,6 +5425,12 @@
   "src/browser/troop-deployment-selection.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-deployment-selection.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/troop-deployment.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/troop-deployment-panel.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12452,6 +12474,11 @@
   },
   "web/troop-actions.mjs": {
     "evidence": "Déplacé vers generated/web/troop-actions.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/troop-deployment.mjs": {
+    "evidence": "Porté dans src/browser/troop-deployment.mts et émis vers generated/web/troop-deployment.mjs, URL publique inchangée.",
     "owner": "frontend",
     "role": "removed"
   },
