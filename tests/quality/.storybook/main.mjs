@@ -1,15 +1,20 @@
 import {fileURLToPath} from 'node:url';
 import {mergeConfig} from 'vite';
 
-const browserMessages = fileURLToPath(new URL('../../../src/i18n/messages.ts', import.meta.url));
+const portraitSources = new Map([
+  ['creature-portraits.mts:./ui/mui-runtime.mjs', '../../../src/i18n/messages.ts'],
+  ['goonk-hd-portraits.mts:./goonk-hd-portraits-data.mjs', '../../../web/goonk-hd-portraits-data.mjs'],
+]);
+const browserSourceDirectory = '/src/browser/';
 
-const portraitMessagesPlugin = {
-  name: 'goonk-portrait-messages',
+const portraitSourcesPlugin = {
+  name: 'goonk-portrait-sources',
   enforce: 'pre',
   resolveId(source, importer) {
-    if (source !== './ui/mui-runtime.mjs') return null;
-    if (!importer?.endsWith('/src/browser/creature-portraits.mts')) return null;
-    return browserMessages;
+    if (!importer?.includes(browserSourceDirectory)) return null;
+    const relativeImporter = importer.split(browserSourceDirectory).at(-1);
+    const location = portraitSources.get(relativeImporter + ':' + source);
+    return location ? fileURLToPath(new URL(location, import.meta.url)) : null;
   },
 };
 
@@ -24,7 +29,7 @@ export default {
   staticDirs: [{from: '../../../web/h3-theme', to: '/web/h3-theme'}],
   viteFinal(config) {
     return mergeConfig(config, {
-      plugins: [portraitMessagesPlugin],
+      plugins: [portraitSourcesPlugin],
       resolve: {dedupe: ['react', 'react-dom', 'storybook']},
     });
   },
