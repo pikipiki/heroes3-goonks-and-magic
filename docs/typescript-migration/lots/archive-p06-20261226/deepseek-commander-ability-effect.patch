@@ -1,0 +1,96 @@
+diff --git a/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.stories.tsx b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.stories.tsx
+new file mode 100644
+index 000000000..8ace6083e
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.stories.tsx
+@@ -0,0 +1,28 @@
++import { expect } from 'storybook/test'
++import { CommanderAbilityEffect } from './CommanderAbilityEffect'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Effet de capacité du commandant',
++  component: CommanderAbilityEffect,
++  args: { effect: 'Attaque +1.\nDéfense +1.' },
++} satisfies Meta<typeof CommanderAbilityEffect>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const showEffect: Story['play'] = async ({ args: { effect }, canvas }) => {
++  const paragraph = canvas.getByRole('paragraph')
++
++  await expect(paragraph).toBeVisible()
++  await expect(paragraph.textContent).toBe(effect)
++}
++
++export const MultilineEffect: Story = { play: showEffect }
++
++export const EmptyEffect: Story = {
++  args: { effect: '' },
++  play: showEffect,
++}
+diff --git a/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.test.tsx b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.test.tsx
+new file mode 100644
+index 000000000..3e784d029
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.test.tsx
+@@ -0,0 +1,27 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { CommanderAbilityEffect } from './CommanderAbilityEffect'
++
++it('shows a multiline effect and updates it', () => {
++  const initialEffect = 'Attaque +1.\nDéfense +1.'
++  const updatedEffect = 'Vitesse +1.'
++
++  const { rerender } = render(<CommanderAbilityEffect effect={initialEffect} />)
++
++  expect(screen.getByRole('paragraph')).toBeVisible()
++  expect(screen.getByRole('paragraph').textContent).toBe(initialEffect)
++
++  rerender(<CommanderAbilityEffect effect={updatedEffect} />)
++
++  expect(screen.getByRole('paragraph')).toBeVisible()
++  expect(screen.getByRole('paragraph').textContent).toBe(updatedEffect)
++})
++
++it('always renders the paragraph for an empty effect', () => {
++  const emptyEffect = ''
++
++  render(<CommanderAbilityEffect effect={emptyEffect} />)
++
++  expect(screen.getByRole('paragraph')).toBeVisible()
++  expect(screen.getByRole('paragraph')).toBeEmptyDOMElement()
++})
+diff --git a/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.tsx b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.tsx
+new file mode 100644
+index 000000000..774024a93
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.tsx
+@@ -0,0 +1,14 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { CommanderAbilityEffectProps } from './CommanderAbilityEffect.types'
++
++export function CommanderAbilityEffect({
++  effect,
++}: CommanderAbilityEffectProps): ReactNode {
++  return (
++    <Typography component="p" variant="body2" className="tree-effect">
++      {effect}
++    </Typography>
++  )
++}
+diff --git a/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.types.ts b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.types.ts
+new file mode 100644
+index 000000000..e870db021
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.types.ts
+@@ -0,0 +1,3 @@
++export interface CommanderAbilityEffectProps {
++  readonly effect: string
++}

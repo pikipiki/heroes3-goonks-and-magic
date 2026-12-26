@@ -1,0 +1,91 @@
+diff --git a/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.stories.tsx b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.stories.tsx
+new file mode 100644
+index 000000000..c1359f704
+--- /dev/null
++++ b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.stories.tsx
+@@ -0,0 +1,18 @@
++import { TownBuildingGroupHeading } from './TownBuildingGroupHeading'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Ville/Groupe de bâtiments',
++  component: TownBuildingGroupHeading,
++  args: {
++    label: 'Bâtiments disponibles',
++    amount: 3,
++  },
++} satisfies Meta<typeof TownBuildingGroupHeading>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Groupe: Story = {}
+diff --git a/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.test.tsx b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.test.tsx
+new file mode 100644
+index 000000000..1ff2f1233
+--- /dev/null
++++ b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.test.tsx
+@@ -0,0 +1,27 @@
++import { render, screen, within } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TownBuildingGroupHeading } from './TownBuildingGroupHeading'
++
++it('renders the label and amount in the heading', () => {
++  render(<TownBuildingGroupHeading label="Available buildings" amount={3} />)
++
++  const heading = screen.getByRole('heading', {
++    name: 'Available buildings 3',
++  })
++  const count = within(heading).getByText('3')
++
++  expect(heading).toBeInTheDocument()
++  expect(count).toHaveClass('building-count')
++})
++
++it('renders zero as the amount', () => {
++  render(<TownBuildingGroupHeading label="Locked buildings" amount={0} />)
++
++  const heading = screen.getByRole('heading', {
++    name: 'Locked buildings 0',
++  })
++  const count = within(heading).getByText('0')
++
++  expect(heading).toBeInTheDocument()
++  expect(count).toHaveClass('building-count')
++})
+diff --git a/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.tsx b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.tsx
+new file mode 100644
+index 000000000..2b8a92efc
+--- /dev/null
++++ b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.tsx
+@@ -0,0 +1,18 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TownBuildingGroupHeadingProps } from './TownBuildingGroupHeading.types'
++
++export function TownBuildingGroupHeading({
++  label,
++  amount,
++}: TownBuildingGroupHeadingProps): ReactNode {
++  return (
++    <Typography component="h3">
++      {label}{' '}
++      <Typography component="span" className="building-count">
++        {amount}
++      </Typography>
++    </Typography>
++  )
++}
+diff --git a/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.types.ts b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.types.ts
+new file mode 100644
+index 000000000..a4e7f6e2d
+--- /dev/null
++++ b/src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.types.ts
+@@ -0,0 +1,4 @@
++export interface TownBuildingGroupHeadingProps {
++  readonly label: string
++  readonly amount: number
++}

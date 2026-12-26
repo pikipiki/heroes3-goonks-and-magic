@@ -1,0 +1,120 @@
+diff --git a/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.stories.tsx b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.stories.tsx
+new file mode 100644
+index 000000000..8d0a086f5
+--- /dev/null
++++ b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.stories.tsx
+@@ -0,0 +1,35 @@
++import { expect, fn } from 'storybook/test'
++import { CommanderTreeChoice } from './CommanderTreeChoice'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Arbre du commandant/Choix',
++  component: CommanderTreeChoice,
++  args: {
++    choiceId: 7,
++    label: 'Choisir cette capacité',
++    selected: false,
++    onChoose: fn(),
++  },
++} satisfies Meta<typeof CommanderTreeChoice>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const chooseAbility: Story['play'] = async ({
++  args: { onChoose },
++  canvas,
++  userEvent,
++}) => {
++  const choiceButton = canvas.getByRole('button', {
++    name: 'Choisir cette capacité',
++  })
++
++  await userEvent.click(choiceButton)
++
++  await expect(onChoose).toHaveBeenCalledWith(7)
++}
++
++export const Choice: Story = { play: chooseAbility }
+diff --git a/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.test.tsx b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.test.tsx
+new file mode 100644
+index 000000000..c7bcd3b80
+--- /dev/null
++++ b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.test.tsx
+@@ -0,0 +1,31 @@
++import { render, screen } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { CommanderTreeChoice } from './CommanderTreeChoice'
++
++it('renders the selected choice and reports its id', async () => {
++  const onChoose = vi.fn()
++  const user = userEvent.setup()
++  const label = 'Choisir cette capacité'
++
++  render(
++    <CommanderTreeChoice
++      choiceId={7}
++      label={label}
++      selected
++      onChoose={onChoose}
++    />,
++  )
++  await user.click(screen.getByRole('button', { name: label }))
++
++  expect(screen.getByRole('button', { name: label })).toHaveAttribute(
++    'data-tree-choose',
++    '7',
++  )
++  expect(screen.getByRole('button', { name: label })).toHaveAttribute(
++    'aria-pressed',
++    'true',
++  )
++  expect(onChoose).toHaveBeenCalledOnce()
++  expect(onChoose).toHaveBeenCalledWith(7)
++})
+diff --git a/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.tsx b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.tsx
+new file mode 100644
+index 000000000..c058f7e14
+--- /dev/null
++++ b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.tsx
+@@ -0,0 +1,24 @@
++import { Button } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { CommanderTreeChoiceProps } from './CommanderTreeChoice.types'
++
++export function CommanderTreeChoice({
++  choiceId,
++  label,
++  selected,
++  onChoose,
++}: CommanderTreeChoiceProps): ReactNode {
++  return (
++    <Button
++      type="button"
++      variant="outlined"
++      data-tree-choose={choiceId}
++      aria-pressed={selected}
++      data-mui-component="Button"
++      onClick={() => onChoose(choiceId)}
++    >
++      {label}
++    </Button>
++  )
++}
+diff --git a/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.types.ts b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.types.ts
+new file mode 100644
+index 000000000..07ce03812
+--- /dev/null
++++ b/src/components/hero/CommanderTreeChoice/CommanderTreeChoice.types.ts
+@@ -0,0 +1,6 @@
++export interface CommanderTreeChoiceProps {
++  readonly choiceId: number
++  readonly label: string
++  readonly selected: boolean
++  readonly onChoose: (choiceId: number) => void
++}

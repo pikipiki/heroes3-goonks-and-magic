@@ -1,0 +1,85 @@
+diff --git a/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.stories.tsx b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.stories.tsx
+new file mode 100644
+index 000000000..92dc64a6e
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.stories.tsx
+@@ -0,0 +1,23 @@
++import { CommanderAbilityHeader } from './CommanderAbilityHeader'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/En-tête de capacité',
++  component: CommanderAbilityHeader,
++  args: {
++    icon: 'ATK+DEF',
++    title: 'Fireball',
++    status: 'Learned',
++  },
++} satisfies Meta<typeof CommanderAbilityHeader>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Learned: Story = {
++  args: {
++    status: 'Learned',
++  },
++}
+diff --git a/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.test.tsx b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.test.tsx
+new file mode 100644
+index 000000000..8b73490f6
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.test.tsx
+@@ -0,0 +1,13 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { CommanderAbilityHeader } from './CommanderAbilityHeader'
++
++it('renders the ability icon, title and status', () => {
++  render(
++    <CommanderAbilityHeader icon="ATK+DEF" title="Fireball" status="Learned" />,
++  )
++
++  expect(screen.getByText('ATK+DEF')).toHaveClass('tree-combination')
++  expect(screen.getByText('Fireball')).toHaveClass('tree-ability-title')
++  expect(screen.getByText('Learned')).toHaveClass('MuiChip-label')
++})
+diff --git a/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.tsx b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.tsx
+new file mode 100644
+index 000000000..0d099a7a1
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.tsx
+@@ -0,0 +1,18 @@
++import { Chip } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { CommanderAbilityHeaderProps } from './CommanderAbilityHeader.types'
++
++export function CommanderAbilityHeader({
++  icon,
++  title,
++  status,
++}: CommanderAbilityHeaderProps): ReactNode {
++  return (
++    <span className="tree-ability-heading">
++      <span className="tree-combination">{icon}</span>
++      <span className="tree-ability-title">{title}</span>
++      <Chip size="small" label={status} />
++    </span>
++  )
++}
+diff --git a/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.types.ts b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.types.ts
+new file mode 100644
+index 000000000..f9acc07bb
+--- /dev/null
++++ b/src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.types.ts
+@@ -0,0 +1,7 @@
++import type { ReactNode } from 'react'
++
++export interface CommanderAbilityHeaderProps {
++  readonly icon: ReactNode
++  readonly title: string
++  readonly status: string
++}

@@ -1,0 +1,121 @@
+diff --git a/src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx b/src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx
+new file mode 100644
+index 000000000..0a386694b
+--- /dev/null
++++ b/src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx
+@@ -0,0 +1,33 @@
++import { expect, fn } from 'storybook/test'
++import { TownBuildingTile } from './TownBuildingTile'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Ville/Carte de bâtiment',
++  component: TownBuildingTile,
++  args: {
++    buildingId: 7,
++    name: 'Hôtel de ville',
++    summary: 'Réduit le coût des constructions.',
++    artwork: <span>🏰</span>,
++    caption: <small>Bâti</small>,
++    onSelect: fn(),
++  },
++} satisfies Meta<typeof TownBuildingTile>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const selectBuilding: Story['play'] = async ({
++  args: { buildingId, onSelect },
++  canvas,
++  userEvent,
++}) => {
++  await userEvent.click(canvas.getByRole('button', { name: /Hôtel de ville/u }))
++
++  await expect(onSelect).toHaveBeenCalledWith(buildingId)
++}
++
++export const Carte: Story = { play: selectBuilding }
+diff --git a/src/components/town/TownBuildingTile/TownBuildingTile.test.tsx b/src/components/town/TownBuildingTile/TownBuildingTile.test.tsx
+new file mode 100644
+index 000000000..165511deb
+--- /dev/null
++++ b/src/components/town/TownBuildingTile/TownBuildingTile.test.tsx
+@@ -0,0 +1,26 @@
++import { render, screen } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { TownBuildingTile } from './TownBuildingTile'
++
++it('selects the building by name and shows its summary', async () => {
++  const onSelect = vi.fn()
++  const user = userEvent.setup()
++  const summaryText = 'Réduit le coût des constructions.'
++
++  render(
++    <TownBuildingTile
++      buildingId={7}
++      name="Hôtel de ville"
++      summary={summaryText}
++      artwork={<span>🏰</span>}
++      caption={<small>Bâti</small>}
++      onSelect={onSelect}
++    />,
++  )
++  await user.click(screen.getByRole('button', { name: /Hôtel de ville/u }))
++
++  expect(onSelect).toHaveBeenCalledOnce()
++  expect(onSelect).toHaveBeenCalledWith(7)
++  expect(screen.getByText(summaryText)).toBeVisible()
++})
+diff --git a/src/components/town/TownBuildingTile/TownBuildingTile.tsx b/src/components/town/TownBuildingTile/TownBuildingTile.tsx
+new file mode 100644
+index 000000000..4f3669d53
+--- /dev/null
++++ b/src/components/town/TownBuildingTile/TownBuildingTile.tsx
+@@ -0,0 +1,28 @@
++import { Button } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TownBuildingTileProps } from './TownBuildingTile.types'
++
++export function TownBuildingTile({
++  buildingId,
++  name,
++  summary,
++  artwork,
++  caption,
++  onSelect,
++}: TownBuildingTileProps): ReactNode {
++  return (
++    <Button
++      type="button"
++      variant="outlined"
++      className="building-tile"
++      data-building-id={buildingId}
++      onClick={() => onSelect(buildingId)}
++    >
++      {artwork}
++      <strong>{name}</strong>
++      <span className="building-summary">{summary}</span>
++      {caption}
++    </Button>
++  )
++}
+diff --git a/src/components/town/TownBuildingTile/TownBuildingTile.types.ts b/src/components/town/TownBuildingTile/TownBuildingTile.types.ts
+new file mode 100644
+index 000000000..77addde47
+--- /dev/null
++++ b/src/components/town/TownBuildingTile/TownBuildingTile.types.ts
+@@ -0,0 +1,10 @@
++import type { ReactNode } from 'react'
++
++export interface TownBuildingTileProps {
++  readonly buildingId: number
++  readonly name: string
++  readonly summary: string
++  readonly artwork: ReactNode
++  readonly caption: ReactNode
++  readonly onSelect: (buildingId: number) => void
++}
