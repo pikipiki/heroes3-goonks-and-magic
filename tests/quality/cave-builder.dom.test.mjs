@@ -60,7 +60,7 @@ const builderPanel = () => screen.queryByRole('dialog', { name: 'Builder' })
 
 const control = (name) => screen.getByRole('button', { name })
 
-const evacuateHall = () => control('Évacuer (300 or en plus) et démolir')
+const evacuateHall = () => control('Evacuate (300 extra gold) and demolish')
 
 const closeName = /^(?:Fermer|Close)$/u
 
@@ -125,7 +125,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
 
   await player.user.click(
     screen.getAllByRole('button', {
-      name: 'Combattre les occupants puis démolir',
+      name: 'Fight the occupants, then demolish',
     })[0],
   )
   await passLimits(limits)
@@ -227,40 +227,43 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
 
   expect(commands).toEqual([[103, 1, 2, 4, 1, 0]])
 
+  const waitingRuins = {
+    available: true,
+    canAct: false,
+    hero: 1,
+    town: 2,
+    remaining: 0,
+    ruined: true,
+    rebuildReady: false,
+    rebuildGold: 2000,
+  }
+
   builder.update({
     mode: 'town',
-    caveBuilder: {
-      available: true,
-      canAct: false,
-      hero: 1,
-      town: 2,
-      remaining: 0,
-      ruined: true,
-      rebuildReady: false,
-      rebuildReadyDay: 8,
-      rebuildGold: 2000,
-    },
+    caveBuilder: { ...waitingRuins, rebuildReadyDay: 8 },
   })
 
   expect(panel.textContent).toContain('8')
 
   builder.update({
     mode: 'town',
-    caveBuilder: {
-      available: true,
-      canAct: false,
-      hero: 1,
-      town: 2,
-      remaining: 0,
-      ruined: true,
-      rebuildReady: false,
-      rebuildReason: 'Wait longer',
-      rebuildGold: 2000,
-      ghosts: 2,
-    },
+    caveBuilder: { ...waitingRuins, rebuildReason: 'Wait longer', ghosts: 2 },
   })
 
   expect(panel.textContent).toContain('Wait longer')
+
+  builder.update(sampleTownState)
+
+  expect(builderPanel()).toBe(panel)
+  expect(screen.queryByText('Wait longer')).toBeNull()
+
+  await player.press('Recover the Grail (1000 gold, no materials)')
+  await player.press('Confirm')
+
+  expect(commands).toEqual([
+    [103, 1, 2, 4, 1, 0],
+    [103, 7, 3, 0, 26, 1],
+  ])
 })
 
 it('keeps native acknowledgement and cleanup working inside the Material dialog', async () => {
@@ -297,7 +300,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
 
   await close()
 
-  expect(screen.queryByText(/démolitions? restantes? aujourd’hui/u)).toBeNull()
+  expect(screen.queryByText(/demolitions remaining today/u)).toBeNull()
   expect(document.activeElement).toBe(launcher())
 })
 
