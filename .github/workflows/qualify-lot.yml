@@ -564,7 +564,8 @@ jobs:
           - campaign-dialogs
           - campaign-media
           - hosted-alerts
-          - hosted-delete
+          - hosted-delete:1/2
+          - hosted-delete:2/2
           - progression
           - spellbook-states
           - online-notices
