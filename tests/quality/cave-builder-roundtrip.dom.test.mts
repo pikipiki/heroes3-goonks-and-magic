@@ -68,6 +68,7 @@ it('remounts the ruined town controls in the same open Builder dialog', async ()
   }
 
   const shell = vi.spyOn(materialRuntime, 'showCaveBuilderShell')
+
   shell.mockImplementation(captureConfirmation)
 
   document.body.append(root)
