@@ -1,9 +1,9 @@
 import {
   actionsMarkup,
-  detailMarkup,
   projectMarkup,
   sideMarkup,
 } from './town-building-detail.mjs'
+import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
 import { buildingListContent } from './town-building-list-content.mjs'
 import {
@@ -19,7 +19,11 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { escapeUI, uiText } from './ui/primitives.mjs'
-import { disposeMaterialRoot, showTownBuildingList } from './ui/mui-runtime.mjs'
+import {
+  disposeMaterialRoot,
+  showTownBuildingDetail,
+  showTownBuildingList,
+} from './ui/mui-runtime.mjs'
 const detailRegion = '.building-detail'
 const scrollRegions = [
   '.building-list',
@@ -36,9 +40,8 @@ function completedMarkup({ unlockRoute }, building) {
 }
 function buildingMarkup({ body, view, artwork }, state, building, completed) {
   const project = projectMarkup(view, state, building, isWide(body))
-  const detail = detailMarkup(artwork, view, state, building)
   const side = sideMarkup(artwork, state, building, completed)
-  return `<div class="building-content">${project}${detail}</div>${side}`
+  return `<div class="building-content">${project}<article class="building-detail"></article></div>${side}`
 }
 function canGoBack(view, completed) {
   const { unlockRoute, project, selected } = view
@@ -114,11 +117,17 @@ function mountBuildingList(panel, { artwork, view }, state, cards) {
   showTownBuildingList(host, content)
   return host
 }
+function mountBuildingDetail(panel, { artwork, view }, state, building) {
+  const host = required(panel.querySelector(detailRegion), 'building detail')
+  const detail = buildingDetailContent(artwork, view, state, building)
+  showTownBuildingDetail(host, detail)
+  return host
+}
 export function createBuildingPanel(parts, press) {
   const { body, view, artwork, getState } = parts
   let dock
   let events
-  let listHost = null
+  let contentHost = null
   const handleClick = pressHandler(press)
   function changeCategory({ target, currentTarget }) {
     if (!(target instanceof HTMLSelectElement)) return
@@ -142,8 +151,8 @@ export function createBuildingPanel(parts, press) {
   }
   function stop() {
     events?.abort()
-    disposeMaterialRoot(listHost, false)
-    listHost = null
+    disposeMaterialRoot(contentHost, false)
+    contentHost = null
   }
   function render(state) {
     const cards = buildingCards(visibleBuildings(state.buildings))
@@ -164,7 +173,9 @@ export function createBuildingPanel(parts, press) {
     if (sheet) describeSheet(sheet, panel, building, view, completed)
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
     useScreenControls(panel)
-    if (!building) listHost = mountBuildingList(panel, parts, state, cards)
+    contentHost = building
+      ? mountBuildingDetail(panel, parts, state, building)
+      : mountBuildingList(panel, parts, state, cards)
     if (building && sheet)
       dock = createDock(sheet, actionsMarkup(artwork, view, state, building))
     panel.addEventListener('change', changeCategory, { signal })

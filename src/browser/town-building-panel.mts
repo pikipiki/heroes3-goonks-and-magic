@@ -1,10 +1,10 @@
 import {
   actionsMarkup,
-  detailMarkup,
   projectMarkup,
   sideMarkup,
 } from './town-building-detail.mjs'
 import type { BuildingArtwork } from './town-building-artwork.mjs'
+import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
 import { buildingListContent } from './town-building-list-content.mjs'
 import {
@@ -25,7 +25,11 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { escapeUI, uiText } from './ui/primitives.mjs'
-import { disposeMaterialRoot, showTownBuildingList } from './ui/mui-runtime.mjs'
+import {
+  disposeMaterialRoot,
+  showTownBuildingDetail,
+  showTownBuildingList,
+} from './ui/mui-runtime.mjs'
 
 export interface ScrollPositions {
   readonly top: number
@@ -86,10 +90,9 @@ function buildingMarkup(
   completed: string,
 ) {
   const project = projectMarkup(view, state, building, isWide(body))
-  const detail = detailMarkup(artwork, view, state, building)
   const side = sideMarkup(artwork, state, building, completed)
 
-  return `<div class="building-content">${project}${detail}</div>${side}`
+  return `<div class="building-content">${project}<article class="building-detail"></article></div>${side}`
 }
 
 function canGoBack(view: ConstructionView, completed: string) {
@@ -195,6 +198,19 @@ function mountBuildingList(
   return host
 }
 
+function mountBuildingDetail(
+  panel: Element,
+  { artwork, view }: PanelParts,
+  state: ConstructionState,
+  building: BuildingCard,
+): Element {
+  const host = required(panel.querySelector(detailRegion), 'building detail')
+  const detail = buildingDetailContent(artwork, view, state, building)
+  showTownBuildingDetail(host, detail)
+
+  return host
+}
+
 export function createBuildingPanel(
   parts: PanelParts,
   press: PanelPress,
@@ -202,7 +218,7 @@ export function createBuildingPanel(
   const { body, view, artwork, getState } = parts
   let dock: HTMLElement | undefined
   let events: AbortController | undefined
-  let listHost: Element | null = null
+  let contentHost: Element | null = null
   const handleClick = pressHandler(press)
 
   function changeCategory({ target, currentTarget }: Event) {
@@ -233,8 +249,8 @@ export function createBuildingPanel(
 
   function stop(): void {
     events?.abort()
-    disposeMaterialRoot(listHost, false)
-    listHost = null
+    disposeMaterialRoot(contentHost, false)
+    contentHost = null
   }
 
   function render(state: ConstructionState) {
@@ -258,7 +274,9 @@ export function createBuildingPanel(
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
 
     useScreenControls(panel)
-    if (!building) listHost = mountBuildingList(panel, parts, state, cards)
+    contentHost = building
+      ? mountBuildingDetail(panel, parts, state, building)
+      : mountBuildingList(panel, parts, state, cards)
 
     if (building && sheet)
       dock = createDock(sheet, actionsMarkup(artwork, view, state, building))

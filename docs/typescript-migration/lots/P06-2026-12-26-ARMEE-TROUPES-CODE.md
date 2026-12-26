@@ -255,6 +255,12 @@ La copie de qualification est indiquée par `/private/tmp/goonk-p06-army-second-
 
 Préparation suivante sur la liste Bâtiments, dans la copie indiquée par `/private/tmp/goonk-p06-construction-next.current`. Les cartes, groupes, coûts et notices acceptés par DeepSeek sont câblés. Le circuit conserve 171 envois et 2,110712868 USD cumulés, aucune réservation en attente et aucun avertissement à 80 %.
 
-## Liste des bâtiments préparée
+## Préparation pendant le contrôle Armée, 21 h 02 CET
 
-La liste de construction monte les cartes, catégories, coûts et notices React. Le filtre et les commandes gardent le raccordement natif. Le groupe repliable réutilise la section MUI. La liste restaure le défilement et l’activité du filtre quand le moteur réémet son état. `construction-flow-e2e.mjs` passe sur Chromium et WebKit, en FR/EN, dans les deux orientations et sur dix factions. Les neuf tests de composants et les trois tests du modèle ciblent six modules à 100 % aux quatre mesures. Les types et le lint ciblé passent. Quatre composants proviennent du circuit DeepSeek. Regrouper cette PR avec le détail du bâtiment et le commandant après Créatures et calendrier.
+La liste Bâtiments est sauvegardée sur `c09e7b2fb` dans la [PR 160](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/160). Six modules ciblés à 100 %, 12 tests, 498 stories passées sur la préparation et parcours de construction Chromium et WebKit. Le détail est dans la copie indiquée par `/private/tmp/goonk-p06-construction-detail.current`. Quatre modules sont déjà remesurés à 100 %, avec neuf essais et le parcours de construction. Le commandant React est dans la copie indiquée par `/private/tmp/goonk-p06-commander-tree.current`. Les types passent. Les essais navigateur et l’adaptation des tests continuent.
+
+La vague de construction et commandant a accepté deux modules sur quatre au premier essai, puis les quatre au total. Les deux premières corrections ajoutent l’espacement exigé dans les tests. La vague suivante couvre l’équipement des troupes, sans PR ouverte au moment de la vérification. Les refus enrichissent le [modèle de demande](archive-p06-20261226/DEEPSEEK-MODELE-P06.md). Les réservations, l’historique, les plafonds de 1 000 envois et 10 USD et les alertes à 80 % restent actifs.
+
+## Détail des bâtiments préparé
+
+La vue détaillée affiche en React le portrait, les effets de chaque variante, la croissance et les prérequis. Le portrait réutilise la surface de dessin du moteur. L’accès par le titre, la navigation et la position de défilement restent vérifiés par le parcours existant. Neuf tests ciblés couvrent quatre modules à 100 % aux quatre mesures. Le parcours de construction passe en Chromium et WebKit, en FR/EN, dans les deux orientations et sur dix factions. Les deux composants effet et prérequis viennent de DeepSeek. Le panneau des commandes de construction sera le troisième élément du groupe Bâtiments.
