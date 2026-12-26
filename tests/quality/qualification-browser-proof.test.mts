@@ -11,7 +11,12 @@ it('uses browser evidence only after binding a successful donor to the exact pac
   const plan = workflowJob(QUALIFICATION, 'browser-plan')
   const compared = workflowJob(QUALIFICATION, 'compared')
 
-  expect(plan).toContain('runRefusals({run:')
+  expect(plan).toContain('assert.equal(run.run_attempt, 1)')
+  expect(plan).toContain('runRefusals({run,')
+  expect(plan).toContain(
+    'GOONK_TEST_ORIGIN=http://127.0.0.1:8767 bash tests/quality/stage-package.sh',
+  )
+  expect(plan).not.toContain('GOONK_TEST_ORIGIN:')
   expect(plan).toContain('sha256sum --check')
   expect(plan).toContain('stage-package.sh')
   expect(plan).toContain('packaged-fingerprint.txt')

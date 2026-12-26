@@ -389,7 +389,9 @@ jobs:
           const pin = {run: Number(number), sha}
           const jobs = read('jobs.json').flatMap(({jobs}) => jobs)
           const artifacts = read('artifacts.json').flatMap(({artifacts}) => artifacts)
-          assert.deepEqual(runRefusals({run: read('run.json'), jobs, pin, repository: process.env.GITHUB_REPOSITORY}), [])
+          const run = read('run.json')
+          assert.equal(run.run_attempt, 1)
+          assert.deepEqual(runRefusals({run, jobs, pin, repository: process.env.GITHUB_REPOSITORY}), [])
           const path = '.github/workflows/pages.yml'
           for (const candidate of ['HEAD', deployed]) {
             const changed = git('diff', '--name-only', '--no-renames', '-z', sha, candidate).split('\0').filter(Boolean)
@@ -426,7 +428,6 @@ jobs:
         if: steps.donor.outputs.eligible == 'true'
         continue-on-error: true
         env:
-          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
@@ -445,7 +446,7 @@ jobs:
           pnpm run verify:web
           bash tests/quality/stage-package.sh --fingerprint dist > "$RUNNER_TEMP/public-fingerprint.txt"
           env -u GOONK_LOBBY_RELAY -u GOONK_HOSTED_POOL_ENDPOINT -u GOONK_HOSTED_ENDPOINT -u GOONK_PUSH_PUBLIC_KEY \
-            bash tests/quality/stage-package.sh
+            GOONK_TEST_ORIGIN=http://127.0.0.1:8767 bash tests/quality/stage-package.sh
       - id: bind
         env:
           BUILT: ${{ steps.candidate.outcome }}
