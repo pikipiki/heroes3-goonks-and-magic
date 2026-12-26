@@ -376,7 +376,7 @@ jobs:
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$proof/artifacts.json"
           git fetch origin --no-tags --depth=1 "$donor" "$deployed"
           gh api "repos/$GITHUB_REPOSITORY/compare/$deployed...$GITHUB_SHA" |
-            jq -e 'all(.commits[].commit.message; test("(?im)^visual-change:") | not)'
+            jq -e '(.commits | length) == .total_commits and all(.commits[].commit.message; test("(?im)^visual-change:") | not)'
           node --input-type=module - "$proof" "$run" "$donor" "$deployed" <<'JS'
           import assert from 'node:assert/strict'
           import {execFileSync} from 'node:child_process'
@@ -393,7 +393,7 @@ jobs:
           const path = '.github/workflows/pages.yml'
           for (const candidate of ['HEAD', deployed]) {
             const changed = git('diff', '--name-only', '--no-renames', '-z', sha, candidate).split('\0').filter(Boolean)
-            const relevant = changed.filter((file) => !/^docs\/.*\.md$|^tests\/[^/]+\.test\.mjs$/u.test(file))
+            const relevant = changed.filter((file) => !/^docs\/typescript-migration\/(?:coordination|plan|relief-3d)\.md$/u.test(file))
             assert.deepEqual(changeRefusals(relevant, {qualified: git('show', `${sha}:${path}`), published: git('show', `${candidate}:${path}`)}), [])
           }
           writeFileSync(join(folder, 'artifact.json'), JSON.stringify(findArtifact(artifacts, 'browser-inputs', pin)))

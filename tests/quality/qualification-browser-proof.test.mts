@@ -18,6 +18,7 @@ it('uses browser evidence only after binding a successful donor to the exact pac
   expect(plan).toContain('public-fingerprint.txt')
   expect(plan).toContain('pnpm run verify:web')
   expect(plan).toContain("'--no-renames'")
+  expect(plan).toContain('.total_commits')
   expect(compared).toContain('name: identical-browser-inputs')
   expect(compared).toContain('name: browser-inputs')
   expect(compared).toContain('Every screen was compared once')
