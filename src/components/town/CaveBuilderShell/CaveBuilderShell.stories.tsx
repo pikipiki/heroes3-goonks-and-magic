@@ -4,9 +4,6 @@ import { CaveBuilderShell } from './CaveBuilderShell'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const DETACH_BODY = fn()
-const ATTACH_BODY = fn(() => DETACH_BODY)
-
 function translateStatus(status: string): string {
   return status
 }
@@ -19,8 +16,8 @@ const META = {
       status: 'Status',
       canConfirm: true,
       selectedIndex: undefined,
+      offers: { intro: [], buildings: [], actions: [] },
     }),
-    attachBody: ATTACH_BODY,
     translateStatus,
     onChoose: fn(),
     onClose: fn(),

@@ -24,6 +24,7 @@ const languages = {
     build: 'Construire',
     builder: 'Bâtisseur',
     close: 'Fermer',
+    confirm: 'Confirmer',
     intro: /démolitions restantes/,
     idle: 'Choisis une action.',
     firstOffer: /^Démolir .* 0$/u,
@@ -33,6 +34,7 @@ const languages = {
     build: 'Build',
     builder: 'Builder',
     close: 'Close',
+    confirm: 'Confirm',
     intro: /demolitions remaining/,
     idle: 'Choose an action.',
     firstOffer: /^Demolish .* 0$/u,
@@ -68,6 +70,21 @@ const town = {
       enabled: true,
       salvage: [1, 0, 2, 0, 0, 0],
     })),
+  },
+}
+
+const ruinedTown = {
+  ...town,
+  caveBuilder: {
+    available: true,
+    hero: 1,
+    town: 2,
+    remaining: 0,
+    canAct: true,
+    ruined: true,
+    rebuildReady: true,
+    rebuildFactions: [0],
+    rebuildGold: 2000,
   },
 }
 
@@ -152,6 +169,21 @@ async function checkBuildOpenings(page, bridge, size, words) {
   await lists.waitFor()
 }
 
+async function checkRuinRebuild(page, bridge, words) {
+  await bridge.replace({ mode: 'menu' })
+  await bridge.replace(ruinedTown)
+  await page.getByRole('button', { name: words.builder }).tap()
+
+  const panel = page.getByRole('dialog', { name: words.builder })
+  const faction = panel.getByRole('button', { name: /^(Castle|Château)$/u })
+  await faction.press('Space')
+  await expect(faction).toHaveAttribute('aria-pressed', 'true')
+  assert.deepEqual(bridge.commands(), [])
+
+  await panel.getByRole('button', { name: words.confirm }).press('Enter')
+  await expect.poll(() => bridge.commands()).toEqual([[103, 1, 2, 2, 0, 0]])
+}
+
 await forEachBrowser(async ({ name, browser }) => {
   for (const [language, words] of Object.entries(languages)) {
     const page = await browser.newPage({
@@ -167,6 +199,7 @@ await forEachBrowser(async ({ name, browser }) => {
       [],
       'Choosing never orders a demolition',
     )
+    await checkRuinRebuild(page, bridge, words)
     assert.deepEqual(bridge.errors, [])
     await page.close()
     console.log('PASS', name, language, openings, 'openings start at the top')
