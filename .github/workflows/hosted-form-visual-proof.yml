@@ -1,0 +1,81 @@
+name: Check hosted form and alerts visual parity
+
+on:
+  push:
+    branches: ['quality/hosted-form-visual-review-20261226']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: hosted-form-visual-review
+  cancel-in-progress: false
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+            /outputs/goonk-art/portraits-hd-*-v1.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: pnpm --dir tests/quality run lint
+      - run: pnpm --dir tests/quality run check:types
+      - run: pnpm --dir tests/quality exec vitest run HostedJoinForm hosted-join-code hosted-turn-notifications hosted-player game-menu-online react-entry-adventure --maxWorkers=4
+  screens:
+    name: Compare ${{ matrix.part }}
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['hosted-flow:1/4', 'hosted-flow:2/4', 'hosted-flow:3/4', 'hosted-flow:4/4', 'hosted-alerts']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
+      - name: Build the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/visual-reference.sh
+      - name: Compare hosted screens
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOONK_PART_JOB: ${{ strategy.job-index }}
+          PART: ${{ matrix.part }}
+        run: bash tests/quality/qualify-comparisons.sh "$GOONK_VISUAL_REFERENCE" "$PART"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: hosted-proof-${{ strategy.job-index }}
+          path: |
+            ${{ runner.temp }}/goonk-compared
+            ${{ runner.temp }}/goonk-review
+          if-no-files-found: ignore
