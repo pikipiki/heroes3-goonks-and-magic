@@ -9,6 +9,7 @@ import {
   captureUnits,
   comparisonGaps,
   expectedImages,
+  hostedLibraryCaseNames,
   matrixSuites,
   pagesComparisons,
   parseShard,
@@ -106,10 +107,30 @@ it('compares every screen of every suite once during a qualification', () => {
     unexpected: [],
     uncaptured: [],
   })
-  expect(parts.filter(([suite]) => suite === 'hosted-library')).toHaveLength(1)
+  expect(parts.filter(([suite]) => suite === 'hosted-library')).toEqual([
+    ['hosted-library', '1/2'],
+    ['hosted-library', '2/2'],
+  ])
 
   for (const { images } of matrixRecords(parts))
     expect(images.length).toBeGreaterThan(0)
+})
+
+it('preserves all hosted library cases when distributing the two engines', () => {
+  const chromium = hostedLibraryCaseNames('1/2')
+  const webkit = hostedLibraryCaseNames('2/2')
+  const whole = hostedLibraryCaseNames()
+  const combined = [...chromium, ...webkit]
+
+  expect(chromium).toHaveLength(40)
+  expect(webkit).toHaveLength(40)
+  expect(new Set(combined).size).toBe(80)
+  expect(combined).toEqual(whole)
+  expect(chromium.every((name) => name.startsWith('chromium-'))).toBe(true)
+  expect(webkit.every((name) => name.startsWith('webkit-'))).toBe(true)
+  expect(() => hostedLibraryCaseNames('1/3')).toThrow(
+    'Invalid hosted library shard',
+  )
 })
 
 it('reports a lost part, a repeated part and a foreign screen', () => {

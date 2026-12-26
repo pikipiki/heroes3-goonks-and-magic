@@ -5,6 +5,13 @@ import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
+import {
+  hostedLibraryCaseName,
+  hostedLibraryEngines,
+  hostedLibraryStates,
+  hostedLibraryViewports,
+  languages,
+} from './visual/matrix-plan.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { verifySavedGameCode } from './hosted-library-code-interactions.mjs'
@@ -22,32 +29,6 @@ const savedGame = {
   name: 'Dragon Pass',
 }
 const currentPresence = { matchId, players: 2, connectedPlayers: 1 }
-const mobileViewports = [
-  [320, 568],
-  [360, 640],
-  [430, 932],
-  [568, 280],
-  [716, 279],
-  [844, 390],
-  [820, 1180],
-  [1180, 820],
-]
-const desktopViewports = [
-  [1024, 768],
-  [1366, 768],
-]
-const viewports = [
-  ...mobileViewports.map(([width, height]) => ({
-    width,
-    height,
-    mobile: true,
-  })),
-  ...desktopViewports.map(([width, height]) => ({
-    width,
-    height,
-    mobile: false,
-  })),
-]
 const styles = ['mobile', 'h3-theme', 'game-menu', 'mobile-upgrade']
 const mimeTypes = {
   '.mjs': 'text/javascript',
@@ -210,13 +191,8 @@ async function capture(browser, source, viewport, language, populated) {
 }
 
 async function compareCase(browser, sources, directory, scenario) {
-  const { browserName, language, viewport, populated } = scenario
-  const name = [
-    browserName,
-    language,
-    `${viewport.width}x${viewport.height}`,
-    populated ? 'saved' : 'empty',
-  ].join('-')
+  const { language, viewport, populated } = scenario
+  const name = hostedLibraryCaseName(scenario)
   const expected = await capture(
     browser,
     sources.reference,
@@ -249,12 +225,15 @@ const sources = { reference: resolve(referenceRoot), current: repository }
 const directory = resolve(outputRoot)
 await mkdir(directory, { recursive: true })
 const comparisons = []
-for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
-  for (const language of ['fr', 'en']) {
-    for (const viewport of viewports) {
+const browserEngines = { chromium, webkit }
+const selectedEngines = hostedLibraryEngines(process.env.GOONK_VISUAL_SHARD)
+for (const browserName of selectedEngines) {
+  const engine = browserEngines[browserName]
+  for (const language of languages) {
+    for (const viewport of hostedLibraryViewports) {
       const browser = await launchForCapture(engine)
       try {
-        for (const populated of [false, true]) {
+        for (const populated of hostedLibraryStates) {
           comparisons.push(
             await compareCase(browser, sources, directory, {
               browserName,

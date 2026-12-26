@@ -557,7 +557,8 @@ jobs:
           - mithril-prices
           - battle-inspection:1/2
           - battle-inspection:2/2
-          - hosted-library
+          - hosted-library:1/2
+          - hosted-library:2/2
           - troop-equipment
           - adventure-loading
           - tavern
@@ -1062,14 +1063,21 @@ jobs:
           import {execFileSync} from 'node:child_process'
           import {readdirSync, readFileSync, writeFileSync} from 'node:fs'
           import {join} from 'node:path'
-          import {comparisonGaps} from './tests/quality/visual/matrix-plan.mjs'
+          import {comparisonGaps, hostedLibraryCaseNames} from './tests/quality/visual/matrix-plan.mjs'
           import {engineRefusals, packagedRefusals} from './tests/quality/qualification/reuse-rules.mjs'
           const folder = process.argv[2]
           const records = readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')))
           for (const {part, images, seconds, reusedReference, compared, passed} of records)
             console.log(`${part}: ${images.length} screens, ${seconds} s, reference ${reusedReference ? 'reused' : 'captured'}${compared ? '' : ', candidate only'}${passed ? '' : ', failed'}`)
           assert.deepEqual(comparisonGaps(records), {missing: [], repeated: [], unexpected: [], uncaptured: []})
-          assert.equal(records.filter(({suite}) => suite === 'hosted-library').length, 1)
+          const library = records.filter(({suite}) => suite === 'hosted-library')
+          assert.deepEqual(library.map(({part}) => part).sort(), ['hosted-library:1/2', 'hosted-library:2/2'])
+          for (const record of library) {
+            assert.equal(record.compared, true)
+            assert.deepEqual(record.hostedCases.sort(), hostedLibraryCaseNames(record.part.split(':')[1]).sort())
+            for (const key of ['revision', 'reference', 'declared'])
+              assert.deepEqual(record[key], records[0][key])
+          }
           assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
           console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
           const checked = join(process.env.RUNNER_TEMP, 'checked')
