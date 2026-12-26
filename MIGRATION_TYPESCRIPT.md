@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Les PR 155, 156, 154, 122 et 157 passent la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51940334932) sur `72b628de`. Les 104 tâches passent et 832 modules atteignent 100 % aux quatre mesures. Le [témoin Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51937045806) passe avec un appui par orientation. La publication Pages doit être vérifiée sur le commit qui épingle cette preuve.
+
 La [mesure native du comparateur hébergé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51939327140) atteint 100 % aux quatre mesures. Le ZIP 17908877813 est authentifié et son empreinte est enregistrée. Prochaine action, requalifier le groupe avec cette preuve.
 
 P06 reprend avec les PR 155, 156, 154 et 122, composées sur `ab1b7054`. Les 59 essais ciblés et les quatre configurations TypeScript passent. Les sept modules applicatifs mesurés atteignent 100 % aux quatre mesures. La qualification complète du groupe est lancée. Le contrôle Safari consigne chaque appui sur le menu et réessaie une fois si les réglages restent absents.
@@ -102,11 +104,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 25 décembre 2026. Relais de Claude Code vers ChatGPT/Codex. |
+| Mise à jour | 26 décembre 2026. Groupe de cinq PR P06 qualifié. |
 | Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
-| Lot en cours | Les 390 modules de `generated/` sont en ligne sur `fee68dcf`. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51815494006/attempts/2) et [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51823863144) sont vertes. Les 390 fichiers servis sont vérifiés. [Essai iPhone relancé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51825689435) après annulation avant démarrage. |
-| Responsable actif | Codex pilote la file de qualification, puis reprend la fiche du héros. |
-| Prochaine action | Contrôler d’abord le groupe des PR 140, 127 et 115, puis reprendre P06. Vérifier les corrections DeepSeek avec les diagnostics et le plafond du registre. |
+| Lot en cours | Offres des ruines du Bâtisseur, découpage des comparaisons hébergées et reprise du menu Safari. |
+| Responsable actif | Codex sur le checkout isolé de qualification. |
+| Prochaine action | Publier ce commit et vérifier GitHub Pages avant de clore le groupe. |
 | Lot préparé | Accessibilité Storybook. Les PR [68](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/68) à [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) couvrent les 23 composants et activent les stories de pages. [Qualification en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51817038644). Trois pages supplémentaires sur `quality/accessibility-entry-pages-20261225`. |
 | Lot des stories de pages | Les 23 pages sont couvertes par les PR [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) et [75](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/75) à [83](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/83). Le lint complet passe et la [qualification des 46 stories](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51818471270) vérifie `7e2d294a`. Les règles ESLint d’accessibilité suivent par petites PR. |
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
