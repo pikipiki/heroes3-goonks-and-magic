@@ -117,12 +117,15 @@ it.each([
 
 function startParallelMatrix(before) {
   const children = []
+
   vi.mocked(spawn).mockImplementation((_program, _args, { env }) => {
     const child = new EventEmitter()
+
     children.push({ child, env })
 
     return child
   })
+
   const reportPrefix = join(destination, 'matrix')
   const report = { before, samples: [] }
   const done = runParallelMatrix('matrix.mjs', { report, reportPrefix })
@@ -143,6 +146,7 @@ it.each([true, false])(
 
     for (const { child, env } of children.toReversed()) {
       const samples = [{ engine: env.UI_ENGINE }]
+
       writeFileSync(
         `${env.UI_REPORT_PREFIX}-${suffix}.json`,
         JSON.stringify({ samples }),
@@ -151,6 +155,7 @@ it.each([true, false])(
     }
 
     await done
+
     const report = JSON.parse(
       readFileSync(`${reportPrefix}-${suffix}.json`, 'utf8'),
     )
@@ -211,6 +216,7 @@ it('retains the diagnostics from the browser that failed its assertions', async 
   const savedFindings = JSON.parse(
     readFileSync(`${reportPrefix}-findings-after.json`, 'utf8'),
   )
+
   expect(savedFindings).toEqual(findings)
   expect(readdirSync(destination).sort()).toEqual([
     'matrix-after.json',

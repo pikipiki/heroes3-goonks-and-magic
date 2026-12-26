@@ -9,6 +9,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
 | En cours | Temps de qualification : répartir les parcours de publication entre trois tâches. | 27 tests ciblés réussis. Mesure GitHub Actions et qualification du groupe à faire. |
+| En cours | Structure des tests de qualification : dix lignes vides exigées. | [Premier passage GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51885642643) arrêté après `suites`. |
 | En cours | Temps de qualification : limiter le téléchargement des archives et captures historiques. | Les tests gardent les portraits HD et l’archive vérifiée par les preuves natives. Temps de téléchargement après changement à mesurer. |
 | En cours | Temps de qualification : lancer les tâches longues après la réussite de `suites`. | Qualification et durée GitHub Actions à mesurer. |
 | En cours | Temps de qualification : lancer Chromium et WebKit en parallèle. | Les diagnostics demeurent disponibles si un navigateur échoue. Trois essais GitHub Actions doivent confirmer l’identité des captures avant toute fusion. |
