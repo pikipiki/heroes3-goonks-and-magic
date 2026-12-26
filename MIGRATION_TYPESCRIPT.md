@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les reprises et projections sont en sécurité sur GitHub. La qualification Créatures 52004625576 attend les runners.
+
 P06. Créatures et calendrier est en qualification. Les six brouillons Bâtiments, Commandant, Équipement et Chargement sont sauvegardés.
 
 P06. Créatures et calendrier est en qualification sur `1551854ad`. Bâtiments est préparé sur ce candidat, Commandant et Équipement sont sauvegardés en brouillon.
