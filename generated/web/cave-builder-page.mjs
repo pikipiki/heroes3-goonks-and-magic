@@ -1,3 +1,4 @@
+import { closestTarget } from './closest-target.mjs'
 import { bodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { translate } from './i18n.mjs'
@@ -10,6 +11,7 @@ import {
   showCaveBuilderShell,
   updateScreen,
 } from './ui/mui-runtime.mjs'
+const OFFER_BUTTON = 'button[data-builder-op]'
 const MODAL_CONTRACT = {
   name: 'cave-builder',
   modal: true,
@@ -57,7 +59,7 @@ function mountPanel(host, handlers) {
   }
   return { element: panel, body, state, remove }
 }
-function statusText({ choice, pending, timedOut }, buildings) {
+function statusText({ choice, pending, timedOut }, buildings, label) {
   if (pending) return 'En attente du jeu…'
   if (timedOut)
     return 'Aucun changement reçu. Vérifie les conditions avant de réessayer.'
@@ -65,22 +67,38 @@ function statusText({ choice, pending, timedOut }, buildings) {
   const building = buildings?.find((item) => item.building === choice.selection)
   const warning =
     ruinWarning(building, buildings) || 'Confirme pour effectuer ce choix.'
-  return `${choice.button.textContent} — ${warning}`
+  return `${label} — ${warning}`
 }
-export function chosenAction(button) {
-  const { builderOp, selection, option } = button.dataset
-  return {
-    button,
-    operation: Number(builderOp),
-    selection: Number(selection),
-    option: Number(option || 0),
+export function chosenAction(event) {
+  const body = event.currentTarget
+  const button = closestTarget(event, OFFER_BUTTON)
+  if (!(body instanceof Element) || !button) {
+    return null
   }
+  const offerIndex = Array.from(body.querySelectorAll(OFFER_BUTTON)).indexOf(
+    button,
+  )
+  if (offerIndex < 0 || button.disabled) {
+    return null
+  }
+  const { builderOp, selection: selected, option: detail } = button.dataset
+  const operation = Number(builderOp)
+  const selection = Number(selected)
+  const option = Number(detail || 0)
+  return { offerIndex, operation, selection, option }
 }
 function paintProgress({ body, state }, progress, data) {
   const { choice, pending } = progress
-  for (const button of body.querySelectorAll('[data-builder-op]'))
-    button.setAttribute('aria-pressed', String(button === choice?.button))
-  const status = statusText(progress, data.buildings ?? undefined)
+  const buttons = body.querySelectorAll(OFFER_BUTTON)
+  for (const [offerIndex, button] of buttons.entries()) {
+    button.setAttribute(
+      'aria-pressed',
+      String(offerIndex === choice?.offerIndex),
+    )
+  }
+  const selected = choice ? buttons.item(choice.offerIndex) : null
+  const label = selected?.textContent ?? ''
+  const status = statusText(progress, data.buildings ?? undefined, label)
   const canConfirm = Boolean(data.canAct && !pending && choice)
   updateScreen(() => state.publish({ status, canConfirm }))
 }
