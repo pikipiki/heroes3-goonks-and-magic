@@ -165,7 +165,10 @@ jobs:
           assert.equal(coveredModules.length,823)
           assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
           JS
-          gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 160454688634 and .name == "reconcile" and .conclusion == "success")'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$COVERAGE_EVIDENCE_RUN" > "$proof/run.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$COVERAGE_EVIDENCE_RUN/jobs?per_page=30" |
+            jq '[.[].jobs[] | {databaseId: .id, name, conclusion}]' > "$proof/jobs.json"
+          jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" --slurpfile jobs "$proof/jobs.json" '.head_sha == $revision and .conclusion == "success" and any($jobs[0][]; .databaseId == 160454688634 and .name == "reconcile" and .conclusion == "success")' "$proof/run.json"
           gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/160454688634/logs" > "$proof/producer.log"
           grep -Fq "Artifact ID 17892209237" "$proof/producer.log"
           grep -Fq "SHA256 digest of uploaded artifact zip is adfa8cff37314ac47c1c7a79b2a98604327e713c52e64f968c35a634906e515a" "$proof/producer.log"

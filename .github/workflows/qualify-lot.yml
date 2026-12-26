@@ -376,8 +376,8 @@ jobs:
           deployed="$(gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
           test -n "$run" && test -n "$donor" && test -n "$deployed"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$proof/run.json"
-          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" > "$proof/jobs.json"
-          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$proof/artifacts.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=30" > "$proof/jobs.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=30" > "$proof/artifacts.json"
           git fetch origin --no-tags --depth=1 "$donor" "$deployed"
           gh api "repos/$GITHUB_REPOSITORY/compare/$deployed...$GITHUB_SHA" |
             jq -e '(.commits | length) == .total_commits and all(.commits[].commit.message; test("(?im)^visual-change:") | not)'

@@ -46,9 +46,9 @@ function commands(root, environment) {
         .trim()
         .split('\n'),
     run: (number) => JSON.parse(text('gh', 'api', `${base}/runs/${number}`)),
-    jobs: (number) => list(`runs/${number}/jobs?per_page=100`, 'jobs'),
+    jobs: (number) => list(`runs/${number}/jobs?per_page=30`, 'jobs'),
     artifacts: (number) =>
-      list(`runs/${number}/artifacts?per_page=100`, 'artifacts'),
+      list(`runs/${number}/artifacts?per_page=30`, 'artifacts'),
     download({ id: number, digest }, folder) {
       mkdirSync(folder, { recursive: true })
       const archive = `${folder}.zip`
