@@ -6370,6 +6370,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/loading/TemporaryBootStage/TemporaryBootStage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/loading/TemporaryBootStage/TemporaryBootStage.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/loading/TemporaryBootStage/TemporaryBootStage.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/loading/TemporaryBootStage/TemporaryBootStage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/lobby/PlayersPanel/PlayersPanel.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7420,6 +7436,17 @@
   "src/containers/home/OnlineMenuContainer/OnlineMenuContainer.tsx": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },

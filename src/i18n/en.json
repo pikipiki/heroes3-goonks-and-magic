@@ -704,5 +704,11 @@
   "weeklyRecruits.stock": "In stock",
   "weeklyRecruits.town": "Town",
   "temporaryBoot.failure": "The engine could not finish loading. Check your connection, then retry.",
-  "temporaryBoot.retry": "Réessayer"
+  "temporaryBoot.retry": "Réessayer",
+  "temporaryBoot.engineStep": "Étape 1 sur 2",
+  "temporaryBoot.dataStep": "Étape 2 sur 2",
+  "temporaryBoot.engineTitle": "Chargement du moteur en mode temporaire…",
+  "temporaryBoot.dataTitle": "Chargement des données du jeu en mode temporaire…",
+  "temporaryBoot.starting": "Démarrage du jeu…",
+  "temporaryBoot.note": "Ce premier chargement peut prendre un moment."
 }
