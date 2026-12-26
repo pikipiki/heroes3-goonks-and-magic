@@ -189,4 +189,22 @@ L’[essai Safari de Rejoindre](https://github.com/pikipiki/heroes3-goonks-and-m
 
 Le premier candidat Armée après Rejoindre est sauvé sur `backup/p06-army-after-join-20261226` à `c171221ce`. Il reprend le correctif sémantique vérifié et ajoute la garde Safari qui détecte le panneau de chargement visible avant de compter un appui. Le nombre d’appuis, les délais et les assertions restent identiques. La garde passe le contrôle de syntaxe, de format et le témoin local. La qualification complète Armée devient le seul contrôle GitHub complet actif.
 
-Le premier sous-lot Armée part de la tête publiée `6b3ab462ab175aaf8e2f6aca15b2e91aa6a4c6a8`. Les fichiers applicatifs restent ceux du candidat préparé `c171221ce7b29c7725eca98e5e8d4dcff55db58d`. Les trois tâches ciblées sont vertes avant ce contrôle complet.
+## Validation iPhone de Rejoindre et qualification Armée
+
+Le parcours intact passe dans Safari sur un iPhone 17 simulé sous iOS 27.3 après mise en cache des données. Il joue la révision Pages `6b3ab462a`, vérifiée avant et après. Le menu s’ouvre au premier appui en portrait et au premier en paysage, après les bâtiments et le passage au jour 2. Le rapport est `/private/tmp/goonk-p06-join-iphone-node24.1ltqQc/warm`. Le simulateur temporaire est fermé puis supprimé. L’échec du runner GitHub au chargement reste consigné séparément.
+
+Le [contrôle complet Armée #133 à #136](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910) qualifie `ce3cb3b9cd02ac5dc1bc77c2ba6bfc04ecd14891` sur la tête Pages de Rejoindre. Le candidat comprend la garde Safari. Sur le deuxième sous-lot préparé, les 3 875 tests Vitest réussissent avec l’archive moteur autorisée. Les 24 modules destinés à Vitest atteignent 100 % aux quatre mesures. Le comparateur de devis est exécuté par son parcours navigateur et a comparé 112 vues sans écart. Sa preuve de couverture reste à préparer avant le contrôle complet exact du deuxième sous-lot.
+
+Le groupe suivant est préparé pour réunir le [conseil de créature #128](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/128), le [rang #158](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/158) et le [calendrier #159](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/159). Les deux dernières PR sont des brouillons empilés sur la projection du conseil. Les preuves navigateur locales portent sur `backup/p06-creature-candidate-20261226`. Rebaser le groupe sur le dernier Pages Armée avant sa qualification.
+
+## Préparations vérifiées pendant le contrôle Armée
+
+Le deuxième sous-lot Armée est sauvegardé à `651e433db` sur `backup/p06-army-second-after-join-20261226`. Les 3 880 tests passent et les 25 modules mesurés sont à 100 % aux quatre mesures. Le comparateur du devis a cinq essais unitaires dédiés. La comparaison réelle du second sous-lot face à la projection du premier passe 112 vues avec zéro différence. La qualification GitHub prendra comme référence le dernier Pages réussi après la publication du premier sous-lot.
+
+Les PR Créatures et calendrier #128, #158 et #159 sont projetées à `3d30797e6` sur `backup/p06-creatures-after-army-20261226`. 59 essais ciblés passent après application sur Armée et Rejoindre. Les types et le lint sont verts. Les archives conservent les lanceurs de qualification et publication dans [LANCEURS-QUALIFICATION.md](archive-p06-20261226/LANCEURS-QUALIFICATION.md).
+
+Le coût de bâtiment et l’introduction du commandant passent le harnais après correction. Leurs patchs sont archivés. L’image de bâtiment reste refusée par la règle de lignes vides après sa deuxième correction. Aucun autre envoi pour ce module. Le premier contrôle complet Armée reste [51988421910](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910).
+
+## Publication Armée 133 à 136
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910) passe sur `ce3cb3b9cd02ac5dc1bc77c2ba6bfc04ecd14891`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.

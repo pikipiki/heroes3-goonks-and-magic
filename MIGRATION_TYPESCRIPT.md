@@ -6,6 +6,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Armée 133 à 136 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910) sur `ce3cb3b9`. Pages et Safari doivent confirmer le nouveau commit de publication.
+
+P06. Le premier sous-lot Armée est en qualification. Le second passe localement les 3 880 essais, les 25 mesures complètes et les 112 comparaisons sans écart. La projection Créatures et calendrier reste prête.
+
+P06. Rejoindre est en ligne et Safari sur iPhone 17 passe les deux orientations du premier appui. Le contrôle complet Armée #133 à #136 est en cours. Les PR 128, 158 et 159 préparent le groupe Créatures et calendrier.
+
 P06. Rejoindre reste en ligne. L’essai Safari GitHub s’arrête au téléchargement et le repli local se poursuit. Le premier sous-lot Armée repart en contrôle complet.
 
 P06. La première mesure DeepSeek compte dix premières réponses acceptées sur vingt. Les candidats utiles sont archivés et le registre compte 167 envois pour 2,051811564 USD.
