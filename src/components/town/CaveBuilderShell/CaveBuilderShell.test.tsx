@@ -4,14 +4,15 @@ import { expect, it, vi } from 'vitest'
 import { createStateStore } from '../../../browser/engine/state-store.mjs'
 import { CaveBuilderShell } from './CaveBuilderShell'
 
-import type { IntactOffersView } from '../../../browser/cave-builder-intact-view.types.mjs'
+import type { CaveBuilderOffersView } from '../../../browser/cave-builder-view.types.mjs'
 import type { CaveBuilderShellState } from './CaveBuilderShell.types'
 
 const CONFIRM = /^(Confirm|Confirmer)$/u
 const CLOSE = /^(Close|Fermer)$/u
 const CHOICE = { offerIndex: 0, operation: 0, selection: 10, option: 0 }
 const OFFER_LABEL = 'Demolish the hall'
-const INTACT_VIEW: IntactOffersView = {
+const INTACT_VIEW: CaveBuilderOffersView = {
+  actions: [],
   intro: [{ text: 'Two demolitions remaining' }],
   buildings: [
     {

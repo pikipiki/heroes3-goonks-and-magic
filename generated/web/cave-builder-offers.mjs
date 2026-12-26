@@ -33,19 +33,40 @@ export function ruinWarning(building, buildings = []) {
       : '')
   )
 }
+export function builderIntroduction({ snapshot: builder, extensions }) {
+  const remaining = Number(builder.remaining)
+  const intro = [
+    { text: { key: 'caveBuilder.remaining', values: { remaining } } },
+  ]
+  if (builder.movementCost) {
+    const movement = builder.movementCost
+    intro.push({
+      text: { key: 'caveBuilder.movementCost', values: { movement } },
+    })
+  }
+  if (extensions.length > 0) {
+    const names = extensions.map(({ name }) => plainGameText(name))
+    const extensionNames = names.join(', ')
+    intro.push({
+      text: { key: 'caveBuilder.extensionLoss', values: { extensionNames } },
+      warning: true,
+    })
+  }
+  return intro
+}
 const conditionsMarkup = (experience, health) =>
   experience || health
     ? `<p>Conditions : ${Number(experience)} expérience ; ${Number(health)} points de vie dans l’armée.</p>`
     : ''
-function introductionMarkup({ data, extensions }) {
-  const movement = data.movementCost
-    ? `<p>Combattre des occupants coûte ${Number(data.movementCost)} points de déplacement.</p>`
+function introductionMarkup({ snapshot, extensions }) {
+  const movement = snapshot.movementCost
+    ? `<p>Combattre des occupants coûte ${Number(snapshot.movementCost)} points de déplacement.</p>`
     : ''
   const names = extensions.map(({ name }) => safeText(name)).join(', ')
   const warning = extensions.length
     ? `<p class="builder-ruin-warning">La mise en ruine supprimera aussi ${names} et leurs recrues en réserve, sans récupération.</p>`
     : ''
-  return `<p>${Number(data.remaining)} démolitions restantes aujourd’hui. Vérifie les coûts et les ressources récupérées avant de confirmer.</p>${movement}${warning}`
+  return `<p>${Number(snapshot.remaining)} démolitions restantes aujourd’hui. Vérifie les coûts et les ressources récupérées avant de confirmer.</p>${movement}${warning}`
 }
 function ghostMarkup(offer, resourceNames) {
   const { count, enabled, cost } = offer
@@ -77,8 +98,8 @@ function factionsMarkup({ factions: available, rebuilding }) {
   })
   return buttons.join('')
 }
-function ruinMarkup({ data, resourceNames }) {
-  const offer = ruinOffer(data)
+function ruinMarkup({ snapshot, resourceNames }) {
+  const offer = ruinOffer(snapshot)
   const { reason, readyDay, gold, rebuilding, ghosts } = offer
   const waiting =
     reason ||

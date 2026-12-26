@@ -4,15 +4,36 @@ import { Button, Paper, Typography } from '../../../ui/components.mjs'
 
 import type { ReactNode } from 'react'
 import type {
-  IntactOfferAction,
-  IntactOfferLine,
-  IntactOfferText,
-} from '../../../browser/cave-builder-intact-view.types.mjs'
+  BuilderOfferAction,
+  BuilderOfferLine,
+  BuilderOfferText,
+  BuilderOfferValue,
+} from '../../../browser/cave-builder-view.types.mjs'
 import type { MessageKey } from '../../../i18n/messages'
-import type { CaveBuilderIntactOffersProps } from './CaveBuilderIntactOffers.types'
+import type { CaveBuilderOffersProps } from './CaveBuilderOffers.types'
+
+function offerValue(
+  value: BuilderOfferValue,
+  readMessage: (messageKey: MessageKey) => string,
+  translateNative: (value: string) => string,
+): string {
+  if (typeof value === 'number') {
+    return String(value)
+  }
+
+  if (typeof value === 'object' && 'parts' in value) {
+    const parts = value.parts.map((part) =>
+      offerText(part, readMessage, translateNative),
+    )
+
+    return parts.join(', ')
+  }
+
+  return offerText(value, readMessage, translateNative)
+}
 
 function offerText(
-  content: IntactOfferText,
+  content: BuilderOfferText,
   readMessage: (messageKey: MessageKey) => string,
   translateNative: (value: string) => string,
 ): string {
@@ -22,8 +43,7 @@ function offerText(
 
   let message = readMessage(content.key)
   for (const [parameter, value] of Object.entries(content.values ?? {})) {
-    const replacement =
-      typeof value === 'string' ? translateNative(value) : String(value)
+    const replacement = offerValue(value, readMessage, translateNative)
     message = message.replaceAll(`{${parameter}}`, () => replacement)
   }
 
@@ -31,9 +51,9 @@ function offerText(
 }
 
 function renderOfferLine(
-  { text, warning }: IntactOfferLine,
+  { text, warning }: BuilderOfferLine,
   position: number,
-  resolveText: (content: IntactOfferText) => string,
+  resolveText: (content: BuilderOfferText) => string,
 ): ReactNode {
   return (
     <Typography
@@ -48,10 +68,10 @@ function renderOfferLine(
 }
 
 function renderOfferAction(
-  { choice, enabled, label }: IntactOfferAction,
+  { choice, enabled, label }: BuilderOfferAction,
   selectedIndex: number | undefined,
-  onChoose: CaveBuilderIntactOffersProps['onChoose'],
-  resolveText: (content: IntactOfferText) => string,
+  onChoose: CaveBuilderOffersProps['onChoose'],
+  resolveText: (content: BuilderOfferText) => string,
 ): ReactNode {
   const { offerIndex, operation, selection, option } = choice
   const caption = resolveText(label)
@@ -76,12 +96,12 @@ function renderOfferAction(
   )
 }
 
-export function CaveBuilderIntactOffers({
-  view: { intro, buildings },
+export function CaveBuilderOffers({
+  view: { intro, buildings, actions },
   selectedIndex,
   translateNative,
   onChoose,
-}: CaveBuilderIntactOffersProps): ReactNode {
+}: CaveBuilderOffersProps): ReactNode {
   const readMessage = useTranslation()
   const language = useLanguage()
 
@@ -89,7 +109,7 @@ export function CaveBuilderIntactOffers({
     return translateNative(value, language)
   }
 
-  function resolveText(content: IntactOfferText): string {
+  function resolveText(content: BuilderOfferText): string {
     return offerText(content, readMessage, localize)
   }
 
@@ -98,7 +118,7 @@ export function CaveBuilderIntactOffers({
       {intro.map((line, position) =>
         renderOfferLine(line, position, resolveText),
       )}
-      {buildings.map(({ name, lines, actions }, position) => {
+      {buildings.map(({ name, lines, actions: buildingActions }, position) => {
         const heading = localize(name)
 
         return (
@@ -116,12 +136,15 @@ export function CaveBuilderIntactOffers({
             {lines.map((line, lineIndex) =>
               renderOfferLine(line, lineIndex, resolveText),
             )}
-            {actions.map((action) =>
+            {buildingActions.map((action) =>
               renderOfferAction(action, selectedIndex, onChoose, resolveText),
             )}
           </Paper>
         )
       })}
+      {actions.map((action) =>
+        renderOfferAction(action, selectedIndex, onChoose, resolveText),
+      )}
     </>
   )
 }

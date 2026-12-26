@@ -13,9 +13,9 @@ import {
   updateScreen,
 } from './ui/mui-runtime.mjs'
 import type { CaveBuilderShellState } from '../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
-import type { BuilderContext } from './cave-builder-offers.mjs'
 import type { BuilderHandlers, Choice } from './cave-builder-page.types.mjs'
 import type { BuilderProgress } from './cave-builder-session.types.mjs'
+import type { BuilderContext } from './cave-builder-view.types.mjs'
 import type {
   BuilderBuilding,
   BuilderData,
@@ -193,7 +193,7 @@ export function createBuilderPage(
 
       const { state, nativeBody, disposeNativeBody } = panel
       selectedLabel = ''
-      if (context.data.ruined) {
+      if (context.snapshot.ruined) {
         if (state.read().intactView) {
           updateScreen(() => state.publish(INITIAL_SHELL))
         }

@@ -10,7 +10,7 @@ import {
   Toolbar,
   Typography,
 } from '../../../ui/components.mjs'
-import { CaveBuilderIntactOffers } from '../CaveBuilderIntactOffers/CaveBuilderIntactOffers'
+import { CaveBuilderOffers } from '../CaveBuilderOffers/CaveBuilderOffers'
 
 import type { ReactNode } from 'react'
 import type { CaveBuilderShellProps } from './CaveBuilderShell.types'
@@ -54,7 +54,7 @@ export function CaveBuilderShell({
       </Toolbar>
       <Box className="builder-scroll" ref={intactView ? undefined : attachBody}>
         {intactView ? (
-          <CaveBuilderIntactOffers
+          <CaveBuilderOffers
             view={intactView}
             selectedIndex={selectedIndex}
             translateNative={translateStatus}
