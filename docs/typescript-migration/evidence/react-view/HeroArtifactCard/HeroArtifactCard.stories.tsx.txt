@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { expect, fn, within } from 'storybook/test'
+import { Box } from '../../../ui/components.mjs'
 import { HeroArtifactCard } from './HeroArtifactCard'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactNode } from 'react'
@@ -22,10 +23,11 @@ function StoryCard({
 
   return (
     <>
-      <section className="hero-artifact-detail" aria-live="polite">
+      <Box component="section" className="hero-artifact-detail" aria-live="polite">
         {dock && <HeroArtifactCard view={view} actions={actions} dock={dock} />}
-      </section>
-      <section
+      </Box>
+      <Box
+        component="section"
         ref={setDock}
         className="hero-artifact-actions ui-action-dock"
         aria-label={DOCK_LABEL}
