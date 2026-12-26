@@ -246,3 +246,11 @@ La dernière mesure est de 446 787 jetons d’entrée sur 475 000. Armée #133 �
 ## Safari Armée validé localement à 20 h 25 CET
 
 L’iPhone 17 simulé sous iOS 27.3 passe le parcours complet sur Pages `00e662a67`, avec un appui sur le menu dans chaque orientation. La garde de chargement fait partie du script exécuté. Le rapport est dans le dossier indiqué par `/private/tmp/goonk-p06-army-iphone-local.current`. Safari GitHub reste en cours. Lancer le contrôle complet du second sous-lot Armée avec `zsh /private/tmp/goonk-p06-start-army-second-final.zsh after-join`. Si le contexte se termine, reprendre ce contrôle sans le relancer.
+
+## Deuxième sous-lot Armée en qualification à 20 h 41 CET
+
+[Safari GitHub 51993378941](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51993378941) passe sur les PR 133 à 136, après le témoin local. La qualification des PR 137 à 139 et 141 est [51998216505](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505), à `44219796d8cd724e1e11bdebbc55fdc726481bc0`. Une commande la suit déjà. La première tentative `f5deff445` reste publiée en branche. Le témoin natif a gagné 500 pièces d’or avec les reprises et vérifié les trois visites pendant le délai. Les suites Node ont donné 981 réussites et 55 sauts déclarés. Le rapport brut se trouve dans le dossier indiqué par `/private/tmp/goonk-p06-army-source127.current`.
+
+La copie de qualification est indiquée par `/private/tmp/goonk-p06-army-second-active.current`. Pour les suites Node, utiliser une copie dont le nom sous `/private/tmp` ne commence pas par `goonk-`. Le test de sûreté de sortie peut traiter un dossier de ce nom comme une sortie effaçable. La copie de travail initiale du propriétaire est restée en place. La branche Créatures `d3a608f8b` et son lanceur attendent la publication Armée. Le lanceur part de l’ancêtre projeté `651e433db` et reprend aussi la preuve recalculée de l’embuscade.
+
+Préparation suivante sur la liste Bâtiments, dans la copie indiquée par `/private/tmp/goonk-p06-construction-next.current`. Les cartes, groupes, coûts et notices acceptés par DeepSeek sont câblés. Le circuit conserve 171 envois et 2,110712868 USD cumulés, aucune réservation en attente et aucun avertissement à 80 %.

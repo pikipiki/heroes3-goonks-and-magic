@@ -261,18 +261,22 @@ cd "$checkout"
 export PATH="$(cat /private/tmp/goonk-p06-node.current)/node_modules/.bin:$PATH"
 export TMPDIR=/private/tmp
 candidate=$(git rev-parse HEAD)
-parent=$(git rev-parse HEAD^)
+projected_army=$(git rev-parse 651e433db)
+fixture=tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json
+git merge-base --is-ancestor "$projected_army" "$candidate"
+git diff --exit-code "$projected_army" "$candidate" -- "$fixture"
 first=$(git rev-parse "${published}^")
 test -z "$(git status --porcelain --untracked-files=no)"
 test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$published"
 jq -e --arg sha "$first" '.head_sha == $sha and .conclusion == "success"' "$qualification" >/dev/null
 jq -e --arg sha "$published" '.head_sha == $sha and .conclusion == "success"' "$pages" >/dev/null
-git diff --exit-code "$parent" "$published" -- . \
+git diff --exit-code "$projected_army" "$published" -- . \
   ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/**' \
-  ':(exclude).github/workflows/pages.yml' ':(exclude)work/browser-tests/iphone-simulator.mjs'
+  ':(exclude).github/workflows/pages.yml' ':(exclude)work/browser-tests/iphone-simulator.mjs' \
+  ":(exclude)$fixture"
 git switch -c "$branch"
 git reset --soft "$published"
-git restore --source=HEAD --staged --worktree -- .github/workflows/pages.yml work/browser-tests/iphone-simulator.mjs
+git restore --source=HEAD --staged --worktree -- .github/workflows/pages.yml work/browser-tests/iphone-simulator.mjs "$fixture"
 cp "$relay_source/MIGRATION_TYPESCRIPT.md" MIGRATION_TYPESCRIPT.md
 cp "$relay_source/$relay" "$relay"
 printf '\nLe groupe Créatures et calendrier est réaligné sur Pages `%s`. La projection `%s` réunit les PR 128, 158 et 159 et le correctif de focus vérifié.\n' "$published" "$candidate" >> "$relay"
@@ -281,7 +285,8 @@ git diff --cached --check
 git commit -m 'Intégrer le conseil, le rang et le calendrier React' -m 'PR 128, 158 et 159.' -m 'Visual-change: storybook'
 git diff --exit-code "$candidate" HEAD -- . \
   ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/**' \
-  ':(exclude).github/workflows/pages.yml' ':(exclude)work/browser-tests/iphone-simulator.mjs'
+  ':(exclude).github/workflows/pages.yml' ':(exclude)work/browser-tests/iphone-simulator.mjs' \
+  ":(exclude)$fixture"
 revision=$(git rev-parse HEAD)
 git push origin "HEAD:refs/heads/$branch"
 zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
