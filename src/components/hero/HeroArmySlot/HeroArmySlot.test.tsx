@@ -3,13 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { HeroArmySlot } from './HeroArmySlot'
 import type {
-  HeroArmyPortraitCanvas,
-  HeroArmyPortraitImage,
-  HeroArmySlotProps,
-  HeroArmySlotUnit,
-} from './HeroArmySlot.types'
+  CreaturePortraitCanvas,
+  CreaturePortraitImage,
+} from '../../creature/CreaturePortrait/CreaturePortrait.types'
+import type { HeroArmySlotProps, HeroArmySlotUnit } from './HeroArmySlot.types'
 
-const CANVAS: HeroArmyPortraitCanvas = {
+const CANVAS: CreaturePortraitCanvas = {
   kind: 'canvas',
   creatureId: '4',
   creatureKey: 'core:archer',
@@ -80,7 +79,7 @@ it('keeps focus when a failed creature image falls back and its source changes',
   const paintCanvas = vi.fn()
   const player = userEvent.setup()
   const portraitSource = '/assets/archer.png'
-  const portraitModel: HeroArmyPortraitImage = {
+  const portraitModel: CreaturePortraitImage = {
     kind: 'image',
     source: portraitSource,
     alt: 'Archer',

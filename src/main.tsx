@@ -1,5 +1,6 @@
 import { HeroArmyDockFromSource } from './components/hero/HeroArmyDock/HeroArmyDock'
 import { HeroArmyPanel } from './components/hero/HeroArmyPanel/HeroArmyPanel'
+import { ArmyUpgradePage } from './pages/ArmyUpgradePage/ArmyUpgradePage'
 import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
@@ -48,9 +49,17 @@ import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 import type { HeroArmyDockSourceProps } from './components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from './components/hero/HeroArmyPanel/HeroArmyPanel.types'
+import type { ArmyUpgradePageProps } from './pages/ArmyUpgradePage/ArmyUpgradePage.types'
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showArmyUpgradePage(
+  host: Element,
+  props: ArmyUpgradePageProps,
+): void {
+  renderScreen(host, <ArmyUpgradePage {...props} />)
+}
 
 export function showHeroArmyDock(
   host: Element,

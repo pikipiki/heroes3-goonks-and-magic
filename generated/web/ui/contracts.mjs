@@ -57,13 +57,13 @@ export const screenContracts = [
     header: ':scope>header',
   },
   {
-    selector: '.progression-page',
+    selector: '.progression-page:not(.army-upgrades-page)',
     name: 'progression',
     modal: true,
     header: ':scope>header',
     dock: ':scope>footer',
     close:
-      '[data-army-upgrade-cancel],[data-progression-cancel],[data-troop-action=back],[data-deployment-cancel],[data-troop-close]',
+      '[data-progression-cancel],[data-troop-action=back],[data-deployment-cancel],[data-troop-close]',
   },
   {
     selector: '.creature-presentation',
