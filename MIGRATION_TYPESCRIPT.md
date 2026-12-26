@@ -6,6 +6,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La première mesure DeepSeek compte dix premières réponses acceptées sur vingt. Les candidats utiles sont archivés et le registre compte 167 envois pour 2,051811564 USD.
+
+P06. Armée passe les 717 essais ciblés et les dix modules modifiés à 100 %. Son contrôle complet attend la validation iPhone de Rejoindre. Le conseil de créature, le rang et le calendrier passent leurs parcours ciblés sur Chromium et WebKit.
+
+P06. Rejoindre avec un code est en ligne sur `6b3ab462a`. Pages est vert. Safari iPhone est en cours, puis vient la qualification complète du premier sous-lot Armée.
+
+P06. Rejoindre réussit ses 104 tâches sur les 840 modules attendus. La publication `6b3ab462a` est poussée. Pages et Safari sont en vérification avant la qualification du premier sous-lot Armée.
+
+P06. Les trois contrôles ciblés Armée sont verts. Rejoindre rejoue son combat WebKit et le rapprochement sur le même commit. Le registre DeepSeek garde les plafonds de 1 000 envois et 10 USD.
+
 P06. Les contrôles Rejoindre et Armée ciblé sont actifs. Les candidats Armée sont sauvegardés sur les branches `backup/p06-army-exposed-20261226` et `backup/p06-army-second-exposed-20261226`.
 
 P06. Les sauvegardes sont sur la branche `relay/p06-20261226`. Rejoindre est reparti en qualification après ajout du test manquant du paragraphe. Armée reprend ses parcours natifs ciblés. DeepSeek Flash high utilise maintenant les plafonds cumulatifs de 1 000 envois et 10 USD et signale les seuils de 800 envois ou 8 USD.
