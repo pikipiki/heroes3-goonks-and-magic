@@ -419,7 +419,8 @@ jobs:
           - mage-guild:2/2
           - menu-launch
           - battle-results
-          - construction:1/2
+          - construction:1/4
+          - construction:3/4
           - battle-camera
           - hero-exchange-split
           - commander-level
@@ -508,7 +509,10 @@ jobs:
         include:
           - part: '1'
             slice: '1'
-            checks: battle performance budget on chromium|town army transfer on chromium
+            checks: battle performance budget on chromium
+          - part: '1'
+            slice: '11'
+            checks: town army transfer on chromium
           - part: '1'
             slice: '2'
             checks: battle target selection on chromium|Adibou animation and recruitment on chromium
