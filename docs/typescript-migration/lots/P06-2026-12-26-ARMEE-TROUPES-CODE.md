@@ -204,3 +204,11 @@ Le deuxième sous-lot Armée est sauvegardé à `651e433db` sur `backup/p06-army
 Les PR Créatures et calendrier #128, #158 et #159 sont projetées à `3d30797e6` sur `backup/p06-creatures-after-army-20261226`. 59 essais ciblés passent après application sur Armée et Rejoindre. Les types et le lint sont verts. Les archives conservent les lanceurs de qualification et publication dans [LANCEURS-QUALIFICATION.md](archive-p06-20261226/LANCEURS-QUALIFICATION.md).
 
 Le coût de bâtiment et l’introduction du commandant passent le harnais après correction. Leurs patchs sont archivés. L’image de bâtiment reste refusée par la règle de lignes vides après sa deuxième correction. Aucun autre envoi pour ce module. Le premier contrôle complet Armée reste [51988421910](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910).
+
+## Premier sous-lot Armée qualifié et poussé le 26 décembre à 19 h 37 CET
+
+Le [contrôle Armée #133 à #136](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910) passe les 104 tâches. Le rapport final authentifié mesure les 841 modules à 100 % aux quatre mesures. Le commit de publication `00e662a67f4f2cbd2717a96ae349f3f8b33a9a56` est poussé sur main. Le [workflow Pages 51990944593](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51990944593) est en cours. L’essai Safari doit suivre sur cette révision. La commande de suivi locale déjà active vérifie successivement Pages et Safari, puis la publication reste inscrite dans le relais.
+
+Le deuxième sous-lot reste sur `651e433db` avec 3 880 essais et 25 modules à 100 %, et 112 comparaisons de devis sans écart. `/private/tmp/goonk-p06-start-army-second-final.zsh after-join` est prêt et conserve le garde de chargement Safari du commit publié. La commande compare d’abord le premier sous-lot publié à la base de la projection. Une différence applicative demanderait de réappliquer le deuxième lot sur la tête réelle avant de qualifier.
+
+La projection suivante est sauvegardée sur `backup/p06-creatures-after-army-20261226` à `3d30797e6`, avec 59 tests ciblés sur Armée et Rejoindre. Les PR 128, 158 et 159 restent préparées. Le registre DeepSeek confirme 171 envois, 2,110712868 USD dépensés, zéro réservation en attente et aucun avertissement à 80 %.
