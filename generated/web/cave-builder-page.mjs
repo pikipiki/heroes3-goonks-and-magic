@@ -6,14 +6,12 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-const launcherMarkup =
-  '<button type="button" data-builder-open>Bâtisseur</button>'
+import { disposeMaterialRoot, showBuilderLauncher } from './ui/mui-runtime.mjs'
 const panelMarkup =
   '<header><h2>Bâtisseur</h2><button type="button" data-builder-close aria-label="Fermer">✕</button></header><div class="builder-scroll"></div><footer><p role="status"></p><button type="button" data-builder-confirm disabled>Confirmer</button></footer>'
 const elementIn = (panel, selector) =>
   required(panel.querySelector(selector), `builder ${selector}`)
 function mountPanel(host, press) {
-  renderMarkup(host, '')
   const panel = document.createElement('section')
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
@@ -63,7 +61,7 @@ function paintProgress({ body, status, confirm }, progress, data) {
   status.textContent = statusText(progress, data.buildings ?? undefined)
   confirm.disabled = !data.canAct || pending || !choice
 }
-export function createBuilderPage(host, press) {
+export function createBuilderPage(host, press, openLauncher) {
   let panel = null
   let signature = ''
   function close() {
@@ -74,18 +72,22 @@ export function createBuilderPage(host, press) {
     forget() {
       signature = ''
       close()
+      disposeMaterialRoot(host, false)
     },
     showLauncher() {
       if (host.querySelector('[data-builder-open]')) return
       close()
-      renderMarkup(host, launcherMarkup)
+      showBuilderLauncher(host, openLauncher)
     },
     show(context) {
       const { revision } = context
       const changed = revision !== signature
       signature = revision
       if (panel && !changed) return false
-      panel ??= mountPanel(host, press)
+      if (!panel) {
+        disposeMaterialRoot(host, false)
+        panel = mountPanel(host, press)
+      }
       renderMarkup(panel.body, bodyMarkup(context))
       useScreenControls(panel.body)
       return changed

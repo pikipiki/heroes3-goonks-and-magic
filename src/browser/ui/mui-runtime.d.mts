@@ -125,6 +125,10 @@ export declare function showLaunchStatus(
   host: Element,
   services: HomeServices,
 ): void
+export declare function showBuilderLauncher(
+  host: Element,
+  onOpen: () => void,
+): void
 export declare function showMithril(
   host: Element,
   services: MithrilServices,

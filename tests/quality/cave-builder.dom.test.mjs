@@ -54,7 +54,7 @@ const sampleTownState = {
   },
 }
 
-const launcher = () => screen.queryByRole('button', { name: 'Bâtisseur' })
+const launcher = () => screen.queryByRole('button', { name: 'Builder' })
 
 const builderPanel = () => screen.queryByRole('dialog', { name: 'Bâtisseur' })
 
@@ -317,7 +317,7 @@ it('keeps the launcher in the town scene, away from the action dock', async () =
 
   const sceneLauncher = () =>
     within(screen.getByRole('region', { name: 'Ville' })).getByRole('button', {
-      name: 'Bâtisseur',
+      name: 'Builder',
     })
 
   const player = playerControls(root)
