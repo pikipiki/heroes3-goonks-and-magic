@@ -21,6 +21,13 @@ const qualified = Object.freeze({
   'pnpm-workspace.yaml':
     '838ea60f85998ef6c60cd7e6d4b5c2595f85ac7c4a431fa270607f2642d0a237',
 })
+const qualifiedWithForms = Object.freeze({
+  ...qualified,
+  'package.json':
+    '70e39547513373589874d36d22dbbf2e0c881b5a6538afef39adf489429fff6d',
+  'pnpm-lock.yaml':
+    'd7af6dc80808619ca2d0c241d2c58d6222f4a7215e52a74a0b5a29c9002ff212',
+})
 const qualifiedTest = Buffer.from(
   '"test": "pnpm run build:ui && node --test tests/*.test.mjs"',
 )
@@ -31,6 +38,11 @@ const upgradedTestTools = Object.freeze({
   'playwright-core': ['1.56.1', '1.65.2'],
 })
 const addedDependencies = Object.freeze({ zod: '4.6.7' })
+const formDependencies = Object.freeze({
+  '@hookform/resolvers': '7.0.26',
+  'react-hook-form': '7.94.0',
+})
+const standardSchemaTypes = '@standard-schema/spec'
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 function checkedLegacy(file) {
@@ -59,8 +71,10 @@ function assertQualifiedRoot(root) {
     'mixed active package managers',
   )
   const manifest = qualifiedManifest(root)
+  const usesForms = sha256(manifest) === qualifiedWithForms['package.json']
+  const expectedFiles = usesForms ? qualifiedWithForms : qualified
 
-  for (const [file, hash] of Object.entries(qualified)) {
+  for (const [file, hash] of Object.entries(expectedFiles)) {
     const bytes =
       file === 'package.json' ? manifest : readFileSync(join(root, file))
 
@@ -78,11 +92,20 @@ function assertQualifiedRoot(root) {
     assert.equal(current.devDependencies[name], upgraded, name)
     current.devDependencies[name] = original
   }
-  for (const [name, version] of Object.entries(addedDependencies)) {
+  const dependencyAdditions = usesForms
+    ? { ...addedDependencies, ...formDependencies }
+    : addedDependencies
+  for (const [name, version] of Object.entries(dependencyAdditions)) {
     assert(!Object.hasOwn(legacy.dependencies, name), name)
     assert.equal(current.dependencies[name], version, name)
     delete current.dependencies[name]
   }
+  if (usesForms) {
+    assert(!Object.hasOwn(legacy.devDependencies, standardSchemaTypes))
+    assert.equal(current.devDependencies[standardSchemaTypes], '1.1.0')
+    delete current.devDependencies[standardSchemaTypes]
+  }
+
   for (const [script, command] of Object.entries(current.scripts)) {
     current.scripts[script] = command.replaceAll('pnpm run', 'npm run')
   }
