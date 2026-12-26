@@ -109,11 +109,36 @@ async function tap(name) {
   console.log('tapped', name)
 }
 
+async function stableGameMenu(orientation) {
+  let previous
+  return until(`stable Game menu in ${orientation}`, async () => {
+    const currentOrientation = await session('GET', '/orientation')
+    const target = await shown(buttonNamed('Game menu'))
+    if (currentOrientation !== orientation || !target) {
+      previous = undefined
+      return false
+    }
+
+    const bounds = await session('GET', `/element/${target}/rect`)
+    const enabled = await session('GET', `/element/${target}/enabled`)
+    const signature = JSON.stringify([target, bounds])
+    if (!enabled || previous !== signature) {
+      previous = enabled ? signature : undefined
+      return false
+    }
+
+    console.log('Game menu before native tap', orientation, bounds)
+    return target
+  })
+}
+
 async function checkOrientation(orientation) {
   await session('POST', '/orientation', { orientation })
   await button('End turn')
   await picture('map-' + orientation.toLowerCase())
-  await tap('Game menu')
+  const target = await stableGameMenu(orientation)
+  await session('POST', `/element/${target}/click`, {})
+  console.log('native Game menu tap acknowledged', orientation)
   const settings = await button('Settings')
   const { x: left } = await session('GET', `/element/${settings}/rect`)
   await picture('menu-' + orientation.toLowerCase())
@@ -147,7 +172,16 @@ try {
   await checkOrientation('LANDSCAPE')
   console.log('PASS iPhone simulator')
 } catch (error) {
-  await picture('failure')
+  try {
+    await picture('failure')
+    const orientation = await session('GET', '/orientation')
+    const menu = await shown(buttonNamed('Game menu'))
+    const settings = await shown(buttonNamed('Settings'))
+    const bounds = menu ? await session('GET', `/element/${menu}/rect`) : null
+    console.log('Safari failure state', { orientation, menuBounds: bounds, settingsFound: Boolean(settings) })
+  } catch (reportError) {
+    console.log('Could not finish the Safari failure report:', reportError.message)
+  }
   throw error
 } finally {
   await session('DELETE', '')

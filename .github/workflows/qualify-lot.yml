@@ -1,7 +1,7 @@
 name: Qualify a migration lot before publication
 on:
   push:
-    branches: ['qualify/**']
+    branches: ['qualify/**', '!qualify/iphone-public-menu-20261225']
 permissions:
   contents: read
   actions: read

@@ -1,12 +1,7 @@
-name: iPhone simulator
+name: Diagnose the public iPhone menu after rotation
 on:
-  workflow_run:
-    workflows: ['Publish Heroes Goonk to GitHub Pages']
-    types: [completed]
-    branches: [main]
   push:
-    branches: ['iphone/**']
-  workflow_dispatch:
+    branches: ['qualify/iphone-public-menu-20261225']
 permissions:
   contents: read
 concurrency:
@@ -14,18 +9,36 @@ concurrency:
   cancel-in-progress: true
 jobs:
   safari:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 2
           sparse-checkout: work/browser-tests/iphone-simulator.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
+      - name: Verify the public revision and fingerprints
+        run: |
+          set -o pipefail
+          git merge-base --is-ancestor 03d9b6e654f7b8f1d3bae31d6033d17de4d09854 HEAD
+          mkdir -p iphone-report
+          site='https://pikipiki.github.io/heroes3-goonks-and-magic'
+          while read -r expected asset; do
+            actual=$(curl --fail --silent --show-error --location "$site/$asset" | shasum -a 256 | cut -d ' ' -f 1)
+            printf '%s  %s\n' "$actual" "$asset" >> iphone-report/site-fingerprints.sha256
+            test "$actual" = "$expected"
+          done <<'FINGERPRINTS'
+          cb6dbdec20963429c08996e60b5b58ffe9897ef5d5c5379bd7850a6a2e193fc5 index.html
+          522ba6b60411dd004ee5ef866e90e7d448e2d32cc188ff72b26d86f1b3b9fef1 game.html
+          bfe5456237e9f4e8f6da8409dfc9955722168c943aa95c5b29a3cfc94b62fc7f asset-manifest.json
+          5da915676b972b25f4da9b33ba5142661c19ed6f764ba98ac9a40093e018e494 engine-build.json
+          b250fa77e02d789b8a7697a30c16cec62da0a9c2b0f5274f49ea424e8a95537f web/mobile.mjs
+          28ecbd52b2a4d70b46c20ca516d9eca66e530829bddbfe6d851faa7f35d9123c web/ui/mui-runtime.mjs
+          FINGERPRINTS
       - name: Install the system touch driver
         run: |
           npm install --global --ignore-scripts appium@4.1.0
