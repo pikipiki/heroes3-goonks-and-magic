@@ -15,9 +15,14 @@ const META = {
   title: 'Ville/Fenêtre du Bâtisseur',
   component: CaveBuilderShell,
   args: {
-    state: createStateStore({ status: 'Status', canConfirm: true }),
+    state: createStateStore({
+      status: 'Status',
+      canConfirm: true,
+      selectedIndex: undefined,
+    }),
     attachBody: ATTACH_BODY,
     translateStatus,
+    onChoose: fn(),
     onClose: fn(),
     onConfirm: fn(),
   },

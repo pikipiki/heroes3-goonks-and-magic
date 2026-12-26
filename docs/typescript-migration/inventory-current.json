@@ -1364,6 +1364,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/cave-builder-intact-view.mjs": {
+    "evidence": "src/browser/cave-builder-intact-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/cave-builder-offers.mjs": {
     "evidence": "src/browser/cave-builder-offers.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3588,6 +3593,12 @@
     "role": "active_source"
   },
   "src/browser/cave-builder-intact-offers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-intact-view.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder.dom.test.mjs",
     "owner": "frontend",
@@ -6691,9 +6702,14 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "evidence": "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6702,9 +6718,14 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "src/components/town/CaveBuilderShell/CaveBuilderShell.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/town/CaveBuilderShell/CaveBuilderShell.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "evidence": "src/components/town/CaveBuilderShell/CaveBuilderShell.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
