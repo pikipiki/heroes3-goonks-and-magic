@@ -6,7 +6,8 @@ import {
   showBlacksmith,
   showCampaignCatalogue,
   showGameMenu,
-  showHeroArmySlots,
+  showHeroArmyDock,
+  showHeroArmyPanel,
   showHillFort,
   showHome,
   showLaunchStatus,
@@ -29,6 +30,7 @@ import { EMPTY_LOBBY } from '../../generated/web/lobby-locks.mjs'
 import { createMarketSession } from '../../generated/web/market-actions.mjs'
 import { createPictureLibrary } from '../../generated/web/picture-library.mjs'
 import { failImage } from './browser-signal-fixtures.mjs'
+import { AVAILABLE_ARMY_DOCK } from './hero-army-dock-fixtures.mjs'
 import type { StateSource } from '../../src/browser/engine/state-store.types.mjs'
 import type { RecoveryInfo } from '../../src/browser/recovery-progress.mjs'
 import type { PreviewState } from '../../src/browser/scenario-preview-source.types.mjs'
@@ -55,7 +57,16 @@ afterEach(() => {
 
 it('replaces the previous screen with the campaigns', () => {
   const state = createStateStore({ campaigns: [{ index: 4, name: 'Gelu' }] })
-  const slots = createStateStore([
+  const dock = { ...AVAILABLE_ARMY_DOCK, showEquipment: false, canSplit: false }
+  const actions = {
+    onEquipment: vi.fn(),
+    onManage: vi.fn(),
+    onInspect: vi.fn(),
+    onToggleSplit: vi.fn(),
+    onTypeSplit: vi.fn(),
+    onStepSplit: vi.fn(),
+  }
+  const slots = [
     {
       slot: 0,
       slotLabel: '#1',
@@ -66,18 +77,33 @@ it('replaces the previous screen with the campaigns', () => {
       unit: null,
       paintCanvas: vi.fn(),
     },
-  ])
+  ]
+  const armyPanel = {
+    slots,
+    upgradeLabel: 'Upgrade all',
+    upgradeDisabled: true,
+  }
 
   document.body.replaceChildren(menu)
   renderMarkup(menu, '<button>Load game</button>')
-  showHeroArmySlots(menu, { state: slots })
+  showHeroArmyDock(menu, { state: createStateStore(dock), actions })
 
   expect(screen.queryByRole('button', { name: 'Load game' })).toBeNull()
+  expect(screen.getByRole('checkbox', { name: dock.labels.split })).toBeTruthy()
+
+  showHeroArmyPanel(menu, {
+    state: createStateStore(armyPanel),
+    onUpgradeAll: vi.fn(),
+  })
+
+  expect(screen.queryByRole('checkbox', { name: dock.labels.split })).toBeNull()
   expect(screen.getByRole('button', { name: 'Empty slot #1' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Upgrade all' })).toBeTruthy()
 
   showCampaignCatalogue(menu, { state, send: vi.fn() })
 
   expect(screen.queryByRole('button', { name: 'Empty slot #1' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Upgrade all' })).toBeNull()
   expect(screen.getByRole('button', { name: 'Gelu' })).toBeTruthy()
 })
 
