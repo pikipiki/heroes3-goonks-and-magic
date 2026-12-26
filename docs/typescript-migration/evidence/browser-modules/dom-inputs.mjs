@@ -1,5 +1,5 @@
 import './dom-environment.mjs'
-import { localeSession } from '../../../../web/locale-state.mjs'
+import { localeSession } from '../../../../generated/web/locale-state.mjs'
 
 const properties = [
   'type',
