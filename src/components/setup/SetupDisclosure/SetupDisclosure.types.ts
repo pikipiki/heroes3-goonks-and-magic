@@ -6,6 +6,9 @@ export interface SetupDisclosureProps {
   readonly open: boolean
   readonly busy?: boolean
   readonly summaryRef?: RefObject<HTMLDivElement | null>
+  readonly attributes?: {
+    readonly [name: `data-${string}`]: string | number | boolean
+  }
   readonly children: ReactNode
   readonly onToggle: (open: boolean) => void
 }

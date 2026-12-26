@@ -4,7 +4,11 @@ import { createDialogOpener } from './dialog-opener.mjs'
 import { paintProgressionArtifacts } from './progression-choices.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
-import { paintPage, plannedChange } from './troop-equipment-page.mjs'
+import {
+  disposeEquipmentPage,
+  paintPage,
+  plannedChange,
+} from './troop-equipment-page.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
 const answerLimit = 5000
 const untouched = { picked: null, removing: false }
@@ -49,7 +53,10 @@ function createEquipmentPage(root, handlers) {
     },
     unmount() {
       root.removeAttribute('data-troop-equipment')
-      panel?.remove()
+      if (panel) {
+        disposeEquipmentPage(panel)
+        panel.remove()
+      }
       panel = null
       opener.restore()
     },
