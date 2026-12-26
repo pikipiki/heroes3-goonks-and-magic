@@ -1,5 +1,5 @@
 import { HeroArmyDockFromSource } from './components/hero/HeroArmyDock/HeroArmyDock'
-import { HeroArmySlots } from './components/hero/HeroArmySlot/HeroArmySlot'
+import { HeroArmyPanel } from './components/hero/HeroArmyPanel/HeroArmyPanel'
 import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
@@ -47,7 +47,7 @@ import type { StorageServices } from './browser/storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 import type { HeroArmyDockSourceProps } from './components/hero/HeroArmyDock/HeroArmyDock.types'
-import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmySlot.types'
+import type { HeroArmyPanelProps } from './components/hero/HeroArmyPanel/HeroArmyPanel.types'
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
@@ -59,11 +59,11 @@ export function showHeroArmyDock(
   renderScreen(host, <HeroArmyDockFromSource {...props} />)
 }
 
-export function showHeroArmySlots(
+export function showHeroArmyPanel(
   host: Element,
-  props: HeroArmySlotsProps,
+  props: HeroArmyPanelProps,
 ): void {
-  renderScreen(host, <HeroArmySlots {...props} />)
+  renderScreen(host, <HeroArmyPanel {...props} />)
 }
 
 export function showBattleResult(

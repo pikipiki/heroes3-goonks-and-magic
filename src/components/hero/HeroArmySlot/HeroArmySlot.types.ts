@@ -1,5 +1,3 @@
-import type { StateSource } from '../../../browser/engine/state-store.types.mjs'
-
 export interface HeroArmyPortraitCanvas {
   readonly kind: 'canvas'
   readonly creatureId: string
@@ -40,10 +38,6 @@ export interface HeroArmySlotProps {
   readonly target: boolean
   readonly unit: HeroArmySlotUnit | null
   readonly paintCanvas: (canvas: HTMLCanvasElement) => void
-}
-
-export interface HeroArmySlotsProps {
-  readonly state: StateSource<readonly HeroArmySlotProps[]>
 }
 
 export interface HeroArmySlotPortraitProps {

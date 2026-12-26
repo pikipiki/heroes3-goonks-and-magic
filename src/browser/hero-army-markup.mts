@@ -10,8 +10,6 @@ import { readMessage } from './ui/mui-runtime.mjs'
 import type { HeroSession, TroopUnit } from './hero-sheet-data.mjs'
 import type { CreatureStatsUnit } from './ui/material-components.mjs'
 
-const ARMY_UPGRADE_ICON = './web/h3-theme/troops.svg'
-
 interface ArmySlotUnit extends CreatureStatsUnit {
   readonly name?: string
   readonly count?: number
@@ -117,34 +115,4 @@ export function heroSlotLabel(unit: TroopUnit | null, slot: number): string {
   )
 
   return label.replace('{position}', place)
-}
-
-function createArmyUpgradeButton(session: HeroSession): HTMLButtonElement {
-  const upgrade = document.createElement('button')
-  const image = document.createElement('img')
-  const label = document.createElement('span')
-  upgrade.className = 'army-upgrade-all'
-  upgrade.type = 'button'
-  upgrade.toggleAttribute('data-hero-upgrade-all', true)
-  upgrade.disabled = cannotUpgrade(session)
-  image.src = ARMY_UPGRADE_ICON
-  image.alt = ''
-  image.setAttribute('aria-hidden', 'true')
-  label.textContent = readMessage(
-    'heroArmy.upgradeAll',
-    isFrench() ? 'fr' : 'en',
-  )
-  upgrade.append(image, label)
-
-  return upgrade
-}
-
-export function createHeroArmyPanel(session: HeroSession): HTMLDivElement {
-  const panel = document.createElement('div')
-  const slots = document.createElement('div')
-  panel.className = 'hero-army-panel'
-  slots.className = 'hero-army-slots'
-  panel.append(slots, createArmyUpgradeButton(session))
-
-  return panel
 }

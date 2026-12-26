@@ -371,7 +371,7 @@
   "src/browser/hero-artifact-markup.mts curly": 6,
   "src/browser/hero-equipment-actions.mts goonk/groupedTypeImports": 2,
   "src/browser/hero-equipment-actions.mts goonk/constantNames": 1,
-  "src/browser/hero-equipment-actions.mts curly": 7,
+  "src/browser/hero-equipment-actions.mts curly": 6,
   "src/browser/hero-equipment-actions.mts goonk/writtenWords": 2,
   "src/browser/hero-equipment-actions.mts @typescript-eslint/explicit-function-return-type": 1,
   "src/browser/hero-equipment-view.mts goonk/groupedTypeImports": 5,

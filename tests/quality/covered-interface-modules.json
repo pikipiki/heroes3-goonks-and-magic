@@ -14,6 +14,7 @@
   "src/components/guild/SpellArchive/SpellArchive.tsx",
   "src/components/hero/HeroArmyDock/HeroArmyDock.tsx",
   "src/components/hero/HeroArmyDock/HeroArmyDockMenu.tsx",
+  "src/components/hero/HeroArmyPanel/HeroArmyPanel.tsx",
   "src/components/hero/HeroArmySlot/HeroArmySlot.tsx",
   "src/components/home/LaunchFailure/LaunchFailure.tsx",
   "src/components/home/LaunchProgress/LaunchProgress.tsx",

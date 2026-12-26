@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useSource } from '../../../hooks/useSource'
 import { Box, Button } from '../../../ui/components.mjs'
 import type { ReactElement } from 'react'
 import type {
@@ -8,7 +7,6 @@ import type {
   HeroArmySlotPortraitProps,
   HeroArmySlotProps,
   HeroArmySlotStatsProps,
-  HeroArmySlotsProps,
 } from './HeroArmySlot.types'
 
 const PORTRAIT_SIZE = 96
@@ -206,17 +204,5 @@ export function HeroArmySlot({
         <FilledSlot unit={unit} paintCanvas={paintCanvas} />
       )}
     </Button>
-  )
-}
-
-export function HeroArmySlots({ state }: HeroArmySlotsProps): ReactElement {
-  const slots = useSource(state)
-
-  return (
-    <>
-      {slots.map((props) => (
-        <HeroArmySlot key={props.slot} {...props} />
-      ))}
-    </>
   )
 }

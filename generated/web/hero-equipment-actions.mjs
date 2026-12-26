@@ -108,13 +108,6 @@ function heroActions(options) {
 function sheetActions(options) {
   const { army, command, render, session } = options
   return [
-    [
-      'data-hero-upgrade-all',
-      () => {
-        const troops = heroArmyOf(session)
-        if (troops) options.onUpgradeAll(troops.id)
-      },
-    ],
     ['data-hero-commander', () => heroOrders.openCommander(command)],
     ['data-hero-classic', options.showClassic],
     ['data-hero-close', () => heroOrders.close(command)],

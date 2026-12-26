@@ -11,6 +11,7 @@ import {
   clearSelection,
   createHeroSession,
   destinationOf,
+  heroArmyOf,
   heroOf,
 } from './hero-sheet-data.mjs'
 import { required } from './required-value.mjs'
@@ -89,6 +90,15 @@ function createDeployment({ command, root }, modeOf) {
 }
 const signatureOf = ({ armies, heroWindow, troopDeployment, turn }) =>
   JSON.stringify([heroWindow, turn, armies, troopDeployment])
+function createUpgradeAction(session, onUpgradeAll) {
+  function upgradeArmy() {
+    const troops = heroArmyOf(session)
+    if (troops) {
+      onUpgradeAll(troops.id)
+    }
+  }
+  return upgradeArmy
+}
 function createHeroSheet(options, session, troopEquipment) {
   const { command, onViewChange, portrait, portraitSource, root } = options
   const swapReturn = createArtifactSwapReturn(command)
@@ -111,6 +121,7 @@ function createHeroSheet(options, session, troopEquipment) {
     options.onManage,
     troopEquipment,
   )
+  const upgradeArmy = createUpgradeAction(session, options.onUpgradeAll)
   const view = createHeroView({
     panel,
     mount,
@@ -118,6 +129,7 @@ function createHeroSheet(options, session, troopEquipment) {
     portrait,
     portraitSource,
     dockActions,
+    onUpgradeAll: upgradeArmy,
   })
   function markView() {
     root.dataset['heroView'] = classic ? 'classic' : 'mobile'
