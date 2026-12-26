@@ -1,5 +1,11 @@
 import { getLanguage } from './locale-state.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showGameCalendarLabels,
+} from './ui/mui-runtime.mjs'
+
+import type { GameCalendarLabelsProps } from '../components/layout/GameCalendarLabels/GameCalendarLabels.types.js'
 
 export interface GameDate {
   readonly weekday: number
@@ -17,9 +23,7 @@ interface CalendarState {
 
 interface MountedCalendar {
   readonly calendar: HTMLButtonElement
-  readonly date: HTMLElement
-  readonly cueLabel: Element
-  readonly cueDays: Element
+  readonly renderLabels: (labels: GameCalendarLabelsProps) => void
 }
 
 interface CalendarText {
@@ -42,8 +46,6 @@ const modesWithoutCalendar = new Set<string | undefined>([
   'connecting',
   'battle',
 ])
-const cueMarkup =
-  '<span data-recruit-label></span><strong data-recruit-days></strong><span class="calendar-chevron" aria-hidden="true">›</span>'
 
 export function gameDate(day: unknown): GameDate | null {
   if (typeof day !== 'number' || !Number.isInteger(day) || day < 1) return null
@@ -74,25 +76,30 @@ function requirePart(part: Element | null, name: string) {
 }
 
 function mountCalendar(header: Element | null): MountedCalendar {
+  const parent = requirePart(header, 'header')
   const calendar = createUIElement('button')
   calendar.type = 'button'
   calendar.className = 'mobile-calendar'
   calendar.dataset['ui'] = 'weekly-recruits'
-  const date = document.createElement('span')
-  const cue = document.createElement('span')
-  cue.className = 'calendar-recruit-cue'
-  renderMarkup(cue, cueMarkup)
-  const cueLabel = cue.querySelector('[data-recruit-label]')
-  const cueDays = cue.querySelector('[data-recruit-days]')
-  calendar.append(date, cue)
-  requirePart(header, 'header').append(calendar)
+  parent.append(calendar)
 
-  return {
-    calendar,
-    date,
-    cueLabel: requirePart(cueLabel, 'label'),
-    cueDays: requirePart(cueDays, 'days'),
+  let displayed: GameCalendarLabelsProps | undefined
+
+  function renderLabels(labels: GameCalendarLabelsProps): void {
+    const sameDate = displayed?.compactDate === labels.compactDate
+    const sameCue =
+      displayed?.label === labels.label &&
+      displayed.daysLabel === labels.daysLabel
+
+    if (sameDate && sameCue) {
+      return
+    }
+
+    displayed = labels
+    showGameCalendarLabels(calendar, labels)
   }
+
+  return { calendar, renderLabels }
 }
 
 export function createGameCalendar(root: HTMLElement) {
@@ -104,8 +111,11 @@ export function createGameCalendar(root: HTMLElement) {
     const visible = value !== null && showsCalendar(state)
     root.dataset['hasCalendar'] = String(visible)
     if (!visible) {
-      mounted?.calendar.remove()
-      mounted = undefined
+      if (mounted) {
+        disposeMaterialRoot(mounted.calendar, false)
+        mounted.calendar.remove()
+        mounted = undefined
+      }
 
       return
     }
@@ -150,10 +160,6 @@ function frenchText(value: GameDate, day: unknown): CalendarText {
   }
 }
 
-function setText(element: Element, text: string) {
-  if (element.textContent !== text) element.textContent = text
-}
-
 function updateRecruitAccess(
   calendar: HTMLButtonElement,
   recruits: boolean,
@@ -170,7 +176,7 @@ function updateRecruitAccess(
 }
 
 function updateCalendar(
-  { calendar, date, cueLabel, cueDays }: MountedCalendar,
+  { calendar, renderLabels }: MountedCalendar,
   state: CalendarState,
   value: GameDate,
   expanded: boolean,
@@ -201,8 +207,10 @@ function updateCalendar(
     )
   else calendar.removeAttribute('aria-label')
 
-  setText(cueLabel, text.shortLabel)
-  setText(cueDays, text.shortDays)
-  setText(date, text.compact)
+  renderLabels({
+    compactDate: text.compact,
+    label: text.shortLabel,
+    daysLabel: text.shortDays,
+  })
   calendar.title = text.title(recruits ? text.recruits : text.remaining)
 }

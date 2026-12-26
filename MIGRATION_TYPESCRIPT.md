@@ -6,7 +6,23 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Armée 133 à 136 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51988421910) sur `ce3cb3b9`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Les PR 128, 158 et 159 sont prêtes à se qualifier sur Pages `00e662a67` pendant la reprise du deuxième sous-lot Armée.
+
+P06. Préparation Bâtiments et Commandant pendant la qualification Armée. Le modèle DeepSeek reprend les règles précises des refus, et la vague suivante vise l’équipement des troupes sans PR ouverte.
+
+P06. Armée #133 à #136 est en ligne et Safari iPhone passe sur GitHub. Les PR 137 à 139 et 141 sont en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505) après le rejeu de l’embuscade native.
+
+P06. Safari iPhone valide le premier sous-lot Armée sur Pages. Le deuxième sous-lot passe à la qualification complète.
+
+P06. Les PR 133 à 136 sont en ligne et closes. Safari GitHub et le repli local vérifient la tête publiée. Le prochain contrôle du deuxième sous-lot Armée est prêt dans le relais.
+
+P06. Armée #133 à #136 est en ligne sur `00e662a67` après les neuf tâches Pages. L’essai Safari est en cours. Le deuxième sous-lot Armée et le groupe Créatures sont sauvegardés.
+
+P06. Point de contexte à environ 10 %. Pages vérifie le premier sous-lot Armée et le relais contient le prochain contrôle exact. Le patch Créatures en validation reste sur la branche de relais.
+
+P06. Pages vérifie le premier sous-lot Armée. Le second sous-lot est prêt. Le relais conserve la correction en contrôle du cycle de vie du conseil et les commandes de reprise.
+
+P06. Armée #133 à #136 réussit 104 tâches et 841 modules à 100 %. Son commit de publication `00e662a67` est poussé sur main. Pages puis Safari doivent le vérifier avant le deuxième sous-lot.
 
 P06. Le premier sous-lot Armée est en qualification. Le second passe localement les 3 880 essais, les 25 mesures complètes et les 112 comparaisons sans écart. La projection Créatures et calendrier reste prête.
 

@@ -7,6 +7,9 @@ import {
   showCampaignSetup,
   showCaveBuilderShell,
   showHostedJoinForm,
+  showCreatureAdviceContent,
+  showCreatureRankPreview,
+  showGameCalendarLabels,
   showMithril,
   showOnlineLogin,
   showProgression,
@@ -20,6 +23,8 @@ import { createProgressionSession } from '../../generated/web/progression-sessio
 import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
 import { towerOf } from './progression-fixtures.mts'
 
+import type { CreatureRankControls } from '../../src/containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
+
 const menu = document.createElement('main')
 
 beforeEach(() => {
@@ -28,6 +33,52 @@ beforeEach(() => {
 
 afterEach(() => {
   disposeMaterialRoot(menu, false)
+})
+
+it('mounts the creature advice content through the shared runtime', () => {
+  showCreatureAdviceContent(menu, {
+    unit: { name: 'Angel', count: 4 },
+    advice: { verdict: 'recommended', headline: 'Stronger' },
+    language: 'en',
+  })
+
+  expect(screen.getByRole('heading', { name: 'Angel × 4' })).toBeTruthy()
+})
+
+it('mounts the calendar labels through the shared runtime', () => {
+  showGameCalendarLabels(menu, {
+    compactDate: '1D 2W 1M',
+    label: 'Recruits',
+    daysLabel: '7d',
+  })
+
+  expect(screen.getByText('1D 2W 1M')).toBeTruthy()
+  expect(screen.getByText('7d')).toBeTruthy()
+})
+
+it('mounts the rank controls through the shared runtime', () => {
+  const initialControls: CreatureRankControls = {
+    rank: 2,
+    caption: 'Preview at rank 2',
+    selectedView: 'detail',
+  }
+  const source = createStateStore(initialControls)
+
+  showCreatureRankPreview(menu, {
+    source,
+    integrated: false,
+    maximumRank: 10,
+    sliderLabel: 'Rank to preview',
+    tabsLabel: 'Rank gains view',
+    detailLabel: 'Details',
+    radarLabel: '5 attributes',
+    attachView: vi.fn(),
+    onRankChange: vi.fn(),
+    onSelect: vi.fn(),
+  })
+
+  expect(screen.getByRole('slider', { name: 'Rank to preview' })).toBeTruthy()
+  expect(screen.getByRole('tab', { name: 'Details' })).toBeTruthy()
 })
 
 it('shows the preparation of a campaign', () => {

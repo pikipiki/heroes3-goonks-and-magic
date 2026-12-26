@@ -1,3 +1,4 @@
+import { creatureStackCount } from './creature-stack-count.mjs'
 import { creaturePortrait } from './creature-portraits.mjs'
 import { recruitChoices } from './creature-view-state.mjs'
 import {
@@ -32,9 +33,12 @@ function createBox(tag, name) {
 const partOf = (root, selector) =>
   required(root.querySelector(selector), selector)
 function stackCount({ mode, creatureUnit, creatureUpgrades }) {
-  const count = creatureUnit?.count
-  if (mode !== 'creature' || count === undefined || !(count > 0)) return ''
-  if (creatureUpgrades?.length) return ''
+  const count = creatureStackCount(
+    mode,
+    creatureUnit?.count,
+    creatureUpgrades?.length ?? 0,
+  )
+  if (count === undefined) return ''
   return ` <span class="creature-stack-count">× ${count}</span>`
 }
 export function headerMarkup(state, unit) {
