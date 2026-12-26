@@ -34,7 +34,9 @@ it('refreshes army portraits after the asset registry becomes available', async 
   const openTab = (name) =>
     user.click(within(sheet).getByRole('button', { name }))
 
-  const portrait = () => within(sheet).getByRole('img', { name: 'Guard' })
+  const portrait = () =>
+    within(sheet).queryByAltText('Guard') ??
+    within(sheet).getByLabelText('Guard')
 
   const reopenArmy = async () => {
     await openTab(/^(?:Équipement|Equipment)/u)
@@ -77,4 +79,20 @@ it('refreshes army portraits after the asset registry becomes available', async 
   failImage(silhouette)
 
   expect(silhouettes()).toEqual([silhouette])
+
+  sendState(
+    {
+      mode: 'hero',
+      turn: true,
+      heroWindow: {
+        ...hero,
+        henchman: { enabled: true, alive: true, level: 1, unit },
+      },
+      armies: [{ id: hero.id, slots: [unit] }],
+    },
+    environment,
+  )
+  await openTab(/^(?:Compagnon|Henchman)$/u)
+
+  expect(portrait().getAttribute('src')).toBe(highResolution.url)
 })
