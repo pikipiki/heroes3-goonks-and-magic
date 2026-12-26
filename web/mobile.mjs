@@ -108,6 +108,7 @@ import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
 import {
   creaturePortrait,
+  createCreaturePortraitNode,
   paintCreaturePortraits,
 } from './creature-portraits.mjs'
 import { createMobileSpellbook } from './spellbook.mjs'
@@ -539,6 +540,7 @@ function mount() {
     onUpgradeAll: (armyId) => armyUpgrades.show(armyId),
     onViewChange: () => controls(),
     portrait: (unit) => portrait(unit),
+    portraitSource: (unit) => portraitSource(unit),
     notify,
     onManage: (army, slot) => troopActions.show(army, slot),
   })
@@ -552,9 +554,10 @@ function mount() {
     command,
     getState: () => state,
   })
+  const portraitSource = (unit) =>
+    hasHDCreaturePortrait(unit) ? undefined : asset(unit?.icon)
   const portrait = (unit) => {
-    if (hasHDCreaturePortrait(unit)) return creaturePortrait(unit)
-    const url = asset(unit?.icon)
+    const url = portraitSource(unit)
     return url
       ? `<img data-native-portrait="${Number(unit.id)}" src="${escape(url)}" alt="${escape(unit.name)}">`
       : creaturePortrait(unit)
@@ -569,16 +572,16 @@ function mount() {
     'error',
     (event) => {
       const image = event.target
-      if (image.matches?.('img[data-native-portrait]')) {
-        const holder = document.createElement('span')
-        renderMarkup(
-          holder,
-          creaturePortrait({
-            id: Number(image.dataset.nativePortrait),
-            name: image.alt,
-          }),
+      if (
+        image.matches?.(
+          'img[data-native-portrait]:not([data-react-hero-portrait])',
         )
-        image.replaceWith(holder.firstElementChild)
+      ) {
+        const canvas = createCreaturePortraitNode({
+          id: Number(image.dataset.nativePortrait),
+          name: image.alt,
+        })
+        image.replaceWith(canvas)
       }
     },
     true,
