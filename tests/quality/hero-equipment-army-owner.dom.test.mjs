@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { screen, userEvent } from 'storybook/test'
 import { expect, it } from 'vitest'
 import {
@@ -54,7 +55,7 @@ it.each([
 
     equipment.update({ ...hero, heroWindow: otherHero })
 
-    expect(armySlots()[0].ariaLabel).toBe('Griffin × 12')
+    expect(armySlots()[0]).toHaveAccessibleName(heroArmySlotName('Griffin × 12'))
     expect(armySlots()[0].ariaPressed).toBe('false')
     expect(splitToggle().checked).toBe(false)
     expect(amounts()).toEqual([])

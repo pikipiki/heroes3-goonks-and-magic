@@ -52,7 +52,7 @@ export const splitToggle = () =>
   screen.getByRole('checkbox', { name: /Split|Scinder/u })
 export const quantity = () => screen.getByRole('spinbutton')
 export const armySlots = () =>
-  screen.getAllByRole('button', { name: / × |Empty slot|Emplacement libre/u })
+  screen.getAllByRole('button', { name: /^(?:#\d+|Empty slot|Emplacement libre)| × /u })
 
 export async function pasteQuantity(amount) {
   await userEvent.clear(quantity())

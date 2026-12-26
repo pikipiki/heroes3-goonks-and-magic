@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { expect, it } from 'vitest'
 import { setLanguage } from '../../web/i18n.mjs'
 import {
@@ -58,7 +59,7 @@ it('returns to the army when the hero loses the last war machine', () => {
   view.equipment.update(armyState([pikemen]))
 
   expect(player.findButton(actionNames[2])).toBeNull()
-  expect(player.button('Pikeman × 10')).toBeTruthy()
+  expect(player.button(heroArmySlotName('Pikeman × 10'))).toBeTruthy()
 })
 
 it('retains the focused destroy control separately from reserve', async () => {

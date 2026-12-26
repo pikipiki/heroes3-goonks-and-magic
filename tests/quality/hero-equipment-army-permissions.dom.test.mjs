@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
@@ -9,7 +10,7 @@ const manageButton = /^(?:Manage troop|Gérer la troupe)$/u
 const upgradeButton = /^(?:Upgrade all|Tout améliorer)$/u
 
 const armySlots = () =>
-  screen.getAllByRole('button', { name: / × |Empty slot|Emplacement libre/u })
+  screen.getAllByRole('button', { name: /^(?:#\d+|Empty slot|Emplacement libre)| × /u })
 
 it.each(['en', 'fr'])(
   'keeps army inspection available while native ownership or turn prevents changes in %s',
@@ -96,9 +97,8 @@ it.each(['en', 'fr'])(
     expect(inspect().disabled).toBe(true)
     expect(manage().disabled).toBe(true)
     expect(split().disabled).toBe(true)
-    expect(slot(1).getAttribute('aria-label')).toBe(
-      language === 'fr' ? 'Emplacement libre #2' : 'Empty slot #2',
-    )
+    const empty = language === 'fr' ? 'Emplacement libre #2' : 'Empty slot #2'
+    expect(slot(1)).toHaveAccessibleName(heroArmySlotName(empty))
   },
 )
 
@@ -124,7 +124,7 @@ it('waits for the native army before offering inspection and troop management', 
 
   await player.user.click(firstSlot)
 
-  expect(firstSlot.getAttribute('aria-label')).toBe('Empty slot #1')
+  expect(firstSlot).toHaveAccessibleName(heroArmySlotName('Empty slot #1'))
   expect(firstSlot.getAttribute('aria-pressed')).toBe('false')
   expect([inspect.disabled, manage.disabled, upgrade.disabled]).toEqual([
     true,
@@ -138,7 +138,7 @@ it('waits for the native army before offering inspection and troop management', 
     armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
   })
 
-  expect(firstSlot.getAttribute('aria-label')).toBe('Pikeman × 10')
+  expect(firstSlot).toHaveAccessibleName(heroArmySlotName('Pikeman × 10'))
   expect(firstSlot.getAttribute('aria-pressed')).toBe('false')
 
   await player.user.click(firstSlot)
@@ -171,8 +171,8 @@ it('moves a selected troop into a free slot in the owned army', async () => {
   await player.user.click(destination)
 
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
-  expect(source.getAttribute('aria-label')).toBe('Empty slot #1')
-  expect(destination.getAttribute('aria-label')).toBe('Pikeman × 10')
+  expect(source).toHaveAccessibleName(heroArmySlotName('Empty slot #1'))
+  expect(destination).toHaveAccessibleName(heroArmySlotName('Pikeman × 10'))
 })
 
 it('restores the original army after an unchanged native response rejects a move', async () => {
@@ -202,13 +202,13 @@ it('restores the original army after an unchanged native response rejects a move
   await player.user.click(destination)
 
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
-  expect(source.ariaLabel).toBe('Archer × 6')
-  expect(destination.ariaLabel).toBe('Pikeman × 10')
+  expect(source).toHaveAccessibleName(heroArmySlotName('Archer × 6'))
+  expect(destination).toHaveAccessibleName(heroArmySlotName('Pikeman × 10'))
 
   equipment.update(structuredClone(initial))
 
-  expect(source.ariaLabel).toBe('Pikeman × 10')
-  expect(destination.ariaLabel).toBe('Archer × 6')
+  expect(source).toHaveAccessibleName(heroArmySlotName('Pikeman × 10'))
+  expect(destination).toHaveAccessibleName(heroArmySlotName('Archer × 6'))
   expect(order).toEqual(initial)
 })
 
@@ -226,7 +226,7 @@ it('shows empty army slots while waiting for the hero record', async () => {
 
   await player.user.click(slot)
 
-  expect(slot.ariaLabel).toBe('Empty slot #1')
+  expect(slot).toHaveAccessibleName(heroArmySlotName('Empty slot #1'))
   expect(slot.ariaPressed).toBe('false')
   expect(command).not.toHaveBeenCalled()
 
@@ -238,6 +238,6 @@ it('shows empty army slots while waiting for the hero record', async () => {
 
   const [readySlot] = armySlots()
 
-  expect(readySlot.ariaLabel).toBe('Pikeman × 10')
+  expect(readySlot).toHaveAccessibleName(heroArmySlotName('Pikeman × 10'))
   expect(readySlot.ariaPressed).toBe('false')
 })

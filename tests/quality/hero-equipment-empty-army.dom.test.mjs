@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
@@ -9,7 +10,7 @@ async function openArmy(panel) {
 
   return {
     click: player.user.click,
-    slot: () => player.button(/#1$|^(?:Archer|Pikeman) × /u),
+    slot: () => player.button(/#1(?:$|\s)|^(?:Archer|Pikeman) × /u),
     inspect: () => player.button('🔍 Details'),
     manage: () => player.button('Manage troop'),
     upgrade: () => player.button('Upgrade all'),
@@ -29,7 +30,7 @@ it('waits for the hero army snapshot before inspecting or managing a troop', asy
 
   const { click, slot, inspect, manage, upgrade } = await openArmy(panel)
 
-  expect(slot().ariaLabel).toBe('Empty slot #1')
+  expect(slot()).toHaveAccessibleName(heroArmySlotName('Empty slot #1'))
   expect(inspect().disabled).toBe(true)
   expect(manage().disabled).toBe(true)
   expect(upgrade().disabled).toBe(true)
@@ -46,7 +47,7 @@ it('waits for the hero army snapshot before inspecting or managing a troop', asy
     armies: [{ id: 21, slots: [{ id: 2, name: 'Archer', count: 4 }] }],
   })
 
-  expect(slot().ariaLabel).toBe('Archer × 4')
+  expect(slot()).toHaveAccessibleName(heroArmySlotName('Archer × 4'))
 
   await click(slot())
   await click(manage())
@@ -74,7 +75,7 @@ it('waits for the right army when a different hero has the same name', async () 
 
   const { click, slot, inspect, manage, upgrade } = await openArmy(panel)
 
-  expect(slot().ariaLabel).toBe('Empty slot #1')
+  expect(slot()).toHaveAccessibleName(heroArmySlotName('Empty slot #1'))
 
   await click(slot())
 
@@ -84,7 +85,7 @@ it('waits for the right army when a different hero has the same name', async () 
 
   equipment.update({ ...state, armies: [otherArmy, ownerArmy] })
 
-  expect(slot().ariaLabel).toBe('Pikeman × 8')
+  expect(slot()).toHaveAccessibleName(heroArmySlotName('Pikeman × 8'))
 
   await click(slot())
   await click(inspect())

@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { setLanguage } from '../../web/i18n.mjs'
@@ -228,7 +229,7 @@ it('renders the hire army in French and queues one henchman action per revision'
   view.equipment.update(armyState([pikemen], { owned: false }))
   await view.tab('army')
   view.equipment.update(armyState([pikemen, null], { owned: false }))
-  await view.player.press('Emplacement libre #2')
+  await view.player.press(heroArmySlotName('Emplacement libre #2'))
   await view.tab('worn')
   view.equipment.update(armyState([pikemen], { henchman }))
   await view.tab('henchman')

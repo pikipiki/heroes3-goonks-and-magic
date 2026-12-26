@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -146,7 +147,7 @@ it('waits for the native army snapshot before opening a stack’s details', asyn
 
   equipment.update({ ...state, armies: [] })
   await player.press('Army · 0')
-  await player.press('Empty slot #1')
+  await player.press(heroArmySlotName('Empty slot #1'))
 
   expect(details().disabled).toBe(true)
   expect(command).not.toHaveBeenCalled()
@@ -159,9 +160,9 @@ it('waits for the native army snapshot before opening a stack’s details', asyn
 
   equipment.update({ ...state, armies: [army] })
 
-  expect(player.findButton('Empty slot #1')).toBeNull()
+  expect(player.findButton(heroArmySlotName('Empty slot #1'))).toBeNull()
 
-  await player.press('Archer × 4')
+  await player.press(heroArmySlotName('Archer × 4'))
 
   expect(details().disabled).toBe(false)
 

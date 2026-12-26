@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
@@ -31,7 +32,7 @@ it('rechecks the army and selected stack for deferred commands', async () => {
   const player = playerControls(panel)
 
   await player.press('Army · 1')
-  await player.press('Pikeman × 10')
+  await player.press(heroArmySlotName('Pikeman × 10'))
   await player.user.click(screen.getByRole('checkbox', { name: 'Split' }))
 
   const previous = {

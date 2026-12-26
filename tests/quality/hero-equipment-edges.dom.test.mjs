@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -131,7 +132,7 @@ it('renders armySlotMarkup variants and exercises default createHeroEquipment ca
   expect(view.command).toHaveBeenLastCalledWith(102, 7)
 
   await openArmy(view)
-  await view.player.press('Archer × 5')
+  await view.player.press(heroArmySlotName('Archer × 5'))
   await view.player.press('Gérer la troupe')
   await view.player.press('Tout améliorer')
   await view.player.pressKey(view.player.button('Classic'))
@@ -145,10 +146,10 @@ it('handles army slot switching when off-turn, empty armies, incremental swaps a
 
   view.equipment.update(offTurn)
   await openArmy(view)
-  await view.player.press('Archer × 5')
-  await view.player.press('Pikeman × 10')
+  await view.player.press(heroArmySlotName('Archer × 5'))
+  await view.player.press(heroArmySlotName('Pikeman × 10'))
 
-  expect(view.player.button('Pikeman × 10').getAttribute('aria-pressed')).toBe(
+  expect(view.player.button(heroArmySlotName('Pikeman × 10')).getAttribute('aria-pressed')).toBe(
     'true',
   )
 
@@ -168,7 +169,7 @@ it('handles army slot switching when off-turn, empty armies, incremental swaps a
   })
 
   view.equipment.update(updated)
-  await view.player.press('Griffin × 1')
+  await view.player.press(heroArmySlotName('Griffin × 1'))
 
   expect(document.activeElement.dataset.armySlot).toBe('2')
 
@@ -182,7 +183,7 @@ it('handles army slot switching when off-turn, empty armies, incremental swaps a
 
   view.command.mockClear()
   view.equipment.update(sampleState({ armies: [] }))
-  await view.player.press('Empty slot #1')
+  await view.player.press(heroArmySlotName('Empty slot #1'))
 
   expect(view.command).not.toHaveBeenCalled()
 })
@@ -239,7 +240,7 @@ it('clamps a pending split when the native stack shrinks and ignores out-of-rang
   view.equipment.update(state)
   await openArmy(view)
 
-  const source = view.player.button('Pikeman × 10')
+  const source = view.player.button(heroArmySlotName('Pikeman × 10'))
 
   await view.player.user.click(source)
   await view.player.user.click(screen.getByRole('checkbox', { name: /Split/u }))
@@ -268,7 +269,7 @@ it('clamps a pending split when the native stack shrinks and ignores out-of-rang
   expect(countInput.value).toBe('3')
   expect(view.command).not.toHaveBeenCalled()
 
-  await view.player.press('Empty slot #3')
+  await view.player.press(heroArmySlotName('Empty slot #3'))
 
   expect(view.command).toHaveBeenCalledExactlyOnceWith(11, 7, 1, 7, 2, 3)
 })

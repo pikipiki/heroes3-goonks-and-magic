@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { screen, userEvent } from 'storybook/test'
 import { expect, it } from 'vitest'
 import {
@@ -42,7 +43,7 @@ it('restores each tab’s scroll position after refreshing a hero’s army', asy
 
   expect(grid()).toBe(originalArmyGrid)
   expect(grid().scrollTop).toBe(73)
-  expect(armySlots()[0].ariaLabel).toBe('Archer × 3')
+  expect(armySlots()[0]).toHaveAccessibleName(heroArmySlotName('Archer × 3'))
 
   await openTab(backpackTab)
 

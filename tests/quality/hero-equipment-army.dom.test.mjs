@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { screen, userEvent, within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import {
@@ -51,7 +52,7 @@ it('keeps the classic view active across native updates and restores the current
 
   expect(panel.isConnected).toBe(true)
   expect(dataset.heroView).toBe('mobile')
-  expect(armySlots()[0].getAttribute('aria-label')).toBe('Archer × 7')
+  expect(armySlots()[0]).toHaveAccessibleName(heroArmySlotName('Archer × 7'))
   expect(command).not.toHaveBeenCalled()
 })
 
@@ -84,7 +85,7 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
 
   expect(onUpgradeAll).toHaveBeenCalledWith(5)
 
-  await press('Pikeman × 10')
+  await press(heroArmySlotName('Pikeman × 10'))
   await chooseManagement()
 
   expect(onManage).toHaveBeenCalledWith(5, 0)
@@ -188,7 +189,7 @@ it.each([
     await userEvent.click(slot(1))
 
     expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
-    expect(slot(1).getAttribute('aria-label')).toBe('Archer × 4')
+    expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Archer × 4'))
 
     command.mockClear()
     equipment.update(makeState(6, 8))
@@ -202,11 +203,11 @@ it.each([
     await userEvent.click(slot(1))
 
     expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 1, 3)
-    expect(slot(1).getAttribute('aria-label')).toBe('Archer × 8')
+    expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Archer × 8'))
 
     equipment.update(makeState(3, 11))
 
-    expect(slot(1).getAttribute('aria-label')).toBe('Archer × 11')
+    expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Archer × 11'))
   },
 )
 
@@ -287,7 +288,7 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
 
   const firstSlot = armySlots()[0]
 
-  expect(firstSlot.getAttribute('aria-label')).toBe('Archer × 4')
+  expect(firstSlot).toHaveAccessibleName(heroArmySlotName('Archer × 4'))
 
   await userEvent.click(firstSlot)
 

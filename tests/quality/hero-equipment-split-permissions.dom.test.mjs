@@ -1,3 +1,4 @@
+import { heroArmySlotName } from './hero-army-test-names.mts'
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
@@ -8,7 +9,7 @@ const split = () => screen.getByRole('checkbox', { name: 'Scinder' })
 const quantity = () => screen.queryByRole('spinbutton')
 
 const slot = (index) =>
-  screen.getAllByRole('button', { name: / × |Emplacement libre/u })[index]
+  screen.getAllByRole('button', { name: /^(?:#\d+|Empty slot|Emplacement libre)| × /u })[index]
 
 const openArmy = async (panel) => {
   const player = playerControls(panel)
@@ -98,8 +99,8 @@ it('waits for the native army after splitting into a matching stack', async () =
   await user.click(slot(1))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 1, 3)
-  expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 8')
-  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 2')
+  expect(slot(0)).toHaveAccessibleName(heroArmySlotName('Piquier × 8'))
+  expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Piquier × 2'))
   expect(quantity()).toBeNull()
 
   const receipt = structuredClone(ready)
@@ -108,8 +109,8 @@ it('waits for the native army after splitting into a matching stack', async () =
   receipt.armies[0].slots[1].count = 5
   equipment.update(receipt)
 
-  expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 5')
-  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 5')
+  expect(slot(0)).toHaveAccessibleName(heroArmySlotName('Piquier × 5'))
+  expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Piquier × 5'))
 })
 
 it('merges equal troop types without swapping their provisional counts', async () => {
@@ -138,14 +139,14 @@ it('merges equal troop types without swapping their provisional counts', async (
   await user.click(slot(1))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
-  expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 8')
-  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 2')
+  expect(slot(0)).toHaveAccessibleName(heroArmySlotName('Piquier × 8'))
+  expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Piquier × 2'))
 
   equipment.update({
     ...army,
     armies: [{ id: 5, slots: [null, { ...pikeman, count: 10 }] }],
   })
 
-  expect(slot(0).getAttribute('aria-label')).toBe('Emplacement libre #1')
-  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 10')
+  expect(slot(0)).toHaveAccessibleName(heroArmySlotName('Emplacement libre #1'))
+  expect(slot(1)).toHaveAccessibleName(heroArmySlotName('Piquier × 10'))
 })
