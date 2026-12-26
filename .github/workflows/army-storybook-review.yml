@@ -23,6 +23,8 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
+      - name: Check existing Army DOM and React tests
+        run: pnpm --dir tests/quality exec vitest run --maxWorkers=4 hero-equipment HeroArmySlot HeroArmyPanel
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - run: pnpm --dir tests/quality run build-storybook
         env:

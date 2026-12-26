@@ -8840,6 +8840,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/hero-army-test-names.mts": {
+    "evidence": "tests/quality/hero-equipment-army-selection.dom.test.mjs and tests/quality/hero-equipment-army-permissions.dom.test.mjs (imports)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/hero-equipment-army-selection.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
