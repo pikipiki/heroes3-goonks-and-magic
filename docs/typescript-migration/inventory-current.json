@@ -10173,6 +10173,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/qualification-browser-proof.test.mts": {
+    "evidence": "tests/quality/qualification-browser-proof.test.mts",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/qualification-fixtures.mjs": {
     "evidence": "tests/quality/qualification-rules.test.mjs:3 (import); test fixture",
     "owner": "quality",
@@ -10199,6 +10204,17 @@
     "evidence": "tests/quality/qualification/accept-results.mjs:15 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/qualify-coverage-files.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/qualify-coverage-files.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/qualify-coverage-files.test.mts": {
+    "evidence": "Témoin du manifeste des fichiers exécutés par shard Vitest",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/quality-cli-fixtures.test.mjs": {
     "evidence": "real isolated Git and CLI fixtures; pilot CI 50651809465, global qualification pending",

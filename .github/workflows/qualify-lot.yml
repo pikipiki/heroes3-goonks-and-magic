@@ -9,43 +9,70 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  measure:
-    name: Measure ${{ matrix.revision }} sources
-    strategy:
-      fail-fast: false
-      matrix:
-        revision: [candidate, previous]
+  coverage-plan:
+    name: Select revisions for coverage
+    needs: suites
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 14
+    outputs:
+      revisions: ${{ steps.accepted.outputs.revisions }}
+      shards: ${{ steps.accepted.outputs.shards }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: .github/workflows/pages.yml
+          sparse-checkout-cone-mode: false
       - name: Reuse the measure of the accepted revision
         id: accepted
-        if: matrix.revision == 'previous'
         run: |
           set -euo pipefail
           run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" .github/workflows/pages.yml)"
           previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg revision "$previous" '.head_sha == $revision and .conclusion == "success"'
+          echo 'shards=[1,2,3,4]' >> "$GITHUB_OUTPUT"
           if gh run download "$run" -R "$GITHUB_REPOSITORY" -n measure-candidate -D "$RUNNER_TEMP/measure" &&
             test "$(cat "$RUNNER_TEMP/measure/measured-sha.txt")" = "$previous" &&
             test -s "$RUNNER_TEMP/measure/coverage-final.json"; then
+            echo 'revisions=["candidate"]' >> "$GITHUB_OUTPUT"
             echo 'reused=true' >> "$GITHUB_OUTPUT"
           else
             rm -rf "$RUNNER_TEMP/measure"
+            echo 'revisions=["candidate","previous"]' >> "$GITHUB_OUTPUT"
           fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.accepted.outputs.reused == 'true'
+        with:
+          name: measure-previous
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
+  measure:
+    name: Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}
+    needs: coverage-plan
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: ${{ fromJSON(needs.coverage-plan.outputs.revisions) }}
+        shard: ${{ fromJSON(needs.coverage-plan.outputs.shards) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        if: steps.accepted.outputs.reused != 'true'
         with:
           node-version: '22'
-      - if: steps.accepted.outputs.reused != 'true'
-        run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - name: Select the measured revision
-        if: steps.accepted.outputs.reused != 'true'
         run: |
           set -euo pipefail
           if [ '${{ matrix.revision }}' = previous ]; then
@@ -54,25 +81,106 @@ jobs:
             git checkout --quiet "$previous"
           fi
           git rev-parse HEAD
-      - if: steps.accepted.outputs.reused != 'true'
-        run: pnpm install --frozen-lockfile --ignore-scripts
-      - if: steps.accepted.outputs.reused != 'true'
-        run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - if: steps.accepted.outputs.reused != 'true'
-        run: pnpm run build:ui
-      - name: Run the full Vitest suite with detailed coverage
-        if: steps.accepted.outputs.reused != 'true'
+      - name: Fetch the engine archive selected by the candidate
         run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Run the assigned Vitest files and record raw coverage
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ needs.coverage-plan.outputs.shards }}
+        run: |
+          set -euo pipefail
           cd tests/quality
-          node_modules/.bin/vitest run --coverage --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/measure" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          total="$(jq length <<< "$SHARDS")"
+          mkdir -p "$RUNNER_TEMP/measure"
+          export QUALIFICATION_FILES="$RUNNER_TEMP/measure/files.json"
+          reporter="$RUNNER_TEMP/qualify-coverage-files.mts"
+          git show "$GITHUB_SHA:tests/quality/qualify-coverage-files.mts" > "$reporter"
           git rev-parse HEAD > "$RUNNER_TEMP/measure/measured-sha.txt"
+          node_modules/.bin/vitest run --shard="$SHARD/$total" --reporter=default --reporter=blob --outputFile.blob="$RUNNER_TEMP/measure/report.json" --reporter="$reporter" --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: measure-blob-${{ matrix.revision }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
+  measure-assembled:
+    name: Assemble ${{ matrix.revision }} coverage
+    needs: [coverage-plan, measure]
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: ${{ fromJSON(needs.coverage-plan.outputs.revisions) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - name: Select the measured revision
+        run: |
+          set -euo pipefail
+          if [ '${{ matrix.revision }}' = previous ]; then
+            previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
+            git fetch origin "$previous" --no-tags --depth=1
+            git checkout --quiet "$previous"
+          fi
+          git rev-parse HEAD
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: measure-blob-${{ matrix.revision }}-*
+          path: ${{ runner.temp }}/measure-shards
+      - name: Join every shard of the exact measured revision
+        env:
+          REVISION: ${{ matrix.revision }}
+          SHARDS: ${{ needs.coverage-plan.outputs.shards }}
+        run: |
+          set -euo pipefail
+          revision="$(git rev-parse HEAD)"
+          mkdir -p "$RUNNER_TEMP/measure-blobs" "$RUNNER_TEMP/measure"
+          for shard in $(jq -r '.[]' <<< "$SHARDS"); do
+            source="$RUNNER_TEMP/measure-shards/measure-blob-$REVISION-$shard"
+            test "$(cat "$source/measured-sha.txt")" = "$revision"
+            test -s "$source/report.json"
+            test -s "$source/files.json"
+            cp "$source/report.json" "$RUNNER_TEMP/measure-blobs/$shard.json"
+          done
+          cd tests/quality
+          node_modules/.bin/vitest list --filesOnly --json="$RUNNER_TEMP/measure-files.json"
+          jq -s -e --slurpfile planned "$RUNNER_TEMP/measure-files.json" '
+            def ordered: sort_by(.projectName, .file);
+            (add | ordered) == ($planned[0] | ordered)
+          ' "$RUNNER_TEMP/measure-shards"/*/files.json
+          node_modules/.bin/vitest run --merge-reports="$RUNNER_TEMP/measure-blobs" --coverage --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/measure" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          test -s "$RUNNER_TEMP/measure/coverage-final.json"
+          printf '%s\n' "$revision" > "$RUNNER_TEMP/measure/measured-sha.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: measure-${{ matrix.revision }}
           path: ${{ runner.temp }}/measure
           if-no-files-found: error
   reconcile:
-    needs: measure
+    needs: measure-assembled
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env:
@@ -81,6 +189,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -88,7 +202,12 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          path: ${{ runner.temp }}/measures
+          name: measure-candidate
+          path: ${{ runner.temp }}/measures/measure-candidate
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: measure-previous
+          path: ${{ runner.temp }}/measures/measure-previous
       - name: Combine current measures with the authenticated native measures of unchanged modules
         run: |
           set -euo pipefail
@@ -190,6 +309,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+            /outputs/goonk-art/portraits-hd-*-v1.png
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -210,14 +343,142 @@ jobs:
           pnpm --dir tests/quality run lint
           pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
           pnpm --dir tests/quality run check:dom
+  browser-plan:
+    name: Decide whether browser evidence can be reused
+    needs: suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    outputs:
+      reuse: ${{ steps.bind.outputs.reuse }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        continue-on-error: true
+        with:
+          node-version: '22'
+      - name: Authenticate unchanged browser inputs
+        id: donor
+        run: |
+          if bash -euo pipefail <<'VERIFY'
+          proof="$RUNNER_TEMP/browser-donor"
+          mkdir "$proof"
+          workflow=.github/workflows/pages.yml
+          run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" "$workflow")"
+          donor="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' "$workflow")"
+          deployed="$(gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
+          test -n "$run" && test -n "$donor" && test -n "$deployed"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$proof/run.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" > "$proof/jobs.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$proof/artifacts.json"
+          git fetch origin --no-tags --depth=1 "$donor" "$deployed"
+          gh api "repos/$GITHUB_REPOSITORY/compare/$deployed...$GITHUB_SHA" |
+            jq -e '(.commits | length) == .total_commits and all(.commits[].commit.message; test("(?im)^visual-change:") | not)'
+          node --input-type=module - "$proof" "$run" "$donor" "$deployed" <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          import {readFileSync, writeFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {changeRefusals, findArtifact, runRefusals} from './tests/quality/qualification/reuse-rules.mjs'
+          const [folder, number, sha, deployed] = process.argv.slice(2)
+          const git = (...args) => execFileSync('git', args, {encoding: 'utf8'})
+          const read = (file) => JSON.parse(readFileSync(join(folder, file), 'utf8'))
+          const pin = {run: Number(number), sha}
+          const jobs = read('jobs.json').flatMap(({jobs}) => jobs)
+          const artifacts = read('artifacts.json').flatMap(({artifacts}) => artifacts)
+          const run = read('run.json')
+          assert.equal(run.run_attempt, 1)
+          assert.deepEqual(runRefusals({run, jobs, pin, repository: process.env.GITHUB_REPOSITORY}), [])
+          const path = '.github/workflows/pages.yml'
+          for (const candidate of ['HEAD', deployed]) {
+            const changed = git('diff', '--name-only', '--no-renames', '-z', sha, candidate).split('\0').filter(Boolean)
+            const relevant = changed.filter((file) => !/^docs\/typescript-migration\/(?:coordination|plan|relief-3d)\.md$/u.test(file))
+            assert.deepEqual(changeRefusals(relevant, {qualified: git('show', `${sha}:${path}`), published: git('show', `${candidate}:${path}`)}), [])
+          }
+          writeFileSync(join(folder, 'artifact.json'), JSON.stringify(findArtifact(artifacts, 'browser-inputs', pin)))
+          JS
+          artifact="$(jq -er .id "$proof/artifact.json")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$proof/inputs.zip"
+          printf '%s  %s\n' "$(jq -er .digest "$proof/artifact.json")" "$proof/inputs.zip" | sha256sum --check
+          unzip -p "$proof/inputs.zip" browser-inputs.json > "$proof/inputs.json"
+          runner="${ImageOS:-}:${ImageVersion:-}"
+          test -n "${ImageOS:-}" && test -n "${ImageVersion:-}"
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          jq -e --arg sha "$donor" --argjson run "$run" --arg image "$runner" \
+            --arg archive "$(git rev-parse "HEAD:$archive")" --arg data "$(git rev-parse 'HEAD:game-data')" \
+            '.sha == $sha and .run == $run and .runner == $image and .archive == $archive and .data == $data and .unchanged and (.fingerprint | test("^[0-9a-f]{64}$")) and (.publicFingerprint | test("^[0-9a-f]{64}$"))' "$proof/inputs.json"
+          jq -n --arg ref "$deployed" --arg candidate "$GITHUB_SHA" --slurpfile donor "$proof/inputs.json" \
+            '{candidate: $candidate, reference: $ref, donor: $donor[0]}' > "$proof/reuse.json"
+          VERIFY
+          then
+            echo 'eligible=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Inputs or donor proof could not be verified. Running the browser checks.'
+          fi
+      - name: Build and verify the candidate package
+        id: candidate
+        if: steps.donor.outputs.eligible == 'true'
+        continue-on-error: true
+        env:
+          GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
+          GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
+          GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
+          GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web
+          bash tests/quality/stage-package.sh --fingerprint dist > "$RUNNER_TEMP/public-fingerprint.txt"
+          env -u GOONK_LOBBY_RELAY -u GOONK_HOSTED_POOL_ENDPOINT -u GOONK_HOSTED_ENDPOINT -u GOONK_PUSH_PUBLIC_KEY \
+            GOONK_TEST_ORIGIN=http://127.0.0.1:8767 bash tests/quality/stage-package.sh
+      - id: bind
+        env:
+          BUILT: ${{ steps.candidate.outcome }}
+        run: |
+          proof="$RUNNER_TEMP/browser-donor"
+          fingerprint="$RUNNER_TEMP/packaged-fingerprint.txt"
+          if [ "$BUILT" = success ] && test -s "$fingerprint" && test -s "$proof/inputs.json" &&
+            expected="$(jq -er '.fingerprint | select(test("^[0-9a-f]{64}$"))' "$proof/inputs.json")" &&
+            [ "$(cat "$fingerprint")" = "$expected" ] &&
+            [ "$(cat "$RUNNER_TEMP/public-fingerprint.txt")" = "$(jq -er .publicFingerprint "$proof/inputs.json")" ] &&
+            [ "$(node -p 'process.versions.node')" = "$(jq -er .node "$proof/inputs.json")" ]; then
+            echo 'reuse=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'reuse=false' >> "$GITHUB_OUTPUT"
+            echo 'Browser evidence will be generated for this revision.'
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.bind.outputs.reuse == 'true'
+        with:
+          name: identical-browser-inputs
+          path: ${{ runner.temp }}/browser-donor/reuse.json
+          if-no-files-found: error
   packages:
     name: Share the browser packages
+    needs: [suites, browser-plan]
+    if: needs.browser-plan.outputs.reuse != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     outputs:
       name: ${{ steps.find.outputs.name }}
       run: ${{ steps.find.outputs.run || github.run_id }}
       engine_parts: ${{ steps.engine.outputs.parts }}
+      hosted_parts: ${{ steps.engine.outputs.hosted }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -231,7 +492,10 @@ jobs:
             tests/quality/engine-journeys/
           sparse-checkout-cone-mode: false
       - id: engine
-        run: printf 'parts=%s\n' "$(bash tests/quality/engine-journeys.sh --parts)" >> "$GITHUB_OUTPUT"
+        run: |
+          parts="$(bash tests/quality/engine-journeys.sh --parts)"
+          printf 'parts=%s\n' "$(jq -c '[.[] | select(startswith("hosted-") | not)]' <<< "$parts")" >> "$GITHUB_OUTPUT"
+          printf 'hosted=%s\n' "$(jq -c '[.[] | select(startswith("hosted-"))]' <<< "$parts")" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -256,39 +520,69 @@ jobs:
           if-no-files-found: error
   compare:
     name: Compare ${{ matrix.parts }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
-      max-parallel: 10
       fail-fast: false
       matrix:
         parts:
-          - gameplay:1/4
-          - gameplay:2/4
-          - gameplay:3/4
-          - gameplay:4/4
-          - henchman menu-launch
-          - troop-management
-          - campaigns battle-results
-          - construction:1/2 battle-camera
-          - hero-exchange-split commander-level
-          - market mithril-prices
-          - battle-inspection hosted-library
-          - troop-equipment adventure-loading
-          - tavern campaign-dialogs
-          - mage-guild campaign-media
-          - hosted-alerts hosted-delete
-          - progression spellbook-states
-          - online-notices online-login
-          - hosted-flow:1/2
-          - hosted-flow:2/2
-          - construction:2/2
+          - gameplay:1/16
+          - gameplay:9/16
+          - gameplay:2/8
+          - gameplay:3/8
+          - gameplay:4/8
+          - gameplay:5/16
+          - gameplay:13/16
+          - gameplay:6/8
+          - gameplay:7/8
+          - gameplay:8/8
+          - henchman:1/2
+          - henchman:2/2
+          - troop-management:1/2
+          - troop-management:2/2
+          - campaigns:1/2
+          - campaigns:2/2
+          - mage-guild:1/2
+          - mage-guild:2/2
+          - menu-launch
+          - battle-results
+          - construction:1/4
+          - construction:3/4
+          - battle-camera
+          - hero-exchange-split
+          - commander-level
+          - market:1/2
+          - market:2/2
+          - mithril-prices
+          - battle-inspection
+          - hosted-library
+          - troop-equipment
+          - adventure-loading
+          - tavern
+          - campaign-dialogs
+          - campaign-media
+          - hosted-alerts
+          - hosted-delete
+          - progression
+          - spellbook-states
+          - online-notices
+          - online-login
+          - hosted-flow:1/4
+          - hosted-flow:2/4
+          - hosted-flow:3/4
+          - hosted-flow:4/4
+          - construction:2/4
+          - construction:4/4
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -334,19 +628,75 @@ jobs:
           path: ${{ runner.temp }}/goonk-review
           if-no-files-found: ignore
   packaged:
-    name: Check the packaged game, part ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    name: Check the packaged game, part ${{ matrix.part }}, group ${{ matrix.slice }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
       fail-fast: false
       matrix:
-        part: ['1', '2', '3 classic']
+        include:
+          - part: '1'
+            slice: '1'
+            checks: battle performance budget on chromium
+          - part: '1'
+            slice: '11'
+            checks: town army transfer on chromium
+          - part: '1'
+            slice: '2'
+            checks: battle target selection on chromium|Adibou animation and recruitment on chromium
+          - part: '1'
+            slice: '3'
+            checks: army upgrades on chromium
+          - part: '1'
+            slice: '10'
+            checks: troop deployment on chromium
+          - part: '2'
+            slice: '4'
+            checks: persistent installation and session recovery on chromium|troop equipment on chromium|troop equipment on webkit
+          - part: '2'
+            slice: '5'
+            checks: persistent installation and session recovery on webkit|Adibou animation and recruitment on webkit
+          - part: '2'
+            slice: '6'
+            checks: tavern army details on chromium|hero army details on chromium
+          - part: '2'
+            slice: '7'
+            checks: hero spellbook on chromium
+          - part: '2'
+            slice: '12'
+            checks: town construction on chromium
+          - part: '3'
+            slice: '8'
+            checks: startup images|main menu launch in both browsers|tavern army details on webkit|hero army details on webkit|hero spellbook on webkit
+          - part: '3'
+            slice: '9'
+            checks: town construction on webkit|battle target selection on webkit|town army transfer on webkit|army upgrades on webkit|troop deployment on webkit
+          - part: classic
+            slice: '1'
+            cases: en,fr
+          - part: classic
+            slice: '2'
+            cases: warehouses,team-ai,espionage,loot-artifacts
+          - part: classic
+            slice: '3'
+            cases: wizardry-scroll,bounty-combat
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -373,7 +723,12 @@ jobs:
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
-        run: node scripts/verify-web-inputs.mjs && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
+        run: |
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web
+          bash tests/quality/stage-package.sh --fingerprint dist > "$RUNNER_TEMP/public-fingerprint.txt"
       - name: Stage the package for native browser tests
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
@@ -384,8 +739,22 @@ jobs:
           PORT: '8767'
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           ISOLATION_HEADERS: '0'
-        run: TEMPORARY_BOOT_REFERENCE="$GOONK_VISUAL_REFERENCE" bash tests/quality/packaged-checks.sh ${{ matrix.part }}
-      - run: bash tests/quality/record-checks.sh packaged-${{ strategy.job-index }}
+          PART: ${{ matrix.part }}
+          PACKAGED_CHECKS: ${{ matrix.checks }}
+          CLASSIC_SELECTION: ${{ matrix.cases }}
+        run: |
+          set -euo pipefail
+          export TEMPORARY_BOOT_REFERENCE="$GOONK_VISUAL_REFERENCE"
+          if [ "$PART" = classic ]; then
+            export GOONK_CASES="$CLASSIC_SELECTION"
+            bash tests/quality/packaged-checks.sh "$PART" | tee "$RUNNER_TEMP/classic-output.log"
+            sed -n -e 's/^PASS classic gameplay //p' -e 's/^PASS [^ ]* \([^ ]*\) classic gameplay$/\1/p' "$RUNNER_TEMP/classic-output.log" > "$RUNNER_TEMP/classic-cases.txt"
+            test -s "$RUNNER_TEMP/classic-cases.txt"
+            CLASSIC_CASE_FILE="$RUNNER_TEMP/classic-cases.txt" bash tests/quality/record-checks.sh classic-${{ strategy.job-index }}
+          else
+            bash tests/quality/packaged-checks.sh "$PART"
+            bash tests/quality/record-checks.sh packaged-${{ strategy.job-index }}
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: checked-packaged-${{ strategy.job-index }}
@@ -397,6 +766,7 @@ jobs:
           name: packaged-review-${{ strategy.job-index }}
           path: |
             ${{ runner.temp }}/packaged-check-durations.tsv
+            ${{ runner.temp }}/classic-output.log
             ${{ runner.temp }}/goonk-temporary-boot-comparison
             ${{ runner.temp }}/session-recovery-native
             ${{ runner.temp }}/hero-army-details-native
@@ -408,18 +778,29 @@ jobs:
           if-no-files-found: ignore
   engine:
     name: Play the real engine, ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
       fail-fast: false
       matrix:
         part: ${{ fromJSON(needs.packages.outputs.engine_parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    steps:
+    steps: &engine-steps
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -443,18 +824,22 @@ jobs:
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
         run: bash tests/quality/stage-package.sh
-      - name: Restore the native match server
-        if: ${{ startsWith(matrix.part, 'hosted-') }}
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: startsWith(matrix.part, 'hosted-')
         with:
-          path: ${{ runner.temp }}/goonk-match-server/install
-          key: match-server-${{ hashFiles('tests/quality/match-server.sh', 'work/vcmi-wasm/CMakeLists.txt', 'work/vcmi-wasm/cmake_modules/**', 'work/vcmi-wasm/config/**', 'work/vcmi-wasm/Mods/**', 'work/vcmi-wasm/lib/**', 'work/vcmi-wasm/server/**', 'work/vcmi-wasm/serverapp/**') }}
-      - name: Build the native match server
-        if: ${{ startsWith(matrix.part, 'hosted-') }}
-        timeout-minutes: 20
-        env:
-          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
-        run: bash tests/quality/match-server.sh
+          name: qualified-match-server
+          path: ${{ runner.temp }}/match-server-artifact
+      - name: Restore the match server built for this commit
+        if: startsWith(matrix.part, 'hosted-')
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/goonk-match-server"
+          cd "$RUNNER_TEMP/match-server-artifact"
+          test "$(cat source-sha.txt)" = "$GITHUB_SHA"
+          sha256sum --check server.sha256
+          mkdir "$folder"
+          tar -xf server.tar -C "$folder"
+          test -x "$folder/install/bin/vcmiserver"
       - name: Play the journeys with the real engine
         timeout-minutes: 12
         env:
@@ -474,16 +859,81 @@ jobs:
           name: engine-durations-${{ matrix.part }}
           path: ${{ runner.temp }}/packaged-check-durations.tsv
           if-no-files-found: ignore
+  hosted-server:
+    name: Build the native match server
+    needs: [suites, browser-plan]
+    if: needs.browser-plan.outputs.reuse != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /work/vcmi-wasm/
+            /tests/quality/match-server.sh
+          sparse-checkout-cone-mode: false
+      - name: Build and verify the matching server
+        timeout-minutes: 20
+        env:
+          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
+        run: |
+          set -euo pipefail
+          bash tests/quality/match-server.sh
+          test -x "$GOONK_MATCH_SERVER_FOLDER/install/bin/vcmiserver"
+          proof="$RUNNER_TEMP/match-server-artifact"
+          mkdir "$proof"
+          tar -cf "$proof/server.tar" -C "$GOONK_MATCH_SERVER_FOLDER" install
+          cd "$proof"
+          sha256sum server.tar > server.sha256
+          printf '%s\n' "$GITHUB_SHA" > source-sha.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-match-server
+          path: ${{ runner.temp }}/match-server-artifact
+          if-no-files-found: error
+  hosted-engine:
+    name: Play the real engine, ${{ matrix.part }}
+    needs: [packages, hosted-server, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' && needs.hosted-server.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.packages.outputs.hosted_parts) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps: *engine-steps
   journeys:
-    name: Play the publication journeys
-    needs: packages
-    if: ${{ !cancelled() }}
+    name: Play the publication journeys, ${{ matrix.part }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: browser-1
+            journeys: wog-setup storage-bridges spell-reuse weekly-recruits picker-layout
+          - part: browser-2
+            journeys: bounded-concealment cave-builder header-titles map-rail
+          - part: browser-3
+            journeys: creature-sheets stat-cards
+          - part: browser-4
+            journeys: recruitment-sheets tight-phones
+          - part: browser-5
+            journeys: battle-panels offline-play online-rail choice-return tap-through
+          - part: storybook
+          - part: lifecycle-1
+          - part: lifecycle-2
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -502,20 +952,28 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Build the last successful Pages deployment
+        if: ${{ !startsWith(matrix.part, 'lifecycle-') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tests/quality/visual-reference.sh
       - name: Verify the browser journeys
+        if: startsWith(matrix.part, 'browser-')
         timeout-minutes: 40
-        run: bash tests/quality/quality-journeys.sh all
-      - run: bash tests/quality/record-checks.sh journeys
+        env:
+          JOURNEYS: ${{ matrix.journeys }}
+        run: |
+          read -r -a journeys <<< "$JOURNEYS"
+          bash tests/quality/quality-journeys.sh --select "${journeys[@]}"
+      - if: startsWith(matrix.part, 'browser-')
+        run: bash tests/quality/record-checks.sh journeys-${{ matrix.part }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: startsWith(matrix.part, 'browser-')
         with:
-          name: checked-journeys
+          name: checked-journeys-${{ matrix.part }}
           path: ${{ runner.temp }}/goonk-checked
           if-no-files-found: error
       - name: Check Storybook components
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         timeout-minutes: 10
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
@@ -523,25 +981,33 @@ jobs:
           pnpm --dir tests/quality run build-storybook
           pnpm --dir tests/quality run test:storybook
       - name: Compare Storybook screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         timeout-minutes: 10
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: bash tests/quality/compare-storybook-reference.sh
       - name: Verify unmounting, hidden shell elements and keyboard reach
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && startsWith(matrix.part, 'lifecycle-') }}
         timeout-minutes: 15
-        run: pnpm --dir tests/quality run test:lifecycle
+        env:
+          LIFECYCLE_PART: ${{ matrix.part }}
+        run: |
+          if [ "$LIFECYCLE_PART" = lifecycle-1 ]; then
+            pnpm --dir tests/quality run test:lifecycle
+          else
+            node work/browser-tests/lifecycle-suite.mjs
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         with:
           name: storybook-review
           path: ${{ runner.temp }}/goonk-storybook-comparison
           if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: [compare, packaged, engine, journeys]
-    if: ${{ !cancelled() }}
+    needs:
+      [compare, packaged, engine, hosted-engine, journeys, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -553,23 +1019,43 @@ jobs:
             work/browser-tests
             web
             mod/tum-era/content/translation
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: needs.browser-plan.outputs.reuse != 'true'
+        with:
+          node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.browser-plan.outputs.reuse == 'true'
+        with:
+          name: identical-browser-inputs
+          path: ${{ runner.temp }}/reused-browser
+      - name: Verify the recorded browser evidence reuse
+        if: needs.browser-plan.outputs.reuse == 'true'
+        run: |
+          jq -e --arg sha "$GITHUB_SHA" '.candidate == $sha and .donor.unchanged == true' \
+            "$RUNNER_TEMP/reused-browser/reuse.json"
+          echo 'Browser checks reused from the authenticated identical package.'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.browser-plan.outputs.reuse != 'true'
         with:
           pattern: compared-*
           path: ${{ runner.temp }}/compared
           merge-multiple: true
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.browser-plan.outputs.reuse != 'true'
         with:
           pattern: checked-*
           path: ${{ runner.temp }}/checked
           merge-multiple: true
       - name: Join the parts and look for a missing or repeated screen
+        if: needs.browser-plan.outputs.reuse != 'true'
         run: |
           node --input-type=module - "$RUNNER_TEMP/compared" <<'JS'
           import assert from 'node:assert/strict'
-          import {readdirSync, readFileSync} from 'node:fs'
+          import {execFileSync} from 'node:child_process'
+          import {readdirSync, readFileSync, writeFileSync} from 'node:fs'
           import {join} from 'node:path'
           import {comparisonGaps} from './tests/quality/visual/matrix-plan.mjs'
+          import {engineRefusals, packagedRefusals} from './tests/quality/qualification/reuse-rules.mjs'
           const folder = process.argv[2]
           const records = readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')))
           for (const {part, images, seconds, reusedReference, compared, passed} of records)
@@ -578,8 +1064,48 @@ jobs:
           assert.equal(records.filter(({suite}) => suite === 'hosted-library').length, 1)
           assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
           console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
+          const checked = join(process.env.RUNNER_TEMP, 'checked')
+          const proofs = readdirSync(checked).map((file) => JSON.parse(readFileSync(join(checked, file), 'utf8')))
+          const context = {sha: process.env.GITHUB_SHA, reference: records[0].reference, declared: records[0].declared}
+          const classic = proofs.filter(({name}) => name.startsWith('classic-'))
+          const classicChecks = ['bounty-combat', 'en', 'espionage', 'fr', 'loot-artifacts', 'team-ai', 'warehouses', 'wizardry-scroll']
+          assert.deepEqual(classic.flatMap(({cases}) => cases).sort(), classicChecks)
+          const [original] = classic
+          for (const proof of classic) {
+            assert.deepEqual(proof.checks, ['classic WoG and ERA gameplay'])
+            for (const key of ['revision', 'reference', 'declared', 'fingerprint'])
+              assert.deepEqual(proof[key], original[key])
+          }
+          const completeClassic = {...original, name: 'packaged-classic', cases: classicChecks}
+          proofs.push(completeClassic)
+          writeFileSync(join(checked, 'packaged-classic.json'), JSON.stringify(completeClassic) + '\n')
+          const list = (script, ...args) =>
+            execFileSync('bash', [`tests/quality/${script}`, '--list', ...args], {encoding: 'utf8'}).trim().split('\n')
+          assert.deepEqual(packagedRefusals(proofs, list('packaged-checks.sh', '1', '2', '3', 'classic'), context), [])
+          assert.deepEqual(engineRefusals(proofs, list('engine-journeys.sh'), context), [])
+          const journeys = proofs.filter(({name}) => name.startsWith('journeys-'))
+          assert.ok(journeys.every(({revision}) => revision === context.sha))
+          assert.deepEqual(journeys.flatMap(({checks}) => checks).sort(), list('quality-journeys.sh').map((name) => `journey-${name}`).sort())
+          const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).trim()
+          const archive = /^const archive='(outputs\/[^']+)',marker=/m.exec(git('show', 'HEAD:scripts/prepare-web.mjs'))?.[1]
+          assert.ok(archive)
+          const runner = `${process.env.ImageOS ?? ''}:${process.env.ImageVersion ?? ''}`
+          const evidence = [...records, ...proofs.filter(({fingerprint}) => fingerprint)]
+          const node = process.versions.node
+          const publicFingerprints = new Set(
+            proofs.filter(({name}) => /^(packaged|classic)-/.test(name)).map((proof) => proof.publicFingerprint),
+          )
+          const [publicFingerprint] = publicFingerprints
+          const unchanged = Boolean(process.env.ImageOS && process.env.ImageVersion) &&
+            publicFingerprints.size === 1 && /^[0-9a-f]{64}$/.test(publicFingerprint) &&
+            evidence.every((proof) => proof.runner === runner && proof.node === node) &&
+            records.every(({compared, differences, declared}) => compared && differences === 0 && declared.length === 0)
+          const inputs = {sha: context.sha, reference: context.reference, run: Number(process.env.GITHUB_RUN_ID), runner, node, unchanged,
+            archive: git('rev-parse', `HEAD:${archive}`), data: git('rev-parse', 'HEAD:game-data'), fingerprint: original.fingerprint, publicFingerprint}
+          writeFileSync(join(process.env.RUNNER_TEMP, 'browser-inputs.json'), JSON.stringify(inputs) + '\n')
           JS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: needs.browser-plan.outputs.reuse != 'true'
         with:
           name: qualified-results
           path: |
@@ -587,9 +1113,15 @@ jobs:
             ${{ runner.temp }}/checked/*.json
           retention-days: 30
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: needs.browser-plan.outputs.reuse != 'true'
+        with:
+          name: browser-inputs
+          path: ${{ runner.temp }}/browser-inputs.json
+          if-no-files-found: error
   source127:
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
@@ -602,6 +1134,17 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
