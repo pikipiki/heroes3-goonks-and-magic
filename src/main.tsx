@@ -1,3 +1,5 @@
+import { Box } from './ui/components.mjs'
+import { HostedMapRowCaption } from './components/online/HostedMapRowCaption/HostedMapRowCaption'
 import { ScenarioPickerEmptyNotice } from './components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice'
 import { HostedMapLoadingNotice } from './components/online/HostedMapLoadingNotice/HostedMapLoadingNotice'
 import { HostedSavedSeatLabel } from './components/online/HostedSavedSeatLabel/HostedSavedSeatLabel'
@@ -36,6 +38,7 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { HostedMapRowCaptionProps } from './components/online/HostedMapRowCaption/HostedMapRowCaption.types'
 import type { ScenarioPickerEmptyNoticeProps } from './components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types'
 import type { HostedMapLoadingNoticeProps } from './components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types'
 import type { HostedSavedSeatLabelProps } from './components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types'
@@ -73,6 +76,21 @@ import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmy
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+const HOSTED_MAP_PLACEHOLDER = './web/h3-theme/adventure-map.svg'
+
+export function showHostedMapRow(
+  host: Element,
+  props: HostedMapRowCaptionProps,
+): void {
+  renderScreen(
+    host,
+    <>
+      <Box component="img" src={HOSTED_MAP_PLACEHOLDER} alt="" />
+      <HostedMapRowCaption {...props} />
+    </>,
+  )
+}
 
 export function showScenarioPickerEmptyNotice(
   host: Element,

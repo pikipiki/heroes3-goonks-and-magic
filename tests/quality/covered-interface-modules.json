@@ -82,6 +82,7 @@
   "src/components/online/HostedJoinForm/HostedJoinForm.tsx",
   "src/components/online/HostedJoinForm/useHostedJoinForm.ts",
   "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.tsx",
+  "src/components/online/HostedMapRowCaption/HostedMapRowCaption.tsx",
   "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx",
   "src/components/online/PlayerNameField/PlayerNameField.tsx",
   "src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.tsx",

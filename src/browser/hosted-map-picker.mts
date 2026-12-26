@@ -5,10 +5,11 @@ import { scenarioDetails } from './scenario-details.mjs'
 import { mountScenarioFilters } from './scenario-filters.mjs'
 import { showScenarioPreview } from './scenario-preview.mjs'
 import { scenarioTitle } from './scenario-title.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 import {
   disposeMaterialRoot,
   showHostedMapLoadingNotice,
+  showHostedMapRow,
 } from './ui/mui-runtime.mjs'
 
 import type { HostedCastles } from './hosted-castles.mjs'
@@ -25,9 +26,6 @@ interface PickerContext {
   readonly getCastles: () => HostedCastles
 }
 
-const rowMarkup =
-  '<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name" translate="no"></span><small class="lobby-map-meta"></small></span><span class="lobby-choice-check" aria-hidden="true"></span>'
-
 function createRow(item: HostedScenario, selected: boolean) {
   const row = createUIElement('button')
   row.type = 'button'
@@ -35,12 +33,11 @@ function createRow(item: HostedScenario, selected: boolean) {
   row.dataset.totalPlayers = String(item.players)
   row.dataset.nativeClick = ''
   row.setAttribute('aria-pressed', String(selected))
-  renderMarkup(row, rowMarkup)
+  const mapName = scenarioTitle(item.name)
+  showHostedMapRow(row, { mapName, metadataLabel: '', selected })
   showScenarioPreview(row.querySelector('img'), item.id, {
     catalogueOnly: true,
   })
-  elementIn(row, '.lobby-choice-name').textContent = scenarioTitle(item.name)
-  if (selected) elementIn(row, '.lobby-choice-check').textContent = '✓'
 
   return row
 }
