@@ -721,6 +721,8 @@
   "towns.browse": "Choose castle",
   "towns.none": "Choose…",
   "towns.start": "Starting faction",
+  "troopEquipment.emptyCurrent": "No item equipped. One item per troop.",
+  "troopEquipment.remove": "Return to backpack",
   "weeklyRecruits.byLevel": "Recruits by level",
   "weeklyRecruits.creatures": "Creatures",
   "weeklyRecruits.estimate": "Estimate based on current buildings and known bonuses. Special weeks may alter this.",

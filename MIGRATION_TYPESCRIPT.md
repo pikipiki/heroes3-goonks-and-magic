@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. L’arbre du commandant est prêt pour son groupe. Les filtres, rangs et commandes passent sur Chromium et WebKit.
+P06. L’équipement actuel des troupes est préparé en React. Le contrôleur du jeu conserve les commandes.
 
 P06. Le deuxième Armée attend le résultat terminal de GitHub avec des tâches déjà en échec. Créatures et calendrier est prêt à se qualifier sur Pages `00e662a67`.
 

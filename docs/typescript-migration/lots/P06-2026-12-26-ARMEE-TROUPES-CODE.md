@@ -269,6 +269,6 @@ Créatures et calendrier est sauvegardé à `d1168630b` sur `backup/p06-creature
 
 Les PR Bâtiments #160, #161 et #162 sont sauvegardées. La PR 162 porte l’inventaire du futur groupe. Le commandant passe ses parcours Chromium/WebKit, 25 tests et onze modules à 100 %. Ses fichiers restent dans `/private/tmp/goonk-p06-commander-tree.current` avant sauvegarde GitHub. Les quatre modules d’équipement ont passé les contrôles, dont trois au premier essai. Les patches acceptés sont archivés et le modèle intègre les règles des refus.
 
-## Arbre du commandant préparé
+## Équipement actuel des troupes préparé
 
-L’arbre et son filtre sont montés en React, avec le même panneau, les mêmes états ouverts, les rangs et les acquittements du moteur. Les deux parcours du commandant passent en Chromium et WebKit, en français et en anglais, sur les dimensions existantes. Les 25 essais ciblés couvrent onze modules à 100 % aux quatre mesures. Les composants de présentation viennent de DeepSeek, puis l’intégration utilise les titres, le filtre et les déclarations accessibles de la bibliothèque commune. Une écriture HTML de moins est autorisée dans le ratchet. Reprendre ce brouillon après le groupe Bâtiments.
+La vue React affiche les statistiques, l’objet et son portrait avec les composants proposés par DeepSeek. Le magasin réutilise la même vue quand les statistiques changent et la démonte à la fermeture. Le contrôleur natif conserve la sélection et la confirmation. Treize tests ciblés couvrent cinq modules à 100 % aux quatre mesures. Le parcours du moteur reste à rejouer lors de la qualification de ce groupe.

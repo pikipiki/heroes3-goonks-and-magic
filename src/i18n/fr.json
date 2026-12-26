@@ -721,6 +721,8 @@
   "towns.browse": "Choisir le château",
   "towns.none": "Choisir…",
   "towns.start": "Faction de départ",
+  "troopEquipment.emptyCurrent": "Aucun objet équipé. Un objet par troupe.",
+  "troopEquipment.remove": "Remettre dans le sac",
   "weeklyRecruits.byLevel": "Recrues par niveau",
   "weeklyRecruits.creatures": "Créatures",
   "weeklyRecruits.estimate": "Prévision selon les bâtiments actuels et les bonus connus. Les semaines spéciales peuvent la modifier.",

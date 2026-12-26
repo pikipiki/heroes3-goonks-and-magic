@@ -286,6 +286,12 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   vi.doMock('../../web/progression-choices.mjs', () => ({
     paintProgressionArtifacts: vi.fn(),
   }))
+  vi.doMock('../../web/ui/mui-runtime.mjs', () => ({
+    disposeMaterialRoot: vi.fn(),
+    readMessage: vi.fn(),
+    showTroopEquipmentCurrent: vi.fn(),
+    updateScreen: vi.fn(),
+  }))
   vi.stubGlobal('document', undefined)
 
   const noDocMod = await import('../../web/troop-equipment.mjs')
@@ -294,6 +300,7 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
 
   vi.doUnmock('../../web/ui/material-components.mjs')
   vi.doUnmock('../../web/progression-choices.mjs')
+  vi.doUnmock('../../web/ui/mui-runtime.mjs')
 })
 
 it('keeps the selection stable and clears waiting on a synchronous equipment receipt', async () => {

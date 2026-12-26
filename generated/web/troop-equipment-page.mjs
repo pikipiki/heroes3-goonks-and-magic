@@ -3,6 +3,11 @@ import { getLanguage, translate } from './i18n.mjs'
 import { paintProgressionArtifacts } from './progression-choices.mjs'
 import { required } from './required-value.mjs'
 import {
+  paintEquippedTroop,
+  releaseEquippedTroop,
+} from './troop-equipment-current.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+import {
   createUIElement,
   escapeUI,
   renderMarkup,
@@ -87,10 +92,17 @@ function statsText(troop) {
     )
   return lines.join('\n')
 }
-function equippedMarkup(item) {
-  if (!item)
-    return `<p>${uiText('No item equipped. One item per troop.', 'Aucun objet équipé. Un objet par troupe.')}</p>`
-  return `<canvas width="64" height="64" data-progression-icon="${item.icon}" aria-hidden="true"></canvas><strong>${escapeUI(item.name)}</strong><p>${escapeUI(plainGameText(item.description))}</p><button data-troop-remove>${uiText('Return to backpack', 'Remettre dans le sac')}</button>`
+function equippedItem({ troop, data, pending }) {
+  const { equipped } = troop
+  if (!equipped) {
+    return undefined
+  }
+  const { name, icon } = equipped
+  const description = plainGameText(equipped.description)
+  const removeLabel = readMessage('troopEquipment.remove', getLanguage())
+  const canAct = data.canAct && !pending
+  const removeDisabled = !canAct || !troop.canRemove
+  return { name, icon, description, removeLabel, removeDisabled }
 }
 function paintTroops(panel, { data, troop }) {
   const selector = elementIn(panel, '[data-troop-select]')
@@ -107,19 +119,22 @@ function paintTroops(panel, { data, troop }) {
   }
   if (document.activeElement !== selector) selector.value = String(troop.slot)
 }
-function paintCurrent(panel, { troop }) {
+function paintCurrent(panel, view) {
   const current = elementIn(panel, '.troop-current')
-  const { slot, equipped } = troop
-  const key = JSON.stringify([slot, equipped, getLanguage()])
-  if (current._key === key) {
-    writeText(elementIn(current, '.troop-effective'), statsText(troop))
-    return
-  }
-  current._key = key
-  renderMarkup(
-    current,
-    `<h3>${escapeUI(troop.name)}</h3><p class="troop-effective">${escapeUI(statsText(troop))}</p>${equippedMarkup(equipped)}`,
+  const name = view.troop.name ?? ''
+  const stats = statsText(view.troop)
+  const emptyInstruction = readMessage(
+    'troopEquipment.emptyCurrent',
+    getLanguage(),
   )
+  const item = equippedItem(view)
+  paintEquippedTroop(current, { name, stats, emptyInstruction, item })
+}
+export function disposeEquipmentPage(panel) {
+  const current = panel.querySelector('.troop-current')
+  if (current) {
+    releaseEquippedTroop(current)
+  }
 }
 function createOffer(item) {
   const offer = createUIElement('button')
@@ -171,8 +186,6 @@ function paintActions(panel, view) {
     removing ? uiText('Confirm removal', 'Confirmer le retrait') : replacing,
   )
   writeText(elementIn(panel, '.progression-summary'), equipmentStatus(view))
-  const remove = panel.querySelector('[data-troop-remove]')
-  if (remove) remove.disabled = !canAct || !troop.canRemove
 }
 export function paintPage(panel, view) {
   writeText(

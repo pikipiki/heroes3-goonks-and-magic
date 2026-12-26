@@ -2889,6 +2889,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/troop-equipment-current.mjs": {
+    "evidence": "src/browser/troop-equipment-current.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/troop-equipment-page.mjs": {
     "evidence": "src/browser/troop-equipment-page.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5478,6 +5483,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/troop-equipment-current.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/troop-equipment-current.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/troop-equipment-page.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-panels.dom.test.mjs",
@@ -6070,6 +6081,70 @@
   "src/components/hero/HeroArmySlot/HeroArmySlot.tsx": {
     "control": "vitest",
     "evidence": "src/components/hero/HeroArmySlot/HeroArmySlot.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopEquipmentStats/TroopEquipmentStats.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentStats/TroopEquipmentStats.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentStats/TroopEquipmentStats.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopEquipmentStats/TroopEquipmentStats.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopEquippedObject/TroopEquippedObject.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquippedObject/TroopEquippedObject.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquippedObject/TroopEquippedObject.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopEquippedObject/TroopEquippedObject.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11641,6 +11716,11 @@
   },
   "tests/quality/troop-deployment-selection.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/troop-equipment-current.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },
