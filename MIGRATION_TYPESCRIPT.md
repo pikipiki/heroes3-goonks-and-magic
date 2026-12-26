@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Laisser une troupe est vérifié sur Pages à `260a51fa9`, avec un essai Safari interrompu par WebDriverAgent. Rejoindre avec un code, PR 89, 91, 101, 102 et 103, entre en qualification sur ce commit. Armée sera reprise après Rejoindre.
+
 Armée du héros attend la correction de l’import Storybook. Le groupe Laisser une troupe, PR 90, 97, 99, 100, 105 et 107, passe la couverture ciblée et les 104 tâches de la qualification. La publication et l’essai iPhone restent à vérifier. Rejoindre avec un code suit.
 
 Les PR 155, 156, 154, 122 et 157 passent la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51940334932) sur `72b628de`. Les 104 tâches passent et 832 modules atteignent 100 % aux quatre mesures. Le [témoin Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51937045806) passe avec un appui par orientation. La publication Pages doit être vérifiée sur le commit qui épingle cette preuve.

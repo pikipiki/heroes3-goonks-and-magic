@@ -1,5 +1,6 @@
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
+import { HostedJoinForm } from './components/online/HostedJoinForm/HostedJoinForm'
 import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
@@ -31,6 +32,7 @@ import type { CampaignCatalogueServices } from './browser/campaign-catalogue.typ
 import type { CampaignSetupServices } from './browser/campaign-setup-actions.types.mjs'
 import type { GameMenuServices } from './browser/game-menu-screen.types.mjs'
 import type { HillFortServices } from './browser/hill-fort.mjs'
+import type { HostedJoinFormServices } from './browser/hosted-join-form.types.mjs'
 import type { HomeServices } from './browser/home-screen.types.mjs'
 import type { LobbyServices } from './browser/lobby-setup.types.mjs'
 import type { MageGuildServices } from './browser/mage-guild.mjs'
@@ -104,6 +106,13 @@ export function showMageGuild(
 
 export function showMarket(host: Element, services: MarketServices): void {
   renderScreen(host, <MarketPage services={services} />)
+}
+
+export function showHostedJoinForm(
+  host: Element,
+  services: HostedJoinFormServices,
+): void {
+  renderScreen(host, <HostedJoinForm services={services} />)
 }
 
 export function showOnlineLogin(

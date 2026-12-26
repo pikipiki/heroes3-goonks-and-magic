@@ -5,6 +5,7 @@ import {
   readEngineState,
 } from './hosted-connection.mjs'
 import { acceptAccess, isStarting, readAccess } from './hosted-join-access.mjs'
+import { readHostedJoinCode } from './hosted-join-code.mjs'
 import {
   createTrial,
   finishTrial,
@@ -13,9 +14,7 @@ import {
 } from './hosted-join-trial.mjs'
 import {
   codeHint,
-  inviteCode,
   restartBackground,
-  seatCode,
   showActionStatus,
 } from './hosted-lobby.mjs'
 import { removeScenarioControls } from './hosted-scenario-controls.mjs'
@@ -92,7 +91,7 @@ function enterMatch(lobby, trial, seat) {
   try {
     history.replaceState(history.state, '', gameURL)
   } catch {}
-  lobby.join.input.value = ''
+  lobby.join.clearCode()
   lobby.onJoining()
 }
 function explainFailure({ join, layout, translate }, { opening }) {
@@ -201,17 +200,23 @@ async function runTrial(lobby, trial) {
     finishTrial(lobby, trial)
   }
 }
-export async function joinMatch(lobby, { scenario, remembered } = {}) {
-  const { session, join, translate } = lobby
-  const token = remembered
-    ? normalizeSeatCode(remembered.token)
-    : seatCode(lobby)
-  const invitation = remembered ? '' : inviteCode(lobby)
+export async function joinMatch(lobby, { scenario, remembered, code } = {}) {
+  const { session, join, translate, endpoints } = lobby
+  const value = code ?? join.readCode()
+  const enteredCode = remembered
+    ? null
+    : readHostedJoinCode(value, {
+        kind: session.codeKind,
+        poolAvailable: Boolean(endpoints.poolEndpoint),
+      })
+  const typedToken = enteredCode?.kind === 'personal' ? enteredCode.token : ''
+  const token = remembered ? normalizeSeatCode(remembered.token) : typedToken
+  const invitation = enteredCode?.kind === 'invite' ? enteredCode.code : ''
   const runtime = window.Module
   if (session.pending || (scenario && session.scenario?.start.disabled)) return
   if (!token && !invitation) {
-    join.input.blur()
-    showActionStatus(lobby, codeHint(lobby))
+    join.blurCode()
+    showActionStatus(lobby, codeHint(lobby, value))
     return
   }
   if (!canJoinHostedMatch(runtime)) {
@@ -224,7 +229,7 @@ export async function joinMatch(lobby, { scenario, remembered } = {}) {
     )
     return
   }
-  join.input.blur()
+  join.blurCode()
   session.pending = true
   restartBackground(lobby)
   join.status.textContent = ''

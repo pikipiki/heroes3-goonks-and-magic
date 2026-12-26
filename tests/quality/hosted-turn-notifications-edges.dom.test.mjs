@@ -16,7 +16,11 @@ import {
   holdConnectionLimits,
   simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
-import { deletionDialog, enterCode } from './hosted-player-fixtures.mjs'
+import {
+  deletionDialog,
+  enterCode,
+  submitHostedCode,
+} from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   simulateClock()
@@ -182,16 +186,14 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
 
   controller.activate(buttonByText(container, 'Join with a code'))
 
-  const joinBtn = buttonByText(container, 'Join game')
-
   await enterCode(container, shortCode)
-  controller.activate(joinBtn)
+  await submitHostedCode(container)
   await flushAsync(400)
 
   expect(container.textContent).toContain('The game connection was interrupted')
 
   await enterCode(container, shortCode)
-  controller.activate(joinBtn)
+  await submitHostedCode(container)
   await flushAsync()
   limits.find((limit) => limit.duration === 90000).expire()
   await flushAsync(6500)
@@ -236,15 +238,13 @@ it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and
 
   controller.activate(buttonByText(container, 'Join with a code'))
 
-  const joinBtn = buttonByText(container, 'Join game')
-
   await enterCode(container, shortCode)
-  controller.activate(joinBtn)
+  await submitHostedCode(container)
   await flushAsync(100)
 
   expect(container.textContent).toContain('Match unavailable')
 
-  controller.activate(joinBtn)
+  await submitHostedCode(container)
 
   for (let step = 0; step < 62; step++) await flushAsync(1500)
 
@@ -329,10 +329,8 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
   controller.back()
   controller.activate(buttonByText(container, 'Join with a code'))
 
-  const joinBtn = buttonByText(container, 'Join game')
-
   await enterCode(container, 'WXYZ')
-  controller.activate(joinBtn)
+  await submitHostedCode(container)
   await flushAsync(100)
 
   expect(container.textContent).toContain('Could not verify the code')

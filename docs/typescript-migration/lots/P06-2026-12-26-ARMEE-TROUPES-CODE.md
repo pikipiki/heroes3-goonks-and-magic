@@ -48,3 +48,25 @@ Le propriétaire autorise un essai de cinq modules avec deux corrections au plus
 La lecture authentifiée passe et donne 136 réservations enregistrées sur 300, quatre ouvertes sur quatre, et 2,359060092 USD disponibles sur 3,90 USD. Les réservations 4, 5 et 6 de 51946477575 restent sans reçu. L’ancienne réservation issue de 50841330643 est liée à `other-refusal` sans reçu. La limite d’envois simultanés bloque donc les contrôles d’admission, avant toute réservation et tout appel, pour `creature-stack-count`, `creature-experience-progress`, `commander-rank-display`, `creature-rank-tab-selection` et `town-building-effect-family`. Aucun candidat à relire. Aucun nouvel envoi modèle.
 
 - [Qualification exacte Troupes](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51956566001) verte sur `12f443497`. Les 104 tâches passent, dont la couverture complète avec les quatre seuils à 100 % et les parcours natifs. Publication et résultat Safari à vérifier sur la révision publiée.
+
+## Publication Troupes
+
+- `260a51fa9` est poussé sur `main`. La preuve authentifiée comporte 836 modules à 100 % aux quatre mesures. Le dernier Pages et l’essai Safari de ce SHA sont suivis jusqu’à leur résultat. Le checkout d’origine est toujours sur `quality/hero-artifact-card-20261225` à `d4bf2b91`, avec ses 91 entrées locales.
+- La projection Rejoindre après Troupes se trouve dans `/private/tmp/goonk-p06-join-after-troops.1LvkDl`. Les 118 essais et 15 modules à 100 % passent sur cette projection. Types, lint, modules générés et compilation Storybook passent aussi. Le commit Pages ajoute uniquement les preuves et les documents par rapport au SHA de qualification.
+
+- [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51959098417) passe ses neuf tâches pour `260a51fa9`. Le contrôle du site public est réussi. Safari iPhone reste en cours.
+
+- Les six PR Troupes ont été closes après vérification Pages. Le [workflow Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51961341793) fait l’essai de `260a51fa9`. Les quatre stories du formulaire Rejoindre passent sur chacun des deux navigateurs locaux.
+
+## Classement des quatre réservations approuvé et reprise Armée demandée
+
+- Le propriétaire autorise le passage des quatre réservations au coût maximum et le classement automatique passé une heure, ainsi que l’essai sur cinq petits modules. Le registre est passé à `1895f36500c2cb6459e1dd1401f41022e2c20dd5` avec quatre décisions `owner-approved-20261226-p06`. Le total débité est de 1,282867200 USD. La marge de 2,359060092 USD et les 136 envois historiques sont conservés. Les quatre places sont libérées. Le plafond de 3,90 USD et les 300 envois restent inchangés.
+- Le code de classement est épinglé à `93d6aa762e04d7c94aec9c2e1c29dd7579b23c75`. Le workflow périodique privé est sur `4ff52de1a99d932009598347802e7dd009120893`. Il ne possède aucune clé modèle. Le worker P06 classe aussi les demandes éligibles avant une nouvelle réservation.
+- La revue automatique a d’abord refusé une commande qui combinait des envois et des validations sans l’inventaire des données. Les cinq paquets initiaux ont été scellés séparément sur le commit public `260a51fa9`, sans source locale, secret, diagnostic ni réponse précédente. La comparaison d’empreintes est obligatoire avant leur envoi. Les vérifications locales jouent dans un checkout jetable.
+- Après Rejoindre, reprendre la pile Armée en corrigeant l’import de la story du portrait, puis exécuter Storybook seul avant le contrôle complet. Les deux projections déjà mesurées restent disponibles.
+
+## Safari Troupes et qualification Rejoindre
+
+Le [Safari iPhone Troupes](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51961341793) échoue dans le pilote natif, avec `WebDriverAgent is not initialized` et `read ECONNRESET` pendant `Play the published game in Safari`. Ce résultat ne valide pas le parcours iPhone de `260a51fa9`. Pages demeure vérifié et les six PR sont closes. Poursuivre Rejoindre sans engager un second contrôle Troupes.
+
+Les PR 89, 91, 101, 102 et 103 sont réunies sur `260a51fa9`, avec les réglages de typographie déjà comparés et le retour au mode Invitation couvert. Les 118 essais ciblés et les 15 modules à 100 % aux quatre mesures passent. Les quatre types stricts, le lint, les sorties générées et le build Storybook passent. Les quatre stories passent en Chromium et WebKit. Le changement de catalogue déclaré est `storybook`. Prochaine action, attendre la qualification exacte puis publier et vérifier Safari.

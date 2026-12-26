@@ -21,6 +21,7 @@ import {
   enterCode,
   joinControl,
   savedGameButton,
+  submitHostedCode,
 } from './hosted-player-fixtures.mjs'
 
 let mounted
@@ -70,7 +71,7 @@ it('allows retrying when the native join export is ready before the socket bridg
 
   const join = joinControl(container)
 
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync(300)
 
   expect(container.textContent).toContain(
@@ -82,7 +83,7 @@ it('allows retrying when the native join export is ready before the socket bridg
   expect(onJoining).not.toHaveBeenCalled()
 
   window.Module = runtime
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
@@ -174,6 +175,45 @@ it('ignores a queued resume action after the saved seat expires', async () => {
 
   await flushAsync()
 
+  expect(fetchMatch).not.toHaveBeenCalled()
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
+})
+
+it('refuses to launch when creation returns an invalid personal code', async () => {
+  const catalogue = {
+    scenarios: [{ id: 'duel', name: 'Duel', width: 36, castles: [[], []] }],
+    turnMinutes: [0],
+  }
+  const created = { matchId, hostToken: 'ABCD', roomCode: 'DUEL' }
+  const fetchMatch = vi
+    .fn()
+    .mockResolvedValueOnce(jsonResponse(catalogue))
+    .mockResolvedValueOnce(jsonResponse(created, 201))
+  const { runtime } = createMockRuntime()
+
+  vi.stubGlobal('fetch', fetchMatch)
+  window.Module = runtime
+  mounted = mountHosted({ language: 'en' })
+
+  const { controller, onJoining } = mounted
+
+  controller.activate(screen.getByRole('button', { name: 'Create new game' }))
+  await flushAsync()
+  controller.activate(
+    screen.getByRole('button', { name: 'Create match and get code' }),
+  )
+  await flushAsync()
+
+  expect(fetchMatch).toHaveBeenCalledTimes(2)
+
+  fetchMatch.mockClear()
+  controller.activate(screen.getByRole('button', { name: 'Launch game' }))
+  await flushAsync()
+
+  expect(
+    screen.getByText('Enter the four-letter invitation code.'),
+  ).toBeTruthy()
   expect(fetchMatch).not.toHaveBeenCalled()
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()

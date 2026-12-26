@@ -14,7 +14,11 @@ import {
   simulateClock,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
-import { deletionDialog, enterCode } from './hosted-player-fixtures.mjs'
+import {
+  deletionDialog,
+  enterCode,
+  submitHostedCode,
+} from './hosted-player-fixtures.mjs'
 
 const preview = {
   matchId,
@@ -126,7 +130,7 @@ it('reports an empty invitation answer without saving a seat', async () => {
 
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, 'ABCD')
-  controller.activate(buttonByText(container, 'Join game'))
+  await submitHostedCode(container)
   await flushAsync()
 
   expect(container.textContent).toContain('Match unavailable.')

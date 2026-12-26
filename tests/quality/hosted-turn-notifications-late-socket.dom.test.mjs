@@ -16,8 +16,8 @@ import {
 } from './hosted-turn-notifications-fixtures.mjs'
 import {
   enterCode,
-  joinControl,
   loadingNotice,
+  submitHostedCode,
 } from './hosted-player-fixtures.mjs'
 
 let mounted
@@ -121,7 +121,7 @@ it.each(['ready', 'rejected'])(
 
     controller.activate(buttonByText(container, 'Join with a code'))
     await enterCode(container, legacyCode)
-    controller.activate(joinControl(container))
+    await submitHostedCode(container)
     await flushAsync()
 
     expect(request).toHaveBeenCalledOnce()
@@ -165,7 +165,7 @@ it('ignores a socket opening after the loading screen is disposed and cancels re
 
   controller.activate(buttonByText(container, 'Join with a code'))
   await enterCode(container, legacyCode)
-  controller.activate(joinControl(container))
+  await submitHostedCode(container)
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()

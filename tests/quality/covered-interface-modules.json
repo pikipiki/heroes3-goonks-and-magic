@@ -48,6 +48,8 @@
   "src/components/menu/ToggleSetting/ToggleSetting.tsx",
   "src/components/mithril/MithrilOffer/MithrilOffer.tsx",
   "src/components/mithril/MithrilPrices/MithrilPrices.tsx",
+  "src/components/online/HostedJoinForm/HostedJoinForm.tsx",
+  "src/components/online/HostedJoinForm/useHostedJoinForm.ts",
   "src/components/online/PlayerNameField/PlayerNameField.tsx",
   "src/components/progression/ProgressionOffers/ProgressionOffers.tsx",
   "src/components/progression/ProgressionRules/ProgressionRules.tsx",

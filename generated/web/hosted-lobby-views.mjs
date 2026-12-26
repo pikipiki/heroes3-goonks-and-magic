@@ -1,6 +1,9 @@
 import { refreshAlerts } from './hosted-alerts.mjs'
 import { createDeleteDialog } from './hosted-delete-dialog.mjs'
 import { createJoinField } from './hosted-join-field.mjs'
+import { createHostedJoinSchema } from './hosted-join-schema.mjs'
+import { joinMatch } from './hosted-join.mjs'
+import { changeCode } from './hosted-lobby-actions.mjs'
 import { renderLobby } from './hosted-lobby-render.mjs'
 import { createLibrary, createModes } from './hosted-mode-buttons.mjs'
 import { updateOccupancy } from './hosted-presence.mjs'
@@ -38,6 +41,27 @@ function showPanel(lobby, view) {
   const shown = view ? [panels[view]] : [modes.modes, intro]
   join.status.before(...shown.filter((panel) => panel !== undefined))
 }
+function createJoinServices(lobby) {
+  const { endpoints, french, session } = lobby
+  const poolAvailable = Boolean(endpoints.poolEndpoint)
+  function readOptions() {
+    const kind = session.codeKind
+    return { kind, poolAvailable }
+  }
+  function connect({ code }) {
+    return joinMatch(lobby, { code })
+  }
+  function updateCode(value) {
+    changeCode(lobby, value)
+  }
+  function chooseKind(kind) {
+    session.codeKind = kind
+    changeCode(lobby, '')
+  }
+  const language = french ? 'fr' : 'en'
+  const schema = createHostedJoinSchema(readOptions)
+  return { language, schema, connect, changeCode: updateCode, chooseKind }
+}
 function openView(lobby, view) {
   const { session, modes, join, library } = lobby
   removeScenarioControls(lobby)
@@ -52,6 +76,12 @@ function openView(lobby, view) {
   modes.joinMode.setAttribute('aria-expanded', String(view === 'join'))
   modes.libraryMode.setAttribute('aria-expanded', String(view === 'saved-list'))
   lobby.render()
+  if (view === 'join' && !session.disposed) {
+    function createServices() {
+      return createJoinServices(lobby)
+    }
+    join.mount(createServices)
+  }
   if (view === 'saved-list') library.heading.focus({ preventScroll: true })
   if (view === 'saved') void refreshAlerts(lobby)
   void updateOccupancy(lobby)
@@ -63,7 +93,7 @@ export function createLobby(options) {
   layout.className = 'hosted-match-settings'
   const modes = createModes(translate, Boolean(endpoints.poolEndpoint))
   const library = createLibrary(translate, modes.libraryTitle)
-  const join = createJoinField(translate)
+  const join = createJoinField()
   const actions = createSavedActions(join.alerts, french, translate)
   const deletion = createDeleteDialog(translate)
   const intro = document.createElement('p')

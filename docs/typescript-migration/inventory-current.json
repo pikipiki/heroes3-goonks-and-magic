@@ -2009,8 +2009,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hosted-join-code.mjs": {
+    "evidence": "src/browser/hosted-join-code.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hosted-join-field.mjs": {
     "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosted-join-schema.mjs": {
+    "evidence": "src/browser/hosted-join-schema.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4402,9 +4412,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-join-code.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-join-code.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-join-field.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-join-code.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4416,7 +4438,7 @@
   },
   "src/browser/hosted-join.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs and tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6290,6 +6312,33 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/HostedJoinForm/HostedJoinForm.fixture.ts": {
+    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx ; src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project react, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedJoinForm/HostedJoinForm.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedJoinForm/useHostedJoinForm.ts": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7347,7 +7396,7 @@
   },
   "src/main.tsx": {
     "control": "vitest",
-    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "evidence": "tests/quality/react-entry-adventure.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9309,6 +9358,11 @@
   },
   "tests/quality/hosted-castles.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-join-code.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

@@ -95,7 +95,7 @@ export async function claimInvitation(
     throw new Error('Invalid invitation response.')
 
   session.saved = seats.remember({ endpoint, matchId, token, name, players })
-  lobby.join.input.value = ''
+  lobby.join.clearCode()
 
   return true
 }
