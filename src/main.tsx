@@ -1,3 +1,4 @@
+import { HeroRosterScrollButton } from './components/hero/HeroRosterScrollButton/HeroRosterScrollButton'
 import { HeroArmySlots } from './components/hero/HeroArmySlot/HeroArmySlot'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
@@ -32,6 +33,7 @@ import { CreatureRankPreviewContainer } from './containers/creature/CreatureRank
 import { TownBuildingDock } from './components/town/TownBuildingDock/TownBuildingDock'
 import { TownBuildingDetail } from './components/town/TownBuildingDetail/TownBuildingDetail'
 import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
+import type { HeroRosterScrollButtonProps } from './components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types'
 import type { TownBuildingDockProps } from './components/town/TownBuildingDock/TownBuildingDock.types'
 import type { TownBuildingDetailProps } from './components/town/TownBuildingDetail/TownBuildingDetail.types'
 import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
@@ -66,6 +68,13 @@ import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmy
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showHeroRosterScrollButton(
+  host: Element,
+  props: HeroRosterScrollButtonProps,
+): void {
+  renderScreen(host, <HeroRosterScrollButton {...props} />)
+}
 
 export function showHeroArmySlots(
   host: Element,

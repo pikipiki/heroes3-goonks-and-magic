@@ -1,5 +1,6 @@
 export { readMessage } from '../../i18n/messages'
 
+import type { HeroRosterScrollButtonProps } from '../../components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types.js'
 import type { TownBuildingDockProps } from '../../components/town/TownBuildingDock/TownBuildingDock.types.js'
 import type { TownBuildingDetailProps } from '../../components/town/TownBuildingDetail/TownBuildingDetail.types.js'
 import type { TownBuildingListProps } from '../../components/town/TownBuildingList/TownBuildingList.types.js'
@@ -31,6 +32,11 @@ import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
+
+export declare function showHeroRosterScrollButton(
+  host: Element,
+  props: HeroRosterScrollButtonProps,
+): void
 
 export declare function showHeroArmySlots(
   host: Element,

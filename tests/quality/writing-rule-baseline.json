@@ -376,7 +376,7 @@
   "src/browser/hero-exchange.mts curly": 12,
   "src/browser/hero-movement.mts goonk/constantNames": 3,
   "src/browser/hero-movement.mts goonk/writtenWords": 7,
-  "src/browser/hero-movement.mts @typescript-eslint/explicit-function-return-type": 8,
+  "src/browser/hero-movement.mts @typescript-eslint/explicit-function-return-type": 7,
   "src/browser/hero-movement.mts curly": 15,
   "src/browser/hero-sheet-data.mts goonk/groupedTypeImports": 2,
   "src/browser/hero-sheet-data.mts goonk/constantNames": 1,

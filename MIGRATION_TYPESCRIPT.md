@@ -6,7 +6,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les PR Bâtiments 160 à 162 reprennent après correction du lint complet. Les 14 modules ciblés restent à 100 % aux quatre mesures.
+P06. Les flèches du roster passent en React dans une branche préparatoire. Le parcours Chromium passe. Le décalage WebKit est également reproduit sur les flèches d’origine.
+
+P06. [Safari GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) passe sur Créatures et calendrier, déjà en ligne. Les PR Bâtiments 160 à 162 sont de nouveau en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) après correction du lint.
+
+P06. Les PR Bâtiments 160 à 162 sont en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52010858786) sur `e9f298ab8d`. Les 63 tests ciblés et les 14 modules à 100 % passent.
 
 P06. Les PR 128, 158 et 159 sont en ligne à `ca8eabba5`. Safari passe sur l’iPhone 17 simulé. Le contrôle Safari GitHub reste en cours.
 
