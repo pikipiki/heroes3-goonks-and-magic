@@ -1,5 +1,6 @@
 import { closestTarget } from './closest-target.mjs'
-import { bodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
+import { intactOffersView } from './cave-builder-intact-view.mjs'
+import { ruinBodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { translate } from './i18n.mjs'
 import { required } from './required-value.mjs'
@@ -17,7 +18,11 @@ const MODAL_CONTRACT = {
   modal: true,
   close: '[data-builder-close]',
 }
-const INITIAL_SHELL = { status: '', canConfirm: false }
+const INITIAL_SHELL = {
+  status: '',
+  canConfirm: false,
+  selectedIndex: undefined,
+}
 const elementIn = (panel, selector) =>
   required(panel.querySelector(selector), `builder ${selector}`)
 function mountPanel(host, handlers) {
@@ -29,12 +34,18 @@ function mountPanel(host, handlers) {
   const state = createStateStore(INITIAL_SHELL)
   const { selectOffer, closePanel, confirmOffer } = handlers
   let mountedBody
+  function chooseNativeOffer(event) {
+    const choice = chosenAction(event)
+    if (choice) {
+      selectOffer(choice, '')
+    }
+  }
   function attachBody(body) {
     mountedBody = body
-    body.addEventListener('click', selectOffer)
+    body.addEventListener('click', chooseNativeOffer)
     function detachBody() {
       mountedBody = undefined
-      body.removeEventListener('click', selectOffer)
+      body.removeEventListener('click', chooseNativeOffer)
     }
     return detachBody
   }
@@ -43,21 +54,29 @@ function mountPanel(host, handlers) {
     state,
     attachBody,
     translateStatus: translate,
+    onChoose: selectOffer,
     onClose: closePanel,
     onConfirm: confirmOffer,
   })
-  const body = required(mountedBody, 'builder body')
   const boundary = required(
     useModalBoundary(panel, MODAL_CONTRACT),
     'builder boundary',
   )
+  function nativeBody() {
+    return mountedBody
+  }
+  function disposeNativeBody() {
+    if (mountedBody) {
+      disposeMaterialRoot(mountedBody, false)
+    }
+  }
   function remove() {
     boundary.setOpen(false)
-    disposeMaterialRoot(body, false)
+    disposeNativeBody()
     disposeMaterialRoot(panel, false)
     panel.remove()
   }
-  return { element: panel, body, state, remove }
+  return { element: panel, nativeBody, state, disposeNativeBody, remove }
 }
 function statusText({ choice, pending, timedOut }, buildings, label) {
   if (pending) return 'En attente du jeu…'
@@ -69,7 +88,7 @@ function statusText({ choice, pending, timedOut }, buildings, label) {
     ruinWarning(building, buildings) || 'Confirme pour effectuer ce choix.'
   return `${label} — ${warning}`
 }
-export function chosenAction(event) {
+function chosenAction(event) {
   const body = event.currentTarget
   const button = closestTarget(event, OFFER_BUTTON)
   if (!(body instanceof Element) || !button) {
@@ -87,24 +106,19 @@ export function chosenAction(event) {
   const option = Number(detail || 0)
   return { offerIndex, operation, selection, option }
 }
-function paintProgress({ body, state }, progress, data) {
-  const { choice, pending } = progress
+function paintNativeSelection(body, selectedIndex) {
   const buttons = body.querySelectorAll(OFFER_BUTTON)
   for (const [offerIndex, button] of buttons.entries()) {
-    button.setAttribute(
-      'aria-pressed',
-      String(offerIndex === choice?.offerIndex),
-    )
+    button.setAttribute('aria-pressed', String(offerIndex === selectedIndex))
   }
-  const selected = choice ? buttons.item(choice.offerIndex) : null
-  const label = selected?.textContent ?? ''
-  const status = statusText(progress, data.buildings ?? undefined, label)
-  const canConfirm = Boolean(data.canAct && !pending && choice)
-  updateScreen(() => state.publish({ status, canConfirm }))
+  const selected =
+    selectedIndex === undefined ? null : buttons.item(selectedIndex)
+  return selected?.textContent ?? ''
 }
 export function createBuilderPage(host, handlers) {
   let panel = null
   let signature = ''
+  let selectedLabel = ''
   function close() {
     panel?.remove()
     panel = null
@@ -129,15 +143,42 @@ export function createBuilderPage(host, handlers) {
         disposeMaterialRoot(host, false)
         panel = mountPanel(host, handlers)
       }
-      renderMarkup(panel.body, bodyMarkup(context))
-      useScreenControls(panel.body)
+      const { state, nativeBody, disposeNativeBody } = panel
+      selectedLabel = ''
+      if (context.data.ruined) {
+        if (state.read().intactView) {
+          updateScreen(() => state.publish(INITIAL_SHELL))
+        }
+        const body = required(nativeBody(), 'builder ruin body')
+        renderMarkup(body, ruinBodyMarkup(context))
+        useScreenControls(body)
+      } else {
+        const intactView = intactOffersView(context)
+        disposeNativeBody()
+        updateScreen(() => state.publish({ ...INITIAL_SHELL, intactView }))
+      }
       return changed
     },
     focusClose() {
       const mounted = required(panel, 'builder panel')
       elementIn(mounted.element, '[data-builder-close]').focus()
     },
-    paint: (progress, data) =>
-      paintProgress(required(panel, 'builder panel'), progress, data),
+    setSelectedLabel(label) {
+      selectedLabel = label
+    },
+    paint(progress, data) {
+      const { state, nativeBody } = required(panel, 'builder panel')
+      const { choice, pending } = progress
+      const selectedIndex = choice?.offerIndex
+      const body = nativeBody()
+      const label = body
+        ? paintNativeSelection(body, selectedIndex)
+        : selectedLabel
+      const status = statusText(progress, data.buildings ?? undefined, label)
+      const readyToConfirm = data.canAct === true && !pending
+      const canConfirm = readyToConfirm && choice !== null
+      const next = { ...state.read(), status, canConfirm, selectedIndex }
+      updateScreen(() => state.publish(next))
+    },
   }
 }

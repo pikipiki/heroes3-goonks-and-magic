@@ -26,6 +26,8 @@ const languages = {
     close: 'Fermer',
     intro: /démolitions restantes/,
     idle: 'Choisis une action.',
+    firstOffer: /^Démolir .* 0$/u,
+    secondOffer: /^Démolir .* 1$/u,
   },
   en: {
     build: 'Build',
@@ -33,6 +35,8 @@ const languages = {
     close: 'Close',
     intro: /demolitions remaining/,
     idle: 'Choose an action.',
+    firstOffer: /^Demolish .* 0$/u,
+    secondOffer: /^Demolish .* 1$/u,
   },
 }
 const townHall = {
@@ -85,6 +89,17 @@ async function openedPosition(page, size, words) {
   return { panel, intro }
 }
 
+async function checkOfferSelection(panel, words) {
+  const firstOffer = panel.getByRole('button', { name: words.firstOffer })
+  const secondOffer = panel.getByRole('button', { name: words.secondOffer })
+
+  await firstOffer.press('Space')
+  await expect(firstOffer).toHaveAttribute('aria-pressed', 'true')
+  await secondOffer.press('Enter')
+  await expect(firstOffer).toHaveAttribute('aria-pressed', 'false')
+  await expect(secondOffer).toHaveAttribute('aria-pressed', 'true')
+}
+
 async function checkOpenings(page, bridge, size, words) {
   await page.setViewportSize(size)
   await bridge.replace(town)
@@ -99,6 +114,7 @@ async function checkOpenings(page, bridge, size, words) {
     assert.deepEqual(settled, intro, 'The opened list does not move')
     positions.push(settled.y)
     if (count === 0) {
+      await checkOfferSelection(panel, words)
       await page.keyboard.press('Escape')
     } else {
       await panel.getByRole('button', { name: words.close }).tap()
@@ -146,7 +162,11 @@ await forEachBrowser(async ({ name, browser }) => {
     for (const size of viewports) await checkOpenings(page, bridge, size, words)
     for (const size of buildViewports)
       await checkBuildOpenings(page, bridge, size, words)
-    assert.deepEqual(bridge.commands(), [], 'Opening never orders a demolition')
+    assert.deepEqual(
+      bridge.commands(),
+      [],
+      'Choosing never orders a demolition',
+    )
     assert.deepEqual(bridge.errors, [])
     await page.close()
     console.log('PASS', name, language, openings, 'openings start at the top')

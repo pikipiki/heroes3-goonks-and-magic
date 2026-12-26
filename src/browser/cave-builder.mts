@@ -1,7 +1,7 @@
 import { readBuilderTown } from './engine/state-check.mjs'
 import { townOrders } from './engine/town-orders.mjs'
 import { materials } from './cave-builder-offers.mjs'
-import { chosenAction, createBuilderPage } from './cave-builder-page.mjs'
+import { createBuilderPage } from './cave-builder-page.mjs'
 import {
   EMPTY_BUILDER_PROGRESS,
   advanceBuilderProgress,
@@ -131,9 +131,9 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
     patch()
   }
 
-  function selectOffer(event: Event): void {
-    const choice = chosenAction(event)
-    if (choice && !progress.pending) {
+  function selectOffer(choice: Choice, label: string): void {
+    if (!progress.pending) {
+      page.setSelectedLabel(label)
       advance({ kind: 'choose', choice })
     }
   }
