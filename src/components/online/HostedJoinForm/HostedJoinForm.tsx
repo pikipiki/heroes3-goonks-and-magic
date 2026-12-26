@@ -113,9 +113,9 @@ function HostedJoinCodeField({
           slotProps={{ input: inputAttributes }}
         />
       </Box>
-      <Typography component="p" id={descriptionId} variant="body2">
+      <Box component="p" id={descriptionId}>
         {help}
-      </Typography>
+      </Box>
       {error && (
         <Typography component="p" id={errorId} role="alert" color="error">
           {error}

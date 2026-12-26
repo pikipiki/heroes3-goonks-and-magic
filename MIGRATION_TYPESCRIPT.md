@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-Le groupe En ligne rétablit le rôle typographique MUI du statut de connexion. Comparer les alertes et les parcours du formulaire avant qualification complète.
+Le groupe En ligne rétablit le rôle typographique MUI du statut de connexion. L’aide du formulaire hérite à nouveau de la typographie du menu. Comparer les alertes et les parcours du formulaire avant qualification complète.
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
