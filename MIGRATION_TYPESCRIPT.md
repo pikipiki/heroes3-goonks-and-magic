@@ -6,9 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Créatures et calendrier reprend sa qualification après mise à jour des références de lint des échanges.
+P06. Les PR Bâtiments 160 à 162 sont projetées sur le candidat Créatures. Le rapprochement de l’inventaire passe.
 
-P06. Les PR 128, 158 et 159 sont prêtes à se qualifier sur Pages `00e662a67` pendant la reprise du deuxième sous-lot Armée. Le rapprochement de l’inventaire passe.
+P06. Le deuxième Armée attend le résultat terminal de GitHub avec des tâches déjà en échec. Créatures et calendrier est prêt à se qualifier sur Pages `00e662a67`.
 
 P06. Préparation Bâtiments et Commandant pendant la qualification Armée. Le modèle DeepSeek reprend les règles précises des refus, et la vague suivante vise l’équipement des troupes sans PR ouverte.
 
