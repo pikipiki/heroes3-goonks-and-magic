@@ -883,7 +883,7 @@
   "src/browser/ui/radar-chart.mts curly": 2,
   "src/browser/ui/rail-chrome.mts goonk/constantNames": 1,
   "src/browser/ui/rail-chrome.mts @typescript-eslint/explicit-function-return-type": 9,
-  "src/browser/ui/rail-chrome.mts curly": 23,
+  "src/browser/ui/rail-chrome.mts curly": 21,
   "src/browser/ui/rail-chrome.mts goonk/writtenWords": 4,
   "src/browser/ui/scroll-anchor.mts goonk/constantNames": 2,
   "src/browser/ui/scroll-anchor.mts curly": 10,
