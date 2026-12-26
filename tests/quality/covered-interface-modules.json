@@ -85,6 +85,7 @@
   "src/components/spells/SpellReuse/SpellReuse.tsx",
   "src/components/storage/ClearConfirmation/ClearConfirmation.tsx",
   "src/components/storage/StorageIdentity/StorageIdentity.tsx",
+  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.tsx",
   "src/components/town/ForgeCard/ForgeCard.tsx",
   "src/components/town/HillFortQuote/HillFortQuote.tsx",
   "src/components/town/HillFortTroop/HillFortTroop.tsx",
