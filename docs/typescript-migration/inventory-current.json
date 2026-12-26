@@ -1414,6 +1414,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/commander-tree-model.mjs": {
+    "evidence": "src/browser/commander-tree-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/commander-tree.mjs": {
     "evidence": "src/browser/commander-tree.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3703,6 +3708,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/commander-tree-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/commander-and-town-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/commander-tree.mts": {
     "control": "emitted",
     "evidence": "tests/quality/commander-and-town-layout.test.mjs",
@@ -5871,6 +5882,140 @@
   "src/components/guild/SpellArchive/SpellArchive.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MageGuildPage/MageGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderSkillIcon/CommanderSkillIcon.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderSkillIcon/CommanderSkillIcon.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderSkillIcon/CommanderSkillIcon.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderSkillIcon/CommanderSkillIcon.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderSkillRank/CommanderSkillRank.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderSkillRank/CommanderSkillRank.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderSkillRank/CommanderSkillRank.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderSkillRank/CommanderSkillRank.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderTreeChoice/CommanderTreeChoice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderTreeChoice/CommanderTreeChoice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderTreeChoice/CommanderTreeChoice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderTreeChoice/CommanderTreeChoice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderTreeView/CommanderTreeToolbar.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderTreeView/CommanderTreeView.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderTreeView/CommanderTreeView.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderTreeView/CommanderTreeView.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderTreeView/CommanderTreeView.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderTreeView/CommanderTreeView.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },

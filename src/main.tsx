@@ -1,3 +1,5 @@
+import { CommanderTreeToolbar } from './components/hero/CommanderTreeView/CommanderTreeToolbar'
+import { CommanderTreeView } from './components/hero/CommanderTreeView/CommanderTreeView'
 import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
@@ -32,6 +34,7 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
 import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
 import type { BattleResultServices } from './browser/battle-result.mjs'
@@ -66,6 +69,18 @@ import type { CreatureRankPreviewContainerProps } from './containers/creature/Cr
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showCommanderTree(
+  host: Element,
+  props: CommanderTreeViewProps,
+): void {
+  const { toolbarHost, toolbar } = props
+  if (toolbarHost) {
+    renderScreen(toolbarHost, <CommanderTreeToolbar {...toolbar} />)
+  }
+
+  renderScreen(host, <CommanderTreeView {...props} />)
+}
 
 export function showTownBuildingList(
   host: Element,

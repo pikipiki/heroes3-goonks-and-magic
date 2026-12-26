@@ -17,22 +17,25 @@ export function releasePanel(panel: HTMLElement) {
 
 export function rememberPanel(panel: Element, keepInspection: boolean) {
   const tree = panel.querySelector('.commander-tree')
+  const toolbar = panel.querySelector(':scope > .tree-toolbar')
   const choices = panel.querySelector('.dialog-choices')
   const focused = panel.querySelector<HTMLElement>('[data-dialog-choice]:focus')
   const opened = tree?.querySelectorAll<HTMLElement>(
     '[data-tree-ability][data-expanded=true]',
   )
-  const mastery = tree?.querySelector<HTMLDetailsElement>('.tree-mastery')
+  const mastery = tree?.querySelector('.tree-mastery[data-expanded=true]')
   const memory = {
     expanded: opened
       ? [...opened].map(({ dataset }) => Number(dataset['treeAbility']))
       : null,
-    masteryOpen: mastery?.open ?? false,
+    masteryOpen: mastery != null,
     treeScroll: tree?.scrollTop || 0,
     choiceScroll: keepInspection ? choices?.scrollTop || 0 : 0,
     focusedChoice: focused?.dataset['dialogChoice'],
   }
   if (choices) disposeMaterialRoot(choices, false)
+  if (tree) disposeMaterialRoot(tree, false)
+  if (toolbar) disposeMaterialRoot(toolbar, false)
 
   return memory
 }

@@ -15,6 +15,7 @@ export function SetupDisclosure({
   open,
   busy,
   summaryRef,
+  attributes,
   children,
   onToggle,
 }: SetupDisclosureProps): ReactNode {
@@ -22,6 +23,7 @@ export function SetupDisclosure({
 
   return (
     <Accordion
+      {...attributes}
       className={className}
       expanded={open}
       aria-busy={busy}

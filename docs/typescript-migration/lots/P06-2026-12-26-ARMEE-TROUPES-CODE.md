@@ -255,6 +255,20 @@ La copie de qualification est indiquée par `/private/tmp/goonk-p06-army-second-
 
 Préparation suivante sur la liste Bâtiments, dans la copie indiquée par `/private/tmp/goonk-p06-construction-next.current`. Les cartes, groupes, coûts et notices acceptés par DeepSeek sont câblés. Le circuit conserve 171 envois et 2,110712868 USD cumulés, aucune réservation en attente et aucun avertissement à 80 %.
 
-## Liste des bâtiments préparée
+## Préparation pendant le contrôle Armée, 21 h 02 CET
 
-La liste de construction monte les cartes, catégories, coûts et notices React. Le filtre et les commandes gardent le raccordement natif. Le groupe repliable réutilise la section MUI. La liste restaure le défilement et l’activité du filtre quand le moteur réémet son état. `construction-flow-e2e.mjs` passe sur Chromium et WebKit, en FR/EN, dans les deux orientations et sur dix factions. Les neuf tests de composants et les trois tests du modèle ciblent six modules à 100 % aux quatre mesures. Les types et le lint ciblé passent. Quatre composants proviennent du circuit DeepSeek. Regrouper cette PR avec le détail du bâtiment et le commandant après Créatures et calendrier.
+La liste Bâtiments est sauvegardée sur `c09e7b2fb` dans la [PR 160](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/160). Six modules ciblés à 100 %, 12 tests, 498 stories passées sur la préparation et parcours de construction Chromium et WebKit. Le détail est dans la copie indiquée par `/private/tmp/goonk-p06-construction-detail.current`. Quatre modules sont déjà remesurés à 100 %, avec neuf essais et le parcours de construction. Le commandant React est dans la copie indiquée par `/private/tmp/goonk-p06-commander-tree.current`. Les types passent. Les essais navigateur et l’adaptation des tests continuent.
+
+La vague de construction et commandant a accepté deux modules sur quatre au premier essai, puis les quatre au total. Les deux premières corrections ajoutent l’espacement exigé dans les tests. La vague suivante couvre l’équipement des troupes, sans PR ouverte au moment de la vérification. Les refus enrichissent le [modèle de demande](archive-p06-20261226/DEEPSEEK-MODELE-P06.md). Les réservations, l’historique, les plafonds de 1 000 envois et 10 USD et les alertes à 80 % restent actifs.
+
+## Reprise après les premiers échecs du deuxième Armée
+
+La [qualification 51998216505](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505) a déjà des échecs de parcours et de capture. Le rapprochement relève quatre tests de qualité absents du registre. Il ne relève aucune mesure manquante ou incomplète. Le parcours d’équipement Chromium attend le nom accessible français `Autres actions`. Le nouveau dock disait `Plus d’actions`. La copie `/private/tmp/goonk-p06-army-second-repair.current` rétablit le libellé et inscrit les quatre tests. Le scope local passe. Le rejeu Chromium avec le vrai moteur est en cours. Les autres captures restent à vérifier lors de la reprise Armée.
+
+Créatures et calendrier est sauvegardé à `d1168630b` sur `backup/p06-creatures-first-army-registry-20261226`. La projection part de la révision Pages `00e662a67`, passe 174 tests ciblés, huit modules à 100 % et le registre avant qualification. Après le résultat terminal Armée, lancer `zsh /private/tmp/goonk-p06-start-creatures-on-live.zsh`. Utiliser le [lanceur archivé](archive-p06-20261226/LANCEURS-QUALIFICATION.md) si nécessaire.
+
+Les PR Bâtiments #160, #161 et #162 sont sauvegardées. La PR 162 porte l’inventaire du futur groupe. Le commandant passe ses parcours Chromium/WebKit, 25 tests et onze modules à 100 %. Ses fichiers restent dans `/private/tmp/goonk-p06-commander-tree.current` avant sauvegarde GitHub. Les quatre modules d’équipement ont passé les contrôles, dont trois au premier essai. Les patches acceptés sont archivés et le modèle intègre les règles des refus.
+
+## Arbre du commandant préparé
+
+L’arbre et son filtre sont montés en React, avec le même panneau, les mêmes états ouverts, les rangs et les acquittements du moteur. Les deux parcours du commandant passent en Chromium et WebKit, en français et en anglais, sur les dimensions existantes. Les 25 essais ciblés couvrent onze modules à 100 % aux quatre mesures. Les composants de présentation viennent de DeepSeek, puis l’intégration utilise les titres, le filtre et les déclarations accessibles de la bibliothèque commune. Une écriture HTML de moins est autorisée dans le ratchet. Reprendre ce brouillon après le groupe Bâtiments.
