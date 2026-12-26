@@ -1,11 +1,11 @@
 [
   {
     "path": "tests/quality/compare-hosted-library.mjs",
-    "source_sha256": "439b2486fc255eda957840c1a8ef7af7f1744ca88c4789433201824f27721603",
-    "run": 51111831319,
-    "revision": "429567e182c9f074f04cbf0f03d687bb0dbb6cb3",
-    "artifact": 17573227864,
-    "artifact_sha256": "808a48ec28b962600d13b28d73bff29abe0947526083340ba8ab6f72df1a78df"
+    "source_sha256": "378a5f24a4315b99eb92d54e2e5ce400824eaa53a857ebc89800847a6f6b6225",
+    "run": 51939327140,
+    "revision": "84d312169525ab06f2cc3711b907ef673bdc2245",
+    "artifact": 17908877813,
+    "artifact_sha256": "9064b37aa0102fa94eb85d4603e96ae1f9d01cff1dd28c662fc2dcc58d3b9371"
   },
   {
     "path": "tests/quality/dom-visibility.mjs",
