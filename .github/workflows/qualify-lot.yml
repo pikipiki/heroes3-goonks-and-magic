@@ -400,7 +400,8 @@ jobs:
       fail-fast: false
       matrix:
         parts:
-          - gameplay:1/8
+          - gameplay:1/16
+          - gameplay:9/16
           - gameplay:2/8
           - gameplay:3/8
           - gameplay:4/8
