@@ -1,0 +1,81 @@
+import type { ReactElement } from 'react'
+import { Button, Portal, Typography } from '../../../ui/components.mjs'
+import type { HeroArtifactCardProps } from './HeroArtifactCard.types'
+
+export function HeroArtifactCard(props: HeroArtifactCardProps): ReactElement {
+  const { view, actions, dock } = props
+  const { controls } = view
+
+  const renderDock = (): ReactElement | null => {
+    if (controls.kind === 'none') {
+      return null
+    }
+
+    if (controls.kind === 'item') {
+      return (
+        <Portal container={dock}>
+          <Button
+            type="button"
+            className="primary ui-button"
+            data-mui-component="Button"
+            data-ui-variant="filled"
+            data-hero-move
+            disabled={controls.moveDisabled}
+            onClick={actions.move}
+          >
+            {controls.moveLabel}
+          </Button>
+          {controls.combination !== null ? (
+            <Button
+              type="button"
+              className="primary ui-button"
+              data-mui-component="Button"
+              data-ui-variant="outlined"
+              data-hero-combine={controls.combination.kind}
+              disabled={controls.combination.disabled}
+              onClick={actions.combine}
+            >
+              {controls.combination.label}
+            </Button>
+          ) : null}
+        </Portal>
+      )
+    }
+
+    return (
+      <Portal container={dock}>
+        <Button
+          type="button"
+          className="primary ui-button"
+          data-mui-component="Button"
+          data-ui-variant="filled"
+          data-hero-confirm-move
+          disabled={controls.confirmDisabled}
+          onClick={actions.confirm}
+        >
+          {controls.confirmLabel}
+        </Button>
+        <Button
+          type="button"
+          className="primary ui-button"
+          data-mui-component="Button"
+          data-ui-variant="outlined"
+          data-hero-cancel
+          onClick={actions.cancel}
+        >
+          {controls.cancelLabel}
+        </Button>
+      </Portal>
+    )
+  }
+
+  return (
+    <div>
+      <Typography variant="h3">{view.title}</Typography>
+      <Typography variant="body2" className="hero-artifact-description">
+        {view.description}
+      </Typography>
+      {renderDock()}
+    </div>
+  )
+}
