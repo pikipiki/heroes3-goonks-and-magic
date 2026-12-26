@@ -1,37 +1,63 @@
+import { readBuilderTown } from './engine/state-check.mjs'
 import { townOrders } from './engine/town-orders.mjs'
 import { materials } from './cave-builder-offers.mjs'
 import { chosenAction, createBuilderPage } from './cave-builder-page.mjs'
+import {
+  EMPTY_BUILDER_PROGRESS,
+  advanceBuilderProgress,
+} from './cave-builder-session.mjs'
 import { closestTarget } from './closest-target.mjs'
-import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 const answerLimit = 5000
 const firstExtension = 44
 const defaultResources = [...materials, 'Or']
-const untouched = { choice: null, pending: false, timedOut: false }
 function contextOf(state) {
-  const { mode, buildings, caveBuilder, resourceTypes } = state
-  if (mode !== 'town' || !caveBuilder?.available) return null
-  return {
-    data: caveBuilder,
-    extensions: (buildings || []).filter(
-      (item) => item.built && item.id >= firstExtension,
-    ),
-    resourceNames: resourceTypes?.map(({ name }) => name) || defaultResources,
+  const hasSnapshot =
+    state.caveBuilder !== null && state.caveBuilder !== undefined
+  if (state.mode !== 'town' || !hasSnapshot) {
+    return null
   }
+  const frame = readBuilderTown(state)
+  if (!frame?.caveBuilder?.available) {
+    return null
+  }
+  const { caveBuilder: builder, buildings, resourceTypes } = frame
+  const extensions = (buildings ?? []).filter(
+    (building) => building.built && building.id >= firstExtension,
+  )
+  const resourceNames =
+    resourceTypes?.map(({ name }) => name) ?? defaultResources
+  const extensionIds = extensions.map(({ id: buildingId }) => buildingId)
+  const revision = JSON.stringify([state.caveBuilder, extensionIds])
+  return { data: builder, revision, extensions, resourceNames }
+}
+function confirmationTarget(snapshot) {
+  const builder = readBuilderTown(snapshot)?.caveBuilder
+  if (!builder?.canAct) {
+    return null
+  }
+  const { hero, town } = builder
+  if (hero === undefined || town === undefined) {
+    return null
+  }
+  return { hero, town }
+}
+function createBuilderMount(root) {
+  const scene = root.querySelector('.mobile-play') ?? root
+  const host = document.createElement('div')
+  host.className = 'cave-builder'
+  return { scene, host }
 }
 export function createCaveBuilder({ root, command }) {
-  const scene = root.querySelector('.mobile-play') || root
-  const host = document.createElement('div')
+  const { host, scene } = createBuilderMount(root)
   const page = createBuilderPage(host, press)
-  const answer = createTimer(answerLimit, () =>
-    advance({ ...untouched, timedOut: true }),
-  )
-  let progress = untouched
+  const answer = createTimer(answerLimit, () => advance({ kind: 'timeout' }))
+  let progress = EMPTY_BUILDER_PROGRESS
   let context = null
+  let latest = {}
   let open = false
-  host.className = 'cave-builder'
   function reset() {
-    progress = untouched
+    progress = advanceBuilderProgress(progress, { kind: 'reset' })
     answer.stop()
   }
   function patch() {
@@ -49,38 +75,49 @@ export function createCaveBuilder({ root, command }) {
     if (page.show(context)) reset()
     page.paint(progress, context.data)
   }
-  function advance(next) {
-    progress = next
+  function advance(event) {
+    progress = advanceBuilderProgress(progress, event)
     patch()
   }
   function press(event) {
     const button = closestTarget(event, 'button')
-    if (!button || button.disabled) return
+    if (!button || button.disabled) {
+      return
+    }
     if (button.hasAttribute('data-builder-close')) {
       open = false
-      advance({ ...progress, choice: null })
+      advance({ kind: 'close' })
       host.querySelector('[data-builder-open]')?.focus()
-    } else if (progress.pending) return
-    else if (button.dataset['builderOp'] !== undefined)
-      advance({ ...untouched, choice: chosenAction(button) })
-    else if (button.hasAttribute('data-builder-confirm') && progress.choice)
-      confirm(progress.choice)
+    } else if (!progress.pending) {
+      if (button.dataset['builderOp'] !== undefined) {
+        const choice = chosenAction(button)
+        advance({ kind: 'choose', choice })
+      } else if (
+        button.hasAttribute('data-builder-confirm') &&
+        progress.choice
+      ) {
+        confirm(progress.choice)
+      }
+    }
   }
   function confirm(choice) {
-    const { hero, town, canAct } = required(context, 'cave builder').data
-    if (!canAct) return
+    const target = confirmationTarget(latest)
+    if (!target) {
+      return
+    }
     answer.start()
-    advance({ ...progress, pending: true })
-    townOrders.useCaveBuilder(command, hero, town, choice)
+    advance({ kind: 'confirm' })
+    townOrders.useCaveBuilder(command, target.hero, target.town, choice)
   }
   host.addEventListener('click', (event) => {
     if (!closestTarget(event, '[data-builder-open]')) return
     open = true
-    advance({ ...progress, timedOut: false })
+    advance({ kind: 'open' })
     page.focusClose()
   })
   return {
     update(state) {
+      latest = state
       context = contextOf(state)
       if (!context) {
         open = false

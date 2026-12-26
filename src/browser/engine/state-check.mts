@@ -3,6 +3,7 @@ import { battleSchema } from './battle-schema.mjs'
 import { blacksmithSchema } from './blacksmith-schema.mjs'
 import { campaignCatalogueSchema } from './campaign-schema.mjs'
 import { campaignScreenSchema } from './campaign-setup-schema.mjs'
+import { builderTownSchema } from './cave-builder-schema.mjs'
 import { gameMenuSchema } from './game-menu-schema.mjs'
 import { hillFortSchema } from './hill-fort-schema.mjs'
 import { lobbySchema } from './lobby-schema.mjs'
@@ -22,6 +23,7 @@ import type { BattleReport } from './battle-result-schema.mjs'
 import type { BlacksmithState } from './blacksmith-schema.mjs'
 import type { CampaignCatalogueState } from './campaign-schema.mjs'
 import type { CampaignScreenData } from './campaign-setup-schema.mjs'
+import type { BuilderTown } from './cave-builder-schema.mjs'
 import type { GameMenuState } from './game-menu-schema.mjs'
 import type { HillFortState } from './hill-fort-schema.mjs'
 import type { LobbyState } from './lobby-schema.mjs'
@@ -73,6 +75,10 @@ function readScreen<State>(
   reportIssues(result.error?.issues)
 
   return result.data ?? null
+}
+
+export function readBuilderTown(state: unknown): BuilderTown | null {
+  return readScreen(builderTownSchema, state)
 }
 
 export function readBattleResult(state: unknown): BattleReport | null {

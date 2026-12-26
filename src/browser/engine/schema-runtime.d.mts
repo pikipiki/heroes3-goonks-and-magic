@@ -14,5 +14,6 @@ export {
   safeParse,
   string,
   tuple,
+  unknown,
   type infer,
 } from 'zod/mini'

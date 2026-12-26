@@ -11,4 +11,5 @@ export {
   safeParse,
   string,
   tuple,
+  unknown,
 } from './schema-runtime.mjs'

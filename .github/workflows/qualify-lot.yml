@@ -555,7 +555,8 @@ jobs:
           - market:1/2
           - market:2/2
           - mithril-prices
-          - battle-inspection
+          - battle-inspection:1/2
+          - battle-inspection:2/2
           - hosted-library
           - troop-equipment
           - adventure-loading
