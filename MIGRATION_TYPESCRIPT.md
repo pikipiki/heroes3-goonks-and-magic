@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 Le premier diagnostic du formulaire hébergé bloque sur la taille du runtime UI. L’adaptation des classes natives est regroupée avec le traitement existant des propriétés DOM et la référence de lisibilité baisse de trois à deux occurrences pour ce fichier.
 
-Le groupe En ligne rétablit le rôle typographique MUI du statut de connexion. L’aide du formulaire hérite à nouveau de la typographie du menu. Comparer les alertes et les parcours du formulaire avant qualification complète.
+Le groupe En ligne rétablit le rôle typographique MUI du statut de connexion. L’aide du formulaire hérite à nouveau de la typographie du menu. Le témoin GitHub rejoue les alertes et les parcours du formulaire après les portes de code.
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
