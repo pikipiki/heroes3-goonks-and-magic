@@ -60,6 +60,13 @@ jobs:
             git checkout --quiet "$previous"
           fi
           git rev-parse HEAD
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - if: steps.accepted.outputs.reused != 'true'
         run: pnpm install --frozen-lockfile --ignore-scripts
       - if: steps.accepted.outputs.reused != 'true'
