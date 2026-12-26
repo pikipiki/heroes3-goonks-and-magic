@@ -52,7 +52,7 @@ const RUIN_WAITING = {
   },
 }
 
-it('remounts the ruined town controls in the same open Builder dialog', async () => {
+it('shows the ruined town controls in the same open Builder dialog', async () => {
   const root = document.createElement('main')
   const command = vi.fn()
   const user = userEvent.setup()
@@ -98,9 +98,9 @@ it('remounts the ruined town controls in the same open Builder dialog', async ()
 
     expect(screen.getByRole('dialog', { name: 'Builder' })).toBe(dialog)
     expect(screen.getByText(WAITING_MESSAGE)).toBeTruthy()
-    expect(screen.getByText(/150 points de déplacement/u)).toBeTruthy()
+    expect(screen.getByText(/150 movement points/u)).toBeTruthy()
     expect(
-      screen.getByText(/Annex & <1>,\s+et leurs recrues en réserve/u),
+      screen.getByText(/Annex & <1>,\s+and their reserve recruits/u),
     ).toBeTruthy()
     expect(screen.queryByRole('button', { name: GRAIL_OFFER })).toBeNull()
     expect(screen.getByRole('button', { name: 'Confirm' })).toHaveProperty(

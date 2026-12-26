@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Le témoin de retour vers les ruines conserve le dialogue, le contrôle du coût de déplacement, l’échappement des noms et l’ordre moteur. Il vérifie ces libellés dans la langue active après le passage des ruines en React. Le point d’entrée conserve ses deux contrôles de montage avec les propriétés de la coque commune.
+
 Le [rapprochement de couverture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51919140073/job/160527104847) a refusé la qualification sur quatre modules. L’artefact authentifié montre des branches manquantes dans les offres, le dialogue et la confirmation du Bâtisseur, ainsi que ses deux points d’entrée React. Les 100 % aux quatre mesures restent exigés avant fusion. Le premier témoin ciblé a signalé un séparateur de blocs manquant. Le contrôle structurel, les quatre projets TypeScript et les 23 essais du point d’entrée passent après correction.
 
 Les [29 essais ciblés du Bâtisseur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51918622537) passent avec le vrai runtime Zod. Le retour aux ruines est couvert dans son propre fichier de test.
