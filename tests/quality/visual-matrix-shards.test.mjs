@@ -124,9 +124,12 @@ it('reports a lost part, a repeated part and a foreign screen', () => {
 
   const again = [...parts, ['market']]
 
-  expect(comparisonGaps(matrixRecords(again)).repeated).toEqual(
-    expectedImages('market').map((image) => `market/${image}`),
+  const repeated = comparisonGaps(matrixRecords(again)).repeated
+  const expectedRepeated = expectedImages('market').map(
+    (image) => `market/${image}`,
   )
+
+  expect(repeated.toSorted()).toEqual(expectedRepeated.toSorted())
 
   const foreign = [
     ...matrixRecords(parts),
