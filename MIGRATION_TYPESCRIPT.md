@@ -8,6 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
+| En cours | Témoin GitHub ciblé des contrats Troupes. | Reconstruire le runtime Zod et vérifier les schémas, le panneau et le registre à partir de la projection. |
 | Validé et publié | Temps de qualification : répartir les parcours de publication entre trois tâches. | [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51896579013) en 18 min 23 s sur `91bdbe92`, couverture à 100 % aux quatre mesures pour 823 modules. [Pages vérifiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51898653397) pour `0b7217b8`, 5 fichiers servis vérifiés. |
 | En cours | Structure des tests de qualification : dix lignes vides exigées. | [Premier passage GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51885642643) arrêté après `suites`. |
 | Validé et publié | Temps de qualification : limiter le téléchargement des archives et captures historiques. | [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51896579013) en 18 min 23 s sur `91bdbe92`, couverture à 100 % aux quatre mesures pour 823 modules. [Pages vérifiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51898653397) pour `0b7217b8`, 5 fichiers servis vérifiés. |
