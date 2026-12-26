@@ -89,7 +89,7 @@ export function keepButtonClasses(button, renderButton) {
     const custom = names.filter((name) => {
       const muiClass = name.startsWith('Mui') || name.startsWith('css-')
 
-      return name && !muiClass
+      return name.length > 0 && !muiClass
     })
     const { disabled, ...props } = propsFor(button)
     props.className = [...new Set(custom)].join(' ')
