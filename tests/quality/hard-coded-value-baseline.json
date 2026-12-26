@@ -55,7 +55,6 @@
   "src/browser/hosted-join-access.mts": 1,
   "src/browser/hosted-join-trial.mts": 1,
   "src/browser/hosted-lobby-render.mts": 2,
-  "src/browser/hosted-lobby.mts": 1,
   "src/browser/hosted-match-create.mts": 1,
   "src/browser/hosted-match-form.mts": 2,
   "src/browser/hosted-presence.mts": 1,

@@ -1974,6 +1974,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hosted-join-code.mjs": {
+    "evidence": "src/browser/hosted-join-code.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hosted-join-field.mjs": {
     "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4302,6 +4307,12 @@
   "src/browser/hosted-join-access.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-code.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-join-code.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9125,6 +9136,11 @@
   },
   "tests/quality/hosted-castles.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-join-code.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
