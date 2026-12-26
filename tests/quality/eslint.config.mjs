@@ -103,7 +103,7 @@ export default [{
   rules: {'goonk/no-hidden-native-markup': 'error', 'goonk/no-hidden-native-template': 'error', 'goonk/no-hidden-native-ui': 'error'},
 }, {
   files: ['web/**/*.mjs'],
-  ignores: ['web/engine/**', 'web/troop-deployment.mjs'],
+  ignores: ['web/engine/**'],
   rules: {'no-restricted-syntax': ['error', explicitBinding, ...namedOrders, ...engineAccess]},
 }, {
   files: ['src/**/*.{jsx,tsx}'],

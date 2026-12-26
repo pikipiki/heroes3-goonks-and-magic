@@ -93,6 +93,7 @@ export const orderCodes = Object.freeze({
   refreshArtifacts: 102,
   useCaveBuilder: 103,
   setWogRule: 109,
+  deployTroop: 110,
   combineArtifact: 111,
   commandHenchman: 112,
   dismissTroop: 113,
