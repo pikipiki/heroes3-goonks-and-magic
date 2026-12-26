@@ -1,3 +1,7 @@
+import { AdventureLoadingMessage } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage'
+import { TroopEquipmentCurrent } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent'
+import { CommanderTreeToolbar } from './components/hero/CommanderTreeView/CommanderTreeToolbar'
+import { CommanderTreeView } from './components/hero/CommanderTreeView/CommanderTreeView'
 import { HeroArmySlots } from './components/hero/HeroArmySlot/HeroArmySlot'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
@@ -29,6 +33,9 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
+import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
+import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
 import type { CreatureRankPreviewContainerProps } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
@@ -60,6 +67,32 @@ import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmy
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showAdventureLoadingMessage(
+  host: Element,
+  props: AdventureLoadingMessageProps,
+): void {
+  renderScreen(host, <AdventureLoadingMessage {...props} />)
+}
+
+export function showTroopEquipmentCurrent(
+  host: Element,
+  props: TroopEquipmentCurrentProps,
+): void {
+  renderScreen(host, <TroopEquipmentCurrent {...props} />)
+}
+
+export function showCommanderTree(
+  host: Element,
+  props: CommanderTreeViewProps,
+): void {
+  const { toolbarHost, toolbar } = props
+  if (toolbarHost) {
+    renderScreen(toolbarHost, <CommanderTreeToolbar {...toolbar} />)
+  }
+
+  renderScreen(host, <CommanderTreeView {...props} />)
+}
 
 export function showHeroArmySlots(
   host: Element,

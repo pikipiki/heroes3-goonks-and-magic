@@ -5,6 +5,7 @@ import { paintProgressionArtifacts } from './progression-choices.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 import {
+  disposeEquipmentPage,
   paintPage,
   plannedChange,
   type Choice,
@@ -87,7 +88,11 @@ function createEquipmentPage(root: HTMLElement, handlers: PageHandlers) {
     },
     unmount() {
       root.removeAttribute('data-troop-equipment')
-      panel?.remove()
+      if (panel) {
+        disposeEquipmentPage(panel)
+        panel.remove()
+      }
+
       panel = null
       opener.restore()
     },

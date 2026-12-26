@@ -2976,11 +2976,6 @@
       "count": 3
     }
   },
-  "tests/quality/commander-and-town-layout.test.mjs": {
-    "testing-library/render-result-naming-convention": {
-      "count": 2
-    }
-  },
   "tests/quality/compare-army-upgrade-quotes.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6

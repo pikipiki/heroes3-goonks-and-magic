@@ -2191,7 +2191,11 @@
     {
       "name": "Équiper une troupe",
       "area": "Héros et armées",
-      "code": ["web/troop-equipment.mjs", "web/troop-equipment-page.mjs"],
+      "code": [
+        "web/troop-equipment.mjs",
+        "web/troop-equipment-page.mjs",
+        "web/troop-equipment-current.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2392,7 +2396,8 @@
         "web/progression-choices.mjs",
         "web/progression-session.mjs",
         "web/commander-rank-display.mjs",
-        "web/commander-tree.mjs"
+        "web/commander-tree.mjs",
+        "web/commander-tree-model.mjs"
       ],
       "success": {
         "proof": [
