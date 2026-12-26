@@ -44,13 +44,17 @@ it('remounts the ruined town controls in the same open Builder dialog', async ()
   const root = document.createElement('main')
   const command = vi.fn()
   const user = userEvent.setup()
+
   document.body.append(root)
+
   const builder = createCaveBuilder({ root, command })
 
   try {
     builder.update(INTACT_TOWN)
     await user.click(screen.getByRole('button', { name: 'Builder' }))
+
     const dialog = screen.getByRole('dialog', { name: 'Builder' })
+
     await user.click(screen.getByRole('button', { name: GRAIL_OFFER }))
     await user.click(screen.getByRole('button', { name: 'Confirm' }))
     builder.update(RUIN_WAITING)
