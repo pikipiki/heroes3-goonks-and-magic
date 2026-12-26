@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import {
@@ -29,6 +30,7 @@ interface MediaManifest {
 interface CaseInput {
   readonly manifest: MediaManifest
   readonly rejectMovies?: boolean
+  readonly verifyPublished?: boolean
 }
 
 type CaseAction = (namespace: unknown, address: string) => Promise<unknown>
@@ -71,7 +73,7 @@ async function writeTreeFile(
   await writeFile(filename, content)
 }
 
-async function snapshot(folder: string): Promise<unknown[]> {
+async function snapshot(folder: string): Promise<[string, number[]][]> {
   if (!existsSync(folder)) {
     return []
   }
@@ -185,6 +187,18 @@ async function run(address: string, input: CaseInput): Promise<unknown> {
       : ''
     const files = await snapshot(dist)
 
+    if (input.verifyPublished) {
+      assert.equal(failure, undefined)
+      assert.equal(movieTrace, 'checked\n')
+      const expected = new Map([
+        [`web/${FIRST.url}`, Array.from(FIRST_BYTES)],
+        [`web/${SECOND.url}`, Array.from(SECOND_BYTES)],
+        [`web/${MOVIE_URL}`, Array.from(MOVIE_BYTES)],
+      ])
+
+      assert.deepEqual(new Map(files), expected)
+    }
+
     return { failure, returned, movieTrace, files }
   } finally {
     await rm(scratch, { recursive: true, force: true })
@@ -207,7 +221,7 @@ export default function campaignMediaCases(): Iterable<
   return [
     [
       'publishes both forms of image path and verified movie bytes',
-      scenario({ manifest: BASE_MANIFEST }),
+      scenario({ manifest: BASE_MANIFEST, verifyPublished: true }),
     ],
     [
       'refuses a different manifest version',
