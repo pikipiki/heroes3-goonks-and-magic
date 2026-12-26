@@ -18,7 +18,6 @@ export interface HeroArmySlotUnit {
 export interface HeroArmySlotProps {
   readonly slot: number
   readonly slotLabel: string
-  readonly accessibleLabel: string
   readonly emptyLabel: string
   readonly selected: boolean
   readonly target: boolean

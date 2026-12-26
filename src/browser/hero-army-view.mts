@@ -4,12 +4,7 @@ import {
 } from './creature-portraits.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { describeHeroArmyDock } from './hero-army-dock-state.mjs'
-import {
-  cannotUpgrade,
-  heroSlotLabel,
-  isArmyTarget,
-  troopsOf,
-} from './hero-army-markup.mjs'
+import { cannotUpgrade, isArmyTarget, troopsOf } from './hero-army-markup.mjs'
 import { heroOf, isFrench, isOwned } from './hero-sheet-data.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
@@ -80,7 +75,6 @@ function describeSlot(
   emptyLabel: string,
 ): HeroArmySlotProps {
   const slotLabel = `#${slot + 1}`
-  const accessibleLabel = heroSlotLabel(troop, slot)
   const selected = session.armySlot === slot
   const target = isArmyTarget(session, slot)
   const unit = troop ? slotUnit(troop, portraitSource) : null
@@ -88,7 +82,6 @@ function describeSlot(
   return {
     slot,
     slotLabel,
-    accessibleLabel,
     emptyLabel,
     selected,
     target,

@@ -191,7 +191,6 @@
   "heroArmy.dock.more": "More",
   "heroArmy.dock.moreAccessible": "More actions",
   "heroArmy.slot.empty": "Empty",
-  "heroArmy.slot.emptyPosition": "Empty slot #{position}",
   "heroArmy.slot.ranged": "Ranged",
   "heroArmy.split.decrease": "Decrease quantity",
   "heroArmy.split.increase": "Increase quantity",

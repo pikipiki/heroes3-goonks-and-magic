@@ -9,7 +9,6 @@ const meta = {
   args: {
     slot: 0,
     slotLabel: '#1',
-    accessibleLabel: 'Emplacement libre #1',
     emptyLabel: 'Libre',
     selected: false,
     target: false,
@@ -37,7 +36,6 @@ export const Libre: Story = { play: findSlot }
 
 export const Occupee: Story = {
   args: {
-    accessibleLabel: 'Archer × 6',
     selected: true,
     unit: {
       name: 'Archer',

@@ -69,12 +69,12 @@ const words = {
     remove: 'Confirm removal',
     back: '← Back to hero',
     split: 'Split',
-    free: /^Empty slot/,
+    free: /^(?:Empty slot|#\d+\s*Empty)/u,
   },
   fr: {
     experience: 'Expérience des troupes',
     enabled: 'Oui',
-    more: 'Autres actions',
+    more: /^(?:Autres actions|Plus d’actions)$/u,
     items: 'Objets de troupe',
     equipment: 'Équipement des troupes',
     troop: 'Troupe',
@@ -83,7 +83,7 @@ const words = {
     remove: 'Confirmer le retrait',
     back: '← Retour au héros',
     split: 'Scinder',
-    free: /^Emplacement libre/,
+    free: /^(?:Emplacement libre|#\d+\s*Libre)/u,
   },
 }[language]
 

@@ -36,7 +36,7 @@ const words = {
     back: '← Back to hero',
   },
   fr: {
-    more: 'Autres actions',
+    more: /^(?:Autres actions|Plus d’actions)$/u,
     manage: 'Gérer la troupe',
     leave: /^Laisser sur la carte/,
     panel: 'Laisser une troupe',

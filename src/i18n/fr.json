@@ -191,7 +191,6 @@
   "heroArmy.dock.more": "Plus",
   "heroArmy.dock.moreAccessible": "Plus d’actions",
   "heroArmy.slot.empty": "Libre",
-  "heroArmy.slot.emptyPosition": "Emplacement libre #{position}",
   "heroArmy.slot.ranged": "À distance",
   "heroArmy.split.decrease": "Diminuer la quantité",
   "heroArmy.split.increase": "Augmenter la quantité",

@@ -10,7 +10,6 @@ const STARTING_ARMY: HeroArmyPanelState = {
     {
       slot: 0,
       slotLabel: '#1',
-      accessibleLabel: 'Archer × 6',
       emptyLabel: 'Libre',
       selected: false,
       target: false,
@@ -43,7 +42,7 @@ it('keeps the upgrade control in place and respects the latest availability', as
   const button = screen.getByRole('button', {
     name: STARTING_ARMY.upgradeLabel,
   })
-  const archer = screen.getByRole('button', { name: 'Archer × 6' })
+  const archer = screen.getByRole('button', { name: /×\s*6.*Archer/u })
 
   await player.tab()
   await player.tab()
@@ -63,6 +62,6 @@ it('keeps the upgrade control in place and respects the latest availability', as
   expect(screen.getByRole('button', { name: STARTING_ARMY.upgradeLabel })).toBe(
     button,
   )
-  expect(screen.getByRole('button', { name: 'Archer × 6' })).toBe(archer)
+  expect(screen.getByRole('button', { name: /×\s*6.*Archer/u })).toBe(archer)
   expect(button).toHaveFocus()
 })

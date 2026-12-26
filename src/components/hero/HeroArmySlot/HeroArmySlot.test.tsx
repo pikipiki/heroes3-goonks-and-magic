@@ -27,7 +27,6 @@ const TROOP: HeroArmySlotUnit = {
 const SLOT: HeroArmySlotProps = {
   slot: 0,
   slotLabel: '#1',
-  accessibleLabel: 'Emplacement libre #1',
   emptyLabel: 'Libre',
   selected: false,
   target: false,
@@ -40,14 +39,13 @@ it('retains the button when the troop appears and then leaves the slot', () => {
   const emptySlot = { ...SLOT, paintCanvas }
   const occupiedSlot = {
     ...emptySlot,
-    accessibleLabel: 'Archer × 6',
     selected: true,
     target: true,
     unit: TROOP,
   }
   const view = render(<HeroArmySlot {...emptySlot} />)
 
-  const button = screen.getByRole('button', { name: 'Emplacement libre #1' })
+  const button = screen.getByRole('button', { name: '#1 Libre' })
 
   expect(within(button).getByText('Libre')).toBeInTheDocument()
   expect(button).toHaveAttribute('aria-pressed', 'false')
@@ -57,7 +55,7 @@ it('retains the button when the troop appears and then leaves the slot', () => {
 
   const portrait = within(button).getByRole('img', { name: 'Archer' })
 
-  expect(screen.getByRole('button', { name: 'Archer × 6' })).toBe(button)
+  expect(screen.getByRole('button', { name: /×\s*6.*Archer/u })).toBe(button)
   expect(button).toHaveClass('can-target')
   expect(button).toHaveAttribute('aria-pressed', 'true')
   expect(portrait).toHaveAttribute('data-creature-portrait', '4')
@@ -69,7 +67,7 @@ it('retains the button when the troop appears and then leaves the slot', () => {
 
   view.rerender(<HeroArmySlot {...emptySlot} />)
 
-  expect(screen.getByRole('button', { name: 'Emplacement libre #1' })).toBe(
+  expect(screen.getByRole('button', { name: '#1 Libre' })).toBe(
     button,
   )
   expect(within(button).queryByRole('img')).not.toBeInTheDocument()
@@ -90,11 +88,11 @@ it('keeps focus when a failed creature image falls back and its source changes',
     shooterLabel: undefined,
     portrait: portraitModel,
   }
-  const slot = { ...SLOT, accessibleLabel: 'Archer × 6', unit, paintCanvas }
+  const slot = { ...SLOT, unit, paintCanvas }
 
   const view = render(<HeroArmySlot {...slot} />)
 
-  const button = screen.getByRole('button', { name: slot.accessibleLabel })
+  const button = screen.getByRole('button', { name: /×\s*6.*Archer/u })
   const portrait = within(button).getByRole('img', { name: 'Archer' })
 
   expect(portrait).toHaveAttribute('src', portraitSource)
@@ -119,7 +117,7 @@ it('keeps focus when a failed creature image falls back and its source changes',
   const restored = within(button).getByRole('img', { name: 'Archer' })
 
   expect(restored).toHaveAttribute('src', source)
-  expect(screen.getByRole('button', { name: slot.accessibleLabel })).toBe(
+  expect(screen.getByRole('button', { name: /×\s*6.*Archer/u })).toBe(
     button,
   )
   expect(button).toHaveFocus()

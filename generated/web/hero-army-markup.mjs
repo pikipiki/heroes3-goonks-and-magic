@@ -2,7 +2,6 @@ import {
   armySlotNumbers,
   heroArmyOf,
   heroOf,
-  isFrench,
   isOwned,
 } from './hero-sheet-data.mjs'
 import { creatureStatsMarkup, escapeUI } from './ui/material-components.mjs'
@@ -71,14 +70,3 @@ export const cannotUpgrade = (session) =>
   !troopsOf(session).some(Boolean)
 export const cannotSplit = (session, unit) =>
   !isOwned(heroOf(session)) || !unit || unit.count < 2 || !session.state.turn
-export function heroSlotLabel(unit, slot) {
-  if (unit) {
-    return `${unit.name} × ${unit.count}`
-  }
-  const place = String(slot + 1)
-  const label = readMessage(
-    'heroArmy.slot.emptyPosition',
-    isFrench() ? 'fr' : 'en',
-  )
-  return label.replace('{position}', place)
-}
