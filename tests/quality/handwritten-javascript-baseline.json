@@ -42,7 +42,7 @@
   "tools/migration-harness/child-coverage-merge": 12,
   "tools/migration-harness": 4,
   "tools/migration-harness/native-coverage-fixtures": 5,
-  "web": 13,
+  "web": 12,
   "web/town": 1,
   "web/ui": 5,
   "work/browser-tests": 845,

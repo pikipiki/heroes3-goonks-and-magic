@@ -49,6 +49,7 @@ import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 
 export * from './ui/runtime.mjs'
+export { readMessage } from './i18n/messages'
 
 export function showBattleResult(
   host: Element,

@@ -1,4 +1,7 @@
-import { orderCodes } from './order-codes.mjs'
+import { flagOf, orderCodes } from './order-codes.mjs'
+function deployTroop(send, { heroId, slot, count, direction, takeBack }) {
+  send(orderCodes.deployTroop, heroId, slot, count, direction, flagOf(takeBack))
+}
 export const armyOrders = Object.freeze({
   inspectTroop: (send, armyId, slot) =>
     send(orderCodes.inspectTroop, armyId, slot),
@@ -20,6 +23,7 @@ export const armyOrders = Object.freeze({
   },
   dismissTroop: (send, { armyId, slot }, unitId, count) =>
     send(orderCodes.dismissTroop, armyId, slot, unitId, count),
+  deployTroop,
   quoteUpgrade: (send, armyId) => send(orderCodes.quoteArmyUpgrade, armyId),
   upgradeArmy: (send, armyId, quote) =>
     send(orderCodes.upgradeArmy, armyId, quote),

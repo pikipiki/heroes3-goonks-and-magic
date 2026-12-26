@@ -1280,9 +1280,6 @@
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
     },
-    "web/troop-deployment.mjs": {
-      "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
-    },
     "web/ui/action-dock.mjs": {
       "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
     },

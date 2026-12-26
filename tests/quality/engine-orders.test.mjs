@@ -111,6 +111,12 @@ const orders = [
   ['split', armyOrders.splitTroop, [from, target, 9], [11, 7, 1, 8, 3, 9]],
   ['swap armies', armyOrders.swapArmies, [1, 2], [58, 1, 2]],
   ['dismiss', armyOrders.dismissTroop, [from, 40, 12], [113, 7, 1, 40, 12]],
+  [
+    'deploy troop',
+    armyOrders.deployTroop,
+    [{ heroId: 7, slot: 1, count: 4, direction: 6, takeBack: true }],
+    [110, 7, 1, 4, 6, 1],
+  ],
   ['quote', armyOrders.quoteUpgrade, [7], [121, 7]],
   ['upgrade army', armyOrders.upgradeArmy, [7, 99], [122, 7, 99]],
   ['finish exchange', exchangeOrders.finish, [], [93]],

@@ -30,6 +30,7 @@ const words = {
     leave: /^Leave on the map/,
     panel: 'Leave troops',
     troop: 'Troop',
+    quantity: 'Quantity',
     reclaim: 'Allow me to take these troops back for free',
     confirm: 'Leave troops here',
     back: '← Back to hero',
@@ -40,6 +41,7 @@ const words = {
     leave: /^Laisser sur la carte/,
     panel: 'Laisser une troupe',
     troop: 'Troupe',
+    quantity: 'Quantité',
     reclaim: 'Me permettre de récupérer cette troupe gratuitement',
     confirm: 'Laisser la troupe ici',
     back: '← Retour au héros',
@@ -108,6 +110,12 @@ async function cancelDeployment(journey, troop, before, activate) {
 
 async function deployOneCreature(journey, { troop, target, before }) {
   const panel = await openDeployment(journey, touch)
+  const slider = panel.getByRole('slider', { name: /^(?:Quantity|Quantité)$/u })
+  const quantity = panel.getByRole('spinbutton', { name: words.quantity })
+  await slider.press('End')
+  await expect(quantity).toHaveValue(String(troop.maximum))
+  await slider.press('Home')
+  await expect(quantity).toHaveValue('1')
   await panel
     .getByRole('button', { name: new RegExp(`· ${target.x}, ${target.y}$`) })
     .tap()
@@ -140,7 +148,7 @@ const journey = await openNativeJourney({
 })
 try {
   const before = await enterHero(journey)
-  const troop = before.troops.find((unit) => unit.maximum > 0)
+  const troop = before.troops.find((unit) => unit.maximum > 1)
   const target = before.targets.find((tile) => tile.available)
   assert(troop && target, 'The hero can deploy a troop on the map')
   assert.equal(await deploymentPanel(journey).count(), 0)
