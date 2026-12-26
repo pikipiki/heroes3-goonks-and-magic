@@ -3,8 +3,12 @@ import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
 import { closeGameMenu, installMatrixRoutes } from './material-matrix-routes.mjs'
-import { captureWithoutHover, launchForCapture } from './stable-capture.mjs'
+import { captureWithoutHover, launchForCapture, matrixPlaywright } from './stable-capture.mjs'
+import { runParallelMatrix } from './screen-capture-process.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
+if (process.env.UI_PARALLEL_CAPTURE === '1' && !process.env.UI_ENGINE) {
+  await runParallelMatrix(process.argv[1], { report, reportPrefix });
+} else {
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
 const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);
@@ -13,9 +17,7 @@ const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
 const captureStyle=':focus,:focus-visible,:has(:focus-visible){outline:none!important}.MuiTouchRipple-root{visibility:hidden!important}';
 const checkCurrentInteractions=!before&&process.env.UI_MATRIX_CAPTURE_SOURCE!=='reference';
 const isolatedAdventureSetup=stableMenu&&process.env.UI_CASES==='setup';
-const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
- ?await import('../../tests/quality/node_modules/playwright/index.mjs')
- :await import('playwright-core');
+const {chromium,webkit,errors:playwrightErrors}=await matrixPlaywright(isolatedAdventureSetup);
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
  const browser=await launchForCapture(engine);try{
@@ -296,3 +298,4 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  }finally{await browser.close();fs.writeFileSync(reportPrefix+'-'+(before?'before':'after')+'.json',JSON.stringify(report,null,2));}
 }
 const failures=report.samples.flatMap(sample=>(sample.failures||[]).map(f=>({case:sample.case,engine:sample.engine,language:sample.language,viewport:sample.viewport,...f})));fs.writeFileSync(reportPrefix+'-findings-'+(before?'before':'after')+'.json',JSON.stringify(failures,null,2));console.log('Findings',failures.length);if(failures.length)process.exitCode=1;
+}

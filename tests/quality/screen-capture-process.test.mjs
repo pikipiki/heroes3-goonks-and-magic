@@ -1,11 +1,24 @@
-import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { spawn, spawnSync } from 'node:child_process'
+import { EventEmitter } from 'node:events'
+import {
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
+import {
+  runParallelMatrix,
+  runScreenCapture,
+} from '../../work/browser-tests/screen-capture-process.mjs'
 
-vi.mock(import('node:child_process'), () => ({ spawnSync: vi.fn() }))
+vi.mock(import('node:child_process'), () => ({
+  spawn: vi.fn(),
+  spawnSync: vi.fn(),
+}))
 
 const closed = {
   status: 1,
@@ -32,6 +45,7 @@ beforeEach(() => {
   destination = mkdtempSync(join(tmpdir(), 'goonk-capture-retry-'))
   vi.spyOn(process.stderr, 'write').mockReturnValue(true)
   vi.spyOn(console, 'warn').mockImplementation(() => {})
+  vi.mocked(spawn).mockReset()
   vi.mocked(spawnSync).mockReset()
 })
 
@@ -98,5 +112,75 @@ it.each([
 
     expect(capture).toThrow(message)
     expect(spawnSync).toHaveBeenCalledTimes(attempts)
+  },
+)
+
+function startParallelMatrix(before) {
+  const children = []
+  vi.mocked(spawn).mockImplementation((_program, _args, { env }) => {
+    const child = new EventEmitter()
+    children.push({ child, env })
+
+    return child
+  })
+  const reportPrefix = join(destination, 'matrix')
+  const report = { before, samples: [] }
+  const done = runParallelMatrix('matrix.mjs', { report, reportPrefix })
+
+  return { children, done, reportPrefix }
+}
+
+it.each([true, false])(
+  'runs both browsers before joining their reports',
+  async (before) => {
+    const { children, done, reportPrefix } = startParallelMatrix(before)
+    const suffix = before ? 'before' : 'after'
+
+    expect(children.map(({ env }) => env.UI_ENGINE)).toEqual([
+      'chromium',
+      'webkit',
+    ])
+
+    for (const { child, env } of children.toReversed()) {
+      const samples = [{ engine: env.UI_ENGINE }]
+      writeFileSync(
+        `${env.UI_REPORT_PREFIX}-${suffix}.json`,
+        JSON.stringify({ samples }),
+      )
+      child.emit('close', 0, null)
+    }
+
+    await done
+    const report = JSON.parse(
+      readFileSync(`${reportPrefix}-${suffix}.json`, 'utf8'),
+    )
+
+    expect(report.samples).toEqual([
+      { engine: 'chromium' },
+      { engine: 'webkit' },
+    ])
+    expect(readdirSync(destination).sort()).toEqual([
+      `matrix-${suffix}.json`,
+      `matrix-findings-${suffix}.json`,
+    ])
+  },
+)
+
+it.each([
+  ['error', [new Error('Browser spawn failed')], 'Browser spawn failed'],
+  ['close', [null, 'SIGTERM'], 'Matrix capture failed in chromium: SIGTERM'],
+  ['close', [1, null], 'Matrix capture failed in chromium: 1'],
+])(
+  'cleans the partial reports after a browser process fails',
+  async (event, argumentsList, message) => {
+    const { children, done } = startParallelMatrix(false)
+    const failed = expect(done).rejects.toThrow(message)
+    const [chromium, webkit] = children
+
+    chromium.child.emit(event, ...argumentsList)
+    webkit.child.emit('close', 0, null)
+    await failed
+
+    expect(readdirSync(destination)).toEqual([])
   },
 )

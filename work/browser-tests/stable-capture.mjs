@@ -46,3 +46,11 @@ export async function captureWithoutHover(page, options, attempts = 4) {
   }
   throw new Error(`A control stayed hovered during ${attempts} captures.`)
 }
+
+export function matrixPlaywright(isolatedAdventureSetup) {
+  if (isolatedAdventureSetup) {
+    return import('../../tests/quality/node_modules/playwright/index.mjs')
+  }
+
+  return import('playwright-core')
+}
