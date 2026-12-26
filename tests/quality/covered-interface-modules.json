@@ -11,6 +11,7 @@
   "generated/web/town-building-dock.mjs",
   "generated/web/town-building-effect-family.mjs",
   "generated/web/town-building-list-content.mjs",
+  "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx",
   "src/components/battle/LossRow/LossRow.tsx",
   "src/components/battle/ResultSide/ResultSide.tsx",
   "src/components/campaign/BonusChoices/BonusChoices.tsx",

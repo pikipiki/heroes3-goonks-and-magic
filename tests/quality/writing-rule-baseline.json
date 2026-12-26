@@ -806,7 +806,6 @@
   "src/browser/ui/accordion.mts curly": 1,
   "src/browser/ui/action-tile.mts curly": 2,
   "src/browser/ui/battle-controls.mts curly": 3,
-  "src/browser/ui/battle-last-spell.mts curly": 1,
   "src/browser/ui/battle-loss-layout.mts @typescript-eslint/explicit-function-return-type": 3,
   "src/browser/ui/battle-loss-layout.mts curly": 9,
   "src/browser/ui/battle-losses.mts goonk/groupedTypeImports": 2,

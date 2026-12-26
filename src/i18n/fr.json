@@ -32,6 +32,7 @@
   "battleSettings.vertical": "Vue verticale",
   "battleSettings.view": "Vue de combat par défaut",
   "battleSettings.viewHelp": "Pour les prochains combats en portrait. Réglage conservé sur cet appareil.",
+  "battle.lastSpell": "Dernier sort",
   "buildingDetail.afterBuild": "Après construction",
   "buildingDetail.creatureLocked": "🔒 Actuellement verrouillée",
   "buildingDetail.growth": "Croissance de base des créatures",

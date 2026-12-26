@@ -32,7 +32,6 @@
   "src/browser/troop-equipment.mts": 1,
   "src/browser/ui/accordion.mts": 1,
   "src/browser/ui/action-tile.mts": 1,
-  "src/browser/ui/battle-last-spell.mts": 1,
   "src/browser/ui/purchase-context.mts": 2,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 7,
