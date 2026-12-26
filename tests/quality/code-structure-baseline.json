@@ -275,7 +275,7 @@
   "src/browser/hosted-lobby-render.mts id-length": 1,
   "src/browser/hosted-lobby-views.mts func-style": 1,
   "src/browser/hosted-lobby-views.mts goonk/namedFunctions": 2,
-  "src/browser/hosted-lobby.mts func-style": 2,
+  "src/browser/hosted-lobby.mts func-style": 1,
   "src/browser/hosted-map-picker.mts id-denylist": 10,
   "src/browser/hosted-map-picker.mts id-length": 3,
   "src/browser/hosted-map-picker.mts goonk/namedFunctions": 4,

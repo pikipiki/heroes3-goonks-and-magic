@@ -45,12 +45,24 @@ it('offers hosted games in the main menu of a computer only', async () => {
   await press(HOSTED_PAGE)
   await press(JOIN_PAGE)
 
-  expect(screen.getByLabelText(CODE_FIELD)).toBeTruthy()
+  const input = screen.getByLabelText<HTMLInputElement>(CODE_FIELD)
+  const user = setupUser()
+
+  await user.click(input)
+  await user.paste('ABCD')
+
+  expect(input.value).toBe('ABCD')
 
   await press('Back')
 
   expect(screen.queryByLabelText(CODE_FIELD)).toBeNull()
 
+  await press(JOIN_PAGE)
+
+  expect(screen.getByLabelText(CODE_FIELD)).toBe(input)
+  expect(input.value).toBe('')
+
+  await press('Back')
   await press('Back')
 
   expect(await screen.findByRole('button', { name: HOSTED_PAGE })).toBeTruthy()

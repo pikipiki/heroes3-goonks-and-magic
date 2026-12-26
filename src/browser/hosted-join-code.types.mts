@@ -1,4 +1,4 @@
-import type { CodeKind } from './hosted-join-field.mjs'
+import type { CodeKind } from './hosted-join-form.types.mjs'
 
 export interface HostedJoinCodeOptions {
   readonly kind: CodeKind

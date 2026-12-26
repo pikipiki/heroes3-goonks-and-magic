@@ -21,7 +21,9 @@ import {
   joinControl,
   loadingNotice,
   personalCode,
+  submitHostedCode,
 } from './hosted-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let mounted
 
@@ -81,7 +83,7 @@ async function beginPendingJoin() {
 
   const join = joinControl(container)
 
-  controller.activate(join)
+  await submitHostedCode(container)
 
   return { container, controller, join, requests, runtime }
 }
@@ -192,12 +194,10 @@ it('ignores a playable match response after the player closes the join panel', a
   expect(buttonByText(container, 'Create match and get code')).toBeUndefined()
 
   controller.activate(buttonByText(container, 'Join with a code'))
-  controller.activate(personalCode(container))
+  await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
 
-  const join = joinControl(container)
-
-  expect(controller.activate(join)).toBe(true)
+  await submitHostedCode(container)
 
   await flushAsync()
 
@@ -231,9 +231,9 @@ it('abandons a native reconnect when the player leaves during its first retry', 
   const { container, controller, onJoining } = mounted
 
   controller.activate(buttonByText(container, 'Join with a code'))
-  controller.activate(personalCode(container))
+  await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
-  controller.activate(joinControl(container))
+  await submitHostedCode(container)
   await flushAsync()
 
   expect(loadingNotice(container).textContent).toBe('Retrying the connection…')
@@ -272,12 +272,12 @@ it('reports a French native connection failure after the engine has time to disc
   const { container, controller, onJoining } = mounted
 
   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
-  controller.activate(personalCode(container))
+  await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
 
   const join = joinControl(container)
 
-  controller.activate(join)
+  await submitHostedCode(container)
   await flushAsync(300)
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledTimes(2)
@@ -335,12 +335,12 @@ it('retries an older personal code through the hosted pool and reports a termina
   const { container, controller, onJoining } = mounted
 
   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
-  controller.activate(personalCode(container))
+  await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
 
   const join = joinControl(container)
 
-  expect(controller.activate(join)).toBe(true)
+  await submitHostedCode(container)
 
   await flushAsync()
 

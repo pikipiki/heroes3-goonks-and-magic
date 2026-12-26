@@ -366,7 +366,6 @@
   "src/browser/hosted-connection.mts goonk/plainReturnedObjects": 1,
   "src/browser/hosted-delete-dialog.mts goonk/plainReturnedObjects": 1,
   "src/browser/hosted-join-access.mts goonk/typesInOwnFile": 1,
-  "src/browser/hosted-join-field.mts goonk/typesInOwnFile": 1,
   "src/browser/hosted-join-trial.mts goonk/typesInOwnFile": 2,
   "src/browser/hosted-join-trial.mts goonk/plainReturnedObjects": 3,
   "src/browser/hosted-join.mts goonk/namedConditions": 2,

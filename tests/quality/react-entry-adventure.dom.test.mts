@@ -4,6 +4,7 @@ import {
   disposeMaterialRoot,
   showBattleResult,
   showCampaignSetup,
+  showHostedJoinForm,
   showMithril,
   showOnlineLogin,
   showProgression,
@@ -11,6 +12,7 @@ import {
   showRecruitmentHall,
   showSpellbook,
 } from '../../src/main.tsx'
+import { createHostedJoinFixture } from '../../src/components/online/HostedJoinForm/HostedJoinForm.fixture'
 import { createStateStore } from '../../generated/web/engine/state-store.mjs'
 import { createProgressionSession } from '../../generated/web/progression-session.mjs'
 import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
@@ -58,6 +60,18 @@ it('shows the result of a battle', () => {
   })
 
   expect(screen.getByText('A glorious victory!')).toBeTruthy()
+})
+
+it('mounts the hosted join form through the shared runtime', () => {
+  const services = createHostedJoinFixture(
+    'en',
+    { kind: 'invite', pending: false },
+    vi.fn().mockResolvedValue(undefined),
+  )
+
+  showHostedJoinForm(menu, services)
+
+  expect(screen.getByRole('textbox', { name: 'Invitation code' })).toBeTruthy()
 })
 
 it('shows the sign in of the online game', () => {
