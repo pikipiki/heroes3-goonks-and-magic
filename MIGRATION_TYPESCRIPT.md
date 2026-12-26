@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
-| En cours | Témoin Storybook ciblé de l’Armée. | Le premier build a trouvé le catalogue i18n puis a refusé les métadonnées HD. Le build résout les données HD. Les stories passent avec les noms accessibles du contenu. Le témoin DOM charge explicitement les assertions de nom accessible. Les filtres vérifient le numéro et les quantités affichées. |
+| En cours | Témoin Storybook ciblé de l’Armée. | Le premier build a trouvé le catalogue i18n puis a refusé les métadonnées HD. Le build résout les données HD. Les stories passent avec les noms accessibles du contenu. Le témoin DOM charge explicitement les assertions de nom accessible. Le dernier locator Plus est adapté. Le devis réutilise le Paper bordé de la référence et rejoue les 112 captures. |
 | En cours | Résolution du catalogue de langue pour la story Case d’armée. | Storybook utilise la même fonction de traduction que le jeu. Rejouer le build, les stories et les comparaisons du devis sur GitHub. |
 | En cours | Témoin natif du dépôt de troupe dans le lot Devis. | Qualifier le libellé exact du curseur dans les deux langues tout en gardant les ordres clavier et la preuve du moteur. |
 | Validé et publié | Prérequis G0 à G5 sur `aabf4236`. P02 autorisée selon le journal du 24 décembre à 00 h 08. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) et [journal de progression](docs/typescript-migration/progress.log). |

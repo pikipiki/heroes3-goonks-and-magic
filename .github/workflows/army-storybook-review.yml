@@ -4,10 +4,11 @@ on:
     branches: ['quality/army-storybook-portrait-review-20261226']
 permissions:
   contents: read
+  actions: read
 jobs:
   army-storybook:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,3 +47,15 @@ jobs:
           for browser in chromium webkit; do
             pnpm --dir tests/quality run test:storybook --project "storybook ($browser)" "${storyfiles[@]/#/$PWD/}"
           done
+      - name: Build the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/visual-reference.sh
+      - name: Compare all 112 quote views with the last successful Pages deployment
+        run: bash tests/quality/visual-reference.sh --compare tests/quality/compare-army-upgrade-quotes.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-army-quote-comparison"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: army-quote-review
+          path: ${{ runner.temp }}/goonk-army-quote-comparison
+          if-no-files-found: ignore

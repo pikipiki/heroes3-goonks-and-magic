@@ -3,7 +3,7 @@ import { PanelHeader } from '../../components/layout/PanelHeader/PanelHeader'
 import { ResourcePrices } from '../../components/town/ResourcePrices/ResourcePrices'
 import { useSource } from '../../hooks/useSource'
 import { useTranslation } from '../../hooks/useTranslation'
-import { Box, Button, Typography } from '../../ui/components.mjs'
+import { Box, Button, Paper, Typography } from '../../ui/components.mjs'
 import type { ReactNode } from 'react'
 import type {
   ArmyUpgradeOfferProps,
@@ -24,7 +24,7 @@ function ArmyUpgradeOffer({
   const { fromName, name, count, portrait } = offer
 
   return (
-    <Box component="article" className="army-upgrade-unit">
+    <Paper component="article" variant="outlined" className="army-upgrade-unit">
       {portrait !== undefined && (
         <CreaturePortrait portrait={portrait} paintCanvas={paintCanvas} />
       )}
@@ -36,7 +36,7 @@ function ArmyUpgradeOffer({
           → {name} × {count}
         </Box>
       </Box>
-    </Box>
+    </Paper>
   )
 }
 
