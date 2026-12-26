@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-Les alertes du groupe En ligne ont retrouvé leur parité. Il reste à comparer le libellé du sélecteur de code après application de la classe commune du bouton natif.
+Les alertes du groupe En ligne ont retrouvé leur parité. Il reste à comparer le libellé du sélecteur de code après application de la classe commune du bouton natif dans le témoin GitHub.
 
 Le premier diagnostic du formulaire hébergé bloque sur la taille du runtime UI. L’adaptation des classes natives est regroupée avec le traitement existant des propriétés DOM et la référence de lisibilité baisse de trois à deux occurrences pour ce fichier.
 
