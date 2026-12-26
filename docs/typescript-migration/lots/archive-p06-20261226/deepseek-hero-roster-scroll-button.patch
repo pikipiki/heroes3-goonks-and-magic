@@ -1,0 +1,125 @@
+diff --git a/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx
+new file mode 100644
+index 000000000..60e6f4f6e
+--- /dev/null
++++ b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx
+@@ -0,0 +1,25 @@
++import { HeroRosterScrollButton } from './HeroRosterScrollButton'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Défilement de la liste',
++  component: HeroRosterScrollButton,
++  args: {
++    label: 'Héros précédents',
++    direction: -1,
++    disabled: false,
++  },
++} satisfies Meta<typeof HeroRosterScrollButton>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Precedent: Story = {}
++export const Suivant: Story = {
++  args: { label: 'Héros suivants', direction: 1 },
++}
++export const Desactive: Story = {
++  args: { disabled: true },
++}
+diff --git a/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx
+new file mode 100644
+index 000000000..36780b7e4
+--- /dev/null
++++ b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx
+@@ -0,0 +1,44 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { HeroRosterScrollButton } from './HeroRosterScrollButton'
++
++const PREVIOUS_LABEL = 'Héros précédents'
++const NEXT_LABEL = 'Héros suivants'
++
++it('renders the previous scroll control', () => {
++  render(
++    <HeroRosterScrollButton
++      label={PREVIOUS_LABEL}
++      direction={-1}
++      disabled={false}
++    />,
++  )
++
++  const previousButton = screen.getByRole('button', {
++    name: PREVIOUS_LABEL,
++  })
++
++  expect(previousButton).toHaveTextContent('‹')
++  expect(previousButton).toHaveAttribute('data-hero-scroll', '-1')
++})
++
++it('renders the next scroll control', () => {
++  render(
++    <HeroRosterScrollButton
++      label={NEXT_LABEL}
++      direction={1}
++      disabled={false}
++    />,
++  )
++
++  const nextButton = screen.getByRole('button', { name: NEXT_LABEL })
++
++  expect(nextButton).toHaveTextContent('›')
++  expect(nextButton).toHaveAttribute('data-hero-scroll', '1')
++})
++
++it('disables the scroll control', () => {
++  render(<HeroRosterScrollButton label={NEXT_LABEL} direction={1} disabled />)
++
++  expect(screen.getByRole('button', { name: NEXT_LABEL })).toBeDisabled()
++})
+diff --git a/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.tsx b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.tsx
+new file mode 100644
+index 000000000..171e7fde4
+--- /dev/null
++++ b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.tsx
+@@ -0,0 +1,27 @@
++import { Button } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { HeroRosterScrollButtonProps } from './HeroRosterScrollButton.types'
++
++const PREVIOUS_GLYPH = '‹'
++const NEXT_GLYPH = '›'
++
++export function HeroRosterScrollButton({
++  label,
++  direction,
++  disabled,
++}: HeroRosterScrollButtonProps): ReactNode {
++  const glyph = direction === -1 ? PREVIOUS_GLYPH : NEXT_GLYPH
++
++  return (
++    <Button
++      type="button"
++      className="hero-scroll"
++      data-hero-scroll={direction}
++      aria-label={label}
++      disabled={disabled}
++    >
++      {glyph}
++    </Button>
++  )
++}
+diff --git a/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types.ts b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types.ts
+new file mode 100644
+index 000000000..d509573dc
+--- /dev/null
++++ b/src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types.ts
+@@ -0,0 +1,5 @@
++export interface HeroRosterScrollButtonProps {
++  readonly label: string
++  readonly direction: -1 | 1
++  readonly disabled: boolean
++}

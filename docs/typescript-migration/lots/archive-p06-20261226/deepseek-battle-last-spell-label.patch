@@ -1,0 +1,94 @@
+diff --git a/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.stories.tsx b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.stories.tsx
+new file mode 100644
+index 000000000..7c7172fdb
+--- /dev/null
++++ b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.stories.tsx
+@@ -0,0 +1,22 @@
++import { expect } from 'storybook/test'
++import { BattleLastSpellLabel } from './BattleLastSpellLabel'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Combat/Dernier sort',
++  component: BattleLastSpellLabel,
++  args: { label: 'Dernier sort', spellName: 'Boule de feu' },
++} satisfies Meta<typeof BattleLastSpellLabel>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const showLastSpell: Story['play'] = async ({ canvas }) => {
++  const status = canvas.getByRole('status')
++
++  await expect(status).toHaveTextContent('Dernier sort : Boule de feu')
++}
++
++export const DernierSort: Story = { play: showLastSpell }
+diff --git a/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.test.tsx b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.test.tsx
+new file mode 100644
+index 000000000..ab07835fe
+--- /dev/null
++++ b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.test.tsx
+@@ -0,0 +1,22 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { BattleLastSpellLabel } from './BattleLastSpellLabel'
++
++it('shows the last spell label and name', () => {
++  const label = 'Dernier sort'
++  const spellName = 'Boule de feu'
++  const fullText = 'Dernier sort : Boule de feu'
++
++  render(<BattleLastSpellLabel label={label} spellName={spellName} />)
++
++  const status = screen.getByRole('status')
++  const labelNode = screen.getByText('Dernier sort :', { selector: 'span' })
++  const spellNode = screen.getByText(spellName, {
++    selector: '[data-last-spell-name]',
++  })
++
++  expect(status).toBeVisible()
++  expect(status).toHaveTextContent(fullText)
++  expect(labelNode).toBeVisible()
++  expect(spellNode).toBeVisible()
++})
+diff --git a/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx
+new file mode 100644
+index 000000000..942a412f3
+--- /dev/null
++++ b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx
+@@ -0,0 +1,22 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { BattleLastSpellLabelProps } from './BattleLastSpellLabel.types'
++
++export function BattleLastSpellLabel({
++  label,
++  spellName,
++}: BattleLastSpellLabelProps): ReactNode {
++  return (
++    <Typography
++      component="p"
++      variant="body2"
++      className="ui-battle-last-spell-label"
++      role="status"
++      aria-live="polite"
++      aria-atomic="true"
++    >
++      <span>{label} :</span> <span data-last-spell-name>{spellName}</span>
++    </Typography>
++  )
++}
+diff --git a/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.ts b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.ts
+new file mode 100644
+index 000000000..0398e80d4
+--- /dev/null
++++ b/src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.ts
+@@ -0,0 +1,4 @@
++export interface BattleLastSpellLabelProps {
++  readonly label: string
++  readonly spellName: string
++}

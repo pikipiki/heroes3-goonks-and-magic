@@ -12,6 +12,8 @@
 
 7. Dans la présentation React et ses stories, utilise `Button` de la bibliothèque UI pour tout contrôle ajouté. Pour la racine structurelle d’une ligne ou d’une carte de présentation, utilise `Box` si le contrôle UI exige un composant commun. Les exemples de stories sont aussi contrôlés au commit.
 
+8. Dans un test de rendu, traite aussi `const status = screen.getByRole('status')` comme une déclaration. Pour `render(…)`, puis ce `const`, puis `expect(status)…`, laisse une ligne vide à chacune des deux jonctions. Dans un test de plusieurs rendus, même règle autour de chaque `rerender(…)`. Préfère une assertion directe avec `screen.getByRole` quand tu ne réutilises pas le résultat.
+
 ## Refus et règle ajoutée
 
 | Module | Résultat du contrôle | Règle reprise |
@@ -24,6 +26,7 @@
 | Statistiques de l’équipement, premier essai | `goonk/blankLines` et prop `paragraph` refusée par TypeScript | 2 et 6 |
 | Ligne de maîtrise du commandant, contrôle d’intégration | Le contrôle UI a rejeté le bouton HTML de la story et la racine sans composant commun | 7 |
 | Écran de démarrage temporaire, premier essai | DeepSeek a atteint sa limite avant de rendre un JSON complet | 1 |
+| Dernier sort et défilement des héros, premier essai | `goonk/blankLines` entre les étapes des tests | 2 et 8 |
 | Réponses tronquées des premières vagues | Sortie JSON incomplète | 1 |
 
 Le pilote ajoute le diagnostic exact à une correction. Le modèle garde uniquement la règle que les demandes suivantes peuvent appliquer. Les parcours communiqués à DeepSeek viennent des écrans dont aucune PR ne prépare déjà la même migration. Vérifier la liste de PR avant de constituer chaque vague. Le script contrôle le format, le lint, les types, les tests et la couverture. Intégrer seulement les réussites relues.
