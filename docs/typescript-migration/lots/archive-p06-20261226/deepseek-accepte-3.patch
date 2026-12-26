@@ -1,0 +1,49 @@
+diff --git a/src/browser/commander-rank-display.mts b/src/browser/commander-rank-display.mts
+new file mode 100644
+--- /dev/null
++++ b/src/browser/commander-rank-display.mts
+@@ -0,0 +1,8 @@
++export function commanderRankDisplay(
++  rank: number | undefined,
++  maximumRank: number,
++): number {
++  const baseRank = rank ?? 0
++
++  return Math.min(baseRank, maximumRank)
++}
+diff --git a/tests/quality/commander-rank-display.test.mts b/tests/quality/commander-rank-display.test.mts
+new file mode 100644
+--- /dev/null
++++ b/tests/quality/commander-rank-display.test.mts
+@@ -0,0 +1,31 @@
++import { expect, it } from 'vitest'
++import { commanderRankDisplay } from '../../src/browser/commander-rank-display.mts'
++
++const MAXIMUM_RANK = 5
++const PRESENT_RANK = 3
++const EXCESSIVE_RANK = 9
++const NEGATIVE_RANK = -2
++
++it('turns a missing rank into zero before clamping', () => {
++  const displayedRank = commanderRankDisplay(undefined, MAXIMUM_RANK)
++
++  expect(displayedRank).toBe(0)
++})
++
++it('keeps a present rank below its maximum', () => {
++  const displayedRank = commanderRankDisplay(PRESENT_RANK, MAXIMUM_RANK)
++
++  expect(displayedRank).toBe(PRESENT_RANK)
++})
++
++it('clamps a present rank above its maximum', () => {
++  const displayedRank = commanderRankDisplay(EXCESSIVE_RANK, MAXIMUM_RANK)
++
++  expect(displayedRank).toBe(MAXIMUM_RANK)
++})
++
++it('leaves a negative present rank unchanged', () => {
++  const displayedRank = commanderRankDisplay(NEGATIVE_RANK, MAXIMUM_RANK)
++
++  expect(displayedRank).toBe(NEGATIVE_RANK)
++})

@@ -1,0 +1,3421 @@
+diff --git a/docs/typescript-migration/inventory-current.json b/docs/typescript-migration/inventory-current.json
+index ce0471c30..bbbf6b2c3 100644
+--- a/docs/typescript-migration/inventory-current.json
++++ b/docs/typescript-migration/inventory-current.json
+@@ -2004,11 +2004,21 @@
+     "owner": "frontend",
+     "role": "generated_reproducible"
+   },
++  "generated/web/hosted-join-code.mjs": {
++    "evidence": "src/browser/hosted-join-code.mts (pnpm --dir tests/quality run build:browser)",
++    "owner": "frontend",
++    "role": "generated_reproducible"
++  },
+   "generated/web/hosted-join-field.mjs": {
+     "evidence": "src/browser/hosted-join-field.mts (pnpm --dir tests/quality run build:browser)",
+     "owner": "frontend",
+     "role": "generated_reproducible"
+   },
++  "generated/web/hosted-join-schema.mjs": {
++    "evidence": "src/browser/hosted-join-schema.mts (pnpm --dir tests/quality run build:browser)",
++    "owner": "frontend",
++    "role": "generated_reproducible"
++  },
+   "generated/web/hosted-join-trial.mjs": {
+     "evidence": "src/browser/hosted-join-trial.mts (pnpm --dir tests/quality run build:browser)",
+     "owner": "frontend",
+@@ -4371,12 +4381,24 @@
+     "owner": "frontend",
+     "role": "active_source"
+   },
++  "src/browser/hosted-join-code.mts": {
++    "control": "emitted",
++    "evidence": "tests/quality/hosted-join-code.test.mts",
++    "owner": "frontend",
++    "role": "active_source"
++  },
+   "src/browser/hosted-join-field.mts": {
+     "control": "emitted",
+     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+     "owner": "frontend",
+     "role": "active_source"
+   },
++  "src/browser/hosted-join-schema.mts": {
++    "control": "emitted",
++    "evidence": "tests/quality/hosted-join-code.test.mts",
++    "owner": "frontend",
++    "role": "active_source"
++  },
+   "src/browser/hosted-join-trial.mts": {
+     "control": "emitted",
+     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+@@ -4385,7 +4407,7 @@
+   },
+   "src/browser/hosted-join.mts": {
+     "control": "emitted",
+-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
++    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs and tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
+     "owner": "frontend",
+     "role": "active_source"
+   },
+@@ -6235,6 +6257,33 @@
+     "owner": "frontend",
+     "role": "active_source"
+   },
++  "src/components/online/HostedJoinForm/HostedJoinForm.fixture.ts": {
++    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx ; src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx",
++    "owner": "test-fixtures",
++    "role": "active_test"
++  },
++  "src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx": {
++    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
++    "owner": "test-fixtures",
++    "role": "active_test"
++  },
++  "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx": {
++    "evidence": "tests/quality/vitest.config.mjs : project react, exact include; execution proof separate",
++    "owner": "quality",
++    "role": "active_test"
++  },
++  "src/components/online/HostedJoinForm/HostedJoinForm.tsx": {
++    "control": "vitest",
++    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx",
++    "owner": "frontend",
++    "role": "active_source"
++  },
++  "src/components/online/HostedJoinForm/useHostedJoinForm.ts": {
++    "control": "vitest",
++    "evidence": "src/components/online/HostedJoinForm/HostedJoinForm.test.tsx",
++    "owner": "frontend",
++    "role": "active_source"
++  },
+   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
+     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+     "owner": "test-fixtures",
+@@ -7292,7 +7341,7 @@
+   },
+   "src/main.tsx": {
+     "control": "vitest",
+-    "evidence": "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
++    "evidence": "tests/quality/react-entry-adventure.dom.test.mts",
+     "owner": "frontend",
+     "role": "active_source"
+   },
+@@ -9257,6 +9306,11 @@
+     "owner": "quality",
+     "role": "active_test"
+   },
++  "tests/quality/hosted-join-code.test.mts": {
++    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
++    "owner": "quality",
++    "role": "active_test"
++  },
+   "tests/quality/hosted-library-code-interactions.mjs": {
+     "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate",
+     "owner": "test-fixtures",
+diff --git a/docs/typescript-migration/player-journeys.json b/docs/typescript-migration/player-journeys.json
+index a07acc44c..5c49834ff 100644
+--- a/docs/typescript-migration/player-journeys.json
++++ b/docs/typescript-migration/player-journeys.json
+@@ -3934,7 +3934,9 @@
+         "web/hosted-lobby-render.mjs",
+         "web/hosted-join.mjs",
+         "web/hosted-join-trial.mjs",
++        "web/hosted-join-schema.mjs",
+         "web/hosted-join-field.mjs",
++        "web/hosted-join-code.mjs",
+         "web/hosted-join-access.mjs",
+         "web/hosted-deletion.mjs",
+         "web/hosted-delete-dialog.mjs",
+diff --git a/generated/web/hosted-alerts.mjs b/generated/web/hosted-alerts.mjs
+index 7dc0e0b0a..0df3a7302 100644
+--- a/generated/web/hosted-alerts.mjs
++++ b/generated/web/hosted-alerts.mjs
+@@ -85,7 +85,7 @@ async function checkAlerts(lobby) {
+ async function claimForAlerts(lobby) {
+   const { session, join, translate } = lobby
+   const invitation = inviteCode(lobby)
+-  join.input.blur()
++  join.blurCode()
+   if (!invitation) {
+     showActionStatus(lobby, codeHint(lobby))
+     return
+@@ -161,10 +161,10 @@ function sendAlerts(
+ }
+ async function switchAlerts(lobby, device, current) {
+   const { session, translate } = lobby
+-  const { status, input } = lobby.join
++  const { status, blurCode } = lobby.join
+   const enabled = !current.enabled
+   session.pending = true
+-  input.blur()
++  blurCode()
+   lobby.render()
+   try {
+     if (enabled) {
+diff --git a/generated/web/hosted-claim.mjs b/generated/web/hosted-claim.mjs
+index 011a83a5f..bdb949919 100644
+--- a/generated/web/hosted-claim.mjs
++++ b/generated/web/hosted-claim.mjs
+@@ -65,6 +65,6 @@ export async function claimInvitation(lobby, invitation, attempt, onWait) {
+   if (!isMatchId(matchId) || !normalizeSeatCode(token))
+     throw new Error('Invalid invitation response.')
+   session.saved = seats.remember({ endpoint, matchId, token, name, players })
+-  lobby.join.input.value = ''
++  lobby.join.clearCode()
+   return true
+ }
+diff --git a/generated/web/hosted-join-code.mjs b/generated/web/hosted-join-code.mjs
+new file mode 100644
+index 000000000..d031af4a3
+--- /dev/null
++++ b/generated/web/hosted-join-code.mjs
+@@ -0,0 +1,33 @@
++import { normalizeSeatCode } from './hosted-seats.mjs'
++const INVITATION_LENGTH = 4
++const INVITATION_PATTERN = /^[A-Z]{4}$/u
++const MATCH_NUMBER_PATTERN = /^#?[a-f0-9]{6}$/iu
++export function hostedInvitationCode(value, { kind, poolAvailable }) {
++  if (kind !== 'invite' || !poolAvailable) {
++    return ''
++  }
++  const code = value.replace(/\s/gu, '').toUpperCase()
++  if (!INVITATION_PATTERN.test(code)) {
++    return ''
++  }
++  return new Set(code).size === INVITATION_LENGTH ? code : ''
++}
++export function readHostedJoinCode(value, options) {
++  const token = normalizeSeatCode(value)
++  if (token) {
++    return { kind: 'personal', token }
++  }
++  const code = hostedInvitationCode(value, options)
++  if (!code) {
++    return null
++  }
++  return { kind: 'invite', code }
++}
++export function hostedJoinCodeHintKey(value, kind) {
++  if (MATCH_NUMBER_PATTERN.test(value.trim())) {
++    return 'hostedJoin.matchNumber'
++  }
++  return kind === 'personal'
++    ? 'hostedJoin.invalidPersonalCode'
++    : 'hostedJoin.invalidInvitation'
++}
+diff --git a/generated/web/hosted-join-field.mjs b/generated/web/hosted-join-field.mjs
+index 4814407ac..82b491823 100644
+--- a/generated/web/hosted-join-field.mjs
++++ b/generated/web/hosted-join-field.mjs
+@@ -1,73 +1,68 @@
+-import { elementIn } from './hosted-match-form.mjs'
+-import { required } from './required-value.mjs'
+-import { renderMarkup } from './ui/material-components.mjs'
+-const fieldMarkup =
+-  '<label><span></span><input type="password" data-hosted-seat-code autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label><div class="hosted-match-actions"><button type="button"></button><button type="button"></button></div><p role="status"></p>'
+-const kindsMarkup =
+-  '<button type="button" data-code-kind="invite"></button><button type="button" data-code-kind="personal"></button>'
+-function createCodeKinds(translate) {
+-  const kinds = document.createElement('div')
+-  kinds.className = 'hosted-match-actions hosted-code-kinds'
+-  kinds.setAttribute('role', 'group')
+-  kinds.setAttribute('aria-label', translate('Code type', 'Type de code'))
+-  renderMarkup(kinds, kindsMarkup)
+-  const buttons = [...kinds.querySelectorAll('button')]
+-  for (const button of buttons) button.dataset.nativeClick = ''
+-  elementIn(kinds, '[data-code-kind=invite]').textContent = 'Invitation'
+-  elementIn(kinds, '[data-code-kind=personal]').textContent = translate(
+-    'My personal code',
+-    'Mon code personnel',
+-  )
+-  return { kinds, buttons }
+-}
+-export function createJoinField(translate) {
++import { createStateStore } from './engine/state-store.mjs'
++import { createUIElement } from './ui/material-components.mjs'
++import { disposeMaterialRoot, showHostedJoinForm } from './ui/mui-runtime.mjs'
++const INITIAL_STATE = { kind: 'invite', pending: false }
++export function createJoinField() {
+   const field = document.createElement('section')
+   field.id = 'hosted-join-panel'
+-  field.className = 'hosted-match-settings'
+-  renderMarkup(field, fieldMarkup)
+-  const input = elementIn(field, 'input')
+-  const [first, second] = field.querySelectorAll('button')
+-  const join = required(first, 'hosted join button')
+-  const alerts = required(second, 'hosted alerts button')
+-  join.dataset.nativeClick = alerts.dataset.nativeClick = ''
+-  join.dataset.hostedPlay = ''
+-  const status = elementIn(field, '[role=status]')
+-  const { kinds, buttons } = createCodeKinds(translate)
+-  const help = document.createElement('p')
+-  field.prepend(kinds)
+-  elementIn(field, 'label').after(help)
+-  const label = elementIn(field, 'label span')
+-  input.placeholder = translate(
+-    'Paste or enter your code',
+-    'Colle ou saisis ton code',
+-  )
+-  label.textContent = translate(
+-    'Invitation or personal code',
+-    'Code d’invitation ou code personnel',
+-  )
+-  join.textContent = translate('Join match', 'Rejoindre la partie')
+-  function describe(kind) {
+-    const invited = kind === 'invite'
+-    label.textContent = invited
+-      ? translate('Invitation code', 'Code d’invitation')
+-      : translate('Personal resume code', 'Code personnel de reprise')
+-    const type = invited ? 'text' : 'password'
+-    if (input.type !== type) input.type = type
+-    input.placeholder = invited
+-      ? 'XXXX'
+-      : translate('Paste your personal code', 'Colle ton code personnel')
+-    help.textContent = invited
+-      ? translate(
+-          'The four letters from the host give you a free seat.',
+-          'Les quatre lettres fournies par l’hôte te donnent une place libre.',
+-        )
+-      : translate(
+-          'Resume your seat on another device using the code you copied.',
+-          'Retrouve ta place depuis un autre appareil avec le code que tu as copié.',
+-        )
+-    join.textContent = invited
+-      ? translate('Join game', 'Rejoindre la partie')
+-      : translate('Resume my seat', 'Reprendre ma place')
++  const host = document.createElement('div')
++  field.append(host)
++  const alerts = createUIElement('button')
++  alerts.type = 'button'
++  alerts.dataset.nativeClick = ''
++  const status = createUIElement('p')
++  status.setAttribute('role', 'status')
++  const state = createStateStore(INITIAL_STATE)
++  let handle = null
++  let mounted = false
++  function formRef(next) {
++    handle = next
++  }
++  function mount(createServices) {
++    if (mounted || !field.isConnected) {
++      return
++    }
++    mounted = true
++    const services = createServices()
++    showHostedJoinForm(host, { ...services, state, formRef })
++  }
++  function dispose() {
++    if (!mounted) {
++      return
++    }
++    mounted = false
++    handle = null
++    function unmount() {
++      disposeMaterialRoot(host)
++    }
++    queueMicrotask(unmount)
++  }
++  function publish(next) {
++    const current = state.read()
++    const changed =
++      current.kind !== next.kind || current.pending !== next.pending
++    if (changed) {
++      state.publish(next)
++    }
++  }
++  function readCode() {
++    return handle?.readCode() ?? ''
++  }
++  function clearCode() {
++    handle?.clearCode()
++  }
++  function blurCode() {
++    handle?.blurCode()
++  }
++  return {
++    field,
++    alerts,
++    status,
++    mount,
++    dispose,
++    publish,
++    readCode,
++    clearCode,
++    blurCode,
+   }
+-  return { field, input, join, alerts, status, kinds: buttons, describe }
+ }
+diff --git a/generated/web/hosted-join-schema.mjs b/generated/web/hosted-join-schema.mjs
+new file mode 100644
+index 000000000..40f699d07
+--- /dev/null
++++ b/generated/web/hosted-join-schema.mjs
+@@ -0,0 +1,18 @@
++import { object, string } from './engine/schema.mjs'
++import {
++  hostedJoinCodeHintKey,
++  readHostedJoinCode,
++} from './hosted-join-code.mjs'
++const JOIN_FIELDS = { code: string() }
++export function createHostedJoinSchema(readOptions) {
++  const code = JOIN_FIELDS.code.check((payload) => {
++    const options = readOptions()
++    const value = payload.value
++    if (readHostedJoinCode(value, options) !== null) {
++      return
++    }
++    const message = hostedJoinCodeHintKey(value, options.kind)
++    payload.issues.push({ code: 'custom', input: value, message })
++  })
++  return object({ code })
++}
+diff --git a/generated/web/hosted-join.mjs b/generated/web/hosted-join.mjs
+index 229bd2d44..67eb6557f 100644
+--- a/generated/web/hosted-join.mjs
++++ b/generated/web/hosted-join.mjs
+@@ -5,6 +5,7 @@ import {
+   readEngineState,
+ } from './hosted-connection.mjs'
+ import { acceptAccess, isStarting, readAccess } from './hosted-join-access.mjs'
++import { readHostedJoinCode } from './hosted-join-code.mjs'
+ import {
+   createTrial,
+   finishTrial,
+@@ -13,9 +14,7 @@ import {
+ } from './hosted-join-trial.mjs'
+ import {
+   codeHint,
+-  inviteCode,
+   restartBackground,
+-  seatCode,
+   showActionStatus,
+ } from './hosted-lobby.mjs'
+ import { removeScenarioControls } from './hosted-scenario-controls.mjs'
+@@ -92,7 +91,7 @@ function enterMatch(lobby, trial, seat) {
+   try {
+     history.replaceState(history.state, '', gameURL)
+   } catch {}
+-  lobby.join.input.value = ''
++  lobby.join.clearCode()
+   lobby.onJoining()
+ }
+ function explainFailure({ join, layout, translate }, { opening }) {
+@@ -201,17 +200,23 @@ async function runTrial(lobby, trial) {
+     finishTrial(lobby, trial)
+   }
+ }
+-export async function joinMatch(lobby, { scenario, remembered } = {}) {
+-  const { session, join, translate } = lobby
+-  const token = remembered
+-    ? normalizeSeatCode(remembered.token)
+-    : seatCode(lobby)
+-  const invitation = remembered ? '' : inviteCode(lobby)
++export async function joinMatch(lobby, { scenario, remembered, code } = {}) {
++  const { session, join, translate, endpoints } = lobby
++  const value = code ?? join.readCode()
++  const enteredCode = remembered
++    ? null
++    : readHostedJoinCode(value, {
++        kind: session.codeKind,
++        poolAvailable: Boolean(endpoints.poolEndpoint),
++      })
++  const typedToken = enteredCode?.kind === 'personal' ? enteredCode.token : ''
++  const token = remembered ? normalizeSeatCode(remembered.token) : typedToken
++  const invitation = enteredCode?.kind === 'invite' ? enteredCode.code : ''
+   const runtime = window.Module
+   if (session.pending || (scenario && session.scenario?.start.disabled)) return
+   if (!token && !invitation) {
+-    join.input.blur()
+-    showActionStatus(lobby, codeHint(lobby))
++    join.blurCode()
++    showActionStatus(lobby, codeHint(lobby, value))
+     return
+   }
+   if (!canJoinHostedMatch(runtime)) {
+@@ -224,7 +229,7 @@ export async function joinMatch(lobby, { scenario, remembered } = {}) {
+     )
+     return
+   }
+-  join.input.blur()
++  join.blurCode()
+   session.pending = true
+   restartBackground(lobby)
+   join.status.textContent = ''
+diff --git a/generated/web/hosted-lobby-actions.mjs b/generated/web/hosted-lobby-actions.mjs
+index 4b3fbc62f..7861771ac 100644
+--- a/generated/web/hosted-lobby-actions.mjs
++++ b/generated/web/hosted-lobby-actions.mjs
+@@ -1,27 +1,25 @@
+ import { toggleAlerts, refreshAlerts } from './hosted-alerts.mjs'
+ import { askDeletion, deleteSelected } from './hosted-deletion.mjs'
+ import { joinMatch } from './hosted-join.mjs'
+-import { seatCode } from './hosted-lobby.mjs'
++import { normalizeSeatCode } from './hosted-seats.mjs'
+ import { removeScenarioControls } from './hosted-scenario-controls.mjs'
+-export function changeCode(lobby) {
++export function changeCode(lobby, value) {
+   removeScenarioControls(lobby)
+   lobby.join.status.textContent = ''
+-  if (seatCode(lobby)) lobby.session.codeKind = 'personal'
++  if (normalizeSeatCode(value)) {
++    lobby.session.codeKind = 'personal'
++  }
+   lobby.render()
+ }
+ function chooseContent(lobby, { dataset }) {
+   const { session, join, seats } = lobby
+-  const { savedId, codeKind } = dataset
+-  if (savedId !== undefined) {
+-    session.saved = seats.list().find(({ matchId }) => matchId === savedId)
+-    join.input.value = ''
+-    if (session.saved) lobby.showMode('saved')
+-    return true
++  const { savedId } = dataset
++  if (savedId === undefined) {
++    return false
+   }
+-  if (!codeKind) return false
+-  session.codeKind = codeKind === 'invite' ? 'invite' : 'personal'
+-  join.input.value = ''
+-  changeCode(lobby)
++  session.saved = seats.list().find(({ matchId }) => matchId === savedId)
++  join.clearCode()
++  if (session.saved) lobby.showMode('saved')
+   return true
+ }
+ function forgetSaved(lobby) {
+@@ -54,7 +52,6 @@ function createCommands(lobby, device) {
+     ],
+     [actions.personalCode.button, () => void actions.personalCode.copy()],
+     [actions.forget, () => forgetSaved(lobby)],
+-    [join.join, () => void joinMatch(lobby)],
+     [join.alerts, () => toggleAlerts(lobby, device)],
+   ])
+ }
+@@ -67,7 +64,7 @@ export function createActivation(lobby, device, create) {
+       return true
+     }
+     if (button === modes.joinMode) {
+-      join.input.value = ''
++      join.clearCode()
+       lobby.showMode('join')
+       return true
+     }
+diff --git a/generated/web/hosted-lobby-render.mjs b/generated/web/hosted-lobby-render.mjs
+index 6ad3d036d..960117364 100644
+--- a/generated/web/hosted-lobby-render.mjs
++++ b/generated/web/hosted-lobby-render.mjs
+@@ -131,22 +131,10 @@ function renderControls(lobby) {
+       !(valid || scenario.remembered) || !scenario.select.value || pending
+     scenario.select.disabled = pending
+   }
+-  for (const control of [
+-    join.join,
+-    join.input,
+-    modes.joinMode,
+-    modes.libraryMode,
+-  ])
+-    control.disabled = pending
++  modes.joinMode.disabled = pending
++  modes.libraryMode.disabled = pending
+   if (modes.creation) modes.creation.button.disabled = pending
+-  for (const button of join.kinds) {
+-    button.disabled = pending
+-    button.setAttribute(
+-      'aria-pressed',
+-      String(button.dataset.codeKind === codeKind),
+-    )
+-  }
+-  join.describe(codeKind)
++  join.publish({ kind: codeKind, pending })
+ }
+ export function renderLobby(lobby) {
+   if (lobby.session.disposed || !lobby.layout.isConnected) return
+diff --git a/generated/web/hosted-lobby-views.mjs b/generated/web/hosted-lobby-views.mjs
+index 0a270a103..6269ba9d3 100644
+--- a/generated/web/hosted-lobby-views.mjs
++++ b/generated/web/hosted-lobby-views.mjs
+@@ -1,6 +1,9 @@
+ import { refreshAlerts } from './hosted-alerts.mjs'
+ import { createDeleteDialog } from './hosted-delete-dialog.mjs'
+ import { createJoinField } from './hosted-join-field.mjs'
++import { createHostedJoinSchema } from './hosted-join-schema.mjs'
++import { joinMatch } from './hosted-join.mjs'
++import { changeCode } from './hosted-lobby-actions.mjs'
+ import { renderLobby } from './hosted-lobby-render.mjs'
+ import { createLibrary, createModes } from './hosted-mode-buttons.mjs'
+ import { updateOccupancy } from './hosted-presence.mjs'
+@@ -38,6 +41,27 @@ function showPanel(lobby, view) {
+   const shown = view ? [panels[view]] : [modes.modes, intro]
+   join.status.before(...shown.filter((panel) => panel !== undefined))
+ }
++function createJoinServices(lobby) {
++  const { endpoints, french, session } = lobby
++  const poolAvailable = Boolean(endpoints.poolEndpoint)
++  function readOptions() {
++    const kind = session.codeKind
++    return { kind, poolAvailable }
++  }
++  function connect({ code }) {
++    return joinMatch(lobby, { code })
++  }
++  function updateCode(value) {
++    changeCode(lobby, value)
++  }
++  function chooseKind(kind) {
++    session.codeKind = kind
++    changeCode(lobby, '')
++  }
++  const language = french ? 'fr' : 'en'
++  const schema = createHostedJoinSchema(readOptions)
++  return { language, schema, connect, changeCode: updateCode, chooseKind }
++}
+ function openView(lobby, view) {
+   const { session, modes, join, library } = lobby
+   removeScenarioControls(lobby)
+@@ -52,6 +76,12 @@ function openView(lobby, view) {
+   modes.joinMode.setAttribute('aria-expanded', String(view === 'join'))
+   modes.libraryMode.setAttribute('aria-expanded', String(view === 'saved-list'))
+   lobby.render()
++  if (view === 'join' && !session.disposed) {
++    function createServices() {
++      return createJoinServices(lobby)
++    }
++    join.mount(createServices)
++  }
+   if (view === 'saved-list') library.heading.focus({ preventScroll: true })
+   if (view === 'saved') void refreshAlerts(lobby)
+   void updateOccupancy(lobby)
+@@ -63,7 +93,7 @@ export function createLobby(options) {
+   layout.className = 'hosted-match-settings'
+   const modes = createModes(translate, Boolean(endpoints.poolEndpoint))
+   const library = createLibrary(translate, modes.libraryTitle)
+-  const join = createJoinField(translate)
++  const join = createJoinField()
+   const actions = createSavedActions(join.alerts, french, translate)
+   const deletion = createDeleteDialog(translate)
+   const intro = document.createElement('p')
+diff --git a/generated/web/hosted-lobby.mjs b/generated/web/hosted-lobby.mjs
+index 7699034a4..0ceda9e55 100644
+--- a/generated/web/hosted-lobby.mjs
++++ b/generated/web/hosted-lobby.mjs
+@@ -1,19 +1,20 @@
++import {
++  hostedInvitationCode,
++  hostedJoinCodeHintKey,
++} from './hosted-join-code.mjs'
+ import { normalizeSeatCode } from './hosted-seats.mjs'
+-const invitationPattern = /^[A-Z]{4}$/
+-const matchNumberPattern = /^#?[a-f0-9]{6}$/i
+ const statusViews = new Set(['saved', 'join', 'saved-list'])
+-export const seatCode = ({ join }) => normalizeSeatCode(join.input.value)
++export function seatCode({ join }) {
++  return normalizeSeatCode(join.readCode())
++}
+ export function inviteCode({ join, session, endpoints }) {
+-  const code = join.input.value.replace(/\s/g, '').toUpperCase()
+-  const usable =
+-    session.codeKind === 'invite' &&
+-    endpoints.poolEndpoint &&
+-    invitationPattern.test(code) &&
+-    new Set(code).size === 4
+-  return usable ? code : ''
++  return hostedInvitationCode(join.readCode(), {
++    kind: session.codeKind,
++    poolAvailable: Boolean(endpoints.poolEndpoint),
++  })
+ }
+ export function alertSeat(lobby) {
+-  if (lobby.join.input.value.trim()) return { token: seatCode(lobby) }
++  if (lobby.join.readCode().trim()) return { token: seatCode(lobby) }
+   const { saved } = lobby.session
+   return {
+     token: normalizeSeatCode(saved?.token ?? ''),
+@@ -31,13 +32,18 @@ export function showActionStatus({ join, session }, message) {
+   if (status.isConnected && statusViews.has(session.view))
+     status.scrollIntoView({ block: 'nearest' })
+ }
+-export function codeHint({ join, session, translate }) {
+-  if (matchNumberPattern.test(join.input.value.trim()))
++export function codeHint(
++  { join, session, translate },
++  value = join.readCode(),
++) {
++  const message = hostedJoinCodeHintKey(value, session.codeKind)
++  if (message === 'hostedJoin.matchNumber') {
+     return translate(
+       'This is the match number. Ask the host for the invitation code.',
+       'Ceci est le numéro de la partie. Demande à l’hôte son code d’invitation.',
+     )
+-  return session.codeKind === 'personal'
++  }
++  return message === 'hostedJoin.invalidPersonalCode'
+     ? translate(
+         'Paste your personal code to resume your seat.',
+         'Colle ton code personnel pour retrouver ta place.',
+diff --git a/generated/web/hosted-turn-notifications.mjs b/generated/web/hosted-turn-notifications.mjs
+index ccc38fe7c..c521ca4bf 100644
+--- a/generated/web/hosted-turn-notifications.mjs
++++ b/generated/web/hosted-turn-notifications.mjs
+@@ -1,7 +1,7 @@
+ import { decodeKey, refreshAlerts, watchDevice } from './hosted-alerts.mjs'
+ import { removeLoadingNotice } from './hosted-join-trial.mjs'
+ import { joinMatch } from './hosted-join.mjs'
+-import { changeCode, createActivation } from './hosted-lobby-actions.mjs'
++import { createActivation } from './hosted-lobby-actions.mjs'
+ import { createLobby } from './hosted-lobby-views.mjs'
+ import { mountHostedMatchCreation } from './hosted-match-create.mjs'
+ import { updateOccupancy } from './hosted-presence.mjs'
+@@ -34,7 +34,7 @@ function mountCreation(lobby) {
+   )
+ }
+ function listen(lobby) {
+-  const { session, join, actions, deletion } = lobby
++  const { session, actions, deletion } = lobby
+   deletion.dialog.addEventListener('cancel', (event) => {
+     if (session.pending) event.preventDefault()
+   })
+@@ -42,8 +42,6 @@ function listen(lobby) {
+     if (actions.remove.isConnected)
+       actions.remove.focus({ preventScroll: true })
+   })
+-  for (const type of ['input', 'change'])
+-    join.input.addEventListener(type, () => changeCode(lobby))
+ }
+ function goBack({ session, showMode }) {
+   if (!session.view) return false
+@@ -77,6 +75,7 @@ export function mountHostedTurnNotifications(
+     activate: createActivation(lobby, device, create),
+     dispose() {
+       session.disposed = true
++      lobby.join.dispose()
+       removeLoadingNotice(lobby)
+       session.presenceWait?.cancel()
+       session.background.abort()
+diff --git a/package.json b/package.json
+index 4fa5286d0..94b3fba3a 100644
+--- a/package.json
++++ b/package.json
+@@ -20,13 +20,16 @@
+   "dependencies": {
+     "@emotion/react": "11.14.0",
+     "@emotion/styled": "11.14.1",
++    "@hookform/resolvers": "7.0.26",
+     "@mui/material": "9.5.0",
+     "@mui/x-charts": "9.18.1",
+     "react": "19.3.1",
+     "react-dom": "19.3.1",
++    "react-hook-form": "7.94.0",
+     "zod": "4.6.7"
+   },
+   "devDependencies": {
++    "@standard-schema/spec": "1.1.0",
+     "esbuild": "0.28.2",
+     "playwright-core": "1.65.2"
+   },
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index eeb72482a..baae73f38 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -115,6 +115,9 @@ importers:
+       '@emotion/styled':
+         specifier: 11.14.1
+         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
++      '@hookform/resolvers':
++        specifier: 7.0.26
++        version: 7.0.26(@standard-schema/spec@1.1.0)(react-hook-form@7.94.0(@types/react@19.3.0)(react@19.3.1))(zod@4.6.7)
+       '@mui/material':
+         specifier: 9.5.0
+         version: 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+@@ -127,10 +130,16 @@ importers:
+       react-dom:
+         specifier: 19.3.1
+         version: 19.3.1(react@19.3.1)
++      react-hook-form:
++        specifier: 7.94.0
++        version: 7.94.0(@types/react@19.3.0)(react@19.3.1)
+       zod:
+         specifier: 4.6.7
+         version: 4.6.7
+     devDependencies:
++      '@standard-schema/spec':
++        specifier: 1.1.0
++        version: 1.1.0
+       esbuild:
+         specifier: 0.28.2
+         version: 0.28.2
+@@ -408,6 +417,81 @@ packages:
+   '@floating-ui/utils@0.2.12':
+     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+ 
++  '@hookform/resolvers@7.0.26':
++    resolution: {integrity: sha512-vPU1hFNXVy3/5BVYpfSy2qyk0bbH+riBT5aDUcFBkaHpvcwjoLYkX+CGBgPEni4v1j1ARVBvquXRxHZd1twlFw==}
++    peerDependencies:
++      '@standard-schema/spec': ^1.0.0
++      '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
++      ajv: ^8.12.0
++      ajv-errors: ^3.0.0
++      ajv-formats: ^2.1.1 || ^3.0.0
++      arktype: ^2.0.0 || ^3.0.0
++      ata-validator: ^1.23.0
++      class-transformer: '>=0.4.0'
++      class-validator: '>=0.12.0'
++      computed-types: ^1.0.0
++      effect: ^4.0.0
++      fluentvalidation-ts: ^3.0.0 || ^4.0.0 || ^5.0.0
++      fp-ts: ^2.7.0
++      io-ts: ^2.0.0
++      joi: ^17.0.0 || ^18.0.0
++      nope-validator: '>=0.12.0'
++      react-hook-form: ^7.55.0
++      superstruct: '>=0.12.0'
++      typanion: ^3.3.2
++      typebox: ^1.0.0
++      valibot: '>=0.31.0 || ^1.0.0-beta.4 || ^1.0.0-rc'
++      vest: '>=6.0.0'
++      yup: ^1.0.0
++      zod: ^3.25.0 || ^4.0.0
++    peerDependenciesMeta:
++      '@standard-schema/spec':
++        optional: true
++      '@vinejs/vine':
++        optional: true
++      ajv:
++        optional: true
++      ajv-errors:
++        optional: true
++      ajv-formats:
++        optional: true
++      arktype:
++        optional: true
++      ata-validator:
++        optional: true
++      class-transformer:
++        optional: true
++      class-validator:
++        optional: true
++      computed-types:
++        optional: true
++      effect:
++        optional: true
++      fluentvalidation-ts:
++        optional: true
++      fp-ts:
++        optional: true
++      io-ts:
++        optional: true
++      joi:
++        optional: true
++      nope-validator:
++        optional: true
++      superstruct:
++        optional: true
++      typanion:
++        optional: true
++      typebox:
++        optional: true
++      valibot:
++        optional: true
++      vest:
++        optional: true
++      yup:
++        optional: true
++      zod:
++        optional: true
++
+   '@jridgewell/gen-mapping@0.3.13':
+     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
+ 
+@@ -534,6 +618,12 @@ packages:
+   '@popperjs/core@2.11.8':
+     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
+ 
++  '@standard-schema/spec@1.1.0':
++    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
++
++  '@standard-schema/utils@0.3.0':
++    resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
++
+   '@types/d3-array@3.2.2':
+     resolution: {integrity: sha512-hOLWVbm7uRza0BYXpIIW5pxfrKe0W+D5lrFiAEYR+pb6w3N2SwSMaJbXdUfSEv+dT4MfHBLtn5js0LAWaO6otw==}
+ 
+@@ -768,6 +858,16 @@ packages:
+     peerDependencies:
+       react: ^19.3.1
+ 
++  react-hook-form@7.94.0:
++    resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
++    engines: {node: '>=18.0.0'}
++    peerDependencies:
++      '@types/react': '*'
++      react: ^16.8.0 || ^17 || ^18 || ^19
++    peerDependenciesMeta:
++      '@types/react':
++        optional: true
++
+   react-is@16.13.1:
+     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
+ 
+@@ -1054,6 +1154,14 @@ snapshots:
+ 
+   '@floating-ui/utils@0.2.12': {}
+ 
++  '@hookform/resolvers@7.0.26(@standard-schema/spec@1.1.0)(react-hook-form@7.94.0(@types/react@19.3.0)(react@19.3.1))(zod@4.6.7)':
++    dependencies:
++      '@standard-schema/utils': 0.3.0
++      react-hook-form: 7.94.0(@types/react@19.3.0)(react@19.3.1)
++    optionalDependencies:
++      '@standard-schema/spec': 1.1.0
++      zod: 4.6.7
++
+   '@jridgewell/gen-mapping@0.3.13':
+     dependencies:
+       '@jridgewell/sourcemap-codec': 1.6.0
+@@ -1218,6 +1326,10 @@ snapshots:
+ 
+   '@popperjs/core@2.11.8': {}
+ 
++  '@standard-schema/spec@1.1.0': {}
++
++  '@standard-schema/utils@0.3.0': {}
++
+   '@types/d3-array@3.2.2': {}
+ 
+   '@types/d3-color@3.1.3': {}
+@@ -1445,6 +1557,12 @@ snapshots:
+       react: 19.3.1
+       scheduler: 0.28.0
+ 
++  react-hook-form@7.94.0(@types/react@19.3.0)(react@19.3.1):
++    dependencies:
++      react: 19.3.1
++    optionalDependencies:
++      '@types/react': 19.3.0
++
+   react-is@16.13.1: {}
+ 
+   react-is@19.3.1: {}
+diff --git a/src/browser/hosted-alerts.mts b/src/browser/hosted-alerts.mts
+index 38b8cca68..d27e52f51 100644
+--- a/src/browser/hosted-alerts.mts
++++ b/src/browser/hosted-alerts.mts
+@@ -113,7 +113,7 @@ async function checkAlerts(lobby: HostedLobby) {
+ async function claimForAlerts(lobby: HostedLobby) {
+   const { session, join, translate } = lobby
+   const invitation = inviteCode(lobby)
+-  join.input.blur()
++  join.blurCode()
+   if (!invitation) {
+     showActionStatus(lobby, codeHint(lobby))
+ 
+@@ -209,10 +209,10 @@ async function switchAlerts(
+   current: AlertsState,
+ ) {
+   const { session, translate } = lobby
+-  const { status, input } = lobby.join
++  const { status, blurCode } = lobby.join
+   const enabled = !current.enabled
+   session.pending = true
+-  input.blur()
++  blurCode()
+   lobby.render()
+   try {
+     if (enabled) {
+diff --git a/src/browser/hosted-claim.mts b/src/browser/hosted-claim.mts
+index 10fd5ecb8..fa3b6181b 100644
+--- a/src/browser/hosted-claim.mts
++++ b/src/browser/hosted-claim.mts
+@@ -95,7 +95,7 @@ export async function claimInvitation(
+     throw new Error('Invalid invitation response.')
+ 
+   session.saved = seats.remember({ endpoint, matchId, token, name, players })
+-  lobby.join.input.value = ''
++  lobby.join.clearCode()
+ 
+   return true
+ }
+diff --git a/src/browser/hosted-join-code.mts b/src/browser/hosted-join-code.mts
+new file mode 100644
+index 000000000..c36bb9732
+--- /dev/null
++++ b/src/browser/hosted-join-code.mts
+@@ -0,0 +1,60 @@
++import { normalizeSeatCode } from './hosted-seats.mjs'
++import type { CodeKind } from './hosted-join-form.types.mjs'
++import type {
++  HostedJoinCode,
++  HostedJoinCodeOptions,
++  HostedJoinHintKey,
++} from './hosted-join-code.types.mjs'
++
++const INVITATION_LENGTH = 4
++const INVITATION_PATTERN = /^[A-Z]{4}$/u
++const MATCH_NUMBER_PATTERN = /^#?[a-f0-9]{6}$/iu
++
++export function hostedInvitationCode(
++  value: string,
++  { kind, poolAvailable }: HostedJoinCodeOptions,
++): string {
++  if (kind !== 'invite' || !poolAvailable) {
++    return ''
++  }
++
++  const code = value.replace(/\s/gu, '').toUpperCase()
++
++  if (!INVITATION_PATTERN.test(code)) {
++    return ''
++  }
++
++  return new Set(code).size === INVITATION_LENGTH ? code : ''
++}
++
++export function readHostedJoinCode(
++  value: string,
++  options: HostedJoinCodeOptions,
++): HostedJoinCode | null {
++  const token = normalizeSeatCode(value)
++
++  if (token) {
++    return { kind: 'personal', token }
++  }
++
++  const code = hostedInvitationCode(value, options)
++
++  if (!code) {
++    return null
++  }
++
++  return { kind: 'invite', code }
++}
++
++export function hostedJoinCodeHintKey(
++  value: string,
++  kind: CodeKind,
++): HostedJoinHintKey {
++  if (MATCH_NUMBER_PATTERN.test(value.trim())) {
++    return 'hostedJoin.matchNumber'
++  }
++
++  return kind === 'personal'
++    ? 'hostedJoin.invalidPersonalCode'
++    : 'hostedJoin.invalidInvitation'
++}
+diff --git a/src/browser/hosted-join-code.types.mts b/src/browser/hosted-join-code.types.mts
+new file mode 100644
+index 000000000..326dfee3c
+--- /dev/null
++++ b/src/browser/hosted-join-code.types.mts
+@@ -0,0 +1,15 @@
++import type { CodeKind } from './hosted-join-form.types.mjs'
++
++export interface HostedJoinCodeOptions {
++  readonly kind: CodeKind
++  readonly poolAvailable: boolean
++}
++
++export type HostedJoinCode =
++  | { readonly kind: 'invite'; readonly code: string }
++  | { readonly kind: 'personal'; readonly token: string }
++
++export type HostedJoinHintKey =
++  | 'hostedJoin.matchNumber'
++  | 'hostedJoin.invalidInvitation'
++  | 'hostedJoin.invalidPersonalCode'
+diff --git a/src/browser/hosted-join-field.mts b/src/browser/hosted-join-field.mts
+index 59df2076c..7e382cd04 100644
+--- a/src/browser/hosted-join-field.mts
++++ b/src/browser/hosted-join-field.mts
+@@ -1,86 +1,93 @@
+-import type { HostTranslate } from './hosted-match-answer.mjs'
+-import { elementIn } from './hosted-match-form.mjs'
+-import { required } from './required-value.mjs'
+-import { renderMarkup } from './ui/material-components.mjs'
+-
+-export type CodeKind = 'invite' | 'personal'
+-
+-const fieldMarkup =
+-  '<label><span></span><input type="password" data-hosted-seat-code autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label><div class="hosted-match-actions"><button type="button"></button><button type="button"></button></div><p role="status"></p>'
+-const kindsMarkup =
+-  '<button type="button" data-code-kind="invite"></button><button type="button" data-code-kind="personal"></button>'
+-
+-function createCodeKinds(translate: HostTranslate) {
+-  const kinds = document.createElement('div')
+-  kinds.className = 'hosted-match-actions hosted-code-kinds'
+-  kinds.setAttribute('role', 'group')
+-  kinds.setAttribute('aria-label', translate('Code type', 'Type de code'))
+-  renderMarkup(kinds, kindsMarkup)
+-  const buttons = [...kinds.querySelectorAll('button')]
+-  for (const button of buttons) button.dataset.nativeClick = ''
+-
+-  elementIn(kinds, '[data-code-kind=invite]').textContent = 'Invitation'
+-  elementIn(kinds, '[data-code-kind=personal]').textContent = translate(
+-    'My personal code',
+-    'Mon code personnel',
+-  )
+-
+-  return { kinds, buttons }
+-}
++import { createStateStore } from './engine/state-store.mjs'
++import { createUIElement } from './ui/material-components.mjs'
++import { disposeMaterialRoot, showHostedJoinForm } from './ui/mui-runtime.mjs'
++import type {
++  HostedJoinFormHandle,
++  HostedJoinFormServices,
++  HostedJoinFormState,
++  JoinField,
++} from './hosted-join-form.types.mjs'
++
++const INITIAL_STATE: HostedJoinFormState = { kind: 'invite', pending: false }
+ 
+-export function createJoinField(translate: HostTranslate) {
++export function createJoinField(): JoinField {
+   const field = document.createElement('section')
+   field.id = 'hosted-join-panel'
+-  field.className = 'hosted-match-settings'
+-  renderMarkup(field, fieldMarkup)
+-  const input = elementIn<HTMLInputElement>(field, 'input')
+-  const [first, second] = field.querySelectorAll('button')
+-  const join = required(first, 'hosted join button')
+-  const alerts = required(second, 'hosted alerts button')
+-  join.dataset.nativeClick = alerts.dataset.nativeClick = ''
+-  join.dataset.hostedPlay = ''
+-  const status = elementIn(field, '[role=status]')
+-  const { kinds, buttons } = createCodeKinds(translate)
+-  const help = document.createElement('p')
+-  field.prepend(kinds)
+-  elementIn(field, 'label').after(help)
+-  const label = elementIn(field, 'label span')
+-  input.placeholder = translate(
+-    'Paste or enter your code',
+-    'Colle ou saisis ton code',
+-  )
+-  label.textContent = translate(
+-    'Invitation or personal code',
+-    'Code d’invitation ou code personnel',
+-  )
+-  join.textContent = translate('Join match', 'Rejoindre la partie')
+-
+-  function describe(kind: CodeKind) {
+-    const invited = kind === 'invite'
+-    label.textContent = invited
+-      ? translate('Invitation code', 'Code d’invitation')
+-      : translate('Personal resume code', 'Code personnel de reprise')
+-    const type = invited ? 'text' : 'password'
+-    if (input.type !== type) input.type = type
+-
+-    input.placeholder = invited
+-      ? 'XXXX'
+-      : translate('Paste your personal code', 'Colle ton code personnel')
+-    help.textContent = invited
+-      ? translate(
+-          'The four letters from the host give you a free seat.',
+-          'Les quatre lettres fournies par l’hôte te donnent une place libre.',
+-        )
+-      : translate(
+-          'Resume your seat on another device using the code you copied.',
+-          'Retrouve ta place depuis un autre appareil avec le code que tu as copié.',
+-        )
+-    join.textContent = invited
+-      ? translate('Join game', 'Rejoindre la partie')
+-      : translate('Resume my seat', 'Reprendre ma place')
++  const host = document.createElement('div')
++  field.append(host)
++
++  const alerts = createUIElement('button')
++  alerts.type = 'button'
++  alerts.dataset.nativeClick = ''
++  const status = createUIElement('p')
++  status.setAttribute('role', 'status')
++
++  const state = createStateStore(INITIAL_STATE)
++  let handle: HostedJoinFormHandle | null = null
++  let mounted = false
++
++  function formRef(next: HostedJoinFormHandle | null): void {
++    handle = next
+   }
+ 
+-  return { field, input, join, alerts, status, kinds: buttons, describe }
+-}
++  function mount(
++    createServices: () => Omit<HostedJoinFormServices, 'state' | 'formRef'>,
++  ): void {
++    if (mounted || !field.isConnected) {
++      return
++    }
++
++    mounted = true
++    const services = createServices()
++    showHostedJoinForm(host, { ...services, state, formRef })
++  }
++
++  function dispose(): void {
++    if (!mounted) {
++      return
++    }
++
++    mounted = false
++    handle = null
++
++    function unmount(): void {
++      disposeMaterialRoot(host)
++    }
++
++    queueMicrotask(unmount)
++  }
++
++  function publish(next: HostedJoinFormState): void {
++    const current = state.read()
++    const changed =
++      current.kind !== next.kind || current.pending !== next.pending
++
++    if (changed) {
++      state.publish(next)
++    }
++  }
++
++  function readCode(): string {
++    return handle?.readCode() ?? ''
++  }
+ 
+-export type JoinField = ReturnType<typeof createJoinField>
++  function clearCode(): void {
++    handle?.clearCode()
++  }
++
++  function blurCode(): void {
++    handle?.blurCode()
++  }
++
++  return {
++    field,
++    alerts,
++    status,
++    mount,
++    dispose,
++    publish,
++    readCode,
++    clearCode,
++    blurCode,
++  }
++}
+diff --git a/src/browser/hosted-join-form.types.mts b/src/browser/hosted-join-form.types.mts
+new file mode 100644
+index 000000000..b985ad745
+--- /dev/null
++++ b/src/browser/hosted-join-form.types.mts
+@@ -0,0 +1,40 @@
++import type { StateSource } from './engine/state-store.types.mjs'
++import type { Language } from './locale-state.mjs'
++import type {
++  HostedJoinFormValues,
++  HostedJoinSchema,
++} from './hosted-join-schema.types.mjs'
++
++export type CodeKind = 'invite' | 'personal'
++
++export interface HostedJoinFormState {
++  readonly kind: CodeKind
++  readonly pending: boolean
++}
++
++export interface HostedJoinFormHandle {
++  readonly readCode: () => string
++  readonly clearCode: () => void
++  readonly blurCode: () => void
++}
++
++export interface HostedJoinFormServices {
++  readonly language: Language
++  readonly schema: HostedJoinSchema
++  readonly state: StateSource<HostedJoinFormState>
++  readonly connect: (values: HostedJoinFormValues) => Promise<void>
++  readonly changeCode: (value: string) => void
++  readonly chooseKind: (kind: CodeKind) => void
++  readonly formRef: (handle: HostedJoinFormHandle | null) => void
++}
++
++export interface JoinField extends HostedJoinFormHandle {
++  readonly field: HTMLElement
++  readonly alerts: HTMLButtonElement
++  readonly status: HTMLElement
++  readonly mount: (
++    createServices: () => Omit<HostedJoinFormServices, 'state' | 'formRef'>,
++  ) => void
++  readonly dispose: () => void
++  readonly publish: (state: HostedJoinFormState) => void
++}
+diff --git a/src/browser/hosted-join-schema.mts b/src/browser/hosted-join-schema.mts
+new file mode 100644
+index 000000000..5da613855
+--- /dev/null
++++ b/src/browser/hosted-join-schema.mts
+@@ -0,0 +1,26 @@
++import { object, string } from './engine/schema.mjs'
++import {
++  hostedJoinCodeHintKey,
++  readHostedJoinCode,
++} from './hosted-join-code.mjs'
++import type { HostedJoinCodeOptions } from './hosted-join-code.types.mjs'
++
++const JOIN_FIELDS = { code: string() }
++
++export function createHostedJoinSchema(
++  readOptions: () => HostedJoinCodeOptions,
++): ReturnType<typeof object<typeof JOIN_FIELDS>> {
++  const code = JOIN_FIELDS.code.check((payload): void => {
++    const options = readOptions()
++    const value = payload.value
++
++    if (readHostedJoinCode(value, options) !== null) {
++      return
++    }
++
++    const message = hostedJoinCodeHintKey(value, options.kind)
++    payload.issues.push({ code: 'custom', input: value, message })
++  })
++
++  return object({ code })
++}
+diff --git a/src/browser/hosted-join-schema.types.mts b/src/browser/hosted-join-schema.types.mts
+new file mode 100644
+index 000000000..215156dd0
+--- /dev/null
++++ b/src/browser/hosted-join-schema.types.mts
+@@ -0,0 +1,5 @@
++import type { infer as Infer } from './engine/schema.mjs'
++import type { createHostedJoinSchema } from './hosted-join-schema.mjs'
++
++export type HostedJoinSchema = ReturnType<typeof createHostedJoinSchema>
++export type HostedJoinFormValues = Infer<HostedJoinSchema>
+diff --git a/src/browser/hosted-join-trial.mts b/src/browser/hosted-join-trial.mts
+index dd4efaaf8..a65381bba 100644
+--- a/src/browser/hosted-join-trial.mts
++++ b/src/browser/hosted-join-trial.mts
+@@ -3,6 +3,7 @@ import type { HostedLobby } from './hosted-lobby.mjs'
+ import { isPoolToken, type SavedSeat } from './hosted-seats.mjs'
+ 
+ export interface JoinOptions {
++  readonly code?: string
+   readonly scenario?: string
+   readonly remembered?: SavedSeat | undefined
+ }
+diff --git a/src/browser/hosted-join.mts b/src/browser/hosted-join.mts
+index 0899ce601..4ce21a54d 100644
+--- a/src/browser/hosted-join.mts
++++ b/src/browser/hosted-join.mts
+@@ -5,6 +5,7 @@ import {
+   readEngineState,
+ } from './hosted-connection.mjs'
+ import { acceptAccess, isStarting, readAccess } from './hosted-join-access.mjs'
++import { readHostedJoinCode } from './hosted-join-code.mjs'
+ import {
+   createTrial,
+   finishTrial,
+@@ -15,9 +16,7 @@ import {
+ } from './hosted-join-trial.mjs'
+ import {
+   codeHint,
+-  inviteCode,
+   restartBackground,
+-  seatCode,
+   showActionStatus,
+   type HostedLobby,
+ } from './hosted-lobby.mjs'
+@@ -112,7 +111,7 @@ function enterMatch(lobby: HostedLobby, trial: JoinTrial, seat: ClaimedSeat) {
+     history.replaceState(history.state, '', gameURL)
+   } catch {}
+ 
+-  lobby.join.input.value = ''
++  lobby.join.clearCode()
+   lobby.onJoining()
+ }
+ 
+@@ -256,19 +255,25 @@ async function runTrial(lobby: HostedLobby, trial: JoinTrial) {
+ 
+ export async function joinMatch(
+   lobby: HostedLobby,
+-  { scenario, remembered }: JoinOptions = {},
+-) {
+-  const { session, join, translate } = lobby
+-  const token = remembered
+-    ? normalizeSeatCode(remembered.token)
+-    : seatCode(lobby)
+-  const invitation = remembered ? '' : inviteCode(lobby)
++  { scenario, remembered, code }: JoinOptions = {},
++): Promise<void> {
++  const { session, join, translate, endpoints } = lobby
++  const value = code ?? join.readCode()
++  const enteredCode = remembered
++    ? null
++    : readHostedJoinCode(value, {
++        kind: session.codeKind,
++        poolAvailable: Boolean(endpoints.poolEndpoint),
++      })
++  const typedToken = enteredCode?.kind === 'personal' ? enteredCode.token : ''
++  const token = remembered ? normalizeSeatCode(remembered.token) : typedToken
++  const invitation = enteredCode?.kind === 'invite' ? enteredCode.code : ''
+   const runtime = window.Module
+   if (session.pending || (scenario && session.scenario?.start.disabled)) return
+ 
+   if (!token && !invitation) {
+-    join.input.blur()
+-    showActionStatus(lobby, codeHint(lobby))
++    join.blurCode()
++    showActionStatus(lobby, codeHint(lobby, value))
+ 
+     return
+   }
+@@ -285,7 +290,7 @@ export async function joinMatch(
+     return
+   }
+ 
+-  join.input.blur()
++  join.blurCode()
+   session.pending = true
+   restartBackground(lobby)
+   join.status.textContent = ''
+diff --git a/src/browser/hosted-lobby-actions.mts b/src/browser/hosted-lobby-actions.mts
+index 7cf8493b9..96ce2269c 100644
+--- a/src/browser/hosted-lobby-actions.mts
++++ b/src/browser/hosted-lobby-actions.mts
+@@ -5,35 +5,33 @@ import {
+ } from './hosted-alerts.mjs'
+ import { askDeletion, deleteSelected } from './hosted-deletion.mjs'
+ import { joinMatch } from './hosted-join.mjs'
+-import { seatCode, type HostedLobby } from './hosted-lobby.mjs'
++import { normalizeSeatCode } from './hosted-seats.mjs'
++import type { HostedLobby } from './hosted-lobby.mjs'
+ import { removeScenarioControls } from './hosted-scenario-controls.mjs'
+ 
+ type CreationAction = (button: HTMLButtonElement) => boolean
+ 
+-export function changeCode(lobby: HostedLobby) {
++export function changeCode(lobby: HostedLobby, value: string): void {
+   removeScenarioControls(lobby)
+   lobby.join.status.textContent = ''
+-  if (seatCode(lobby)) lobby.session.codeKind = 'personal'
++
++  if (normalizeSeatCode(value)) {
++    lobby.session.codeKind = 'personal'
++  }
+ 
+   lobby.render()
+ }
+ 
+ function chooseContent(lobby: HostedLobby, { dataset }: HTMLElement) {
+   const { session, join, seats } = lobby
+-  const { savedId, codeKind } = dataset
+-  if (savedId !== undefined) {
+-    session.saved = seats.list().find(({ matchId }) => matchId === savedId)
+-    join.input.value = ''
+-    if (session.saved) lobby.showMode('saved')
+-
+-    return true
++  const { savedId } = dataset
++  if (savedId === undefined) {
++    return false
+   }
+ 
+-  if (!codeKind) return false
+-
+-  session.codeKind = codeKind === 'invite' ? 'invite' : 'personal'
+-  join.input.value = ''
+-  changeCode(lobby)
++  session.saved = seats.list().find(({ matchId }) => matchId === savedId)
++  join.clearCode()
++  if (session.saved) lobby.showMode('saved')
+ 
+   return true
+ }
+@@ -70,7 +68,6 @@ function createCommands(lobby: HostedLobby, device: AlertDevice) {
+     ],
+     [actions.personalCode.button, () => void actions.personalCode.copy()],
+     [actions.forget, () => forgetSaved(lobby)],
+-    [join.join, () => void joinMatch(lobby)],
+     [join.alerts, () => toggleAlerts(lobby, device)],
+   ])
+ }
+@@ -91,7 +88,7 @@ export function createActivation(
+     }
+ 
+     if (button === modes.joinMode) {
+-      join.input.value = ''
++      join.clearCode()
+       lobby.showMode('join')
+ 
+       return true
+diff --git a/src/browser/hosted-lobby-render.mts b/src/browser/hosted-lobby-render.mts
+index fea07be42..1cd3212d1 100644
+--- a/src/browser/hosted-lobby-render.mts
++++ b/src/browser/hosted-lobby-render.mts
+@@ -153,25 +153,12 @@ function renderControls(lobby: HostedLobby) {
+     scenario.select.disabled = pending
+   }
+ 
+-  for (const control of [
+-    join.join,
+-    join.input,
+-    modes.joinMode,
+-    modes.libraryMode,
+-  ])
+-    control.disabled = pending
++  modes.joinMode.disabled = pending
++  modes.libraryMode.disabled = pending
+ 
+   if (modes.creation) modes.creation.button.disabled = pending
+ 
+-  for (const button of join.kinds) {
+-    button.disabled = pending
+-    button.setAttribute(
+-      'aria-pressed',
+-      String(button.dataset.codeKind === codeKind),
+-    )
+-  }
+-
+-  join.describe(codeKind)
++  join.publish({ kind: codeKind, pending })
+ }
+ 
+ export function renderLobby(lobby: HostedLobby) {
+diff --git a/src/browser/hosted-lobby-views.mts b/src/browser/hosted-lobby-views.mts
+index 8c645cc27..39bce6303 100644
+--- a/src/browser/hosted-lobby-views.mts
++++ b/src/browser/hosted-lobby-views.mts
+@@ -1,6 +1,9 @@
+ import { refreshAlerts } from './hosted-alerts.mjs'
+ import { createDeleteDialog } from './hosted-delete-dialog.mjs'
+ import { createJoinField } from './hosted-join-field.mjs'
++import { createHostedJoinSchema } from './hosted-join-schema.mjs'
++import { joinMatch } from './hosted-join.mjs'
++import { changeCode } from './hosted-lobby-actions.mjs'
+ import { renderLobby } from './hosted-lobby-render.mjs'
+ import type { HostedLobby, LobbySession, LobbyView } from './hosted-lobby.mjs'
+ import { createLibrary, createModes } from './hosted-mode-buttons.mjs'
+@@ -17,6 +20,12 @@ import {
+   detachUIPanel,
+   useScreenComponents,
+ } from './ui/material-components.mjs'
++import type { HostedJoinCodeOptions } from './hosted-join-code.types.mjs'
++import type {
++  CodeKind,
++  HostedJoinFormServices,
++} from './hosted-join-form.types.mjs'
++import type { HostedJoinFormValues } from './hosted-join-schema.types.mjs'
+ 
+ function createSession(saved: SavedSeat | undefined): LobbySession {
+   return {
+@@ -47,6 +56,37 @@ function showPanel(lobby: HostedLobby, view: LobbyView | null) {
+   join.status.before(...shown.filter((panel) => panel !== undefined))
+ }
+ 
++function createJoinServices(
++  lobby: HostedLobby,
++): Omit<HostedJoinFormServices, 'state' | 'formRef'> {
++  const { endpoints, french, session } = lobby
++  const poolAvailable = Boolean(endpoints.poolEndpoint)
++
++  function readOptions(): HostedJoinCodeOptions {
++    const kind = session.codeKind
++
++    return { kind, poolAvailable }
++  }
++
++  function connect({ code }: HostedJoinFormValues): Promise<void> {
++    return joinMatch(lobby, { code })
++  }
++
++  function updateCode(value: string): void {
++    changeCode(lobby, value)
++  }
++
++  function chooseKind(kind: CodeKind): void {
++    session.codeKind = kind
++    changeCode(lobby, '')
++  }
++
++  const language = french ? 'fr' : 'en'
++  const schema = createHostedJoinSchema(readOptions)
++
++  return { language, schema, connect, changeCode: updateCode, chooseKind }
++}
++
+ function openView(lobby: HostedLobby, view: LobbyView | null) {
+   const { session, modes, join, library } = lobby
+   removeScenarioControls(lobby)
+@@ -61,6 +101,18 @@ function openView(lobby: HostedLobby, view: LobbyView | null) {
+   modes.joinMode.setAttribute('aria-expanded', String(view === 'join'))
+   modes.libraryMode.setAttribute('aria-expanded', String(view === 'saved-list'))
+   lobby.render()
++
++  if (view === 'join' && !session.disposed) {
++    function createServices(): Omit<
++      HostedJoinFormServices,
++      'state' | 'formRef'
++    > {
++      return createJoinServices(lobby)
++    }
++
++    join.mount(createServices)
++  }
++
+   if (view === 'saved-list') library.heading.focus({ preventScroll: true })
+ 
+   if (view === 'saved') void refreshAlerts(lobby)
+@@ -86,7 +138,7 @@ export function createLobby(options: LobbyRequest): HostedLobby {
+   layout.className = 'hosted-match-settings'
+   const modes = createModes(translate, Boolean(endpoints.poolEndpoint))
+   const library = createLibrary(translate, modes.libraryTitle)
+-  const join = createJoinField(translate)
++  const join = createJoinField()
+   const actions = createSavedActions(join.alerts, french, translate)
+   const deletion = createDeleteDialog(translate)
+   const intro = document.createElement('p')
+diff --git a/src/browser/hosted-lobby.mts b/src/browser/hosted-lobby.mts
+index 91d5bd325..e9061ea1f 100644
+--- a/src/browser/hosted-lobby.mts
++++ b/src/browser/hosted-lobby.mts
+@@ -1,7 +1,11 @@
++import {
++  hostedInvitationCode,
++  hostedJoinCodeHintKey,
++} from './hosted-join-code.mjs'
+ import type { HostTranslate } from './hosted-match-answer.mjs'
+ import type { createLibrary, createModes } from './hosted-mode-buttons.mjs'
+ import type { DeleteDialog } from './hosted-delete-dialog.mjs'
+-import type { CodeKind, JoinField } from './hosted-join-field.mjs'
++import type { CodeKind, JoinField } from './hosted-join-form.types.mjs'
+ import type { RequestSeat } from './hosted-requests.mjs'
+ import type { SavedActions } from './hosted-saved-actions.mjs'
+ import {
+@@ -81,30 +85,25 @@ export interface HostedLobby {
+   readonly onJoining: () => void
+ }
+ 
+-const invitationPattern = /^[A-Z]{4}$/
+-const matchNumberPattern = /^#?[a-f0-9]{6}$/i
+ const statusViews: ReadonlySet<LobbyView | null> = new Set([
+   'saved',
+   'join',
+   'saved-list',
+ ])
+ 
+-export const seatCode = ({ join }: HostedLobby) =>
+-  normalizeSeatCode(join.input.value)
+-
+-export function inviteCode({ join, session, endpoints }: HostedLobby) {
+-  const code = join.input.value.replace(/\s/g, '').toUpperCase()
+-  const usable =
+-    session.codeKind === 'invite' &&
+-    endpoints.poolEndpoint &&
+-    invitationPattern.test(code) &&
+-    new Set(code).size === 4
++export function seatCode({ join }: HostedLobby): string {
++  return normalizeSeatCode(join.readCode())
++}
+ 
+-  return usable ? code : ''
++export function inviteCode({ join, session, endpoints }: HostedLobby): string {
++  return hostedInvitationCode(join.readCode(), {
++    kind: session.codeKind,
++    poolAvailable: Boolean(endpoints.poolEndpoint),
++  })
+ }
+ 
+ export function alertSeat(lobby: HostedLobby): AlertSeat & { token: string } {
+-  if (lobby.join.input.value.trim()) return { token: seatCode(lobby) }
++  if (lobby.join.readCode().trim()) return { token: seatCode(lobby) }
+ 
+   const { saved } = lobby.session
+ 
+@@ -130,14 +129,20 @@ export function showActionStatus(
+     status.scrollIntoView({ block: 'nearest' })
+ }
+ 
+-export function codeHint({ join, session, translate }: HostedLobby) {
+-  if (matchNumberPattern.test(join.input.value.trim()))
++export function codeHint(
++  { join, session, translate }: HostedLobby,
++  value: string = join.readCode(),
++): string {
++  const message = hostedJoinCodeHintKey(value, session.codeKind)
++
++  if (message === 'hostedJoin.matchNumber') {
+     return translate(
+       'This is the match number. Ask the host for the invitation code.',
+       'Ceci est le numéro de la partie. Demande à l’hôte son code d’invitation.',
+     )
++  }
+ 
+-  return session.codeKind === 'personal'
++  return message === 'hostedJoin.invalidPersonalCode'
+     ? translate(
+         'Paste your personal code to resume your seat.',
+         'Colle ton code personnel pour retrouver ta place.',
+diff --git a/src/browser/hosted-turn-notifications.mts b/src/browser/hosted-turn-notifications.mts
+index 437feb9b3..e021e50c2 100644
+--- a/src/browser/hosted-turn-notifications.mts
++++ b/src/browser/hosted-turn-notifications.mts
+@@ -6,7 +6,7 @@ import {
+ } from './hosted-alerts.mjs'
+ import { removeLoadingNotice } from './hosted-join-trial.mjs'
+ import { joinMatch } from './hosted-join.mjs'
+-import { changeCode, createActivation } from './hosted-lobby-actions.mjs'
++import { createActivation } from './hosted-lobby-actions.mjs'
+ import { createLobby } from './hosted-lobby-views.mjs'
+ import type { HostedLobby } from './hosted-lobby.mjs'
+ import { mountHostedMatchCreation } from './hosted-match-create.mjs'
+@@ -52,7 +52,7 @@ function mountCreation(lobby: HostedLobby) {
+ }
+ 
+ function listen(lobby: HostedLobby) {
+-  const { session, join, actions, deletion } = lobby
++  const { session, actions, deletion } = lobby
+   deletion.dialog.addEventListener('cancel', (event) => {
+     if (session.pending) event.preventDefault()
+   })
+@@ -60,8 +60,6 @@ function listen(lobby: HostedLobby) {
+     if (actions.remove.isConnected)
+       actions.remove.focus({ preventScroll: true })
+   })
+-  for (const type of ['input', 'change'])
+-    join.input.addEventListener(type, () => changeCode(lobby))
+ }
+ 
+ function goBack({ session, showMode }: HostedLobby) {
+@@ -101,6 +99,7 @@ export function mountHostedTurnNotifications(
+     activate: createActivation(lobby, device, create),
+     dispose() {
+       session.disposed = true
++      lobby.join.dispose()
+       removeLoadingNotice(lobby)
+       session.presenceWait?.cancel()
+       session.background.abort()
+diff --git a/src/browser/ui/mui-runtime.d.mts b/src/browser/ui/mui-runtime.d.mts
+index 52d1df2f0..37e1156bc 100644
+--- a/src/browser/ui/mui-runtime.d.mts
++++ b/src/browser/ui/mui-runtime.d.mts
+@@ -5,6 +5,7 @@ import type { CampaignCatalogueServices } from '../campaign-catalogue.types.mjs'
+ import type { CampaignSetupServices } from '../campaign-setup-actions.types.mjs'
+ import type { HillFortServices } from '../hill-fort.mjs'
+ import type { GameMenuServices } from '../game-menu-screen.types.mjs'
++import type { HostedJoinFormServices } from '../hosted-join-form.types.mjs'
+ import type { HomeServices } from '../home-screen.types.mjs'
+ import type { LobbyServices } from '../lobby-setup.types.mjs'
+ import type { MageGuildServices } from '../mage-guild.mjs'
+@@ -139,6 +140,10 @@ export declare function showMithril(
+   services: MithrilServices,
+ ): void
+ 
++export declare function showHostedJoinForm(
++  host: Element,
++  services: HostedJoinFormServices,
++): void
+ export declare function showOnlineLogin(
+   host: Element,
+   services: OnlineLoginServices,
+diff --git a/src/components/online/HostedJoinForm/HostedJoinForm.fixture.ts b/src/components/online/HostedJoinForm/HostedJoinForm.fixture.ts
+new file mode 100644
+index 000000000..94a492882
+--- /dev/null
++++ b/src/components/online/HostedJoinForm/HostedJoinForm.fixture.ts
+@@ -0,0 +1,53 @@
++import { object, string } from 'zod/mini'
++import { createStateStore } from '../../../browser/engine/state-store.mjs'
++import {
++  hostedJoinCodeHintKey,
++  readHostedJoinCode,
++} from '../../../browser/hosted-join-code.mjs'
++import type { HostedJoinCodeOptions } from '../../../browser/hosted-join-code.types.mjs'
++import type {
++  HostedJoinFormServices,
++  HostedJoinFormState,
++} from '../../../browser/hosted-join-form.types.mjs'
++import type { HostedJoinSchema } from '../../../browser/hosted-join-schema.types.mjs'
++import type { Language } from '../../../browser/locale-state.mjs'
++
++function ignoreAction(): void {}
++
++export function createHostedJoinFixture(
++  language: Language,
++  initial: HostedJoinFormState,
++  connect: HostedJoinFormServices['connect'],
++): HostedJoinFormServices {
++  const state = createStateStore(initial)
++
++  function chooseKind(kind: HostedJoinFormState['kind']): void {
++    const { pending } = state.read()
++
++    state.publish({ kind, pending })
++  }
++
++  const code = string().check((payload): void => {
++    const { kind } = state.read()
++    const options: HostedJoinCodeOptions = { kind, poolAvailable: true }
++    const value = payload.value
++
++    if (readHostedJoinCode(value, options) !== null) {
++      return
++    }
++
++    const message = hostedJoinCodeHintKey(value, options.kind)
++    payload.issues.push({ code: 'custom', input: value, message })
++  })
++  const schema: HostedJoinSchema = object({ code })
++
++  return {
++    language,
++    state,
++    schema,
++    connect,
++    chooseKind,
++    changeCode: ignoreAction,
++    formRef: ignoreAction,
++  }
++}
+diff --git a/src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx b/src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx
+new file mode 100644
+index 000000000..772d0df2f
+--- /dev/null
++++ b/src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx
+@@ -0,0 +1,90 @@
++import { expect } from 'storybook/test'
++import { HostedJoinForm } from './HostedJoinForm'
++import { createHostedJoinFixture } from './HostedJoinForm.fixture'
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++function connectToPreview(): Promise<void> {
++  return Promise.resolve()
++}
++
++const meta = {
++  title: 'En ligne/Rejoindre avec un code',
++  component: HostedJoinForm,
++  args: {
++    services: createHostedJoinFixture(
++      'fr',
++      { kind: 'invite', pending: false },
++      connectToPreview,
++    ),
++  },
++} satisfies Meta<typeof HostedJoinForm>
++
++export default meta
++
++type Story = StoryObj<typeof meta>
++
++const readInvitation: Story['play'] = async ({ canvas }) => {
++  const input = canvas.getByRole('textbox', { name: 'Code d’invitation' })
++
++  await expect(input).toHaveAccessibleDescription(
++    /Les quatre lettres fournies par l’hôte/u,
++  )
++}
++
++const readPersonal: Story['play'] = async ({ canvas }) => {
++  const input = canvas.getByLabelText('Code personnel de reprise')
++
++  await expect(input).toHaveAttribute('type', 'password')
++  await expect(input).toHaveAccessibleDescription(
++    /Retrouve ta place depuis un autre appareil/u,
++  )
++}
++
++const rejectMatchNumber: Story['play'] = async ({ canvas, userEvent }) => {
++  const input = canvas.getByRole('textbox', { name: 'Code d’invitation' })
++
++  await userEvent.type(input, '#abcdef{Enter}')
++
++  await expect(await canvas.findByRole('alert')).toHaveTextContent(
++    'Ceci est le numéro de la partie.',
++  )
++  await expect(input).toBeInvalid()
++}
++
++const showWaiting: Story['play'] = async ({ canvas }) => {
++  await expect(
++    canvas.getByRole('textbox', { name: 'Code d’invitation' }),
++  ).toBeDisabled()
++  await expect(
++    canvas.getByRole('button', { name: 'Rejoindre la partie' }),
++  ).toBeDisabled()
++  await expect(
++    canvas.getByRole('button', { name: 'Mon code personnel' }),
++  ).toBeDisabled()
++}
++
++export const Invitation: Story = { play: readInvitation }
++
++export const Personnel: Story = {
++  args: {
++    services: createHostedJoinFixture(
++      'fr',
++      { kind: 'personal', pending: false },
++      connectToPreview,
++    ),
++  },
++  play: readPersonal,
++}
++
++export const ErreurDeSaisie: Story = { play: rejectMatchNumber }
++
++export const Attente: Story = {
++  args: {
++    services: createHostedJoinFixture(
++      'fr',
++      { kind: 'invite', pending: true },
++      connectToPreview,
++    ),
++  },
++  play: showWaiting,
++}
+diff --git a/src/components/online/HostedJoinForm/HostedJoinForm.test.tsx b/src/components/online/HostedJoinForm/HostedJoinForm.test.tsx
+new file mode 100644
+index 000000000..9deb68839
+--- /dev/null
++++ b/src/components/online/HostedJoinForm/HostedJoinForm.test.tsx
+@@ -0,0 +1,177 @@
++import { act, render, screen, waitFor } from '@testing-library/react'
++import { userEvent } from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { HostedJoinForm } from './HostedJoinForm'
++import { createHostedJoinFixture } from './HostedJoinForm.fixture'
++import type {
++  HostedJoinFormServices,
++  HostedJoinFormState,
++} from '../../../browser/hosted-join-form.types.mjs'
++
++const AVAILABLE: HostedJoinFormState = { kind: 'invite', pending: false }
++const INVITATION_CODE = 'A b C d'
++
++it('submits the entered invitation once with Enter', async () => {
++  const user = userEvent.setup()
++  const connect = vi
++    .fn<HostedJoinFormServices['connect']>()
++    .mockResolvedValue(undefined)
++  const services = createHostedJoinFixture('en', AVAILABLE, connect)
++
++  render(<HostedJoinForm services={services} />)
++
++  const input = screen.getByRole('textbox', { name: 'Invitation code' })
++
++  await user.type(input, INVITATION_CODE)
++  await user.keyboard('{Enter}')
++
++  await waitFor(() => {
++    expect(connect).toHaveBeenCalledExactlyOnceWith({ code: INVITATION_CODE })
++  })
++})
++
++it('associates the match-number error with the field and returns focus', async () => {
++  const user = userEvent.setup()
++  const connect = vi
++    .fn<HostedJoinFormServices['connect']>()
++    .mockResolvedValue(undefined)
++  const services = createHostedJoinFixture('fr', AVAILABLE, connect)
++
++  render(<HostedJoinForm services={services} />)
++
++  const input = screen.getByRole('textbox', { name: 'Code d’invitation' })
++
++  await user.type(input, '#abcdef')
++  await user.click(screen.getByRole('button', { name: 'Rejoindre la partie' }))
++
++  const alert = await screen.findByRole('alert')
++
++  expect(alert).toHaveTextContent('Ceci est le numéro de la partie.')
++  expect(input).toHaveAccessibleDescription(/Ceci est le numéro de la partie/u)
++  expect(input).toBeInvalid()
++  expect(connect).not.toHaveBeenCalled()
++
++  await waitFor(() => {
++    expect(input).toHaveFocus()
++  })
++})
++
++it('clears the invitation on mode change and masks the personal code', async () => {
++  const user = userEvent.setup()
++  const connect = vi
++    .fn<HostedJoinFormServices['connect']>()
++    .mockResolvedValue(undefined)
++  const services = createHostedJoinFixture('en', AVAILABLE, connect)
++
++  render(<HostedJoinForm services={services} />)
++  await user.type(
++    screen.getByRole('textbox', { name: 'Invitation code' }),
++    'AB',
++  )
++  await user.click(screen.getByRole('button', { name: 'My personal code' }))
++
++  const input = screen.getByLabelText('Personal resume code')
++  const resume = screen.getByRole('button', { name: 'Resume my seat' })
++
++  expect(input).toHaveAttribute('type', 'password')
++  expect(input).toHaveValue('')
++  expect(input).toHaveAccessibleDescription(
++    /Resume your seat on another device/u,
++  )
++
++  await user.type(input, '12')
++  await user.click(resume)
++
++  expect(await screen.findByRole('alert')).toHaveTextContent(
++    'Paste your personal code to resume your seat.',
++  )
++  expect(connect).not.toHaveBeenCalled()
++})
++
++it('keeps the submit and mode buttons disabled until connection settles', async () => {
++  const user = userEvent.setup()
++  let finishConnection: (() => void) | undefined
++  const completion = new Promise<void>((resolve) => {
++    finishConnection = resolve
++  })
++  const connect = vi
++    .fn<HostedJoinFormServices['connect']>()
++    .mockReturnValue(completion)
++  const services = createHostedJoinFixture('en', AVAILABLE, connect)
++
++  render(<HostedJoinForm services={services} />)
++
++  const input = screen.getByRole('textbox', { name: 'Invitation code' })
++  const submit = screen.getByRole('button', { name: 'Join game' })
++  const personal = screen.getByRole('button', { name: 'My personal code' })
++
++  await user.type(input, INVITATION_CODE)
++  await user.click(submit)
++
++  expect(connect).toHaveBeenCalledOnce()
++  expect(submit).toBeDisabled()
++  expect(personal).toBeDisabled()
++
++  await act(async () => {
++    finishConnection?.()
++    await completion
++  })
++
++  expect(submit).toBeEnabled()
++  expect(personal).toBeEnabled()
++})
++
++it('exposes the typed code and lets the owner clear and blur it', async () => {
++  const user = userEvent.setup()
++  const connect = vi
++    .fn<HostedJoinFormServices['connect']>()
++    .mockResolvedValue(undefined)
++  const formRef = vi.fn<HostedJoinFormServices['formRef']>()
++  const services = createHostedJoinFixture('en', AVAILABLE, connect)
++
++  render(<HostedJoinForm services={{ ...services, formRef }} />)
++
++  const input = screen.getByRole('textbox', { name: 'Invitation code' })
++
++  await user.type(input, INVITATION_CODE)
++
++  const handle = formRef.mock.lastCall?.[0]
++
++  expect(handle?.readCode()).toBe(INVITATION_CODE)
++  expect(input).toHaveFocus()
++
++  act(() => {
++    handle?.clearCode()
++    handle?.blurCode()
++  })
++
++  expect(input).toHaveValue('')
++  expect(input).not.toHaveFocus()
++})
++
++it('returns from a personal code to invitation validation', async () => {
++  const user = userEvent.setup()
++  const connect = vi
++    .fn<HostedJoinFormServices['connect']>()
++    .mockResolvedValue(undefined)
++  const initial: HostedJoinFormState = { kind: 'personal', pending: false }
++  const services = createHostedJoinFixture('en', initial, connect)
++
++  render(<HostedJoinForm services={services} />)
++
++  await user.type(screen.getByLabelText('Personal resume code'), '12')
++  await user.click(screen.getByRole('button', { name: 'Invitation' }))
++
++  const input = screen.getByRole('textbox', { name: 'Invitation code' })
++
++  expect(input).toHaveValue('')
++
++  await user.type(input, 'AB')
++  await user.click(screen.getByRole('button', { name: 'Join game' }))
++
++  expect(await screen.findByRole('alert')).toHaveTextContent(
++    'Enter the four-letter invitation code.',
++  )
++  expect(input).toBeInvalid()
++  expect(connect).not.toHaveBeenCalled()
++})
+diff --git a/src/components/online/HostedJoinForm/HostedJoinForm.tsx b/src/components/online/HostedJoinForm/HostedJoinForm.tsx
+new file mode 100644
+index 000000000..b0ed9b2c8
+--- /dev/null
++++ b/src/components/online/HostedJoinForm/HostedJoinForm.tsx
+@@ -0,0 +1,174 @@
++import { useId } from 'react'
++import { useSource } from '../../../hooks/useSource'
++import { readMessage } from '../../../i18n/messages'
++import { Box, Button, InputBase, Typography } from '../../../ui/components.mjs'
++import { useHostedJoinForm } from './useHostedJoinForm'
++import type { ReactNode } from 'react'
++import type { MessageKey } from '../../../i18n/messages'
++import type {
++  HostedCodeKindsProps,
++  HostedJoinCodeFieldProps,
++  HostedJoinFormProps,
++} from './HostedJoinForm.types'
++
++const INVITATION_PLACEHOLDER = 'XXXX'
++
++function HostedCodeKinds({
++  language,
++  invitation,
++  blocked,
++  chooseInvitation,
++  choosePersonal,
++}: HostedCodeKindsProps): ReactNode {
++  return (
++    <Box
++      className="hosted-match-actions hosted-code-kinds"
++      role="group"
++      aria-label={readMessage('hostedJoin.codeType', language)}
++    >
++      <Button
++        type="button"
++        className="ui-button"
++        data-direct-press="true"
++        data-code-kind="invite"
++        aria-pressed={invitation}
++        disabled={blocked}
++        onClick={chooseInvitation}
++      >
++        {readMessage('hostedJoin.invitation', language)}
++      </Button>
++      <Button
++        type="button"
++        className="ui-button"
++        data-direct-press="true"
++        data-code-kind="personal"
++        aria-pressed={!invitation}
++        disabled={blocked}
++        onClick={choosePersonal}
++      >
++        {readMessage('hostedJoin.personal', language)}
++      </Button>
++    </Box>
++  )
++}
++
++function issueMessageKey(errorKey: string, invitation: boolean): MessageKey {
++  if (errorKey === 'hostedJoin.matchNumber') {
++    return 'hostedJoin.matchNumber'
++  }
++
++  return invitation
++    ? 'hostedJoin.invalidInvitation'
++    : 'hostedJoin.invalidPersonalCode'
++}
++
++function HostedJoinCodeField({
++  language,
++  invitation,
++  blocked,
++  bindings: { name, value, errorKey, captureInput, updateCode, blurField },
++}: HostedJoinCodeFieldProps): ReactNode {
++  const descriptionId = useId()
++  const errorId = useId()
++  const error =
++    errorKey === undefined
++      ? undefined
++      : readMessage(issueMessageKey(errorKey, invitation), language)
++  const label = readMessage(
++    invitation ? 'hostedJoin.invitationCode' : 'hostedJoin.personalCode',
++    language,
++  )
++  const help = readMessage(
++    invitation ? 'hostedJoin.invitationHelp' : 'hostedJoin.personalHelp',
++    language,
++  )
++  const inputType = invitation ? 'text' : 'password'
++  const placeholder = invitation
++    ? INVITATION_PLACEHOLDER
++    : readMessage('hostedJoin.pastePersonalCode', language)
++  const describedBy = error ? `${descriptionId} ${errorId}` : descriptionId
++  const inputAttributes = {
++    'aria-describedby': describedBy,
++    'aria-invalid': error !== undefined || undefined,
++    'data-hosted-seat-code': true,
++    autoCorrect: 'off',
++    autoCapitalize: 'none',
++    spellCheck: false,
++  }
++
++  return (
++    <>
++      <Box component="label">
++        <Box component="span">{label}</Box>
++        <InputBase
++          name={name}
++          className="ui-native-input-root"
++          disableInjectingGlobalStyles
++          type={inputType}
++          value={value}
++          onChange={updateCode}
++          onBlur={blurField}
++          inputRef={captureInput}
++          placeholder={placeholder}
++          autoComplete="off"
++          disabled={blocked}
++          slotProps={{ input: inputAttributes }}
++        />
++      </Box>
++      <Box component="p" id={descriptionId}>
++        {help}
++      </Box>
++      {error && (
++        <Typography component="p" id={errorId} role="alert" color="error">
++          {error}
++        </Typography>
++      )}
++    </>
++  )
++}
++
++export function HostedJoinForm({ services }: HostedJoinFormProps): ReactNode {
++  const { language } = services
++  const { kind, pending } = useSource(services.state)
++  const bindings = useHostedJoinForm(services)
++  const { chooseInvitation, choosePersonal, submit, validating } = bindings
++  const blocked = pending || validating
++  const invitation = kind === 'invite'
++  const submitLabel = readMessage(
++    invitation ? 'hostedJoin.joinGame' : 'hostedJoin.resumeSeat',
++    language,
++  )
++
++  return (
++    <Box
++      className="hosted-match-settings"
++      component="form"
++      noValidate
++      onSubmit={submit}
++    >
++      <HostedCodeKinds
++        language={language}
++        invitation={invitation}
++        blocked={blocked}
++        chooseInvitation={chooseInvitation}
++        choosePersonal={choosePersonal}
++      />
++      <HostedJoinCodeField
++        language={language}
++        invitation={invitation}
++        blocked={pending}
++        bindings={bindings}
++      />
++      <Box className="hosted-match-actions">
++        <Button
++          type="submit"
++          data-direct-press="true"
++          data-hosted-play
++          disabled={blocked}
++        >
++          {submitLabel}
++        </Button>
++      </Box>
++    </Box>
++  )
++}
+diff --git a/src/components/online/HostedJoinForm/HostedJoinForm.types.ts b/src/components/online/HostedJoinForm/HostedJoinForm.types.ts
+new file mode 100644
+index 000000000..a527beccd
+--- /dev/null
++++ b/src/components/online/HostedJoinForm/HostedJoinForm.types.ts
+@@ -0,0 +1,37 @@
++import type { ChangeEventHandler, FormEventHandler } from 'react'
++import type { Language } from '../../../browser/locale-state.mjs'
++import type { HostedJoinFormServices } from '../../../browser/hosted-join-form.types.mjs'
++
++export interface HostedJoinFormProps {
++  readonly services: HostedJoinFormServices
++}
++
++export interface HostedJoinFormBindings {
++  readonly name: string
++  readonly value: string
++  readonly errorKey: string | undefined
++  readonly validating: boolean
++  readonly captureInput: (input: HTMLInputElement | null) => void
++  readonly updateCode: ChangeEventHandler<
++    HTMLInputElement | HTMLTextAreaElement
++  >
++  readonly blurField: () => void
++  readonly chooseInvitation: () => void
++  readonly choosePersonal: () => void
++  readonly submit: FormEventHandler<HTMLFormElement>
++}
++
++export interface HostedCodeKindsProps {
++  readonly language: Language
++  readonly invitation: boolean
++  readonly blocked: boolean
++  readonly chooseInvitation: () => void
++  readonly choosePersonal: () => void
++}
++
++export interface HostedJoinCodeFieldProps {
++  readonly language: Language
++  readonly invitation: boolean
++  readonly blocked: boolean
++  readonly bindings: HostedJoinFormBindings
++}
+diff --git a/src/components/online/HostedJoinForm/useHostedJoinForm.ts b/src/components/online/HostedJoinForm/useHostedJoinForm.ts
+new file mode 100644
+index 000000000..d89764b7f
+--- /dev/null
++++ b/src/components/online/HostedJoinForm/useHostedJoinForm.ts
+@@ -0,0 +1,97 @@
++import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
++import { useImperativeHandle, useRef } from 'react'
++import { useController, useForm } from 'react-hook-form'
++import type { ChangeEvent, FormEvent } from 'react'
++import type {
++  HostedJoinFormHandle,
++  HostedJoinFormServices,
++} from '../../../browser/hosted-join-form.types.mjs'
++import type { HostedJoinFormValues } from '../../../browser/hosted-join-schema.types.mjs'
++import type { HostedJoinFormBindings } from './HostedJoinForm.types'
++
++const CODE_FIELD = 'code'
++const EMPTY_FORM: HostedJoinFormValues = { code: '' }
++
++export function useHostedJoinForm({
++  schema,
++  connect,
++  changeCode,
++  chooseKind,
++  formRef,
++}: HostedJoinFormServices): HostedJoinFormBindings {
++  const inputRef = useRef<HTMLInputElement | null>(null)
++  const { control, getValues, resetField, handleSubmit, formState } =
++    useForm<HostedJoinFormValues>({
++      defaultValues: EMPTY_FORM,
++      resolver: standardSchemaResolver(schema),
++    })
++  const { field, fieldState } = useController({ control, name: CODE_FIELD })
++
++  function createHandle(): HostedJoinFormHandle {
++    function readCode(): string {
++      return getValues(CODE_FIELD)
++    }
++
++    function clearCode(): void {
++      resetField(CODE_FIELD)
++    }
++
++    function blurCode(): void {
++      inputRef.current?.blur()
++    }
++
++    return { readCode, clearCode, blurCode }
++  }
++
++  useImperativeHandle(formRef, createHandle, [getValues, resetField])
++
++  function captureInput(input: HTMLInputElement | null): void {
++    inputRef.current = input
++    field.ref(input)
++  }
++
++  function updateCode(
++    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
++  ): void {
++    const value = event.currentTarget.value
++
++    field.onChange(value)
++    changeCode(value)
++  }
++
++  function chooseInvitation(): void {
++    resetField(CODE_FIELD)
++    chooseKind('invite')
++  }
++
++  function choosePersonal(): void {
++    resetField(CODE_FIELD)
++    chooseKind('personal')
++  }
++
++  function submitJoin(values: HostedJoinFormValues): Promise<void> {
++    return connect(values)
++  }
++
++  const { name, value, onBlur: blurField } = field
++  const errorKey = fieldState.error?.message
++  const validating = formState.isSubmitting
++  const sendForm = handleSubmit(submitJoin)
++
++  function submit(event: FormEvent<HTMLFormElement>): void {
++    void sendForm(event)
++  }
++
++  return {
++    name,
++    value,
++    errorKey,
++    validating,
++    captureInput,
++    updateCode,
++    blurField,
++    chooseInvitation,
++    choosePersonal,
++    submit,
++  }
++}
+diff --git a/src/i18n/en.json b/src/i18n/en.json
+index e90f069f5..5e3b6598e 100644
+--- a/src/i18n/en.json
++++ b/src/i18n/en.json
+@@ -196,6 +196,19 @@
+   "home.savedGames": "Load game",
+   "home.tagline": "An adventure at your fingertips.",
+   "home.title": "Realm of Goonks",
++  "hostedJoin.codeType": "Code type",
++  "hostedJoin.invalidInvitation": "Enter the four-letter invitation code.",
++  "hostedJoin.invalidPersonalCode": "Paste your personal code to resume your seat.",
++  "hostedJoin.invitation": "Invitation",
++  "hostedJoin.invitationCode": "Invitation code",
++  "hostedJoin.invitationHelp": "The four letters from the host give you a free seat.",
++  "hostedJoin.joinGame": "Join game",
++  "hostedJoin.matchNumber": "This is the match number. Ask the host for the invitation code.",
++  "hostedJoin.pastePersonalCode": "Paste your personal code",
++  "hostedJoin.personal": "My personal code",
++  "hostedJoin.personalCode": "Personal resume code",
++  "hostedJoin.personalHelp": "Resume your seat on another device using the code you copied.",
++  "hostedJoin.resumeSeat": "Resume my seat",
+   "kingdom.blue": "Blue",
+   "kingdom.green": "Green",
+   "kingdom.orange": "Orange",
+diff --git a/src/i18n/fr.json b/src/i18n/fr.json
+index 882a6c8cd..d6e938738 100644
+--- a/src/i18n/fr.json
++++ b/src/i18n/fr.json
+@@ -196,6 +196,19 @@
+   "home.savedGames": "Charger une partie",
+   "home.tagline": "Une aventure au bout des doigts.",
+   "home.title": "Le royaume des Goonks",
++  "hostedJoin.codeType": "Type de code",
++  "hostedJoin.invalidInvitation": "Saisis les quatre lettres du code d’invitation.",
++  "hostedJoin.invalidPersonalCode": "Colle ton code personnel pour retrouver ta place.",
++  "hostedJoin.invitation": "Invitation",
++  "hostedJoin.invitationCode": "Code d’invitation",
++  "hostedJoin.invitationHelp": "Les quatre lettres fournies par l’hôte te donnent une place libre.",
++  "hostedJoin.joinGame": "Rejoindre la partie",
++  "hostedJoin.matchNumber": "Ceci est le numéro de la partie. Demande à l’hôte son code d’invitation.",
++  "hostedJoin.pastePersonalCode": "Colle ton code personnel",
++  "hostedJoin.personal": "Mon code personnel",
++  "hostedJoin.personalCode": "Code personnel de reprise",
++  "hostedJoin.personalHelp": "Retrouve ta place depuis un autre appareil avec le code que tu as copié.",
++  "hostedJoin.resumeSeat": "Reprendre ma place",
+   "kingdom.blue": "Bleu",
+   "kingdom.green": "Vert",
+   "kingdom.orange": "Orange",
+diff --git a/src/main.tsx b/src/main.tsx
+index dcfbf13ee..ea543a833 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,5 +1,6 @@
+ import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
+ import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
++import { HostedJoinForm } from './components/online/HostedJoinForm/HostedJoinForm'
+ import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
+ import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
+ import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
+@@ -31,6 +32,7 @@ import type { CampaignCatalogueServices } from './browser/campaign-catalogue.typ
+ import type { CampaignSetupServices } from './browser/campaign-setup-actions.types.mjs'
+ import type { GameMenuServices } from './browser/game-menu-screen.types.mjs'
+ import type { HillFortServices } from './browser/hill-fort.mjs'
++import type { HostedJoinFormServices } from './browser/hosted-join-form.types.mjs'
+ import type { HomeServices } from './browser/home-screen.types.mjs'
+ import type { LobbyServices } from './browser/lobby-setup.types.mjs'
+ import type { MageGuildServices } from './browser/mage-guild.mjs'
+@@ -105,6 +107,13 @@ export function showMarket(host: Element, services: MarketServices): void {
+   renderScreen(host, <MarketPage services={services} />)
+ }
+ 
++export function showHostedJoinForm(
++  host: Element,
++  services: HostedJoinFormServices,
++): void {
++  renderScreen(host, <HostedJoinForm services={services} />)
++}
++
+ export function showOnlineLogin(
+   host: Element,
+   services: OnlineLoginServices,
+diff --git a/src/ui/rendered-nodes.mjs b/src/ui/rendered-nodes.mjs
+index 0d674639a..01cc171b8 100644
+--- a/src/ui/rendered-nodes.mjs
++++ b/src/ui/rendered-nodes.mjs
+@@ -78,3 +78,29 @@ export function propsFor(node) {
+   }
+   return props
+ }
++
++export function keepButtonClasses(button, renderButton) {
++  function readClassName() {
++    return button.getAttribute('class') || ''
++  }
++
++  function writeClassName(value) {
++    const names = String(value).split(/\s+/)
++    const custom = names.filter((name) => {
++      const muiClass = name.startsWith('Mui') || name.startsWith('css-')
++
++      return name.length > 0 && !muiClass
++    })
++    const { disabled, ...props } = propsFor(button)
++    props.className = [...new Set(custom)].join(' ')
++    props.variant = 'outlined'
++    renderButton(props)
++    button.classList.toggle('Mui-disabled', button.disabled)
++  }
++
++  Object.defineProperty(button, 'className', {
++    configurable: true,
++    get: readClassName,
++    set: writeClassName,
++  })
++}
+diff --git a/src/ui/runtime.mjs b/src/ui/runtime.mjs
+index 010781b6b..cd2e45d1b 100644
+--- a/src/ui/runtime.mjs
++++ b/src/ui/runtime.mjs
+@@ -48,7 +48,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
+ import {heroesTheme} from './theme.mjs';
+ import {themed} from './themed.mts';
+ import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
+-import {optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
++import {keepButtonClasses,optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
+ import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
+ const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
+ // A button moved into a menu still belongs to its original render root.
+@@ -301,17 +301,14 @@ export function createMaterialElement(tag='div'){
+  host.addEventListener=(type,handler,options)=>{listeners.push([type,handler,options]);listen(type,handler,options);};
+  const react=createRoot(host);
+  const component=tag==='button'?Button:tag==='a'?Link:Box;
+- flushSync(()=>react.render(themed(h(component,{...(component===Box?{component:tag}:{}),...(tag==='button'?{type:'button',variant:'outlined','data-mui-component':'Button'}:{})}))));
++ const nodeProps={...(component===Box?{component:tag}:{}),...(tag==='button'?{type:'button',variant:'outlined','data-mui-component':'Button'}:{})};
++ const element=tag==='p'?h(Typography,{component:'p',variant:'body2'}):h(component,nodeProps);
++ flushSync(()=>react.render(themed(element)));
+  const node=host.firstElementChild;
+  for(const [type,handler,options]of listeners)node.addEventListener(type,handler,options);
+- if(tag==='button'){Object.defineProperty(node,'className',{configurable:true,get:()=>node.getAttribute('class')||'',set:value=>{
+-  const custom=[...new Set(String(value).split(/\s+/).filter(name=>name&&!name.startsWith('Mui')&&!name.startsWith('css-')))];
+-  const {disabled,...props}=propsFor(node);props.className=custom.join(' ');props.variant='outlined';
+-  // Store adapter classes as actual MUI props. Ripple/focus renders then keep
+-  // the overflow trigger marker instead of overwriting imperative DOM classes.
+-  flushSync(()=>react.render(themed(h(Button,props))));
+-  node.classList.toggle('Mui-disabled',node.disabled);
+- }});}
++ // Store adapter classes as actual MUI props. Ripple/focus renders then keep
++ // the overflow trigger marker instead of overwriting imperative DOM classes.
++ if(tag==='button') keepButtonClasses(node,props=>flushSync(()=>react.render(themed(h(Button,props)))));
+  isolated.set(node,{host,react,connected:false});
+  if(!isolatedObserver){isolatedObserver=new MutationObserver(()=>{for(const [node,record]of isolated){if(node.isConnected)record.connected=true;else if(record.connected&&!isMaterialNodeAlive(node)){record.host.append(node);record.react.unmount();isolated.delete(node);}}});isolatedObserver.observe(document.body,{childList:true,subtree:true});}
+  return node;
+diff --git a/tests/fixtures/era-gameplay/wog-source-transitions.json b/tests/fixtures/era-gameplay/wog-source-transitions.json
+index 9621ea0fd..35cd3b103 100644
+--- a/tests/fixtures/era-gameplay/wog-source-transitions.json
++++ b/tests/fixtures/era-gameplay/wog-source-transitions.json
+@@ -1003,8 +1003,9 @@
+     ]
+   },
+   "src/ui/runtime.mjs": {
+-    "current": "e8f9f7a5293c1dd57f5924e64d9e9502b6e20ff795d8a9820cd882f3f5379d43",
++    "current": "919972867a991e8db380845c9c82c5d8cf76548a9fb0ae13a22fb9e8c3bde793",
+     "previous": [
++      "e8f9f7a5293c1dd57f5924e64d9e9502b6e20ff795d8a9820cd882f3f5379d43",
+       "a35527ec97e21e84844b49b05af134e741c5e01a7a9a682a1a53f9487a336d46",
+       "84802f7ca8e2ea89603c2e949b88600c2f0a49701b0d69d675d9f63d96dce98f",
+       "f630650f3e65e2068e61d820978f51ceea7e7ba1caa296b8e06b4a0986108079",
+@@ -1018,8 +1019,9 @@
+     ]
+   },
+   "web/hosted-turn-notifications.mjs": {
+-    "current": "1500a82c027409614890d4d17c2716070f2376170fed82990f81a275b099bfd7",
++    "current": "fbb5648ac46ec909e9de1b211b4e4c940de0f0e4df5b933a1e2a31c0e9b0b880",
+     "previous": [
++      "1500a82c027409614890d4d17c2716070f2376170fed82990f81a275b099bfd7",
+       "5e84848802b54f8498b4f502bedff111b1871ba2bfdc5a3710e777e98c9b5cf5",
+       "66e07c18f6539c138572f7c9229450590f874a2b0e19ecee29eef1ed94eb637a",
+       "5ddc7a81a7927e173ef321bf1d9e22ccb391ee9cd0e63ea0c699723e4c645b2c"
+diff --git a/tests/fixtures/package-manager-proof/verify.mjs b/tests/fixtures/package-manager-proof/verify.mjs
+index f180b62f2..00671a1b6 100644
+--- a/tests/fixtures/package-manager-proof/verify.mjs
++++ b/tests/fixtures/package-manager-proof/verify.mjs
+@@ -21,6 +21,13 @@ const qualified = Object.freeze({
+   'pnpm-workspace.yaml':
+     '838ea60f85998ef6c60cd7e6d4b5c2595f85ac7c4a431fa270607f2642d0a237',
+ })
++const qualifiedWithForms = Object.freeze({
++  ...qualified,
++  'package.json':
++    '70e39547513373589874d36d22dbbf2e0c881b5a6538afef39adf489429fff6d',
++  'pnpm-lock.yaml':
++    'd7af6dc80808619ca2d0c241d2c58d6222f4a7215e52a74a0b5a29c9002ff212',
++})
+ const qualifiedTest = Buffer.from(
+   '"test": "pnpm run build:ui && node --test tests/*.test.mjs"',
+ )
+@@ -31,6 +38,11 @@ const upgradedTestTools = Object.freeze({
+   'playwright-core': ['1.56.1', '1.65.2'],
+ })
+ const addedDependencies = Object.freeze({ zod: '4.6.7' })
++const formDependencies = Object.freeze({
++  '@hookform/resolvers': '7.0.26',
++  'react-hook-form': '7.94.0',
++})
++const standardSchemaTypes = '@standard-schema/spec'
+ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+ 
+ function checkedLegacy(file) {
+@@ -59,8 +71,10 @@ function assertQualifiedRoot(root) {
+     'mixed active package managers',
+   )
+   const manifest = qualifiedManifest(root)
++  const usesForms = sha256(manifest) === qualifiedWithForms['package.json']
++  const expectedFiles = usesForms ? qualifiedWithForms : qualified
+ 
+-  for (const [file, hash] of Object.entries(qualified)) {
++  for (const [file, hash] of Object.entries(expectedFiles)) {
+     const bytes =
+       file === 'package.json' ? manifest : readFileSync(join(root, file))
+ 
+@@ -78,11 +92,20 @@ function assertQualifiedRoot(root) {
+     assert.equal(current.devDependencies[name], upgraded, name)
+     current.devDependencies[name] = original
+   }
+-  for (const [name, version] of Object.entries(addedDependencies)) {
++  const dependencyAdditions = usesForms
++    ? { ...addedDependencies, ...formDependencies }
++    : addedDependencies
++  for (const [name, version] of Object.entries(dependencyAdditions)) {
+     assert(!Object.hasOwn(legacy.dependencies, name), name)
+     assert.equal(current.dependencies[name], version, name)
+     delete current.dependencies[name]
+   }
++  if (usesForms) {
++    assert(!Object.hasOwn(legacy.devDependencies, standardSchemaTypes))
++    assert.equal(current.devDependencies[standardSchemaTypes], '1.1.0')
++    delete current.devDependencies[standardSchemaTypes]
++  }
++
+   for (const [script, command] of Object.entries(current.scripts)) {
+     current.scripts[script] = command.replaceAll('pnpm run', 'npm run')
+   }
+diff --git a/tests/quality/code-structure-baseline.json b/tests/quality/code-structure-baseline.json
+index dd80d05c2..c3806cf47 100644
+--- a/tests/quality/code-structure-baseline.json
++++ b/tests/quality/code-structure-baseline.json
+@@ -272,7 +272,7 @@
+   "src/browser/hosted-lobby-render.mts id-length": 1,
+   "src/browser/hosted-lobby-views.mts func-style": 1,
+   "src/browser/hosted-lobby-views.mts goonk/namedFunctions": 2,
+-  "src/browser/hosted-lobby.mts func-style": 2,
++  "src/browser/hosted-lobby.mts func-style": 1,
+   "src/browser/hosted-map-picker.mts id-denylist": 10,
+   "src/browser/hosted-map-picker.mts id-length": 3,
+   "src/browser/hosted-map-picker.mts goonk/namedFunctions": 4,
+diff --git a/tests/quality/covered-interface-modules.json b/tests/quality/covered-interface-modules.json
+index 05aea030c..ea6880d7f 100644
+--- a/tests/quality/covered-interface-modules.json
++++ b/tests/quality/covered-interface-modules.json
+@@ -48,6 +48,8 @@
+   "src/components/menu/ToggleSetting/ToggleSetting.tsx",
+   "src/components/mithril/MithrilOffer/MithrilOffer.tsx",
+   "src/components/mithril/MithrilPrices/MithrilPrices.tsx",
++  "src/components/online/HostedJoinForm/HostedJoinForm.tsx",
++  "src/components/online/HostedJoinForm/useHostedJoinForm.ts",
+   "src/components/online/PlayerNameField/PlayerNameField.tsx",
+   "src/components/progression/ProgressionOffers/ProgressionOffers.tsx",
+   "src/components/progression/ProgressionRules/ProgressionRules.tsx",
+diff --git a/tests/quality/covered-lobby-modules.json b/tests/quality/covered-lobby-modules.json
+index 5a296f085..7c7d4797f 100644
+--- a/tests/quality/covered-lobby-modules.json
++++ b/tests/quality/covered-lobby-modules.json
+@@ -12,7 +12,9 @@
+   "generated/web/hosted-deletion.mjs",
+   "generated/web/hosted-invitation-codes.mjs",
+   "generated/web/hosted-join-access.mjs",
++  "generated/web/hosted-join-code.mjs",
+   "generated/web/hosted-join-field.mjs",
++  "generated/web/hosted-join-schema.mjs",
+   "generated/web/hosted-join-trial.mjs",
+   "generated/web/hosted-join.mjs",
+   "generated/web/hosted-lobby-actions.mjs",
+diff --git a/tests/quality/game-menu-online.dom.test.mts b/tests/quality/game-menu-online.dom.test.mts
+index a09b2fe8c..6352b2d88 100644
+--- a/tests/quality/game-menu-online.dom.test.mts
++++ b/tests/quality/game-menu-online.dom.test.mts
+@@ -45,12 +45,24 @@ it('offers hosted games in the main menu of a computer only', async () => {
+   await press(HOSTED_PAGE)
+   await press(JOIN_PAGE)
+ 
+-  expect(screen.getByLabelText(CODE_FIELD)).toBeTruthy()
++  const input = screen.getByLabelText<HTMLInputElement>(CODE_FIELD)
++  const user = setupUser()
++
++  await user.click(input)
++  await user.paste('ABCD')
++
++  expect(input.value).toBe('ABCD')
+ 
+   await press('Back')
+ 
+   expect(screen.queryByLabelText(CODE_FIELD)).toBeNull()
+ 
++  await press(JOIN_PAGE)
++
++  expect(screen.getByLabelText(CODE_FIELD)).toBe(input)
++  expect(input.value).toBe('')
++
++  await press('Back')
+   await press('Back')
+ 
+   expect(await screen.findByRole('button', { name: HOSTED_PAGE })).toBeTruthy()
+diff --git a/tests/quality/hard-coded-value-baseline.json b/tests/quality/hard-coded-value-baseline.json
+index 87865dac0..0451e4b34 100644
+--- a/tests/quality/hard-coded-value-baseline.json
++++ b/tests/quality/hard-coded-value-baseline.json
+@@ -55,7 +55,6 @@
+   "src/browser/hosted-join-access.mts": 1,
+   "src/browser/hosted-join-trial.mts": 1,
+   "src/browser/hosted-lobby-render.mts": 2,
+-  "src/browser/hosted-lobby.mts": 1,
+   "src/browser/hosted-match-create.mts": 1,
+   "src/browser/hosted-match-form.mts": 2,
+   "src/browser/hosted-presence.mts": 1,
+diff --git a/tests/quality/hosted-join-code.test.mts b/tests/quality/hosted-join-code.test.mts
+new file mode 100644
+index 000000000..38b74e598
+--- /dev/null
++++ b/tests/quality/hosted-join-code.test.mts
+@@ -0,0 +1,86 @@
++import { expect, it, vi } from 'vitest'
++import { createHostedJoinSchema } from '../../src/browser/hosted-join-schema.mts'
++import { readHostedJoinCode } from '../../generated/web/hosted-join-code.mjs'
++import type { HostedJoinCodeOptions } from '../../src/browser/hosted-join-code.types.mts'
++
++vi.mock('../../src/browser/engine/schema.mts', () => import('zod/mini'))
++
++const INVITATIONS: HostedJoinCodeOptions = {
++  kind: 'invite',
++  poolAvailable: true,
++}
++const PERSONAL_CODES: HostedJoinCodeOptions = {
++  kind: 'personal',
++  poolAvailable: true,
++}
++const WITHOUT_POOL: HostedJoinCodeOptions = {
++  kind: 'invite',
++  poolAvailable: false,
++}
++
++it('normalizes an invitation only when the invitation mode can claim it', () => {
++  const rawCode = '  a b\tc D '
++
++  expect(readHostedJoinCode(rawCode, INVITATIONS)).toEqual({
++    kind: 'invite',
++    code: 'ABCD',
++  })
++  expect(readHostedJoinCode(rawCode, PERSONAL_CODES)).toBeNull()
++  expect(readHostedJoinCode(rawCode, WITHOUT_POOL)).toBeNull()
++})
++
++it.each(['AABC', 'AB0D', 'ABCDE', 'AB-CD', '#a1B2c3', ''])(
++  'rejects %s as an invitation or a personal code',
++  (rawCode) => {
++    expect(readHostedJoinCode(rawCode, INVITATIONS)).toBeNull()
++  },
++)
++
++it('recognizes a personal code regardless of the initial mode and pool', () => {
++  const rawCode = 'oIl-234-567-8aB'
++  const expected = { kind: 'personal', token: '0112345678AB' }
++
++  expect(readHostedJoinCode(rawCode, INVITATIONS)).toEqual(expected)
++  expect(readHostedJoinCode(rawCode, PERSONAL_CODES)).toEqual(expected)
++  expect(readHostedJoinCode(rawCode, WITHOUT_POOL)).toEqual(expected)
++})
++
++it('preserves the case and separators of a historical personal code', () => {
++  const token = 'Aa-_' + 'Z'.repeat(39)
++  const rawCode = ` ${token.slice(0, 4)} ${token.slice(4)} `
++
++  expect(readHostedJoinCode(rawCode, PERSONAL_CODES)).toEqual({
++    kind: 'personal',
++    token,
++  })
++})
++
++it('accepts spaced input without changing the value sent to the join controller', () => {
++  const schema = createHostedJoinSchema(() => INVITATIONS)
++  const code = ' a b c D '
++
++  expect(schema['~standard'].validate({ code })).toEqual({ value: { code } })
++})
++
++it('validates against the selected code type and pool at submission time', () => {
++  let options = INVITATIONS
++  const schema = createHostedJoinSchema(() => options)
++  const code = 'ABCD'
++
++  expect(schema['~standard'].validate({ code })).toEqual({ value: { code } })
++
++  options = PERSONAL_CODES
++
++  expect(schema['~standard'].validate({ code })).toMatchObject({
++    issues: [{ message: 'hostedJoin.invalidPersonalCode', path: ['code'] }],
++  })
++
++  options = WITHOUT_POOL
++
++  expect(schema['~standard'].validate({ code })).toMatchObject({
++    issues: [{ message: 'hostedJoin.invalidInvitation', path: ['code'] }],
++  })
++  expect(schema['~standard'].validate({ code: '#a1B2c3' })).toMatchObject({
++    issues: [{ message: 'hostedJoin.matchNumber', path: ['code'] }],
++  })
++})
+diff --git a/tests/quality/hosted-player-fixtures.mjs b/tests/quality/hosted-player-fixtures.mjs
+index 62598ad74..44861322c 100644
+--- a/tests/quality/hosted-player-fixtures.mjs
++++ b/tests/quality/hosted-player-fixtures.mjs
+@@ -45,6 +45,12 @@ export const joinControl = (container) =>
+     /^(?:Rejoindre la partie|Join match|Join game|Reprendre ma place|Resume my seat)$/u,
+   )
+ 
++export async function submitHostedCode(container) {
++  const { user } = playerControls(container)
++
++  await user.click(joinControl(container))
++}
++
+ export const personalCode = (container) =>
+   namedButton(container, /^(?:Mon code personnel|My personal code)$/u)
+ 
+diff --git a/tests/quality/hosted-turn-notifications-edges.dom.test.mjs b/tests/quality/hosted-turn-notifications-edges.dom.test.mjs
+index 987ca8b04..91500851d 100644
+--- a/tests/quality/hosted-turn-notifications-edges.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-edges.dom.test.mjs
+@@ -16,7 +16,11 @@ import {
+   holdConnectionLimits,
+   simulateClock,
+ } from './hosted-turn-notifications-fixtures.mjs'
+-import { deletionDialog, enterCode } from './hosted-player-fixtures.mjs'
++import {
++  deletionDialog,
++  enterCode,
++  submitHostedCode,
++} from './hosted-player-fixtures.mjs'
+ 
+ beforeEach(() => {
+   simulateClock()
+@@ -182,16 +186,14 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
+ 
+   controller.activate(buttonByText(container, 'Join with a code'))
+ 
+-  const joinBtn = buttonByText(container, 'Join game')
+-
+   await enterCode(container, shortCode)
+-  controller.activate(joinBtn)
++  await submitHostedCode(container)
+   await flushAsync(400)
+ 
+   expect(container.textContent).toContain('The game connection was interrupted')
+ 
+   await enterCode(container, shortCode)
+-  controller.activate(joinBtn)
++  await submitHostedCode(container)
+   await flushAsync()
+   limits.find((limit) => limit.duration === 90000).expire()
+   await flushAsync(6500)
+@@ -236,15 +238,13 @@ it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and
+ 
+   controller.activate(buttonByText(container, 'Join with a code'))
+ 
+-  const joinBtn = buttonByText(container, 'Join game')
+-
+   await enterCode(container, shortCode)
+-  controller.activate(joinBtn)
++  await submitHostedCode(container)
+   await flushAsync(100)
+ 
+   expect(container.textContent).toContain('Match unavailable')
+ 
+-  controller.activate(joinBtn)
++  await submitHostedCode(container)
+ 
+   for (let step = 0; step < 62; step++) await flushAsync(1500)
+ 
+@@ -329,10 +329,8 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
+   controller.back()
+   controller.activate(buttonByText(container, 'Join with a code'))
+ 
+-  const joinBtn = buttonByText(container, 'Join game')
+-
+   await enterCode(container, 'WXYZ')
+-  controller.activate(joinBtn)
++  await submitHostedCode(container)
+   await flushAsync(100)
+ 
+   expect(container.textContent).toContain('Could not verify the code')
+diff --git a/tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs b/tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs
+index be19428da..3b9221928 100644
+--- a/tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs
+@@ -14,7 +14,11 @@ import {
+   simulateClock,
+   storageKey,
+ } from './hosted-turn-notifications-fixtures.mjs'
+-import { deletionDialog, enterCode } from './hosted-player-fixtures.mjs'
++import {
++  deletionDialog,
++  enterCode,
++  submitHostedCode,
++} from './hosted-player-fixtures.mjs'
+ 
+ const preview = {
+   matchId,
+@@ -126,7 +130,7 @@ it('reports an empty invitation answer without saving a seat', async () => {
+ 
+   controller.activate(buttonByText(container, 'Join with a code'))
+   await enterCode(container, 'ABCD')
+-  controller.activate(buttonByText(container, 'Join game'))
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   expect(container.textContent).toContain('Match unavailable.')
+diff --git a/tests/quality/hosted-turn-notifications-invitations.dom.test.mjs b/tests/quality/hosted-turn-notifications-invitations.dom.test.mjs
+index cdb06b2a0..411957269 100644
+--- a/tests/quality/hosted-turn-notifications-invitations.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-invitations.dom.test.mjs
+@@ -14,6 +14,7 @@ import {
+   invitationCode,
+   personalCode,
+ } from './hosted-player-fixtures.mjs'
++import { playerControls } from './mobile-user-fixtures.mjs'
+ 
+ const wording = {
+   fr: {
+@@ -106,7 +107,8 @@ it.each(Object.entries(wording))(
+     vi.stubGlobal('fetch', fetchMock)
+ 
+     const view = await mountJoinWithAlerts({ language })
+-    const { alerts } = view
++    const { alerts, container } = view
++    const { user } = playerControls(container)
+ 
+     const submitCode = async (code) => {
+       await enterCode(view.container, code)
+@@ -121,13 +123,13 @@ it.each(Object.entries(wording))(
+ 
+     expect(view.container.textContent).toContain(messages.format)
+ 
+-    view.controller.activate(personalCode(view.container))
++    await user.click(personalCode(container))
+     await submitCode('12')
+ 
+     expect(view.container.textContent).toContain(messages.personal)
+     expect(fetchMock).not.toHaveBeenCalled()
+ 
+-    view.controller.activate(invitationCode(view.container))
++    await user.click(invitationCode(container))
+ 
+     const invitations = ['ABCD', 'EFGH', 'IJKL', 'MNOP', 'QRST', 'UVWX', 'XYZT']
+ 
+diff --git a/tests/quality/hosted-turn-notifications-join.dom.test.mjs b/tests/quality/hosted-turn-notifications-join.dom.test.mjs
+index 977c6696a..e7cb53ad1 100644
+--- a/tests/quality/hosted-turn-notifications-join.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-join.dom.test.mjs
+@@ -1,3 +1,4 @@
++import { waitFor, within } from 'storybook/test'
+ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+ import { installScreenComponents } from '../../web/ui/components.mjs'
+ import {
+@@ -14,7 +15,11 @@ import {
+   storageKey,
+   simulateClock,
+ } from './hosted-turn-notifications-fixtures.mjs'
+-import { enterCode, joinControl } from './hosted-player-fixtures.mjs'
++import {
++  enterCode,
++  joinControl,
++  submitHostedCode,
++} from './hosted-player-fixtures.mjs'
+ 
+ beforeEach(() => {
+   simulateClock()
+@@ -98,20 +103,27 @@ it.each([
+ 
+     view.controller.activate(buttonByText(view.container, scenario.joinLabel))
+ 
+-    const joinButton = joinControl(view.container)
++    await submitHostedCode(view.container)
+ 
+-    view.controller.activate(joinButton)
++    await waitFor(() => {
++      const alert = within(view.container).getByRole('alert')
+ 
+-    expect(view.container.textContent).toContain(scenario.invalidCode)
++      expect(alert.textContent).toContain(scenario.invalidCode)
++    })
+ 
+     await enterCode(view.container, '#abcdef')
+-    view.controller.activate(joinButton)
++    await submitHostedCode(view.container)
++
++    await waitFor(() => {
++      const alert = within(view.container).getByRole('alert')
++
++      expect(alert.textContent).toContain(scenario.matchNumber)
++    })
+ 
+-    expect(view.container.textContent).toContain(scenario.matchNumber)
+     expect(fetchMock).not.toHaveBeenCalled()
+ 
+     await enterCode(view.container, shortCode)
+-    view.controller.activate(joinButton)
++    await submitHostedCode(view.container)
+ 
+     expect(view.container.textContent).toContain(scenario.engineLoading)
+ 
+@@ -119,7 +131,11 @@ it.each([
+ 
+     window.Module = runtime
+ 
+-    view.controller.activate(joinButton)
++    await flushAsync()
++
++    expect(joinControl(view.container).disabled).toBe(false)
++
++    await submitHostedCode(view.container)
+     await flushAsync()
+ 
+     expect(view.container.textContent).toContain(scenario.mapChoice)
+@@ -139,7 +155,7 @@ it.each([
+     expect(view.container.textContent).toContain(scenario.starting)
+ 
+     for (const expected of scenario.statuses) {
+-      view.controller.activate(joinButton)
++      await submitHostedCode(view.container)
+       await flushAsync()
+ 
+       expect(view.container.textContent).toContain(expected)
+@@ -298,7 +314,7 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
+   view.controller.activate(buttonByText(view.container, 'Join with a code'))
+   await enterCode(view.container, shortCode)
+   dispatchEngineState({ sessionState: 2 })
+-  view.controller.activate(joinControl(view.container))
++  await submitHostedCode(view.container)
+   await flushAsync(6500)
+ 
+   expect(view.container.textContent).toContain(
+diff --git a/tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs b/tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs
+index ef9982c36..308bf4df1 100644
+--- a/tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs
+@@ -16,8 +16,8 @@ import {
+ } from './hosted-turn-notifications-fixtures.mjs'
+ import {
+   enterCode,
+-  joinControl,
+   loadingNotice,
++  submitHostedCode,
+ } from './hosted-player-fixtures.mjs'
+ 
+ let mounted
+@@ -121,7 +121,7 @@ it.each(['ready', 'rejected'])(
+ 
+     controller.activate(buttonByText(container, 'Join with a code'))
+     await enterCode(container, legacyCode)
+-    controller.activate(joinControl(container))
++    await submitHostedCode(container)
+     await flushAsync()
+ 
+     expect(request).toHaveBeenCalledOnce()
+@@ -165,7 +165,7 @@ it('ignores a socket opening after the loading screen is disposed and cancels re
+ 
+   controller.activate(buttonByText(container, 'Join with a code'))
+   await enterCode(container, legacyCode)
+-  controller.activate(joinControl(container))
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+diff --git a/tests/quality/hosted-turn-notifications-recovery.dom.test.mjs b/tests/quality/hosted-turn-notifications-recovery.dom.test.mjs
+index f24e690af..68edc7a75 100644
+--- a/tests/quality/hosted-turn-notifications-recovery.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-recovery.dom.test.mjs
+@@ -21,6 +21,7 @@ import {
+   enterCode,
+   joinControl,
+   savedGameButton,
++  submitHostedCode,
+ } from './hosted-player-fixtures.mjs'
+ 
+ let mounted
+@@ -70,7 +71,7 @@ it('allows retrying when the native join export is ready before the socket bridg
+ 
+   const join = joinControl(container)
+ 
+-  controller.activate(join)
++  await submitHostedCode(container)
+   await flushAsync(300)
+ 
+   expect(container.textContent).toContain(
+@@ -82,7 +83,7 @@ it('allows retrying when the native join export is ready before the socket bridg
+   expect(onJoining).not.toHaveBeenCalled()
+ 
+   window.Module = runtime
+-  controller.activate(join)
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+@@ -179,6 +180,45 @@ it('ignores a queued resume action after the saved seat expires', async () => {
+   expect(onJoining).not.toHaveBeenCalled()
+ })
+ 
++it('refuses to launch when creation returns an invalid personal code', async () => {
++  const catalogue = {
++    scenarios: [{ id: 'duel', name: 'Duel', width: 36, castles: [[], []] }],
++    turnMinutes: [0],
++  }
++  const created = { matchId, hostToken: 'ABCD', roomCode: 'DUEL' }
++  const fetchMatch = vi
++    .fn()
++    .mockResolvedValueOnce(jsonResponse(catalogue))
++    .mockResolvedValueOnce(jsonResponse(created, 201))
++  const { runtime } = createMockRuntime()
++
++  vi.stubGlobal('fetch', fetchMatch)
++  window.Module = runtime
++  mounted = mountHosted({ language: 'en' })
++
++  const { controller, onJoining } = mounted
++
++  controller.activate(screen.getByRole('button', { name: 'Create new game' }))
++  await flushAsync()
++  controller.activate(
++    screen.getByRole('button', { name: 'Create match and get code' }),
++  )
++  await flushAsync()
++
++  expect(fetchMatch).toHaveBeenCalledTimes(2)
++
++  fetchMatch.mockClear()
++  controller.activate(screen.getByRole('button', { name: 'Launch game' }))
++  await flushAsync()
++
++  expect(
++    screen.getByText('Enter the four-letter invitation code.'),
++  ).toBeTruthy()
++  expect(fetchMatch).not.toHaveBeenCalled()
++  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
++  expect(onJoining).not.toHaveBeenCalled()
++})
++
+ it('retains a newly created game when the engine is still starting', async () => {
+   const fetchMatch = vi.fn(async (url, options = {}) => {
+     const request = new URL(url)
+diff --git a/tests/quality/hosted-turn-notifications-scenario.dom.test.mjs b/tests/quality/hosted-turn-notifications-scenario.dom.test.mjs
+index e1712c096..f10b85e8d 100644
+--- a/tests/quality/hosted-turn-notifications-scenario.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-scenario.dom.test.mjs
+@@ -16,7 +16,7 @@ import {
+   storageKey,
+   simulateClock,
+ } from './hosted-turn-notifications-fixtures.mjs'
+-import { enterCode, joinControl } from './hosted-player-fixtures.mjs'
++import { enterCode, submitHostedCode } from './hosted-player-fixtures.mjs'
+ 
+ beforeEach(() => {
+   simulateClock()
+@@ -73,7 +73,7 @@ async function prepareScenario() {
+   expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
+ 
+   await enterCode(container, legacyCode)
+-  controller.activate(joinControl(container))
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   const start = buttonByText(container, 'Start with this scenario')
+@@ -144,7 +144,7 @@ it.each([
+     expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+     expect(onJoining).not.toHaveBeenCalled()
+ 
+-    controller.activate(joinControl(container))
++    await submitHostedCode(container)
+     await flushAsync()
+ 
+     const nextStart = buttonByText(container, 'Start with this scenario')
+@@ -232,9 +232,7 @@ it('refreshes the available scenarios and starts the new selection only once', a
+   controller.activate(buttonByText(container, 'Join with a code'))
+   await enterCode(container, legacyCode)
+ 
+-  const join = joinControl(container)
+-
+-  controller.activate(join)
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   const start = buttonByText(container, 'Start with this scenario')
+@@ -242,7 +240,7 @@ it('refreshes the available scenarios and starts the new selection only once', a
+ 
+   expect(select.value).toBe(firstScenario.id)
+ 
+-  controller.activate(join)
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   expect(findScenarioSelect(container)).toBe(select)
+diff --git a/tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs b/tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs
+index 30efe7f6b..92460f243 100644
+--- a/tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs
+@@ -19,8 +19,8 @@ import {
+ } from './hosted-turn-notifications-fixtures.mjs'
+ import {
+   enterCode,
+-  joinControl,
+   savedGameButton,
++  submitHostedCode,
+ } from './hosted-player-fixtures.mjs'
+ import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+ 
+@@ -265,7 +265,7 @@ it('claims an invitation before requesting match readiness with the assigned sea
+ 
+   view.controller.activate(buttonByText(view.container, 'Join with a code'))
+   await enterCode(view.container, 'abcd')
+-  view.controller.activate(joinControl(view.container))
++  await submitHostedCode(view.container)
+   await flushAsync()
+ 
+   expect(view.container.textContent).toContain(
+diff --git a/tests/quality/hosted-turn-notifications-startup.dom.test.mjs b/tests/quality/hosted-turn-notifications-startup.dom.test.mjs
+index cd23da949..a91308bdd 100644
+--- a/tests/quality/hosted-turn-notifications-startup.dom.test.mjs
++++ b/tests/quality/hosted-turn-notifications-startup.dom.test.mjs
+@@ -21,7 +21,9 @@ import {
+   joinControl,
+   loadingNotice,
+   personalCode,
++  submitHostedCode,
+ } from './hosted-player-fixtures.mjs'
++import { playerControls } from './mobile-user-fixtures.mjs'
+ 
+ let mounted
+ 
+@@ -81,7 +83,7 @@ async function beginPendingJoin() {
+ 
+   const join = joinControl(container)
+ 
+-  controller.activate(join)
++  await submitHostedCode(container)
+ 
+   return { container, controller, join, requests, runtime }
+ }
+@@ -192,12 +194,10 @@ it('ignores a playable match response after the player closes the join panel', a
+   expect(buttonByText(container, 'Create match and get code')).toBeUndefined()
+ 
+   controller.activate(buttonByText(container, 'Join with a code'))
+-  controller.activate(personalCode(container))
++  await playerControls(container).user.click(personalCode(container))
+   await enterCode(container, legacyCode)
+ 
+-  const join = joinControl(container)
+-
+-  expect(controller.activate(join)).toBe(true)
++  await submitHostedCode(container)
+ 
+   await flushAsync()
+ 
+@@ -231,9 +231,9 @@ it('abandons a native reconnect when the player leaves during its first retry',
+   const { container, controller, onJoining } = mounted
+ 
+   controller.activate(buttonByText(container, 'Join with a code'))
+-  controller.activate(personalCode(container))
++  await playerControls(container).user.click(personalCode(container))
+   await enterCode(container, legacyCode)
+-  controller.activate(joinControl(container))
++  await submitHostedCode(container)
+   await flushAsync()
+ 
+   expect(loadingNotice(container).textContent).toBe('Retrying the connection…')
+@@ -272,12 +272,12 @@ it('reports a French native connection failure after the engine has time to disc
+   const { container, controller, onJoining } = mounted
+ 
+   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+-  controller.activate(personalCode(container))
++  await playerControls(container).user.click(personalCode(container))
+   await enterCode(container, legacyCode)
+ 
+   const join = joinControl(container)
+ 
+-  controller.activate(join)
++  await submitHostedCode(container)
+   await flushAsync(300)
+ 
+   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledTimes(2)
+@@ -335,12 +335,12 @@ it('retries an older personal code through the hosted pool and reports a termina
+   const { container, controller, onJoining } = mounted
+ 
+   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+-  controller.activate(personalCode(container))
++  await playerControls(container).user.click(personalCode(container))
+   await enterCode(container, legacyCode)
+ 
+   const join = joinControl(container)
+ 
+-  expect(controller.activate(join)).toBe(true)
++  await submitHostedCode(container)
+ 
+   await flushAsync()
+ 
+diff --git a/tests/quality/react-entry-adventure.dom.test.mts b/tests/quality/react-entry-adventure.dom.test.mts
+index 09fc1f5cc..2da617d1d 100644
+--- a/tests/quality/react-entry-adventure.dom.test.mts
++++ b/tests/quality/react-entry-adventure.dom.test.mts
+@@ -6,6 +6,7 @@ import {
+   showBuilderLauncher,
+   showCampaignSetup,
+   showCaveBuilderShell,
++  showHostedJoinForm,
+   showMithril,
+   showOnlineLogin,
+   showProgression,
+@@ -13,6 +14,7 @@ import {
+   showRecruitmentHall,
+   showSpellbook,
+ } from '../../src/main.tsx'
++import { createHostedJoinFixture } from '../../src/components/online/HostedJoinForm/HostedJoinForm.fixture'
+ import { createStateStore } from '../../generated/web/engine/state-store.mjs'
+ import { createProgressionSession } from '../../generated/web/progression-session.mjs'
+ import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
+@@ -62,6 +64,18 @@ it('shows the result of a battle', () => {
+   expect(screen.getByText('A glorious victory!')).toBeTruthy()
+ })
+ 
++it('mounts the hosted join form through the shared runtime', () => {
++  const services = createHostedJoinFixture(
++    'en',
++    { kind: 'invite', pending: false },
++    vi.fn().mockResolvedValue(undefined),
++  )
++
++  showHostedJoinForm(menu, services)
++
++  expect(screen.getByRole('textbox', { name: 'Invitation code' })).toBeTruthy()
++})
++
+ it('shows the sign in of the online game', () => {
+   showOnlineLogin(menu, {
+     state: createStateStore({
+diff --git a/tests/quality/readability-baseline.json b/tests/quality/readability-baseline.json
+index 4fd0bc520..816b9ba96 100644
+--- a/tests/quality/readability-baseline.json
++++ b/tests/quality/readability-baseline.json
+@@ -361,7 +361,6 @@
+   "src/browser/hosted-connection.mts goonk/plainReturnedObjects": 1,
+   "src/browser/hosted-delete-dialog.mts goonk/plainReturnedObjects": 1,
+   "src/browser/hosted-join-access.mts goonk/typesInOwnFile": 1,
+-  "src/browser/hosted-join-field.mts goonk/typesInOwnFile": 1,
+   "src/browser/hosted-join-trial.mts goonk/typesInOwnFile": 2,
+   "src/browser/hosted-join-trial.mts goonk/plainReturnedObjects": 3,
+   "src/browser/hosted-join.mts goonk/namedConditions": 2,
+@@ -797,7 +796,7 @@
+   "src/ui/heroes-kit.mjs goonk/simpleReturns": 4,
+   "src/ui/heroes-kit.mjs goonk/namedSteps": 2,
+   "src/ui/heroes-kit.mjs goonk/namedConditions": 2,
+-  "src/ui/runtime.mjs goonk/namedSteps": 3,
++  "src/ui/runtime.mjs goonk/namedSteps": 2,
+   "src/ui/runtime.mjs max-nested-callbacks": 2,
+   "src/ui/runtime.mjs goonk/namedConditions": 9,
+   "src/ui/runtime.mjs goonk/outerFunctions": 1,
+diff --git a/tests/quality/text-markup-baseline.json b/tests/quality/text-markup-baseline.json
+index aa5982b87..a974d732d 100644
+--- a/tests/quality/text-markup-baseline.json
++++ b/tests/quality/text-markup-baseline.json
+@@ -19,7 +19,6 @@
+   "src/browser/hero-movement.mts": 1,
+   "src/browser/hosted-castle-cards.mts": 3,
+   "src/browser/hosted-delete-dialog.mts": 1,
+-  "src/browser/hosted-join-field.mts": 2,
+   "src/browser/hosted-lobby-render.mts": 1,
+   "src/browser/hosted-map-picker.mts": 2,
+   "src/browser/hosted-match-form.mts": 2,
+diff --git a/tests/quality/writing-rule-baseline.json b/tests/quality/writing-rule-baseline.json
+index d23fbc7d0..2645741ad 100644
+--- a/tests/quality/writing-rule-baseline.json
++++ b/tests/quality/writing-rule-baseline.json
+@@ -449,35 +449,30 @@
+   "src/browser/hosted-join-access.mts @typescript-eslint/explicit-function-return-type": 5,
+   "src/browser/hosted-join-access.mts curly": 3,
+   "src/browser/hosted-join-access.mts goonk/writtenWords": 8,
+-  "src/browser/hosted-join-field.mts goonk/groupedTypeImports": 3,
+-  "src/browser/hosted-join-field.mts goonk/constantNames": 2,
+-  "src/browser/hosted-join-field.mts @typescript-eslint/explicit-function-return-type": 3,
+-  "src/browser/hosted-join-field.mts goonk/writtenWords": 4,
+-  "src/browser/hosted-join-field.mts curly": 2,
+   "src/browser/hosted-join-trial.mts goonk/groupedTypeImports": 2,
+   "src/browser/hosted-join-trial.mts goonk/constantNames": 2,
+   "src/browser/hosted-join-trial.mts @typescript-eslint/explicit-function-return-type": 4,
+   "src/browser/hosted-join-trial.mts curly": 6,
+   "src/browser/hosted-join.mts goonk/groupedTypeImports": 4,
+   "src/browser/hosted-join.mts goonk/constantNames": 5,
+-  "src/browser/hosted-join.mts @typescript-eslint/explicit-function-return-type": 14,
++  "src/browser/hosted-join.mts @typescript-eslint/explicit-function-return-type": 13,
+   "src/browser/hosted-join.mts goonk/writtenWords": 18,
+   "src/browser/hosted-join.mts curly": 14,
+   "src/browser/hosted-lobby-actions.mts goonk/groupedTypeImports": 2,
+-  "src/browser/hosted-lobby-actions.mts @typescript-eslint/explicit-function-return-type": 4,
+-  "src/browser/hosted-lobby-actions.mts curly": 8,
++  "src/browser/hosted-lobby-actions.mts @typescript-eslint/explicit-function-return-type": 3,
++  "src/browser/hosted-lobby-actions.mts curly": 6,
+   "src/browser/hosted-lobby-actions.mts goonk/writtenWords": 2,
+   "src/browser/hosted-lobby-render.mts goonk/groupedTypeImports": 2,
+   "src/browser/hosted-lobby-render.mts @typescript-eslint/explicit-function-return-type": 9,
+   "src/browser/hosted-lobby-render.mts goonk/writtenWords": 19,
+-  "src/browser/hosted-lobby-render.mts curly": 9,
++  "src/browser/hosted-lobby-render.mts curly": 8,
+   "src/browser/hosted-lobby-views.mts goonk/groupedTypeImports": 9,
+   "src/browser/hosted-lobby-views.mts @typescript-eslint/explicit-function-return-type": 3,
+   "src/browser/hosted-lobby-views.mts curly": 4,
+   "src/browser/hosted-lobby.mts goonk/groupedTypeImports": 4,
+-  "src/browser/hosted-lobby.mts goonk/constantNames": 3,
+-  "src/browser/hosted-lobby.mts @typescript-eslint/explicit-function-return-type": 6,
+-  "src/browser/hosted-lobby.mts curly": 3,
++  "src/browser/hosted-lobby.mts goonk/constantNames": 1,
++  "src/browser/hosted-lobby.mts @typescript-eslint/explicit-function-return-type": 3,
++  "src/browser/hosted-lobby.mts curly": 2,
+   "src/browser/hosted-map-picker.mts goonk/groupedTypeImports": 11,
+   "src/browser/hosted-map-picker.mts goonk/constantNames": 1,
+   "src/browser/hosted-map-picker.mts @typescript-eslint/explicit-function-return-type": 9,
+@@ -529,7 +524,7 @@
+   "src/browser/hosted-seats.mts curly": 1,
+   "src/browser/hosted-turn-notifications.mts goonk/groupedTypeImports": 4,
+   "src/browser/hosted-turn-notifications.mts @typescript-eslint/explicit-function-return-type": 4,
+-  "src/browser/hosted-turn-notifications.mts curly": 8,
++  "src/browser/hosted-turn-notifications.mts curly": 7,
+   "src/browser/i18n.mts goonk/groupedTypeImports": 1,
+   "src/browser/i18n.mts goonk/constantNames": 6,
+   "src/browser/i18n.mts goonk/writtenWords": 9,

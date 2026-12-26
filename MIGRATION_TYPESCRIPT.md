@@ -6,7 +6,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-Armée du héros attend la correction de l’import Storybook. Le groupe Laisser une troupe, PR 90, 97, 99, 100, 105 et 107, passe la couverture ciblée et les 104 tâches de la qualification. La publication et l’essai iPhone restent à vérifier. Rejoindre avec un code suit.
+P06. Laisser une troupe est en ligne sur `260a51fa9` et le parcours Safari passe en portrait et paysage sur iPhone 17. Rejoindre reste bloqué par l’annulation du checkout GitHub. Armée reste bloqué par les parcours natifs des statistiques et portraits. Le deuxième sous-lot Armée est prêt localement et dépend du premier. DeepSeek Flash en mode `high` obtient cinq modules acceptés sur cinq. Reprendre par les parcours natifs ciblés du premier sous-lot Armée. Voir le dernier relais pour les preuves.
+
+P06. Laisser une troupe est publié sur `260a51fa9`. Son essai iPhone échoue à l’initialisation de WebDriverAgent. La qualification de Rejoindre avec un code sur `6bb5f207` est annulée pendant un checkout de couverture. Le lot reste bloqué. Armée #133 à #136 est en contrôle complet sur `b360d191c`, composé depuis le dernier Pages après vérification de Storybook et du contrôle DOM. Le correctif Storybook Armée passe sur Chromium et WebKit. Les cinq modules Flash en mode `high` sont acceptés, sans correction envoyée. Voir le dernier relais pour les preuves et la suite.
+
+Armée du héros attend la correction de l’import Storybook. Le groupe Laisser une troupe, PR 90, 97, 99, 100, 105 et 107, passe la couverture ciblée et les 104 tâches de la qualification. Pages a vérifié la publication `260a51fa9`. L’essai iPhone suit cette publication. Rejoindre avec un code suit.
 
 Les PR 155, 156, 154, 122 et 157 passent la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51940334932) sur `72b628de`. Les 104 tâches passent et 832 modules atteignent 100 % aux quatre mesures. Le [témoin Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51937045806) passe avec un appui par orientation. La publication Pages doit être vérifiée sur le commit qui épingle cette preuve.
 

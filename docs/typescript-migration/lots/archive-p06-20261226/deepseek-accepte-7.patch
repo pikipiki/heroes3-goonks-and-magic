@@ -1,0 +1,77 @@
+diff --git a/src/browser/creature-rank-tab-selection.mts b/src/browser/creature-rank-tab-selection.mts
+new file mode 100644
+--- /dev/null
++++ b/src/browser/creature-rank-tab-selection.mts
+@@ -0,0 +1,23 @@
++import type { CreatureRankTabSelection } from './creature-rank-tab-selection.types.mjs'
++
++export function creatureRankTabSelection(
++  view: string | undefined,
++  integrated: boolean,
++): CreatureRankTabSelection[] {
++  if (integrated) {
++    return []
++  }
++
++  const detailSelected = view === 'detail'
++  const radarSelected = view === 'radar'
++  const detail: CreatureRankTabSelection = {
++    key: 'detail',
++    selected: detailSelected,
++  }
++  const radar: CreatureRankTabSelection = {
++    key: 'radar',
++    selected: radarSelected,
++  }
++
++  return [detail, radar]
++}
+diff --git a/src/browser/creature-rank-tab-selection.types.mts b/src/browser/creature-rank-tab-selection.types.mts
+new file mode 100644
+--- /dev/null
++++ b/src/browser/creature-rank-tab-selection.types.mts
+@@ -0,0 +1,4 @@
++export interface CreatureRankTabSelection {
++  readonly key: 'detail' | 'radar'
++  readonly selected: boolean
++}
+diff --git a/tests/quality/creature-rank-tab-selection.test.mts b/tests/quality/creature-rank-tab-selection.test.mts
+new file mode 100644
+--- /dev/null
++++ b/tests/quality/creature-rank-tab-selection.test.mts
+@@ -0,0 +1,35 @@
++import { expect, it } from 'vitest'
++import { creatureRankTabSelection } from '../../src/browser/creature-rank-tab-selection.mts'
++
++it('returns no tabs when integrated', () => {
++  const tabs = creatureRankTabSelection('detail', true)
++
++  expect(tabs).toEqual([])
++})
++
++it('selects the detail tab', () => {
++  const tabs = creatureRankTabSelection('detail', false)
++
++  expect(tabs).toEqual([
++    { key: 'detail', selected: true },
++    { key: 'radar', selected: false },
++  ])
++})
++
++it('selects the radar tab', () => {
++  const tabs = creatureRankTabSelection('radar', false)
++
++  expect(tabs).toEqual([
++    { key: 'detail', selected: false },
++    { key: 'radar', selected: true },
++  ])
++})
++
++it('selects no tab without a view', () => {
++  const tabs = creatureRankTabSelection(undefined, false)
++
++  expect(tabs).toEqual([
++    { key: 'detail', selected: false },
++    { key: 'radar', selected: false },
++  ])
++})

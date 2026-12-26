@@ -1,0 +1,66 @@
+diff --git a/src/browser/town-building-effect-family.mts b/src/browser/town-building-effect-family.mts
+new file mode 100644
+--- /dev/null
++++ b/src/browser/town-building-effect-family.mts
+@@ -0,0 +1,26 @@
++import type { TownBuildingEffectFamily } from './town-building-effect-family.types.mts'
++
++const DWELLING_PREFIX = 'dwelling'
++const MAGE_GUILD_PREFIX = 'mageGuild'
++const HORDE_PREFIX = 'horde'
++const CREATURE_FAMILY: TownBuildingEffectFamily = 'creatures'
++const SPELL_FAMILY: TownBuildingEffectFamily = 'spells'
++const GROWTH_FAMILY: TownBuildingEffectFamily = 'growth'
++
++export function townBuildingEffectFamily(
++  buildingKey: string,
++): TownBuildingEffectFamily | undefined {
++  if (buildingKey.startsWith(DWELLING_PREFIX)) {
++    return CREATURE_FAMILY
++  }
++
++  if (buildingKey.startsWith(MAGE_GUILD_PREFIX)) {
++    return SPELL_FAMILY
++  }
++
++  if (buildingKey.startsWith(HORDE_PREFIX)) {
++    return GROWTH_FAMILY
++  }
++
++  return undefined
++}
+diff --git a/src/browser/town-building-effect-family.types.mts b/src/browser/town-building-effect-family.types.mts
+new file mode 100644
+--- /dev/null
++++ b/src/browser/town-building-effect-family.types.mts
+@@ -0,0 +1 @@
++export type TownBuildingEffectFamily = 'creatures' | 'spells' | 'growth'
+diff --git a/tests/quality/town-building-effect-family.test.mts b/tests/quality/town-building-effect-family.test.mts
+new file mode 100644
+--- /dev/null
++++ b/tests/quality/town-building-effect-family.test.mts
+@@ -0,0 +1,24 @@
++import { expect, it } from 'vitest'
++import { townBuildingEffectFamily } from '../../src/browser/town-building-effect-family.mts'
++
++it('maps dwelling, mage guild and horde keys to their effect family', () => {
++  expect(townBuildingEffectFamily('dwellingLvl1')).toBe('creatures')
++  expect(townBuildingEffectFamily('mageGuild1')).toBe('spells')
++  expect(townBuildingEffectFamily('horde1')).toBe('growth')
++})
++
++it('keeps special and castle keys in the caller lookup', () => {
++  expect(townBuildingEffectFamily('special1')).toBeUndefined()
++  expect(townBuildingEffectFamily('castle')).toBeUndefined()
++})
++
++it('keeps unknown keys in the caller lookup', () => {
++  expect(townBuildingEffectFamily('marketplace')).toBeUndefined()
++  expect(townBuildingEffectFamily('')).toBeUndefined()
++})
++
++it('matches prefixes case-sensitively', () => {
++  expect(townBuildingEffectFamily('DwellingLvl1')).toBeUndefined()
++  expect(townBuildingEffectFamily('MageGuild1')).toBeUndefined()
++  expect(townBuildingEffectFamily('Horde1')).toBeUndefined()
++})
