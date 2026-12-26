@@ -7,12 +7,12 @@ import {
   advanceBuilderProgress,
 } from './cave-builder-session.mjs'
 import { createTimer } from './timed-wait.mjs'
-import type { BuilderContext } from './cave-builder-offers.mjs'
 import type { Choice } from './cave-builder-page.mjs'
 import type {
   BuilderProgress,
   BuilderProgressEvent,
 } from './cave-builder-session.types.mjs'
+import type { BuilderContext } from './cave-builder-view.types.mjs'
 
 interface TownState {
   readonly mode?: string
@@ -53,7 +53,7 @@ function contextOf(state: TownState): BuilderContext | null {
   const extensionIds = extensions.map(({ id: buildingId }) => buildingId)
   const revision = JSON.stringify([state.caveBuilder, extensionIds])
 
-  return { data: builder, revision, extensions, resourceNames }
+  return { snapshot: builder, revision, extensions, resourceNames }
 }
 
 function confirmationTarget(
@@ -123,7 +123,7 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
 
     if (page.show(context)) reset()
 
-    page.paint(progress, context.data)
+    page.paint(progress, context.snapshot)
   }
 
   function advance(event: BuilderProgressEvent<Choice>): void {
