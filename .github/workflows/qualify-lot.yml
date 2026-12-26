@@ -360,6 +360,10 @@ jobs:
             /*
             !/outputs/
           sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        continue-on-error: true
+        with:
+          node-version: '22'
       - name: Authenticate unchanged browser inputs
         id: donor
         run: |
@@ -418,11 +422,6 @@ jobs:
           else
             echo 'Inputs or donor proof could not be verified. Running the browser checks.'
           fi
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        if: steps.donor.outputs.eligible == 'true'
-        continue-on-error: true
-        with:
-          node-version: '22'
       - name: Build and verify the candidate package
         id: candidate
         if: steps.donor.outputs.eligible == 'true'

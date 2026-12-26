@@ -11,6 +11,9 @@ it('uses browser evidence only after binding a successful donor to the exact pac
   const plan = workflowJob(QUALIFICATION, 'browser-plan')
   const compared = workflowJob(QUALIFICATION, 'compared')
 
+  expect(plan.indexOf('actions/setup-node@')).toBeLessThan(
+    plan.indexOf('Authenticate unchanged browser inputs'),
+  )
   expect(plan).toContain('assert.equal(run.run_attempt, 1)')
   expect(plan).toContain('runRefusals({run,')
   expect(plan).toContain(
