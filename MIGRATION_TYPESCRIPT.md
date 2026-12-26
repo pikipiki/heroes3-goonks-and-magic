@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les trois brouillons Bâtiments sont prêts pour un futur contrôle. Les commandes de construction en React passent sur les parcours Chromium et WebKit.
+P06. Les trois brouillons Bâtiments sont prêts pour un futur contrôle. Les commandes de construction en React passent sur les parcours Chromium et WebKit. Les nouvelles sources, stories et preuves sont inscrites dans l’inventaire.
 
 P06. Préparation Bâtiments et Commandant pendant la qualification Armée. Le modèle DeepSeek reprend les règles précises des refus, et la vague suivante vise l’équipement des troupes sans PR ouverte.
 

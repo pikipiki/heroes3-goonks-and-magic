@@ -264,3 +264,5 @@ La vague de construction et commandant a accepté deux modules sur quatre au pre
 ## Panneau des commandes de construction préparé
 
 Les actions de construction, de navigation vers un prérequis et de retour sont montées depuis des données typées. Le bouton principal vient de DeepSeek, puis le contrôleur d’origine traite la commande du moteur. Le modèle garde le délai de confirmation et les états de blocage. Cinq tests couvrent trois modules à 100 % aux quatre mesures. Le parcours de construction passe en Chromium et WebKit sur les mêmes données et dimensions. Le ratchet accepte une écriture HTML de moins depuis `town-building-panel.mts`. Grouper la liste, le détail et ce panneau après Créatures.
+
+Les trois brouillons Bâtiments [160](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/160), [161](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/161) et [162](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/162) sont sauvegardés. La tête du dernier brouillon inscrit les sources émises, les stories et les tests de l’ensemble. Rapprocher l’inventaire du futur commit assemblé sur Pages avant de lancer sa qualification.
