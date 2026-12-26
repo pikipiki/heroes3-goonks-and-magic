@@ -19,7 +19,7 @@ export function createJoinField(): JoinField {
   const alerts = createUIElement('button')
   alerts.type = 'button'
   alerts.dataset.nativeClick = ''
-  const status = document.createElement('p')
+  const status = createUIElement('p')
   status.setAttribute('role', 'status')
 
   const state = createStateStore(INITIAL_STATE)

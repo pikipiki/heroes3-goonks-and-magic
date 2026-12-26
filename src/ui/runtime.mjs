@@ -301,7 +301,9 @@ export function createMaterialElement(tag='div'){
  host.addEventListener=(type,handler,options)=>{listeners.push([type,handler,options]);listen(type,handler,options);};
  const react=createRoot(host);
  const component=tag==='button'?Button:tag==='a'?Link:Box;
- flushSync(()=>react.render(themed(h(component,{...(component===Box?{component:tag}:{}),...(tag==='button'?{type:'button',variant:'outlined','data-mui-component':'Button'}:{})}))));
+ const nodeProps={...(component===Box?{component:tag}:{}),...(tag==='button'?{type:'button',variant:'outlined','data-mui-component':'Button'}:{})};
+ const element=tag==='p'?h(Typography,{component:'p',variant:'body2'}):h(component,nodeProps);
+ flushSync(()=>react.render(themed(element)));
  const node=host.firstElementChild;
  for(const [type,handler,options]of listeners)node.addEventListener(type,handler,options);
  if(tag==='button'){Object.defineProperty(node,'className',{configurable:true,get:()=>node.getAttribute('class')||'',set:value=>{
