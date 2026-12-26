@@ -242,3 +242,7 @@ Le correctif Créatures en contexte est commité et poussé sur `backup/p06-crea
 ## Approche du seuil de 5 % à 20 h 21 CET
 
 La dernière mesure est de 446 787 jetons d’entrée sur 475 000. Armée #133 à #136 reste en ligne sur `00e662a67` et les quatre PR sont closes. [Safari GitHub 51993378941](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51993378941) est actif. Une vérification locale de la même révision a commencé dans le simulateur dédié. Le processus local est 92488, avec le chemin du rapport dans `/private/tmp/goonk-p06-army-iphone-local.current`. La commande 1151 suit déjà GitHub. À la fin de l’essai, enregistrer le résultat puis lancer `zsh /private/tmp/goonk-p06-start-army-second-final.zsh after-join`. Si le dossier temporaire disparaît, reprendre les têtes de sauvegarde et les [lanceurs archivés](archive-p06-20261226/LANCEURS-QUALIFICATION.md).
+
+## Safari Armée validé localement à 20 h 25 CET
+
+L’iPhone 17 simulé sous iOS 27.3 passe le parcours complet sur Pages `00e662a67`, avec un appui sur le menu dans chaque orientation. La garde de chargement fait partie du script exécuté. Le rapport est dans le dossier indiqué par `/private/tmp/goonk-p06-army-iphone-local.current`. Safari GitHub reste en cours. Lancer le contrôle complet du second sous-lot Armée avec `zsh /private/tmp/goonk-p06-start-army-second-final.zsh after-join`. Si le contexte se termine, reprendre ce contrôle sans le relancer.

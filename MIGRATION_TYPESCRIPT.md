@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Safari iPhone valide le premier sous-lot Armée sur Pages. Le deuxième sous-lot passe à la qualification complète.
+
 P06. Les PR 133 à 136 sont en ligne et closes. Safari GitHub et le repli local vérifient la tête publiée. Le prochain contrôle du deuxième sous-lot Armée est prêt dans le relais.
 
 P06. Armée #133 à #136 est en ligne sur `00e662a67` après les neuf tâches Pages. L’essai Safari est en cours. Le deuxième sous-lot Armée et le groupe Créatures sont sauvegardés.
