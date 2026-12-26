@@ -2,9 +2,9 @@ import { render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { useLanguage } from '../../../hooks/useLanguage'
-import { CaveBuilderIntactOffers } from './CaveBuilderIntactOffers'
+import { CaveBuilderOffers } from './CaveBuilderOffers'
 
-import type { IntactOffersView } from '../../../browser/cave-builder-intact-view.types.mjs'
+import type { CaveBuilderOffersView } from '../../../browser/cave-builder-view.types.mjs'
 import type { Choice } from '../../../browser/cave-builder-page.types.mjs'
 import type { Language } from '../../../browser/locale-state.mjs'
 
@@ -55,7 +55,57 @@ const VIEW = {
     },
     { name: '', lines: [{ text: '<unknown>' }], actions: [] },
   ],
-} satisfies IntactOffersView
+  actions: [],
+} satisfies CaveBuilderOffersView
+
+const RECRUIT_GHOSTS: Choice = {
+  offerIndex: 0,
+  operation: 4,
+  selection: 2,
+  option: 0,
+}
+
+const REBUILD_CASTLE: Choice = {
+  offerIndex: 1,
+  operation: 2,
+  selection: 0,
+  option: 0,
+}
+
+const RECRUIT_CAPTION = 'Recruit 2 ghosts (2 Wood, 1 resources)'
+
+const RUINS = {
+  intro: [{ text: 'Choose an action for the ruined town.' }],
+  buildings: [],
+  actions: [
+    {
+      choice: RECRUIT_GHOSTS,
+      enabled: true,
+      label: {
+        key: 'caveBuilder.ghostRecruitMany',
+        values: {
+          count: 2,
+          price: {
+            parts: [
+              {
+                key: 'caveBuilder.resourceAmount',
+                values: { amount: 2, resource: 'Wood' },
+              },
+              {
+                key: 'caveBuilder.resourceAmount',
+                values: {
+                  amount: 1,
+                  resource: { key: 'caveBuilder.resourceFallback' },
+                },
+              },
+            ],
+          },
+        },
+      },
+    },
+    { choice: REBUILD_CASTLE, enabled: true, label: 'Rebuild Castle' },
+  ],
+} satisfies CaveBuilderOffersView
 
 const LOCALES: readonly {
   readonly language: Language
@@ -115,7 +165,7 @@ it.each(LOCALES)(
 
     vi.mocked(useLanguage).mockReturnValue(language)
     render(
-      <CaveBuilderIntactOffers
+      <CaveBuilderOffers
         view={VIEW}
         selectedIndex={DEMOLITION.offerIndex}
         translateNative={translateNative}
@@ -159,3 +209,42 @@ it.each(LOCALES)(
     expect(onChoose).toHaveBeenCalledWith(DEMOLITION, choice)
   },
 )
+
+it('keeps ghost recruitment and rebuilding as direct keyboard actions', async () => {
+  const user = userEvent.setup()
+  const onChoose = vi.fn()
+
+  vi.mocked(useLanguage).mockReturnValue('en')
+  render(
+    <CaveBuilderOffers
+      view={RUINS}
+      selectedIndex={RECRUIT_GHOSTS.offerIndex}
+      translateNative={translateNative}
+      onChoose={onChoose}
+    />,
+  )
+
+  const recruit = screen.getByRole('button', { name: RECRUIT_CAPTION })
+  const rebuild = screen.getByRole('button', { name: 'Rebuild Castle' })
+
+  await user.tab()
+
+  expect(recruit).toHaveFocus()
+
+  await user.keyboard('{Enter}')
+  await user.tab()
+
+  expect(rebuild).toHaveFocus()
+
+  await user.keyboard('{Enter}')
+
+  expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  expect(recruit).toHaveAttribute('aria-pressed', 'true')
+  expect(rebuild).toHaveAttribute('aria-pressed', 'false')
+  expect(recruit).toHaveAttribute('data-builder-op', '4')
+  expect(rebuild).toHaveAttribute('data-builder-op', '2')
+  expect(onChoose.mock.calls).toEqual([
+    [RECRUIT_GHOSTS, RECRUIT_CAPTION],
+    [REBUILD_CASTLE, 'Rebuild Castle'],
+  ])
+})

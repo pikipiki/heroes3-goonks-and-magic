@@ -145,7 +145,7 @@ export function createBuilderPage(host, handlers) {
       }
       const { state, nativeBody, disposeNativeBody } = panel
       selectedLabel = ''
-      if (context.data.ruined) {
+      if (context.snapshot.ruined) {
         if (state.read().intactView) {
           updateScreen(() => state.publish(INITIAL_SHELL))
         }

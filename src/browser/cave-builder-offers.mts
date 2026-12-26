@@ -7,18 +7,10 @@ import type {
   RuinOffer,
 } from './cave-builder-ruin-offers.types.mjs'
 import type {
-  BuilderBuilding,
-  BuilderData,
-  GhostOffer,
-  NativeBuilding,
-} from './engine/cave-builder-schema.mjs'
-
-export interface BuilderContext {
-  readonly data: BuilderData
-  readonly revision: string
-  readonly extensions: readonly NativeBuilding[]
-  readonly resourceNames: readonly string[]
-}
+  BuilderContext,
+  BuilderOfferLine,
+} from './cave-builder-view.types.mjs'
+import type { BuilderBuilding, GhostOffer } from './engine/cave-builder-schema.mjs'
 
 const factions = [
   'Château',
@@ -63,21 +55,49 @@ export function ruinWarning(
   )
 }
 
+export function builderIntroduction({
+  snapshot: builder,
+  extensions,
+}: BuilderContext): BuilderOfferLine[] {
+  const remaining = Number(builder.remaining)
+  const intro: BuilderOfferLine[] = [
+    { text: { key: 'caveBuilder.remaining', values: { remaining } } },
+  ]
+
+  if (builder.movementCost) {
+    const movement = builder.movementCost
+    intro.push({
+      text: { key: 'caveBuilder.movementCost', values: { movement } },
+    })
+  }
+
+  if (extensions.length > 0) {
+    const names = extensions.map(({ name }) => plainGameText(name))
+    const extensionNames = names.join(', ')
+    intro.push({
+      text: { key: 'caveBuilder.extensionLoss', values: { extensionNames } },
+      warning: true,
+    })
+  }
+
+  return intro
+}
+
 const conditionsMarkup = (experience?: number, health?: number) =>
   experience || health
     ? `<p>Conditions : ${Number(experience)} expérience ; ${Number(health)} points de vie dans l’armée.</p>`
     : ''
 
-function introductionMarkup({ data, extensions }: BuilderContext) {
-  const movement = data.movementCost
-    ? `<p>Combattre des occupants coûte ${Number(data.movementCost)} points de déplacement.</p>`
+function introductionMarkup({ snapshot, extensions }: BuilderContext) {
+  const movement = snapshot.movementCost
+    ? `<p>Combattre des occupants coûte ${Number(snapshot.movementCost)} points de déplacement.</p>`
     : ''
   const names = extensions.map(({ name }) => safeText(name)).join(', ')
   const warning = extensions.length
     ? `<p class="builder-ruin-warning">La mise en ruine supprimera aussi ${names} et leurs recrues en réserve, sans récupération.</p>`
     : ''
 
-  return `<p>${Number(data.remaining)} démolitions restantes aujourd’hui. Vérifie les coûts et les ressources récupérées avant de confirmer.</p>${movement}${warning}`
+  return `<p>${Number(snapshot.remaining)} démolitions restantes aujourd’hui. Vérifie les coûts et les ressources récupérées avant de confirmer.</p>${movement}${warning}`
 }
 
 function ghostMarkup(offer: GhostOffer, resourceNames: readonly string[]) {
@@ -124,8 +144,8 @@ function factionsMarkup({
   return buttons.join('')
 }
 
-function ruinMarkup({ data, resourceNames }: BuilderContext): string {
-  const offer = ruinOffer(data)
+function ruinMarkup({ snapshot, resourceNames }: BuilderContext): string {
+  const offer = ruinOffer(snapshot)
   const { reason, readyDay, gold, rebuilding, ghosts } = offer
   const waiting =
     reason ||
