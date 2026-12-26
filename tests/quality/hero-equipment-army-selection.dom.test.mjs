@@ -40,6 +40,9 @@ it('mounts split controls only while enabled and keeps keyboard focus on the tog
 
   expect(document.activeElement).toBe(splitToggle())
   expect(quantity().value).toBe('5')
+  expect(quantity().min).toBe('1')
+  expect(quantity().max).toBe('9')
+  expect(quantity().getAttribute('data-mui-field')).toBe('text')
 
   await press('Increase quantity')
 
@@ -108,10 +111,7 @@ it('updates army slots in place and keeps troop management on the selection', as
   const onManage = vi.fn()
   const { equipment } = mountEquipment('en', { onManage })
 
-  const slots = () =>
-    screen
-      .getAllByRole('button', { name: / × |Empty slot/u })
-      .map((slot) => slot.getAttribute('aria-label'))
+  const slots = () => screen.getAllByRole('button', { name: / × |Empty slot/u })
 
   equipment.update(
     armyState([pikemen, single], {
@@ -129,9 +129,9 @@ it('updates army slots in place and keeps troop management on the selection', as
 
   expect(screen.queryByText('Knowledge +2')).toBeNull()
   expect(slots().slice(0, 3)).toEqual([
-    'Empty slot #1',
-    'Archer × 1',
-    'Pikeman × 10',
+    button('Empty slot #1'),
+    button('Archer × 1'),
+    button('Pikeman × 10'),
   ])
   expect(button('Archer × 1').getAttribute('aria-pressed')).toBe('true')
   expect(button('Manage troop').disabled).toBe(false)
@@ -170,6 +170,11 @@ it('keeps focus and clears the French controls when a selected troop disappears'
   expect(inspect.disabled).toBe(true)
   expect(splitToggle().disabled).toBe(true)
   expect(button('Gérer la troupe').disabled).toBe(true)
+
+  equipment.update(armyState([{ ...pikemen, count: 9 }, single]))
+
+  expect(document.activeElement).toBe(slot)
+  expect(button('Pikeman × 9')).toBe(slot)
 
   await userEvent.click(inspect)
 

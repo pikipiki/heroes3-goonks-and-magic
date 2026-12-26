@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest'
 import { screen, userEvent } from 'storybook/test'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
