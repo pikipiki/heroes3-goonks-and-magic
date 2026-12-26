@@ -1,3 +1,4 @@
+import { townBuildingEffectFamily } from './town-building-effect-family.mjs'
 export interface SummarizedBuilding {
   readonly key?: string | null
 }
@@ -85,11 +86,8 @@ const namedEffects = new Map<string, Effect>([
 ])
 
 function effectOf(key: string, faction: string): Effect {
-  if (key.startsWith('dwelling')) return 'creatures'
-
-  if (key.startsWith('mageGuild')) return 'spells'
-
-  if (key.startsWith('horde')) return 'growth'
+  const family = townBuildingEffectFamily(key)
+  if (family !== undefined) return family
 
   if (/^special\d+$/.test(key))
     return specials[faction]?.[Number(key.slice(7)) - 1] || 'generic'

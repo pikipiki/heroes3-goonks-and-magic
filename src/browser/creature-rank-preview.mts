@@ -1,3 +1,4 @@
+import { creatureRankTabSelection } from './creature-rank-tab-selection.mjs'
 import { closestTarget } from './closest-target.mjs'
 import {
   comparisonMarkup,
@@ -68,21 +69,24 @@ function controlsMarkup(
   { preview, view, isFrench }: RankView,
   integrated: boolean,
 ) {
-  const tabs = integrated
-    ? ''
-    : verticalTabsMarkup({
-        className: 'creature-rank__tabs',
-        label: isFrench ? 'Vue des gains de rang' : 'Rank gains view',
-        landscapeOnly: true,
-        items: [
-          { key: 'detail', label: isFrench ? 'Détail' : 'Details' },
-          { key: 'radar', label: isFrench ? '5 forces' : '5 attributes' },
-        ].map(({ key, label }) => ({
-          label,
-          selected: key === view,
-          attributes: `data-rank-view="${key}"`,
-        })),
-      })
+  const choices = creatureRankTabSelection(view, integrated)
+  const labels = {
+    detail: isFrench ? 'Détail' : 'Details',
+    radar: isFrench ? '5 forces' : '5 attributes',
+  }
+  const tabs =
+    choices.length === 0
+      ? ''
+      : verticalTabsMarkup({
+          className: 'creature-rank__tabs',
+          label: isFrench ? 'Vue des gains de rang' : 'Rank gains view',
+          landscapeOnly: true,
+          items: choices.map(({ key, selected }) => ({
+            label: labels[key],
+            selected,
+            attributes: `data-rank-view="${key}"`,
+          })),
+        })
   const sliderLabel = isFrench ? 'Rang à prévisualiser' : 'Rank to preview'
 
   return `<input class="creature-rank__slider" type="range" min="0" max="${maximumRank}" step="1" value="${preview.rank}" data-rank-preview data-marks="labels" aria-label="${escapeUI(sliderLabel)}"><p class="creature-rank__caption" data-rank-caption></p><div class="creature-rank__workspace${integrated ? ' creature-rank__workspace--integrated' : ''}">${tabs}<div class="creature-rank__view" data-rank-panel></div></div>`

@@ -1659,8 +1659,9 @@
     ]
   },
   "web/town-building-summary.mjs": {
-    "current": "1fb7cdb770018a87cb9cb5d71446da1f4dbbfc55e812fb0a522736789da75d70",
+    "current": "8f8dec27f7ecf390d9ba74b7516e038ced0c71309565bc4199f8471229a8e03f",
     "previous": [
+      "1fb7cdb770018a87cb9cb5d71446da1f4dbbfc55e812fb0a522736789da75d70",
       "7d1889a9ae508e3b15b1c6159715a7136533f6ec6d6cd138c55023ec0001f1ad",
       "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e"
     ]

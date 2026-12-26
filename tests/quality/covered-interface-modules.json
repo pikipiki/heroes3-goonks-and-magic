@@ -1,4 +1,13 @@
 [
+  "generated/web/blacksmith.mjs",
+  "generated/web/commander-rank-display.mjs",
+  "generated/web/creature-experience-progress.mjs",
+  "generated/web/creature-rank-tab-selection.mjs",
+  "generated/web/creature-stack-count.mjs",
+  "generated/web/hill-fort-choice.mjs",
+  "generated/web/native-area.mjs",
+  "generated/web/resource-prices.mjs",
+  "generated/web/town-building-effect-family.mjs",
   "src/components/battle/LossRow/LossRow.tsx",
   "src/components/battle/ResultSide/ResultSide.tsx",
   "src/components/campaign/BonusChoices/BonusChoices.tsx",
@@ -215,9 +224,5 @@
   "src/utils/thievesGuildView.ts",
   "src/utils/townTile.ts",
   "src/utils/weeklyRecruitsView.ts",
-  "src/utils/wogRuleChoices.ts",
-  "generated/web/blacksmith.mjs",
-  "generated/web/hill-fort-choice.mjs",
-  "generated/web/native-area.mjs",
-  "generated/web/resource-prices.mjs"
+  "src/utils/wogRuleChoices.ts"
 ]
