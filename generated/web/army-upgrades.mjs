@@ -3,10 +3,10 @@ import {
   armyUpgradeAffordable,
   createUpgradePage,
 } from './army-upgrade-page.mjs'
-import { closestTarget } from './closest-target.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
-import { uiText, useScreenComponents } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 export {
   armyUpgradeAffordable,
   armyUpgradeUnavailableMessage,
@@ -38,13 +38,7 @@ function applyOperation(request, operation, army) {
   if (operation.status === 'failed') {
     request.failed = true
     request.quote = null
-    stopWaiting(
-      request,
-      uiText(
-        'Upgrade interrupted. Already completed evolutions are retained. Close and check the army.',
-        'Amélioration interrompue. Les évolutions déjà effectuées sont conservées. Ferme et vérifie l’armée.',
-      ),
-    )
+    stopWaiting(request, readMessage('armyUpgrade.interrupted', getLanguage()))
   }
   const finished = operation.status === 'done' && request.running
   if (finished) request.pending = false
@@ -56,38 +50,20 @@ function applyQuote(request, quote) {
     quote.status !== 'ready' &&
     quote.hash !== request.quote?.hash
   )
-    stopWaiting(
-      request,
-      uiText(
-        'The army or cost changed. Review and confirm again.',
-        'L’armée ou le coût a changé. Vérifie puis confirme à nouveau.',
-      ),
-    )
+    stopWaiting(request, readMessage('armyUpgrade.changed', getLanguage()))
   if (!request.pending && !request.failed) request.quote = quote
   if (quote.status === 'unavailable' && request.pending)
     stopWaiting(
       request,
-      uiText(
-        'Upgrade unavailable. Check the army and resources.',
-        'Amélioration indisponible. Vérifie l’armée et les ressources.',
-      ),
+      readMessage('armyUpgrade.quoteUnavailable', getLanguage()),
     )
 }
 const refuseUpgrade = (request) =>
-  stopWaiting(
-    request,
-    uiText(
-      'Upgrade not accepted. Close and request a new quote.',
-      'Amélioration non acceptée. Ferme et demande un nouveau devis.',
-    ),
-  )
+  stopWaiting(request, readMessage('armyUpgrade.refused', getLanguage()))
 const missingQuote = () =>
-  uiText(
-    'No quote received. Close and try again.',
-    'Devis non reçu. Ferme puis réessaie.',
-  )
-export function createArmyUpgrades({ root, command, portrait = () => '' }) {
-  const page = createUpgradePage(root, portrait)
+  readMessage('armyUpgrade.missingQuote', getLanguage())
+export function createArmyUpgrades({ root, command, portraitSource }) {
+  const page = createUpgradePage(root, { confirm, close }, portraitSource)
   const quoteLimit = createTimer(answerLimit, reportMissingQuote)
   const upgradeLimit = createTimer(answerLimit, reportRefusal)
   const request = { ...untouched }
@@ -121,17 +97,18 @@ export function createArmyUpgrades({ root, command, portrait = () => '' }) {
     armyOrders.upgradeArmy(command, armyId, hash)
     if (army !== null) render()
   }
-  page.panel.addEventListener('click', (event) => {
-    const button = closestTarget(event, 'button')
-    if (!button || button.disabled) return
-    if (button.hasAttribute('data-army-upgrade-cancel')) close()
-    else if (
-      button.hasAttribute('data-army-upgrade-confirm') &&
-      armyUpgradeAffordable(request.quote, state.resources) &&
-      state.turn
-    )
-      confirmUpgrade(required(army, 'army'), required(request.quote, 'quote'))
-  })
+  function confirm() {
+    const { quote, pending } = request
+    const armyId = army
+    const allowed = Boolean(state.turn) && state.heroWindow?.owned !== false
+    if (pending || !allowed) {
+      return
+    }
+    const available = armyId !== null && quote !== null
+    if (available && armyUpgradeAffordable(quote, state.resources)) {
+      confirmUpgrade(armyId, quote)
+    }
+  }
   return {
     show(armyId) {
       if (army !== null || !state.turn) return
@@ -139,7 +116,6 @@ export function createArmyUpgrades({ root, command, portrait = () => '' }) {
       Object.assign(request, untouched)
       page.mount()
       render()
-      useScreenComponents(page.panel)
       required(
         page.panel.querySelector('[data-army-upgrade-cancel]'),
         'upgrade cancel button',

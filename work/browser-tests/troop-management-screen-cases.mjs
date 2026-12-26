@@ -76,11 +76,14 @@ export async function assertTroopManagementScreen(page, screen, language) {
     await firstSlot.locator('.hero-army-slot-name').tap()
   }
   const manage = page.locator('[data-hero-manage-troops]')
-  await manage.waitFor({ state: 'attached' })
+  const french = language === 'fr'
+  const more = page.getByRole('button', {
+    name: french ? 'Autres actions' : 'More actions',
+    exact: true,
+  })
+  await manage.or(more).filter({ visible: true }).first().waitFor()
   if (!(await manage.isVisible())) {
-    await page
-      .locator('.hero-army-dock-tools .ui-overflow-trigger')
-      .press('Enter')
+    await more.press('Enter')
   }
   await manage.tap()
   const actions = page.locator('.troop-actions-page')

@@ -6509,7 +6509,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 8
+      "count": 7
     }
   },
   "work/browser-tests/troop-management-screen-cases.mjs": {
@@ -6517,7 +6517,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 13
+      "count": 12
     }
   },
   "work/browser-tests/tum-fixture-preinit.mjs": {
