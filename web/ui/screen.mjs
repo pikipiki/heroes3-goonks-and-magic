@@ -7,7 +7,7 @@ import {decorateButton,uiText} from './primitives.mjs';
 import {useActionDock} from './action-dock.mjs';
 import {closeDetachedMenu} from './menu.mjs';
 import {usePurchaseContext} from './purchase-context.mjs';
-import {useHeroSummary} from './hero-summary.mjs';
+import {isReactHeroShell,useHeroSummary} from './hero-summary.mjs';
 import {useHeroNavigation} from './hero-navigation.mjs';
 import {useModalBoundary} from './modal-boundary.mjs';
 const back=/^(?:[←↩↵↶⬅🔙]\s*)?(?:Back|Retour)$/iu;
@@ -23,6 +23,10 @@ function ensureDock(root,contract){
 export function applyScreenComponents(root){
  const contract=screenContract(root);if(!contract)return;
  useModalBoundary(root,contract);
+ if(isReactHeroShell(root)){
+  const app=root.closest('#mobile-app');if(app){usePurchaseContext(app);useRailChrome(app);}
+  return;
+ }
  root.classList.toggle('ui-modal-layout',['commander','message','dialog'].includes(contract.name));
  if(contract.modalContent)for(const content of root.querySelectorAll(contract.modalContent))content.classList.add('ui-modal-content');
  root.dataset.uiScreen=contract.name;root.dataset.uiApp='heroes';

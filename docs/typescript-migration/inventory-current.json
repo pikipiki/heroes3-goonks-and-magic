@@ -9098,6 +9098,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hero-sheet-rail-ownership.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet DOM, géométrie simulée du raccord natif)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hero-war-machines.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

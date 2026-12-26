@@ -726,7 +726,7 @@
   "src/browser/ui/rail-chrome.mts goonk/typesInOwnFile": 2,
   "src/browser/ui/rail-chrome.mts goonk/namedConditions": 2,
   "src/browser/ui/rail-chrome.mts goonk/simpleReturns": 1,
-  "src/browser/ui/rail-chrome.mts no-implicit-coercion": 3,
+  "src/browser/ui/rail-chrome.mts no-implicit-coercion": 2,
   "src/browser/ui/scroll-anchor.mts goonk/typesInOwnFile": 3,
   "src/browser/ui/scroll-anchor.mts goonk/namedConditions": 1,
   "src/browser/ui/scroll-anchor.mts goonk/plainReturnedObjects": 2,
