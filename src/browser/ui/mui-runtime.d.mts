@@ -254,3 +254,8 @@ export declare function showCreatureAdviceContent(
   host: Element,
   props: CreatureAdviceContentProps,
 ): void
+
+export declare function showScenarioFilterEmptyNotice(
+  host: Element,
+  message: string,
+): void

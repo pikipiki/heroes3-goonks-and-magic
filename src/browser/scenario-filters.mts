@@ -12,11 +12,11 @@ import {
   type Translate,
 } from './scenario-filter-fields.mjs'
 import { searchKey } from './search-key.mjs'
+import { createUIElement, detachUIPanel } from './ui/material-components.mjs'
 import {
-  createUIElement,
-  detachUIPanel,
-  renderMarkup,
-} from './ui/material-components.mjs'
+  disposeMaterialRoot,
+  showScenarioFilterEmptyNotice,
+} from './ui/mui-runtime.mjs'
 
 export interface ScenarioEntry {
   readonly name: string
@@ -73,21 +73,28 @@ function mountNativeRows(list: Element) {
 function createEmptyStatus(list: Element) {
   let status: HTMLElement | undefined
 
-  return {
-    remove() {
-      status?.remove()
-      status = undefined
-    },
-    show(text: string) {
-      if (!status) {
-        status = document.createElement('div')
-        list.after(status)
-      }
+  function remove(): void {
+    if (!status) {
+      return
+    }
 
-      if (status.textContent !== text)
-        renderMarkup(status, `<p class="lobby-picker-empty">${text}</p>`)
-    },
+    disposeMaterialRoot(status, false)
+    status.remove()
+    status = undefined
   }
+
+  function show(message: string): void {
+    if (!status) {
+      status = document.createElement('div')
+      list.after(status)
+    }
+
+    if (status.textContent !== message) {
+      showScenarioFilterEmptyNotice(status, message)
+    }
+  }
+
+  return { remove, show }
 }
 
 function createResetAction(nativeClick: boolean, onReset: () => void) {

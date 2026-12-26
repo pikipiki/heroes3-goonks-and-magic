@@ -6993,6 +6993,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/setup/ScenarioFilterEmptyNotice/ScenarioFilterEmptyNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/setup/ScenarioFilterEmptyNotice/ScenarioFilterEmptyNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/setup/ScenarioFilterEmptyNotice/ScenarioFilterEmptyNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/setup/ScenarioFilterEmptyNotice/ScenarioFilterEmptyNotice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/setup/SearchField/SearchField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -10899,6 +10915,11 @@
   },
   "tests/quality/react-entry-adventure.dom.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-scenario-filter.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

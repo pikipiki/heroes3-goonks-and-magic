@@ -29,6 +29,7 @@ import { StoragePage } from './pages/StoragePage/StoragePage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
+import { ScenarioFilterEmptyNotice } from './components/setup/ScenarioFilterEmptyNotice/ScenarioFilterEmptyNotice'
 import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
@@ -272,4 +273,11 @@ export function showCreatureAdviceContent(
   props: CreatureAdviceContentProps,
 ): void {
   renderScreen(host, <CreatureAdviceContent {...props} />)
+}
+
+export function showScenarioFilterEmptyNotice(
+  host: Element,
+  message: string,
+): void {
+  renderScreen(host, <ScenarioFilterEmptyNotice message={message} />)
 }
