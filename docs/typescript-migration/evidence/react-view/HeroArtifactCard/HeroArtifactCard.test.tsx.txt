@@ -61,9 +61,11 @@ it('omits the combination and disables moving for a read-only artefact', async (
   })
   const move = screen.getByRole('button', { name: 'Move' })
 
-  await user.click(move)
+  await user.tab()
+  await user.keyboard('{Enter}')
 
   expect(move).toBeDisabled()
+  expect(move).not.toHaveFocus()
   expect(screen.getAllByRole('button')).toHaveLength(1)
   expect(moveArtifact).not.toHaveBeenCalled()
 })
@@ -79,8 +81,19 @@ it.each([true, false])(
       cancelLabel: 'Annuler',
     })
 
-    await user.click(screen.getByRole('button', { name: 'Valider' }))
-    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+    const confirmButton = screen.getByRole('button', { name: 'Valider' })
+    const cancelButton = screen.getByRole('button', { name: 'Annuler' })
+
+    await user.tab()
+
+    expect(disabled ? cancelButton : confirmButton).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    if (!disabled) {
+      await user.tab()
+      expect(cancelButton).toHaveFocus()
+      await user.keyboard('{Enter}')
+    }
 
     expect(confirm).toHaveBeenCalledTimes(disabled ? 0 : 1)
     expect(cancel).toHaveBeenCalledOnce()
