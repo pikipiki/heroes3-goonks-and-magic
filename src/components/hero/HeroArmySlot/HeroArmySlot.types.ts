@@ -62,6 +62,7 @@ export interface HeroArmySlotStatsProps {
 }
 
 export interface FilledHeroArmySlotProps {
+  readonly accessibleLabel: string
   readonly statsId: string
   readonly unit: HeroArmySlotUnit
   readonly paintCanvas: HeroArmySlotProps['paintCanvas']

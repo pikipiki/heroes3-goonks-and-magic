@@ -99,3 +99,7 @@ Le [contrôle 51970778161](https://github.com/pikipiki/heroes3-goonks-and-magic/
 Le deuxième sous-lot sur Troupes, avant l’ajustement commun du titre, passe 3 856 essais, avec 22 modules à 100 % aux quatre mesures. Les 22 essais Storybook ciblés, le build, le lint et les types stricts passent. Il reprend la correction du titre et sera mesuré de nouveau sur sa version exacte.
 
 - Après suppression du libellé masqué, les 30 essais de la case et de l’armée passent. La case reste à 100 % aux quatre mesures. Le run Storybook complet séparé passe 454 essais et `check:dom` reste vert. Qualification de la révision corrigée sur une nouvelle branche, avec l’ancienne preuve d’échec conservée.
+
+## Correctif du nom de la case Armée
+
+Le nom de la case est porté par le groupe de contenu visible. Le bouton hérite de ce nom, les portraits gardent leur rôle image et les statistiques leur rôle définition ainsi que leur relation descriptive. La story vérifie le rôle du portrait et l’appel du peintre. Les 30 essais de la case et de l’armée passent. Les quatre essais Storybook de la case passent sur Chromium et WebKit. Les quatre variantes de cartes de statistiques passent localement. Les parcours du jeu assemblé continuent avant la qualification.

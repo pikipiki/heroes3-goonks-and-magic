@@ -25,12 +25,12 @@ const findSlot: Story['play'] = async ({
   args: { accessibleLabel, paintCanvas, unit },
   canvas,
 }) => {
-  await expect(
-    canvas.getByRole('button', { name: accessibleLabel }),
-  ).toBeInTheDocument()
+  const slot = canvas.getByRole('button', { name: accessibleLabel })
+
+  await expect(slot).toBeInTheDocument()
 
   if (unit !== null) {
-    const portrait = canvas.getByLabelText(unit.name)
+    const portrait = canvas.getByRole('img', { name: unit.name })
 
     await expect(paintCanvas).toHaveBeenCalledWith(portrait)
   }
