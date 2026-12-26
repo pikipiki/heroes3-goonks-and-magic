@@ -90,22 +90,26 @@ it('limits checkout downloads and fetches the candidate archive for engine jobs'
     'source127',
   ]) {
     const definition = workflowJob(qualification, job)
+
     expect(definition).toContain('!/outputs/')
     expect(definition).toContain('sparse-checkout-cone-mode: false')
   }
 
   for (const job of ['measure', 'suites', 'reconcile']) {
     const definition = workflowJob(qualification, job)
+
     expect(definition).toContain('!/outputs/**/*.gz')
     expect(definition).toContain('!/outputs/**/*.zip')
     expect(definition).toContain('!/outputs/**/*.png')
   }
 
   const suites = workflowJob(qualification, 'suites')
+
   expect(suites).toContain('/outputs/goonk-art/portraits-hd-*-v1.png')
 
   for (const job of ['suites', 'packaged', 'engine', 'source127']) {
     const definition = workflowJob(qualification, job)
+
     expect(definition).toContain('scripts/prepare-web.mjs)')
     expect(definition).toContain(
       'git cat-file blob "HEAD:$archive" > "$archive"',
