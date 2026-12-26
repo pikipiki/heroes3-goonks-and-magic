@@ -11013,6 +11013,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-equipment-loading.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry.dom.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",

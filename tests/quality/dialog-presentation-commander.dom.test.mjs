@@ -329,3 +329,21 @@ it('covers default refresh, stale choices, French fallback and a tree without ch
   expect(mocks.tree.mock.lastCall[1]).toEqual([])
   expect(toolbar(view)).toBeNull()
 })
+
+it('ignores a queued tree filter once the commander has closed', async () => {
+  const view = mount()
+
+  view.dialog.update(commander())
+  await press(view, 'Specialization tree')
+
+  const options = mocks.tree.mock.lastCall[2]
+  const before = mocks.tree.mock.calls.length
+
+  options.onFilter(2)
+  view.dialog.update({ mode: 'map' })
+  await Promise.resolve()
+
+  expect(screen.queryByRole('toolbar')).toBeNull()
+  expect(mocks.tree.mock.calls).toHaveLength(before)
+  expect(view.command).not.toHaveBeenCalled()
+})

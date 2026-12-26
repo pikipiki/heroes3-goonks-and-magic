@@ -5,6 +5,8 @@ import {
   releaseEquippedTroop,
 } from '../../generated/web/troop-equipment-current.mjs'
 
+import { disposeEquipmentPage } from '../../generated/web/troop-equipment-page.mjs'
+
 import type { TroopEquipmentCurrentView } from '../../src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 
 const RUNTIME = vi.hoisted(() => ({
@@ -27,6 +29,7 @@ it('ignores an unused root and releases its presentation once after mount', () =
 
   const host = screen.getByText('Equipment')
 
+  disposeEquipmentPage(host)
   releaseEquippedTroop(host)
 
   expect(RUNTIME.disposeMaterialRoot).not.toHaveBeenCalled()

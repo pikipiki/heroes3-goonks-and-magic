@@ -51,7 +51,11 @@ function abilityDetails(
   return (
     <>
       <CommanderAbilityEffect effect={effect} />
-      <Box className="tree-prerequisites" aria-label={requirementsLabel}>
+      <Box
+        className="tree-prerequisites"
+        role="group"
+        aria-label={requirementsLabel}
+      >
         {prerequisites.map(({ skillId, name, icon, met: isMet, rank }) => (
           <Box key={skillId} className="tree-prerequisite" data-met={isMet}>
             <CommanderSkillIcon artworkUrl={icon.artworkUrl} />

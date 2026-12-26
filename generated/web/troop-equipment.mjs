@@ -53,10 +53,9 @@ function createEquipmentPage(root, handlers) {
     },
     unmount() {
       root.removeAttribute('data-troop-equipment')
-      if (panel) {
-        disposeEquipmentPage(panel)
-        panel.remove()
-      }
+      const mounted = required(panel, 'equipment panel')
+      disposeEquipmentPage(mounted)
+      mounted.remove()
       panel = null
       opener.restore()
     },
