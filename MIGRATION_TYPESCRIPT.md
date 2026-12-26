@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rejoindre reste en ligne. L’essai Safari GitHub s’arrête au téléchargement et le repli local se poursuit. Le premier sous-lot Armée repart en contrôle complet.
+
 P06. La première mesure DeepSeek compte dix premières réponses acceptées sur vingt. Les candidats utiles sont archivés et le registre compte 167 envois pour 2,051811564 USD.
 
 P06. Armée passe les 717 essais ciblés et les dix modules modifiés à 100 %. Son contrôle complet attend la validation iPhone de Rejoindre. Le conseil de créature, le rang et le calendrier passent leurs parcours ciblés sur Chromium et WebKit.
