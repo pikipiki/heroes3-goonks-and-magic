@@ -1,0 +1,27 @@
+name: Review the intact Cave Builder DOM contract
+on:
+  push:
+    branches: ['quality/cave-builder-intact-dom-review-20261226']
+permissions:
+  contents: read
+jobs:
+  cave-builder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Check Builder schema, DOM rendering and journey registration
+        run: pnpm --dir tests/quality exec vitest run cave-builder CaveBuilder player-journeys --maxWorkers=4

@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-Le témoin du Bâtisseur vérifie les deux transitions entre offres intactes et ruines dans le dialogue ouvert. GitHub doit confirmer le remontage du corps natif et la conservation des ordres.
+Le témoin du Bâtisseur vérifie les deux transitions entre offres intactes et ruines dans le dialogue ouvert. La branche de preuve GitHub vérifie le remontage du corps natif et la conservation des ordres.
 
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
