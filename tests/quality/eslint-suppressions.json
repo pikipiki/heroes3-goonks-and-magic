@@ -3273,11 +3273,8 @@
     }
   },
   "web/troop-deployment.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
-      "count": 15
+      "count": 13
     }
   },
   "web/ui/screen.mjs": {
