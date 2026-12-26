@@ -28,6 +28,7 @@ function HostedCodeKinds({
     >
       <Button
         type="button"
+        className="ui-button"
         data-direct-press="true"
         data-code-kind="invite"
         aria-pressed={invitation}
@@ -38,6 +39,7 @@ function HostedCodeKinds({
       </Button>
       <Button
         type="button"
+        className="ui-button"
         data-direct-press="true"
         data-code-kind="personal"
         aria-pressed={!invitation}
