@@ -1,0 +1,75 @@
+name: Diagnose shared Hypnosis in WebKit
+on:
+  push:
+    branches: ['qualify/shared-battle-webkit-20261225']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: 78db0beedfd352a382a2e5e6c5e38d3986fe8902
+      JOURNEY_BLOB: d1cb7861b0db22bf2791b91a79c0f13c54a341d1
+      QUALIFY_BLOB: baeeb411696481cd12195d28c2d7c6fa77fba3d9
+      PACKAGE_FINGERPRINT: bbbf88a48a038b6e16b04d2f693ee2c1daf222949cf285055b1b56f355e6ca8e
+      PORT: '8767'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+      ISOLATION_HEADERS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Verify the exact candidate inputs
+        run: |
+          git merge-base --is-ancestor "$CANDIDATE_SHA" HEAD
+          test "$(git rev-parse HEAD:work/browser-tests/shared-battle-native-e2e.mjs)" = "$JOURNEY_BLOB"
+          test "$(git rev-parse HEAD:.github/workflows/qualify-lot.yml)" = "$QUALIFY_BLOB"
+          git diff --exit-code "$CANDIDATE_SHA" HEAD -- . \
+            ':!.github/workflows/diagnose-shared-battle-webkit.yml' \
+            ':!.github/workflows/qualify-lot.yml' \
+            ':!work/browser-tests/shared-battle-native-e2e.mjs' \
+            ':!MIGRATION_TYPESCRIPT.md' \
+            ':!docs/typescript-migration/lots/RELAIS-2026-12-25.md'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps webkit
+      - name: Prepare and stage the same public game
+        run: |
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          bash tests/quality/stage-package.sh
+          test "$(cat "$RUNNER_TEMP/packaged-fingerprint.txt")" = "$PACKAGE_FINGERPRINT"
+      - name: Play the shared battle in WebKit
+        timeout-minutes: 12
+        env:
+          TEST_BROWSER: webkit
+          GOONK_TRACE_SHARED_HYPNOSIS: '1'
+        run: |
+          set -o pipefail
+          node work/browser-tests/static-server.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error \
+            "$GOONK_TEST_ORIGIN/engine-build.json" | cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          node work/browser-tests/retry-browser-crash.mjs \
+            work/browser-tests/shared-battle-native-e2e.mjs 2>&1 | tee "$RUNNER_TEMP/shared-battle-webkit.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: shared-battle-webkit-diagnostic
+          path: |
+            ${{ runner.temp }}/packaged-fingerprint.txt
+            ${{ runner.temp }}/shared-battle-webkit.log
+          retention-days: 7
+          if-no-files-found: ignore

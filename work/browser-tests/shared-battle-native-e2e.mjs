@@ -41,12 +41,73 @@ async function playUntil(game, unit) {
   throw new Error(`Troop ${unit} never played`)
 }
 
+function hypnosisSnapshot(game, moment) {
+  const { mode, dialogKind, round, activeStack, canAct, spellTargeting, spellbook } =
+    game.state()
+  const { heroName, mana, manaLimit, readOnly, inCombat, heroSpellPower, spells } =
+    spellbook ?? {}
+  const visibleSpells = spells?.map(({ id, name, cost, enabled, target }) => ({
+    id,
+    name,
+    cost,
+    enabled,
+    target,
+  }))
+  console.log(
+    'Shared Hypnosis state',
+    JSON.stringify({
+      moment,
+      mode,
+      dialogKind,
+      round,
+      activeStack,
+      canAct,
+      spellTargeting,
+      heroName,
+      mana,
+      manaLimit,
+      readOnly,
+      inCombat,
+      heroSpellPower,
+      visibleSpells,
+    }),
+  )
+}
+
+const traceTimeout = 3000
+
+async function tapHypnosisTarget(game, book) {
+  const confirm = button(book, /^Choose target/u)
+  if (process.env.GOONK_TRACE_SHARED_HYPNOSIS !== '1') {
+    await confirm.tap()
+    return
+  }
+  hypnosisSnapshot(game, 'before Choose target')
+  try {
+    await confirm.tap()
+  } catch (error) {
+    hypnosisSnapshot(game, 'after Choose target failed')
+    try {
+      console.log(
+        'Shared Hypnosis spellbook',
+        await book.ariaSnapshot({ timeout: traceTimeout }),
+      )
+    } catch (snapshotError) {
+      console.log(
+        'Shared Hypnosis spellbook snapshot failed:',
+        snapshotError.message,
+      )
+    }
+    throw error
+  }
+}
+
 async function hypnotize(game) {
   const { page } = game
   await chooseMore(page, 'Magic')
   const book = page.getByRole('dialog', { name: 'Spellbook', exact: true })
   await button(book, /^Hypnotize/u).tap()
-  await button(book, /^Choose target/u).tap()
+  await tapHypnosisTarget(game, book)
   const { battleUnits } = await myTurn(
     game,
     ({ spellTargeting }) => spellTargeting,

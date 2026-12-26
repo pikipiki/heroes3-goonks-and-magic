@@ -1,7 +1,11 @@
 name: Qualify a migration lot before publication
 on:
   push:
-    branches: ['qualify/**', '!qualify/wasm-*', '!qualify/wasm-proof/**']
+    branches:
+      - 'qualify/**'
+      - '!qualify/wasm-*'
+      - '!qualify/wasm-proof/**'
+      - '!qualify/shared-battle-webkit-20261225'
 permissions:
   contents: read
   actions: read
