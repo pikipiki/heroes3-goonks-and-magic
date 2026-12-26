@@ -1,0 +1,84 @@
+diff --git a/src/components/town/TownBuildingAction/TownBuildingAction.stories.tsx b/src/components/town/TownBuildingAction/TownBuildingAction.stories.tsx
+new file mode 100644
+index 000000000..fea22342a
+--- /dev/null
++++ b/src/components/town/TownBuildingAction/TownBuildingAction.stories.tsx
+@@ -0,0 +1,19 @@
++import { TownBuildingAction } from './TownBuildingAction'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Ville/Action de bâtiment',
++  component: TownBuildingAction,
++  args: { label: 'Construire', disabled: false },
++} satisfies Meta<typeof TownBuildingAction>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Active: Story = {}
++
++export const Disabled: Story = {
++  args: { disabled: true },
++}
+diff --git a/src/components/town/TownBuildingAction/TownBuildingAction.test.tsx b/src/components/town/TownBuildingAction/TownBuildingAction.test.tsx
+new file mode 100644
+index 000000000..687ed6277
+--- /dev/null
++++ b/src/components/town/TownBuildingAction/TownBuildingAction.test.tsx
+@@ -0,0 +1,16 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TownBuildingAction } from './TownBuildingAction'
++
++it('reflects the disabled prop on the building action', () => {
++  const label = 'Construire'
++  const { rerender } = render(
++    <TownBuildingAction label={label} disabled={false} />,
++  )
++
++  expect(screen.getByRole('button', { name: label })).toBeEnabled()
++
++  rerender(<TownBuildingAction label={label} disabled />)
++
++  expect(screen.getByRole('button', { name: label })).toBeDisabled()
++})
+diff --git a/src/components/town/TownBuildingAction/TownBuildingAction.tsx b/src/components/town/TownBuildingAction/TownBuildingAction.tsx
+new file mode 100644
+index 000000000..a64334535
+--- /dev/null
++++ b/src/components/town/TownBuildingAction/TownBuildingAction.tsx
+@@ -0,0 +1,21 @@
++import { Button } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TownBuildingActionProps } from './TownBuildingAction.types'
++
++export function TownBuildingAction({
++  label,
++  disabled,
++}: TownBuildingActionProps): ReactNode {
++  return (
++    <Button
++      type="button"
++      variant="contained"
++      className="primary"
++      data-building-action
++      disabled={disabled}
++    >
++      {label}
++    </Button>
++  )
++}
+diff --git a/src/components/town/TownBuildingAction/TownBuildingAction.types.ts b/src/components/town/TownBuildingAction/TownBuildingAction.types.ts
+new file mode 100644
+index 000000000..2528157db
+--- /dev/null
++++ b/src/components/town/TownBuildingAction/TownBuildingAction.types.ts
+@@ -0,0 +1,4 @@
++export interface TownBuildingActionProps {
++  readonly label: string
++  readonly disabled: boolean
++}

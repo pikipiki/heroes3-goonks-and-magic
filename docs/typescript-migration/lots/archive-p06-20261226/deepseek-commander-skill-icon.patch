@@ -1,0 +1,72 @@
+diff --git a/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.stories.tsx b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.stories.tsx
+new file mode 100644
+index 000000000..5de85e1db
+--- /dev/null
++++ b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.stories.tsx
+@@ -0,0 +1,15 @@
++import { CommanderSkillIcon } from './CommanderSkillIcon'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Hero/CommanderSkillIcon',
++  component: CommanderSkillIcon,
++  args: { artworkUrl: '/assets/commander-skill.svg' },
++} satisfies Meta<typeof CommanderSkillIcon>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Default: Story = {}
+diff --git a/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.test.tsx b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.test.tsx
+new file mode 100644
+index 000000000..fc7dc5f26
+--- /dev/null
++++ b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.test.tsx
+@@ -0,0 +1,12 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { CommanderSkillIcon } from './CommanderSkillIcon'
++
++it('renders the decorative commander skill icon', () => {
++  const artworkUrl = '/assets/commander-skill.svg'
++
++  render(<CommanderSkillIcon artworkUrl={artworkUrl} />)
++
++  expect(screen.getByAltText('')).toHaveAttribute('src', artworkUrl)
++  expect(screen.getByAltText('')).toHaveAttribute('width', '20')
++})
+diff --git a/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.tsx b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.tsx
+new file mode 100644
+index 000000000..c26b111f9
+--- /dev/null
++++ b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.tsx
+@@ -0,0 +1,18 @@
++import type { ReactNode } from 'react'
++import type { CommanderSkillIconProps } from './CommanderSkillIcon.types'
++
++const ICON_SIZE = 20
++
++export function CommanderSkillIcon({
++  artworkUrl,
++}: CommanderSkillIconProps): ReactNode {
++  return (
++    <img
++      className="tree-skill-icon"
++      src={artworkUrl}
++      width={ICON_SIZE}
++      height={ICON_SIZE}
++      alt=""
++    />
++  )
++}
+diff --git a/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.types.ts b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.types.ts
+new file mode 100644
+index 000000000..9008a2bc8
+--- /dev/null
++++ b/src/components/hero/CommanderSkillIcon/CommanderSkillIcon.types.ts
+@@ -0,0 +1,3 @@
++export interface CommanderSkillIconProps {
++  readonly artworkUrl: string
++}

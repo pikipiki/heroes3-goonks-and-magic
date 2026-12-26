@@ -1,0 +1,114 @@
+diff --git a/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.stories.tsx b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.stories.tsx
+new file mode 100644
+index 000000000..4ebbbaa6c
+--- /dev/null
++++ b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.stories.tsx
+@@ -0,0 +1,28 @@
++import { expect } from 'storybook/test'
++import { CommanderMasteryRow } from './CommanderMasteryRow'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Ligne de maîtrise',
++  component: CommanderMasteryRow,
++  args: {
++    skillId: 1,
++    name: 'Attaque',
++    icon: <span aria-hidden="true">★</span>,
++    rank: <span>2/5</span>,
++    action: <button type="button">Améliorer</button>,
++  },
++} satisfies Meta<typeof CommanderMasteryRow>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const playAction: Story['play'] = async ({ canvas, userEvent }) => {
++  await userEvent.click(canvas.getByRole('button', { name: 'Améliorer' }))
++
++  await expect(canvas.getByRole('button', { name: 'Améliorer' })).toBeVisible()
++}
++
++export const LigneDeMaîtrise: Story = { play: playAction }
+diff --git a/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.test.tsx b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.test.tsx
+new file mode 100644
+index 000000000..1d01cfd9e
+--- /dev/null
++++ b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.test.tsx
+@@ -0,0 +1,32 @@
++import { render, screen } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { CommanderMasteryRow } from './CommanderMasteryRow'
++
++it('renders the name and an accessible action', async () => {
++  const onAction = vi.fn()
++  const user = userEvent.setup()
++  const iconSlot = <span aria-hidden="true">★</span>
++  const rankSlot = <span>2/5</span>
++  const actionSlot = (
++    <button type="button" onClick={onAction}>
++      Améliorer
++    </button>
++  )
++
++  render(
++    <CommanderMasteryRow
++      skillId={1}
++      name="Attaque"
++      icon={iconSlot}
++      rank={rankSlot}
++      action={actionSlot}
++    />,
++  )
++
++  await user.click(screen.getByRole('button', { name: 'Améliorer' }))
++
++  expect(screen.getByText('Attaque')).toBeInTheDocument()
++  expect(screen.getByText('2/5')).toBeInTheDocument()
++  expect(onAction).toHaveBeenCalledOnce()
++})
+diff --git a/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.tsx b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.tsx
+new file mode 100644
+index 000000000..49e2343aa
+--- /dev/null
++++ b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.tsx
+@@ -0,0 +1,21 @@
++import type { ReactNode } from 'react'
++import type { CommanderMasteryRowProps } from './CommanderMasteryRow.types'
++
++export function CommanderMasteryRow({
++  skillId,
++  name,
++  icon,
++  rank,
++  action,
++}: CommanderMasteryRowProps): ReactNode {
++  return (
++    <div className="tree-mastery-row" data-tree-skill={skillId}>
++      {icon}
++      <span className="tree-rank-copy">
++        <span>{name}</span>
++        {rank}
++      </span>
++      {action}
++    </div>
++  )
++}
+diff --git a/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.types.ts b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.types.ts
+new file mode 100644
+index 000000000..083384052
+--- /dev/null
++++ b/src/components/hero/CommanderMasteryRow/CommanderMasteryRow.types.ts
+@@ -0,0 +1,9 @@
++import type { ReactNode } from 'react'
++
++export interface CommanderMasteryRowProps {
++  readonly skillId: number
++  readonly name: string
++  readonly icon: ReactNode
++  readonly rank: ReactNode
++  readonly action: ReactNode
++}

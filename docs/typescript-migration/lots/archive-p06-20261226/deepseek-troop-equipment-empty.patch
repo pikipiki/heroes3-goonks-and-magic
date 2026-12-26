@@ -1,0 +1,67 @@
+diff --git a/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.stories.tsx b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.stories.tsx
+new file mode 100644
+index 000000000..138e973ef
+--- /dev/null
++++ b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.stories.tsx
+@@ -0,0 +1,15 @@
++import { TroopEquipmentEmpty } from './TroopEquipmentEmpty'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Équipement vide',
++  component: TroopEquipmentEmpty,
++  args: { instruction: 'Aucun objet équipé pour cette troupe.' },
++} satisfies Meta<typeof TroopEquipmentEmpty>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Vide: Story = {}
+diff --git a/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.test.tsx b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.test.tsx
+new file mode 100644
+index 000000000..fe3e81b41
+--- /dev/null
++++ b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.test.tsx
+@@ -0,0 +1,11 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TroopEquipmentEmpty } from './TroopEquipmentEmpty'
++
++it('shows the instruction when the troop has no item', () => {
++  const instruction = 'Aucun objet équipé pour cette troupe.'
++
++  render(<TroopEquipmentEmpty instruction={instruction} />)
++
++  expect(screen.getByText(instruction)).toBeVisible()
++})
+diff --git a/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.tsx b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.tsx
+new file mode 100644
+index 000000000..3b644cd14
+--- /dev/null
++++ b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.tsx
+@@ -0,0 +1,14 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TroopEquipmentEmptyProps } from './TroopEquipmentEmpty.types'
++
++export function TroopEquipmentEmpty({
++  instruction,
++}: TroopEquipmentEmptyProps): ReactNode {
++  return (
++    <Typography component="p" variant="body2">
++      {instruction}
++    </Typography>
++  )
++}
+diff --git a/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.types.ts b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.types.ts
+new file mode 100644
+index 000000000..63525cd90
+--- /dev/null
++++ b/src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.types.ts
+@@ -0,0 +1,3 @@
++export interface TroopEquipmentEmptyProps {
++  readonly instruction: string
++}

@@ -291,3 +291,71 @@ revision=$(git rev-parse HEAD)
 git push origin "HEAD:refs/heads/$branch"
 zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
 ```
+
+## goonk-p06-start-creatures-on-live.zsh
+
+```zsh
+set -eu
+checkout=$(cat /private/tmp/goonk-p06-creatures-on-live.current)
+proof=/private/tmp/goonk-p06-creatures-qualification
+prior=/private/tmp/goonk-p06-army-second-qualification/run.json
+base=$(cat /private/tmp/goonk-p06-army-first-published.current)
+branch=qualify/p06-creatures-on-first-army-20261226
+cd "$checkout"
+jq -e '.status == "completed" and .conclusion != "success"' "$prior" >/dev/null
+test -z "$(git status --porcelain --untracked-files=no)"
+test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+test "$(git rev-parse HEAD^)" = "$base"
+revision=$(git rev-parse HEAD)
+git switch -c "$branch"
+git push origin "HEAD:refs/heads/$branch"
+zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
+```
+
+## goonk-p06-publish-creatures.zsh
+
+```zsh
+set -eu
+repository=pikipiki/heroes3-goonks-and-magic
+checkout=$1
+proof=$2
+output=$3
+label=$4
+relay_source=$(cat /private/tmp/goonk-p06-troops.current)
+relay='docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md'
+cd "$checkout"
+export PATH="$(cat /private/tmp/goonk-p06-node.current)/node_modules/.bin:$PATH"
+export TMPDIR=/private/tmp
+candidate=$(git rev-parse HEAD)
+parent=$(git rev-parse HEAD^)
+[[ "$(git branch --show-current)" == qualify/p06-creatures-* ]]
+test -z "$(git status --porcelain --untracked-files=no)"
+test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$parent"
+run=$(cat "$proof/id")
+jq -e --arg sha "$candidate" '.head_sha == $sha and .conclusion == "success"' "$proof/run.json" >/dev/null
+zsh /private/tmp/goonk-p06-pin.zsh "$run" "$candidate"
+cp "$relay_source/MIGRATION_TYPESCRIPT.md" MIGRATION_TYPESCRIPT.md
+cp "$relay_source/$relay" "$relay"
+printf '\n## Publication %s\n\nLa [qualification complète](https://github.com/%s/actions/runs/%s) passe sur `%s`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.\n' "$label" "$repository" "$run" "$candidate" >> "$relay"
+python3 - "$label" "$candidate" "$run" <<'PY'
+from pathlib import Path
+import sys
+migration=Path('MIGRATION_TYPESCRIPT.md')
+value=migration.read_text()
+heading='## Suivi commun à Codex, Claude et Antigravity\n'
+label,revision,run=sys.argv[1:]
+status=f'\nP06. {label} passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/{run}) sur `{revision[:8]}`. Pages et Safari doivent confirmer le nouveau commit de publication.\n'
+assert heading in value
+migration.write_text(value.replace(heading,heading+status,1))
+PY
+git add .github/workflows/pages.yml MIGRATION_TYPESCRIPT.md "$relay"
+git commit -m "Publier $label avec ses preuves de qualification"
+expected=".github/workflows/pages.yml
+MIGRATION_TYPESCRIPT.md
+$relay"
+test "$(git diff --name-only "$candidate" HEAD)" = "$expected"
+git push origin HEAD:refs/heads/main
+revision=$(git rev-parse HEAD)
+printf '%s\n' "$revision" > "$output"
+printf '%s est poussé sur main à %s\n' "$label" "$revision"
+```

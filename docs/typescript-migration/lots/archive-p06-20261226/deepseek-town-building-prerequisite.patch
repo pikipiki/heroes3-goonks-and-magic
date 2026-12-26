@@ -1,0 +1,80 @@
+diff --git a/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.stories.tsx b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.stories.tsx
+new file mode 100644
+index 000000000..934addd69
+--- /dev/null
++++ b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.stories.tsx
+@@ -0,0 +1,18 @@
++import { TownBuildingPrerequisite } from './TownBuildingPrerequisite'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Ville/Prérequis de bâtiment',
++  component: TownBuildingPrerequisite,
++  args: {
++    instruction: 'Construis d’abord',
++    buildingName: 'Château',
++  },
++} satisfies Meta<typeof TownBuildingPrerequisite>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Prerequis: Story = {}
+diff --git a/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.test.tsx b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.test.tsx
+new file mode 100644
+index 000000000..6eb200f9d
+--- /dev/null
++++ b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.test.tsx
+@@ -0,0 +1,18 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TownBuildingPrerequisite } from './TownBuildingPrerequisite'
++
++it('renders the building prerequisite wording', () => {
++  const instructionText = 'Construis d’abord'
++  const buildingLabel = 'Château'
++
++  render(
++    <TownBuildingPrerequisite
++      instruction={instructionText}
++      buildingName={buildingLabel}
++    />,
++  )
++
++  expect(screen.getByText(instructionText)).toBeInTheDocument()
++  expect(screen.getByText(buildingLabel)).toBeInTheDocument()
++})
+diff --git a/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.tsx b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.tsx
+new file mode 100644
+index 000000000..0a436d6a5
+--- /dev/null
++++ b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.tsx
+@@ -0,0 +1,16 @@
++import { Box } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TownBuildingPrerequisiteProps } from './TownBuildingPrerequisite.types'
++
++export function TownBuildingPrerequisite({
++  instruction,
++  buildingName,
++}: TownBuildingPrerequisiteProps): ReactNode {
++  return (
++    <Box component="div" className="building-prerequisite">
++      <strong>{instruction}</strong>
++      <span>{buildingName}</span>
++    </Box>
++  )
++}
+diff --git a/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.types.ts b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.types.ts
+new file mode 100644
+index 000000000..f9fa17146
+--- /dev/null
++++ b/src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.types.ts
+@@ -0,0 +1,4 @@
++export interface TownBuildingPrerequisiteProps {
++  readonly instruction: string
++  readonly buildingName: string
++}

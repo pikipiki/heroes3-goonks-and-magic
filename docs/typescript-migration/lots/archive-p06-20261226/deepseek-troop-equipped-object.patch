@@ -1,0 +1,130 @@
+diff --git a/src/components/hero/TroopEquippedObject/TroopEquippedObject.stories.tsx b/src/components/hero/TroopEquippedObject/TroopEquippedObject.stories.tsx
+new file mode 100644
+index 000000000..17abf5bd4
+--- /dev/null
++++ b/src/components/hero/TroopEquippedObject/TroopEquippedObject.stories.tsx
+@@ -0,0 +1,23 @@
++import { fn } from 'storybook/test'
++import { TroopEquippedObject } from './TroopEquippedObject'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Objet équipé de troupe',
++  component: TroopEquippedObject,
++  args: {
++    name: 'Lancier',
++    description: 'Une troupe équipée.',
++    removeLabel: 'Remettre dans le sac',
++    artwork: <span>Art</span>,
++    removeDisabled: false,
++    onRemove: fn(),
++  },
++} satisfies Meta<typeof TroopEquippedObject>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Default: Story = {}
+diff --git a/src/components/hero/TroopEquippedObject/TroopEquippedObject.test.tsx b/src/components/hero/TroopEquippedObject/TroopEquippedObject.test.tsx
+new file mode 100644
+index 000000000..db5e63be3
+--- /dev/null
++++ b/src/components/hero/TroopEquippedObject/TroopEquippedObject.test.tsx
+@@ -0,0 +1,43 @@
++import { render, screen } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { TroopEquippedObject } from './TroopEquippedObject'
++
++const ARTWORK = <span>Artwork</span>
++
++it('renders the description and delegates removal', async () => {
++  const onRemove = vi.fn()
++  const user = userEvent.setup()
++
++  render(
++    <TroopEquippedObject
++      name="Lancier"
++      description="Description visible."
++      removeLabel="Retirer"
++      artwork={ARTWORK}
++      removeDisabled={false}
++      onRemove={onRemove}
++    />,
++  )
++  await user.click(screen.getByRole('button', { name: 'Retirer' }))
++
++  expect(screen.getByText('Description visible.')).toBeInTheDocument()
++  expect(onRemove).toHaveBeenCalledOnce()
++})
++
++it('disables the removal button when requested', () => {
++  const onRemove = vi.fn()
++
++  render(
++    <TroopEquippedObject
++      name="Lancier"
++      description="Description visible."
++      removeLabel="Retirer"
++      artwork={ARTWORK}
++      removeDisabled
++      onRemove={onRemove}
++    />,
++  )
++
++  expect(screen.getByRole('button', { name: 'Retirer' })).toBeDisabled()
++})
+diff --git a/src/components/hero/TroopEquippedObject/TroopEquippedObject.tsx b/src/components/hero/TroopEquippedObject/TroopEquippedObject.tsx
+new file mode 100644
+index 000000000..85ef73cb1
+--- /dev/null
++++ b/src/components/hero/TroopEquippedObject/TroopEquippedObject.tsx
+@@ -0,0 +1,30 @@
++import { Button, Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TroopEquippedObjectProps } from './TroopEquippedObject.types'
++
++export function TroopEquippedObject({
++  name,
++  description,
++  removeLabel,
++  artwork,
++  removeDisabled,
++  onRemove,
++}: TroopEquippedObjectProps): ReactNode {
++  return (
++    <div>
++      {artwork}
++      <strong>{name}</strong>
++      <Typography component="p">{description}</Typography>
++      <Button
++        type="button"
++        variant="outlined"
++        data-troop-remove
++        disabled={removeDisabled}
++        onClick={onRemove}
++      >
++        {removeLabel}
++      </Button>
++    </div>
++  )
++}
+diff --git a/src/components/hero/TroopEquippedObject/TroopEquippedObject.types.ts b/src/components/hero/TroopEquippedObject/TroopEquippedObject.types.ts
+new file mode 100644
+index 000000000..30a412b18
+--- /dev/null
++++ b/src/components/hero/TroopEquippedObject/TroopEquippedObject.types.ts
+@@ -0,0 +1,10 @@
++import type { ReactNode } from 'react'
++
++export interface TroopEquippedObjectProps {
++  readonly name: string
++  readonly description: string
++  readonly removeLabel: string
++  readonly artwork: ReactNode
++  readonly removeDisabled: boolean
++  readonly onRemove: () => void
++}
