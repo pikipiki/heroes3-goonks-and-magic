@@ -10,7 +10,7 @@ import {
   Toolbar,
   Typography,
 } from '../../../ui/components.mjs'
-import { CaveBuilderIntactOffers } from '../CaveBuilderIntactOffers/CaveBuilderIntactOffers'
+import { CaveBuilderOffers } from '../CaveBuilderOffers/CaveBuilderOffers'
 
 import type { ReactNode } from 'react'
 import type { CaveBuilderShellProps } from './CaveBuilderShell.types'
@@ -19,7 +19,6 @@ const CLOSE_GLYPH = '✕'
 
 export function CaveBuilderShell({
   state,
-  attachBody,
   translateStatus,
   onChoose,
   onClose,
@@ -28,7 +27,7 @@ export function CaveBuilderShell({
   const titleId = useId()
   const translate = useTranslation()
   const language = useLanguage()
-  const { status, canConfirm, intactView, selectedIndex } = useSource(state)
+  const { status, canConfirm, offers, selectedIndex } = useSource(state)
 
   return (
     <>
@@ -52,15 +51,13 @@ export function CaveBuilderShell({
           {CLOSE_GLYPH}
         </IconButton>
       </Toolbar>
-      <Box className="builder-scroll" ref={intactView ? undefined : attachBody}>
-        {intactView ? (
-          <CaveBuilderIntactOffers
-            view={intactView}
-            selectedIndex={selectedIndex}
-            translateNative={translateStatus}
-            onChoose={onChoose}
-          />
-        ) : null}
+      <Box className="builder-scroll">
+        <CaveBuilderOffers
+          view={offers}
+          selectedIndex={selectedIndex}
+          translateNative={translateStatus}
+          onChoose={onChoose}
+        />
       </Box>
       <Stack
         component="footer"

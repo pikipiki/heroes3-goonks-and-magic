@@ -1,16 +1,16 @@
 import { intactBuildingOffer } from './cave-builder-intact-offers.mjs'
-import { ruinWarning } from './cave-builder-offers.mjs'
+import { builderIntroduction, ruinWarning } from './cave-builder-offers.mjs'
 import { plainGameText } from './game-text.mjs'
 
 import type { IntactBuildingOffer } from './cave-builder-intact-offers.types.mjs'
 import type {
-  IntactOfferAction,
-  IntactOfferCard,
-  IntactOfferLine,
-  IntactOfferText,
-  IntactOffersView,
-} from './cave-builder-intact-view.types.mjs'
-import type { BuilderContext } from './cave-builder-offers.mjs'
+  BuilderOfferAction,
+  BuilderOfferCard,
+  BuilderOfferLine,
+  BuilderOfferText,
+  CaveBuilderOffersView,
+  BuilderContext,
+} from './cave-builder-view.types.mjs'
 import type { Choice } from './cave-builder-page.types.mjs'
 
 const DEMOLISH_OPERATION = 0
@@ -20,41 +20,13 @@ const PAY_OCCUPANTS_OPTION = 1
 const RECOVER_GRAIL_OPTION = 1
 const GRAIL_BUILDING = 26
 
-function introductionOf({
-  data: builder,
-  extensions,
-}: BuilderContext): IntactOfferLine[] {
-  const remaining = Number(builder.remaining)
-  const intro: IntactOfferLine[] = [
-    { text: { key: 'caveBuilder.remaining', values: { remaining } } },
-  ]
-
-  if (builder.movementCost) {
-    const movement = builder.movementCost
-    intro.push({
-      text: { key: 'caveBuilder.movementCost', values: { movement } },
-    })
-  }
-
-  if (extensions.length > 0) {
-    const names = extensions.map(({ name }) => plainGameText(name))
-    const extensionNames = names.join(', ')
-    intro.push({
-      text: { key: 'caveBuilder.extensionLoss', values: { extensionNames } },
-      warning: true,
-    })
-  }
-
-  return intro
-}
-
 function detailsOf(
   offer: IntactBuildingOffer,
   warning: string,
-): IntactOfferLine[] {
+): BuilderOfferLine[] {
   const { gold, minimumExperience, minimumArmyHealth, reason, occupation } =
     offer
-  const lines: IntactOfferLine[] = [
+  const lines: BuilderOfferLine[] = [
     { text: { key: 'caveBuilder.demolitionCost', values: { gold } } },
   ]
 
@@ -70,7 +42,7 @@ function detailsOf(
     ({ amount, material }) => `${amount} ${material}`,
   )
   const materials = amounts.join(', ')
-  const salvage: IntactOfferText = materials
+  const salvage: BuilderOfferText = materials
     ? { key: 'caveBuilder.salvage', values: { materials } }
     : { key: 'caveBuilder.salvageNone' }
   lines.push({ text: salvage })
@@ -99,14 +71,14 @@ function actionsOf(
   offer: IntactBuildingOffer,
   name: string,
   firstIndex: number,
-): IntactOfferAction[] {
+): BuilderOfferAction[] {
   const { selection, occupation, enabled, grailGold } = offer
-  const actions: IntactOfferAction[] = []
+  const actions: BuilderOfferAction[] = []
 
   function appendAction(
     order: Omit<Choice, 'offerIndex'>,
     available: boolean,
-    label: IntactOfferText,
+    label: BuilderOfferText,
   ): void {
     const offerIndex = firstIndex + actions.length
     const choice = { ...order, offerIndex }
@@ -152,10 +124,13 @@ function actionsOf(
   return actions
 }
 
-export function intactOffersView(context: BuilderContext): IntactOffersView {
-  const intro = introductionOf(context)
-  const buildings: IntactOfferCard[] = []
-  const nativeBuildings = context.data.buildings ?? []
+export function intactOffersView(
+  context: BuilderContext,
+): CaveBuilderOffersView {
+  const intro = builderIntroduction(context)
+  const buildings: BuilderOfferCard[] = []
+  const actions: readonly BuilderOfferAction[] = []
+  const nativeBuildings = context.snapshot.buildings ?? []
   let firstIndex = 0
 
   for (const building of nativeBuildings) {
@@ -163,11 +138,11 @@ export function intactOffersView(context: BuilderContext): IntactOffersView {
     const name = plainGameText(offer.name)
     const warning = ruinWarning(building, nativeBuildings)
     const lines = detailsOf(offer, warning)
-    const actions = actionsOf(offer, name, firstIndex)
+    const cardActions = actionsOf(offer, name, firstIndex)
 
-    buildings.push({ name, lines, actions })
-    firstIndex += actions.length
+    buildings.push({ name, lines, actions: cardActions })
+    firstIndex += cardActions.length
   }
 
-  return { intro, buildings }
+  return { intro, buildings, actions }
 }

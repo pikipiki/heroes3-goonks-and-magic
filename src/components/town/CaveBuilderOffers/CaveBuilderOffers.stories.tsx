@@ -1,8 +1,8 @@
 import { expect, fn, within } from 'storybook/test'
-import { CaveBuilderIntactOffers } from './CaveBuilderIntactOffers'
+import { CaveBuilderOffers } from './CaveBuilderOffers'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { IntactOffersView } from '../../../browser/cave-builder-intact-view.types.mjs'
+import type { CaveBuilderOffersView } from '../../../browser/cave-builder-view.types.mjs'
 import type { Choice } from '../../../browser/cave-builder-page.types.mjs'
 
 const FIRST_NAME = 'Nacre'
@@ -50,22 +50,53 @@ const OFFERS = {
       ],
     },
   ],
-} satisfies IntactOffersView
+  actions: [],
+} satisfies CaveBuilderOffersView
+
+const RECRUIT_CHOICE: Choice = {
+  offerIndex: 0,
+  operation: 4,
+  selection: 2,
+  option: 0,
+}
+
+const REBUILD_CHOICE: Choice = {
+  offerIndex: 1,
+  operation: 2,
+  selection: 0,
+  option: 0,
+}
+
+const RUIN_OFFERS = {
+  intro: [{ text: { key: 'caveBuilder.rebuildReady' } }],
+  buildings: [],
+  actions: [
+    {
+      choice: RECRUIT_CHOICE,
+      enabled: true,
+      label: {
+        key: 'caveBuilder.ghostRecruitMany',
+        values: { count: 2, price: { key: 'caveBuilder.free' } },
+      },
+    },
+    { choice: REBUILD_CHOICE, enabled: true, label: 'Château' },
+  ],
+} satisfies CaveBuilderOffersView
 
 function translateNative(value: string): string {
   return value
 }
 
 const META = {
-  title: 'Ville/Offres intactes du Bâtisseur',
-  component: CaveBuilderIntactOffers,
+  title: 'Ville/Offres du Bâtisseur',
+  component: CaveBuilderOffers,
   args: {
     view: OFFERS,
     selectedIndex: FIRST_CHOICE.offerIndex,
     translateNative,
     onChoose: fn(),
   },
-} satisfies Meta<typeof CaveBuilderIntactOffers>
+} satisfies Meta<typeof CaveBuilderOffers>
 
 export default META
 
@@ -96,3 +127,5 @@ const chooseOffer: Story['play'] = async ({
 }
 
 export const AvecChoix: Story = { play: chooseOffer }
+
+export const VilleEnRuine: Story = { args: { view: RUIN_OFFERS } }
