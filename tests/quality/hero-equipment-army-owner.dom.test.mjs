@@ -54,7 +54,7 @@ it.each([
 
     equipment.update({ ...hero, heroWindow: otherHero })
 
-    expect(armySlots()[0].ariaLabel).toBe('Griffin × 12')
+    expect(armySlots()[0]).toHaveAccessibleName('Griffin × 12')
     expect(armySlots()[0].ariaPressed).toBe('false')
     expect(splitToggle().checked).toBe(false)
     expect(amounts()).toEqual([])

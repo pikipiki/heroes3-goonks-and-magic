@@ -95,12 +95,18 @@ function createDeployment({ command, root }, modeOf) {
 const signatureOf = ({ armies, heroWindow, troopDeployment, turn }) =>
   JSON.stringify([heroWindow, turn, armies, troopDeployment])
 function createHeroSheet(options, session, troopEquipment) {
-  const { command, onViewChange, portrait, root } = options
+  const { command, onViewChange, portrait, portraitSource, root } = options
   const swapReturn = createArtifactSwapReturn(command)
   const panel = createPanel()
   const play = required(root.querySelector('.mobile-play'), 'game area')
   const mount = createPanelMount(panel, play)
-  const view = createHeroView({ panel, mount, session, portrait })
+  const view = createHeroView({
+    panel,
+    mount,
+    session,
+    portrait,
+    portraitSource,
+  })
   const { render } = view
   let signature = ''
   let classic = false
@@ -156,11 +162,19 @@ export function createHeroEquipment({
   command,
   onViewChange = () => {},
   portrait = () => '',
+  portraitSource = () => undefined,
   notify = () => {},
   onManage = () => {},
   onUpgradeAll = () => {},
 }) {
-  const callbacks = { onViewChange, portrait, notify, onManage, onUpgradeAll }
+  const callbacks = {
+    onViewChange,
+    portrait,
+    portraitSource,
+    notify,
+    onManage,
+    onUpgradeAll,
+  }
   const options = { root, command, ...callbacks }
   const session = createHeroSession()
   const troopEquipment = createTroopEquipment({ root, command })

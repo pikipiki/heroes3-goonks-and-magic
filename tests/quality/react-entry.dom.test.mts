@@ -6,6 +6,7 @@ import {
   showBlacksmith,
   showCampaignCatalogue,
   showGameMenu,
+  showHeroArmySlots,
   showHillFort,
   showHome,
   showLaunchStatus,
@@ -54,13 +55,29 @@ afterEach(() => {
 
 it('replaces the previous screen with the campaigns', () => {
   const state = createStateStore({ campaigns: [{ index: 4, name: 'Gelu' }] })
+  const slots = createStateStore([
+    {
+      slot: 0,
+      slotLabel: '#1',
+      accessibleLabel: 'Empty slot #1',
+      emptyLabel: 'Empty',
+      selected: false,
+      target: false,
+      unit: null,
+      paintCanvas: vi.fn(),
+    },
+  ])
 
   document.body.replaceChildren(menu)
   renderMarkup(menu, '<button>Load game</button>')
+  showHeroArmySlots(menu, { state: slots })
+
+  expect(screen.queryByRole('button', { name: 'Load game' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Empty slot #1' })).toBeTruthy()
 
   showCampaignCatalogue(menu, { state, send: vi.fn() })
 
-  expect(screen.queryByRole('button', { name: 'Load game' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Empty slot #1' })).toBeNull()
   expect(screen.getByRole('button', { name: 'Gelu' })).toBeTruthy()
 })
 
