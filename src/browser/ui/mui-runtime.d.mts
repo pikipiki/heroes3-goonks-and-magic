@@ -24,6 +24,12 @@ import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmyDockSourceProps } from '../../components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from '../../components/hero/HeroArmyPanel/HeroArmyPanel.types'
+import type { ArmyUpgradePageProps } from '../../pages/ArmyUpgradePage/ArmyUpgradePage.types'
+
+export declare function showArmyUpgradePage(
+  host: Element,
+  props: ArmyUpgradePageProps,
+): void
 
 export declare function showHeroArmyDock(
   host: Element,

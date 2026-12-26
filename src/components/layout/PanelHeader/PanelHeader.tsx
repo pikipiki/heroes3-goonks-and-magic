@@ -12,6 +12,7 @@ export function PanelHeader({
   titleId,
   closeLabel,
   closeDisabled = false,
+  closeClassName = 'ui-icon-button',
   closeAttributes = {},
   onClose,
 }: PanelHeaderProps): ReactNode {
@@ -29,7 +30,7 @@ export function PanelHeader({
       </Box>
       <IconButton
         type="button"
-        className="ui-icon-button"
+        className={closeClassName}
         aria-label={closeLabel}
         disabled={closeDisabled}
         onClick={onClose}

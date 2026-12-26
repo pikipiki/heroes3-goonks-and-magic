@@ -1,6 +1,5 @@
 import {
-  creaturePortraitKey,
-  creaturePortraitLabel,
+  describeCreaturePortrait,
   paintCreaturePortrait,
 } from './creature-portraits.mjs'
 import { createStateStore } from './engine/state-store.mjs'
@@ -28,20 +27,6 @@ export const partOf = (root, selector) =>
 export function focusPart(root, selector) {
   root.querySelector(selector)?.focus({ preventScroll: true })
 }
-function slotPortrait(unit, portraitSource) {
-  const source = portraitSource(unit)
-  const canvas = {
-    kind: 'canvas',
-    creatureId: String(Number(unit.id)),
-    creatureKey: creaturePortraitKey(unit),
-    label: creaturePortraitLabel(unit),
-  }
-  if (!source) {
-    return canvas
-  }
-  const fallback = { ...canvas, creatureKey: '' }
-  return { kind: 'image', source, alt: unit.name, fallback }
-}
 function slotStat([statKey, label, abbreviation, value]) {
   const text = String(value)
   return { key: statKey, label, abbreviation, value: text }
@@ -52,7 +37,7 @@ function slotUnit(unit, portraitSource) {
   const shooterLabel = shooter
     ? readMessage('heroArmy.slot.ranged', getLanguage())
     : undefined
-  const portrait = slotPortrait(unit, portraitSource)
+  const portrait = describeCreaturePortrait(unit, portraitSource(unit))
   const stats = creatureStatRows(unit).map(slotStat)
   return { name, countLabel, shooterLabel, portrait, stats }
 }

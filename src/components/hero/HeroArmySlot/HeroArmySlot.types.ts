@@ -1,18 +1,4 @@
-export interface HeroArmyPortraitCanvas {
-  readonly kind: 'canvas'
-  readonly creatureId: string
-  readonly creatureKey: string
-  readonly label: string
-}
-
-export interface HeroArmyPortraitImage {
-  readonly kind: 'image'
-  readonly source: string
-  readonly alt: string
-  readonly fallback: HeroArmyPortraitCanvas
-}
-
-export type HeroArmyPortrait = HeroArmyPortraitCanvas | HeroArmyPortraitImage
+import type { CreaturePortraitArtwork } from '../../creature/CreaturePortrait/CreaturePortrait.types'
 
 export interface HeroArmyStat {
   readonly key: string
@@ -25,7 +11,7 @@ export interface HeroArmySlotUnit {
   readonly name: string
   readonly countLabel: string
   readonly shooterLabel: string | undefined
-  readonly portrait: HeroArmyPortrait
+  readonly portrait: CreaturePortraitArtwork
   readonly stats: readonly HeroArmyStat[]
 }
 
@@ -38,16 +24,6 @@ export interface HeroArmySlotProps {
   readonly target: boolean
   readonly unit: HeroArmySlotUnit | null
   readonly paintCanvas: (canvas: HTMLCanvasElement) => void
-}
-
-export interface HeroArmySlotPortraitProps {
-  readonly portrait: HeroArmyPortrait
-  readonly paintCanvas: HeroArmySlotProps['paintCanvas']
-}
-
-export interface HeroArmySlotCanvasProps {
-  readonly portrait: HeroArmyPortraitCanvas
-  readonly paintCanvas: HeroArmySlotProps['paintCanvas']
 }
 
 export interface HeroArmySlotStatsProps {

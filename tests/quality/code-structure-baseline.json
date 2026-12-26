@@ -16,8 +16,6 @@
   "src/browser/army-sheet.mts goonk/namedFunctions": 6,
   "src/browser/army-slot.mts func-style": 3,
   "src/browser/army-slot.mts id-length": 2,
-  "src/browser/army-upgrade-page.mts goonk/namedFunctions": 3,
-  "src/browser/army-upgrade-page.mts id-length": 1,
   "src/browser/army-upgrades.mts func-style": 3,
   "src/browser/army-upgrades.mts goonk/namedFunctions": 2,
   "src/browser/artifact-icons.mts id-length": 1,

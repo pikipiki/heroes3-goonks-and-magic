@@ -1,6 +1,5 @@
 import {
-  creaturePortraitKey,
-  creaturePortraitLabel,
+  describeCreaturePortrait,
   paintCreaturePortrait,
 } from './creature-portraits.mjs'
 import { createStateStore } from './engine/state-store.mjs'
@@ -31,8 +30,6 @@ import type { CreatureStatRow } from './ui/data-display.types.mjs'
 import type { HeroArmyDockState } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelState } from '../components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type {
-  HeroArmyPortrait,
-  HeroArmyPortraitCanvas,
   HeroArmySlotProps,
   HeroArmySlotUnit,
   HeroArmyStat,
@@ -48,26 +45,6 @@ export const partOf = <Kind extends Element = HTMLElement>(
 
 export function focusPart(root: ParentNode, selector: string) {
   root.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true })
-}
-
-function slotPortrait(
-  unit: TroopUnit,
-  portraitSource: TroopPortraitSource,
-): HeroArmyPortrait {
-  const source = portraitSource(unit)
-  const canvas: HeroArmyPortraitCanvas = {
-    kind: 'canvas',
-    creatureId: String(Number(unit.id)),
-    creatureKey: creaturePortraitKey(unit),
-    label: creaturePortraitLabel(unit),
-  }
-  if (!source) {
-    return canvas
-  }
-
-  const fallback: HeroArmyPortraitCanvas = { ...canvas, creatureKey: '' }
-
-  return { kind: 'image', source, alt: unit.name, fallback }
 }
 
 function slotStat([
@@ -90,7 +67,7 @@ function slotUnit(
   const shooterLabel = shooter
     ? readMessage('heroArmy.slot.ranged', getLanguage())
     : undefined
-  const portrait = slotPortrait(unit, portraitSource)
+  const portrait = describeCreaturePortrait(unit, portraitSource(unit))
   const stats = creatureStatRows(unit).map(slotStat)
 
   return { name, countLabel, shooterLabel, portrait, stats }
