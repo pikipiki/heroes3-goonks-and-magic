@@ -1,5 +1,5 @@
 export interface BuilderHandlers {
-  readonly selectOffer: (event: Event) => void
+  readonly selectOffer: (choice: Choice, label: string) => void
   readonly closePanel: () => void
   readonly confirmOffer: () => void
   readonly openLauncher: () => void
