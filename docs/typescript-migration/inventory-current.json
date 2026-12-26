@@ -2844,6 +2844,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/troop-deployment-selection.mjs": {
+    "evidence": "src/browser/troop-deployment-selection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/troop-equipment-page.mjs": {
     "evidence": "src/browser/troop-equipment-page.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5376,6 +5381,12 @@
   "src/browser/troop-actions.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-actions-panel.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/troop-deployment-selection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/troop-deployment-selection.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11249,6 +11260,11 @@
   },
   "tests/quality/troop-deployment-panel.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/troop-deployment-selection.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
