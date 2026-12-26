@@ -48,9 +48,21 @@ function createBuilderMount(root) {
   host.className = 'cave-builder'
   return { scene, host }
 }
+function offerFromEvent(event) {
+  const button = closestTarget(event, 'button[data-builder-op]')
+  if (!button || button.disabled) {
+    return null
+  }
+  return chosenAction(button)
+}
 export function createCaveBuilder({ root, command }) {
   const { host, scene } = createBuilderMount(root)
-  const page = createBuilderPage(host, press, openLauncher)
+  const page = createBuilderPage(host, {
+    selectOffer,
+    closePanel,
+    confirmOffer,
+    openLauncher,
+  })
   const answer = createTimer(answerLimit, () => advance({ kind: 'timeout' }))
   let progress = EMPTY_BUILDER_PROGRESS
   let context = null
@@ -79,25 +91,21 @@ export function createCaveBuilder({ root, command }) {
     progress = advanceBuilderProgress(progress, event)
     patch()
   }
-  function press(event) {
-    const button = closestTarget(event, 'button')
-    if (!button || button.disabled) {
-      return
+  function selectOffer(event) {
+    const choice = offerFromEvent(event)
+    if (choice && !progress.pending) {
+      advance({ kind: 'choose', choice })
     }
-    if (button.hasAttribute('data-builder-close')) {
-      open = false
-      advance({ kind: 'close' })
-      host.querySelector('[data-builder-open]')?.focus()
-    } else if (!progress.pending) {
-      if (button.dataset['builderOp'] !== undefined) {
-        const choice = chosenAction(button)
-        advance({ kind: 'choose', choice })
-      } else if (
-        button.hasAttribute('data-builder-confirm') &&
-        progress.choice
-      ) {
-        confirm(progress.choice)
-      }
+  }
+  function closePanel() {
+    open = false
+    advance({ kind: 'close' })
+    host.querySelector('[data-builder-open]')?.focus()
+  }
+  function confirmOffer() {
+    const { pending, choice } = progress
+    if (!pending && choice) {
+      confirm(choice)
     }
   }
   function confirm(choice) {
