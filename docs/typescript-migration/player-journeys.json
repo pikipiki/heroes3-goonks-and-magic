@@ -3078,6 +3078,7 @@
         "web/cave-builder-offers.mjs",
         "web/cave-builder-session.mjs",
         "web/cave-builder-intact-offers.mjs",
+        "web/cave-builder-intact-view.mjs",
         "web/cave-builder-ruin-offers.mjs"
       ],
       "success": {
