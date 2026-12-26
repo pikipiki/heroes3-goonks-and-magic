@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 163 à 165 restent suivies sur 52018505420. Armée est sauvegardé sur 9ab21f16f. Bâtiments est préparé sur 6f4cdb048 et deux parcours moteur sont rejoués localement. Le brouillon 168 retire trois écritures HTML avec 108 tests et 16 comparaisons locales conformes.
+
 P06. Les PR 163 à 165 restent suivies sur 52018505420 avec 101 tâches réussies et deux comparaisons actives. Bâtiments est sauvegardé sur 6f4cdb048 avec 32 tests de montage et les types validés. Quatre nouveaux modules DeepSeek ont passé les contrôles dès le premier essai pour la suite Recrutement et achat. Pages reste sur Créatures et calendrier.
 
 P06. Point de relais au seuil de contexte. Les PR 163 à 165 restent suivies sur 52018505420. Les correctifs Bâtiments et Armée sont sauvegardés. La version Pages reste Créatures et calendrier.
