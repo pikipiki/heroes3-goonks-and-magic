@@ -279,7 +279,7 @@
   "src/browser/faction-hd-portraits-data.mts goonk/plainReturnedObjects": 5,
   "src/browser/game-calendar.mts goonk/typesInOwnFile": 4,
   "src/browser/game-calendar.mts goonk/namedConditions": 1,
-  "src/browser/game-calendar.mts goonk/plainReturnedObjects": 15,
+  "src/browser/game-calendar.mts goonk/plainReturnedObjects": 13,
   "src/browser/game-calendar.mts no-implicit-coercion": 2,
   "src/browser/game-menu-requests.mts goonk/namedConditions": 1,
   "src/browser/game-menu-requests.mts goonk/plainReturnedObjects": 1,

@@ -1292,8 +1292,9 @@
     ]
   },
   "web/game-calendar.mjs": {
-    "current": "12b2151ec658f9573c3890a756962fdadc3d5bd08bd2623fccbc0e085b3fb922",
+    "current": "5d7825c20797a87a5c12d4381a6e64592be15f51085ee141162ef1d17ff4d371",
     "previous": [
+      "12b2151ec658f9573c3890a756962fdadc3d5bd08bd2623fccbc0e085b3fb922",
       "e0aca544674be5e9bf9fcc0ec91215223e0edb8b12993c7711773d9b68c79ebb",
       "0a76340facf3d94f7ab741185dd1a5e540b43a72a8bc7e13e09484c6127df432"
     ]

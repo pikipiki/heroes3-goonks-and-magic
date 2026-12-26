@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Le conseil de créature et les contrôles d’aperçu de rang sont préparés. Leurs validations ciblées passent. Le lot attend Armée et sa comparaison native.
+P06. Rejoindre avec un code est en ligne sur `6b3ab462a`. Pages est vert. Safari iPhone est en cours, puis vient la qualification complète du premier sous-lot Armée.
 
 P06. Rejoindre réussit ses 104 tâches sur les 840 modules attendus. La publication `6b3ab462a` est poussée. Pages et Safari sont en vérification avant la qualification du premier sous-lot Armée.
 

@@ -198,7 +198,7 @@
   "src/browser/faction-art.mts no-restricted-syntax": 1,
   "src/browser/faction-art.mts func-style": 1,
   "src/browser/faction-hd-portraits-data.mts id-length": 2,
-  "src/browser/game-calendar.mts id-length": 4,
+  "src/browser/game-calendar.mts id-length": 3,
   "src/browser/game-calendar.mts func-style": 2,
   "src/browser/game-calendar.mts goonk/namedFunctions": 2,
   "src/browser/game-storage.mts id-length": 2,
