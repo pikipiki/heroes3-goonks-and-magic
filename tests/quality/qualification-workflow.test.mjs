@@ -35,12 +35,147 @@ const steps = pages.split(/^ {6}- /mu)
 
 const stepWith = (text) => steps.filter((step) => step.includes(text))
 
-it('plays each packaged check once, in the publication and in the qualification', () => {
-  const [, matrix] = /\n {8}part: \[(.+)\]\n/u.exec(qualification)
-  const parts = matrix.split(', ').map((part) => part.slice(1, -1).split(' '))
-  const everything = list('packaged-checks.sh', '1', '2', '3', 'classic')
-  const qualified = parts.flatMap((part) => list('packaged-checks.sh', ...part))
+it('holds long qualification jobs until suites passes', () => {
+  for (const job of ['coverage-plan', 'browser-plan']) {
+    expect(workflowJob(qualification, job)).toMatch(/^ {4}needs: suites$/mu)
+  }
 
+  for (const job of [
+    'compare',
+    'packaged',
+    'engine',
+    'journeys',
+    'source127',
+    'compared',
+  ]) {
+    const definition = workflowJob(qualification, job)
+
+    expect(definition).toMatch(
+      /^ {4}needs:\s*\[[^\n]+, suites, browser-plan\]$/mu,
+    )
+    expect(definition).toContain(
+      "!cancelled() && needs.suites.result == 'success'",
+    )
+  }
+})
+
+it('joins every Vitest shard before applying the coverage gate', () => {
+  const plan = workflowJob(qualification, 'coverage-plan')
+  const measure = workflowJob(qualification, 'measure')
+  const assembled = workflowJob(qualification, 'measure-assembled')
+  const reconcile = workflowJob(qualification, 'reconcile')
+
+  expect(plan).toContain('shards=[1,2,3,4]')
+  expect(plan).toContain('name: measure-previous')
+  expect(measure).toContain('vitest run --shard=')
+  expect(measure).toContain('--reporter=default --reporter=blob')
+  expect(measure).toContain('qualify-coverage-files.mts')
+  expect(measure).not.toContain('vitest list --filesOnly --shard')
+  expect(assembled).toContain('vitest run --merge-reports=')
+  expect(assembled).toContain('vitest list --filesOnly')
+  expect(assembled).toContain('name: measure-${{ matrix.revision }}')
+  expect(reconcile).toContain('needs: measure-assembled')
+  expect(reconcile).toContain('name: measure-candidate')
+  expect(reconcile).toContain('name: measure-previous')
+})
+
+it('runs each publication journey group once and keeps its artifacts', () => {
+  const journeys = workflowJob(qualification, 'journeys')
+  const groups = journeys.split(/^ {6}- /mu)
+
+  const selected = [...journeys.matchAll(/^ {12}journeys: (.+)$/gmu)].flatMap(
+    ([, names]) => names.split(' '),
+  )
+
+  expect(selected.toSorted()).toEqual(list('quality-journeys.sh').toSorted())
+  expect(journeys).toContain('fail-fast: false')
+
+  for (const command of [
+    'quality-journeys.sh --select',
+    'record-checks.sh journeys-',
+    'name: checked-journeys-',
+  ]) {
+    const matches = groups.filter((step) => step.includes(command))
+
+    expect(matches, command).toHaveLength(1)
+    expect(matches[0]).toContain("startsWith(matrix.part, 'browser-')")
+  }
+
+  for (const command of [
+    'run build-storybook',
+    'run test:storybook',
+    'compare-storybook-reference.sh',
+    'name: storybook-review',
+  ]) {
+    const matches = groups.filter((step) => step.includes(command))
+
+    expect(matches, command).toHaveLength(1)
+    expect(matches[0]).toContain("matrix.part == 'storybook'")
+  }
+
+  expect(journeys).toContain('part: lifecycle-1')
+  expect(journeys).toContain('part: lifecycle-2')
+  expect(journeys).toContain('run test:lifecycle')
+  expect(journeys).toContain('node work/browser-tests/lifecycle-suite.mjs')
+})
+
+it('limits checkout downloads and fetches the candidate archive for engine jobs', () => {
+  for (const job of [
+    'compare',
+    'journeys',
+    'packaged',
+    'engine',
+    'source127',
+  ]) {
+    const definition = workflowJob(qualification, job)
+
+    expect(definition).toContain('!/outputs/')
+    expect(definition).toContain('sparse-checkout-cone-mode: false')
+  }
+
+  for (const job of ['measure', 'suites', 'reconcile']) {
+    const definition = workflowJob(qualification, job)
+
+    expect(definition).toContain('!/outputs/**/*.gz')
+    expect(definition).toContain('!/outputs/**/*.zip')
+    expect(definition).toContain('!/outputs/**/*.png')
+  }
+
+  const suites = workflowJob(qualification, 'suites')
+
+  expect(suites).toContain('/outputs/goonk-art/portraits-hd-*-v1.png')
+
+  for (const job of ['suites', 'measure', 'packaged', 'engine', 'source127']) {
+    const definition = workflowJob(qualification, job)
+
+    expect(definition).toContain('scripts/prepare-web.mjs)')
+    expect(definition).toContain(
+      'git cat-file blob "HEAD:$archive" > "$archive"',
+    )
+  }
+})
+
+it('plays each packaged check once, in the publication and in the qualification', () => {
+  const packed = workflowJob(qualification, 'packaged')
+  const rows = [...packed.matchAll(/^ {12}checks: (.+)$/gmu)]
+  const classic = [...packed.matchAll(/^ {12}cases: (.+)$/gmu)].flatMap(
+    ([, names]) => names.split(','),
+  )
+  const everything = list('packaged-checks.sh', '1', '2', '3', 'classic')
+  const qualified = rows.flatMap(([, names]) => names.split('|'))
+
+  qualified.push('classic WoG and ERA gameplay')
+
+  expect(classic.toSorted()).toEqual([
+    'bounty-combat',
+    'en',
+    'espionage',
+    'fr',
+    'loot-artifacts',
+    'team-ai',
+    'warehouses',
+    'wizardry-scroll',
+  ])
   expect(everything).toHaveLength(26)
   expect(new Set(everything).size).toBe(26)
   expect(qualified.toSorted()).toEqual(everything.toSorted())
@@ -78,7 +213,13 @@ it('plays every listed journey with the real engine in both workflows', () => {
   )
 
   const job = workflowJob(qualification, 'engine')
+  const hosted = workflowJob(qualification, 'hosted-engine')
+  const builder = workflowJob(qualification, 'hosted-server')
 
+  expect(hosted).toContain('fromJSON(needs.packages.outputs.hosted_parts)')
+  expect(hosted).toContain('steps: *engine-steps')
+  expect(builder).toContain('name: qualified-match-server')
+  expect(job).toContain('name: qualified-match-server')
   expect(job).toContain('fromJSON(needs.packages.outputs.engine_parts)')
   expect(job).toContain('        timeout-minutes: 12\n')
   expect(job).toContain('engine-journeys.sh ${{ matrix.part }}\n')
@@ -104,7 +245,7 @@ it('plays each journey of the publication during the qualification', () => {
     expect(found[0]).toContain("matrix.suite == 'quality'")
   }
 
-  expect(qualification).toContain('quality-journeys.sh all\n')
+  expect(qualification).toContain('quality-journeys.sh --select')
 
   for (const command of ['check:types', 'test:storybook', 'test:lifecycle'])
     expect(qualification).toContain(`tests/quality run ${command}\n`)

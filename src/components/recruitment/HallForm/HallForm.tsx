@@ -12,6 +12,8 @@ export function HallForm({
   onPress,
   onFocus,
 }: HallFormProps): ReactNode {
+  const hasName = name.trim().length > 0
+
   return (
     <Button
       type="button"
@@ -19,11 +21,15 @@ export function HallForm({
       data-family-select={unitId}
       data-locked={locked || undefined}
       aria-pressed={selected}
-      aria-label={label}
+      aria-description={label}
       onClick={() => onPress(unitId)}
       onFocus={() => onFocus(unitId)}
     >
-      <Box component="span" className="hall-rank" aria-hidden>
+      <Box
+        component="span"
+        className="hall-rank"
+        aria-hidden={hasName || undefined}
+      >
         {rank}
       </Box>
       <Box component="span" className="hall-art">

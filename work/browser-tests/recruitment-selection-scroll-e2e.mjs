@@ -18,8 +18,18 @@ const readConfig = (name) =>
 const creatures = readConfig('creatures.json')
 const roster = readConfig('faction.json').goonk.town.creatures
 const wording = {
-  fr: { details: 'Fiche', close: 'Fermer' },
-  en: { details: 'Details', close: 'Close' },
+  fr: {
+    details: 'Fiche',
+    close: 'Fermer',
+    baseForm: 'Bobope',
+    evolvedForm: 'Bobope, Alchimiste acide',
+  },
+  en: {
+    details: 'Details',
+    close: 'Close',
+    baseForm: 'Bobope',
+    evolvedForm: 'Bobope, Acid Alchemist',
+  },
 }
 const gold = /^rgb\((237, 202, 132|255, 225, 138)\)$/
 
@@ -63,8 +73,11 @@ const hall = {
 }
 const tier = 4
 const [chosen, evolved] = hall.fortFamilies[tier].variants
-const form = (page, { rank }) =>
-  page.getByRole('button', { name: new RegExp(`^${chosen.name}, `) }).nth(rank)
+const form = (page, name) =>
+  page
+    .getByRole('dialog')
+    .getByRole('button')
+    .filter({ has: page.getByText(name, { exact: true }) })
 
 async function tierOffset(page) {
   const title = page.getByRole('heading', { name: new RegExp(`${tier + 1}$`) })
@@ -90,8 +103,8 @@ async function openDetails(scene, words, doubleTap) {
   const { page, bridge } = scene
   const [, creature] = await sendsOnce(bridge, 42, async () => {
     if (doubleTap) {
-      await form(page, chosen).tap()
-      return form(page, chosen).tap()
+      await form(page, words.baseForm).tap()
+      return form(page, words.baseForm).tap()
     }
     return page.getByRole('button', { name: words.details }).tap()
   })
@@ -105,18 +118,18 @@ async function checkScroll(scene, { viewport, doubleTap, rotated }) {
   await page.setViewportSize(viewport)
   await show(scene, { mode: 'map', turn: true })
   await show(scene, hall)
-  await form(page, chosen).scrollIntoViewIfNeeded()
-  await form(page, chosen).tap()
+  await form(page, words.baseForm).scrollIntoViewIfNeeded()
+  await form(page, words.baseForm).tap()
   await page.clock.runFor(500)
   await bridge.clear()
-  await form(page, evolved).tap()
+  await form(page, words.evolvedForm).tap()
   const early = { id: 899, name: 'Earlier native preview', count: 7 }
   await bridge.replace({ ...hall, recruitUnit: early })
   await expect
     .poll(() => bridge.commands(60).map(([, , creature]) => creature))
     .toContain(evolved.id)
   await bridge.settle()
-  await form(page, chosen).tap()
+  await form(page, words.baseForm).tap()
   await page.clock.runFor(500)
   await expect(
     page.getByRole('heading', { name: / 1$/, level: 3 }),
@@ -130,13 +143,16 @@ async function checkScroll(scene, { viewport, doubleTap, rotated }) {
   }
   await openDetails(scene, words, doubleTap)
   await show(scene, { ...hall, mode: 'creature', creatureUnit: chosen })
-  await expect(form(page, chosen)).toHaveCount(0)
+  await expect(form(page, words.baseForm)).toHaveCount(0)
   if (rotated) await resize(scene, rotated)
   const close = page.getByRole('button', { name: words.close, exact: true })
   await sendsOnce(bridge, 43, () => close.tap())
   await show(scene, hall)
   await keepsOffset(page, before, `${place}: closing restores the tier`)
-  await expect(form(page, chosen)).toHaveAttribute('aria-pressed', 'true')
+  await expect(form(page, words.baseForm)).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 }
 
 async function expectGoldSelection(selected, other) {

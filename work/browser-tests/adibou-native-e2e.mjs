@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import filesystem from 'node:fs'
 import path from 'node:path'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { adibouMap, adibouMapName } from './adibou-native-fixture.mjs'
 import {
   chooseAction,
@@ -32,7 +33,7 @@ const words = {
     back: 'Back',
     animated: 'Animated',
     hall: 'Recruitment hall',
-    form: (name, rank) => `${name}, form ${rank}, unlocked`,
+    formDescription: (name, rank) => `${name}, form ${rank}, unlocked`,
     selection: 'Selected creature recruitment',
     targets: 'Targets',
     attack: /^Attack · 1/,
@@ -50,7 +51,7 @@ const words = {
     back: 'Retour',
     animated: 'Animation de',
     hall: 'Recrutement',
-    form: (name, rank) => `${name}, forme ${rank}, débloquée`,
+    formDescription: (name, rank) => `${name}, forme ${rank}, débloquée`,
     selection: 'Recrutement de la créature sélectionnée',
     targets: 'Cibles',
     attack: /^Attaquer · 1/,
@@ -110,12 +111,13 @@ async function selectHallForms(journey) {
   )
   const selection = page.getByRole('region', { name: words.selection })
   for (const [index, unit] of variants.entries()) {
-    await page
-      .getByRole('button', {
-        name: words.form(unit.name, ['I', 'II'][index]),
-        exact: true,
-      })
-      .tap()
+    const form = page
+      .getByRole('button', { name: unit.name })
+      .filter({ has: page.getByText(unit.name, { exact: true }) })
+    const description = words.formDescription(unit.name, ['I', 'II'][index])
+
+    await expect(form).toHaveAttribute('aria-description', description)
+    await form.tap()
     await engine.until(
       ({ fortSelectedId }) => fortSelectedId === unit.id,
       `The hall selects ${unit.name}`,

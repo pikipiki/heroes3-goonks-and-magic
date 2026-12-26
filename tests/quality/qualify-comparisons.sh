@@ -69,6 +69,7 @@ record_part() {
     const record = { part, suite, images, captured, compared, passed: passed === "yes",
       seconds: Number(seconds), reusedReference: baseline !== "", differences: differences.length,
       job: Number(process.env.GOONK_PART_JOB), revision: process.env.GITHUB_SHA,
+      runner: `${process.env.ImageOS ?? ""}:${process.env.ImageVersion ?? ""}`, node: process.versions.node,
       reference: process.env.VISUAL_REFERENCE_SHA,
       declared: (process.env.GOONK_VISUAL_CHANGES ?? "").split(" ").filter(Boolean) }
     writeFileSync(destination, JSON.stringify(record) + "\n")
