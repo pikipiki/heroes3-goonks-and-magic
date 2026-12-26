@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Pages vérifie le premier sous-lot Armée. Le second sous-lot est prêt. Le relais conserve la correction en contrôle du cycle de vie du conseil et les commandes de reprise.
+
 P06. Armée #133 à #136 réussit 104 tâches et 841 modules à 100 %. Son commit de publication `00e662a67` est poussé sur main. Pages puis Safari doivent le vérifier avant le deuxième sous-lot.
 
 P06. Le premier sous-lot Armée est en qualification. Le second passe localement les 3 880 essais, les 25 mesures complètes et les 112 comparaisons sans écart. La projection Créatures et calendrier reste prête.

@@ -1,0 +1,88 @@
+diff --git a/docs/typescript-migration/player-journeys.json b/docs/typescript-migration/player-journeys.json
+index f8b5d89cec156a9d2d1e814a64f3df97230c24a2..bc89717513dbbcddae50fa0e0858008e4533ae57 100644
+--- a/docs/typescript-migration/player-journeys.json
++++ b/docs/typescript-migration/player-journeys.json
+@@ -2313,0 +2314 @@
++        "web/creature-stack-count.mjs",
+@@ -2314,0 +2316 @@
++        "web/creature-experience-progress.mjs",
+@@ -2321,0 +2324 @@
++        "web/creature-rank-tab-selection.mjs",
+@@ -2391,0 +2395 @@
++        "web/commander-rank-display.mjs",
+@@ -2574,0 +2579 @@
++        "web/town-building-effect-family.mjs",
+diff --git a/generated/web/creature-advice-dialog.mjs b/generated/web/creature-advice-dialog.mjs
+index cd10720d1a930408dcfdcd979fb57cf3b77870b4..fb39854116d838741d28291079a078230def9a75 100644
+--- a/generated/web/creature-advice-dialog.mjs
++++ b/generated/web/creature-advice-dialog.mjs
+@@ -1,0 +2 @@ import { closestTarget } from './closest-target.mjs'
++import { required } from './required-value.mjs'
+@@ -7,0 +9 @@ import {
++const ADVICE_BOUNDARIES = new WeakMap()
+@@ -34 +36,2 @@ function dismissOutside(dialog) {
+-function removeAdviceDialog(dialog) {
++export function removeAdviceDialog(dialog) {
++  const boundary = ADVICE_BOUNDARIES.get(dialog)
+@@ -35,0 +39,2 @@ function removeAdviceDialog(dialog) {
++  boundary?.dispose()
++  ADVICE_BOUNDARIES.delete(dialog)
+@@ -81 +86,2 @@ export function openCreatureAdviceDialog(options) {
+-  useModalBoundary(dialog)
++  const boundary = required(useModalBoundary(dialog), 'advice modal boundary')
++  ADVICE_BOUNDARIES.set(dialog, boundary)
+diff --git a/generated/web/exchange-view.mjs b/generated/web/exchange-view.mjs
+index 863f0bff45e1f854c54b3293c834670b3542d552..02464817c8cf0e5e157488970d541dd79ace7193 100644
+--- a/generated/web/exchange-view.mjs
++++ b/generated/web/exchange-view.mjs
+@@ -2 +2,4 @@ import { closestTarget } from './closest-target.mjs'
+-import { openCreatureAdviceDialog } from './creature-advice-dialog.mjs'
++import {
++  openCreatureAdviceDialog,
++  removeAdviceDialog,
++} from './creature-advice-dialog.mjs'
+@@ -119,2 +122,4 @@ function createAdvice(panel, screen) {
+-    adviceDialog?.remove()
+-    adviceDialog = null
++    if (adviceDialog) {
++      removeAdviceDialog(adviceDialog)
++      adviceDialog = null
++    }
+diff --git a/src/browser/creature-advice-dialog.mts b/src/browser/creature-advice-dialog.mts
+index 50cdc6865afd83a75087f2d6e9c397f43f2f2bde..b1cdbcfee50b850938f204d7340c14563196b20b 100644
+--- a/src/browser/creature-advice-dialog.mts
++++ b/src/browser/creature-advice-dialog.mts
+@@ -1,0 +2 @@ import { closestTarget } from './closest-target.mjs'
++import { required } from './required-value.mjs'
+@@ -7,0 +9 @@ import {
++import type { MaterialDialogBoundary } from './ui/mui-runtime.mjs'
+@@ -12,0 +15 @@ import type {
++const ADVICE_BOUNDARIES = new WeakMap<Element, MaterialDialogBoundary>()
+@@ -46 +49,2 @@ function dismissOutside(dialog: HTMLDialogElement) {
+-function removeAdviceDialog(dialog: Element): void {
++export function removeAdviceDialog(dialog: Element): void {
++  const boundary = ADVICE_BOUNDARIES.get(dialog)
+@@ -47,0 +52,2 @@ function removeAdviceDialog(dialog: Element): void {
++  boundary?.dispose()
++  ADVICE_BOUNDARIES.delete(dialog)
+@@ -101 +107,2 @@ export function openCreatureAdviceDialog(
+-  useModalBoundary(dialog)
++  const boundary = required(useModalBoundary(dialog), 'advice modal boundary')
++  ADVICE_BOUNDARIES.set(dialog, boundary)
+diff --git a/src/browser/exchange-view.mts b/src/browser/exchange-view.mts
+index f220cd2c0fc8f440ee5790bcf227bf6ec5e9f5ad..02a2bd3ef6de82ca613b57d95f2bd41f6a2b87f2 100644
+--- a/src/browser/exchange-view.mts
++++ b/src/browser/exchange-view.mts
+@@ -2 +2,4 @@ import { closestTarget } from './closest-target.mjs'
+-import { openCreatureAdviceDialog } from './creature-advice-dialog.mjs'
++import {
++  openCreatureAdviceDialog,
++  removeAdviceDialog,
++} from './creature-advice-dialog.mjs'
+@@ -186,2 +189,4 @@ function createAdvice(panel: HTMLElement, screen: ExchangeScreen) {
+-    adviceDialog?.remove()
+-    adviceDialog = null
++    if (adviceDialog) {
++      removeAdviceDialog(adviceDialog)
++      adviceDialog = null
++    }
