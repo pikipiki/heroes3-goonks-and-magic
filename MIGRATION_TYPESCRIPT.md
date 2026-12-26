@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Le témoin du Bâtisseur vérifie les deux transitions entre offres intactes et ruines dans le dialogue ouvert. GitHub doit confirmer le remontage du corps natif et la conservation des ordres.
+
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
 | Validé et publié | Temps de qualification : répartir les parcours de publication entre trois tâches. | [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51896579013) en 18 min 23 s sur `91bdbe92`, couverture à 100 % aux quatre mesures pour 823 modules. [Pages vérifiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51898653397) pour `0b7217b8`, 5 fichiers servis vérifiés. |

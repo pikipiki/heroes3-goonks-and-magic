@@ -260,6 +260,19 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
   await player.press('Recover the Grail (1000 gold, no materials)')
   await player.press('Confirm')
 
+  builder.update({
+    mode: 'town',
+    caveBuilder: { ...waitingRuins, rebuildReason: 'Wait longer', ghosts: 2 },
+  })
+
+  expect(builderPanel()).toBe(panel)
+  expect(screen.queryByText('Wait longer')).not.toBeNull()
+  expect(
+    screen.queryByRole('button', {
+      name: 'Recover the Grail (1000 gold, no materials)',
+    }),
+  ).toBeNull()
+  expect(control('Confirm')).toHaveProperty('disabled', true)
   expect(commands).toEqual([
     [103, 1, 2, 4, 1, 0],
     [103, 7, 3, 0, 26, 1],
