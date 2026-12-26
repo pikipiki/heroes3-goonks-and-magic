@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 163 à 165 sont de nouveau en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52018505420) sur la version Pages Créatures. Le candidat Bâtiments corrigé et le second lot Armée sont sauvegardés.
+
 P06. Les PR 163 à 165 sont corrigées sur la branche de sauvegarde. Bâtiments passe 224 captures locales sans différence. Pages reste sur Créatures et calendrier.
 
 P06. Les deux premières parties visuelles de Bâtiments passent 112 captures sans écart. Commandant attend la mesure complète de quatre modules après correction de Storybook. Les brouillons 166 et 167 sont ouverts.
