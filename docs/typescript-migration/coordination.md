@@ -111,7 +111,7 @@ Avant chaque réunion :
 
 ### Garder la file des contrôles courte
 
-Le 26 décembre 2026 à 2 h 46, treize contrôles complets se partageaient les machines de GitHub. Onze avaient déjà au moins un échec. Un contrôle complet occupe environ 40 tâches et 6 heures à 7 h 30 de calcul. Seul, il a fini en 1 h 06 ([exemple](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51815494006/attempts/2)). Avec d’autres, il a pris plus de trois heures ([exemple](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51837304570)).
+Le 26 décembre 2026 à 2 h 46, treize contrôles complets se partageaient les machines de GitHub. Onze avaient déjà au moins un échec. Un contrôle complet occupe environ 40 tâches et 6 heures à 7 h 30 de calcul. Seul, il prend 35 à 40 minutes ([exemple](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51815494006/attempts/2), 1 h 06 au total car deux tâches bloquées ont été relancées). Avec d’autres, il a pris plus de trois heures ([exemple](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51837304570)).
 
 1. **Contrôles rapides d’abord.** Avant de pousser une branche `qualify/`, passer les types, le lint, les références qui ne peuvent que baisser et les tests du lot. Si un contrôle rapide échoue, ne pas lancer le contrôle complet.
 2. **Grouper.** Empiler trois à six pull requests prêtes, puis pousser seulement la dernière branche sur `qualify/<nom>`. Chaque pull request garde sa taille de 500 lignes, sa description et ses commits. Isoler dans son propre groupe un lot du moteur, des sauvegardes ou du réseau.
@@ -120,6 +120,19 @@ Le 26 décembre 2026 à 2 h 46, treize contrôles complets se partageaient les m
 5. **Isoler un lot fautif.** Retirer du groupe la pull request en cause et contrôler les autres. Elle rejoint le groupe suivant après correction.
 
 La règle de non-régression ne change pas : rien n’est fusionné sans un contrôle complet vert sur le code exact du groupe.
+
+### Raccourcir un contrôle complet
+
+Durées relevées le 26 décembre 2026 sur deux contrôles verts, puis simulées avec 20 machines. Appliquer dans cet ordre, une petite pull request par ligne, sans retirer de test ni relever de seuil.
+
+| Changement | Constat | Effet attendu |
+| --- | --- | --- |
+| Couper « Play the publication journeys » en trois tâches | C’est la tâche la plus longue, 28 à 30 minutes. Tout le contrôle l’attend | Environ 32 à 20 minutes, avec la ligne suivante |
+| Ne pas télécharger `outputs/` | Ce dossier pèse 2,9 Go sur 3,8 Go. Chaque tâche passe environ une minute à récupérer le dépôt. Garder l’archive du moteur choisi là où elle sert | Environ 30 minutes de calcul en moins |
+| Lancer `suites` avant les tâches longues | Elle échoue en trois à quatre minutes | Quatre minutes de plus sur un contrôle vert, presque tout le calcul évité sur un contrôle rouge |
+| Capturer Chromium et WebKit en même temps | `material-screen-matrix-e2e.mjs` les traite l’un après l’autre et accepte déjà `UI_ENGINE` | Environ 40 minutes de calcul en moins. À garder seulement si les images restent identiques sur trois essais |
+
+Les images de référence sont déjà réutilisées quand rien ne les a changées. Le premier contrôle après un changement large les reprend toutes : il double le temps des comparaisons.
 
 ## Essayer le jeu sur un iPhone simulé
 
