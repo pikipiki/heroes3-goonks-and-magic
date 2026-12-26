@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Point de relais au seuil de contexte. Les PR 163 à 165 restent suivies sur 52018505420. Les correctifs Bâtiments et Armée sont sauvegardés. La version Pages reste Créatures et calendrier.
+
 P06. Les PR 163 à 165 sont de nouveau en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52018505420) sur la version Pages Créatures. Le candidat Bâtiments corrigé et le second lot Armée sont sauvegardés.
 
 P06. Les PR 163 à 165 sont corrigées sur la branche de sauvegarde. Bâtiments passe 224 captures locales sans différence. Pages reste sur Créatures et calendrier.
