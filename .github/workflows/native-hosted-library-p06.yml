@@ -1,0 +1,98 @@
+name: Measure the sharded hosted library comparator
+on:
+  push:
+    branches: [quality/p06-hosted-library-native-20261226]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  contract:
+    name: Contract ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: suites
+            script: hosted-library-contract.mjs
+          - part: routes
+            script: hosted-library-routes-contract.mjs
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node scripts/build-ui.mjs
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+        timeout-minutes: 8
+      - name: Restore the previously qualified coverage fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fixture_ref=429567e182c9f074f04cbf0f03d687bb0dbb6cb3
+          fixture_dir=tests/quality/native-fixtures
+          mkdir -p "$fixture_dir"
+          for fixture in hosted-library-contract.mjs hosted-library-routes-contract.mjs hosted-library-observer.mjs measure-hosted-library.mjs replay-browser-comparator.mjs; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$fixture_dir/$fixture?ref=$fixture_ref" \
+              -H 'Accept: application/vnd.github.raw+json' > "$fixture_dir/$fixture"
+          done
+      - name: Run the contract and collect its native coverage
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/fixtures" raw="$RUNNER_TEMP/raw" proof="$RUNNER_TEMP/proof"
+          mkdir -p "$fixture" "$raw" "$proof/browser-coverage"
+          cp -an generated/web/. web/
+          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/${{ matrix.script }} "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
+          node tests/quality/native-fixtures/measure-hosted-library.mjs "$raw" "$proof" "$GITHUB_WORKSPACE/tests/quality/compare-hosted-library.mjs" compare-hosted-library.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: contract-${{ matrix.part }}
+          path: ${{ runner.temp }}/proof
+  reconcile:
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ${{ runner.temp }}/contracts
+      - name: Restore the previously qualified coverage fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fixture_ref=429567e182c9f074f04cbf0f03d687bb0dbb6cb3
+          fixture_dir=tests/quality/native-fixtures
+          mkdir -p "$fixture_dir"
+          for fixture in hosted-library-contract.mjs hosted-library-routes-contract.mjs hosted-library-observer.mjs measure-hosted-library.mjs replay-browser-comparator.mjs; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$fixture_dir/$fixture?ref=$fixture_ref" \
+              -H 'Accept: application/vnd.github.raw+json' > "$fixture_dir/$fixture"
+          done
+      - name: Require a complete measure of the exact source
+        run: |
+          mkdir "$RUNNER_TEMP/exact-proof"
+          node tests/quality/native-fixtures/replay-browser-comparator.mjs "$RUNNER_TEMP/contracts/contract-suites" "$RUNNER_TEMP/exact-proof" "$GITHUB_WORKSPACE/tests/quality/compare-hosted-library.mjs" "$RUNNER_TEMP/contracts/contract-routes"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-comparator-hosted-library
+          path: ${{ runner.temp }}/exact-proof
