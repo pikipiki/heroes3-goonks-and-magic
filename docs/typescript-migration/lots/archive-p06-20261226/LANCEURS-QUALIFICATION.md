@@ -359,3 +359,37 @@ revision=$(git rev-parse HEAD)
 printf '%s\n' "$revision" > "$output"
 printf '%s est poussé sur main à %s\n' "$label" "$revision"
 ```
+
+## goonk-p06-start-buildings-after-creatures.zsh
+
+```zsh
+set -eu
+work=$(cat /private/tmp/goonk-p06-buildings-on-creatures.current)
+relay_src=$(cat /private/tmp/goonk-p06-troops.current)
+relay=docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md
+published=$(cat /private/tmp/goonk-p06-creatures-published.current)
+branch=qualify/p06-buildings-after-creatures-20261226
+proof=/private/tmp/goonk-p06-buildings-qualification
+cd "$work"
+export PATH="$(cat /private/tmp/goonk-p06-node.current)/node_modules/.bin:$PATH" TMPDIR=/private/tmp
+candidate=$(git rev-parse HEAD)
+base=$(git rev-parse HEAD^)
+test -z "$(git status --porcelain --untracked-files=no)"
+test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$published"
+jq -e --arg sha "$base" '.head_sha == $sha and .conclusion == "success"' /private/tmp/goonk-p06-creatures-qualification/run.json >/dev/null
+jq -e --arg sha "$published" '.head_sha == $sha and .conclusion == "success"' /private/tmp/goonk-p06-creatures-pages/run.json >/dev/null
+git diff --exit-code "$base" "$published" -- . ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/**' ':(exclude).github/workflows/pages.yml'
+git switch -c "$branch"
+git reset --soft "$published"
+git restore --source=HEAD --staged --worktree -- .github/workflows/pages.yml
+cp "$relay_src/MIGRATION_TYPESCRIPT.md" MIGRATION_TYPESCRIPT.md
+cp "$relay_src/$relay" "$relay"
+printf '\nLes PR 160, 161 et 162 sont compilées dans la projection Bâtiments `%s` et reprises sur Pages `%s`. Les 63 essais et les 14 modules ciblés sont documentés.\n' "$candidate" "$published" >> "$relay"
+git add MIGRATION_TYPESCRIPT.md "$relay"
+git diff --cached --check
+git commit -m 'Intégrer les cartes, détails et commandes des bâtiments' -m 'PR 160, 161 et 162.' -m 'Visual-change: storybook'
+git diff --exit-code "$candidate" HEAD -- . ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/**' ':(exclude).github/workflows/pages.yml'
+revision=$(git rev-parse HEAD)
+git push origin "HEAD:refs/heads/$branch"
+zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
+```

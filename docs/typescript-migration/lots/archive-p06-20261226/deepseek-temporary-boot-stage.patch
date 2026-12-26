@@ -1,0 +1,122 @@
+diff --git a/src/components/loading/TemporaryBootStage/TemporaryBootStage.stories.tsx b/src/components/loading/TemporaryBootStage/TemporaryBootStage.stories.tsx
+new file mode 100644
+index 000000000..a90ff7674
+--- /dev/null
++++ b/src/components/loading/TemporaryBootStage/TemporaryBootStage.stories.tsx
+@@ -0,0 +1,20 @@
++import { TemporaryBootStage } from './TemporaryBootStage'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Chargement/Étape de démarrage temporaire',
++  component: TemporaryBootStage,
++  args: {
++    stepLabel: 'Étape 1 sur 2',
++    title: 'Chargement du moteur en mode temporaire…',
++    detail: 'Téléchargement en cours.',
++    note: 'Ce premier chargement peut prendre un moment.',
++  },
++} satisfies Meta<typeof TemporaryBootStage>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Indéterminée: Story = {}
+diff --git a/src/components/loading/TemporaryBootStage/TemporaryBootStage.test.tsx b/src/components/loading/TemporaryBootStage/TemporaryBootStage.test.tsx
+new file mode 100644
+index 000000000..50c8a03d5
+--- /dev/null
++++ b/src/components/loading/TemporaryBootStage/TemporaryBootStage.test.tsx
+@@ -0,0 +1,33 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TemporaryBootStage } from './TemporaryBootStage'
++
++const CONTENT = {
++  stepLabel: 'Étape 1 sur 2',
++  title: 'Chargement du moteur en mode temporaire…',
++  detail: 'Téléchargement en cours.',
++  note: 'Ce premier chargement peut prendre un moment.',
++}
++
++it('shows an indeterminate progress when no value is given', () => {
++  render(<TemporaryBootStage {...CONTENT} progressValue={undefined} />)
++
++  const progress = screen.getByRole('progressbar', { name: CONTENT.title })
++
++  expect(screen.getByText(CONTENT.stepLabel)).toHaveClass('temporary-boot-step')
++  expect(progress).not.toHaveAttribute('aria-valuenow')
++  expect(screen.getByText(CONTENT.detail)).toHaveClass('temporary-boot-detail')
++  expect(screen.getByText(CONTENT.detail)).toHaveAttribute(
++    'aria-live',
++    'polite',
++  )
++  expect(screen.getByText(CONTENT.note)).toBeInTheDocument()
++})
++
++it('renders a known zero progress value', () => {
++  render(<TemporaryBootStage {...CONTENT} progressValue={0} />)
++
++  expect(
++    screen.getByRole('progressbar', { name: CONTENT.title }),
++  ).toHaveAttribute('aria-valuenow', '0')
++})
+diff --git a/src/components/loading/TemporaryBootStage/TemporaryBootStage.tsx b/src/components/loading/TemporaryBootStage/TemporaryBootStage.tsx
+new file mode 100644
+index 000000000..6d7c45ae5
+--- /dev/null
++++ b/src/components/loading/TemporaryBootStage/TemporaryBootStage.tsx
+@@ -0,0 +1,38 @@
++import { Box, LinearProgress, Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TemporaryBootStageProps } from './TemporaryBootStage.types'
++
++export function TemporaryBootStage({
++  stepLabel,
++  title,
++  detail,
++  note,
++  progressValue,
++}: TemporaryBootStageProps): ReactNode {
++  const progressVariant =
++    progressValue === undefined ? 'indeterminate' : 'determinate'
++
++  return (
++    <Box data-temporary-boot-stage>
++      <small className="temporary-boot-step">{stepLabel}</small>
++      <Typography component="p" variant="body2">
++        {title}
++      </Typography>
++      <LinearProgress
++        aria-label={title}
++        variant={progressVariant}
++        value={progressValue}
++      />
++      <Typography
++        component="p"
++        variant="body2"
++        className="temporary-boot-detail"
++        aria-live="polite"
++      >
++        {detail}
++      </Typography>
++      <small>{note}</small>
++    </Box>
++  )
++}
+diff --git a/src/components/loading/TemporaryBootStage/TemporaryBootStage.types.ts b/src/components/loading/TemporaryBootStage/TemporaryBootStage.types.ts
+new file mode 100644
+index 000000000..a173bf889
+--- /dev/null
++++ b/src/components/loading/TemporaryBootStage/TemporaryBootStage.types.ts
+@@ -0,0 +1,7 @@
++export interface TemporaryBootStageProps {
++  readonly stepLabel: string
++  readonly title: string
++  readonly detail: string
++  readonly note: string
++  readonly progressValue?: number | undefined
++}

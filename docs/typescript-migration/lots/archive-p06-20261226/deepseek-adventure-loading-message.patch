@@ -1,0 +1,71 @@
+diff --git a/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.stories.tsx b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.stories.tsx
+new file mode 100644
+index 000000000..a3da33d35
+--- /dev/null
++++ b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.stories.tsx
+@@ -0,0 +1,15 @@
++import { AdventureLoadingMessage } from './AdventureLoadingMessage'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Chargement/Message d’aventure',
++  component: AdventureLoadingMessage,
++  args: { message: 'Chargement de l’aventure…' },
++} satisfies Meta<typeof AdventureLoadingMessage>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Message: Story = {}
+diff --git a/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.test.tsx b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.test.tsx
+new file mode 100644
+index 000000000..b4599eb63
+--- /dev/null
++++ b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.test.tsx
+@@ -0,0 +1,12 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { AdventureLoadingMessage } from './AdventureLoadingMessage'
++
++it('shows the message and names the progress bar', () => {
++  const message = 'Chargement de l’aventure…'
++
++  render(<AdventureLoadingMessage message={message} />)
++
++  expect(screen.getByText(message)).toBeInTheDocument()
++  expect(screen.getByRole('progressbar', { name: message })).toBeInTheDocument()
++})
+diff --git a/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.tsx b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.tsx
+new file mode 100644
+index 000000000..736ee5834
+--- /dev/null
++++ b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.tsx
+@@ -0,0 +1,17 @@
++import { LinearProgress, Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { AdventureLoadingMessageProps } from './AdventureLoadingMessage.types'
++
++export function AdventureLoadingMessage({
++  message,
++}: AdventureLoadingMessageProps): ReactNode {
++  return (
++    <>
++      <Typography component="p" variant="body2">
++        {message}
++      </Typography>
++      <LinearProgress aria-label={message} />
++    </>
++  )
++}
+diff --git a/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.ts b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.ts
+new file mode 100644
+index 000000000..d210dabbe
+--- /dev/null
++++ b/src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.ts
+@@ -0,0 +1,3 @@
++export interface AdventureLoadingMessageProps {
++  readonly message: string
++}

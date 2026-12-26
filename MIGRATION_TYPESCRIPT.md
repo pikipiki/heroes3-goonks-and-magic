@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Créatures et calendrier est en qualification sur `1551854ad`. Bâtiments est préparé sur ce candidat, Commandant et Équipement sont sauvegardés en brouillon.
+
 P06. Le deuxième Armée attend le résultat terminal de GitHub avec des tâches déjà en échec. Créatures et calendrier est prêt à se qualifier sur Pages `00e662a67`.
 
 P06. Préparation Bâtiments et Commandant pendant la qualification Armée. Le modèle DeepSeek reprend les règles précises des refus, et la vague suivante vise l’équipement des troupes sans PR ouverte.

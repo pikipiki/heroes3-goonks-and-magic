@@ -1,0 +1,104 @@
+diff --git a/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.stories.tsx b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.stories.tsx
+new file mode 100644
+index 000000000..32741f45a
+--- /dev/null
++++ b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.stories.tsx
+@@ -0,0 +1,30 @@
++import { expect, fn } from 'storybook/test'
++import { TemporaryBootFailure } from './TemporaryBootFailure'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Chargement/Échec temporaire',
++  component: TemporaryBootFailure,
++  args: {
++    message: 'Le chargement temporaire a échoué.',
++    retryLabel: 'Réessayer',
++    onRetry: fn(),
++  },
++} satisfies Meta<typeof TemporaryBootFailure>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const retryFailure: Story['play'] = async ({
++  args: { onRetry, retryLabel },
++  canvas,
++  userEvent,
++}) => {
++  await userEvent.click(canvas.getByRole('button', { name: retryLabel }))
++
++  await expect(onRetry).toHaveBeenCalledOnce()
++}
++
++export const ÉchecTemporaire: Story = { play: retryFailure }
+diff --git a/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.test.tsx b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.test.tsx
+new file mode 100644
+index 000000000..0ef601a64
+--- /dev/null
++++ b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.test.tsx
+@@ -0,0 +1,24 @@
++import { render, screen } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { TemporaryBootFailure } from './TemporaryBootFailure'
++
++it('retries temporary boot failure once', async () => {
++  const message = 'Le chargement temporaire a échoué.'
++  const retryLabel = 'Réessayer'
++  const onRetry = vi.fn()
++  const user = userEvent.setup()
++
++  render(
++    <TemporaryBootFailure
++      message={message}
++      retryLabel={retryLabel}
++      onRetry={onRetry}
++    />,
++  )
++  await user.click(screen.getByRole('button', { name: retryLabel }))
++
++  expect(screen.getByText(message)).toBeInTheDocument()
++  expect(screen.getByRole('button', { name: retryLabel })).toBeInTheDocument()
++  expect(onRetry).toHaveBeenCalledOnce()
++})
+diff --git a/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.tsx b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.tsx
+new file mode 100644
+index 000000000..19b523cc1
+--- /dev/null
++++ b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.tsx
+@@ -0,0 +1,21 @@
++import { Button, Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TemporaryBootFailureProps } from './TemporaryBootFailure.types'
++
++export function TemporaryBootFailure({
++  message,
++  retryLabel,
++  onRetry,
++}: TemporaryBootFailureProps): ReactNode {
++  return (
++    <>
++      <Typography component="p" variant="body2">
++        {message}
++      </Typography>
++      <Button type="button" onClick={onRetry}>
++        {retryLabel}
++      </Button>
++    </>
++  )
++}
+diff --git a/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.types.ts b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.types.ts
+new file mode 100644
+index 000000000..d4608055c
+--- /dev/null
++++ b/src/components/loading/TemporaryBootFailure/TemporaryBootFailure.types.ts
+@@ -0,0 +1,5 @@
++export interface TemporaryBootFailureProps {
++  readonly message: string
++  readonly retryLabel: string
++  readonly onRetry: () => void
++}
