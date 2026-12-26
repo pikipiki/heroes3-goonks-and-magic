@@ -3,14 +3,13 @@ import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
 import { closeGameMenu, installMatrixRoutes } from './material-matrix-routes.mjs'
-import { captureWithoutHover, launchForCapture } from './stable-capture.mjs'
+import { captureStyle, captureWithoutHover, launchForCapture } from './stable-capture.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
 const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);
 const fixtureUrl=`http://localhost/matrix?${desktop?'desktop':'mobile'}=1`;
 const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
-const captureStyle=':focus,:focus-visible,:has(:focus-visible){outline:none!important}.MuiTouchRipple-root{visibility:hidden!important}';
 const checkCurrentInteractions=!before&&process.env.UI_MATRIX_CAPTURE_SOURCE!=='reference';
 const isolatedAdventureSetup=stableMenu&&process.env.UI_CASES==='setup';
 const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup

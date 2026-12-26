@@ -1,3 +1,5 @@
+export const captureStyle = ':focus,:focus-visible,:has(:focus-visible){outline:none!important}.MuiTouchRipple-root{visibility:hidden!important}';
+
 export const stableCaptureArgs = {
   chromium: ['--disable-lcd-text'],
 }

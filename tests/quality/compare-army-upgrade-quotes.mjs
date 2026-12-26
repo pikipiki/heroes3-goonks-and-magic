@@ -7,7 +7,7 @@ import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
-import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
+import { captureStyle, launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const requireGame = createRequire(join(root, 'package.json'))
@@ -167,6 +167,7 @@ async function captureQuote(page, reason, viewport, verifyUnmount) {
   const capture = await page.screenshot({
     animations: 'disabled',
     caret: 'hide',
+    style: captureStyle,
   })
   if (reason === 'ready') {
     await confirm.press('Enter')
