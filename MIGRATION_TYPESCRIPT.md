@@ -6,7 +6,13 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les PR 128, 158 et 159 sont projetées après Armée et Rejoindre. Les 59 essais ciblés et les types stricts passent. Le contrôle complet attend les deux publications Armée.
+P06. Point de contexte à environ 10 %. Pages vérifie le premier sous-lot Armée et le relais contient le prochain contrôle exact. Le patch Créatures en validation reste sur la branche de relais.
+
+P06. Pages vérifie le premier sous-lot Armée. Le second sous-lot est prêt. Le relais conserve la correction en contrôle du cycle de vie du conseil et les commandes de reprise.
+
+P06. Armée #133 à #136 réussit 104 tâches et 841 modules à 100 %. Son commit de publication `00e662a67` est poussé sur main. Pages puis Safari doivent le vérifier avant le deuxième sous-lot.
+
+P06. Le premier sous-lot Armée est en qualification. Le second passe localement les 3 880 essais, les 25 mesures complètes et les 112 comparaisons sans écart. La projection Créatures et calendrier reste prête.
 
 P06. Rejoindre est en ligne et Safari sur iPhone 17 passe les deux orientations du premier appui. Le contrôle complet Armée #133 à #136 est en cours. Les PR 128, 158 et 159 préparent le groupe Créatures et calendrier.
 

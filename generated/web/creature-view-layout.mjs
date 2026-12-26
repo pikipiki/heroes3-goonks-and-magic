@@ -34,7 +34,7 @@ const partOf = (root, selector) =>
   required(root.querySelector(selector), selector)
 function stackCount({ mode, creatureUnit, creatureUpgrades }) {
   const count = creatureStackCount(
-    mode ?? '',
+    mode,
     creatureUnit?.count,
     creatureUpgrades?.length ?? 0,
   )

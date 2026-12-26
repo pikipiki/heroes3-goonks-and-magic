@@ -49,7 +49,7 @@ function stackCount({
   creatureUpgrades,
 }: CreatureViewState) {
   const count = creatureStackCount(
-    mode ?? '',
+    mode,
     creatureUnit?.count,
     creatureUpgrades?.length ?? 0,
   )

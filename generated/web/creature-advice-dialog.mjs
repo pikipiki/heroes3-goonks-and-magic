@@ -1,10 +1,12 @@
 import { closestTarget } from './closest-target.mjs'
+import { required } from './required-value.mjs'
 import { escapeUI } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import {
   disposeMaterialRoot,
   showCreatureAdviceContent,
 } from './ui/mui-runtime.mjs'
+const ADVICE_BOUNDARIES = new WeakMap()
 const infoIcon =
   '<svg class="exchange-advice-trigger__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 export function adviceTriggerMarkup({
@@ -31,8 +33,11 @@ function dismissOutside(dialog) {
     pressedOutside = false
   })
 }
-function removeAdviceDialog(dialog) {
+export function removeAdviceDialog(dialog) {
+  const boundary = ADVICE_BOUNDARIES.get(dialog)
   disposeMaterialRoot(dialog, false)
+  boundary?.dispose()
+  ADVICE_BOUNDARIES.delete(dialog)
   dialog.remove()
 }
 export function openCreatureAdviceDialog(options) {
@@ -78,7 +83,8 @@ export function openCreatureAdviceDialog(options) {
   dialog.addEventListener('click', chooseAction)
   dialog.addEventListener('close', releaseAdvice)
   container.append(dialog)
-  useModalBoundary(dialog)
+  const boundary = required(useModalBoundary(dialog), 'advice modal boundary')
+  ADVICE_BOUNDARIES.set(dialog, boundary)
   dialog.showModal()
   dialog.querySelector('[data-advice-close]')?.focus()
   return dialog

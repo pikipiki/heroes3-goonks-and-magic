@@ -1,5 +1,5 @@
 export function creatureStackCount(
-  mode: string,
+  mode: string | undefined,
   count: number | undefined,
   upgradeCount: number,
 ): number | undefined {

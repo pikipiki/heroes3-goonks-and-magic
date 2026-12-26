@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { creatureRankTabSelection } from '../../src/browser/creature-rank-tab-selection.mts'
+import { creatureRankTabSelection } from '../../generated/web/creature-rank-tab-selection.mjs'
 
 it('returns no tabs when integrated', () => {
   const tabs = creatureRankTabSelection('detail', true)
