@@ -1,5 +1,6 @@
 import { closestTarget } from './closest-target.mjs'
 import { escapeUI } from './ui/material-components.mjs'
+import { useModalBoundary } from './ui/modal-boundary.mjs'
 import {
   disposeMaterialRoot,
   showCreatureAdviceContent,
@@ -97,6 +98,7 @@ export function openCreatureAdviceDialog(
   dialog.addEventListener('click', chooseAction)
   dialog.addEventListener('close', releaseAdvice)
   container.append(dialog)
+  useModalBoundary(dialog)
   dialog.showModal()
   dialog.querySelector<HTMLButtonElement>('[data-advice-close]')?.focus()
 
