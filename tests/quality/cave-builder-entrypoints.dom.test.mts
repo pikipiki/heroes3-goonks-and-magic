@@ -49,10 +49,14 @@ it('mounts the builder launcher and shell through the React entry points', async
     selectedIndex: undefined,
   })
 
+  function translateStatus(): string {
+    return 'Choose an action.'
+  }
+
   function openBuilder(): void {
     showCaveBuilderShell(game, {
       state,
-      translateStatus: () => 'Choose an action.',
+      translateStatus,
       onChoose: vi.fn(),
       onClose: closeBuilder,
       onConfirm: vi.fn(),
