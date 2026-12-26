@@ -1,0 +1,75 @@
+diff --git a/src/components/town/TownBuildingEffect/TownBuildingEffect.stories.tsx b/src/components/town/TownBuildingEffect/TownBuildingEffect.stories.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/town/TownBuildingEffect/TownBuildingEffect.stories.tsx
+@@ -0,0 +1,26 @@
++import { expect } from 'storybook/test'
++import { TownBuildingEffect } from './TownBuildingEffect'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Ville/Effet du bâtiment',
++  component: TownBuildingEffect,
++  args: { description: 'Recrute des créatures' },
++} satisfies Meta<typeof TownBuildingEffect>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const displayEffect: Story['play'] = async ({
++  args: { description },
++  canvas,
++}) => {
++  const paragraph = canvas.getByRole('paragraph')
++
++  await expect(paragraph).toHaveTextContent(description)
++  await expect(paragraph).toBeVisible()
++}
++
++export const Effet: Story = { play: displayEffect }
+diff --git a/src/components/town/TownBuildingEffect/TownBuildingEffect.test.tsx b/src/components/town/TownBuildingEffect/TownBuildingEffect.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/town/TownBuildingEffect/TownBuildingEffect.test.tsx
+@@ -0,0 +1,12 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { TownBuildingEffect } from './TownBuildingEffect'
++
++it('shows the building effect description as a visible paragraph', () => {
++  const description = 'Recrute des créatures'
++
++  render(<TownBuildingEffect description={description} />)
++
++  expect(screen.getByRole('paragraph')).toHaveTextContent(description)
++  expect(screen.getByText(description)).toBeVisible()
++})
+diff --git a/src/components/town/TownBuildingEffect/TownBuildingEffect.tsx b/src/components/town/TownBuildingEffect/TownBuildingEffect.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/town/TownBuildingEffect/TownBuildingEffect.tsx
+@@ -0,0 +1,14 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { TownBuildingEffectProps } from './TownBuildingEffect.types'
++
++export function TownBuildingEffect({
++  description,
++}: TownBuildingEffectProps): ReactNode {
++  return (
++    <Typography variant="body2" component="p">
++      {description}
++    </Typography>
++  )
++}
+diff --git a/src/components/town/TownBuildingEffect/TownBuildingEffect.types.ts b/src/components/town/TownBuildingEffect/TownBuildingEffect.types.ts
+new file mode 100644
+--- /dev/null
++++ b/src/components/town/TownBuildingEffect/TownBuildingEffect.types.ts
+@@ -0,0 +1,3 @@
++export interface TownBuildingEffectProps {
++  readonly description: string
++}

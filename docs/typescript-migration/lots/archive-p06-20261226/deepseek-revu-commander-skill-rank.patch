@@ -1,0 +1,130 @@
+diff --git a/src/components/hero/CommanderSkillRank/CommanderSkillRank.stories.tsx b/src/components/hero/CommanderSkillRank/CommanderSkillRank.stories.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/hero/CommanderSkillRank/CommanderSkillRank.stories.tsx
+@@ -0,0 +1,41 @@
++import { expect } from 'storybook/test'
++import { CommanderSkillRank } from './CommanderSkillRank'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'Héros/Rang de compétence du commandant',
++  component: CommanderSkillRank,
++  args: {
++    value: 3,
++    maximum: 6,
++    label: 'Attaque : 3/6',
++  },
++} satisfies Meta<typeof CommanderSkillRank>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++const showRank: Story['play'] = async ({ args: { label }, canvas }) => {
++  const indicator = canvas.getByRole('img', { name: label })
++
++  await expect(indicator).toBeInTheDocument()
++}
++
++export const RangOrdinaire: Story = { play: showRank }
++
++export const MaximumBorneBas: Story = {
++  args: { value: 4, maximum: 0, label: 'Défense : 1/1' },
++  play: showRank,
++}
++
++export const MaximumBorneHaut: Story = {
++  args: { value: 14, maximum: 14, label: 'Vitesse : 10/10' },
++  play: showRank,
++}
++
++export const ValeurNegative: Story = {
++  args: { value: -2, maximum: 5, label: 'Magie : 0/5' },
++  play: showRank,
++}
+diff --git a/src/components/hero/CommanderSkillRank/CommanderSkillRank.test.tsx b/src/components/hero/CommanderSkillRank/CommanderSkillRank.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/hero/CommanderSkillRank/CommanderSkillRank.test.tsx
+@@ -0,0 +1,35 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { CommanderSkillRank } from './CommanderSkillRank'
++
++it('renders an ordinary rank with the supplied label', () => {
++  const label = 'Attaque : 3/6'
++
++  render(<CommanderSkillRank value={3} maximum={6} label={label} />)
++
++  expect(screen.getByRole('img', { name: label })).toBeInTheDocument()
++})
++
++it('clamps the maximum to the lower bound', () => {
++  const label = 'Défense : 1/1'
++
++  render(<CommanderSkillRank value={5} maximum={0} label={label} />)
++
++  expect(screen.getByRole('img', { name: label })).toBeInTheDocument()
++})
++
++it('clamps the maximum and value to the upper bound', () => {
++  const label = 'Vitesse : 10/10'
++
++  render(<CommanderSkillRank value={20} maximum={15} label={label} />)
++
++  expect(screen.getByRole('img', { name: label })).toBeInTheDocument()
++})
++
++it('clamps a negative value to zero', () => {
++  const label = 'Magie : 0/5'
++
++  render(<CommanderSkillRank value={-2} maximum={5} label={label} />)
++
++  expect(screen.getByRole('img', { name: label })).toBeInTheDocument()
++})
+diff --git a/src/components/hero/CommanderSkillRank/CommanderSkillRank.tsx b/src/components/hero/CommanderSkillRank/CommanderSkillRank.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/hero/CommanderSkillRank/CommanderSkillRank.tsx
+@@ -0,0 +1,29 @@
++import { Rating } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { CommanderSkillRankProps } from './CommanderSkillRank.types'
++
++const MINIMUM_MAXIMUM = 1
++const MAXIMUM_MAXIMUM = 10
++const MINIMUM_VALUE = 0
++
++export function CommanderSkillRank({
++  value,
++  maximum,
++  label,
++}: CommanderSkillRankProps): ReactNode {
++  const boundedMaximum = Math.min(
++    Math.max(maximum, MINIMUM_MAXIMUM),
++    MAXIMUM_MAXIMUM,
++  )
++  const boundedValue = Math.min(Math.max(value, MINIMUM_VALUE), boundedMaximum)
++
++  return (
++    <Rating
++      readOnly
++      value={boundedValue}
++      max={boundedMaximum}
++      aria-label={label}
++    />
++  )
++}
+diff --git a/src/components/hero/CommanderSkillRank/CommanderSkillRank.types.ts b/src/components/hero/CommanderSkillRank/CommanderSkillRank.types.ts
+new file mode 100644
+--- /dev/null
++++ b/src/components/hero/CommanderSkillRank/CommanderSkillRank.types.ts
+@@ -0,0 +1,5 @@
++export interface CommanderSkillRankProps {
++  readonly value: number
++  readonly maximum: number
++  readonly label: string
++}
