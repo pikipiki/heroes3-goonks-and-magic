@@ -6,6 +6,7 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
+import { disposeMaterialRoot, showBuilderLauncher } from './ui/mui-runtime.mjs'
 import type { BuilderContext } from './cave-builder-offers.mjs'
 import type { BuilderProgress } from './cave-builder-session.types.mjs'
 import type {
@@ -20,8 +21,6 @@ export interface Choice {
   readonly option: number
 }
 
-const launcherMarkup =
-  '<button type="button" data-builder-open>Bâtisseur</button>'
 const panelMarkup =
   '<header><h2>Bâtisseur</h2><button type="button" data-builder-close aria-label="Fermer">✕</button></header><div class="builder-scroll"></div><footer><p role="status"></p><button type="button" data-builder-confirm disabled>Confirmer</button></footer>'
 
@@ -31,7 +30,6 @@ const elementIn = <Kind extends HTMLElement>(
 ) => required(panel.querySelector<Kind>(selector), `builder ${selector}`)
 
 function mountPanel(host: HTMLElement, press: (event: Event) => void) {
-  renderMarkup(host, '')
   const panel = document.createElement('section')
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
@@ -104,6 +102,7 @@ function paintProgress(
 export function createBuilderPage(
   host: HTMLElement,
   press: (event: Event) => void,
+  openLauncher: () => void,
 ) {
   let panel: BuilderPanel | null = null
   let signature = ''
@@ -117,12 +116,13 @@ export function createBuilderPage(
     forget() {
       signature = ''
       close()
+      disposeMaterialRoot(host, false)
     },
     showLauncher() {
       if (host.querySelector('[data-builder-open]')) return
 
       close()
-      renderMarkup(host, launcherMarkup)
+      showBuilderLauncher(host, openLauncher)
     },
     show(context: BuilderContext) {
       const { revision } = context
@@ -130,7 +130,11 @@ export function createBuilderPage(
       signature = revision
       if (panel && !changed) return false
 
-      panel ??= mountPanel(host, press)
+      if (!panel) {
+        disposeMaterialRoot(host, false)
+        panel = mountPanel(host, press)
+      }
+
       renderMarkup(panel.body, bodyMarkup(context))
       useScreenControls(panel.body)
 
