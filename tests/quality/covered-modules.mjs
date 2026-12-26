@@ -57,6 +57,7 @@ export const coveredModules = [
   'generated/web/campaign-setup.mjs',
   'generated/web/castle-hd-portraits-data.mjs',
   'generated/web/cave-builder-intact-offers.mjs',
+  'generated/web/cave-builder-intact-view.mjs',
   'generated/web/cave-builder-offers.mjs',
   'generated/web/cave-builder-ruin-offers.mjs',
   'generated/web/cave-builder-page.mjs',
