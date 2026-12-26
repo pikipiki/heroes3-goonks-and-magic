@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Le témoin DOM indépendant du Bâtisseur exécute le lint avant les tests ciblés sur GitHub.
+
 Le test de retour aux ruines démonte le Bâtisseur par sa transition de jeu. La structure du test sépare la préparation, les gestes et les assertions.
 
 Les [28 essais ciblés précédents du Bâtisseur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51916840413) passent avec le vrai runtime Zod. Le retour aux ruines a son propre fichier de test dans la qualification du groupe MUI.
