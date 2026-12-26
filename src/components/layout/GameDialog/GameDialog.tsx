@@ -39,6 +39,7 @@ export function GameDialog({
     position: 'absolute',
     pointerEvents: open ? 'auto' : 'none',
   }
+  const root = { style, inert: !open }
 
   function closeOnEscape(_event: unknown, reason: string): void {
     if (reason === ESCAPE) {
@@ -57,7 +58,7 @@ export function GameDialog({
       closeAfterTransition={false}
       aria-labelledby={labelledBy}
       slotProps={{
-        root: isolated ? { ...ISOLATION, style } : { style },
+        root: isolated ? { ...ISOLATION, ...root } : root,
         backdrop: { style },
         paper: surface,
         transition: { onExited: onClosed },

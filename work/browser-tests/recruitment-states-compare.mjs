@@ -38,8 +38,11 @@ const features = {
   health: 0,
   speed: 0,
 }
-const lockedName = /^Royal Sentinel, (form II, locked|forme II, verrouillée)$/
-const unlockedName = /^Sentinel, (form I, unlocked|forme I, débloquée)$/
+const lockedName = /^Royal Sentinel/u
+const lockedStatus =
+  /^Royal Sentinel, (form II, locked|forme II, verrouillée)$/u
+const unlockedName = /^Sentinel/u
+const unlockedStatus = /^Sentinel, (form I, unlocked|forme I, débloquée)$/u
 const base = {
   mode: 'fort',
   day: 1,
@@ -181,6 +184,16 @@ async function stableCapture(capture) {
   return retained
 }
 
+async function expectFormStatus(button, status) {
+  const description = await button.getAttribute('aria-description')
+
+  if (description === null) {
+    await expect(button).toHaveAccessibleName(status)
+  } else {
+    await expect(button).toHaveAttribute('aria-description', status)
+  }
+}
+
 async function sample(page, source, locale) {
   const errors = await setup(page, source, locale)
   try {
@@ -197,6 +210,7 @@ async function sample(page, source, locale) {
     const capture = () =>
       page.screenshot({ animations: 'disabled', caret: 'hide' })
     await expect(unlocked).toHaveAttribute('aria-pressed', 'true')
+    await expectFormStatus(unlocked, unlockedStatus)
     await expect(sold).toBeDisabled()
     await expect(command).toBeEmpty()
     const outOfStock = await stableCapture(capture)
@@ -208,7 +222,7 @@ async function sample(page, source, locale) {
       exact: true,
     })
     await expect(unlock).toBeEnabled()
-    await expect(locked).toHaveAccessibleName(lockedName)
+    await expectFormStatus(locked, lockedStatus)
     const lockedForm = await capture()
     await unlock.press('Enter')
     await expect(command).toHaveText('52,Royal Sentinel,14')

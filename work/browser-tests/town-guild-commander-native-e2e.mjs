@@ -105,8 +105,9 @@ try {
   }
   const firstScroll = guild.locator('[data-guild-spell]').first();
   const spellName = await firstScroll.locator('span').textContent();
+  assert(spellName);
   await firstScroll.tap();
-  assert.equal(await guild.locator('.mage-guild-detail h4').textContent(), spellName);
+  await guild.getByRole('heading', { name: spellName, exact: true }).waitFor();
   assert(await guild.locator('.mage-guild-detail p').textContent());
   assert.equal(await page.evaluate(() => goonkMobileState.mode), 'mage-guild');
   assert.equal(await guild.locator('[data-guild-level="5"]').getAttribute('aria-pressed'), 'true');

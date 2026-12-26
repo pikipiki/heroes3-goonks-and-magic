@@ -77,7 +77,10 @@ export function hallControls(page) {
     action,
     tiers: list.getByRole('heading', { level: 3 }),
     forms: list.getByRole('button'),
-    form: (unit) => list.getByRole('button', { name: unit.name + ', form' }),
+    form: (unit) =>
+      list
+        .getByRole('button', { name: unit.name })
+        .filter({ has: page.getByText(unit.name, { exact: true }) }),
     buy: action(/^(Recruit \d+|Recruiting|Dwelling required)/),
     quantity: detail.getByRole('spinbutton', { name: 'Recruit quantity' }),
     title: detail.getByRole('heading', { level: 3 }),

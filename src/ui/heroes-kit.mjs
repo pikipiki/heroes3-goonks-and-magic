@@ -39,7 +39,7 @@ export const heroesReferenceTheme = createTheme({
     MuiAccordion: { defaultProps: { disableGutters: true }, styleOverrides: { root: { border: "1px solid #c8a560", background: "#21170e", backgroundImage: `linear-gradient(#24180ee0,#1c120beb),url(${stone})`, boxShadow: buttonFinish.boxShadow, "&::before": { display: "none" }, "&.Mui-expanded": { margin: 0 } } } },
     MuiAccordionSummary: { styleOverrides: { root: { minHeight: 56, color: kitColors.ink, "&:hover": { backgroundColor: "#edca841a" } }, content: { gap: 12, alignItems: "center" }, expandIconWrapper: { color: "#ffe4a0", textShadow: "0 2px 2px #000" } } },
     MuiAccordionDetails: { styleOverrides: { root: { padding: "8px 16px 16px", color: kitColors.muted } } },
-    MuiTab: { styleOverrides: { root: { minHeight: 48, color: kitColors.muted, textTransform: "none", fontSize: 14, "&:hover": { background: "#edca841c" }, "&.Mui-selected": { color: "#fff0c2", background: "#691b12" } } } },
+    MuiTab: { styleOverrides: { root: { minHeight: 48, color: kitColors.ink, textTransform: "none", fontSize: 14, "&:hover": { background: "#edca841c" }, "&.Mui-selected": { color: "#fff0c2", background: "#691b12" } } } },
     MuiDialog: { styleOverrides: { paper: { color: kitColors.ink, backgroundColor: "#261b10", backgroundImage: `url(${stone})`, border: "12px solid transparent", borderImage: "url(/web/h3-theme/recruit-frame.png) 18 18 28 18 stretch", borderRadius: 0 } } },
     MuiDialogTitle: { styleOverrides: { root: { fontSize: 22, lineHeight: "28px" } } },
     MuiDialogActions: { styleOverrides: { root: { padding: 16, gap: 8, flexWrap: "wrap" } } },

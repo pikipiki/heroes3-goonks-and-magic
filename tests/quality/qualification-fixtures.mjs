@@ -14,6 +14,17 @@ export function qualifiedParts(workflow) {
     .map((line) => line.trim().slice(2).split(' '))
 }
 
+export function partsWithSharedHostedArtifact(workflow) {
+  const shared = ['online-login', 'online-notices']
+  const listed = qualifiedParts(workflow).flat()
+  const separate = listed.filter((part) => !shared.includes(part))
+  const jobs = separate.map((part) => [part])
+
+  jobs.push(shared)
+
+  return jobs
+}
+
 export function comparisonRecords(jobs, sha, changes = {}) {
   return jobs.flatMap((parts, job) =>
     parts.map((part) => {
