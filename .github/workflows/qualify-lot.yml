@@ -208,7 +208,15 @@ jobs:
             !/outputs/**/*.gz
             !/outputs/**/*.zip
             !/outputs/**/*.png
+            /outputs/goonk-art/portraits-hd-*-v1.png
           sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
