@@ -14,6 +14,10 @@
 
 8. Dans un test de rendu, traite aussi `const status = screen.getByRole('status')` comme une déclaration. Pour `render(…)`, puis ce `const`, puis `expect(status)…`, laisse une ligne vide à chacune des deux jonctions. Dans un test de plusieurs rendus, même règle autour de chaque `rerender(…)`. Préfère une assertion directe avec `screen.getByRole` quand tu ne réutilises pas le résultat.
 
+9. Dans les tests Testing Library, ne déstructure pas `container` de `render` et n’utilise ni `querySelector`, ni `firstElementChild`. Pour un repère décoratif visible, trouve son texte avec `screen.getByText` puis vérifie `aria-hidden` avec `toHaveAttribute`. Quand le repère est absent, utilise `screen.queryByText` et `not.toBeInTheDocument`.
+
+10. Clique avec `userEvent.click` uniquement sur les contrôles activés. Pour un bouton MUI désactivé, vérifie `toBeDisabled()` et l’absence d’appel au gestionnaire après le rendu. Le bouton applique `pointer-events: none`. Ne contourne pas cette protection et ne simule pas de clic sur le bouton bloqué.
+
 ## Refus et règle ajoutée
 
 | Module | Résultat du contrôle | Règle reprise |
@@ -27,6 +31,8 @@
 | Ligne de maîtrise du commandant, contrôle d’intégration | Le contrôle UI a rejeté le bouton HTML de la story et la racine sans composant commun | 7 |
 | Écran de démarrage temporaire, premier essai | DeepSeek a atteint sa limite avant de rendre un JSON complet | 1 |
 | Dernier sort et défilement des héros, premier essai | `goonk/blankLines` entre les étapes des tests | 2 et 8 |
+| Légende de carte hébergée, premier essai | Sélection DOM directe du repère décoratif dans le test | 9 |
+| Actions de suppression, premier essai | Clic sur un bouton MUI désactivé dans le test | 10 |
 | Réponses tronquées des premières vagues | Sortie JSON incomplète | 1 |
 
 Le pilote ajoute le diagnostic exact à une correction. Le modèle garde uniquement la règle que les demandes suivantes peuvent appliquer. Les parcours communiqués à DeepSeek viennent des écrans dont aucune PR ne prépare déjà la même migration. Vérifier la liste de PR avant de constituer chaque vague. Le script contrôle le format, le lint, les types, les tests et la couverture. Intégrer seulement les réussites relues.

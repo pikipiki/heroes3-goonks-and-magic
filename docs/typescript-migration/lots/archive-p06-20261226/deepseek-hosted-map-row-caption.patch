@@ -1,0 +1,116 @@
+diff --git a/src/components/online/HostedMapRowCaption/HostedMapRowCaption.stories.tsx b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.stories.tsx
+new file mode 100644
+index 000000000..b8a89f2cf
+--- /dev/null
++++ b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.stories.tsx
+@@ -0,0 +1,23 @@
++import { HostedMapRowCaption } from './HostedMapRowCaption'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'En ligne/Légende de carte hébergée',
++  component: HostedMapRowCaption,
++  args: {
++    mapName: 'Adventure map',
++    metadataLabel: '2 players',
++    selected: false,
++  },
++} satisfies Meta<typeof HostedMapRowCaption>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Unselected: Story = {}
++
++export const Selected: Story = {
++  args: { selected: true },
++}
+diff --git a/src/components/online/HostedMapRowCaption/HostedMapRowCaption.test.tsx b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.test.tsx
+new file mode 100644
+index 000000000..9ea40045a
+--- /dev/null
++++ b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.test.tsx
+@@ -0,0 +1,38 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { HostedMapRowCaption } from './HostedMapRowCaption'
++
++it('renders caption copy without a check mark when unselected', () => {
++  render(
++    <HostedMapRowCaption
++      mapName="Adventure map"
++      metadataLabel="2 players"
++      selected={false}
++    />,
++  )
++
++  const mapName = screen.getByText('Adventure map')
++  const metadataLabel = screen.getByText('2 players')
++  const checkMark = screen.queryByText('✓')
++
++  expect(mapName).toHaveAttribute('translate', 'no')
++  expect(metadataLabel).toBeInTheDocument()
++  expect(checkMark).not.toBeInTheDocument()
++})
++
++it('renders an aria-hidden check mark when selected', () => {
++  render(
++    <HostedMapRowCaption
++      mapName="Adventure map"
++      metadataLabel="2 players"
++      selected
++    />,
++  )
++
++  const checkMark = screen.getByText('✓')
++
++  expect(screen.getByText('Adventure map')).toBeInTheDocument()
++  expect(screen.getByText('2 players')).toBeInTheDocument()
++  expect(checkMark).toHaveAttribute('aria-hidden', 'true')
++  expect(checkMark).toHaveClass('lobby-choice-check')
++})
+diff --git a/src/components/online/HostedMapRowCaption/HostedMapRowCaption.tsx b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.tsx
+new file mode 100644
+index 000000000..2fe9543b7
+--- /dev/null
++++ b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.tsx
+@@ -0,0 +1,26 @@
++import { Box } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { HostedMapRowCaptionProps } from './HostedMapRowCaption.types'
++
++const CHECK_MARK = '✓'
++
++export function HostedMapRowCaption({
++  mapName,
++  metadataLabel,
++  selected,
++}: HostedMapRowCaptionProps): ReactNode {
++  return (
++    <>
++      <Box component="span" className="lobby-choice-copy">
++        <span className="lobby-choice-name" translate="no">
++          {mapName}
++        </span>
++        <small className="lobby-map-meta">{metadataLabel}</small>
++      </Box>
++      <span className="lobby-choice-check" aria-hidden="true">
++        {selected ? CHECK_MARK : null}
++      </span>
++    </>
++  )
++}
+diff --git a/src/components/online/HostedMapRowCaption/HostedMapRowCaption.types.ts b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.types.ts
+new file mode 100644
+index 000000000..d91968867
+--- /dev/null
++++ b/src/components/online/HostedMapRowCaption/HostedMapRowCaption.types.ts
+@@ -0,0 +1,5 @@
++export interface HostedMapRowCaptionProps {
++  readonly mapName: string
++  readonly metadataLabel: string
++  readonly selected: boolean
++}
