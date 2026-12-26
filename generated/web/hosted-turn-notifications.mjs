@@ -1,7 +1,7 @@
 import { decodeKey, refreshAlerts, watchDevice } from './hosted-alerts.mjs'
 import { removeLoadingNotice } from './hosted-join-trial.mjs'
 import { joinMatch } from './hosted-join.mjs'
-import { changeCode, createActivation } from './hosted-lobby-actions.mjs'
+import { createActivation } from './hosted-lobby-actions.mjs'
 import { createLobby } from './hosted-lobby-views.mjs'
 import { mountHostedMatchCreation } from './hosted-match-create.mjs'
 import { updateOccupancy } from './hosted-presence.mjs'
@@ -34,7 +34,7 @@ function mountCreation(lobby) {
   )
 }
 function listen(lobby) {
-  const { session, join, actions, deletion } = lobby
+  const { session, actions, deletion } = lobby
   deletion.dialog.addEventListener('cancel', (event) => {
     if (session.pending) event.preventDefault()
   })
@@ -42,8 +42,6 @@ function listen(lobby) {
     if (actions.remove.isConnected)
       actions.remove.focus({ preventScroll: true })
   })
-  for (const type of ['input', 'change'])
-    join.input.addEventListener(type, () => changeCode(lobby))
 }
 function goBack({ session, showMode }) {
   if (!session.view) return false
@@ -77,6 +75,7 @@ export function mountHostedTurnNotifications(
     activate: createActivation(lobby, device, create),
     dispose() {
       session.disposed = true
+      lobby.join.dispose()
       removeLoadingNotice(lobby)
       session.presenceWait?.cancel()
       session.background.abort()

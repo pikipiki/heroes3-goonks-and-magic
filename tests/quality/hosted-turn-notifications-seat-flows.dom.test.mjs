@@ -19,8 +19,8 @@ import {
 } from './hosted-turn-notifications-fixtures.mjs'
 import {
   enterCode,
-  joinControl,
   savedGameButton,
+  submitHostedCode,
 } from './hosted-player-fixtures.mjs'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
 
@@ -265,7 +265,7 @@ it('claims an invitation before requesting match readiness with the assigned sea
 
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
   await enterCode(view.container, 'abcd')
-  view.controller.activate(joinControl(view.container))
+  await submitHostedCode(view.container)
   await flushAsync()
 
   expect(view.container.textContent).toContain(

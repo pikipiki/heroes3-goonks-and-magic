@@ -86,12 +86,15 @@ it('renders material selects, popup menus, isolated elements and fields', async 
   const button = createMaterialElement('button')
   const link = createMaterialElement('a')
   const box = createMaterialElement()
+  const paragraph = createMaterialElement('p')
 
-  document.body.append(button, link, box)
+  document.body.append(button, link, box, paragraph)
   await Promise.resolve()
   button.className = 'custom-btn MuiButton-root css-abc'
 
   expect(button.className).toContain('custom-btn')
+  expect(paragraph.tagName).toBe('P')
+  expect(paragraph.classList.contains('MuiTypography-body2')).toBe(true)
 
   button.remove()
   await Promise.resolve()

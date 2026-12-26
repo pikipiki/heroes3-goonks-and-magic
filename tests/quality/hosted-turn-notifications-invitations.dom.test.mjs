@@ -14,6 +14,7 @@ import {
   invitationCode,
   personalCode,
 } from './hosted-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const wording = {
   fr: {
@@ -106,7 +107,8 @@ it.each(Object.entries(wording))(
     vi.stubGlobal('fetch', fetchMock)
 
     const view = await mountJoinWithAlerts({ language })
-    const { alerts } = view
+    const { alerts, container } = view
+    const { user } = playerControls(container)
 
     const submitCode = async (code) => {
       await enterCode(view.container, code)
@@ -121,13 +123,13 @@ it.each(Object.entries(wording))(
 
     expect(view.container.textContent).toContain(messages.format)
 
-    view.controller.activate(personalCode(view.container))
+    await user.click(personalCode(container))
     await submitCode('12')
 
     expect(view.container.textContent).toContain(messages.personal)
     expect(fetchMock).not.toHaveBeenCalled()
 
-    view.controller.activate(invitationCode(view.container))
+    await user.click(invitationCode(container))
 
     const invitations = ['ABCD', 'EFGH', 'IJKL', 'MNOP', 'QRST', 'UVWX', 'XYZT']
 

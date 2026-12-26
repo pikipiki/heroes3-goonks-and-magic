@@ -5,6 +5,7 @@ import {
   readEngineState,
 } from './hosted-connection.mjs'
 import { acceptAccess, isStarting, readAccess } from './hosted-join-access.mjs'
+import { readHostedJoinCode } from './hosted-join-code.mjs'
 import {
   createTrial,
   finishTrial,
@@ -15,9 +16,7 @@ import {
 } from './hosted-join-trial.mjs'
 import {
   codeHint,
-  inviteCode,
   restartBackground,
-  seatCode,
   showActionStatus,
   type HostedLobby,
 } from './hosted-lobby.mjs'
@@ -112,7 +111,7 @@ function enterMatch(lobby: HostedLobby, trial: JoinTrial, seat: ClaimedSeat) {
     history.replaceState(history.state, '', gameURL)
   } catch {}
 
-  lobby.join.input.value = ''
+  lobby.join.clearCode()
   lobby.onJoining()
 }
 
@@ -256,19 +255,25 @@ async function runTrial(lobby: HostedLobby, trial: JoinTrial) {
 
 export async function joinMatch(
   lobby: HostedLobby,
-  { scenario, remembered }: JoinOptions = {},
-) {
-  const { session, join, translate } = lobby
-  const token = remembered
-    ? normalizeSeatCode(remembered.token)
-    : seatCode(lobby)
-  const invitation = remembered ? '' : inviteCode(lobby)
+  { scenario, remembered, code }: JoinOptions = {},
+): Promise<void> {
+  const { session, join, translate, endpoints } = lobby
+  const value = code ?? join.readCode()
+  const enteredCode = remembered
+    ? null
+    : readHostedJoinCode(value, {
+        kind: session.codeKind,
+        poolAvailable: Boolean(endpoints.poolEndpoint),
+      })
+  const typedToken = enteredCode?.kind === 'personal' ? enteredCode.token : ''
+  const token = remembered ? normalizeSeatCode(remembered.token) : typedToken
+  const invitation = enteredCode?.kind === 'invite' ? enteredCode.code : ''
   const runtime = window.Module
   if (session.pending || (scenario && session.scenario?.start.disabled)) return
 
   if (!token && !invitation) {
-    join.input.blur()
-    showActionStatus(lobby, codeHint(lobby))
+    join.blurCode()
+    showActionStatus(lobby, codeHint(lobby, value))
 
     return
   }
@@ -285,7 +290,7 @@ export async function joinMatch(
     return
   }
 
-  join.input.blur()
+  join.blurCode()
   session.pending = true
   restartBackground(lobby)
   join.status.textContent = ''
