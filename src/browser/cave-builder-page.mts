@@ -1,5 +1,6 @@
 import { closestTarget } from './closest-target.mjs'
-import { bodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
+import { intactOffersView } from './cave-builder-intact-view.mjs'
+import { ruinBodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { translate } from './i18n.mjs'
 import { required } from './required-value.mjs'
@@ -28,7 +29,11 @@ const MODAL_CONTRACT = {
   modal: true,
   close: '[data-builder-close]',
 }
-const INITIAL_SHELL: CaveBuilderShellState = { status: '', canConfirm: false }
+const INITIAL_SHELL: CaveBuilderShellState = {
+  status: '',
+  canConfirm: false,
+  selectedIndex: undefined,
+}
 
 const elementIn = <Kind extends HTMLElement>(
   panel: Element,
@@ -45,13 +50,20 @@ function mountPanel(host: HTMLElement, handlers: BuilderHandlers) {
   const { selectOffer, closePanel, confirmOffer } = handlers
   let mountedBody: Element | undefined
 
+  function chooseNativeOffer(event: Event): void {
+    const choice = chosenAction(event)
+    if (choice) {
+      selectOffer(choice, '')
+    }
+  }
+
   function attachBody(body: Element): () => void {
     mountedBody = body
-    body.addEventListener('click', selectOffer)
+    body.addEventListener('click', chooseNativeOffer)
 
     function detachBody(): void {
       mountedBody = undefined
-      body.removeEventListener('click', selectOffer)
+      body.removeEventListener('click', chooseNativeOffer)
     }
 
     return detachBody
@@ -62,23 +74,33 @@ function mountPanel(host: HTMLElement, handlers: BuilderHandlers) {
     state,
     attachBody,
     translateStatus: translate,
+    onChoose: selectOffer,
     onClose: closePanel,
     onConfirm: confirmOffer,
   })
-  const body = required(mountedBody, 'builder body')
   const boundary = required(
     useModalBoundary(panel, MODAL_CONTRACT),
     'builder boundary',
   )
 
+  function nativeBody(): Element | undefined {
+    return mountedBody
+  }
+
+  function disposeNativeBody(): void {
+    if (mountedBody) {
+      disposeMaterialRoot(mountedBody, false)
+    }
+  }
+
   function remove(): void {
     boundary.setOpen(false)
-    disposeMaterialRoot(body, false)
+    disposeNativeBody()
     disposeMaterialRoot(panel, false)
     panel.remove()
   }
 
-  return { element: panel, body, state, remove }
+  return { element: panel, nativeBody, state, disposeNativeBody, remove }
 }
 
 type BuilderPanel = ReturnType<typeof mountPanel>
@@ -102,7 +124,7 @@ function statusText(
   return `${label} — ${warning}`
 }
 
-export function chosenAction(event: Event): Choice | null {
+function chosenAction(event: Event): Choice | null {
   const body = event.currentTarget
   const button = closestTarget<HTMLButtonElement>(event, OFFER_BUTTON)
   if (!(body instanceof Element) || !button) {
@@ -124,26 +146,16 @@ export function chosenAction(event: Event): Choice | null {
   return { offerIndex, operation, selection, option }
 }
 
-function paintProgress(
-  { body, state }: BuilderPanel,
-  progress: BuilderProgress<Choice>,
-  data: BuilderData,
-) {
-  const { choice, pending } = progress
+function paintNativeSelection(body: Element, selectedIndex?: number): string {
   const buttons = body.querySelectorAll<HTMLButtonElement>(OFFER_BUTTON)
   for (const [offerIndex, button] of buttons.entries()) {
-    button.setAttribute(
-      'aria-pressed',
-      String(offerIndex === choice?.offerIndex),
-    )
+    button.setAttribute('aria-pressed', String(offerIndex === selectedIndex))
   }
 
-  const selected = choice ? buttons.item(choice.offerIndex) : null
-  const label = selected?.textContent ?? ''
-  const status = statusText(progress, data.buildings ?? undefined, label)
-  const canConfirm = Boolean(data.canAct && !pending && choice)
+  const selected =
+    selectedIndex === undefined ? null : buttons.item(selectedIndex)
 
-  updateScreen(() => state.publish({ status, canConfirm }))
+  return selected?.textContent ?? ''
 }
 
 export function createBuilderPage(
@@ -152,6 +164,7 @@ export function createBuilderPage(
 ) {
   let panel: BuilderPanel | null = null
   let signature = ''
+  let selectedLabel = ''
 
   function close() {
     panel?.remove()
@@ -181,8 +194,21 @@ export function createBuilderPage(
         panel = mountPanel(host, handlers)
       }
 
-      renderMarkup(panel.body, bodyMarkup(context))
-      useScreenControls(panel.body)
+      const { state, nativeBody, disposeNativeBody } = panel
+      selectedLabel = ''
+      if (context.data.ruined) {
+        if (state.read().intactView) {
+          updateScreen(() => state.publish(INITIAL_SHELL))
+        }
+
+        const body = required(nativeBody(), 'builder ruin body')
+        renderMarkup(body, ruinBodyMarkup(context))
+        useScreenControls(body)
+      } else {
+        const intactView = intactOffersView(context)
+        disposeNativeBody()
+        updateScreen(() => state.publish({ ...INITIAL_SHELL, intactView }))
+      }
 
       return changed
     },
@@ -190,7 +216,23 @@ export function createBuilderPage(
       const mounted = required(panel, 'builder panel')
       elementIn(mounted.element, '[data-builder-close]').focus()
     },
-    paint: (progress: BuilderProgress<Choice>, data: BuilderData) =>
-      paintProgress(required(panel, 'builder panel'), progress, data),
+    setSelectedLabel(label: string): void {
+      selectedLabel = label
+    },
+    paint(progress: BuilderProgress<Choice>, data: BuilderData): void {
+      const { state, nativeBody } = required(panel, 'builder panel')
+      const { choice, pending } = progress
+      const selectedIndex = choice?.offerIndex
+      const body = nativeBody()
+      const label = body
+        ? paintNativeSelection(body, selectedIndex)
+        : selectedLabel
+      const status = statusText(progress, data.buildings ?? undefined, label)
+      const readyToConfirm = data.canAct === true && !pending
+      const canConfirm = readyToConfirm && choice !== null
+      const next = { ...state.read(), status, canConfirm, selectedIndex }
+
+      updateScreen(() => state.publish(next))
+    },
   }
 }
