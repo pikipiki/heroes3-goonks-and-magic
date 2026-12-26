@@ -393,3 +393,23 @@ revision=$(git rev-parse HEAD)
 git push origin "HEAD:refs/heads/$branch"
 zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
 ```
+
+## goonk-p06-start-commander-coverage.zsh
+
+```zsh
+set -eu
+repository=pikipiki/heroes3-goonks-and-magic
+previous=52014333654
+checkout=$(cat /private/tmp/goonk-p06-adventure-loading.current)
+branch=qualify/p06-commander-equipment-loading-coverage-20261226
+proof=/private/tmp/goonk-p06-commander-equipment-loading-coverage
+cd "$checkout"
+test "$(gh run view "$previous" -R "$repository" --json status --jq .status)" = completed
+test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD^)"
+test -z "$(git status --porcelain --untracked-files=no)"
+test "$(git rev-parse --short HEAD)" = e2d60d34e
+git switch -c "$branch"
+revision=$(git rev-parse HEAD)
+git push origin "HEAD:refs/heads/$branch"
+zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
+```
