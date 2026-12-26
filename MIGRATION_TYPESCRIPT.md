@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Le diagnostic isolé du premier shard Vitest reprend le SHA exact du contrôle rouge et rend les résultats de tests lisibles. Il ne qualifie aucun lot.
+
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
 | En cours | Temps de qualification : répartir les parcours de publication entre trois tâches. | 27 tests ciblés réussis. Mesure GitHub Actions et qualification du groupe à faire. |
