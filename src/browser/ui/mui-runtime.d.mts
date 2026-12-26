@@ -1,5 +1,6 @@
 export { readMessage } from '../../i18n/messages'
 
+import type { TownBuildingListProps } from '../../components/town/TownBuildingList/TownBuildingList.types.js'
 import type { CaveBuilderShellProps } from '../../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
 import type { BattleResultServices } from '../battle-result.mjs'
 import type { BlacksmithServices } from '../blacksmith.types.mjs'
@@ -30,6 +31,11 @@ import type { ArmyUpgradePageProps } from '../../pages/ArmyUpgradePage/ArmyUpgra
 import type { CreatureAdviceContentProps } from '../../components/creature/CreatureAdviceContent/CreatureAdviceContent.types.js'
 import type { GameCalendarLabelsProps } from '../../components/layout/GameCalendarLabels/GameCalendarLabels.types.js'
 import type { CreatureRankPreviewContainerProps } from '../../containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types.js'
+
+export declare function showTownBuildingList(
+  host: Element,
+  props: TownBuildingListProps,
+): void
 
 export declare function showArmyUpgradePage(
   host: Element,

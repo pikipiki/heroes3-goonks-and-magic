@@ -6,6 +6,7 @@ import {
 } from './town-building-detail.mjs'
 import type { BuildingArtwork } from './town-building-artwork.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
+import { buildingListContent } from './town-building-list-content.mjs'
 import {
   buildingCards,
   findBuilding,
@@ -24,6 +25,7 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { escapeUI, uiText } from './ui/primitives.mjs'
+import { disposeMaterialRoot, showTownBuildingList } from './ui/mui-runtime.mjs'
 
 export interface ScrollPositions {
   readonly top: number
@@ -120,18 +122,6 @@ function watchToggles(
     },
     { signal },
   )
-  const locked = panel.querySelector<HTMLDetailsElement>('.building-locked')
-  if (!locked) return
-
-  if (locked.open !== view.lockedOpen) locked.open = view.lockedOpen
-
-  locked.addEventListener(
-    'toggle',
-    () => {
-      if (locked.isConnected) view.lockedOpen = locked.open
-    },
-    { signal },
-  )
 }
 
 function pressHandler(press: PanelPress) {
@@ -187,6 +177,24 @@ function describeSheet(
   dataset['buildingBack'] = String(!!building && canGoBack(view, completed))
 }
 
+function mountBuildingList(
+  panel: Element,
+  { artwork, view }: PanelParts,
+  state: ConstructionState,
+  cards: readonly BuildingCard[],
+): Element {
+  const host = listOf(panel)
+
+  function lockChanged(open: boolean): void {
+    view.lockedOpen = open
+  }
+
+  const content = buildingListContent(artwork, view, state, cards, lockChanged)
+  showTownBuildingList(host, content)
+
+  return host
+}
+
 export function createBuildingPanel(
   parts: PanelParts,
   press: PanelPress,
@@ -194,6 +202,7 @@ export function createBuildingPanel(
   const { body, view, artwork, getState } = parts
   let dock: HTMLElement | undefined
   let events: AbortController | undefined
+  let listHost: Element | null = null
   const handleClick = pressHandler(press)
 
   function changeCategory({ target, currentTarget }: Event) {
@@ -222,19 +231,25 @@ export function createBuildingPanel(
     dock = undefined
   }
 
+  function stop(): void {
+    events?.abort()
+    disposeMaterialRoot(listHost, false)
+    listHost = null
+  }
+
   function render(state: ConstructionState) {
     const cards = buildingCards(visibleBuildings(state.buildings))
     const building = view.unlockRoute
       ? findBuilding(state, view.selected)
       : cards.find((card) => card.id === view.selected)
     const panel = panelFor(body, building)
-    events?.abort()
+    stop()
     events = new AbortController()
     const { signal } = events
     const completed = completedMarkup(view, building)
     const markup = building
       ? buildingMarkup(parts, state, building, completed)
-      : buildingListMarkup(artwork, view, state, cards)
+      : buildingListMarkup(view, cards)
     renderMarkup(panel, markup, { stable: !building })
     removeDock()
     const sheet = sheetOf(body)
@@ -243,6 +258,8 @@ export function createBuildingPanel(
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
 
     useScreenControls(panel)
+    if (!building) listHost = mountBuildingList(panel, parts, state, cards)
+
     if (building && sheet)
       dock = createDock(sheet, actionsMarkup(artwork, view, state, building))
 
@@ -261,6 +278,6 @@ export function createBuildingPanel(
       ...body.querySelectorAll<HTMLElement>(selector),
       ...(dock?.querySelectorAll<HTMLElement>(selector) ?? []),
     ],
-    stop: () => events?.abort(),
+    stop,
   }
 }

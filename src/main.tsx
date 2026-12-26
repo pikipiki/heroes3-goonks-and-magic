@@ -1,3 +1,4 @@
+import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
 import { HostedJoinForm } from './components/online/HostedJoinForm/HostedJoinForm'
@@ -31,6 +32,7 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
 import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.types.mjs'
@@ -64,6 +66,13 @@ import type { CreatureRankPreviewContainerProps } from './containers/creature/Cr
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showTownBuildingList(
+  host: Element,
+  props: TownBuildingListProps,
+): void {
+  renderScreen(host, <TownBuildingList {...props} />)
+}
 
 export function showArmyUpgradePage(
   host: Element,

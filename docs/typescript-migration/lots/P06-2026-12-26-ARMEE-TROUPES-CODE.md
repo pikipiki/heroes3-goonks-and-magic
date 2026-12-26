@@ -233,4 +233,28 @@ Les branches du second sous-lot et du groupe Créatures sont sauvegardées. Arm�
 
 Le registre DeepSeek conserve 171 envois et 2,110712868 USD cumulés, aucune réservation en attente et aucun avertissement à 80 %. La mesure des vingt premiers modules reste dix réussites au premier essai. Les trois refus définitifs concernent le curseur de rang, son texte d’aperçu et l’illustration de bâtiment. Les versions utiles acceptées sont archivées.
 
-La projection du groupe Créatures répare le démontage du conseil quand l’échange de héros se ferme, et relie les cinq modèles aux parcours joueur. Après cette correction, les 215 essais ciblés et les quatre mesures à 100 % pour les quatre modules remesurés passent. Le parcours du conseil reste vert sur Chromium et WebKit.
+## Premier sous-lot Armée en ligne à 19 h 58 CET
+
+Armée #133 à #136 est en ligne sur `00e662a67f4f2cbd2717a96ae349f3f8b33a9a56`. Les neuf tâches de [Pages 51990944593](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51990944593) passent sur les 841 modules déjà qualifiés. [Safari iPhone 51993378941](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51993378941) est en cours avec la garde du téléchargement. La commande 1151 le suit déjà. Après son résultat, consigner le statut et lancer `zsh /private/tmp/goonk-p06-start-army-second-final.zsh after-join`. Si Safari GitHub échoue, relever l’étape et poursuivre selon la règle des groupes bloqués.
+
+Le correctif Créatures en contexte est commité et poussé sur `backup/p06-creatures-after-army-20261226` à `d3a608f8b`. Il remplace le patch en validation sauvegardé précédemment. Les types, les 215 essais ciblés et les modules remesurés à 100 % passent. Les PR 128, 158 et 159 attendent le deuxième sous-lot Armée. Le registre conserve 171 envois et 2,110712868 USD comptabilisés. Le compteur de contexte a mesuré 439 941 jetons d’entrée sur 475 000 avant ce relais.
+
+## Approche du seuil de 5 % à 20 h 21 CET
+
+La dernière mesure est de 446 787 jetons d’entrée sur 475 000. Armée #133 à #136 reste en ligne sur `00e662a67` et les quatre PR sont closes. [Safari GitHub 51993378941](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51993378941) est actif. Une vérification locale de la même révision a commencé dans le simulateur dédié. Le processus local est 92488, avec le chemin du rapport dans `/private/tmp/goonk-p06-army-iphone-local.current`. La commande 1151 suit déjà GitHub. À la fin de l’essai, enregistrer le résultat puis lancer `zsh /private/tmp/goonk-p06-start-army-second-final.zsh after-join`. Si le dossier temporaire disparaît, reprendre les têtes de sauvegarde et les [lanceurs archivés](archive-p06-20261226/LANCEURS-QUALIFICATION.md).
+
+## Safari Armée validé localement à 20 h 25 CET
+
+L’iPhone 17 simulé sous iOS 27.3 passe le parcours complet sur Pages `00e662a67`, avec un appui sur le menu dans chaque orientation. La garde de chargement fait partie du script exécuté. Le rapport est dans le dossier indiqué par `/private/tmp/goonk-p06-army-iphone-local.current`. Safari GitHub reste en cours. Lancer le contrôle complet du second sous-lot Armée avec `zsh /private/tmp/goonk-p06-start-army-second-final.zsh after-join`. Si le contexte se termine, reprendre ce contrôle sans le relancer.
+
+## Deuxième sous-lot Armée en qualification à 20 h 41 CET
+
+[Safari GitHub 51993378941](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51993378941) passe sur les PR 133 à 136, après le témoin local. La qualification des PR 137 à 139 et 141 est [51998216505](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505), à `44219796d8cd724e1e11bdebbc55fdc726481bc0`. Une commande la suit déjà. La première tentative `f5deff445` reste publiée en branche. Le témoin natif a gagné 500 pièces d’or avec les reprises et vérifié les trois visites pendant le délai. Les suites Node ont donné 981 réussites et 55 sauts déclarés. Le rapport brut se trouve dans le dossier indiqué par `/private/tmp/goonk-p06-army-source127.current`.
+
+La copie de qualification est indiquée par `/private/tmp/goonk-p06-army-second-active.current`. Pour les suites Node, utiliser une copie dont le nom sous `/private/tmp` ne commence pas par `goonk-`. Le test de sûreté de sortie peut traiter un dossier de ce nom comme une sortie effaçable. La copie de travail initiale du propriétaire est restée en place. La branche Créatures `d3a608f8b` et son lanceur attendent la publication Armée. Le lanceur part de l’ancêtre projeté `651e433db` et reprend aussi la preuve recalculée de l’embuscade.
+
+Préparation suivante sur la liste Bâtiments, dans la copie indiquée par `/private/tmp/goonk-p06-construction-next.current`. Les cartes, groupes, coûts et notices acceptés par DeepSeek sont câblés. Le circuit conserve 171 envois et 2,110712868 USD cumulés, aucune réservation en attente et aucun avertissement à 80 %.
+
+## Liste des bâtiments préparée
+
+La liste de construction monte les cartes, catégories, coûts et notices React. Le filtre et les commandes gardent le raccordement natif. Le groupe repliable réutilise la section MUI. La liste restaure le défilement et l’activité du filtre quand le moteur réémet son état. `construction-flow-e2e.mjs` passe sur Chromium et WebKit, en FR/EN, dans les deux orientations et sur dix factions. Les neuf tests de composants et les trois tests du modèle ciblent six modules à 100 % aux quatre mesures. Les types et le lint ciblé passent. Quatre composants proviennent du circuit DeepSeek. Regrouper cette PR avec le détail du bâtiment et le commandant après Créatures et calendrier.

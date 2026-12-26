@@ -6,6 +6,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Préparation de la liste de construction React après Créatures et calendrier. Les filtres, cartes et commandes passent sur Chromium et WebKit.
+
+P06. Armée #133 à #136 est en ligne et Safari iPhone passe sur GitHub. Les PR 137 à 139 et 141 sont en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505) après le rejeu de l’embuscade native.
+
+P06. Safari iPhone valide le premier sous-lot Armée sur Pages. Le deuxième sous-lot passe à la qualification complète.
+
+P06. Les PR 133 à 136 sont en ligne et closes. Safari GitHub et le repli local vérifient la tête publiée. Le prochain contrôle du deuxième sous-lot Armée est prêt dans le relais.
+
+P06. Armée #133 à #136 est en ligne sur `00e662a67` après les neuf tâches Pages. L’essai Safari est en cours. Le deuxième sous-lot Armée et le groupe Créatures sont sauvegardés.
+
 P06. Point de contexte à environ 10 %. Pages vérifie le premier sous-lot Armée et le relais contient le prochain contrôle exact. Le patch Créatures en validation reste sur la branche de relais.
 
 P06. Pages vérifie le premier sous-lot Armée. Le second sous-lot est prêt. Le relais conserve la correction en contrôle du cycle de vie du conseil et les commandes de reprise.
