@@ -1,0 +1,122 @@
+import { expect, fn } from 'storybook/test'
+import { HeroArtifactInventory } from './HeroArtifactInventory'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { HeroArtifactInventoryState } from './HeroArtifactInventory.types'
+
+const VISITOR_EQUIPMENT: HeroArtifactInventoryState = {
+  kind: 'worn',
+  bodyLabel: 'Équipement sur le corps du héros',
+  extrasLabel: 'Accessoires et machines de guerre',
+  silhouetteSource: '/web/h3-theme/hero-silhouette.svg',
+  bodySlots: [
+    {
+      slot: 0,
+      caption: 'Tête',
+      accessibleLabel: 'Tête: Casque',
+      label: 'Casque',
+      artwork: { icon: 0 },
+      pressed: true,
+      disabled: false,
+      canReceive: false,
+    },
+    {
+      slot: 1,
+      caption: 'Épaules',
+      accessibleLabel: 'Épaules: Vide',
+      label: 'Vide',
+      artwork: null,
+      pressed: false,
+      disabled: false,
+      canReceive: false,
+    },
+  ],
+  extraSlots: [
+    {
+      slot: 9,
+      caption: 'Divers 1 · Verrouillé',
+      accessibleLabel: 'Divers 1 · Verrouillé: Anneau',
+      label: 'Anneau',
+      artwork: { icon: undefined },
+      pressed: false,
+      disabled: false,
+      canReceive: false,
+    },
+    {
+      slot: 17,
+      caption: 'Grimoire',
+      accessibleLabel: 'Grimoire: Livre de sorts',
+      label: 'Livre de sorts',
+      artwork: { icon: 0 },
+      pressed: false,
+      disabled: false,
+      canReceive: false,
+    },
+  ],
+}
+const PACK_HELP = 'Déplace un artefact vers une case compatible.'
+const DESTINATION_SLOT = 24
+const ALLOWED_LABEL = 'Sac 6: Vide'
+const BLOCKED_LABEL = 'Sac 10: Vide'
+const HELD_ARTIFACT: HeroArtifactInventoryState = {
+  kind: 'backpack',
+  help: PACK_HELP,
+  slots: [
+    {
+      slot: 28,
+      caption: 'Sac 10',
+      accessibleLabel: BLOCKED_LABEL,
+      label: 'Vide',
+      artwork: null,
+      pressed: false,
+      disabled: true,
+      canReceive: false,
+    },
+    {
+      slot: DESTINATION_SLOT,
+      caption: 'Sac 6',
+      accessibleLabel: ALLOWED_LABEL,
+      label: 'Vide',
+      artwork: null,
+      pressed: true,
+      disabled: false,
+      canReceive: true,
+    },
+  ],
+}
+const meta = {
+  title: 'Héros/Inventaire des artefacts',
+  component: HeroArtifactInventory,
+  args: { view: VISITOR_EQUIPMENT, selectSlot: fn() },
+} satisfies Meta<typeof HeroArtifactInventory>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+const verifyDestination: Story['play'] = async ({
+  args: { selectSlot },
+  canvas,
+  userEvent,
+}) => {
+  const blocked = canvas.getByRole('button', { name: BLOCKED_LABEL })
+  const allowed = canvas.getByRole('button', { name: ALLOWED_LABEL })
+
+  await expect(blocked).toBeDisabled()
+  await userEvent.tab()
+  await expect(allowed).toHaveFocus()
+  await expect(selectSlot).not.toHaveBeenCalled()
+  await userEvent.click(allowed)
+
+  await expect(selectSlot).toHaveBeenCalledExactlyOnceWith(DESTINATION_SLOT)
+}
+
+export const Equipement: Story = {}
+
+export const SacVide: Story = {
+  args: { view: { kind: 'backpack', help: PACK_HELP, slots: [] } },
+}
+
+export const PiecePortee: Story = {
+  args: { view: HELD_ARTIFACT, selectSlot: fn() },
+  play: verifyDestination,
+}

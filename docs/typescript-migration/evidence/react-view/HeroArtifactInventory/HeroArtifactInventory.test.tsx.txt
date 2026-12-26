@@ -1,0 +1,161 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, it, vi } from 'vitest'
+import { HeroArtifactInventory } from './HeroArtifactInventory'
+import type {
+  HeroArtifactInventorySlot,
+  HeroArtifactInventoryState,
+} from './HeroArtifactInventory.types'
+
+const HELMET: HeroArtifactInventorySlot = {
+  slot: 0,
+  caption: 'Tête',
+  accessibleLabel: 'Tête: Casque',
+  label: 'Casque',
+  artwork: { icon: 0 },
+  pressed: true,
+  disabled: false,
+  canReceive: false,
+}
+const SHOULDERS: HeroArtifactInventorySlot = {
+  slot: 1,
+  caption: 'Épaules',
+  accessibleLabel: 'Épaules: Vide',
+  label: 'Vide',
+  artwork: null,
+  pressed: false,
+  disabled: false,
+  canReceive: false,
+}
+const LOCKED: HeroArtifactInventorySlot = {
+  slot: 9,
+  caption: 'Divers 1 · Verrouillé',
+  accessibleLabel: 'Divers 1 · Verrouillé: Anneau',
+  label: 'Anneau',
+  artwork: { icon: undefined },
+  pressed: false,
+  disabled: false,
+  canReceive: false,
+}
+const SPELLBOOK: HeroArtifactInventorySlot = {
+  slot: 17,
+  caption: 'Grimoire',
+  accessibleLabel: 'Grimoire: Livre de sorts',
+  label: 'Livre de sorts',
+  artwork: { icon: 0 },
+  pressed: false,
+  disabled: false,
+  canReceive: false,
+}
+const WORN: HeroArtifactInventoryState = {
+  kind: 'worn',
+  bodyLabel: 'Équipement sur le corps du héros',
+  extrasLabel: 'Accessoires et machines de guerre',
+  silhouetteSource: '/web/h3-theme/hero-silhouette.svg',
+  bodySlots: [SHOULDERS, HELMET],
+  extraSlots: [LOCKED, SPELLBOOK],
+}
+const ALLOWED: HeroArtifactInventorySlot = {
+  slot: 24,
+  caption: 'Sac 6',
+  accessibleLabel: 'Sac 6: Vide',
+  label: 'Vide',
+  artwork: null,
+  pressed: true,
+  disabled: false,
+  canReceive: true,
+}
+const BLOCKED: HeroArtifactInventorySlot = {
+  slot: 28,
+  caption: 'Sac 10',
+  accessibleLabel: 'Sac 10: Vide',
+  label: 'Vide',
+  artwork: null,
+  pressed: false,
+  disabled: true,
+  canReceive: false,
+}
+const BACKPACK_HELP = 'Déplace un artefact vers une case compatible.'
+const BACKPACK: HeroArtifactInventoryState = {
+  kind: 'backpack',
+  help: BACKPACK_HELP,
+  slots: [BLOCKED, ALLOWED],
+}
+
+it('keeps projected body and equipment order, labels and selection', () => {
+  render(<HeroArtifactInventory view={WORN} selectSlot={vi.fn()} />)
+
+  const body = screen.getByRole('group', { name: WORN.bodyLabel })
+  const shoulders = within(body).getByRole('button', {
+    name: SHOULDERS.accessibleLabel,
+  })
+  const helmet = within(body).getByRole('button', {
+    name: HELMET.accessibleLabel,
+  })
+  const locked = screen.getByRole('button', { name: LOCKED.accessibleLabel })
+  const spellbook = screen.getByRole('button', {
+    name: SPELLBOOK.accessibleLabel,
+  })
+
+  expect(screen.getAllByRole('button')).toEqual([
+    shoulders,
+    helmet,
+    locked,
+    spellbook,
+  ])
+  expect(
+    screen.getByRole('heading', { name: WORN.extrasLabel, level: 3 }),
+  ).toBeVisible()
+  expect(helmet).toHaveAttribute('aria-pressed', 'true')
+  expect(helmet).toHaveAttribute('title', HELMET.accessibleLabel)
+  expect(helmet).toHaveAttribute('data-mui-component', 'Button')
+  expect(locked).toBeEnabled()
+})
+
+it('forwards the raw backpack slot once per activation and skips a disabled destination', async () => {
+  const user = userEvent.setup()
+  const selectSlot = vi.fn()
+
+  render(<HeroArtifactInventory view={BACKPACK} selectSlot={selectSlot} />)
+
+  const allowed = screen.getByRole('button', { name: ALLOWED.accessibleLabel })
+  const blocked = screen.getByRole('button', { name: BLOCKED.accessibleLabel })
+
+  expect(screen.getByText(BACKPACK_HELP)).toBeVisible()
+  expect(blocked).toBeDisabled()
+  expect(allowed).toHaveClass('can-receive')
+
+  await user.tab()
+
+  expect(allowed).toHaveFocus()
+  expect(selectSlot).not.toHaveBeenCalled()
+
+  await user.keyboard('{Enter}')
+  await user.click(allowed)
+
+  expect(selectSlot.mock.calls).toEqual([[ALLOWED.slot], [ALLOWED.slot]])
+})
+
+it('keeps the spellbook available for consultation when projected as enabled', async () => {
+  const user = userEvent.setup()
+  const selectSlot = vi.fn()
+
+  render(<HeroArtifactInventory view={WORN} selectSlot={selectSlot} />)
+  await user.click(
+    screen.getByRole('button', { name: SPELLBOOK.accessibleLabel }),
+  )
+
+  expect(selectSlot).toHaveBeenCalledExactlyOnceWith(SPELLBOOK.slot)
+})
+
+it('shows only the help when the native backpack contains no slots', () => {
+  render(
+    <HeroArtifactInventory
+      view={{ kind: 'backpack', help: BACKPACK_HELP, slots: [] }}
+      selectSlot={vi.fn()}
+    />,
+  )
+
+  expect(screen.getByText(BACKPACK_HELP)).toBeVisible()
+  expect(screen.queryByRole('button')).not.toBeInTheDocument()
+})
