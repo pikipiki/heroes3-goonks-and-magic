@@ -1,10 +1,9 @@
-import { closestTarget } from './closest-target.mjs'
 import { intactOffersView } from './cave-builder-intact-view.mjs'
-import { ruinBodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
+import { ruinWarning } from './cave-builder-offers.mjs'
+import { ruinOffersView } from './cave-builder-ruin-view.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { translate } from './i18n.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup, useScreenControls } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
 import {
   disposeMaterialRoot,
@@ -13,9 +12,9 @@ import {
   updateScreen,
 } from './ui/mui-runtime.mjs'
 import type { CaveBuilderShellState } from '../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
-import type { BuilderContext } from './cave-builder-offers.mjs'
 import type { BuilderHandlers, Choice } from './cave-builder-page.types.mjs'
 import type { BuilderProgress } from './cave-builder-session.types.mjs'
+import type { BuilderContext } from './cave-builder-view.types.mjs'
 import type {
   BuilderBuilding,
   BuilderData,
@@ -23,14 +22,12 @@ import type {
 
 export type { Choice } from './cave-builder-page.types.mjs'
 
-const OFFER_BUTTON = 'button[data-builder-op]'
-const ACTIVE_OFFER_BUTTON = `${OFFER_BUTTON}:enabled`
 const MODAL_CONTRACT = {
   name: 'cave-builder',
   modal: true,
   close: '[data-builder-close]',
 }
-const INITIAL_SHELL: CaveBuilderShellState = {
+const EMPTY_PROGRESS = {
   status: '',
   canConfirm: false,
   selectedIndex: undefined,
@@ -41,39 +38,22 @@ const elementIn = <Kind extends HTMLElement>(
   selector: string,
 ) => required(panel.querySelector<Kind>(selector), `builder ${selector}`)
 
-function mountPanel(host: HTMLElement, handlers: BuilderHandlers) {
+function mountPanel(
+  host: HTMLElement,
+  handlers: BuilderHandlers,
+  initial: CaveBuilderShellState,
+) {
   const panel = document.createElement('section')
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
   panel.setAttribute('data-ui-screen', MODAL_CONTRACT.name)
   panel.setAttribute('data-ui-app', 'heroes')
-  const state = createStateStore(INITIAL_SHELL)
+  const state = createStateStore(initial)
   const { selectOffer, closePanel, confirmOffer } = handlers
-  let mountedBody: Element | undefined
-
-  function attachBody(body: Element): () => void {
-    function chooseNativeOffer(event: Event): void {
-      const choice = chosenAction(body, event)
-      if (choice) {
-        selectOffer(choice, '')
-      }
-    }
-
-    mountedBody = body
-    body.addEventListener('click', chooseNativeOffer)
-
-    function detachBody(): void {
-      mountedBody = undefined
-      body.removeEventListener('click', chooseNativeOffer)
-    }
-
-    return detachBody
-  }
 
   host.append(panel)
   showCaveBuilderShell(panel, {
     state,
-    attachBody,
     translateStatus: translate,
     onChoose: selectOffer,
     onClose: closePanel,
@@ -84,24 +64,13 @@ function mountPanel(host: HTMLElement, handlers: BuilderHandlers) {
     'builder boundary',
   )
 
-  function nativeBody(): Element | undefined {
-    return mountedBody
-  }
-
-  function disposeNativeBody(): void {
-    if (mountedBody) {
-      disposeMaterialRoot(mountedBody, false)
-    }
-  }
-
   function remove(): void {
     boundary.setOpen(false)
-    disposeNativeBody()
     disposeMaterialRoot(panel, false)
     panel.remove()
   }
 
-  return { element: panel, nativeBody, state, disposeNativeBody, remove }
+  return { element: panel, state, remove }
 }
 
 type BuilderPanel = ReturnType<typeof mountPanel>
@@ -123,36 +92,6 @@ function statusText(
     ruinWarning(building, buildings) || 'Confirme pour effectuer ce choix.'
 
   return `${label} — ${warning}`
-}
-
-function chosenAction(body: Element, event: Event): Choice | null {
-  const target = closestTarget<HTMLButtonElement>(event, ACTIVE_OFFER_BUTTON)
-  const buttons = body.querySelectorAll<HTMLButtonElement>(OFFER_BUTTON)
-
-  for (const [offerIndex, button] of buttons.entries()) {
-    if (button === target) {
-      const { builderOp, selection: selected, option: detail } = button.dataset
-      const operation = Number(builderOp)
-      const selection = Number(selected)
-      const option = Number(detail || 0)
-
-      return { offerIndex, operation, selection, option }
-    }
-  }
-
-  return null
-}
-
-function paintNativeSelection(body: Element, selectedIndex?: number): string {
-  const buttons = body.querySelectorAll<HTMLButtonElement>(OFFER_BUTTON)
-  for (const [offerIndex, button] of buttons.entries()) {
-    button.setAttribute('aria-pressed', String(offerIndex === selectedIndex))
-  }
-
-  const selected =
-    selectedIndex === undefined ? null : buttons.item(selectedIndex)
-
-  return selected?.textContent ?? ''
 }
 
 export function createBuilderPage(
@@ -186,25 +125,17 @@ export function createBuilderPage(
       signature = revision
       if (panel && !changed) return false
 
+      const offers = context.snapshot.ruined
+        ? ruinOffersView(context)
+        : intactOffersView(context)
+      const next = { ...EMPTY_PROGRESS, offers }
+      selectedLabel = ''
       if (!panel) {
         disposeMaterialRoot(host, false)
-        panel = mountPanel(host, handlers)
-      }
-
-      const { state, nativeBody, disposeNativeBody } = panel
-      selectedLabel = ''
-      if (context.data.ruined) {
-        if (state.read().intactView) {
-          updateScreen(() => state.publish(INITIAL_SHELL))
-        }
-
-        const body = required(nativeBody(), 'builder ruin body')
-        renderMarkup(body, ruinBodyMarkup(context))
-        useScreenControls(body)
+        panel = mountPanel(host, handlers, next)
       } else {
-        const intactView = intactOffersView(context)
-        disposeNativeBody()
-        updateScreen(() => state.publish({ ...INITIAL_SHELL, intactView }))
+        const { state } = panel
+        updateScreen(() => state.publish(next))
       }
 
       return changed
@@ -216,16 +147,16 @@ export function createBuilderPage(
     setSelectedLabel(label: string): void {
       selectedLabel = label
     },
-    paint(progress: BuilderProgress<Choice>, data: BuilderData): void {
-      const { state, nativeBody } = required(panel, 'builder panel')
+    paint(progress: BuilderProgress<Choice>, snapshot: BuilderData): void {
+      const { state } = required(panel, 'builder panel')
       const { choice, pending } = progress
       const selectedIndex = choice?.offerIndex
-      const body = nativeBody()
-      const label = body
-        ? paintNativeSelection(body, selectedIndex)
-        : selectedLabel
-      const status = statusText(progress, data.buildings ?? undefined, label)
-      const readyToConfirm = data.canAct === true && !pending
+      const status = statusText(
+        progress,
+        snapshot.buildings ?? undefined,
+        selectedLabel,
+      )
+      const readyToConfirm = snapshot.canAct === true && !pending
       const canConfirm = readyToConfirm && choice !== null
       const next = { ...state.read(), status, canConfirm, selectedIndex }
 

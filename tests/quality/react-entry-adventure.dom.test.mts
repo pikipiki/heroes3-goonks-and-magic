@@ -181,10 +181,10 @@ it('mounts the Builder launcher and the shell through the React entry', async ()
   const user = userEvent.setup()
   const open = vi.fn()
   const close = vi.fn()
-  const attachBody = vi.fn(() => vi.fn())
   const state = createStateStore({
     status: 'Choose an offer',
     canConfirm: false,
+    offers: { intro: [], buildings: [], actions: [] },
     selectedIndex: undefined,
   })
 
@@ -195,7 +195,6 @@ it('mounts the Builder launcher and the shell through the React entry', async ()
 
   showCaveBuilderShell(menu, {
     state,
-    attachBody,
     translateStatus: readStatus,
     onChoose: vi.fn(),
     onClose: close,
