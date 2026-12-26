@@ -34,15 +34,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Disponible: Story = {
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('button', {
-        name: /Confirm upgrades|Confirmer les améliorations/u,
-      }),
-    ).toBeEnabled()
-  },
+const verifyAvailableQuote: Story['play'] = async ({ canvas }) => {
+  await expect(
+    canvas.getByRole('button', {
+      name: /Confirm upgrades|Confirmer les améliorations/u,
+    }),
+  ).toBeEnabled()
 }
+
+const verifyUnavailableQuote: Story['play'] = async ({ canvas }) => {
+  await expect(canvas.getAllByRole('button')).toHaveLength(1)
+}
+
+export const Disponible: Story = { play: verifyAvailableQuote }
 
 export const Indisponible: Story = {
   args: {
@@ -55,7 +59,5 @@ export const Indisponible: Story = {
       status: 'Ce héros ne se trouve dans aucun château.',
     }),
   },
-  play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('button')).toHaveLength(1)
-  },
+  play: verifyUnavailableQuote,
 }

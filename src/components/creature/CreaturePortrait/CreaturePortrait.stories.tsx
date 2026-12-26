@@ -19,8 +19,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Portrait: Story = {
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('img', { name: 'Archer' })).toBeVisible()
-  },
+const verifyPortrait: Story['play'] = async ({ canvas }) => {
+  await expect(canvas.getByRole('img', { name: 'Archer' })).toBeVisible()
 }
+
+export const Portrait: Story = { play: verifyPortrait }
