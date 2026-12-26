@@ -549,7 +549,8 @@ jobs:
           - construction:1/4
           - construction:3/4
           - battle-camera
-          - hero-exchange-split
+          - hero-exchange-split:1/2
+          - hero-exchange-split:2/2
           - commander-level
           - market:1/2
           - market:2/2
