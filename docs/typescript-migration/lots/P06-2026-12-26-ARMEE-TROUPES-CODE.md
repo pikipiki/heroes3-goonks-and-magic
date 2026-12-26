@@ -289,6 +289,28 @@ Les branches des [PR 160](https://github.com/pikipiki/heroes3-goonks-and-magic/p
 
 Dernière mesure avant ce point de contrôle, 425 674 jetons d’entrée sur 475 000. [Créatures 52004625576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) est en file. La session 3159 suit déjà le contrôle. Le nouveau rejeu natif Armée avec `packaged-checks.sh` s’arrête aussi avant le menu du jeu, dans le dossier indiqué par `/private/tmp/goonk-p06-army-native-package.current`. Les six captures Équipement ciblées et le rapprochement du registre restent verts. La dernière version publiée demeure `00e662a67`.
 
-## Publication Créatures et calendrier
+## Créatures et calendrier en ligne à 22 h 14 CET
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) passe sur `1551854ad4d7ea001f00e4df2f5f94d5504ac8d5`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+La [qualification 52004625576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) passe ses 104 tâches avec 852 modules à 100 % aux quatre mesures. Les neuf tâches de [GitHub Pages 52007230376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52007230376) passent sur `ca8eabba58053d3c284ef0203b3af056a9955d27`. Les PR 128, 158 et 159 sont closes. Cinq modules de présentation ont été intégrés depuis les réponses acceptées de DeepSeek. [Safari GitHub 52009525893](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) reste suivi par la commande 76185. Le simulateur local exact utilise la commande 12488 et le rapport indiqué dans `/private/tmp/goonk-p06-creatures-iphone-local.current`. Les fichiers de la branche locale initiale sont conservés. Bâtiments `e325c0647` attend Safari avant sa qualification.
+
+## Créatures vérifié sur l’iPhone local à 22 h 19 CET
+
+La révision Pages `ca8eabba58053d3c284ef0203b3af056a9955d27` passe sur iPhone 17 simulé sous iOS 27.3. Le menu s’ouvre au premier appui en portrait et en paysage. Deux appuis ont été nécessaires pour démarrer la nouvelle aventure sur le cache froid. Le lanceur confirme la révision Pages avant et après. Le rapport est dans le dossier indiqué par `/private/tmp/goonk-p06-creatures-iphone-local.current`. [Safari GitHub 52009525893](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) reste actif et son suivi est déjà lancé. Dernière mesure de contexte 446 373 sur 475 000. Le prochain lot à qualifier est Bâtiments 160 à 162, projection `e325c0647`. Aucune autre qualification complète active.
+
+## Bâtiments en qualification à 22 h 26 CET
+
+Le [contrôle complet Bâtiments 52010858786](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52010858786) tourne sur `e9f298ab8d13b5da760741a24ebf155960d18ad0`, au-dessus de la version Pages Créatures. Le lanceur 94136 suit le contrôle avec les preuves dans `/private/tmp/goonk-p06-buildings-qualification`. Si le résultat passe, utiliser `/private/tmp/goonk-p06-publish-buildings.zsh`, dérivé du lanceur de publication Créatures pour la branche de qualification Bâtiments. Vérifier ensuite Pages, fermer les trois PR et essayer sur iPhone.
+
+Deux modules simples sans PR ont été soumis à DeepSeek pendant le contrôle. Le lanceur 78228 attend leurs reçus. Il s’agit du dernier sort en combat et du bouton de défilement des héros. Valider les fichiers retournés par le circuit, ajouter toute règle de prévention manquante et limiter les corrections à deux par module.
+
+## Safari Créatures vert et nouveau contrôle complet Bâtiments
+
+[Safari GitHub 52009525893](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) confirme la révision Pages Créatures. Le premier contrôle Bâtiments a échoué sur les règles d’écriture. Le correctif `12c945b13` passe le lint complet, le format, la garde DOM et 14 modules à 100 % aux quatre mesures. Le seul [contrôle complet Bâtiments 52011838803](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) est suivi par la commande 48553. Si le résultat passe, prendre la preuve dans `/private/tmp/goonk-p06-buildings-qualification-ratchets` pour le lanceur de publication Bâtiments, puis vérifier Pages et iPhone.
+
+Commandant, Équipement et Chargement est sauvegardé sur `backup/p06-commander-equipment-loading-on-buildings-20261226` à `fc51f7e1f`. La projection passe 36 tests et 16 modules à 100 %. Son adaptation sur le correctif Bâtiments se poursuit dans le checkout indiqué par `/private/tmp/goonk-p06-adventure-loading.current`. Le dernier sort en combat est monté avec le composant DeepSeek accepté après correction. Les deux modules de cette projection passent à 100 %, et le parcours Chrome et WebKit est lancé dans le checkout indiqué par `/private/tmp/goonk-p06-next-presentation.current`.
+
+Deux composants DeepSeek ont réussi après une correction. Le modèle a un exemple supplémentaire de séparation entre rendu, déclaration issue de `screen` et assertion. Les deux patches acceptés sont archivés. Le registre confirme 191 envois, 187 reçus, quatre imputations au maximum, aucune réservation en attente et 2,240908200 USD dépensés. Aucun avertissement à 80 %.
+
+## Registre du parcours Bâtiments
+
+La tâche de couverture « Measure candidate sources, shard 4 » de [52011838803](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) a repéré trois modules Bâtiments sans parcours associé. Le détail, les commandes et la liste sont déclarés dans « Construire un bâtiment », qui conserve ses preuves Vitest et moteur natives. Les neuf tests du registre passent. La projection inclut les corrections du lint initial, qui passe avec le format et les gardes DOM. Le contrôle 52011838803 poursuit ses tâches déjà lancées. Consulter son résultat terminal avant de relancer.
