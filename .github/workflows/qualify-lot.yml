@@ -404,7 +404,8 @@ jobs:
           - gameplay:2/8
           - gameplay:3/8
           - gameplay:4/8
-          - gameplay:5/8
+          - gameplay:5/16
+          - gameplay:13/16
           - gameplay:6/8
           - gameplay:7/8
           - gameplay:8/8
@@ -441,7 +442,8 @@ jobs:
           - hosted-flow:2/4
           - hosted-flow:3/4
           - hosted-flow:4/4
-          - construction:2/2
+          - construction:2/4
+          - construction:4/4
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -512,7 +514,10 @@ jobs:
             checks: battle target selection on chromium|Adibou animation and recruitment on chromium
           - part: '1'
             slice: '3'
-            checks: army upgrades on chromium|troop deployment on chromium
+            checks: army upgrades on chromium
+          - part: '1'
+            slice: '10'
+            checks: troop deployment on chromium
           - part: '2'
             slice: '4'
             checks: persistent installation and session recovery on chromium|troop equipment on chromium|troop equipment on webkit
