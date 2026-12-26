@@ -51,11 +51,16 @@ function FilledSlot({
   unit,
   paintCanvas,
   statsId,
+  accessibleLabel,
 }: FilledHeroArmySlotProps): ReactElement {
   const { portrait } = unit
 
   return (
-    <Box className="hero-army-slot-content" aria-hidden="true">
+    <Box
+      className="hero-army-slot-content"
+      role="group"
+      aria-label={accessibleLabel}
+    >
       <Box className="hero-army-slot-art">
         <CreaturePortrait portrait={portrait} paintCanvas={paintCanvas} />
         <Box component="strong" className="hero-army-slot-count">
@@ -114,7 +119,6 @@ export function HeroArmySlot({
       className={classes.join(' ')}
       data-mui-component="Button"
       data-army-slot={slot}
-      title={accessibleLabel}
       aria-describedby={unit === null ? undefined : descriptionId}
       aria-pressed={selected}
     >
@@ -122,7 +126,11 @@ export function HeroArmySlot({
         {slotLabel}
       </Box>
       {unit === null ? (
-        <Box className="hero-army-empty-content" aria-hidden="true">
+        <Box
+          className="hero-army-empty-content"
+          role="group"
+          aria-label={accessibleLabel}
+        >
           <Box component="span" className="hero-empty" aria-hidden="true">
             {EMPTY_MARK}
           </Box>
@@ -135,6 +143,7 @@ export function HeroArmySlot({
           unit={unit}
           paintCanvas={paintCanvas}
           statsId={descriptionId}
+          accessibleLabel={accessibleLabel}
         />
       )}
     </Button>

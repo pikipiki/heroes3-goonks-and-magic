@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Deuxième sous-lot Armée. Le candidat reprend la correction sémantique des cases et attend le premier sous-lot.
+
 P06. Laisser une troupe est publié sur `260a51fa9`. Son essai iPhone échoue à l’initialisation de WebDriverAgent. La qualification de Rejoindre avec un code sur `6bb5f207` est annulée pendant un checkout de couverture. Le lot reste bloqué. Armée #133 à #136 est en contrôle complet sur `b360d191c`, composé depuis le dernier Pages après vérification de Storybook et du contrôle DOM. Le correctif Storybook Armée passe sur Chromium et WebKit. Les cinq modules Flash en mode `high` sont acceptés, sans correction envoyée. Voir le dernier relais pour les preuves et la suite.
 
 Armée du héros attend la correction de l’import Storybook. Le groupe Laisser une troupe, PR 90, 97, 99, 100, 105 et 107, passe la couverture ciblée et les 104 tâches de la qualification. Pages a vérifié la publication `260a51fa9`. L’essai iPhone suit cette publication. Rejoindre avec un code suit.
