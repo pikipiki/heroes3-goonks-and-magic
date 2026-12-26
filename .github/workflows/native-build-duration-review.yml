@@ -1,0 +1,69 @@
+name: Measure the cold native match server build
+on:
+  push:
+    branches: ['quality/native-build-duration-20261226']
+permissions:
+  contents: read
+jobs:
+  compile:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [default, allocated-cpus]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /work/vcmi-wasm/
+            /tests/quality/match-server.sh
+          sparse-checkout-cone-mode: false
+      - name: Time the unchanged cold build and hash its outputs
+        env:
+          POLICY: ${{ matrix.policy }}
+          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/native-duration"
+          mkdir "$proof"
+          allocated="$(nproc)"
+          printf '%s\n' "$allocated" > "$proof/cpus.txt"
+          printf '%s:%s\n' "$ImageOS" "$ImageVersion" > "$proof/image.txt"
+          git rev-parse HEAD:work/vcmi-wasm HEAD:tests/quality/match-server.sh > "$proof/inputs.txt"
+          test ! -e "$GOONK_MATCH_SERVER_FOLDER/install"
+          if [ "$POLICY" = allocated-cpus ]; then
+            export CMAKE_BUILD_PARALLEL_LEVEL="$allocated"
+          fi
+          start="$SECONDS"
+          bash tests/quality/match-server.sh
+          printf '%s\n' "$((SECONDS - start))" > "$proof/seconds.txt"
+          clang++ --version > "$proof/compiler.txt"
+          cd "$GOONK_MATCH_SERVER_FOLDER/install"
+          test -x bin/vcmiserver
+          find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$proof/install.sha256"
+          find . -type l -printf '%p %l\n' | LC_ALL=C sort > "$proof/links.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-duration-${{ matrix.policy }}
+          path: ${{ runner.temp }}/native-duration
+          if-no-files-found: error
+  compare:
+    needs: compile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: native-duration-*
+          path: ${{ runner.temp }}/native-duration-compare
+      - name: Verify identical binaries and compare elapsed times
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/native-duration-compare"
+          for file in cpus.txt image.txt inputs.txt compiler.txt install.sha256 links.txt; do
+            diff -u "native-duration-default/$file" "native-duration-allocated-cpus/$file"
+          done
+          printf 'Ninja default: %s seconds\n' "$(cat native-duration-default/seconds.txt)"
+          printf 'Allocated CPU count: %s seconds\n' "$(cat native-duration-allocated-cpus/seconds.txt)"
