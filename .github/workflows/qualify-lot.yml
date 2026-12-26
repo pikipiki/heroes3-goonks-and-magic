@@ -23,6 +23,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
       - name: Reuse the measure of the accepted revision
         id: accepted
         if: matrix.revision == 'previous'
@@ -81,6 +87,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -190,6 +202,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -289,6 +307,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -347,6 +369,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -420,6 +453,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -488,6 +532,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -610,6 +658,17 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Fetch the engine archive selected by the candidate
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

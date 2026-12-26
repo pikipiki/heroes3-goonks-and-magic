@@ -59,6 +59,35 @@ it('runs each publication journey group once and keeps its artifacts', () => {
   }
 })
 
+it('limits checkout downloads and fetches the candidate archive for engine jobs', () => {
+  for (const job of [
+    'compare',
+    'journeys',
+    'packaged',
+    'engine',
+    'source127',
+  ]) {
+    const definition = workflowJob(qualification, job)
+    expect(definition).toContain('!/outputs/')
+    expect(definition).toContain('sparse-checkout-cone-mode: false')
+  }
+
+  for (const job of ['measure', 'suites', 'reconcile']) {
+    const definition = workflowJob(qualification, job)
+    expect(definition).toContain('!/outputs/**/*.gz')
+    expect(definition).toContain('!/outputs/**/*.zip')
+    expect(definition).toContain('!/outputs/**/*.png')
+  }
+
+  for (const job of ['packaged', 'engine', 'source127']) {
+    const definition = workflowJob(qualification, job)
+    expect(definition).toContain('scripts/prepare-web.mjs)')
+    expect(definition).toContain(
+      'git cat-file blob "HEAD:$archive" > "$archive"',
+    )
+  }
+})
+
 it('plays each packaged check once, in the publication and in the qualification', () => {
   const [, matrix] = /\n {8}part: \[(.+)\]\n/u.exec(qualification)
   const parts = matrix.split(', ').map((part) => part.slice(1, -1).split(' '))
