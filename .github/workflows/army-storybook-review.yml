@@ -1,0 +1,46 @@
+name: Review the Army Storybook paths
+on:
+  push:
+    branches: ['quality/army-storybook-portrait-review-20261226']
+permissions:
+  contents: read
+jobs:
+  army-storybook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - run: pnpm --dir tests/quality run build-storybook
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+      - name: Discover and run the Army stories
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          storyfiles=(
+            src/components/hero/HeroArmyDock/HeroArmyDock.stories.tsx
+            src/components/hero/HeroArmyPanel/HeroArmyPanel.stories.tsx
+            src/components/hero/HeroArmySlot/HeroArmySlot.stories.tsx
+            src/pages/ArmyUpgradePage/ArmyUpgradePage.stories.tsx
+          )
+          for story in "${storyfiles[@]}"; do
+            jq -e --arg story "$story" 'any(.entries[]; .type == "story" and (.importPath | endswith($story)))' tests/quality/storybook-static/index.json
+          done
+          for browser in chromium webkit; do
+            pnpm --dir tests/quality run test:storybook --project "storybook ($browser)" "${storyfiles[@]/#/$PWD/}"
+          done
