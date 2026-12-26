@@ -1,3 +1,4 @@
+import { TownBuildingDock } from './components/town/TownBuildingDock/TownBuildingDock'
 import { TownBuildingDetail } from './components/town/TownBuildingDetail/TownBuildingDetail'
 import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
@@ -33,6 +34,7 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { TownBuildingDockProps } from './components/town/TownBuildingDock/TownBuildingDock.types'
 import type { TownBuildingDetailProps } from './components/town/TownBuildingDetail/TownBuildingDetail.types'
 import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
@@ -68,6 +70,13 @@ import type { CreatureRankPreviewContainerProps } from './containers/creature/Cr
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showTownBuildingDock(
+  host: Element,
+  props: TownBuildingDockProps,
+): void {
+  renderScreen(host, <TownBuildingDock {...props} />)
+}
 
 export function showTownBuildingDetail(
   host: Element,

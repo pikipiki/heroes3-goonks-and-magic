@@ -1,8 +1,6 @@
-import { buildingBlockReason } from './town-building-detail-content.mjs'
 import {
   displayName,
   findBuilding,
-  isGrail,
   isLocked,
   nextBuildingPrerequisite,
   prerequisites,
@@ -55,25 +53,4 @@ export function sideMarkup(artwork, state, building, completed) {
     ? improvementMarkup(artwork, state, building)
     : `<div class="building-price" aria-label="${costLabel()}"><small>${costLabel()}</small>${artwork.cost(state, building)}</div>`
   return `<article class="building-side-info" data-dock-cost="${dockCost}"><p class="building-availability">${escapeUI(availability(state, building))}</p>${price}${completed}</article>`
-}
-function commandLabel({ construction }, building) {
-  if (construction === building.id)
-    return uiText('Building…', 'Construction en cours…')
-  if (building.built) return uiText('View', 'Voir')
-  return isGrail(building)
-    ? uiText('Install Grail', 'Installer le Graal')
-    : uiText('Build', 'Construire')
-}
-export function actionsMarkup(artwork, view, state, building) {
-  const back = `<button type="button" data-building-back>${uiText('Back', 'Retour')}</button>`
-  if (view.unlockRoute && building.built) return back
-  const prerequisite = nextBuildingPrerequisite(state, building)
-  if (prerequisite)
-    return `<button type="button" class="primary" data-building-prerequisite="${prerequisite.id}"><span>${uiText('Go to', 'Aller à')} ${escapeUI(displayName(prerequisite))} ›</span></button>${back}`
-  const blocked =
-    buildingBlockReason(state, building) || view.construction !== undefined
-  const price = building.built
-    ? ''
-    : `<div class="building-dock-cost" aria-label="${costLabel()}">${artwork.cost(state, building)}</div>`
-  return `${price}<button type="button" class="primary" data-building-action ${blocked ? 'disabled' : ''}>${commandLabel(view, building)}</button>${back}`
 }

@@ -1,8 +1,5 @@
-import {
-  actionsMarkup,
-  projectMarkup,
-  sideMarkup,
-} from './town-building-detail.mjs'
+import { buildingDock } from './town-building-dock.mjs'
+import { projectMarkup, sideMarkup } from './town-building-detail.mjs'
 import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
 import { buildingListContent } from './town-building-list-content.mjs'
@@ -22,6 +19,7 @@ import { escapeUI, uiText } from './ui/primitives.mjs'
 import {
   disposeMaterialRoot,
   showTownBuildingDetail,
+  showTownBuildingDock,
   showTownBuildingList,
 } from './ui/mui-runtime.mjs'
 const detailRegion = '.building-detail'
@@ -48,10 +46,10 @@ function canGoBack(view, completed) {
   if (completed) return false
   return !unlockRoute || (project !== null && selected !== project.id)
 }
-function createDock(sheet, markup) {
+function createDock(sheet, props) {
   const dock = document.createElement('footer')
   dock.className = 'building-actions'
-  renderMarkup(dock, markup)
+  showTownBuildingDock(dock, props)
   sheet.append(dock)
   useActionDock(dock, { surface: 'plain' })
   return dock
@@ -146,6 +144,7 @@ export function createBuildingPanel(parts, press) {
     })
   }
   function removeDock() {
+    disposeMaterialRoot(dock ?? null, false)
     dock?.remove()
     dock = undefined
   }
@@ -177,7 +176,7 @@ export function createBuildingPanel(parts, press) {
       ? mountBuildingDetail(panel, parts, state, building)
       : mountBuildingList(panel, parts, state, cards)
     if (building && sheet)
-      dock = createDock(sheet, actionsMarkup(artwork, view, state, building))
+      dock = createDock(sheet, buildingDock(artwork, view, state, building))
     panel.addEventListener('change', changeCategory, { signal })
     watchToggles(panel, view, signal)
     panel.addEventListener('click', handleClick, { signal })
