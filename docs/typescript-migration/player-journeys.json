@@ -2003,6 +2003,7 @@
         "web/army-panel-dock.mjs",
         "web/army-transfer.mjs",
         "web/troop-actions.mjs",
+        "web/hero-army-dock-state.mjs",
         "web/hero-equipment.mjs"
       ],
       "success": {

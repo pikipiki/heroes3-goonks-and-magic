@@ -6,7 +6,6 @@ import {
   mountEquipment,
   pikemen,
 } from './hero-equipment-variant-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
 
 const single = { id: 2, name: 'Archer', count: 1 }
 
@@ -368,9 +367,10 @@ it.each([
     await openArmy()
     await press('Archer × 10')
 
-    const player = playerControls(document.body)
+    const origin = button(/^(?:More actions|Plus d’actions)$/u)
 
-    await player.choose(document.body, openLabel)
+    await userEvent.click(origin)
+    await userEvent.click(screen.getByRole('menuitem', { name: openLabel }))
 
     const equipment = screen.getByRole('dialog', { name: title })
     const inEquipment = within(equipment)
@@ -403,7 +403,7 @@ it.each([
     )
 
     expect(equipment.isConnected).toBe(false)
-    expect(document.activeElement.textContent).toBe(openLabel)
+    expect(document.activeElement).toBe(origin)
     expect(button('Archer × 10').getAttribute('aria-pressed')).toBe('true')
   },
 )
