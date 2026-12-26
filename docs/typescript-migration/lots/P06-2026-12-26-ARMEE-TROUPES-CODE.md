@@ -296,3 +296,9 @@ La [qualification 52004625576](https://github.com/pikipiki/heroes3-goonks-and-ma
 ## Créatures vérifié sur l’iPhone local à 22 h 19 CET
 
 La révision Pages `ca8eabba58053d3c284ef0203b3af056a9955d27` passe sur iPhone 17 simulé sous iOS 27.3. Le menu s’ouvre au premier appui en portrait et en paysage. Deux appuis ont été nécessaires pour démarrer la nouvelle aventure sur le cache froid. Le lanceur confirme la révision Pages avant et après. Le rapport est dans le dossier indiqué par `/private/tmp/goonk-p06-creatures-iphone-local.current`. [Safari GitHub 52009525893](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) reste actif et son suivi est déjà lancé. Dernière mesure de contexte 446 373 sur 475 000. Le prochain lot à qualifier est Bâtiments 160 à 162, projection `e325c0647`. Aucune autre qualification complète active.
+
+## Bâtiments en qualification à 22 h 26 CET
+
+Le [contrôle complet Bâtiments 52010858786](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52010858786) tourne sur `e9f298ab8d13b5da760741a24ebf155960d18ad0`, au-dessus de la version Pages Créatures. Le lanceur 94136 suit le contrôle avec les preuves dans `/private/tmp/goonk-p06-buildings-qualification`. Si le résultat passe, utiliser `/private/tmp/goonk-p06-publish-buildings.zsh`, dérivé du lanceur de publication Créatures pour la branche de qualification Bâtiments. Vérifier ensuite Pages, fermer les trois PR et essayer sur iPhone.
+
+Deux modules simples sans PR ont été soumis à DeepSeek pendant le contrôle. Le lanceur 78228 attend leurs reçus. Il s’agit du dernier sort en combat et du bouton de défilement des héros. Valider les fichiers retournés par le circuit, ajouter toute règle de prévention manquante et limiter les corrections à deux par module.

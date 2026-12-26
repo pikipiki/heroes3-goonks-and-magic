@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR Bâtiments 160 à 162 sont en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52010858786) sur `e9f298ab8d`. Les 63 tests ciblés et les 14 modules à 100 % passent.
+
 P06. Les PR 128, 158 et 159 sont en ligne à `ca8eabba5`. Safari passe sur l’iPhone 17 simulé. Le contrôle Safari GitHub reste en cours.
 
 P06. Les PR 128, 158 et 159 sont [en ligne sur GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52007230376) à `ca8eabba5`. Safari est en cours.
