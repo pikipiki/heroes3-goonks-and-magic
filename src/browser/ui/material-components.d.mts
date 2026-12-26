@@ -1,3 +1,5 @@
+export { renderMaterialNodes } from './mui-runtime.mjs'
+
 import type { RadarModel } from './radar-runtime.mjs'
 
 export * from './components.mjs'

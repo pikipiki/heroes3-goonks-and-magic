@@ -3274,7 +3274,7 @@
   },
   "web/troop-deployment.mjs": {
     "id-length": {
-      "count": 13
+      "count": 9
     }
   },
   "web/ui/screen.mjs": {

@@ -2849,6 +2849,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/troop-deployment-page.mjs": {
+    "evidence": "src/browser/troop-deployment-page.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/troop-deployment-selection.mjs": {
     "evidence": "src/browser/troop-deployment-selection.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5392,6 +5397,12 @@
   "src/browser/troop-actions.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-actions-panel.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/troop-deployment-page.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/troop-deployment-panel.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
