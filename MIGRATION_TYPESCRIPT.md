@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+La [comparaison de bibliothèque hébergée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51919140073/job/160523573753) a pris 7 min 07 s. Une tâche par moteur préserve les 80 scénarios, les interactions de sauvegarde et le seuil existant. Le rassemblement exige chaque résultat attendu avant publication. Mesurer les deux tâches sur GitHub.
+
 La [comparaison de suppression des parties hébergées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51919140073) a pris 7 min 08 s. La matrice la partage en deux tâches avec le sélecteur d’écrans existant. Vérifier leurs durées et l’inventaire complet au prochain contrôle.
 
 Les [six PR de coordination](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51911091116) passent les 101 tâches en 19 min 09 s. Les shards de l’échange entre héros durent 4 min 14 s et 3 min 38 s, contre 8 min 08 s avant découpage. Le pic atteint 40 tâches, avec 57 attentes d’au moins une minute et un maximum de 8 min 56 s. Pages doit vérifier le nouveau déploiement avant la qualification du Bâtisseur.

@@ -23,6 +23,33 @@ export const matrixSuites = [
 ]
 export const engines = ['chromium', 'webkit']
 export const languages = ['fr', 'en']
+export const hostedLibraryStates = [false, true]
+const mobileViewports = [
+  [320, 568],
+  [360, 640],
+  [430, 932],
+  [568, 280],
+  [716, 279],
+  [844, 390],
+  [820, 1180],
+  [1180, 820],
+]
+const desktopViewports = [
+  [1024, 768],
+  [1366, 768],
+]
+export const hostedLibraryViewports = [
+  ...mobileViewports.map(([width, height]) => ({
+    width,
+    height,
+    mobile: true,
+  })),
+  ...desktopViewports.map(([width, height]) => ({
+    width,
+    height,
+    mobile: false,
+  })),
+]
 
 export function isMatrixSuite(suite) {
   return suite === 'gameplay' || Object.hasOwn(supplementalScreenSuites, suite)
@@ -100,6 +127,45 @@ export function parseShard(text) {
   if (!index || Number(index) > Number(count))
     throw new Error(`Invalid screen matrix shard: ${text}`)
   return { index: Number(index), count: Number(count) }
+}
+
+export function hostedLibraryEngines(shard) {
+  const { index, count } = parseShard(shard)
+  if (count > engines.length) {
+    throw new Error(`Invalid hosted library shard: ${shard}`)
+  }
+
+  return engines.filter((engine, position) => position % count === index - 1)
+}
+
+export function hostedLibraryCaseName({
+  browserName,
+  language,
+  viewport,
+  populated,
+}) {
+  const size = `${viewport.width}x${viewport.height}`
+  const state = populated ? 'saved' : 'empty'
+
+  return [browserName, language, size, state].join('-')
+}
+
+export function hostedLibraryCaseNames(shard) {
+  const selectedEngines = hostedLibraryEngines(shard)
+  const names = []
+
+  for (const browserName of selectedEngines) {
+    for (const language of languages) {
+      for (const viewport of hostedLibraryViewports) {
+        for (const populated of hostedLibraryStates) {
+          const scenario = { browserName, language, viewport, populated }
+          names.push(hostedLibraryCaseName(scenario))
+        }
+      }
+    }
+  }
+
+  return names
 }
 
 export function captureUnits(formats, shard = '') {
