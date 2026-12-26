@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   captureWithoutHover,
   launchForCapture,
+  matrixPlaywright,
 } from '../../work/browser-tests/stable-capture.mjs'
 
 let warning
@@ -77,4 +78,13 @@ it.each([
     headless: true,
     args: args.slice(0, -1),
   })
+})
+
+it('selects the pinned Playwright only for the isolated setup capture', async () => {
+  const isolated = await import('./node_modules/playwright/index.mjs')
+  const regularEngine = await matrixPlaywright(false)
+  const isolatedEngine = await matrixPlaywright(true)
+
+  expect(regularEngine.chromium.name()).toBe('chromium')
+  expect(isolatedEngine.chromium).toBe(isolated.chromium)
 })
