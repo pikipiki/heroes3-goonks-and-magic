@@ -1414,6 +1414,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/commander-rank-display.mjs": {
+    "evidence": "src/browser/commander-rank-display.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/commander-tree.mjs": {
     "evidence": "src/browser/commander-tree.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1441,6 +1446,11 @@
   },
   "generated/web/creature-exchange-report.mjs": {
     "evidence": "src/browser/creature-exchange-report.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-experience-progress.mjs": {
+    "evidence": "src/browser/creature-experience-progress.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1474,8 +1484,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/creature-rank-tab-selection.mjs": {
+    "evidence": "src/browser/creature-rank-tab-selection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/creature-recruit-advice.mjs": {
     "evidence": "src/browser/creature-recruit-advice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/creature-stack-count.mjs": {
+    "evidence": "src/browser/creature-stack-count.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2739,6 +2759,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/town-building-effect-family.mjs": {
+    "evidence": "src/browser/town-building-effect-family.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/town-building-layout.mjs": {
     "evidence": "src/browser/town-building-layout.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3698,6 +3723,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/commander-rank-display.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/commander-rank-display.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/commander-tree.mts": {
     "control": "emitted",
     "evidence": "tests/quality/commander-and-town-layout.test.mjs",
@@ -3731,6 +3762,12 @@
   "src/browser/creature-exchange-report.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-experience-progress.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-experience-progress.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3770,9 +3807,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-rank-tab-selection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-rank-tab-selection.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-recruit-advice.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/creature-stack-count.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-stack-count.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5288,6 +5337,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-effect-family.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-effect-family.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-layout.mts": {
     "control": "emitted",
     "evidence": "tests/quality/commander-and-town-layout.test.mjs",
@@ -5760,6 +5815,54 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/CreatureRankSlider/CreatureRankSlider.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureRankSlider/CreatureRankSlider.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureRankSlider/CreatureRankSlider.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureRankSlider/CreatureRankSlider.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/feedback/PromptDialog/PromptDialog.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -5880,6 +5983,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/layout/CalendarRecruitCue/CalendarRecruitCue.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/layout/CalendarRecruitCue/CalendarRecruitCue.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/CalendarRecruitCue/CalendarRecruitCue.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/layout/CalendarRecruitCue/CalendarRecruitCue.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/layout/DialogHeader/DialogHeader.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -5893,6 +6012,17 @@
   "src/components/layout/DialogHeader/DialogHeader.tsx": {
     "control": "vitest",
     "evidence": "src/components/layout/DialogHeader/DialogHeader.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/layout/GameCalendarLabels/GameCalendarLabels.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/layout/GameCalendarLabels/GameCalendarLabels.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/layout/GameCalendarLabels/GameCalendarLabels.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6963,6 +7093,17 @@
   "src/containers/campaign/CampaignSetupContainer/CampaignSetupContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8688,6 +8829,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/commander-rank-display.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/compare-army-upgrade-quotes.mjs": {
     "control": "vitest",
     "evidence": ".github/workflows/pages.yml:198 (explicit path); classification evidence, execution proof separate",
@@ -8803,6 +8949,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/creature-experience-progress.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/creature-portrait-events.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -8855,6 +9006,16 @@
   },
   "tests/quality/creature-rank-preview.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/creature-rank-tab-selection.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/creature-stack-count.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },
@@ -11279,6 +11440,11 @@
   },
   "tests/quality/touch-interactions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/town-building-effect-family.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },

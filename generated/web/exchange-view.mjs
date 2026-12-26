@@ -1,5 +1,8 @@
 import { closestTarget } from './closest-target.mjs'
-import { openCreatureAdviceDialog } from './creature-advice-dialog.mjs'
+import {
+  openCreatureAdviceDialog,
+  removeAdviceDialog,
+} from './creature-advice-dialog.mjs'
 import {
   canDismissTroop,
   canSplit,
@@ -116,8 +119,10 @@ export function paintFaces(panel, { heroes }, source) {
 function createAdvice(panel, screen) {
   let adviceDialog = null
   function dispose() {
-    adviceDialog?.remove()
-    adviceDialog = null
+    if (adviceDialog) {
+      removeAdviceDialog(adviceDialog)
+      adviceDialog = null
+    }
   }
   return {
     dispose,
@@ -133,9 +138,7 @@ function createAdvice(panel, screen) {
             'Sélectionner cet échange',
             'Select this swap',
           ),
-          onSelect() {
-            if (adviceDialog === dialog) select()
-          },
+          onSelect: select,
         },
       })
       adviceDialog = dialog

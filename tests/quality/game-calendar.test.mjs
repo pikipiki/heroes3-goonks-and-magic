@@ -10,10 +10,18 @@ vi.mock('../../web/ui/material-components.mjs', () => ({
   createUIElement(tagName) {
     return createMockElement(tagName)
   },
-  renderMarkup(target, markup) {
-    target.innerHTML = markup
-    target.labelNode = createMockElement('span')
-    target.daysNode = createMockElement('strong')
+}))
+
+vi.mock('../../web/ui/mui-runtime.mjs', () => ({
+  disposeMaterialRoot() {},
+  showGameCalendarLabels(target, { compactDate }) {
+    const datePart = createMockElement('span')
+    const cuePart = createMockElement('span')
+
+    datePart.textContent = compactDate
+    cuePart.className = 'calendar-recruit-cue'
+    target.children.splice(0, target.children.length)
+    target.append(datePart, cuePart)
   },
 }))
 
@@ -59,10 +67,6 @@ function createMockElement(tagName) {
     },
     querySelector(selector) {
       if (selector === '.mobile-top') return element.topBar || null
-
-      if (selector === '[data-recruit-label]') return element.labelNode || null
-
-      if (selector === '[data-recruit-days]') return element.daysNode || null
 
       return null
     },

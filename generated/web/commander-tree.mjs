@@ -1,3 +1,4 @@
+import { commanderRankDisplay } from './commander-rank-display.mjs'
 import { plainGameText } from './game-text.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
@@ -36,7 +37,7 @@ export function commanderAbilityState(ability, tree) {
   return ready ? 'ready' : 'locked'
 }
 function rankMarkup(skill, max) {
-  const value = Math.min(skill?.rank ?? 0, max)
+  const value = commanderRankDisplay(skill?.rank, max)
   const name = (skill && skillName(skill.id)) || ''
   return ratingMarkup({ value, max, label: `${name} : ${value}/${max}` })
 }
