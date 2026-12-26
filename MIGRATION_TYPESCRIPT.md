@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Préparation Bâtiments et Commandant pendant la qualification Armée. Le modèle DeepSeek reprend les règles précises des refus, et la vague suivante vise l’équipement des troupes sans PR ouverte.
+
 P06. Armée #133 à #136 est en ligne et Safari iPhone passe sur GitHub. Les PR 137 à 139 et 141 sont en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51998216505) après le rejeu de l’embuscade native.
 
 P06. Safari iPhone valide le premier sous-lot Armée sur Pages. Le deuxième sous-lot passe à la qualification complète.

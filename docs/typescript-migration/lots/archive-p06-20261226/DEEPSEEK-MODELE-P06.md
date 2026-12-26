@@ -1,0 +1,25 @@
+# Modèle de demande DeepSeek pour P06
+
+## Règles à joindre aux prochaines demandes
+
+1. Retourne un seul objet JSON complet avec `files`. Fournis exactement les quatre fichiers déclarés et garde fixtures, tests et stories courts. Ne répète ni le contexte ni une explication après le JSON.
+2. Dans chaque test et dans chaque `play`, groupe les constantes, laisse une ligne vide, groupe les actions dont `render` et les interactions, laisse une ligne vide, puis groupe les `expect`. Si une autre action suit les assertions, place une ligne vide avant cette action et une autre avant les assertions qui la suivent. Applique la règle au niveau du fichier aussi. Laisse une ligne vide entre le groupe des imports et la première constante ou le premier `it`, puis entre une constante globale et un `it`. Contrôle les tests très courts et les actions `rerender`.
+3. Écris une ligne vide après chaque bloc `if` ou `for`, et avant chaque `return` qui suit une instruction. Garde explicite chaque état de présentation requis au contrat.
+4. Écris les tests pour chaque branche réelle du composant. Pour un contrôle React conditionnel, couvre les deux issues de chaque condition indépendante, les états absents ou vides et les bornes, au moyen d’assertions observables. Le contrôle doit atteindre 100 % aux quatre mesures. Préfère une assertion par comportement et réunis les fixtures seulement si elles restent lisibles.
+5. Pour une branche dont les données sont internes et dont le deuxième cas serait impossible en pratique, clarifie le contrat et simplifie l’expression. N’ajoute ni valeur hors contrat ni branche uniquement pour satisfaire le compteur.
+
+6. Pour un paragraphe MUI, écris `<Typography component="p" variant="body2">`. La prop `paragraph` n’existe plus dans les types MUI du dépôt.
+
+## Refus et règle ajoutée
+
+| Module | Résultat du contrôle | Règle reprise |
+| --- | --- | --- |
+| Curseur de rang des créatures | Couverture de branches incomplète après les corrections | 4 et 5 |
+| Texte d’aperçu du rang | Espacement dans les tests | 2 et 3 |
+| Illustration du bâtiment | Espacement dans les tests | 2 et 3 |
+| Bouton de construction, premier essai | `goonk/blankLines` dans le test | 2 |
+| Icône du commandant, premier essai | `goonk/blankLines` dans le test | 2 |
+| Statistiques de l’équipement, premier essai | `goonk/blankLines` et prop `paragraph` refusée par TypeScript | 2 et 6 |
+| Réponses tronquées des premières vagues | Sortie JSON incomplète | 1 |
+
+Le pilote ajoute le diagnostic exact à une correction. Le modèle garde uniquement la règle que les demandes suivantes peuvent appliquer. Les parcours communiqués à DeepSeek viennent des écrans dont aucune PR ne prépare déjà la même migration. Vérifier la liste de PR avant de constituer chaque vague. Le script contrôle le format, le lint, les types, les tests et la couverture. Intégrer seulement les réussites relues.
