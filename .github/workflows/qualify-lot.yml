@@ -336,9 +336,126 @@ jobs:
           pnpm --dir tests/quality run lint
           pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
           pnpm --dir tests/quality run check:dom
+  browser-plan:
+    name: Decide whether browser evidence can be reused
+    needs: suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    outputs:
+      reuse: ${{ steps.bind.outputs.reuse }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - name: Authenticate unchanged browser inputs
+        id: donor
+        run: |
+          if bash -euo pipefail <<'VERIFY'
+          proof="$RUNNER_TEMP/browser-donor"
+          mkdir "$proof"
+          workflow=.github/workflows/pages.yml
+          run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" "$workflow")"
+          donor="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' "$workflow")"
+          deployed="$(gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
+          test -n "$run" && test -n "$donor" && test -n "$deployed"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$proof/run.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" > "$proof/jobs.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$proof/artifacts.json"
+          git fetch origin --no-tags --depth=1 "$donor" "$deployed"
+          gh api "repos/$GITHUB_REPOSITORY/compare/$deployed...$GITHUB_SHA" |
+            jq -e 'all(.commits[].commit.message; test("(?im)^visual-change:") | not)'
+          node --input-type=module - "$proof" "$run" "$donor" "$deployed" <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          import {readFileSync, writeFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {changeRefusals, findArtifact, runRefusals} from './tests/quality/qualification/reuse-rules.mjs'
+          const [folder, number, sha, deployed] = process.argv.slice(2)
+          const git = (...args) => execFileSync('git', args, {encoding: 'utf8'})
+          const read = (file) => JSON.parse(readFileSync(join(folder, file), 'utf8'))
+          const pin = {run: Number(number), sha}
+          const jobs = read('jobs.json').flatMap(({jobs}) => jobs)
+          const artifacts = read('artifacts.json').flatMap(({artifacts}) => artifacts)
+          assert.deepEqual(runRefusals({run: read('run.json'), jobs, pin, repository: process.env.GITHUB_REPOSITORY}), [])
+          const path = '.github/workflows/pages.yml'
+          for (const candidate of ['HEAD', deployed]) {
+            const changed = git('diff', '--name-only', '-z', sha, candidate).split('\0').filter(Boolean)
+            const relevant = changed.filter((file) => !/^docs\/.*\.md$|^tests\/[^/]+\.test\.mjs$/u.test(file))
+            assert.deepEqual(changeRefusals(relevant, {qualified: git('show', `${sha}:${path}`), published: git('show', `${candidate}:${path}`)}), [])
+          }
+          writeFileSync(join(folder, 'artifact.json'), JSON.stringify(findArtifact(artifacts, 'browser-inputs', pin)))
+          JS
+          artifact="$(jq -er .id "$proof/artifact.json")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$proof/inputs.zip"
+          printf '%s  %s\n' "$(jq -er .digest "$proof/artifact.json")" "$proof/inputs.zip" | sha256sum --check
+          unzip -p "$proof/inputs.zip" browser-inputs.json > "$proof/inputs.json"
+          runner="${ImageOS:-}:${ImageVersion:-}"
+          test -n "${ImageOS:-}" && test -n "${ImageVersion:-}"
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          jq -e --arg sha "$donor" --argjson run "$run" --arg image "$runner" \
+            --arg archive "$(git rev-parse "HEAD:$archive")" --arg data "$(git rev-parse 'HEAD:game-data')" \
+            '.sha == $sha and .run == $run and .runner == $image and .archive == $archive and .data == $data and .unchanged and (.fingerprint | test("^[0-9a-f]{64}$"))' "$proof/inputs.json"
+          jq -n --arg ref "$deployed" --arg candidate "$GITHUB_SHA" --slurpfile donor "$proof/inputs.json" \
+            '{candidate: $candidate, reference: $ref, donor: $donor[0]}' > "$proof/reuse.json"
+          VERIFY
+          then
+            echo 'eligible=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Inputs or donor proof could not be verified. Running the browser checks.'
+          fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.donor.outputs.eligible == 'true'
+        continue-on-error: true
+        with:
+          node-version: '22'
+      - name: Build and verify the candidate package
+        id: candidate
+        if: steps.donor.outputs.eligible == 'true'
+        continue-on-error: true
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          bash tests/quality/stage-package.sh
+      - id: bind
+        env:
+          BUILT: ${{ steps.candidate.outcome }}
+        run: |
+          proof="$RUNNER_TEMP/browser-donor"
+          fingerprint="$RUNNER_TEMP/packaged-fingerprint.txt"
+          if [ "$BUILT" = success ] && test -s "$fingerprint" && test -s "$proof/inputs.json" &&
+            expected="$(jq -er '.fingerprint | select(test("^[0-9a-f]{64}$"))' "$proof/inputs.json")" &&
+            [ "$(cat "$fingerprint")" = "$expected" ] &&
+            [ "$(node -p 'process.versions.node')" = "$(jq -er .node "$proof/inputs.json")" ]; then
+            echo 'reuse=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'reuse=false' >> "$GITHUB_OUTPUT"
+            echo 'Browser evidence will be generated for this revision.'
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.bind.outputs.reuse == 'true'
+        with:
+          name: identical-browser-inputs
+          path: ${{ runner.temp }}/browser-donor/reuse.json
+          if-no-files-found: error
   packages:
     name: Share the browser packages
-    needs: suites
+    needs: [suites, browser-plan]
+    if: needs.browser-plan.outputs.reuse != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     outputs:
@@ -387,8 +504,8 @@ jobs:
           if-no-files-found: error
   compare:
     name: Compare ${{ matrix.parts }}
-    needs: [packages, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -491,8 +608,8 @@ jobs:
           if-no-files-found: ignore
   packaged:
     name: Check the packaged game, part ${{ matrix.part }}, group ${{ matrix.slice }}
-    needs: [packages, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -626,8 +743,8 @@ jobs:
           if-no-files-found: ignore
   engine:
     name: Play the real engine, ${{ matrix.part }}
-    needs: [packages, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -715,7 +832,8 @@ jobs:
           if-no-files-found: ignore
   hosted-server:
     name: Build the native match server
-    needs: suites
+    needs: [suites, browser-plan]
+    if: needs.browser-plan.outputs.reuse != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -747,8 +865,8 @@ jobs:
           if-no-files-found: error
   hosted-engine:
     name: Play the real engine, ${{ matrix.part }}
-    needs: [packages, hosted-server, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.hosted-server.result == 'success' }}
+    needs: [packages, hosted-server, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' && needs.hosted-server.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -758,8 +876,8 @@ jobs:
     steps: *engine-steps
   journeys:
     name: Play the publication journeys, ${{ matrix.part }}
-    needs: [packages, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -858,8 +976,9 @@ jobs:
           if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: [compare, packaged, engine, hosted-engine, journeys, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    needs:
+      [compare, packaged, engine, hosted-engine, journeys, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -872,16 +991,30 @@ jobs:
             web
             mod/tum-era/content/translation
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.browser-plan.outputs.reuse == 'true'
+        with:
+          name: identical-browser-inputs
+          path: ${{ runner.temp }}/reused-browser
+      - name: Verify the recorded browser evidence reuse
+        if: needs.browser-plan.outputs.reuse == 'true'
+        run: |
+          jq -e --arg sha "$GITHUB_SHA" '.candidate == $sha and .donor.unchanged == true' \
+            "$RUNNER_TEMP/reused-browser/reuse.json"
+          echo 'Browser checks reused from the authenticated identical package.'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.browser-plan.outputs.reuse != 'true'
         with:
           pattern: compared-*
           path: ${{ runner.temp }}/compared
           merge-multiple: true
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.browser-plan.outputs.reuse != 'true'
         with:
           pattern: checked-*
           path: ${{ runner.temp }}/checked
           merge-multiple: true
       - name: Join the parts and look for a missing or repeated screen
+        if: needs.browser-plan.outputs.reuse != 'true'
         run: |
           node --input-type=module - "$RUNNER_TEMP/compared" <<'JS'
           import assert from 'node:assert/strict'
@@ -920,8 +1053,21 @@ jobs:
           const journeys = proofs.filter(({name}) => name.startsWith('journeys-'))
           assert.ok(journeys.every(({revision}) => revision === context.sha))
           assert.deepEqual(journeys.flatMap(({checks}) => checks).sort(), list('quality-journeys.sh').map((name) => `journey-${name}`).sort())
+          const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).trim()
+          const archive = /^const archive='(outputs\/[^']+)',marker=/m.exec(git('show', 'HEAD:scripts/prepare-web.mjs'))?.[1]
+          assert.ok(archive)
+          const runner = `${process.env.ImageOS ?? ''}:${process.env.ImageVersion ?? ''}`
+          const evidence = [...records, ...proofs.filter(({fingerprint}) => fingerprint)]
+          const node = process.versions.node
+          const unchanged = Boolean(process.env.ImageOS && process.env.ImageVersion) &&
+            evidence.every((proof) => proof.runner === runner && proof.node === node) &&
+            records.every(({compared, differences, declared}) => compared && differences === 0 && declared.length === 0)
+          const inputs = {sha: context.sha, reference: context.reference, run: Number(process.env.GITHUB_RUN_ID), runner, node, unchanged,
+            archive: git('rev-parse', `HEAD:${archive}`), data: git('rev-parse', 'HEAD:game-data'), fingerprint: original.fingerprint}
+          writeFileSync(join(process.env.RUNNER_TEMP, 'browser-inputs.json'), JSON.stringify(inputs) + '\n')
           JS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: needs.browser-plan.outputs.reuse != 'true'
         with:
           name: qualified-results
           path: |
@@ -929,9 +1075,15 @@ jobs:
             ${{ runner.temp }}/checked/*.json
           retention-days: 30
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: needs.browser-plan.outputs.reuse != 'true'
+        with:
+          name: browser-inputs
+          path: ${{ runner.temp }}/browser-inputs.json
+          if-no-files-found: error
   source127:
-    needs: [packages, suites]
-    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    needs: [packages, suites, browser-plan]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:

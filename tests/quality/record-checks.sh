@@ -9,13 +9,15 @@ if [ -f "$boot" ]; then differences="$(jq '[.[] | select(.changedPixels > 0)] | 
 mkdir -p "$folder"
 jq -n --rawfile cases "${CLASSIC_CASE_FILE:-/dev/null}" --rawfile passed "$RUNNER_TEMP/passed-checks.txt" --arg name "$name" --arg revision "$GITHUB_SHA" \
   --arg reference "${VISUAL_REFERENCE_SHA:-}" --arg declared "${GOONK_VISUAL_CHANGES:-}" \
-  --arg fingerprint "$fingerprint" --argjson differences "$differences" '
+  --arg fingerprint "$fingerprint" --arg runner "${ImageOS:-}:${ImageVersion:-}" --arg node "$(node -p 'process.versions.node')" --argjson differences "$differences" '
   {
     name: $name,
     revision: $revision,
     reference: $reference,
     declared: ($declared | split(" ") | map(select(. != ""))),
     fingerprint: $fingerprint,
+    runner: $runner,
+    node: $node,
     temporaryBootDifferences: $differences,
     checks: ($passed | split("\n") | map(select(. != "")))
   } + (if $cases == "" then {} else {cases: ($cases | split("\n") | map(select(. != "")))} end)' | tee "$folder/$name.json"

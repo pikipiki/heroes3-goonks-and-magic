@@ -10173,6 +10173,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/qualification-browser-proof.test.mts": {
+    "evidence": "tests/quality/qualification-browser-proof.test.mts",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/qualification-fixtures.mjs": {
     "evidence": "tests/quality/qualification-rules.test.mjs:3 (import); test fixture",
     "owner": "quality",

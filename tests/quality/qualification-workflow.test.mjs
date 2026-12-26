@@ -36,7 +36,7 @@ const steps = pages.split(/^ {6}- /mu)
 const stepWith = (text) => steps.filter((step) => step.includes(text))
 
 it('holds long qualification jobs until suites passes', () => {
-  for (const job of ['coverage-plan', 'packages', 'hosted-server']) {
+  for (const job of ['coverage-plan', 'browser-plan']) {
     expect(workflowJob(qualification, job)).toMatch(/^ {4}needs: suites$/mu)
   }
 
@@ -50,9 +50,11 @@ it('holds long qualification jobs until suites passes', () => {
   ]) {
     const definition = workflowJob(qualification, job)
 
-    expect(definition).toMatch(/^ {4}needs: \[[^\n]+, suites\]$/mu)
+    expect(definition).toMatch(
+      /^ {4}needs:\s*\[[^\n]+, suites, browser-plan\]$/mu,
+    )
     expect(definition).toContain(
-      "if: ${{ !cancelled() && needs.suites.result == 'success' }}",
+      "!cancelled() && needs.suites.result == 'success'",
     )
   }
 })
