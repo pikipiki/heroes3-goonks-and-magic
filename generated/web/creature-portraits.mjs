@@ -17,6 +17,23 @@ export function creaturePortraitLabel(unit) {
     unit.name || readMessage('creaturePortrait.fallback', getLanguage())
   return String(name).replace(/[&<>"']/g, '')
 }
+export function describeCreaturePortrait(unit, source) {
+  const creatureId = String(Number(unit.id))
+  const creatureKey = creaturePortraitKey(unit)
+  const label = creaturePortraitLabel(unit)
+  const canvas = {
+    kind: 'canvas',
+    creatureId,
+    creatureKey,
+    label,
+  }
+  if (!source) {
+    return canvas
+  }
+  const fallback = { ...canvas, creatureKey: '' }
+  const altText = unit.name ?? ''
+  return { kind: 'image', source, alt: altText, fallback }
+}
 export function creaturePortrait(unit) {
   const creatureId = Number(unit.id)
   const portraitName = creaturePortraitLabel(unit)

@@ -6,7 +6,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Créatures et calendrier passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) sur `1551854a`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Les PR Bâtiments 160 à 162 reprennent après correction du lint complet. Les 14 modules ciblés restent à 100 % aux quatre mesures.
+
+P06. Les PR 128, 158 et 159 sont en ligne à `ca8eabba5`. Safari passe sur l’iPhone 17 simulé. Le contrôle Safari GitHub reste en cours.
+
+P06. Les PR 128, 158 et 159 sont [en ligne sur GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52007230376) à `ca8eabba5`. Safari est en cours.
 
 P06. Les reprises et projections sont en sécurité sur GitHub. La qualification Créatures 52004625576 attend les runners.
 
