@@ -643,7 +643,10 @@ jobs:
             checks: town army transfer on chromium
           - part: '1'
             slice: '2'
-            checks: battle target selection on chromium|Adibou animation and recruitment on chromium
+            checks: battle target selection on chromium
+          - part: '1'
+            slice: '13'
+            checks: Adibou animation and recruitment on chromium
           - part: '1'
             slice: '3'
             checks: army upgrades on chromium
@@ -916,7 +919,9 @@ jobs:
           - part: browser-2
             journeys: bounded-concealment cave-builder header-titles map-rail
           - part: browser-3
-            journeys: creature-sheets stat-cards
+            journeys: creature-sheets
+          - part: browser-6
+            journeys: stat-cards
           - part: browser-4
             journeys: recruitment-sheets tight-phones
           - part: browser-5
