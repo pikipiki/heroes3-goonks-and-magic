@@ -289,6 +289,12 @@ Les branches des [PR 160](https://github.com/pikipiki/heroes3-goonks-and-magic/p
 
 Dernière mesure avant ce point de contrôle, 425 674 jetons d’entrée sur 475 000. [Créatures 52004625576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) est en file. La session 3159 suit déjà le contrôle. Le nouveau rejeu natif Armée avec `packaged-checks.sh` s’arrête aussi avant le menu du jeu, dans le dossier indiqué par `/private/tmp/goonk-p06-army-native-package.current`. Les six captures Équipement ciblées et le rapprochement du registre restent verts. La dernière version publiée demeure `00e662a67`.
 
-## Publication Créatures et calendrier
+## Créatures et calendrier en ligne à 22 h 14 CET
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) passe sur `1551854ad4d7ea001f00e4df2f5f94d5504ac8d5`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+La [qualification 52004625576](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52004625576) passe ses 104 tâches avec 852 modules à 100 % aux quatre mesures. Les neuf tâches de [GitHub Pages 52007230376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52007230376) passent sur `ca8eabba58053d3c284ef0203b3af056a9955d27`. Les PR 128, 158 et 159 sont closes. Cinq modules de présentation ont été intégrés depuis les réponses acceptées de DeepSeek. [Safari GitHub 52009525893](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) reste suivi par la commande 76185. Le simulateur local exact utilise la commande 12488 et le rapport indiqué dans `/private/tmp/goonk-p06-creatures-iphone-local.current`. Les fichiers de la branche locale initiale sont conservés. Bâtiments `e325c0647` attend Safari avant sa qualification.
+
+## Créatures vérifié sur l’iPhone local à 22 h 19 CET
+
+La révision Pages `ca8eabba58053d3c284ef0203b3af056a9955d27` passe sur iPhone 17 simulé sous iOS 27.3. Le menu s’ouvre au premier appui en portrait et en paysage. Deux appuis ont été nécessaires pour démarrer la nouvelle aventure sur le cache froid. Le lanceur confirme la révision Pages avant et après. Le rapport est dans le dossier indiqué par `/private/tmp/goonk-p06-creatures-iphone-local.current`. [Safari GitHub 52009525893](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) reste actif et son suivi est déjà lancé. Dernière mesure de contexte 446 373 sur 475 000. Le prochain lot à qualifier est Bâtiments 160 à 162, projection `e325c0647`. Aucune autre qualification complète active.
+
+Les PR 160, 161 et 162 sont compilées dans la projection Bâtiments `e325c06473a725ccc6e475cb8a5a7344264c1829` et reprises sur Pages `ca8eabba58053d3c284ef0203b3af056a9955d27`. Les 63 essais et les 14 modules ciblés sont documentés.
