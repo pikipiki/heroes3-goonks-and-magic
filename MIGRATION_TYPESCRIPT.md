@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rejoindre avec un code est en ligne sur `6b3ab462a`. Pages est vert. Safari iPhone est en cours, puis vient la qualification complète du premier sous-lot Armée.
+
 P06. Rejoindre réussit ses 104 tâches sur les 840 modules attendus. La publication `6b3ab462a` est poussée. Pages et Safari sont en vérification avant la qualification du premier sous-lot Armée.
 
 P06. Les trois contrôles ciblés Armée sont verts. Rejoindre rejoue son combat WebKit et le rapprochement sur le même commit. Le registre DeepSeek garde les plafonds de 1 000 envois et 10 USD.
