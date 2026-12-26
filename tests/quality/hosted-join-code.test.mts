@@ -1,6 +1,9 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import { createHostedJoinSchema } from '../../src/browser/hosted-join-schema.mts'
 import { readHostedJoinCode } from '../../src/browser/hosted-join-code.mts'
 import type { HostedJoinCodeOptions } from '../../src/browser/hosted-join-code.types.mts'
+
+vi.mock('../../src/browser/engine/schema.mts', () => import('zod/mini'))
 
 const INVITATIONS: HostedJoinCodeOptions = {
   kind: 'invite',
@@ -49,5 +52,35 @@ it('preserves the case and separators of a historical personal code', () => {
   expect(readHostedJoinCode(rawCode, PERSONAL_CODES)).toEqual({
     kind: 'personal',
     token,
+  })
+})
+
+it('accepts spaced input without changing the value sent to the join controller', () => {
+  const schema = createHostedJoinSchema(() => INVITATIONS)
+  const code = ' a b c D '
+
+  expect(schema['~standard'].validate({ code })).toEqual({ value: { code } })
+})
+
+it('validates against the selected code type and pool at submission time', () => {
+  let options = INVITATIONS
+  const schema = createHostedJoinSchema(() => options)
+  const code = 'ABCD'
+
+  expect(schema['~standard'].validate({ code })).toEqual({ value: { code } })
+
+  options = PERSONAL_CODES
+
+  expect(schema['~standard'].validate({ code })).toMatchObject({
+    issues: [{ message: 'hostedJoin.invalidPersonalCode', path: ['code'] }],
+  })
+
+  options = WITHOUT_POOL
+
+  expect(schema['~standard'].validate({ code })).toMatchObject({
+    issues: [{ message: 'hostedJoin.invalidInvitation', path: ['code'] }],
+  })
+  expect(schema['~standard'].validate({ code: '#a1B2c3' })).toMatchObject({
+    issues: [{ message: 'hostedJoin.matchNumber', path: ['code'] }],
   })
 })

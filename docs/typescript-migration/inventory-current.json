@@ -1984,6 +1984,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hosted-join-schema.mjs": {
+    "evidence": "src/browser/hosted-join-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hosted-join-trial.mjs": {
     "evidence": "src/browser/hosted-join-trial.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4319,6 +4324,12 @@
   "src/browser/hosted-join-field.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-join-schema.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-join-code.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

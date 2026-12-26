@@ -1,6 +1,7 @@
 import { normalizeSeatCode } from './hosted-seats.mjs'
 const INVITATION_LENGTH = 4
 const INVITATION_PATTERN = /^[A-Z]{4}$/u
+const MATCH_NUMBER_PATTERN = /^#?[a-f0-9]{6}$/iu
 export function hostedInvitationCode(value, { kind, poolAvailable }) {
   if (kind !== 'invite' || !poolAvailable) {
     return ''
@@ -21,4 +22,12 @@ export function readHostedJoinCode(value, options) {
     return null
   }
   return { kind: 'invite', code }
+}
+export function hostedJoinCodeHintKey(value, kind) {
+  if (MATCH_NUMBER_PATTERN.test(value.trim())) {
+    return 'hostedJoin.matchNumber'
+  }
+  return kind === 'personal'
+    ? 'hostedJoin.invalidPersonalCode'
+    : 'hostedJoin.invalidInvitation'
 }
