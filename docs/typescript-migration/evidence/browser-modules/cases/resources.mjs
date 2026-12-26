@@ -1,4 +1,4 @@
-import { localeSession } from '../../../../../web/locale-state.mjs'
+import { localeSession } from '../../../../../generated/web/locale-state.mjs'
 import { createRandom, inEachLanguage, oddValues } from '../inputs.mjs'
 import { openPage } from '../page-fixture.mjs'
 

@@ -6,7 +6,7 @@ import {
   series,
   speak,
 } from '../dom-inputs.mjs'
-import { localeSession } from '../../../../../web/locale-state.mjs'
+import { localeSession } from '../../../../../generated/web/locale-state.mjs'
 import { createRandom } from '../inputs.mjs'
 import { settleScreen } from '../screen-play.mjs'
 import { createClock } from '../virtual-clock.mjs'
