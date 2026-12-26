@@ -104,10 +104,22 @@ Avant chaque réunion :
 1. **Découper.** Viser 500 lignes de code par pull request, hors tests. L’ordre habituel est : composants, logique, écran, puis passage à React. Chaque branche part de la précédente.
 2. **Nommer.** Le titre commence par `[critique]` ou `[non critique]`. La description dit ce qui change, par quel fichier commencer et ce qui est prouvé.
 3. **Vérifier l’affichage.** Ouvrir l’onglet des fichiers sur GitHub. Seuls les fichiers supprimés ou produits par un outil peuvent être repliés.
-4. **Contrôler une seule fois.** Pousser la dernière branche de la pile sur `qualify/<nom>`. Ce contrôle vaut pour toutes les pull requests qu’elle contient.
+4. **Contrôler une seule fois.** Pousser la dernière branche de la pile sur `qualify/<nom>`. Ce contrôle vaut pour toutes les pull requests qu’elle contient. Respecter [l’ordre des contrôles](#garder-la-file-des-contrôles-courte).
 5. **Fusionner ensemble.** Après un contrôle vert, donner `main` comme base à chaque pull request, puis pousser la dernière branche sur `main`. GitHub les marque toutes comme fusionnées.
 6. **Limiter l’écart.** Le commit publié ne diffère du commit contrôlé que par le suivi, la fiche et les numéros de preuve de `pages.yml`.
 7. **Attendre la publication précédente.** Les comparaisons d’images prennent pour référence la dernière version en ligne.
+
+### Garder la file des contrôles courte
+
+Le 26 décembre 2026 à 2 h 46, treize contrôles complets se partageaient les machines de GitHub. Onze avaient déjà au moins un échec. Un contrôle complet occupe environ 40 tâches et 6 heures à 7 h 30 de calcul. Seul, il a fini en 1 h 06 ([exemple](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51815494006/attempts/2)). Avec d’autres, il a pris plus de trois heures ([exemple](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51837304570)).
+
+1. **Contrôles rapides d’abord.** Avant de pousser une branche `qualify/`, passer les types, le lint, les références qui ne peuvent que baisser et les tests du lot. Si un contrôle rapide échoue, ne pas lancer le contrôle complet.
+2. **Grouper.** Empiler trois à six pull requests prêtes, puis pousser seulement la dernière branche sur `qualify/<nom>`. Chaque pull request garde sa taille de 500 lignes, sa description et ses commits. Isoler dans son propre groupe un lot du moteur, des sauvegardes ou du réseau.
+3. **Un seul contrôle complet à la fois.** Pendant qu’il tourne, écrire et relire les lots suivants sans pousser d’autre branche `qualify/`.
+4. **Arrêter ce qui ne peut plus réussir.** Si un échec vient du code, relever tous les diagnostics utiles, annuler ce contrôle et corriger. Si l’échec vient de l’infrastructure, relancer seulement les tâches échouées. N’annuler que ses propres contrôles.
+5. **Isoler un lot fautif.** Retirer du groupe la pull request en cause et contrôler les autres. Elle rejoint le groupe suivant après correction.
+
+La règle de non-régression ne change pas : rien n’est fusionné sans un contrôle complet vert sur le code exact du groupe.
 
 ## Essayer le jeu sur un iPhone simulé
 
