@@ -158,6 +158,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
    - Les règles de saisie sont un schéma Zod, relié par `@hookform/resolvers`. Mesurer le poids servi au premier formulaire et vérifier que le schéma commun `engine/schema.mts` convient.
    - Une recherche, une quantité seule ou un choix envoyé tout de suite au moteur restent de simples champs MUI.
    - État : bibliothèque non installée. Commencer par les écrans de partie en ligne, encore en HTML, puis reprendre `LoanForm` et `OnlineLoginContainer`.
+7. **Un rendu 3D facultatif, après P06.** Il lit l’état par la porte du moteur et envoie les mêmes ordres nommés que la 2D. Il ne touche ni aux règles ni aux sauvegardes. L’interface reste en React et MUI. Pour le préparer, garder dans P06 les données et les ordres hors des composants, et ne pas lier un écran à son dessin sur canvas. Voir l’[architecture du rendu 3D](docs/typescript-migration/relief-3d.md).
 
 ## Ordre des phases
 
@@ -176,7 +177,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
-| R00 et suivants | Ajouter un rendu 3D facultatif, éteint par défaut et réglable dans la configuration du jeu. Il garde toutes les fonctions de l’interface | P06 terminée | À faire. Décision de Franky du 25 décembre : ne rien commencer avant la fin de P06, puis travailler sur une branche séparée |
+| R00 à R11 | Ajouter un [rendu 3D facultatif](docs/typescript-migration/relief-3d.md), éteint par défaut et réglable dans la configuration du jeu. Il garde toutes les fonctions de l’interface | P06 terminée | À faire. Décision de Franky du 25 décembre : ne rien commencer avant la fin de P06, puis travailler sur une branche séparée |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
 
