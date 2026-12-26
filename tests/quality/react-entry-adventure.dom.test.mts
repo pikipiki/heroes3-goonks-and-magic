@@ -6,6 +6,7 @@ import {
   showBuilderLauncher,
   showCampaignSetup,
   showCaveBuilderShell,
+  showCreatureAdviceContent,
   showMithril,
   showOnlineLogin,
   showProgression,
@@ -26,6 +27,16 @@ beforeEach(() => {
 
 afterEach(() => {
   disposeMaterialRoot(menu, false)
+})
+
+it('mounts the creature advice content through the shared runtime', () => {
+  showCreatureAdviceContent(menu, {
+    unit: { name: 'Angel', count: 4 },
+    advice: { verdict: 'recommended', headline: 'Stronger' },
+    language: 'en',
+  })
+
+  expect(screen.getByRole('heading', { name: 'Angel × 4' })).toBeTruthy()
 })
 
 it('shows the preparation of a campaign', () => {
