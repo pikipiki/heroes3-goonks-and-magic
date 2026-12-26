@@ -424,7 +424,8 @@ jobs:
           - battle-camera
           - hero-exchange-split
           - commander-level
-          - market
+          - market:1/2
+          - market:2/2
           - mithril-prices
           - battle-inspection
           - hosted-library
