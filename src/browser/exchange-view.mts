@@ -16,6 +16,7 @@ import { translate } from './exchange-slot-markup.mjs'
 import type { PortraitArea } from './hero-sheet-data.mjs'
 import { required } from './required-value.mjs'
 import {
+  clearRenderedNodes,
   createPopupMenu,
   createUIElement,
   renderMarkup,
@@ -256,7 +257,7 @@ export function createExchangeView({
     unmount() {
       advice.dispose()
       disposeActions()
-      if (panel.firstChild) renderMarkup(panel, '')
+      if (panel.firstChild) clearRenderedNodes(panel)
 
       panel.remove()
     },

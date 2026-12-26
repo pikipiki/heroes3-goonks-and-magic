@@ -6,7 +6,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les PR 163 à 165 ont corrigé leur groupe accessible et les quatre mesures incomplètes. Les deux tests Storybook ciblés et les 3 923 tests de la suite locale passent. Les quatre modules sont à 100 % aux quatre mesures.
+P06. Les nettoyages Campagne et Échange retirent deux écritures HTML. Les 189 tests ciblés passent et les trois modules contrôlés sont à 100 % aux quatre mesures. Cette préparation reste à qualifier dans un prochain lot.
+
+P06. Les PR 163 à 165 restent suivies sur 52018505420. Armée est sauvegardé sur 9ab21f16f. Bâtiments est préparé sur 6f4cdb048 et deux parcours moteur sont rejoués localement. Le brouillon 168 retire trois écritures HTML avec 108 tests et 16 comparaisons locales conformes.
+
+P06. Les PR 163 à 165 restent suivies sur 52018505420 avec 101 tâches réussies et deux comparaisons actives. Bâtiments est sauvegardé sur 6f4cdb048 avec 32 tests de montage et les types validés. Quatre nouveaux modules DeepSeek ont passé les contrôles dès le premier essai pour la suite Recrutement et achat. Pages reste sur Créatures et calendrier.
+
+P06. Point de relais au seuil de contexte. Les PR 163 à 165 restent suivies sur 52018505420. Les correctifs Bâtiments et Armée sont sauvegardés. La version Pages reste Créatures et calendrier.
+
+P06. Les PR 163 à 165 sont de nouveau en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52018505420) sur la version Pages Créatures. Le candidat Bâtiments corrigé et le second lot Armée sont sauvegardés.
+
+P06. Les PR 163 à 165 sont corrigées sur la branche de sauvegarde. Bâtiments passe 224 captures locales sans différence. Pages reste sur Créatures et calendrier.
 
 P06. Les deux premières parties visuelles de Bâtiments passent 112 captures sans écart. Commandant attend la mesure complète de quatre modules après correction de Storybook. Les brouillons 166 et 167 sont ouverts.
 

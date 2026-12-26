@@ -13,6 +13,7 @@ import { exchangeMarkup } from './exchange-sheet-markup.mjs'
 import { translate } from './exchange-slot-markup.mjs'
 import { required } from './required-value.mjs'
 import {
+  clearRenderedNodes,
   createPopupMenu,
   createUIElement,
   renderMarkup,
@@ -176,7 +177,7 @@ export function createExchangeView({ onButton, panel, play, screen }) {
     unmount() {
       advice.dispose()
       disposeActions()
-      if (panel.firstChild) renderMarkup(panel, '')
+      if (panel.firstChild) clearRenderedNodes(panel)
       panel.remove()
     },
     savePosition() {

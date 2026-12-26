@@ -3,7 +3,10 @@ import { createActions } from './campaign-setup-actions.mjs'
 import { readCampaignSetup } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
+import {
+  clearRenderedNodes,
+  useScreenComponents,
+} from './ui/material-components.mjs'
 import { disposeMaterialRoot, showCampaignSetup } from './ui/mui-runtime.mjs'
 const PANEL_LABEL = 'Campaign setup'
 const STAGES = new Map([
@@ -54,7 +57,7 @@ export function createCampaignSetup({ root, command }) {
   function clearNavigation() {
     const navigation = root.querySelector(':scope>.mobile-nav')
     if (panel.isConnected && navigation?.childElementCount) {
-      renderMarkup(navigation, '', { stable: true })
+      clearRenderedNodes(navigation, { stable: true })
     }
   }
   function receive(stage, frame) {
