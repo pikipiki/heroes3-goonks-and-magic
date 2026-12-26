@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import {
   assertInside,
   boxesOverlap,
@@ -72,6 +73,7 @@ async function openedPosition(page, size, words) {
   await launcher.tap()
   const panel = page.getByRole('dialog', { name: words.builder })
   await panel.getByText(words.idle).waitFor()
+  await expect(panel.getByRole('button', { name: words.close })).toBeFocused()
   const intro = await visibleBox(panel.getByText(words.intro), 'intro ' + label)
   const title = await visibleBox(
     panel.getByRole('heading', { name: words.builder }),
@@ -96,8 +98,16 @@ async function checkOpenings(page, bridge, size, words) {
     )
     assert.deepEqual(settled, intro, 'The opened list does not move')
     positions.push(settled.y)
-    await panel.getByRole('button', { name: words.close }).tap()
+    if (count === 0) {
+      await page.keyboard.press('Escape')
+    } else {
+      await panel.getByRole('button', { name: words.close }).tap()
+    }
+
     await panel.waitFor({ state: 'detached' })
+    await expect(
+      page.getByRole('button', { name: words.builder }),
+    ).toBeFocused()
   }
   assert.deepEqual(
     positions,

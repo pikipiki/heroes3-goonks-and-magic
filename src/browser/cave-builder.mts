@@ -86,9 +86,26 @@ function createBuilderMount(root: HTMLElement): {
   return { scene, host }
 }
 
+function offerFromEvent(event: Event): Choice | null {
+  const button = closestTarget<HTMLButtonElement>(
+    event,
+    'button[data-builder-op]',
+  )
+  if (!button || button.disabled) {
+    return null
+  }
+
+  return chosenAction(button)
+}
+
 export function createCaveBuilder({ root, command }: BuilderOptions) {
   const { host, scene } = createBuilderMount(root)
-  const page = createBuilderPage(host, press, openLauncher)
+  const page = createBuilderPage(host, {
+    selectOffer,
+    closePanel,
+    confirmOffer,
+    openLauncher,
+  })
   const answer = createTimer(answerLimit, () => advance({ kind: 'timeout' }))
   let progress: BuilderProgress<Choice> = EMPTY_BUILDER_PROGRESS
   let context: BuilderContext | null = null
@@ -127,27 +144,23 @@ export function createCaveBuilder({ root, command }: BuilderOptions) {
     patch()
   }
 
-  function press(event: Event): void {
-    const button = closestTarget<HTMLButtonElement>(event, 'button')
-
-    if (!button || button.disabled) {
-      return
+  function selectOffer(event: Event): void {
+    const choice = offerFromEvent(event)
+    if (choice && !progress.pending) {
+      advance({ kind: 'choose', choice })
     }
+  }
 
-    if (button.hasAttribute('data-builder-close')) {
-      open = false
-      advance({ kind: 'close' })
-      host.querySelector<HTMLElement>('[data-builder-open]')?.focus()
-    } else if (!progress.pending) {
-      if (button.dataset['builderOp'] !== undefined) {
-        const choice = chosenAction(button)
-        advance({ kind: 'choose', choice })
-      } else if (
-        button.hasAttribute('data-builder-confirm') &&
-        progress.choice
-      ) {
-        confirm(progress.choice)
-      }
+  function closePanel(): void {
+    open = false
+    advance({ kind: 'close' })
+    host.querySelector<HTMLElement>('[data-builder-open]')?.focus()
+  }
+
+  function confirmOffer(): void {
+    const { pending, choice } = progress
+    if (!pending && choice) {
+      confirm(choice)
     }
   }
 

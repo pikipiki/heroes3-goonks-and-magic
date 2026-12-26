@@ -1,39 +1,61 @@
 import { bodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
+import { createStateStore } from './engine/state-store.mjs'
+import { translate } from './i18n.mjs'
 import { required } from './required-value.mjs'
-import {
-  renderMarkup,
-  useScreenComponents,
-  useScreenControls,
-} from './ui/material-components.mjs'
+import { renderMarkup, useScreenControls } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
-import { disposeMaterialRoot, showBuilderLauncher } from './ui/mui-runtime.mjs'
-const panelMarkup =
-  '<header><h2>Bâtisseur</h2><button type="button" data-builder-close aria-label="Fermer">✕</button></header><div class="builder-scroll"></div><footer><p role="status"></p><button type="button" data-builder-confirm disabled>Confirmer</button></footer>'
+import {
+  disposeMaterialRoot,
+  showBuilderLauncher,
+  showCaveBuilderShell,
+  updateScreen,
+} from './ui/mui-runtime.mjs'
+const MODAL_CONTRACT = {
+  name: 'cave-builder',
+  modal: true,
+  close: '[data-builder-close]',
+}
+const INITIAL_SHELL = { status: '', canConfirm: false }
 const elementIn = (panel, selector) =>
   required(panel.querySelector(selector), `builder ${selector}`)
-function mountPanel(host, press) {
+function mountPanel(host, handlers) {
   const panel = document.createElement('section')
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
-  panel.setAttribute('aria-label', 'Bâtisseur')
-  renderMarkup(panel, panelMarkup)
-  const body = elementIn(panel, '.builder-scroll')
-  const status = elementIn(panel, '[role=status]')
-  const confirm = elementIn(panel, '[data-builder-confirm]')
-  host.append(panel)
-  panel.addEventListener('click', press)
-  useScreenComponents(panel)
-  const boundary = required(useModalBoundary(panel), 'builder boundary')
-  return {
-    element: panel,
-    body,
-    status,
-    confirm,
-    remove() {
-      boundary.setOpen(false)
-      panel.remove()
-    },
+  panel.setAttribute('data-ui-screen', MODAL_CONTRACT.name)
+  panel.setAttribute('data-ui-app', 'heroes')
+  const state = createStateStore(INITIAL_SHELL)
+  const { selectOffer, closePanel, confirmOffer } = handlers
+  let mountedBody
+  function attachBody(body) {
+    mountedBody = body
+    body.addEventListener('click', selectOffer)
+    function detachBody() {
+      mountedBody = undefined
+      body.removeEventListener('click', selectOffer)
+    }
+    return detachBody
   }
+  host.append(panel)
+  showCaveBuilderShell(panel, {
+    state,
+    attachBody,
+    translateStatus: translate,
+    onClose: closePanel,
+    onConfirm: confirmOffer,
+  })
+  const body = required(mountedBody, 'builder body')
+  const boundary = required(
+    useModalBoundary(panel, MODAL_CONTRACT),
+    'builder boundary',
+  )
+  function remove() {
+    boundary.setOpen(false)
+    disposeMaterialRoot(body, false)
+    disposeMaterialRoot(panel, false)
+    panel.remove()
+  }
+  return { element: panel, body, state, remove }
 }
 function statusText({ choice, pending, timedOut }, buildings) {
   if (pending) return 'En attente du jeu…'
@@ -54,14 +76,15 @@ export function chosenAction(button) {
     option: Number(option || 0),
   }
 }
-function paintProgress({ body, status, confirm }, progress, data) {
+function paintProgress({ body, state }, progress, data) {
   const { choice, pending } = progress
   for (const button of body.querySelectorAll('[data-builder-op]'))
     button.setAttribute('aria-pressed', String(button === choice?.button))
-  status.textContent = statusText(progress, data.buildings ?? undefined)
-  confirm.disabled = !data.canAct || pending || !choice
+  const status = statusText(progress, data.buildings ?? undefined)
+  const canConfirm = Boolean(data.canAct && !pending && choice)
+  updateScreen(() => state.publish({ status, canConfirm }))
 }
-export function createBuilderPage(host, press, openLauncher) {
+export function createBuilderPage(host, handlers) {
   let panel = null
   let signature = ''
   function close() {
@@ -77,7 +100,7 @@ export function createBuilderPage(host, press, openLauncher) {
     showLauncher() {
       if (host.querySelector('[data-builder-open]')) return
       close()
-      showBuilderLauncher(host, openLauncher)
+      showBuilderLauncher(host, handlers.openLauncher)
     },
     show(context) {
       const { revision } = context
@@ -86,7 +109,7 @@ export function createBuilderPage(host, press, openLauncher) {
       if (panel && !changed) return false
       if (!panel) {
         disposeMaterialRoot(host, false)
-        panel = mountPanel(host, press)
+        panel = mountPanel(host, handlers)
       }
       renderMarkup(panel.body, bodyMarkup(context))
       useScreenControls(panel.body)
