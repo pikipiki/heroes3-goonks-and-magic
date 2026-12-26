@@ -6,6 +6,10 @@ import { mountScenarioFilters } from './scenario-filters.mjs'
 import { showScenarioPreview } from './scenario-preview.mjs'
 import { scenarioTitle } from './scenario-title.mjs'
 import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showHostedMapLoadingNotice,
+} from './ui/mui-runtime.mjs'
 const rowMarkup =
   '<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name" translate="no"></span><small class="lobby-map-meta"></small></span><span class="lobby-choice-check" aria-hidden="true"></span>'
 function createRow(item, selected) {
@@ -28,25 +32,22 @@ function createLoadingNotice(grid, translate) {
   return {
     show() {
       grid.before(slot)
-      renderMarkup(
-        slot,
-        '<p class="hosted-match-loading" data-picker-loading role="status"></p>',
-      )
-      const notice = required(slot.firstElementChild, 'map loading notice')
-      notice.textContent = translate(
+      const message = translate(
         'Loading more maps…',
         'Chargement des autres cartes…',
       )
+      showHostedMapLoadingNotice(slot, { message, loading: true })
       return (complete) => {
         if (complete) {
+          disposeMaterialRoot(slot, false)
           slot.remove()
           return
         }
-        notice.classList.remove('hosted-match-loading')
-        notice.textContent = translate(
+        const failure = translate(
           'Some maps could not be loaded.',
           'Certaines cartes n’ont pas pu être chargées.',
         )
+        showHostedMapLoadingNotice(slot, { message: failure, loading: false })
       }
     },
   }

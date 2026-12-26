@@ -15,15 +15,12 @@
   "src/browser/hero-movement.mts": 1,
   "src/browser/hosted-castle-cards.mts": 3,
   "src/browser/hosted-delete-dialog.mts": 1,
-  "src/browser/hosted-lobby-render.mts": 1,
-  "src/browser/hosted-map-picker.mts": 2,
   "src/browser/hosted-match-form.mts": 2,
   "src/browser/hosted-mode-buttons.mts": 2,
   "src/browser/loading.mts": 2,
   "src/browser/online-lobby-panel.mts": 3,
   "src/browser/online-scenario-list.mts": 1,
   "src/browser/scenario-filter-fields.mts": 1,
-  "src/browser/scenario-filters.mts": 1,
   "src/browser/town-building-panel.mts": 2,
   "src/browser/troop-actions.mts": 1,
   "src/browser/troop-equipment-page.mts": 1,
@@ -34,5 +31,6 @@
   "src/browser/ui/purchase-context.mts": 2,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 7,
-  "web/ui/render.mjs": 1
+  "web/ui/render.mjs": 1,
+  "src/browser/hosted-map-picker.mts": 1
 }

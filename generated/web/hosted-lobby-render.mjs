@@ -5,13 +5,9 @@ import {
   sameAlertSeat,
   seatCode,
 } from './hosted-lobby.mjs'
-import { elementIn } from './hosted-match-form.mjs'
 import { presenceText } from './hosted-presence.mjs'
-import {
-  createUIElement,
-  detachUIPanel,
-  renderMarkup,
-} from './ui/material-components.mjs'
+import { createUIElement, detachUIPanel } from './ui/material-components.mjs'
+import { showHostedSavedSeatLabel } from './ui/mui-runtime.mjs'
 const seatName = ({ translate }, { name }) =>
   name || translate('Hosted game', 'Partie dédiée')
 function createSeatButton(lobby, seat) {
@@ -19,10 +15,10 @@ function createSeatButton(lobby, seat) {
   button.type = 'button'
   button.dataset.savedId = seat.matchId
   button.dataset.nativeClick = ''
-  renderMarkup(button, '<strong></strong><small></small><span></span>')
-  elementIn(button, 'strong').textContent = seatName(lobby, seat)
-  elementIn(button, 'small').textContent = `#${seat.matchId.slice(0, 6)}`
-  elementIn(button, 'span').textContent = presenceText(lobby, seat)
+  const gameName = seatName(lobby, seat)
+  const referenceLabel = `#${seat.matchId.slice(0, 6)}`
+  const presenceLabel = presenceText(lobby, seat)
+  showHostedSavedSeatLabel(button, { gameName, referenceLabel, presenceLabel })
   return button
 }
 function renderLibrary(lobby) {

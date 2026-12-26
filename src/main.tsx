@@ -1,3 +1,6 @@
+import { ScenarioPickerEmptyNotice } from './components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice'
+import { HostedMapLoadingNotice } from './components/online/HostedMapLoadingNotice/HostedMapLoadingNotice'
+import { HostedSavedSeatLabel } from './components/online/HostedSavedSeatLabel/HostedSavedSeatLabel'
 import { AdventureLoadingMessage } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage'
 import { TroopEquipmentCurrent } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent'
 import { CommanderTreeToolbar } from './components/hero/CommanderTreeView/CommanderTreeToolbar'
@@ -33,6 +36,9 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import type { ScenarioPickerEmptyNoticeProps } from './components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types'
+import type { HostedMapLoadingNoticeProps } from './components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types'
+import type { HostedSavedSeatLabelProps } from './components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types'
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
@@ -67,6 +73,27 @@ import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmy
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showScenarioPickerEmptyNotice(
+  host: Element,
+  props: ScenarioPickerEmptyNoticeProps,
+): void {
+  renderScreen(host, <ScenarioPickerEmptyNotice {...props} />)
+}
+
+export function showHostedMapLoadingNotice(
+  host: Element,
+  props: HostedMapLoadingNoticeProps,
+): void {
+  renderScreen(host, <HostedMapLoadingNotice {...props} />)
+}
+
+export function showHostedSavedSeatLabel(
+  host: Element,
+  props: HostedSavedSeatLabelProps,
+): void {
+  renderScreen(host, <HostedSavedSeatLabel {...props} />)
+}
 
 export function showAdventureLoadingMessage(
   host: Element,

@@ -1,5 +1,8 @@
 export { readMessage } from '../../i18n/messages'
 
+import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.js'
+import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
+import type { HostedSavedSeatLabelProps } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.js'
 import type { AdventureLoadingMessageProps } from '../../components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.js'
 import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types.js'
 import type { CommanderTreeViewProps } from '../../components/hero/CommanderTreeView/CommanderTreeView.types.js'
@@ -31,6 +34,21 @@ import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
+
+export declare function showScenarioPickerEmptyNotice(
+  host: Element,
+  props: ScenarioPickerEmptyNoticeProps,
+): void
+
+export declare function showHostedMapLoadingNotice(
+  host: Element,
+  props: HostedMapLoadingNoticeProps,
+): void
+
+export declare function showHostedSavedSeatLabel(
+  host: Element,
+  props: HostedSavedSeatLabelProps,
+): void
 
 export declare function showAdventureLoadingMessage(
   host: Element,

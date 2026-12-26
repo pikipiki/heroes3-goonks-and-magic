@@ -6721,6 +6721,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6729,6 +6761,22 @@
   "src/components/online/PlayerNameField/PlayerNameField.tsx": {
     "control": "vitest",
     "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
