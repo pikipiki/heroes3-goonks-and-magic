@@ -11,6 +11,7 @@ concurrency:
 jobs:
   measure:
     name: Measure ${{ matrix.revision }} sources
+    needs: suites
     strategy:
       fail-fast: false
       matrix:
@@ -230,6 +231,7 @@ jobs:
           pnpm --dir tests/quality run check:dom
   packages:
     name: Share the browser packages
+    needs: suites
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     outputs:
@@ -274,8 +276,8 @@ jobs:
           if-no-files-found: error
   compare:
     name: Compare ${{ matrix.parts }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       max-parallel: 10
       fail-fast: false
@@ -357,8 +359,8 @@ jobs:
           if-no-files-found: ignore
   packaged:
     name: Check the packaged game, part ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -441,8 +443,8 @@ jobs:
           if-no-files-found: ignore
   engine:
     name: Play the real engine, ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -520,8 +522,8 @@ jobs:
           if-no-files-found: ignore
   journeys:
     name: Play the publication journeys, ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -596,8 +598,8 @@ jobs:
           if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: [compare, packaged, engine, journeys]
-    if: ${{ !cancelled() }}
+    needs: [compare, packaged, engine, journeys, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -644,8 +646,8 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   source127:
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
