@@ -4,6 +4,7 @@ import type { CampaignCatalogueServices } from '../campaign-catalogue.types.mjs'
 import type { CampaignSetupServices } from '../campaign-setup-actions.types.mjs'
 import type { HillFortServices } from '../hill-fort.mjs'
 import type { GameMenuServices } from '../game-menu-screen.types.mjs'
+import type { HostedJoinFormServices } from '../hosted-join-form.types.mjs'
 import type { HomeServices } from '../home-screen.types.mjs'
 import type { LobbyServices } from '../lobby-setup.types.mjs'
 import type { MageGuildServices } from '../mage-guild.mjs'
@@ -130,6 +131,10 @@ export declare function showMithril(
   services: MithrilServices,
 ): void
 
+export declare function showHostedJoinForm(
+  host: Element,
+  services: HostedJoinFormServices,
+): void
 export declare function showOnlineLogin(
   host: Element,
   services: OnlineLoginServices,
