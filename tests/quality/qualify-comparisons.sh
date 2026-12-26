@@ -51,7 +51,7 @@ record_part() {
     const [destination, part, output, passed, seconds, baseline] = process.argv.slice(1)
     const report = `${output}/comparison.json`
     const compared = existsSync(report)
-    const { results = [], failures = [], differences = failures } = compared
+    const { results = [], comparisons = [], failures = [], differences = failures } = compared
       ? JSON.parse(readFileSync(report, "utf8"))
       : {}
     const [suite] = part.split(":")
@@ -72,6 +72,7 @@ record_part() {
       runner: `${process.env.ImageOS ?? ""}:${process.env.ImageVersion ?? ""}`, node: process.versions.node,
       reference: process.env.VISUAL_REFERENCE_SHA,
       declared: (process.env.GOONK_VISUAL_CHANGES ?? "").split(" ").filter(Boolean) }
+    if (suite === "hosted-library") record.hostedCases = comparisons.map(({ name }) => name)
     writeFileSync(destination, JSON.stringify(record) + "\n")
     console.log(`Part ${part}: ${images.length} screens, ${seconds} s, reference ${baseline ? "reused" : "captured"}, passed: ${passed}`)
   ' "$@"
@@ -93,7 +94,7 @@ for part in "$@"; do
   started=$SECONDS
   if [ "$suite" = hosted-library ]; then
     output="$RUNNER_TEMP/goonk-hosted-library-comparison"
-    bash tests/quality/compare-hosted-library.sh "$reference" "$output" || passed=no
+    GOONK_VISUAL_SHARD="$shard" bash tests/quality/compare-hosted-library.sh "$reference" "$output" || passed=no
   else
     location="$(pages_comparison "$suite")"
     read -r artifact folder <<< "$location"
