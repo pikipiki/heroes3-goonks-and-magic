@@ -12,7 +12,6 @@ const CLOSE = /^(Close|Fermer)$/u
 const CHOICE = { offerIndex: 0, operation: 0, selection: 10, option: 0 }
 const OFFER_LABEL = 'Demolish the hall'
 const INTACT_VIEW: CaveBuilderOffersView = {
-  actions: [],
   intro: [{ text: 'Two demolitions remaining' }],
   buildings: [
     {
@@ -21,59 +20,50 @@ const INTACT_VIEW: CaveBuilderOffersView = {
       actions: [{ choice: CHOICE, enabled: true, label: OFFER_LABEL }],
     },
   ],
+  actions: [],
 }
 
 function translateStatus(status: string): string {
   return status
 }
 
-it('attaches and cleans up the native body while confirmation is disabled', async () => {
-  const detachBody = vi.fn()
-  const attachBody = vi.fn(() => detachBody)
+it('keeps confirmation disabled without a selected offer', async () => {
   const onConfirm = vi.fn()
   const state = createStateStore<CaveBuilderShellState>({
     status: 'Choose an offer',
     canConfirm: false,
     selectedIndex: undefined,
+    offers: { intro: [], buildings: [], actions: [] },
   })
   const user = userEvent.setup()
 
-  const { unmount } = render(
+  render(
     <CaveBuilderShell
       state={state}
-      attachBody={attachBody}
       translateStatus={translateStatus}
       onChoose={vi.fn()}
       onClose={vi.fn()}
       onConfirm={onConfirm}
     />,
   )
+
   const confirmation = screen.getByRole('button', { name: CONFIRM })
 
   await user.tab()
 
-  expect(attachBody).toHaveBeenCalledOnce()
-  expect(attachBody).toHaveBeenCalledWith(expect.any(HTMLDivElement))
-  expect(detachBody).not.toHaveBeenCalled()
   expect(confirmation).toBeDisabled()
   expect(screen.getByRole('button', { name: CLOSE })).toHaveFocus()
   expect(onConfirm).not.toHaveBeenCalled()
-
-  unmount()
-
-  expect(detachBody).toHaveBeenCalledOnce()
 })
 
 it('presents the intact offer and forwards selection, confirmation and closure', async () => {
-  const detachBody = vi.fn()
-  const attachBody = vi.fn(() => detachBody)
   const onChoose = vi.fn()
   const onConfirm = vi.fn()
   const onClose = vi.fn()
   const state = createStateStore<CaveBuilderShellState>({
     status: 'Choose an offer',
     canConfirm: false,
-    intactView: INTACT_VIEW,
+    offers: INTACT_VIEW,
     selectedIndex: undefined,
   })
   const user = userEvent.setup()
@@ -81,7 +71,6 @@ it('presents the intact offer and forwards selection, confirmation and closure',
   render(
     <CaveBuilderShell
       state={state}
-      attachBody={attachBody}
       translateStatus={translateStatus}
       onChoose={onChoose}
       onClose={onClose}
@@ -95,7 +84,6 @@ it('presents the intact offer and forwards selection, confirmation and closure',
 
   expect(screen.getByRole('heading', { name: 'Town Hall' })).toBeVisible()
   expect(screen.getByRole('status')).toHaveTextContent('Choose an offer')
-  expect(attachBody).not.toHaveBeenCalled()
   expect(onChoose).toHaveBeenCalledOnce()
   expect(onChoose).toHaveBeenCalledWith(CHOICE, OFFER_LABEL)
   expect(onConfirm).not.toHaveBeenCalled()

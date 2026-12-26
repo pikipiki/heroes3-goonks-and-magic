@@ -3,7 +3,6 @@
   "src/browser/army-upgrade-page.mts": 1,
   "src/browser/boot-screen.mts": 2,
   "src/browser/campaign-setup.mts": 1,
-  "src/browser/cave-builder-page.mts": 1,
   "src/browser/commander-tree.mts": 1,
   "src/browser/creature-advice-dialog.mts": 1,
   "src/browser/creature-detail-tabs.mts": 2,

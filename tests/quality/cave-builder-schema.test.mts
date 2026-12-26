@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
+import { ruinOffersView } from '../../generated/web/cave-builder-ruin-view.mjs'
 import { intactBuildingOffer } from '../../src/browser/cave-builder-intact-offers.mts'
 import { ruinOffer } from '../../src/browser/cave-builder-ruin-offers.mts'
 import { readBuilderTown } from '../../src/browser/engine/state-check.mts'
@@ -109,6 +110,12 @@ it('projects the admitted rebuild factions and the ghost recruitment limit', () 
   }
 
   const offer = ruinOffer(ruinedTown)
+  const view = ruinOffersView({
+    snapshot: ruinedTown,
+    extensions: [],
+    resourceNames: [],
+    revision: '',
+  })
 
   expect(offer).toEqual({
     rebuilding: false,
@@ -124,4 +131,29 @@ it('projects the admitted rebuild factions and the ghost recruitment limit', () 
       recruitment: [{ count: 2, enabled: false, cost: null }],
     },
   })
+  expect(view.actions).toEqual([
+    {
+      choice: { offerIndex: 0, operation: 4, selection: 2, option: 0 },
+      enabled: false,
+      label: {
+        key: 'caveBuilder.ghostRecruitMany',
+        values: { count: 2, price: { key: 'caveBuilder.free' } },
+      },
+    },
+    {
+      choice: { offerIndex: 1, operation: 2, selection: 0, option: 0 },
+      enabled: false,
+      label: { key: 'caveBuilder.factionCastle' },
+    },
+    {
+      choice: { offerIndex: 2, operation: 2, selection: 3, option: 0 },
+      enabled: false,
+      label: { key: 'caveBuilder.factionInferno' },
+    },
+    {
+      choice: { offerIndex: 3, operation: 2, selection: 11, option: 0 },
+      enabled: false,
+      label: { key: 'caveBuilder.factionGoonks' },
+    },
+  ])
 })
