@@ -10,7 +10,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- | --- |
 | En cours | Temps de qualification : répartir les parcours de publication entre trois tâches. | 27 tests ciblés réussis. Mesure GitHub Actions et qualification du groupe à faire. |
 | En cours | Structure des tests de qualification : dix lignes vides exigées. | [Premier passage GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51885642643) arrêté après `suites`. |
-| En cours | Temps de qualification : limiter le téléchargement des archives et captures historiques. | Les tests gardent les portraits HD et l’archive vérifiée par les preuves natives. Temps de téléchargement après changement à mesurer. |
+| En cours | Temps de qualification : limiter le téléchargement des archives et captures historiques. | Les tests gardent les portraits HD et restaurent l’archive moteur dans les suites et la mesure. Temps de téléchargement après changement à mesurer. |
 | En cours | Temps de qualification : lancer les tâches longues après la réussite de `suites`. | Qualification et durée GitHub Actions à mesurer. |
 | En cours | Temps de qualification : découper les tâches de plus de sept minutes. | Le rapport Vitest relève les fichiers réellement exécutés. Durées et concurrence des runners à relever sur GitHub Actions. |
 | Validé et publié | Prérequis G0 à G5 sur `aabf4236`. P02 autorisée selon le journal du 24 décembre à 00 h 08. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) et [journal de progression](docs/typescript-migration/progress.log). |
