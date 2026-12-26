@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest'
 import { heroArmySlotName } from './hero-army-test-names.mts'
 import { screen, userEvent, within } from 'storybook/test'
 import { expect, it } from 'vitest'

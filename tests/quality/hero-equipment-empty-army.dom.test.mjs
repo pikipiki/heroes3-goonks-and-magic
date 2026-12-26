@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest'
 import { heroArmySlotName } from './hero-army-test-names.mts'
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
