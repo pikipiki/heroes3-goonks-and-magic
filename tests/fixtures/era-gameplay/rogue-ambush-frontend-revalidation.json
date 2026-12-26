@@ -31,7 +31,7 @@
     },
     "web/ui/screen.mjs": {
       "historicalSha256": "8b3b3d14d248da4426e5d125c60f14f01a93b0abf76e821ab860de711eba0441",
-      "sha256": "e9d55cd507cad1b81200098aee690884bce1b39502310bc0a4f9d41ec916601c"
+      "sha256": "471a8d0160cded9aa28e44bc14edd837d970e5668b620af8d79365f0a3489fb3"
     },
     "web/ui/action-dock.mjs": {
       "historicalSha256": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
@@ -140,5 +140,27 @@
       "sourceSha256": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003"
     },
     "sourceSha256": "e08f7704a32b340be8d29070c2cb44c2322b51681f420ae04e66140a52db29d0"
+  },
+  "heroArmyRailEvidence": {
+    "revalidationCommit": "f5deff4459b375bf2acfaec8a02ba438038d739b",
+    "engineSha256": "904f99baf5b1250b77b38be24558d63baaf21a61342a9325313fe5d9c54860f1",
+    "nativeLogSource": "browser-console",
+    "reportSha256": "7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745",
+    "consoleSha256": "fda143a9424ddf70ae35dd618afc5974e881a6f5748774905d91d2681585aa04",
+    "witness": {
+      "seed": 1,
+      "warningRaisedFlag": false,
+      "rewardRaisedFlag": true,
+      "gold": 500,
+      "completedClearedFlag": true,
+      "cooldownVisits": 3,
+      "sequenceUnchanged": true
+    },
+    "prior": {
+      "web/ui/screen.mjs": "e9d55cd507cad1b81200098aee690884bce1b39502310bc0a4f9d41ec916601c"
+    },
+    "sourceSha256": {
+      "web/ui/screen.mjs": "471a8d0160cded9aa28e44bc14edd837d970e5668b620af8d79365f0a3489fb3"
+    }
   }
 }

@@ -152,6 +152,7 @@ async function captureQuote(page, reason, viewport, verifyUnmount) {
       /Upgrading|Amélioration en cours/,
     )
   }
+  await dialog.focus()
   await page.mouse.move(0, 0)
   await page.evaluate(async () => {
     await document.fonts.ready
