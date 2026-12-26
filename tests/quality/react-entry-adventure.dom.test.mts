@@ -1,7 +1,12 @@
+import { render } from '@testing-library/react'
+import { createElement } from 'react'
 import { screen, userEvent } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
+  showAdventureLoadingMessage,
+  showCommanderTree,
+  showTroopEquipmentCurrent,
   showBattleResult,
   showBuilderLauncher,
   showCampaignSetup,
@@ -23,6 +28,7 @@ import { createProgressionSession } from '../../generated/web/progression-sessio
 import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
 import { towerOf } from './progression-fixtures.mts'
 
+import type { CommanderTreeViewProps } from '../../src/components/hero/CommanderTreeView/CommanderTreeView.types'
 import type { CreatureRankControls } from '../../src/containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
 
 const menu = document.createElement('main')
@@ -269,4 +275,67 @@ it('mounts the Builder launcher and the shell through the React entry', async ()
 
   expect(close).toHaveBeenCalledOnce()
   expect(screen.getByText('Choose an offer')).toBeTruthy()
+})
+
+it('mounts the adventure loading and the current equipment through their entries', () => {
+  const view = {
+    name: 'Archer',
+    stats: 'ATK 4',
+    emptyInstruction: 'No item equipped.',
+    equippedObject: undefined,
+  }
+  const store = {
+    getSnapshot: vi.fn().mockReturnValue(view),
+    subscribe: vi.fn().mockReturnValue(vi.fn()),
+  }
+
+  showAdventureLoadingMessage(menu, { message: 'Loading the adventure' })
+
+  expect(screen.getByText('Loading the adventure')).toBeTruthy()
+
+  showTroopEquipmentCurrent(menu, { store })
+
+  expect(screen.queryByText('Loading the adventure')).toBeNull()
+  expect(screen.getByRole('heading', { name: 'Archer' })).toBeTruthy()
+  expect(screen.getByText('No item equipped.')).toBeTruthy()
+})
+
+it('mounts the commander tree with or without a separate toolbar host', () => {
+  const props: CommanderTreeViewProps = {
+    toolbarHost: undefined,
+    toolbar: {
+      title: 'Specialization',
+      filterLabel: 'Filter abilities',
+      selected: 'all',
+      summary: '0 learned',
+      options: [{ value: 'all', label: 'All', artworkUrl: undefined }],
+      onFilter: vi.fn(),
+    },
+    introduction: 'Choose a specialization',
+    masteryTitle: 'Master skills',
+    masteryOpen: false,
+    skills: [],
+    requirementsLabel: 'Master ranks required',
+    abilities: [],
+    expanded: [],
+    onSelect: vi.fn(),
+  }
+
+  showCommanderTree(menu, props)
+
+  expect(screen.getByText('Choose a specialization')).toBeTruthy()
+
+  render(createElement('aside', { 'aria-label': 'Toolbar host' }))
+
+  const toolbarHost = screen.getByRole('complementary', {
+    name: 'Toolbar host',
+  })
+
+  showCommanderTree(menu, { ...props, toolbarHost })
+
+  expect(
+    screen.getByRole('combobox', { name: 'Filter abilities' }),
+  ).toBeTruthy()
+
+  disposeMaterialRoot(toolbarHost, false)
 })

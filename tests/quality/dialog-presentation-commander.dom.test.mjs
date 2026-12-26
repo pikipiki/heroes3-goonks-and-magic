@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { screen, userEvent, within } from 'storybook/test'
+import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
@@ -15,7 +15,15 @@ const mocks = vi.hoisted(() => ({
     element.className = 'commander-tree'
     element.setAttribute('aria-label', 'Tree')
     element.innerHTML =
-      '<div class="tree-toolbar" role="toolbar"></div><div data-tree-ability="3" data-expanded="true"></div><details class="tree-mastery"></details>'
+      '<div data-tree-ability="3" data-expanded="true"></div><div class="tree-mastery" role="group"><button type="button">Master skills</button></div>'
+
+    const mastery = within(element).getByRole('group')
+
+    mastery.addEventListener('click', () => {
+      mastery.dataset.expanded = 'true'
+    })
+    options.toolbarHost.setAttribute('role', 'toolbar')
+    options.toolbarHost.textContent = 'Filter abilities'
     element.options = options
 
     return element
@@ -200,12 +208,20 @@ it('opens the specialization tree, keeps its state and selects abilities', async
   expect(button(view, 'Classic view')).toBeNull()
 
   tree.scrollTop = 40
-  within(tree).getByRole('group').open = true
+  await userEvent.click(
+    within(tree).getByRole('button', { name: 'Master skills' }),
+  )
   tree.options.onFilter(2)
 
-  const options = mocks.tree.mock.lastCall[2]
+  await waitFor(() =>
+    expect(mocks.tree.mock.lastCall[2]).toMatchObject({
+      filter: 2,
+      expanded: [3],
+      masteryOpen: true,
+    }),
+  )
 
-  expect(options).toMatchObject({ filter: 2, expanded: [3], masteryOpen: true })
+  const options = mocks.tree.mock.lastCall[2]
 
   options.onSelect(9)
 
@@ -312,4 +328,22 @@ it('covers default refresh, stale choices, French fallback and a tree without ch
 
   expect(mocks.tree.mock.lastCall[1]).toEqual([])
   expect(toolbar(view)).toBeNull()
+})
+
+it('ignores a queued tree filter once the commander has closed', async () => {
+  const view = mount()
+
+  view.dialog.update(commander())
+  await press(view, 'Specialization tree')
+
+  const options = mocks.tree.mock.lastCall[2]
+  const before = mocks.tree.mock.calls.length
+
+  options.onFilter(2)
+  view.dialog.update({ mode: 'map' })
+  await Promise.resolve()
+
+  expect(screen.queryByRole('toolbar')).toBeNull()
+  expect(mocks.tree.mock.calls).toHaveLength(before)
+  expect(view.command).not.toHaveBeenCalled()
 })

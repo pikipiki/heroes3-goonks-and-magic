@@ -151,18 +151,28 @@ function showTree(
   memory: PanelMemory,
   actions: Element,
 ) {
+  const toolbar = document.createElement('div')
+  toolbar.className = 'tree-toolbar'
   const tree = renderCommanderTree(commanderTree, [], {
     filter: session.treeFilter,
     expanded: memory.expanded,
     masteryOpen: memory.masteryOpen,
+    toolbarHost: toolbar,
     onFilter: (skillId) => {
       session.treeFilter = skillId
-      redrawDialog(session)
+      queueMicrotask(() => {
+        if (toolbar.isConnected) {
+          redrawDialog(session)
+        }
+      })
     },
     onSelect: (choiceId) =>
       progressionOrders.selectCommanderSkill(session.command, choiceId),
   })
-  actions.before(tree, ...tree.querySelectorAll('.tree-toolbar'))
+  actions.before(tree)
+  if (toolbar.hasChildNodes()) {
+    actions.before(toolbar)
+  }
 }
 
 function mountChoices(
