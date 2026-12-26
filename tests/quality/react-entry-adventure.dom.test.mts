@@ -1,9 +1,11 @@
-import { screen } from 'storybook/test'
+import { screen, userEvent } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
   showBattleResult,
+  showBuilderLauncher,
   showCampaignSetup,
+  showCaveBuilderShell,
   showMithril,
   showOnlineLogin,
   showProgression,
@@ -169,4 +171,38 @@ it('shows the recruitment hall', () => {
   })
 
   expect(screen.getAllByText('Pikeman').length).toBeGreaterThan(0)
+})
+
+function readStatus(message: string): string {
+  return message
+}
+
+it('mounts the Builder launcher and the shell through the React entry', async () => {
+  const user = userEvent.setup()
+  const open = vi.fn()
+  const close = vi.fn()
+  const attachBody = vi.fn(() => vi.fn())
+  const state = createStateStore({
+    status: 'Choose an offer',
+    canConfirm: false,
+    selectedIndex: undefined,
+  })
+
+  showBuilderLauncher(menu, open)
+  await user.click(screen.getByRole('button', { name: 'Builder' }))
+
+  expect(open).toHaveBeenCalledOnce()
+
+  showCaveBuilderShell(menu, {
+    state,
+    attachBody,
+    translateStatus: readStatus,
+    onChoose: vi.fn(),
+    onClose: close,
+    onConfirm: vi.fn(),
+  })
+  await user.click(screen.getByRole('button', { name: 'Close' }))
+
+  expect(close).toHaveBeenCalledOnce()
+  expect(screen.getByText('Choose an offer')).toBeTruthy()
 })

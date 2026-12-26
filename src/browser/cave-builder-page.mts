@@ -24,6 +24,7 @@ import type {
 export type { Choice } from './cave-builder-page.types.mjs'
 
 const OFFER_BUTTON = 'button[data-builder-op]'
+const ACTIVE_OFFER_BUTTON = `${OFFER_BUTTON}:enabled`
 const MODAL_CONTRACT = {
   name: 'cave-builder',
   modal: true,
@@ -50,14 +51,14 @@ function mountPanel(host: HTMLElement, handlers: BuilderHandlers) {
   const { selectOffer, closePanel, confirmOffer } = handlers
   let mountedBody: Element | undefined
 
-  function chooseNativeOffer(event: Event): void {
-    const choice = chosenAction(event)
-    if (choice) {
-      selectOffer(choice, '')
-    }
-  }
-
   function attachBody(body: Element): () => void {
+    function chooseNativeOffer(event: Event): void {
+      const choice = chosenAction(body, event)
+      if (choice) {
+        selectOffer(choice, '')
+      }
+    }
+
     mountedBody = body
     body.addEventListener('click', chooseNativeOffer)
 
@@ -124,26 +125,22 @@ function statusText(
   return `${label} — ${warning}`
 }
 
-function chosenAction(event: Event): Choice | null {
-  const body = event.currentTarget
-  const button = closestTarget<HTMLButtonElement>(event, OFFER_BUTTON)
-  if (!(body instanceof Element) || !button) {
-    return null
+function chosenAction(body: Element, event: Event): Choice | null {
+  const target = closestTarget<HTMLButtonElement>(event, ACTIVE_OFFER_BUTTON)
+  const buttons = body.querySelectorAll<HTMLButtonElement>(OFFER_BUTTON)
+
+  for (const [offerIndex, button] of buttons.entries()) {
+    if (button === target) {
+      const { builderOp, selection: selected, option: detail } = button.dataset
+      const operation = Number(builderOp)
+      const selection = Number(selected)
+      const option = Number(detail || 0)
+
+      return { offerIndex, operation, selection, option }
+    }
   }
 
-  const offerIndex = Array.from(body.querySelectorAll(OFFER_BUTTON)).indexOf(
-    button,
-  )
-  if (offerIndex < 0 || button.disabled) {
-    return null
-  }
-
-  const { builderOp, selection: selected, option: detail } = button.dataset
-  const operation = Number(builderOp)
-  const selection = Number(selected)
-  const option = Number(detail || 0)
-
-  return { offerIndex, operation, selection, option }
+  return null
 }
 
 function paintNativeSelection(body: Element, selectedIndex?: number): string {

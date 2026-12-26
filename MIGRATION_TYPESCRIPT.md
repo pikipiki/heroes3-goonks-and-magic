@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Le [rapprochement de couverture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51919140073/job/160527104847) a refusé la qualification sur quatre modules. L’artefact authentifié montre des branches manquantes dans les offres, le dialogue et la confirmation du Bâtisseur, ainsi que ses deux points d’entrée React. Les 100 % aux quatre mesures restent exigés avant fusion.
+
 Les [29 essais ciblés du Bâtisseur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51918622537) passent avec le vrai runtime Zod. Le retour aux ruines est couvert dans son propre fichier de test.
 
 Les [six PR de coordination](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51911091116) passent les 101 tâches en 19 min 09 s. Les shards de l’échange entre héros durent 4 min 14 s et 3 min 38 s, contre 8 min 08 s avant découpage. Le pic atteint 40 tâches, avec 57 attentes d’au moins une minute et un maximum de 8 min 56 s. Pages doit vérifier le nouveau déploiement avant la qualification du Bâtisseur.
