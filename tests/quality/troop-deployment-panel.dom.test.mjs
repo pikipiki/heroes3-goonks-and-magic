@@ -82,6 +82,19 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   localeSession.language = 'fr'
   deployment.update(sampleDeployState())
+
+  const north = within(panel).getByRole('button', { name: 'N · 4, 5' })
+  const directions = within(panel).getAllByRole('button', { pressed: false })
+
+  expect(directions).toHaveLength(8)
+
+  for (const direction of directions) {
+    expect(direction.getAttribute('data-mui-component')).toBe('Button')
+  }
+
+  expect(player.button('NE · 5, 5').disabled).toBe(true)
+  expect(player.button('O').disabled).toBe(true)
+
   await writeCount(player.user, '3')
 
   const countInput = await writeCount(player.user, '99')
@@ -104,13 +117,20 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
 
   await player.press('+')
   await player.press('Max')
-  await player.press('N · 4, 5')
+  await player.user.click(north)
+
+  expect(
+    within(panel).getByRole('button', { name: 'N · 4, 5', pressed: true }),
+  ).toBe(north)
+  expect(commands).toEqual([])
+
   await player.user.click(returnTroop())
   await player.press('Laisser la troupe ici')
 
   expect(commands).toEqual([[110, 10, 0, 4, 0, 1]])
 
   expect(countInput.disabled).toBe(true)
+  expect(north.disabled).toBe(true)
 
   countInput.disabled = false
   await writeCount(player.user, '2')
@@ -165,6 +185,7 @@ it('handles troop deployment edge cases, invalid confirms and hero switching', a
   )
 
   expect(summary('Select a destination.')).toBeTruthy()
+  expect(player.button('W').disabled).toBe(true)
 
   const [pikeman, ...others] = state.troopDeployment.troops
 
