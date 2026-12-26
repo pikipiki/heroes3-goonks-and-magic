@@ -56,7 +56,7 @@ const sampleTownState = {
 
 const launcher = () => screen.queryByRole('button', { name: 'Builder' })
 
-const builderPanel = () => screen.queryByRole('dialog', { name: 'Bâtisseur' })
+const builderPanel = () => screen.queryByRole('dialog', { name: 'Builder' })
 
 const control = (name) => screen.getByRole('button', { name })
 
@@ -119,7 +119,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
 
   expect(evacuateHall().getAttribute('aria-pressed')).toBe('true')
 
-  await player.press('Confirmer')
+  await player.press('Confirm')
 
   expect(commands).toEqual([[103, 7, 3, 0, 10, 1]])
 
@@ -141,7 +141,7 @@ it('renders demolition choices, confirms action and handles timeout', async () =
       ruined: false,
     },
   })
-  await player.user.click(screen.getByRole('heading', { name: 'Bâtisseur' }))
+  await player.user.click(screen.getByRole('heading', { name: 'Builder' }))
   await close()
 
   expect(builderPanel()).toBeNull()
@@ -158,7 +158,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
 
   await open()
   await player.user.click(evacuateHall())
-  await player.press('Confirmer')
+  await player.press('Confirm')
   await close()
 
   expect(builderPanel()).toBeNull()
@@ -166,7 +166,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
   await open()
   await player.user.click(evacuateHall())
 
-  expect(control('Confirmer').disabled).toBe(true)
+  expect(control('Confirm').disabled).toBe(true)
   expect(builderStatus()).toBe('En attente du jeu…')
   expect(command).toHaveBeenCalledOnce()
 
@@ -179,7 +179,7 @@ it('keeps one pending command through reopening and removes the builder on leavi
   await open()
 
   expect(builderStatus()).toBe('Choisis une action.')
-  expect(control('Confirmer').disabled).toBe(true)
+  expect(control('Confirm').disabled).toBe(true)
   expect(command).toHaveBeenCalledOnce()
 })
 
@@ -223,7 +223,7 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
   expect(panel.textContent).toContain('3 ressources')
 
   await player.press('Recruter 1 fantôme (gratuit)')
-  await player.press('Confirmer')
+  await player.press('Confirm')
 
   expect(commands).toEqual([[103, 1, 2, 4, 1, 0]])
 
@@ -287,7 +287,7 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
   expect(builderPanel().closest('.MuiDialog-root')).not.toBeNull()
 
   await player.user.click(evacuateHall())
-  await player.press('Confirmer')
+  await player.press('Confirm')
 
   expect(command).toHaveBeenCalledExactlyOnceWith(103, 7, 3, 0, 10, 1)
 
@@ -348,7 +348,7 @@ it.each(['canAct', 'hero', 'town', 'snapshot'])(
       delete state.caveBuilder[field]
     }
 
-    await player.press('Confirmer')
+    await player.press('Confirm')
 
     expect(command).not.toHaveBeenCalled()
     expect(builderStatus()).not.toBe('En attente du jeu…')
@@ -372,7 +372,7 @@ it('clears the choice when the town changes and closes for null or absent snapsh
   await player.user.click(evacuateHall())
   builder.update(nextTown)
 
-  expect(control('Confirmer').disabled).toBe(true)
+  expect(control('Confirm').disabled).toBe(true)
 
   for (const snapshot of closedSnapshots) {
     builder.update(snapshot)

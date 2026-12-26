@@ -204,14 +204,6 @@ export const screenContracts = [
     close: '[data-mithril-close]',
   },
   {
-    selector: '.cave-builder>section',
-    name: 'cave-builder',
-    modal: true,
-    header: ':scope>header',
-    dock: ':scope>footer',
-    close: '[data-builder-close]',
-  },
-  {
     selector: 'dialog:not(.lobby-picker)',
     name: 'dialog',
     modal: true,
