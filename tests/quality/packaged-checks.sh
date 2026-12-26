@@ -6,6 +6,7 @@ if [ "$1" = --list ]; then
   shift
 fi
 parts=" $* "
+selected="|${PACKAGED_CHECKS:-}|"
 failed_checks=()
 
 start_server() {
@@ -21,6 +22,7 @@ run_check() {
   local part="$1" check_name="$2" started="$SECONDS"
   shift 2
   if [[ "$parts" != *" $part "* ]]; then return 0; fi
+  if [[ "$selected" != "||" && "$selected" != *"|$check_name|"* ]]; then return 0; fi
   if [ "$list_only" = yes ]; then
     printf '%s\n' "$check_name"
     return 0

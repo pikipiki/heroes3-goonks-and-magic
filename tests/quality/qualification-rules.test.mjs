@@ -180,20 +180,20 @@ it('accepts complete comparisons made against the same reference', () => {
     })
 
   expect(refusals({ revision: 'c'.repeat(40) })).toEqual([
-    'gameplay:1/4: another revision',
+    `${records[0].part}: another revision`,
   ])
   expect(refusals({ reference: 'c'.repeat(40) })).toEqual([
-    'gameplay:1/4: another visual reference',
+    `${records[0].part}: another visual reference`,
   ])
   expect(refusals({ declared: ['market'] })).toEqual([
-    'gameplay:1/4: other declared visual changes',
+    `${records[0].part}: other declared visual changes`,
   ])
-  expect(refusals({ passed: false })).toEqual(['gameplay:1/4: failed'])
+  expect(refusals({ passed: false })).toEqual([`${records[0].part}: failed`])
   expect(refusals({}, { ...context, reference: '' })).toHaveLength(
     records.length,
   )
   expect(comparisonRefusals(records.slice(1), context)).toEqual([
-    '466 screens missing',
+    `${records[0].images.length} screens missing`,
   ])
 })
 

@@ -58,9 +58,9 @@ battle_panels() {
   browser battle-commander-layout-e2e
 }
 
-run_all() {
+run_selected() {
   local failed=() name
-  for name in "${journeys[@]}"; do
+  for name in "$@"; do
     echo "Checking journey $name"
     if timeout --kill-after=10 480 bash tests/quality/quality-journeys.sh "$name"; then
       printf 'journey-%s\n' "$name" >> "$RUNNER_TEMP/passed-checks.txt"
@@ -76,7 +76,8 @@ run_all() {
 
 case "$1" in
   --list) printf '%s\n' "${journeys[@]}" ;;
-  all) run_all ;;
+  all) run_selected "${journeys[@]}" ;;
+  --select) shift; run_selected "$@" ;;
   wog-setup) browser wog-options-stability-e2e ;;
   storage-bridges) storage_bridges ;;
   spell-reuse) browser spell-reuse-transition-e2e ;;

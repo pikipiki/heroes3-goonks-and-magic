@@ -1,0 +1,4 @@
+each player of a random map starts with a town|random-map-towns-e2e|
+a player returns to a hosted match and fights again|hosted-second-battle-native-e2e|TEST_BROWSER=chromium
+the battle starts again in local games only|battle-replay-native-e2e|TEST_BROWSER=chromium
+an adventure starts after leaving a battle|leave-after-battle-native-e2e|TEST_BROWSER=chromium
