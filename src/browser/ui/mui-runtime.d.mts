@@ -23,11 +23,23 @@ import type { SpellbookServices } from '../spellbook.mjs'
 import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
-import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
+import type { HeroArmyDockSourceProps } from '../../components/hero/HeroArmyDock/HeroArmyDock.types'
+import type { HeroArmyPanelProps } from '../../components/hero/HeroArmyPanel/HeroArmyPanel.types'
+import type { ArmyUpgradePageProps } from '../../pages/ArmyUpgradePage/ArmyUpgradePage.types'
 
-export declare function showHeroArmySlots(
+export declare function showArmyUpgradePage(
   host: Element,
-  props: HeroArmySlotsProps,
+  props: ArmyUpgradePageProps,
+): void
+
+export declare function showHeroArmyDock(
+  host: Element,
+  props: HeroArmyDockSourceProps,
+): void
+
+export declare function showHeroArmyPanel(
+  host: Element,
+  props: HeroArmyPanelProps,
 ): void
 
 export declare function renderMaterialNodes(

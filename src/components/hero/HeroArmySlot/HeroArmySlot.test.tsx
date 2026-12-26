@@ -1,16 +1,14 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
-import { createStateStore } from '../../../browser/engine/state-store.mjs'
-import { HeroArmySlot, HeroArmySlots } from './HeroArmySlot'
+import { HeroArmySlot } from './HeroArmySlot'
 import type {
-  HeroArmyPortraitCanvas,
-  HeroArmyPortraitImage,
-  HeroArmySlotProps,
-  HeroArmySlotUnit,
-} from './HeroArmySlot.types'
+  CreaturePortraitCanvas,
+  CreaturePortraitImage,
+} from '../../creature/CreaturePortrait/CreaturePortrait.types'
+import type { HeroArmySlotProps, HeroArmySlotUnit } from './HeroArmySlot.types'
 
-const CANVAS: HeroArmyPortraitCanvas = {
+const CANVAS: CreaturePortraitCanvas = {
   kind: 'canvas',
   creatureId: '4',
   creatureKey: 'core:archer',
@@ -37,7 +35,7 @@ const SLOT: HeroArmySlotProps = {
   paintCanvas: vi.fn(),
 }
 
-it('retains the button when the troop is published and then removed', () => {
+it('retains the button when the troop appears and then leaves the slot', () => {
   const paintCanvas = vi.fn()
   const emptySlot = { ...SLOT, paintCanvas }
   const occupiedSlot = {
@@ -47,9 +45,7 @@ it('retains the button when the troop is published and then removed', () => {
     target: true,
     unit: TROOP,
   }
-  const store = createStateStore<readonly HeroArmySlotProps[]>([emptySlot])
-
-  render(<HeroArmySlots state={store} />)
+  const view = render(<HeroArmySlot {...emptySlot} />)
 
   const button = screen.getByRole('button', { name: 'Emplacement libre #1' })
 
@@ -57,7 +53,7 @@ it('retains the button when the troop is published and then removed', () => {
   expect(button).toHaveAttribute('aria-pressed', 'false')
   expect(button).not.toHaveClass('can-target')
 
-  act(() => store.publish([occupiedSlot]))
+  view.rerender(<HeroArmySlot {...occupiedSlot} />)
 
   const portrait = within(button).getByLabelText('Archer')
 
@@ -72,20 +68,19 @@ it('retains the button when the troop is published and then removed', () => {
   expect(within(button).getByText('Rang')).toBeInTheDocument()
   expect(within(button).getByText('0')).toBeInTheDocument()
 
-  act(() => store.publish([emptySlot]))
+  view.rerender(<HeroArmySlot {...emptySlot} />)
 
   expect(screen.getByRole('button', { name: 'Emplacement libre #1' })).toBe(
     button,
   )
   expect(within(button).queryByLabelText('Archer')).not.toBeInTheDocument()
-  expect(within(button).queryByAltText('Archer')).not.toBeInTheDocument()
 })
 
 it('keeps focus when a failed creature image falls back and its source changes', async () => {
   const paintCanvas = vi.fn()
   const player = userEvent.setup()
   const portraitSource = '/assets/archer.png'
-  const portraitModel: HeroArmyPortraitImage = {
+  const portraitModel: CreaturePortraitImage = {
     kind: 'image',
     source: portraitSource,
     alt: 'Archer',

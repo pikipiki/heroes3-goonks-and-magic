@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest'
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'

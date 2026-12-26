@@ -1,74 +1,15 @@
-import { useId, useState } from 'react'
-import { useSource } from '../../../hooks/useSource'
+import { useId } from 'react'
+import { CreaturePortrait } from '../../creature/CreaturePortrait/CreaturePortrait'
 import { Box, Button } from '../../../ui/components.mjs'
 import type { ReactElement } from 'react'
 import type {
   FilledHeroArmySlotProps,
-  HeroArmySlotCanvasProps,
-  HeroArmySlotPortraitProps,
   HeroArmySlotProps,
   HeroArmySlotStatsProps,
-  HeroArmySlotsProps,
 } from './HeroArmySlot.types'
 
-const PORTRAIT_SIZE = 96
 const EMPTY_MARK = '＋'
 const SHOOTER_MARK = '🏹'
-
-function SlotCanvas({
-  portrait,
-  paintCanvas,
-}: HeroArmySlotCanvasProps): ReactElement {
-  function connectCanvas(canvas: HTMLCanvasElement | null): void {
-    if (canvas) {
-      paintCanvas(canvas)
-    }
-  }
-
-  return (
-    <Box
-      component="canvas"
-      ref={connectCanvas}
-      className="unit-portrait"
-      width={PORTRAIT_SIZE}
-      height={PORTRAIT_SIZE}
-      data-creature-portrait={portrait.creatureId}
-      data-creature-key={portrait.creatureKey}
-      role="img"
-      aria-label={portrait.label}
-    />
-  )
-}
-
-function SlotPortrait({
-  portrait,
-  paintCanvas,
-}: HeroArmySlotPortraitProps): ReactElement {
-  const [failed, setFailed] = useState(false)
-
-  function fallBack(): void {
-    setFailed(true)
-  }
-
-  if (portrait.kind === 'canvas') {
-    return <SlotCanvas portrait={portrait} paintCanvas={paintCanvas} />
-  }
-
-  if (failed) {
-    return <SlotCanvas portrait={portrait.fallback} paintCanvas={paintCanvas} />
-  }
-
-  return (
-    <Box
-      component="img"
-      src={portrait.source}
-      alt={portrait.alt}
-      data-native-portrait={portrait.fallback.creatureId}
-      data-react-hero-portrait
-      onError={fallBack}
-    />
-  )
-}
 
 function SlotStats({ stats, statsId }: HeroArmySlotStatsProps): ReactElement {
   return (
@@ -112,28 +53,11 @@ function FilledSlot({
   statsId,
 }: FilledHeroArmySlotProps): ReactElement {
   const { portrait } = unit
-  const portraitKey =
-    portrait.kind === 'image'
-      ? JSON.stringify([
-          portrait.kind,
-          portrait.source,
-          portrait.fallback.creatureId,
-          portrait.fallback.creatureKey,
-        ])
-      : JSON.stringify([
-          portrait.kind,
-          portrait.creatureId,
-          portrait.creatureKey,
-        ])
 
   return (
     <Box className="hero-army-slot-content" aria-hidden="true">
       <Box className="hero-army-slot-art">
-        <SlotPortrait
-          key={portraitKey}
-          portrait={portrait}
-          paintCanvas={paintCanvas}
-        />
+        <CreaturePortrait portrait={portrait} paintCanvas={paintCanvas} />
         <Box component="strong" className="hero-army-slot-count">
           {unit.countLabel}
         </Box>
@@ -214,17 +138,5 @@ export function HeroArmySlot({
         />
       )}
     </Button>
-  )
-}
-
-export function HeroArmySlots({ state }: HeroArmySlotsProps): ReactElement {
-  const slots = useSource(state)
-
-  return (
-    <>
-      {slots.map((props) => (
-        <HeroArmySlot key={props.slot} {...props} />
-      ))}
-    </>
   )
 }
