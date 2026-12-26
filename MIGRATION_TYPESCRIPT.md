@@ -9,7 +9,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
 | En cours | Temps de qualification : répartir les parcours de publication entre trois tâches. | 27 tests ciblés réussis. Mesure GitHub Actions et qualification du groupe à faire. |
-| En cours | Temps de qualification : limiter le téléchargement des archives et captures historiques. | 28 tests ciblés réussis. Temps de téléchargement après changement à mesurer. |
+| En cours | Temps de qualification : limiter le téléchargement des archives et captures historiques. | Les tests gardent les portraits HD et l’archive vérifiée par les preuves natives. Temps de téléchargement après changement à mesurer. |
 | En cours | Temps de qualification : lancer les tâches longues après la réussite de `suites`. | Qualification et durée GitHub Actions à mesurer. |
 | Validé et publié | Prérequis G0 à G5 sur `aabf4236`. P02 autorisée selon le journal du 24 décembre à 00 h 08. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) et [journal de progression](docs/typescript-migration/progress.log). |
 | Validé et publié | Premier lot P02 à `23a07a33` : pilote TypeScript, moteur 0.4.331, parcours réparés. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51485167144), vrai démarrage vérifié le 24 décembre à 3 h 13. |
