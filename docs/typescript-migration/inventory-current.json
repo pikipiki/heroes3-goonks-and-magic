@@ -1384,6 +1384,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/cave-builder-ruin-view.mjs": {
+    "evidence": "src/browser/cave-builder-ruin-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/cave-builder-session.mjs": {
     "evidence": "src/browser/cave-builder-session.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3619,6 +3624,12 @@
   "src/browser/cave-builder-ruin-offers.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/cave-builder-ruin-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/cave-builder-schema.test.mts et tests/quality/cave-builder.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8466,6 +8477,11 @@
   },
   "tests/quality/campaign-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/cave-builder-entrypoints.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet DOM)",
     "owner": "quality",
     "role": "active_test"
   },

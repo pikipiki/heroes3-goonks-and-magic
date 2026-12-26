@@ -219,10 +219,10 @@ it('renders ruined town ghost recruitment and faction rebuild options', async ()
   const panel = builderPanel()
 
   expect(panel.textContent).toContain('Goonks')
-  expect(panel.textContent).toContain('gratuit')
-  expect(panel.textContent).toContain('3 ressources')
+  expect(panel.textContent).toContain('free')
+  expect(panel.textContent).toContain('3 resources')
 
-  await player.press('Recruter 1 fantôme (gratuit)')
+  await player.press('Recruit 1 ghost (free)')
   await player.press('Confirm')
 
   expect(commands).toEqual([[103, 1, 2, 4, 1, 0]])

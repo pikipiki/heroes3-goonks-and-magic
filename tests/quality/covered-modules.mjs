@@ -60,6 +60,7 @@ export const coveredModules = [
   'generated/web/cave-builder-intact-view.mjs',
   'generated/web/cave-builder-offers.mjs',
   'generated/web/cave-builder-ruin-offers.mjs',
+  'generated/web/cave-builder-ruin-view.mjs',
   'generated/web/cave-builder-page.mjs',
   'generated/web/cave-builder-session.mjs',
   'generated/web/cave-builder.mjs',
