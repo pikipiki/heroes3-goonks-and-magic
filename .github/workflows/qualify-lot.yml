@@ -385,7 +385,7 @@ jobs:
           assert.deepEqual(runRefusals({run: read('run.json'), jobs, pin, repository: process.env.GITHUB_REPOSITORY}), [])
           const path = '.github/workflows/pages.yml'
           for (const candidate of ['HEAD', deployed]) {
-            const changed = git('diff', '--name-only', '-z', sha, candidate).split('\0').filter(Boolean)
+            const changed = git('diff', '--name-only', '--no-renames', '-z', sha, candidate).split('\0').filter(Boolean)
             const relevant = changed.filter((file) => !/^docs\/.*\.md$|^tests\/[^/]+\.test\.mjs$/u.test(file))
             assert.deepEqual(changeRefusals(relevant, {qualified: git('show', `${sha}:${path}`), published: git('show', `${candidate}:${path}`)}), [])
           }
@@ -400,7 +400,7 @@ jobs:
           archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
           jq -e --arg sha "$donor" --argjson run "$run" --arg image "$runner" \
             --arg archive "$(git rev-parse "HEAD:$archive")" --arg data "$(git rev-parse 'HEAD:game-data')" \
-            '.sha == $sha and .run == $run and .runner == $image and .archive == $archive and .data == $data and .unchanged and (.fingerprint | test("^[0-9a-f]{64}$"))' "$proof/inputs.json"
+            '.sha == $sha and .run == $run and .runner == $image and .archive == $archive and .data == $data and .unchanged and (.fingerprint | test("^[0-9a-f]{64}$")) and (.publicFingerprint | test("^[0-9a-f]{64}$"))' "$proof/inputs.json"
           jq -n --arg ref "$deployed" --arg candidate "$GITHUB_SHA" --slurpfile donor "$proof/inputs.json" \
             '{candidate: $candidate, reference: $ref, donor: $donor[0]}' > "$proof/reuse.json"
           VERIFY
@@ -420,6 +420,10 @@ jobs:
         continue-on-error: true
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
+          GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
+          GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
+          GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: |
           set -euo pipefail
           archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
@@ -430,7 +434,11 @@ jobs:
           pnpm install --frozen-lockfile --ignore-scripts
           node scripts/verify-web-inputs.mjs
           pnpm run prepare:web
-          bash tests/quality/stage-package.sh
+          pnpm run build:web
+          pnpm run verify:web
+          bash tests/quality/stage-package.sh --fingerprint dist > "$RUNNER_TEMP/public-fingerprint.txt"
+          env -u GOONK_LOBBY_RELAY -u GOONK_HOSTED_POOL_ENDPOINT -u GOONK_HOSTED_ENDPOINT -u GOONK_PUSH_PUBLIC_KEY \
+            bash tests/quality/stage-package.sh
       - id: bind
         env:
           BUILT: ${{ steps.candidate.outcome }}
@@ -440,6 +448,7 @@ jobs:
           if [ "$BUILT" = success ] && test -s "$fingerprint" && test -s "$proof/inputs.json" &&
             expected="$(jq -er '.fingerprint | select(test("^[0-9a-f]{64}$"))' "$proof/inputs.json")" &&
             [ "$(cat "$fingerprint")" = "$expected" ] &&
+            [ "$(cat "$RUNNER_TEMP/public-fingerprint.txt")" = "$(jq -er .publicFingerprint "$proof/inputs.json")" ] &&
             [ "$(node -p 'process.versions.node')" = "$(jq -er .node "$proof/inputs.json")" ]; then
             echo 'reuse=true' >> "$GITHUB_OUTPUT"
           else
@@ -693,7 +702,12 @@ jobs:
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
-        run: node scripts/verify-web-inputs.mjs && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
+        run: |
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web
+          bash tests/quality/stage-package.sh --fingerprint dist > "$RUNNER_TEMP/public-fingerprint.txt"
       - name: Stage the package for native browser tests
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
@@ -990,6 +1004,10 @@ jobs:
             work/browser-tests
             web
             mod/tum-era/content/translation
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: needs.browser-plan.outputs.reuse != 'true'
+        with:
+          node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: needs.browser-plan.outputs.reuse == 'true'
         with:
@@ -1059,11 +1077,16 @@ jobs:
           const runner = `${process.env.ImageOS ?? ''}:${process.env.ImageVersion ?? ''}`
           const evidence = [...records, ...proofs.filter(({fingerprint}) => fingerprint)]
           const node = process.versions.node
+          const publicFingerprints = new Set(
+            proofs.filter(({name}) => /^(packaged|classic)-/.test(name)).map((proof) => proof.publicFingerprint),
+          )
+          const [publicFingerprint] = publicFingerprints
           const unchanged = Boolean(process.env.ImageOS && process.env.ImageVersion) &&
+            publicFingerprints.size === 1 && /^[0-9a-f]{64}$/.test(publicFingerprint) &&
             evidence.every((proof) => proof.runner === runner && proof.node === node) &&
             records.every(({compared, differences, declared}) => compared && differences === 0 && declared.length === 0)
           const inputs = {sha: context.sha, reference: context.reference, run: Number(process.env.GITHUB_RUN_ID), runner, node, unchanged,
-            archive: git('rev-parse', `HEAD:${archive}`), data: git('rev-parse', 'HEAD:game-data'), fingerprint: original.fingerprint}
+            archive: git('rev-parse', `HEAD:${archive}`), data: git('rev-parse', 'HEAD:game-data'), fingerprint: original.fingerprint, publicFingerprint}
           writeFileSync(join(process.env.RUNNER_TEMP, 'browser-inputs.json'), JSON.stringify(inputs) + '\n')
           JS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
