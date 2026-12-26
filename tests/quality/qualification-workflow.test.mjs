@@ -145,7 +145,7 @@ it('limits checkout downloads and fetches the candidate archive for engine jobs'
 
   expect(suites).toContain('/outputs/goonk-art/portraits-hd-*-v1.png')
 
-  for (const job of ['suites', 'packaged', 'engine', 'source127']) {
+  for (const job of ['suites', 'measure', 'packaged', 'engine', 'source127']) {
     const definition = workflowJob(qualification, job)
 
     expect(definition).toContain('scripts/prepare-web.mjs)')
