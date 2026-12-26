@@ -17,79 +17,26 @@ vi.mock('../../web/ui/components.mjs', () => ({
 
 vi.mock('../../web/ui/material-components.mjs', () => ({
   commanderSkillArt: (skillId) => `skill-${skillId}.png`,
-  escapeUI: (value) => String(value ?? ''),
-  ratingMarkup: ({value, max, label}) => `<span data-rating="${value}/${max}" aria-label="${label}"></span>`,
-  chipMarkup: ({label}) => `<span class="chip">${label}</span>`,
-  renderMarkup(target, markup) {
-    target.innerHTML = markup;
-    target.filterSelect = markup.includes('data-tree-filter') ? createMockDom('select') : null;
-  },
-  setClickHandler(button, handler) {
-    button.onClick = handler;
-  },
-  createAccordion({parent, className, open, markup}) {
-    const accordion = createMockDom('details');
-
-    accordion.className = className;
-    accordion.open = Boolean(open);
-    accordion.innerHTML = markup;
-
-    const chooseMatches = [...markup.matchAll(/data-tree-choose="(\d+)"/g)];
-
-    accordion.chooseButtons = chooseMatches.map((match) => {
-      const btn = createMockDom('button');
-
-      btn.dataset.treeChoose = match[1];
-
-      return btn;
-    });
-    parent.append(accordion);
-
-    return accordion;
-  },
 }));
+
+vi.mock('../../web/ui/mui-runtime.mjs', async () => {
+  const { readMessage } = await import('../../src/i18n/messages');
+
+  return { readMessage, showCommanderTree: vi.fn() };
+});
 
 function createMockDom(tagName) {
   const attributes = new Map();
-  const listeners = new Map();
   const children = [];
 
   return {
     tagName: tagName.toUpperCase(),
     className: '',
-    innerHTML: '',
-    open: false,
-    dataset: {},
     children,
-    listeners,
-    chooseButtons: [],
-    filterSelect: null,
     setAttribute: (name, value) => attributes.set(name, value),
     getAttribute: (name) => attributes.get(name),
-    addEventListener: (name, handler) => listeners.set(name, handler),
-    append(...nodes) {
-      children.push(...nodes);
-    },
-    querySelector(selector) {
-      if (selector === '[data-tree-filter]') return this.filterSelect;
-
-      if (selector === '[data-tree-choose]') return this.chooseButtons[0] || null;
-
-      return null;
-    },
-    querySelectorAll(selector) {
-      if (selector === '[data-tree-choose]') return this.chooseButtons;
-
-      if (selector === '[data-tree-ability]') return children;
-
-      return [];
-    },
+    append: (...nodes) => { children.push(...nodes); },
   };
-}
-
-function chooseFilter(root, value) {
-  root.filterSelect.value = value;
-  root.filterSelect.listeners.get('change')();
 }
 
 afterEach(() => {
@@ -175,38 +122,52 @@ describe('commander-tree', () => {
       onSelect: (value) => selections.push(value),
     });
 
-    chooseFilter(rootEn, '0');
-    chooseFilter(rootEn, 'all');
+    const { showCommanderTree } = await import('../../web/ui/mui-runtime.mjs');
+    const [mountedEn, viewEn] = showCommanderTree.mock.lastCall;
+
+    expect(mountedEn).toBe(rootEn);
+    expect(viewEn.toolbar.options.map(({value}) => value)).toEqual(['all', '0', '1', '2', '9']);
+    expect(viewEn.masteryOpen).toBe(true);
+    expect(viewEn.expanded).toEqual([10]);
+    expect(viewEn.abilities.map(({abilityId}) => abilityId)).toEqual([10, 14, 12, 11, 13, 15]);
+    expect(viewEn.abilities[0]).toMatchObject({title: 'Strike Title', effect: 'Deals extra damage'});
+    expect(viewEn.abilities[2]).toMatchObject({title: 'Attack + Defense', effect: 'Single line effect'});
+    expect(viewEn.abilities[3]).toMatchObject({title: 'Learned Power', effect: '', state: 'learned'});
+    viewEn.toolbar.onFilter(0);
+    viewEn.toolbar.onFilter(null);
+    viewEn.onSelect(viewEn.skills[0].choice.choiceId);
+    viewEn.onSelect(viewEn.abilities[0].choice.choiceId);
 
     expect(filters).toEqual([0, null]);
-
-    const masteryAccordion = rootEn.children[0];
-
-    masteryAccordion.chooseButtons[0].onClick();
-
-    const abilityList = rootEn.children[1];
-
-    abilityList.children[0].chooseButtons[0].onClick();
-
     expect(selections).toEqual([0, 10]);
-
-    abilityList.children[1].open = true;
-    abilityList.children[1].listeners.get('toggle')();
-
-    expect(abilityList.children[0].open).toBe(false);
-
-    abilityList.children[1].open = false;
-    abilityList.children[1].listeners.get('toggle')();
 
     localeSession.language = 'fr';
 
     const rootFr = renderCommanderTree({...tree, selectedSkill: 0}, [], {filter: 0});
+    const [mountedFr, viewFr] = showCommanderTree.mock.lastCall;
 
+    expect(mountedFr).toBe(rootFr);
     expect(rootFr.getAttribute('aria-label')).toBe('Arbre de spécialisation du commandant');
+    expect(viewFr.toolbar.selected).toBe('0');
+    expect(viewFr.toolbar.filterLabel).toBe('Filtrer les capacités');
+    expect(viewFr.skills[0]).toMatchObject({name: 'Attaque', choice: {selected: true}});
+    expect(viewFr.abilities.map(({abilityId}) => abilityId)).toEqual([10, 14, 12, 11]);
+    expect(viewFr.toolbar.onFilter(null)).toBeUndefined();
+    expect(viewFr.onSelect(viewFr.skills[0].choice.choiceId)).toBeUndefined();
+    expect(viewFr.onSelect(viewFr.abilities[0].choice.choiceId)).toBeUndefined();
+  });
 
-    chooseFilter(rootFr, 'all');
-    rootFr.children[0].chooseButtons[0].onClick();
-    rootFr.children[1].children[0].chooseButtons[0].onClick();
+  it('keeps unknown unnamed skills and missing ability descriptions readable', async () => {
+    const head = createMockDom('head');
+    vi.stubGlobal('document', {createElement: createMockDom, head});
+    const { showCommanderTree } = await import('../../web/ui/mui-runtime.mjs');
+    const tree = {skills: [{id: 99, rank: 0}], abilities: [{id: 16, requires: [99]}], maxRank: 5, masterRank: 4};
+
+    renderCommanderTree(tree, []);
+    const [, view] = showCommanderTree.mock.lastCall;
+
+    expect(view.skills[0].name).toBe('');
+    expect(view.abilities[0]).toMatchObject({title: '', effect: '', state: 'locked'});
   });
 });
 
