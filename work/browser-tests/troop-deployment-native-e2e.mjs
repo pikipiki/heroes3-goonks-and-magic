@@ -110,7 +110,10 @@ async function cancelDeployment(journey, troop, before, activate) {
 
 async function deployOneCreature(journey, { troop, target, before }) {
   const panel = await openDeployment(journey, touch)
-  const slider = panel.getByRole('slider', { name: /^(?:Quantity|Quantité)$/u })
+  const slider = panel.getByRole('slider', {
+    name: words.quantity,
+    exact: true,
+  })
   const quantity = panel.getByRole('spinbutton', { name: words.quantity })
   await slider.press('End')
   await expect(quantity).toHaveValue(String(troop.maximum))
