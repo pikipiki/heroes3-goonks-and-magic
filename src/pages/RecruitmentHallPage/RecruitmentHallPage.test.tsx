@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { createStateStore } from '../../browser/engine/state-store.mjs'
 import { localeSession } from '../../browser/locale-state.mjs'
+import { HallForm } from '../../components/recruitment/HallForm/HallForm'
 import { RecruitmentHallPage } from './RecruitmentHallPage'
 import type { StateStore } from '../../browser/engine/state-store.types.mjs'
 import type { PriceCreature } from '../../browser/recruitment-hall-session.types.mjs'
@@ -98,6 +99,34 @@ beforeEach(() => {
   vi.clearAllMocks()
 })
 
+it('includes the visible rank in the button name when a form has no name', () => {
+  const description = 'Form I, unlocked'
+
+  render(
+    <HallForm
+      form={{
+        unitId: PIKEMAN.id,
+        name: '',
+        label: description,
+        rank: 'I',
+        locked: false,
+        selected: false,
+        cost: PIKEMAN.cost ?? [],
+      }}
+      price="60"
+      lockLabel="Locked"
+      attachPicture={attach}
+      onPress={actions.press}
+      onFocus={actions.select}
+    />,
+  )
+
+  expect(screen.getByRole('button', { name: /^I\s*60$/u })).toHaveAttribute(
+    'aria-description',
+    description,
+  )
+})
+
 it('shows each family, its stock and its forms', () => {
   show()
 
@@ -111,13 +140,18 @@ it('shows each family, its stock and its forms', () => {
   expect(within(families).getByText('5 available')).toBeInTheDocument()
 
   const pikeman = screen.getByRole('button', {
-    name: 'Pikeman, form I, unlocked',
+    name: /^Pikeman.*60/u,
   })
   const paladin = screen.getByRole('button', {
-    name: 'Paladin, form 7, locked',
+    name: /^Paladin.*Locked/u,
   })
 
   expect(pikeman).toHaveAttribute('aria-pressed', 'true')
+  expect(pikeman).toHaveAttribute(
+    'aria-description',
+    'Pikeman, form I, unlocked',
+  )
+  expect(paladin).toHaveAttribute('aria-description', 'Paladin, form 7, locked')
   expect(within(pikeman).getByRole('img', { name: 'Gold' })).toHaveAttribute(
     'src',
     GOLD_ICON,
@@ -148,9 +182,7 @@ it('reports each action of the player', async () => {
   const user = userEvent.setup()
 
   show()
-  await user.click(
-    screen.getByRole('button', { name: 'Paladin, form 7, locked' }),
-  )
+  await user.click(screen.getByRole('button', { name: /^Paladin.*Locked/u }))
   await user.click(screen.getByRole('button', { name: 'Decrease quantity' }))
   await user.click(screen.getByRole('button', { name: 'Increase quantity' }))
   await user.click(screen.getByRole('button', { name: 'Max' }))

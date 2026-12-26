@@ -1,9 +1,10 @@
 import {fileURLToPath} from 'node:url';
 import {ESLint} from 'eslint';
 import {expect, it, vi} from 'vitest';
+import configuration from './eslint.config.mjs';
 
 const repository = fileURLToPath(new URL('../..', import.meta.url));
-const eslint = new ESLint({cwd: repository, overrideConfigFile: 'tests/quality/eslint.config.mjs'});
+const eslint = new ESLint({cwd: repository, overrideConfigFile: true, overrideConfig: configuration});
 
 const violations = async (source, extension = 'mjs') => {
   const [report] = await eslint.lintText(source, {filePath: `src/quality-probe.${extension}`});

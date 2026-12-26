@@ -83,6 +83,9 @@ it('shows the first spell and closes the guild', async () => {
   expect(
     screen.getByRole('region', { name: 'Spell level 1' }),
   ).toHaveTextContent('Deals damage')
+  expect(
+    screen.getByRole('heading', { name: 'Magic Arrow', level: 3 }),
+  ).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Magic Arrow' })).toHaveAttribute(
     'aria-pressed',
     'true',

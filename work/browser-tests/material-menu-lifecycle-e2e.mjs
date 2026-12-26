@@ -9,8 +9,18 @@ import { silenceTestAudio } from './silent-audio.mjs'
 
 const rounds = 8
 const labels = {
-  fr: { more: 'Autres actions', recruitAll: 'Tout recruter' },
-  en: { more: 'More actions', recruitAll: 'Recruit all' },
+  fr: {
+    more: 'Autres actions',
+    recruitAll: 'Tout recruter',
+    pikeman: 'Lancier',
+    pikemanDescription: 'Pikeman, forme I, débloquée',
+  },
+  en: {
+    more: 'More actions',
+    recruitAll: 'Recruit all',
+    pikeman: 'Pikeman',
+    pikemanDescription: 'Pikeman, form I, unlocked',
+  },
 }
 const map = stateFor(['map', { mode: 'map' }])
 const town = stateFor(['town', { mode: 'town' }])
@@ -36,15 +46,19 @@ async function closeMenu(page, more) {
   await expect(more).toHaveCount(1)
 }
 
-async function replaceRoster(page, show, round, recruitAll) {
+async function replaceRoster(page, show, round, languageLabels) {
+  const { recruitAll, pikeman, pikemanDescription } = languageLabels
   await show(hall)
   const dialog = page.getByRole('dialog')
   const action = dialog.getByRole('button', { name: recruitAll, exact: true })
-  await expect(action).toBeEnabled()
-  await dialog
-    .getByRole('button', { name: /I, (?:débloquée|unlocked)$/u })
+  const creature = dialog
+    .getByRole('button')
+    .filter({ has: page.getByText(pikeman, { exact: true }) })
     .nth(round % 3)
-    .tap()
+
+  await expect(action).toBeEnabled()
+  await expect(creature).toHaveAttribute('aria-description', pikemanDescription)
+  await creature.tap()
   await expect(action, 'choosing a creature keeps the action').toHaveCount(1)
   await show(renamedHall(round))
   await expect(action, 'a new roster keeps the action').toHaveCount(1)
@@ -56,17 +70,20 @@ async function replaceRoster(page, show, round, recruitAll) {
 }
 
 async function exerciseCycles(browser, viewport, language) {
-  const { more, recruitAll } = labels[language]
+  const languageLabels = labels[language]
   const page = await browser.newPage({ viewport, hasTouch: true })
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   const show = await openShell(page, screenCases, language)
-  const trigger = page.getByRole('button', { name: more, exact: true })
+  const trigger = page.getByRole('button', {
+    name: languageLabels.more,
+    exact: true,
+  })
   for (let round = 0; round < rounds; round += 1) {
     await show({ ...town, day: round + 1 })
     await closeMenu(page, trigger)
-    await replaceRoster(page, show, round, recruitAll)
+    await replaceRoster(page, show, round, languageLabels)
   }
   expect(errors).toEqual([])
   await page.close()

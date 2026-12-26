@@ -33,7 +33,7 @@ it('closes with Escape and stays open when its surroundings are pressed', async 
   expect(onClose).toHaveBeenCalledOnce()
 })
 
-it('reports the end of its closing', async () => {
+it('makes the dialog inert during closing and reports when it has closed', async () => {
   const onClosed = vi.fn()
 
   const { rerender } = render(
@@ -48,6 +48,10 @@ it('reports the end of its closing', async () => {
     </GameDialog>,
   )
 
+  const [dialogRoot] = screen.getAllByRole('presentation')
+
+  expect(dialogRoot).not.toHaveAttribute('inert')
+
   rerender(
     <GameDialog
       open={false}
@@ -60,8 +64,12 @@ it('reports the end of its closing', async () => {
     </GameDialog>,
   )
 
+  expect(dialogRoot).toHaveAttribute('inert')
+  expect(onClosed).not.toHaveBeenCalled()
+
   await waitFor(() => expect(onClosed).toHaveBeenCalledOnce())
 
+  expect(dialogRoot).not.toBeInTheDocument()
   expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument()
 })
 

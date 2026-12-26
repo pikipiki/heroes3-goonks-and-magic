@@ -24,7 +24,13 @@ async function recruitPikemen(journey) {
   const { page, engine } = journey
   await chooseAction(journey, 'Recruitment hall')
   const before = await engine.untilMode('fort')
-  await page.getByRole('button', { name: /^Pikeman, form I/u }).tap()
+  const pikeman = page.getByRole('button', { name: /^Pikeman/u })
+
+  await expect(pikeman).toHaveAttribute(
+    'aria-description',
+    'Pikeman, form I, unlocked',
+  )
+  await pikeman.tap()
   await page
     .getByRole('spinbutton', { name: 'Recruit quantity' })
     .fill(String(recruited))
