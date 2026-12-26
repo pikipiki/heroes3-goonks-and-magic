@@ -4,3 +4,10 @@ export interface BuilderHandlers {
   readonly confirmOffer: () => void
   readonly openLauncher: () => void
 }
+
+export interface Choice {
+  readonly offerIndex: number
+  readonly operation: number
+  readonly selection: number
+  readonly option: number
+}

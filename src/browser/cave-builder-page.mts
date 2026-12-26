@@ -1,3 +1,4 @@
+import { closestTarget } from './closest-target.mjs'
 import { bodyMarkup, ruinWarning } from './cave-builder-offers.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { translate } from './i18n.mjs'
@@ -12,20 +13,16 @@ import {
 } from './ui/mui-runtime.mjs'
 import type { CaveBuilderShellState } from '../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
 import type { BuilderContext } from './cave-builder-offers.mjs'
-import type { BuilderHandlers } from './cave-builder-page.types.mjs'
+import type { BuilderHandlers, Choice } from './cave-builder-page.types.mjs'
 import type { BuilderProgress } from './cave-builder-session.types.mjs'
 import type {
   BuilderBuilding,
   BuilderData,
 } from './engine/cave-builder-schema.mjs'
 
-export interface Choice {
-  readonly button: HTMLButtonElement
-  readonly operation: number
-  readonly selection: number
-  readonly option: number
-}
+export type { Choice } from './cave-builder-page.types.mjs'
 
+const OFFER_BUTTON = 'button[data-builder-op]'
 const MODAL_CONTRACT = {
   name: 'cave-builder',
   modal: true,
@@ -89,6 +86,7 @@ type BuilderPanel = ReturnType<typeof mountPanel>
 function statusText(
   { choice, pending, timedOut }: BuilderProgress<Choice>,
   buildings: readonly BuilderBuilding[] | undefined,
+  label: string,
 ) {
   if (pending) return 'En attente du jeu…'
 
@@ -101,18 +99,29 @@ function statusText(
   const warning =
     ruinWarning(building, buildings) || 'Confirme pour effectuer ce choix.'
 
-  return `${choice.button.textContent} — ${warning}`
+  return `${label} — ${warning}`
 }
 
-export function chosenAction(button: HTMLButtonElement): Choice {
-  const { builderOp, selection, option } = button.dataset
-
-  return {
-    button,
-    operation: Number(builderOp),
-    selection: Number(selection),
-    option: Number(option || 0),
+export function chosenAction(event: Event): Choice | null {
+  const body = event.currentTarget
+  const button = closestTarget<HTMLButtonElement>(event, OFFER_BUTTON)
+  if (!(body instanceof Element) || !button) {
+    return null
   }
+
+  const offerIndex = Array.from(body.querySelectorAll(OFFER_BUTTON)).indexOf(
+    button,
+  )
+  if (offerIndex < 0 || button.disabled) {
+    return null
+  }
+
+  const { builderOp, selection: selected, option: detail } = button.dataset
+  const operation = Number(builderOp)
+  const selection = Number(selected)
+  const option = Number(detail || 0)
+
+  return { offerIndex, operation, selection, option }
 }
 
 function paintProgress(
@@ -121,10 +130,17 @@ function paintProgress(
   data: BuilderData,
 ) {
   const { choice, pending } = progress
-  for (const button of body.querySelectorAll('[data-builder-op]'))
-    button.setAttribute('aria-pressed', String(button === choice?.button))
+  const buttons = body.querySelectorAll<HTMLButtonElement>(OFFER_BUTTON)
+  for (const [offerIndex, button] of buttons.entries()) {
+    button.setAttribute(
+      'aria-pressed',
+      String(offerIndex === choice?.offerIndex),
+    )
+  }
 
-  const status = statusText(progress, data.buildings ?? undefined)
+  const selected = choice ? buttons.item(choice.offerIndex) : null
+  const label = selected?.textContent ?? ''
+  const status = statusText(progress, data.buildings ?? undefined, label)
   const canConfirm = Boolean(data.canAct && !pending && choice)
 
   updateScreen(() => state.publish({ status, canConfirm }))
