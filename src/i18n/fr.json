@@ -189,7 +189,7 @@
   "heroArmy.dock.equipmentTitle": "Équiper une troupe avec un objet du sac",
   "heroArmy.dock.manage": "Gérer la troupe",
   "heroArmy.dock.more": "Plus",
-  "heroArmy.dock.moreAccessible": "Autres actions",
+  "heroArmy.dock.moreAccessible": "Plus d’actions",
   "heroArmy.slot.empty": "Libre",
   "heroArmy.slot.emptyPosition": "Emplacement libre #{position}",
   "heroArmy.slot.ranged": "À distance",

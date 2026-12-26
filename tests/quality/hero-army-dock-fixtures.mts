@@ -10,7 +10,7 @@ export const ARMY_DOCK_LABELS: HeroArmyDockLabels = {
   details: '🔍 Fiche',
   detailsTitle: 'Voir la fiche détaillée de la créature',
   more: 'Plus',
-  moreAccessible: 'Autres actions',
+  moreAccessible: 'Plus d’actions',
   split: 'Scinder',
   quantity: 'Quantité à scinder',
   decrease: 'Diminuer la quantité',

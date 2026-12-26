@@ -83,7 +83,6 @@ function FilledSlot({
 export function HeroArmySlot({
   slot,
   slotLabel,
-  accessibleLabel,
   emptyLabel,
   selected,
   target,
@@ -110,7 +109,6 @@ export function HeroArmySlot({
       className={classes.join(' ')}
       data-mui-component="Button"
       data-army-slot={slot}
-      aria-label={accessibleLabel}
       aria-pressed={selected}
     >
       <Box component="span" className="hero-army-slot-num">

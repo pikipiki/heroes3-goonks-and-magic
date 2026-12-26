@@ -23,12 +23,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const findSlot: Story['play'] = async ({
-  args: { accessibleLabel },
+  args: { slotLabel, emptyLabel, unit },
   canvas,
 }) => {
-  await expect(
-    canvas.getByRole('button', { name: accessibleLabel }),
-  ).toBeInTheDocument()
+  const button = canvas.getByRole('button')
+
+  await expect(button).toHaveAccessibleName()
+  await expect(button).toHaveTextContent(slotLabel)
+  await expect(button).toHaveTextContent(unit?.name ?? emptyLabel)
 }
 
 export const Libre: Story = { play: findSlot }
