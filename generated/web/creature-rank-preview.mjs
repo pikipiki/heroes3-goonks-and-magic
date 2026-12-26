@@ -1,135 +1,180 @@
-import { creatureRankTabSelection } from './creature-rank-tab-selection.mjs'
-import { closestTarget } from './closest-target.mjs'
 import {
   comparisonMarkup,
   isRankList,
   radarModel,
 } from './creature-rank-model.mjs'
+import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
 import {
   createUIElement,
-  escapeUI,
   renderMarkup,
   useRadarChart,
 } from './ui/material-components.mjs'
-import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
-const maximumRank = 10
+import {
+  disposeMaterialRoot,
+  readMessage,
+  showCreatureRankPreview,
+} from './ui/mui-runtime.mjs'
+const MAXIMUM_RANK = 10
 export function rankNumberFormatter(isFrench) {
   const native = new Intl.NumberFormat(isFrench ? 'fr-FR' : 'en-US')
-  return {
-    format: (value) => native.format(value).replace(/[\u00a0\u202f]/g, ' '),
+  function format(value) {
+    return native.format(value).replace(/[\u00a0\u202f]/g, ' ')
   }
+  return { format }
 }
 export function rankPreviewAvailable(ranks) {
   return isRankList(ranks)
 }
 function captionText({ current, preview, isFrench, formatter }) {
+  const language = isFrench ? 'fr' : 'en'
   const { rank } = preview
-  if (rank === current.rank)
-    return isFrench ? 'Valeurs actuelles' : 'Current values'
-  if (rank < current.rank)
-    return isFrench
-      ? `Rang ${rank} · déjà dépassé`
-      : `Rank ${rank} · already passed`
-  const threshold = formatter.format(Number(preview.threshold))
-  return isFrench
-    ? `Aperçu au rang ${rank} · ${threshold} XP`
-    : `Preview at rank ${rank} · ${threshold} XP`
-}
-function controlsMarkup({ preview, view, isFrench }, integrated) {
-  const choices = creatureRankTabSelection(view, integrated)
-  const labels = {
-    detail: isFrench ? 'Détail' : 'Details',
-    radar: isFrench ? '5 forces' : '5 attributes',
+  if (rank === current.rank) {
+    return readMessage('creatureRank.current', language)
   }
-  const tabs =
-    choices.length === 0
-      ? ''
-      : verticalTabsMarkup({
-          className: 'creature-rank__tabs',
-          label: isFrench ? 'Vue des gains de rang' : 'Rank gains view',
-          landscapeOnly: true,
-          items: choices.map(({ key, selected }) => ({
-            label: labels[key],
-            selected,
-            attributes: `data-rank-view="${key}"`,
-          })),
-        })
-  const sliderLabel = isFrench ? 'Rang à prévisualiser' : 'Rank to preview'
-  return `<input class="creature-rank__slider" type="range" min="0" max="${maximumRank}" step="1" value="${preview.rank}" data-rank-preview data-marks="labels" aria-label="${escapeUI(sliderLabel)}"><p class="creature-rank__caption" data-rank-caption></p><div class="creature-rank__workspace${integrated ? ' creature-rank__workspace--integrated' : ''}">${tabs}<div class="creature-rank__view" data-rank-panel></div></div>`
+  if (rank < current.rank) {
+    return readMessage('creatureRank.passed', language).replace(
+      '{rank}',
+      String(rank),
+    )
+  }
+  const threshold = formatter.format(Number(preview.threshold))
+  return readMessage('creatureRank.preview', language)
+    .replace('{rank}', String(rank))
+    .replace('{experience}', threshold)
 }
 function createBox(name) {
   const box = createUIElement('div')
   box.classList.add(name)
   return box
 }
-const elementIn = (parent, selector) =>
-  required(parent.querySelector(selector), `creature rank ${selector}`)
 function createView({ ranks, currentRank, language, unit, selection }) {
-  if (!isRankList(ranks)) return null
+  if (!isRankList(ranks)) {
+    return null
+  }
   const current = ranks[currentRank]
-  if (!current) return null
+  if (!current) {
+    return null
+  }
   const isFrench = language === 'fr'
   const chosen = selection
     ? Number(selection.rank)
     : Math.min(currentRank + 1, ranks.length - 1)
+  const formatter = rankNumberFormatter(isFrench)
+  const preview = ranks[chosen] ?? current
   return {
     ranks,
     current,
     isFrench,
-    formatter: rankNumberFormatter(isFrench),
-    preview: ranks[chosen] ?? current,
+    formatter,
+    preview,
     view: 'detail',
     unit,
   }
 }
-export function mountRankPreview(host, options) {
-  const shown = createView(options)
-  if (!host || !shown) return () => {}
-  const { selection, radarHost } = options
-  let disposeRadar = () => {}
-  const controls = createBox('creature-rank')
-  host.append(controls)
-  renderMarkup(controls, controlsMarkup(shown, Boolean(selection)))
+function readControls(shown) {
+  const caption = captionText(shown)
+  const {
+    preview: { rank },
+    view: selectedView,
+  } = shown
+  return { caption, rank, selectedView }
+}
+function createRankPanels(shown, integrated, radarHost) {
   const detail = createBox('creature-rank__detail')
   const radar = createBox('creature-rank__radar')
-  const paintDetail = () => renderMarkup(detail, comparisonMarkup(shown))
-  const paintRadar = () => {
-    disposeRadar = useRadarChart(radar, radarModel(shown))
+  let panel = null
+  let releaseRadar
+  function attachView(element) {
+    panel = element
   }
-  function paint(view) {
-    elementIn(controls, '[data-rank-caption]').textContent = captionText(view)
-    const panel = elementIn(controls, '[data-rank-panel]')
-    if (selection) {
-      if (!panel.firstElementChild) panel.append(detail)
-      if (!radar.parentElement) (radarHost ?? panel).append(radar)
+  function paintDetail() {
+    const markup = comparisonMarkup(shown)
+    renderMarkup(detail, markup)
+  }
+  function paint() {
+    const activePanel = required(panel, 'creature rank panel')
+    if (integrated) {
+      if (!detail.parentElement) {
+        activePanel.append(detail)
+      }
+      if (!radar.parentElement) {
+        const chart = radarHost ?? activePanel
+        chart.append(radar)
+      }
       paintDetail()
-      paintRadar()
+      releaseRadar = useRadarChart(radar, radarModel(shown))
       return
     }
-    const active = view.view === 'radar' ? radar : detail
-    if (panel.firstElementChild !== active) panel.replaceChildren(active)
-    if (active === radar) paintRadar()
-    else paintDetail()
+    const active = shown.view === 'radar' ? radar : detail
+    if (activePanel.firstElementChild !== active) {
+      activePanel.replaceChildren(active)
+    }
+    if (active === radar) {
+      releaseRadar = useRadarChart(radar, radarModel(shown))
+    } else {
+      paintDetail()
+    }
   }
-  controls.addEventListener('input', ({ target }) => {
-    if (
-      !(target instanceof HTMLInputElement) ||
-      !target.matches('[data-rank-preview]')
-    )
+  function release() {
+    releaseRadar?.()
+    radar.remove()
+  }
+  return { attachView, paint, release }
+}
+function bindRankPreview(host, shown, options) {
+  const { selection, radarHost } = options
+  const source = createStateStore(readControls(shown))
+  const language = shown.isFrench ? 'fr' : 'en'
+  const controls = createBox('creature-rank')
+  const integrated = selection != null
+  const panels = createRankPanels(shown, integrated, radarHost)
+  function selectRank(rank) {
+    const preview = shown.ranks[rank]
+    if (!preview || preview === shown.preview) {
       return
-    const preview = shown.ranks[Math.round(Number(target.value))]
-    if (!preview || preview === shown.preview) return
+    }
     shown.preview = preview
-    if (selection) selection.rank = preview.rank
-    paint(shown)
+    if (selection) {
+      selection.rank = preview.rank
+    }
+    source.publish(readControls(shown))
+    panels.paint()
+  }
+  function selectView(view) {
+    shown.view = view
+    source.publish(readControls(shown))
+    panels.paint()
+  }
+  function release() {
+    panels.release()
+    disposeMaterialRoot(controls, false)
+    controls.remove()
+  }
+  const sliderLabel = readMessage('creatureRank.slider', language)
+  const tabsLabel = readMessage('creatureRank.views', language)
+  const detailLabel = readMessage('creatureRank.detail', language)
+  const radarLabel = readMessage('creatureRank.attributes', language)
+  host.append(controls)
+  showCreatureRankPreview(controls, {
+    source,
+    integrated,
+    maximumRank: MAXIMUM_RANK,
+    sliderLabel,
+    tabsLabel,
+    detailLabel,
+    radarLabel,
+    attachView: panels.attachView,
+    onRankChange: selectRank,
+    onSelect: selectView,
   })
-  controls.addEventListener('click', (event) => {
-    const tab = closestTarget(event, '[data-rank-view]')
-    if (!tab || tab.dataset.rankView === shown.view) return
-    shown.view = tab.dataset.rankView
-    paint(shown)
-  })
-  paint(shown)
-  return () => disposeRadar()
+  panels.paint()
+  return release
+}
+export function mountRankPreview(host, options) {
+  const shown = createView(options)
+  if (!host || !shown) {
+    return () => {}
+  }
+  return bindRankPreview(host, shown, options)
 }

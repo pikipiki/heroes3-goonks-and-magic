@@ -5,7 +5,7 @@
   "src/browser/campaign-setup.mts": 1,
   "src/browser/commander-tree.mts": 1,
   "src/browser/creature-detail-tabs.mts": 2,
-  "src/browser/creature-rank-preview.mts": 2,
+  "src/browser/creature-rank-preview.mts": 1,
   "src/browser/creature-view-layout.mts": 3,
   "src/browser/creature-view-markup.mts": 1,
   "src/browser/creature-view-render.mts": 1,
