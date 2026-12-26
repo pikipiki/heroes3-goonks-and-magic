@@ -48,7 +48,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from './theme.mjs';
 import {themed} from './themed.mts';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
-import {optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
+import {keepButtonClasses,optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
 import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
 const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
 // A button moved into a menu still belongs to its original render root.
@@ -306,14 +306,9 @@ export function createMaterialElement(tag='div'){
  flushSync(()=>react.render(themed(element)));
  const node=host.firstElementChild;
  for(const [type,handler,options]of listeners)node.addEventListener(type,handler,options);
- if(tag==='button'){Object.defineProperty(node,'className',{configurable:true,get:()=>node.getAttribute('class')||'',set:value=>{
-  const custom=[...new Set(String(value).split(/\s+/).filter(name=>name&&!name.startsWith('Mui')&&!name.startsWith('css-')))];
-  const {disabled,...props}=propsFor(node);props.className=custom.join(' ');props.variant='outlined';
-  // Store adapter classes as actual MUI props. Ripple/focus renders then keep
-  // the overflow trigger marker instead of overwriting imperative DOM classes.
-  flushSync(()=>react.render(themed(h(Button,props))));
-  node.classList.toggle('Mui-disabled',node.disabled);
- }});}
+ // Store adapter classes as actual MUI props. Ripple/focus renders then keep
+ // the overflow trigger marker instead of overwriting imperative DOM classes.
+ if(tag==='button') keepButtonClasses(node,props=>flushSync(()=>react.render(themed(h(Button,props)))));
  isolated.set(node,{host,react,connected:false});
  if(!isolatedObserver){isolatedObserver=new MutationObserver(()=>{for(const [node,record]of isolated){if(node.isConnected)record.connected=true;else if(record.connected&&!isMaterialNodeAlive(node)){record.host.append(node);record.react.unmount();isolated.delete(node);}}});isolatedObserver.observe(document.body,{childList:true,subtree:true});}
  return node;

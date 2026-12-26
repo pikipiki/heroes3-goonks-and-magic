@@ -78,3 +78,29 @@ export function propsFor(node) {
   }
   return props
 }
+
+export function keepButtonClasses(button, renderButton) {
+  function readClassName() {
+    return button.getAttribute('class') || ''
+  }
+
+  function writeClassName(value) {
+    const names = String(value).split(/\s+/)
+    const custom = names.filter((name) => {
+      const muiClass = name.startsWith('Mui') || name.startsWith('css-')
+
+      return name && !muiClass
+    })
+    const { disabled, ...props } = propsFor(button)
+    props.className = [...new Set(custom)].join(' ')
+    props.variant = 'outlined'
+    renderButton(props)
+    button.classList.toggle('Mui-disabled', button.disabled)
+  }
+
+  Object.defineProperty(button, 'className', {
+    configurable: true,
+    get: readClassName,
+    set: writeClassName,
+  })
+}
