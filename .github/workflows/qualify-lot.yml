@@ -475,9 +475,13 @@ jobs:
           path: ${{ runner.temp }}/packaged-check-durations.tsv
           if-no-files-found: ignore
   journeys:
-    name: Play the publication journeys
+    name: Play the publication journeys, ${{ matrix.part }}
     needs: packages
     if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [browser, storybook, lifecycle]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -502,20 +506,24 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Build the last successful Pages deployment
+        if: matrix.part != 'lifecycle'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tests/quality/visual-reference.sh
       - name: Verify the browser journeys
+        if: matrix.part == 'browser'
         timeout-minutes: 40
         run: bash tests/quality/quality-journeys.sh all
-      - run: bash tests/quality/record-checks.sh journeys
+      - if: matrix.part == 'browser'
+        run: bash tests/quality/record-checks.sh journeys
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.part == 'browser'
         with:
           name: checked-journeys
           path: ${{ runner.temp }}/goonk-checked
           if-no-files-found: error
       - name: Check Storybook components
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         timeout-minutes: 10
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
@@ -523,17 +531,17 @@ jobs:
           pnpm --dir tests/quality run build-storybook
           pnpm --dir tests/quality run test:storybook
       - name: Compare Storybook screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         timeout-minutes: 10
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: bash tests/quality/compare-storybook-reference.sh
       - name: Verify unmounting, hidden shell elements and keyboard reach
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'lifecycle' }}
         timeout-minutes: 15
         run: pnpm --dir tests/quality run test:lifecycle
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         with:
           name: storybook-review
           path: ${{ runner.temp }}/goonk-storybook-comparison

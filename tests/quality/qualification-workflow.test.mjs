@@ -35,6 +35,30 @@ const steps = pages.split(/^ {6}- /mu)
 
 const stepWith = (text) => steps.filter((step) => step.includes(text))
 
+it('runs each publication journey group once and keeps its artifacts', () => {
+  const journeys = workflowJob(qualification, 'journeys')
+  const groups = journeys.split(/^ {6}- /mu)
+
+  expect(journeys).toContain('part: [browser, storybook, lifecycle]')
+  expect(journeys).toContain('fail-fast: false')
+
+  for (const [command, partition] of [
+    ['quality-journeys.sh all', 'browser'],
+    ['record-checks.sh journeys', 'browser'],
+    ['name: checked-journeys', 'browser'],
+    ['run build-storybook', 'storybook'],
+    ['run test:storybook', 'storybook'],
+    ['compare-storybook-reference.sh', 'storybook'],
+    ['name: storybook-review', 'storybook'],
+    ['run test:lifecycle', 'lifecycle'],
+  ]) {
+    const matches = groups.filter((step) => step.includes(command))
+
+    expect(matches, command).toHaveLength(1)
+    expect(matches[0]).toContain(`matrix.part == '${partition}'`)
+  }
+})
+
 it('plays each packaged check once, in the publication and in the qualification', () => {
   const [, matrix] = /\n {8}part: \[(.+)\]\n/u.exec(qualification)
   const parts = matrix.split(', ').map((part) => part.slice(1, -1).split(' '))
