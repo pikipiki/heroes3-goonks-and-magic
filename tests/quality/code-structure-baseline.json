@@ -96,7 +96,7 @@
   "src/browser/campaign-dialog-form.mts func-style": 1,
   "src/browser/campaign-dialog-form.mts goonk/namedFunctions": 1,
   "src/browser/campaign-media.mts id-length": 1,
-  "src/browser/cave-builder-offers.mts id-denylist": 20,
+  "src/browser/cave-builder-offers.mts id-denylist": 7,
   "src/browser/cave-builder-offers.mts func-style": 4,
   "src/browser/cave-builder-page.mts func-style": 1,
   "src/browser/cave-builder-page.mts goonk/namedFunctions": 6,
