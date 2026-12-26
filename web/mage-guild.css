@@ -30,7 +30,7 @@ html.goonk-mobile #mobile-app[data-mode=mage-guild]{grid-template-columns:minmax
 .mage-guild-spells img{width:34px;height:32px;object-fit:contain}
 .mage-guild-spells span{overflow-wrap:anywhere}
 .mage-guild-detail{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:6px;border-top:1px solid #a28454;background:#25191066}
-.mage-guild-detail h4{margin:0;color:#ffe1a5;font-size:var(--ui-type-body1)}
+.mage-guild-detail h3{margin:0;color:#ffe1a5;font-size:var(--ui-type-body1)}
 .mage-guild-detail p,.mage-guild-empty{margin:4px 0 0;color:#f1ddbd;font-size:var(--ui-type-body2);line-height:1.25;overflow-wrap:anywhere}
 .mage-guild-detail button{margin-top:5px}
 .mobile-mage-guild footer{font-size:var(--ui-type-body2)}

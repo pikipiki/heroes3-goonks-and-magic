@@ -8,6 +8,9 @@ import noHiddenReactUi from './no-hidden-react-ui.mjs';
 import noFixedTestWait from './no-fixed-test-wait.mjs';
 import noSetTimeout from './no-set-timeout.mjs';
 import noUseEffect from './no-use-effect.mjs';
+import {requireImageAlt} from './require-image-alt.mts';
+import {noClickOnlyStaticControl} from './no-click-only-static-control.mts';
+import {iconButtonName} from './icon-button-name.mts';
 import {interactionPolicy, testInteractionRules} from './test-interaction-policy.mjs';
 
 const explicitBinding = {
@@ -82,6 +85,9 @@ export default [{
       'no-hidden-react-ui': noHiddenReactUi,
       'no-set-timeout': noSetTimeout,
       'no-fixed-test-wait': noFixedTestWait,
+      'require-image-alt': requireImageAlt,
+      'no-click-only-static-control': noClickOnlyStaticControl,
+      'icon-button-name': iconButtonName,
       ...testInteractionRules,
     }},
   },
@@ -107,7 +113,10 @@ export default [{
   rules: {'no-restricted-syntax': ['error', explicitBinding, ...namedOrders, ...engineAccess]},
 }, {
   files: ['src/**/*.{jsx,tsx}'],
-  rules: {'goonk/no-hidden-react-ui': 'error'},
+  rules: {'goonk/no-hidden-react-ui': 'error', 'goonk/require-image-alt': 'error'},
+}, {
+  files: ['src/**/*.tsx'],
+  rules: {'goonk/no-click-only-static-control': 'error', 'goonk/icon-button-name': 'error'},
 }, {
   files: ['**/*.{ts,mts,cts,tsx}'],
   languageOptions: {parser: typescriptParser},

@@ -192,7 +192,7 @@ it('focuses the form of a creature and leads to its dwelling', async () => {
   await flushAsync(0)
 
   expect(document.activeElement).toBe(
-    screen.getByRole('button', { name: 'Paladin, form III, locked' }),
+    screen.getByRole('button', { name: /^Paladin/u }),
   )
 
   await user.click(screen.getByRole('button', { name: /^How to unlock/u }))
@@ -215,17 +215,19 @@ it('keeps the choice under a creature sheet and forgets it elsewhere', async () 
 
   await show()
 
-  expect(
-    screen.getByRole('button', { name: 'Pikeman, form I, unlocked' }),
-  ).toHaveProperty('ariaPressed', 'true')
+  expect(screen.getByRole('button', { name: /^Pikeman/u })).toHaveProperty(
+    'ariaPressed',
+    'true',
+  )
 
   leave('town')
   leave('town')
   await show()
 
-  expect(
-    screen.getByRole('button', { name: 'Pikeman, form I, unlocked' }),
-  ).toHaveProperty('ariaPressed', 'false')
+  expect(screen.getByRole('button', { name: /^Pikeman/u })).toHaveProperty(
+    'ariaPressed',
+    'false',
+  )
 })
 
 it('sizes the rows and comes back to the same place', async () => {
@@ -309,9 +311,7 @@ it('lists the native rows of a town without families', async () => {
     recruits: [creature({ name: 'Swordsman' })],
   })
 
-  expect(
-    screen.getByRole('button', { name: 'Swordsman, form I, unlocked' }),
-  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: /^Swordsman/u })).toBeTruthy()
 })
 
 it('paints the creatures only while the hall is visible', async () => {

@@ -8,6 +8,8 @@ Adopter les principes de `goonk-country` après vérification de leur compatibil
 
 Le [backend Node](backend-assessment.md) est inclus dans le plan avec des lots DDD B00 à B06 et des validations propres. Le moteur C++ reste une frontière native, sans réécriture implicite. La [référence goonk-country](reference-goonk-country.json) fixe les fichiers et le commit effectivement lus. Les sources de ces dépôts voisins ne sont pas modifiées lors de cette préparation.
 
+DeepSeek rédige les modules simples qui lui sont délégués et dispose de deux corrections au plus par module après sa première proposition. Codex, Claude Code ou Antigravity fournit le diagnostic exact, vérifie chaque résultat via son abonnement et prend les tâches complexes. Le [circuit de correction](coordination.md#corrections-deepseek-après-un-contrôle) précise les preuves et les réservations par tentative.
+
 ## Commentaires et ADR
 
 La [politique des commentaires](comment-policy.md) applique la nouvelle demande : Tautology/Stale à supprimer, Excuse à suivre par issue avant retrait, Decision Record à déplacer en ADR. Le skill canonique `delete-comment` et le lint autonome par empreintes rendent le processus répétable. Le ratchet conserve les commentaires actuels puis n’autorise que leur réduction ; l’audit sémantique et le nettoyage restent à réaliser après caractérisation. Les licences, directives et types JSDoc utiles font l’objet d’une revue distincte.

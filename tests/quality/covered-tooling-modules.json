@@ -119,6 +119,7 @@
   "tests/quality/problem-counts.mts",
   "tests/quality/qualification/accept-results.mjs",
   "tests/quality/qualification/reuse-rules.mjs",
+  "tests/quality/qualify-coverage-files.mts",
   "tests/quality/readability-rules.mts",
   "tests/quality/readability.mts",
   "tests/quality/report-storage-bridge-coverage.mjs",
@@ -205,5 +206,9 @@
   "work/browser-tests/screen-dependency-recorder.mjs",
   "work/browser-tests/stable-capture.mjs",
   "work/browser-tests/storage-worker-bootstrap.mjs",
-  "work/browser-tests/wog-options-slow-repro.mjs"
+  "work/browser-tests/wog-options-slow-repro.mjs",
+  "tests/quality/jsx-a11y-props.mts",
+  "tests/quality/require-image-alt.mts",
+  "tests/quality/no-click-only-static-control.mts",
+  "tests/quality/icon-button-name.mts"
 ]
