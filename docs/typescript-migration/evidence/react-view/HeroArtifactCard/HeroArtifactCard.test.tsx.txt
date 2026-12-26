@@ -36,7 +36,7 @@ it('shows the artefact details with no actions during the move', () => {
 
 it('places the move and assembly commands in the supplied dock', async () => {
   const user = userEvent.setup()
-  const actions = renderCard({
+  const { move, combine } = renderCard({
     kind: 'item',
     moveLabel: 'Move',
     moveDisabled: false,
@@ -47,13 +47,13 @@ it('places the move and assembly commands in the supplied dock', async () => {
   await user.click(within(dock).getByRole('button', { name: 'Move' }))
   await user.click(within(dock).getByRole('button', { name: 'Assemble' }))
 
-  expect(actions.move).toHaveBeenCalledOnce()
-  expect(actions.combine).toHaveBeenCalledOnce()
+  expect(move).toHaveBeenCalledOnce()
+  expect(combine).toHaveBeenCalledOnce()
 })
 
 it('omits the combination and disables moving for a read-only artefact', async () => {
   const user = userEvent.setup()
-  const actions = renderCard({
+  const { move: moveArtifact } = renderCard({
     kind: 'item',
     moveLabel: 'Move',
     moveDisabled: true,
@@ -65,14 +65,14 @@ it('omits the combination and disables moving for a read-only artefact', async (
 
   expect(move).toBeDisabled()
   expect(screen.getAllByRole('button')).toHaveLength(1)
-  expect(actions.move).not.toHaveBeenCalled()
+  expect(moveArtifact).not.toHaveBeenCalled()
 })
 
 it.each([true, false])(
   'only confirms an eligible destination when disabled is %s',
   async (disabled) => {
     const user = userEvent.setup()
-    const actions = renderCard({
+    const { confirm, cancel } = renderCard({
       kind: 'move',
       confirmLabel: 'Valider',
       confirmDisabled: disabled,
@@ -82,7 +82,7 @@ it.each([true, false])(
     await user.click(screen.getByRole('button', { name: 'Valider' }))
     await user.click(screen.getByRole('button', { name: 'Annuler' }))
 
-    expect(actions.confirm).toHaveBeenCalledTimes(disabled ? 0 : 1)
-    expect(actions.cancel).toHaveBeenCalledOnce()
+    expect(confirm).toHaveBeenCalledTimes(disabled ? 0 : 1)
+    expect(cancel).toHaveBeenCalledOnce()
   },
 )
