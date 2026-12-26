@@ -103,3 +103,5 @@ Le deuxième sous-lot sur Troupes, avant l’ajustement commun du titre, passe 3
 ## Correctif du nom de la case Armée
 
 Le nom de la case est porté par le groupe de contenu visible. Le bouton hérite de ce nom, les portraits gardent leur rôle image et les statistiques leur rôle définition ainsi que leur relation descriptive. La story vérifie le rôle du portrait et l’appel du peintre. Les 30 essais de la case et de l’armée passent. Les quatre essais Storybook de la case passent sur Chromium et WebKit. Les quatre variantes de cartes de statistiques passent localement. Les parcours du jeu assemblé continuent avant la qualification.
+
+Contrôle préparatoire GitHub sur `8e60ac2494c901b68c8753978c789985e24626b1`. Le workflow temporaire rejoue la tâche des statistiques et les deux groupes de parcours du paquet qui avaient échoué, avec les commandes et seuils existants. Cette branche sert seulement à exécuter ces tâches.

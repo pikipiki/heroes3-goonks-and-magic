@@ -1,0 +1,78 @@
+name: P06 targeted army checks
+on:
+  push:
+    branches: ['targeted/p06-army-three-checks-20261226']
+permissions:
+  contents: read
+jobs:
+  army:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Play the publication journeys, browser-6 - stat-cards
+            part: ''
+            checks: ''
+          - name: Check the packaged game, part 2, group 6
+            part: '2'
+            checks: tavern army details on chromium|hero army details on chromium
+          - name: Check the packaged game, part 3, group 8
+            part: '3'
+            checks: tavern army details on webkit|hero army details on webkit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8e60ac2494c901b68c8753978c789985e24626b1'
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Verify the stat-card journey
+        if: matrix.part == ''
+        run: bash tests/quality/quality-journeys.sh --select stat-cards
+      - name: Prepare the selected native engine and verify the site
+        if: matrix.part != ''
+        env:
+          GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
+          GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
+          GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
+          GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          test -n "$archive"
+          mkdir -p "$(dirname "$archive")"
+          git cat-file blob "HEAD:$archive" > "$archive"
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web
+      - name: Stage the package for native browser tests
+        if: matrix.part != ''
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: bash tests/quality/stage-package.sh
+      - name: Verify the originally failing packaged scenarios
+        if: matrix.part != ''
+        timeout-minutes: 35
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '0'
+          PART: ${{ matrix.part }}
+          PACKAGED_CHECKS: ${{ matrix.checks }}
+        run: bash tests/quality/packaged-checks.sh "$PART"

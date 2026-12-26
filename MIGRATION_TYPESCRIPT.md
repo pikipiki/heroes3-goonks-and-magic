@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Armée. Préparer les trois tâches ciblées sur le candidat des portraits et statistiques accessibles.
+
 Armée. Le groupe de contenu redonne accès au portrait et aux statistiques. Le contrôle des cartes et Storybook passent localement. Rejouer les parcours natifs ciblés avant le contrôle complet.
 
 P06. Laisser une troupe est publié sur `260a51fa9`. Son essai iPhone échoue à l’initialisation de WebDriverAgent. La qualification de Rejoindre avec un code sur `6bb5f207` est annulée pendant un checkout de couverture. Le lot reste bloqué. Armée #133 à #136 est en contrôle complet sur `04f1dda99`, composé depuis le dernier Pages. Le correctif Storybook Armée passe sur Chromium et WebKit. Les cinq modules Flash en mode `high` sont acceptés, sans correction envoyée. Voir le dernier relais pour les preuves et la suite.
