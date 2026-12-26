@@ -114,10 +114,12 @@ it('compares every screen of every suite once during a qualification', () => {
 
 it('reports a lost part, a repeated part and a foreign screen', () => {
   const parts = qualifiedParts()
-  const lost = parts.filter(([, shard]) => shard !== '2/4')
+  const [gameplayPart] = parts.filter(([suite]) => suite === 'gameplay')
+  const [, shard] = gameplayPart
+  const lost = parts.filter((part) => part !== gameplayPart)
 
   expect(comparisonGaps(matrixRecords(lost)).missing).toEqual(
-    expectedImages('gameplay', '2/4').map((image) => `gameplay/${image}`),
+    expectedImages('gameplay', shard).map((image) => `gameplay/${image}`),
   )
 
   const again = [...parts, ['market']]
