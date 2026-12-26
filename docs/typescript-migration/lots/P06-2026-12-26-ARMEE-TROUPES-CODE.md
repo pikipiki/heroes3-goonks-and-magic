@@ -311,6 +311,16 @@ Commandant, Équipement et Chargement est sauvegardé sur `backup/p06-commander-
 
 Deux composants DeepSeek ont réussi après une correction. Le modèle a un exemple supplémentaire de séparation entre rendu, déclaration issue de `screen` et assertion. Les deux patches acceptés sont archivés. Le registre confirme 191 envois, 187 reçus, quatre imputations au maximum, aucune réservation en attente et 2,240908200 USD dépensés. Aucun avertissement à 80 %.
 
-## Registre du parcours Bâtiments
+## Bâtiments conservé et contrôle suivant ouvert
 
-La tâche de couverture « Measure candidate sources, shard 4 » de [52011838803](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) a repéré trois modules Bâtiments sans parcours associé. Le détail, les commandes et la liste sont déclarés dans « Construire un bâtiment », qui conserve ses preuves Vitest et moteur natives. Les neuf tests du registre passent. La projection inclut les corrections du lint initial, qui passe avec le format et les gardes DOM. Le contrôle 52011838803 poursuit ses tâches déjà lancées. Consulter son résultat terminal avant de relancer.
+[Le contrôle Bâtiments 52011838803](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) se termine avec 94 tâches vertes, huit en échec et deux sautées. Les quatre parties Construction divergent de la référence Pages et leur agrégation échoue. Deux parcours moteur échouent. Le registre de trois modules Bâtiments est corrigé sur `backup/p06-buildings-player-journeys-20261226` à `47a28e2f8` et ses neuf tests passent. Les seuils restent inchangés.
+
+Le seul [contrôle complet 52014333654](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52014333654) vérifie Commandant, Équipement et Chargement sur `764ac4491`, après la version Pages Créatures. Les 45 tests ciblés, les quatre mesures à 100 % sur 16 modules, le lint et le format passent. La commande 35074 suit le résultat dans `/private/tmp/goonk-p06-commander-equipment-loading-qualification`.
+
+Le dernier sort est sauvegardé à `207b069e4` sur `backup/p06-battle-last-spell-20261226`. Les flèches du roster sont sauvegardées à `85ad57eeb` sur `backup/p06-hero-roster-arrow-20261226`. Chromium passe. WebKit reproduit le même déplacement sur le roster d’origine. La projection Armée 137 à 139 et 141 est en cours de reprise sur ce groupe dans le checkout indiqué par `/private/tmp/goonk-p06-army-second-on-command.current`. Le sélecteur français du menu a été aligné dans son test, qui passe localement avec le registre des parcours.
+
+DeepSeek a validé quatre composants de présentation du salon et du choix des cartes au premier essai. Les patches sont archivés. Deux composants supplémentaires sont en cours pendant le contrôle du groupe 163 à 165.
+
+## Correction des captures Bâtiments
+
+Le compteur de groupe héritait auparavant de la typographie du titre. Le compteur React utilisait un second composant Typography avec une hauteur de ligne différente. Le retour à un compteur inline maintient le titre MUI et rétablit les dimensions d’origine. Les deux captures WebKit françaises à 820 px passent de 69 770 et 20 254 pixels différents à zéro dans le comparateur local. Le premier quart de la comparaison officielle locale passe ses 56 captures sans écart. La référence est la version Pages Créatures. Le registre Construction est inclus. Les autres orientations et langues ainsi que les deux parcours moteur rouges du contrôle précédent restent à confirmer par la qualification.

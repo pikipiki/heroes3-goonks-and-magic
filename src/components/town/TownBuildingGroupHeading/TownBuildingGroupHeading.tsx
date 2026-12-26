@@ -9,10 +9,7 @@ export function TownBuildingGroupHeading({
 }: TownBuildingGroupHeadingProps): ReactNode {
   return (
     <Typography component="h3" variant="h3">
-      {label}{' '}
-      <Typography component="span" className="building-count">
-        {amount}
-      </Typography>
+      {label} <span className="building-count">{amount}</span>
     </Typography>
   )
 }

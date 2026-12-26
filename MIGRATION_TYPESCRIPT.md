@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les trois modules Bâtiments sont rattachés au parcours Construction. Les neuf tests du registre passent après le diagnostic du shard 4.
+P06. Le correctif visuel de Bâtiments rétablit la hauteur des titres de groupe. La première partie locale des comparaisons passe 56 captures sans écart.
+
+P06. Les PR 163 à 165 sont en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52014333654) sur Pages Créatures. Bâtiments reste bloqué par ses comparaisons et deux parcours moteur.
 
 P06. [Safari GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) passe sur Créatures et calendrier, déjà en ligne. Les PR Bâtiments 160 à 162 sont de nouveau en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) après correction du lint.
 
