@@ -1,0 +1,47 @@
+name: Review the ruined Cave Builder offers and commands
+on:
+  push:
+    branches: ['quality/cave-builder-ruins-dom-review-20261226']
+permissions:
+  contents: read
+jobs:
+  cave-builder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: pnpm --dir tests/quality run lint
+      - name: Measure the changed Builder modules with both sets of offers
+        working-directory: tests/quality
+        run: |
+          set -euo pipefail
+          node_modules/.bin/vitest run cave-builder CaveBuilder react-entry --maxWorkers=4 \
+            --coverage --coverage.include=generated/web/cave-builder-offers.mjs \
+            --coverage.include=generated/web/cave-builder-page.mjs \
+            --coverage.include=generated/web/cave-builder.mjs \
+            --coverage.include=generated/web/cave-builder-intact-view.mjs \
+            --coverage.include=generated/web/cave-builder-ruin-view.mjs \
+            --coverage.include=src/components/town/CaveBuilderOffers/CaveBuilderOffers.tsx \
+            --coverage.include=src/components/town/CaveBuilderShell/CaveBuilderShell.tsx \
+            --coverage.include=src/main.tsx --coverage.reporter=json-summary \
+            --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/cave-evidence"
+          jq -e 'del(.total) | length == 8 and all(.[]; .lines.pct == 100 and .statements.pct == 100 and .functions.pct == 100 and .branches.pct == 100)' "$RUNNER_TEMP/cave-evidence/coverage-summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: cave-module-coverage
+          path: ${{ runner.temp }}/cave-evidence
+          if-no-files-found: warn
