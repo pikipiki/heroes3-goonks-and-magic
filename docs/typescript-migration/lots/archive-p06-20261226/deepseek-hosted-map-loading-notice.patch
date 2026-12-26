@@ -1,0 +1,108 @@
+diff --git a/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.stories.tsx b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.stories.tsx
+new file mode 100644
+index 000000000..e95b0b36d
+--- /dev/null
++++ b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.stories.tsx
+@@ -0,0 +1,25 @@
++import { HostedMapLoadingNotice } from './HostedMapLoadingNotice'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'En ligne/Avis de chargement des cartes',
++  component: HostedMapLoadingNotice,
++  args: {
++    message: 'Chargement des autres cartes…',
++    loading: true,
++  },
++} satisfies Meta<typeof HostedMapLoadingNotice>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const ChargementDesCartes: Story = {}
++
++export const EchecDuChargement: Story = {
++  args: {
++    message: 'Certaines cartes n’ont pas pu être chargées.',
++    loading: false,
++  },
++}
+diff --git a/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.test.tsx b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.test.tsx
+new file mode 100644
+index 000000000..1fff732d9
+--- /dev/null
++++ b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.test.tsx
+@@ -0,0 +1,32 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { HostedMapLoadingNotice } from './HostedMapLoadingNotice'
++
++it('marks the notice while loading', () => {
++  render(
++    <HostedMapLoadingNotice message="Chargement des autres cartes…" loading />,
++  )
++
++  const status = screen.getByRole('status')
++
++  expect(status).toHaveTextContent('Chargement des autres cartes…')
++  expect(status).toHaveClass('hosted-match-loading')
++  expect(status).toHaveAttribute('data-picker-loading')
++})
++
++it('announces the failure without loading class', () => {
++  render(
++    <HostedMapLoadingNotice
++      message="Certaines cartes n’ont pas pu être chargées."
++      loading={false}
++    />,
++  )
++
++  const status = screen.getByRole('status')
++
++  expect(status).toHaveTextContent(
++    'Certaines cartes n’ont pas pu être chargées.',
++  )
++  expect(status).not.toHaveClass('hosted-match-loading')
++  expect(status).toHaveAttribute('data-picker-loading')
++})
+diff --git a/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.tsx b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.tsx
+new file mode 100644
+index 000000000..818f64059
+--- /dev/null
++++ b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.tsx
+@@ -0,0 +1,23 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { HostedMapLoadingNoticeProps } from './HostedMapLoadingNotice.types'
++
++export function HostedMapLoadingNotice({
++  message,
++  loading,
++}: HostedMapLoadingNoticeProps): ReactNode {
++  const loadingClass = loading ? 'hosted-match-loading' : undefined
++
++  return (
++    <Typography
++      component="p"
++      variant="body2"
++      role="status"
++      data-picker-loading
++      className={loadingClass}
++    >
++      {message}
++    </Typography>
++  )
++}
+diff --git a/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.ts b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.ts
+new file mode 100644
+index 000000000..59c674ef3
+--- /dev/null
++++ b/src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.ts
+@@ -0,0 +1,4 @@
++export interface HostedMapLoadingNoticeProps {
++  readonly message: string
++  readonly loading: boolean
++}

@@ -1,0 +1,90 @@
+diff --git a/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.stories.tsx b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.stories.tsx
+new file mode 100644
+index 000000000..ddf3bf9b1
+--- /dev/null
++++ b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.stories.tsx
+@@ -0,0 +1,19 @@
++import { HostedSavedSeatLabel } from './HostedSavedSeatLabel'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'En ligne/Libellé de place mémorisée',
++  component: HostedSavedSeatLabel,
++  args: {
++    gameName: 'Partie dédiée',
++    referenceLabel: '#abc123',
++    presenceLabel: '2 joueurs connectés',
++  },
++} satisfies Meta<typeof HostedSavedSeatLabel>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Libelle: Story = {}
+diff --git a/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.test.tsx b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.test.tsx
+new file mode 100644
+index 000000000..60a7e874a
+--- /dev/null
++++ b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.test.tsx
+@@ -0,0 +1,18 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { HostedSavedSeatLabel } from './HostedSavedSeatLabel'
++
++it('renders the saved seat labels as inline siblings', () => {
++  render(
++    <HostedSavedSeatLabel
++      gameName="Partie dédiée"
++      referenceLabel="#abc123"
++      presenceLabel="2 joueurs connectés"
++    />,
++  )
++
++  expect(screen.getByText('Partie dédiée').tagName).toBe('STRONG')
++  expect(screen.getByText('#abc123').tagName).toBe('SMALL')
++  expect(screen.getByText('2 joueurs connectés').tagName).toBe('SPAN')
++  expect(screen.queryByRole('button')).not.toBeInTheDocument()
++})
+diff --git a/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx
+new file mode 100644
+index 000000000..2dddbd557
+--- /dev/null
++++ b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx
+@@ -0,0 +1,24 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { HostedSavedSeatLabelProps } from './HostedSavedSeatLabel.types'
++
++export function HostedSavedSeatLabel({
++  gameName,
++  referenceLabel,
++  presenceLabel,
++}: HostedSavedSeatLabelProps): ReactNode {
++  return (
++    <>
++      <Typography component="strong" variant="body2">
++        {gameName}
++      </Typography>
++      <Typography component="small" variant="body2">
++        {referenceLabel}
++      </Typography>
++      <Typography component="span" variant="body2">
++        {presenceLabel}
++      </Typography>
++    </>
++  )
++}
+diff --git a/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.ts b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.ts
+new file mode 100644
+index 000000000..e58d6ca62
+--- /dev/null
++++ b/src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.ts
+@@ -0,0 +1,5 @@
++export interface HostedSavedSeatLabelProps {
++  readonly gameName: string
++  readonly referenceLabel: string
++  readonly presenceLabel: string
++}

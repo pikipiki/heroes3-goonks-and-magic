@@ -1,0 +1,94 @@
+diff --git a/src/components/online/HostedDeleteCopy/HostedDeleteCopy.stories.tsx b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.stories.tsx
+new file mode 100644
+index 000000000..7e0aa739f
+--- /dev/null
++++ b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.stories.tsx
+@@ -0,0 +1,20 @@
++import { HostedDeleteCopy } from './HostedDeleteCopy'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'En ligne/Copie de suppression',
++  component: HostedDeleteCopy,
++  args: {
++    title: 'Delete this game?',
++    gameName: 'The Lost Mine',
++    explanation:
++      'The save and access for every player will be removed from the server.',
++  },
++} satisfies Meta<typeof HostedDeleteCopy>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const Copie: Story = {}
+diff --git a/src/components/online/HostedDeleteCopy/HostedDeleteCopy.test.tsx b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.test.tsx
+new file mode 100644
+index 000000000..9f8cae537
+--- /dev/null
++++ b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.test.tsx
+@@ -0,0 +1,21 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { HostedDeleteCopy } from './HostedDeleteCopy'
++
++it('shows the delete title, game name and explanation', () => {
++  const props = {
++    title: 'Delete this game?',
++    gameName: 'The Lost Mine',
++    explanation: 'The save and access for every player will be removed.',
++  }
++
++  render(<HostedDeleteCopy {...props} />)
++
++  expect(
++    screen.getByRole('heading', { name: 'Delete this game?', level: 2 }),
++  ).toBeInTheDocument()
++  expect(screen.getByText('The Lost Mine')).toBeInTheDocument()
++  expect(
++    screen.getByText('The save and access for every player will be removed.'),
++  ).toBeInTheDocument()
++})
+diff --git a/src/components/online/HostedDeleteCopy/HostedDeleteCopy.tsx b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.tsx
+new file mode 100644
+index 000000000..db667a2e8
+--- /dev/null
++++ b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.tsx
+@@ -0,0 +1,24 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { HostedDeleteCopyProps } from './HostedDeleteCopy.types'
++
++export function HostedDeleteCopy({
++  title,
++  gameName,
++  explanation,
++}: HostedDeleteCopyProps): ReactNode {
++  return (
++    <>
++      <Typography component="h2" id="hosted-delete-title">
++        {title}
++      </Typography>
++      <Typography component="p" variant="body2" data-delete-name>
++        {gameName}
++      </Typography>
++      <Typography component="p" variant="body2" data-delete-help>
++        {explanation}
++      </Typography>
++    </>
++  )
++}
+diff --git a/src/components/online/HostedDeleteCopy/HostedDeleteCopy.types.ts b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.types.ts
+new file mode 100644
+index 000000000..19641446d
+--- /dev/null
++++ b/src/components/online/HostedDeleteCopy/HostedDeleteCopy.types.ts
+@@ -0,0 +1,5 @@
++export interface HostedDeleteCopyProps {
++  readonly title: string
++  readonly gameName: string
++  readonly explanation: string
++}

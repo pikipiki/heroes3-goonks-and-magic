@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 163 à 165 sont en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52014333654) sur Pages Créatures. Bâtiments reste bloqué par ses comparaisons et deux parcours moteur.
+
 P06. [Safari GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52009525893) passe sur Créatures et calendrier, déjà en ligne. Les PR Bâtiments 160 à 162 sont de nouveau en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52011838803) après correction du lint.
 
 P06. Les PR Bâtiments 160 à 162 sont en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52010858786) sur `e9f298ab8d`. Les 63 tests ciblés et les 14 modules à 100 % passent.

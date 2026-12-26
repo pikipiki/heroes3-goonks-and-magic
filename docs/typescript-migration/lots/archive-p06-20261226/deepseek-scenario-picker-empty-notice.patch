@@ -1,0 +1,68 @@
+diff --git a/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.stories.tsx b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.stories.tsx
+new file mode 100644
+index 000000000..ae4a54915
+--- /dev/null
++++ b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.stories.tsx
+@@ -0,0 +1,15 @@
++import { ScenarioPickerEmptyNotice } from './ScenarioPickerEmptyNotice'
++
++import type { Meta, StoryObj } from '@storybook/react-vite'
++
++const META = {
++  title: 'En ligne/Avis de sélection vide',
++  component: ScenarioPickerEmptyNotice,
++  args: { message: 'No matching choices.' },
++} satisfies Meta<typeof ScenarioPickerEmptyNotice>
++
++export default META
++
++type Story = StoryObj<typeof META>
++
++export const EmptyNotice: Story = {}
+diff --git a/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.test.tsx b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.test.tsx
+new file mode 100644
+index 000000000..337cb440d
+--- /dev/null
++++ b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.test.tsx
+@@ -0,0 +1,12 @@
++import { render, screen } from '@testing-library/react'
++import { expect, it } from 'vitest'
++import { ScenarioPickerEmptyNotice } from './ScenarioPickerEmptyNotice'
++
++it('shows an HTML-looking message as text', () => {
++  const message = '<strong>No matching choices</strong>'
++
++  render(<ScenarioPickerEmptyNotice message={message} />)
++
++  expect(screen.getByText(message)).toHaveClass('lobby-picker-empty')
++  expect(screen.queryByRole('strong')).not.toBeInTheDocument()
++})
+diff --git a/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.tsx b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.tsx
+new file mode 100644
+index 000000000..7c9329110
+--- /dev/null
++++ b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.tsx
+@@ -0,0 +1,14 @@
++import { Typography } from '../../../ui/components.mjs'
++
++import type { ReactNode } from 'react'
++import type { ScenarioPickerEmptyNoticeProps } from './ScenarioPickerEmptyNotice.types'
++
++export function ScenarioPickerEmptyNotice({
++  message,
++}: ScenarioPickerEmptyNoticeProps): ReactNode {
++  return (
++    <Typography component="p" variant="body2" className="lobby-picker-empty">
++      {message}
++    </Typography>
++  )
++}
+diff --git a/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.ts b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.ts
+new file mode 100644
+index 000000000..c4be0dc31
+--- /dev/null
++++ b/src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.ts
+@@ -0,0 +1,3 @@
++export interface ScenarioPickerEmptyNoticeProps {
++  readonly message: string
++}
