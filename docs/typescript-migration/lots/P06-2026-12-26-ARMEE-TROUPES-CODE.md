@@ -324,3 +324,7 @@ DeepSeek a validé quatre composants de présentation du salon et du choix des c
 ## Correction des captures Bâtiments
 
 Le compteur de groupe héritait auparavant de la typographie du titre. Le compteur React utilisait un second composant Typography avec une hauteur de ligne différente. Le retour à un compteur inline maintient le titre MUI et rétablit les dimensions d’origine. Les deux captures WebKit françaises à 820 px passent de 69 770 et 20 254 pixels différents à zéro dans le comparateur local. Le premier quart de la comparaison officielle locale passe ses 56 captures sans écart. La référence est la version Pages Créatures. Le registre Construction est inclus. Les autres orientations et langues ainsi que les deux parcours moteur rouges du contrôle précédent restent à confirmer par la qualification.
+
+## Libellé anglais du projet de construction
+
+La comparaison après correction de la hauteur des groupes relevait huit écarts dans la description de reprise anglaise. Le catalogue anglais reprend le texte exact servi par Pages, `The town has already built today. You can build again tomorrow.`. Les trois tests du détail passent avec ce libellé. Les deux premiers quarts totalisent 112 captures sans écart. Les deux autres tournent dans le dossier `/private/tmp/goonk-p06-construction-difference-local`.

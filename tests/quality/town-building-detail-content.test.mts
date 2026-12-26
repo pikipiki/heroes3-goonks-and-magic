@@ -147,7 +147,7 @@ it('keeps waiting, growth, turn and project messages distinct', () => {
   expect(growthView.benefitHeading).toBe('After construction')
   expect(waiting.blocker?.instruction).toBe('Available on your turn')
   expect(tomorrow.blocker?.instruction).toBe(
-    'The town already built today. You can resume tomorrow.',
+    'The town has already built today. You can build again tomorrow.',
   )
   expect(projectWaiting.blocker?.instruction).toBe('Available on your turn')
   expect(none.blocker).toBeUndefined()

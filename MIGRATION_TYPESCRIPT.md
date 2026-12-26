@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les deux premières parties locales de Bâtiments passent 112 captures sans écart après restitution du libellé anglais de reprise.
+
 P06. Le correctif visuel de Bâtiments rétablit la hauteur des titres de groupe. La première partie locale des comparaisons passe 56 captures sans écart.
 
 P06. Les PR 163 à 165 sont en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52014333654) sur Pages Créatures. Bâtiments reste bloqué par ses comparaisons et deux parcours moteur.
