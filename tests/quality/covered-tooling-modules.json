@@ -119,6 +119,7 @@
   "tests/quality/problem-counts.mts",
   "tests/quality/qualification/accept-results.mjs",
   "tests/quality/qualification/reuse-rules.mjs",
+  "tests/quality/qualify-coverage-files.mts",
   "tests/quality/readability-rules.mts",
   "tests/quality/readability.mts",
   "tests/quality/report-storage-bridge-coverage.mjs",
