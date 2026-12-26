@@ -1,0 +1,75 @@
+import { Button, Portal, Typography } from '../../../ui/components.mjs'
+import type { ReactElement } from 'react'
+import type { HeroArtifactCardProps } from './HeroArtifactCard.types'
+
+export function HeroArtifactCard(props: HeroArtifactCardProps): ReactElement {
+  const controls = props.view.controls
+  const itemDock = (
+    <Portal container={props.dock}>
+      <Button
+        type="button"
+        variant="contained"
+        className="primary ui-button"
+        data-mui-component="Button"
+        data-ui-variant="filled"
+        data-hero-move
+        disabled={controls.kind === 'item' ? controls.moveDisabled : false}
+        onClick={props.actions.move}
+      >
+        {controls.kind === 'item' ? controls.moveLabel : null}
+      </Button>
+      {controls.kind === 'item' && controls.combination !== null ? (
+        <Button
+          type="button"
+          variant="outlined"
+          className="primary ui-button"
+          data-mui-component="Button"
+          data-ui-variant="outlined"
+          data-hero-combine={controls.combination.kind}
+          disabled={controls.combination.disabled}
+          onClick={props.actions.combine}
+        >
+          {controls.combination.label}
+        </Button>
+      ) : null}
+    </Portal>
+  )
+  const moveDock = (
+    <Portal container={props.dock}>
+      <Button
+        type="button"
+        variant="contained"
+        className="primary ui-button"
+        data-mui-component="Button"
+        data-ui-variant="filled"
+        data-hero-confirm-move
+        disabled={controls.kind === 'move' ? controls.confirmDisabled : false}
+        onClick={props.actions.confirm}
+      >
+        {controls.kind === 'move' ? controls.confirmLabel : null}
+      </Button>
+      <Button
+        type="button"
+        variant="outlined"
+        className="primary ui-button"
+        data-mui-component="Button"
+        data-ui-variant="outlined"
+        data-hero-cancel
+        onClick={props.actions.cancel}
+      >
+        {controls.kind === 'move' ? controls.cancelLabel : null}
+      </Button>
+    </Portal>
+  )
+
+  return (
+    <>
+      <Typography variant="h3">{props.view.title}</Typography>
+      <Typography variant="body2" className="hero-artifact-description">
+        {props.view.description}
+      </Typography>
+      {controls.kind === 'item' ? itemDock : null}
+      {controls.kind === 'move' ? moveDock : null}
+    </>
+  )
+}

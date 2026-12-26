@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Les trois [réponses brutes de DeepSeek pour le cartouche](docs/typescript-migration/evidence/react-view/HeroArtifactCard/deepseek/) sont consultables dans le brouillon de preuve. Le dernier candidat reste bloqué au lint après ses deux corrections.
+
 Les [six PR de coordination](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51911091116) passent les 101 tâches en 19 min 09 s. Les shards de l’échange entre héros durent 4 min 14 s et 3 min 38 s, contre 8 min 08 s avant découpage. Le pic atteint 40 tâches, avec 57 attentes d’au moins une minute et un maximum de 8 min 56 s. Pages doit vérifier le nouveau déploiement avant la qualification du Bâtisseur.
 
 | État | Sujet | Preuve ou prochaine action |
