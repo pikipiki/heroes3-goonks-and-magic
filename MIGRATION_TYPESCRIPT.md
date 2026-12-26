@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+L’essai Safari iPhone vérifie l’ouverture du menu après l’appui, recommence une seule fois si nécessaire et consigne chaque appui. Le pilote simulé passe. Safari réel reste à vérifier.
+
 La première tentative du [contrôle 51922181358](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51922181358) a atteint 100 tâches vertes. Le job grimoire a atteint sa limite lors de la préparation de la référence Pages. L’assemblage a refusé la preuve empaquetée incomplète. Seul ce job et son assemblage ont été relancés sur 611beb6e.
 
 Le [rapprochement de couverture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51919140073/job/160527104847) a refusé la qualification sur quatre modules. L’artefact authentifié montre des branches manquantes dans les offres, le dialogue et la confirmation du Bâtisseur, ainsi que ses deux points d’entrée React. Les 100 % aux quatre mesures restent exigés avant fusion. Le premier témoin ciblé a signalé un séparateur de blocs manquant. Le contrôle structurel, les quatre projets TypeScript et les 23 essais du point d’entrée passent après correction.
