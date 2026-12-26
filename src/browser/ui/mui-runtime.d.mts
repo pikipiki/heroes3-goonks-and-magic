@@ -3,6 +3,9 @@ export { readMessage } from '../../i18n/messages'
 import type { AdventureLoadingMessageProps } from '../../components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.js'
 import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types.js'
 import type { CommanderTreeViewProps } from '../../components/hero/CommanderTreeView/CommanderTreeView.types.js'
+import type { TownBuildingDockProps } from '../../components/town/TownBuildingDock/TownBuildingDock.types.js'
+import type { TownBuildingDetailProps } from '../../components/town/TownBuildingDetail/TownBuildingDetail.types.js'
+import type { TownBuildingListProps } from '../../components/town/TownBuildingList/TownBuildingList.types.js'
 import type { CreatureAdviceContentProps } from '../../components/creature/CreatureAdviceContent/CreatureAdviceContent.types.js'
 import type { GameCalendarLabelsProps } from '../../components/layout/GameCalendarLabels/GameCalendarLabels.types.js'
 import type { CreatureRankPreviewContainerProps } from '../../containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types.js'
@@ -253,4 +256,19 @@ export declare function showCreatureRankPreview(
 export declare function showCreatureAdviceContent(
   host: Element,
   props: CreatureAdviceContentProps,
+): void
+
+export declare function showTownBuildingList(
+  host: Element,
+  props: TownBuildingListProps,
+): void
+
+export declare function showTownBuildingDetail(
+  host: Element,
+  props: TownBuildingDetailProps,
+): void
+
+export declare function showTownBuildingDock(
+  host: Element,
+  props: TownBuildingDockProps,
 ): void

@@ -2,6 +2,10 @@ import { creatureIcons, renewCreatureIcons } from './engine/engine-pictures.mjs'
 import { hdCreaturePortrait, paintHDCreature } from './goonk-hd-portraits.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
+import type {
+  CreaturePortraitArtwork,
+  CreaturePortraitCanvas,
+} from '../components/creature/CreaturePortrait/CreaturePortrait.types'
 
 interface PortraitUnit {
   readonly id?: number
@@ -44,6 +48,29 @@ export function creaturePortraitLabel(unit: PortraitUnit): string {
     unit.name || readMessage('creaturePortrait.fallback', getLanguage())
 
   return String(name).replace(/[&<>"']/g, '')
+}
+
+export function describeCreaturePortrait(
+  unit: PortraitUnit,
+  source: string | undefined,
+): CreaturePortraitArtwork {
+  const creatureId = String(Number(unit.id))
+  const creatureKey = creaturePortraitKey(unit)
+  const label = creaturePortraitLabel(unit)
+  const canvas: CreaturePortraitCanvas = {
+    kind: 'canvas',
+    creatureId,
+    creatureKey,
+    label,
+  }
+  if (!source) {
+    return canvas
+  }
+
+  const fallback: CreaturePortraitCanvas = { ...canvas, creatureKey: '' }
+  const altText = unit.name ?? ''
+
+  return { kind: 'image', source, alt: altText, fallback }
 }
 
 export function creaturePortrait(unit: PortraitUnit): string {
