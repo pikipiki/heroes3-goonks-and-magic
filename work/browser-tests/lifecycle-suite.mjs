@@ -30,6 +30,12 @@ const journeys = [
   ]),
 ]
 
+const part = process.env.LIFECYCLE_PART
+const firstPart = part === 'lifecycle-1'
+const selected = part
+  ? journeys.slice(firstPart ? 0 : 5, firstPart ? 5 : undefined)
+  : journeys
+
 const server = spawn(
   process.execPath,
   ['work/browser-tests/static-server.mjs'],
@@ -48,7 +54,7 @@ try {
   ])
   process.env.GOONK_TEST_ORIGIN = `http://127.0.0.1:${port}`
   process.env.REVIEW_OUTPUT = output
-  for (const [journey, args = [], settings = {}] of journeys) {
+  for (const [journey, args = [], settings = {}] of selected) {
     console.log(`Running ${journey}`)
     Object.assign(process.env, settings)
     const script = `work/browser-tests/${journey}-e2e.mjs`
@@ -60,4 +66,4 @@ try {
 }
 if (failures.length)
   throw new Error(`Failed lifecycle journeys: ${failures.join(', ')}`)
-console.log(`PASS ${journeys.length} lifecycle journeys`)
+console.log(`PASS ${selected.length} lifecycle journeys`)

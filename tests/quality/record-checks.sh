@@ -7,7 +7,7 @@ fingerprint="$(cat "$RUNNER_TEMP/packaged-fingerprint.txt" 2>/dev/null || true)"
 differences=null
 if [ -f "$boot" ]; then differences="$(jq '[.[] | select(.changedPixels > 0)] | length' "$boot")"; fi
 mkdir -p "$folder"
-jq -n --rawfile passed "$RUNNER_TEMP/passed-checks.txt" --arg name "$name" --arg revision "$GITHUB_SHA" \
+jq -n --rawfile cases "${CLASSIC_CASE_FILE:-/dev/null}" --rawfile passed "$RUNNER_TEMP/passed-checks.txt" --arg name "$name" --arg revision "$GITHUB_SHA" \
   --arg reference "${VISUAL_REFERENCE_SHA:-}" --arg declared "${GOONK_VISUAL_CHANGES:-}" \
   --arg fingerprint "$fingerprint" --argjson differences "$differences" '
   {
@@ -18,4 +18,4 @@ jq -n --rawfile passed "$RUNNER_TEMP/passed-checks.txt" --arg name "$name" --arg
     fingerprint: $fingerprint,
     temporaryBootDifferences: $differences,
     checks: ($passed | split("\n") | map(select(. != "")))
-  }' | tee "$folder/$name.json"
+  } + (if $cases == "" then {} else {cases: ($cases | split("\n") | map(select(. != "")))} end)' | tee "$folder/$name.json"

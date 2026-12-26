@@ -9,17 +9,55 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  measure:
-    name: Measure ${{ matrix.revision }} sources
+  coverage-plan:
+    name: Select revisions for coverage
     needs: suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    outputs:
+      revisions: ${{ steps.accepted.outputs.revisions }}
+      shards: ${{ steps.accepted.outputs.shards }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/workflows/pages.yml
+          sparse-checkout-cone-mode: false
+      - name: Reuse the measure of the accepted revision
+        id: accepted
+        run: |
+          set -euo pipefail
+          run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" .github/workflows/pages.yml)"
+          previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg revision "$previous" '.head_sha == $revision and .conclusion == "success"'
+          echo 'shards=[1,2,3,4]' >> "$GITHUB_OUTPUT"
+          if gh run download "$run" -R "$GITHUB_REPOSITORY" -n measure-candidate -D "$RUNNER_TEMP/measure" &&
+            test "$(cat "$RUNNER_TEMP/measure/measured-sha.txt")" = "$previous" &&
+            test -s "$RUNNER_TEMP/measure/coverage-final.json"; then
+            echo 'revisions=["candidate"]' >> "$GITHUB_OUTPUT"
+            echo 'reused=true' >> "$GITHUB_OUTPUT"
+          else
+            rm -rf "$RUNNER_TEMP/measure"
+            echo 'revisions=["candidate","previous"]' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.accepted.outputs.reused == 'true'
+        with:
+          name: measure-previous
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
+  measure:
+    name: Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}
+    needs: coverage-plan
     strategy:
       fail-fast: false
       matrix:
-        revision: [candidate, previous]
+        revision: ${{ fromJSON(needs.coverage-plan.outputs.revisions) }}
+        shard: ${{ fromJSON(needs.coverage-plan.outputs.shards) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -30,29 +68,11 @@ jobs:
             !/outputs/**/*.zip
             !/outputs/**/*.png
           sparse-checkout-cone-mode: false
-      - name: Reuse the measure of the accepted revision
-        id: accepted
-        if: matrix.revision == 'previous'
-        run: |
-          set -euo pipefail
-          run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" .github/workflows/pages.yml)"
-          previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg revision "$previous" '.head_sha == $revision and .conclusion == "success"'
-          if gh run download "$run" -R "$GITHUB_REPOSITORY" -n measure-candidate -D "$RUNNER_TEMP/measure" &&
-            test "$(cat "$RUNNER_TEMP/measure/measured-sha.txt")" = "$previous" &&
-            test -s "$RUNNER_TEMP/measure/coverage-final.json"; then
-            echo 'reused=true' >> "$GITHUB_OUTPUT"
-          else
-            rm -rf "$RUNNER_TEMP/measure"
-          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        if: steps.accepted.outputs.reused != 'true'
         with:
           node-version: '22'
-      - if: steps.accepted.outputs.reused != 'true'
-        run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - name: Select the measured revision
-        if: steps.accepted.outputs.reused != 'true'
         run: |
           set -euo pipefail
           if [ '${{ matrix.revision }}' = previous ]; then
@@ -61,25 +81,99 @@ jobs:
             git checkout --quiet "$previous"
           fi
           git rev-parse HEAD
-      - if: steps.accepted.outputs.reused != 'true'
-        run: pnpm install --frozen-lockfile --ignore-scripts
-      - if: steps.accepted.outputs.reused != 'true'
-        run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - if: steps.accepted.outputs.reused != 'true'
-        run: pnpm run build:ui
-      - name: Run the full Vitest suite with detailed coverage
-        if: steps.accepted.outputs.reused != 'true'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Run the assigned Vitest files and record raw coverage
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ needs.coverage-plan.outputs.shards }}
         run: |
+          set -euo pipefail
           cd tests/quality
-          node_modules/.bin/vitest run --coverage --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/measure" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          total="$(jq length <<< "$SHARDS")"
+          mkdir -p "$RUNNER_TEMP/measure"
+          node_modules/.bin/vitest list --filesOnly --shard="$SHARD/$total" --json="$RUNNER_TEMP/measure/files.json"
+          node_modules/.bin/vitest run --shard="$SHARD/$total" --reporter=blob --outputFile.blob="$RUNNER_TEMP/measure/report.json" --reporter=json --outputFile.json="$RUNNER_TEMP/measure/results.json" --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
           git rev-parse HEAD > "$RUNNER_TEMP/measure/measured-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: measure-blob-${{ matrix.revision }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
+  measure-assembled:
+    name: Assemble ${{ matrix.revision }} coverage
+    needs: [coverage-plan, measure]
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: ${{ fromJSON(needs.coverage-plan.outputs.revisions) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - name: Select the measured revision
+        run: |
+          set -euo pipefail
+          if [ '${{ matrix.revision }}' = previous ]; then
+            previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
+            git fetch origin "$previous" --no-tags --depth=1
+            git checkout --quiet "$previous"
+          fi
+          git rev-parse HEAD
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: measure-blob-${{ matrix.revision }}-*
+          path: ${{ runner.temp }}/measure-shards
+      - name: Join every shard of the exact measured revision
+        env:
+          REVISION: ${{ matrix.revision }}
+          SHARDS: ${{ needs.coverage-plan.outputs.shards }}
+        run: |
+          set -euo pipefail
+          revision="$(git rev-parse HEAD)"
+          mkdir -p "$RUNNER_TEMP/measure-blobs" "$RUNNER_TEMP/measure"
+          for shard in $(jq -r '.[]' <<< "$SHARDS"); do
+            source="$RUNNER_TEMP/measure-shards/measure-blob-$REVISION-$shard"
+            test "$(cat "$source/measured-sha.txt")" = "$revision"
+            test -s "$source/report.json"
+            jq -e --slurpfile planned "$source/files.json" '
+              .success and
+              ([.testResults[].name] | sort) == ([$planned[0][].file] | sort)
+            ' "$source/results.json"
+            cp "$source/report.json" "$RUNNER_TEMP/measure-blobs/$shard.json"
+          done
+          cd tests/quality
+          node_modules/.bin/vitest list --filesOnly --json="$RUNNER_TEMP/measure-files.json"
+          jq -s -e --slurpfile planned "$RUNNER_TEMP/measure-files.json" '
+            def ordered: sort_by(.projectName, .file);
+            (add | ordered) == ($planned[0] | ordered)
+          ' "$RUNNER_TEMP/measure-shards"/*/files.json
+          node_modules/.bin/vitest run --merge-reports="$RUNNER_TEMP/measure-blobs" --coverage --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/measure" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          test -s "$RUNNER_TEMP/measure/coverage-final.json"
+          printf '%s\n' "$revision" > "$RUNNER_TEMP/measure/measured-sha.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: measure-${{ matrix.revision }}
           path: ${{ runner.temp }}/measure
           if-no-files-found: error
   reconcile:
-    needs: measure
+    needs: measure-assembled
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env:
@@ -101,7 +195,12 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          path: ${{ runner.temp }}/measures
+          name: measure-candidate
+          path: ${{ runner.temp }}/measures/measure-candidate
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: measure-previous
+          path: ${{ runner.temp }}/measures/measure-previous
       - name: Combine current measures with the authenticated native measures of unchanged modules
         run: |
           set -euo pipefail
@@ -246,6 +345,7 @@ jobs:
       name: ${{ steps.find.outputs.name }}
       run: ${{ steps.find.outputs.run || github.run_id }}
       engine_parts: ${{ steps.engine.outputs.parts }}
+      hosted_parts: ${{ steps.engine.outputs.hosted }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -259,7 +359,10 @@ jobs:
             tests/quality/engine-journeys/
           sparse-checkout-cone-mode: false
       - id: engine
-        run: printf 'parts=%s\n' "$(bash tests/quality/engine-journeys.sh --parts)" >> "$GITHUB_OUTPUT"
+        run: |
+          parts="$(bash tests/quality/engine-journeys.sh --parts)"
+          printf 'parts=%s\n' "$(jq -c '[.[] | select(startswith("hosted-") | not)]' <<< "$parts")" >> "$GITHUB_OUTPUT"
+          printf 'hosted=%s\n' "$(jq -c '[.[] | select(startswith("hosted-"))]' <<< "$parts")" >> "$GITHUB_OUTPUT" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -287,29 +390,50 @@ jobs:
     needs: [packages, suites]
     if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
-      max-parallel: 10
       fail-fast: false
       matrix:
         parts:
-          - gameplay:1/4
-          - gameplay:2/4
-          - gameplay:3/4
-          - gameplay:4/4
-          - henchman menu-launch
-          - troop-management
-          - campaigns battle-results
-          - construction:1/2 battle-camera
-          - hero-exchange-split commander-level
-          - market mithril-prices
-          - battle-inspection hosted-library
-          - troop-equipment adventure-loading
-          - tavern campaign-dialogs
-          - mage-guild campaign-media
-          - hosted-alerts hosted-delete
-          - progression spellbook-states
-          - online-notices online-login
-          - hosted-flow:1/2
-          - hosted-flow:2/2
+          - gameplay:1/8
+          - gameplay:2/8
+          - gameplay:3/8
+          - gameplay:4/8
+          - gameplay:5/8
+          - gameplay:6/8
+          - gameplay:7/8
+          - gameplay:8/8
+          - henchman:1/2
+          - henchman:2/2
+          - troop-management:1/2
+          - troop-management:2/2
+          - campaigns:1/2
+          - campaigns:2/2
+          - mage-guild:1/2
+          - mage-guild:2/2
+          - menu-launch
+          - battle-results
+          - construction:1/2
+          - battle-camera
+          - hero-exchange-split
+          - commander-level
+          - market
+          - mithril-prices
+          - battle-inspection
+          - hosted-library
+          - troop-equipment
+          - adventure-loading
+          - tavern
+          - campaign-dialogs
+          - campaign-media
+          - hosted-alerts
+          - hosted-delete
+          - progression
+          - spellbook-states
+          - online-notices
+          - online-login
+          - hosted-flow:1/4
+          - hosted-flow:2/4
+          - hosted-flow:3/4
+          - hosted-flow:4/4
           - construction:2/2
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -366,13 +490,49 @@ jobs:
           path: ${{ runner.temp }}/goonk-review
           if-no-files-found: ignore
   packaged:
-    name: Check the packaged game, part ${{ matrix.part }}
+    name: Check the packaged game, part ${{ matrix.part }}, group ${{ matrix.slice }}
     needs: [packages, suites]
     if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
-        part: ['1', '2', '3 classic']
+        include:
+          - part: '1'
+            slice: '1'
+            checks: battle performance budget on chromium|town army transfer on chromium
+          - part: '1'
+            slice: '2'
+            checks: battle target selection on chromium|Adibou animation and recruitment on chromium
+          - part: '1'
+            slice: '3'
+            checks: army upgrades on chromium|troop deployment on chromium
+          - part: '2'
+            slice: '4'
+            checks: persistent installation and session recovery on chromium|troop equipment on chromium|troop equipment on webkit
+          - part: '2'
+            slice: '5'
+            checks: persistent installation and session recovery on webkit|Adibou animation and recruitment on webkit
+          - part: '2'
+            slice: '6'
+            checks: tavern army details on chromium|hero army details on chromium
+          - part: '2'
+            slice: '7'
+            checks: hero spellbook on chromium|town construction on chromium
+          - part: '3'
+            slice: '8'
+            checks: startup images|main menu launch in both browsers|tavern army details on webkit|hero army details on webkit|hero spellbook on webkit
+          - part: '3'
+            slice: '9'
+            checks: town construction on webkit|battle target selection on webkit|town army transfer on webkit|army upgrades on webkit|troop deployment on webkit
+          - part: classic
+            slice: '1'
+            cases: en,fr
+          - part: classic
+            slice: '2'
+            cases: warehouses,team-ai,espionage,loot-artifacts
+          - part: classic
+            slice: '3'
+            cases: wizardry-scroll,bounty-combat
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -427,8 +587,22 @@ jobs:
           PORT: '8767'
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           ISOLATION_HEADERS: '0'
-        run: TEMPORARY_BOOT_REFERENCE="$GOONK_VISUAL_REFERENCE" bash tests/quality/packaged-checks.sh ${{ matrix.part }}
-      - run: bash tests/quality/record-checks.sh packaged-${{ strategy.job-index }}
+          PART: ${{ matrix.part }}
+          PACKAGED_CHECKS: ${{ matrix.checks }}
+          CLASSIC_SELECTION: ${{ matrix.cases }}
+        run: |
+          set -euo pipefail
+          export TEMPORARY_BOOT_REFERENCE="$GOONK_VISUAL_REFERENCE"
+          if [ "$PART" = classic ]; then
+            export GOONK_CASES="$CLASSIC_SELECTION"
+            bash tests/quality/packaged-checks.sh "$PART" | tee "$RUNNER_TEMP/classic-output.log"
+            sed -n -e 's/^PASS classic gameplay //p' -e 's/^PASS [^ ]* \([^ ]*\) classic gameplay$/\1/p' "$RUNNER_TEMP/classic-output.log" > "$RUNNER_TEMP/classic-cases.txt"
+            test -s "$RUNNER_TEMP/classic-cases.txt"
+            CLASSIC_CASE_FILE="$RUNNER_TEMP/classic-cases.txt" bash tests/quality/record-checks.sh classic-${{ strategy.job-index }}
+          else
+            bash tests/quality/packaged-checks.sh "$PART"
+            bash tests/quality/record-checks.sh packaged-${{ strategy.job-index }}
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: checked-packaged-${{ strategy.job-index }}
@@ -440,6 +614,7 @@ jobs:
           name: packaged-review-${{ strategy.job-index }}
           path: |
             ${{ runner.temp }}/packaged-check-durations.tsv
+            ${{ runner.temp }}/classic-output.log
             ${{ runner.temp }}/goonk-temporary-boot-comparison
             ${{ runner.temp }}/session-recovery-native
             ${{ runner.temp }}/hero-army-details-native
@@ -459,7 +634,7 @@ jobs:
         part: ${{ fromJSON(needs.packages.outputs.engine_parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    steps:
+    steps: &engine-steps
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -503,12 +678,22 @@ jobs:
         with:
           path: ${{ runner.temp }}/goonk-match-server/install
           key: match-server-${{ hashFiles('tests/quality/match-server.sh', 'work/vcmi-wasm/CMakeLists.txt', 'work/vcmi-wasm/cmake_modules/**', 'work/vcmi-wasm/config/**', 'work/vcmi-wasm/Mods/**', 'work/vcmi-wasm/lib/**', 'work/vcmi-wasm/server/**', 'work/vcmi-wasm/serverapp/**') }}
-      - name: Build the native match server
-        if: ${{ startsWith(matrix.part, 'hosted-') }}
-        timeout-minutes: 20
-        env:
-          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
-        run: bash tests/quality/match-server.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: startsWith(matrix.part, 'hosted-')
+        with:
+          name: qualified-match-server
+          path: ${{ runner.temp }}/match-server-artifact
+      - name: Restore the match server built for this commit
+        if: startsWith(matrix.part, 'hosted-')
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/goonk-match-server"
+          cd "$RUNNER_TEMP/match-server-artifact"
+          test "$(cat source-sha.txt)" = "$GITHUB_SHA"
+          sha256sum --check server.sha256
+          mkdir -p "$folder"
+          tar -xf server.tar -C "$folder"
+          test -x "$folder/install/bin/vcmiserver"
       - name: Play the journeys with the real engine
         timeout-minutes: 12
         env:
@@ -528,6 +713,49 @@ jobs:
           name: engine-durations-${{ matrix.part }}
           path: ${{ runner.temp }}/packaged-check-durations.tsv
           if-no-files-found: ignore
+  hosted-server:
+    name: Build the native match server
+    needs: suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /work/vcmi-wasm/
+            /tests/quality/match-server.sh
+          sparse-checkout-cone-mode: false
+      - name: Build and verify the matching server
+        timeout-minutes: 20
+        env:
+          GOONK_MATCH_SERVER_FOLDER: ${{ runner.temp }}/goonk-match-server
+        run: |
+          set -euo pipefail
+          bash tests/quality/match-server.sh
+          test -x "$GOONK_MATCH_SERVER_FOLDER/install/bin/vcmiserver"
+          proof="$RUNNER_TEMP/match-server-artifact"
+          mkdir "$proof"
+          tar -cf "$proof/server.tar" -C "$GOONK_MATCH_SERVER_FOLDER" install
+          cd "$proof"
+          sha256sum server.tar > server.sha256
+          printf '%s\n' "$GITHUB_SHA" > source-sha.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-match-server
+          path: ${{ runner.temp }}/match-server-artifact
+          if-no-files-found: error
+  hosted-engine:
+    name: Play the real engine, ${{ matrix.part }}
+    needs: [packages, hosted-server, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.hosted-server.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.packages.outputs.hosted_parts) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps: *engine-steps
   journeys:
     name: Play the publication journeys, ${{ matrix.part }}
     needs: [packages, suites]
@@ -535,7 +763,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [browser, storybook, lifecycle]
+        include:
+          - part: browser-1
+            journeys: wog-setup storage-bridges spell-reuse weekly-recruits picker-layout
+          - part: browser-2
+            journeys: bounded-concealment cave-builder header-titles map-rail
+          - part: browser-3
+            journeys: creature-sheets stat-cards
+          - part: browser-4
+            journeys: recruitment-sheets tight-phones
+          - part: browser-5
+            journeys: battle-panels offline-play online-rail choice-return tap-through
+          - part: storybook
+          - part: lifecycle-1
+          - part: lifecycle-2
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -564,20 +805,24 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Build the last successful Pages deployment
-        if: matrix.part != 'lifecycle'
+        if: ${{ !startsWith(matrix.part, 'lifecycle-') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tests/quality/visual-reference.sh
       - name: Verify the browser journeys
-        if: matrix.part == 'browser'
+        if: startsWith(matrix.part, 'browser-')
         timeout-minutes: 40
-        run: bash tests/quality/quality-journeys.sh all
-      - if: matrix.part == 'browser'
-        run: bash tests/quality/record-checks.sh journeys
+        env:
+          JOURNEYS: ${{ matrix.journeys }}
+        run: |
+          read -r -a journeys <<< "$JOURNEYS"
+          bash tests/quality/quality-journeys.sh --select "${journeys[@]}"
+      - if: startsWith(matrix.part, 'browser-')
+        run: bash tests/quality/record-checks.sh journeys-${{ matrix.part }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: matrix.part == 'browser'
+        if: startsWith(matrix.part, 'browser-')
         with:
-          name: checked-journeys
+          name: checked-journeys-${{ matrix.part }}
           path: ${{ runner.temp }}/goonk-checked
           if-no-files-found: error
       - name: Check Storybook components
@@ -595,9 +840,16 @@ jobs:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: bash tests/quality/compare-storybook-reference.sh
       - name: Verify unmounting, hidden shell elements and keyboard reach
-        if: ${{ !cancelled() && matrix.part == 'lifecycle' }}
+        if: ${{ !cancelled() && startsWith(matrix.part, 'lifecycle-') }}
         timeout-minutes: 15
-        run: pnpm --dir tests/quality run test:lifecycle
+        env:
+          LIFECYCLE_PART: ${{ matrix.part }}
+        run: |
+          if [ "$LIFECYCLE_PART" = lifecycle-1 ]; then
+            pnpm --dir tests/quality run test:lifecycle
+          else
+            node work/browser-tests/lifecycle-suite.mjs
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() && matrix.part == 'storybook' }}
         with:
@@ -606,7 +858,7 @@ jobs:
           if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: [compare, packaged, engine, journeys, suites]
+    needs: [compare, packaged, engine, hosted-engine, journeys, suites]
     if: ${{ !cancelled() && needs.suites.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -633,9 +885,11 @@ jobs:
         run: |
           node --input-type=module - "$RUNNER_TEMP/compared" <<'JS'
           import assert from 'node:assert/strict'
-          import {readdirSync, readFileSync} from 'node:fs'
+          import {execFileSync} from 'node:child_process'
+          import {readdirSync, readFileSync, writeFileSync} from 'node:fs'
           import {join} from 'node:path'
           import {comparisonGaps} from './tests/quality/visual/matrix-plan.mjs'
+          import {engineRefusals, packagedRefusals} from './tests/quality/qualification/reuse-rules.mjs'
           const folder = process.argv[2]
           const records = readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')))
           for (const {part, images, seconds, reusedReference, compared, passed} of records)
@@ -644,6 +898,28 @@ jobs:
           assert.equal(records.filter(({suite}) => suite === 'hosted-library').length, 1)
           assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
           console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
+          const checked = join(process.env.RUNNER_TEMP, 'checked')
+          const proofs = readdirSync(checked).map((file) => JSON.parse(readFileSync(join(checked, file), 'utf8')))
+          const context = {sha: process.env.GITHUB_SHA, reference: records[0].reference, declared: records[0].declared}
+          const classic = proofs.filter(({name}) => name.startsWith('classic-'))
+          const classicChecks = ['bounty-combat', 'en', 'espionage', 'fr', 'loot-artifacts', 'team-ai', 'warehouses', 'wizardry-scroll']
+          assert.deepEqual(classic.flatMap(({cases}) => cases).sort(), classicChecks)
+          const [original] = classic
+          for (const proof of classic) {
+            assert.deepEqual(proof.checks, ['classic WoG and ERA gameplay'])
+            for (const key of ['revision', 'reference', 'declared', 'fingerprint'])
+              assert.deepEqual(proof[key], original[key])
+          }
+          const completeClassic = {...original, name: 'packaged-classic', cases: classicChecks}
+          proofs.push(completeClassic)
+          writeFileSync(join(checked, 'packaged-classic.json'), JSON.stringify(completeClassic) + '\n')
+          const list = (script, ...args) =>
+            execFileSync('bash', [`tests/quality/${script}`, '--list', ...args], {encoding: 'utf8'}).trim().split('\n')
+          assert.deepEqual(packagedRefusals(proofs, list('packaged-checks.sh', '1', '2', '3', 'classic'), context), [])
+          assert.deepEqual(engineRefusals(proofs, list('engine-journeys.sh'), context), [])
+          const journeys = proofs.filter(({name}) => name.startsWith('journeys-'))
+          assert.ok(journeys.every(({revision}) => revision === context.sha))
+          assert.deepEqual(journeys.flatMap(({checks}) => checks).sort(), list('quality-journeys.sh').map((name) => `journey-${name}`).sort())
           JS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
