@@ -6555,6 +6555,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/CaveBuilderIntactOffers/CaveBuilderIntactOffers.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
