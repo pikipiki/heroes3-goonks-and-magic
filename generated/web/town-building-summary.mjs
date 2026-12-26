@@ -1,3 +1,4 @@
+import { townBuildingEffectFamily } from './town-building-effect-family.mjs'
 const effects = {
   spells: ['Learn new spells', 'Enseigne des sorts'],
   heroes: ['Recruit new heroes', 'Recrute des héros'],
@@ -76,9 +77,8 @@ const namedEffects = new Map([
   ['extraCapitol', 'evolutions'],
 ])
 function effectOf(key, faction) {
-  if (key.startsWith('dwelling')) return 'creatures'
-  if (key.startsWith('mageGuild')) return 'spells'
-  if (key.startsWith('horde')) return 'growth'
+  const family = townBuildingEffectFamily(key)
+  if (family !== undefined) return family
   if (/^special\d+$/.test(key))
     return specials[faction]?.[Number(key.slice(7)) - 1] || 'generic'
   return namedEffects.get(key) ?? 'generic'

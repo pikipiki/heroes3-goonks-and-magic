@@ -1,5 +1,8 @@
 import { closestTarget } from './closest-target.mjs'
-import { openCreatureAdviceDialog } from './creature-advice-dialog.mjs'
+import {
+  openCreatureAdviceDialog,
+  removeAdviceDialog,
+} from './creature-advice-dialog.mjs'
 import {
   canDismissTroop,
   canSplit,
@@ -183,8 +186,10 @@ function createAdvice(panel: HTMLElement, screen: ExchangeScreen) {
   let adviceDialog: HTMLDialogElement | null = null
 
   function dispose() {
-    adviceDialog?.remove()
-    adviceDialog = null
+    if (adviceDialog) {
+      removeAdviceDialog(adviceDialog)
+      adviceDialog = null
+    }
   }
 
   return {
@@ -201,9 +206,7 @@ function createAdvice(panel: HTMLElement, screen: ExchangeScreen) {
             'Sélectionner cet échange',
             'Select this swap',
           ),
-          onSelect() {
-            if (adviceDialog === dialog) select()
-          },
+          onSelect: select,
         },
       })
       adviceDialog = dialog

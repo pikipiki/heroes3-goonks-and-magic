@@ -1,3 +1,4 @@
+import { creatureStackCount } from './creature-stack-count.mjs'
 import { creaturePortrait } from './creature-portraits.mjs'
 import type {
   CreatureUpgrade,
@@ -47,10 +48,12 @@ function stackCount({
   creatureUnit,
   creatureUpgrades,
 }: CreatureViewState) {
-  const count = creatureUnit?.count
-  if (mode !== 'creature' || count === undefined || !(count > 0)) return ''
-
-  if (creatureUpgrades?.length) return ''
+  const count = creatureStackCount(
+    mode,
+    creatureUnit?.count,
+    creatureUpgrades?.length ?? 0,
+  )
+  if (count === undefined) return ''
 
   return ` <span class="creature-stack-count">× ${count}</span>`
 }
