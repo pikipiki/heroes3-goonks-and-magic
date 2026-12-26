@@ -184,3 +184,36 @@ it.each([
     expect(readdirSync(destination)).toEqual([])
   },
 )
+
+it('retains the diagnostics from the browser that failed its assertions', async () => {
+  const { children, done, reportPrefix } = startParallelMatrix(false)
+  const failed = expect(done).rejects.toThrow(
+    'Matrix capture failed in webkit: 1',
+  )
+  const [chromium, webkit] = children
+  const samples = [{ engine: 'webkit', case: 'home' }]
+  const findings = [
+    { engine: 'webkit', case: 'home', detail: 'Scenario assertion failed' },
+  ]
+
+  writeFileSync(
+    `${webkit.env.UI_REPORT_PREFIX}-after.json`,
+    JSON.stringify({ samples }),
+  )
+  writeFileSync(
+    `${webkit.env.UI_REPORT_PREFIX}-findings-after.json`,
+    JSON.stringify(findings),
+  )
+  chromium.child.emit('close', 0, null)
+  webkit.child.emit('close', 1, null)
+  await failed
+
+  const savedFindings = JSON.parse(
+    readFileSync(`${reportPrefix}-findings-after.json`, 'utf8'),
+  )
+  expect(savedFindings).toEqual(findings)
+  expect(readdirSync(destination).sort()).toEqual([
+    'matrix-after.json',
+    'matrix-findings-after.json',
+  ])
+})

@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from 'node:child_process'
 import {
+  existsSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -79,22 +80,36 @@ export async function runParallelMatrix(runner, { report, reportPrefix }) {
     ])
     const failure = results.find((result) => result.status === 'rejected')
 
+    const findings = []
+
+    for (const prefix of [chromium, webkit]) {
+      const reportFile = `${prefix}-${suffix}.json`
+      const findingsFile = `${prefix}-findings-${suffix}.json`
+
+      if (!failure || existsSync(reportFile)) {
+        const browserReport = JSON.parse(readFileSync(reportFile, 'utf8'))
+        report.samples.push(...browserReport.samples)
+      }
+
+      if (existsSync(findingsFile)) {
+        findings.push(...JSON.parse(readFileSync(findingsFile, 'utf8')))
+      }
+    }
+
+    if (!failure || report.samples.length > 0) {
+      writeFileSync(
+        `${reportPrefix}-${suffix}.json`,
+        JSON.stringify(report, null, 2),
+      )
+      writeFileSync(
+        `${reportPrefix}-findings-${suffix}.json`,
+        JSON.stringify(findings, null, 2),
+      )
+    }
+
     if (failure) {
       throw failure.reason
     }
-
-    for (const prefix of [chromium, webkit]) {
-      const browserReport = JSON.parse(
-        readFileSync(`${prefix}-${suffix}.json`, 'utf8'),
-      )
-      report.samples.push(...browserReport.samples)
-    }
-
-    writeFileSync(
-      `${reportPrefix}-${suffix}.json`,
-      JSON.stringify(report, null, 2),
-    )
-    writeFileSync(`${reportPrefix}-findings-${suffix}.json`, '[]')
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
