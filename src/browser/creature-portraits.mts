@@ -27,7 +27,7 @@ interface WatchedRoot {
   nodes: PortraitCanvas[]
 }
 
-const atlasCell = 96
+export const CREATURE_PORTRAIT_EDGE = 96
 const atlasColumns = 8
 const largestPortrait = 768
 const portraitSelector = '[data-creature-portrait]'
@@ -60,8 +60,8 @@ export function createCreaturePortraitNode(
   const creatureId = String(Number(unit.id))
   const canvas = document.createElement('canvas')
   canvas.className = 'unit-portrait'
-  canvas.width = atlasCell
-  canvas.height = atlasCell
+  canvas.width = CREATURE_PORTRAIT_EDGE
+  canvas.height = CREATURE_PORTRAIT_EDGE
   canvas.dataset['creaturePortrait'] = creatureId
   canvas.dataset['creatureKey'] = creaturePortraitKey(unit)
   canvas.setAttribute('role', 'img')
@@ -140,7 +140,10 @@ function detailedArtwork(canvas: PortraitCanvas): Artwork | null {
   if (!portrait) return null
 
   const pixels = Math.ceil(portraitSize(canvas) * (devicePixelRatio || 1))
-  const size = Math.min(largestPortrait, Math.max(atlasCell, pixels))
+  const size = Math.min(
+    largestPortrait,
+    Math.max(CREATURE_PORTRAIT_EDGE, pixels),
+  )
 
   return {
     source: portrait.image,
@@ -154,13 +157,16 @@ function atlasArtwork(creatureId: number): Artwork | null {
   const index = cells?.get(creatureId)
   if (!source || index === undefined) return null
 
-  const left = (index % atlasColumns) * atlasCell
-  const top = Math.floor(index / atlasColumns) * atlasCell
-  const cell = [atlasCell, atlasCell] satisfies [number, number]
+  const left = (index % atlasColumns) * CREATURE_PORTRAIT_EDGE
+  const top = Math.floor(index / atlasColumns) * CREATURE_PORTRAIT_EDGE
+  const cell = [CREATURE_PORTRAIT_EDGE, CREATURE_PORTRAIT_EDGE] satisfies [
+    number,
+    number,
+  ]
 
   return {
     source,
-    size: atlasCell,
+    size: CREATURE_PORTRAIT_EDGE,
     draw: (context) =>
       context.drawImage(source, left, top, ...cell, 0, 0, ...cell),
   }

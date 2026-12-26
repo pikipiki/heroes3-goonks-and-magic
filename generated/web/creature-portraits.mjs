@@ -2,7 +2,7 @@ import { creatureIcons, renewCreatureIcons } from './engine/engine-pictures.mjs'
 import { hdCreaturePortrait, paintHDCreature } from './goonk-hd-portraits.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-const atlasCell = 96
+export const CREATURE_PORTRAIT_EDGE = 96
 const atlasColumns = 8
 const largestPortrait = 768
 const portraitSelector = '[data-creature-portrait]'
@@ -27,8 +27,8 @@ export function createCreaturePortraitNode(unit) {
   const creatureId = String(Number(unit.id))
   const canvas = document.createElement('canvas')
   canvas.className = 'unit-portrait'
-  canvas.width = atlasCell
-  canvas.height = atlasCell
+  canvas.width = CREATURE_PORTRAIT_EDGE
+  canvas.height = CREATURE_PORTRAIT_EDGE
   canvas.dataset['creaturePortrait'] = creatureId
   canvas.dataset['creatureKey'] = creaturePortraitKey(unit)
   canvas.setAttribute('role', 'img')
@@ -91,7 +91,10 @@ function detailedArtwork(canvas) {
   const portrait = hdCreaturePortrait({ key: canvas.dataset['creatureKey'] })
   if (!portrait) return null
   const pixels = Math.ceil(portraitSize(canvas) * (devicePixelRatio || 1))
-  const size = Math.min(largestPortrait, Math.max(atlasCell, pixels))
+  const size = Math.min(
+    largestPortrait,
+    Math.max(CREATURE_PORTRAIT_EDGE, pixels),
+  )
   return {
     source: portrait.image,
     size,
@@ -102,12 +105,12 @@ function atlasArtwork(creatureId) {
   const { atlas: source, cells } = creatureIcons()
   const index = cells?.get(creatureId)
   if (!source || index === undefined) return null
-  const left = (index % atlasColumns) * atlasCell
-  const top = Math.floor(index / atlasColumns) * atlasCell
-  const cell = [atlasCell, atlasCell]
+  const left = (index % atlasColumns) * CREATURE_PORTRAIT_EDGE
+  const top = Math.floor(index / atlasColumns) * CREATURE_PORTRAIT_EDGE
+  const cell = [CREATURE_PORTRAIT_EDGE, CREATURE_PORTRAIT_EDGE]
   return {
     source,
-    size: atlasCell,
+    size: CREATURE_PORTRAIT_EDGE,
     draw: (context) =>
       context.drawImage(source, left, top, ...cell, 0, 0, ...cell),
   }

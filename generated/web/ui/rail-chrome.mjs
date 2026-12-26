@@ -1,6 +1,7 @@
 import { createMaterialElement } from './mui-runtime.mjs'
 import { decorateButton, uiText } from './primitives.mjs'
 import {
+  disposeAvailableResources,
   disposeRecruitCalendar,
   renderAvailableResources,
   renderRecruitCalendar,
@@ -95,6 +96,9 @@ function releaseBar(record) {
   record.resourceObserver = null
   record.watchedResources = null
   record.calendar = disposeRecruitCalendar(record.calendar)
+  if (record.modal) {
+    disposeAvailableResources(record.modal.resources)
+  }
 }
 function useModalBar(record, chrome) {
   const { modal } = record
@@ -159,7 +163,7 @@ export function useRailChrome(app) {
   const chrome = app.querySelector(':scope>.mobile-top')
   if (!chrome) {
     const known = records.get(app)
-    if (known) known.calendar = disposeRecruitCalendar(known.calendar)
+    if (known) releaseBar(known)
     return
   }
   const landscape = app.clientWidth > app.clientHeight

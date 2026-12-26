@@ -513,6 +513,8 @@
   "recruitment.selection": "Recrutement de la créature sélectionnée",
   "recruitment.shortage": "Ressources insuffisantes",
   "recruitment.soldOut": "Stock épuisé",
+  "recruitment.variantChoices": "Créatures et évolutions",
+  "recruitment.availableStock": "Stock",
   "recruitment.stock": "{value} disponibles",
   "recruitment.stockOne": "{value} disponible",
   "recruitment.tier": "Niveau {value}",

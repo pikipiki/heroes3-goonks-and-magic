@@ -1,5 +1,10 @@
 export { readMessage } from '../../i18n/messages'
 
+import type { PurchaseRecruitCalendarProps } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.types.js'
+import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types.js'
+import type { RecruitVariantChoice } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption.types.js'
+import type { RecruitStockSummaryProps } from '../../components/creature/RecruitStockSummary/RecruitStockSummary.types.js'
+
 import type { AdventureLoadingMessageProps } from '../../components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.js'
 import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types.js'
 import type { CommanderTreeViewProps } from '../../components/hero/CommanderTreeView/CommanderTreeView.types.js'
@@ -253,4 +258,24 @@ export declare function showCreatureRankPreview(
 export declare function showCreatureAdviceContent(
   host: Element,
   props: CreatureAdviceContentProps,
+): void
+
+export declare function showRecruitEconomy(
+  host: Element,
+  props: RecruitStockSummaryProps,
+): void
+
+export declare function showPurchaseResources(
+  host: Element,
+  resources: readonly PurchaseResourceItemProps[],
+): void
+
+export declare function showPurchaseRecruitCalendar(
+  host: Element,
+  props: PurchaseRecruitCalendarProps,
+): void
+
+export declare function showRecruitVariants(
+  host: Element,
+  choices: readonly RecruitVariantChoice[],
 ): void

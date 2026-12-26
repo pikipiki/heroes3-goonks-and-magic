@@ -513,6 +513,8 @@
   "recruitment.selection": "Selected creature recruitment",
   "recruitment.shortage": "Not enough resources",
   "recruitment.soldOut": "Sold out",
+  "recruitment.variantChoices": "Creatures and evolutions",
+  "recruitment.availableStock": "Available",
   "recruitment.stock": "{value} available",
   "recruitment.stockOne": "{value} available",
   "recruitment.tier": "Tier {value}",

@@ -5,7 +5,7 @@
   "src/browser/campaign-setup.mts": 1,
   "src/browser/creature-detail-tabs.mts": 2,
   "src/browser/creature-rank-preview.mts": 1,
-  "src/browser/creature-view-layout.mts": 3,
+  "src/browser/creature-view-layout.mts": 2,
   "src/browser/creature-view-markup.mts": 1,
   "src/browser/creature-view-render.mts": 1,
   "src/browser/dialog-content.mts": 2,
@@ -31,7 +31,6 @@
   "src/browser/ui/accordion.mts": 1,
   "src/browser/ui/action-tile.mts": 1,
   "src/browser/ui/battle-last-spell.mts": 1,
-  "src/browser/ui/purchase-context.mts": 2,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 7,
   "web/ui/render.mjs": 1
