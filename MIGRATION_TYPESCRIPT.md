@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les cinq essais du comparateur de devis Armée passent à 100 % aux quatre mesures. Le parcours réel de comparaison et ses seuils restent dans la qualification.
+P06. Les PR 128, 158 et 159 sont projetées après Armée et Rejoindre. Les 59 essais ciblés et les types stricts passent. Le contrôle complet attend les deux publications Armée.
 
 P06. Rejoindre est en ligne et Safari sur iPhone 17 passe les deux orientations du premier appui. Le contrôle complet Armée #133 à #136 est en cours. Les PR 128, 158 et 159 préparent le groupe Créatures et calendrier.
 

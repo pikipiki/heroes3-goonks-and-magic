@@ -5771,6 +5771,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (projet React)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7481,16 +7497,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/pages/BattleResultPage/BattleResultPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "src/pages/BattleResultPage/BattleResultPage.test.tsx": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "src/pages/ArmyUpgradePage/ArmyUpgradePage.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7506,6 +7512,16 @@
     "evidence": "src/pages/ArmyUpgradePage/ArmyUpgradePage.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/pages/BattleResultPage/BattleResultPage.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/pages/BattleResultPage/BattleResultPage.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "src/pages/BattleResultPage/BattleResultPage.tsx": {
     "control": "vitest",
@@ -9228,6 +9244,11 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/hero-army-dock-fixtures.mts": {
+    "evidence": "src/components/hero/HeroArmyDock/HeroArmyDock.test.tsx and tests/quality/react-entry.dom.test.mts (imports)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/hero-equipment-army-fixtures.mjs": {
     "evidence": "tests/quality/hero-equipment-army-owner.dom.test.mjs:2 (import); tests/quality/hero-equipment-army-permissions.dom.test.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -9241,11 +9262,6 @@
   "tests/quality/hero-equipment-army-permissions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hero-army-dock-fixtures.mts": {
-    "evidence": "src/components/hero/HeroArmyDock/HeroArmyDock.test.tsx and tests/quality/react-entry.dom.test.mts (imports)",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/hero-equipment-army-selection.dom.test.mjs": {

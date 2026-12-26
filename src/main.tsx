@@ -28,6 +28,9 @@ import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
 import { renderScreen } from './ui/runtime.mjs'
+import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
+import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
+import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
 import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.types.mjs'
@@ -55,6 +58,9 @@ import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
 import type { HeroArmyDockSourceProps } from './components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from './components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type { ArmyUpgradePageProps } from './pages/ArmyUpgradePage/ArmyUpgradePage.types'
+import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
+import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
+import type { CreatureRankPreviewContainerProps } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
@@ -78,6 +84,27 @@ export function showHeroArmyPanel(
   props: HeroArmyPanelProps,
 ): void {
   renderScreen(host, <HeroArmyPanel {...props} />)
+}
+
+export function showGameCalendarLabels(
+  calendar: Element,
+  labels: GameCalendarLabelsProps,
+): void {
+  renderScreen(calendar, <GameCalendarLabels {...labels} />)
+}
+
+export function showCreatureRankPreview(
+  host: Element,
+  props: CreatureRankPreviewContainerProps,
+): void {
+  renderScreen(host, <CreatureRankPreviewContainer {...props} />)
+}
+
+export function showCreatureAdviceContent(
+  host: Element,
+  props: CreatureAdviceContentProps,
+): void {
+  renderScreen(host, <CreatureAdviceContent {...props} />)
 }
 
 export function showBattleResult(

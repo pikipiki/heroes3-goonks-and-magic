@@ -121,6 +121,13 @@ async function tap(name) {
   console.log('tapped', name)
 }
 
+async function adventureButtonWhenReady() {
+  const loading = await shown('//*[@id="asset-loading"]')
+  if (loading) return null
+
+  return shown(buttonNamed('New adventure'))
+}
+
 async function openLobby() {
   let presses = 0
   let nextTap = 0
@@ -133,7 +140,7 @@ async function openLobby() {
     }
     if (presses >= lobbyTapLimit || Date.now() < nextTap) return false
 
-    const target = await shown(buttonNamed('New adventure'))
+    const target = await adventureButtonWhenReady()
     if (!target) return false
 
     presses += 1
@@ -214,7 +221,7 @@ async function checkOrientation(orientation) {
 try {
   await session('POST', '/url', { url: game })
   const opened = Date.now()
-  await button('New adventure', downloadPatience)
+  await until('New adventure', adventureButtonWhenReady, downloadPatience)
   console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
   await openLobby()
   await picture('lobby')

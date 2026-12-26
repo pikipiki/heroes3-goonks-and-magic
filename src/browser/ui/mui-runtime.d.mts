@@ -27,6 +27,9 @@ import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmyDockSourceProps } from '../../components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from '../../components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type { ArmyUpgradePageProps } from '../../pages/ArmyUpgradePage/ArmyUpgradePage.types'
+import type { CreatureAdviceContentProps } from '../../components/creature/CreatureAdviceContent/CreatureAdviceContent.types.js'
+import type { GameCalendarLabelsProps } from '../../components/layout/GameCalendarLabels/GameCalendarLabels.types.js'
+import type { CreatureRankPreviewContainerProps } from '../../containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types.js'
 
 export declare function showArmyUpgradePage(
   host: Element,
@@ -41,6 +44,21 @@ export declare function showHeroArmyDock(
 export declare function showHeroArmyPanel(
   host: Element,
   props: HeroArmyPanelProps,
+): void
+
+export declare function showGameCalendarLabels(
+  calendar: Element,
+  labels: GameCalendarLabelsProps,
+): void
+
+export declare function showCreatureRankPreview(
+  host: Element,
+  props: CreatureRankPreviewContainerProps,
+): void
+
+export declare function showCreatureAdviceContent(
+  host: Element,
+  props: CreatureAdviceContentProps,
 ): void
 
 export declare function renderMaterialNodes(
