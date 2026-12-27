@@ -1,0 +1,8 @@
+{
+  "tests/quality/army-transfer.test.mts": {
+    "original": "tests/quality/army-transfer.test.mjs",
+    "imports": {
+      "../../src/browser/army-transfer.mts": "../../web/army-transfer.mjs"
+    }
+  }
+}

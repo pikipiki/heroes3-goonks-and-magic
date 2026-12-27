@@ -1,6 +1,7 @@
 import { check } from 'prettier'
 import config from '../../prettier.config.mjs'
 import { changedSources, git, lintable } from './git-quality.mjs'
+import { unformattedLegacyTest } from './legacy-format-renames.mts'
 
 function comparisonBase(args) {
   if (!args.length) return 'HEAD'
@@ -30,6 +31,8 @@ for (const file of changedSources(comparison)) {
     !(await check(git(['show', `${base}:${file}`]), options))
   )
     continue
+  const legacy = unformattedLegacyTest(file, current, base, comparison)
+  if (legacy !== undefined && !(await check(legacy, options))) continue
   console.error(`Prettier: ${file}`)
   process.exitCode = 1
 }

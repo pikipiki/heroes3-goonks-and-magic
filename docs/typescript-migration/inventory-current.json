@@ -9927,7 +9927,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/army-transfer.test.mjs": {
+  "tests/quality/army-transfer.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10214,6 +10214,11 @@
     "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/check-erased-module.mts": {
+    "evidence": "P09 GitHub code-erasure and test discovery proof",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/check-format.mjs": {
     "control": "vitest",
@@ -11168,6 +11173,11 @@
   },
   "tests/quality/lazy-assets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/legacy-format-renames.mts": {
+    "evidence": "tests/quality/check-format.mjs (guard for type-only renames)",
     "owner": "quality",
     "role": "active_test"
   },
