@@ -10735,6 +10735,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/local-check-workspace.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/local-check-workspace.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/local-check-workspace.test.mts": {
+    "evidence": "Contrôles du lanceur sur un dépôt temporaire",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/locale-state.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

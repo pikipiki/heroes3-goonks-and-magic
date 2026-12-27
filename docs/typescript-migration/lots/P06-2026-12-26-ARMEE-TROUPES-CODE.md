@@ -757,3 +757,11 @@ Les deux réessais locaux WebKit du tir perforant français ont réussi sur le p
 ## Publication Château, Scénario en ligne et Créatures
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837) passe sur `efb2d61931812c9cb3dea0c0696c11dcd7cec4f0`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Garde-fou disque pour les contrôles locaux
+
+La demande du propriétaire ajoute un contrôle avant la création des copies locales et leur nettoyage après les suites. Le lanceur dédie un dossier à chaque exécution, ménage 6 Gio par défaut et conserve les copies modifiées, les nouveaux commits et les processus encore actifs. Le contrôle local Pages nettoie son propre dossier de suite et conserve le résumé. Un diagnostic peut garder explicitement son dossier. Les anciens fichiers reproductibles ont été retirés seulement de copies de contrôle identifiées. Les changements du checkout original ont été comparés avant et après.
+
+Les 18 essais du lanceur couvrent 100 % des lignes, branches, fonctions et instructions. Le contrat du contrôle local Pages vérifie la suppression après succès ou échec, le résumé et la conservation explicite. Les mesures Node de ce contrat couvrent aussi 100 % du lanceur Pages local. Le projet TypeScript strict de qualité et la réconciliation de portée passent. La qualification complète du garde-fou reste à faire lors de son intégration.
+
+Pages 52098914460 sert 67ce4e2e9. Le contrôle iPhone GitHub 52101405882 reste suivi. Le contrôle 52102731875 de b7246bb62 s’est arrêté sur sept comparaisons de jeu et le rapprochement de couverture. Le lot reste à diagnostiquer. Le garde-fou est préparé sur une branche séparée.

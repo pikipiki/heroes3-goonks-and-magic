@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Outillage local. Les copies de contrôle vérifient l’espace et libèrent leur dossier à la fin. Voir le [guide des contrôles](docs/typescript-migration/quality-gates.md#copie-temporaire-pour-un-contrôle-local).
+
 P06. Château, Scénario en ligne et Créatures passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837) sur `efb2d619`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. Château et Scénario en ligne est de nouveau en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837). La mesure de couverture manquante est corrigée et les suites exactes passent.
