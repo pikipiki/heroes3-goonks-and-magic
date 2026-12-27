@@ -1,19 +1,7 @@
 export { coalesceViewportResize, createMapPan } from './mobile-motion.mjs';
 
-export function isLandscapeOrientation(win=typeof window!=='undefined'?window:null,lw=0,lh=0){
- // Physical orientation settles before Safari's layout/media queries after wake.
- if(typeof win?.orientation==='number')return Math.abs(win.orientation)===90;
- const physicalScreen=!win?.navigator||win.navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod/.test(win.navigator.userAgent||'');
- if(physicalScreen&&win?.screen?.orientation?.type)return win.screen.orientation.type.startsWith('landscape');
- if(win?.matchMedia?.('(orientation: landscape)')?.matches)return true;
- if(win?.matchMedia?.('(orientation: portrait)')?.matches)return false;
- if(lw>0&&lh>0)return lw>lh;
- const winW=win?.innerWidth||0;
- const winH=win?.innerHeight||0;
- if(winW>0&&winH>0)return winW>winH;
- if(win?.screen?.orientation?.type)return win.screen.orientation.type.startsWith('landscape');
- return false;
-}
+import { isLandscapeOrientation } from './mobile-orientation.mjs';
+export { isLandscapeOrientation };
 
 const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
 
