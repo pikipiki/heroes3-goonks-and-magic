@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le [précontrôle de la variante de réemploi](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52167190073) passe en 6 min 12 s sur `cb5150a92`. Pages Échange termine les parcours moteur. La variante peut être qualifiée pendant Safari Échange et publiée seulement si ses preuves sont réunies à temps.
+
 P06. Pages Échange termine les parcours moteur. Une [variante sans répétition des mesures déjà rapprochées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52165410706) passe son précontrôle. Elle est admissible uniquement si sa qualification exacte sur Pages Échange réussit avant Safari Échange.
 
 P06. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte à la deuxième tentative sur `e10a813c4`. Elle passe 101 tâches et reprend les deux mesures exactes du précontrôle. Les 978 modules distincts atteignent 100 % aux quatre mesures. Attendre Pages et Safari Échange avant le dernier push.
