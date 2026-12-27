@@ -6,7 +6,7 @@
     "src/components/creature/CreatureUpgrades/CreatureUpgrades.stories.tsx",
     "src/components/hero/CommanderDockArt/CommanderDockArt.stories.tsx"
   ],
-  "lifecycle": true,
+  "lifecycle": ["material-menu-lifecycle", "material-dialog-adoption"],
   "coverage": {
     "modules": [
       "generated/web/army-panel.mjs",
@@ -94,15 +94,8 @@
   "visual": [
     {
       "suite": "gameplay",
-      "screens": [
-        "commander",
-        "creature",
-        "creature-upgrades",
-        "hero-army"
-      ]
+      "screens": ["commander", "creature", "creature-upgrades", "hero-army"]
     }
   ],
-  "engine": [
-    "army upgrades on chromium"
-  ]
+  "engine": ["army upgrades on chromium"]
 }

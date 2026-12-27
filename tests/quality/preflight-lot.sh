@@ -10,7 +10,7 @@ case "$check" in
 esac
 jq -e '
   def names: type == "array" and all(.[]; type == "string" and length > 0) and length == (unique | length);
-  (.storybook | names) and (.lifecycle | type == "boolean") and
+  (.storybook | names) and (.lifecycle | names) and
   (.coverage | (.modules | names) and (.tests | names) and ((.modules | length > 0) == (.tests | length > 0))) and
   (.visual | type == "array" and all(.[]; (.suite | test("^[a-z0-9-]+$")) and (.screens | names and length > 0))) and
   (.engine | names)
@@ -19,7 +19,6 @@ jq -e '
 if [[ "$mode" == plan ]]; then
   enabled="$(jq -r --arg check "$check" '
     if $check == "suites" then true
-    elif $check == "lifecycle" then .lifecycle
     elif $check == "coverage" then (.coverage.modules | length > 0)
     else (.[$check] | length > 0)
     end
@@ -98,7 +97,8 @@ case "$check" in
     ;;
   lifecycle)
     pnpm run build:ui
-    pnpm --dir tests/quality run test:lifecycle
+    LIFECYCLE_JOURNEYS="$(jq -r '.lifecycle | join(",")' "$plan")" \
+      pnpm --dir tests/quality run test:lifecycle
     ;;
   coverage) run_coverage ;;
   visual) run_visual ;;

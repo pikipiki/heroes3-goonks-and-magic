@@ -827,3 +827,5 @@ Le précontrôle 52116270540 est actif sur 3148465ee. La mesure locale de 129 te
 Le premier cycle de vie ne trouvait pas web/ui/mui-runtime.mjs sur une copie GitHub propre. Le précontrôle construit ce module avant la suite. Relancer cette tâche seule pendant que les autres terminent.
 
 Le premier précontrôle termine en échec. Storybook, le parcours moteur et les comparaisons passent. Les suites passent 981 tests, puis refusent l’objet imbriqué renvoyé par la sélection visuelle. Un objet nommé corrige le défaut sans relever la référence. Rejouer les suites seules.
+
+Le précontrôle de cycle de vie cible les parcours de menu et d’adoption du dialogue qui concernent Rang et Accordéons. L’exécution complète garde tous ses parcours. Une sélection inconnue échoue.

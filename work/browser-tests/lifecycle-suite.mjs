@@ -11,7 +11,6 @@ const port = process.env.LIFECYCLE_PORT ?? '8971'
 const engines = ['chromium', 'webkit']
 process.chdir(root)
 
-const output = await mkdtemp(join(tmpdir(), 'goonk-lifecycle-'))
 const journeys = [
   ['shell-accessibility'],
   ['battle-view-labels'],
@@ -22,7 +21,7 @@ const journeys = [
   ['material-dialog-select'],
   ['modal-boundary'],
   ['select-upward'],
-  ['hero-exchange-lifecycle', [root, root, output]],
+  ['hero-exchange-lifecycle'],
   ...engines.map((engine) => [
     'native-dialog-interop',
     [],
@@ -32,10 +31,22 @@ const journeys = [
 
 const part = process.env.LIFECYCLE_PART
 const firstPart = part === 'lifecycle-1'
-const selected = part
+const candidates = part
   ? journeys.slice(firstPart ? 0 : 5, firstPart ? 5 : undefined)
   : journeys
+const requested = process.env.LIFECYCLE_JOURNEYS?.split(',')
+const available = new Set(candidates.map(([journey]) => journey))
+if (requested?.some((journey) => !available.has(journey))) {
+  throw new Error(
+    `Invalid lifecycle journey selection: ${requested.join(', ')}`,
+  )
+}
 
+const selected = requested
+  ? candidates.filter(([journey]) => requested.includes(journey))
+  : candidates
+
+const output = await mkdtemp(join(tmpdir(), 'goonk-lifecycle-'))
 const server = spawn(
   process.execPath,
   ['work/browser-tests/static-server.mjs'],
@@ -58,7 +69,9 @@ try {
     console.log(`Running ${journey}`)
     Object.assign(process.env, settings)
     const script = `work/browser-tests/${journey}-e2e.mjs`
-    if (runWithBrowserRetry(script, args) !== 0) failures.push(journey)
+    const journeyArgs =
+      journey === 'hero-exchange-lifecycle' ? [root, root, output] : args
+    if (runWithBrowserRetry(script, journeyArgs) !== 0) failures.push(journey)
   }
 } finally {
   server.kill()
