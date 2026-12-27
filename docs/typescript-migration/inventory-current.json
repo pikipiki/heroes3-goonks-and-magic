@@ -5935,6 +5935,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7810,6 +7826,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -8717,6 +8749,18 @@
   "src/pages/CommanderSummary/mountCommanderSummary.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-commander-summary.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/ConstructionPresentation/mountBuildingCompletion.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-building-completed.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/CreatureDetail/mountCreatureDetailTabs.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-creature-detail-tabs.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11901,7 +11945,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-building-completed.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry-commander-summary.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-creature-detail-tabs.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

@@ -7,17 +7,15 @@ import {
 } from './dialog-labels.mjs'
 import { isCommander, isSummary, localized } from './dialog-state.mjs'
 import { getLanguage } from './locale-state.mjs'
+import { createCommanderChoiceField } from './ui/commander-skill.mjs'
 import { creatureStatRows } from './ui/data-display.mjs'
 import {
   readMessage,
+  renderMaterialNodes,
   showCommanderSummaryFacts,
   showCommanderSummaryName,
 } from './ui/mui-runtime.mjs'
-import {
-  commanderChoiceMarkup,
-  createUIElement,
-  renderMarkup,
-} from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 const COMMANDER_SUMMARY_FIELDS = new Set([
   'attack',
   'defense',
@@ -90,7 +88,12 @@ export function createChoices(view, icons) {
       state.dialogKind === 'commander'
         ? inspect
         : choices.findIndex((choice) => choice.selected)
-    renderMarkup(list, commanderChoiceMarkup(choices, selected))
+    const language = getLanguage()
+    const field = createCommanderChoiceField(choices, selected, {
+      label: readMessage('commanderChoice.label', language),
+      prompt: readMessage('commanderChoice.prompt', language),
+    })
+    renderMaterialNodes(list, [field])
     return list
   }
   for (const [index, choice] of choices.entries()) {

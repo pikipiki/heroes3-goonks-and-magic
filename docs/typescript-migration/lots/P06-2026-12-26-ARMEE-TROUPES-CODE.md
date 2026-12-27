@@ -653,3 +653,9 @@ Après la publication des filtres différés et du recrutement, transposer sur l
 Le groupe critique 192 à 194 est assemblé sur 62209003b. Les deux projets TypeScript stricts, la portée, les règles d’écriture, les 138 tests et les quatre modules à 100 % passent. Le passage sur ce parent conserve les précédentes suppressions de rendu en texte et la matrice visuelle propre à chaque PR.
 
 Après qualification et publication du groupe précédent, reprendre le diff sur le SHA Pages effectif et vérifier les suites exactes, la qualification unique, Pages et Safari iPhone.
+
+## Onglets de créature, Commandant et Construction
+
+Les PR 195 à 197 sont assemblées sur le groupe Château, Scénario et Création. L'avis de construction utilise les composants et les commandes du formulaire de bâtiments déjà publié. Les trois projets TypeScript stricts, la portée, les règles d’écriture, les 50 tests ciblés et les quatre contrôles natifs passent sur ce groupe. Les preuves individuelles restent sur les trois branches.
+
+Après publication des groupes précédents, transposer sur le SHA Pages effectif, vérifier les suites exactes, la qualification unique, Pages et Safari iPhone avant clôture.
