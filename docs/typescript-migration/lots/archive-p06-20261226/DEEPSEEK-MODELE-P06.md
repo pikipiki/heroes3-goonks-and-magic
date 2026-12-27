@@ -24,6 +24,8 @@
 
 13. Avec `exactOptionalPropertyTypes`, respecte la distinction entre propriété absente et valeur explicitement `undefined`. Si le contrat donne une propriété `string | undefined`, garde-la dans le type avec cette union. Si le contrat autorise une propriété optionnelle `?: string`, omets-la dans la story et le test qui couvrent son absence.
 
+14. Avant de terminer, vérifier que le champ de réponse finale contient un objet JSON avec les quatre fichiers déclarés. Une réflexion sans réponse finale ou un champ vide est un refus, même si le fournisseur indique stop.
+
 ## Refus et règle ajoutée
 
 | Module | Résultat du contrôle | Règle reprise |
@@ -43,5 +45,6 @@
 | Trajet d’échange, premier essai | DeepSeek a atteint la limite de sortie avant un JSON exploitable | 11 |
 | Résumé d’échange, premier essai | Accès DOM direct signalé par Testing Library | 12 |
 | Trajet d’échange, première correction | `placeLabel: undefined` est incompatible avec le type optionnel déclaré dans les stories et les tests | 13 |
+| Actions secondaires du dialogue, premier essai | Fin stop avec contenu vide. Le traitement signale ce refus et continue de livrer les autres modules du même lot. | 14 |
 
 Le pilote ajoute le diagnostic exact à une correction. Le modèle garde uniquement la règle que les demandes suivantes peuvent appliquer. Les parcours communiqués à DeepSeek viennent des écrans dont aucune PR ne prépare déjà la même migration. Vérifier la liste de PR avant de constituer chaque vague. Vérifier aussi les chemins des adaptateurs, les appels de montage et les composants concernés dans les fichiers de chaque PR ouverte, même si leurs titres décrivent un autre écran. Le script contrôle le format, le lint, les types, les tests et la couverture. Intégrer seulement les réussites relues.
