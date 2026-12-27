@@ -649,3 +649,9 @@ L’intégration de l’en-tête de créature est en cours dans le checkout indi
 L’en-tête de créature est sauvegardé dans /private/tmp/goonk-p06-checkpoint-0840/creature-sheet-heading.patch et dans son checkout de préparation. DeepSeek a livré son composant au premier envoi de 0,009667368 USD. Les assertions des 148 tests passent, puis les démontages remontent des NotFoundError lorsque le DOM natif déplace des nœuds du rendu. Le groupe de contrôles est en échec. Aucun commit ni publication de cet en-tête. Reprendre en conservant la frontière de propriété du DOM et revenir ensuite aux captures de recrutement et d’inspection. La variante de capture en cours doit être arrêtée si elle ne correspond pas au montage définitif.
 
 Le registre authentifié est à 344 envois et 4,519398360 USD, aucune réservation ouverte et aucun seuil d’alerte atteint. Les plafonds confirmés restent 1 000 envois et 10 USD.
+
+### Reprise du titre de créature
+
+Le démontage du titre échouait après la mise à jour en recrutement, car refreshTitle remplaçait le texte monté par React. Le même propriétaire React reçoit désormais les changements de nom. Le diff entier est sauvegardé dans /private/tmp/goonk-p06-checkpoint-0843 et reste dans le checkout indiqué par /private/tmp/goonk-p06-creature-sheet-heading.current. Les tests de la version corrigée sont suivis par la commande 72728 et /private/tmp/goonk-p06-creature-sheet-heading-ownership.log. Rejouer les captures sur la version réellement corrigée avant de préparer une PR. Les échecs précédents n’ont été ni intégrés ni publiés.
+
+La seconde qualification de Dialogue et Lobby demeure 52074911901, seule qualification active, sur 4054e6af5, avec la commande 18638. Le parent déployé e065bd8e0 a passé Pages et les deux essais Safari iPhone. Les sept groupes suivants, la stabilisation de capture et la file P09 restent sur leurs branches documentées. Le registre est à 344 envois et 4,519398360 USD.
