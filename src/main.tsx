@@ -303,3 +303,5 @@ export {
   showHostedLibraryEmpty,
   showHostedLibraryStructure,
 } from './pages/HostedLibrary/mountHostedLibrary'
+
+export { showOnlineLobbyNotice } from './pages/OnlineLobbyPresentation/mountOnlineLobbyNotice'

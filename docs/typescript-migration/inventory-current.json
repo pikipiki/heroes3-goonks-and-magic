@@ -6876,6 +6876,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -8155,6 +8171,12 @@
   "src/pages/MithrilPage/MithrilPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MithrilPage/MithrilPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/OnlineLobbyPresentation/mountOnlineLobbyNotice.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-online-lobby-notice.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11091,6 +11113,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-hosted-library.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-online-lobby-notice.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

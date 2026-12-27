@@ -4,6 +4,7 @@ import type {
   CommanderSummaryFact,
   CommanderSummaryName,
 } from '../../pages/CommanderSummary/mountCommanderSummary.types.js'
+import type { OnlineLobbyNoticeProps } from '../../components/online/OnlineLobbyNotice/OnlineLobbyNotice.types.js'
 import type { ExchangeSummaryView } from '../exchange-summary-view.types.mjs'
 
 import type { BattleLastSpellLabelProps } from '../../components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.js'
@@ -39,6 +40,11 @@ import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
+
+export declare function showOnlineLobbyNotice(
+  host: Element,
+  notice: OnlineLobbyNoticeProps,
+): void
 
 export declare function showHostedLibraryEmpty(
   host: Element,

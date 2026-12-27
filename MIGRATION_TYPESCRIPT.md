@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Le titre et l’avis vide de la bibliothèque de parties utilisent les deux composants DeepSeek contrôlés. Les 108 tests et les huit comparaisons locales passent. Deux écritures HTML sont retirées.
+P06. Les avis du lobby sont montés en React et le cadre reprend les nœuds natifs. Les 62 essais couvrent cinq modules à 100 % et les 16 comparaisons locales sont identiques.
 
 P06. Armée 137, 138, 139 et 141 est en ligne sur 1a2e0b1f8. Les neuf tâches Pages passent et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Il reste 68 écritures HTML dans 35 fichiers sur la version publique. Le prochain contrôle porte sur Bâtiments 160 à 162.
 
