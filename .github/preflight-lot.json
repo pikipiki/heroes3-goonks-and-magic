@@ -32,9 +32,22 @@
       "screens": [
         "map",
         "recruit",
-        "battle",
-        "battle-camera",
-        "battle-inspection"
+        "battle"
+      ]
+    },
+    {
+      "suite": "battle-camera",
+      "screens": [
+        "battle-camera-switch"
+      ]
+    },
+    {
+      "suite": "battle-inspection",
+      "screens": [
+        "battle-inspection-ready",
+        "battle-inspection-waiting",
+        "battle-inspection-illegal-spell-target",
+        "battle-inspection-wall-target"
       ]
     }
   ],

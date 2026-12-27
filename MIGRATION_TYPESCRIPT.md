@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les comparaisons mobiles ciblent la carte, le recrutement et le combat, avec les suites dédiées à la caméra et à l’inspection.
+
 DeepSeek. Le premier lot simple compte dix modules acceptés après relecture, dont quatre au premier envoi. Les sept modules mobiles sont intégrés dans une branche de préparation. Quinze tests les couvrent à 100 % aux quatre mesures. Les 29 tests des parcours, traductions et gestes passent aussi.
 
 P04. Géométrie mobile de P04 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) sur `bb0a3b50`. Pages et Safari doivent confirmer le nouveau commit de publication.

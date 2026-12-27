@@ -1144,3 +1144,7 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 Dix modules sur dix sont acceptés après vérification des réponses et relecture. Quatre passent au premier envoi. Six passent après un retour et leur correction par le fournisseur. Les seize reçus totalisent 41 070 jetons d’entrée et 30 831 de sortie. Durée de 24 min 48 s. Estimation de 0,024226332 USD et imputation conservatrice de 0,048452664 USD.
 
 Cette branche compose les sept fonctions de carte, de recrutement et de combat. Les ordres et le montage restent du côté de l’application. Les types stricts passent, les quinze tests ciblés couvrent les sept modules à 100 % aux quatre mesures, et les 29 tests de parcours, gestes et traduction sont verts. Les trois modules P07 sont préparés séparément. Poursuivre le précontrôle et la qualification P05, puis rejouer les parcours moteur et les comparaisons des écrans touchés sur le candidat mobile exact.
+
+## Comparaisons mobiles du premier lot DeepSeek
+
+Le précontrôle signale deux noms de suites dans la sélection des écrans gameplay. Déplacer la caméra et l’inspection dans leurs suites avec leurs vrais écrans, conserver carte, recrutement et combat dans gameplay. Le contrôle de couverture ciblé passe déjà. Rejouer gameplay séparément avant le prochain précontrôle exact.
