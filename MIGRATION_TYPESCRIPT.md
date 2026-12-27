@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les PR 170 à 172 sont reportées sur Présentations 7ac830d7d. Les 192 essais et les douze modules à 100 % passent. Bâtiments 160 à 162 est en qualification sur 52039180160.
+P06. Dialogue et démontage mobile 173 à 175 est reporté sur Échange 7db96e19f. Les 670 essais et les neuf modules à 100 % passent. Bâtiments reste en qualification sur 52039180160.
 
 P06. Armée 137, 138, 139 et 141 est en ligne sur 1a2e0b1f8. Les neuf tâches Pages passent et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Il reste 68 écritures HTML dans 35 fichiers sur la version publique. Le prochain contrôle porte sur Bâtiments 160 à 162.
 

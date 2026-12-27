@@ -78,6 +78,10 @@ export declare function renderMarkup(
   markup: string,
   options?: { readonly stable?: boolean },
 ): void
+export declare function renderExistingChildren(
+  root: Element,
+  options?: { readonly stable?: boolean },
+): void
 export declare function clearRenderedNodes(
   target: Element,
   options?: { readonly stable?: boolean },

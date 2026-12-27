@@ -337,3 +337,8 @@ export {
   showBattleLastSpellLabel,
   showHeroRosterScrollButton,
 } from './pages/SceneControls/mountSceneControls'
+
+export {
+  showCommanderSummaryFacts,
+  showCommanderSummaryName,
+} from './pages/CommanderSummary/mountCommanderSummary'

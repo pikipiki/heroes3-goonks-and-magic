@@ -34,7 +34,7 @@ import {
 import type { DialogData, NativeDialogState } from './dialog-state.mjs'
 import type { createProgressionChoices } from './progression-choices.mjs'
 import type { createTimer } from './timed-wait.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
+import { renderExistingChildren } from './ui/material-components.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
 
 export interface DialogOptions {
@@ -180,7 +180,7 @@ function mountChoices(
   icons: readonly CampaignIcon[],
   scroll: number,
 ) {
-  renderMarkup(choices, choices.innerHTML)
+  renderExistingChildren(choices)
   choices.scrollTop = scroll
 
   return [...choices.querySelectorAll('canvas')].map((canvas, index) => ({
@@ -228,8 +228,8 @@ function drawDialog(
       )
       ?.focus({ preventScroll: true })
 
-  renderMarkup(header, header.innerHTML)
-  renderMarkup(actions, actions.innerHTML)
+  renderExistingChildren(header)
+  renderExistingChildren(actions)
   if (choices) painter.icons = mountChoices(choices, icons, memory.choiceScroll)
 
   const tree = panel.querySelector('.commander-tree')
