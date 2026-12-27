@@ -3069,6 +3069,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/native-option-label.mjs": {
+    "evidence": "src/browser/ui/native-option-label.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/native-viewport.mjs": {
     "evidence": "src/browser/ui/native-viewport.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5756,6 +5761,12 @@
   "src/browser/ui/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-dialog-and-purchase.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/native-option-label.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/native-option-label.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

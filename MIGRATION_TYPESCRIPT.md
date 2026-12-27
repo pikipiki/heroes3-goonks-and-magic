@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Préparer le libellé littéral des sélecteurs natifs. DeepSeek a passé les contrôles isolés au premier essai. La couverture ciblée passe aux quatre seuils. Intégrer après les lots prioritaires.
+
 P05. Le sélecteur commun appelle le calcul de placement TypeScript déjà validé. La construction du runtime MUI et les 14 tests ciblés passent. La qualification de la composition reste à faire après P06 et P04.
 
 P05. Les onglets verticaux sont préparés en React TypeScript sur la branche de géométrie des sélecteurs. Le module DeepSeek passe trois tests et les quatre mesures à 100 %. Son intégration et les stories attendent le lot P05.
