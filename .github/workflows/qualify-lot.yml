@@ -2,14 +2,20 @@ name: Qualify a migration lot before publication
 on:
   push:
     branches: ['qualify/**']
+  workflow_call:
+    inputs:
+      coverage_only:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: qualify-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   preflight:
+    if: ${{ !inputs.coverage_only }}
     name: Require successful preflight on this commit
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -28,11 +34,13 @@ jobs:
   coverage-plan:
     name: Select revisions for coverage
     needs: suites
+    if: ${{ !cancelled() && (inputs.coverage_only || needs.suites.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     outputs:
       revisions: ${{ steps.accepted.outputs.revisions }}
       shards: ${{ steps.accepted.outputs.shards }}
+      candidate-reused: ${{ steps.accepted.outputs.candidate-reused }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -53,12 +61,32 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Reuse the measure of the accepted revision
         id: accepted
+        env:
+          COVERAGE_ONLY: ${{ inputs.coverage_only }}
         run: |
           set -euo pipefail
           run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" .github/workflows/pages.yml)"
           previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg revision "$previous" '.head_sha == $revision and .conclusion == "success"'
           echo 'shards=[1,2,3,4]' >> "$GITHUB_OUTPUT"
+          if [ "$COVERAGE_ONLY" != true ]; then
+            preflight="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/preflight-lot.yml/runs" \
+              -f head_sha="$GITHUB_SHA" -f event=push -f status=success \
+              --jq '[.workflow_runs[] | select(.head_branch | startswith("preflight/"))][0].id')"
+            [[ "$preflight" =~ ^[0-9]+$ ]]
+            gh run download "$preflight" -R "$GITHUB_REPOSITORY" -n measure-candidate -D "$RUNNER_TEMP/candidate"
+            gh run download "$preflight" -R "$GITHUB_REPOSITORY" -n measure-previous -D "$RUNNER_TEMP/measure"
+            test "$(cat "$RUNNER_TEMP/candidate/measured-sha.txt")" = "$GITHUB_SHA"
+            test "$(cat "$RUNNER_TEMP/measure/measured-sha.txt")" = "$previous"
+            test -s "$RUNNER_TEMP/candidate/coverage-final.json"
+            test -s "$RUNNER_TEMP/measure/coverage-final.json"
+            {
+              echo 'candidate-reused=true'
+              echo 'reused=true'
+              echo 'revisions=["candidate"]'
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if gh run download "$run" -R "$GITHUB_REPOSITORY" -n measure-candidate -D "$RUNNER_TEMP/measure" &&
             test "$(cat "$RUNNER_TEMP/measure/measured-sha.txt")" = "$previous" &&
             test -s "$RUNNER_TEMP/measure/coverage-final.json"; then
@@ -74,7 +102,14 @@ jobs:
           name: measure-previous
           path: ${{ runner.temp }}/measure
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.accepted.outputs.candidate-reused == 'true'
+        with:
+          name: measure-candidate
+          path: ${{ runner.temp }}/candidate
+          if-no-files-found: error
   measure:
+    if: needs.coverage-plan.outputs.candidate-reused != 'true'
     name: Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}
     needs: coverage-plan
     strategy:
@@ -234,7 +269,8 @@ jobs:
           path: ${{ runner.temp }}/measure
           if-no-files-found: error
   reconcile:
-    needs: measure-assembled
+    needs: [coverage-plan, measure-assembled]
+    if: ${{ !cancelled() && needs.coverage-plan.result == 'success' && (needs.measure-assembled.result == 'success' || needs.coverage-plan.outputs.candidate-reused == 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env:

@@ -5,7 +5,7 @@ mode="$1"
 check="$2"
 plan=.github/preflight-lot.json
 case "$check" in
-  suites|storybook|lifecycle|coverage|visual|engine) ;;
+  suites|storybook|lifecycle|coverage|gameplay|visual|engine) ;;
   *) echo "Unknown preflight check: $check" >&2; exit 1 ;;
 esac
 jq -e '
@@ -20,6 +20,8 @@ if [[ "$mode" == plan ]]; then
   enabled="$(jq -r --arg check "$check" '
     if $check == "suites" then true
     elif $check == "coverage" then (.coverage.modules | length > 0)
+    elif $check == "gameplay" or $check == "visual" then
+      any(.visual[]; (.suite == "gameplay") == ($check == "gameplay"))
     else (.[$check] | length > 0)
     end
   ' "$plan")"
@@ -63,7 +65,7 @@ run_visual() {
     suite="$(jq -r .suite <<< "$selection")"
     screens="$(jq -r '.screens | join(",")' <<< "$selection")"
     GOONK_PREFLIGHT_SCREENS="$screens"       node tests/quality/compare-screen-matrix.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/preflight-$suite" "$suite"
-  done < <(jq -c '.visual[]' "$plan")
+  done < <(jq -c --arg check "$check" '.visual[] | select((.suite == "gameplay") == ($check == "gameplay"))' "$plan")
 }
 
 run_engine() {
@@ -108,6 +110,6 @@ case "$check" in
       pnpm --dir tests/quality run test:lifecycle
     ;;
   coverage) run_coverage ;;
-  visual) run_visual ;;
+  gameplay|visual) run_visual ;;
   engine) run_engine ;;
 esac

@@ -9,6 +9,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  full-coverage:
+    if: ${{ !startsWith(github.ref_name, 'preflight-retry/') || startsWith(github.ref_name, 'preflight-retry/coverage/') }}
+    uses: ./.github/workflows/qualify-lot.yml
+    with:
+      coverage_only: true
   risk:
     name: Preflight ${{ matrix.check }}
     runs-on: ubuntu-24.04
@@ -16,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [suites, storybook, lifecycle, coverage, visual, engine]
+        check: [suites, storybook, lifecycle, coverage, gameplay, visual, engine]
     steps:
       - id: select
         env:
@@ -67,7 +72,7 @@ jobs:
           npm install --global pnpm@12.3.4 --ignore-scripts
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - if: steps.plan.outputs.enabled == 'true' && contains(fromJSON('["storybook","lifecycle","visual","engine"]'), matrix.check)
+      - if: steps.plan.outputs.enabled == 'true' && contains(fromJSON('["storybook","lifecycle","gameplay","visual","engine"]'), matrix.check)
         run: pnpm --dir tests/quality exec playwright install --with-deps chromium webkit
       - if: steps.plan.outputs.enabled == 'true'
         env:

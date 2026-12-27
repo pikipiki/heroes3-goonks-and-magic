@@ -180,6 +180,7 @@
   ],
   "engine": [
     "online room between both browsers",
-    "artefacts, companion, hero exchange, level skill, mage guild and garrison"
+    "artefacts, companion, hero exchange, level skill, mage guild and garrison",
+    "artefacts, companion, hero exchange, level skill, mage guild and garrison in WebKit"
   ]
 }
