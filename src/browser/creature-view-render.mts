@@ -128,8 +128,18 @@ function renderInspection(session: ViewSession, unit: ShownUnit) {
     })
 
   const upgrades = state.creatureUpgrades || []
-  if (upgrades.length)
-    panel.append(createUpgrades(upgrades, unit, state.resourceTypes))
+  if (upgrades.length) {
+    const upgradePanel = createUpgrades(upgrades, unit, state.resourceTypes)
+    panel.append(upgradePanel)
+    const disposeTabs = session.disposeDetails
+
+    function disposeInspection(): void {
+      disposeTabs()
+      disposeMaterialRoot(upgradePanel, false)
+    }
+
+    session.disposeDetails = disposeInspection
+  }
 }
 
 export function renderView(

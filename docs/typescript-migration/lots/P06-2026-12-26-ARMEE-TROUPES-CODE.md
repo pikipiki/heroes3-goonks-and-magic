@@ -504,3 +504,11 @@ Le tableau et les capacités de rang sont rendus avec les composants React et MU
 Les 24 tests ciblés couvrent les trois nouvelles entrées à 100 % aux quatre mesures. Sur 32 captures en français et anglais dans Chromium et WebKit, 30 sont identiques. Les deux autres présentent 8 et 12 pixels différents, par groupes de quatre pixels au plus. Les dimensions sont identiques. Les types stricts, la portée et le lint ciblé passent. Une entrée de HTML en texte disparaît du seuil historique. L'inventaire reprend également les modules déjà présents dans les lots Troupes, Château, Suppression et Téléchargement.
 
 Cette branche vient après les actions de recrutement 59156cc33. Reprendre le groupe critique de rang sur son parent Pages réel, rejouer les suites exactes puis l'inscrire à la qualification unique. Bâtiments 160 à 162 reste le seul contrôle complet en cours.
+
+## Choix d’amélioration de créature
+
+Le panneau d'amélioration est monté avec React et réutilise Paper, Button, Typography et les portraits existants. La commande native conserve le marqueur de l'amélioration, le bouton désactivé après envoi et l'état aria-busy. Les libellés accessibles sont en français et anglais. DeepSeek a livré le bouton après correction des imports de Vitest. Le modèle de demande exige maintenant ces imports explicites.
+
+Les 36 tests ciblés et les trois modules mesurés passent à 100 % aux quatre mesures. Les 16 captures en deux langues, deux orientations et deux navigateurs sont identiques au parent. Elles vérifient également que le bouton indisponible reste désactivé et que le clic disponible n'envoie qu'une commande au moteur. Le parcours d'inspection reste vert aux cinq dimensions. Le checkout initial et le relais multijoueur ne sont pas modifiés.
+
+Ce lot suit le détail de rang c02d6f4fd et doit être reporté sur le véritable parent Pages avec le prochain groupe critique de créature.

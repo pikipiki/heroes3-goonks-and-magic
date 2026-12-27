@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les choix d’amélioration de créature passent 36 tests ciblés et 16 comparaisons identiques. Le volet conserve la commande et le verrouillage du bouton.
+
 P06. Les détails de rang et les capacités sont montés en React et MUI. Le lot ciblé conserve les contrôles clavier et les captures dans les seuils.
 
 P06. Les boutons du recrutement retirent une écriture HTML de texte. Les 18 tests ciblés, la couverture à 100 % et les 64 captures identiques passent.

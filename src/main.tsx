@@ -287,6 +287,7 @@ export {
   showCreatureRankDetails,
   showCreatureRankPreview,
 } from './pages/CreatureRankPreview/mountCreatureRankPreview'
+export { showCreatureUpgrades } from './pages/CreatureUpgrades/mountCreatureUpgrades'
 
 export function showCreatureAdviceContent(
   host: Element,
