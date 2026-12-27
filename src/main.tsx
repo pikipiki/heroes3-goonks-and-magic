@@ -291,3 +291,19 @@ export function showCreatureAdviceContent(
 ): void {
   renderScreen(host, <CreatureAdviceContent {...props} />)
 }
+
+export {
+  showRecruitEconomy,
+  showRecruitVariants,
+} from './pages/RecruitmentPresentation/mountRecruitmentPresentation'
+
+export * from './pages/HostedPresentations/mountHostedPresentations'
+
+export * from './pages/TemporaryBootPresentation/mountTemporaryBootPresentation'
+
+export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
+
+export {
+  showBattleLastSpellLabel,
+  showHeroRosterScrollButton,
+} from './pages/SceneControls/mountSceneControls'

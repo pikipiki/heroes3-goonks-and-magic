@@ -28,7 +28,7 @@ it('publishes only after every other job has passed', () => {
     (name) => name !== 'deploy' && !advisory.includes(name),
   )
 
-  expect(verifying).toEqual(['build', 'lifecycle'])
+  expect(verifying).toEqual(['visual-reference', 'build', 'lifecycle'])
   expect(jobs.deploy).toContain(`    needs: [${verifying.join(', ')}]\n`)
 })
 

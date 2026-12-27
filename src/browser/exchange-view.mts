@@ -9,17 +9,20 @@ import {
   readChoice,
   showsTroops,
 } from './exchange-data.mjs'
-import type { ExchangeSession } from './exchange-data.mjs'
 import { exchangeMarkup } from './exchange-sheet-markup.mjs'
-import type { DrawnExchange, ExchangeScreen } from './exchange-slot-markup.mjs'
 import { translate } from './exchange-slot-markup.mjs'
-import type { PortraitArea } from './hero-sheet-data.mjs'
+import { mountExchangeSummary } from './exchange-summary-view.mjs'
 import { required } from './required-value.mjs'
 import {
   createPopupMenu,
   createUIElement,
   renderMarkup,
 } from './ui/material-components.mjs'
+import { clearRenderedNodes } from './ui/render.mjs'
+
+import type { ExchangeSession } from './exchange-data.mjs'
+import type { DrawnExchange, ExchangeScreen } from './exchange-slot-markup.mjs'
+import type { PortraitArea } from './hero-sheet-data.mjs'
 
 interface ViewPosition {
   readonly scroll: number
@@ -256,7 +259,7 @@ export function createExchangeView({
     unmount() {
       advice.dispose()
       disposeActions()
-      if (panel.firstChild) renderMarkup(panel, '')
+      if (panel.firstChild) clearRenderedNodes(panel)
 
       panel.remove()
     },
@@ -279,6 +282,7 @@ export function createExchangeView({
       const focused = focusedSelector(panel)
       disposeActions()
       renderMarkup(panel, exchangeMarkup(drawn))
+      mountExchangeSummary(panel, drawn)
       actionsMenu = openActions(panel, drawn, onButton)
       restorePosition(panel, position)
       const previous = focused

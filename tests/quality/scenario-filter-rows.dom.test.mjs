@@ -71,3 +71,17 @@ it('forgets the rows of an older catalogue', async () => {
   expect(screen.getByRole('button', { name: 'Betamax' })).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Beta' })).toBeNull()
 })
+
+it('shows and clears the empty notice as a search stops matching', async () => {
+  const { search } = mountRows(['Alpha', 'Beta'])
+
+  await userEvent.type(search, 'zz')
+
+  expect(screen.getByText('No maps match your filters.')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Alpha' })).toBeNull()
+
+  await userEvent.clear(search)
+
+  expect(screen.queryByText('No maps match your filters.')).toBeNull()
+  expect(screen.getByRole('button', { name: 'Alpha' })).toBeTruthy()
+})

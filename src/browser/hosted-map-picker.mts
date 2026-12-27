@@ -1,21 +1,21 @@
-import type { HostedCastles } from './hosted-castles.mjs'
-import type { HostTranslate } from './hosted-match-answer.mjs'
-import {
-  scenarioMetadata,
-  type Catalogues,
-  type HostedScenario,
-} from './hosted-match-catalogue.mjs'
-import {
-  createStatusSlot,
-  elementIn,
-  type HostedForm,
-} from './hosted-match-form.mjs'
+import { scenarioMetadata } from './hosted-match-catalogue.mjs'
+import { createStatusSlot, elementIn } from './hosted-match-form.mjs'
 import { required } from './required-value.mjs'
 import { scenarioDetails } from './scenario-details.mjs'
 import { mountScenarioFilters } from './scenario-filters.mjs'
 import { showScenarioPreview } from './scenario-preview.mjs'
 import { scenarioTitle } from './scenario-title.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showHostedMapLoadingNotice,
+  showHostedMapRow,
+} from './ui/mui-runtime.mjs'
+
+import type { HostedCastles } from './hosted-castles.mjs'
+import type { HostTranslate } from './hosted-match-answer.mjs'
+import type { Catalogues, HostedScenario } from './hosted-match-catalogue.mjs'
+import type { HostedForm } from './hosted-match-form.mjs'
 
 interface PickerContext {
   readonly form: HostedForm
@@ -26,9 +26,6 @@ interface PickerContext {
   readonly getCastles: () => HostedCastles
 }
 
-const rowMarkup =
-  '<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name" translate="no"></span><small class="lobby-map-meta"></small></span><span class="lobby-choice-check" aria-hidden="true"></span>'
-
 function createRow(item: HostedScenario, selected: boolean) {
   const row = createUIElement('button')
   row.type = 'button'
@@ -36,12 +33,11 @@ function createRow(item: HostedScenario, selected: boolean) {
   row.dataset.totalPlayers = String(item.players)
   row.dataset.nativeClick = ''
   row.setAttribute('aria-pressed', String(selected))
-  renderMarkup(row, rowMarkup)
+  const mapName = scenarioTitle(item.name)
+  showHostedMapRow(row, { mapName, metadataLabel: '', selected })
   showScenarioPreview(row.querySelector('img'), item.id, {
     catalogueOnly: true,
   })
-  elementIn(row, '.lobby-choice-name').textContent = scenarioTitle(item.name)
-  if (selected) elementIn(row, '.lobby-choice-check').textContent = '✓'
 
   return row
 }
@@ -52,28 +48,25 @@ function createLoadingNotice(grid: Element, translate: HostTranslate) {
   return {
     show() {
       grid.before(slot)
-      renderMarkup(
-        slot,
-        '<p class="hosted-match-loading" data-picker-loading role="status"></p>',
-      )
-      const notice = required(slot.firstElementChild, 'map loading notice')
-      notice.textContent = translate(
+      const message = translate(
         'Loading more maps…',
         'Chargement des autres cartes…',
       )
+      showHostedMapLoadingNotice(slot, { message, loading: true })
 
       return (complete: boolean) => {
         if (complete) {
+          disposeMaterialRoot(slot, false)
           slot.remove()
 
           return
         }
 
-        notice.classList.remove('hosted-match-loading')
-        notice.textContent = translate(
+        const failure = translate(
           'Some maps could not be loaded.',
           'Certaines cartes n’ont pas pu être chargées.',
         )
+        showHostedMapLoadingNotice(slot, { message: failure, loading: false })
       }
     },
   }

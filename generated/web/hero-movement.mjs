@@ -1,6 +1,8 @@
 import { elementOf } from './press-target.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
-import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
+import {
+  disposeMaterialRoot,
+  showHeroRosterScrollButton,
+} from './ui/mui-runtime.mjs'
 const entities = new Map([
   ['&', '&amp;'],
   ['<', '&lt;'],
@@ -92,12 +94,9 @@ function removeArrow(list, slot) {
       ?.focus({ preventScroll: true })
 }
 function mountArrow(slot, previous, disabled) {
-  const direction = slot.dataset['heroScrollSlot']
-  const label = escapeText(slot.dataset['heroScrollLabel'])
-  renderMarkup(
-    slot,
-    `<button class="hero-scroll" data-hero-scroll="${direction}" aria-label="${label}" ${disabled ? 'disabled' : ''}>${previous ? '‹' : '›'}</button>`,
-  )
+  const direction = previous ? -1 : 1
+  const label = slot.dataset['heroScrollLabel'] ?? ''
+  showHeroRosterScrollButton(slot, { direction, label, disabled })
 }
 function paintRosterScroll(list, frame, slots) {
   const furthest = list.scrollWidth - list.clientWidth

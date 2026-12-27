@@ -1,5 +1,12 @@
 import { creatureStackCount } from './creature-stack-count.mjs'
-import { creaturePortrait } from './creature-portraits.mjs'
+import {
+  CREATURE_PORTRAIT_EDGE,
+  creaturePortrait,
+  creaturePortraitKey,
+  creaturePortraitLabel,
+} from './creature-portraits.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage, showRecruitVariants } from './ui/mui-runtime.mjs'
 import { recruitChoices } from './creature-view-state.mjs'
 import {
   creaturePrices,
@@ -54,7 +61,7 @@ export const inspectionDescription = (unit) =>
 export const descriptionPanel = (description) =>
   `<div class="creature-inspection__panel" data-creature-detail="description">${description}</div>`
 export const purchaseDetails = (unit) =>
-  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description">${recruitNarrative(unit)}</div><div class="recruit-economy"><article class="recruit-stock"><span>${speak('Stock', 'Available')}</span><strong>${unit?.count ?? 0}</strong></article><article class="featured-price"></article></div>`
+  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description">${recruitNarrative(unit)}</div>`
 export function createFeatured(
   unit,
   details,
@@ -83,12 +90,27 @@ function orderedChoices(state, unit) {
     )
   return choices
 }
-function choiceMarkup({ creature, index }, unit) {
+function readVariantChoice({ creature, index }, unit) {
   const { upgradeRank } = creature
-  const rank = upgradeRank
-    ? `<small class="variant-rank">${rankNames[upgradeRank] || upgradeRank}</small>`
-    : ''
-  return `<button data-variant="${index}" aria-pressed="${creature.id === unit?.id}">${creaturePortrait(creature)}<span class="variant-name">${escapeUI(creature.name)}</span>${rank}</button>`
+  const rankLabel = upgradeRank
+    ? rankNames[upgradeRank] || String(upgradeRank)
+    : undefined
+  const creatureName = creature.name ?? ''
+  const selected = creature.id === unit?.id
+  const portraitId = String(Number(creature.id))
+  const portraitKey = creaturePortraitKey(creature)
+  const portraitLabel = creaturePortraitLabel(creature)
+  const portraitEdge = CREATURE_PORTRAIT_EDGE
+  return {
+    index,
+    selected,
+    portraitId,
+    portraitKey,
+    portraitLabel,
+    portraitEdge,
+    creatureName,
+    rankLabel,
+  }
 }
 function createVariants(choices, unit) {
   const variants = createBox('div', 'recruit-variants')
@@ -96,14 +118,12 @@ function createVariants(choices, unit) {
   variants.style.setProperty('--variant-count', String(length))
   variants.style.setProperty('--variant-rows', String(Math.ceil(length / 2)))
   variants.setAttribute('role', 'group')
-  variants.setAttribute(
-    'aria-label',
-    speak('Créatures et évolutions', 'Creatures and evolutions'),
+  const choicesLabel = readMessage('recruitment.variantChoices', getLanguage())
+  variants.setAttribute('aria-label', choicesLabel)
+  const variantChoices = choices.map((choice) =>
+    readVariantChoice(choice, unit),
   )
-  renderMarkup(
-    variants,
-    choices.map((choice) => choiceMarkup(choice, unit)).join(''),
-  )
+  showRecruitVariants(variants, variantChoices)
   return variants
 }
 export function arrangePurchase(panel, featured, amount, state, unit) {
@@ -113,7 +133,7 @@ export function arrangePurchase(panel, featured, amount, state, unit) {
   visual.append(partOf(panel, '.creature-stage'))
   if (choices.length > 1) visual.append(createVariants(choices, unit))
   const controls = createBox('section', 'recruit-controls')
-  amount.prepend(partOf(panel, '.recruit-economy'))
+  amount.prepend(createBox('div', 'recruit-economy'))
   controls.append(amount)
   const transaction = createBox('div', 'recruit-transaction')
   transaction.append(controls)

@@ -11,7 +11,10 @@ concurrency:
   group: github-pages-qualification-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  visual-reference:
+    uses: ./.github/workflows/visual-reference.yml
   build:
+    needs: visual-reference
     name: Verify ${{ matrix.suite }}
     runs-on: ubuntu-24.04
     env:
@@ -21,7 +24,15 @@ jobs:
       matrix:
         suite: [quality, town-campaign, troop-management, hosted, gameplay, packaged-game]
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: checkout_attempt_1
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+      - if: steps.checkout_attempt_1.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
         with:
           fetch-depth: 2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -60,31 +71,29 @@ jobs:
       - name: Install the pinned lobby and recovery browsers
         if: matrix.suite == 'gameplay' || matrix.suite == 'packaged-game'
         run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: shared-pages-visual-reference
+          path: ${{ runner.temp }}/goonk-visual-reference-artifact
       - name: Build the last deployed version as visual reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_ACTIONS" = false ]; then
+            bash tests/quality/visual-reference.sh
+          fi
+          bash tests/quality/visual-reference.sh --restore
+      - name: Select reusable visual captures for this suite
         env:
           GH_TOKEN: ${{ github.token }}
           GOONK_SUITE: ${{ matrix.suite }}
         run: |
-          reference_run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
-          read -r reference_run_id reference_sha <<< "$reference_run"
-          if [ -z "$reference_sha" ]; then
-            echo 'No successful GitHub Pages run to compare against.' >&2
-            exit 1
-          fi
-          compare_json="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA")"
-          visual_changes="$(jq -r '.commits[].commit.message' <<< "$compare_json" |
-            grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' |
-            sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
-          if printf '%s\n' $visual_changes | grep -qx all; then
-            echo '::error::Visual-change: all is no longer accepted. Name each changed suite, for example "Visual-change: gameplay, troop-equipment".' >&2
-            exit 1
-          fi
+          compare_json="$(gh api "repos/$GITHUB_REPOSITORY/compare/$VISUAL_REFERENCE_SHA...$GITHUB_SHA")"
           : > "$RUNNER_TEMP/goonk-visual-root.txt"
           baseline_dir="$RUNNER_TEMP/goonk-visual-baseline"
           baseline_ready=0
-          git fetch --no-tags --depth=1 origin "$reference_sha"
           if [ "${GOONK_VISUAL_BASELINE_DISABLED:-}" != 1 ] &&
-            gh run download "$reference_run_id" --repo "$GITHUB_REPOSITORY" -n "visual-baseline-$GOONK_SUITE" -D "$baseline_dir"; then
+            gh run download "$VISUAL_REFERENCE_RUN" --repo "$GITHUB_REPOSITORY" -n "visual-baseline-$GOONK_SUITE" -D "$baseline_dir"; then
             printf 'GOONK_VISUAL_BASELINE=%s\n' "$baseline_dir" >> "$GITHUB_ENV"
             outdated="$(bash tests/quality/drop-outdated-references.sh "$baseline_dir" "visual-baseline-$GOONK_SUITE")"
             if [ "$outdated" = 0 ]; then baseline_ready=1; fi
@@ -98,35 +107,6 @@ jobs:
             cp -R "$baseline_dir"/. "$RUNNER_TEMP"/
             printf 'GOONK_VISUAL_SKIP=1\n' >> "$GITHUB_ENV"
           fi
-          reference_dir="$RUNNER_TEMP/goonk-visual-reference"
-          mkdir -p "$reference_dir"
-          if git cat-file -e "$reference_sha:pnpm-lock.yaml" 2>/dev/null; then
-            reference_locks=(pnpm-lock.yaml pnpm-workspace.yaml)
-          else
-            reference_locks=(package-lock.json)
-          fi
-          reference_sources=(src web tests/quality)
-          if git cat-file -e "$reference_sha:generated/web" 2>/dev/null; then
-            reference_sources+=(generated/web)
-          fi
-          git archive "$reference_sha" package.json "${reference_locks[@]}" scripts/build-ui.mjs "${reference_sources[@]}" |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            if [ -f pnpm-lock.yaml ]; then
-              pnpm install --frozen-lockfile --ignore-scripts
-              pnpm run build:ui
-            else
-              npm ci --ignore-scripts
-              npm run build:ui
-            fi
-          )
-          printf 'Visual reference: %s\nDeclared visual changes: %s\n' "$reference_sha" "${visual_changes:-none}"
-          {
-            printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
-            printf 'GOONK_VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
-            printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
-          } >> "$GITHUB_ENV"
       - name: Accept the results already qualified on the same code
         continue-on-error: true
         timeout-minutes: 10
@@ -777,7 +757,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: checkout_attempt_2
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - if: steps.checkout_attempt_2.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
         with:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -809,7 +797,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: checkout_attempt_3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/quality/step-durations.sh
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_3.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: tests/quality/step-durations.sh
@@ -829,7 +827,7 @@ jobs:
           if-no-files-found: error
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [build, lifecycle]
+    needs: [visual-reference, build, lifecycle]
     concurrency:
       group: github-pages
       cancel-in-progress: false
