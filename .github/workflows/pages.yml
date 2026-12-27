@@ -821,7 +821,7 @@ jobs:
           if-no-files-found: error
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [build, lifecycle]
+    needs: [visual-reference, build, lifecycle]
     concurrency:
       group: github-pages
       cancel-in-progress: false

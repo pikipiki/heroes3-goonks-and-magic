@@ -110,6 +110,19 @@ retry_bounded bash -euo pipefail -c '
   fi
 ' build-reference "$reference_dir"
 
+retry_bounded bash -euo pipefail -c '
+  cd "$1"
+  export STORYBOOK_DISABLE_TELEMETRY=1
+  if [ -f tests/quality/pnpm-lock.yaml ]; then
+    pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+    pnpm --dir tests/quality run build-storybook
+  else
+    npm ci --prefix tests/quality --ignore-scripts
+    npm --prefix tests/quality run build-storybook
+  fi
+' build-reference-storybook "$reference_dir"
+test -s "$reference_dir/tests/quality/storybook-static/index.json"
+
 mkdir -p "$bundle"
 tar -cf "$bundle/reference.tar" --exclude=.git --exclude=node_modules -C "$reference_dir" .
 printf '%s %s\n' "$reference_run" "$reference_sha" > "$bundle/revision"
