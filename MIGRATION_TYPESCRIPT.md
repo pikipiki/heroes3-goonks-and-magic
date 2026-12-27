@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Bâtiments 44397cb0d est en ligne après réussite de Pages 52065492281. Le contrôle Safari iPhone 52067116277 est lancé. Présentations et Échange d34b2427c attend sa fin.
+
 P06. Bâtiments 44397cb0d est sur main avec sa qualification complète. Le déploiement Pages et Safari iPhone restent à confirmer. Présentations et Échange passe ses suites sur ce parent.
 
 P06. Bâtiments 97c0c231a est en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165). Les suites locales passent après mise à jour du contrat Pages.
