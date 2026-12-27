@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les dix tâches [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) sont vertes sur `a24e59a99`. Il reste [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828) avant de fermer les six PR. Le [comparatif DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) est relancé après correction des droits GitHub. Le premier lancement s’est arrêté avant le premier appel.
+
 P06. Les PR 174, 214 à 217 et 219 sont fusionnées sur `a24e59a99`. [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) vérifie cette révision. Safari Échange est vert. Le précontrôle P04 tourne sur `ff2ce2d95`. Safari final et le comparatif DeepSeek sont programmés après la réussite de Pages.
 
 P06. La [variante finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe 101 tâches en 22 min 33 s sur `cb5150a92`. Deux mesures sont reprises du précontrôle. Le lot est prêt à publier après [Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402).
@@ -360,11 +362,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 27 décembre 2026. Safari Échange est vert. Pages final P06 tourne. |
-| Phase en cours | P06. Le dernier lot est qualifié et fusionné. Pages et Safari iPhone restent à vérifier. |
+| Mise à jour | 27 décembre 2026. Le dernier lot P06 est sur Pages. Safari iPhone vérifie cette version. |
+| Phase en cours | P06 est publié. Safari iPhone vérifie la version exacte. P04 est en précontrôle. |
 | Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
 | Responsable actif | Codex, avec les branches de préparation isolées. |
-| Prochaine action | Suivre Pages et le précontrôle P04. Lancer la qualification P04 au vert des deux. Le comparatif DeepSeek et Safari démarrent au vert de Pages. |
+| Prochaine action | Suivre Safari, le comparatif et les rejeux ciblés P04. Lancer la qualification P04 après le précontrôle exact. |
 | Lot préparé | Accessibilité Storybook. Les PR [68](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/68) à [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) couvrent les 23 composants et activent les stories de pages. [Qualification en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51817038644). Trois pages supplémentaires sur `quality/accessibility-entry-pages-20261225`. |
 | Lot des stories de pages | Les 23 pages sont couvertes par les PR [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) et [75](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/75) à [83](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/83). Le lint complet passe et la [qualification des 46 stories](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51818471270) vérifie `7e2d294a`. Les règles ESLint d’accessibilité suivent par petites PR. |
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |

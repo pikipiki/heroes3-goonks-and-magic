@@ -1070,3 +1070,11 @@ La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and
 P04. L'adaptation du test navigateur passe les types et 17 tests ciblés. Le contrôle historique des commentaires valide 999 entrées et aucune addition. ESLint retire six suppressions périmées du viewport. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586) tourne sur `ff2ce2d95`. La qualification est programmée après son succès et celui de Pages P06.
 
 Le [comparatif à blanc](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52159877480) a vérifié l'isolement OpenCode et les contrôles ciblés sans dépenser de jetons fournisseur. Après Pages, le registre limite le comparatif à 5 USD sur dix modules identiques, avec vérification des modèles renvoyés. Codex garde le contrôle des publications et de la sélection finale. Le compteur Codex par variante n'est pas exposé. Le checkout initial conserve ses 86 changements.
+
+## Dernière publication P06 du 27 décembre à 22 h 52
+
+[Les dix tâches Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) passent sur `a24e59a99`. L'essai [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828) démarre sur ce SHA. Fermer 174, 214 à 217 et 219 lorsque l'essai réussit. La référence du HTML en texte est vide. Les 18 dernières qualifications comptent neuf réussites, huit échecs et une annulation.
+
+Le [premier lancement comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52176977258) échoue sur HTTP 403 pendant la lecture des preuves. La tâche d'appel est ignorée. La [relance](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) lit la preuve Pages par l'API publique et limite la clé GitHub à la preuve privée du test à blanc. Elle garde le même identifiant de comparaison, les dix modules et le plafond de 5 USD.
+
+P04. Les [suites isolées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176747741) rejouent les deux corrections de structure. La [couverture isolée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177022428) vérifie que le test d'encoche est compté comme actif. Le rapprochement de périmètre passe sur le Mac. Les longs contrôles restent sur GitHub.
