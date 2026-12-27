@@ -5766,6 +5766,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/battle/LossRow/LossRow.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6146,6 +6162,22 @@
   "src/components/hero/HeroArmySlot/HeroArmySlot.tsx": {
     "control": "vitest",
     "evidence": "src/components/hero/HeroArmySlot/HeroArmySlot.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10944,6 +10976,11 @@
   "tests/quality/rank-slider-fixtures.mjs": {
     "evidence": "tests/quality/creature-rank-preview-controls.dom.test.mjs:5 (import); tests/quality/creature-rank-preview.dom.test.mjs:13 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-adventure-battle-controls.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests DOM)",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/react-entry-adventure.dom.test.mts": {

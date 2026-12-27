@@ -2,6 +2,8 @@ export { readMessage } from '../../i18n/messages'
 
 import type { ExchangeSummaryView } from '../exchange-summary-view.types.mjs'
 
+import type { BattleLastSpellLabelProps } from '../../components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.js'
+import type { HeroRosterScrollButtonProps } from '../../components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types.js'
 import type { AdventureLoadingMessageProps } from '../../components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.js'
 import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types.js'
 import type { CommanderTreeViewProps } from '../../components/hero/CommanderTreeView/CommanderTreeView.types.js'
@@ -33,6 +35,16 @@ import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
+
+export declare function showBattleLastSpellLabel(
+  host: Element,
+  props: BattleLastSpellLabelProps,
+): void
+
+export declare function showHeroRosterScrollButton(
+  host: Element,
+  props: HeroRosterScrollButtonProps,
+): void
 
 export declare function showAdventureLoadingMessage(
   host: Element,
