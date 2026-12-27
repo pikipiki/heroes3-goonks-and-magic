@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les commandes mobiles de carte et de combat sont construites avec des nœuds transmis à MUI. Les 72 captures de la carte et du sélecteur de cible sont identiques. La chaîne de préparation compte sept écritures HTML en texte dans quatre fichiers. Pages sert 038527172. Safari iPhone et la qualification Créatures suivent ce déploiement.
+P06. Les commandes mobiles de carte et de combat sont construites avec des nœuds transmis à MUI. La PR 214 conserve les 72 captures de la carte et du sélecteur de cible à l’identique. Le réessai WebKit du scénario injecté est en cours sur la référence. La chaîne de préparation compte sept écritures HTML en texte dans quatre fichiers. Pages sert 038527172. Safari iPhone et la qualification Créatures suivent ce déploiement.
 
 P06. Les en-têtes et valeurs de la fiche du héros et d’Échange passent par des composants typés. Les contrôles et les dessins natifs restent en place.
 

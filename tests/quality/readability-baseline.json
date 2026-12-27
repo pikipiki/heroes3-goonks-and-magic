@@ -1472,7 +1472,6 @@
   "tests/quality/runtime-pages.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/scenario-filter-rows.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/scenario-filters.dom.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/quality/scene-actions.dom.test.mjs goonk/simpleReturns": 1,
   "tests/quality/scope-reconcile.mjs goonk/namedSteps": 8,
   "tests/quality/scope-reconcile.mjs goonk/namedConditions": 4,
   "tests/quality/scope-reconcile.mjs goonk/plainReturnedObjects": 4,
