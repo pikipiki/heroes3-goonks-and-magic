@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les 105 tâches de Téléchargements et Recrutement passent. Le commit 038527172 est sur main et attend [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52108288401).
+
 P06. Les PR 192 à 197 sont closes. [Téléchargements et Recrutement est en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) et Créatures est corrigé en préparation.
 
 P06. Château, Scénario en ligne et Créatures est en ligne sur 67ce4e2e9 et [vérifié sur Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52101405882). Le lot Sélecteur et Fiche reste ouvert. Téléchargements et Recrutement est repris sur ce parent public.
