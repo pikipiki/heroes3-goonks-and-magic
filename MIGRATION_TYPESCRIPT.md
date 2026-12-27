@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rang et Accordéons est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). La correction de la liste de caractéristiques est vérifiée et sauvegardée. Château reste la version publique.
+
 P06. Téléchargements à Recrutement est bloqué sur le tir perforant du jeu classique. Rang, Amélioration et Accordéons est repris séparément sur Château publié.
 
 P06. Téléchargements à Recrutement poursuit sa [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030). Château reste la version publique vérifiée sur iPhone.
