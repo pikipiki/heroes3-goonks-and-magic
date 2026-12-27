@@ -557,3 +557,11 @@ Les sections alertes et gestion rendent les accordéons MUI depuis des nœuds et
 Les 90 tests ciblés et les deux modules mesurés passent à 100 % aux quatre mesures. Les 16 captures de la matrice des alertes et de suppression dans Chromium et WebKit sont identiques en français et anglais, en portrait et paysage. Le script historique isolé hosted-alert-ack-compare.mjs ne parvient pas à ouvrir Mes parties sur son propre parent de référence. Les parcours actuels de la matrice passent sur le même parent et sur ce lot. Les références de dette du groupe différé sont baissées aux mesures constatées et l'inventaire reprend les modules déjà trouvés dans ce checkout.
 
 Reprendre ce lot dans le groupe critique de parties hébergées au sein de P06. Le parent est 010c9917a et la publication dépend du contrôle complet et de l'essai iPhone sur une cible Pages vérifiée.
+
+## Portraits des cases de l’armée
+
+Les cases montent directement le nœud de portrait de la créature ou le repère vide. Le compteur, le bouton MUI, la sélection et les commandes de transfert restent attachés au même emplacement. Les images natives conservent le repli sur le canvas haute définition lorsque nécessaire. Deux écritures HTML en texte disparaissent.
+
+Les 31 tests ciblés passent et les deux modules d’armée mesurés atteignent 100 % aux quatre mesures. Les 24 captures de garnison, de visite et de séparation sont identiques en français et anglais dans Chromium et WebKit. Les parcours réels d’embuscade et de bannières passent sur le moteur empaqueté. Les empreintes de mobile et des accordéons sont vérifiées dans le code servi, hors suffixe de version des imports, puis les trois tests d’attestation passent. La preuve reste dans /private/tmp/goonk-p06-army-portraits-native-final.
+
+Le lot est préparé sur les accordéons des parties enregistrées. Le rattacher au groupe critique de troupes sur sa révision Pages réelle avant le contrôle complet. La branche de travail initiale conserve ses changements.

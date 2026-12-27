@@ -1,4 +1,6 @@
 [
+  "generated/web/army-panel.mjs",
+  "generated/web/army-slot.mjs",
   "generated/web/blacksmith.mjs",
   "generated/web/commander-rank-display.mjs",
   "generated/web/commander-tree-model.mjs",

@@ -40,6 +40,16 @@ export function creaturePortrait(unit) {
   const assetKey = creaturePortraitKey(unit)
   return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${assetKey}" role="img" aria-label="${portraitName}"></canvas>`
 }
+export function createCreaturePortraitArtworkNode(unit, source) {
+  if (!source) {
+    return createCreaturePortraitNode(unit)
+  }
+  const portraitImage = document.createElement('img')
+  portraitImage.dataset['nativePortrait'] = String(Number(unit.id))
+  portraitImage.src = source
+  portraitImage.alt = unit.name ?? ''
+  return portraitImage
+}
 export function createCreaturePortraitNode(unit) {
   const creatureId = String(Number(unit.id))
   const canvas = document.createElement('canvas')
