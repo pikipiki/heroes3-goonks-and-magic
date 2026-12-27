@@ -22,6 +22,7 @@ import {
   ratingMarkup,
   chipMarkup,
   creatureStatsMarkup,
+  statComparisonMarkup,
 } from '../../web/ui/data-display.mjs'
 import {
   commanderSkillArt,
@@ -250,4 +251,24 @@ it('renders commander skill, split button and vertical tabs markup', () => {
       ],
     }),
   ).toContain('data-ui-tabs-landscape')
+})
+
+it('retains the legacy comparison markup with optional gain and progress', () => {
+  const markup = statComparisonMarkup({
+    rows: [
+      { name: 'Defense', short: 'DEF', value: '5' },
+      {
+        name: 'Attack',
+        short: 'ATK',
+        value: '7',
+        gain: { label: '+1', tone: 'success' },
+        progress: { label: 'Attack comparison', value: 30, buffer: 40 },
+      },
+    ],
+  })
+
+  expect(markup).toContain('<dd>5</dd>')
+  expect(markup).toContain('data-ui-tone="success">+1')
+  expect(markup).toContain('value="30" data-buffer="40"')
+  expect(markup).toContain('aria-label="Attack comparison"')
 })

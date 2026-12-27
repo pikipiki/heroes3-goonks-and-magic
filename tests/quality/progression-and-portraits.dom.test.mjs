@@ -11,7 +11,9 @@ vi.hoisted(() => {
 })
 
 import {
+  createCreaturePortraitArtworkNode,
   creaturePortrait,
+  describeCreaturePortrait,
   paintCreaturePortraits,
 } from '../../web/creature-portraits.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
@@ -184,4 +186,19 @@ it('paints HD creature portraits with and without ResizeObserver', async () => {
     drawImage: vi.fn(),
   })
   hdPortraitsMod.paintCreaturePortraits(noObserverRoot)
+})
+
+it('creates the supplied creature artwork and retains the native canvas fallback', () => {
+  const creature = { id: 4, name: 'Archer' }
+  const source = './archer.png'
+  const native = createCreaturePortraitArtworkNode(creature)
+  const artwork = createCreaturePortraitArtworkNode({ id: 4 }, source)
+  const picture = describeCreaturePortrait({ id: 4 }, source)
+
+  document.body.append(native, artwork)
+
+  expect(screen.getByRole('img', { name: 'Archer' })).toBe(native)
+  expect(screen.getByAltText('')).toBe(artwork)
+  expect(artwork.getAttribute('src')).toBe(source)
+  expect(picture).toMatchObject({ kind: 'image', source, alt: '' })
 })

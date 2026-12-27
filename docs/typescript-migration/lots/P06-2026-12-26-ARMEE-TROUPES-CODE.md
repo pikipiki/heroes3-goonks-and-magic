@@ -718,6 +718,18 @@ Le [contrôle 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 Le lot 187 à 191 et 198 est repris sur le SHA Pages cdf722202 dans qualify/p06-creature-accordions-independent-20261227, à partir de 484a6122e. Son inventaire, ses six mesures à 100 % et ses 45 tests ciblés passent. Les preuves natives sont rejouées sur le paquet compilé de cette reprise. Les suites exactes doivent passer avant le contrôle complet. La [PR 204](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/204) sauvegarde aussi le total de recrutement mobile après les 64 captures identiques et les deux scénarios natifs.
 
-## Structure accessible des caractéristiques de rang
+## Contrôle de Rang, suites suivantes et construction
 
-La [qualification Rang et Accordéons](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376) a signalé dans Storybook une jauge placée hors des définitions. La jauge est maintenant dans une définition valide et les badges utilisent un conteneur valide. Quatre essais Storybook et les quatre seuils ciblés à 100 % pour chacun des deux composants passent. Les 32 captures passent avec les seuils habituels. Trente et une sont identiques octet pour octet et les huit pixels variants de la dernière ont un écart de deux niveaux au plus. Les suites exactes doivent passer avant une nouvelle qualification.
+Le candidat indépendant c608179e1 suit la [qualification 52089824376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). Les suites locales exactes ont passé 981 tests et 55 sauts déjà présents. Le parcours du tir perforant passe sur WebKit et en français sur le paquet local c608179e1 configuré comme la CI. Le réessai du paquet 781573062 s'arrête pendant la construction faute de place dans la copie temporaire. Cette copie a été libérée. La cause des 67 points de dégâts au lieu de 64 reste ouverte pour 781573062.
+
+Storybook a détecté une jauge hors d'une définition. La correction ac67ce623 passe quatre essais Storybook, deux fichiers à 100 % et les 32 comparaisons du dépôt. Les suites exactes de la correction sont en cours. Attendre la conclusion de 52089824376 avant un nouveau contrôle GitHub. Les lots 192 à 197 et 180, 199, 200 sont sauvegardés sur 64ef5ee62 et 06ced7435. Ils passent respectivement 121 et 179 essais ciblés.
+
+La [PR 205](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/205) sauvegarde les étapes de construction et inclut le relevé de couverture de la PR 204. Les règles ajoutées à la demande DeepSeek portent sur le démarrage de jest-dom, les rôles tablist et tab pour Stepper et StepButton, les imports nommés documentés et le type explicite des tableaux vides hors d'une propriété contextualisée.
+
+Le registre confirme 353 envois et 4,607681736 $ dépensés, sans réservation en attente et sans alerte. Les plafonds restent 1 000 envois et 10 $. Le checkout de départ est toujours sur quality/hero-artifact-card-20261225 avec les 86 entrées locales.
+
+## Couverture de Rang et qualification Château et Scénario
+
+La qualification Rang 52089824376 passe 103 tâches sur 105. La correction Storybook est vérifiée et les trois modules signalés par la réconciliation atteignent désormais 100 % pour les quatre critères. Les 143 essais couvrent les variantes de portrait, la disparition de l’icône du commandant et la comparaison de caractéristiques avec ou sans jauge. Les assertions des rangs restent identiques. Leur aide de lecture distingue la jauge de la valeur. Le lot reste à qualifier à nouveau après le contrôle en cours.
+
+Le candidat Château et Scénario 8a41d796 poursuit la [qualification 52093875538](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52093875538) sur cdf722202 publié. La story possède le panneau référencé et les onglets utilisent aria-selected. Les six essais Storybook, les 32 captures identiques et les 981 tests des suites locales passent.
