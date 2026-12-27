@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-import { Box } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../ui/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { RecruitNarrativeProps } from './RecruitNarrative.types'
@@ -23,10 +23,16 @@ export function RecruitNarrative({
           {rangedLabel !== undefined && <span>{rangedLabel}</span>}
         </Box>
       )}
-      {description !== undefined && <Box component="p">{description}</Box>}
+      {description !== undefined && (
+        <Typography component="p" variant="body2">
+          {description}
+        </Typography>
+      )}
       {hasAbilities ? (
         <Box component="section" className="creature-abilities">
-          <h4>{abilityHeading}</h4>
+          <Typography component="h4" variant="h3">
+            {abilityHeading}
+          </Typography>
           <ul>
             {abilities.map((abilityLine) => (
               <li key={abilityLine.label}>
@@ -42,9 +48,13 @@ export function RecruitNarrative({
           </ul>
         </Box>
       ) : (
-        <Box component="p" className="creature-no-abilities">
+        <Typography
+          component="p"
+          variant="body2"
+          className="creature-no-abilities"
+        >
           {emptyAbilityLabel}
-        </Box>
+        </Typography>
       )}
     </Fragment>
   )

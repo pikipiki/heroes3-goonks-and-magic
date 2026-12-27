@@ -8,6 +8,7 @@ import { readMessage } from '../../src/i18n/messages'
 import {
   showCreatureDetailTabs,
   showCreatureSheetHeading,
+  showRecruitNarrative,
 } from '../../src/pages/CreatureDetail/mountCreatureDetailTabs'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
 
@@ -72,5 +73,27 @@ it('replaces the title through its React owner during a recruitment change', () 
 
   act(() => {
     disposeMaterialRoot(title, false)
+  })
+})
+
+it('mounts the recruitment narrative in its presentation host', () => {
+  render(createElement('main', { 'aria-label': 'Recruitment' }))
+
+  const host = screen.getByRole('main', { name: 'Recruitment' })
+  const abilityHeading = readMessage('recruitment.abilities', 'en')
+  const emptyAbilityLabel = readMessage('recruitment.noAbilities', 'en')
+
+  act(() => {
+    showRecruitNarrative(host, {
+      abilityHeading,
+      emptyAbilityLabel,
+      abilities: [],
+    })
+  })
+
+  expect(screen.getByText(emptyAbilityLabel)).toBeVisible()
+
+  act(() => {
+    disposeMaterialRoot(host, false)
   })
 })

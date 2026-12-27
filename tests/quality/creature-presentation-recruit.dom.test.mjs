@@ -165,7 +165,12 @@ it('shows a single recruit without a variant chooser, in French', async () => {
 
   view.presentation.update({
     mode: 'recruit',
-    recruitUnit: { ...pikeman, nativeFlags: { flying: true }, shooter: true },
+    recruitUnit: {
+      ...pikeman,
+      nativeFlags: { flying: true },
+      shooter: true,
+      abilities: ['Ignore les {obstacles} pendant le déplacement.'],
+    },
   })
 
   expect(variants(view)).toEqual([])
@@ -173,6 +178,10 @@ it('shows a single recruit without a variant chooser, in French', async () => {
   expect(
     within(view.panel).getByText('Volante').parentElement.textContent,
   ).toBe('VolanteTir à distance')
+  expect(within(view.panel).getByRole('listitem').textContent).toBe(
+    'Ignore les obstacles pendant le déplacement.',
+  )
+  expect(within(view.panel).getByText('obstacles').tagName).toBe('STRONG')
   expect(follows(view, 'Stock')).toBe('12')
   expect(within(view.panel).getByText('Coût par créature')).toBeTruthy()
 

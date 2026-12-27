@@ -1,3 +1,5 @@
+import { Box } from '../../../ui/components.mjs'
+
 import type { ReactElement } from 'react'
 import type { CreatureSheetHeadingProps } from './CreatureSheetHeading.types'
 
@@ -5,13 +7,17 @@ export function CreatureSheetHeading({
   name,
   stackCount,
 }: CreatureSheetHeadingProps): ReactElement {
+  const countLabel = stackCount === undefined ? undefined : `× ${stackCount}`
+
   return (
     <>
       {name}
-      {stackCount === undefined ? null : (
+      {countLabel === undefined ? null : (
         <>
           {' '}
-          <span className="creature-stack-count">× {stackCount}</span>
+          <Box component="span" className="creature-stack-count">
+            {countLabel}
+          </Box>
         </>
       )}
     </>
