@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les parcours Taverne et Armée sont rejoués seuls après un échec réseau de téléchargement de l’archive moteur dans GitHub.
+
 P06. Les quatre fragments du précontrôle final passent. Le rapprochement détecte une branche horizontale des onglets sans mesure complète. Le test et le précontrôle ciblé exercent désormais cette disposition.
 
 P06. Les PR 174, 214 à 217 et 219 éliminent les écritures de HTML en texte dans les sources applicatives suivies. La préparation passe 941 essais et couvre intégralement 32 modules. Les 64 comparaisons locales sont identiques. Reprendre ce lot sur la publication Écrans en ligne et Échange, puis exécuter le précontrôle et la qualification complète avant Pages et Safari iPhone.

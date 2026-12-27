@@ -289,9 +289,7 @@
     }
   ],
   "engine": [
-    "battle target selection on chromium",
-    "battle target selection on webkit",
-    "artefacts, companion, hero exchange, level skill, mage guild and garrison",
-    "artefacts, companion, hero exchange, level skill, mage guild and garrison in WebKit"
+    "tavern army details on chromium",
+    "hero army details on chromium"
   ]
 }

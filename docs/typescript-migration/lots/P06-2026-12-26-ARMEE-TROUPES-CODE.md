@@ -1028,3 +1028,7 @@ P06. Le dernier lot prévoit le ciblage de combat et la progression du héros so
 Le [précontrôle final](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157822864) est vert sur les risques et les quatre fragments. Le rapprochement seul échoue sur `generated/web/ui/vertical-tabs.mjs`. Le test de balisage des onglets exerce explicitement la branche horizontale. La mesure inclut ce module et conserve les quatre seuils à 100 %. Relancer le précontrôle exact avant toute qualification complète.
 
 Le rejeu ciblé passe ses cinq tests. Le module atteint 6 instructions, 17 branches, deux fonctions et 6 lignes à 100  0ans le même rapport.
+
+## Rejeu moteur de Taverne et Armée
+
+La tâche groupe 6 de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847/job/161291956207) a échoué avant d’exécuter les deux parcours. Le téléchargement de l’archive moteur n’a pas pu joindre GitHub sur le port 443. Rejouer ces deux parcours sur le paquet exact du candidat sans lancer une seconde qualification. La preuve de qualification devra aussi réussir sa relance de tâche officielle.
