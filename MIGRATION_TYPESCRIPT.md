@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Présentations et Échange passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur `d34b2427`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Dialogue, Bibliothèque, Lobby et Équipement passe 2 012 tests DOM et React avec 100 % sur les douze cibles mesurées. Le parent est e065bd8e0.
+
+P06. Les 105 tâches de Présentations et Échange passent sur d34b2427c. Le commit e065bd8e0 est sur main et attend Pages. Dialogue et Lobby est assemblé sur ce commit.
 
 P06. Les PR Bâtiments 160 à 162 sont closes après Pages et Safari iPhone. Les travaux suivants sont sauvegardés pendant la qualification unique de Présentations et Échange.
 

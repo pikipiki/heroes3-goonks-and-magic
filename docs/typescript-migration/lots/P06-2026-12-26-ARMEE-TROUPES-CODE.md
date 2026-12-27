@@ -598,6 +598,18 @@ Les PR 160, 161 et 162 sont closes après la preuve Safari iPhone du site 44397c
 
 Les diffs du sélecteur de château, de Dialogue et Lobby et de la ligne de scénario sont à jour dans /private/tmp/goonk-p06-open-worktree-checkpoint-0712. Le sélecteur passe 22 tests, toutes les mesures à 100 %, les contrôles de portée et huit captures identiques. La fermeture au clavier et le focus initial sont vérifiés dans la fixture. La ligne de scénario a passé ses tests de rendu, son raccordement au filtre, la couverture ciblée et la portée. Sa comparaison visuelle reste à faire avant enregistrement. Les deux checkouts restent isolés de la branche initiale du propriétaire.
 
-## Publication Présentations et Échange
+## Présentations et Échange sur main
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) passe sur `d34b2427c1aaea572c4761a64f1adc6b54d2fc4f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+Les 105 tâches de [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) réussissent sur d34b2427c. Les preuves sont épinglées sur le commit e065bd8e071a5ccb42857b7dad6d99211b447452, poussé sur main. [Pages 52070433331](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52070433331) et la confirmation iPhone sont suivies par la commande 81472. Après Pages, vérifier la même révision dans Safari iPhone avant de clore les PR 167, 170 à 172.
+
+Dialogue, Bibliothèque, Lobby et Équipement (173 à 178) est sauvegardé sur c9f319746 et assemblé sans conflit sur le commit e065bd8e0. La reprise sur le parent de publication est dans le checkout indiqué par /private/tmp/goonk-p06-lobbies-live-parent.current. Rejouer la couverture, les attestations et les suites GitHub locales avant son unique qualification complète.
+
+Les drafts [192](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/192), [193](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/193) et [194](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/194) concernent le château, les lignes de scénario et le formulaire hébergé. Les preuves et les validations ciblées sont sur leurs branches. La correction des deux doubles de portrait est incluse dans le lot Rang et Amélioration sur bf0793377.
+
+Le registre authentifié compte 342 envois et 4,497224292 USD cumulés, aucune réservation ouverte et sept charges au maximum. Aucun seuil d’alerte n’est atteint. Les plafonds restent 1 000 envois et 10 USD. Les trois appels d’onglets de créature ont coûté 0,032159604 USD. Le premier a épuisé sa sortie. Le deuxième a utilisé fullWidth comme booléen au lieu de variant="fullWidth". Le troisième a ciblé navigation dans un test alors que MUI nomme le tablist. Ces règles ont rejoint le modèle de demande et le test a été corrigé localement, sans quatrième envoi.
+
+## Dialogue, Bibliothèque, Lobby et Équipement sur e065bd8e0
+
+Les PR 173 à 178 sont assemblées sur le commit de publication Présentations et Échange e065bd8e0. Les 2 012 tests DOM et React passent. Les douze cibles modifiées mesurées chez les composants, les montages et le rendu atteignent 100 % sur les quatre mesures. Le registre de portée et les règles d’écriture sont cohérents.
+
+Rejouer les suites GitHub localement sur ce commit. Après Pages et Safari iPhone du parent, lancer le seul contrôle complet de ce groupe.

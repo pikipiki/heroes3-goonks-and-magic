@@ -154,6 +154,7 @@
   "cheats.spells": "Tous les sorts",
   "cheats.spellsHelp": "Donne au héros le livre de sorts, tous les sorts et 999 points de magie.",
   "cheats.warning": "Utiliser un code marque cette partie comme trichée.",
+  "commanderSummary.speedText": "➟ {value}",
   "commanderTree.abilities": "Capacités",
   "commanderTree.all": "Toutes les capacités",
   "commanderTree.attack": "Attaque",

@@ -72,6 +72,10 @@
  }
 }
 
+@layer ui-composition {
+  .commander-summary__facts { display: contents; }
+}
+
 /* One MUI skill selector leaves the animated unit and native text in focus. */
 @layer ui-composition {
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])[data-commander-picker=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 48px auto;gap:8px}
