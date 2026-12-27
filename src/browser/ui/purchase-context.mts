@@ -1,10 +1,15 @@
+import { getLanguage } from '../locale-state.mjs'
 import { required } from '../required-value.mjs'
 import {
   createMaterialElement,
   disposeMaterialRoot,
-  renderMarkup,
+  readMessage,
+  showPurchaseRecruitCalendar,
+  showPurchaseResources,
 } from './mui-runtime.mjs'
-import { escapeUI, uiText } from './primitives.mjs'
+import { uiText } from './primitives.mjs'
+
+import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types.js'
 
 type OptionalElement = HTMLElement | null | undefined
 
@@ -108,6 +113,7 @@ function releasePurchase(root: HTMLElement) {
   const record = records.get(root)
   if (!record) return
 
+  disposeAvailableResources(record.host)
   record.host.remove()
   disposeRecruitCalendar(record.calendarHost)
   clearPurchaseHeader(record.header)
@@ -189,15 +195,15 @@ export function usePurchaseContext(root: HTMLElement): boolean {
   return purchase
 }
 
-function resourceMarkup(item: Element) {
-  const image = item.querySelector('img')
-  const quantity = item.querySelector('.resource-quantity')
-  const picture =
-    image && !image.hidden
-      ? `<img src="${escapeUI(image.src)}" alt="" width="12" height="12">`
-      : ''
+function readResource(resource: Element): PurchaseResourceItemProps {
+  const image = resource.querySelector('img')
+  const quantity = resource.querySelector('.resource-quantity')
+  const iconSource = image && !image.hidden ? image.src : undefined
+  const resourceKey = resource.getAttribute('data-resource') ?? ''
+  const resourceLabel = resource.getAttribute('aria-label') ?? ''
+  const quantityLabel = quantity?.textContent || '0'
 
-  return `<span class="mobile-resource" role="listitem" data-resource="${escapeUI(item.getAttribute('data-resource'))}" aria-label="${escapeUI(item.getAttribute('aria-label'))}">${picture}<span class="resource-quantity">${escapeUI(quantity?.textContent || '0')}</span></span>`
+  return { resourceKey, resourceLabel, quantityLabel, iconSource }
 }
 
 export function renderAvailableResources(host: Element, source: Element): void {
@@ -206,11 +212,19 @@ export function renderAvailableResources(host: Element, source: Element): void {
     'aria-label',
     uiText('Available resources', 'Ressources disponibles'),
   )
-  const markup = [...source.children].map(resourceMarkup).join('')
-  if (drawnStrips.get(host) === markup && host.childElementCount) return
+  const resources = Array.from(source.children, readResource)
+  const signature = JSON.stringify(resources)
+  if (drawnStrips.get(host) === signature && host.childElementCount) {
+    return
+  }
 
-  drawnStrips.set(host, markup)
-  renderMarkup(host, markup)
+  showPurchaseResources(host, resources)
+  drawnStrips.set(host, signature)
+}
+
+export function disposeAvailableResources(host: Element): void {
+  drawnStrips.delete(host)
+  disposeMaterialRoot(host, false)
 }
 
 export function renderRecruitCalendar(
@@ -222,10 +236,13 @@ export function renderRecruitCalendar(
 
   const calendar = host ?? createMaterialElement('div')
   calendar.classList.add('ui-header-calendar')
-  const markup = `<span class="ui-header-recruits">${uiText('Recruits', 'Recrues')}</span><span class="ui-header-days">${days}${uiText('d', ' j')}</span>`
-  if (drawnCalendars.get(calendar) !== markup) {
-    drawnCalendars.set(calendar, markup)
-    renderMarkup(calendar, markup)
+  const recruitsLabel = readMessage('recruitment.recruits', getLanguage())
+  const suffix = uiText('d', ' j')
+  const daysLabel = `${days}${suffix}`
+  const signature = JSON.stringify([recruitsLabel, daysLabel])
+  if (drawnCalendars.get(calendar) !== signature) {
+    showPurchaseRecruitCalendar(calendar, { recruitsLabel, daysLabel })
+    drawnCalendars.set(calendar, signature)
   }
 
   if (calendar.parentElement !== parent) parent.append(calendar)

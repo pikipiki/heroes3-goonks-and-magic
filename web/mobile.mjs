@@ -41,6 +41,7 @@ import {
   renderMarkup,
   setClickHandler,
 } from './ui/material-components.mjs'
+import { clearRenderedNodes } from './ui/render.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
 import { chooseTarget, targetPickerMarkup } from './battle-target-picker.mjs'
@@ -730,7 +731,7 @@ function mount() {
     navMount.toggle(state.mode !== 'campaign')
     if (menuVisible) menuMount.show()
     if (!menuVisible && menuMount.mounted) {
-      renderMarkup(menu, '')
+      clearRenderedNodes(menu)
       delete menu.dataset.kind
       menuMount.hide()
     }
@@ -1058,7 +1059,7 @@ function mount() {
     // The shared modal boundary owns background isolation and restores the
     // original inert state before focus returns to the revealed game panel.
     normalizeReturnControls(document.body)
-    renderMarkup(body, '')
+    clearRenderedNodes(body)
     if (weekly) {
       command(orderCodes.showWeeklyRecruits, 0)
       updateCalendar(state)
@@ -1084,7 +1085,7 @@ function mount() {
     root.dataset.sheet = kind
     sheetMount.show()
     root.querySelector('#sheet-title').textContent = title
-    renderMarkup(body, '')
+    clearRenderedNodes(body)
     normalizeReturnControls(document.body)
     sheet.querySelector('[data-ui=close-sheet]').focus({ preventScroll: true })
   }

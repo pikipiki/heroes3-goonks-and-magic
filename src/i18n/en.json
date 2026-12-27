@@ -545,6 +545,7 @@
   "recruitAll.recruited": "{value} recruited",
   "recruitAll.recruitedOne": "{value} recruited",
   "recruitAll.result": "Review the recruited creatures and remaining stock above.",
+  "recruitment.recruits": "Recruits",
   "recruitment.availableStock": "Available",
   "recruitment.cost": "Cost",
   "recruitment.details": "Details",

@@ -1,10 +1,12 @@
 import { Box } from '../../ui/components.mjs'
 import { HostedMapRowCaption } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption'
+import { ScenarioPickerEmptyNotice } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice'
 import { HostedMapLoadingNotice } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice'
 import { HostedSavedSeatLabel } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel'
 import { renderScreen } from '../../ui/runtime.mjs'
 
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types'
+import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types'
 import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types'
 import type { HostedSavedSeatLabelProps } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types'
 
@@ -21,6 +23,13 @@ export function showHostedMapRow(
       <HostedMapRowCaption {...props} />
     </>,
   )
+}
+
+export function showScenarioPickerEmptyNotice(
+  host: Element,
+  props: ScenarioPickerEmptyNoticeProps,
+): void {
+  renderScreen(host, <ScenarioPickerEmptyNotice {...props} />)
 }
 
 export function showHostedMapLoadingNotice(
