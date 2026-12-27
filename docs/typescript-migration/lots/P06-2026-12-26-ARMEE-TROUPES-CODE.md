@@ -554,8 +554,50 @@ Présentations et Échange est sauvegardé sur backup/p06-presentations-after-of
 
 La file séparée des anciens tests a sa preuve dynamique sur 62d265f71. Les seize premiers fichiers du troisième pilote ont leurs résultats dans /private/tmp/goonk-legacy-third-trial-20. Les vérifications strictes gardent deux réussites à ce stade. Les corrections restent limitées à deux et seuls des changements effaçables sont admis. Le plafond confirmé reste 1 000 envois et 10 USD, avec réservation avant chaque envoi.
 
-## Présentations et Échange sur le SHA Bâtiments
+## Bâtiments poussé et preuves préparées
 
-Les PR 167, 170 à 172 sont reportées sur 44397cb0d, le SHA de publication de Bâtiments 160 à 162. Le contrôle 52063389165 qualifie Bâtiments sur 97c0c231a et son déploiement Pages est suivi par 52065492281. Les 981 tests des suites locales, les quatre projets TypeScript stricts, la portée et les contrôles de publication passent sur le nouveau candidat exact. Aucun changement de seuil. La référence partagée réutilise la version dont le contrôle complet est réussi.
+La [qualification Bâtiments 52063389165](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165) réussit sur 97c0c231a. Le commit de publication 44397cb0d est poussé sur main. Le [workflow Pages 52065492281](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52065492281) est suivi par la commande 26494 qui enchaîne ensuite le workflow Safari iPhone sur le même SHA. Attendre la confirmation des deux avant de fermer 160 à 162.
 
-Démarrer une seule qualification de Présentations et Échange dès que Pages et Safari iPhone ont confirmé le parent. Dialogue et Lobby reste disponible avec ses vérifications de portée et de types.
+Présentations et Échange est prêt sur d34b2427c, parent 44397cb0d. Les 981 tests et les ratchets passent sur ce parent. Une fois Pages et Safari confirmés, lancer une seule qualification pour les PR 167, 170 à 172. Dialogue et Lobby passe ses types et son inventaire sur le parent de préparation. Les brouillons 187 à 190 couvrent rang, améliorations, accordéons et portraits d'armée. L'icône du commandant a 79 tests ciblés, deux entrées à 100 % et seize captures identiques. Les lots créature et héros sont en assemblage. Les essais natifs des portraits d'armée passent.
+
+L'audit compte 338 envois et 4,454221788 USD cumulés, aucune réservation ouverte. Le troisième pilote a deux réussites sur vingt. Les treize conversions des trois pilotes gardent quarante tests identiques sur f293772a0. Le total avec reçus est de 0,728232708 USD, soit environ 0,05602 USD par réussite. La branche P09 conserve chaque motif de refus. Aucun lot de cinquante n'a démarré.
+
+## Pages confirmé et essai iPhone de Bâtiments
+
+Le [workflow Pages 52065492281](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52065492281) réussit sur 44397cb0d et Bâtiments 160 à 162 est en ligne. L'[essai Safari iPhone 52067116277](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067116277) est suivi par la commande 26494. La commande 31180 vérifie le même site déployé sur un simulateur local dédié. Après confirmation iPhone, clore uniquement 160 à 162 et reprendre le lot suivant. Les autres PR restent ouvertes.
+
+Le checkout /private/tmp/goonk-p06-presentations-after-buildings.current pointe sur d34b2427c, parent exact 44397cb0d. Les 981 tests, quatre projets stricts et ratchets passent dans /private/tmp/goonk-p06-presentations-after-live-buildings-suites.log. Créer la branche qualify/p06-presentations-after-live-buildings-20261227, pousser son SHA et suivre une seule qualification après l'essai iPhone. Dialogue et Lobby est préparé de son côté avec les types et la portée validés. Le groupe de rangs, améliorations, portraits d'armée et icône du commandant des PR 187, 188, 190 et 191 est sauvegardé sur e73267a24. Les 43 tests du groupe assemblé passent. L'accordéon 189 est sauvegardé sur b5cf676b3 avec les attestations natives.
+
+Le sélecteur de château est préparé dans /private/tmp/goonk-p06-hosted-castle-picker.current. Les 22 tests ciblés couvrent le module à 100 % aux quatre mesures. Le parcours DOM existant passe. La fixture navigateur isolée n'a pas encore vérifié la fermeture sur la référence. La ligne de scénario préparée par DeepSeek passe son contrôle automatique dans /private/tmp/goonk-p06-online-scenario-row.current et reste à intégrer. L'audit à 338 envois et 4,454221788 USD précédait cet envoi. Le plafond confirmé reste 1 000 envois ou 10 USD au total, avec alerte à 80 %. La file des anciens tests garde f293772a0 et les treize conversions. Le checkout initial conserve ses modifications.
+
+## Point de reprise pendant Safari iPhone
+
+Pages 52065492281 termine à dix tâches réussies sur 44397cb0d. Safari iPhone GitHub 52067116277 est en cours, suivi par la commande 26494. L'essai local avec Appium utilise Node 24 et le simulateur dédié. Il est lancé par la commande 42392 dans /private/tmp/goonk-p06-buildings-published-iphone-local-node24. L'essai initial local n'a pas démarré avec Node 22 à cause de la version exigée par Appium. Sur confirmation du même SHA dans l'une des preuves iPhone, clore les trois PR Bâtiments et lancer d34b2427c sur qualify/p06-presentations-after-live-buildings-20261227. Les suites exactes de ce candidat ont déjà réussi sur ce parent. Une seule commande suit chaque contrôle GitHub.
+
+La branche du groupe critique créature et héros est sauvegardée sur e73267a24. Le sélecteur de château et la ligne de scénario sont préparés sans intégration finale. Les diffs de Dialogue et Lobby et du sélecteur, ainsi que les quatre fichiers vérifiés de la ligne de scénario, sont conservés dans /private/tmp/goonk-p06-open-worktree-checkpoint-0712. La prochaine étape de la ligne de scénario est son branchement au filtre natif et la comparaison dans la bibliothèque de cartes. La prochaine étape du sélecteur est la comparaison navigateur sur le parcours ouvert. Les autres branches et preuves sauvegardées restent disponibles.
+
+Toute reprise relit le présent relais. Le checkout initial et ses changements n'ont pas été déplacés. La file P09 garde ses treize conversions sur f293772a0 et les preuves des vingt tests du dernier pilote. Les dépenses DeepSeek restent limitées à 1 000 envois ou 10 USD au total. Pages reste la seule cible de publication.
+
+## Bâtiments publié et vérifié sur iPhone
+
+La qualification 52063389165 sur 97c0c231a et les dix tâches de [Pages 52065492281](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52065492281) valident la publication 44397cb0d de Bâtiments 160 à 162. Le simulateur Safari iOS 27.3 a chargé cette révision et passé Nouvelle aventure, Construire, Fin de tour et l'ouverture du menu au premier appui en portrait et paysage. Preuve locale /private/tmp/goonk-p06-buildings-published-iphone-local-node24/first.log. Le contrôle Safari GitHub 52067116277 reste suivi par 26494 pour confirmation complémentaire.
+
+Les suites de Présentations et Échange 167 et 170 à 172 passent sur d34b2427c, parent Pages exact 44397cb0d. Lancer son unique contrôle complet depuis qualify/p06-presentations-after-live-buildings-20261227. Pendant le contrôle, avancer Dialogue et Lobby sur son parent réel. Le registre est à 339 envois et 4,465064688 USD cumulés, aucune réservation ouverte.
+
+## Reprise pendant le contrôle de Présentations et Échange
+
+Le seul contrôle complet actif est [52067853403](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403), sur d34b2427c et le parent Pages 44397cb0d. La commande 95747 attend son résultat dans /private/tmp/goonk-p06-presentations-after-live-buildings-qualify. Les 981 tests des suites locales du candidat exact passent. Reprendre le checkout /private/tmp/goonk-p06-presentations-after-buildings.current. Si le contrôle passe et que le parent Pages correspond, utiliser /private/tmp/goonk-p06-publish-presentations.zsh pour épingler sa preuve et publier. Vérifier Pages puis Safari iPhone avant de clore 167, 170, 171 et 172. Ne relancer aucun autre contrôle complet avant la fin du contrôle actif.
+
+Bâtiments 160 à 162 reste en ligne sur 44397cb0d. Les dix tâches Pages et le Safari iPhone local au premier appui dans les deux orientations passent. Le workflow iPhone 52067116277 est une confirmation supplémentaire suivie par la commande 26494. Les trois PR Bâtiments sont traitées par la commande 63829. Le compte DeepSeek est à 339 envois et 4,465064688 USD, sans réservation ouverte. Les plafonds restent 1 000 envois et 10 USD.
+
+Dialogue, Bibliothèque, Lobby et Équipement attendent le prochain parent Pages. Leur diff est à jour dans /private/tmp/goonk-p06-open-worktree-checkpoint-0712. La ligne React de scénario est intégrée dans le checkout de préparation et ses vérifications ciblées, de portée et de règles d'écriture passent. Il reste sa comparaison visuelle et son enregistrement. Le sélecteur de château passe 22 tests ciblés à 100 % et huit captures de la fixture navigateur sont identiques. Il reste ses contrôles de règles et son enregistrement. Les deux diffs, y compris les ajouts indexés du scénario, sont conservés dans le même dossier de reprise. Le groupe critique créature et héros est sauvegardé sur e73267a24. Aucun lot préparatoire ne doit se substituer au parent Pages réel.
+
+## État sauvegardé des prochains lots
+
+Les PR 160, 161 et 162 sont closes après la preuve Safari iPhone du site 44397cb0d. La confirmation GitHub supplémentaire 52067116277 reste suivie. Rien à refaire pour la publication Bâtiments. La seule qualification complète active est 52067853403, sur d34b2427c, suivie par la commande 95747. Reprendre par ce résultat et publier uniquement s'il passe sur ce parent exact.
+
+Les diffs du sélecteur de château, de Dialogue et Lobby et de la ligne de scénario sont à jour dans /private/tmp/goonk-p06-open-worktree-checkpoint-0712. Le sélecteur passe 22 tests, toutes les mesures à 100 %, les contrôles de portée et huit captures identiques. La fermeture au clavier et le focus initial sont vérifiés dans la fixture. La ligne de scénario a passé ses tests de rendu, son raccordement au filtre, la couverture ciblée et la portée. Sa comparaison visuelle reste à faire avant enregistrement. Les deux checkouts restent isolés de la branche initiale du propriétaire.
+
+## Publication Présentations et Échange
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) passe sur `d34b2427c1aaea572c4761a64f1adc6b54d2fc4f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.

@@ -6,7 +6,19 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les suites locales de Présentations et Échange passent sur le SHA Bâtiments 44397cb0d. La qualification attend les vérifications Pages et iPhone du parent.
+P06. Présentations et Échange passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur `d34b2427`. Pages et Safari doivent confirmer le nouveau commit de publication.
+
+P06. Les PR Bâtiments 160 à 162 sont closes après Pages et Safari iPhone. Les travaux suivants sont sauvegardés pendant la qualification unique de Présentations et Échange.
+
+P06. Présentations et Échange d34b2427c est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur Bâtiments 44397cb0d, en ligne et essayé sur iPhone.
+
+P06. Bâtiments 160 à 162 est en ligne sur 44397cb0d et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Le candidat Présentations et Échange d34b2427c est prêt pour son contrôle complet.
+
+P06. Point de reprise sauvegardé. Pages Bâtiments confirme dix tâches sur 44397cb0d et Safari vérifie ce même SHA. Le prochain candidat exact est d34b2427c.
+
+P06. Bâtiments 44397cb0d est en ligne après réussite de Pages 52065492281. Le contrôle Safari iPhone 52067116277 est lancé. Présentations et Échange d34b2427c attend sa fin.
+
+P06. Bâtiments 44397cb0d est sur main avec sa qualification complète. Le déploiement Pages et Safari iPhone restent à confirmer. Présentations et Échange passe ses suites sur ce parent.
 
 P06. Bâtiments 97c0c231a est en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165). Les suites locales passent après mise à jour du contrat Pages.
 
