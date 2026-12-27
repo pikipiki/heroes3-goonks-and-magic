@@ -2334,6 +2334,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-shell.mjs": {
+    "evidence": "src/browser/mobile-shell.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-tavern.mjs": {
     "evidence": "src/browser/mobile-tavern.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4864,6 +4869,12 @@
   "src/browser/mobile-render.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-shell.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-shell.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11490,6 +11501,11 @@
   },
   "tests/quality/mobile-sheet-close.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-shell.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },

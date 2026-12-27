@@ -641,3 +641,9 @@ Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur
 Les PR 173 à 178 sont reprises sur d44c3a245. Le formulaire de choix du commandant conserve sa fabrique native récente et le résumé React de la PR 173. Le jeu garde le montage commun des cartes hébergées, de la troupe et du panneau de recrutement. Les conflits d’inventaire et de référence d’écriture ont été résolus en prenant chaque réduction de la chaîne. Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur, l’audit des composants et 218 tests ciblés. Onze modules mesurent 100 % aux quatre mesures. Les quatre validations natives de l’embuscade, des bannières et du choix du commandant passent avec l’archive réelle. Les preuves sont dans /private/tmp/goonk-p06-dialogue-independent-{coverage,native}.log.
 
 Le groupe doit encore être qualifié sur sa future référence Pages. L’arrêt du moteur de cartes aléatoires de 52074911901 reste un incident de qualification à surveiller. Le correctif séparé de capture WebKit de la PR 198 reste disponible.
+
+## Ossature de démarrage mobile
+
+Le montage initial, l’en-tête, les surfaces du moteur, le recrutement et le panneau mobile sont créés par mobile-shell.mts. Les contrôles gardent leurs sélecteurs natifs et sont rendus par la bibliothèque commune. Les libellés de démarrage sont dans les catalogues. Le premier affichage français conserve le comportement actuel avant la mise à jour par le jeu.
+
+Les projets stricts navigateur et qualité passent. Les 17 tests ciblés couvrent le nouveau module à 100 % aux quatre mesures. Les 32 captures avant et après du jeu et du recrutement sont identiques en français et anglais dans Chromium et WebKit. Une écriture HTML de web/mobile.mjs est retirée. Preuves dans /private/tmp/goonk-p06-mobile-shell-targeted.log et /private/tmp/goonk-p06-mobile-shell-parity. Le changement attend un lot critique et sa qualification.
