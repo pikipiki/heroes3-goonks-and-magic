@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les neuf suites ciblées passent 44 tests et couvrent intégralement les cinq modules de géométrie. Le précontrôle associe la carte, le combat et la fiche d’armée aux parcours natifs de reprise sur Chromium et WebKit.
+
 P04. Les suites préparent une archive moteur commune pour les parcours GitHub. Les tâches vérifient son identifiant Git. Si nécessaire, elles retentent le téléchargement Git une seule fois après trois minutes maximum. Les 23 tests de contrat CI et un transfert tronqué simulé passent.
 
 P04. Le calcul des dimensions après rotation est extrait et typé. Les 16 tests des trois suites de viewport maintiennent les quatre mesures à 100 % sur le module ajouté. La qualification de la pile reste à lancer après P06.

@@ -1034,3 +1034,7 @@ P04. Les dimensions alignées et le plafonnement de hauteur sont calculés dans 
 ## Partage de l’archive moteur dans la qualification suivante
 
 Le futur lot P04 traite l’échec réseau vu dans la qualification P06. Les suites envoient une seule archive moteur vers les tâches dépendantes. La restauration vérifie l’objet Git de la révision examinée. Si le transfert est absent ou invalide, Git dispose de deux tentatives de trois minutes chacune. Les commandes de parcours et tous les seuils sont conservés. Les 23 tests de contrat passent. Une petite archive de test a confirmé la restauration, le refus d’un fichier tronqué, le succès à la seconde tentative et la suppression du fichier temporaire. Les quatre modules mobiles sont rattachés au parcours de rotation. La qualification GitHub de cette composition reste à faire après P06.
+
+## Précontrôle préparé pour la géométrie mobile
+
+Les neuf suites ciblées passent 44 tests. Les cinq modules atteignent 298 instructions, 289 branches, 34 fonctions et 227 lignes à 100 %. Le plan préliminaire sélectionne les captures de carte, combat et fiche d’armée, les deux parcours de reprise du moteur et le cycle de vie de la coque et des libellés de combat. Les quatre fragments complets et le rapprochement restent dans le précontrôle. Reprendre ce plan sur la publication exacte du dernier lot P06.
