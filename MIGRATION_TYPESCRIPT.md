@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rang et Accordéons est assemblé en préparation après Sélecteur et Fiche de créature. Les 124 tests ciblés couvrent six modules à 100 %.
+
 P06. Sélecteur et Fiche de créature est repris sur le commit de Téléchargements 038527172. Les suites exactes précèdent le prochain contrôle complet.
 
 P06. Téléchargements, Filtres, Équipement et Recrutement passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) sur `e0ddb022`. Pages et Safari doivent confirmer le nouveau commit de publication.

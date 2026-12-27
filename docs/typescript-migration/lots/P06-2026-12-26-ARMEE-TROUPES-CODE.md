@@ -789,3 +789,9 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 ## Candidat Créatures après Téléchargements
 
 La correction 2e60e15cd est reprise sur 038527172. Les 48 captures ciblées comparées à Château et Scénario et les 29 tests de la correction passent sur sa préparation. Le candidat assemblé doit refaire les suites exactes, puis la qualification GitHub contre le dernier Pages réussi. La sélection des créatures et les PR 180, 199 et 200 gardent leur périmètre et leurs seuils.
+
+## Préparer Rang et Accordéons après la fiche de créature
+
+Les PR 187 à 191 et 198 sont assemblées à partir de 9af604f1d sur le candidat Créatures 26b1704aa. La composition conserve les montages de la fiche et du recrutement, les nouvelles options de rang et les deux tests d’interface qui se trouvaient au même endroit. Les inventaires et les références combinent les réductions des deux lots. La transition mobile conserve le hachage e03a3fd déjà répertorié et le vérifie sur le fichier fusionné.
+
+Les deux projets TypeScript stricts et les 124 essais ciblés passent. Six modules sont mesurés à 100 %. La réconciliation de portée et les références de publication passent. Ce checkout reste une préparation dépendante de la publication Créatures. Après cette publication, reprendre sur le SHA public exact et refaire les suites, les captures concernées et la qualification complète.

@@ -34,7 +34,6 @@ import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPag
 import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
-import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
 import { TownBuildingDock } from './components/town/TownBuildingDock/TownBuildingDock'
 import { TownBuildingDetail } from './components/town/TownBuildingDetail/TownBuildingDetail'
 import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
@@ -46,7 +45,6 @@ import type { TownBuildingDetailProps } from './components/town/TownBuildingDeta
 import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
-import type { CreatureRankPreviewContainerProps } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
 import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.types.mjs'
@@ -284,12 +282,11 @@ export function showGameCalendarLabels(
   renderScreen(calendar, <GameCalendarLabels {...labels} />)
 }
 
-export function showCreatureRankPreview(
-  host: Element,
-  props: CreatureRankPreviewContainerProps,
-): void {
-  renderScreen(host, <CreatureRankPreviewContainer {...props} />)
-}
+export {
+  showCreatureRankDetails,
+  showCreatureRankPreview,
+} from './pages/CreatureRankPreview/mountCreatureRankPreview'
+export { showCreatureUpgrades } from './pages/CreatureUpgrades/mountCreatureUpgrades'
 
 export function showCreatureAdviceContent(
   host: Element,
@@ -329,6 +326,8 @@ export {
   showBattleLastSpellLabel,
   showHeroRosterScrollButton,
 } from './pages/SceneControls/mountSceneControls'
+
+export { showCommanderDockArt } from './pages/CommanderSummary/mountCommanderDockArt'
 
 export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'

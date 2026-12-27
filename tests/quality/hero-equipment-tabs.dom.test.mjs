@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -363,4 +364,21 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
   equipment.update({ mode: 'map' })
 
   expect(equipment.paint({ width: 800, height: 600 })).toBe(false)
+})
+
+it('clears the commander fallback when the native icon is no longer available', () => {
+  const { player, equipment } = setupEquipment('en')
+  const hero = { id: 9, name: 'Christian', commanderIcon: 4 }
+
+  equipment.update({ mode: 'hero', turn: true, heroWindow: hero, armies: [] })
+
+  const commander = player.button('Open commander')
+
+  expect(within(commander).getByAltText('')).toBeTruthy()
+
+  hero.commanderIcon = undefined
+  window.goonkHeroIconAtlas = { width: 384, height: 384 }
+  equipment.paint({ width: 800, height: 600 })
+
+  expect(within(commander).queryByAltText('')).toBeNull()
 })

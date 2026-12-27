@@ -1,0 +1,7 @@
+@layer ui-composition {
+  .ui-stat-compare dd.creature-rank__stat-progress {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}

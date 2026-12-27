@@ -82,8 +82,16 @@ function renderInspection(session, unit) {
       mountStatistics: (target) => mountStatistics(session, unit, target),
     })
   const upgrades = state.creatureUpgrades || []
-  if (upgrades.length)
-    panel.append(createUpgrades(upgrades, unit, state.resourceTypes))
+  if (upgrades.length) {
+    const upgradePanel = createUpgrades(upgrades, unit, state.resourceTypes)
+    panel.append(upgradePanel)
+    const disposeTabs = session.disposeDetails
+    function disposeInspection() {
+      disposeTabs()
+      disposeMaterialRoot(upgradePanel, false)
+    }
+    session.disposeDetails = disposeInspection
+  }
 }
 export function renderView(session, unit, signature) {
   const { panel, root, navigation, state, amount } = session

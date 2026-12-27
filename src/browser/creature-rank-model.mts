@@ -1,10 +1,11 @@
 import { required } from './required-value.mjs'
-import {
-  chipMarkup,
-  escapeUI,
-  statComparisonMarkup,
-} from './ui/material-components.mjs'
-import type { Chip } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+
+import type { CreatureRankBonusChange } from '../components/creature/CreatureRankBonuses/CreatureRankBonuses.types.js'
+import type {
+  CreatureRankDetailsProps,
+  CreatureRankStatRow,
+} from '../components/creature/CreatureRankDetails/CreatureRankDetails.types.js'
 import type { RadarModel, RadarSeries } from './ui/radar-runtime.mjs'
 
 export interface RankStats {
@@ -128,7 +129,7 @@ function gainChip(
   definition: AttributeDefinition,
   current: RankStats,
   preview: RankStats,
-): Chip | null {
+): CreatureRankBonusChange | null {
   if (definition.key === 'damage') {
     const minimum = preview.damageMin - current.damageMin
     const maximum = preview.damageMax - current.damageMax
@@ -151,26 +152,34 @@ function gainChip(
   }
 }
 
-const plainBonus = (text: unknown) => String(text).replace(/[{}]/g, '')
+function plainBonus(bonus: unknown): string {
+  return String(bonus).replace(/[{}]/g, '')
+}
 
-function bonusChanges({ current, preview, isFrench }: RankComparison) {
+function gainedBonus(bonus: unknown): CreatureRankBonusChange {
+  const label = `▲ ${plainBonus(bonus)}`
+
+  return { label, tone: 'success' }
+}
+
+function lostBonus(bonus: unknown): CreatureRankBonusChange {
+  const label = `▼ ${plainBonus(bonus)}`
+
+  return { label, tone: 'error' }
+}
+
+function bonusChanges({
+  current,
+  preview,
+}: RankComparison): CreatureRankBonusChange[] {
   const before = current.bonuses || []
   const after = preview.bonuses || []
   const gained = after.filter((bonus) => !before.includes(bonus))
   const lost = before.filter((bonus) => !after.includes(bonus))
-  if (!gained.length && !lost.length) return ''
+  const increases = gained.map(gainedBonus)
+  const decreases = lost.map(lostBonus)
 
-  const chips = [
-    ...gained.map((bonus) =>
-      chipMarkup({ label: '▲ ' + plainBonus(bonus), tone: 'success' }),
-    ),
-    ...lost.map((bonus) =>
-      chipMarkup({ label: '▼ ' + plainBonus(bonus), tone: 'error' }),
-    ),
-  ].join('')
-  const label = isFrench ? 'Capacités modifiées' : 'Changed abilities'
-
-  return `<p class="creature-rank__bonuses" aria-label="${escapeUI(label)}">${chips}</p>`
+  return [...increases, ...decreases]
 }
 
 function shownStats(
@@ -196,13 +205,15 @@ function shownStats(
   }
 }
 
-export function comparisonMarkup(comparison: RankComparison) {
+export function rankDetails(
+  comparison: RankComparison,
+): CreatureRankDetailsProps {
   const { ranks, isFrench, unit } = comparison
   const current = comparison.current.stats
   const preview = comparison.preview.stats
   const shownCurrent = shownStats(unit, current, current)
   const shownPreview = shownStats(unit, current, preview)
-  const rows = attributeDefinitions.map((definition) => {
+  const rows = attributeDefinitions.map((definition): CreatureRankStatRow => {
     const [name, short] = isFrench ? definition.fr : definition.en
     const scale = attributeScale(definition, ranks)
     const before = scaled(definition.read(current), scale)
@@ -221,12 +232,13 @@ export function comparisonMarkup(comparison: RankComparison) {
       },
     }
   })
-  const table = statComparisonMarkup({
-    rows,
-    label: isFrench ? 'Caractéristiques du rang' : 'Rank attributes',
-  })
+  const language = isFrench ? 'fr' : 'en'
+  const label = readMessage('creatureRank.comparison', language)
+  const bonusLabel = readMessage('creatureRank.changedAbilities', language)
+  const changes = bonusChanges(comparison)
+  const bonuses = { label: bonusLabel, changes }
 
-  return table + bonusChanges(comparison)
+  return { label, rows, bonuses }
 }
 
 function rankSeries(
