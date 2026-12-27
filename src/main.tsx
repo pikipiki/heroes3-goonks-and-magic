@@ -319,3 +319,13 @@ export function showTownBuildingDock(
 ): void {
   renderScreen(host, <TownBuildingDock {...props} />)
 }
+export {
+  showPurchaseRecruitCalendar,
+  showPurchaseResources,
+  showRecruitEconomy,
+  showRecruitVariants,
+} from './pages/RecruitmentPresentation/mountRecruitmentPresentation'
+
+export * from './pages/HostedPresentations/mountHostedPresentations'
+
+export * from './pages/TemporaryBootPresentation/mountTemporaryBootPresentation'

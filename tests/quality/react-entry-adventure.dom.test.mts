@@ -8,6 +8,10 @@ import {
   showCampaignSetup,
   showCaveBuilderShell,
   showHostedJoinForm,
+  showHostedMapLoadingNotice,
+  showHostedMapRow,
+  showHostedSavedSeatLabel,
+  showScenarioPickerEmptyNotice,
   showCreatureAdviceContent,
   showCreatureRankPreview,
   showGameCalendarLabels,
@@ -294,4 +298,39 @@ it('mounts the Builder launcher and the shell through the React entry', async ()
 
   expect(close).toHaveBeenCalledOnce()
   expect(screen.getByText('Choose an offer')).toBeTruthy()
+})
+
+it('mounts the hosted map and saved-game presentations through their entries', () => {
+  showScenarioPickerEmptyNotice(menu, {
+    message: 'No maps match your filters.',
+  })
+
+  expect(screen.getByText('No maps match your filters.')).toBeTruthy()
+
+  showHostedMapLoadingNotice(menu, {
+    message: 'Loading more maps…',
+    loading: true,
+  })
+
+  expect(screen.getByRole('status').textContent).toBe('Loading more maps…')
+  expect(screen.queryByText('No maps match your filters.')).toBeNull()
+
+  showHostedMapRow(menu, {
+    mapName: 'Harmondale',
+    metadataLabel: 'Four players',
+    selected: true,
+  })
+
+  expect(screen.getByText('Harmondale')).toBeTruthy()
+  expect(screen.getByText('Four players')).toBeTruthy()
+
+  showHostedSavedSeatLabel(menu, {
+    gameName: 'Our adventure',
+    referenceLabel: '#246810',
+    presenceLabel: 'Your turn',
+  })
+
+  expect(screen.getByText('Our adventure')).toBeTruthy()
+  expect(screen.getByText('#246810')).toBeTruthy()
+  expect(screen.getByText('Your turn')).toBeTruthy()
 })

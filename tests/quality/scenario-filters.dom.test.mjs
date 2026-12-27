@@ -41,14 +41,14 @@ async function choose(name, option) {
   await chooseOption(field(name), option)
 }
 
-function mountPicker() {
+function mountPicker(options) {
   const root = document.createElement('section')
 
   root.innerHTML =
     '<label><input type="search"></label><ul class="lobby-picker-grid"></ul>'
   document.body.append(root)
 
-  return { root, filters: mountScenarioFilters(root) }
+  return { root, filters: mountScenarioFilters(root, options) }
 }
 
 function entry(root, name, map, showComposition) {
@@ -99,6 +99,37 @@ function mountCatalog() {
 
   return { ...picker, compositions }
 }
+
+it('closes the empty notice while loading and restores it when loading finishes', () => {
+  const { filters } = mountPicker()
+  const emptyLabel = 'No maps match your filters.'
+
+  filters.update([])
+
+  expect(screen.getByText(emptyLabel)).toBeTruthy()
+
+  filters.setCatalogueLoading(true)
+
+  expect(screen.queryByText(emptyLabel)).toBeNull()
+
+  filters.setCatalogueLoading(false)
+
+  expect(screen.getByText(emptyLabel)).toBeTruthy()
+})
+
+it('restores matching maps through the native reset action', async () => {
+  const { root, filters } = mountPicker({ nativeResetClick: true })
+
+  filters.update([entry(root, 'Island', { width: 36, height: 36 })])
+  await userEvent.type(searchField(), 'absent')
+
+  expect(screen.getByText('No maps match your filters.')).toBeTruthy()
+
+  await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+
+  expect(visibleNames()).toEqual(['Island'])
+  expect(screen.queryByText('No maps match your filters.')).toBeNull()
+})
 
 it('builds sorted filter options for the scenario catalogue', async () => {
   const { filters, compositions } = mountCatalog()

@@ -559,6 +559,8 @@
   "recruitment.selection": "Recrutement de la créature sélectionnée",
   "recruitment.shortage": "Ressources insuffisantes",
   "recruitment.soldOut": "Stock épuisé",
+  "recruitment.variantChoices": "Créatures et évolutions",
+  "recruitment.availableStock": "Stock",
   "recruitment.stock": "{value} disponibles",
   "recruitment.stockOne": "{value} disponible",
   "recruitment.tier": "Niveau {value}",
@@ -748,5 +750,13 @@
   "weeklyRecruits.noTown": "Aucune ville sous ton contrôle.",
   "weeklyRecruits.portal": "Portail d’invocation",
   "weeklyRecruits.stock": "En stock",
-  "weeklyRecruits.town": "Ville"
+  "weeklyRecruits.town": "Ville",
+  "temporaryBoot.failure": "The engine could not finish loading. Check your connection, then retry.",
+  "temporaryBoot.retry": "Réessayer",
+  "temporaryBoot.engineStep": "Étape 1 sur 2",
+  "temporaryBoot.dataStep": "Étape 2 sur 2",
+  "temporaryBoot.engineTitle": "Chargement du moteur en mode temporaire…",
+  "temporaryBoot.dataTitle": "Chargement des données du jeu en mode temporaire…",
+  "temporaryBoot.starting": "Démarrage du jeu…",
+  "temporaryBoot.note": "Ce premier chargement peut prendre un moment."
 }

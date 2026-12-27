@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Bâtiments 160 à 162 est reporté sur le candidat Armée corrigé 657ec5fe8. Les 77 tests ciblés, la couverture totale de l’entrée React et le lint complet passent. La version autonome Bâtiments reste disponible si Armée bloque.
+P06. Présentations 166 à 168 est reporté sur Bâtiments 828e36cce. Le delta vérifié de la projection 7111e6dc2 est inchangé. Le contrôle complet attend la publication de la base.
 
 P06. Armée 657ec5fe8 est en qualification sur 52033878985. Le brouillon 172 complète le groupe Échange et contrôles. La vague Dialogue accepte ses quatre modules, dont trois au premier essai. Le registre est à 219 envois et 2,468932992 USD.
 

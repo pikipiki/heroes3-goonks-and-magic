@@ -1,12 +1,14 @@
 import { watchState } from './engine/engine-state.mjs'
 import { formatBytes } from './loading.mjs'
-import { required } from './required-value.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { createTimer } from './timed-wait.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 import {
-  createUIElement,
-  escapeUI,
-  renderMarkup,
-} from './ui/material-components.mjs'
+  readMessage,
+  showTemporaryBootFailure,
+  showTemporaryBootStage,
+  updateScreen,
+} from './ui/mui-runtime.mjs'
 export const TEMPORARY_STARTUP_BYTES = 405 * 1024 * 1024
 const engineLimit = 180000
 const readyDuration = 6000
@@ -27,8 +29,6 @@ const engineProgressText = () => {
 }
 const downloadedText = (percent, loaded) =>
   `${percent} % · ${formatBytes(loaded)} téléchargés`
-const stageMarkup = (step, label, determinate) =>
-  `<small class="temporary-boot-step">Étape ${step} sur 2</small><p>${escapeUI(label)}</p><progress aria-label="${escapeUI(label)}" ${determinate ? 'max="100" value="0"' : ''}></progress><p class="temporary-boot-detail" aria-live="polite"></p><small>Ce premier chargement peut prendre un moment.</small>`
 function announceReady() {
   const notice = createUIElement('div')
   const dismissal = createTimer(readyDuration, dismiss)
@@ -47,48 +47,73 @@ function announceReady() {
   dismissal.start()
   const stopFollowing = watchState(followGame)
 }
+function retryStartup() {
+  location.reload()
+}
 function showFailure(status, error) {
   console.error('Temporary game startup failed', error)
-  renderMarkup(
-    status,
-    '<p>The engine could not finish loading. Check your connection, then retry.</p><button type="button">Réessayer</button>',
-  )
-  required(status.querySelector('button'), 'retry button').addEventListener(
-    'click',
-    () => location.reload(),
-  )
+  const language = getLanguage()
+  const message = readMessage('temporaryBoot.failure', language)
+  const retryLabel = readMessage('temporaryBoot.retry', language)
+  showTemporaryBootFailure(status, {
+    message,
+    retryLabel,
+    onRetry: retryStartup,
+  })
+}
+function initialStage() {
+  const language = getLanguage()
+  const stepLabel = readMessage('temporaryBoot.engineStep', language)
+  const title = readMessage('temporaryBoot.engineTitle', language)
+  const note = readMessage('temporaryBoot.note', language)
+  return { stepLabel, title, detail: '', note }
 }
 function createStage(status) {
-  const partOf = (selector) =>
-    required(status.querySelector(selector), `boot ${selector}`)
-  let bar = null
-  let detail = null
-  return {
-    get determinate() {
-      return bar !== null
-    },
-    show(step, label, determinate) {
-      renderMarkup(status, stageMarkup(step, label, determinate))
-      bar = determinate ? status.querySelector('[role=progressbar]') : null
-      detail = partOf('.temporary-boot-detail')
-    },
-    rename(label) {
-      partOf('p').textContent = label
-    },
-    describe(text) {
-      required(detail, 'boot detail').textContent = text
-    },
-    paint(percent, loaded) {
-      if (!bar) return
-      bar.value = percent
-      required(detail, 'boot detail').textContent = downloadedText(
-        percent,
-        loaded,
-      )
-    },
+  const subscribers = new Set()
+  let snapshot = initialStage()
+  function getSnapshot() {
+    return snapshot
   }
+  function subscribe(notify) {
+    subscribers.add(notify)
+    return () => subscribers.delete(notify)
+  }
+  function replace(next) {
+    updateScreen(() => {
+      snapshot = next
+      for (const notify of subscribers) {
+        notify()
+      }
+    })
+  }
+  function isDeterminate() {
+    return snapshot.progressValue !== undefined
+  }
+  function showData() {
+    const language = getLanguage()
+    const stepLabel = readMessage('temporaryBoot.dataStep', language)
+    const title = readMessage('temporaryBoot.dataTitle', language)
+    replace({ ...snapshot, stepLabel, title, detail: '', progressValue: 0 })
+  }
+  function rename(title) {
+    replace({ ...snapshot, title })
+  }
+  function describe(detail) {
+    replace({ ...snapshot, detail })
+  }
+  function paint(progressValue, loaded) {
+    if (!isDeterminate()) {
+      return
+    }
+    const detail = downloadedText(progressValue, loaded)
+    replace({ ...snapshot, detail, progressValue })
+  }
+  const store = { getSnapshot, subscribe }
+  showTemporaryBootStage(status, { store })
+  return { isDeterminate, showData, rename, describe, paint }
 }
 export function createTemporaryBoot(status) {
+  status.setAttribute('data-temporary-boot', '')
   const stage = createStage(status)
   const watchdog = createTimer(engineLimit, () =>
     api.fail(Error('Engine initialization timed out.')),
@@ -110,8 +135,9 @@ export function createTemporaryBoot(status) {
     start() {
       stageOne = false
       watchdog.stop()
-      if (!failed)
-        stage.show(2, 'Chargement des données du jeu en mode temporaire…', true)
+      if (!failed) {
+        stage.showData()
+      }
       paint()
       return twoFrames()
     },
@@ -120,8 +146,8 @@ export function createTemporaryBoot(status) {
       paint()
     },
     launching() {
-      if (!stage.determinate) return Promise.resolve()
-      stage.rename('Démarrage du jeu…')
+      if (!stage.isDeterminate()) return Promise.resolve()
+      stage.rename(readMessage('temporaryBoot.starting', getLanguage()))
       paint()
       return twoFrames()
     },
@@ -144,9 +170,7 @@ export function createTemporaryBoot(status) {
       showFailure(status, error)
     },
   }
-  status.setAttribute('data-temporary-boot', '')
   watchdog.start()
-  stage.show(1, 'Chargement du moteur en mode temporaire…', false)
   if (globalThis.goonkEngineStartupError)
     queueMicrotask(() => api.fail(globalThis.goonkEngineStartupError))
   return api

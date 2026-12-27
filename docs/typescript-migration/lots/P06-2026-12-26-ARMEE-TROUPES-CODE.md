@@ -433,6 +433,6 @@ La [vague Dialogue 52033912760](https://github.com/pikipiki/heroes-goonk-budget-
 
 Le brouillon [172](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/172) (5b868e4ae) complète les PR 170 et 171. Deux composants DeepSeek et leurs stories sont raccordés. Les 49 essais ciblés et les huit essais Storybook passent, cinq modules sont à 100 % aux quatre mesures. Le lint complet a mis en évidence des références à réduire et des règles d’écriture dans cette pile. Les corriger avant tout contrôle complet du groupe Échange. Le scénario historique du rappel flottant est resté inchangé, conformément au retrait consigné dans P01-09.
 
-## Bâtiments prêt sur le candidat Armée corrigé
+## Présentations sur la projection Bâtiments actualisée
 
-Les PR 160 à 162 sont aussi reportées sur 657ec5fe8. Le delta applicatif est celui de 7512e6ccc. Les 77 tests ciblés en 15 fichiers réussissent et l’entrée React atteint 100 % aux quatre mesures. Le lint complet et les signaux navigateur passent. Le contrôle 52033878985 doit se terminer et, s’il est vert, sa publication doit être vérifiée avant de qualifier Bâtiments. La branche 068216d56 couvre la version Pages actuelle si Armée doit être écarté.
+Les PR 166 à 168 sont reportées sur la projection Bâtiments 828e36cce. Le seul changement applicatif du parent par rapport à 7512e6ccc est la parité des boutons du dock Armée. Le patch des trois écrans reste celui de 7111e6dc2, avec 91 tests ciblés, cinq modules à 100 % et les types contrôlés sur cette projection. Les tests de réinitialisation et de chargement transférés de 169 restent dans le lot. Attendre la publication de Bâtiments puis qualifier le groupe sur son parent Pages exact.
