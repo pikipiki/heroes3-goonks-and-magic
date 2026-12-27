@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Présentations et Échange est en ligne et essayé sur iPhone. Dialogue et Lobby 4054e6af5 est en qualification sur 52072606849.
+
 P06. Les dix tâches Pages de Présentations et Échange passent sur e065bd8e0. Safari iPhone est en cours. Les suites locales de Dialogue et Lobby 4054e6af5 passent.
 
 P06. Les 105 tâches de Présentations et Échange passent sur d34b2427c. Le commit e065bd8e0 est sur main et attend Pages. Dialogue et Lobby est assemblé sur ce commit.

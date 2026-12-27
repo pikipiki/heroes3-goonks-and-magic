@@ -617,3 +617,9 @@ Dialogue, Bibliothèque, Lobby et Équipement (173 à 178) attend sur 4054e6af5,
 Château, Suppression et Actions de troupe sur 76846e145 et Téléchargements, Filtres et Équipement sur d3cc35d59 sont sauvegardés sur leurs branches. Château passe les trois contrôles natifs et les dix-sept tests de reprise. Téléchargements passe quinze tests de reprise. Les nouveaux drafts [195](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/195) et [196](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/196) concernent les onglets de créature et la sélection du commandant. Le groupe Château, Scénario et Création (192 à 194) est sauvegardé sur 707bc8e95.
 
 Le dernier audit du registre confirme 342 envois et 4,497224292 USD. Aucune réservation ouverte. Les plafonds restent 1 000 envois et 10 USD.
+
+## Présentations et Échange en ligne et Dialogue et Lobby en qualification
+
+Présentations et Échange e065bd8e0 est en ligne après réussite des dix tâches Pages. L’essai réel dans Safari iOS 27.3 a passé construction, fin de tour et ouverture du menu au premier appui en portrait et paysage. Nouvelle aventure a demandé deux appuis. Le script a confirmé le SHA Pages avant et après le parcours. La preuve locale est dans /private/tmp/goonk-p06-presentations-published-iphone-local, et les PR 167, 170, 171 et 172 sont closes. Le contrôle iPhone GitHub reste une confirmation supplémentaire.
+
+Le seul contrôle complet actif est [52072606849](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52072606849) sur Dialogue et Lobby 4054e6af5. La commande 88489 attend son résultat dans /private/tmp/goonk-p06-lobbies-live-parent-qualify. Le groupe suivant est préparé sur ce candidat. Reprendre par le résultat de ce contrôle, publier son SHA exact si tout passe, puis vérifier Pages et Safari iPhone avant clôture.
