@@ -683,3 +683,11 @@ La [qualification Château 52077768737](https://github.com/pikipiki/heroes3-goon
 ### Mesure des écritures HTML restantes
 
 Le contrôle ESLint du dépôt mesure 57 écritures dans 29 fichiers au SHA Pages e065bd8e0. Le lot Château 5b292513f en mesure 53 dans 27 fichiers. La chaîne autonome jusqu’au groupe Rang, Amélioration, Accordéons, Portraits et Icône commandant mesure 35 écritures dans 18 fichiers au SHA sauvegardé 4fb12ccdc. La chaîne de préparation qui inclut Dialogue et Lobby et la PR 200 en mesure 16 dans 10 fichiers au SHA 5a96d9860. Ces deux chaînes restent en préparation et leurs chiffres ne décrivent pas la version publique.
+
+## Château, Suppression et Actions de troupe publié
+
+Les PR 179, 181 et 182 sont intégrées sur cdf7222029a79194fa290072b0c5f2831466c953. Les 105 tâches de la qualification 52077768737 passent et le [déploiement Pages 52079999344](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52079999344) confirme ses dix tâches. L’essai Safari local sur iPhone 17 sous iOS 27.3 passe sur cette révision, contrôlée au début et à la fin.
+
+Le prochain lot critique réunit les PR 166, 168 et 183 à 186. Les 49 tests couvrent les six modules à 100 % et les preuves de reprise du téléchargement et des liaisons natives sont sauvegardées. Il sera repris sur cdf7222029a79194fa290072b0c5f2831466c953 avant de rejouer les suites exactes et le contrôle complet.
+
+La suite est sauvegardée dans prepare/p06-creature-accordions-independent-20261227 (187 à 191), prepare/p06-hosted-scenario-independent-20261227 (192 à 197), prepare/p06-creature-description-independent-20261227 (180, 199, 200) et prepare/p06-dialogue-independent-20261227 (173 à 178). Le lot de huit PR non critiques est sauvegardé séparément dans prepare/p08-noncritical-20261227. Aucun de ces lots en préparation n’est publié.
