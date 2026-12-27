@@ -671,3 +671,11 @@ Le candidat exact 5b292513f du lot Château, Suppression et Actions de troupe (1
 Téléchargements, Filtres et Équipement (183 à 185) est repris sur ce candidat dans /private/tmp/goonk-p06-downloads-independent.current. Les 19 tests ciblés passent et trois modules atteignent 100 %. Son contrôle complet attend la publication du parent.
 
 La [PR 199](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/199) sauvegarde l’en-tête de créature corrigé. Les 149 tests passent sans erreur de démontage, les deux modules sont couverts à 100 % et les 32 comparaisons Chromium et WebKit sont identiques avec le style de capture GitHub.
+
+## Préparations indépendantes pendant la qualification Château
+
+La branche prepare/p06-downloads-independent-20261227 à 9cd8d780f sauvegarde Téléchargements, Filtres et Équipement (183 à 185). Les 19 tests ciblés, les trois modules à 100 % et les 12 captures Chromium du téléchargement interrompu puis repris passent. La branche prepare/p06-deferred-independent-20261227 à 24315ed1e sauvegarde les PR 166, 168 et 186 sur ce candidat. Les 38 tests ciblés et les trois validations natives passent. Reprendre chaque candidat sur le SHA réellement publié avant ses suites exactes et son contrôle complet.
+
+La [PR 200](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/200) sauvegarde la description de recrutement React, vérifiée par 176 tests, 100 % de couverture et 32 captures identiques Chromium/WebKit. Le correctif 5a96d9860 rétablit l’audit des modules publics et le catalogue reproductible, avec neuf tests contrôlés. Le registre est à 346 envois et 4,542965628 USD cumulés. Aucun seuil d’alerte atteint. Deux envois ont coûté 0,023567268 USD pour cette description, dont une première réponse tronquée. Le modèle d’envoi contient la règle de sortie minimale ajoutée après ce refus.
+
+La [qualification Château 52077768737](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) reste suivie par la commande 69218. Le diagnostic ponctuel à 09:04 relevait 42 tâches terminées, 40 actives et 21 en file, aucun échec. La référence partagée avait déjà été créée. Pages sert toujours e065bd8e0.
