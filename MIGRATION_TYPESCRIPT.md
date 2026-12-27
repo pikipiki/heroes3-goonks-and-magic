@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+File tests et scripts. L’essai strict commence par 20 fichiers indépendants du groupe P06. Le validateur compare le code après effacement des types et les résultats des mêmes tests.
+
 P06. Armée 137, 138, 139 et 141 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52033878985) sur `657ec5fe`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. Armée 657ec5fe8 est en qualification sur 52033878985. Le brouillon 172 complète le groupe Échange et contrôles. La vague Dialogue accepte ses quatre modules, dont trois au premier essai. Le registre est à 219 envois et 2,468932992 USD.
@@ -202,7 +204,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
 | Corrections accessibilité | La [PR 92](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/92) adapte les tests, la [PR 93](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/93) rend les dialogues inertes à la fermeture et la [PR 94](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/94) corrige les guildes. Storybook, axe et les comparaisons Storybook passent sur [51822281675](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). La copie des nouvelles règles dans la fixture ESLint est corrigée et la couverture complète reste à relancer. |
 | Autres lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
-| Dernier relais | [P06 Armée, troupes et code](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| Dernier relais | [Essai TypeScript des tests et scripts](docs/typescript-migration/lots/P09-2026-12-27-TESTS-SCRIPTS.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | 822 modules à 100 % sur les quatre mesures dans le [contrôle complet Accessibilité](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51837304570) de `fecc264a`. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
