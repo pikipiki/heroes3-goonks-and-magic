@@ -1,3 +1,7 @@
+import type {
+  OnlineRoomActionView,
+  OnlineRoomEntryProps,
+} from '../../components/online/OnlineRoomEntry/OnlineRoomEntry.types.js'
 import type { CreatureExperienceProps } from '../../components/creature/CreatureExperience/CreatureExperience.types.js'
 import type { CreatureInspectionDescriptionProps } from '../../components/creature/CreatureInspectionDescription/CreatureInspectionDescription.types.js'
 import type { CreatureStatsProps } from '../../components/creature/CreatureStats/CreatureStats.types.js'
@@ -115,6 +119,16 @@ export declare function showOnlineScenarioRows(
   host: Element,
   rows: readonly OnlineScenarioRowView[],
   preview: PreviewScenario,
+): void
+
+export declare function showOnlineRoomEntry(
+  host: Element,
+  props: OnlineRoomEntryProps,
+): void
+
+export declare function showOnlineRoomAction(
+  host: Element,
+  props: OnlineRoomActionView,
 ): void
 
 export declare function showCreatureExperience(

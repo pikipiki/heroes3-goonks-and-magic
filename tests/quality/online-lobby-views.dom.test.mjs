@@ -49,6 +49,8 @@ function setupOnlineLobby(language = 'en') {
   const refresh = vi.fn()
   const lobby = createOnlineLobby(root, command, refresh, vi.fn())
 
+  lobby.show()
+
   expect(roomPanel()).toBeNull()
 
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })

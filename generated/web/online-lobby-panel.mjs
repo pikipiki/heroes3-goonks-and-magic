@@ -89,6 +89,16 @@ function createHeaderActions() {
     },
   }
 }
+function replaceRoomContent(element, signature, parts, restoreClassic) {
+  if (element.dataset['markup'] === signature) {
+    return false
+  }
+  if (parts && element === parts.footer) {
+    restoreClassic(parts)
+  }
+  element.dataset['markup'] = signature
+  return true
+}
 export function createLobbyPanel(root) {
   const panel = document.createElement('section')
   panel.className = 'online-lobby'
@@ -98,15 +108,21 @@ export function createLobbyPanel(root) {
   const actions = createHeaderActions()
   let parts
   function write(element, markup) {
-    if (element.dataset.markup === markup) return
-    if (parts && element === parts.footer) actions.restoreClassic(parts)
-    element.dataset.markup = markup
-    renderMarkup(element, markup)
+    if (replaceRoomContent(element, markup, parts, actions.restoreClassic)) {
+      renderMarkup(element, markup)
+    }
+  }
+  function paint(element, props, display) {
+    const signature = JSON.stringify(props)
+    if (replaceRoomContent(element, signature, parts, actions.restoreClassic)) {
+      display(element, props)
+    }
   }
   return {
     panel,
     actions,
     write,
+    paint,
     get mounted() {
       return panel.parentElement === play
     },

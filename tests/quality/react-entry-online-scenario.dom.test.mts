@@ -2,6 +2,10 @@ import '@testing-library/jest-dom/vitest'
 import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import {
+  showOnlineRoomAction,
+  showOnlineRoomEntry,
+} from '../../src/pages/OnlineRooms/mountOnlineRooms'
 import { showOnlineScenarioRows } from '../../src/pages/OnlineScenarios/mountOnlineScenarios'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
 
@@ -49,4 +53,27 @@ it('mounts the selected scenario and forwards its preview', () => {
   )
   expect(screen.getByRole('button', { name: 'The Outpost' })).toBeDisabled()
   expect(preview).toHaveBeenCalledWith(screen.getByAltText(''), 'MAP.VMAP')
+})
+
+it('mounts a room preview and its confirmation through the shared entry points', () => {
+  showOnlineRoomEntry(catalogue, {
+    sections: [],
+    preview: {
+      heading: 'The Outpost',
+      summary: 'Sylvia · 2/4',
+      status: 'Ready to join.',
+    },
+  })
+
+  expect(screen.getByRole('heading', { name: 'The Outpost' })).toBeVisible()
+  expect(screen.getByRole('status')).toHaveTextContent('Ready to join.')
+
+  showOnlineRoomAction(catalogue, {
+    label: 'Join room',
+    action: 'join',
+    disabled: true,
+  })
+
+  expect(screen.getByRole('button', { name: 'Join room' })).toBeDisabled()
+  expect(screen.queryByRole('status')).not.toBeInTheDocument()
 })

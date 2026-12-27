@@ -7,12 +7,13 @@ import { translate, viewOf, type OnlineSession } from './online-lobby-state.mjs'
 import {
   onlineInviteMarkup,
   onlineRoomButton,
-  onlineRoomEntryMarkup,
+  onlineRoomEntry,
   onlineRoomTitle,
 } from './online-room-entry.mjs'
 import { roomMarkup, startMarkup } from './online-room-markup.mjs'
 import { createScenarioList } from './online-scenario-list.mjs'
 import { required } from './required-value.mjs'
+import { showOnlineRoomAction, showOnlineRoomEntry } from './ui/mui-runtime.mjs'
 import { useScreenComponents } from './ui/material-components.mjs'
 
 const entryViews = new Set(['browser', 'create', 'preview'])
@@ -73,9 +74,9 @@ function renderBody(context: ViewContext, name: string) {
   const { body, footer } = view.parts
   const { state, sending, pendingScenario } = session
   if (entryViews.has(name)) {
-    const markup = onlineRoomEntryMarkup(name, { ...session, translate })
-    view.write(body, markup.body)
-    view.write(footer, markup.footer)
+    const entry = onlineRoomEntry(name, session)
+    view.paint(body, entry.body, showOnlineRoomEntry)
+    view.paint(footer, entry.footer, showOnlineRoomAction)
   } else if (name === 'invite') renderInvite(context)
   else if (name === 'scenario') {
     scenarios.render(body)

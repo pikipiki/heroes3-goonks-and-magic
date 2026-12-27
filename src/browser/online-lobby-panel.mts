@@ -107,6 +107,25 @@ function createHeaderActions() {
   }
 }
 
+function replaceRoomContent(
+  element: HTMLElement,
+  signature: string,
+  parts: PanelParts | undefined,
+  restoreClassic: (parts: PanelParts) => void,
+): boolean {
+  if (element.dataset['markup'] === signature) {
+    return false
+  }
+
+  if (parts && element === parts.footer) {
+    restoreClassic(parts)
+  }
+
+  element.dataset['markup'] = signature
+
+  return true
+}
+
 export function createLobbyPanel(root: Element) {
   const panel = document.createElement('section')
   panel.className = 'online-lobby'
@@ -116,19 +135,28 @@ export function createLobbyPanel(root: Element) {
   const actions = createHeaderActions()
   let parts: PanelParts | undefined
 
-  function write(element: HTMLElement, markup: string) {
-    if (element.dataset.markup === markup) return
+  function write(element: HTMLElement, markup: string): void {
+    if (replaceRoomContent(element, markup, parts, actions.restoreClassic)) {
+      renderMarkup(element, markup)
+    }
+  }
 
-    if (parts && element === parts.footer) actions.restoreClassic(parts)
-
-    element.dataset.markup = markup
-    renderMarkup(element, markup)
+  function paint<Props>(
+    element: HTMLElement,
+    props: Props,
+    display: (host: Element, props: Props) => void,
+  ): void {
+    const signature = JSON.stringify(props)
+    if (replaceRoomContent(element, signature, parts, actions.restoreClassic)) {
+      display(element, props)
+    }
   }
 
   return {
     panel,
     actions,
     write,
+    paint,
     get mounted() {
       return panel.parentElement === play
     },

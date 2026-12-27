@@ -7492,6 +7492,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/OnlineRoomEntry/OnlineRoomEntry.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineRoomEntry/OnlineRoomEntry.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineRoomEntry/OnlineRoomEntry.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineRoomEntry/OnlineRoomEntry.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/OnlineScenarioRow/OnlineScenarioRow.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -9184,6 +9200,12 @@
   "src/pages/OnlineLoginPage/OnlineLoginPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/OnlineRooms/mountOnlineRooms.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-online-scenario.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
