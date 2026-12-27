@@ -1148,3 +1148,7 @@ Cette branche compose les sept fonctions de carte, de recrutement et de combat. 
 ## Comparaisons mobiles du premier lot DeepSeek
 
 Le précontrôle signale deux noms de suites dans la sélection des écrans gameplay. Déplacer la caméra et l’inspection dans leurs suites avec leurs vrais écrans, conserver carte, recrutement et combat dans gameplay. Le contrôle de couverture ciblé passe déjà. Rejouer gameplay séparément avant le prochain précontrôle exact.
+
+## Témoins natifs des modules mobiles
+
+L’[embuscade Source 127](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) retrouve le même avertissement, les 500 pièces, le drapeau effacé et trois visites sans nouvelle récompense. L’essai des bannières attendait la version historique 938. Le moteur courant déclare 964. Le [rejeu sur cette version](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190730894) conserve le ramassage tactile, la sauvegarde et le rechargement, avec et sans combat du gardien. Les rapports authentifiés portent la même empreinte du moteur et de web/mobile.mjs. Lier cette version dans les transitions tout en conservant toutes les empreintes antérieures, puis rejouer les suites et la qualification complète avant publication.
