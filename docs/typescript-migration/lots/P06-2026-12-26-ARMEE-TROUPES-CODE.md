@@ -598,12 +598,92 @@ Les PR 160, 161 et 162 sont closes après la preuve Safari iPhone du site 44397c
 
 Les diffs du sélecteur de château, de Dialogue et Lobby et de la ligne de scénario sont à jour dans /private/tmp/goonk-p06-open-worktree-checkpoint-0712. Le sélecteur passe 22 tests, toutes les mesures à 100 %, les contrôles de portée et huit captures identiques. La fermeture au clavier et le focus initial sont vérifiés dans la fixture. La ligne de scénario a passé ses tests de rendu, son raccordement au filtre, la couverture ciblée et la portée. Sa comparaison visuelle reste à faire avant enregistrement. Les deux checkouts restent isolés de la branche initiale du propriétaire.
 
-## Publication Présentations et Échange
+## Présentations et Échange sur main
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) passe sur `d34b2427c1aaea572c4761a64f1adc6b54d2fc4f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+Les 105 tâches de [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) réussissent sur d34b2427c. Les preuves sont épinglées sur le commit e065bd8e071a5ccb42857b7dad6d99211b447452, poussé sur main. [Pages 52070433331](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52070433331) et la confirmation iPhone sont suivies par la commande 81472. Après Pages, vérifier la même révision dans Safari iPhone avant de clore les PR 167, 170 à 172.
 
-### Château, Suppression et Actions de troupe sur le parent en ligne
+Dialogue, Bibliothèque, Lobby et Équipement (173 à 178) est sauvegardé sur c9f319746 et assemblé sans conflit sur le commit e065bd8e0. La reprise sur le parent de publication est dans le checkout indiqué par /private/tmp/goonk-p06-lobbies-live-parent.current. Rejouer la couverture, les attestations et les suites GitHub locales avant son unique qualification complète.
 
-Les PR 179, 181 et 182 sont assemblées directement sur Pages e065bd8e0. Le groupe reprend seulement le petit adaptateur de rendu nécessaire au dialogue de suppression. Les deux TypeScript stricts, la portée, les règles d’écriture, les vingt-six tests ciblés et les trois contrôles natifs passent sur ce parent. Les écrans restés dans Dialogue et Lobby suivent leur propre qualification.
+Les drafts [192](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/192), [193](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/193) et [194](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/194) concernent le château, les lignes de scénario et le formulaire hébergé. Les preuves et les validations ciblées sont sur leurs branches. La correction des deux doubles de portrait est incluse dans le lot Rang et Amélioration sur bf0793377.
 
-Lancer les suites locales exactes sur le commit ci-dessus, puis son seul contrôle GitHub. Vérifier la révision Pages et Safari iPhone avant de clore les trois PR.
+Le registre authentifié compte 342 envois et 4,497224292 USD cumulés, aucune réservation ouverte et sept charges au maximum. Aucun seuil d’alerte n’est atteint. Les plafonds restent 1 000 envois et 10 USD. Les trois appels d’onglets de créature ont coûté 0,032159604 USD. Le premier a épuisé sa sortie. Le deuxième a utilisé fullWidth comme booléen au lieu de variant="fullWidth". Le troisième a ciblé navigation dans un test alors que MUI nomme le tablist. Ces règles ont rejoint le modèle de demande et le test a été corrigé localement, sans quatrième envoi.
+
+## Pages Présentations et Échange et préparations suivantes
+
+Les dix tâches de [Pages 52070433331](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52070433331) passent sur e065bd8e0. L’essai [Safari GitHub 52072103642](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52072103642) est suivi par la commande 81472. L’essai Safari local iOS 27.3 sur le même SHA est suivi par la commande 86856 dans /private/tmp/goonk-p06-presentations-published-iphone-local. Bâtiments a reçu aussi la confirmation GitHub iPhone sur 44397cb0d.
+
+Dialogue, Bibliothèque, Lobby et Équipement (173 à 178) attend sur 4054e6af5, dans /private/tmp/goonk-p06-lobbies-live-parent.current. Les 2 012 tests DOM et React passent et les douze cibles sont à 100 % aux quatre mesures. Les suites GitHub locales passent intégralement, avec 981 tests réussis et 55 ignorés par le plan existant. Après l’essai Safari du parent, lancer le seul contrôle complet de ce groupe depuis qualify/p06-lobbies-after-presentations-20261227.
+
+Château, Suppression et Actions de troupe sur 76846e145 et Téléchargements, Filtres et Équipement sur d3cc35d59 sont sauvegardés sur leurs branches. Château passe les trois contrôles natifs et les dix-sept tests de reprise. Téléchargements passe quinze tests de reprise. Les nouveaux drafts [195](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/195) et [196](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/196) concernent les onglets de créature et la sélection du commandant. Le groupe Château, Scénario et Création (192 à 194) est sauvegardé sur 707bc8e95.
+
+Le dernier audit du registre confirme 342 envois et 4,497224292 USD. Aucune réservation ouverte. Les plafonds restent 1 000 envois et 10 USD.
+
+## Présentations et Échange en ligne et Dialogue et Lobby en qualification
+
+Présentations et Échange e065bd8e0 est en ligne après réussite des dix tâches Pages. L’essai réel dans Safari iOS 27.3 a passé construction, fin de tour et ouverture du menu au premier appui en portrait et paysage. Nouvelle aventure a demandé deux appuis. Le script a confirmé le SHA Pages avant et après le parcours. La preuve locale est dans /private/tmp/goonk-p06-presentations-published-iphone-local, et les PR 167, 170, 171 et 172 sont closes. Le contrôle iPhone GitHub reste une confirmation supplémentaire.
+
+Le seul contrôle complet actif est [52072606849](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52072606849) sur Dialogue et Lobby 4054e6af5. La commande 88489 attend son résultat dans /private/tmp/goonk-p06-lobbies-live-parent-qualify. Le groupe suivant est préparé sur ce candidat. Reprendre par le résultat de ce contrôle, publier son SHA exact si tout passe, puis vérifier Pages et Safari iPhone avant clôture.
+
+## Reprise après une capture WebKit instable
+
+La [première qualification 52072606849](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52072606849) sur 4054e6af5 donne 103 tâches vertes. La capture WebKit de l’écran de déploiement prêt, 568 × 280 en français, diffère entre deux captures du même commit. Le contrôle récapitulatif s’arrête parce que cette partie visuelle a échoué. Les fichiers de la [comparaison 12](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52072606849/artifacts/17961596758) sont conservés dans /private/tmp/goonk-p06-lobbies-stability-artifact. La répétition est identique à la référence Pages, zéro pixel brut différent. La révision produit reste 4054e6af5 et le verrou visuel reste en place.
+
+La commande 18638 rejoue les suites locales avant d’envoyer le même SHA sur qualify/p06-lobbies-repeat-webkit-20261227. Ensuite elle attend ce seul contrôle dans /private/tmp/goonk-p06-lobbies-repeat-webkit-qualify. Le premier contrôle est terminé. Reprendre par ce résultat. Si l’écart se répète, stabiliser le parcours de capture avec une condition observable et reconfirmer la référence avant relance.
+
+Le registre DeepSeek compte 343 envois et 4,509730992 USD, sans réservation ouverte ni alerte. L’avis de construction [197](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/197) passe ses 32 tests et huit captures. Les groupes préparés gardent leurs propres branches, dont Créatures, Portraits et Accordéons sur 62209003b et le recrutement différé corrigé sur 2eefdc8a8. Les plafonds restent 1 000 envois et 10 USD.
+
+## Seconde qualification de Dialogue et Lobby et sauvegarde des groupes suivants
+
+La [seconde qualification 52074911901](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52074911901) utilise le même SHA 4054e6af5 sur qualify/p06-lobbies-repeat-webkit-20261227. Les suites locales exactes sont de nouveau vertes avec 981 tests réussis et 55 ignorés par le plan existant. La seule commande qui attend cette qualification est 18638. Elle écrit dans /private/tmp/goonk-p06-lobbies-repeat-webkit-qualify. Le premier contrôle 52072606849 est terminé et sa comparaison 12 confirme une seconde capture strictement identique à la référence.
+
+Le correctif indépendant [PR 198](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/198) est sur e26ffd2dc. Il rétablit la position de référence du volet de déploiement prêt dans la fixture. La reproduction de 160 pixels revient à zéro et redonne les mêmes captures dans Chromium et WebKit, en français et anglais. Si la reprise échoue sur le même défilement, récupérer ce changement, vérifier suites et portées, puis qualifier son nouveau SHA. Si 52074911901 réussit, publier exactement son candidat depuis /private/tmp/goonk-p06-lobbies-live-parent.current avec /private/tmp/goonk-p06-publish-dialogue-lobby.zsh, puis vérifier Pages et Safari iPhone avant de clore 173 à 178.
+
+Les préparations en aval sont sauvegardées dans cet ordre. Château, Suppression et Actions de troupe sur 76846e145. Téléchargements, Filtres et Équipement sur d3cc35d59. Recrutement différé et filtres sur 2eefdc8a8. Créatures, Portraits et Accordéons sur 62209003b. Château, Scénario et Création sur 46673c58a. Créature, Commandant et Construction sur 28061486b. Les branches et preuves ciblées ne lancent aucun autre contrôle complet. Elles seront transposées sur chaque SHA Pages effectivement publié.
+
+L’intégration de l’en-tête de créature est en cours dans le checkout indiqué par /private/tmp/goonk-p06-creature-sheet-heading.current. Le diff du native et le statut sont sauvegardés dans /private/tmp/goonk-p06-checkpoint-0834. La commande 26801 suit le premier envoi de ce module. Attendre son résultat, valider le type des props puis comparer la fiche et le recrutement avant toute demande de fusion. Le dernier audit authentifié avant cet envoi donne 343 envois et 4,509730992 USD, aucune réservation ouverte. Les plafonds confirmés sont 1 000 envois et 10 USD.
+
+## Confirmation GitHub iPhone et sauvegarde de l’en-tête de créature
+
+[Safari iPhone GitHub 52072103642](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52072103642) confirme la révision Pages e065bd8e0. La seconde qualification de Dialogue et Lobby [52074911901](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52074911901) reste le seul contrôle complet actif, sur 4054e6af5, suivi par la commande 18638. Les preuves et le chemin de publication sont donnés dans le relais précédent.
+
+L’en-tête de créature est sauvegardé dans /private/tmp/goonk-p06-checkpoint-0840/creature-sheet-heading.patch et dans son checkout de préparation. DeepSeek a livré son composant au premier envoi de 0,009667368 USD. Les assertions des 148 tests passent, puis les démontages remontent des NotFoundError lorsque le DOM natif déplace des nœuds du rendu. Le groupe de contrôles est en échec. Aucun commit ni publication de cet en-tête. Reprendre en conservant la frontière de propriété du DOM et revenir ensuite aux captures de recrutement et d’inspection. La variante de capture en cours doit être arrêtée si elle ne correspond pas au montage définitif.
+
+Le registre authentifié est à 344 envois et 4,519398360 USD, aucune réservation ouverte et aucun seuil d’alerte atteint. Les plafonds confirmés restent 1 000 envois et 10 USD.
+
+### Reprise du titre de créature
+
+Le démontage du titre échouait après la mise à jour en recrutement, car refreshTitle remplaçait le texte monté par React. Le même propriétaire React reçoit désormais les changements de nom. Le diff entier est sauvegardé dans /private/tmp/goonk-p06-checkpoint-0843 et reste dans le checkout indiqué par /private/tmp/goonk-p06-creature-sheet-heading.current. Les tests de la version corrigée sont suivis par la commande 72728 et /private/tmp/goonk-p06-creature-sheet-heading-ownership.log. Rejouer les captures sur la version réellement corrigée avant de préparer une PR. Les échecs précédents n’ont été ni intégrés ni publiés.
+
+La seconde qualification de Dialogue et Lobby demeure 52074911901, seule qualification active, sur 4054e6af5, avec la commande 18638. Le parent déployé e065bd8e0 a passé Pages et les deux essais Safari iPhone. Les sept groupes suivants, la stabilisation de capture et la file P09 restent sur leurs branches documentées. Le registre est à 344 envois et 4,519398360 USD.
+
+## Dialogue et Lobby différé après un arrêt du moteur
+
+La [seconde qualification 52074911901](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52074911901) de 4054e6af5 donne 103 tâches réussies. Le volet WebKit de déploiement passe. Le groupe du moteur réel hosted-1-next échoue dans random-map-towns-e2e.mjs. Le générateur signale SIGABRT après 103 cartes, un placement hors carte dans TownPlacer, puis double free or corruption. Le récapitulatif dépend de ce contrôle et échoue. Ni les tests ni les seuils ne sont écartés. Le premier contrôle du même SHA avait passé cette tâche moteur. Dialogue et Lobby reste sur sa branche qualifiée sans publication.
+
+Le lot suivant Château, Suppression et Actions de troupe (179, 181 et 182) est repris sur le SHA Pages e065bd8e0 dans /private/tmp/goonk-p06-hosted-troop-independent.current. Les exports sont ajustés pour réutiliser les écrans déjà publiés dans cette branche et éviter les dépendances à Dialogue et Lobby. Les suites locales exactes, la qualification unique, Pages et Safari iPhone restent à faire pour cette version indépendante. Les PR 173 à 178 restent ouvertes. Revenir au blocage de génération après avoir avancé ce lot.
+
+Le correctif [PR 198](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/198) de la capture WebKit est sauvegardé. L’en-tête de créature corrigé passe 149 tests et 100 % aux quatre mesures des modules ciblés. Huit captures Chromium portrait ont divergé au premier essai local, et leur comparaison avec le style de capture GitHub reste à confirmer avant intégration. Le checkout initial de l’utilisateur reste à sa place. Le registre est à 344 envois et 4,519398360 USD, sous les deux plafonds confirmés.
+
+## Château indépendant en qualification
+
+Le candidat exact 5b292513f du lot Château, Suppression et Actions de troupe (179, 181 et 182) est le seul en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737). Les 981 tests des suites locales passent, avec 55 sauts déjà présents, quatre projets stricts, la préparation du moteur et les contrôles de publication. Le parent est le SHA Pages e065bd8e0. La commande unique de suivi est 69218.
+
+Téléchargements, Filtres et Équipement (183 à 185) est repris sur ce candidat dans /private/tmp/goonk-p06-downloads-independent.current. Les 19 tests ciblés passent et trois modules atteignent 100 %. Son contrôle complet attend la publication du parent.
+
+La [PR 199](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/199) sauvegarde l’en-tête de créature corrigé. Les 149 tests passent sans erreur de démontage, les deux modules sont couverts à 100 % et les 32 comparaisons Chromium et WebKit sont identiques avec le style de capture GitHub.
+
+## Préparations indépendantes pendant la qualification Château
+
+La branche prepare/p06-downloads-independent-20261227 à 9cd8d780f sauvegarde Téléchargements, Filtres et Équipement (183 à 185). Les 19 tests ciblés, les trois modules à 100 % et les 12 captures Chromium du téléchargement interrompu puis repris passent. La branche prepare/p06-deferred-independent-20261227 à 24315ed1e sauvegarde les PR 166, 168 et 186 sur ce candidat. Les 38 tests ciblés et les trois validations natives passent. Reprendre chaque candidat sur le SHA réellement publié avant ses suites exactes et son contrôle complet.
+
+La [PR 200](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/200) sauvegarde la description de recrutement React, vérifiée par 176 tests, 100 % de couverture et 32 captures identiques Chromium/WebKit. Le correctif 5a96d9860 rétablit l’audit des modules publics et le catalogue reproductible, avec neuf tests contrôlés. Le registre est à 346 envois et 4,542965628 USD cumulés. Aucun seuil d’alerte atteint. Deux envois ont coûté 0,023567268 USD pour cette description, dont une première réponse tronquée. Le modèle d’envoi contient la règle de sortie minimale ajoutée après ce refus.
+
+La [qualification Château 52077768737](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) reste suivie par la commande 69218. Le diagnostic ponctuel à 09:04 relevait 42 tâches terminées, 40 actives et 21 en file, aucun échec. La référence partagée avait déjà été créée. Pages sert toujours e065bd8e0.
+
+### Mesure des écritures HTML restantes
+
+Le contrôle ESLint du dépôt mesure 57 écritures dans 29 fichiers au SHA Pages e065bd8e0. Le lot Château 5b292513f en mesure 53 dans 27 fichiers. La chaîne autonome jusqu’au groupe Rang, Amélioration, Accordéons, Portraits et Icône commandant mesure 35 écritures dans 18 fichiers au SHA sauvegardé 4fb12ccdc. La chaîne de préparation qui inclut Dialogue et Lobby et la PR 200 en mesure 16 dans 10 fichiers au SHA 5a96d9860. Ces deux chaînes restent en préparation et leurs chiffres ne décrivent pas la version publique.
+
+## Publication Château, Suppression et Actions de troupe
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) passe sur `5b292513f652ede172dcc5aa3fe8eb4355614dad`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.

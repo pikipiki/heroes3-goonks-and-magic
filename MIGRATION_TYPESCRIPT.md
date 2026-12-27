@@ -6,9 +6,27 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Château, Suppression et Actions de troupe passe ses contrôles ciblés indépendamment de Dialogue et Lobby, sur le parent Pages e065bd8e0.
+P06. Château, Suppression et Actions de troupe passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) sur `5b292513`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P06. Présentations et Échange passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur `d34b2427`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Les deux groupes après Château sont sauvegardés. La PR 200 couvre la description de recrutement et rétablit l’audit des composants. Château reste le seul contrôle complet actif.
+
+P06. Château, Suppression et Actions de troupe est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) après les 981 tests des suites locales. L’en-tête de créature est vérifié et sauvegardé dans la PR 199.
+
+P06. Dialogue et Lobby reste bloqué par un SIGABRT du moteur pendant le test des cartes aléatoires. Le groupe Château, Suppression et Actions de troupe est préparé sur Pages e065bd8e0.
+
+P06. Dialogue et Lobby reste en seconde qualification. La correction de propriété du titre de créature est sauvegardée pendant ses tests.
+
+P06. Safari iPhone GitHub confirme Présentations et Échange. La seconde qualification de Dialogue et Lobby se poursuit et l’intégration de l’en-tête de créature est sauvegardée.
+
+P06. Dialogue et Lobby est en seconde qualification sur 52074911901. La stabilisation indépendante de la capture WebKit est vérifiée et sauvegardée dans la PR 198.
+
+P06. Dialogue et Lobby passe 103 tâches. Une capture WebKit instable bloque la première qualification. La seconde capture est identique à Pages. Les suites sont rejouées avant une reprise au même SHA.
+
+P06. Présentations et Échange est en ligne et essayé sur iPhone. Dialogue et Lobby 4054e6af5 est en qualification sur 52072606849.
+
+P06. Les dix tâches Pages de Présentations et Échange passent sur e065bd8e0. Safari iPhone est en cours. Les suites locales de Dialogue et Lobby 4054e6af5 passent.
+
+P06. Les 105 tâches de Présentations et Échange passent sur d34b2427c. Le commit e065bd8e0 est sur main et attend Pages. Dialogue et Lobby est assemblé sur ce commit.
 
 P06. Les PR Bâtiments 160 à 162 sont closes après Pages et Safari iPhone. Les travaux suivants sont sauvegardés pendant la qualification unique de Présentations et Échange.
 
@@ -334,7 +352,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 68 écritures de HTML en texte dans 35 fichiers sur Pages. Les groupes préparés ramènent la projection à 35 écritures. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 57 écritures de HTML en texte dans 29 fichiers sur Pages (e065bd8e0). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
