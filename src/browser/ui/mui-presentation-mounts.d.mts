@@ -1,3 +1,9 @@
+import type { CreatureDetailTabsProps } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs.types.js'
+import type { BuildingCompletedNoticeProps } from '../../components/town/BuildingCompletedNotice/BuildingCompletedNotice.types.js'
+import type {
+  OnlineScenarioRowView,
+  PreviewScenario,
+} from '../../components/online/OnlineScenarioRow/OnlineScenarioRow.types.js'
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
 import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
 import type { HostedSavedSeatLabelProps } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.js'
@@ -39,4 +45,20 @@ export declare function showRecruitEconomy(
 export declare function showRecruitVariants(
   host: Element,
   choices: readonly RecruitVariantChoice[],
+): void
+
+export declare function showOnlineScenarioRows(
+  host: Element,
+  rows: readonly OnlineScenarioRowView[],
+  preview: PreviewScenario,
+): void
+
+export declare function showCreatureDetailTabs(
+  host: Element,
+  props: CreatureDetailTabsProps,
+): void
+
+export declare function showBuildingCompletion(
+  host: Element,
+  props: BuildingCompletedNoticeProps,
 ): void

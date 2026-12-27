@@ -1,9 +1,6 @@
 import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
 import { creatureOrders } from './engine/town-orders.mjs'
-import {
-  creatureDetailTabsMarkup,
-  mountCreatureDetailTabs,
-} from './creature-detail-tabs.mjs'
+import { mountCreatureDetailTabs } from './creature-detail-tabs.mjs'
 import { mountRankPreview } from './creature-rank-preview.mjs'
 import {
   hasCreatureExperience,
@@ -74,9 +71,7 @@ function renderInspection(session, unit) {
   const hasTabs = hasCreatureExperience(unit)
   const featured = createFeatured(
     unit,
-    hasTabs
-      ? creatureDetailTabsMarkup(selection.tab, getLanguage())
-      : descriptionPanel(description),
+    hasTabs ? '' : descriptionPanel(description),
     { isInspection: true, hasTabs },
   )
   panel.append(featured)
