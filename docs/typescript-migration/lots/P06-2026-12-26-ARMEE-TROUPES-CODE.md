@@ -1150,3 +1150,7 @@ Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/
 ## Structure des deux tests P05
 
 Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52187108889/job/161377953982) passe les types et 981 tests Node. Deux tests TypeScript manquent chacun une ligne de séparation après leurs déclarations. Le contrôle de structure et les cinq tests ciblés passent après correction. Rejouer les suites avant le précontrôle exact.
+
+## Carte des parcours P05
+
+Les suites GitHub signalent un sous-module UI déclaré dans la carte réservée aux modules de jeu servis directement sous web. Retirer cette entrée ajoutée au lot, conserver sa mesure à 100 % et son registre dédié. Les onze tests de la carte et du libellé passent. Rejouer les suites sur le nouveau SHA, puis le précontrôle complet avant qualification.

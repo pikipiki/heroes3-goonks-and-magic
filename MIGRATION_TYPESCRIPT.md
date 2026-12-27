@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Les onze tests du parcours et du libellé passent ensemble. Le contrôle GitHub rejoue les suites après la correction de la carte des modules publics.
+
 P05. Les types et les suites Node sont verts. Les deux tests ciblés respectent maintenant la règle de séparation des déclarations et des actions.
 
 P05. Le libellé littéral garde son argument optionnel dans le JavaScript émis. Le typage et les deux tests ciblés passent. Le contrôle des suites est rejoué.
