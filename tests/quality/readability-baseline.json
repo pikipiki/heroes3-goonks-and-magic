@@ -644,8 +644,6 @@
   "src/browser/turn-notifications.mts goonk/typesInOwnFile": 8,
   "src/browser/turn-notifications.mts goonk/namedConditions": 3,
   "src/browser/ui/accordion.mts goonk/typesInOwnFile": 1,
-  "src/browser/ui/action-tile.mts goonk/typesInOwnFile": 2,
-  "src/browser/ui/action-tile.mts goonk/explicitPredicates": 3,
   "src/browser/ui/battle-loss-layout.mts goonk/typesInOwnFile": 5,
   "src/browser/ui/battle-loss-layout.mts goonk/simpleReturns": 1,
   "src/browser/ui/battle-loss-layout.mts goonk/namedConditions": 1,
