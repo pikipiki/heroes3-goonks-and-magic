@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les types et les suites Node sont verts. La référence des commentaires retire maintenant les occurrences supprimées sur la version finale P06.
+
 P04. Les suites du précontrôle demandent de passer les doubles de navigateur par l’entrée par défaut du module émis. Le test vérifie les quatre mêmes cas et conserve son contrôle TypeScript strict.
 
 P04. La géométrie mobile est recomposée sur la version poussée pour le dernier lot P06. Les 44 tests et les cinq modules à 100 % sont vérifiés en préparation. Le précontrôle exact démarre pendant Pages P06.

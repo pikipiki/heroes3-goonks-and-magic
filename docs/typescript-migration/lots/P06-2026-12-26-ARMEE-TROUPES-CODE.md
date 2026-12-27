@@ -1096,3 +1096,5 @@ P04. Le candidat validé dans la branche `7131c038d` remplace le calcul de l’e
 ## Types de la preuve d’orientation de P04
 
 Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174621125) a signalé que la déclaration inférée du JavaScript émis attend `Window`. La fixture typée passe par l’argument par défaut et restaure le global après chaque mesure. Les quatre cas et la mesure du module émis sont conservés. Rejouer les types et la couverture ciblée avant le précontrôle exact.
+
+Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52175010176) passe les types et les 981 tests Node sur 1 036 déclarés. Le contrôle de commentaires repère une référence encore comptée après sa suppression. La commande du dépôt réduit la référence et sa vérification passe sur `a24e59a99`.
