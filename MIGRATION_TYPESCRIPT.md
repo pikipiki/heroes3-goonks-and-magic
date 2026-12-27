@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le [parcours Safari corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réussit sur `a24e59a99`. Les fichiers Pages correspondent avant et après le test. Le rapport montre les bâtiments, le deuxième jour et les menus en portrait et paysage. P04 qualifié peut être publié.
+
 DeepSeek. Le [comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) accepte les dix modules en Flash « high » par le circuit direct. Les deux variantes OpenCode reçoivent les réponses des modèles demandés et ne produisent aucun candidat qui atteint les contrôles. Le circuit direct est conservé.
 
 P06. Safari ouvre le salon lors du deuxième essai. La capture montre « Start adventure », mais le débogueur a consommé le délai avant la vérification. Le [pilote corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) rejoue le parcours sur les fichiers Pages exacts.
@@ -374,8 +376,8 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 27 décembre 2026. Le dernier lot P06 est sur Pages. Safari iPhone vérifie cette version. |
-| Phase en cours | P06 est publié. Safari iPhone vérifie la version exacte. P04 est en précontrôle. |
+| Mise à jour | 27 décembre 2026. P06 est sur Pages et Safari iPhone a terminé le parcours sur cette révision. |
+| Phase en cours | P06 est publié et vérifié dans Safari. P04 attend son push qualifié. |
 | Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
 | Responsable actif | Codex, avec les branches de préparation isolées. |
 | Prochaine action | Suivre Safari, le comparatif et les rejeux ciblés P04. Lancer la qualification P04 après le précontrôle exact. |
@@ -474,7 +476,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. La référence du dernier candidat contient zéro écriture applicative de HTML en texte. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte. Pages et Safari restent à valider. |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
