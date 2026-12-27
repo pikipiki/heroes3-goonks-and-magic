@@ -1,18 +1,11 @@
-import {
-  comparisonMarkup,
-  isRankList,
-  radarModel,
-} from './creature-rank-model.mjs'
+import { isRankList, radarModel, rankDetails } from './creature-rank-model.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
-import {
-  createUIElement,
-  renderMarkup,
-  useRadarChart,
-} from './ui/material-components.mjs'
+import { createUIElement, useRadarChart } from './ui/material-components.mjs'
 import {
   disposeMaterialRoot,
   readMessage,
+  showCreatureRankDetails,
   showCreatureRankPreview,
 } from './ui/mui-runtime.mjs'
 const MAXIMUM_RANK = 10
@@ -89,8 +82,7 @@ function createRankPanels(shown, integrated, radarHost) {
     panel = element
   }
   function paintDetail() {
-    const markup = comparisonMarkup(shown)
-    renderMarkup(detail, markup)
+    showCreatureRankDetails(detail, rankDetails(shown))
   }
   function paint() {
     const activePanel = required(panel, 'creature rank panel')
@@ -118,6 +110,7 @@ function createRankPanels(shown, integrated, radarHost) {
   }
   function release() {
     releaseRadar?.()
+    disposeMaterialRoot(detail, false)
     radar.remove()
   }
   return { attachView, paint, release }

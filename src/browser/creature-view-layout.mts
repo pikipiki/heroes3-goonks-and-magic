@@ -1,19 +1,21 @@
+import { creaturePurchasePrices } from './resource-prices.mjs'
 import { creatureStackCount } from './creature-stack-count.mjs'
 import {
   CREATURE_PORTRAIT_EDGE,
-  creaturePortrait,
   creaturePortraitKey,
   creaturePortraitLabel,
+  paintCreaturePortrait,
 } from './creature-portraits.mjs'
 import { getLanguage } from './locale-state.mjs'
+import { recruitChoices } from './creature-view-state.mjs'
+import { inspectionNarrative } from './creature-view-texts.mjs'
 import {
   readMessage,
   renderMaterialNodes,
   showCreatureSheetHeading,
+  showCreatureUpgrades,
   showRecruitVariants,
 } from './ui/mui-runtime.mjs'
-import { recruitChoices } from './creature-view-state.mjs'
-import { creaturePrices, inspectionNarrative } from './creature-view-texts.mjs'
 import { required } from './required-value.mjs'
 import {
   createUIElement,
@@ -23,6 +25,7 @@ import {
 } from './ui/material-components.mjs'
 
 import type { CreaturePortraitCanvas } from '../components/creature/CreaturePortrait/CreaturePortrait.types.js'
+import type { CreatureUpgradeOption } from '../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
 import type {
   CreatureUpgrade,
   CreatureViewState,
@@ -223,22 +226,67 @@ export function arrangePurchase(
   panel.replaceChildren(featured, visual, details, sidebar)
 }
 
+function upgradeOption(
+  upgrade: CreatureUpgrade,
+  count: number,
+  resourceTypes: unknown,
+  language: ReturnType<typeof getLanguage>,
+): CreatureUpgradeOption {
+  const { id: identifier, name = '', affordable, cost } = upgrade
+  const unitLabel = `${name} × ${count}`
+  const accessibleLabel = readMessage(
+    'creatureUpgrade.choose',
+    language,
+  ).replace('{name}', name)
+  const unavailable = !affordable
+  const captionKey = unavailable ? 'recruitment.shortage' : 'hillFort.upgrade'
+  const caption = readMessage(captionKey, language)
+  const portrait: CreaturePortraitCanvas = {
+    kind: 'canvas',
+    creatureId: String(Number(identifier)),
+    creatureKey: creaturePortraitKey(upgrade),
+    label: creaturePortraitLabel(upgrade),
+  }
+  const prices = creaturePurchasePrices({
+    values: cost,
+    quantity: 1,
+    resourceTypes,
+  })
+
+  return {
+    identifier,
+    unitLabel,
+    accessibleLabel,
+    caption,
+    unavailable,
+    portrait,
+    prices,
+  }
+}
+
 export function createUpgrades(
   upgrades: readonly CreatureUpgrade[],
   unit: ShownUnit,
   resourceTypes: unknown,
-) {
+): HTMLElement {
   const panel = createBox('section', 'creature-upgrades')
-  panel.setAttribute('aria-label', 'Creature upgrades')
-  const options = upgrades.map((upgrade) => {
-    const name = escapeUI(upgrade.name)
-
-    return `<article class="creature-upgrade"><div class="upgrade-creature">${creaturePortrait(upgrade)}<strong>${name} × ${unit?.count ?? 1}</strong></div><div class="upgrade-price"><span>Total cost</span>${creaturePrices(upgrade, 1, resourceTypes)}</div><button data-upgrade="${upgrade.id}" aria-label="Upgrade to ${name}" ${upgrade.affordable ? '' : 'disabled'}>${upgrade.affordable ? 'Upgrade' : 'Not enough resources'}</button></article>`
-  })
-  renderMarkup(
-    panel,
-    `<h3>Upgrade this stack</h3><div class="upgrade-options" style="--upgrade-count:${upgrades.length}">${options.join('')}</div>`,
+  const language = getLanguage()
+  panel.setAttribute(
+    'aria-label',
+    readMessage('creatureUpgrade.section', language),
   )
+  const heading = readMessage('creatureUpgrade.heading', language)
+  const totalCost = readMessage('recruitment.totalCost', language)
+  const count = unit?.count ?? 1
+  const options = upgrades.map((upgrade) =>
+    upgradeOption(upgrade, count, resourceTypes, language),
+  )
+  showCreatureUpgrades(panel, {
+    heading,
+    totalCost,
+    options,
+    paintCanvas: paintCreaturePortrait,
+  })
 
   return panel
 }

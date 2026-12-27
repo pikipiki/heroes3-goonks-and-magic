@@ -60,7 +60,7 @@ beforeEach(() => {
     canInspect: () => scene.canInspect,
     send: record('send'),
     notify: record('notify'),
-    portrait: () => '',
+    portrait: () => null,
     onUpgradeAll: record('upgrade'),
     onManage: record('manage'),
   })

@@ -809,3 +809,7 @@ Le registre reste à 377 envois et 4,908282816 USD, sans réservation en cours. 
 ## Publication Sélecteur et Fiche de créature
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) passe sur `26b1704aab3d08ea7856ff67fb82e2b22da88b78`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Rang et Accordéons sur le parent de publication Créatures
+
+Le lot des PR 187 à 191 et 198 reprend le delta exact de 9a31b0307 sur 2fd50da3878f85361013eeb05979ef1a91d42b54, poussé sur main après les 105 tâches et 930 modules à 100 % de Créatures. Le lot Rang et Accordéons avait passé 124 tests ciblés, six modules à 100 % et 32 captures identiques. Rejouer les suites GitHub avant de lancer sa qualification unique, après confirmation du déploiement Pages de ce parent. Les PR 166, 168 et 183 à 186 sont closes après la preuve Safari iPhone 52110802986.

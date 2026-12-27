@@ -2,9 +2,12 @@ import { waitFor, within } from 'storybook/test'
 import { pressSliderKey } from './browser-signal-fixtures.mjs'
 
 export function rankCells(area) {
-  return within(area)
-    .queryAllByRole('definition')
-    .map((cell) => cell.textContent)
+  const definitions = within(area).queryAllByRole('definition')
+  const values = definitions.filter(
+    (cell) => within(cell).queryByRole('progressbar') === null,
+  )
+
+  return values.map((cell) => cell.textContent)
 }
 
 async function stepTo(slider, rank, key) {

@@ -13,6 +13,7 @@
 @import url('./construction-layout.css');
 @import url('./phone-composition.css');
 @layer components {
+  .ui-accordion-host{display:contents}
 :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .ui-button{
  box-sizing:border-box;min-width:var(--ui-touch);min-height:var(--ui-touch);margin:0;padding:6px 12px;
  border-radius:var(--ui-radius-control);color:var(--ui-on-secondary);

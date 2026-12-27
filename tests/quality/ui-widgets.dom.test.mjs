@@ -19,6 +19,14 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+function paragraph(text) {
+  const content = document.createElement('p')
+
+  content.textContent = text
+
+  return content
+}
+
 it('creates accordion and action tiles with and without cells or document', async () => {
   const parent = document.createElement('div')
 
@@ -26,28 +34,34 @@ it('creates accordion and action tiles with and without cells or document', asyn
 
   const closed = createAccordion({
     parent,
-    markup: '<summary>Closed</summary><p>One</p>',
+    summaryText: 'Closed',
+    content: [paragraph('One')],
   })
 
   expect(closed.textContent).toContain('Closed')
+  expect(closed.textContent).toContain('One')
 
   const opened = createAccordion({
     parent,
     className: 'acc',
-    markup: '<summary>Open</summary><p>Two</p>',
+    summaryText: 'Open',
+    content: [paragraph('Two')],
     open: true,
   })
 
   expect(opened.textContent).toContain('Open')
+  expect(opened.textContent).toContain('Two')
 
   const { parentElement: existingHost } = opened
   const renewed = createAccordion({
     parent,
     existingHost,
-    markup: '<summary>New</summary><p>Three</p>',
+    summaryText: 'New',
+    content: [paragraph('Three')],
   })
 
   expect(renewed.textContent).toContain('New')
+  expect(renewed.textContent).toContain('Three')
   expect(existingHost.parentElement).toBe(parent)
 
   const clicked = vi.fn()

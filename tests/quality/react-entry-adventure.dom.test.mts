@@ -13,6 +13,7 @@ import {
   showHostedSavedSeatLabel,
   showScenarioPickerEmptyNotice,
   showCreatureAdviceContent,
+  showCreatureRankDetails,
   showCreatureRankPreview,
   showGameCalendarLabels,
   showMithril,
@@ -59,6 +60,20 @@ it('mounts the calendar labels through the shared runtime', () => {
 
   expect(screen.getByText('1D 2W 1M')).toBeTruthy()
   expect(screen.getByText('7d')).toBeTruthy()
+})
+
+it('mounts the rank comparison through the shared runtime', () => {
+  showCreatureRankDetails(menu, {
+    label: 'Rank attributes',
+    rows: [],
+    bonuses: {
+      label: 'Changed abilities',
+      changes: [{ label: '▲ Fearless', tone: 'success' }],
+    },
+  })
+
+  expect(screen.getByLabelText('Rank attributes')).toBeTruthy()
+  expect(screen.getByText('▲ Fearless')).toBeTruthy()
 })
 
 it('mounts the rank controls through the shared runtime', () => {

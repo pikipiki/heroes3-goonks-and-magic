@@ -5,7 +5,7 @@ function createSection(parent, summary) {
   const accordion = createAccordion({
     parent,
     className: 'hosted-game-options',
-    markup: `<summary>${summary}</summary>`,
+    summaryText: summary,
   })
   return elementIn(accordion, '[data-ui-accordion-content]')
 }
