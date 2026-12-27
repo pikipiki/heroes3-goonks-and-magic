@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Présentations et Échange est en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52054825021) sur 14fca1e66. Le lot Dialogue et Lobby est préparé sur ce candidat et les preuves natives des actions différées passent.
+
 P06. Présentations et Échange est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52052115979) sur 48891272c. Les suites locales et les preuves natives passent. Dialogue et Lobby est préparé pendant ce contrôle.
 
 P06. Le troisième contrôle Bâtiments a produit ses références Pages et Storybook. Trois tâches empêchent sa publication. Présentations et Échange est préparé sur la version réellement en ligne et doit actualiser les preuves natives affectées.
