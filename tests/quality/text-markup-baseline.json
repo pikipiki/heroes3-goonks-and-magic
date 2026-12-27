@@ -2,8 +2,6 @@
   "src/browser/dialog-session.mts": 6,
   "src/browser/exchange-view.mts": 1,
   "src/browser/hero-equipment-view.mts": 1,
-  "src/browser/hosted-mode-buttons.mts": 2,
-  "src/browser/online-lobby-panel.mts": 3,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 1,
   "web/ui/render.mjs": 1

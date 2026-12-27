@@ -1,6 +1,12 @@
-import type { HostTranslate } from './hosted-match-answer.mjs'
 import { elementIn } from './hosted-match-form.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showHostedLibraryEmpty,
+  showHostedLibraryStructure,
+} from './ui/mui-runtime.mjs'
+
+import type { HostTranslate } from './hosted-match-answer.mjs'
 
 function createModeButton(label: string | Text) {
   const button = createUIElement('button')
@@ -43,10 +49,8 @@ export function createModes(translate: HostTranslate, canCreate: boolean) {
 export function createLibrary(translate: HostTranslate, title: string) {
   const library = document.createElement('section')
   library.className = 'hosted-game-library'
-  renderMarkup(library, '<h3></h3><div class="hosted-game-list"></div>')
+  showHostedLibraryStructure(library, title)
   const heading = elementIn(library, 'h3')
-  heading.tabIndex = -1
-  heading.textContent = title
   const emptySlot = document.createElement('div')
   emptySlot.className = 'hosted-status-slot'
 
@@ -56,6 +60,7 @@ export function createLibrary(translate: HostTranslate, title: string) {
     gameList: elementIn(library, '.hosted-game-list'),
     showEmpty(empty: boolean) {
       if (!empty) {
+        disposeMaterialRoot(emptySlot, false)
         emptySlot.remove()
 
         return
@@ -64,11 +69,11 @@ export function createLibrary(translate: HostTranslate, title: string) {
       if (emptySlot.parentNode) return
 
       library.append(emptySlot)
-      renderMarkup(emptySlot, '<p data-library-empty></p>')
-      elementIn(emptySlot, 'p').textContent = translate(
+      const notice = translate(
         'No games saved on this device.',
         'Aucune partie mémorisée sur cet appareil.',
       )
+      showHostedLibraryEmpty(emptySlot, notice)
     },
   }
 }

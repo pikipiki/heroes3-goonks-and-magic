@@ -1,50 +1,25 @@
 export { sendOnlineRoomAction } from './engine/engine-texts.mjs'
-import { escapeUI } from './ui/primitives.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 
-export type RoomTranslate = (english: string, french: string) => string
+export type {
+  RoomEntryState,
+  RoomTranslate,
+} from './online-room-entry.types.mjs'
 
-interface OnlineRoom {
-  readonly id: string
-  readonly host: string
-  readonly name?: string
-  readonly size: number
-  readonly limit: number
-}
+import type { OnlineInviteCandidateView } from '../components/online/OnlineInviteCandidates/OnlineInviteCandidates.types.js'
+import type { OnlineRoomActionView } from '../components/online/OnlineRoomEntry/OnlineRoomEntry.types.js'
+import type {
+  EntryPresentation,
+  InviteState,
+  OnlinePlayer,
+  OnlineRoom,
+  RoomEntry,
+  RoomTranslate,
+} from './online-room-entry.types.mjs'
 
-interface OnlinePlayer {
-  readonly id: string
-  readonly name?: string
-  readonly invited?: boolean
-}
-
-interface InviteState {
-  readonly onlineInviteCandidates?: readonly OnlinePlayer[]
-  readonly onlinePlayers?: readonly (string | undefined)[]
-}
-
-export interface RoomEntryState extends InviteState {
-  readonly onlineInvites?: readonly OnlineRoom[]
-  readonly onlineRooms?: readonly OnlineRoom[]
-  readonly onlineCreating?: boolean
-  readonly onlinePreview?: OnlineRoom | null
-  readonly onlineJoinError?: string
-}
-
-interface RoomEntry {
-  readonly state: RoomEntryState
-  readonly translate: RoomTranslate
-  readonly sending?: unknown
-  readonly limit?: number
-  readonly privateRoom?: boolean
-  readonly loadGame?: boolean
-}
-
-interface RoomButton {
-  readonly primary?: boolean | undefined
-  readonly disabled?: boolean | undefined
-  readonly pressed?: boolean | undefined
-  readonly id?: string | undefined
-}
+const MINIMUM_SEATS = 2
+const SEAT_CHOICES = 7
 
 export function onlineRoomTitle(view: string, translate: RoomTranslate) {
   const titles: Readonly<Record<string, string>> = {
@@ -74,36 +49,34 @@ export function onlineUnconfirmedMessage(
       )
 }
 
-export function onlineRoomButton(
-  label: string | number | undefined,
-  action: string,
-  { primary = false, disabled = false, pressed, id: roomId }: RoomButton = {},
-) {
-  return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
+function candidateInvitation(
+  player: OnlinePlayer,
+  pending: boolean,
+): OnlineInviteCandidateView {
+  const language = getLanguage()
+  const name = player.name ?? ''
+  const progress = pending
+    ? readMessage('onlineRoom.inviteSending', language)
+    : ''
+  const status = player.invited
+    ? readMessage('onlineRoom.invited', language)
+    : progress
+  const label = status ? `${player.name} · ${status}` : name
+  const disabled = Boolean(player.invited) || pending
+  const identifier = player.id
+
+  if (!identifier) {
+    return { name, label, disabled }
+  }
+
+  return { name, label, disabled, identifier }
 }
 
-function roomList(
-  rooms: readonly OnlineRoom[],
-  invited: boolean,
-  translate: RoomTranslate,
-) {
-  return rooms
-    .map((room) =>
-      onlineRoomButton(
-        `${invited ? translate('Invitation from ', 'Invitation de ') : ''}${room.host} · ${room.name || translate('New game', 'Nouvelle partie')} · ${room.size}/${room.limit}`,
-        'preview',
-        { id: room.id, primary: invited },
-      ),
-    )
-    .join('')
-}
-
-export function onlineInviteMarkup(
+export function onlineInviteCandidates(
   state: InviteState,
   query: string,
   requested: ReadonlyMap<string | undefined, number>,
-  translate: RoomTranslate,
-) {
+): readonly OnlineInviteCandidateView[] {
   const search = query.trim().toLocaleLowerCase()
   const candidates = (state.onlineInviteCandidates || []).filter(
     (player) =>
@@ -114,90 +87,151 @@ export function onlineInviteMarkup(
   )
   const currentTime = Date.now()
 
-  return {
-    hasMatches: candidates.length > 0,
-    content: candidates
-      .map((player) => {
-        const pending = (requested.get(player.id) || 0) > currentTime
-        const progress = pending ? translate('Sending…', 'Envoi…') : ''
-        const status = player.invited
-          ? translate('Invited', 'Invité')
-          : progress
+  return candidates.map((player) => {
+    const pending = (requested.get(player.id) || 0) > currentTime
 
-        return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(
-          status ? `${player.name} · ${status}` : player.name,
-          'send-invite',
-          { id: player.id, disabled: player.invited || pending },
-        )}</div>`
-      })
-      .join(''),
-  }
+    return candidateInvitation(player, pending)
+  })
 }
 
-function browserMarkup({ state, translate }: RoomEntry) {
-  const invitations = roomList(state.onlineInvites || [], true, translate)
-  const rooms = roomList(state.onlineRooms || [], false, translate)
+function roomAction(room: OnlineRoom, invited: boolean): OnlineRoomActionView {
+  const language = getLanguage()
+  const invitation = readMessage('onlineRoom.invitationFrom', language)
+  const prefix = invited ? `${invitation} ` : ''
+  const defaultName = readMessage('onlineRoom.newGame', language)
+  const name = room.name || defaultName
+  const label = `${prefix}${room.host} · ${name} · ${room.size}/${room.limit}`
 
-  return {
-    body: `<section><h3>${translate('Invitations', 'Invitations')}</h3><div class="online-list">${invitations || `<p>${translate('Invitations from your friends will appear here.', 'Les invitations de tes amis apparaîtront ici.')}</p>`}</div></section>
-        <section><h3>${translate('Public rooms', 'Salons publics')}</h3><div class="online-list">${rooms || `<p>${translate('No public rooms available.', 'Aucun salon public disponible.')}</p>`}</div></section>`,
-    footer: onlineRoomButton(
-      translate('Create game', 'Créer une partie'),
-      'create',
-      { primary: true },
-    ),
-  }
+  return { label, action: 'preview', identifier: room.id, primary: invited }
 }
 
-function creationMarkup(entry: RoomEntry) {
-  const { state, translate, sending, limit, privateRoom, loadGame } = entry
-  const busy = state.onlineCreating || Boolean(sending)
-  const seats = Array.from({ length: 7 }, (_unused, index) => {
-    const count = index + 2
+function browserEntry({ state }: RoomEntry): EntryPresentation {
+  const language = getLanguage()
+  const invitations = (state.onlineInvites ?? []).map((room) =>
+    roomAction(room, true),
+  )
+  const rooms = (state.onlineRooms ?? []).map((room) => roomAction(room, false))
+  const invitationsHeading = readMessage('onlineRoom.invitations', language)
+  const roomsHeading = readMessage('onlineRoom.publicRooms', language)
+  const noInvitations = readMessage('onlineRoom.noInvitations', language)
+  const noRooms = readMessage('onlineRoom.noPublicRooms', language)
+  const createLabel = readMessage('onlineRoom.createGame', language)
+  const sections = [
+    {
+      heading: invitationsHeading,
+      layout: 'online-list',
+      actions: invitations,
+      emptyLabel: noInvitations,
+    },
+    {
+      heading: roomsHeading,
+      layout: 'online-list',
+      actions: rooms,
+      emptyLabel: noRooms,
+    },
+  ]
+  const body = { sections, preview: null }
+  const footer = { label: createLabel, action: 'create', primary: true }
 
-    return onlineRoomButton(count, 'limit', {
-      pressed: limit === count,
+  return { body, footer }
+}
+
+function creationEntry(entry: RoomEntry): EntryPresentation {
+  const { state, sending, limit, privateRoom, loadGame } = entry
+  const language = getLanguage()
+  const busy = Boolean(state.onlineCreating || sending)
+  const seats = Array.from({ length: SEAT_CHOICES }, (_unused, index) => {
+    const count = index + MINIMUM_SEATS
+    const label = String(count)
+    const pressed = limit === count
+
+    return {
+      label,
+      action: 'limit',
+      pressed,
       disabled: busy,
-      id: String(count),
-    })
-  }).join('')
-
-  return {
-    body: `<section><h3>${translate('Players, including you', 'Joueurs, toi compris')}</h3><div class="online-player-count">${seats}</div></section>
-        <section><h3>${translate('Room access', 'Accès au salon')}</h3><div class="online-pair">${onlineRoomButton(translate('Private', 'Privé'), 'private', { pressed: privateRoom, disabled: busy })}${onlineRoomButton(translate('Public', 'Public'), 'public', { pressed: !privateRoom, disabled: busy })}</div></section>
-        <section><h3>${translate('Game mode', 'Mode de jeu')}</h3><div class="online-pair">${onlineRoomButton(translate('New game', 'Nouvelle partie'), 'new', { pressed: !loadGame, disabled: busy })}${onlineRoomButton(translate('Load game', 'Charger une partie'), 'load', { pressed: loadGame, disabled: busy })}</div></section>`,
-    footer: onlineRoomButton(
-      busy
-        ? translate('Creating room…', 'Création du salon…')
-        : translate('Create room', 'Créer le salon'),
-      'confirm-room',
-      { primary: true, disabled: busy },
-    ),
+      identifier: label,
+    }
+  })
+  const privacy = [
+    {
+      label: readMessage('onlineRoom.private', language),
+      action: 'private',
+      pressed: privateRoom,
+      disabled: busy,
+    },
+    {
+      label: readMessage('onlineRoom.public', language),
+      action: 'public',
+      pressed: !privateRoom,
+      disabled: busy,
+    },
+  ]
+  const modes = [
+    {
+      label: readMessage('onlineRoom.newGame', language),
+      action: 'new',
+      pressed: !loadGame,
+      disabled: busy,
+    },
+    {
+      label: readMessage('onlineRoom.loadGame', language),
+      action: 'load',
+      pressed: loadGame,
+      disabled: busy,
+    },
+  ]
+  const seatsHeading = readMessage('onlineRoom.playerCount', language)
+  const privacyHeading = readMessage('onlineRoom.roomAccess', language)
+  const modeHeading = readMessage('onlineRoom.gameMode', language)
+  const sections = [
+    { heading: seatsHeading, layout: 'online-player-count', actions: seats },
+    { heading: privacyHeading, layout: 'online-pair', actions: privacy },
+    { heading: modeHeading, layout: 'online-pair', actions: modes },
+  ]
+  const footerKey = busy ? 'onlineRoom.creatingRoom' : 'onlineRoom.createRoom'
+  const label = readMessage(footerKey, language)
+  const body = { sections, preview: null }
+  const footer = {
+    label,
+    action: 'confirm-room',
+    primary: true,
+    disabled: busy,
   }
+
+  return { body, footer }
 }
 
-function previewMarkup({ state, translate, sending }: RoomEntry) {
+function previewEntry({ state, sending }: RoomEntry): EntryPresentation {
   const room = state.onlinePreview
+  const language = getLanguage()
+  const heading = room?.name || room?.host || ''
+  const summary = room ? `${room.host} · ${room.size}/${room.limit}` : ''
+  const readyLabel = readMessage('onlineRoom.readyToJoin', language)
+  const status = state.onlineJoinError || readyLabel
+  const busy = Boolean(sending)
+  const unavailable = Boolean(state.onlineJoinError) || !room
+  const disabled = busy || unavailable
+  const footerKey = busy ? 'onlineRoom.joining' : 'onlineRoom.joinRoom'
+  const label = readMessage(footerKey, language)
+  const preview = { heading, summary, status }
+  const body = { sections: [], preview }
+  const footer = { label, action: 'join', primary: true, disabled }
 
-  return {
-    body: `<section><h3>${escapeUI(room?.name || room?.host || '')}</h3><p>${escapeUI(room ? `${room.host} · ${room.size}/${room.limit}` : '')}</p><p role="status">${escapeUI(state.onlineJoinError || translate('Ready to join.', 'Tu peux rejoindre le salon.'))}</p></section>`,
-    footer: onlineRoomButton(
-      sending
-        ? translate('Joining…', 'Connexion…')
-        : translate('Join room', 'Rejoindre'),
-      'join',
-      {
-        primary: true,
-        disabled: Boolean(sending) || Boolean(state.onlineJoinError) || !room,
-      },
-    ),
-  }
+  return { body, footer }
 }
 
-export function onlineRoomEntryMarkup(view: string, entry: RoomEntry) {
-  if (view === 'browser') return browserMarkup(entry)
+export function onlineRoomEntry(
+  view: string,
+  entry: RoomEntry,
+): EntryPresentation {
+  if (view === 'browser') {
+    return browserEntry(entry)
+  }
 
-  if (view === 'create') return creationMarkup(entry)
+  if (view === 'create') {
+    return creationEntry(entry)
+  }
 
-  return previewMarkup(entry)
+  return previewEntry(entry)
 }

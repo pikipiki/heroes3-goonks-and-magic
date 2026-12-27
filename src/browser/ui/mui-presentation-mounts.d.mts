@@ -1,8 +1,13 @@
+import type { OnlineLobbyNoticeProps } from '../../components/online/OnlineLobbyNotice/OnlineLobbyNotice.types.js'
 import type {
   CommanderSummaryFact,
   CommanderSummaryName,
 } from '../../pages/CommanderSummary/mountCommanderSummary.types.js'
 import type { TroopEquipmentOfferCopyProps } from '../../components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.types.js'
+import type {
+  OnlineRoomActionView,
+  OnlineRoomEntryProps,
+} from '../../components/online/OnlineRoomEntry/OnlineRoomEntry.types.js'
 import type { CreatureExperienceProps } from '../../components/creature/CreatureExperience/CreatureExperience.types.js'
 import type { CreatureInspectionDescriptionProps } from '../../components/creature/CreatureInspectionDescription/CreatureInspectionDescription.types.js'
 import type { CreatureStatsProps } from '../../components/creature/CreatureStats/CreatureStats.types.js'
@@ -112,6 +117,41 @@ export declare function showOnlineScenarioRows(
   preview: PreviewScenario,
 ): void
 
+export declare function showOnlineInviteCandidates(
+  host: Element,
+  props: import('../../components/online/OnlineInviteCandidates/OnlineInviteCandidates.types.js').OnlineInviteCandidatesProps,
+): void
+
+export declare function showOnlineInviteSearch(
+  host: Element,
+  label: string,
+): void
+
+export declare function showOnlineScenarioSearch(
+  host: Element,
+  label: string,
+): void
+
+export declare function showOnlineMatchBody(
+  host: Element,
+  roster: import('../../components/online/OnlineMatchRoster/OnlineMatchRoster.types.js').OnlineMatchRosterProps,
+): void
+
+export declare function showOnlineMatchFooter(
+  host: Element,
+  footer: import('../../components/online/OnlineMatchFooter/OnlineMatchFooter.types.js').OnlineMatchFooterProps,
+): void
+
+export declare function showOnlineRoomEntry(
+  host: Element,
+  props: OnlineRoomEntryProps,
+): void
+
+export declare function showOnlineRoomAction(
+  host: Element,
+  props: OnlineRoomActionView,
+): void
+
 export declare function showCreatureExperience(
   host: Element,
   props: CreatureExperienceProps,
@@ -183,4 +223,29 @@ export declare function showCommanderSummaryFacts(
 export declare function showCommanderSummaryName(
   host: Element,
   summary: CommanderSummaryName,
+): void
+
+export declare function showExchangeToolbar(
+  host: Element,
+  props: import('../../components/exchange/ExchangeToolbar/ExchangeToolbar.types.js').ExchangeToolbarProps,
+): void
+
+export declare function showHeroSheetVitals(
+  host: Element,
+  props: import('../../components/hero/HeroSheetVitals/HeroSheetVitals.types.js').HeroSheetVitalsProps,
+): void
+
+export declare function showOnlineLobbyNotice(
+  host: Element,
+  props: OnlineLobbyNoticeProps,
+): void
+
+export declare function showHostedLibraryEmpty(
+  host: Element,
+  notice: string,
+): void
+
+export declare function showHostedLibraryStructure(
+  host: Element,
+  title: string,
 ): void

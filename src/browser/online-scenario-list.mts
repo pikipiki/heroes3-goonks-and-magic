@@ -15,7 +15,9 @@ import { showScenarioPreview } from './scenario-preview.mjs'
 import { isVisibleScenario, scenarioTitle } from './scenario-title.mjs'
 import {
   disposeMaterialRoot,
+  readMessage,
   showOnlineScenarioRows,
+  showOnlineScenarioSearch,
 } from './ui/mui-runtime.mjs'
 
 import type { OnlineScenarioRowView } from '../components/online/OnlineScenarioRow/OnlineScenarioRow.types.js'
@@ -106,11 +108,8 @@ export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
     },
     render(body: HTMLElement) {
       if (!body.querySelector('[data-online-scenario-search]')) {
-        view.write(
-          body,
-          `<label>${translate('Search maps', 'Chercher une carte')}<input type="search" data-online-scenario-search></label>
-          <div class="online-list" data-online-scenarios></div>`,
-        )
+        const label = readMessage('onlineRoom.searchMaps', getLanguage())
+        view.paint(body, label, showOnlineScenarioSearch)
         filters = mountScenarioFilters<ScenarioRow>(body)
       }
 
@@ -123,7 +122,7 @@ export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
       updateRows(list, scenarios)
       view.updateNotice(
         body,
-        'data-online-scenario-loading role="status"',
+        'scenarios',
         mapsLoading
           ? translate('Loading scenarios…', 'Chargement des scénarios…')
           : '',

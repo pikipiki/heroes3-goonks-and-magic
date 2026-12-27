@@ -5,30 +5,43 @@ import {
   splitLimit,
 } from './exchange-data.mjs'
 import { sideMarkup, translate } from './exchange-slot-markup.mjs'
-import type { DrawnExchange } from './exchange-slot-markup.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
 
-function titleText(screen: DrawnExchange) {
+import type { ExchangeToolbarProps } from '../components/exchange/ExchangeToolbar/ExchangeToolbar.types.js'
+import type { DrawnExchange } from './exchange-slot-markup.mjs'
+
+function titleText(screen: DrawnExchange): string {
+  const language = screen.french ? 'fr' : 'en'
   const { garrison, joining, troopsOnly } = screen.session
-  if (joining) return translate(screen, 'Faire de la place', 'Make room')
+  if (joining) {
+    return readMessage('exchange.makeRoom', language)
+  }
 
-  if (!troopsOnly)
-    return translate(screen, 'Échange entre héros', 'Hero exchange')
+  if (!troopsOnly) {
+    return readMessage('exchange.heroExchange', language)
+  }
 
-  return garrison
-    ? translate(screen, 'Laisser des gardes', 'Leave guards')
-    : translate(screen, 'Répartir les troupes', 'Arrange army')
+  const titleKey = garrison ? 'exchange.leaveGuards' : 'exchange.arrangeArmy'
+
+  return readMessage(titleKey, language)
 }
 
-function closeMarkup(screen: DrawnExchange, locked: string) {
-  const { confirmFinish, troopsOnly } = screen.session
-  if (confirmFinish) return ''
+export function exchangeToolbarView(
+  screen: DrawnExchange,
+): ExchangeToolbarProps {
+  const { confirmFinish, troopsOnly, pending } = screen.session
+  const title = titleText(screen)
+  if (confirmFinish) {
+    return { title }
+  }
 
-  const label = troopsOnly
-    ? translate(screen, 'Terminer la répartition', 'Finish arranging army')
-    : translate(screen, 'Fermer l’échange', 'Close exchange')
+  const language = screen.french ? 'fr' : 'en'
+  const labelKey = troopsOnly ? 'exchange.finishArrangement' : 'exchange.close'
+  const label = readMessage(labelKey, language)
+  const close = { label, disabled: Boolean(pending) }
 
-  return `<button type="button" data-exchange-close data-exchange-focus="close" aria-label="${label}" ${locked}>×</button>`
+  return { title, close }
 }
 
 function tabsMarkup(screen: DrawnExchange, locked: string) {
@@ -155,10 +168,7 @@ export function exchangeMarkup(screen: DrawnExchange): string {
     sideMarkup(screen, hero, side),
   )
 
-  return `<header class="exchange-toolbar">
-   <h2>${titleText(screen)}</h2>
-   ${closeMarkup(screen, locked)}
-  </header>
+  return `<header class="exchange-toolbar"></header>
   ${tabsMarkup(screen, locked)}
   ${help}
   <div class="exchange-inventories">${sides.join('')}</div>

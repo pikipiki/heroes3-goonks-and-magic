@@ -847,3 +847,9 @@ P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les prése
 La composition garde les exports et contrôles du parent. Les tests de montage de la fiche de créature vérifient le passage de la description à l’expérience et retour au recrutement. Les écrans visés par le précontrôle sont la construction, l’équipement de troupe, le recrutement et la fiche des créatures. Le contrôle moteur rejoue la construction et le recrutement Adibou. La preuve du contrôle local est liée au fichier exact.
 
 La matrice courte passe sur l’accueil des services, la construction et l’équipement de troupe. Chromium trouvait 62 pixels différents sur le libellé anglais de l’onglet de construction à 320 pixels. Le libellé et l’espace avant le compteur sont rendus dans le même nœud texte, comme sur le parent. Les huit captures de cet écran passent à la relance. Les seuils restent ceux du projet.
+
+## Préparation des salons et de l’échange
+
+P06. Préparation du groupe critique 176, 177 et 210 à 213. Les salons, les invitations, les parties enregistrées et l’échange passent 518 essais et 25 modules à 100 %. Les 32 comparaisons mobiles passent et les neuf stories ciblées passent dans Chromium et WebKit. Recomposer après la publication des présentations et du garde du disque.
+
+Le groupe inclut les deux dépendances de présentation du lobby. Les exportations des entrées publiques restent accessibles par le point d’entrée habituel. Le précontrôle sélectionne les parcours du salon entre navigateurs et de l’échange dans le vrai moteur. La qualification Linux de la composition sur le parent public reste nécessaire.

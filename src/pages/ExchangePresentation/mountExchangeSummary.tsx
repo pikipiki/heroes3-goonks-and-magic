@@ -1,7 +1,9 @@
+import { ExchangeToolbar } from '../../components/exchange/ExchangeToolbar/ExchangeToolbar'
 import { ExchangeRouteLine } from '../../components/hero/ExchangeRouteLine/ExchangeRouteLine'
 import { ExchangeSummaryStatus } from '../../components/hero/ExchangeSummaryStatus/ExchangeSummaryStatus'
 import { renderScreen } from '../../ui/runtime.mjs'
 
+import type { ExchangeToolbarProps } from '../../components/exchange/ExchangeToolbar/ExchangeToolbar.types'
 import type { ExchangeSummaryView } from '../../browser/exchange-summary-view.types.mjs'
 
 export function showExchangeSummary(
@@ -18,4 +20,11 @@ export function showExchangeSummary(
       statusLabel={statusLabel}
     />,
   )
+}
+
+export function showExchangeToolbar(
+  host: Element,
+  props: ExchangeToolbarProps,
+): void {
+  renderScreen(host, <ExchangeToolbar {...props} />)
 }

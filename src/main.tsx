@@ -315,7 +315,8 @@ export * from './pages/HostedPresentations/mountHostedPresentations'
 
 export * from './pages/loading-presentation.mjs'
 
-export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
+export * from './pages/ExchangePresentation/mountExchangeSummary'
+export { showHeroSheetVitals } from './pages/HeroSheet/mountHeroSheetVitals'
 
 export {
   showBattleLastSpellLabel,
@@ -327,7 +328,6 @@ export { showCommanderDockArt } from './pages/CommanderSummary/mountCommanderDoc
 export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
 
-export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
 export {
   showCreatureDetailTabs,
   showCreatureExperience,

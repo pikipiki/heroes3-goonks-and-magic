@@ -68,7 +68,10 @@ run_visual() {
 
 run_engine() {
   local label available
-  available="$(bash tests/quality/packaged-checks.sh --list 1 2 3 classic)"
+  local parts=()
+  mapfile -t parts < <(bash tests/quality/engine-journeys.sh --parts |
+    jq -r '.[] | select(startswith("hosted-") | not)')
+  available="$(bash tests/quality/packaged-checks.sh --list 1 2 3 classic "${parts[@]}")"
   while IFS= read -r label; do
     grep -Fxq -- "$label" <<< "$available" || { echo "Unknown packaged check: $label" >&2; exit 1; }
   done < <(jq -r '.engine[]' "$plan")
@@ -82,7 +85,7 @@ run_engine() {
   engine_archive
   node scripts/prepare-web.mjs
   GOONK_AUDIT_OUTPUT="$GOONK_TEST_SITE_ROOT" pnpm run build:web
-  bash tests/quality/packaged-checks.sh 1 2 3 classic
+  ISOLATION_HEADERS=1 bash tests/quality/packaged-checks.sh 1 2 3 classic "${parts[@]}"
 }
 
 case "$check" in

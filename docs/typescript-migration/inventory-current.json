@@ -6250,6 +6250,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/feedback/PromptDialog/PromptDialog.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6618,6 +6634,22 @@
   "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.tsx": {
     "control": "vitest",
     "evidence": "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7396,6 +7428,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/HostedLibraryEmpty/HostedLibraryEmpty.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedLibraryEmpty/HostedLibraryEmpty.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedLibraryEmpty/HostedLibraryEmpty.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedLibraryEmpty/HostedLibraryEmpty.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedLibraryTitle/HostedLibraryTitle.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedLibraryTitle/HostedLibraryTitle.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedLibraryTitle/HostedLibraryTitle.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedLibraryTitle/HostedLibraryTitle.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -7441,6 +7505,86 @@
   "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx": {
     "control": "vitest",
     "evidence": "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/OnlineMatchFooter/OnlineMatchFooter.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineMatchFooter/OnlineMatchFooter.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineMatchFooter/OnlineMatchFooter.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineMatchFooter/OnlineMatchFooter.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/OnlineMatchRoster/OnlineMatchRoster.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineMatchRoster/OnlineMatchRoster.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineMatchRoster/OnlineMatchRoster.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineMatchRoster/OnlineMatchRoster.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/OnlineRoomEntry/OnlineRoomEntry.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineRoomEntry/OnlineRoomEntry.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineRoomEntry/OnlineRoomEntry.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineRoomEntry/OnlineRoomEntry.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8981,6 +9125,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/HeroSheet/mountHeroSheetVitals.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/HillFortPage/HillFortPage.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -9022,6 +9172,12 @@
   "src/pages/HostedDeleteConfirmation/mountHostedDelete.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-hosted-delete.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HostedLibrary/mountHostedLibrary.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hosted-library.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9111,6 +9267,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/OnlineLobbyPresentation/mountOnlineLobbyNotice.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-online-lobby-notice.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/OnlineLoginPage/OnlineLoginPage.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -9124,6 +9286,12 @@
   "src/pages/OnlineLoginPage/OnlineLoginPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/OnlineRooms/mountOnlineRooms.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-online-scenario.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12183,6 +12351,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry-hosted-castle.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
@@ -12193,7 +12366,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-hosted-library.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry-hosted-map.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-online-lobby-notice.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

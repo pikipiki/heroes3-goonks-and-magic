@@ -8,10 +8,10 @@ import {
   listedArtifacts,
   selectedTroop,
 } from './hero-sheet-data.mjs'
-import { heroSheetMarkup } from './hero-sheet-markup.mjs'
+import { heroSheetMarkup, heroVitalsView } from './hero-sheet-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
-import { showCommanderDockArt } from './ui/mui-runtime.mjs'
+import { showCommanderDockArt, showHeroSheetVitals } from './ui/mui-runtime.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
 
 import type { ArmyView } from './hero-army-view.mjs'
@@ -224,6 +224,8 @@ export function createHeroView(options: ViewOptions) {
 
     settleHenchman(session)
     renderMarkup(panel, heroSheetMarkup(session, portrait))
+    const vitals = partOf(panel, '.hero-vitals')
+    showHeroSheetVitals(vitals, heroVitalsView(heroOf(session)))
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
     if (tab === 'army') {
