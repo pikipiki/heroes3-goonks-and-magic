@@ -93,7 +93,7 @@ export function createScenarioList(session, view) {
       updateRows(list, scenarios)
       view.updateNotice(
         body,
-        'data-online-scenario-loading role="status"',
+        'scenarios',
         mapsLoading
           ? translate('Loading scenarios…', 'Chargement des scénarios…')
           : '',

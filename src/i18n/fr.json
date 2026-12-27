@@ -158,6 +158,7 @@
   "cheats.warning": "Utiliser un code marque cette partie comme trichée.",
   "commanderChoice.label": "Compétence du commandant",
   "commanderChoice.prompt": "Choisir une compétence",
+  "commanderSummary.speedText": "➟ {value}",
   "commanderTree.abilities": "Capacités",
   "commanderTree.all": "Toutes les capacités",
   "commanderTree.attack": "Attaque",

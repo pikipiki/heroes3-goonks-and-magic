@@ -341,3 +341,10 @@ export {
   showBuildingCompletion,
   showTownBuildingDock,
 } from './pages/ConstructionPresentation/mountBuildingCompletion'
+
+export {
+  showCommanderSummaryFacts,
+  showCommanderSummaryName,
+} from './pages/CommanderSummary/mountCommanderSummary'
+
+export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'

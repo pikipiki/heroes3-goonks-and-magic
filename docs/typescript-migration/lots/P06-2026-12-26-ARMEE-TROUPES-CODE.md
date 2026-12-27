@@ -635,3 +635,9 @@ Les PR 195 à 197 sont ajoutées au même groupe que les PR 192 à 194. Le dialo
 Les PR 180, 199 et 200 sont réunies sur le candidat autonome 9489a7335. Les tests de montage de la PR 180 sont repris avec le montage commun du sélecteur qui existe déjà dans cette chaîne. La mise à jour après chargement reste sous la responsabilité du montage React. Les deux composants de la fiche de créature conservent le rendu natif des commandes et du canvas.
 
 Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur, l’audit des composants et 209 tests ciblés en 60 fichiers. Cinq modules mesurent 100 % aux quatre mesures. Le catalogue a été recalculé sur cette chaîne et conserve 58 écrans, 185 variantes et 49 familles. Les captures déjà obtenues sur les PR 199 et 200 restent dans leur preuve d’origine. Rejouer la qualification complète sur le SHA de leur futur parent Pages.
+
+## Reprise autonome de Dialogue, Bibliothèque, Lobby et Équipement
+
+Les PR 173 à 178 sont reprises sur d44c3a245. Le formulaire de choix du commandant conserve sa fabrique native récente et le résumé React de la PR 173. Le jeu garde le montage commun des cartes hébergées, de la troupe et du panneau de recrutement. Les conflits d’inventaire et de référence d’écriture ont été résolus en prenant chaque réduction de la chaîne. Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur, l’audit des composants et 218 tests ciblés. Onze modules mesurent 100 % aux quatre mesures. Les quatre validations natives de l’embuscade, des bannières et du choix du commandant passent avec l’archive réelle. Les preuves sont dans /private/tmp/goonk-p06-dialogue-independent-{coverage,native}.log.
+
+Le groupe doit encore être qualifié sur sa future référence Pages. L’arrêt du moteur de cartes aléatoires de 52074911901 reste un incident de qualification à surveiller. Le correctif séparé de capture WebKit de la PR 198 reste disponible.

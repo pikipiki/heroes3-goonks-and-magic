@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Dialogue, Bibliothèque, Lobby et Équipement est repris sur le dernier candidat autonome. Les 218 tests ciblés, 11 modules couverts à 100 % et quatre validations natives passent.
+
 P06. Les PR 180, 199 et 200 sont réunies sur la chaîne autonome. Les 209 tests ciblés et l’audit des composants passent.
 
 P06. Les six PR 192 à 197 sont prêtes pour une seule qualification critique après leurs parents. Les 146 tests ciblés et les quatre validations natives passent.
