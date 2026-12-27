@@ -699,3 +699,7 @@ Le candidat cadeef8f7 contient les six PR 166, 168 et 183 à 186 sur cdf722202 p
 Château, Suppression et Actions de troupe est sur Pages cdf722202. Les PR 179, 181 et 182 sont closes. Safari iPhone local ouvre Nouvelle aventure au premier appui et le menu au premier appui dans les deux orientations. La vérification GitHub iPhone 52082495532 se poursuit séparément.
 
 Les prochains lots autonomes sont sauvegardés. La nouvelle ossature mobile a un brouillon testé localement avec 17 tests et 32 captures identiques. Les preuves natives d’embuscade et de bannières doivent être renouvelées car elles lient l’ancien fichier web/mobile.mjs. Le jeu exact de ce brouillon est empaqueté et les parcours sont rejoués dans /private/tmp/goonk-p06-mobile-shell-native-proof. Aucun changement de preuve native par simple remplacement d’empreinte.
+
+### Confirmation iPhone GitHub
+
+Le [contrôle Safari GitHub 52082495532](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52082495532) confirme cdf722202 après la preuve locale. La qualification 52083647182 reste l’unique contrôle complet du lot suivant. Le démarrage Appium borné et le retry de checkout sont préparés dans la [PR 202](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/202), vérifiés avec trois scénarios locaux. L’ossature mobile de la [PR 201](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/201) a désormais ses deux preuves natives renouvelées sur le paquet exact.

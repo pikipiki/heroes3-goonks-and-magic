@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Safari iPhone GitHub confirme la version Pages Château. Le lot Téléchargements à Recrutement poursuit sa qualification.
+
 P06. Téléchargements, Filtres, Équipement et Recrutement est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52083647182) après réussite des suites locales sur Château publié.
 
 P06. Château, Suppression et Actions de troupe est en ligne sur cdf722202 et vérifié sur Safari iPhone. Les six PR de Téléchargements à Recrutement forment le prochain lot.
