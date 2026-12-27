@@ -37,3 +37,21 @@ Huit conversions sont validées avec les mêmes tests et le même code après ef
 La dernière vague de trois corrections s’est arrêtée avant envoi dans le [contrôle 52052146370](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52052146370). GitHub avait écrit les trois réservations mais leur lecture renvoyait encore l’ancien état. Elles restent réservées dans le registre jusqu’au classement automatique au bout d’une heure. Le correctif privé b2b7307 vérifie de nouveau le registre seulement tant qu’il observe l’ancien état exact. Il n’écrit pas une autre réservation et n’envoie rien si la preuve reste absente. Ses 26 tests passent. Les limites restent à 1 000 envois et 10 USD.
 
 La deuxième sélection porte sur vingt fichiers distincts et les 216 tests témoins passent. Chaque demande part de la source originale, liste précisément les imports équivalents autorisés et reprend les diagnostics du compilateur sur les déclarations, sans demander d’ajouter des contrôles d’exécution. La preuve reste l’effacement des types, le lint et la comparaison des résultats Vitest, avec deux corrections au plus. Les demandes et résultats sont dans /private/tmp/goonk-legacy-second-trial-20. Le premier envoi de ce nouvel essai réutilise la seule place disponible après les trois réservations encore ouvertes. Reprendre par vagues lorsque le registre libère ces places.
+
+
+## Assemblage indépendant des conversions vérifiées
+
+Le premier assemblage conservait les 113 résultats des dix-sept fichiers. Le contrôle de structure sur leurs chemins TypeScript refuse six conversions qui exigeraient de changer les noms ou les formes exécutables. Elles restent en JavaScript. Le pilote applique désormais cette vérification au fichier candidat.
+
+Onze fichiers sont renommés en TypeScript strict sur la branche de préparation. Le contrôle d’inventaire passe, et les 29 tests conservent leur nom et leur résultat après remplacement des anciens fichiers. Les quatre tests du vérificateur passent aussi. Le vérificateur conserve sa comparaison d’origine et la mise en forme est appliquée des deux côtés pour isoler les différences de présentation de l’exécutable. Les seuils restent inchangés.
+
+Fichiers mis de côté dans cet assemblage
+
+- `tests/quality/hill-fort-bridge.test.mjs`
+- `tests/quality/visual-queue-optional-needs.test.mjs`
+- `tests/quality/battle-guidance.test.mjs`
+- `tests/quality/cpp-comment-scan.test.mjs`
+- `tests/quality/dom-concealment.test.mjs`
+- `tests/quality/engine-pictures.dom.test.mjs`
+
+La branche reste séparée de la migration du jeu. P06 reste prioritaire pour la publication.

@@ -120,15 +120,17 @@ function outcomes(reportPath: string, testPath: string): string[] {
   const { testResults } = testReport.parse(report)
   const filename = basename(testPath)
   const matching = testResults.filter(({ name }) => basename(name) === filename)
-  if (matching.length !== 1) {
+  const [record] = matching
+  if (!record || matching.length !== 1) {
     throw new Error(`The report must contain one entry for ${filename}.`)
   }
 
-  return matching
-    .flatMap(({ assertionResults }) =>
-      assertionResults.map(({ fullName, status }) => `${status} ${fullName}`),
-    )
-    .sort()
+  const assertions = record.assertionResults.map(
+    ({ fullName, status }) => `${status} ${fullName}`,
+  )
+  assertions.sort()
+
+  return assertions
 }
 
 function proveEqualTestOutcomes(
@@ -152,7 +154,10 @@ function approvedImports(): Map<string, string> {
   const parsed: unknown = JSON.parse(serialized)
   const approved = z.record(z.string(), z.string()).parse(parsed)
 
-  return new Map(Object.entries(approved))
+  const approvals = Object.entries(approved)
+  const replacements = new Map(approvals)
+
+  return replacements
 }
 
 const [, , originalPath, candidatePath, baselineReport, candidateReport] =
@@ -162,7 +167,8 @@ const invokedDirectly =
 
 if (invokedDirectly) {
   const pairedReports = Boolean(baselineReport) === Boolean(candidateReport)
-  if (!originalPath || !candidatePath || !pairedReports) {
+  const missingPaths = !originalPath || !candidatePath
+  if (missingPaths || !pairedReports) {
     throw new Error(
       'Usage: check-erased-module.mts ORIGINAL.mjs CANDIDATE.mts [BASELINE.json CANDIDATE.json]',
     )

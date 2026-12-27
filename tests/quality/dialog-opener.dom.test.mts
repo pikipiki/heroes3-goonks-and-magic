@@ -1,13 +1,13 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { createDialogOpener } from '../../web/dialog-opener.mjs'
+import { createDialogOpener } from '../../generated/web/dialog-opener.mjs'
 
 afterEach(() => {
   vi.restoreAllMocks()
   document.body.replaceChildren()
 })
 
-function addButton(name) {
+function addButton(name: string) {
   const button = document.createElement('button')
 
   button.textContent = name

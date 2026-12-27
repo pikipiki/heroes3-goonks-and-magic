@@ -3,7 +3,7 @@ import {
   animatedBattlePosition,
   pickVerticalUnit,
   verticalBattleGeometry,
-} from '../../web/battle-vertical.mjs'
+} from '../../generated/web/battle-vertical.mjs'
 
 it('projects the native board upright and back', () => {
   const geometry = verticalBattleGeometry(500, 812)

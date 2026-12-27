@@ -8919,7 +8919,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-performance-budget.test.mjs": {
+  "tests/quality/battle-performance-budget.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -8969,7 +8969,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-vertical-geometry.dom.test.mjs": {
+  "tests/quality/battle-vertical-geometry.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9099,7 +9099,7 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/check-browser-signals.test.mjs": {
+  "tests/quality/check-browser-signals.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9115,6 +9115,16 @@
     "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/check-erased-module.mts": {
+    "evidence": "tests/quality/check-erased-module.test.mts",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/check-erased-module.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/check-format.mjs": {
     "control": "vitest",
@@ -9351,7 +9361,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/dialog-opener.dom.test.mjs": {
+  "tests/quality/dialog-opener.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9602,7 +9612,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/git-quality-native-contract.test.mjs": {
+  "tests/quality/git-quality-native-contract.test.mts": {
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
     "owner": "quality",
     "role": "active_test"
@@ -9705,7 +9715,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-equipment-markup.test.mjs": {
+  "tests/quality/hero-equipment-markup.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -9845,7 +9855,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-movement.test.mjs": {
+  "tests/quality/hero-movement.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10694,7 +10704,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-map-starts.test.mjs": {
+  "tests/quality/native-map-starts.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11571,7 +11581,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/spell-targeting-retreat.test.mjs": {
+  "tests/quality/spell-targeting-retreat.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11885,7 +11895,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/troop-actions-node.test.mjs": {
+  "tests/quality/troop-actions-node.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12052,7 +12062,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-changes-extra.test.mjs": {
+  "tests/quality/visual-changes-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
     "role": "active_test"

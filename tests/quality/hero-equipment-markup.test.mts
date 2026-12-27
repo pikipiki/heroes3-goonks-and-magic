@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { armySlotMarkup } from '../../web/hero-equipment.mjs'
+import { armySlotMarkup } from '../../generated/web/hero-equipment.mjs'
 
 it('formats a native army slot without a browser and escapes the creature name', () => {
   const markup = armySlotMarkup(1, { name: 'R&D <Scout>', count: 7 })

@@ -12,8 +12,8 @@ const additional = [
   'tests/quality/restrict-identifier.mjs',
 ]
 
-test('Git quality ratchet on an isolated Git repository and real ESLint diagnostics', () => {
-  fixture((root) => {
+test('Git quality ratchet on an isolated Git repository and real ESLint diagnostics', (): void => {
+  fixture((root: string): void => {
     for (const path of [target, ...additional]) copy(root, path)
 
     symlinkSync(
@@ -22,14 +22,8 @@ test('Git quality ratchet on an isolated Git repository and real ESLint diagnost
       'dir',
     )
 
-    const result = cli(
-      root,
-      target,
-      [],
-      join(root, entry),
-      join(root, target),
-      additional,
-    )
+    const result: { status: number | null; stderr: string; stdout: string } =
+      cli(root, target, [], join(root, entry), join(root, target), additional)
 
     expect(result.status, result.stderr || result.stdout).toBe(0)
     expect(result.stdout).toContain('# pass 1')
