@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les contrôles Fiche et de scission Armée retrouvent la parité Pages. Les 16 comparaisons locales Chromium et WebKit sont à zéro et les cinq essais ciblés couvrent le dock à 100 %. Préparer une qualification du second sous-lot sur le parent Pages.
+
 P06. Les écarts Armée des boutons de scission et Fiche sont traités dans une projection isolée. Les neuf tests ciblés sont à 100 % et les captures finales doivent confirmer la parité avant le contrôle complet. Safari iPhone distant est aussi vert sur 7e829b4ba.
 
 P06. Relais au seuil de contexte. Armée 52030256384 présente des écarts sur la fiche et la scission, localisés aux boutons. La version Pages 7e829b4ba reste vérifiée sur iPhone local. Les projections Bâtiments, Présentations et Échange sont sauvegardées.

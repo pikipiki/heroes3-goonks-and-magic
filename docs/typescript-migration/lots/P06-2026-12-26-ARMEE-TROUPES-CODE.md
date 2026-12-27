@@ -422,3 +422,7 @@ Bâtiments 7512e6ccc, Présentations 7111e6dc2 et Échange e0bf3dd7f sont sauveg
 ## Correction ciblée des contrôles Armée
 
 Les variantes des touches de scission reprennent leurs classes Pages. Les deux captures locales de scission à 320 px passent à zéro différence dans Chromium et WebKit. Le diagnostic Safari a isolé la classe Mui-disabled qui modifiait la texture et la couleur du bouton Fiche. Le bouton reste désactivé nativement comme sur Pages. Les neuf tests ciblés passent à 100 % aux quatre mesures. Les quatre captures finales sont suivies par la commande 7766 et se comparent à /private/tmp/goonk-p06-army-control-parity-visual/reference. Le contrôle 52030256384 concerne l’état avant ces corrections. Le workflow Safari iPhone 52029220103 est vert sur la version publique 7e829b4ba.
+
+## Parité vérifiée des commandes Armée
+
+Le bouton Fiche désactivé réutilise la surface du dock natif et la propriété disabled du composant MUI. Les boutons de scission reprennent la classe MUI et les styles de la référence. Le comparateur officiel trouve 0 pixel d’écart sur les 16 captures ciblées en Chromium et WebKit, en français et anglais sur 320, 430 et 716 px. Les cinq tests du dock passent à 100 % aux quatre mesures. Le contrôle 52030256384 reste la preuve du refus du candidat précédent. Attendre son résultat terminal avant de qualifier la correction.

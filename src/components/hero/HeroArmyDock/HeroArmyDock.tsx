@@ -142,12 +142,6 @@ export function HeroArmyDock({ state, actions }: HeroArmyDockProps): ReactNode {
   }
 
   const { labels, canSplit, canInspect, split } = state
-
-  function syncDetailsDisabled(control: HTMLButtonElement | null): void {
-    if (control) {
-      control.disabled = !canInspect
-    }
-  }
   const needsMenu = state.showEquipment && state.showManage
 
   function toggleSplit(event: ChangeEvent<HTMLInputElement>): void {
@@ -177,15 +171,19 @@ export function HeroArmyDock({ state, actions }: HeroArmyDockProps): ReactNode {
           onStepSplit={actions.onStepSplit}
         />
       )}
-      <Box className="ui-action-group hero-army-dock__details">
+      <Box
+        className="ui-action-group ui-action-dock hero-army-dock__details"
+        data-ui-actions
+      >
         <Button
           type="button"
           variant="outlined"
-          className="hero-army-details-btn"
+          className="hero-army-details-btn ui-button"
           data-mui-component="Button"
+          data-ui-variant="tonal"
           data-hero-army-details
           title={labels.detailsTitle}
-          ref={syncDetailsDisabled}
+          disabled={!canInspect}
           onClick={actions.onInspect}
         >
           {labels.details}
