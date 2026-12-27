@@ -66,7 +66,26 @@ function normalizeModule(
         )
       }
 
-      return node
+      if (
+        typescript.isCallExpression(node) &&
+        node.expression.kind === typescript.SyntaxKind.ImportKeyword
+      ) {
+        const [specifier, ...options] = node.arguments
+
+        if (specifier) {
+          const path = normalizedImport(specifier, replacements)
+          const argumentsList = [path, ...options]
+
+          return context.factory.updateCallExpression(
+            node,
+            node.expression,
+            node.typeArguments,
+            argumentsList,
+          )
+        }
+      }
+
+      return typescript.visitEachChild(node, visit, context)
     }
 
     return (module) => typescript.visitEachChild(module, visit, context)

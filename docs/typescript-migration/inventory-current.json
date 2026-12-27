@@ -9423,7 +9423,7 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/dom-visibility.test.mjs": {
+  "tests/quality/dom-visibility.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10428,7 +10428,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-desktop-boundary.dom.test.mjs": {
+  "tests/quality/mobile-desktop-boundary.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

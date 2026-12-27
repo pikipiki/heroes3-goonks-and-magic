@@ -55,3 +55,9 @@ Fichiers mis de côté dans cet assemblage
 - `tests/quality/engine-pictures.dom.test.mjs`
 
 La branche reste séparée de la migration du jeu. P06 reste prioritaire pour la publication.
+
+## Deux conversions supplémentaires vérifiées
+
+Le troisième pilote valide dom-visibility et mobile-desktop-boundary. Ils conservent les mêmes onze tests après la conversion. La preuve compare le code dans une mise en forme commune après effacement des types, avec le même statut et le même nom pour chaque test. Les treize conversions groupées ici conservent quarante tests. Les vérifications TypeScript strictes, de portée, et de règles d’écriture passent.
+
+Au premier passage et après les premières corrections, les vingt entrées ont leur résultat dans /private/tmp/goonk-legacy-third-trial-20. Les reçus totalisent 0,186321624 USD à ce stade. Deux fichiers sont acceptés. Les autres exposent des types non résolus, des dépendances typées trop largement, des règles de lint historiques, des signatures d'API qui n'acceptent pas le paramètre de type proposé ou des réponses tronquées. Les fichiers qui nécessitent un changement de code restent dans leur version d'origine. Le passage aux lots de 50 attend le seuil de quinze réussites.
