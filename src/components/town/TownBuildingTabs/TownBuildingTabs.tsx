@@ -35,7 +35,7 @@ export function TownBuildingTabs({
           data-mui-component="Tab"
           label={
             <Box component="span" className="ui-tab-label">
-              {tabOption.label}{' '}
+              {tabOption.label + ' '}
               <span className="building-count">{tabOption.count}</span>
             </Box>
           }
