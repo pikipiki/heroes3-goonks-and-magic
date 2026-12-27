@@ -1,15 +1,24 @@
 import { Button, Paper } from '../../ui/components.mjs'
+import { RecruitAmountSummary } from '../../components/creature/RecruitAmountSummary/RecruitAmountSummary'
 import { RecruitVariantCaption } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption'
 import { RecruitStockSummary } from '../../components/creature/RecruitStockSummary/RecruitStockSummary'
 import { PurchaseRecruitCalendar } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar'
 import { PurchaseResourceItem } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem'
 import { renderScreen } from '../../ui/runtime.mjs'
 
+import type { RecruitAmountSummaryProps } from '../../components/creature/RecruitAmountSummary/RecruitAmountSummary.types'
 import type { PurchaseRecruitCalendarProps } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.types'
 import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types'
 import type { ReactNode } from 'react'
 import type { RecruitVariantChoice } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption.types'
 import type { RecruitStockSummaryProps } from '../../components/creature/RecruitStockSummary/RecruitStockSummary.types'
+
+export function showRecruitAmountSummary(
+  host: Element,
+  props: RecruitAmountSummaryProps,
+): void {
+  renderScreen(host, <RecruitAmountSummary {...props} />)
+}
 
 export function showRecruitEconomy(
   host: Element,

@@ -981,10 +981,10 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "edd72beaca991acd06950108078fe2e56383c528aaf7551b82fe23199325f1a5",
+      "sourceSHA256": "ca72db639ead7ee85dcaea60a23de1c605f7bc4bf47094a912799a848677b35d",
       "evidence": [
         {
-          "line": 193,
+          "line": 197,
           "excerpt": "const viewportFrame = document.createElement('div')"
         }
       ],
@@ -2956,15 +2956,15 @@
         "quantity",
         "feedback"
       ],
-      "sourceSHA256": "f424604f25fb98cfde6105f4d4f252aea89b73e3531062bd79c74e6a2fc7b79b",
+      "sourceSHA256": "5e8d7c3b7a3d895aab95f83fc7932fd8e2100a57857d87f4f7fef50200f818fb",
       "evidence": [
         {
           "line": 57,
           "excerpt": "export function recruitmentSummary("
         },
         {
-          "line": 98,
-          "excerpt": "export function recruitmentSummaryMarkup("
+          "line": 93,
+          "excerpt": "export function describeRecruitAmountSummary("
         }
       ],
       "review": "source-reviewed"

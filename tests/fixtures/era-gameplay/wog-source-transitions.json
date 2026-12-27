@@ -301,7 +301,7 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "edd72beaca991acd06950108078fe2e56383c528aaf7551b82fe23199325f1a5",
+    "current": "ca72db639ead7ee85dcaea60a23de1c605f7bc4bf47094a912799a848677b35d",
     "previous": [
       "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
       "e5d35c1f11b3288c18852a6aab3e2ba169a326048d3608f9a7d0598309543614",
@@ -363,7 +363,8 @@
       "0ebc3b29ec2e8acd53892a22ebdbefd1d4245aee128ae002c95c51f9f9bd8f60",
       "15ee2bfe454dd5a3ad0b27ca546042446f84faa41e7a20085a16d588b8a74890",
       "e03a3fd21ca7a5cc245b3250630d4581c57976fec006010a12f5d7584f06d6c7",
-      "b444d80e3ad38f6f3afb317007650fcae8c11c771a1cfd26bfcebc367ed7d3fa"
+      "b444d80e3ad38f6f3afb317007650fcae8c11c771a1cfd26bfcebc367ed7d3fa",
+      "edd72beaca991acd06950108078fe2e56383c528aaf7551b82fe23199325f1a5"
     ]
   },
   "web/progression.css": {

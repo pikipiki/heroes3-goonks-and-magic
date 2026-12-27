@@ -78,41 +78,41 @@ export function recruitmentSummary(
     ...(reason === null ? [] : [reason]),
   ].join(' · ')
 }
-const escapeHTML = (value) =>
-  String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-function priceMarkup(resource, amount, assets) {
-  const address = resourceIconURL(resource, assets)
+function describeAmountPrice(resource, amount, assets) {
+  const iconSource = resourceIconURL(resource, assets)
   const value = resource.value * amount
-  const quantity = resource.key === 'gold' ? groupedGold(value) : value
-  const name = escapeHTML(resource.name)
-  const icon = address
-    ? `<img src="${escapeHTML(address)}" alt="${name}" width="16" height="16">`
-    : `<span>${name}</span>`
-  return `<span class="creature-price" data-total-resource="${escapeHTML(resource.key)}">${icon}<span>${escapeHTML(quantity)}</span></span>`
+  const resourceKey = String(resource.key ?? '')
+  const resourceLabel = String(resource.name ?? '')
+  const quantityLabel =
+    resource.key === 'gold' ? groupedGold(value) : String(value)
+  if (iconSource) {
+    return { resourceKey, resourceLabel, quantityLabel, iconSource }
+  }
+  return { resourceKey, resourceLabel, quantityLabel }
 }
-export function recruitmentSummaryMarkup(
+export function describeRecruitAmountSummary(
   state,
   language = getLanguage(),
   assets = globalThis.window?.goonkAssetURLs || [],
 ) {
   const cost = completeCost(state.recruitUnit)
-  if (!cost)
-    return escapeHTML(recruitmentSummary(state, language, { compact: true }))
+  if (!cost) {
+    const loadingLabel = recruitmentSummary(state, language, { compact: true })
+    return { loadingLabel, prices: [] }
+  }
   const amount = Math.max(0, state.recruitAmount || 0)
-  const prices = payable(cost, state.resourceTypes, language)
-    .map((resource) => priceMarkup(resource, amount, assets))
-    .join('')
-  const free = language === 'fr' ? 'Gratuit' : 'Free'
-  const reason = recruitmentSummary({ ...state, recruitAmount: 0 }, language, {
-    compact: true,
-  })
-  const refusal = reason
-    ? `<span class="recruit-unavailable">${escapeHTML(reason)}</span>`
-    : ''
-  return `<span class="recruit-total-label">Total</span>${prices || free}${refusal}`
+  const prices = payable(cost, state.resourceTypes, language).map((resource) =>
+    describeAmountPrice(resource, amount, assets),
+  )
+  const unavailableLabel = recruitmentSummary(
+    { ...state, recruitAmount: 0 },
+    language,
+    {
+      compact: true,
+    },
+  )
+  if (unavailableLabel) {
+    return { prices, unavailableLabel }
+  }
+  return { prices }
 }

@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {recruitmentSummary, recruitmentSummaryMarkup} from '../../web/recruitment-summary.mjs';
+import {recruitmentSummary, describeRecruitAmountSummary} from '../../web/recruitment-summary.mjs';
 import {localeSession} from '../../web/locale-state.mjs';
 
 const goldOnlyCost = [0, 0, 0, 0, 0, 0, 1250];
@@ -99,14 +99,14 @@ describe('recruitmentSummary', () => {
   });
 });
 
-describe('recruitmentSummaryMarkup', () => {
+describe('describeRecruitAmountSummary', () => {
   it('escapes loading fallback and renders resource icons, text fallbacks, free costs, and reasons', () => {
     localeSession.language = 'fr';
 
-    expect(recruitmentSummaryMarkup({})).toBe('Chargement du recrutement…');
-    expect(recruitmentSummaryMarkup({recruitUnit: {cost: [0]}}, 'en')).toBe('Loading recruitment…');
+    expect(describeRecruitAmountSummary({}).loadingLabel).toBe('Chargement du recrutement…');
+    expect(describeRecruitAmountSummary({recruitUnit: {cost: [0]}}, 'en').loadingLabel).toBe('Loading recruitment…');
 
-    const withIcons = recruitmentSummaryMarkup({
+    const withIcons = describeRecruitAmountSummary({
       recruitUnit: {count: 4, cost: [2, 0, 0, 0, 1, 0, 1500, 3, 2]},
       recruitMaximum: 4,
       recruitAmount: 2,
@@ -123,33 +123,34 @@ describe('recruitmentSummaryMarkup', () => {
       ],
     }, 'en', [{path: 'sprites/aether.png', url: 'blob:aether'}]);
 
-    expect(withIcons).toContain('data-total-resource="wood"');
-    expect(withIcons).toContain('resource-wood.png');
-    expect(withIcons).toContain('data-total-resource="mithril"');
-    expect(withIcons).toContain('<span>Mithril &amp; &lt;Ore&gt;</span>');
-    expect(withIcons).toContain('src="blob:aether"');
-    expect(withIcons).toContain('3 000');
-    expect(withIcons).not.toContain('recruit-unavailable');
+    const [wood, , gold, mithril, aether] = withIcons.prices;
+    expect(wood.resourceKey).toBe('wood');
+    expect(wood.iconSource).toContain('resource-wood.png');
+    expect(mithril.resourceKey).toBe('mithril');
+    expect(mithril.resourceLabel).toBe('Mithril & <Ore>');
+    expect(aether.iconSource).toBe('blob:aether');
+    expect(gold.quantityLabel).toBe('3 000');
+    expect(withIcons.unavailableLabel).toBeUndefined();
 
     vi.stubGlobal('window', {goonkAssetURLs: []});
 
-    const freeBlocked = recruitmentSummaryMarkup({
+    const freeBlocked = describeRecruitAmountSummary({
       recruitUnit: {count: 0, cost: freeCost},
       recruitMaximum: 0,
       recruitAmount: 0,
     }, 'fr');
 
-    expect(freeBlocked).toContain('Gratuit');
-    expect(freeBlocked).toContain('Stock épuisé.');
+    expect(freeBlocked.prices).toEqual([]);
+    expect(freeBlocked.unavailableLabel).toBe('Stock épuisé.');
 
-    const freeEnglish = recruitmentSummaryMarkup({
+    const freeEnglish = describeRecruitAmountSummary({
       recruitUnit: {count: 2, cost: freeCost},
       recruitMaximum: 2,
       recruitAmount: 0,
     }, 'en', []);
 
-    expect(freeEnglish).toContain('Free');
-    expect(freeEnglish).not.toContain('recruit-unavailable');
+    expect(freeEnglish.prices).toEqual([]);
+    expect(freeEnglish.unavailableLabel).toBeUndefined();
   });
 
   it('escapes nullish descriptor fields defensively when resources metadata omits strings', async () => {
@@ -160,13 +161,13 @@ describe('recruitmentSummaryMarkup', () => {
     }));
 
     const module = await import('../../web/recruitment-summary.mjs');
-    const html = module.recruitmentSummaryMarkup({
+    const summary = module.describeRecruitAmountSummary({
       recruitUnit: {count: 2, cost: goldOnlyCost},
       recruitMaximum: 2,
       recruitAmount: 1,
     }, 'en', []);
 
-    expect(html).toContain('data-total-resource=""');
-    expect(html).toContain('<span></span><span>1</span>');
+    expect(summary.prices[0].resourceKey).toBe('');
+    expect(summary.prices[0]).toMatchObject({ resourceLabel: '', quantityLabel: '1' });
   });
 });

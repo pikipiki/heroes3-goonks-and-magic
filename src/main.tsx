@@ -311,6 +311,7 @@ export function showTownBuildingDetail(
 export {
   showPurchaseRecruitCalendar,
   showPurchaseResources,
+  showRecruitAmountSummary,
   showRecruitEconomy,
   showRecruitVariants,
 } from './pages/RecruitmentPresentation/mountRecruitmentPresentation'

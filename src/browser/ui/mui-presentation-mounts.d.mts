@@ -1,3 +1,4 @@
+import type { RecruitAmountSummaryProps } from '../../components/creature/RecruitAmountSummary/RecruitAmountSummary.types.js'
 import type { BattleInspectionView } from '../battle-inspection.types.mjs'
 import type { RecruitNarrativeProps } from '../../components/creature/RecruitNarrative/RecruitNarrative.types.js'
 import type { CreatureSheetHeadingProps } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading.types.js'
@@ -48,6 +49,11 @@ export declare function showTemporaryBootStage(
 export declare function showTemporaryBootFailure(
   host: Element,
   props: TemporaryBootFailureProps,
+): void
+
+export declare function showRecruitAmountSummary(
+  host: Element,
+  props: RecruitAmountSummaryProps,
 ): void
 
 export declare function showRecruitEconomy(
