@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Relais au seuil de contexte. Armée 52030256384 présente des écarts sur la fiche et la scission, localisés aux boutons. La version Pages 7e829b4ba reste vérifiée sur iPhone local. Les projections Bâtiments, Présentations et Échange sont sauvegardées.
+
 P06. Armée 137 à 139 et 141 est en qualification sur 52030256384. Bâtiments 7512e6ccc et Présentations 7111e6dc2 sont sauvegardés avec leurs contrôles locaux. Pages et Safari iPhone local confirment 7e829b4ba. La vague des quatre composants de dialogue passe dès le premier essai.
 
 P06. Commandant, Équipement et Chargement est publié sur 7e829b4ba. Pages vérifie les cinq fichiers publics et Safari iPhone local passe en portrait et paysage. Les PR 163 à 165 sont closes. La prochaine qualification porte sur Armée 137, 138, 139 et 141.
