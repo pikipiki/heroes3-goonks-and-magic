@@ -15,6 +15,7 @@
   "generated/web/town-building-effect-family.mjs",
   "generated/web/town-building-list-content.mjs",
   "generated/web/troop-equipment-current.mjs",
+  "generated/web/troop-equipment-shell.mjs",
   "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx",
   "src/components/battle/LossRow/LossRow.tsx",
   "src/components/battle/ResultSide/ResultSide.tsx",

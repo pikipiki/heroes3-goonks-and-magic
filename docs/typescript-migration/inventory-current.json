@@ -2944,6 +2944,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/troop-equipment-shell.mjs": {
+    "evidence": "src/browser/troop-equipment-shell.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/troop-equipment.mjs": {
     "evidence": "src/browser/troop-equipment.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5591,6 +5596,12 @@
   "src/browser/troop-equipment-page.mts": {
     "control": "emitted",
     "evidence": "tests/quality/troop-panels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/troop-equipment-shell.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/react-entry-troop-equipment-offer.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

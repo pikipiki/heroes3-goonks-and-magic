@@ -482,3 +482,10 @@ La coque garde ses nœuds natifs, le vrai progressbar MUI et les mises à jour g
 ## Filtres de carte sans rendu HTML texte
 
 La fabrique assemble les nœuds avec la même frontière MUI et les cinq sélecteurs gardent les événements du filtre. Une écriture HTML de moins. Les 19 essais ciblés et les quatre seuils de la fabrique à 100 % passent. Les seize captures du sélecteur Chromium et WebKit sont identiques dans les quatre formats et deux langues. Le groupe attend une troisième PR et le parent Pages effectif.
+
+
+## Coque native de l’équipement des troupes
+
+Le panneau d’équipement conserve ses commandes et son cycle de vie. Le montage passe par les éléments natifs fournis au rendu commun et retire une écriture HTML de texte. Les 46 tests ciblés passent et les deux modules mesurés atteignent 100 % aux quatre mesures. Les 96 captures Chromium et WebKit sont identiques dans les orientations et langues couvertes, sur une référence 6fdc56bd7 construite une seule fois. La construction de référence a évité le blocage de la première tentative de lecture des fichiers au fil des écrans.
+
+Préparer ce changement avec Téléchargements et Filtres après le prochain parent Pages. Réconcilier la preuve de transfert réel, qui reste en attente côté référence. Les tests et les seuils restent identiques.

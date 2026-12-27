@@ -772,7 +772,7 @@
   "src/browser/troop-equipment-page.mts curly": 12,
   "src/browser/troop-equipment-page.mts goonk/writtenWords": 28,
   "src/browser/troop-equipment.mts goonk/groupedTypeImports": 3,
-  "src/browser/troop-equipment.mts goonk/constantNames": 3,
+  "src/browser/troop-equipment.mts goonk/constantNames": 2,
   "src/browser/troop-equipment.mts @typescript-eslint/explicit-function-return-type": 12,
   "src/browser/troop-equipment.mts curly": 14,
   "src/browser/turn-notifications.mts goonk/constantNames": 2,
