@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les filtres différés et le recrutement sont repris après Téléchargements. Les 38 tests ciblés et les trois validations natives passent.
+
 P06. Téléchargements, Filtres et Équipement est repris sur le candidat Château. Les 19 tests ciblés et les 12 comparaisons Chromium du téléchargement interrompu et repris passent.
 
 P06. Château, Suppression et Actions de troupe passe ses contrôles ciblés indépendamment de Dialogue et Lobby, sur le parent Pages e065bd8e0.

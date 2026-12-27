@@ -1,8 +1,12 @@
 import { Button, Paper } from '../../ui/components.mjs'
 import { RecruitVariantCaption } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption'
 import { RecruitStockSummary } from '../../components/creature/RecruitStockSummary/RecruitStockSummary'
+import { PurchaseRecruitCalendar } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar'
+import { PurchaseResourceItem } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem'
 import { renderScreen } from '../../ui/runtime.mjs'
 
+import type { PurchaseRecruitCalendarProps } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.types'
+import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types'
 import type { ReactNode } from 'react'
 import type { RecruitVariantChoice } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption.types'
 import type { RecruitStockSummaryProps } from '../../components/creature/RecruitStockSummary/RecruitStockSummary.types'
@@ -22,6 +26,23 @@ export function showRecruitEconomy(
       />
     </>,
   )
+}
+
+export function showPurchaseResources(
+  host: Element,
+  resources: readonly PurchaseResourceItemProps[],
+): void {
+  const resourceItems = resources.map((resource) => (
+    <PurchaseResourceItem key={resource.resourceKey} {...resource} />
+  ))
+  renderScreen(host, <>{resourceItems}</>)
+}
+
+export function showPurchaseRecruitCalendar(
+  host: Element,
+  props: PurchaseRecruitCalendarProps,
+): void {
+  renderScreen(host, <PurchaseRecruitCalendar {...props} />)
 }
 
 function renderRecruitVariantChoice({

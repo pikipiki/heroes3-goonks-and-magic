@@ -321,6 +321,8 @@ export function showTownBuildingDock(
 }
 
 export {
+  showPurchaseRecruitCalendar,
+  showPurchaseResources,
   showRecruitEconomy,
   showRecruitVariants,
 } from './pages/RecruitmentPresentation/mountRecruitmentPresentation'
