@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les 104 tâches de Commandant, Équipement et Chargement passent. Le commit 7e829b4ba est sur main avec 868 modules à 100 %, en vérification sur Pages et Safari. Les quatre modules DeepSeek Échange et Filtres sont acceptés et leurs trois règles de correction sont enregistrées.
+
 P06. Les seules tâches en échec de 52018505420 sont relancées sur le même commit après deux téléchargements Git de référence interrompus. Les 101 autres tâches étaient réussies. Les nettoyages Campagne et Échange sont sauvegardés sur f2f0b9dd5.
 
 P06. Les PR 163 à 165 restent suivies sur 52018505420. Armée est sauvegardé sur 9ab21f16f. Bâtiments est préparé sur 6f4cdb048 et deux parcours moteur sont rejoués localement. Le brouillon 168 retire trois écritures HTML avec 108 tests et 16 comparaisons locales conformes.
