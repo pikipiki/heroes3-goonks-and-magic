@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La [qualification mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) passe 104 tâches. Le cas classique anglais signale un déplacement incomplet du héros Christian et sa preuve manque au rapprochement. Le jeu empaqueté a la même empreinte que lors du passage des deux cas classiques sur le candidat précédent. Le seul parcours classique est relancé.
+
 P06. Les quatre fragments de couverture de la qualification mobile corrigée passent sur `ea9c06bd2`. Présentations et Écrans en ligne passent chacun les suites locales de qualification, avec 981 tests Node réussis. Recomposer Présentations dès que le lot mobile est sur main.
 
 P06. Les six tâches du précontrôle mobile corrigé passent en 4 min 04 s. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) tourne sur `ea9c06bd2`. Le dernier lot P06 est sauvegardé à `8d0ede768` après 981 tests Node réussis et la vérification des contrats de mana et de compagnon.
