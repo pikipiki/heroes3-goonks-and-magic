@@ -1,10 +1,10 @@
 {
-  "baseCommit": "022fba0e081f3755971a911fc7df19aec5a21676",
+  "baseCommit": "cb1e540d8d6b6eb458c460535e7999a1c9a69beb",
   "nativeCase": "rogue-ambush",
-  "engineSha256": "5f73811e665fea879831926a310367a9d61611b85ea9e777de58a99e783acc51",
+  "engineSha256": "904f99baf5b1250b77b38be24558d63baaf21a61342a9325313fe5d9c54860f1",
   "nativeLogSource": "browser-console",
-  "reportSha256": "ec6d98c79fa8dd1fc58d06620ee2452d7c764398d19080c2af4558d6c6d4f99f",
-  "consoleSha256": "b6e8e724e2aa42239dcb6dc5d9a2308aa2782a91d38bcb774fedbb43cffd7857",
+  "reportSha256": "7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745",
+  "consoleSha256": "0f133b543df0812620b79de9d0eed97cb37b20e5b72bbe0fb9311f8e9335afcd",
   "passed": true,
   "errors": [],
   "witness": {
@@ -43,7 +43,7 @@
     },
     "web/ui/purchase-context.mjs": {
       "historicalSha256": "0a447520973f5fe062c5bbb353473b029d7b9584617a8db94d42708d07ce884e",
-      "sha256": "8848786c85c755aea204bbec8ebab6e002e2857a76ad184cf88824d75be6cab9"
+      "sha256": "b1084cc2fe3b872a4ce5bf40f931f05ffb7a86f6a8c41a9d291eff55a7b9df5c"
     }
   },
   "actionDockEvidence": {
@@ -162,5 +162,6 @@
     "sourceSha256": {
       "web/ui/screen.mjs": "471a8d0160cded9aa28e44bc14edd837d970e5668b620af8d79365f0a3489fb3"
     }
-  }
+  },
+  "testedPatchSha256": "9850aa4f9f5b563fbac640af5a19b7863610e6ccd3f77e0183f448ba5594d9ee"
 }

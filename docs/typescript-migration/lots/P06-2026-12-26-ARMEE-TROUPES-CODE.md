@@ -539,3 +539,13 @@ Les PR 183, 184 et 185 sont assemblées après b5edb0c59. Les adaptateurs import
 Le banc de transfert conserve ses assertions et son mode Safari par défaut. Son horloge de test rend le débit déterministe. Chromium confirme le téléchargement, l’interruption, la reprise, l’identité des requêtes et des reçus, et donne douze captures identiques sur quatre formats. Le paquet complet passe aussi l’installation, l’ouverture du menu et le deuxième lancement sans transfert dans Chromium, puis le chargement temporaire de Safari. Le banc qui force le stockage persistant dans Safari reste bloqué lors de l’écriture de la référence. Le test et ses seuils sont conservés.
 
 Le prochain contrôle complet doit suivre la publication du parent et la répétition de ses suites exactes.
+
+
+## Filtres, ressources, calendrier et boutons de recrutement
+
+Les PR 166, 168 et 186 sont assemblées après 31c5d0274. Les panneaux différés et le démontage mobile sont réintégrés. Les deux cas réels d’embuscade et de bannières passent sur le groupe entier, y compris les ajouts au rendu partagé des actions de troupe. Les rapports locaux suivants attestent l’assemblage.
+
+- rogue-ambush `7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745`
+- town-banners `f541272cf0e2c7d6355cd1c4c67143106207d2b14c383755769186172057bf07`
+
+Le catalogue des parcours, les traductions, les tests ciblés et les attestations doivent être rejoués après tout changement de parent. La PR 180 recoupe les changements du sélecteur. Confirmer ses deltas réellement publiés avant toute clôture.

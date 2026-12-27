@@ -2,6 +2,7 @@ import { createMaterialElement } from './mui-runtime.mjs'
 import { isReactHeroShell } from './hero-summary.mjs'
 import { decorateButton, uiText } from './primitives.mjs'
 import {
+  disposeAvailableResources,
   disposeRecruitCalendar,
   renderAvailableResources,
   renderRecruitCalendar,
@@ -136,6 +137,11 @@ function releaseBar(record: RailRecord) {
   record.resourceObserver?.disconnect()
   record.resourceObserver = null
   record.watchedResources = null
+  const { resourceHost } = record
+  if (resourceHost) {
+    disposeAvailableResources(resourceHost)
+  }
+
   record.resourceHost = null
   record.calendar = disposeRecruitCalendar(record.calendar)
 }
