@@ -26,7 +26,7 @@ import {
   isSummary,
   showsQuery,
 } from './dialog-state.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
+import { renderExistingChildren } from './ui/material-components.mjs'
 const isAnswered = (session, next) =>
   session.replyingTo !== null && showsQuery(next, session.replyingTo)
 const awaitsHenchman = (session, next) =>
@@ -102,7 +102,7 @@ function showTree(session, commanderTree, memory, actions) {
   }
 }
 function mountChoices(choices, icons, scroll) {
-  renderMarkup(choices, choices.innerHTML)
+  renderExistingChildren(choices)
   choices.scrollTop = scroll
   return [...choices.querySelectorAll('canvas')].map((canvas, index) => ({
     canvas,
@@ -137,8 +137,8 @@ function drawDialog(session, view, memory) {
     panel
       .querySelector(`[data-dialog-choice="${memory.focusedChoice}"]`)
       ?.focus({ preventScroll: true })
-  renderMarkup(header, header.innerHTML)
-  renderMarkup(actions, actions.innerHTML)
+  renderExistingChildren(header)
+  renderExistingChildren(actions)
   if (choices) painter.icons = mountChoices(choices, icons, memory.choiceScroll)
   const tree = panel.querySelector('.commander-tree')
   if (tree) tree.scrollTop = memory.treeScroll

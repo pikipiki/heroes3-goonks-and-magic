@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les statistiques et la vitesse du commandant sont préparées avec trois composants DeepSeek. Les 29 tests et huit stories ciblés passent. Les huit captures de référence sont identiques. Armée 1a2e0b1f8 attend le résultat Pages.
+P06. Les choix, l’en-tête et les actions des dialogues sont remontés à partir de leur DOM natif. Six occurrences HTML texte disparaissent. Les 291 essais ciblés et les 16 comparaisons locales passent.
+
+P06. Armée 137, 138, 139 et 141 passe 104 tâches avec 874 modules à 100 %. Le commit 1a2e0b1f8 attend Pages et Safari. Le brouillon 173 pour la fiche Commandant réemploie trois composants DeepSeek.
 
 P06. Armée 657ec5fe8 est en qualification sur 52033878985. Le brouillon 172 complète le groupe Échange et contrôles. La vague Dialogue accepte ses quatre modules, dont trois au premier essai. Le registre est à 219 envois et 2,468932992 USD.
 

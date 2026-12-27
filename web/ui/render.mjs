@@ -27,6 +27,15 @@ export function renderMarkup(root, markup, options) {
   refreshMaterialRoot(root, () => materialMarkup(root, markup, options));
 }
 
+export function renderExistingChildren(root, options) {
+  function draw() {
+    const children = Array.from(root.childNodes, (node) => node.cloneNode(true));
+    renderMaterialNodes(root, children, options);
+  }
+
+  refreshMaterialRoot(root, draw);
+}
+
 export function clearRenderedNodes(root, options) {
   refreshMaterialRoot(root, () => renderMaterialNodes(root, [], options));
 }
