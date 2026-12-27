@@ -9,12 +9,14 @@ import {
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
 import { openTownMenu } from './town-menu-player-fixtures.mjs'
+import { stubCanvasContext } from './dialog-presentation-fixtures.mjs'
 
 afterAll(() => {
   restoreImageDecode()
 })
 
 beforeEach(() => {
+  stubCanvasContext()
   vi.useFakeTimers()
   ControllableImage.mode = 'complete'
   ControllableImage.instances = []

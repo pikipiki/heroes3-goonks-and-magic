@@ -77,7 +77,6 @@
   "src/browser/setup-choice-icons.mts": 5,
   "src/browser/temporary-asset-transport.mts": 5,
   "src/browser/temporary-assets.mts": 5,
-  "src/browser/town-building-detail.mts": 1,
   "src/browser/town-building-layout.mts": 14,
   "src/browser/town-building-menu.mts": 1,
   "src/browser/town-building-model.mts": 5,
