@@ -607,6 +607,7 @@
   "recruitAll.recruitedOne": "{value} recrutée",
   "recruitAll.result": "Consulte les créatures recrutées et le stock restant ci-dessus.",
   "recruitment.abilities": "Capacités spéciales",
+  "recruitment.costPerCreature": "Coût par créature",
   "recruitment.availableStock": "Stock",
   "recruitment.cost": "Coût",
   "recruitment.details": "Fiche",

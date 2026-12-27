@@ -1,13 +1,11 @@
-import {
-  adviceTriggerMarkup,
-  openCreatureAdviceDialog,
-} from './creature-advice-dialog.mjs'
+import { openCreatureAdviceDialog } from './creature-advice-dialog.mjs'
 import { adviseCreatureExchange } from './creature-exchange-advisor.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { bindPress } from './mobile-press.mjs'
 import { required } from './required-value.mjs'
 import { createUIElement } from './ui/material-components.mjs'
+import { showRecruitAdviceTrigger } from './ui/mui-runtime.mjs'
 const isPositive = (amount) => amount !== undefined && amount > 0
 function candidateCount(state, unit) {
   const { recruitAmount, recruitMaximum, advisorCandidateCount } = state
@@ -66,8 +64,10 @@ export function createAdviceAnchor(panel, container) {
     if (!shown) return
     const anchor = anchorIn(stage, present)
     const { candidate, advice } = shown
-    const attrs = 'data-creature-advice'
-    renderOnce(anchor, adviceTriggerMarkup({ unit: candidate, advice, attrs }))
+    const title = advice.headline
+    const label = `${candidate.name} : ${title}`
+    const { verdict } = advice
+    renderOnce(anchor, { label, title, verdict }, showRecruitAdviceTrigger)
     const trigger = anchor.querySelector('[data-creature-advice]')
     if (trigger && trigger.dataset['directPress'] !== 'true')
       bindPress(trigger, openDialog)

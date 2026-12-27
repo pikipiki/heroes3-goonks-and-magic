@@ -298,6 +298,9 @@ export {
 } from './pages/TownBuildingPresentation/mountTownBuildingPresentation'
 
 export {
+  showCreatureStats,
+  showRecruitAdviceTrigger,
+  showRecruitCreaturePrice,
   showPurchaseRecruitCalendar,
   showPurchaseResources,
   showRecruitAmountSummary,

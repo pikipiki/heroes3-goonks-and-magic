@@ -1,5 +1,4 @@
 import { getLanguage } from './locale-state.mjs'
-import { creaturePurchasePrices } from './resource-prices.mjs'
 import { escapeUI } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
 export const speak = (french, english) =>
@@ -87,19 +86,4 @@ export function recruitNarrative(unit) {
     abilities,
   }
   return narrative
-}
-export function creaturePrices(
-  { cost = [] },
-  quantity = 1,
-  resourceTypes = [],
-) {
-  return creaturePurchasePrices({ values: cost, quantity, resourceTypes })
-    .map(({ name, picture, amount }) => {
-      const label = escapeUI(name)
-      const icon = picture
-        ? `<img src="${escapeUI(picture)}" alt="${label}">`
-        : `<span>${label}</span>`
-      return `<span class="creature-price">${icon}<span>${amount}</span></span>`
-    })
-    .join('')
 }

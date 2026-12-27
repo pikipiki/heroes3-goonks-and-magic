@@ -6074,6 +6074,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureStats/CreatureStats.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureStats/CreatureStats.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureStats/CreatureStats.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureStats/CreatureStats.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -6106,6 +6122,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -6119,6 +6151,22 @@
   "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.tsx": {
     "control": "vitest",
     "evidence": "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },

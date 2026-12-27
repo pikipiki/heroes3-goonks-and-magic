@@ -1,20 +1,19 @@
 import { getLanguage } from './locale-state.mjs'
+import { creaturePurchasePrices } from './resource-prices.mjs'
+import { creatureStatRows } from './ui/data-display.mjs'
 import {
   readMessage,
   showCreatureSheetHeading,
+  showCreatureStats,
+  showRecruitCreaturePrice,
   showRecruitNarrative,
   showRecruitEconomy,
 } from './ui/mui-runtime.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
 import type { PreviewCanvas } from './creature-view-paint.mjs'
 import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
-import {
-  creaturePrices,
-  recruitNarrative,
-  speak,
-} from './creature-view-texts.mjs'
+import { recruitNarrative } from './creature-view-texts.mjs'
 import { required } from './required-value.mjs'
-import { creatureStatsMarkup } from './ui/material-components.mjs'
 
 const shownTitles = new WeakMap<Element, string>()
 const shownCounts = new WeakMap<Element, number>()
@@ -90,9 +89,18 @@ export function refreshPurchase(
 ): void {
   refreshPicture(canvas, unit)
   refreshTitle(panel, unit)
+  const rows = creatureStatRows(unit ?? {}).map(
+    ([statKey, name, short, value]) => ({
+      key: statKey,
+      name,
+      short,
+      value: String(value),
+    }),
+  )
   renderOnce(
     panel.querySelector('.creature-facts'),
-    creatureStatsMarkup(unit || {}),
+    { rows },
+    showCreatureStats,
   )
   refreshDescription(panel, unit)
   refreshStock(panel, unit?.count ?? 0)
@@ -106,9 +114,15 @@ export function refreshPrice(
   unit: ShownUnit,
 ): void {
   const price = panel.querySelector('.featured-price')
-  if (price)
-    renderOnce(
-      price,
-      `<span>${speak('Coût par créature', 'Cost per creature')}</span>${creaturePrices(unit || {}, 1, state.resourceTypes)}`,
-    )
+  if (!price) {
+    return
+  }
+
+  const label = readMessage('recruitment.costPerCreature', getLanguage())
+  const prices = creaturePurchasePrices({
+    values: unit?.cost ?? [],
+    quantity: 1,
+    resourceTypes: state.resourceTypes,
+  })
+  renderOnce(price, { label, prices }, showRecruitCreaturePrice)
 }

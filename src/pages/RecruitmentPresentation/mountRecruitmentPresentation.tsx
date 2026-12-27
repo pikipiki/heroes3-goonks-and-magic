@@ -1,4 +1,7 @@
 import { Button, Paper } from '../../ui/components.mjs'
+import { CreatureStats } from '../../components/creature/CreatureStats/CreatureStats'
+import { RecruitAdviceTrigger } from '../../components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger'
+import { RecruitCreaturePrice } from '../../components/creature/RecruitCreaturePrice/RecruitCreaturePrice'
 import { RecruitAmountSummary } from '../../components/creature/RecruitAmountSummary/RecruitAmountSummary'
 import { RecruitVariantCaption } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption'
 import { RecruitStockSummary } from '../../components/creature/RecruitStockSummary/RecruitStockSummary'
@@ -6,6 +9,9 @@ import { PurchaseRecruitCalendar } from '../../components/town/PurchaseRecruitCa
 import { PurchaseResourceItem } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem'
 import { renderScreen } from '../../ui/runtime.mjs'
 
+import type { CreatureStatsProps } from '../../components/creature/CreatureStats/CreatureStats.types'
+import type { RecruitAdviceTriggerProps } from '../../components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.types'
+import type { RecruitCreaturePriceProps } from '../../components/creature/RecruitCreaturePrice/RecruitCreaturePrice.types'
 import type { RecruitAmountSummaryProps } from '../../components/creature/RecruitAmountSummary/RecruitAmountSummary.types'
 import type { PurchaseRecruitCalendarProps } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.types'
 import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types'
@@ -96,4 +102,25 @@ export function showRecruitVariants(
 ): void {
   const variants = choices.map(renderRecruitVariantChoice)
   renderScreen(host, <>{variants}</>)
+}
+
+export function showCreatureStats(
+  host: Element,
+  props: CreatureStatsProps,
+): void {
+  renderScreen(host, <CreatureStats {...props} />)
+}
+
+export function showRecruitAdviceTrigger(
+  host: Element,
+  props: RecruitAdviceTriggerProps,
+): void {
+  renderScreen(host, <RecruitAdviceTrigger {...props} />)
+}
+
+export function showRecruitCreaturePrice(
+  host: Element,
+  props: RecruitCreaturePriceProps,
+): void {
+  renderScreen(host, <RecruitCreaturePrice {...props} />)
 }

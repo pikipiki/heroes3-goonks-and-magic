@@ -11,7 +11,6 @@ describe('TownBuildingTabs', () => {
       { status: 'unbuilt', label: 'Unbuilt', count: 2 },
       { status: 'built', label: 'Built', count: 5 },
     ]
-
     const { rerender } = render(
       <TownBuildingTabs
         landscape
@@ -40,6 +39,7 @@ describe('TownBuildingTabs', () => {
         items={buildingItems}
       />,
     )
+
     const horizontalTablist = screen.getByRole('tablist', {
       name: 'Building tabs',
     })

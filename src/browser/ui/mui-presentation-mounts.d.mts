@@ -1,3 +1,6 @@
+import type { CreatureStatsProps } from '../../components/creature/CreatureStats/CreatureStats.types.js'
+import type { RecruitAdviceTriggerProps } from '../../components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.types.js'
+import type { RecruitCreaturePriceProps } from '../../components/creature/RecruitCreaturePrice/RecruitCreaturePrice.types.js'
 import type {
   TownBuildingListFrameProps,
   TownBuildingSideInfo,
@@ -54,6 +57,21 @@ export declare function showTemporaryBootStage(
 export declare function showTemporaryBootFailure(
   host: Element,
   props: TemporaryBootFailureProps,
+): void
+
+export declare function showCreatureStats(
+  host: Element,
+  props: CreatureStatsProps,
+): void
+
+export declare function showRecruitAdviceTrigger(
+  host: Element,
+  props: RecruitAdviceTriggerProps,
+): void
+
+export declare function showRecruitCreaturePrice(
+  host: Element,
+  props: RecruitCreaturePriceProps,
 ): void
 
 export declare function showRecruitAmountSummary(

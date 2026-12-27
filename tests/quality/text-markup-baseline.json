@@ -1,7 +1,6 @@
 {
   "src/browser/creature-detail-tabs.mts": 1,
   "src/browser/creature-view-layout.mts": 1,
-  "src/browser/creature-view-markup.mts": 1,
   "src/browser/exchange-view.mts": 1,
   "src/browser/hero-equipment-view.mts": 1,
   "src/browser/online-lobby-panel.mts": 1,
