@@ -965,10 +965,11 @@
     ]
   },
   "web/ui/accordion.mjs": {
-    "current": "ae4d6f3a9d44b00da0514c8dd2b11a7e3955772b04bc850aa51e86bd7f98b5e5",
+    "current": "40bff0d1d907e7d08ebafe1d150168e8b9746ca737d40bdecd1524665082c3b0",
     "previous": [
       "0a4e76ad21891c721f40d17e00f63b605ccbdd74ed1cf97e6ead47fdee3c4e22",
-      "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d"
+      "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
+      "ae4d6f3a9d44b00da0514c8dd2b11a7e3955772b04bc850aa51e86bd7f98b5e5"
     ]
   },
   "work/browser-tests/wog-map-double-artifacts-cases.mjs": {
@@ -1365,14 +1366,15 @@
     ]
   },
   "web/ui/material-components.css": {
-    "current": "450c7a53061b56b462e62a04d58c5cbb2d19e8aaad31c698d7102a95af01e297",
+    "current": "4e94cb9ea46886c76553e7e21627e76d0c17fd0f221e15adee1c352767bfce74",
     "previous": [
       "ca9eca0a1f0107e276ab3a162b5d68dab0e0e8a78fad0a63a011961cff7610b0",
       "19bee4e781f81387fecd767d3eb47ae78a31ddf87f903737fb8fc595b6c95c0d",
       "b74059c671ea0e1a9b5b1acdc2033805321be79434e5fbe158554d544c93560f",
       "8882ea1470e4c82ced4ce116bf76a5b3dae2db1090705377a875ecd2015cc57b",
       "1cf6a088b96ca851774890506e68711de3a59fbb43bafdcc789fb2b9b3a154b1",
-      "bd674e00b4745d4ee97049e6a39a34d9a45dea72bd13e51d8b4eb37df83d5069"
+      "bd674e00b4745d4ee97049e6a39a34d9a45dea72bd13e51d8b4eb37df83d5069",
+      "450c7a53061b56b462e62a04d58c5cbb2d19e8aaad31c698d7102a95af01e297"
     ]
   },
   "web/ui/screen-layouts.css": {
