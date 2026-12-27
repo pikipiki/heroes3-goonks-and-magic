@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Téléchargements et Recrutement est vérifié sur Pages et Safari iPhone. Créatures est sur main à 2fd50da38 avec 930 modules à 100 % et [Pages est en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52114063445). Rang et Accordéons passe ses suites sur ce parent.
+
 P06. Sélecteur et Fiche de créature passe ses [105 tâches de qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641). Safari iPhone vérifie encore Téléchargements et Recrutement sur 038527172. La navigation mobile passe les essais ciblés et poursuit les parcours natifs.
 
 P06. Téléchargements et Recrutement est en ligne sur 038527172. Safari iPhone vérifie cette version. Sélecteur et Fiche de créature est en qualification sur 26b1704aa.

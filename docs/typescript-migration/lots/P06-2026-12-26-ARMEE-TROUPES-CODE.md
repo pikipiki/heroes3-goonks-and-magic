@@ -805,3 +805,13 @@ La [qualification 52110901641](https://github.com/pikipiki/heroes3-goonks-and-ma
 La navigation mobile retire une écriture en texte de la chaîne de préparation après la PR 213. Les 413 essais ciblés et les six mesures à 100 % passent avant le déplacement du constructeur de bouton vers la bibliothèque commune. Les 72 captures sont identiques. Le paquet local construit avec l’origine de test passe le parcours natif Chromium, dont l’acquittement du sort par le moteur. WebKit et la vérification finale du code de la bibliothèque sont suivis séparément. La branche est prepare/p06-mobile-navigation-nodes-20261227 dans le checkout indiqué par /private/tmp/goonk-p06-online-room-entry-panels.current.
 
 Le registre reste à 377 envois et 4,908282816 USD, sans réservation en cours. Les 14 anciennes conversions et 50 tests de P09 restent sauvegardés sur eb33f4ee6.
+
+## Créatures sur main et suites de Rang vérifiées
+
+[Téléchargements et Recrutement passe Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110802986) en portrait et paysage sur 038527172. Les six PR 166, 168 et 183 à 186 sont closes.
+
+Créatures est poussé sur main à 2fd50da3878f85361013eeb05979ef1a91d42b54, avec la preuve authentifiée de 930 modules à 100 % aux quatre mesures. [Pages 52114063445](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52114063445) est suivi par la commande 77221 dans /private/tmp/goonk-p06-creature-after-downloads/pages. Après son succès, lancer Safari iPhone pour cet exact SHA. Clore les PR 180, 199 et 200 après les deux preuves.
+
+La branche prepare/p06-rank-after-creatures-live-20261227 est poussée à 0aaad6324. Les suites exactes, 981 tests, 55 sauts déjà présents, les types, les règles de publication et le DOM passent sur le nouveau parent. Le témoin est /private/tmp/goonk-p06-rank-after-creatures-live/suites-sha. Pousser ce SHA sous une branche qualify quand Pages confirme le nouveau parent, puis suivre le seul contrôle complet.
+
+La PR 214 contient bb379787b, après 413 tests à 100 % sur six modules et 72 captures identiques. Le parcours du sort passe avec le vrai moteur Chromium. WebKit sur le Mac s’arrête à la sélection du scénario injecté sur la référence 4779f96c3 comme sur le candidat. Garder le parcours WebKit de GitHub. Les essais suivants commencent à préparer le retrait de l’écriture HTML de la fiche d’échange. Les deux modes d’inventaire et les actions passent au même adaptateur MUI. Le checkout isolé /private/tmp/p06-recruit-amount.qKRxSw contient cette préparation non validée. Les tests, règles et 96 captures sont en cours. Aucun envoi DeepSeek supplémentaire.
