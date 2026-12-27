@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+DeepSeek. Le [comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) accepte les dix modules en Flash « high » par le circuit direct. Les deux variantes OpenCode reçoivent les réponses des modèles demandés et ne produisent aucun candidat qui atteint les contrôles. Le circuit direct est conservé.
+
 P06. Safari ouvre le salon lors du deuxième essai. La capture montre « Start adventure », mais le débogueur a consommé le délai avant la vérification. Le [pilote corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) rejoue le parcours sur les fichiers Pages exacts.
 
 P04. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/attempts/2) réussit après le rejeu de la seule tâche classique et de son agrégation. Le candidat est prêt pour Pages après Safari P06.

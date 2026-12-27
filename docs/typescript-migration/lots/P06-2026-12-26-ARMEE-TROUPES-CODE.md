@@ -1114,3 +1114,17 @@ Le comparatif DeepSeek a un reçu réglé pour chacun des dix modules A. À 23 h
 Le [deuxième essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) charge le menu en 151 s. Le débogueur répond deux fois après plus de 120 s pendant les recherches préalables au premier appui. L'appui physique prend 14,4 s. La capture montre le bouton « Start adventure ». Le test expire sans interroger le salon après l'ouverture.
 
 Le [rejeu corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réutilise le bouton déjà détecté. Le pilote simulé valide l'ordre des actions et les deux orientations. Le rejeu GitHub commence sur le commit de diagnostic `22289cd60` et compare les cinq fichiers servis avant et après le parcours au manifeste authentifié de Pages P06. Le rapport lie la révision testée `a24e59a99` au contrôle iPhone. À sa réussite, fermer les six PR puis publier P04 déjà qualifié. La branche P05 reprend le correctif du pilote, et conserve sa qualification à venir. Le comparatif DeepSeek poursuit OpenCode.
+
+## Comparatif DeepSeek terminé le 28 décembre à 00 h 02
+
+La [comparaison authentifiée](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) porte sur les mêmes dix modules et les mêmes contrôles. Les réponses fournisseur identifient les modèles demandés pour les 30 essais.
+
+| Variante | Acceptés | Durée | Jetons entrée / sortie | Coût estimé au tarif creux | Imputation conservatrice |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Flash direct | 10 | 39 min 00 s | 35 491 / 58 097 | 0,040181850 USD | 0,080363700 USD |
+| Flash OpenCode | 0 | 1 h 00 min 30 s | 179 510 / 2 342 | 0,011942964 USD | 0,023885928 USD |
+| Pro OpenCode | 0 | 1 h 05 min 51 s | 198 195 / 6 750 | 0,068961156 USD | 0,137922312 USD |
+
+Les 52 appels ont un reçu réglé. Aucun appel n'est en attente à la clôture du comparatif. Le résultat OpenCode regroupe les candidats absents, incomplets et les délais dépassés. Aucun candidat de ces deux variantes n'a atteint les contrôles types, ESLint et tests ciblés. L'instrumentation ne permet pas de trancher entre ces causes. La route gagnante est enregistrée en `5057afb6c` sur `benchmark-selection/p06-a24e59a9`. Les dix candidats validés, 17 fichiers, sont conservés dans le dossier du rapport. Le compteur Codex n'a pas de ventilation par variante.
+
+La file P09 reprend par quatre tests stricts, identiques aux sources de la publication P06 vérifiée. Le registre conserve le plafonnement de 50 USD et 5 000 envois et la réservation avant chaque appel. Le rejeu Safari P06 et la publication conditionnelle P04 continuent en parallèle.
