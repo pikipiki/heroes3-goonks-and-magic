@@ -1038,3 +1038,7 @@ Le futur lot P04 traite l’échec réseau vu dans la qualification P06. Les sui
 ## Précontrôle préparé pour la géométrie mobile
 
 Les neuf suites ciblées passent 44 tests. Les cinq modules atteignent 298 instructions, 289 branches, 34 fonctions et 227 lignes à 100 %. Le plan préliminaire sélectionne les captures de carte, combat et fiche d’armée, les deux parcours de reprise du moteur et le cycle de vie de la coque et des libellés de combat. Les quatre fragments complets et le rapprochement restent dans le précontrôle. Reprendre ce plan sur la publication exacte du dernier lot P06.
+
+## Préparer le côté de l’encoche du viewport
+
+Le calcul reprend l’orientation physique, la valeur de secours et la position de l’encoche affichée. Les [contrôles isolés](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52163903533) passent au premier essai. Les sources émises sont prêtes et les quatre seuils du lot ciblé passent. Reprendre cette branche lors du lot concerné.

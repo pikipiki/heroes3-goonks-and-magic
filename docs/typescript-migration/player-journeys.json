@@ -417,6 +417,7 @@
       "name": "Tourner l’écran et jouer en plein écran",
       "area": "Démarrage et stockage",
       "code": [
+        "web/mobile-notch-side.mjs",
         "web/mobile-viewport.mjs",
         "web/mobile-viewport-conditions.mjs",
         "web/mobile-viewport-sizing.mjs",
