@@ -136,6 +136,7 @@
   "cheats.warning": "Using a cheat code marks this game as cheated.",
   "commanderTree.abilities": "Abilities",
   "commanderTree.all": "All abilities",
+  "commanderSummary.speedText": "➟ {value}",
   "commanderTree.attack": "Attack",
   "commanderTree.available": "Available",
   "commanderTree.chooseAbility": "Choose this ability",

@@ -516,3 +516,10 @@ Publier ensemble les PR 167, 170, 171 et 172 après la qualification de ce commi
 Le groupe ciblé de Présentations et Échange passe 671 tests. Quatorze modules sont à 100 % aux quatre mesures. Le test manquant du point d’entrée hébergé est repris séparément. Ses 15 tests et ses trois fonctions de montage passent à 100 %. La qualification doit mesurer le candidat assemblé. Bâtiments reste bloqué sur Hypnose dans Combat-2. Le prochain lot de jeu est Dialogue, Bibliothèque, Lobby et Équipement sur le dernier parent publié.
 
 Le plafond DeepSeek confirmé est de 1 000 envois et 10 USD, dépenses passées comprises. L’audit du registre compte 276 envois, 3,039553392 USD, quatre réservations classées au maximum et aucune réservation ouverte. L’alerte reste à 800 envois ou 8 USD. La branche initiale reste intacte.
+
+
+## Dialogue, Bibliothèque, Lobby et Équipement sur Présentations et Échange
+
+Les PR 173 à 178 sont préparées sur 48891272c, candidat de Présentations et Échange. 734 tests ciblés passent. Vingt modules atteignent 100 % aux quatre mesures. Le module de rendu partagé atteint aussi 100 % aux quatre mesures avec ses essais de restauration et de cycle de vie, pour un contrôle de 737 tests. Les trois attestations natives passent après isolement des trois changements de nettoyage dans web/mobile.mjs. Les imports de montage ciblent le module de rendu et conservent le fichier d’adaptation attesté.
+
+Attendre le parent réellement publié, puis refaire les suites du workflow et lancer un seul contrôle complet. Les travaux mobiles isolés restent à reprendre avec les preuves natives. Conserver les PR avec changements encore en attente. Aucun déploiement du relais multijoueur.
