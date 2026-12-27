@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Château et Scénario en ligne a passé 105 tâches et 922 modules couverts. Le commit 67ce4e2e9 attend [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52098914460) et Safari iPhone.
+
 P06. Château et Scénario en ligne est de nouveau en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837). La mesure de couverture manquante est corrigée et les suites exactes passent.
 
 P06. Point de reprise avant publication de Château et Scénario. Le contrôle unique se poursuit et les deux prochains lots sont sauvegardés.
