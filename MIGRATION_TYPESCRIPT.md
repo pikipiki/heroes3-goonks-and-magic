@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. L’ossature de démarrage mobile existe sous forme de nœuds natifs en TypeScript strict. Les 17 tests et les 32 comparaisons locales passent.
+P06. L’ossature de démarrage mobile existe sous forme de nœuds natifs en TypeScript strict. Les 17 tests et les 32 comparaisons locales passent. Le catalogue d’audit est actualisé.
 
 P06. Dialogue, Bibliothèque, Lobby et Équipement est repris sur le dernier candidat autonome. Les 218 tests ciblés, 11 modules couverts à 100 % et quatre validations natives passent.
 

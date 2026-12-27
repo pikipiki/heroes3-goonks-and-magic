@@ -981,18 +981,10 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "e03a3fd21ca7a5cc245b3250630d4581c57976fec006010a12f5d7584f06d6c7",
+      "sourceSHA256": "b444d80e3ad38f6f3afb317007650fcae8c11c771a1cfd26bfcebc367ed7d3fa",
       "evidence": [
         {
-          "line": 182,
-          "excerpt": "const root = document.createElement('section')"
-        },
-        {
-          "line": 188,
-          "excerpt": "`<header class=\"mobile-top\"><span class=\"mobile-brand\">GOONK</span><div class=\"mobile-title\">Préparation de l’aventure</div><div class=\"mobile-resources\"></div><div class=\"battle-t"
-        },
-        {
-          "line": 197,
+          "line": 191,
           "excerpt": "const viewportFrame = document.createElement('div')"
         }
       ],

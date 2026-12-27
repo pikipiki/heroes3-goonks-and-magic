@@ -647,3 +647,5 @@ Le groupe doit encore être qualifié sur sa future référence Pages. L’arrê
 Le montage initial, l’en-tête, les surfaces du moteur, le recrutement et le panneau mobile sont créés par mobile-shell.mts. Les contrôles gardent leurs sélecteurs natifs et sont rendus par la bibliothèque commune. Les libellés de démarrage sont dans les catalogues. Le premier affichage français conserve le comportement actuel avant la mise à jour par le jeu.
 
 Les projets stricts navigateur et qualité passent. Les 17 tests ciblés couvrent le nouveau module à 100 % aux quatre mesures. Les 32 captures avant et après du jeu et du recrutement sont identiques en français et anglais dans Chromium et WebKit. Une écriture HTML de web/mobile.mjs est retirée. Preuves dans /private/tmp/goonk-p06-mobile-shell-targeted.log et /private/tmp/goonk-p06-mobile-shell-parity. Le changement attend un lot critique et sa qualification.
+
+Le catalogue d’audit a été régénéré sur l’ossature mobile. Seule la preuve du module web/mobile.mjs change. Les 58 écrans, 185 variantes et 49 familles sont conservés.
