@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Armée du héros, second sous-lot prépare la qualification des PR 137, 138, 139 et 141 à partir de `9ab21f16f`. Le dernier déploiement Pages reste la référence du contrôle.
+P06. Bâtiments 160 à 162 est préparé sur le candidat Armée 689f839f9. Les 95 tests ciblés passent et le point d'entrée est à 100 % aux quatre mesures. La qualification doit reprendre la version Pages effectivement en ligne.
+
+P06. Commandant, Équipement et Chargement est publié sur 7e829b4ba. Pages vérifie les cinq fichiers publics et Safari iPhone local passe en portrait et paysage. Les PR 163 à 165 sont closes. La prochaine qualification porte sur Armée 137, 138, 139 et 141.
 
 P06. Les 104 tâches de Commandant, Équipement et Chargement passent. Le commit 7e829b4ba est sur main avec 868 modules à 100 %, en vérification sur Pages et Safari. Les quatre modules DeepSeek Échange et Filtres sont acceptés et leurs trois règles de correction sont enregistrées.
 

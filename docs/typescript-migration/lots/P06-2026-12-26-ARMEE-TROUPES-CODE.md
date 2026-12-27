@@ -393,4 +393,12 @@ La vague Échange et Filtres accepte les quatre modules. Deux passent au premier
 
 L’avis vide du filtre est sauvegardé sur [d23b246ed](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/backup/p06-scenario-filter-empty-20261227). Les 41 tests ciblés passent et trois modules sont à 100 % aux quatre mesures. La présentation du résumé et du trajet d’échange est en intégration dans le checkout indiqué par /private/tmp/goonk-p06-exchange-summary.current. L’en-tête accepté reste conservé dans les résultats contrôlés du laboratoire.
 
-La qualification Armée du héros, second sous-lot prépare les PR 137, 138, 139 et 141 depuis la projection vérifiée `9ab21f16f` et Pages `7e829b4ba947d86f67b1a5f39658203dd0bea468`. Les preuves ciblées des points précédents sont conservées. Attendre la qualification complète avant de publier.
+## Commandant, Équipement et Chargement en ligne à 1 h 15 CET
+
+Le [workflow Pages 52027424355](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52027424355) passe ses neuf jobs et confirme les cinq fichiers publics pour 7e829b4ba. Les PR 163, 164 et 165 sont closes. Safari iPhone 17 local sous iOS 27.3 passe sur cette révision vérifiée, avec un appui sur le menu dans chacune des deux orientations. Le parcours ouvre aussi la construction et passe au deuxième jour. Le [workflow Safari 52029220103](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52029220103) reste suivi par 4618. Cette version comporte 69 écritures HTML héritées dans 36 fichiers. Huit composants de présentation DeepSeek sont intégrés dans le lot.
+
+Les brouillons [169](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/169) et [170](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/170) conservent le filtre et les démontages. Le second sous-lot Armée est préparé sur 689f839f9, parent exact 7e829b4ba. Lancer son unique contrôle complet. Les quatre demandes DeepSeek de présentations restantes du dialogue sont scellées et peuvent partir pendant ce contrôle. Bâtiments conserve ses préparations et les preuves locales, dont le témoin Hypnose intermittent.
+
+## Bâtiments préparé après le candidat Armée
+
+La projection Bâtiments 160 à 162 est reprise sur 689f839f9, candidat du second sous-lot Armée. Le contrôle de portée passe après déclaration du test de montage Bâtiments. Les 95 tests ciblés de montages et bâtiments passent et couvrent src/main.tsx à 100 % aux quatre mesures. Les 224 comparaisons locales et le témoin natif déjà exécutés concernent les projections antérieures. Le prochain contrôle complet doit les rejouer sur le parent Pages alors confirmé, en particulier Hypnose et le scénario classique.

@@ -2764,8 +2764,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/town-building-detail-content.mjs": {
+    "evidence": "src/browser/town-building-detail-content.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/town-building-detail.mjs": {
     "evidence": "src/browser/town-building-detail.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-dock.mjs": {
+    "evidence": "src/browser/town-building-dock.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2776,6 +2786,11 @@
   },
   "generated/web/town-building-layout.mjs": {
     "evidence": "src/browser/town-building-layout.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-building-list-content.mjs": {
+    "evidence": "src/browser/town-building-list-content.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5358,9 +5373,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/town-building-detail-content.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-detail-content.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/town-building-detail.mts": {
     "control": "emitted",
     "evidence": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-dock.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-dock.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5373,6 +5400,12 @@
   "src/browser/town-building-layout.mts": {
     "control": "emitted",
     "evidence": "tests/quality/commander-and-town-layout.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-building-list-content.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-building-list-content.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7359,6 +7392,166 @@
   "src/components/town/TavernRumor/TavernRumor.tsx": {
     "control": "vitest",
     "evidence": "src/pages/TavernPage/TavernPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingAction/TownBuildingAction.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingAction/TownBuildingAction.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingAction/TownBuildingAction.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingAction/TownBuildingAction.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingCost/TownBuildingCost.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingCost/TownBuildingCost.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingCost/TownBuildingCost.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingCost/TownBuildingCost.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingDetail/TownBuildingDetail.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingDetail/TownBuildingDetail.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingDetail/TownBuildingDetail.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingDetail/TownBuildingDetail.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingDock/TownBuildingDock.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingDock/TownBuildingDock.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingDock/TownBuildingDock.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingDock/TownBuildingDock.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingEffect/TownBuildingEffect.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingEffect/TownBuildingEffect.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingEffect/TownBuildingEffect.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingEffect/TownBuildingEffect.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingList/TownBuildingList.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingList/TownBuildingList.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingList/TownBuildingList.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingList/TownBuildingList.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingNotice/TownBuildingNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingNotice/TownBuildingNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingNotice/TownBuildingNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingNotice/TownBuildingNotice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingTile/TownBuildingTile.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingTile/TownBuildingTile.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingTile/TownBuildingTile.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11018,6 +11211,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-town-building.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry.dom.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
@@ -11795,7 +11993,22 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/town-building-detail-content.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/town-building-dock.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/town-building-effect-family.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/town-building-list-content.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
