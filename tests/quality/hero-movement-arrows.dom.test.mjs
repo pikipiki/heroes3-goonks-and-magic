@@ -104,6 +104,24 @@ it('leaves the next arrow usable when the arrows themselves hide a hero', () => 
   expect(arrow('Previous heroes').disabled).toBe(true)
 })
 
+it('mounts a usable arrow when the native fixture omits its label', () => {
+  contentWidth = 391
+  paint()
+
+  const slot = arrow('More heroes').parentElement
+
+  contentWidth = 263
+  paint()
+  slot.removeAttribute('data-hero-scroll-label')
+  contentWidth = 391
+  paint()
+
+  const unlabeled = within(slot).getByRole('button')
+
+  expect(unlabeled.getAttribute('aria-label')).toBe('')
+  expect(unlabeled.disabled).toBe(false)
+})
+
 it('returns to the selected hero when a used arrow disappears', () => {
   contentWidth = 391
   paint()

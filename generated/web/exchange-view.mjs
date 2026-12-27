@@ -11,8 +11,10 @@ import {
 } from './exchange-data.mjs'
 import { exchangeMarkup } from './exchange-sheet-markup.mjs'
 import { translate } from './exchange-slot-markup.mjs'
+import { mountExchangeSummary } from './exchange-summary-view.mjs'
 import { required } from './required-value.mjs'
 import {
+  clearRenderedNodes,
   createPopupMenu,
   createUIElement,
   renderMarkup,
@@ -176,7 +178,7 @@ export function createExchangeView({ onButton, panel, play, screen }) {
     unmount() {
       advice.dispose()
       disposeActions()
-      if (panel.firstChild) renderMarkup(panel, '')
+      if (panel.firstChild) clearRenderedNodes(panel)
       panel.remove()
     },
     savePosition() {
@@ -197,6 +199,7 @@ export function createExchangeView({ onButton, panel, play, screen }) {
       const focused = focusedSelector(panel)
       disposeActions()
       renderMarkup(panel, exchangeMarkup(drawn))
+      mountExchangeSummary(panel, drawn)
       actionsMenu = openActions(panel, drawn, onButton)
       restorePosition(panel, position)
       const previous = focused ? panel.querySelector(focused) : null

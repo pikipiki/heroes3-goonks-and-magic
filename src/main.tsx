@@ -330,3 +330,10 @@ export {
 export * from './pages/HostedPresentations/mountHostedPresentations'
 
 export * from './pages/TemporaryBootPresentation/mountTemporaryBootPresentation'
+
+export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
+
+export {
+  showBattleLastSpellLabel,
+  showHeroRosterScrollButton,
+} from './pages/SceneControls/mountSceneControls'

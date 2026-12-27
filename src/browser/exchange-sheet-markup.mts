@@ -1,16 +1,11 @@
 import {
   canSplit,
   hasWaitingTroops,
-  heroAt,
-  isTroop,
   showsTroops,
   splitLimit,
 } from './exchange-data.mjs'
-import { instructionText } from './exchange-instruction.mjs'
-import { sideMarkup, slotName, translate } from './exchange-slot-markup.mjs'
+import { sideMarkup, translate } from './exchange-slot-markup.mjs'
 import type { DrawnExchange } from './exchange-slot-markup.mjs'
-import { plainGameText } from './game-text.mjs'
-import { escapeUI } from './ui/material-components.mjs'
 import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
 
 function titleText(screen: DrawnExchange) {
@@ -61,54 +56,6 @@ function tabsMarkup(screen: DrawnExchange, locked: string) {
       },
     ],
   })
-}
-
-function routeMarkup(screen: DrawnExchange) {
-  const { choice, session } = screen
-  const { swap, target } = choice
-  const { destination, source } = session
-  if (!target || !source || !destination) return ''
-
-  const place =
-    target.name || !showsTroops(session)
-      ? ` · ${escapeUI(target.name || slotName(screen, target))}`
-      : ''
-
-  return `<p class="exchange-route"><span>${escapeUI(heroAt(session, source.side).name)}</span> <span aria-hidden="true">${swap ? '⇄' : '→'}</span>
-      <span>${escapeUI(heroAt(session, destination.side).name)}</span>${place}</p>`
-}
-
-function statusText(screen: DrawnExchange) {
-  const { session } = screen
-  if (!session.confirmFinish) return session.message || instructionText(screen)
-
-  const introduction = translate(
-    screen,
-    'Terminer sans ces troupes : ',
-    'Finish without these units: ',
-  )
-  const waiting = heroAt(session, 0)
-    .roster.filter(isTroop)
-    .map(({ count, name }) => `${name} × ${count}`)
-
-  return escapeUI(introduction + waiting.join(', '))
-}
-
-function summaryMarkup(screen: DrawnExchange) {
-  const { item, target } = screen.choice
-  const count = showsTroops(screen.session) ? ` × ${item?.count}` : ''
-  const title = item ? `<h3>${escapeUI(item.name)}${count}</h3>` : ''
-  const description =
-    !target && item?.description
-      ? `<p class="exchange-description">${escapeUI(plainGameText(item.description))}</p>`
-      : ''
-
-  return `<div class="exchange-summary" aria-live="polite" aria-atomic="true">
-    ${title}
-    ${routeMarkup(screen)}
-    <p>${statusText(screen)}</p>
-    ${description}
-   </div>`
 }
 
 function quantityMarkup(screen: DrawnExchange) {
@@ -216,7 +163,6 @@ export function exchangeMarkup(screen: DrawnExchange): string {
   ${help}
   <div class="exchange-inventories">${sides.join('')}</div>
   <footer class="exchange-detail">
-   ${summaryMarkup(screen)}
    ${actionsMarkup(screen, locked)}
   </footer>`
 }
