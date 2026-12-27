@@ -2194,6 +2194,7 @@
       "name": "Équiper une troupe",
       "area": "Héros et armées",
       "code": [
+        "web/troop-equipment-shell.mjs",
         "web/troop-equipment.mjs",
         "web/troop-equipment-page.mjs",
         "web/troop-equipment-current.mjs"

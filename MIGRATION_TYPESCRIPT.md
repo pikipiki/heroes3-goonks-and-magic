@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Téléchargements, Filtres et Équipement est préparé sur 76846e145 et sa portée, ses types stricts et ses quinze tests de reprise passent.
+
 P06. Château, Suppression et Actions de troupe est préparé sur 4054e6af5. Le registre de portée, les tests ciblés et les trois contrôles natifs passent.
 
 P06. Dialogue, Bibliothèque, Lobby et Équipement passe 2 012 tests DOM et React avec 100 % sur les douze cibles mesurées. Le parent est e065bd8e0.

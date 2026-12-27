@@ -22,6 +22,7 @@
   "armyUpgrade.unavailable": "Aucune amélioration disponible ici.",
   "armyUpgrade.upgrading": "Amélioration en cours…",
   "armyUpgrade.wrongTown": "Ce château ne peut pas améliorer ces créatures. Rejoins un château de leur faction disposant des bâtiments d’amélioration nécessaires.",
+  "assetLoading.totalProgress": "Progression totale",
   "autosave.cycle": "cycle 10 s",
   "autosave.deferred": "Combat en cours : sauvegarde différée",
   "autosave.last": "dernière à",

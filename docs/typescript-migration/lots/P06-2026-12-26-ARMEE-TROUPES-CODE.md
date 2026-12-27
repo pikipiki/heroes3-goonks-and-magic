@@ -619,3 +619,9 @@ Rejouer les suites GitHub localement sur ce commit. Après Pages et Safari iPhon
 Les PR 179, 181 et 182 sont assemblées sur 4054e6af5. La portée recense maintenant leurs composants, histoires, tests, montages et exports. Les deux projets TypeScript stricts, les règles d’écriture, le lint et les dix-sept tests de régression de cette reprise passent. Les trois contrôles natifs passent avec l’archive de moteur sélectionnée. L’empreinte de src/ui/runtime.mjs est identique à la preuve native conservée, et les transitions antérieures restent présentes.
 
 Il faudra actualiser le parent une fois Dialogue et Lobby publié, puis rejouer les suites exactes avant la qualification. Les mesures ciblées des composants sources sont dans le relais précédent. La PR 180 attend toujours la confirmation des changements réellement livrés.
+
+## Téléchargements, Filtres et Équipement sur 76846e145
+
+Le groupe des PR 183 à 185 est préparé sur Château, Suppression et Actions de troupe. Les deux vérifications TypeScript strictes, le registre de portée, les règles d’écriture, le lint et les quinze tests de cette reprise passent. Les preuves existantes de transfert Chromium avec reprise et de chargement temporaire sous Safari sont conservées. Le parcours de stockage persistant reste vérifié par la qualification du lot sur son parent publié.
+
+Après sa publication précédente, réappliquer le groupe sur Pages, relancer les suites locales exactes et vérifier l’essai Safari iPhone avant clôture.

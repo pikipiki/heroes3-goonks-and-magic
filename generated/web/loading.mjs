@@ -1,6 +1,8 @@
 import { required } from './required-value.mjs'
-import { escapeUI, renderMarkup } from './ui/material-components.mjs'
+import { readMessage, showAssetDownloads } from './ui/mui-runtime.mjs'
+import { renderExistingChildren } from './ui/render.mjs'
 const megabyte = 1048576
+const MAXIMUM_PROGRESS = 100
 export const formatBytes = (value) =>
   value >= megabyte
     ? (value / megabyte).toFixed(1) + ' Mo'
@@ -17,14 +19,18 @@ function fileActivity(file) {
   if (file.state === 'unpack') return 'Extraction du lot'
   return `${formatBytes(file.speed)}/s`
 }
-function fileMarkup(file) {
+function describeFile(file) {
   const percent = file.size
-    ? Math.min(100, (file.loaded / file.size) * 100).toFixed(0)
-    : 100
-  const info = `${percent} % · ${formatBytes(file.loaded)} / ${formatBytes(file.size)} · ${fileActivity(file)}`
-  const path = escapeUI(file.file)
-  const name = escapeUI(file.file.split('/').at(-1))
-  return `<li><span title="${path}" aria-label="${path}">${name}</span><small>${escapeUI(info)}</small></li>`
+    ? Math.min(
+        MAXIMUM_PROGRESS,
+        (file.loaded / file.size) * MAXIMUM_PROGRESS,
+      ).toFixed(0)
+    : MAXIMUM_PROGRESS
+  const progressLabel = `${percent} % · ${formatBytes(file.loaded)} / ${formatBytes(file.size)} · ${fileActivity(file)}`
+  const fullPath = file.file
+  const lastSeparator = fullPath.lastIndexOf('/')
+  const filename = fullPath.slice(lastSeparator + 1)
+  return { filename, fullPath, progressLabel }
 }
 function currentStep({ active, phase }) {
   if (active.length) return ` · ${active.length} en cours`
@@ -39,23 +45,34 @@ function createView() {
   const view = document.createElement('section')
   view.id = 'asset-loading'
   view.setAttribute('aria-label', 'Chargement du jeu')
-  renderMarkup(
-    view,
-    '<h2></h2><p data-loading-summary></p><progress max="100" value="0" aria-label="Progression totale"></progress><p data-loading-detail></p><ul></ul>',
+  const heading = document.createElement('h2')
+  const summary = document.createElement('p')
+  summary.setAttribute('data-loading-summary', '')
+  const progressBar = document.createElement('progress')
+  progressBar.max = MAXIMUM_PROGRESS
+  progressBar.value = 0
+  progressBar.setAttribute(
+    'aria-label',
+    readMessage('assetLoading.totalProgress', 'fr'),
   )
+  const details = document.createElement('p')
+  details.setAttribute('data-loading-detail', '')
+  const list = document.createElement('ul')
+  view.append(heading, summary, progressBar, details, list)
+  renderExistingChildren(view)
   const part = (selector) =>
     required(view.querySelector(selector), `loading view ${selector}`)
   return {
     view,
     title: part('h2'),
     summary: part('[data-loading-summary]'),
-    bar: part('[role=progressbar]'),
+    progressBar: part('[role=progressbar]'),
     details: part('[data-loading-detail]'),
     list: part('ul'),
   }
 }
 export function createLoadingView(status) {
-  const { view, title, summary, bar, details, list } = createView()
+  const { view, title, summary, progressBar, details, list } = createView()
   status.replaceChildren(view)
   let latest
   let frame = 0
@@ -63,9 +80,10 @@ export function createLoadingView(status) {
     frame = 0
     title.textContent = titleOf(latest.phase)
     summary.textContent = `${latest.percent.toFixed(1)} % · ${formatBytes(latest.loaded)} / ${formatBytes(latest.totalBytes)}`
-    bar.value = latest.percent
+    progressBar.value = latest.percent
     details.textContent = detailText(latest)
-    renderMarkup(list, latest.active.map(fileMarkup).join(''))
+    const files = latest.active.map(describeFile)
+    showAssetDownloads(list, files)
   }
   return (progress) => {
     latest = progress
