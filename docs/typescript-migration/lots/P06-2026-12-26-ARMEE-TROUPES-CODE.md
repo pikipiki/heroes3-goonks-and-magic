@@ -772,10 +772,18 @@ Le [contrôle 52102731875](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 La PR 209 est sauvegardée sur 2d3234a83. Ses 50 essais, ses quatre stories et ses 64 captures identiques précèdent les 28 essais, deux stories et 48 captures identiques des actions des salons sur 4911b8ffe. La préparation compte neuf écritures dans six fichiers. Le registre confirme 371 envois et 4,832245980 USD, sans réservation en cours ni alerte. La branche du garde-fou disque c148da625 est sauvegardée avec 18 essais et deux modules à 100 % en local. Utiliser son lanceur pour les prochaines copies de contrôle jetables.
 
-## Invitations et retour au salon
+## Contrôle Téléchargements et préparation du salon
 
-La préparation après la PR 210 monte les invitations et leur champ de recherche sans chaîne HTML. Le champ conserve sa valeur et son identité quand les candidats changent. Les actions déléguées, états en attente, statut sans résultat et sortie du choix de scénario passent sur leurs contrôles existants. Les 40 tests ciblés couvrent quatre fichiers à 100 %, deux essais Storybook passent et les 48 captures des invitations et du choix de scénario sont identiques au parent 4911b8ffe.
+Les PR 192 à 197 sont closes après Pages et Safari iPhone sur 67ce4e2e9. Le seul contrôle complet est [52105804920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) sur e0ddb0224. Les suites exactes passent avec 981 tests et 55 sauts déjà présents. Le premier essai local avait révélé l’absence des trois PNG que GitHub sélectionne. Ceux du commit ont été matérialisés avec la même empreinte avant le second essai. Après la qualification, le script /private/tmp/goonk-p06-publish-downloads-after-hosted.zsh vérifie le parent direct et la preuve de couverture avant la publication. Son dossier de travail de preuve se nettoie à la fin.
 
-DeepSeek a livré la liste de candidats au premier essai. Le reçu 52105910982 est réglé à 0,008036136 USD. Le registre confirme 372 envois et 4,840282116 USD, sans réservation en attente et sans alerte.
+La réparation Créatures est sauvegardée sur 2e60e15cd. Le rendu MUI des titres de capacités et le compte de créature retrouvent la parité sur les 48 captures locales des tailles qui avaient échoué dans la CI. Les 29 tests couvrent les quatre modules à 100 %. Après Téléchargements, reprendre ce delta sur Pages et rejouer les suites exactes.
 
-La [qualification Téléchargements 52105804920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) est le seul contrôle complet actif. La correction Créatures est sauvegardée sur la branche de préparation 2e60e15cd avec 48 captures identiques et 29 tests ciblés. Après ce contrôle, reprendre Créatures sur la version Pages en service et rejouer les suites exactes.
+Les [PR 210](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/210) et [211](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/211) sont ouvertes. Les invitations 3f7a56746 atteignent 40 tests ciblés, deux essais Storybook et 48 captures identiques. Leur reçu de 0,008036136 USD porte le registre à 372 envois et 4,840282116 USD, sans réservation en cours à ce point. Les deux reçus du salon 52107049829 sont réglés et seront rapprochés dans le prochain point. L’assemblage du salon prépare le retrait du dernier rendu HTML générique du lobby. Les 43 tests de son intégration passent. La couverture, les captures et Storybook restent en validation.
+
+P09 est sauvegardé à eb33f4ee6 avec les sept règles associées aux refus du quatrième pilote. Les 14 conversions et les 50 résultats restent disponibles. Aucun nouvel envoi P09 n’a été transmis.
+
+## Salon de partie et choix de scénario sans HTML en texte
+
+La préparation après la PR 211 remplace le dernier rendu générique du salon. La liste des joueurs et le lancement utilisent des composants React TypeScript. Les contrôles de faction et de triche conservent leurs événements natifs dans le rendu MUI partagé. Les 43 tests couvrent huit modules à 100 %. Quatre essais Storybook et 72 captures comparées au parent 3f7a56746 passent. La chaîne de préparation atteint huit écritures HTML en texte dans cinq fichiers.
+
+Les deux réponses de 52107049829 sont réglées. Le contrôle strict a refusé la propriété inviteLabel passée au bouton de la liste des joueurs. Le raccordement emploie la propriété label attendue. La règle est ajoutée au modèle de demande pour les prochaines compositions. Aucune correction payante n’a été nécessaire pour ce refus.

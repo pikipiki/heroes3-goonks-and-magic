@@ -323,12 +323,7 @@ export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
 
 export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
-export {
-  showOnlineInviteCandidates,
-  showOnlineInviteSearch,
-  showOnlineRoomAction,
-  showOnlineRoomEntry,
-} from './pages/OnlineRooms/mountOnlineRooms'
+export * from './pages/OnlineRooms/mountOnlineRooms'
 export {
   showCreatureDetailTabs,
   showCreatureExperience,

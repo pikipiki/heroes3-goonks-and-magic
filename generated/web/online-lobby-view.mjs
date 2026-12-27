@@ -5,7 +5,10 @@ import {
   onlineRoomEntry,
   onlineRoomTitle,
 } from './online-room-entry.mjs'
-import { roomMarkup, startMarkup } from './online-room-markup.mjs'
+import {
+  matchPresentation,
+  renderMatchConfiguration,
+} from './online-room-markup.mjs'
 import { createScenarioList } from './online-scenario-list.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
@@ -13,6 +16,8 @@ import {
   readMessage,
   showOnlineInviteCandidates,
   showOnlineInviteSearch,
+  showOnlineMatchBody,
+  showOnlineMatchFooter,
   showOnlineRoomAction,
   showOnlineRoomEntry,
 } from './ui/mui-runtime.mjs'
@@ -23,6 +28,14 @@ function backToRoom(disabled = false) {
   const language = getLanguage()
   const label = readMessage('onlineRoom.backToRoom', language)
   return { label, action: 'room', disabled }
+}
+function showMatch(host, presentation) {
+  showOnlineMatchBody(host, presentation.roster)
+  const configuration = required(
+    host.querySelector('[data-online-match-configuration]'),
+    'online match configuration',
+  )
+  renderMatchConfiguration(configuration, presentation.configuration)
 }
 function filterPlayers({ view, session }) {
   const { body } = view.parts
@@ -61,13 +74,19 @@ function renderBody(context, name) {
     const entry = onlineRoomEntry(name, session)
     view.paint(body, entry.body, showOnlineRoomEntry)
     view.paint(footer, entry.footer, showOnlineRoomAction)
-  } else if (name === 'invite') renderInvite(context)
-  else if (name === 'scenario') {
+  } else if (name === 'invite') {
+    renderInvite(context)
+  } else if (name === 'scenario') {
     scenarios.render(body)
     view.paint(footer, backToRoom(Boolean(sending)), showOnlineRoomAction)
   } else {
-    view.write(body, roomMarkup(state))
-    view.write(footer, startMarkup(state, sending, pendingScenario))
+    const match = matchPresentation(state, sending, pendingScenario)
+    const presentation = {
+      roster: match.roster,
+      configuration: match.configuration,
+    }
+    view.paint(body, presentation, showMatch)
+    view.paint(footer, match.footer, showOnlineMatchFooter)
   }
 }
 function renderHeader({ view, session }, name) {

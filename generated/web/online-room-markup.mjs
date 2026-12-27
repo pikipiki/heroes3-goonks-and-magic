@@ -1,96 +1,174 @@
-import { translate } from './online-lobby-state.mjs'
-import { onlineRoomButton } from './online-room-entry.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { scenarioTitle } from './scenario-title.mjs'
-import { escapeUI } from './ui/material-components.mjs'
-function playersMarkup({
-  onlineHost,
-  onlinePlayers,
-  onlinePlayerCount,
-  onlineRoomLimit,
-}) {
-  const count = onlinePlayerCount || 0
-  const seats = onlineRoomLimit ? `${count}/${onlineRoomLimit}` : String(count)
-  const names = (onlinePlayers ?? []).map(
-    (name) => `<li>${escapeUI(name)}</li>`,
-  )
-  return `<section><h3>${translate('Players in the room', 'Joueurs dans le salon')} · ${seats}</h3>
-        ${names.length ? `<ul>${names.join('')}</ul>` : ''}
-        ${count < 2 ? `<p>${translate('Waiting for another player to join.', 'En attente d’un autre joueur.')}</p>` : ''}
-        ${onlineHost ? onlineRoomButton(translate('Invite players', 'Inviter des joueurs'), 'invite') : ''}</section>`
+import { renderMaterialNodes } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+function rosterView(state) {
+  const language = getLanguage()
+  const count = state.onlinePlayerCount || 0
+  const limit = state.onlineRoomLimit
+  const seats = limit ? `${count}/${limit}` : String(count)
+  const rosterLabel = readMessage('onlineRoom.roster', language)
+  const heading = `${rosterLabel} · ${seats}`
+  const names = state.onlinePlayers?.map((name) => name ?? '') ?? []
+  const waitingLabel = readMessage('onlineRoom.waitingForPlayer', language)
+  const inviteLabel = readMessage('onlineRoom.invitePlayers', language)
+  return {
+    heading,
+    names,
+    ...(count < 2 ? { waitingLabel } : {}),
+    ...(state.onlineHost ? { inviteLabel } : {}),
+  }
 }
-function factionMarkup({ onlineFactions, onlineRandomFaction, onlineFaction }) {
-  if (!onlineFactions || onlineFactions.length <= 1) return ''
-  const random = { id: -1, name: translate('Random', 'Aléatoire') }
-  const options = [...(onlineRandomFaction ? [random] : []), ...onlineFactions]
-    .map(
-      ({ id: faction, name }) =>
-        `<option value="${faction}"${faction === onlineFaction ? ' selected' : ''}>${escapeUI(name)}</option>`,
-    )
-    .join('')
-  return `<label>${translate('Your castle', 'Ton château')}<select data-online-faction>${options}</select></label>`
+function factionView(state) {
+  const { onlineFactions, onlineRandomFaction, onlineFaction } = state
+  if (!onlineFactions || onlineFactions.length <= 1) {
+    return undefined
+  }
+  const language = getLanguage()
+  const label = readMessage('onlineRoom.castle', language)
+  const randomLabel = readMessage('onlineRoom.randomFaction', language)
+  const random = { identifier: -1, label: randomLabel }
+  const offered = onlineFactions.map(({ id: identifier, name }) => {
+    const title = name ?? ''
+    return { identifier, label: title }
+  })
+  const factions = onlineRandomFaction ? [random, ...offered] : offered
+  return { label, factions, selected: onlineFaction }
 }
-function hostScenarioMarkup({
-  onlineHost,
-  onlineLoading,
-  onlineRoomLimit,
-  onlineTurnMinutes,
-  selectedMap,
-}) {
-  if (!onlineHost || onlineLoading) return ''
-  const timer = onlineTurnMinutes
-    ? `${onlineTurnMinutes} min`
-    : translate('Off', 'Désactivé')
-  const choose = onlineRoomButton(
-    translate('Choose a scenario', 'Choisir un scénario'),
-    'scenario',
-    { disabled: !onlineRoomLimit },
-  )
-  const limit = onlineRoomButton(
-    `${translate('Turn timer', 'Chrono')} · ${timer}`,
-    'timer',
-    { disabled: !selectedMap },
-  )
-  return `<div class="online-pair">${choose}${limit}</div>`
+function scenarioActions(state) {
+  if (!state.onlineHost || state.onlineLoading) {
+    return []
+  }
+  const language = getLanguage()
+  const selectLabel = readMessage('onlineRoom.chooseScenario', language)
+  const timerLabel = readMessage('onlineRoom.turnTimer', language)
+  const offLabel = readMessage('onlineRoom.timerOff', language)
+  const minutes = state.onlineTurnMinutes
+  const timer = minutes ? `${minutes} min` : offLabel
+  const timerText = `${timerLabel} · ${timer}`
+  return [
+    {
+      label: selectLabel,
+      action: 'scenario',
+      disabled: !state.onlineRoomLimit,
+    },
+    { label: timerText, action: 'timer', disabled: !state.selectedMap },
+  ]
 }
-function cheatsMarkup({ onlineHost, onlineLoading, onlineCheatsAllowed }) {
-  return `<label class="online-cheats-option"><input type="checkbox" data-online-cheats ${onlineCheatsAllowed ? 'checked' : ''} ${!onlineHost || onlineLoading ? 'disabled' : ''}>${translate('Allow cheats', 'Autoriser la triche')}</label>`
+function saveAction(state) {
+  const isHostLoading = state.onlineHost && state.onlineLoading
+  if (!isHostLoading || !state.onlineSaveAvailable) {
+    return undefined
+  }
+  const label = readMessage('onlineRoom.lastSave', getLanguage())
+  return { label, action: 'save' }
 }
-export function roomMarkup(state) {
-  const { onlineHost, onlineLoading, onlineSaveAvailable, selectedMap } = state
-  const scenario = selectedMap
-    ? `<p translate="no">${escapeUI(scenarioTitle(selectedMap))}</p>`
-    : `<p>${translate('No scenario selected.', 'Aucun scénario sélectionné.')}</p>`
-  const save =
-    onlineHost && onlineLoading && onlineSaveAvailable
-      ? onlineRoomButton(
-          translate('Last online save', 'Dernière sauvegarde en ligne'),
-          'save',
-        )
-      : ''
-  return `${playersMarkup(state)}
-        <section><h3>${translate('Scenario', 'Scénario')}</h3>${scenario}
-        ${factionMarkup(state)}
-        ${hostScenarioMarkup(state)}
-        ${cheatsMarkup(state)}
-        ${save}</section>`
+function configurationView(state) {
+  const language = getLanguage()
+  const heading = readMessage('onlineRoom.scenario', language)
+  const scenario = state.selectedMap
+    ? scenarioTitle(state.selectedMap)
+    : readMessage('onlineRoom.noScenario', language)
+  const selectedMap = Boolean(state.selectedMap)
+  const factionChoice = factionView(state)
+  const controls = scenarioActions(state)
+  const label = readMessage('onlineRoom.allowCheats', language)
+  const checked = Boolean(state.onlineCheatsAllowed)
+  const disabled = !state.onlineHost || Boolean(state.onlineLoading)
+  const cheats = { label, checked, disabled }
+  const save = saveAction(state)
+  return {
+    heading,
+    scenario,
+    selectedMap,
+    factionChoice,
+    controls,
+    cheats,
+    save,
+  }
 }
-export function startMarkup(state, sending, pendingScenario) {
-  if (!state.onlineHost)
-    return `<p>${translate('Waiting for the host to start.', 'En attente du lancement par l’hôte.')}</p>`
+function footerView(state, sending, pendingScenario) {
+  const language = getLanguage()
+  if (!state.onlineHost) {
+    const label = readMessage('onlineRoom.waitingForHost', language)
+    return { kind: 'waiting', label }
+  }
   const ready = state.onlineLoading
     ? state.onlineCanResume
     : state.onlineScenarioFits !== false
-  const canStart =
-    pendingScenario === undefined &&
-    (state.onlinePlayerCount || 0) >= 2 &&
-    Boolean(state.selectedMap) &&
-    ready
-  const idle = state.onlineLoading
-    ? translate('Resume game', 'Reprendre')
-    : translate('Start game', 'Commencer')
-  return onlineRoomButton(
-    sending ? translate('Starting…', 'Démarrage…') : idle,
-    'start',
-    { primary: true, disabled: !canStart || Boolean(sending) },
+  const canChoose = pendingScenario === undefined && Boolean(state.selectedMap)
+  const canPlay = (state.onlinePlayerCount || 0) >= 2 && ready
+  const canStart = canChoose && canPlay
+  const idleKey = state.onlineLoading ? 'onlineRoom.resume' : 'onlineRoom.start'
+  const labelKey = sending ? 'onlineRoom.starting' : idleKey
+  const label = readMessage(labelKey, language)
+  const disabled = !canStart || Boolean(sending)
+  return { kind: 'start', label, disabled }
+}
+export function matchPresentation(state, sending, pendingScenario) {
+  const roster = rosterView(state)
+  const configuration = configurationView(state)
+  const footer = footerView(state, sending, pendingScenario)
+  return { roster, configuration, footer }
+}
+function factionOption(faction, selected) {
+  const option = document.createElement('option')
+  option.value = String(faction.identifier)
+  option.textContent = faction.label
+  option.defaultSelected = faction.identifier === selected
+  return option
+}
+function factionField(choice) {
+  const label = document.createElement('label')
+  const select = document.createElement('select')
+  select.setAttribute('data-online-faction', '')
+  const options = choice.factions.map((faction) =>
+    factionOption(faction, choice.selected),
   )
+  select.append(...options)
+  label.append(choice.label, select)
+  return label
+}
+function cheatsField(choice) {
+  const label = document.createElement('label')
+  label.className = 'online-cheats-option'
+  const input = document.createElement('input')
+  input.type = 'checkbox'
+  input.setAttribute('data-online-cheats', '')
+  input.defaultChecked = choice.checked
+  input.disabled = choice.disabled
+  label.append(input, choice.label)
+  return label
+}
+function actionButton(action) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.dataset['roomAction'] = action.action
+  button.textContent = action.label
+  button.disabled = Boolean(action.disabled)
+  return button
+}
+export function renderMatchConfiguration(host, view) {
+  const heading = document.createElement('h3')
+  heading.textContent = view.heading
+  const scenario = document.createElement('p')
+  scenario.textContent = view.scenario
+  if (view.selectedMap) {
+    scenario.setAttribute('translate', 'no')
+  }
+  const nodes = [heading, scenario]
+  if (view.factionChoice) {
+    nodes.push(factionField(view.factionChoice))
+  }
+  if (view.controls.length) {
+    const pair = document.createElement('div')
+    pair.className = 'online-pair'
+    pair.append(...view.controls.map(actionButton))
+    nodes.push(pair)
+  }
+  nodes.push(cheatsField(view.cheats))
+  if (view.save) {
+    nodes.push(actionButton(view.save))
+  }
+  renderMaterialNodes(host, nodes)
 }

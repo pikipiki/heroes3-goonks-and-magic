@@ -2,7 +2,6 @@ import { translate } from './online-lobby-state.mjs'
 import { required } from './required-value.mjs'
 import {
   createUIElement,
-  renderMarkup,
   restoreMovedActions,
 } from './ui/material-components.mjs'
 import { clearRenderedNodes, renderExistingChildren } from './ui/render.mjs'
@@ -107,11 +106,6 @@ export function createLobbyPanel(root) {
   const play = root.querySelector('.mobile-play')
   const actions = createHeaderActions()
   let parts
-  function write(element, markup) {
-    if (replaceRoomContent(element, markup, parts, actions.restoreClassic)) {
-      renderMarkup(element, markup)
-    }
-  }
   function paint(element, props, display) {
     const signature = JSON.stringify(props)
     if (replaceRoomContent(element, signature, parts, actions.restoreClassic)) {
@@ -121,7 +115,6 @@ export function createLobbyPanel(root) {
   return {
     panel,
     actions,
-    write,
     paint,
     get mounted() {
       return panel.parentElement === play

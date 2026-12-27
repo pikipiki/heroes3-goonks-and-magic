@@ -44,8 +44,3 @@ export interface EntryPresentation {
   readonly body: OnlineRoomEntryProps
   readonly footer: OnlineRoomActionView
 }
-
-export interface RoomButton {
-  readonly primary?: boolean | undefined
-  readonly disabled?: boolean | undefined
-}

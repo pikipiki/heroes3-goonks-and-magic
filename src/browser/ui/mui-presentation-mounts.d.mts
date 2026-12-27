@@ -131,6 +131,21 @@ export declare function showOnlineInviteSearch(
   label: string,
 ): void
 
+export declare function showOnlineScenarioSearch(
+  host: Element,
+  label: string,
+): void
+
+export declare function showOnlineMatchBody(
+  host: Element,
+  roster: import('../../components/online/OnlineMatchRoster/OnlineMatchRoster.types.js').OnlineMatchRosterProps,
+): void
+
+export declare function showOnlineMatchFooter(
+  host: Element,
+  footer: import('../../components/online/OnlineMatchFooter/OnlineMatchFooter.types.js').OnlineMatchFooterProps,
+): void
+
 export declare function showOnlineRoomEntry(
   host: Element,
   props: OnlineRoomEntryProps,

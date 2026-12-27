@@ -2,7 +2,6 @@ import { translate } from './online-lobby-state.mjs'
 import { required } from './required-value.mjs'
 import {
   createUIElement,
-  renderMarkup,
   restoreMovedActions,
 } from './ui/material-components.mjs'
 import { clearRenderedNodes, renderExistingChildren } from './ui/render.mjs'
@@ -135,12 +134,6 @@ export function createLobbyPanel(root: Element) {
   const actions = createHeaderActions()
   let parts: PanelParts | undefined
 
-  function write(element: HTMLElement, markup: string): void {
-    if (replaceRoomContent(element, markup, parts, actions.restoreClassic)) {
-      renderMarkup(element, markup)
-    }
-  }
-
   function paint<Props>(
     element: HTMLElement,
     props: Props,
@@ -155,7 +148,6 @@ export function createLobbyPanel(root: Element) {
   return {
     panel,
     actions,
-    write,
     paint,
     get mounted() {
       return panel.parentElement === play

@@ -183,6 +183,7 @@ const fallbackMatch = {
   onlineFactions: [
     { id: 0, name: 'Château' },
     { id: 1, name: 'Tour' },
+    { id: 2 },
   ],
   onlineRandomFaction: false,
   onlineFaction: 0,

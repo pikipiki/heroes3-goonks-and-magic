@@ -1,7 +1,6 @@
 export { sendOnlineRoomAction } from './engine/engine-texts.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-import { escapeUI } from './ui/primitives.mjs'
 
 export type {
   RoomEntryState,
@@ -15,7 +14,6 @@ import type {
   InviteState,
   OnlinePlayer,
   OnlineRoom,
-  RoomButton,
   RoomEntry,
   RoomTranslate,
 } from './online-room-entry.types.mjs'
@@ -49,14 +47,6 @@ export function onlineUnconfirmedMessage(
         'No answer from the game yet. Wait a moment or try again.',
         'Le jeu n’a pas encore répondu. Patiente un instant ou réessaie.',
       )
-}
-
-export function onlineRoomButton(
-  label: string | number | undefined,
-  action: string,
-  { primary = false, disabled = false }: RoomButton = {},
-) {
-  return `<button type="button" data-room-action="${action}"${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
 }
 
 function candidateInvitation(

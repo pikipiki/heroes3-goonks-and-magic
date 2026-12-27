@@ -5,8 +5,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   showOnlineInviteCandidates,
   showOnlineInviteSearch,
+  showOnlineMatchBody,
+  showOnlineMatchFooter,
   showOnlineRoomAction,
   showOnlineRoomEntry,
+  showOnlineScenarioSearch,
 } from '../../src/pages/OnlineRooms/mountOnlineRooms'
 import { showOnlineScenarioRows } from '../../src/pages/OnlineScenarios/mountOnlineScenarios'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
@@ -96,5 +99,36 @@ it('mounts the invitation search and candidate commands', () => {
   expect(screen.getByRole('button', { name: 'Aria' })).toHaveAttribute(
     'data-room-action',
     'send-invite',
+  )
+})
+
+it('mounts a scenario search for the native catalogue controller', () => {
+  showOnlineScenarioSearch(catalogue, 'Search maps')
+
+  expect(
+    screen.getByRole('searchbox', { name: 'Search maps' }),
+  ).toHaveAttribute('data-online-scenario-search')
+})
+
+it('mounts the match roster and start action through their presentation entry points', () => {
+  showOnlineMatchBody(catalogue, {
+    heading: 'Players in the room · 2/4',
+    names: ['Aria', 'Bram'],
+  })
+
+  expect(
+    screen.getByRole('heading', { name: 'Players in the room · 2/4' }),
+  ).toBeVisible()
+  expect(screen.getAllByRole('listitem')).toHaveLength(2)
+
+  showOnlineMatchFooter(catalogue, {
+    kind: 'start',
+    label: 'Start game',
+    disabled: false,
+  })
+
+  expect(screen.getByRole('button', { name: 'Start game' })).toHaveAttribute(
+    'data-room-action',
+    'start',
   )
 })

@@ -138,6 +138,8 @@
   "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx",
   "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.tsx",
   "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.tsx",
+  "src/components/online/OnlineMatchFooter/OnlineMatchFooter.tsx",
+  "src/components/online/OnlineMatchRoster/OnlineMatchRoster.tsx",
   "src/components/online/OnlineRoomEntry/OnlineRoomEntry.tsx",
   "src/components/online/OnlineScenarioRow/OnlineScenarioRow.tsx",
   "src/components/online/PlayerNameField/PlayerNameField.tsx",

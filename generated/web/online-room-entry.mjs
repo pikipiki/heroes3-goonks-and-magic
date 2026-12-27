@@ -1,7 +1,6 @@
 export { sendOnlineRoomAction } from './engine/engine-texts.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-import { escapeUI } from './ui/primitives.mjs'
 const MINIMUM_SEATS = 2
 const SEAT_CHOICES = 7
 export function onlineRoomTitle(view, translate) {
@@ -25,13 +24,6 @@ export function onlineUnconfirmedMessage(choosingScenario, translate) {
         'No answer from the game yet. Wait a moment or try again.',
         'Le jeu n’a pas encore répondu. Patiente un instant ou réessaie.',
       )
-}
-export function onlineRoomButton(
-  label,
-  action,
-  { primary = false, disabled = false } = {},
-) {
-  return `<button type="button" data-room-action="${action}"${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
 }
 function candidateInvitation(player, pending) {
   const language = getLanguage()
