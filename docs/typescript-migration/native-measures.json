@@ -17,10 +17,10 @@
   },
   {
     "path": "tests/quality/compare-screen-matrix.mjs",
-    "source_sha256": "7dd6e19a28b51effcf0ebbdecb8a80c6be8b5fe7e7585f3a44b90c9556ffc7b2",
-    "run": 51146264072,
-    "revision": "3434521dc1660489d9b69d4afee890479d871926",
-    "artifact": 17582494590,
-    "artifact_sha256": "9a417e643dd4cefdab92808a50e0fc1e759e043a7e5e47f621040bed3c343f6d"
+    "source_sha256": "26faf6ce2e4b35918429b53499145e3efd3b669d678df9c515c4133c7c3ae559",
+    "run": 52123618509,
+    "revision": "d1f5f9d6bf4849e6180158db216b4723d284ef21",
+    "artifact": 17981043499,
+    "artifact_sha256": "7b1c1a71e9f1de256f2dac50d418a59ba830061626fc09bcf44e25aad8bd2742"
   }
 ]
