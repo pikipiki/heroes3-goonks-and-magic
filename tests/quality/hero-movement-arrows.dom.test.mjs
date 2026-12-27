@@ -1,7 +1,7 @@
 import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
-  heroMovementSummary,
+  heroMovementNode,
   watchHeroMovement,
 } from '../../web/hero-movement.mjs'
 import { setElementSize } from './mobile-fixtures.mjs'
@@ -27,7 +27,7 @@ beforeEach(() => {
     },
   )
   navigation = document.createElement('nav')
-  navigation.innerHTML = heroMovementSummary({ turn: true, heroId: 1, heroes })
+  navigation.append(heroMovementNode({ turn: true, heroId: 1, heroes }))
   document.body.append(navigation)
 
   const list = within(navigation).getByRole('list')

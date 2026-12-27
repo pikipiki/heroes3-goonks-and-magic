@@ -30,7 +30,7 @@ import {
   createCommanderChoiceField,
   commanderChoiceMarkup,
 } from '../../web/ui/commander-skill.mjs'
-import { splitButtonMarkup } from '../../web/ui/split-button.mjs'
+import { splitButtonNode } from '../../web/ui/split-button.mjs'
 import { verticalTabsMarkup } from '../../web/ui/vertical-tabs.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 
@@ -228,16 +228,16 @@ it('renders commander skill, split button and vertical tabs markup', () => {
     commanderChoiceMarkup([{ label: 'Defense', inspectable: true }], 0),
   ).toContain('selected')
 
-  expect(splitButtonMarkup()).toContain('Choose option')
+  expect(splitButtonNode().dataset.menuLabel).toBe('Choose option')
   expect(
-    splitButtonMarkup({
+    splitButtonNode({
       className: 'custom',
       disabled: true,
       options: [
         { value: '1', label: 'One', selected: true },
         { disabled: true },
       ],
-    }),
+    }).outerHTML,
   ).toContain('selected')
 
   expect(verticalTabsMarkup()).toContain('data-ui-tabs-vertical')

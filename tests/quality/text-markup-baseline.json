@@ -2,6 +2,5 @@
   "src/browser/exchange-view.mts": 1,
   "src/browser/hero-equipment-view.mts": 1,
   "src/ui/runtime.mjs": 4,
-  "web/mobile.mjs": 1,
   "web/ui/render.mjs": 1
 }

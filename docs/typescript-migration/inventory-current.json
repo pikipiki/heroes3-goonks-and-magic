@@ -10236,6 +10236,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-target-picker.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-vertical-geometry.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

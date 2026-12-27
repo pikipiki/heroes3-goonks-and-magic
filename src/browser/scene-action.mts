@@ -1,5 +1,5 @@
 import { townActionIcon } from './town-action-icons.mjs'
-import { buttonContentMarkup, escapeUI } from './ui/primitives.mjs'
+import { createButtonSource } from './ui/render.mjs'
 
 export interface SceneAction {
   readonly action: string
@@ -31,30 +31,97 @@ export const zoomActions: readonly SceneAction[] = [
   { action: 'zoom-out', label: '− Zoom' },
 ]
 
-function townButtonMarkup(button: SceneAction, picture: string): string {
-  const classes = button.machine
+const SCENE_ICON_SIZE = 24
+const TOWN_ICON_SIZE = 28
+
+function actionPicture(source: string, size: number): HTMLImageElement {
+  const picture = document.createElement('img')
+  picture.src = source
+  picture.width = size
+  picture.height = size
+  picture.alt = ''
+
+  return picture
+}
+
+function townButton(
+  button: HTMLButtonElement,
+  action: SceneAction,
+  source: string,
+): void {
+  button.className = action.machine
     ? 'town-action town-machine-action'
     : 'town-action'
-
-  return `<button data-ui="${button.action}" class="${classes}" ${button.disabled ? 'disabled' : ''}><img class="town-action-icon" src="${picture}" width="28" height="28" alt=""><span>${escapeUI(button.label)}</span></button>`
+  const picture = actionPicture(source, TOWN_ICON_SIZE)
+  picture.className = 'town-action-icon'
+  const label = document.createElement('span')
+  label.textContent = action.label
+  button.append(picture, label)
 }
 
-function contentMarkup({ label, prefix, icon, iconSrc }: SceneAction): string {
-  if (icon) return buttonContentMarkup({ label, icon })
+function actionSymbol(action: SceneAction): HTMLSpanElement | null {
+  const { icon, iconSrc } = action
+  if (icon) {
+    const symbol = document.createElement('span')
+    symbol.className = 'ui-button-icon'
+    symbol.setAttribute('aria-hidden', 'true')
+    symbol.textContent = icon
 
-  if (iconSrc) return buttonContentMarkup({ label, iconSrc })
+    return symbol
+  }
 
-  const lead = prefix ? `<span aria-hidden="true">${prefix} </span>` : ''
+  if (!iconSrc) {
+    return null
+  }
 
-  return lead + escapeUI(label)
+  const symbol = document.createElement('span')
+  symbol.className = 'ui-button-icon ui-button-art'
+  symbol.setAttribute('aria-hidden', 'true')
+  symbol.append(actionPicture(iconSrc, SCENE_ICON_SIZE))
+
+  return symbol
 }
 
-export function sceneActionMarkup(button: SceneAction): string {
-  if (button.townIcon) return townButtonMarkup(button, button.townIcon)
+function appendActionContent(
+  button: HTMLButtonElement,
+  action: SceneAction,
+): void {
+  const { label, prefix } = action
+  const decoration = actionSymbol(action)
+  if (decoration) {
+    const caption = document.createElement('span')
+    caption.className = 'ui-button-label'
+    caption.textContent = label
+    button.append(decoration, caption)
 
-  const language = button.keepLanguage ? 'translate="no" ' : ''
+    return
+  }
 
-  return `<button ${language}data-ui="${button.action}" ${button.disabled ? 'disabled' : ''} class="${button.primary ? 'primary' : ''}">${contentMarkup(button)}</button>`
+  if (prefix) {
+    const symbol = document.createElement('span')
+    symbol.setAttribute('aria-hidden', 'true')
+    symbol.textContent = `${prefix} `
+    button.append(symbol)
+  }
+
+  button.append(label)
+}
+
+export function sceneActionNode(action: SceneAction): HTMLButtonElement {
+  const button = createButtonSource(Boolean(action.disabled))
+  if (action.keepLanguage && !action.townIcon) {
+    button.setAttribute('translate', 'no')
+  }
+
+  button.dataset['ui'] = action.action
+  if (action.townIcon) {
+    townButton(button, action, action.townIcon)
+  } else {
+    button.className = action.primary ? 'primary' : ''
+    appendActionContent(button, action)
+  }
+
+  return button
 }
 
 export const townAction = (

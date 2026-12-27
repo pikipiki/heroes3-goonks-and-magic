@@ -27,6 +27,17 @@ export function renderMarkup(root, markup, options) {
   refreshMaterialRoot(root, () => materialMarkup(root, markup, options));
 }
 
+export function createButtonSource(disabled) {
+  const button = document.createElement('button');
+  button.disabled = disabled;
+
+  return button;
+}
+
+export function renderPreparedNodes(root, nodes, options) {
+  refreshMaterialRoot(root, () => renderMaterialNodes(root, nodes, options));
+}
+
 export function renderExistingChildren(root, options) {
   function draw() {
     const children = Array.from(root.childNodes, (node) => node.cloneNode(true));

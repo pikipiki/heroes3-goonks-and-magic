@@ -3,14 +3,14 @@ import {
   tacticActions,
   type BattleActionsView,
 } from './battle-scene-actions.mjs'
-import { heroMovementSummary, type HeroRosterState } from './hero-movement.mjs'
+import { heroMovementNode, type HeroRosterState } from './hero-movement.mjs'
 import type { Language } from './locale-state.mjs'
 import { canCloseTavern } from './native-dialog.mjs'
 import type { OnlineLobbyState } from './online-lobby-state.mjs'
 import { onlineActions } from './online-scene-actions.mjs'
 import {
   backAction,
-  sceneActionMarkup,
+  sceneActionNode,
   zoomActions,
   type SceneAction,
   type Wording,
@@ -239,15 +239,16 @@ function sceneActions(view: SceneActionsView): readonly SceneAction[] {
   ]
 }
 
-export function sceneActionsMarkup(
+export function sceneActionNodes(
   view: SceneActionsView,
   language: Language,
-): string {
-  const buttons = sceneActions(view).map(sceneActionMarkup).join('')
-  const roster =
-    view.state.mode === 'map' && buttons
-      ? heroMovementSummary(view.state, language)
-      : ''
+): readonly HTMLElement[] {
+  const buttons = sceneActions(view).map(sceneActionNode)
+  if (view.state.mode !== 'map' || !buttons.length) {
+    return buttons
+  }
 
-  return roster + buttons
+  const roster = heroMovementNode(view.state, language)
+
+  return roster ? [roster, ...buttons] : buttons
 }

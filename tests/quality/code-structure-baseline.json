@@ -215,7 +215,7 @@
   "src/browser/hero-equipment.mts id-length": 1,
   "src/browser/hero-exchange.mts func-style": 1,
   "src/browser/hero-exchange.mts goonk/namedFunctions": 5,
-  "src/browser/hero-movement.mts func-style": 5,
+  "src/browser/hero-movement.mts func-style": 4,
   "src/browser/hero-movement.mts id-length": 2,
   "src/browser/hero-sheet-data.mts func-style": 8,
   "src/browser/hero-sheet-data.mts no-restricted-syntax": 1,

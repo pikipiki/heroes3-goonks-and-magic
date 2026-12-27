@@ -799,3 +799,11 @@ La préparation après la PR 212 monte le titre et la fermeture d’Échange par
 Les 190 tests ciblés couvrent six modules à 100 %. Les quatre essais Storybook et les 96 captures Chromium/WebKit dans les deux langues passent. Les images temporaires identiques sont remplacées par leur manifeste d’empreintes. Les contrôles de portée et de lisibilité passent.
 
 Le bandeau a été accepté au premier essai. Après la limite de sortie de la première demande des valeurs, la correction garde un canvas avec son marqueur moteur. Ses assertions sont ramenées aux requêtes accessibles après le refus du linter. Le modèle de demande retient ces deux règles. Le registre confirme 377 envois et 4,908282816 USD, sans réservation en cours ni alerte.
+
+## Commandes mobiles de carte et de combat
+
+La chaîne après la PR 213 prépare le retrait de la dernière écriture HTML de `web/mobile.mjs`. La carte, la liste des héros et le sélecteur de cible transmettent des nœuds au même adaptateur MUI. Le pont, les identifiants de commande, les options désactivées et les surfaces de portraits restent sous leurs propriétaires existants.
+
+Les types stricts du navigateur et des contrôles passent. Les 413 essais ciblés passent et six modules sont à 100 % aux quatre mesures. Les 72 captures de carte et de sélection en français et anglais sur Chromium et WebKit sont identiques à la préparation 4779f96c3. Deux suites DOM reçoivent une simulation locale de `Image.decode`, absente de jsdom. L’erreur a été reproduite sur la préparation de référence. Les assertions sont conservées.
+
+Le premier paquet local omettait l’origine de test à la construction. Chromium s’est arrêté avant le menu. Le paquet reconstruit avec cette origine passe sur Chromium, dont l’acquittement du sort par le moteur. WebKit reste suivi dans /private/tmp/goonk-p06-mobile-nav-native-origin. Le constructeur de bouton partagé passe les mêmes 413 essais à 100 % aux quatre mesures. Les anciennes empreintes de navigation sont reconnues par le contrôle des preuves natives. La qualification Créatures 52110901641 passe les 105 tâches. Safari iPhone 52110802986 reste suivi avant sa publication. Aucun envoi DeepSeek supplémentaire.
