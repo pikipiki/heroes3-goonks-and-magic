@@ -60,8 +60,8 @@ it('shares the candidate engine archive and verifies it against the checked-out 
 
   expect(suites).toContain('name: qualified-candidate-engine-archive')
 
-  for (const job of ['browser-plan', 'packaged', 'engine', 'source127']) {
-    const definition = workflowJob(qualification, job)
+  for (const jobName of ['browser-plan', 'packaged', 'engine', 'source127']) {
+    const definition = workflowJob(qualification, jobName)
 
     expect(definition).toContain('name: qualified-candidate-engine-archive')
     expect(definition).toContain('goonk-candidate-engine-archive')

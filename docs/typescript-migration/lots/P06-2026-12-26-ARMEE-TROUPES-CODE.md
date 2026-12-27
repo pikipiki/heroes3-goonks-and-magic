@@ -1100,3 +1100,7 @@ Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/
 Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52175010176) passe les types et les 981 tests Node sur 1 036 déclarés. Le contrôle de commentaires repère une référence encore comptée après sa suppression. La commande du dépôt réduit la référence et sa vérification passe sur `a24e59a99`.
 
 Le [rejeu P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52175447335) passe les commentaires et signale les anciennes suppressions du viewport. Le lint ciblé retire les règles devenues inutiles et conserve la référence des occurrences encore présentes.
+
+## Structure des tests de géométrie mobile
+
+Les [suites P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586/job/161342245567) passent TypeScript, les 981 tests Node et le contrôle des commentaires. Le lint signale une ligne vide dans la fixture d'orientation et un identifiant trop court dans le test de l'archive moteur. Les deux règles et les cinq tests ciblés passent après correction. Rejouer les suites seules puis relancer le précontrôle complet sur le même SHA. Pages P06 poursuit ses contrôles, puis déclenchera Safari et le comparatif.

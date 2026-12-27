@@ -9,6 +9,7 @@ const PORTRAIT_HEIGHT = 844
 
 function readDefaultOrientation(browser: BrowserWindowLike): boolean {
   vi.stubGlobal('window', browser)
+
   try {
     return isLandscapeOrientation(undefined, PORTRAIT_WIDTH, PORTRAIT_HEIGHT)
   } finally {

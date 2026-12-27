@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les suites relancées valident les types et 981 tests Node. Deux erreurs de structure des tests sont corrigées localement. Le contrôle des suites sera rejoué seul avant le précontrôle exact.
+
 P04. Les suites indiquent une référence ESLint de trop après le découpage du viewport. La liste est réduite aux occurrences recensées sur cette source.
 
 P04. Les types et les suites Node sont verts. La référence des commentaires retire maintenant les occurrences supprimées sur la version finale P06.
