@@ -1,10 +1,14 @@
 import { useState } from 'react'
+import { CreatureExperience } from '../../components/creature/CreatureExperience/CreatureExperience'
+import { CreatureInspectionDescription } from '../../components/creature/CreatureInspectionDescription/CreatureInspectionDescription'
 import { RecruitNarrative } from '../../components/creature/RecruitNarrative/RecruitNarrative'
 import { CreatureSheetHeading } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading'
 import { CreatureDetailTabs } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs'
 import { Box } from '../../ui/components.mjs'
 import { renderScreen } from '../../ui/runtime.mjs'
 
+import type { CreatureExperienceProps } from '../../components/creature/CreatureExperience/CreatureExperience.types'
+import type { CreatureInspectionDescriptionProps } from '../../components/creature/CreatureInspectionDescription/CreatureInspectionDescription.types'
 import type { ReactElement } from 'react'
 import type { RecruitNarrativeProps } from '../../components/creature/RecruitNarrative/RecruitNarrative.types'
 import type { CreatureSheetHeadingProps } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading.types'
@@ -59,4 +63,18 @@ export function showRecruitNarrative(
   props: RecruitNarrativeProps,
 ): void {
   renderScreen(host, <RecruitNarrative {...props} />)
+}
+
+export function showCreatureExperience(
+  host: Element,
+  props: CreatureExperienceProps,
+): void {
+  renderScreen(host, <CreatureExperience {...props} />)
+}
+
+export function showCreatureInspectionDescription(
+  host: Element,
+  props: CreatureInspectionDescriptionProps,
+): void {
+  renderScreen(host, <CreatureInspectionDescription {...props} />)
 }

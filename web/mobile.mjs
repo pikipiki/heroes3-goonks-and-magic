@@ -42,6 +42,7 @@ import {
   setClickHandler,
 } from './ui/material-components.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
+import { readMessage, showRecruitAmountSummary } from './ui/mui-runtime.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
 import { chooseTarget, targetPickerMarkup } from './battle-target-picker.mjs'
@@ -135,7 +136,7 @@ import {
 } from './engine/town-orders.mjs'
 import { createGameCalendar } from './game-calendar.mjs'
 import { createWeeklyRecruits } from './weekly-recruits.mjs'
-import { recruitmentSummaryMarkup } from './recruitment-summary.mjs'
+import { describeRecruitAmountSummary } from './recruitment-summary.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
 import { createCanvasSizer } from './mobile-render.mjs'
 import { createNativeFort } from './town-recruitment.mjs'
@@ -807,12 +808,18 @@ function mount() {
       if (document.activeElement !== input)
         input.value = state.recruitAmount || 0
     }
-    const summary = amountBox.querySelector('.recruit-summary'),
-      html = recruitmentSummaryMarkup(state, getLanguage())
+    const summary = amountBox.querySelector('.recruit-summary')
+    const language = getLanguage()
+    const props = {
+      ...describeRecruitAmountSummary(state, language),
+      totalLabel: readMessage('recruitment.total', language),
+      freeLabel: readMessage('recruitment.freeTotal', language),
+    }
+    const signature = JSON.stringify(props)
     summary.setAttribute('aria-live', 'polite')
-    if (summary._sourceMarkup !== html) {
-      summary._sourceMarkup = html
-      renderMarkup(summary, html)
+    if (summary._recruitSummarySignature !== signature) {
+      summary._recruitSummarySignature = signature
+      showRecruitAmountSummary(summary, props)
     }
   }
 

@@ -85,9 +85,11 @@ const recruitState = (unit, extra = {}) => ({
 
 it('builds the recruitment screen with sorted variants and updates it in place', async () => {
   const view = mount()
+  const initialUnit = { ...pikeman, abilities: ['Strikes {twice}'] }
 
-  view.presentation.update(recruitState(pikeman))
+  view.presentation.update(recruitState(initialUnit))
 
+  expect(within(view.panel).getByText('twice')).toBeTruthy()
   expect(view.panel.classList.contains('recruitment-view')).toBe(true)
   expect(variants(view).map((control) => control.dataset.variant)).toEqual([
     '1',

@@ -82,7 +82,7 @@
  #mobile-app .building-tabs,#mobile-app .building-filters{display:flex;flex-wrap:wrap;gap:5px;padding:7px;border:2px ridge #ac8744;background:#21150de6;align-content:start}
  #mobile-app .building-tabs>button{flex:1 1 65px;background:linear-gradient(#54261a,#29140d)}
  #mobile-app .building-filters>button{flex:1 1 68px;font-size:var(--ui-type-caption);min-height:44px}
- #mobile-app .building-controls [aria-pressed=true]{border:3px ridge #f1d58e;background:linear-gradient(#852b1d,#40170f)}
+ #mobile-app .building-controls :is([aria-pressed=true],[aria-selected=true]){border:3px ridge #f1d58e;background:linear-gradient(#852b1d,#40170f)}
  /* Army management reserves the rail for navigation and transfer controls. */
  html.goonk-mobile #mobile-app[data-sheet=army] .mobile-sheet{grid-template-columns:minmax(0,1fr) var(--control-rail);grid-template-rows:minmax(0,1fr)}
  #mobile-app[data-sheet=army] .sheet-head{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr;grid-auto-rows:44px;align-content:start;height:auto;min-height:0;padding:8px;border-left:2px ridge #b99b57}

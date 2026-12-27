@@ -1,8 +1,16 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  appendFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertLocalCheckSpace } from './local-check-workspace.mts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const workflowPath = join(root, '.github/workflows/pages.yml')
@@ -25,13 +33,20 @@ function readWorkflow() {
 }
 
 function parseArguments(argv) {
-  const options = { suites: [], steps: [], list: false, keepGoing: false }
+  const options = {
+    suites: [],
+    steps: [],
+    list: false,
+    keepGoing: false,
+    keepScratch: false,
+  }
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index]
     if (value === '--suite') options.suites.push(argv[++index])
     else if (value === '--step') options.steps.push(argv[++index])
     else if (value === '--list') options.list = true
     else if (value === '--keep-going') options.keepGoing = true
+    else if (value === '--keep-scratch') options.keepScratch = true
     else throw new Error(`Unknown argument ${value}`)
   }
   return options
@@ -161,9 +176,7 @@ function runStep(step, context) {
   return passed
 }
 
-function createContext(suite) {
-  const runnerTemp = join(ciRoot, suite)
-  mkdirSync(runnerTemp, { recursive: true })
+function createContext(suite, runnerTemp) {
   const envFile = join(runnerTemp, 'github-env')
   const outputFile = join(runnerTemp, 'github-output')
   writeFileSync(envFile, '')
@@ -186,16 +199,15 @@ function createContext(suite) {
       GITHUB_REPOSITORY: repositorySlug(),
       GITHUB_SHA: git('rev-parse', 'origin/main'),
       RUNNER_TEMP: runnerTemp,
+      TMPDIR: runnerTemp,
     },
   }
 }
 
-function runSuite(suite, steps, options) {
-  console.log(`\n=== Suite ${suite} ===`)
-  const context = createContext(suite)
+function runSteps(steps, options, context) {
   const failures = []
   for (const step of steps) {
-    if (!isLocalStep(step) || !stepApplies(step, suite)) continue
+    if (!isLocalStep(step) || !stepApplies(step, context.suite)) continue
     const selected =
       !options.steps.length ||
       step.name === referenceStep ||
@@ -207,6 +219,22 @@ function runSuite(suite, steps, options) {
     if (!options.keepGoing) break
   }
   return failures
+}
+
+function runSuite(suite, steps, options) {
+  console.log(`\n=== Suite ${suite} ===`)
+  assertLocalCheckSpace(ciRoot)
+  assertLocalCheckSpace(root)
+  const runnerTemp = mkdtempSync(join(ciRoot, `${suite}-`))
+  try {
+    return runSteps(steps, options, createContext(suite, runnerTemp))
+  } finally {
+    if (options.keepScratch) {
+      console.log(`Dossier temporaire conservé : ${runnerTemp}`)
+    } else {
+      rmSync(runnerTemp, { recursive: true, force: true })
+    }
+  }
 }
 
 const options = parseArguments(process.argv.slice(2))
@@ -225,6 +253,7 @@ if (options.list) {
     }
   }
 } else {
+  mkdirSync(ciRoot, { recursive: true })
   const report = {}
   for (const suite of suites)
     report[suite] = runSuite(suite, build.steps, options)

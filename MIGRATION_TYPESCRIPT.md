@@ -6,6 +6,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La composition sur Rang passe 743 essais ciblés et couvre 36 modules à 100 % aux quatre mesures. Le parcours classique anglais a reproduit la même erreur de déplacement sur le paquet mobile local. Celui-ci attend son contrôle GitHub ciblé.
+
+P06. Les PR 173, 178, 204 à 209 et 218 sont aussi préparées directement sur Rang et Accordéons publié. Cette composition permet de poursuivre si le contrôle du parcours classique bloque l’ossature mobile et Combat. Elle doit passer ses contrôles exacts avant fusion.
+
 P06. Rang et Accordéons passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52124516704) sur `341adea7`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. Rang et Accordéons passe son précontrôle en 4 min 20 s et tourne en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52124516704). Ossature mobile et Combat est sauvegardé à `b2d97267a`. Le lot non critique des présentations et du garde du disque est sauvegardé à `bc06a98b3`. Créatures reste en ligne sur `2fd50da38`.

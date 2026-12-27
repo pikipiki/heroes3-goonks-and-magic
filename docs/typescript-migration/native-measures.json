@@ -22,5 +22,13 @@
     "revision": "d1f5f9d6bf4849e6180158db216b4723d284ef21",
     "artifact": 17981043499,
     "artifact_sha256": "7b1c1a71e9f1de256f2dac50d418a59ba830061626fc09bcf44e25aad8bd2742"
+  },
+  {
+    "path": "tests/quality/ci-local.mjs",
+    "source_sha256": "3d63a1957e0beaa2888c8d9bc2ad5bdd0f31eff1749b009f582905fb84a923d3",
+    "run": 52125501330,
+    "revision": "9dfdf948edb6556acb16dff89b2df2bf6ede99d1",
+    "artifact": 17982262297,
+    "artifact_sha256": "768e854e66cd75ebcbf1fe93b7d40b4de7573d3bb11fa72f3e19a1e27e5297f9"
   }
 ]

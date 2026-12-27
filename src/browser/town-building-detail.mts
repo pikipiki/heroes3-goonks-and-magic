@@ -1,4 +1,5 @@
-import type { BuildingArtwork } from './town-building-artwork.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 import {
   displayName,
   findBuilding,
@@ -7,81 +8,129 @@ import {
   prerequisites,
   projectFor,
 } from './town-building-model.mjs'
+
+import type { Language } from './locale-state.mjs'
+import type { TownBuildingSideInfo } from '../pages/TownBuildingPresentation/TownBuildingPresentation.types.js'
+import type { TownBuildingPriceProps } from '../components/town/TownBuildingPrice/TownBuildingPrice.types.js'
+import type { TownBuildingProjectProps } from '../components/town/TownBuildingProject/TownBuildingProject.types.js'
+import type { BuildingArtwork } from './town-building-artwork.mjs'
 import type {
   ConstructionBuilding,
   ConstructionState,
   ConstructionView,
 } from './town-building-model.mjs'
-import { escapeUI, uiText } from './ui/primitives.mjs'
 
-const costLabel = () => uiText('Construction cost', 'Coût de construction')
-
-export function projectMarkup(
-  { project, projectExpanded }: ConstructionView,
+export function buildingProject(
+  view: ConstructionView,
   state: ConstructionState,
   building: ConstructionBuilding,
   wide: boolean,
-): string {
+): TownBuildingProjectProps | null {
   const current =
-    project ||
+    view.project ??
     (prerequisites(state, building).length ? projectFor(state, building) : null)
   const goal = current && findBuilding(state, current.id)
-  if (!goal) return ''
+  if (!goal) {
+    return null
+  }
 
-  const steps = current.steps.flatMap((step) => {
-    const item = findBuilding(state, step)
-    if (!item) return []
+  const language = getLanguage()
+  const expanded = view.projectExpanded ?? wide
+  const label = readMessage('buildingProject.dependencies', language)
+  const goalLabel = readMessage('buildingProject.goal', language)
+  const goalName = displayName(goal)
+  const stepsLabel = readMessage('buildingProject.steps', language)
+  const steps = current.steps.flatMap((stepId) => {
+    const step = findBuilding(state, stepId)
+    if (!step) {
+      return []
+    }
 
-    const shown = item.id === building.id ? 'aria-current="step"' : ''
+    const label = displayName(step)
+    const completed = Boolean(step.built)
 
-    return `<li ${shown} ${item.built ? 'data-built' : ''}><button type="button" data-building-project-step="${item.id}" ${shown}>${escapeUI(displayName(item))}</button></li>`
+    return [{ id: step.id, label, completed }]
   })
+  const stepper = { label: stepsLabel, activeId: building.id, steps }
 
-  return `<details ${(projectExpanded ?? wide) ? 'open' : ''} class="building-project" aria-label="${uiText('Construction dependencies', 'Dépendances de construction')}">
-      <summary><span class="building-project-head"><small>${uiText('Goal', 'Objectif')}</small><span>${escapeUI(displayName(goal))}</span></span></summary>
-      <ol data-ui-stepper aria-label="${uiText('Construction steps', 'Étapes de construction')}">${steps.join('')}</ol>
-    </details>`
+  function onExpanded(nextExpanded: boolean): void {
+    view.projectExpanded = nextExpanded
+  }
+
+  return { expanded, label, goalLabel, goalName, steps: stepper, onExpanded }
 }
 
-function improvementMarkup(
+function buildingPrice(
   artwork: BuildingArtwork,
   state: ConstructionState,
-  { improvement }: ConstructionBuilding,
-) {
-  if (!improvement) return ''
+  building: ConstructionBuilding,
+  language: Language,
+): TownBuildingPriceProps | null {
+  if (!building.built) {
+    const label = readMessage('buildingDock.cost', language)
+    const rows = artwork.costRows(state, building)
+
+    return { kind: 'construction', label, rows }
+  }
+
+  const { improvement } = building
+  if (!improvement) {
+    return null
+  }
 
   const { growth, current, amount, availableToday, affordable } = improvement
-  const label = growth
-    ? uiText('Weekly growth', 'Croissance hebdomadaire')
-    : uiText('Gold per day', 'Or par jour')
-  const ready = state.turn && availableToday && affordable
+  const labelKey = growth
+    ? 'buildingPrice.weeklyGrowth'
+    : 'buildingPrice.dailyGold'
+  const label = readMessage(labelKey, language)
+  const actionLabel = readMessage('buildingPrice.improve', language)
+  const resultLabel = `+${current} → +${current + amount}`
+  const disabled = !state.turn || !availableToday || !affordable
+  const rows = artwork.costRows(state, improvement)
 
-  return `<section class="building-price"><h4>${label}</h4><p>+${current} → +${current + amount}</p>${artwork.cost(state, improvement)}<button type="button" class="primary" data-building-improve ${ready ? '' : 'disabled'}>${uiText('Improve', 'Améliorer')}</button></section>`
+  return {
+    kind: 'improvement',
+    label,
+    rows,
+    actionLabel,
+    resultLabel,
+    disabled,
+  }
 }
 
-function availability(
+function buildingAvailability(
   { turn }: ConstructionState,
   building: ConstructionBuilding,
-) {
-  if (building.built) return uiText('Already built', 'Déjà construit')
+  language: Language,
+): string {
+  if (building.built) {
+    return readMessage('buildingPrice.alreadyBuilt', language)
+  }
 
-  if (building.allowed && turn)
-    return uiText('Ready to build', 'Prêt à construire')
+  const ready = building.allowed && turn
+  if (ready) {
+    return readMessage('buildingPrice.ready', language)
+  }
 
-  return isLocked(building)
-    ? uiText('To unlock', 'À débloquer')
-    : uiText('Unavailable', 'Indisponible')
+  const status = isLocked(building)
+    ? 'buildingList.locked'
+    : 'buildingPrice.unavailable'
+
+  return readMessage(status, language)
 }
 
-export function sideMarkup(
+export function buildingSideInfo(
   artwork: BuildingArtwork,
   state: ConstructionState,
   building: ConstructionBuilding,
-): string {
+  creatureName: string | undefined,
+): TownBuildingSideInfo {
+  const language = getLanguage()
   const dockCost = !building.built && !nextBuildingPrerequisite(state, building)
-  const price = building.built
-    ? improvementMarkup(artwork, state, building)
-    : `<div class="building-price" aria-label="${costLabel()}"><small>${costLabel()}</small>${artwork.cost(state, building)}</div>`
+  const availability = buildingAvailability(state, building, language)
+  const price = buildingPrice(artwork, state, building, language)
+  const label = readMessage('buildingCompletion.label', language)
+  const completion = creatureName === undefined ? null : { label, creatureName }
 
-  return `<article class="building-side-info" data-dock-cost="${dockCost}"><p class="building-availability">${escapeUI(availability(state, building))}</p>${price}</article>`
+  return { availability, dockCost, price, completion }
 }

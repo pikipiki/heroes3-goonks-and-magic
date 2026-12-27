@@ -106,6 +106,7 @@
   "tests/quality/handwritten-javascript.mts",
   "tests/quality/hard-coded-values.mjs",
   "tests/quality/lint.mjs",
+  "tests/quality/local-check-workspace.mts",
   "tests/quality/naming-rules.mjs",
   "tests/quality/nested-function-rules.mts",
   "tests/quality/no-fixed-test-wait.mjs",

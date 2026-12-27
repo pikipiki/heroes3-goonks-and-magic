@@ -7,6 +7,8 @@ import { expect, it, vi } from 'vitest'
 import { readMessage } from '../../src/i18n/messages'
 import {
   showCreatureDetailTabs,
+  showCreatureExperience,
+  showCreatureInspectionDescription,
   showCreatureSheetHeading,
   showRecruitNarrative,
 } from '../../src/pages/CreatureDetail/mountCreatureDetailTabs'
@@ -92,6 +94,61 @@ it('mounts the recruitment narrative in its presentation host', () => {
   })
 
   expect(screen.getByText(emptyAbilityLabel)).toBeVisible()
+
+  act(() => {
+    disposeMaterialRoot(host, false)
+  })
+})
+
+it('replaces the creature description with experience within the existing panel', () => {
+  render(createElement('main', { 'aria-label': 'Creature detail' }))
+
+  const host = screen.getByRole('main', { name: 'Creature detail' })
+
+  act(() => {
+    showCreatureInspectionDescription(host, {
+      rows: [{ key: 'attack', name: 'Attack', short: 'Atk', value: '4' }],
+      description: 'This creature moves on the ground.',
+      abilityHeading: 'Special abilities',
+      emptyAbilityLabel: 'No special abilities.',
+      abilities: [],
+      spells: null,
+    })
+  })
+
+  expect(screen.getByText('This creature moves on the ground.')).toBeVisible()
+  expect(screen.getByText('No special abilities.')).toBeVisible()
+
+  act(() => {
+    showCreatureExperience(host, {
+      stats: null,
+      sectionLabel: 'Troop experience',
+      rankLabel: 'Rank 2 / 10',
+      rank: 2,
+      maximumRank: 10,
+      experienceText: '250 XP',
+      progress: null,
+      bonusesLabel: 'Current rank bonuses',
+      bonuses: [],
+      hasPreview: false,
+    })
+  })
+
+  expect(screen.getByRole('region', { name: 'Troop experience' })).toBeVisible()
+  expect(screen.getByText('250 XP')).toBeVisible()
+  expect(screen.queryByText('No special abilities.')).toBeNull()
+
+  act(() => {
+    showRecruitNarrative(host, {
+      movementLabel: 'Ground',
+      abilityHeading: 'Special abilities',
+      emptyAbilityLabel: 'No special abilities.',
+      abilities: [],
+    })
+  })
+
+  expect(screen.getByText('Ground')).toBeVisible()
+  expect(screen.queryByRole('region', { name: 'Troop experience' })).toBeNull()
 
   act(() => {
     disposeMaterialRoot(host, false)

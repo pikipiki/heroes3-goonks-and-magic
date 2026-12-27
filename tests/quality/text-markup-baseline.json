@@ -11,6 +11,6 @@
   "src/browser/town-building-panel.mts": 1,
   "src/browser/troop-equipment-page.mts": 1,
   "src/ui/runtime.mjs": 4,
-  "web/mobile.mjs": 4,
+  "web/mobile.mjs": 3,
   "web/ui/render.mjs": 1
 }

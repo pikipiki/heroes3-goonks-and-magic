@@ -8,12 +8,14 @@ import {
 import { isCommander, isSummary, localized } from './dialog-state.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { createCommanderChoiceField } from './ui/commander-skill.mjs'
-import { readMessage, renderMaterialNodes } from './ui/mui-runtime.mjs'
+import { creatureStatRows } from './ui/data-display.mjs'
 import {
-  createUIElement,
-  creatureStatsMarkup,
-  renderMarkup,
-} from './ui/material-components.mjs'
+  readMessage,
+  renderMaterialNodes,
+  showCommanderSummaryFacts,
+  showCommanderSummaryName,
+} from './ui/mui-runtime.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 
 import type { CampaignIcon } from './campaign-dialog-form.mjs'
 import type {
@@ -22,6 +24,8 @@ import type {
   DialogUnit,
   NativeDialogState,
 } from './dialog-state.mjs'
+import type { CommanderSummaryFact } from '../pages/CommanderSummary/mountCommanderSummary.types.js'
+import type { CreatureStatRow } from './ui/data-display.types.mjs'
 
 export interface DialogView {
   readonly state: NativeDialogState
@@ -29,6 +33,13 @@ export interface DialogView {
   readonly inspect: number
   readonly treeOpen: boolean
 }
+
+const COMMANDER_SUMMARY_FIELDS = new Set([
+  'attack',
+  'defense',
+  'damage',
+  'health',
+])
 
 export const showsTree = ({ treeOpen, data }: DialogView) =>
   treeOpen && !!data.commanderTree
@@ -152,29 +163,41 @@ export function createHeader({ state, data, treeOpen }: DialogView) {
   return header
 }
 
-function createSummary(unit: DialogUnit) {
+function describeCommanderFact([
+  field,
+  label,
+  shortLabel,
+  amount,
+]: CreatureStatRow): CommanderSummaryFact {
+  const value = String(amount)
+
+  return { field, label, shortLabel, value }
+}
+
+function createSummary(unit: DialogUnit): HTMLElement {
   const summary = document.createElement('section')
   summary.className = 'commander-summary'
   const preview = createCanvas(192, 240, 'commander-preview')
   preview.setAttribute('aria-label', unit.name)
-  const name = document.createElement('h3')
-  name.textContent = gameText(unit.name)
-  const speed = document.createElement('small')
-  speed.className = 'commander-speed'
-  speed.textContent = `➟ ${unit.speed}`
-  speed.setAttribute('aria-label', `Speed: ${unit.speed}`)
-  name.append(speed)
+  const heading = document.createElement('h3')
   const stats = document.createElement('div')
-  renderMarkup(
-    stats,
-    creatureStatsMarkup(unit, {
-      fields: ['attack', 'defense', 'damage', 'health'],
-      compact: true,
-      className: 'commander-facts',
-    }),
+  stats.className = 'commander-summary__facts'
+  const name = gameText(unit.name)
+  const language = getLanguage()
+  const speed = String(unit.speed)
+  const speedWord = readMessage('creatureStat.speed', language)
+  const speedLabel = `${speedWord}: ${speed}`
+  const speedText = readMessage('commanderSummary.speedText', language).replace(
+    '{value}',
+    speed,
   )
-  stats.style.display = 'contents'
-  summary.append(preview, name, stats)
+  const rows = creatureStatRows(unit).filter(([field]) =>
+    COMMANDER_SUMMARY_FIELDS.has(field),
+  )
+  const facts = rows.map(describeCommanderFact)
+  summary.append(preview, heading, stats)
+  showCommanderSummaryName(heading, { name, speedLabel, speedText })
+  showCommanderSummaryFacts(stats, facts)
 
   return summary
 }

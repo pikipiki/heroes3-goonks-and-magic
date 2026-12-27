@@ -1,10 +1,11 @@
 import { getLanguage, translate } from './i18n.mjs'
-import {
-  resourceDescriptors,
-  resourceIconURL,
-  type AssetLocation,
-  type ResourceDescriptor,
-} from './resources.mjs'
+import { resourceDescriptors, resourceIconURL } from './resources.mjs'
+
+import type { AssetLocation, ResourceDescriptor } from './resources.mjs'
+import type {
+  RecruitAmountPrice,
+  RecruitAmountSummaryProps,
+} from '../components/creature/RecruitAmountSummary/RecruitAmountSummary.types.js'
 
 interface RecruitableUnit {
   readonly cost?: readonly number[]
@@ -138,50 +139,52 @@ export function recruitmentSummary(
   ].join(' · ')
 }
 
-const escapeHTML = (value: unknown) =>
-  String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-
-function priceMarkup(
+function describeAmountPrice(
   resource: ResourceDescriptor,
   amount: number,
   assets: readonly AssetLocation[],
-) {
-  const address = resourceIconURL(resource, assets)
+): RecruitAmountPrice {
+  const iconSource = resourceIconURL(resource, assets)
   const value = resource.value * amount
-  const quantity = resource.key === 'gold' ? groupedGold(value) : value
-  const name = escapeHTML(resource.name)
-  const icon = address
-    ? `<img src="${escapeHTML(address)}" alt="${name}" width="16" height="16">`
-    : `<span>${name}</span>`
+  const resourceKey = String(resource.key ?? '')
+  const resourceLabel = String(resource.name ?? '')
+  const quantityLabel =
+    resource.key === 'gold' ? groupedGold(value) : String(value)
 
-  return `<span class="creature-price" data-total-resource="${escapeHTML(resource.key)}">${icon}<span>${escapeHTML(quantity)}</span></span>`
+  if (iconSource) {
+    return { resourceKey, resourceLabel, quantityLabel, iconSource }
+  }
+
+  return { resourceKey, resourceLabel, quantityLabel }
 }
 
-export function recruitmentSummaryMarkup(
+export function describeRecruitAmountSummary(
   state: RecruitmentState,
   language: string = getLanguage(),
   assets: readonly AssetLocation[] = globalThis.window?.goonkAssetURLs || [],
-) {
+): Omit<RecruitAmountSummaryProps, 'totalLabel' | 'freeLabel'> {
   const cost = completeCost(state.recruitUnit)
-  if (!cost)
-    return escapeHTML(recruitmentSummary(state, language, { compact: true }))
+  if (!cost) {
+    const loadingLabel = recruitmentSummary(state, language, { compact: true })
+    const prices: RecruitAmountPrice[] = []
+
+    return { loadingLabel, prices }
+  }
 
   const amount = Math.max(0, state.recruitAmount || 0)
-  const prices = payable(cost, state.resourceTypes, language)
-    .map((resource) => priceMarkup(resource, amount, assets))
-    .join('')
-  const free = language === 'fr' ? 'Gratuit' : 'Free'
-  const reason = recruitmentSummary({ ...state, recruitAmount: 0 }, language, {
-    compact: true,
-  })
-  const refusal = reason
-    ? `<span class="recruit-unavailable">${escapeHTML(reason)}</span>`
-    : ''
+  const prices = payable(cost, state.resourceTypes, language).map((resource) =>
+    describeAmountPrice(resource, amount, assets),
+  )
+  const unavailableLabel = recruitmentSummary(
+    { ...state, recruitAmount: 0 },
+    language,
+    {
+      compact: true,
+    },
+  )
+  if (unavailableLabel) {
+    return { prices, unavailableLabel }
+  }
 
-  return `<span class="recruit-total-label">Total</span>${prices || free}${refusal}`
+  return { prices }
 }

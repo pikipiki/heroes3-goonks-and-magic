@@ -1,23 +1,22 @@
-import {
-  adviceTriggerMarkup,
-  openCreatureAdviceDialog,
-} from './creature-advice-dialog.mjs'
-import {
-  adviseCreatureExchange,
-  type ExchangeAdvice,
-  type ExchangeUnit,
-} from './creature-exchange-advisor.mjs'
+import { openCreatureAdviceDialog } from './creature-advice-dialog.mjs'
+import { adviseCreatureExchange } from './creature-exchange-advisor.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { bindPress } from './mobile-press.mjs'
+import { required } from './required-value.mjs'
+import { createUIElement } from './ui/material-components.mjs'
+import { showRecruitAdviceTrigger } from './ui/mui-runtime.mjs'
+
+import type {
+  ExchangeAdvice,
+  ExchangeUnit,
+} from './creature-exchange-advisor.mjs'
 import type {
   AdviceState,
   CreatureViewState,
   ShownUnit,
   ViewUnit,
 } from './creature-view-state.mjs'
-import { getLanguage } from './locale-state.mjs'
-import { bindPress } from './mobile-press.mjs'
-import { required } from './required-value.mjs'
-import { createUIElement } from './ui/material-components.mjs'
 
 export interface RecruitAdvice {
   readonly candidate: ViewUnit
@@ -111,8 +110,10 @@ export function createAdviceAnchor(panel: Element, container: Element) {
 
     const anchor = anchorIn(stage, present)
     const { candidate, advice } = shown
-    const attrs = 'data-creature-advice'
-    renderOnce(anchor, adviceTriggerMarkup({ unit: candidate, advice, attrs }))
+    const title = advice.headline
+    const label = `${candidate.name} : ${title}`
+    const { verdict } = advice
+    renderOnce(anchor, { label, title, verdict }, showRecruitAdviceTrigger)
     const trigger = anchor.querySelector<HTMLButtonElement>(
       '[data-creature-advice]',
     )

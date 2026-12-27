@@ -8,7 +8,6 @@ import {
 } from './creature-portraits.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { recruitChoices } from './creature-view-state.mjs'
-import { inspectionNarrative } from './creature-view-texts.mjs'
 import {
   readMessage,
   renderMaterialNodes,
@@ -17,12 +16,7 @@ import {
   showRecruitVariants,
 } from './ui/mui-runtime.mjs'
 import { required } from './required-value.mjs'
-import {
-  createUIElement,
-  creatureStatsMarkup,
-  escapeUI,
-  renderMarkup,
-} from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 
 import type { CreaturePortraitCanvas } from '../components/creature/CreaturePortrait/CreaturePortrait.types.js'
 import type { CreatureUpgradeOption } from '../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
@@ -35,16 +29,6 @@ import type {
 import type { RecruitVariantChoice } from '../components/creature/RecruitVariantCaption/RecruitVariantCaption.types.js'
 
 const rankNames = ['', 'I', 'II', 'III', 'IV', 'V', 'VI']
-const inspectionFields = [
-  'attack',
-  'defense',
-  'damage',
-  'health',
-  'speed',
-  'currentHealth',
-  'remainingShots',
-  'remainingRetaliations',
-]
 
 function createBox(tag: 'div' | 'section' | 'aside', name: string) {
   const box = createUIElement(tag)
@@ -107,31 +91,32 @@ export function createCreatureHeader(
   return header
 }
 
-export const inspectionDescription = (unit: ShownUnit) =>
-  `<div class="creature-facts">${creatureStatsMarkup(unit || {}, { fields: inspectionFields })}</div>${inspectionNarrative(unit)}`
-
-export const descriptionPanel = (description: string) =>
-  `<div class="creature-inspection__panel" data-creature-detail="description">${description}</div>`
-
-export const purchaseDetails = (unit: ShownUnit) =>
-  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description"></div>`
-
 export function createFeatured(
   unit: ShownUnit,
-  details: string,
   { isInspection = false, hasTabs = false } = {},
-) {
+): { featured: HTMLElement; details: HTMLElement } {
   const featured = createBox('div', 'featured-creature')
-  if (isInspection) featured.classList.add('creature-inspection')
-
-  const variant =
-    isInspection && !hasTabs ? ' creature-details--description-only' : ''
-  renderMarkup(
-    featured,
-    `<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${escapeUI(unit?.name)}"></canvas></div><div class="creature-details${variant}">${details}</div>`,
+  const stage = createBox('div', 'creature-stage')
+  const canvas = createUIElement('canvas')
+  const details = createBox('div', 'creature-details')
+  const descriptionOnly = isInspection && !hasTabs
+  canvas.dataset['previewCreature'] = String(unit?.id)
+  canvas.setAttribute('aria-label', `Animated ${unit?.name ?? ''}`)
+  stage.append(canvas)
+  featured.append(stage, details)
+  featured.classList.toggle('creature-inspection', isInspection)
+  details.classList.toggle(
+    'creature-details--description-only',
+    descriptionOnly,
   )
 
-  return featured
+  return { featured, details }
+}
+
+export function preparePurchaseDetails(details: HTMLElement): void {
+  const facts = createBox('div', 'creature-facts')
+  const description = createBox('div', 'recruit-description')
+  details.append(facts, description)
 }
 
 interface Choice {

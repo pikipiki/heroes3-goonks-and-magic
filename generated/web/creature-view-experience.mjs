@@ -3,14 +3,17 @@ import {
   rankNumberFormatter,
   rankPreviewAvailable,
 } from './creature-rank-preview.mjs'
-import { speak, textList } from './creature-view-texts.mjs'
 import { getLanguage } from './locale-state.mjs'
-import {
-  creatureStatsMarkup,
-  escapeUI,
-  ratingMarkup,
-} from './ui/material-components.mjs'
-const maximumRank = 10
+import { abilityLines } from './creature-view-texts.mjs'
+import { creatureStatDisplayRows } from './ui/data-display.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+const MAXIMUM_RANK = 10
+const FULL_PROGRESS = 100
+const COMBAT_FIELDS = [
+  'currentHealth',
+  'remainingShots',
+  'remainingRetaliations',
+]
 export const hasCreatureExperience = (unit) =>
   unit?.experienceEnabled !== false &&
   Number.isInteger(unit?.experiencePerUnit) &&
@@ -21,49 +24,70 @@ const rankThreshold = ({ experienceRanks }, wanted) => {
   )?.threshold
   return Number.isInteger(threshold) ? threshold : undefined
 }
-function progressMarkup(unit) {
+function experienceProgress(unit) {
   const { experienceRank, experiencePerUnit } = unit
+  const language = getLanguage()
+  const nextRank = experienceRank + 1
   const start = rankThreshold(unit, experienceRank) ?? 0
-  const goal = rankThreshold(unit, experienceRank + 1)
-  const progress = creatureExperienceProgress(
+  const goal = rankThreshold(unit, nextRank)
+  const progressState = creatureExperienceProgress(
     experienceRank,
     experiencePerUnit,
     start,
     goal,
-    maximumRank,
+    MAXIMUM_RANK,
   )
-  if (progress.kind === 'maximum')
-    return `<span class="creature-rank__xp-text">${speak('Rang maximal atteint.', 'Maximum rank reached.')}</span>`
-  const formatter = rankNumberFormatter(getLanguage() === 'fr')
+  if (progressState.kind === 'maximum') {
+    const experienceText = readMessage('creatureDetail.maximumRank', language)
+    return { experienceText, progress: null }
+  }
+  const formatter = rankNumberFormatter(language === 'fr')
   const experience = formatter.format(experiencePerUnit)
-  if (progress.kind === 'experience')
-    return `<span class="creature-rank__xp-text">${experience} XP</span>`
-  const label = speak('XP vers le rang ', 'XP to rank ') + (experienceRank + 1)
-  return `<span class="creature-rank__xp-text">${experience} / ${formatter.format(progress.goal)} XP</span><progress class="creature-rank__xp" value="${progress.value}" max="${progress.max}" aria-label="${escapeUI(label)}"></progress>`
+  if (progressState.kind === 'experience') {
+    const experienceText = `${experience} XP`
+    return { experienceText, progress: null }
+  }
+  const labelTemplate = readMessage('creatureDetail.xpToRank', language)
+  const label = labelTemplate.replace('{rank}', String(nextRank))
+  const relative = (progressState.value / progressState.max) * FULL_PROGRESS
+  const percent = Math.max(0, Math.min(FULL_PROGRESS, relative))
+  const displayedGoal = formatter.format(progressState.goal)
+  const experienceText = `${experience} / ${displayedGoal} XP`
+  const progress = { label, percent }
+  return { experienceText, progress }
 }
-const hasRankPreview = ({ experienceRanks, experienceRank }) =>
-  rankPreviewAvailable(experienceRanks) && !!experienceRanks?.[experienceRank]
-function experienceSection(unit) {
-  const { experienceRank, experienceBonuses } = unit
-  const label = `${speak('Rang ', 'Rank ')}${experienceRank} / ${maximumRank}`
-  const bonuses = experienceBonuses?.length
-    ? `<p>${speak('Bonus du rang actuel', 'Current rank bonuses')}</p>${textList(experienceBonuses)}`
-    : ''
-  const preview = hasRankPreview(unit)
-    ? '<div class="creature-rank__host" data-rank-preview-host></div>'
-    : ''
-  const rating = ratingMarkup({
-    value: experienceRank,
-    max: maximumRank,
-    label,
-  })
-  return `<section class="creature-abilities creature-experience" data-creature-experience aria-label="${speak('Expérience de la troupe', 'Troop experience')}"><p class="creature-rank__head"><strong>${escapeUI(label)}</strong>${progressMarkup(unit)}</p>${rating}${bonuses}${preview}</section>`
+function hasRankPreview({ experienceRanks, experienceRank }) {
+  const available = rankPreviewAvailable(experienceRanks)
+  return available && Boolean(experienceRanks?.[experienceRank])
 }
-export function statisticsMarkup(unit) {
-  const experience = experienceSection(unit)
-  if (!hasRankPreview(unit))
-    return `<div class="creature-facts">${creatureStatsMarkup(unit)}${experience}</div>`
-  const fields = ['currentHealth', 'remainingShots', 'remainingRetaliations']
-  const facts = unit.inCombat ? creatureStatsMarkup(unit, { fields }) : ''
-  return `<div class="creature-facts">${facts}${experience}</div><div class="creature-inspection__chart"></div>`
+function visibleStats(unit, hasPreview) {
+  if (!hasPreview) {
+    return creatureStatDisplayRows(unit)
+  }
+  return unit.inCombat ? creatureStatDisplayRows(unit, COMBAT_FIELDS) : null
+}
+export function creatureExperienceView(unit) {
+  const language = getLanguage()
+  const rank = unit.experienceRank
+  const title = readMessage('creatureDetail.rank', language)
+  const rankLabel = `${title} ${rank} / ${MAXIMUM_RANK}`
+  const sectionLabel = readMessage('creatureDetail.experienceSection', language)
+  const bonusesLabel = readMessage('creatureDetail.currentBonuses', language)
+  const bonuses = abilityLines(unit.experienceBonuses)
+  const hasPreview = hasRankPreview(unit)
+  const stats = visibleStats(unit, hasPreview)
+  const { experienceText, progress } = experienceProgress(unit)
+  const maximumRank = MAXIMUM_RANK
+  return {
+    stats,
+    sectionLabel,
+    rankLabel,
+    rank,
+    maximumRank,
+    experienceText,
+    progress,
+    bonusesLabel,
+    bonuses,
+    hasPreview,
+  }
 }

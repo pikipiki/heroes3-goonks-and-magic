@@ -981,18 +981,18 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "e03a3fd21ca7a5cc245b3250630d4581c57976fec006010a12f5d7584f06d6c7",
+      "sourceSHA256": "f39d9d9651b8df492dc521e2a00b6f9327a4b68cd5687943a11abf4213ba0f05",
       "evidence": [
         {
-          "line": 182,
+          "line": 183,
           "excerpt": "const root = document.createElement('section')"
         },
         {
-          "line": 188,
+          "line": 189,
           "excerpt": "`<header class=\"mobile-top\"><span class=\"mobile-brand\">GOONK</span><div class=\"mobile-title\">Préparation de l’aventure</div><div class=\"mobile-resources\"></div><div class=\"battle-t"
         },
         {
-          "line": 197,
+          "line": 198,
           "excerpt": "const viewportFrame = document.createElement('div')"
         }
       ],
@@ -2968,15 +2968,15 @@
         "quantity",
         "feedback"
       ],
-      "sourceSHA256": "f424604f25fb98cfde6105f4d4f252aea89b73e3531062bd79c74e6a2fc7b79b",
+      "sourceSHA256": "38ff62123585251a1ef960b6af6bbcb5000f0144a79f55c67a909d43afdc36e2",
       "evidence": [
         {
           "line": 57,
           "excerpt": "export function recruitmentSummary("
         },
         {
-          "line": 98,
-          "excerpt": "export function recruitmentSummaryMarkup("
+          "line": 93,
+          "excerpt": "export function describeRecruitAmountSummary("
         }
       ],
       "review": "source-reviewed"

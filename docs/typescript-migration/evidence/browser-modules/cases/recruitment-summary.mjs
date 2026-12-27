@@ -55,28 +55,90 @@ const inWindow = (assetList, action) => (module) => {
   }
 }
 
-const withoutFolder = (markup) =>
-  markup.replaceAll(/file:[^"]*\/web\//g, 'web/')
+const withoutFolder = (address) =>
+  address?.replaceAll(/file:[^"]*\/web\//g, 'web/')
+
+const entities = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+}
+
+const readText = (text) =>
+  text?.replaceAll(/&(?:amp|lt|gt|quot|#39);/g, (entity) => entities[entity])
+
+const priceMarkup =
+  /<span class="creature-price" data-total-resource="([^"]*)">(?:<img src="([^"]*)" alt="([^"]*)" width="16" height="16">|<span>([^<]*)<\/span>)<span>([^<]*)<\/span><\/span>/g
+
+function readLegacyAmount(markup) {
+  const title = '<span class="recruit-total-label">Total</span>'
+  if (!markup.startsWith(title)) {
+    return { loadingLabel: readText(markup), prices: [] }
+  }
+
+  const unavailable = markup.match(
+    /<span class="recruit-unavailable">([^<]*)<\/span>/,
+  )
+  const prices = Array.from(
+    markup.matchAll(priceMarkup),
+    ([, key, icon, alt, label, amount]) => ({
+      resourceKey: readText(key),
+      resourceLabel: readText(alt ?? label),
+      quantityLabel: readText(amount),
+      iconSource: withoutFolder(readText(icon)),
+    }),
+  )
+  const unavailableLabel = readText(unavailable?.[1])
+
+  return { prices, unavailableLabel }
+}
+
+export function projectModule(module) {
+  const { recruitmentSummaryMarkup, describeRecruitAmountSummary, ...exports } =
+    module
+
+  function amountSummary(...args) {
+    if (!describeRecruitAmountSummary) {
+      return readLegacyAmount(recruitmentSummaryMarkup(...args))
+    }
+
+    const { loadingLabel, prices, unavailableLabel } =
+      describeRecruitAmountSummary(...args)
+    const normalized = prices.map((price) => ({
+      ...price,
+      iconSource: withoutFolder(price.iconSource),
+    }))
+    if (loadingLabel !== undefined) {
+      return { loadingLabel, prices: normalized }
+    }
+
+    return { prices: normalized, unavailableLabel }
+  }
+
+  return { ...exports, amountSummary }
+}
 
 function summaries(state, assetList) {
   const describe = inEachLanguage((module) => [
     module.recruitmentSummary(state),
-    module.recruitmentSummaryMarkup(state),
-    module.recruitmentSummaryMarkup(state, undefined, assetList),
+    module.amountSummary(state),
+    module.amountSummary(state, undefined, assetList),
     ...['fr', 'en', 'de'].flatMap((language) => [
       module.recruitmentSummary(state, language),
       module.recruitmentSummary(state, language, { compact: true }),
-      module.recruitmentSummaryMarkup(state, language, assetList),
+      module.amountSummary(state, language, assetList),
     ]),
   ])
-  const plain = (module) => describe(module).flat().map(withoutFolder)
+  const plain = (module) => describe(module).flat()
   return (module) => [plain(module), inWindow(assetList, plain)(module)]
 }
 
 export default function* recruitmentSummaryCases() {
   const { pick } = createRandom(71)
   yield ['no state', (module) => module.recruitmentSummary()]
-  yield ['no state markup', (module) => module.recruitmentSummaryMarkup()]
+  yield ['no state markup', (module) => module.amountSummary()]
   let turn = 0
   for (const state of states)
     for (let round = 0; round < 2; round++) {

@@ -34,6 +34,12 @@ Pour les changements du moteur, suivre également `work/vcmi-wasm/AGENTS.md` et 
 
 Pour les écrans mobiles et iPad en paysage, privilégier une colonne de commandes à droite (titre et fermeture inclus) lorsqu'un en-tête réduit trop la hauteur du contenu. Ne pas dupliquer les boutons « Retour » ; la croix ferme le panneau et la navigation reste dans la zone d’actions ; permettre le défilement vertical des panneaux dont le contenu ne tient pas, sans désactiver ce geste sur un ancêtre.
 
+## Copies temporaires de contrôle sur le Mac
+
+Créer les copies destinées uniquement à un contrôle avec `node tests/quality/local-check-workspace.mts <révision> -- <commande> [arguments]`. Le lanceur vérifie l’espace libre avant la création et retire sa copie propre après la commande, même en cas d’échec. Une copie avec des changements, un nouveau commit ou un processus encore actif est conservée et son chemin est affiché.
+
+Garder les branches de travail et les preuves à conserver hors des copies de contrôle. Pour libérer un ancien checkout de préparation, vérifier son périmètre et son état Git avant de réduire les fichiers suivis matérialisés avec la sélection sparse. Ne pas supprimer d’autres dossiers temporaires par leur préfixe.
+
 ## Docker Desktop et workers Claude
 
 Quand un lot utilise Docker sur le Mac, appliquer le [skill de fermeture](.agents/skills/release-docker-desktop/SKILL.md) dès que le dernier contrôle Docker est terminé. Fermer Docker Desktop automatiquement s’il est inoccupé pour rendre les ressources aux workers Claude. Garder l’application ouverte lorsqu’un autre projet ou une autre session utilise le moteur.

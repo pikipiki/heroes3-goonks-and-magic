@@ -854,3 +854,9 @@ P06. Rang et Accordéons passe son précontrôle en 4 min 20 s et tourne en [qua
 ## Publication Rang et Accordéons
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52124516704) passe sur `341adea7ebdc3d9ddde512ca8292918671b70697`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Préparation des présentations sur Rang et Accordéons
+
+P06. Les PR 173, 178, 204 à 209 et 218 sont aussi préparées directement sur Rang et Accordéons publié. Cette composition permet de poursuivre si le contrôle du parcours classique bloque l’ossature mobile et Combat. Elle doit passer ses contrôles exacts avant fusion. La préparation reprend les neuf changements, le garde du disque et sa preuve native exacte. Le raccord des offres de recrutement conserve l’ossature publiée. Le groupe mobile garde son propre candidat et ses preuves.
+
+La composition sur Rang passe 743 essais ciblés et couvre 36 modules à 100 % aux quatre mesures. Le parcours classique anglais a reproduit la même erreur de déplacement sur le paquet mobile local. Celui-ci attend son contrôle GitHub ciblé.

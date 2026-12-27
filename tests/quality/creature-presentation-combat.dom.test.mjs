@@ -80,13 +80,15 @@ it.each([
 
     presentation.update({
       mode: 'creature',
-      creatureUnit: { ...veteran, inCombat },
+      creatureUnit: { ...veteran, inCombat, spellEffects: [{ turns: 1 }] },
     })
 
     const sheet = within(panel)
+    const unnamedSpells = sheet.queryAllByText(/· 1 rounds/u)
 
     await userEvent.click(sheet.getByRole('tab', { name: 'Troop experience' }))
 
+    expect(unnamedSpells).toHaveLength(shown)
     expect(sheet.getByRole('slider')).toBeTruthy()
     expect(sheet.queryAllByText('7/10')).toHaveLength(shown)
   },
