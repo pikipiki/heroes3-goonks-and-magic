@@ -1,9 +1,5 @@
 import { required } from './required-value.mjs'
-import {
-  chipMarkup,
-  escapeUI,
-  statComparisonMarkup,
-} from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 const radarMargin = { top: 24, bottom: 14, left: 36, right: 36 }
 const attributeDefinitions = [
   {
@@ -88,23 +84,25 @@ function gainChip(definition, current, preview) {
     tone: difference > 0 ? 'success' : 'error',
   }
 }
-const plainBonus = (text) => String(text).replace(/[{}]/g, '')
-function bonusChanges({ current, preview, isFrench }) {
+function plainBonus(bonus) {
+  return String(bonus).replace(/[{}]/g, '')
+}
+function gainedBonus(bonus) {
+  const label = `▲ ${plainBonus(bonus)}`
+  return { label, tone: 'success' }
+}
+function lostBonus(bonus) {
+  const label = `▼ ${plainBonus(bonus)}`
+  return { label, tone: 'error' }
+}
+function bonusChanges({ current, preview }) {
   const before = current.bonuses || []
   const after = preview.bonuses || []
   const gained = after.filter((bonus) => !before.includes(bonus))
   const lost = before.filter((bonus) => !after.includes(bonus))
-  if (!gained.length && !lost.length) return ''
-  const chips = [
-    ...gained.map((bonus) =>
-      chipMarkup({ label: '▲ ' + plainBonus(bonus), tone: 'success' }),
-    ),
-    ...lost.map((bonus) =>
-      chipMarkup({ label: '▼ ' + plainBonus(bonus), tone: 'error' }),
-    ),
-  ].join('')
-  const label = isFrench ? 'Capacités modifiées' : 'Changed abilities'
-  return `<p class="creature-rank__bonuses" aria-label="${escapeUI(label)}">${chips}</p>`
+  const increases = gained.map(gainedBonus)
+  const decreases = lost.map(lostBonus)
+  return [...increases, ...decreases]
 }
 function shownStats(unit, current, preview) {
   const shown = (name) => {
@@ -122,7 +120,7 @@ function shownStats(unit, current, preview) {
     speed: shown('speed'),
   }
 }
-export function comparisonMarkup(comparison) {
+export function rankDetails(comparison) {
   const { ranks, isFrench, unit } = comparison
   const current = comparison.current.stats
   const preview = comparison.preview.stats
@@ -146,11 +144,12 @@ export function comparisonMarkup(comparison) {
       },
     }
   })
-  const table = statComparisonMarkup({
-    rows,
-    label: isFrench ? 'Caractéristiques du rang' : 'Rank attributes',
-  })
-  return table + bonusChanges(comparison)
+  const language = isFrench ? 'fr' : 'en'
+  const label = readMessage('creatureRank.comparison', language)
+  const bonusLabel = readMessage('creatureRank.changedAbilities', language)
+  const changes = bonusChanges(comparison)
+  const bonuses = { label: bonusLabel, changes }
+  return { label, rows, bonuses }
 }
 function rankSeries({ rank, stats }, { ranks, isFrench }, color) {
   return {

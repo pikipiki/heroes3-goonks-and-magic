@@ -81,6 +81,22 @@ export function creaturePortrait(unit: PortraitUnit): string {
   return `<canvas class="unit-portrait" width="96" height="96" data-creature-portrait="${creatureId}" data-creature-key="${assetKey}" role="img" aria-label="${portraitName}"></canvas>`
 }
 
+export function createCreaturePortraitArtworkNode(
+  unit: PortraitUnit,
+  source: string | undefined,
+): HTMLImageElement | HTMLCanvasElement {
+  if (!source) {
+    return createCreaturePortraitNode(unit)
+  }
+
+  const portraitImage = document.createElement('img')
+  portraitImage.dataset['nativePortrait'] = String(Number(unit.id))
+  portraitImage.src = source
+  portraitImage.alt = unit.name ?? ''
+
+  return portraitImage
+}
+
 export function createCreaturePortraitNode(
   unit: PortraitUnit,
 ): HTMLCanvasElement {

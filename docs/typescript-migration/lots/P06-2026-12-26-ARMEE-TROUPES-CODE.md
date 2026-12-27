@@ -639,3 +639,11 @@ Les références de lisibilité, de structure et d’écriture sont diminuées s
 ### Liaison native du calendrier
 
 La vérification au rebasage du lot suivant a relevé un changement d’empreinte sur le chemin du calendrier. Le changement de traduction du calendrier en production a été retiré. Le test du composant utilise deux libellés traduits existants et conserve tous ses contrôles. Les sources du calendrier en production correspondent aux octets authentifiés et les trois contrôles natifs repassent sur le delta final.
+
+## Créatures, Portraits et Accordéons sur 2eefdc8a8
+
+Les cinq PR critiques 187 à 191 sont assemblées sur le groupe de recrutement. Le regroupement inclut Rang, Amélioration, Accordéons, Portraits de l’armée et Icône du commandant. Les 38 tests de reprise, les deux projets TypeScript stricts, la portée, le lint et les trois contrôles natifs passent. Les preuves individuelles de couverture et les captures restent sur les branches des PR.
+
+L’empreinte déplacée du calendrier de recrutement a été retirée sur le parent. L’assertion du parcours d’embuscade retrouve les octets attestés et passe sans mettre à jour son seuil ou sa preuve. Les autres transitions restent conservées.
+
+Après la publication des filtres différés et du recrutement, transposer sur le parent Pages exact, vérifier les suites puis qualifier les cinq PR ensemble.

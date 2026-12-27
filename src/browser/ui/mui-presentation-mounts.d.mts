@@ -1,3 +1,5 @@
+import type { CreatureUpgradesProps } from '../../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
+import type { CommanderDockArtProps } from '../../components/hero/CommanderDockArt/CommanderDockArt.types.js'
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
 import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.js'
 import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
@@ -57,4 +59,14 @@ export declare function showPurchaseRecruitCalendar(
 export declare function showRecruitVariants(
   host: Element,
   choices: readonly RecruitVariantChoice[],
+): void
+
+export declare function showCreatureUpgrades(
+  host: Element,
+  props: CreatureUpgradesProps,
+): void
+
+export declare function showCommanderDockArt(
+  host: Element,
+  props: CommanderDockArtProps,
 ): void

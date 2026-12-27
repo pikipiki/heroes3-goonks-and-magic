@@ -31,23 +31,14 @@ export interface PanelMount {
   readonly toggle: (visible: boolean) => void
 }
 
-export interface AccordionOptions {
-  readonly parent: Element
-  readonly className?: string
-  readonly markup?: string
-  readonly open?: boolean
-  readonly existingHost?: HTMLElement | null | undefined
-}
-
 export interface RatingOptions {
   readonly value: number
   readonly max?: number
   readonly label?: string
 }
 
-export declare function createAccordion(
-  options: AccordionOptions,
-): HTMLDetailsElement
+export { createAccordion } from './accordion.mjs'
+export type { AccordionOptions } from './accordion.types.mjs'
 export declare const commanderSkillArt: (skillId: number) => string
 
 export declare function ratingMarkup(options: RatingOptions): string

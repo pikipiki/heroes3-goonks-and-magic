@@ -20,7 +20,8 @@ vi.hoisted(() => {
 vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => hallDouble(),
 }))
-vi.mock('../../web/creature-portraits.mjs', () => ({
+vi.mock('../../web/creature-portraits.mjs', async (importOriginal) => ({
+  ...(await importOriginal()),
   creaturePortrait: () => '<i></i>',
 }))
 
