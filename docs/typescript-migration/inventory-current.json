@@ -6261,6 +6261,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/hero/TroopEquipmentStats/TroopEquipmentStats.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -8337,6 +8353,12 @@
   "src/pages/ThievesGuildPage/ThievesGuildPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/TroopEquipmentInventory/mountTroopEquipmentOffer.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-troop-equipment-offer.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11118,6 +11140,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-online-lobby-notice.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-troop-equipment-offer.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

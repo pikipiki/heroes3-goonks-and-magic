@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les avis du lobby sont montés en React et le cadre reprend les nœuds natifs. Les 62 essais couvrent cinq modules à 100 % et les 16 comparaisons locales sont identiques.
+P06. Les offres d’équipement montent leurs textes en React avec le canvas du peintre existant. Les 83 essais, les trois modules à 100 % et les douze comparaisons locales passent.
 
 P06. Armée 137, 138, 139 et 141 est en ligne sur 1a2e0b1f8. Les neuf tâches Pages passent et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Il reste 68 écritures HTML dans 35 fichiers sur la version publique. Le prochain contrôle porte sur Bâtiments 160 à 162.
 

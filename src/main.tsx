@@ -305,3 +305,5 @@ export {
 } from './pages/HostedLibrary/mountHostedLibrary'
 
 export { showOnlineLobbyNotice } from './pages/OnlineLobbyPresentation/mountOnlineLobbyNotice'
+
+export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
