@@ -7332,6 +7332,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/navigation/VerticalTabs/VerticalTabs.stories.tsx": {
+    "evidence": "Storybook, découverte des stories de composants",
+    "owner": "frontend",
+    "role": "design_prototype"
+  },
+  "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project react, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/navigation/VerticalTabs/VerticalTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",

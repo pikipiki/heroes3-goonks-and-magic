@@ -982,3 +982,5 @@ Après la dernière publication P06, comparer A, B et C sur les mêmes dix modul
 ## Préparation de la géométrie des sélecteurs P05
 
 Le module DeepSeek corrigé conserve les directions automatique, haut et bas et calcule la hauteur disponible à partir du cadre mesuré. Les trois tests ciblés passent et le module émis atteint 100 % aux quatre mesures. Le premier résultat omettait la direction automatique et les mesures indéfinies. Ils ont été ajoutés aux contraintes de correction. La bibliothèque React garde son fonctionnement actuel jusqu’à l’intégration de P05.
+
+P05. Les onglets verticaux sont préparés en React TypeScript sur la branche de géométrie des sélecteurs. Le module DeepSeek passe trois tests et les quatre mesures à 100 %. Son intégration et les stories attendent le lot P05. La première réponse a atteint sa limite de sortie. La seconde a importé MUI directement. La correction finale reprend la façade commune et conserve les trois orientations ainsi que la sélection et les onglets désactivés. Le composant reste indépendant de la voie publiée.

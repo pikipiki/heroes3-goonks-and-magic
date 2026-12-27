@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Les onglets verticaux sont préparés en React TypeScript sur la branche de géométrie des sélecteurs. Le module DeepSeek passe trois tests et les quatre mesures à 100 %. Son intégration et les stories attendent le lot P05.
+
 P05. La géométrie des sélecteurs est préparée sur une branche séparée. Le module DeepSeek corrigé passe trois tests et les quatre mesures à 100 %. Son intégration dans le sélecteur commun attend le lot P05.
 
 P06. Les fragments et le rapprochement de Présentations sont verts. La dernière comparaison Chargement se poursuit après la récupération lente des dépendances de navigateur. Le précontrôle complet du prochain lot est sauvegardé à `ec3479a62`. Les quatre fragments tournent dans son propre essai GitHub.

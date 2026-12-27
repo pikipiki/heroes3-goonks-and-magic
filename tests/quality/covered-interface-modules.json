@@ -127,6 +127,7 @@
   "src/components/menu/ToggleSetting/ToggleSetting.tsx",
   "src/components/mithril/MithrilOffer/MithrilOffer.tsx",
   "src/components/mithril/MithrilPrices/MithrilPrices.tsx",
+  "src/components/navigation/VerticalTabs/VerticalTabs.tsx",
   "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.tsx",
   "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.tsx",
   "src/components/online/HostedDeleteCopy/HostedDeleteCopy.tsx",
