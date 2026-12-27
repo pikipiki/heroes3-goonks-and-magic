@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05 conserve le correctif du pilote Safari qui appuie directement sur le bouton « New adventure » déjà détecté. Le paquet de jeu reste couvert par les preuves P05.
+
 P05. Le précontrôle sélectionne les stories des onglets, les interactions des sélecteurs, trois écrans et le lancement moteur. Ses 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures.
 
 P05. Les sélecteurs typés et les onglets verticaux sont recomposés sur le candidat P04. La construction MUI, les 21 tests ciblés et les trois modules à 100 % passent.

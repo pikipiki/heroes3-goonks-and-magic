@@ -1118,3 +1118,7 @@ La branche réunit le calcul du placement du menu, le libellé littéral et les 
 ## Précontrôle des sélecteurs P05
 
 Le plan comprend les onglets Storybook, l'ouverture des listes dans un dialogue et vers le haut, et le lancement natif dans Chromium et WebKit. Les écrans de création de partie, de recrutement et de préparation de partie sont comparés. Les 45 tests du plan passent et couvrent les cinq modules modifiés au complet. Les quatre fragments globaux et leur rapprochement restent dans le précontrôle GitHub. Lancer le plan dès le push P04, avec une qualification complète qui attendra la preuve Pages de P04.
+
+## Correctif du pilote Safari pour les prochaines publications
+
+Le pilote réutilise le bouton « New adventure » confirmé, puis vérifie l'ouverture du salon. La vérification locale par pilote simulé confirme l'ordre et conserve les interactions du jeu et des deux orientations. La [validation réelle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) sur Pages P06 est en cours. Seul le script de test est repris dans P05. La définition temporaire du rejeu et les valeurs épinglées à P06 restent sur la branche de diagnostic.
