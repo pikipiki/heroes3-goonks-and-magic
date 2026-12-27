@@ -335,3 +335,6 @@ export {
   showBattleLastSpellLabel,
   showHeroRosterScrollButton,
 } from './pages/SceneControls/mountSceneControls'
+
+export * from './pages/hosted-presentation.mjs'
+export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'

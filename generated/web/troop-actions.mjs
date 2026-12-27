@@ -5,13 +5,12 @@ import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { createTimer } from './timed-wait.mjs'
 import {
-  escapeUI,
-  renderMarkup,
-  screenHeaderMarkup,
+  restoreMovedActions,
   uiText,
   useScreenComponents,
 } from './ui/material-components.mjs'
 import { useModalBoundary } from './ui/modal-boundary.mjs'
+import { paintTroopActions } from './ui/mui-runtime.mjs'
 const answerLimit = 5000
 const idle = { confirming: false, pending: false, message: '' }
 function loadIcon(name) {
@@ -40,25 +39,33 @@ export function troopActionCapabilities(state, armyId, slot) {
     deploy.targets.some((target) => target.available)
   return { army, unit, dismiss, leave }
 }
-const confirmationMarkup = () =>
-  `<h3>${uiText('Dismiss this troop?', 'Renvoyer cette troupe ?')}</h3><p>${uiText('All creatures in this stack will leave your army permanently. They will not remain on the map.', 'Toutes les créatures de cette troupe quitteront définitivement ton armée. Elles ne resteront pas sur la carte.')}</p>`
+function confirmationCopy() {
+  const title = uiText('Dismiss this troop?', 'Renvoyer cette troupe ?')
+  const body = uiText(
+    'All creatures in this stack will leave your army permanently. They will not remain on the map.',
+    'Toutes les créatures de cette troupe quitteront définitivement ton armée. Elles ne resteront pas sur la carte.',
+  )
+  return { title, body }
+}
 function lastStackNote({ army, unit }) {
-  if (!army.needsLastStack || stackCount(army) !== 1) return ''
-  const reason =
-    unit.count > 1
-      ? uiText(
-          'The hero must keep at least one creature. Split this stack first to keep some of them.',
-          'Le héros doit garder au moins une créature. Scinde cette troupe pour en garder une partie.',
-        )
-      : uiText(
-          'The hero must keep their last creature.',
-          'Le héros doit garder sa dernière créature.',
-        )
-  return `<p>${reason}</p>`
+  if (!army.needsLastStack || stackCount(army) !== 1) {
+    return null
+  }
+  return unit.count > 1
+    ? uiText(
+        'The hero must keep at least one creature. Split this stack first to keep some of them.',
+        'Le héros doit garder au moins une créature. Scinde cette troupe pour en garder une partie.',
+      )
+    : uiText(
+        'The hero must keep their last creature.',
+        'Le héros doit garder sa dernière créature.',
+      )
 }
 function leaveNote({ leave, inTown }) {
-  if (leave) return ''
-  const reason = inTown
+  if (leave) {
+    return null
+  }
+  return inTown
     ? uiText(
         'Close the town and open the hero army to leave troops on the map.',
         'Ferme le château et ouvre l’armée du héros pour laisser une troupe sur la carte.',
@@ -67,34 +74,59 @@ function leaveNote({ leave, inTown }) {
         'Leaving troops requires a hero on land, an eligible troop and an empty adjacent tile.',
         'Pour laisser une troupe : un héros à terre, une troupe autorisée et une case adjacente libre.',
       )
-  return `<p>${reason}</p>`
 }
-const choiceMarkup = (
-  view,
-) => `<div class="troop-action-choices"><button data-troop-action="leave" ${view.leave ? '' : 'disabled'}><img src="./web/h3-theme/troop-leave.svg" alt=""><strong>${uiText('Leave on the map', 'Laisser sur la carte')}</strong><span>${uiText('Choose the quantity and an adjacent tile.', 'Choisis la quantité et une case adjacente.')}</span></button><button data-troop-action="dismiss" ${view.dismiss ? '' : 'disabled'}><img src="./web/h3-theme/troop-dismiss.svg" alt=""><strong>${uiText('Dismiss', 'Renvoyer')}</strong><span>${uiText('The troop leaves permanently. Confirmation required.', 'La troupe part définitivement. Confirmation requise.')}</span></button></div>
-   ${lastStackNote(view)}${leaveNote(view)}`
-function footerMarkup({ confirming, pending, dismiss, message }) {
-  const status = pending
+function leaveCopy(leaveAllowed) {
+  const title = uiText('Leave on the map', 'Laisser sur la carte')
+  const description = uiText(
+    'Choose the quantity and an adjacent tile.',
+    'Choisis la quantité et une case adjacente.',
+  )
+  const disabled = !leaveAllowed
+  return { title, description, disabled }
+}
+function dismissCopy(dismissAllowed) {
+  const title = uiText('Dismiss', 'Renvoyer')
+  const description = uiText(
+    'The troop leaves permanently. Confirmation required.',
+    'La troupe part définitivement. Confirmation requise.',
+  )
+  const disabled = !dismissAllowed
+  return { title, description, disabled }
+}
+function displayOf(view) {
+  const { army, unit, confirming, pending, dismiss, leave, message } = view
+  const title = uiText('Manage troop', 'Gérer la troupe')
+  const unitName = unit.name ?? ''
+  const unitLabel = `${unitName} × ${unit.count}`
+  const armyName = army.name ?? ''
+  const confirmation = confirming ? confirmationCopy() : null
+  const leaveChoice = leaveCopy(leave)
+  const dismissChoice = dismissCopy(dismiss)
+  const stackRestriction = lastStackNote(view)
+  const leaveRestriction = leaveNote(view)
+  const statusMessage = pending
     ? uiText('Waiting for the game…', 'En attente du jeu…')
     : message
-  const confirm = confirming
-    ? `<button class="primary" data-troop-action="confirm" ${pending || !dismiss ? 'disabled' : ''}>${uiText('Dismiss permanently', 'Renvoyer définitivement')}</button>`
-    : ''
-  const back = confirming
+  const confirmLabel = uiText('Dismiss permanently', 'Renvoyer définitivement')
+  const confirmDisabled = pending || !dismiss
+  const backLabel = confirming
     ? uiText('Cancel', 'Annuler')
     : uiText('Back', 'Retour')
-  return `<footer><p role="status">${escapeUI(status)}</p>${confirm}<button data-troop-action="back" ${pending ? 'disabled' : ''}>${back}</button></footer>`
-}
-function panelMarkup(view) {
-  const { army, unit, confirming } = view
-  const header = screenHeaderMarkup({
-    title: uiText('Manage troop', 'Gérer la troupe'),
-    titleId: 'troop-actions-title',
-  })
-  return `${header}<div class="progression-scroll">
-   <article class="troop-action-unit"><div><h3>${escapeUI(unit.name)} × ${unit.count}</h3><p>${escapeUI(army.name)}</p></div></article>
-   ${confirming ? confirmationMarkup() : choiceMarkup(view)}
-   </div>${footerMarkup(view)}`
+  return {
+    title,
+    unitLabel,
+    armyName,
+    confirmation,
+    leaveChoice,
+    dismissChoice,
+    lastStackNote: stackRestriction,
+    leaveNote: leaveRestriction,
+    statusMessage,
+    confirmLabel,
+    confirmDisabled,
+    backLabel,
+    pending,
+  }
 }
 function createTroopPanel(root) {
   const panel = document.createElement('section')
@@ -114,6 +146,7 @@ function createTroopPanel(root) {
     unmount() {
       signature = ''
       root.removeAttribute('data-troop-actions')
+      restoreMovedActions(panel)
       panel.remove()
       useModalBoundary(panel)
       opener.restore()
@@ -123,7 +156,8 @@ function createTroopPanel(root) {
       if (key === signature) return
       signature = key
       root.setAttribute('data-troop-actions', '')
-      renderMarkup(panel, panelMarkup(view))
+      restoreMovedActions(panel)
+      paintTroopActions(panel, displayOf(view))
     },
     focusFirst: (selector) => panel.querySelector(selector)?.focus(),
   }

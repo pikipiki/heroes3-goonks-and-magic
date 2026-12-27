@@ -601,3 +601,9 @@ Les diffs du sélecteur de château, de Dialogue et Lobby et de la ligne de scé
 ## Publication Présentations et Échange
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) passe sur `d34b2427c1aaea572c4761a64f1adc6b54d2fc4f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+### Château, Suppression et Actions de troupe sur le parent en ligne
+
+Les PR 179, 181 et 182 sont assemblées directement sur Pages e065bd8e0. Le groupe reprend seulement le petit adaptateur de rendu nécessaire au dialogue de suppression. Les deux TypeScript stricts, la portée, les règles d’écriture, les vingt-six tests ciblés et les trois contrôles natifs passent sur ce parent. Les écrans restés dans Dialogue et Lobby suivent leur propre qualification.
+
+Lancer les suites locales exactes sur le commit ci-dessus, puis son seul contrôle GitHub. Vérifier la révision Pages et Safari iPhone avant de clore les trois PR.

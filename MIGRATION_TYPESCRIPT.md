@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Château, Suppression et Actions de troupe passe ses contrôles ciblés indépendamment de Dialogue et Lobby, sur le parent Pages e065bd8e0.
+
 P06. Présentations et Échange passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur `d34b2427`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. Les PR Bâtiments 160 à 162 sont closes après Pages et Safari iPhone. Les travaux suivants sont sauvegardés pendant la qualification unique de Présentations et Échange.
