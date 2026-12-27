@@ -88,3 +88,19 @@ Deux fichiers sur vingt passent et leurs onze tests sont inchangés. Le troisiè
 | scope-reconcile-browser.test.mjs | La signature importée exige report alors que les appels existants l'omettent. |
 
 Le modèle demande une route différente uniquement si elle est réellement résolue, une signature connue avant tout argument générique et une réponse complète sans texte annexe. Mettre de côté un accès non typé si la preuve exige de changer la capacité du code ou la déclaration d'un autre module. Garder les formes de fonctions, les assertions et les valeurs existantes. Reprendre cette file après typage des dépendances des tests et vérifier une nouvelle sélection avant l'envoi. Le reste de la migration garde la priorité.
+
+## Quatrième sélection et sauvegarde de New Building
+
+Les 20 fichiers sélectionnés ont passé 82 tests témoins. Le modèle a reçu les diagnostics du renommage mécanique et les chemins d’imports résolus dans le bon sens. Parmi huit réponses, seule la conversion de new-building.test.mjs est acceptée. Elle conserve ses dix tests et le même AST après effacement des types, avec un chemin d’import approuvé. Le test et les cinq cas du vérificateur passent sur la branche d’assemblage. Le projet TypeScript strict et la portée sont vérifiés avant le commit. Les 14 conversions préservées représentent 50 tests.
+
+| Fichier laissé en JavaScript | Cause du refus |
+| --- | --- |
+| creature-power.test.mjs | La propriété castsPerTurn manque dans une variante du résultat. |
+| scenario-details.test.mjs | Le type émis exige des propriétés omises intentionnellement par les assertions historiques. |
+| static-data-catalogs.test.mjs | La réponse est tronquée à la limite des jetons de sortie. |
+| battle-dual-view-geometry.dom.test.mjs | La réponse est tronquée à la limite des jetons de sortie. |
+| town-buildings.test.mjs | L’accès capitol reste issu d’un type non résolu par le linter. |
+| mobile-autosave-delete-success.dom.test.mjs | Une modification exécutable est détectée après effacement des types. |
+| retry-browser-crash.test.mjs | Le mock raccourci de spawnSync ne correspond pas au type réel et un élément est potentiellement absent. |
+
+Les huit reçus de cet essai représentent 0,087776472 USD. Les trois essais précédents plus ce début de pilote totalisent 0,816009180 USD avec reçus, soit 0,058286370 USD par conversion retenue. Aucune nouvelle vague n’a été transmise après le refus du contrôle automatique d’autorisation, qui demande la preuve de trois réussites avant davantage d’envois. Le fichier accepté et les sept diagnostics sont préservés. Les demandes de la sélection non envoyée restent locales. Aucun lot de cinquante lancé. Le seuil de quinze fichiers et les quatre seuils de couverture restent inchangés.
