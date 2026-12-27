@@ -3,6 +3,7 @@ import {
   createIsolationSessionKey,
   readHostingRetryState,
 } from './hosting-retry-state.mjs'
+import { hostingStartupGate } from './hosting-startup-gate.mjs'
 
 const STATUS_SELECTOR = '#hosting-status'
 const RETRY_CONTAINER = '.spinner-content'
@@ -94,17 +95,23 @@ async function showRetry(error: unknown): Promise<void> {
 }
 
 try {
-  if (!window.isSecureContext) {
+  const secure = window.isSecureContext
+  const isolated = secure && window.crossOriginIsolated
+  const needsWorker = secure && !isolated
+  const workerAvailable = needsWorker && 'serviceWorker' in navigator
+  const action = hostingStartupGate({ secure, isolated, workerAvailable })
+
+  if (action === 'secure-required') {
     throw Error(SECURE_CONTEXT_REQUIRED)
   }
 
-  if (window.crossOriginIsolated) {
+  if (action === 'worker-required') {
+    throw Error(WORKER_REQUIRED)
+  }
+
+  if (action === 'game') {
     openGame()
   } else {
-    if (!('serviceWorker' in navigator)) {
-      throw Error(WORKER_REQUIRED)
-    }
-
     await enableIsolation(navigator.serviceWorker)
   }
 } catch (error) {

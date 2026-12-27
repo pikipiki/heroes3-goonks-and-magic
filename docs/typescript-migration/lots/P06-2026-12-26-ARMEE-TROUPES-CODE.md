@@ -1074,3 +1074,7 @@ Les PR 118 et 131 et les deux modules DeepSeek relus sont recomposés sur `a24e5
 ## Parité et paquet du démarrage P07
 
 La comparaison a révélé que l'entrée publique à la racine ne trouvait pas ses deux dépendances. Le paquet les sert à côté d'elle et les ajoute au cache hors ligne. Le test du paquet importe réellement son entrée avec ces deux dépendances. Le comparateur copie les mêmes modules et conserve le cas sans dépendance de la version P06. Les six vérifications de parité passent sur `a24e59a99`. Le parcours hébergé Chromium et WebKit reste à qualifier sur GitHub.
+
+## Modules du premier lot DeepSeek dans P07
+
+Intégrer dans la branche de préparation le choix de l’écran de démarrage, la détection MIME et la vérification du marqueur de version HTML. Le compteur de reprises, les appels aux services web, le cache et le worker classique conservent leurs responsabilités. La construction inclut les deux fonctions hors ligne dans le worker sans requête supplémentaire. Les trois configurations strictes ont passé la vérification. Les sept tests des fonctions et de l’empaquetage mesurent les quatre modules à 100 % aux quatre mesures. Les 17 tests de parcours, d’empaquetage et de démarrage passent. Rejouer l’installation réelle, la reprise et le jeu sans réseau sur la composition qui suivra P05.

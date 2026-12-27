@@ -46,6 +46,11 @@
         "web/loading.mjs",
         "web/loading-state.mjs",
         "web/hosting-bootstrap.mjs",
+        "web/hosted-game-location.mjs",
+        "web/hosting-retry-state.mjs",
+        "web/hosting-startup-gate.mjs",
+        "web/offline-html-release.mjs",
+        "web/offline-image-mime.mjs",
         "web/lazy-assets.mjs"
       ],
       "success": {

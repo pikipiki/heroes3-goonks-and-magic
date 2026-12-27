@@ -52,7 +52,7 @@ self.addEventListener('install', event => {
           const integrity = htmlVersion ? '' : 'sha256-' + digest;
           const response = await fetchShell(fileURL(file), {cache: 'reload', integrity});
           if (!response.ok) throw new Error('Offline install failed for ' + file);
-          if (htmlVersion && !(await response.clone().text()).includes('<meta name="goonk-release" content="' + htmlVersion + '">')) {
+          if (htmlVersion && !hasExpectedOfflineHtmlRelease(await response.clone().text(), htmlVersion)) {
             throw new Error('Offline release changed during install');
           }
           await current.put(key, response);
@@ -104,7 +104,6 @@ function isolated(response) {
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 }
 
-const imageTypes = {png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', bmp: 'image/bmp'};
 let installedImages;
 async function readInstalledImage(file) {
   if (!navigator.storage?.getDirectory || !shell.has('asset-manifest.json')) return;
@@ -112,7 +111,7 @@ async function readInstalledImage(file) {
     const catalogue = await caches.match(cacheKey('asset-manifest.json', shell.get('asset-manifest.json')), {cacheName});
     const manifest = await catalogue.json();
     return new Map(manifest.files.filter(entry => entry.url && entry.path.startsWith('Mods/') &&
-      imageTypes[entry.path.split('.').at(-1)?.toLowerCase()]).map(entry => [fileURL(entry.url).pathname, entry]));
+      offlineImageMime(entry.path)).map(entry => [fileURL(entry.url).pathname, entry]));
   })();
   const entry = (await installedImages).get(fileURL(file).pathname);
   if (!entry) return;
@@ -123,7 +122,7 @@ async function readInstalledImage(file) {
   for (const part of ['home', 'web_user', '.local', 'share', 'vcmi', ...parts]) dir = await dir.getDirectoryHandle(part);
   const image = await (await dir.getFileHandle(name)).getFile();
   if (image.size !== entry.size) return;
-  return new Response(image, {headers: {'Content-Type': imageTypes[name.split('.').at(-1).toLowerCase()]}});
+  return new Response(image, {headers: {'Content-Type': offlineImageMime(name)}});
 }
 
 self.addEventListener('fetch', event => {

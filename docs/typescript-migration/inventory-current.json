@@ -2204,6 +2204,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hosting-startup-gate.mjs": {
+    "evidence": "src/browser/hosting-startup-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/i18n.mjs": {
     "evidence": "src/browser/i18n.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2396,6 +2401,16 @@
   },
   "generated/web/new-building.mjs": {
     "evidence": "src/browser/new-building.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/offline-html-release.mjs": {
+    "evidence": "src/browser/offline-html-release.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/offline-image-mime.mjs": {
+    "evidence": "src/browser/offline-image-mime.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3329,6 +3344,11 @@
   },
   "scripts/mod-assets.mjs": {
     "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/offline-worker-source.mjs": {
+    "evidence": "src/scripts/offline-worker-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
   },
@@ -4750,6 +4770,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosting-startup-gate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosting-startup-gate.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/i18n.mts": {
     "control": "emitted",
     "evidence": "tests/quality/online-login-and-i18n.dom.test.mjs",
@@ -4981,6 +5007,18 @@
   "src/browser/new-building.mts": {
     "control": "emitted",
     "evidence": "tests/quality/new-building.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/offline-html-release.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-release-helpers.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/offline-image-mime.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-release-helpers.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9795,6 +9833,12 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/offline-worker-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-worker-source.test.mts",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/script-policy.mts": {
     "control": "emitted",
     "evidence": "tests/script-policy.test.mjs",
@@ -11409,6 +11453,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosting-startup-gate.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/icon-button-name.mts": {
     "control": "vitest",
     "evidence": "ESLint accessibility rule and focused Vitest cases",
@@ -12233,12 +12282,22 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/offline-release-helpers.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/offline-release-refresh.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/offline-release-watch.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/offline-worker-source.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

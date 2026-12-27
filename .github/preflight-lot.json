@@ -1,50 +1,34 @@
 {
-  "storybook": [
-    "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.stories.tsx",
-    "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.stories.tsx"
-  ],
+  "storybook": [],
   "lifecycle": [
-    "material-dialog-adoption",
-    "material-dialog-select",
-    "material-menu-lifecycle",
-    "hero-exchange-lifecycle"
+    "shell-accessibility"
   ],
   "coverage": {
     "modules": [
-      "generated/web/ui/vertical-tabs.mjs",
-      "tests/quality/qualification/reuse-rules.mjs"
+      "generated/web/hosted-game-location.mjs",
+      "generated/web/hosting-retry-state.mjs",
+      "generated/web/hosting-startup-gate.mjs",
+      "generated/web/offline-html-release.mjs",
+      "generated/web/offline-image-mime.mjs"
     ],
     "tests": [
-      "tests/quality/preflight-workflow.test.mts",
-      "tests/quality/qualification-browser-proof.test.mts",
-      "tests/quality/qualification-rules.test.mjs",
-      "tests/quality/ui-markup-primitives.dom.test.mjs"
+      "tests/quality/hosted-game-location.test.mts",
+      "tests/quality/hosting-retry-state.test.mts",
+      "tests/quality/hosting-startup-gate.test.mts",
+      "tests/quality/offline-release-helpers.test.mts"
     ]
   },
   "visual": [
     {
-      "suite": "gameplay",
+      "suite": "adventure-loading",
       "screens": [
-        "map",
-        "battle",
-        "exchange",
-        "hero-worn-filled",
-        "hero-skills",
-        "hero-army"
-      ]
-    },
-    {
-      "suite": "henchman",
-      "screens": [
-        "hero-henchman-choose",
-        "hero-henchman-banner"
+        "adventure-loading-engine",
+        "adventure-loading-first-window"
       ]
     }
   ],
   "engine": [
-    "battle target selection on chromium",
-    "battle target selection on webkit",
-    "artefacts, companion, hero exchange, level skill, mage guild and garrison",
-    "artefacts, companion, hero exchange, level skill, mage guild and garrison in WebKit"
+    "real game without a network",
+    "persistent installation and session recovery on webkit"
   ]
 }

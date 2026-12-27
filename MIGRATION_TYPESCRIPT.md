@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. Les trois modules DeepSeek relus pour le démarrage et le cache hors ligne sont intégrés dans la branche de préparation. Le worker classique inclut leurs fonctions au moment de la construction. Sept tests mesurent ces modules et leur empaquetage à 100 % aux quatre mesures.
+
 P07. Le paquet sert les deux dépendances à côté du démarrage hébergé et les inscrit au cache hors ligne. Les six vérifications de parité avec Pages P06 et le test de paquet passent.
 
 P07. Le démarrage hébergé est recomposé sur la dernière publication P06. Les types, 26 tests ciblés et les trois modules à 100 % passent. La branche séparée attend la qualification après P04 et P05.
