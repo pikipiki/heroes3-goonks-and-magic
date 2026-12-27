@@ -559,3 +559,9 @@ Les 90 tests ciblés et les deux modules mesurés passent à 100 % aux quatre me
 Reprendre ce lot dans le groupe critique de parties hébergées au sein de P06. Le parent est 010c9917a et la publication dépend du contrôle complet et de l'essai iPhone sur une cible Pages vérifiée.
 
 Les parcours réels d’embuscade et de bannières ont rejoué les mêmes fichiers d’accordéon et de style dans le moteur empaqueté avec les portraits d’armée. Les empreintes des deux fichiers attestés sont enregistrées après validation du contenu empaqueté. Les trois tests d’attestation passent aussi sur cette branche.
+
+## Groupe critique créature et héros assemblé
+
+Le groupe assemble le détail de rang, les choix d'amélioration, les portraits des cases d'armée et l'icône du commandant. Il reprend les brouillons 187, 188, 190 et le brouillon de l'icône. Les 43 tests ciblés d'assemblage, les projets TypeScript stricts, la portée et les règles de code passent. Les preuves individuelles restent disponibles dans les fiches de chacun des préparatifs. Les empreintes natives des portraits et des accordéons correspondent aux fichiers exacts du groupe.
+
+Le parent de préparation est b5cf676b3, après les accordéons. Avant publication, reporter sur le SHA Pages réellement déployé, répéter les preuves natives affectées, rejouer les suites GitHub et attendre la qualification unique. Sur cette projection, le seuil historique de HTML en texte contient encore 24 écritures. Les lots Bâtiments, Présentations et Échange et Dialogue et Lobby ont la priorité de publication.

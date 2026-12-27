@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   disposeMaterialRoot,
+  showCommanderDockArt,
   showCommanderSummaryFacts,
   showCommanderSummaryName,
 } from '../../src/main.tsx'
@@ -41,4 +42,12 @@ it('renders the commander facts and their accessible statistic labels', () => {
   expect(screen.getByTitle('Attack')).toHaveTextContent('ATK')
   expect(health).toBeVisible()
   expect(screen.getByText('15')).toBeVisible()
+})
+
+it('mounts the decorative commander fallback in the existing equipment host', () => {
+  const fallback = '/commander.svg'
+
+  showCommanderDockArt(summary, { kind: 'fallback', source: fallback })
+
+  expect(screen.getByAltText('')).toHaveAttribute('src', fallback)
 })

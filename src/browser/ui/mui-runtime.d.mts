@@ -18,6 +18,7 @@ import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEqui
 import type { CommanderTreeViewProps } from '../../components/hero/CommanderTreeView/CommanderTreeView.types.js'
 import type { CreatureAdviceContentProps } from '../../components/creature/CreatureAdviceContent/CreatureAdviceContent.types.js'
 import type { GameCalendarLabelsProps } from '../../components/layout/GameCalendarLabels/GameCalendarLabels.types.js'
+import type { CreatureRankDetailsProps } from '../../components/creature/CreatureRankDetails/CreatureRankDetails.types.js'
 import type { CreatureRankPreviewContainerProps } from '../../containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types.js'
 import type { CaveBuilderShellProps } from '../../components/town/CaveBuilderShell/CaveBuilderShell.types.js'
 import type { BattleResultServices } from '../battle-result.mjs'
@@ -288,6 +289,11 @@ export declare function showRecruitmentBatch(
 export declare function showGameCalendarLabels(
   calendar: Element,
   labels: GameCalendarLabelsProps,
+): void
+
+export declare function showCreatureRankDetails(
+  host: Element,
+  props: CreatureRankDetailsProps,
 ): void
 
 export declare function showCreatureRankPreview(

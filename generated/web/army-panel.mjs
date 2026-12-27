@@ -152,7 +152,7 @@ export function renderArmyPanel(options) {
   const {
     body,
     armies = [],
-    portrait = () => '',
+    portrait = () => null,
     showVisitorPlaceholder = false,
     readOnly = false,
     onMessage = () => {},

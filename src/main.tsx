@@ -34,13 +34,12 @@ import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPag
 import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
-import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
-import type { CreatureRankPreviewContainerProps } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
 import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.types.mjs'
@@ -278,12 +277,11 @@ export function showGameCalendarLabels(
   renderScreen(calendar, <GameCalendarLabels {...labels} />)
 }
 
-export function showCreatureRankPreview(
-  host: Element,
-  props: CreatureRankPreviewContainerProps,
-): void {
-  renderScreen(host, <CreatureRankPreviewContainer {...props} />)
-}
+export {
+  showCreatureRankDetails,
+  showCreatureRankPreview,
+} from './pages/CreatureRankPreview/mountCreatureRankPreview'
+export { showCreatureUpgrades } from './pages/CreatureUpgrades/mountCreatureUpgrades'
 
 export function showCreatureAdviceContent(
   host: Element,
@@ -311,6 +309,7 @@ export {
 } from './pages/SceneControls/mountSceneControls'
 
 export {
+  showCommanderDockArt,
   showCommanderSummaryFacts,
   showCommanderSummaryName,
 } from './pages/CommanderSummary/mountCommanderSummary'

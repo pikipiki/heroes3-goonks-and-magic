@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les brouillons créature et héros sont assemblés, passent leurs types et 43 tests ciblés. Ils restent prêts pour leur prochain parent Pages.
+
 P06. Les empreintes natives des accordéons sont vérifiées après les parcours réels d’embuscade et de bannières.
 
 P06. Les accordéons des parties enregistrées réutilisent le rendu MUI depuis des nœuds natifs. Les 90 tests ciblés et les 16 captures de la matrice passent.
