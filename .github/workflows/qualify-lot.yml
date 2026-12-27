@@ -20,7 +20,17 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_1
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/workflows/pages.yml
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_1.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: .github/workflows/pages.yml
@@ -59,7 +69,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_2
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_2.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -121,7 +145,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_3.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -186,7 +224,21 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_4.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -306,7 +358,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+            /outputs/goonk-art/portraits-hd-*-v1.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_5.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -353,7 +420,19 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_6
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_6.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -480,7 +559,23 @@ jobs:
       engine_parts: ${{ steps.engine.outputs.parts }}
       hosted_parts: ${{ steps.engine.outputs.hosted }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_7
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+            tests/quality/browser-packages.sh
+            tests/quality/engine-journeys.sh
+            tests/quality/engine-journeys/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_7.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -518,10 +613,14 @@ jobs:
           compression-level: 0
           retention-days: 8
           if-no-files-found: error
+  visual-reference:
+    needs: browser-plan
+    if: needs.browser-plan.outputs.reuse != 'true'
+    uses: ./.github/workflows/visual-reference.yml
   compare:
     name: Compare ${{ matrix.parts }}
-    needs: [packages, suites, browser-plan]
-    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
+    needs: [packages, suites, browser-plan, visual-reference]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' && needs.visual-reference.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -580,7 +679,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_8
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_8.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -603,10 +714,12 @@ jobs:
         run: bash tests/quality/browser-packages.sh restore
       - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
-      - name: Build the last successful Pages deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash tests/quality/visual-reference.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: shared-pages-visual-reference
+          path: ${{ runner.temp }}/goonk-visual-reference-artifact
+      - name: Restore the shared Pages visual reference
+        run: bash tests/quality/visual-reference.sh --restore
       - name: Compare with the last successful Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}
@@ -633,8 +746,8 @@ jobs:
           if-no-files-found: ignore
   packaged:
     name: Check the packaged game, part ${{ matrix.part }}, group ${{ matrix.slice }}
-    needs: [packages, suites, browser-plan]
-    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
+    needs: [packages, suites, browser-plan, visual-reference]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' && needs.visual-reference.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -690,7 +803,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_9
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_9.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -720,10 +845,12 @@ jobs:
         run: bash tests/quality/browser-packages.sh restore
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
-      - name: Build the last successful Pages deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash tests/quality/visual-reference.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: shared-pages-visual-reference
+          path: ${{ runner.temp }}/goonk-visual-reference-artifact
+      - name: Restore the shared Pages visual reference
+        run: bash tests/quality/visual-reference.sh --restore
       - name: Build the public game
         env:
           GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
@@ -799,7 +926,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps: &engine-steps
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_10
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_10.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -878,7 +1017,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_11
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /work/vcmi-wasm/
+            /tests/quality/match-server.sh
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_11.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -917,8 +1068,8 @@ jobs:
     steps: *engine-steps
   journeys:
     name: Play the publication journeys, ${{ matrix.part }}
-    needs: [packages, suites, browser-plan]
-    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' }}
+    needs: [packages, suites, browser-plan, visual-reference]
+    if: ${{ !cancelled() && needs.suites.result == 'success' && needs.browser-plan.outputs.reuse != 'true' && needs.visual-reference.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -941,7 +1092,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_12
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_12.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -965,11 +1128,14 @@ jobs:
         run: bash tests/quality/browser-packages.sh restore
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
-      - name: Build the last successful Pages deployment
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: ${{ !startsWith(matrix.part, 'lifecycle-') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash tests/quality/visual-reference.sh
+        with:
+          name: shared-pages-visual-reference
+          path: ${{ runner.temp }}/goonk-visual-reference-artifact
+      - name: Restore the shared Pages visual reference
+        if: ${{ !startsWith(matrix.part, 'lifecycle-') }}
+        run: bash tests/quality/visual-reference.sh --restore
       - name: Verify the browser journeys
         if: startsWith(matrix.part, 'browser-')
         timeout-minutes: 40
@@ -1025,7 +1191,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_13
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests/quality
+            work/browser-tests
+            web
+            mod/tum-era/content/translation
+      - if: steps.checkout_attempt_13.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -1151,7 +1330,20 @@ jobs:
       ISOLATION_HEADERS: '0'
       CASES: rogue-ambush
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: checkout_attempt_14
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_14.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
         with:
           fetch-depth: 1
           persist-credentials: false

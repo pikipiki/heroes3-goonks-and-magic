@@ -1,21 +1,13 @@
-import {
-  actionsMarkup,
-  detailMarkup,
-  projectMarkup,
-  sideMarkup,
-} from './town-building-detail.mjs'
-import type { BuildingArtwork } from './town-building-artwork.mjs'
+import { buildingDock } from './town-building-dock.mjs'
+import { projectMarkup, sideMarkup } from './town-building-detail.mjs'
+import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
+import { buildingListContent } from './town-building-list-content.mjs'
 import {
   buildingCards,
   findBuilding,
   isWide,
   visibleBuildings,
-} from './town-building-model.mjs'
-import type {
-  BuildingCard,
-  ConstructionState,
-  ConstructionView,
 } from './town-building-model.mjs'
 import { required } from './required-value.mjs'
 import {
@@ -24,6 +16,20 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { escapeUI, uiText } from './ui/primitives.mjs'
+import {
+  disposeMaterialRoot,
+  showTownBuildingDetail,
+  showTownBuildingDock,
+  showTownBuildingList,
+} from './ui/mui-runtime.mjs'
+
+import type { TownBuildingDockProps } from '../components/town/TownBuildingDock/TownBuildingDock.types.js'
+import type { BuildingArtwork } from './town-building-artwork.mjs'
+import type {
+  BuildingCard,
+  ConstructionState,
+  ConstructionView,
+} from './town-building-model.mjs'
 
 export interface ScrollPositions {
   readonly top: number
@@ -84,10 +90,9 @@ function buildingMarkup(
   completed: string,
 ) {
   const project = projectMarkup(view, state, building, isWide(body))
-  const detail = detailMarkup(artwork, view, state, building)
   const side = sideMarkup(artwork, state, building, completed)
 
-  return `<div class="building-content">${project}${detail}</div>${side}`
+  return `<div class="building-content">${project}<article class="building-detail"></article></div>${side}`
 }
 
 function canGoBack(view: ConstructionView, completed: string) {
@@ -97,10 +102,10 @@ function canGoBack(view: ConstructionView, completed: string) {
   return !unlockRoute || (project !== null && selected !== project.id)
 }
 
-function createDock(sheet: HTMLElement, markup: string) {
+function createDock(sheet: HTMLElement, props: TownBuildingDockProps) {
   const dock = document.createElement('footer')
   dock.className = 'building-actions'
-  renderMarkup(dock, markup)
+  showTownBuildingDock(dock, props)
   sheet.append(dock)
   useActionDock(dock, { surface: 'plain' })
 
@@ -117,18 +122,6 @@ function watchToggles(
     'toggle',
     () => {
       view.projectExpanded = goal.open
-    },
-    { signal },
-  )
-  const locked = panel.querySelector<HTMLDetailsElement>('.building-locked')
-  if (!locked) return
-
-  if (locked.open !== view.lockedOpen) locked.open = view.lockedOpen
-
-  locked.addEventListener(
-    'toggle',
-    () => {
-      if (locked.isConnected) view.lockedOpen = locked.open
     },
     { signal },
   )
@@ -187,6 +180,39 @@ function describeSheet(
   dataset['buildingBack'] = String(!!building && canGoBack(view, completed))
 }
 
+function mountBuildingList(
+  panel: Element,
+  { artwork, view }: PanelParts,
+  state: ConstructionState,
+  cards: readonly BuildingCard[],
+): Element {
+  const host = listOf(panel)
+
+  function lockChanged(open: boolean): void {
+    if (host.isConnected) {
+      view.lockedOpen = open
+    }
+  }
+
+  const content = buildingListContent(artwork, view, state, cards, lockChanged)
+  showTownBuildingList(host, content)
+
+  return host
+}
+
+function mountBuildingDetail(
+  panel: Element,
+  { artwork, view }: PanelParts,
+  state: ConstructionState,
+  building: BuildingCard,
+): Element {
+  const host = required(panel.querySelector(detailRegion), 'building detail')
+  const detail = buildingDetailContent(artwork, view, state, building)
+  showTownBuildingDetail(host, detail)
+
+  return host
+}
+
 export function createBuildingPanel(
   parts: PanelParts,
   press: PanelPress,
@@ -194,6 +220,7 @@ export function createBuildingPanel(
   const { body, view, artwork, getState } = parts
   let dock: HTMLElement | undefined
   let events: AbortController | undefined
+  let contentHost: Element | null = null
   const handleClick = pressHandler(press)
 
   function changeCategory({ target, currentTarget }: Event) {
@@ -218,8 +245,15 @@ export function createBuildingPanel(
   }
 
   function removeDock() {
+    disposeMaterialRoot(dock ?? null, false)
     dock?.remove()
     dock = undefined
+  }
+
+  function stop(): void {
+    events?.abort()
+    disposeMaterialRoot(contentHost, false)
+    contentHost = null
   }
 
   function render(state: ConstructionState) {
@@ -228,13 +262,13 @@ export function createBuildingPanel(
       ? findBuilding(state, view.selected)
       : cards.find((card) => card.id === view.selected)
     const panel = panelFor(body, building)
-    events?.abort()
+    stop()
     events = new AbortController()
     const { signal } = events
     const completed = completedMarkup(view, building)
     const markup = building
       ? buildingMarkup(parts, state, building, completed)
-      : buildingListMarkup(artwork, view, state, cards)
+      : buildingListMarkup(view, cards)
     renderMarkup(panel, markup, { stable: !building })
     removeDock()
     const sheet = sheetOf(body)
@@ -243,8 +277,12 @@ export function createBuildingPanel(
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
 
     useScreenControls(panel)
+    contentHost = building
+      ? mountBuildingDetail(panel, parts, state, building)
+      : mountBuildingList(panel, parts, state, cards)
+
     if (building && sheet)
-      dock = createDock(sheet, actionsMarkup(artwork, view, state, building))
+      dock = createDock(sheet, buildingDock(artwork, view, state, building))
 
     panel.addEventListener('change', changeCategory, { signal })
     watchToggles(panel, view, signal)
@@ -261,6 +299,6 @@ export function createBuildingPanel(
       ...body.querySelectorAll<HTMLElement>(selector),
       ...(dock?.querySelectorAll<HTMLElement>(selector) ?? []),
     ],
-    stop: () => events?.abort(),
+    stop,
   }
 }

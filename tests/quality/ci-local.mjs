@@ -7,18 +7,12 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const workflowPath = join(root, '.github/workflows/pages.yml')
 const ciRoot = join(tmpdir(), 'goonk-ci-local')
-const referenceStep = 'Build the last deployed version as visual reference'
+const referenceStep = 'Restore the shared Pages visual reference'
 
-function readWorkflow() {
+function readWorkflow(path = workflowPath) {
   const json = execFileSync(
     'ruby',
-    [
-      '-ryaml',
-      '-rjson',
-      '-e',
-      'puts JSON.dump(YAML.load_file(ARGV[0]))',
-      workflowPath,
-    ],
+    ['-ryaml', '-rjson', '-e', 'puts JSON.dump(YAML.load_file(ARGV[0]))', path],
     { encoding: 'utf8' },
   )
   return JSON.parse(json)
@@ -190,9 +184,10 @@ function createContext(suite) {
   }
 }
 
-function runSuite(suite, steps, options) {
+function runSuite(suite, steps, options, artifact) {
   console.log(`\n=== Suite ${suite} ===`)
   const context = createContext(suite)
+  context.env.GOONK_SHARED_VISUAL_REFERENCE_ARTIFACT = artifact
   const failures = []
   for (const step of steps) {
     if (!isLocalStep(step) || !stepApplies(step, suite)) continue
@@ -207,6 +202,29 @@ function runSuite(suite, steps, options) {
     if (!options.keepGoing) break
   }
   return failures
+}
+
+function runQualificationSuites() {
+  const workflow = readWorkflow(join(root, '.github/workflows/qualify-lot.yml'))
+  const context = createContext('qualification-suites')
+  const installPnpm = /^npm install --global (pnpm@[^ ]+) --ignore-scripts$/
+  const steps = workflow.jobs.suites.steps.filter((step) => step.run)
+  const setup = steps.find((step) => installPnpm.test(step.run))
+  const version = setup?.run.match(installPnpm)?.[1]?.split('@')[1]
+  const installed = execFileSync('pnpm', ['--version'], {
+    encoding: 'utf8',
+  }).trim()
+  if (version !== installed)
+    throw new Error(`Qualification requires pnpm ${version}`)
+  for (const step of steps) {
+    if (!runStep({ ...step, name: step.name ?? step.run }, context))
+      return false
+  }
+  return true
+}
+
+if (process.argv[2] === '--qualification-suites') {
+  process.exit(runQualificationSuites() ? 0 : 1)
 }
 
 const options = parseArguments(process.argv.slice(2))
@@ -225,9 +243,20 @@ if (options.list) {
     }
   }
 } else {
+  const reference = createContext('shared-visual-reference')
+  const referenceBuild = {
+    name: 'Build the shared Pages visual reference',
+    run: 'bash tests/quality/visual-reference.sh',
+    env: { GH_TOKEN: '${{ github.token }}' },
+  }
+  if (!runStep(referenceBuild, reference)) process.exit(1)
+  const artifact = join(
+    reference.env.RUNNER_TEMP,
+    'goonk-visual-reference-artifact',
+  )
   const report = {}
   for (const suite of suites)
-    report[suite] = runSuite(suite, build.steps, options)
+    report[suite] = runSuite(suite, build.steps, options, artifact)
   console.log('\n=== Summary ===')
   for (const [suite, failures] of Object.entries(report)) {
     console.log(
