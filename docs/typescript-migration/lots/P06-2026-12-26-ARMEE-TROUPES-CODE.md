@@ -837,3 +837,5 @@ Le précontrôle 52117658460 passe les six tâches en 4 min 27 s. Dans la qualif
 P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 31 essais et quatre modules à 100 %. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
 
 Le contrat de disposition vérifie toujours la place du panneau de combat après la scène native. La preuve lit maintenant le constructeur de la structure. Les captures ciblent l’accueil, la carte et les quatre états d’inspection. Le précontrôle couvre aussi le parcours moteur de ciblage et le cycle de vie de l’ossature. Les preuves exactes Linux et Safari restent à obtenir.
+
+La relance isolée passe les 25 contrats du précontrôle. Le registre de parcours rattache la nouvelle ossature au parcours mobile déjà vérifié dans les deux orientations.

@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 31 essais et quatre modules à 100 %. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
+P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 31 essais et quatre modules à 100 %. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Les 25 contrats du précontrôle passent après rattachement de l’ossature mobile au parcours de disposition. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
 
 P06. Le précontrôle Rang et Accordéons passe en 4 min 27 s. La qualification détecte que le test de suppression d’étape doit pointer sur le nouveau script commun. La correction ajoute les contrats GitHub au précontrôle.
 
