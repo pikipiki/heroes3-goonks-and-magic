@@ -7,6 +7,7 @@
   "generated/web/creature-stack-count.mjs",
   "generated/web/exchange-summary-view.mjs",
   "generated/web/hill-fort-choice.mjs",
+  "generated/web/hosted-castle-cards.mjs",
   "generated/web/hosted-saved-actions.mjs",
   "generated/web/native-area.mjs",
   "generated/web/resource-prices.mjs",

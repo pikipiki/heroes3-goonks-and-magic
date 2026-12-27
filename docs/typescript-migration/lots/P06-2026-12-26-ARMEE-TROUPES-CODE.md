@@ -559,3 +559,11 @@ Les 90 tests ciblés et les deux modules mesurés passent à 100 % aux quatre me
 Reprendre ce lot dans le groupe critique de parties hébergées au sein de P06. Le parent est 010c9917a et la publication dépend du contrôle complet et de l'essai iPhone sur une cible Pages vérifiée.
 
 Les parcours réels d’embuscade et de bannières ont rejoué les mêmes fichiers d’accordéon et de style dans le moteur empaqueté avec les portraits d’armée. Les empreintes des deux fichiers attestés sont enregistrées après validation du contenu empaqueté. Les trois tests d’attestation passent aussi sur cette branche.
+
+## Sélecteur de château des parties hébergées
+
+Le cadre du sélecteur construit des nœuds natifs et les transmet au rendu MUI partagé. Le dialogue utilise son titre accessible pour la mise au point initiale. La fermeture au clavier et les choix de château gardent les commandes existantes.
+
+Les 22 tests ciblés passent. Les quatre mesures de couverture atteignent 100 %. Les huit captures du cadre sont identiques dans Chromium et WebKit, en français et anglais, en portrait et paysage. Le contrôle réutilise la même fixture avant et après. Le parcours du menu dédié fourni par la matrice ne trouve pas son bouton de création sur le parent de cette branche. Le contrôle complet sur le véritable parent Pages reste à faire.
+
+Intégrer le sélecteur au prochain groupe critique des parties hébergées après les groupes déjà préparés, puis vérifier sa portée et ses parcours sur le parent Pages. Les changements initiaux du dossier de travail ne font pas partie de cette branche.
