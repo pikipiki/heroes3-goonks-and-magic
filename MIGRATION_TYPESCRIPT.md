@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La référence de lisibilité du salon migre avec les quatre occurrences supprimées.
+
 P06. Les écrans du salon passent sans écriture de HTML en texte. Les 72 captures de la préparation restent identiques.
 
 P06. Les PR 192 à 197 sont closes. [Téléchargements et Recrutement est en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) et Créatures est corrigé en préparation.

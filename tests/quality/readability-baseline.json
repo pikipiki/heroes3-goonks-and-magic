@@ -456,8 +456,6 @@
   "src/browser/online-lobby.mts goonk/plainReturnedObjects": 5,
   "src/browser/online-login.mts goonk/typesInOwnFile": 5,
   "src/browser/online-login.mts goonk/plainReturnedObjects": 1,
-  "src/browser/online-room-markup.mts goonk/simpleReturns": 2,
-  "src/browser/online-room-markup.mts goonk/namedConditions": 2,
   "src/browser/online-scenario-list.mts goonk/typesInOwnFile": 1,
   "src/browser/online-scenario-list.mts goonk/plainReturnedObjects": 2,
   "src/browser/online-scene-actions.mts no-implicit-coercion": 1,
