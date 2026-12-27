@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Une branche distincte raccorde les onglets TypeScript dans le grimoire, la guilde et les rangs de créature. Les 18 tests ciblés couvrent les quatre modules à 100 % aux quatre mesures.
+
 P05. Les onze tests du parcours et du libellé passent ensemble. Le contrôle GitHub rejoue les suites après la correction de la carte des modules publics.
 
 P05. Les types et les suites Node sont verts. Les deux tests ciblés respectent maintenant la règle de séparation des déclarations et des actions.

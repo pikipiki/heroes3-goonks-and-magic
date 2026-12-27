@@ -1,5 +1,5 @@
 import { creatureRankTabSelection } from '../../../browser/creature-rank-tab-selection.mjs'
-import { VerticalTabs } from '../../../ui/components.mjs'
+import { VerticalTabs } from '../../../components/navigation/VerticalTabs/VerticalTabs'
 
 import type { ReactNode } from 'react'
 import type { CreatureRankViewTabsProps } from './CreatureRankViewTabs.types'
@@ -32,7 +32,7 @@ export function CreatureRankViewTabs({
   }
 
   return (
-    <VerticalTabs
+    <VerticalTabs<typeof selectedView>
       className="creature-rank__tabs"
       value={selectedView}
       onChange={handleSelection}

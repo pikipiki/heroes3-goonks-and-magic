@@ -1154,3 +1154,7 @@ Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actio
 ## Carte des parcours P05
 
 Les suites GitHub signalent un sous-module UI déclaré dans la carte réservée aux modules de jeu servis directement sous web. Retirer cette entrée ajoutée au lot, conserver sa mesure à 100 % et son registre dédié. Les onze tests de la carte et du libellé passent. Rejouer les suites sur le nouveau SHA, puis le précontrôle complet avant qualification.
+
+## Raccordement des onglets TypeScript P05
+
+La branche prepare/p05-tab-consumers-20261228 raccorde les trois usages du composant VerticalTabs dans le grimoire, la guilde et les détails de créature. Les onglets nommés gardent le type précis de leur valeur. Les onglets génériques conservent leurs indices numériques. Les types et les 18 tests ciblés passent, avec quatre modules à 100 % aux quatre mesures. Rejouer Storybook, les écrans du grimoire et de la guilde et les parcours moteur sur la prochaine composition P05 exacte.

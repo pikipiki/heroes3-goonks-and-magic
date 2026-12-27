@@ -1,17 +1,12 @@
 import { DialogHeader } from '../../../components/layout/DialogHeader/DialogHeader'
+import { VerticalTabs } from '../../../components/navigation/VerticalTabs/VerticalTabs'
 import { SelectField } from '../../../components/setup/SelectField/SelectField'
 import { SpellDetail } from '../../../components/spells/SpellDetail/SpellDetail'
 import { SpellList } from '../../../components/spells/SpellList/SpellList'
 import { SpellReuse } from '../../../components/spells/SpellReuse/SpellReuse'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import {
-  Box,
-  Button,
-  Stack,
-  Typography,
-  VerticalTabs,
-} from '../../../ui/components.mjs'
+import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
 import { spellbookView } from '../../../utils/spellbookView'
 import type { ReactNode } from 'react'
 import type { MessageKey } from '../../../i18n/messages'

@@ -4,9 +4,11 @@ import type { ReactNode, SyntheticEvent } from 'react'
 
 export type VerticalTabsOrientation = 'vertical' | 'horizontal' | 'responsive'
 
+export type VerticalTabValue = string | number
+
 export interface VerticalTabsItem {
-  key?: string | number
-  value?: string | number
+  key?: VerticalTabValue
+  value?: VerticalTabValue
   id?: string
   disabled?: boolean
   controls?: string
@@ -14,15 +16,35 @@ export interface VerticalTabsItem {
   label?: ReactNode
 }
 
-export interface VerticalTabsProps extends Omit<
+interface VerticalTabsLayoutProps extends Omit<
   TabsProps,
   'value' | 'onChange' | 'orientation' | 'variant' | 'component' | 'children'
 > {
-  value?: string | number
-  onChange?: (event: SyntheticEvent, value: string | number) => void
-  items?: readonly VerticalTabsItem[]
   label?: string
   className?: string
   orientation?: VerticalTabsOrientation
   indicatorSide?: string
 }
+
+interface IndexedVerticalTabsProps extends VerticalTabsLayoutProps {
+  value?: VerticalTabValue
+  onChange?: (event: SyntheticEvent, value: VerticalTabValue) => void
+  items?: readonly VerticalTabsItem[]
+}
+
+interface NamedVerticalTabsItem<
+  Value extends VerticalTabValue,
+> extends VerticalTabsItem {
+  value: Value
+}
+
+interface NamedVerticalTabsProps<
+  Value extends VerticalTabValue,
+> extends VerticalTabsLayoutProps {
+  value: Value
+  onChange?: (event: SyntheticEvent, value: Value) => void
+  items: readonly NamedVerticalTabsItem<Value>[]
+}
+
+export type VerticalTabsProps<Value extends VerticalTabValue> =
+  IndexedVerticalTabsProps | NamedVerticalTabsProps<Value>
