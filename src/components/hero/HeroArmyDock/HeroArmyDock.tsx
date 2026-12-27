@@ -66,7 +66,6 @@ function HeroArmySplitEditor({
     <Box className="hero-army-split-amount">
       <IconButton
         type="button"
-        className="ui-icon-button"
         data-mui-component="IconButton"
         aria-label={labels.decrease}
         data-hero-split-delta={DECREASE_SPLIT_QUANTITY}
@@ -85,7 +84,6 @@ function HeroArmySplitEditor({
       />
       <IconButton
         type="button"
-        className="ui-icon-button"
         data-mui-component="IconButton"
         aria-label={labels.increase}
         data-hero-split-delta={INCREASE_SPLIT_QUANTITY}
@@ -144,6 +142,12 @@ export function HeroArmyDock({ state, actions }: HeroArmyDockProps): ReactNode {
   }
 
   const { labels, canSplit, canInspect, split } = state
+
+  function syncDetailsDisabled(control: HTMLButtonElement | null): void {
+    if (control) {
+      control.disabled = !canInspect
+    }
+  }
   const needsMenu = state.showEquipment && state.showManage
 
   function toggleSplit(event: ChangeEvent<HTMLInputElement>): void {
@@ -177,12 +181,11 @@ export function HeroArmyDock({ state, actions }: HeroArmyDockProps): ReactNode {
         <Button
           type="button"
           variant="outlined"
-          className="hero-army-details-btn ui-button"
+          className="hero-army-details-btn"
           data-mui-component="Button"
-          data-ui-variant="tonal"
           data-hero-army-details
           title={labels.detailsTitle}
-          disabled={!canInspect}
+          ref={syncDetailsDisabled}
           onClick={actions.onInspect}
         >
           {labels.details}
