@@ -3,7 +3,28 @@ import { Fragment } from 'react'
 import { Box } from '../../../ui/components.mjs'
 
 import type { ReactElement } from 'react'
-import type { RecruitNarrativeProps } from './RecruitNarrative.types'
+import type {
+  AbilityLinesProps,
+  RecruitNarrativeProps,
+} from './RecruitNarrative.types'
+
+export function AbilityLines({ lines }: AbilityLinesProps): ReactElement {
+  return (
+    <ul>
+      {lines.map((abilityLine) => (
+        <li key={abilityLine.label}>
+          {abilityLine.fragments.map((fragment, fragmentIndex) =>
+            fragment.emphasis ? (
+              <strong key={fragmentIndex}>{fragment.text}</strong>
+            ) : (
+              <Fragment key={fragmentIndex}>{fragment.text}</Fragment>
+            ),
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function RecruitNarrative({
   movementLabel,
@@ -27,19 +48,7 @@ export function RecruitNarrative({
       {hasAbilities ? (
         <Box component="section" className="creature-abilities">
           <h4>{abilityHeading}</h4>
-          <ul>
-            {abilities.map((abilityLine) => (
-              <li key={abilityLine.label}>
-                {abilityLine.fragments.map((fragment, fragmentIndex) =>
-                  fragment.emphasis ? (
-                    <strong key={fragmentIndex}>{fragment.text}</strong>
-                  ) : (
-                    <Fragment key={fragmentIndex}>{fragment.text}</Fragment>
-                  ),
-                )}
-              </li>
-            ))}
-          </ul>
+          <AbilityLines lines={abilities} />
         </Box>
       ) : (
         <Box component="p" className="creature-no-abilities">

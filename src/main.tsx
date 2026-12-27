@@ -325,6 +325,8 @@ export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopAc
 export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
 export {
   showCreatureDetailTabs,
+  showCreatureExperience,
+  showCreatureInspectionDescription,
   showCreatureSheetHeading,
   showRecruitNarrative,
 } from './pages/CreatureDetail/mountCreatureDetailTabs'

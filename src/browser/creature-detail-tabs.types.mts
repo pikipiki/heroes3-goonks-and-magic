@@ -6,7 +6,6 @@ export interface DetailSelection {
 }
 
 export interface DetailContent {
-  readonly description: string
-  readonly statistics: () => string
+  readonly mountDescription: (panel: HTMLElement) => void
   readonly mountStatistics: (panel: HTMLElement) => () => void
 }

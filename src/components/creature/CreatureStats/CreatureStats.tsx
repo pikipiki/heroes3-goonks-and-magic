@@ -7,21 +7,21 @@ import type { CreatureStatsProps } from './CreatureStats.types'
 export function CreatureStats({ rows }: CreatureStatsProps): ReactElement {
   return (
     <Box component="dl" className="creature-stats" data-ui-creature-stats>
-      {rows.map((row) => (
-        <Box component="div" key={row.key}>
+      {rows.map((statRow) => (
+        <Box component="div" key={statRow.key}>
           <dt>
-            {row.short !== null ? (
+            {statRow.short !== null ? (
               <>
-                <span className="ui-stat-full">{row.name}</span>
-                <abbr className="ui-stat-short" title={row.name}>
-                  {row.short}
+                <span className="ui-stat-full">{statRow.name}</span>
+                <abbr className="ui-stat-short" title={statRow.name}>
+                  {statRow.short}
                 </abbr>
               </>
             ) : (
-              row.name
+              statRow.name
             )}
           </dt>
-          <dd>{row.value}</dd>
+          <dd>{statRow.value}</dd>
         </Box>
       ))}
     </Box>

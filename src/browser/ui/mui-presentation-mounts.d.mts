@@ -1,3 +1,5 @@
+import type { CreatureExperienceProps } from '../../components/creature/CreatureExperience/CreatureExperience.types.js'
+import type { CreatureInspectionDescriptionProps } from '../../components/creature/CreatureInspectionDescription/CreatureInspectionDescription.types.js'
 import type { CreatureStatsProps } from '../../components/creature/CreatureStats/CreatureStats.types.js'
 import type { RecruitAdviceTriggerProps } from '../../components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.types.js'
 import type { RecruitCreaturePriceProps } from '../../components/creature/RecruitCreaturePrice/RecruitCreaturePrice.types.js'
@@ -113,6 +115,16 @@ export declare function showOnlineScenarioRows(
   host: Element,
   rows: readonly OnlineScenarioRowView[],
   preview: PreviewScenario,
+): void
+
+export declare function showCreatureExperience(
+  host: Element,
+  props: CreatureExperienceProps,
+): void
+
+export declare function showCreatureInspectionDescription(
+  host: Element,
+  props: CreatureInspectionDescriptionProps,
 ): void
 
 export declare function showCreatureDetailTabs(

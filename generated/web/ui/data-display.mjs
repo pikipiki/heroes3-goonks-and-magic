@@ -94,6 +94,17 @@ export function creatureStatRows(unit) {
   }
   return rows
 }
+export function creatureStatDisplayRows(unit, fields) {
+  const rows = creatureStatRows(unit)
+  const selected = fields
+    ? rows.filter(([statKey]) => fields.includes(statKey))
+    : rows
+  const display = selected.map(([statKey, name, short, value]) => {
+    const text = String(value)
+    return { key: statKey, name, short, value: text }
+  })
+  return display
+}
 export function creatureStatsMarkup(
   unit,
   { fields = null, compact = false, className = '' } = {},

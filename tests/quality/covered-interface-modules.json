@@ -33,6 +33,8 @@
   "src/components/campaign/DifficultyChoice/DifficultyChoice.tsx",
   "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.tsx",
   "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.tsx",
+  "src/components/creature/CreatureExperience/CreatureExperience.tsx",
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.tsx",
   "src/components/creature/CreaturePortrait/CreaturePortrait.tsx",
   "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.tsx",
   "src/components/creature/CreatureRankDetails/CreatureRankDetails.tsx",

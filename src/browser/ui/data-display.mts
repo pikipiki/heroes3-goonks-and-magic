@@ -4,6 +4,7 @@ import { readMessage } from './mui-runtime.mjs'
 import { escapeUI, uiText } from './primitives.mjs'
 import type { AssetLocation } from '../resources.mjs'
 import type { CreatureStatRow } from './data-display.types.mjs'
+import type { CreatureStatDisplayRow } from '../../components/creature/CreatureStats/CreatureStats.types.js'
 
 export interface ResourceCostOptions {
   readonly values: unknown
@@ -162,6 +163,23 @@ export function creatureStatRows(unit: CreatureStatsUnit): CreatureStatRow[] {
   }
 
   return rows
+}
+
+export function creatureStatDisplayRows(
+  unit: CreatureStatsUnit,
+  fields?: readonly string[],
+): readonly CreatureStatDisplayRow[] {
+  const rows = creatureStatRows(unit)
+  const selected = fields
+    ? rows.filter(([statKey]) => fields.includes(statKey))
+    : rows
+  const display = selected.map(([statKey, name, short, value]) => {
+    const text = String(value)
+
+    return { key: statKey, name, short, value: text }
+  })
+
+  return display
 }
 
 export function creatureStatsMarkup(

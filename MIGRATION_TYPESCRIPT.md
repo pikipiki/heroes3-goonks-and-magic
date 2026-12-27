@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les panneaux Description et Expérience sont préparés. Leurs 64 captures sont identiques et la chaîne descend à neuf écritures HTML restantes.
+
 P06. Les chiffres, le prix et le conseil de recrutement sont préparés sans écriture HTML. Les 35 tests ciblés passent et la chaîne compte 11 écritures restantes.
 
 P06. Les onglets et le filtre de la liste des bâtiments sont vérifiés. La chaîne de préparation descend à 12 écritures HTML réparties dans neuf fichiers.

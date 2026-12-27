@@ -1,6 +1,5 @@
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
 import {
   disposeMaterialRoot,
   readMessage,
@@ -45,12 +44,14 @@ export function mountCreatureDetailTabs(
     const statistics = selection.tab === 'statistics'
     panel.dataset.creatureDetail = selection.tab
     panel.setAttribute('aria-labelledby', `creature-tab-${selection.tab}`)
-    renderMarkup(panel, statistics ? content.statistics() : content.description)
     featured.scrollTop = 0
     panel.scrollTop = 0
-    disposeStatistics = statistics
-      ? content.mountStatistics(panel)
-      : ignoreDisposal
+    if (statistics) {
+      disposeStatistics = content.mountStatistics(panel)
+    } else {
+      content.mountDescription(panel)
+      disposeStatistics = ignoreDisposal
+    }
   }
 
   function selectTab(nextTab: CreatureDetailTab): void {

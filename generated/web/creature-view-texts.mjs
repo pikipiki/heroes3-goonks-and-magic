@@ -1,58 +1,76 @@
 import { getLanguage } from './locale-state.mjs'
-import { escapeUI } from './ui/material-components.mjs'
+import { creatureStatDisplayRows } from './ui/data-display.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-export const speak = (french, english) =>
-  getLanguage() === 'fr' ? french : english
-export const textList = (texts) =>
-  `<ul>${texts.map((text) => `<li>${escapeUI(text).replace(/\{([^{}]+)\}/g, '<strong>$1</strong>')}</li>`).join('')}</ul>`
-export function abilitySection(abilities) {
-  if (!abilities?.length)
-    return `<p class="creature-no-abilities">${speak('Aucune capacité spéciale.', 'No special abilities.')}</p>`
-  return `<section class="creature-abilities"><h4>${speak('Capacités spéciales', 'Special abilities')}</h4>${textList(abilities)}</section>`
-}
+const INSPECTION_FIELDS = [
+  'attack',
+  'defense',
+  'damage',
+  'health',
+  'speed',
+  'currentHealth',
+  'remainingShots',
+  'remainingRetaliations',
+]
 function naturalTraits(unit) {
+  const language = getLanguage()
   const { flying, undead, nonLiving } = unit?.nativeFlags || {}
   const parts = []
-  if (typeof flying === 'boolean')
-    parts.push(
-      flying
-        ? speak('Cette créature peut voler.', 'This creature can fly.')
-        : speak(
-            'Cette créature se déplace au sol.',
-            'This creature moves on the ground.',
-          ),
-    )
-  if (typeof unit?.shooter === 'boolean')
-    parts.push(
-      unit.shooter
-        ? speak('Elle peut attaquer à distance.', 'It can attack at range.')
-        : speak('Elle attaque au corps à corps.', 'It attacks in melee.'),
-    )
-  if (undead) parts.push(speak('Créature mort-vivante.', 'Undead creature.'))
-  if (nonLiving)
-    parts.push(speak('Créature non vivante.', 'Non-living creature.'))
+  if (typeof flying === 'boolean') {
+    const movementKey = flying
+      ? 'creatureDetail.flight'
+      : 'creatureDetail.ground'
+    parts.push(readMessage(movementKey, language))
+  }
+  if (typeof unit?.shooter === 'boolean') {
+    const attackKey = unit.shooter
+      ? 'creatureDetail.ranged'
+      : 'creatureDetail.melee'
+    parts.push(readMessage(attackKey, language))
+  }
+  if (undead) {
+    parts.push(readMessage('creatureDetail.undead', language))
+  }
+  if (nonLiving) {
+    parts.push(readMessage('creatureDetail.nonLiving', language))
+  }
   return parts.join(' ')
 }
-const creatureNarrative = (unit) =>
-  `<p class="creature-description">${escapeUI(
-    unit?.description ||
-      naturalTraits(unit) ||
-      speak(
-        'Les caractéristiques ci-dessus décrivent cette créature.',
-        'The attributes above describe this creature.',
-      ),
-  )}</p>`
-function activeSpells(unit) {
-  if (!unit?.inCombat || !unit.spellEffects?.length) return ''
-  const effects = unit.spellEffects.map(({ name, turns }) => {
-    const duration =
-      turns <= 0 ? 'permanent' : `${turns} ${speak('tours', 'rounds')}`
-    return `<li>${escapeUI(name)} · ${duration}</li>`
-  })
-  return `<section class="creature-abilities"><h4>${speak('Sorts actifs', 'Active spells')}</h4><ul>${effects.join('')}</ul></section>`
+function spellLabel({ name, turns }) {
+  const language = getLanguage()
+  const roundsLabel = readMessage('creatureDetail.rounds', language)
+  const duration =
+    turns <= 0
+      ? readMessage('creatureDetail.permanent', language)
+      : `${turns} ${roundsLabel}`
+  return `${name ?? ''} · ${duration}`
 }
-export const inspectionNarrative = (unit) =>
-  `<div class="creature-narrative" data-creature-tab-content>${creatureNarrative(unit)}<div class="creature-inspection__abilities">${abilitySection(unit?.abilities)}${activeSpells(unit)}</div></div>`
+function activeSpells(unit) {
+  if (!unit?.inCombat || !unit.spellEffects?.length) {
+    return null
+  }
+  const heading = readMessage('creatureDetail.activeSpells', getLanguage())
+  const effects = unit.spellEffects.map(spellLabel)
+  return { heading, effects }
+}
+export function inspectionDescription(unit) {
+  const language = getLanguage()
+  const fallback = readMessage('creatureDetail.fallback', language)
+  const preferred = unit?.description || naturalTraits(unit)
+  const description = preferred || fallback
+  const rows = creatureStatDisplayRows(unit ?? {}, INSPECTION_FIELDS)
+  const abilityHeading = readMessage('recruitment.abilities', language)
+  const emptyAbilityLabel = readMessage('recruitment.noAbilities', language)
+  const abilities = abilityLines(unit?.abilities)
+  const spells = activeSpells(unit)
+  return {
+    rows,
+    description,
+    abilityHeading,
+    emptyAbilityLabel,
+    abilities,
+    spells,
+  }
+}
 const ABILITY_EMPHASIS = /\{([^{}]+)\}/u
 function abilityFragment(text, index) {
   const emphasis = index % 2 === 1
@@ -63,6 +81,10 @@ function recruitAbilityLine(abilityText, index) {
   const portions = abilityText.split(ABILITY_EMPHASIS)
   const fragments = portions.map(abilityFragment)
   return { label, fragments }
+}
+export function abilityLines(abilities) {
+  const lines = abilities?.map(recruitAbilityLine) ?? []
+  return lines
 }
 export function recruitNarrative(unit) {
   const language = getLanguage()
@@ -76,7 +98,7 @@ export function recruitNarrative(unit) {
   const description = unit?.description || undefined
   const abilityHeading = readMessage('recruitment.abilities', language)
   const emptyAbilityLabel = readMessage('recruitment.noAbilities', language)
-  const abilities = unit?.abilities?.map(recruitAbilityLine) ?? []
+  const abilities = abilityLines(unit?.abilities)
   const narrative = {
     ...(movementLabel === undefined ? {} : { movementLabel }),
     ...(rangedLabel === undefined ? {} : { rangedLabel }),

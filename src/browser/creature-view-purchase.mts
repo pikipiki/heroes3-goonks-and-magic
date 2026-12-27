@@ -1,6 +1,6 @@
 import { getLanguage } from './locale-state.mjs'
 import { creaturePurchasePrices } from './resource-prices.mjs'
-import { creatureStatRows } from './ui/data-display.mjs'
+import { creatureStatDisplayRows } from './ui/data-display.mjs'
 import {
   readMessage,
   showCreatureSheetHeading,
@@ -89,14 +89,7 @@ export function refreshPurchase(
 ): void {
   refreshPicture(canvas, unit)
   refreshTitle(panel, unit)
-  const rows = creatureStatRows(unit ?? {}).map(
-    ([statKey, name, short, value]) => ({
-      key: statKey,
-      name,
-      short,
-      value: String(value),
-    }),
-  )
+  const rows = creatureStatDisplayRows(unit ?? {})
   renderOnce(
     panel.querySelector('.creature-facts'),
     { rows },

@@ -5978,6 +5978,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureExperience/CreatureExperience.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureExperience/CreatureExperience.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureExperience/CreatureExperience.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureExperience/CreatureExperience.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
