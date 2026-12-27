@@ -1,6 +1,8 @@
-import { expect, it } from 'vitest'
+import { JSDOM } from 'jsdom'
+import { expect, it, vi } from 'vitest'
 import {
-  artifactSetsMarkup,
+  artifactBonusView,
+  artifactSetSources,
   careerEffects,
 } from '../../web/advanced-classes-details.mjs'
 
@@ -30,44 +32,54 @@ it.each([
 ])(
   'displays the current and upcoming set thresholds in both languages',
   (french, equipped, bag, missing, next, empty) => {
-    const view = artifactSetsMarkup(
-      [
-        {
-          key: 'wizard',
-          equipped: 3,
-          pieces,
-          active: [
-            { key: 'extraCast', amount: 50 },
-            { key: 'morale', amount: -1 },
-            { key: 'bless', amount: 1 },
-          ],
-          nextCount: 4,
-          next: [
-            { key: 'extraCast', amount: 100 },
-            { key: 'morale', amount: -1 },
-            { key: 'extraAttack', amount: 25 },
-          ],
-        },
-        { key: 'dragon', equipped: 1, pieces: [], active: [], next: [] },
-        { key: 'dragon', equipped: 0, pieces: [] },
-      ],
-      french,
-    )
+    const sets = [
+      {
+        key: 'wizard',
+        equipped: 3,
+        pieces,
+        active: [
+          { key: 'extraCast', amount: 50 },
+          { key: 'morale', amount: -1 },
+          { key: 'bless', amount: 1 },
+          { key: 'unlistedEffect', amount: 2 },
+        ],
+        nextCount: 4,
+        next: [
+          { key: 'extraCast', amount: 100 },
+          { key: 'morale', amount: -1 },
+          { key: 'extraAttack', amount: 25 },
+        ],
+      },
+      { key: 'dragon', equipped: 1, pieces: [], active: [], next: [] },
+      { key: 'dragon', equipped: 0, pieces: [] },
+    ]
+    const dom = new JSDOM()
 
-    for (const label of [
-      equipped,
-      bag,
-      missing,
-      next,
-      empty,
-      '&lt;Book&gt;',
-      '50',
-      '25',
-    ])
-      expect(view).toContain(label)
+    vi.stubGlobal('document', dom.window.document)
 
-    expect(view).not.toContain('<Book>')
-    expect(view.match(/(?:army morale|moral de l’armée) -1/g)).toHaveLength(1)
+    try {
+      const cards = artifactSetSources(sets, french)
+      const bonuses = sets.map((set) => artifactBonusView(set, french))
+      const view = cards.outerHTML + JSON.stringify(bonuses)
+
+      for (const label of [
+        equipped,
+        bag,
+        missing,
+        next,
+        empty,
+        '&lt;Book&gt;',
+        '50',
+        '25',
+      ])
+        expect(view).toContain(label)
+
+      expect(view).not.toContain('<Book>')
+      expect(view.match(/(?:army morale|moral de l’armée) -1/g)).toHaveLength(1)
+    } finally {
+      vi.unstubAllGlobals()
+      dom.window.close()
+    }
   },
 )
 

@@ -98,10 +98,13 @@ it.each([
       await import('../../web/creature-portraits.mjs')
     const state = heroExchangeState({ troopsOnly: true })
     const recipient = state.heroExchange.heroes[1]
+
     delete recipient.name
+
     recipient.army.slots = [
       { id: 8, name: 'Archer', count: 2, shooter: true, experienceRank: 4 },
     ]
+
     const portrait = (unit) =>
       createCreaturePortraitArtworkNode(unit, '/test-portrait.png')
 

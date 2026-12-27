@@ -7,7 +7,7 @@ import {
   uniqueEffects,
 } from './advanced-classes-names.mjs'
 import { required } from './required-value.mjs'
-import { escapeUI } from './ui/primitives.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 const EFFECT_SEPARATOR = ' · '
 function namedEffect({ key, amount }, language, commander = false) {
   const french = language === 1
@@ -32,45 +32,78 @@ function namedEffect({ key, amount }, language, commander = false) {
     return `${label} ${signed}`
   return `${label} ${signed}${french ? ' %' : '%'}`
 }
-const effectList = (effects, language) =>
-  `<ul>${effects.map((effect) => `<li>${escapeUI(namedEffect(effect, language))}</li>`).join('')}</ul>`
 function pieceStatus({ equipped, owned }, french) {
   if (equipped) return french ? 'Équipé' : 'Equipped'
   if (owned) return french ? 'Dans le sac' : 'In backpack'
   return french ? 'À trouver' : 'Missing'
 }
-function setCard(set, language) {
-  const french = language === 1
-  const heading = required(setNames[set.key], `artifact set ${set.key}`)
-  const pieces = set.pieces.map(
-    (piece) =>
-      `<li>${escapeUI(artifactPieceName(piece.name, french))} <span class="artifact-set-card__status">${pieceStatus(piece, french)}</span></li>`,
-  )
-  const activeEffects = set.active ?? []
-  const active = activeEffects.length
-    ? effectList(activeEffects, language)
-    : `<p>${french ? 'Aucun bonus d’ensemble actif.' : 'No active set bonus.'}</p>`
-  const changedEffects = (set.next ?? []).filter(
-    (effect) =>
-      !activeEffects.some(
-        (activeEffect) =>
-          activeEffect.key === effect.key &&
-          activeEffect.amount === effect.amount,
-      ),
-  )
-  const next = changedEffects.length
-    ? `<section><h4>${french ? `Nouveaux totaux à ${set.nextCount} pièces` : `Changed totals at ${set.nextCount} pieces`}</h4>${effectList(changedEffects, language)}</section>`
-    : ''
-  return `<article class="artifact-set-card" translate="no">
-   <h3 class="ui-card-title">${heading[language]}</h3>
-   <details><summary>${french ? `${set.equipped}/${set.pieces.length} pièces équipées` : `${set.equipped}/${set.pieces.length} equipped`}</summary><ul>${pieces.join('')}</ul></details>
-   <div class="artifact-set-card__tiers">
-    <section><h4>${french ? 'Bonus actuels' : 'Current bonuses'}</h4>${active}</section>${next}
-   </div>
-  </article>`
+function setEffectViews(effects, language) {
+  return effects.map((effect, index) => {
+    const effectKey = `${effect.key}:${index}`
+    const label = String(namedEffect(effect, language) ?? '')
+    return { key: effectKey, label }
+  })
 }
-export function artifactSetsMarkup(sets, french) {
-  return `<div class="artifact-set-list">${sets.map((set) => setCard(set, french ? 1 : 0)).join('')}</div>`
+export function artifactBonusView(set, french) {
+  const language = french ? 1 : 0
+  const locale = french ? 'fr' : 'en'
+  const currentTitle = readMessage('artifactSets.current', locale)
+  const emptyLabel = readMessage('artifactSets.empty', locale)
+  const active = set.active ?? []
+  const current = setEffectViews(active, language)
+  const changed = (set.next ?? []).filter(
+    (effect) =>
+      !active.some((prior) => {
+        const sameKey = prior.key === effect.key
+        return sameKey && prior.amount === effect.amount
+      }),
+  )
+  if (changed.length === 0) {
+    return { currentTitle, emptyLabel, current }
+  }
+  const nextCaption = readMessage('artifactSets.next', locale)
+  const title = nextCaption.replace('{pieces}', String(set.nextCount))
+  const effects = setEffectViews(changed, language)
+  const next = { title, effects }
+  return { currentTitle, emptyLabel, current, next }
+}
+function artifactSetCardSource(set, french) {
+  const language = french ? 1 : 0
+  const locale = french ? 'fr' : 'en'
+  const card = document.createElement('article')
+  card.className = 'artifact-set-card'
+  card.setAttribute('translate', 'no')
+  const heading = document.createElement('h3')
+  heading.className = 'ui-card-title'
+  const names = required(setNames[set.key], `artifact set ${set.key}`)
+  heading.textContent = names[language]
+  const disclosure = document.createElement('details')
+  const summary = document.createElement('summary')
+  const equipped = `${set.equipped}/${set.pieces.length}`
+  summary.textContent = readMessage('artifactSets.equipped', locale).replace(
+    '{count}',
+    equipped,
+  )
+  const list = document.createElement('ul')
+  for (const piece of set.pieces) {
+    const entry = document.createElement('li')
+    const status = document.createElement('span')
+    status.className = 'artifact-set-card__status'
+    status.textContent = pieceStatus(piece, french)
+    entry.append(`${artifactPieceName(piece.name, french)} `, status)
+    list.append(entry)
+  }
+  disclosure.append(summary, list)
+  const bonuses = document.createElement('div')
+  bonuses.setAttribute('data-artifact-set-bonuses', '')
+  card.append(heading, disclosure, bonuses)
+  return card
+}
+export function artifactSetSources(sets, french) {
+  const content = document.createElement('div')
+  content.className = 'artifact-set-list'
+  content.append(...sets.map((set) => artifactSetCardSource(set, french)))
+  return content
 }
 export function careerEffects({ role, stats = [], growth = [] }, french) {
   const language = french ? 1 : 0

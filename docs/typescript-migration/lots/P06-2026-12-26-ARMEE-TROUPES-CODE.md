@@ -815,3 +815,9 @@ La [PR 214](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/214) sauve
 Le partage d’artefacts, les troupes, la quantité, les boutons et les onglets gardent l’adaptateur MUI et les identifiants du moteur. Les portraits utilisent les mêmes nœuds d’image et de canvas que les autres écrans. Les nouvelles chaînes visibles rejoignent les deux dictionnaires. Les cas du héros dont le nom arrive tard, du tireur et du rang sont couverts.
 
 Les 162 tests ciblés couvrent neuf modules à 100 % aux quatre mesures. Les 96 captures de l’échange et de la scission sont identiques en français et anglais sur Chromium et WebKit. L’ancien parcours natif local s’arrête au bouton de démarrage du salon avant d’exercer l’échange. Utiliser le parcours moteur actuel de croissance du héros dans le précontrôle et la qualification. Les six écritures en texte restantes sont réparties entre la fiche du héros et les adaptateurs de rendu.
+
+## Fiche du héros et bonus d’ensembles
+
+P06. La fiche du héros monte les inventaires, les compétences, les machines de guerre, les ensembles et le compagnon depuis des nœuds. Les 208 essais et les onze modules à 100 % passent. Rang et Accordéons reste en qualification sur `0fc38aa6f`. Les anciens tests et scripts restent en pause jusqu’à la fin de P06.
+
+Le composant de bonus a passé le contrôle de type, Vitest et Storybook dans Chromium et WebKit. Les variantes d’inventaire, d’armée, de compétences, de catapulte et de compagnon ont produit 144 captures chacune sur la référence et le candidat, sans anomalie de structure ni de géométrie. La couverture ciblée vérifie aussi les valeurs facultatives et les commandes différées quand le moteur retire une armée. Comparer les pixels du commit exact et rejouer les parcours natifs sur GitHub avant intégration. Les écritures de texte des deux fonctions de compatibilité restent à retirer.

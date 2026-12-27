@@ -1,3 +1,4 @@
+import type { HeroArtifactSetBonusesProps } from '../../components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.types.js'
 import type {
   OnlineRoomActionView,
   OnlineRoomEntryProps,
@@ -206,6 +207,11 @@ export declare function showTownBuildingListFrame(
 export declare function showExchangeToolbar(
   host: Element,
   props: import('../../components/exchange/ExchangeToolbar/ExchangeToolbar.types.js').ExchangeToolbarProps,
+): void
+
+export declare function showHeroArtifactSetBonuses(
+  host: Element,
+  props: HeroArtifactSetBonusesProps,
 ): void
 
 export declare function showHeroSheetVitals(

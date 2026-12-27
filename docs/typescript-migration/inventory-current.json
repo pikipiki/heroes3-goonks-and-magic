@@ -1969,6 +1969,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hero-sheet-header-source.mjs": {
+    "evidence": "src/browser/hero-sheet-header-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hero-sheet-markup.mjs": {
     "evidence": "src/browser/hero-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4449,6 +4454,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-sheet-header-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-sheet-markup.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
@@ -6670,15 +6681,31 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/hero/HeroSheetVitals/HeroSheetVitals.tsx": {
     "control": "vitest",
     "evidence": "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "src/components/hero/HeroSheetVitals/HeroSheetVitals.stories.tsx": {
@@ -9155,6 +9182,12 @@
   "src/pages/GameMenuPage/GameMenuPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/GameMenuPage/GameMenuPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HeroSheet/mountHeroArtifactSetBonuses.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

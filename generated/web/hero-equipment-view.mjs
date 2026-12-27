@@ -1,3 +1,4 @@
+import { artifactBonusView } from './advanced-classes-details.mjs'
 import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
@@ -5,13 +6,19 @@ import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
 import {
   heroArmyOf,
   heroOf,
+  isFrench,
   listedArtifacts,
   selectedTroop,
 } from './hero-sheet-data.mjs'
-import { heroSheetMarkup, heroVitalsView } from './hero-sheet-markup.mjs'
+import { heroNativeSheetSource } from './hero-sheet-header-source.mjs'
+import { heroVitalsView } from './hero-sheet-markup.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
-import { showCommanderDockArt, showHeroSheetVitals } from './ui/mui-runtime.mjs'
+import { renderPreparedNodes } from './ui/material-components.mjs'
+import {
+  showCommanderDockArt,
+  showHeroArtifactSetBonuses,
+  showHeroSheetVitals,
+} from './ui/mui-runtime.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
 const gameWidth = 800
 const gameHeight = 600
@@ -90,13 +97,11 @@ function showCommanderArt(panel, session) {
     })
     return
   }
-  const index = heroOf(session).commanderIcon
-  const knownIndex = typeof index === 'number' && Number.isInteger(index)
-  if (knownIndex) {
-    showCommanderDockArt(artHost, { kind: 'atlas', index })
-    return
-  }
-  clearRenderedNodes(artHost)
+  const portraitIndex = required(
+    heroOf(session).commanderIcon,
+    'commander portrait index',
+  )
+  showCommanderDockArt(artHost, { kind: 'atlas', index: portraitIndex })
 }
 function chooseTab({ dataset }, session) {
   const hero = heroOf(session)
@@ -150,8 +155,8 @@ export function createHeroView(options) {
     saveScroll()
     const focus = readFocus(panel)
     chooseTab(panel, session)
-    const { tab } = session
-    const sameArmy = tab === 'army' && previous === 'army'
+    const { tab: activeTab } = session
+    const sameArmy = activeTab === 'army' && previous === 'army'
     if (sameArmy && army.drewAnotherHero()) {
       session.armySlot = null
       session.splitActive = false
@@ -163,17 +168,25 @@ export function createHeroView(options) {
       return
     }
     settleHenchman(session)
-    renderMarkup(panel, heroSheetMarkup(session, portrait))
+    const sources = heroNativeSheetSource(session, portrait)
+    renderPreparedNodes(panel, sources)
     const vitals = partOf(panel, '.hero-vitals')
     showHeroSheetVitals(vitals, heroVitalsView(heroOf(session)))
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
-    if (tab === 'army') {
+    if (activeTab === 'sets') {
+      const bonuses = grid.querySelectorAll('[data-artifact-set-bonuses]')
+      heroOf(session).artifactSets?.forEach((set, index) => {
+        const host = required(bonuses[index], 'artifact set bonuses')
+        showHeroArtifactSetBonuses(host, artifactBonusView(set, isFrench()))
+      })
+    }
+    if (activeTab === 'army') {
       army.mountPanel(grid)
       army.mountDock(grid, unit)
       paintCreaturePortraits(panel)
     }
-    grid.scrollTop = scrollPositions.get(tab) ?? 0
+    grid.scrollTop = scrollPositions.get(activeTab) ?? 0
     partOf(panel, '.hero-bag-tabs').scrollLeft = tabsScroll
     restoreFocus(panel, focus)
   }

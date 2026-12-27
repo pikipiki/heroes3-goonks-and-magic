@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La fiche du héros monte les inventaires, les compétences, les machines de guerre, les ensembles et le compagnon depuis des nœuds. Les 208 essais et les onze modules à 100 % passent. Rang et Accordéons reste en qualification sur `0fc38aa6f`. Les anciens tests et scripts restent en pause jusqu’à la fin de P06.
+
 P06. Les inventaires et commandes de la fiche d’Échange passent par des nœuds MUI. La préparation conserve six écritures HTML en texte dans trois fichiers. Les 162 tests ciblés et les 96 captures passent. Le parcours moteur d’échange reste à confirmer.
 
 P06. Les commandes mobiles de carte et de combat sont construites avec des nœuds transmis à MUI. La PR 214 conserve les 72 captures de la carte et du sélecteur de cible à l’identique. Le réessai WebKit du scénario injecté est en cours sur la référence. La chaîne de préparation compte sept écritures HTML en texte dans quatre fichiers. Pages sert 038527172. Safari iPhone et la qualification Créatures suivent ce déploiement.

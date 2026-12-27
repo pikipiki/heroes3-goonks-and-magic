@@ -14,3 +14,8 @@ export declare function renderPreparedNodes(
 ): void
 
 export declare function createButtonSource(disabled: boolean): HTMLButtonElement
+
+export declare function createTonalButtonSource(
+  label: string,
+  disabled: boolean,
+): HTMLButtonElement

@@ -91,7 +91,6 @@
   "src/browser/ui/kingdom-chrome.mts": 1,
   "src/browser/ui/menu.mts": 2,
   "src/browser/ui/navigation.mts": 4,
-  "src/browser/war-machine-stats.mts": 2,
   "src/scripts/asset-packs.mts": 2,
   "src/scripts/audit/creature-preview-focus.mts": 10,
   "src/scripts/check-ui-components.mts": 3,

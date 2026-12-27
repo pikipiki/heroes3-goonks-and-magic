@@ -248,7 +248,7 @@ export function createHeroEquipment({
   root,
   command,
   onViewChange = () => {},
-  portrait = () => '',
+  portrait = () => null,
   portraitSource = () => undefined,
   notify = () => {},
   onManage = () => {},

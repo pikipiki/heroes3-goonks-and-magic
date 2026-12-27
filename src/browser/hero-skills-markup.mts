@@ -1,4 +1,8 @@
-import { translated } from './hero-sheet-data.mjs'
+import { createTonalButtonSource } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+import { getLanguage } from './locale-state.mjs'
+
+import type { MessageKey } from '../i18n/messages.js'
 import type {
   CampaignEffect,
   HeroSheet,
@@ -6,142 +10,274 @@ import type {
   HeroSpecialty,
   SourceProgression,
 } from './hero-sheet-data.mjs'
-import { buttonMarkup, escapeUI } from './ui/material-components.mjs'
 
 const goldEffect = 4
 const movementEffect = 65
 
-export const heroIcon = (index: number | undefined): string =>
-  Number.isInteger(index)
-    ? `<canvas class="hero-icon" width="48" height="48" data-hero-icon="${index}" aria-hidden="true"></canvas>`
-    : ''
+const HERO_ICON_EDGE = 48
 
-const description = (text: string | undefined) =>
-  escapeUI(text?.replace(/[{}]/g, ''))
+export function heroIconSource(
+  index: number | undefined,
+): HTMLCanvasElement | null {
+  if (!Number.isInteger(index)) {
+    return null
+  }
 
-function progressionMarkup({
+  const icon = document.createElement('canvas')
+  icon.className = 'hero-icon'
+  icon.width = HERO_ICON_EDGE
+  icon.height = HERO_ICON_EDGE
+  icon.dataset['heroIcon'] = String(index)
+  icon.setAttribute('aria-hidden', 'true')
+
+  return icon
+}
+
+function skillText(messageKey: MessageKey): string {
+  return readMessage(messageKey, getLanguage())
+}
+
+function description(text: string | undefined): string {
+  return text?.replace(/[{}]/g, '') ?? ''
+}
+
+function progressionSource({
   attackDefense,
   damage,
   family,
   healthPercent,
   warMachines,
-}: SourceProgression) {
-  const context = translated(
-    'TUM bonus during combat only',
-    'Bonus TUM en combat uniquement',
-  )
+}: SourceProgression): HTMLParagraphElement {
+  const line = document.createElement('p')
+  line.className = 'hero-source-specialty'
+  const context = skillText('heroSkill.specialtyContext')
   const target = warMachines
-    ? translated('Ballista, tent and cart', 'Baliste, tente et chariot')
-    : escapeUI(family)
-  const defense = warMachines
-    ? translated('DEF (ATK for ballista)', 'DEF (ATK pour la baliste)')
-    : 'ATK/DEF'
-  const damages = warMachines
-    ? translated('ballista damage', 'dégâts de baliste')
-    : translated('damage', 'dégâts')
+    ? skillText('heroSkill.warMachines')
+    : (family ?? '')
+  const defense = skillText(
+    warMachines ? 'heroSkill.warMachineDefense' : 'heroSkill.defense',
+  )
+  const damages = skillText(
+    warMachines ? 'heroSkill.warMachineDamage' : 'heroSkill.damage',
+  )
+  const health = skillText('heroSkill.health')
+  line.textContent = `${context} · ${target} : +${attackDefense} ${defense} · +${damage} ${damages} · +${healthPercent}% ${health}`
 
-  return `<p class="hero-source-specialty">${context} · ${target} : +${attackDefense} ${defense} · +${damage} ${damages} · +${healthPercent}% ${translated('HP', 'PV')}</p>`
+  return line
 }
 
-function specialtyMarkup(specialty: HeroSpecialty | null | undefined) {
-  if (!specialty?.name) return ''
+function specialtySource(
+  specialty: HeroSpecialty | null | undefined,
+): HTMLElement | null {
+  if (!specialty?.name) {
+    return null
+  }
 
-  const { icon, name, sourceProgression } = specialty
+  const section = document.createElement('section')
+  section.className = 'hero-specialty'
+  const icon = heroIconSource(specialty.icon)
+  if (icon) {
+    section.append(icon)
+  }
 
-  return `<section class="hero-specialty">
-   ${heroIcon(icon)}<div><h3>Specialty</h3><strong>${escapeUI(name)}</strong><p>${description(specialty.description)}</p>${sourceProgression ? progressionMarkup(sourceProgression) : ''}</div>
-  </section>`
+  const contents = document.createElement('div')
+  const heading = document.createElement('h3')
+  heading.textContent = skillText('heroSkill.specialty')
+  const name = document.createElement('strong')
+  name.textContent = specialty.name
+  const text = document.createElement('p')
+  text.textContent = description(specialty.description)
+  contents.append(heading, name, text)
+  if (specialty.sourceProgression) {
+    contents.append(progressionSource(specialty.sourceProgression))
+  }
+
+  section.append(contents)
+
+  return section
 }
 
-const isList = (value: unknown): value is readonly unknown[] =>
-  Array.isArray(value)
+function isCampaignEffect({
+  delta,
+  kind,
+  remainingDays,
+}: CampaignEffect): boolean {
+  const supported = kind === goldEffect || kind === movementEffect
+  const hasDuration = Number.isInteger(delta) && Number.isInteger(remainingDays)
 
-const isCampaignEffect = ({ delta, kind, remainingDays }: CampaignEffect) =>
-  [goldEffect, movementEffect].includes(kind) &&
-  Number.isInteger(delta) &&
-  Number.isInteger(remainingDays)
+  return supported && hasDuration
+}
 
-function signedAmount(delta: number) {
+function signedAmount(delta: number): string {
   const amount = Math.abs(delta)
-  if (delta > 0) return `+${amount}`
+  if (delta > 0) {
+    return `+${amount}`
+  }
 
   return delta < 0 ? `−${amount}` : `${amount}`
 }
 
-function durationText({ permanent, remainingDays }: CampaignEffect) {
-  if (permanent) return 'Permanent'
+function durationText({ permanent, remainingDays }: CampaignEffect): string {
+  if (permanent) {
+    return skillText('heroSkill.permanent')
+  }
 
-  if (remainingDays === 0) return translated('Last day', 'Dernier jour')
+  if (remainingDays === 0) {
+    return skillText('heroSkill.lastDay')
+  }
 
-  const unit =
-    remainingDays === 1
-      ? translated('day remaining', 'jour restant')
-      : translated('days remaining', 'jours restants')
+  const unit = skillText(
+    remainingDays === 1 ? 'heroSkill.remainingDay' : 'heroSkill.remainingDays',
+  )
 
   return `${remainingDays} ${unit}`
 }
 
-function campaignMarkup({ campaignEffects }: HeroSheet) {
-  const effects = isList(campaignEffects)
+function specialtySection(title: string, detail: HTMLElement): HTMLElement {
+  const section = document.createElement('section')
+  section.className = 'hero-specialty'
+  const contents = document.createElement('div')
+  const heading = document.createElement('h3')
+  heading.textContent = title
+  contents.append(heading, detail)
+  section.append(contents)
+
+  return section
+}
+
+function campaignSource({ campaignEffects }: HeroSheet): HTMLElement | null {
+  const effects: readonly CampaignEffect[] = Array.isArray(campaignEffects)
     ? campaignEffects.filter(isCampaignEffect)
     : []
-  if (!effects.length) return ''
+  if (effects.length === 0) {
+    return null
+  }
 
-  const items = effects.map((effect) => {
-    const label =
-      effect.kind === goldEffect
-        ? translated('Gold', 'Or')
-        : translated('Movement', 'Déplacement')
+  const list = document.createElement('ul')
+  list.className = 'hero-campaign-effects'
+  for (const effect of effects) {
+    const label = skillText(
+      effect.kind === goldEffect ? 'heroSkill.gold' : 'heroSkill.movement',
+    )
+    const entry = document.createElement('li')
+    const amount = signedAmount(effect.delta)
+    const perDay = skillText('heroSkill.perDay')
+    const duration = durationText(effect)
+    entry.textContent = `${label} : ${amount} ${perDay} · ${duration}`
+    list.append(entry)
+  }
 
-    return `<li>${label} : ${signedAmount(effect.delta)} ${translated('per day', 'par jour')} · ${durationText(effect)}</li>`
-  })
-
-  return `<section class="hero-specialty"><div><h3>${translated('Campaign effects', 'Effets de campagne')}</h3><ul class="hero-campaign-effects">${items.join('')}</ul></div></section>`
+  return specialtySection(skillText('heroSkill.campaign'), list)
 }
 
-function combatMarkup({ luck, morale }: HeroSheet) {
-  const stats = Object.entries({ Morale: morale, Luck: luck }).flatMap(
-    ([name, stat]) =>
-      stat
-        ? [
-            `<div>
-   <dt>${name}</dt><dd>${heroIcon(stat.icon)}${stat.value}</dd>
-  </div>`,
-          ]
-        : [],
-  )
+function combatSource({ luck, morale }: HeroSheet): HTMLDListElement {
+  const grid = document.createElement('dl')
+  grid.className = 'hero-combat-stats'
+  const stats = { Morale: morale, Luck: luck }
+  for (const [name, stat] of Object.entries(stats)) {
+    if (!stat) {
+      continue
+    }
 
-  return stats.length
-    ? `<dl class="hero-combat-stats">${stats.join('')}</dl>`
-    : ''
+    const entry = document.createElement('div')
+    const label = document.createElement('dt')
+    label.textContent = name
+    const amount = document.createElement('dd')
+    const icon = heroIconSource(stat.icon)
+    if (icon) {
+      amount.append(icon)
+    }
+
+    amount.append(String(stat.value))
+    entry.append(label, amount)
+    grid.append(entry)
+  }
+
+  return grid
 }
 
-function skillMarkup(skill: HeroSkill, turn: boolean | undefined) {
-  const orders = skill.espionage
-    ? buttonMarkup({
-        label: translated('Give spy orders', 'Donner des ordres à l’espion'),
-        attributes: `data-hero-espionage${turn ? '' : ' disabled'}`,
-      })
-    : ''
+function skillSource(
+  skill: HeroSkill,
+  turn: boolean | undefined,
+): HTMLLIElement {
+  const entry = document.createElement('li')
+  const icon = heroIconSource(skill.icon)
+  if (icon) {
+    entry.append(icon)
+  }
 
-  return `<li>
-    ${heroIcon(skill.icon)}<div><h4>${escapeUI(skill.name)} <span>${escapeUI(skill.mastery)}</span></h4><p>${description(skill.description)}</p>${orders}</div>
-   </li>`
+  const contents = document.createElement('div')
+  const title = document.createElement('h4')
+  const mastery = document.createElement('span')
+  mastery.textContent = skill.mastery ?? ''
+  title.append(`${skill.name ?? ''} `, mastery)
+  const detail = document.createElement('p')
+  detail.textContent = description(skill.description)
+  contents.append(title, detail)
+  if (skill.espionage) {
+    const orders = createTonalButtonSource(
+      skillText('heroSkill.espionage'),
+      !turn,
+    )
+    orders.setAttribute('data-hero-espionage', '')
+    contents.append(orders)
+  }
+
+  entry.append(contents)
+
+  return entry
 }
 
-export function skillsMarkup(
+function secondarySource(
   hero: HeroSheet,
   turn: boolean | undefined,
-): string {
-  const { caveEffects, skills, specialty } = hero
-  const cave = caveEffects
-    ? `<section class="hero-specialty"><div><h3>Grotte mystérieuse</h3><p>${description(caveEffects)}</p></div></section>`
-    : ''
-  const learned = skills?.length
-    ? `<ul>${skills.map((skill) => skillMarkup(skill, turn)).join('')}</ul>`
-    : '<p>No secondary skills learned.</p>'
+): HTMLElement {
+  const section = document.createElement('section')
+  section.className = 'hero-secondary'
+  const title = document.createElement('h3')
+  title.textContent = skillText('heroSkill.secondary')
+  section.append(title)
+  if (hero.skills?.length) {
+    const list = document.createElement('ul')
+    const skills = hero.skills.map((skill) => skillSource(skill, turn))
+    list.append(...skills)
+    section.append(list)
+  } else {
+    const empty = document.createElement('p')
+    empty.textContent = skillText('heroSkill.empty')
+    section.append(empty)
+  }
 
-  return `${specialtyMarkup(specialty)}${campaignMarkup(hero)}${cave}${combatMarkup(hero)}<section class="hero-secondary">
-   <h3>Secondary skills</h3>${learned}
-  </section>`
+  return section
+}
+
+export function heroSkillsSource(
+  hero: HeroSheet,
+  turn: boolean | undefined,
+): HTMLElement[] {
+  const sections: HTMLElement[] = []
+  const specialty = specialtySource(hero.specialty)
+  if (specialty) {
+    sections.push(specialty)
+  }
+
+  const campaign = campaignSource(hero)
+  if (campaign) {
+    sections.push(campaign)
+  }
+
+  if (hero.caveEffects) {
+    const cave = document.createElement('p')
+    cave.textContent = description(hero.caveEffects)
+    sections.push(specialtySection(skillText('heroSkill.cave'), cave))
+  }
+
+  const combat = combatSource(hero)
+  if (combat.children.length) {
+    sections.push(combat)
+  }
+
+  sections.push(secondarySource(hero, turn))
+
+  return sections
 }

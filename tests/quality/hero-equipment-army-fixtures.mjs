@@ -40,7 +40,7 @@ export function setupArmyEquipment(language = 'fr') {
     notify,
     onManage,
     onUpgradeAll,
-    portrait: () => '<span class="art"></span>',
+    portrait: () => null,
   })
   const panel = firstPanel(equipment, root, '.hero-equipment-page', {
     mode: 'hero',

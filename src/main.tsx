@@ -313,6 +313,7 @@ export * from './pages/HostedPresentations/mountHostedPresentations'
 export * from './pages/loading-presentation.mjs'
 
 export * from './pages/ExchangePresentation/mountExchangeSummary'
+export { showHeroArtifactSetBonuses } from './pages/HeroSheet/mountHeroArtifactSetBonuses'
 export { showHeroSheetVitals } from './pages/HeroSheet/mountHeroSheetVitals'
 
 export {

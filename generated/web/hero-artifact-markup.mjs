@@ -7,7 +7,12 @@ import {
   listedArtifacts,
   translated,
 } from './hero-sheet-data.mjs'
-import { buttonMarkup, escapeUI } from './ui/material-components.mjs'
+import { getLanguage } from './locale-state.mjs'
+import {
+  createButtonSource,
+  createTonalButtonSource,
+} from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 export const equipmentSlotNames = [
   'Head',
   'Shoulders',
@@ -54,112 +59,210 @@ const firstBackpackSlot = 18
 const lastBodySlot = 8
 const ammoCartSlot = 14
 const extraSlots = [9, 10, 11, 12, 18, 13, 14, 15, 16, 17]
-function pressedArtifact(session, { allowed, slot }) {
-  if (!heroOf(session).picked) return slot === session.selected
-  return slot === session.destination && allowed && canPlaceArtifact(session)
+const ARTIFACT_ICON_EDGE = 64
+const HERO_SILHOUETTE = './web/h3-theme/hero-silhouette.svg'
+function artifactText(messageKey) {
+  return readMessage(messageKey, getLanguage())
 }
-function artifactSlotMarkup(session, artifact) {
+function pressedArtifact(session, { allowed, slot }) {
+  if (!heroOf(session).picked) {
+    return slot === session.selected
+  }
+  const isDestination = slot === session.destination && Boolean(allowed)
+  return isDestination && canPlaceArtifact(session)
+}
+function artifactPicture(icon) {
+  const canvas = document.createElement('canvas')
+  canvas.width = ARTIFACT_ICON_EDGE
+  canvas.height = ARTIFACT_ICON_EDGE
+  canvas.dataset['artifactIcon'] = String(icon)
+  canvas.setAttribute('aria-hidden', 'true')
+  return canvas
+}
+function emptyArtifact() {
+  const empty = document.createElement('span')
+  empty.className = 'hero-empty'
+  empty.setAttribute('aria-hidden', 'true')
+  empty.textContent = '＋'
+  return empty
+}
+function artifactSlotSource(session, artifact) {
   const { allowed, icon, locked, name, slot } = artifact
   const { picked } = heroOf(session)
   const worn = session.tab === 'worn'
+  const backpack = artifactText('heroArtifact.backpack')
   const label = worn
     ? equipmentSlotNames[slot]
-    : `Backpack ${slot - firstBackpackSlot}`
-  const caption =
-    worn && slot === ammoCartSlot ? translated('Ammo cart', 'Munitions') : label
-  const title = escapeUI(`${label}: ${name || 'Empty'}`)
-  const blocked = picked && (!allowed || !canPlaceArtifact(session))
-  const content = name
-    ? `<canvas width="64" height="64" data-artifact-icon="${icon}" aria-hidden="true"></canvas><strong>${escapeUI(name)}</strong>`
-    : '<span class="hero-empty" aria-hidden="true">＋</span><strong>Empty</strong>'
-  return `<button class="hero-artifact-slot${picked && allowed ? ' can-receive' : ''}" data-hero-slot="${slot}" aria-pressed="${pressedArtifact(session, artifact)}" ${blocked ? 'disabled' : ''} aria-label="${title}" title="${title}"><small>${caption}${locked ? ' · Locked' : ''}</small>${content}</button>`
-}
-const slotsMarkup = (session, artifacts) =>
-  artifacts.map((artifact) => artifactSlotMarkup(session, artifact)).join('')
-export const backpackMarkup = (session) =>
-  `<p class="hero-bag-help">The backpack stores artefacts you are carrying but have not equipped. To equip one, move it from the backpack to a compatible slot.</p>${slotsMarkup(session, listedArtifacts(session))}`
-export function wornMarkup(session) {
-  const artifacts = listedArtifacts(session)
-  const body = artifacts.filter(
-    ({ slot }) => Number.isInteger(slot) && slot >= 0 && slot <= lastBodySlot,
+    : `${backpack} ${slot - firstBackpackSlot}`
+  const ammo = worn && slot === ammoCartSlot
+  const caption = ammo ? artifactText('heroArtifact.ammoCart') : label
+  const empty = artifactText('heroArtifact.empty')
+  const title = `${label}: ${name || empty}`
+  const canDrop = allowed && canPlaceArtifact(session)
+  const blocked = Boolean(picked) && !canDrop
+  const button = createButtonSource(blocked)
+  button.className = 'hero-artifact-slot'
+  button.classList.toggle('can-receive', Boolean(picked && allowed))
+  button.dataset['heroSlot'] = String(slot)
+  button.setAttribute(
+    'aria-pressed',
+    String(pressedArtifact(session, artifact)),
   )
+  button.setAttribute('aria-label', title)
+  button.title = title
+  const brief = document.createElement('small')
+  const lockLabel = locked ? ` · ${artifactText('heroArtifact.locked')}` : ''
+  brief.textContent = `${caption}${lockLabel}`
+  const photo = name ? artifactPicture(icon) : emptyArtifact()
+  const itemName = document.createElement('strong')
+  itemName.textContent = name || empty
+  button.append(brief, photo, itemName)
+  return button
+}
+export function backpackSources(session) {
+  const help = document.createElement('p')
+  help.className = 'hero-bag-help'
+  help.textContent = artifactText('heroArtifact.backpackHelp')
+  const slots = listedArtifacts(session).map((artifact) =>
+    artifactSlotSource(session, artifact),
+  )
+  return [help, ...slots]
+}
+export function wornSource(session) {
+  const artifacts = listedArtifacts(session)
+  const body = artifacts.filter(({ slot }) => {
+    const knownSlot = Number.isInteger(slot) && slot >= 0
+    return knownSlot && slot <= lastBodySlot
+  })
   const extra = extraSlots.flatMap((place) =>
     artifacts.filter(({ slot }) => slot === place),
   )
-  return `<div class="hero-body-layout">
-    <div class="hero-body-stage" aria-label="Equipment on the hero’s body">
-     <img class="hero-body-figure" src="./web/h3-theme/hero-silhouette.svg" alt="">${slotsMarkup(session, body)}
-    </div>
-    <section class="hero-extra-equipment"><h3>Accessories &amp; war machines</h3><div>${slotsMarkup(session, extra)}</div></section>
-   </div>`
+  const layout = document.createElement('div')
+  layout.className = 'hero-body-layout'
+  const stage = document.createElement('div')
+  stage.className = 'hero-body-stage'
+  stage.setAttribute('aria-label', artifactText('heroArtifact.body'))
+  const silhouette = document.createElement('img')
+  silhouette.className = 'hero-body-figure'
+  silhouette.src = HERO_SILHOUETTE
+  silhouette.alt = ''
+  stage.append(
+    silhouette,
+    ...body.map((artifact) => artifactSlotSource(session, artifact)),
+  )
+  const accessory = document.createElement('section')
+  accessory.className = 'hero-extra-equipment'
+  const title = document.createElement('h3')
+  title.textContent = artifactText('heroArtifact.accessories')
+  const otherSlots = document.createElement('div')
+  otherSlots.append(
+    ...extra.map((artifact) => artifactSlotSource(session, artifact)),
+  )
+  accessory.append(title, otherSlots)
+  layout.append(stage, accessory)
+  return layout
 }
 function moveDetails(session, target) {
-  if (session.confirming)
+  if (session.confirming) {
     return translated('Moving artefact…', 'Déplacement en cours…')
+  }
   const names = isFrench() ? frenchSlotNames : equipmentSlotNames
   const place =
     target &&
     (session.tab === 'backpack'
       ? `${translated('Backpack ', 'Sac à dos ')}${target.slot - firstBackpackSlot}`
       : names[target.slot])
-  if (!place)
+  if (!target || !place) {
     return translated(
       'Choose a highlighted slot, then confirm the move.',
       'Choisis un emplacement en surbrillance, puis valide le déplacement.',
     )
+  }
   const occupant = target.name ? ` · ${target.name}` : ''
   return `${translated('Destination: ', 'Destination : ')}${place}${occupant}`
 }
-export function moveMarkup(session, name) {
+function artifactDetails(title, text) {
+  const detail = document.createElement('section')
+  detail.className = 'hero-artifact-detail'
+  detail.setAttribute('aria-live', 'polite')
+  const heading = document.createElement('h3')
+  heading.textContent = title
+  const description = document.createElement('p')
+  description.className = 'hero-artifact-description'
+  description.textContent = text
+  detail.append(heading, description)
+  return detail
+}
+function artifactActions(...buttons) {
+  const actions = document.createElement('div')
+  actions.className = 'hero-artifact-actions'
+  actions.append(...buttons)
+  return actions
+}
+export function moveSource(session, name) {
   const target = destinationOf(session)
-  const cancel = buttonMarkup({
-    label: translated('Cancel', 'Annuler'),
-    attributes: 'data-hero-cancel',
-  })
-  const actions = session.confirming
-    ? ''
-    : `<div class="hero-artifact-actions">
-    <button type="button" class="primary" data-hero-confirm-move ${target ? '' : 'disabled'}>${translated('Confirm', 'Valider')}</button>
-    ${cancel}
-   </div>`
-  return `<section class="hero-artifact-detail" aria-live="polite">
-   <h3>${escapeUI(`${translated('Moving: ', 'Déplacement : ')}${name}`)}</h3>
-   <p class="hero-artifact-description">${escapeUI(moveDetails(session, target))}</p>
-   ${actions}
-  </section>`
-}
-function combineMarkup({ canAssemble, canDisassemble }, turn) {
-  const disabled = turn ? '' : 'disabled'
-  if (canDisassemble)
-    return `<button data-hero-combine="1" ${disabled}>${translated('Disassemble', 'Démonter')}</button>`
-  return canAssemble
-    ? `<button data-hero-combine="0" ${disabled}>${translated('Assemble', 'Assembler')}</button>`
-    : ''
-}
-function hintText(session, item) {
-  const hero = heroOf(session)
-  if (!item?.name && !hero.picked)
-    return translated(
-      'Choose an item to read its effects.',
-      'Choisis un objet pour lire ses effets.',
+  const title = `${translated('Moving: ', 'Déplacement : ')}${name}`
+  const detail = artifactDetails(title, moveDetails(session, target))
+  if (!session.confirming) {
+    const confirm = createButtonSource(!target)
+    confirm.type = 'button'
+    confirm.className = 'primary'
+    confirm.setAttribute('data-hero-confirm-move', '')
+    confirm.textContent = artifactText('heroArtifact.confirm')
+    const cancel = createTonalButtonSource(
+      artifactText('heroArtifact.cancel'),
+      false,
     )
-  if (!isOwned(hero)) return 'Select an item to read its effects.'
-  return session.tab === 'backpack'
-    ? 'Select an item to read its effects or move it.'
-    : 'Five slots hold accessories. Ballista, ammo cart, first aid tent and catapult have one slot each. The spellbook has its own slot.'
+    cancel.setAttribute('data-hero-cancel', '')
+    detail.append(artifactActions(confirm, cancel))
+  }
+  return detail
 }
-export function artifactMarkup(session, item) {
+function combineSource(artifact, turn) {
+  const { canAssemble, canDisassemble } = artifact
+  if (!canAssemble && !canDisassemble) {
+    return null
+  }
+  const button = createButtonSource(!turn)
+  button.dataset['heroCombine'] = canDisassemble ? '1' : '0'
+  const messageKey = canDisassemble
+    ? 'heroArtifact.disassemble'
+    : 'heroArtifact.assemble'
+  button.textContent = artifactText(messageKey)
+  return button
+}
+function hintText(session, artifact) {
+  const hero = heroOf(session)
+  if (!artifact?.name && !hero.picked) {
+    return artifactText('heroArtifact.hintEffects')
+  }
+  if (!isOwned(hero)) {
+    return artifactText('heroArtifact.hintRead')
+  }
+  const messageKey =
+    session.tab === 'backpack'
+      ? 'heroArtifact.hintMove'
+      : 'heroArtifact.hintSlots'
+  return artifactText(messageKey)
+}
+export function artifactSource(session, artifact) {
   const { turn } = session.state
-  const actions =
-    isOwned(heroOf(session)) && item?.name
-      ? `<div class="hero-artifact-actions">
-     <button class="primary" data-hero-move ${item.locked || item.movable === false || !turn ? 'disabled' : ''}>Move item</button>
-     ${combineMarkup(item, turn)}
-    </div>`
-      : ''
-  return `<section class="hero-artifact-detail" aria-live="polite">
-    <h3>${escapeUI(item?.name || 'Choose an artefact')}</h3>
-    <p class="hero-artifact-description">${escapeUI(item?.description?.replace(/[{}]/g, '') || hintText(session, item))}</p>
-    ${actions}
-   </section>`
+  const title = artifact?.name || artifactText('heroArtifact.choose')
+  const text =
+    artifact?.description?.replace(/[{}]/g, '') || hintText(session, artifact)
+  const detail = artifactDetails(title, text)
+  if (isOwned(heroOf(session)) && artifact?.name) {
+    const locked = artifact.locked || artifact.movable === false
+    const move = createButtonSource(Boolean(locked) || !turn)
+    move.className = 'primary'
+    move.setAttribute('data-hero-move', '')
+    move.textContent = artifactText('heroArtifact.move')
+    const controls = artifactActions(move)
+    const combine = combineSource(artifact, turn)
+    if (combine) {
+      controls.append(combine)
+    }
+    detail.append(controls)
+  }
+  return detail
 }

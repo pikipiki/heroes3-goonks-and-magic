@@ -113,7 +113,6 @@ import { touchGeometry } from './touch-geometry.mjs'
 import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
 import {
-  creaturePortrait,
   createCreaturePortraitArtworkNode,
   createCreaturePortraitNode,
   paintCreaturePortrait,
@@ -557,18 +556,13 @@ function mount() {
   })
   const portraitSource = (unit) =>
     hasHDCreaturePortrait(unit) ? undefined : asset(unit?.icon)
-  const portrait = (unit) => {
-    const url = portraitSource(unit)
-    return url
-      ? `<img data-native-portrait="${Number(unit.id)}" src="${escape(url)}" alt="${escape(unit.name)}">`
-      : creaturePortrait(unit)
-  }
+  const portrait = (unit) =>
+    createCreaturePortraitArtworkNode(unit, portraitSource(unit))
   const heroExchange = createHeroExchange({
     root,
     command,
     refresh: controls,
-    portrait: (unit) =>
-      createCreaturePortraitArtworkNode(unit, portraitSource(unit)),
+    portrait,
   })
   root.addEventListener(
     'error',

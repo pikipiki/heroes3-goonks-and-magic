@@ -34,6 +34,19 @@ export function createButtonSource(disabled) {
   return button;
 }
 
+export function createTonalButtonSource(label, disabled) {
+  const button = createButtonSource(disabled);
+  button.type = 'button';
+  button.className = 'ui-button';
+  button.dataset.uiVariant = 'tonal';
+  const caption = document.createElement('span');
+  caption.className = 'ui-button-label';
+  caption.textContent = label;
+  button.append(caption);
+
+  return button;
+}
+
 export function renderPreparedNodes(root, nodes, options) {
   refreshMaterialRoot(root, () => renderMaterialNodes(root, nodes, options));
 }

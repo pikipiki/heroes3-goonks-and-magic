@@ -1,5 +1,9 @@
 export { createChipSource } from './data-display.mjs'
-export { createButtonSource, renderPreparedNodes } from './render.mjs'
+export {
+  createButtonSource,
+  createTonalButtonSource,
+  renderPreparedNodes,
+} from './render.mjs'
 export { renderMaterialNodes } from './mui-runtime.mjs'
 
 import type { RadarModel } from './radar-runtime.mjs'
