@@ -28,6 +28,8 @@
 
 15. Dans une story isolée, rends le contexte HTML requis par le composant. Une ligne qui produit des éléments dt et dd doit être rendue dans un dl, avec le composant de liste partagé quand il existe. La construction Storybook seule ne vérifie pas ce contrat. Les essais de stories Chromium et WebKit contrôlent aussi les règles Axe.
 
+16. Pour une présentation qui reste montée en l’absence de texte, rends la propriété de texte optionnelle si le contrat le permet. Omettre la propriété dans la story et le test de l’état vide. Le JSX avec une propriété texte vide est bloqué par goonk/filledProps. Les exceptions documentées pour alt et value s’appliquent toujours.
+
 ## Refus et règle ajoutée
 
 | Module | Résultat du contrôle | Règle reprise |
@@ -49,5 +51,6 @@
 | Trajet d’échange, première correction | `placeLabel: undefined` est incompatible avec le type optionnel déclaré dans les stories et les tests | 13 |
 | Actions secondaires du dialogue, premier essai | Fin stop avec contenu vide. Le traitement signale ce refus et continue de livrer les autres modules du même lot. | 14 |
 | Ligne de caractéristique du commandant, contrôle d’intégration | Axe signale dt et dd sans dl dans la story isolée. Le composant reste dans une vraie liste en production. | 15 |
+| Statut des actions de troupe, premier essai | goonk/filledProps refuse la propriété message vide dans le test. Le statut doit pouvoir garder son rôle avec la propriété absente. | 16 |
 
 Le pilote ajoute le diagnostic exact à une correction. Le modèle garde uniquement la règle que les demandes suivantes peuvent appliquer. Les parcours communiqués à DeepSeek viennent des écrans dont aucune PR ne prépare déjà la même migration. Vérifier la liste de PR avant de constituer chaque vague. Vérifier aussi les chemins des adaptateurs, les appels de montage et les composants concernés dans les fichiers de chaque PR ouverte, même si leurs titres décrivent un autre écran. Le script contrôle le format, le lint, les types, les tests et la couverture. Intégrer seulement les réussites relues.
