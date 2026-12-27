@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les suites indiquent une référence ESLint de trop après le découpage du viewport. La liste est réduite aux occurrences recensées sur cette source.
+
 P04. Les types et les suites Node sont verts. La référence des commentaires retire maintenant les occurrences supprimées sur la version finale P06.
 
 P04. Les suites du précontrôle demandent de passer les doubles de navigateur par l’entrée par défaut du module émis. Le test vérifie les quatre mêmes cas et conserve son contrôle TypeScript strict.
