@@ -1,32 +1,30 @@
-import { closestTarget } from './closest-target.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
-import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
-const tabLabels = {
-  fr: { description: 'Description', statistics: 'Expérience des troupes' },
-  en: { description: 'Description', statistics: 'Troop experience' },
-}
-export function creatureDetailTabsMarkup(selected, language) {
-  const languageKey = language === 'fr' ? 'fr' : 'en'
-  const tabs = verticalTabsMarkup({
-    className: 'creature-inspection__tabs',
-    label: languageKey === 'fr' ? 'Fiche de créature' : 'Creature sheet',
-    horizontal: true,
-    items: Object.entries(tabLabels[languageKey]).map(([tab, label]) => ({
-      label,
-      selected: selected === tab,
-      attributes: `id="creature-tab-${tab}" data-creature-tab="${tab}" aria-controls="creature-tab-panel"`,
-    })),
-  })
-  return `${tabs}
-    <div id="creature-tab-panel" class="creature-inspection__panel" role="tabpanel" tabindex="0"></div>`
-}
+import {
+  disposeMaterialRoot,
+  readMessage,
+  showCreatureDetailTabs,
+} from './ui/mui-runtime.mjs'
+function ignoreDisposal() {}
 export function mountCreatureDetailTabs(featured, selection, content) {
+  const details = required(
+    featured.querySelector('.creature-details'),
+    'creature details',
+  )
+  const language = getLanguage()
+  let disposeStatistics = ignoreDisposal
+  showCreatureDetailTabs(details, {
+    selected: selection.tab,
+    label: readMessage('creatureDetail.sheet', language),
+    descriptionLabel: readMessage('creatureDetail.description', language),
+    statisticsLabel: readMessage('creatureDetail.experience', language),
+    onSelect: selectTab,
+  })
   const panel = required(
-    featured.querySelector('#creature-tab-panel'),
+    details.querySelector('#creature-tab-panel'),
     'creature tab panel',
   )
-  let disposeStatistics = () => {}
   function showTab() {
     disposeStatistics()
     const statistics = selection.tab === 'statistics'
@@ -35,20 +33,22 @@ export function mountCreatureDetailTabs(featured, selection, content) {
     renderMarkup(panel, statistics ? content.statistics() : content.description)
     featured.scrollTop = 0
     panel.scrollTop = 0
-    disposeStatistics = statistics ? content.mountStatistics(panel) : () => {}
+    disposeStatistics = statistics
+      ? content.mountStatistics(panel)
+      : ignoreDisposal
   }
-  function selectTab(event) {
-    const button = closestTarget(event, '[data-creature-tab]')
-    const tab = button?.dataset.creatureTab
-    if (tab === undefined || tab === selection.tab) return
-    selection.tab = tab
+  function selectTab(nextTab) {
+    if (nextTab === selection.tab) {
+      return
+    }
+    selection.tab = nextTab
     showTab()
   }
-  featured.addEventListener('click', selectTab)
-  showTab()
-  return () => {
+  function disposeTabs() {
     disposeStatistics()
-    featured.removeEventListener('click', selectTab)
-    renderMarkup(panel, '')
+    disposeMaterialRoot(panel, false)
+    disposeMaterialRoot(details, false)
   }
+  showTab()
+  return disposeTabs
 }

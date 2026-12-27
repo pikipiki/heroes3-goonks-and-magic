@@ -1,5 +1,7 @@
 import { escapeUI, uiText } from './primitives.mjs'
 
+import type { CommanderChoiceLabels } from './commander-skill.types.mjs'
+
 export interface CommanderChoice {
   readonly skillId?: number | null
   readonly label?: string | null
@@ -35,6 +37,47 @@ export function createCommanderSkillIcon(
   img.width = img.height = size
 
   return img
+}
+
+function commanderChoiceOption(
+  choice: CommanderChoice,
+  position: number,
+  selected: number,
+  prompt: string,
+): HTMLOptionElement {
+  const title = choice.label || prompt
+  const isSelected = position === selected
+  const option = new Option(title, String(position), isSelected, isSelected)
+  option.dataset['icon'] = commanderSkillArt(choice.skillId ?? position)
+  option.disabled = !choice.inspectable && !choice.selectable
+
+  return option
+}
+
+export function createCommanderChoiceField(
+  choices: readonly CommanderChoice[],
+  selected: number,
+  { prompt, label }: CommanderChoiceLabels,
+): HTMLLabelElement {
+  const select = document.createElement('select')
+  select.dataset['commanderChoice'] = ''
+  select.setAttribute('aria-label', label)
+
+  if (selected < 0) {
+    const placeholder = new Option(prompt, '', true, true)
+    placeholder.disabled = true
+    select.append(placeholder)
+  }
+
+  const options = choices.map((choice, position) =>
+    commanderChoiceOption(choice, position, selected, prompt),
+  )
+  select.append(...options)
+  const field = document.createElement('label')
+  field.className = 'commander-choice-field'
+  field.append(select)
+
+  return field
 }
 
 export function commanderChoiceMarkup(
