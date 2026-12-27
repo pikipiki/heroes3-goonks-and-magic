@@ -1,20 +1,10 @@
 export { coalesceViewportResize, createMapPan } from './mobile-motion.mjs';
 
 import { isLandscapeOrientation } from './mobile-orientation.mjs';
-export { isLandscapeOrientation };
+import { editingViewport, isStaleCssViewport } from './mobile-viewport-conditions.mjs';
+export { editingViewport, isLandscapeOrientation };
 
 const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
-
-export function editingViewport(browser){
- const active=browser.document?.activeElement;
- return active?.tagName==='TEXTAREA'||(active?.tagName==='INPUT'&&/^(text|search|email|url|tel|password|number)$/.test(active.type||'text'));
-}
-
-function isStaleCssViewport(dynamic,dynamicChanged,isLandscape,layout,visible){
- return !dynamicChanged&&dynamic?.width>0&&dynamic.height>0&&
-  (dynamic.width>dynamic.height)!==isLandscape&&
-  (layout.width>layout.height)===isLandscape&&(visible.width>visible.height)===isLandscape;
-}
 
 // iOS Home Screen rotation can leave a scrolled layout viewport while painting
 // fixed controls at their old visual position. Anchor the app in document space

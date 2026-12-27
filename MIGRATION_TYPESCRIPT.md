@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les deux conditions de viewport sont typées dans le brouillon de géométrie. La première correction DeepSeek ramène les deux modules mesurés à 100 % aux quatre mesures. Les 18 tests DOM ciblés passent.
+
 P04. L’orientation physique est typée dans le brouillon de géométrie mobile. La réponse DeepSeek corrigée passe les cas de détection et 100 % aux quatre mesures. Les 19 tests DOM du groupe passent.
 
 P04. Le brouillon Géométrie mobile contient le regroupement des redimensionnements et les déplacements fractionnaires en TypeScript strict. Les 18 tests DOM couvrent les deux modules à 100 % aux quatre mesures, et 27 tests Node passent. L’intégration attend la fin publiée et vérifiée de P06.

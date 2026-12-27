@@ -15,6 +15,7 @@
   "generated/web/mobile-motion.mjs",
   "generated/web/mobile-orientation.mjs",
   "generated/web/mobile-shell.mjs",
+  "generated/web/mobile-viewport-conditions.mjs",
   "generated/web/native-area.mjs",
   "generated/web/resource-prices.mjs",
   "generated/web/town-building-artwork.mjs",

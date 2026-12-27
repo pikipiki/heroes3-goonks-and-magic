@@ -2374,6 +2374,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-viewport-conditions.mjs": {
+    "evidence": "src/browser/mobile-viewport-conditions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/native-area.mjs": {
     "evidence": "src/browser/native-area.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4947,6 +4952,12 @@
   "src/browser/mobile-tavern.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-tavern.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport-conditions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
