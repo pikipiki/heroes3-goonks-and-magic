@@ -350,7 +350,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 68 écritures de HTML en texte dans 35 fichiers sur Pages. Les groupes préparés ramènent la projection à 35 écritures. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 57 écritures de HTML en texte dans 29 fichiers sur Pages (e065bd8e0). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |

@@ -679,3 +679,7 @@ La branche prepare/p06-downloads-independent-20261227 à 9cd8d780f sauvegarde T�
 La [PR 200](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/200) sauvegarde la description de recrutement React, vérifiée par 176 tests, 100 % de couverture et 32 captures identiques Chromium/WebKit. Le correctif 5a96d9860 rétablit l’audit des modules publics et le catalogue reproductible, avec neuf tests contrôlés. Le registre est à 346 envois et 4,542965628 USD cumulés. Aucun seuil d’alerte atteint. Deux envois ont coûté 0,023567268 USD pour cette description, dont une première réponse tronquée. Le modèle d’envoi contient la règle de sortie minimale ajoutée après ce refus.
 
 La [qualification Château 52077768737](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) reste suivie par la commande 69218. Le diagnostic ponctuel à 09:04 relevait 42 tâches terminées, 40 actives et 21 en file, aucun échec. La référence partagée avait déjà été créée. Pages sert toujours e065bd8e0.
+
+### Mesure des écritures HTML restantes
+
+Le contrôle ESLint du dépôt mesure 57 écritures dans 29 fichiers au SHA Pages e065bd8e0. Le lot Château 5b292513f en mesure 53 dans 27 fichiers. La chaîne autonome jusqu’au groupe Rang, Amélioration, Accordéons, Portraits et Icône commandant mesure 35 écritures dans 18 fichiers au SHA sauvegardé 4fb12ccdc. La chaîne de préparation qui inclut Dialogue et Lobby et la PR 200 en mesure 16 dans 10 fichiers au SHA 5a96d9860. Ces deux chaînes restent en préparation et leurs chiffres ne décrivent pas la version publique.
