@@ -831,3 +831,10 @@ Le premier précontrôle termine en échec. Storybook, le parcours moteur et les
 Le précontrôle de cycle de vie cible les parcours de menu et d’adoption du dialogue qui concernent Rang et Accordéons. L’exécution complète garde tous ses parcours. Une sélection inconnue échoue.
 
 Le précontrôle 52117658460 passe les six tâches en 4 min 27 s. Dans la qualification 52118263420, le quatrième fragment de couverture échoue sur le témoin qui supprime une étape de GitHub. Il supprimait encore la ligne directe de pnpm test, alors que le script commun exécute la commande. Le test vise maintenant l’étape qui appelle le script commun. Le précontrôle des suites exécute aussi ce contrat et les contrats de workflow et de comparaison.
+
+## Mesure native du comparateur modifié par le précontrôle
+
+
+P06. Rang et Accordéons renouvelle la preuve native du comparateur modifié pour le précontrôle. Le contrat ciblé vérifie huit captures du format court et conserve les contrats de la matrice complète.
+
+Le contrôle 52121164931 refuse l’ancienne mesure, dont l’empreinte correspond à la version précédente du comparateur. La tâche de mesure native est rejouée seule avec le contrat qui exerce la sélection courte. Fusion et publication attendent la qualification de la preuve renouvelée.
