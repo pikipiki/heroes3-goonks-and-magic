@@ -298,3 +298,8 @@ export {
   showCommanderSummaryFacts,
   showCommanderSummaryName,
 } from './pages/CommanderSummary/mountCommanderSummary'
+
+export {
+  showHostedLibraryEmpty,
+  showHostedLibraryStructure,
+} from './pages/HostedLibrary/mountHostedLibrary'

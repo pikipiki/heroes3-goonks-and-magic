@@ -482,7 +482,6 @@
   "src/browser/hosted-match-view.mts goonk/groupedTypeImports": 7,
   "src/browser/hosted-match-view.mts @typescript-eslint/explicit-function-return-type": 4,
   "src/browser/hosted-match-view.mts curly": 5,
-  "src/browser/hosted-mode-buttons.mts goonk/groupedTypeImports": 2,
   "src/browser/hosted-mode-buttons.mts @typescript-eslint/explicit-function-return-type": 4,
   "src/browser/hosted-mode-buttons.mts goonk/writtenWords": 2,
   "src/browser/hosted-mode-buttons.mts curly": 1,

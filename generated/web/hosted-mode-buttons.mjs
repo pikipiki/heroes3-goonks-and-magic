@@ -1,5 +1,10 @@
 import { elementIn } from './hosted-match-form.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showHostedLibraryEmpty,
+  showHostedLibraryStructure,
+} from './ui/mui-runtime.mjs'
 function createModeButton(label) {
   const button = createUIElement('button')
   button.type = 'button'
@@ -35,10 +40,8 @@ export function createModes(translate, canCreate) {
 export function createLibrary(translate, title) {
   const library = document.createElement('section')
   library.className = 'hosted-game-library'
-  renderMarkup(library, '<h3></h3><div class="hosted-game-list"></div>')
+  showHostedLibraryStructure(library, title)
   const heading = elementIn(library, 'h3')
-  heading.tabIndex = -1
-  heading.textContent = title
   const emptySlot = document.createElement('div')
   emptySlot.className = 'hosted-status-slot'
   return {
@@ -47,16 +50,17 @@ export function createLibrary(translate, title) {
     gameList: elementIn(library, '.hosted-game-list'),
     showEmpty(empty) {
       if (!empty) {
+        disposeMaterialRoot(emptySlot, false)
         emptySlot.remove()
         return
       }
       if (emptySlot.parentNode) return
       library.append(emptySlot)
-      renderMarkup(emptySlot, '<p data-library-empty></p>')
-      elementIn(emptySlot, 'p').textContent = translate(
+      const notice = translate(
         'No games saved on this device.',
         'Aucune partie mémorisée sur cet appareil.',
       )
+      showHostedLibraryEmpty(emptySlot, notice)
     },
   }
 }

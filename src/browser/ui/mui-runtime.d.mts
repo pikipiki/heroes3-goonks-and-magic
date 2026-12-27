@@ -40,6 +40,16 @@ import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmySlotsProps } from '../../components/hero/HeroArmySlot/HeroArmySlot.types'
 
+export declare function showHostedLibraryEmpty(
+  host: Element,
+  message: string,
+): void
+
+export declare function showHostedLibraryStructure(
+  host: Element,
+  title: string,
+): void
+
 export declare function showCommanderSummaryFacts(
   host: Element,
   facts: readonly CommanderSummaryFact[],
