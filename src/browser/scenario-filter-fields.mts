@@ -9,7 +9,7 @@ import {
 } from './scenario-matching.mjs'
 import {
   createMaterialSelects,
-  renderMarkup,
+  renderExistingChildren,
 } from './ui/material-components.mjs'
 import type {
   FilterName,
@@ -69,25 +69,49 @@ export function fitsFields(
   return fitsFilters(map, valuesOf(fields), humanCount)
 }
 
+const FILTER_ORDER: readonly FilterName[] = [
+  'humans',
+  'computers',
+  'size',
+  'players',
+  'faction',
+]
+
+function createFilterField(name: FilterName): HTMLLabelElement {
+  const label = document.createElement('label')
+  const caption = document.createElement('span')
+  const field = document.createElement('select')
+  field.dataset.filter = name
+  label.append(caption, field)
+
+  return label
+}
+
+function mountFilterContents(panel: HTMLElement): void {
+  const disclosure = document.createElement('details')
+  disclosure.className = 'scenario-filter-disclosure'
+  disclosure.setAttribute('data-ui-accordion', '')
+  const summary = document.createElement('summary')
+  summary.setAttribute('data-filter-summary', '')
+  const fields = document.createElement('div')
+  fields.className = 'scenario-filter-fields'
+  fields.append(...FILTER_ORDER.map(createFilterField))
+  disclosure.append(summary, fields)
+
+  const status = document.createElement('div')
+  status.className = 'scenario-filter-status'
+  const announcement = document.createElement('span')
+  announcement.setAttribute('role', 'status')
+  status.append(announcement)
+  panel.append(disclosure, status)
+  renderExistingChildren(panel)
+}
+
 export function createFilterPanel(search: Element, apply: () => void) {
   const panel = document.createElement('div')
   panel.className = 'scenario-filters'
   required(search.closest('label'), 'scenario search label').after(panel)
-  renderMarkup(
-    panel,
-    `
-    <details data-ui-accordion class="scenario-filter-disclosure">
-      <summary data-filter-summary></summary>
-      <div class="scenario-filter-fields">
-        <label><span></span><select data-filter="humans"></select></label>
-        <label><span></span><select data-filter="computers"></select></label>
-        <label><span></span><select data-filter="size"></select></label>
-        <label><span></span><select data-filter="players"></select></label>
-        <label><span></span><select data-filter="faction"></select></label>
-      </div>
-    </details>
-    <div class="scenario-filter-status"><span role="status"></span></div>`,
-  )
+  mountFilterContents(panel)
   panel.addEventListener('change', apply)
 
   const field = (name: FilterName) =>

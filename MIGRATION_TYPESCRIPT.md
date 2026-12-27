@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les filtres de carte montent leurs nœuds avec la bibliothèque commune, en conservant les sélecteurs natifs.
+
 P06. Les lignes du téléchargement passent en React et la coque de progression monte les vrais éléments MUI à partir de nœuds. Deux écritures de HTML sont retirées.
 
 P06. Les PR 179, 181 et 182 sont assemblées après les lobbies. La projection descend à 35 écritures HTML en texte dans 22 fichiers.

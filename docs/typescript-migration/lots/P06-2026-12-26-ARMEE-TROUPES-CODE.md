@@ -478,3 +478,7 @@ Le groupe 179, 181 et 182 est composé sur la projection après 173 à 178. Le r
 ## Progression du téléchargement initial
 
 La coque garde ses nœuds natifs, le vrai progressbar MUI et les mises à jour groupées par frame. Un composant AssetDownloadRow accepté de DeepSeek rend les chemins des fichiers. Les 13 essais et trois modules à 100 % passent. Huit comparaisons du panneau à états identiques donnent zéro pixel de différence, sur quatre formats dans Chromium et WebKit. Le comparateur du transfert complet local s’arrête sur la version de référence avant le premier acquittement du stockage. Le scénario et ses seuils sont conservés et la comparaison de transfert reste à conclure. Cette projection descend à 33 écritures dans 21 fichiers.
+
+## Filtres de carte sans rendu HTML texte
+
+La fabrique assemble les nœuds avec la même frontière MUI et les cinq sélecteurs gardent les événements du filtre. Une écriture HTML de moins. Les 19 essais ciblés et les quatre seuils de la fabrique à 100 % passent. Les seize captures du sélecteur Chromium et WebKit sont identiques dans les quatre formats et deux langues. Le groupe attend une troisième PR et le parent Pages effectif.
