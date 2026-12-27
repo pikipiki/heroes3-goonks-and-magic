@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Bâtiments 160 à 162 est en ligne sur 44397cb0d et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Le candidat Présentations et Échange d34b2427c est prêt pour son contrôle complet.
+
 P06. Point de reprise sauvegardé. Pages Bâtiments confirme dix tâches sur 44397cb0d et Safari vérifie ce même SHA. Le prochain candidat exact est d34b2427c.
 
 P06. Bâtiments 44397cb0d est en ligne après réussite de Pages 52065492281. Le contrôle Safari iPhone 52067116277 est lancé. Présentations et Échange d34b2427c attend sa fin.
