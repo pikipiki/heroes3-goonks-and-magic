@@ -452,3 +452,7 @@ Bâtiments 160 à 162 est prêt sur 65819e5d877045171cb02151e8038ac7d33557d1, pa
 ## Échange et contrôles sur la projection Présentations
 
 Les PR 170 à 172 sont reportées sur 7ac830d7d en conservant les montages Bâtiments et Présentations. Les deux raccordements du roster et du dernier sort sont colocalisés hors de l’entrée afin de conserver la limite de taille. Leurs exports restent disponibles sur l’entrée commune. Les 192 tests de cette projection couvrent douze modules à 100 % aux quatre mesures. Le parcours de renvoi en français a échoué lors d’une exécution locale parallèle, puis l’ensemble ciblé est passé avec deux workers, sans changement du test ni de son seuil. Le lint complet, les quatre projets TypeScript et les sorties navigateur passent. Le contrôle 52039180160 porte sur Bâtiments. Celui d’Échange attend la publication effective de sa base.
+
+## Projection Présentations et Échange avec la preuve Bâtiments
+
+La projection 7db96e19f conserve le test et le registre des illustrations désormais présents sur 78d85a853. Les 58 tests ciblés passent et le module des illustrations atteint 100 % aux quatre mesures. Cette mise à jour ne change aucune source applicative. Le contrôle 52042122940 reste seul en cours. Si Bâtiments est publié, qualifier les PR 166 à 168 et 170 à 172 à partir de cette projection en comparant exactement le parent publié à 78d85a853.

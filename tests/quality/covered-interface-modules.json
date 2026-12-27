@@ -9,6 +9,7 @@
   "generated/web/hill-fort-choice.mjs",
   "generated/web/native-area.mjs",
   "generated/web/resource-prices.mjs",
+  "generated/web/town-building-artwork.mjs",
   "generated/web/town-building-detail-content.mjs",
   "generated/web/town-building-dock.mjs",
   "generated/web/town-building-effect-family.mjs",
