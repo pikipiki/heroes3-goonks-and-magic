@@ -462,3 +462,7 @@ La [vague château et troupe 52039220840](https://github.com/pikipiki/heroes-goo
 ## Six PR Dialogue, bibliothèque, lobby et équipement assemblées
 
 Les PR 176 à 178 sont reportées sur Dialogue 2682e8958. Avec 173 à 175, le groupe de six retire quinze occurrences HTML texte. Les 894 essais en 197 fichiers couvrent 21 modules à 100 % aux quatre mesures. Le regroupement des déclarations des montages d’écran garde les deux points d’entrée sous la limite de taille. Les six vérifications de l’entrée après ce regroupement passent aussi. Le lint, les quatre projets TypeScript et les sorties navigateur ont été vérifiés. La projection de ces six PR laisse 39 occurrences HTML texte dans 24 fichiers. Attendre la publication du parent Échange avant son contrôle complet.
+
+## Couverture Bâtiments conservée après le dialogue et les lobbies
+
+La projection 222c5c12c reçoit le même test et la même entrée de couverture Bâtiments que 1d8bd8350. Le delta de couverture a été vérifié avec 58 tests et les quatre seuils à 100 % sur la projection précédente. Les 894 tests et les preuves des PR 173 à 178 restent consignés. Aucune source applicative ne change. Après la publication de 166 à 168 et 170 à 172, reprendre ce groupe sur le parent Pages effectif en vérifiant son équivalence avec 1d8bd8350.
