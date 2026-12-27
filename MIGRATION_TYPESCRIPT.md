@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Le précontrôle sélectionne les stories des onglets, les interactions des sélecteurs, trois écrans et le lancement moteur. Ses 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures.
+
 P05. Les sélecteurs typés et les onglets verticaux sont recomposés sur le candidat P04. La construction MUI, les 21 tests ciblés et les trois modules à 100 % passent.
 
 P06 est publié sur `a24e59a99`. P04 inscrit le test de l’encoche dans l’inventaire après quatre mesures complètes vertes. Le rapprochement est rejoué.

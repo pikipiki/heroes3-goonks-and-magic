@@ -1114,3 +1114,7 @@ Les quatre fragments du [précontrôle P04](https://github.com/pikipiki/heroes3-
 ## Préparation des sélecteurs P05 sur la géométrie P04
 
 La branche réunit le calcul du placement du menu, le libellé littéral et les onglets verticaux en TypeScript sur le candidat P04 `bb0a3b507`. La construction MUI, 21 tests ciblés et le rapprochement du périmètre passent. Les trois modules modifiés sont à 100 % aux quatre mesures. Préparer le contrôle des sélecteurs et des stories sur la révision publiée de P04. Le lot P04 est en qualification complète.
+
+## Précontrôle des sélecteurs P05
+
+Le plan comprend les onglets Storybook, l'ouverture des listes dans un dialogue et vers le haut, et le lancement natif dans Chromium et WebKit. Les écrans de création de partie, de recrutement et de préparation de partie sont comparés. Les 45 tests du plan passent et couvrent les cinq modules modifiés au complet. Les quatre fragments globaux et leur rapprochement restent dans le précontrôle GitHub. Lancer le plan dès le push P04, avec une qualification complète qui attendra la preuve Pages de P04.

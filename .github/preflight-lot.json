@@ -1,47 +1,42 @@
 {
-  "storybook": [],
+  "storybook": [
+    "src/components/navigation/VerticalTabs/VerticalTabs.stories.tsx"
+  ],
   "lifecycle": [
-    "shell-accessibility",
-    "battle-view-labels"
+    "material-dialog-select",
+    "select-upward"
   ],
   "coverage": {
     "modules": [
-      "generated/web/mobile-motion.mjs",
-      "generated/web/mobile-notch-side.mjs",
-      "generated/web/mobile-orientation.mjs",
-      "generated/web/mobile-viewport-conditions.mjs",
-      "generated/web/mobile-viewport-sizing.mjs",
-      "tests/quality/qualification/reuse-rules.mjs",
-      "web/mobile-viewport.mjs"
+      "generated/web/ui/adaptive-select-geometry.mjs",
+      "generated/web/ui/native-option-label.mjs",
+      "src/components/navigation/VerticalTabs/VerticalTabs.tsx",
+      "src/ui/rendered-nodes.mjs",
+      "src/ui/upward-select.mjs"
     ],
     "tests": [
-      "tests/quality/fullscreen-gesture.dom.test.mjs",
-      "tests/quality/mobile-battle-and-gestures.dom.test.mjs",
-      "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
-      "tests/quality/mobile-map-pinch-release.dom.test.mjs",
-      "tests/quality/mobile-notch-side.test.mts",
-      "tests/quality/mobile-orientation.test.mts",
-      "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
-      "tests/quality/mobile-viewport-edges.dom.test.mjs",
-      "tests/quality/mobile-viewport.dom.test.mjs",
-      "tests/quality/mobile-visibility-recovery.dom.test.mjs",
-      "tests/quality/preflight-workflow.test.mts",
-      "tests/quality/qualification-browser-proof.test.mts",
-      "tests/quality/qualification-rules.test.mjs"
+      "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx",
+      "tests/quality/adaptive-select-geometry.test.mts",
+      "tests/quality/native-option-label.test.mts",
+      "tests/quality/src-ui-controls.dom.test.mjs",
+      "tests/quality/src-ui-runtime-interactions.dom.test.mjs",
+      "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+      "tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
+      "tests/quality/src-ui-runtime-markup.dom.test.mjs",
+      "tests/quality/src-ui-runtime-overlays.dom.test.mjs"
     ]
   },
   "visual": [
     {
       "suite": "gameplay",
       "screens": [
-        "map",
-        "battle",
-        "hero-army"
+        "online-create",
+        "recruit",
+        "setup"
       ]
     }
   ],
   "engine": [
-    "persistent installation and session recovery on chromium",
-    "persistent installation and session recovery on webkit"
+    "main menu launch in both browsers"
   ]
 }
