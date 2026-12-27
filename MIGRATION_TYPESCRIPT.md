@@ -8,15 +8,39 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. La comparaison ciblée des 72 écrans passe après la correction du libellé de construction. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.
 
-P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 31 essais et quatre modules à 100 %. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Les 25 contrats du précontrôle passent après rattachement de l’ossature mobile au parcours de disposition. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
+P06. Ossature mobile et Combat passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) sur `ea9c06bd`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P06. Le précontrôle Rang et Accordéons passe en 4 min 27 s. La qualification détecte que le test de suppression d’étape doit pointer sur le nouveau script commun. La correction ajoute les contrats GitHub au précontrôle.
+P06. Rang et Accordéons est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) sur `9d47e5ff8`. Ossature mobile et Combat peut être publié avec ses 106 tâches réussies et 945 modules entièrement couverts. Le précontrôle Présentations commence pendant Pages mobile.
 
-P06. Rang et Accordéons prépare le premier précontrôle GitHub court. Le contrôle complet exige son succès sur le même commit. Les 16 essais des contrats passent. Le premier précontrôle est en cours et la couverture ciblée complète ses suites de témoin. Le cycle de vie construit le module MUI et rejoue les parcours déclarés pour le lot. La sélection visuelle respecte la règle des objets renvoyés. Les anciens tests sont en pause jusqu’à la fin de P06.
+P06. Les validations des dépôts confirment 945 modules à 100 % pour le lot mobile. Les quatre projets Storybook ciblés du dernier lot passent. Le lot Écrans en ligne et Échange stabilise le trait horizontal à `22a689115`, avec 159 tests et deux séries de 24 captures identiques.
 
-P06. Sélecteur et Fiche de créature est poussé sur main à 2fd50da38 avec 930 modules à 100 %. Rang et Accordéons reprend le delta vérifié sur ce parent. Ses suites exactes précèdent le prochain contrôle complet.
+P06. Rang et Accordéons passe Safari iPhone local sur `9d47e5ff8`, avec un appui par orientation et le passage au jour 2. Le [second essai GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) reste en cours. La publication mobile et la fermeture des six PR Rang attendent ce résultat GitHub.
 
-P06. Sélecteur et Fiche de créature passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) sur `26b1704a`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Ossature mobile et Combat est qualifié sur `ea9c06bd2`. Les [106 tâches passent](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654/attempts/2) après relance du parcours classique et du rapprochement. Le commit de publication attend la confirmation Safari sur Rang et Accordéons.
+
+P06. Safari Rang affiche la carte et « End turn », puis le pilote Web Inspector cesse de répondre. Le [second essai iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) tourne sur la révision Pages intacte. Le [précontrôle indépendant des neuf présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52134365452) est lancé sur `67143cf8d`. La prochaine publication attend une preuve Safari réussie sur Rang.
+
+P06. La [qualification mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) passe 104 tâches. Le cas classique anglais signale un déplacement incomplet du héros Christian et sa preuve manque au rapprochement. Le jeu empaqueté a la même empreinte que lors du passage des deux cas classiques sur le candidat précédent. Le seul parcours classique est relancé.
+
+P06. Les quatre fragments de couverture de la qualification mobile corrigée passent sur `ea9c06bd2`. Présentations et Écrans en ligne passent chacun les suites locales de qualification, avec 981 tests Node réussis. Recomposer Présentations dès que le lot mobile est sur main.
+
+P06. Les six tâches du précontrôle mobile corrigé passent en 4 min 04 s. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) tourne sur `ea9c06bd2`. Le dernier lot P06 est sauvegardé à `8d0ede768` après 981 tests Node réussis et la vérification des contrats de mana et de compagnon.
+
+P06. Le lot mobile corrige deux suites DOM arrêtées au décodage des portraits. Le fragment rejoué passe 1 041 essais et le [précontrôle du candidat corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52130403877) tourne. Le dernier lot P06 est sauvegardé à `d70369aa2` avec 941 essais et 32 modules à 100 %.
+
+P06. Rang et Accordéons est en ligne sur `9d47e5ff8`. [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52127501623) a réussi les dix tâches. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446) vérifie la même révision. Ossature mobile et Combat passe son précontrôle en 6 min 16 s et tourne en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52128457379) sur `ca73f2ce9`.
+
+P06. Rang et Accordéons passe son précontrôle en 4 min 20 s et tourne en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52124516704). Ossature mobile et Combat est sauvegardé à `b2d97267a`. Le lot non critique des présentations et du garde du disque est sauvegardé à `bc06a98b3`. Créatures reste en ligne sur `2fd50da38`.
+
+P06. Créatures reste en ligne et passe Safari sur `2fd50da38`. Rang et Accordéons a renouvelé à 100 % la preuve native du comparateur après un échec du rapprochement. Le [précontrôle du candidat corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52123956763) tourne. Le lot critique Ossature mobile et Combat (PR 201, 202 et 203) est prêt à reprendre sur la publication de Rang. L’essai des anciens tests reste suspendu jusqu’à la fin de P06.
+
+P06. Créatures est vérifié sur Pages et Safari iPhone au commit `2fd50da38`. Le précontrôle Rang et Accordéons passe sur `0fc38aa6f` après correction du contrat de suites. Le fragment de qualification en échec passe seul avec 826 essais. Attendre la fin du contrôle complet en cours avant de lancer celui du commit corrigé.
+
+P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend après P06 avec 20 anciens tests ou scripts à convertir par ajout de types stricts, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
+
+P06. Créatures est en ligne sur 2fd50da38 et attend Safari iPhone. Rang et Accordéons est en précontrôle GitHub sur b81b8187c. La navigation et l’échange sont sauvegardés dans les PR 214 et 215. Le registre DeepSeek conserve ses dépenses avec les nouveaux plafonds de 50 USD et 5 000 envois.
+
+P06. Téléchargements et Recrutement est vérifié sur Pages et Safari iPhone. Créatures est sur main à 2fd50da38 avec 930 modules à 100 % et [Pages est en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52114063445). Rang et Accordéons passe ses suites sur ce parent.
 
 P06. Sélecteur et Fiche de créature passe ses [105 tâches de qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641). Safari iPhone vérifie encore Téléchargements et Recrutement sur 038527172. La navigation mobile passe les essais ciblés et poursuit les parcours natifs.
 

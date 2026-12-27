@@ -32,6 +32,7 @@ function invoke(args, status, match, changes = {}) {
         RUNNER_TEMP: fixture,
         GOONK_VISUAL_CHANGES: '',
         GOONK_VISUAL_SHARD: '',
+        GOONK_PREFLIGHT_SCREENS: undefined,
         NODE_V8_COVERAGE: rawDir,
         ...changes,
       },
@@ -53,6 +54,16 @@ function checkArgumentsAndReference() {
   invoke(hosted('hosted'), 0, /288 screen comparisons, 0 differences/, {
     GITHUB_SHA: undefined,
   })
+  invoke(hosted('preflight'), 0, /8 screen comparisons, 0 differences/, {
+    GOONK_PREFLIGHT_SCREENS: 'hosted-create-ready',
+  })
+  const { results } = reportOf('preflight')
+  assert.equal(results.length, 8)
+  assert.ok(
+    results.every(({ file }) =>
+      /-hosted-create-ready-(fr|en)-(320|716)\.png$/u.test(file),
+    ),
+  )
   const failure = { GOONK_FIXTURE_BAD_REFERENCE: '1' }
   invoke(hosted('undeclared'), 1, /Controlled reference capture/, failure)
   invoke(hosted('declared'), 0, /Reference capture skipped for hosted-flow/, {

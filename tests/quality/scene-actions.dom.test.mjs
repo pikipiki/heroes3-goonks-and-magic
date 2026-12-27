@@ -1,7 +1,13 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { battleCapabilities } from '../../web/battle-phase.mjs'
 import { wordingFor } from '../../web/scene-action.mjs'
 import { sceneActionsMarkup } from '../../web/scene-actions.mjs'
+
+vi.hoisted(() => {
+  if (!HTMLImageElement.prototype.decode) {
+    HTMLImageElement.prototype.decode = () => Promise.resolve()
+  }
+})
 
 const point = { x: 100, y: 100 }
 const manual = { canAct: true, manualControl: true, round: 1 }
