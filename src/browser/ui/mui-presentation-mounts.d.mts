@@ -1,3 +1,7 @@
+import type {
+  OnlineScenarioRowView,
+  PreviewScenario,
+} from '../../components/online/OnlineScenarioRow/OnlineScenarioRow.types.js'
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
 import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.js'
 import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
@@ -57,4 +61,10 @@ export declare function showPurchaseRecruitCalendar(
 export declare function showRecruitVariants(
   host: Element,
   choices: readonly RecruitVariantChoice[],
+): void
+
+export declare function showOnlineScenarioRows(
+  host: Element,
+  rows: readonly OnlineScenarioRowView[],
+  preview: PreviewScenario,
 ): void

@@ -319,3 +319,5 @@ export * from './pages/hosted-presentation.mjs'
 export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
 
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
+
+export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'

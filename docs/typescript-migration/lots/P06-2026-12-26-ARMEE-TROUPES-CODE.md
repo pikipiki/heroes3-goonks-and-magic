@@ -559,3 +559,11 @@ Les 90 tests ciblés et les deux modules mesurés passent à 100 % aux quatre me
 Reprendre ce lot dans le groupe critique de parties hébergées au sein de P06. Le parent est 010c9917a et la publication dépend du contrôle complet et de l'essai iPhone sur une cible Pages vérifiée.
 
 Les parcours réels d’embuscade et de bannières ont rejoué les mêmes fichiers d’accordéon et de style dans le moteur empaqueté avec les portraits d’armée. Les empreintes des deux fichiers attestés sont enregistrées après validation du contenu empaqueté. Les trois tests d’attestation passent aussi sur cette branche.
+
+## Lignes de scénario en ligne
+
+Un composant React partage le bouton MUI et présente le scénario, ses détails et l’aperçu de la sélection. Le pont conserve les filtres, l’acquittement de la sélection et les attributs des commandes du lobby. Le modèle a fourni le composant initial au premier essai. Codex a relié le propriétaire natif et ajouté les vérifications de montage.
+
+Les 22 tests ciblés passent. Les nouveaux modules contrôlés ont 100 % aux quatre mesures. Les 16 captures des deux lignes sont identiques dans Chromium et WebKit, en français et anglais, en portrait et paysage. Les mêmes essais vérifient le filtrage, son effacement, l’aperçu et l’état de sélection.
+
+Intégrer au prochain groupe critique de scénarios sur son parent Pages. Le contrôle complet et l’essai Safari iPhone restent à faire après assemblage.

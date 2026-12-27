@@ -11,7 +11,6 @@
   "src/browser/hosted-castle-cards.mts": 1,
   "src/browser/hosted-match-form.mts": 2,
   "src/browser/online-lobby-panel.mts": 1,
-  "src/browser/online-scenario-list.mts": 1,
   "src/browser/town-building-panel.mts": 2,
   "src/ui/runtime.mjs": 4,
   "web/mobile.mjs": 4,
