@@ -6,9 +6,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les suites Bâtiments passent avec le test de publication qui exige les trois étapes, dont la référence partagée.
+P06. Bâtiments 160 à 162 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165) sur `97c0c231`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P06. Bâtiments 160 à 162 est reporté sur Pages 1a2e0b1f8 avec la référence hors ligne. Présentations et Échange reste en attente de preuve de couverture.
+P06. Bâtiments 97c0c231a est en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165). Les suites locales passent après mise à jour du contrat Pages.
+
+P06. Les PR Bâtiments 160 à 162 sont en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52061274819) après les 981 tests des suites locales. Présentations et Échange est préparé sur ce candidat.
 
 P06. Présentations et Échange est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52058187153) sur cd701dd26. La référence partagée se restaure hors ligne. Les deux pilotes des anciens tests valident onze conversions, conservées sur leur branche.
 
