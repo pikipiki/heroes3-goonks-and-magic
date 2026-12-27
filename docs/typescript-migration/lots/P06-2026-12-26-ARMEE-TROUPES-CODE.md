@@ -1098,3 +1098,7 @@ Le [premier essai Safari P06](https://github.com/pikipiki/heroes3-goonks-and-mag
 P05. `91c79457a` est sauvegardé sur `prepare/p05-select-on-p04-20261227`. Les 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures. Le précontrôle démarre au push P04, avec stories, cycle de vie, trois écrans, lancement moteur et rapprochement complet. P07. `20894577c` sert les deux dépendances du démarrage dans le paquet, les ajoute au cache et passe six vérifications de parité.
 
 Comparatif. À ce point, A compte six modules avec reçu, B quatre et C quatre. Les 22 appels réglés représentent 0,138840080 USD conservateurs. Une réservation reste en cours. Ces reçus ne préjugent pas de l'acceptation des modules. Le registre global est à 429 envois et 5,318407544 USD réglés conservateurs.
+
+## Diagnostic du jeu classique P04
+
+Le parcours classique français passe. Le parcours anglais atteint les vérifications, mais la console contient une erreur de l'IA dans `ExecuteHeroChain.cpp` pendant le déplacement de Malcom. Le moteur, les parcours natifs et les preuves n'ont pas changé entre la version publiée et P04. GitHub refuse de relancer une tâche avant la fin du workflow. Le [rejeu ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52180633764) est lancé. Au vert de celui-ci et à la fin de la qualification, relancer uniquement la tâche officielle et son agrégation. Un échec reproduit demande de reprendre le diagnostic avant publication. Le rejeu Safari P06 et le comparatif DeepSeek continuent.
