@@ -557,3 +557,11 @@ Les sections alertes et gestion rendent les accordéons MUI depuis des nœuds et
 Les 90 tests ciblés et les deux modules mesurés passent à 100 % aux quatre mesures. Les 16 captures de la matrice des alertes et de suppression dans Chromium et WebKit sont identiques en français et anglais, en portrait et paysage. Le script historique isolé hosted-alert-ack-compare.mjs ne parvient pas à ouvrir Mes parties sur son propre parent de référence. Les parcours actuels de la matrice passent sur le même parent et sur ce lot. Les références de dette du groupe différé sont baissées aux mesures constatées et l'inventaire reprend les modules déjà trouvés dans ce checkout.
 
 Reprendre ce lot dans le groupe critique de parties hébergées au sein de P06. Le parent est 010c9917a et la publication dépend du contrôle complet et de l'essai iPhone sur une cible Pages vérifiée.
+
+## Icône du commandant dans la fiche d’équipement
+
+Le canvas de l'icône du commandant garde son index et son peintre natif. Le composant React utilise l'image existante tant que l'atlas n'est pas chargé. La libération de la fiche appelle le démontage sans HTML écrit. Deux écritures de HTML en texte disparaissent.
+
+Les 79 tests ciblés passent et le composant ainsi que son entrée atteignent 100 % aux quatre mesures. Les 16 captures Armée et Équipement sont identiques en français et anglais dans Chromium et WebKit. Les attestations héritées de l'accordéon passent. DeepSeek a livré le petit composant après deux corrections. Le modèle demande un import de la bibliothèque commune et une story typée sur la variante concrète.
+
+Reprendre ce lot dans le groupe critique des fiches de créature et de héros. La publication requiert le contrôle local exact, la qualification unique, Pages et Safari iPhone.

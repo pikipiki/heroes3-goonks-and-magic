@@ -349,7 +349,6 @@
   "src/browser/hero-equipment-actions.mts curly": 6,
   "src/browser/hero-equipment-actions.mts goonk/writtenWords": 2,
   "src/browser/hero-equipment-actions.mts @typescript-eslint/explicit-function-return-type": 1,
-  "src/browser/hero-equipment-view.mts goonk/groupedTypeImports": 5,
   "src/browser/hero-equipment-view.mts goonk/constantNames": 4,
   "src/browser/hero-equipment-view.mts @typescript-eslint/explicit-function-return-type": 13,
   "src/browser/hero-equipment-view.mts curly": 16,

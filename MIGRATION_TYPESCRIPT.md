@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. L’icône du commandant est montée avec MUI sur le canvas natif. Les 79 tests ciblés et les 16 comparaisons de l’équipement passent.
+
 P06. Les accordéons des parties enregistrées réutilisent le rendu MUI depuis des nœuds natifs. Les 90 tests ciblés et les 16 captures de la matrice passent.
 
 P06. Les changements différés des filtres, ressources et calendrier sont assemblés avec les boutons de recrutement. Les deux parcours du moteur passent sur le groupe complet.

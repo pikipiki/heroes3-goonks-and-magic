@@ -212,7 +212,7 @@
   "src/browser/hero-artifact-markup.mts id-denylist": 8,
   "src/browser/hero-equipment-actions.mts func-style": 2,
   "src/browser/hero-equipment-view.mts func-style": 1,
-  "src/browser/hero-equipment-view.mts id-length": 3,
+  "src/browser/hero-equipment-view.mts id-length": 2,
   "src/browser/hero-equipment-view.mts id-denylist": 5,
   "src/browser/hero-equipment-view.mts no-restricted-syntax": 1,
   "src/browser/hero-equipment-view.mts goonk/namedFunctions": 4,

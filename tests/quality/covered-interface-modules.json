@@ -36,6 +36,7 @@
   "src/components/guild/SpellArchive/SpellArchive.tsx",
   "src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.tsx",
   "src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.tsx",
+  "src/components/hero/CommanderDockArt/CommanderDockArt.tsx",
   "src/components/hero/CommanderFactRow/CommanderFactRow.tsx",
   "src/components/hero/CommanderFactsList/CommanderFactsList.tsx",
   "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.tsx",

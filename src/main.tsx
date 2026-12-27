@@ -311,6 +311,7 @@ export {
 } from './pages/SceneControls/mountSceneControls'
 
 export {
+  showCommanderDockArt,
   showCommanderSummaryFacts,
   showCommanderSummaryName,
 } from './pages/CommanderSummary/mountCommanderSummary'
