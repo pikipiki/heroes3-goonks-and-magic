@@ -2,6 +2,13 @@ import type { ShownUnit, ViewUnit } from './creature-view-state.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { creaturePurchasePrices } from './resource-prices.mjs'
 import { escapeUI } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+
+import type {
+  AbilityFragment,
+  AbilityLine,
+  RecruitNarrativeProps,
+} from '../components/creature/RecruitNarrative/RecruitNarrative.types.js'
 
 export const speak = (french: string, english: string) =>
   getLanguage() === 'fr' ? french : english
@@ -72,20 +79,44 @@ function activeSpells(unit: ShownUnit) {
 export const inspectionNarrative = (unit: ShownUnit) =>
   `<div class="creature-narrative" data-creature-tab-content>${creatureNarrative(unit)}<div class="creature-inspection__abilities">${abilitySection(unit?.abilities)}${activeSpells(unit)}</div></div>`
 
-export function recruitNarrative(unit: ShownUnit): string {
-  const flying = unit?.nativeFlags?.flying
-  const ranged = unit?.shooter
-    ? `<span>${speak('Tir à distance', 'Ranged')}</span>`
-    : ''
-  const traits =
-    typeof flying === 'boolean'
-      ? `<div class="recruit-traits"><span>${flying ? speak('Volante', 'Flying') : speak('Au sol', 'Ground')}</span>${ranged}</div>`
-      : ''
-  const description = unit?.description
-    ? `<p>${escapeUI(unit.description)}</p>`
-    : ''
+const ABILITY_EMPHASIS = /\{([^{}]+)\}/u
 
-  return traits + description + abilitySection(unit?.abilities)
+function abilityFragment(text: string, index: number): AbilityFragment {
+  const emphasis = index % 2 === 1
+
+  return { text, emphasis }
+}
+
+function recruitAbilityLine(abilityText: string, index: number): AbilityLine {
+  const label = String(index)
+  const portions = abilityText.split(ABILITY_EMPHASIS)
+  const fragments = portions.map(abilityFragment)
+
+  return { label, fragments }
+}
+
+export function recruitNarrative(unit: ShownUnit): RecruitNarrativeProps {
+  const language = getLanguage()
+  const flying = unit?.nativeFlags?.flying
+  const movementKey = flying ? 'recruitment.flying' : 'recruitment.ground'
+  const movementLabel =
+    typeof flying === 'boolean' ? readMessage(movementKey, language) : undefined
+  const rangedLabel = unit?.shooter
+    ? readMessage('recruitment.ranged', language)
+    : undefined
+  const description = unit?.description || undefined
+  const abilityHeading = readMessage('recruitment.abilities', language)
+  const emptyAbilityLabel = readMessage('recruitment.noAbilities', language)
+  const abilities = unit?.abilities?.map(recruitAbilityLine) ?? []
+
+  return {
+    ...(movementLabel === undefined ? {} : { movementLabel }),
+    ...(rangedLabel === undefined ? {} : { rangedLabel }),
+    ...(description === undefined ? {} : { description }),
+    abilityHeading,
+    emptyAbilityLabel,
+    abilities,
+  }
 }
 
 export function creaturePrices(

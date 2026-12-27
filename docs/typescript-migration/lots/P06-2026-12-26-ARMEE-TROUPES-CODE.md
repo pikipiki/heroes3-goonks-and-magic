@@ -629,3 +629,9 @@ Les PR 192 à 194 sont reprises sur le lot critique autonome 4fb12ccdc. Les proj
 ### Lot critique de six PR 192 à 197
 
 Les PR 195 à 197 sont ajoutées au même groupe que les PR 192 à 194. Le dialogue de choix du commandant conserve la fiche de résumé de ce parent et monte son nouveau champ depuis des nœuds natifs. Les projets stricts UI et navigateur et les 146 tests ciblés passent. Six modules mesurent 100 % aux quatre mesures. Les quatre validations natives de l’embuscade, des bannières et du choix du commandant passent avec l’archive réelle. Les comparaisons des PR d’origine sont conservées et devront être rejouées sur le SHA Pages du parent. Preuves locales dans /private/tmp/goonk-p06-hosted-creature-commander-targeted.log et /private/tmp/goonk-p06-hosted-creature-commander-native.log.
+
+## Textes du sélecteur hébergé et de la fiche de créature
+
+Les PR 180, 199 et 200 sont réunies sur le candidat autonome 9489a7335. Les tests de montage de la PR 180 sont repris avec le montage commun du sélecteur qui existe déjà dans cette chaîne. La mise à jour après chargement reste sous la responsabilité du montage React. Les deux composants de la fiche de créature conservent le rendu natif des commandes et du canvas.
+
+Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur, l’audit des composants et 209 tests ciblés en 60 fichiers. Cinq modules mesurent 100 % aux quatre mesures. Le catalogue a été recalculé sur cette chaîne et conserve 58 écrans, 185 variantes et 49 familles. Les captures déjà obtenues sur les PR 199 et 200 restent dans leur preuve d’origine. Rejouer la qualification complète sur le SHA de leur futur parent Pages.

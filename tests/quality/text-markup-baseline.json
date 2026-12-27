@@ -2,7 +2,6 @@
   "src/browser/creature-detail-tabs.mts": 1,
   "src/browser/creature-view-layout.mts": 1,
   "src/browser/creature-view-markup.mts": 1,
-  "src/browser/creature-view-render.mts": 1,
   "src/browser/dialog-content.mts": 1,
   "src/browser/dialog-session.mts": 6,
   "src/browser/exchange-view.mts": 1,
