@@ -4444,7 +4444,7 @@
   },
   "src/browser/hero-movement.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-movement.test.mjs",
+    "evidence": "tests/quality/hero-movement.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6294,21 +6294,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.tsx": {
-    "control": "vitest",
-    "evidence": "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx",
-    "owner": "frontend",
-    "role": "active_source"
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },
-  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
-    "owner": "test-fixtures",
-    "role": "active_test"
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
   },
   "src/components/feedback/PromptDialog/PromptDialog.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
@@ -6665,6 +6665,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -6681,21 +6697,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.tsx": {
-    "control": "vitest",
-    "evidence": "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/components/hero/HeroSheetVitals/HeroSheetVitals.tsx": {
-    "control": "vitest",
-    "evidence": "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx": {
-    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
-    "owner": "quality",
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx": {
@@ -6703,15 +6707,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "src/components/hero/HeroSheetVitals/HeroSheetVitals.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
-    "owner": "test-fixtures",
-    "role": "active_test"
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
   },
   "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
@@ -11183,7 +11183,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-movement.test.mjs": {
+  "tests/quality/hero-movement.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12040,6 +12040,11 @@
   "tests/quality/native-map-starts.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-material-fixtures.mts": {
+    "evidence": "Fixtures MUI et parcours navigateur après retrait du montage HTML applicatif.",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/nested-function-rules.mts": {
@@ -15356,6 +15361,11 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
+  },
+  "work/browser-tests/material-fixture-source.mts": {
+    "evidence": "Fixtures MUI et parcours navigateur après retrait du montage HTML applicatif.",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "work/browser-tests/material-matrix-routes.mjs": {
     "evidence": "work/browser-tests/map-rail-fit-e2e.mjs:4 (import); work/browser-tests/material-screen-matrix-e2e.mjs:6 (import); classification evidence, execution proof separate",

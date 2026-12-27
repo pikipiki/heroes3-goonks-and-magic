@@ -1,3 +1,4 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import assert from 'node:assert/strict'
 import {
   elementReference,
@@ -180,7 +181,7 @@ async function checkMaterialStructure(page, text) {
     )
 }
 
-const legacyMarkup = `<div id="legacy"></div><script type="module">import{renderMarkup}from"/web/ui/material-components.mjs";const host=document.querySelector("#legacy");renderMarkup(host,'<details open class="legacy-disclosure"><summary>Rules</summary><p>Retained content</p></details>');const[root]=host.children;root.addEventListener("toggle",()=>reportEngineCall("toggle",[root.open]));const style=getComputedStyle(root),summary=getComputedStyle(host.querySelector("[data-ui-accordion-summary]")),content=getComputedStyle(host.querySelector("[data-ui-accordion-content]"));reportEngineCall("finish",[style.borderTopWidth,style.borderRadius,summary.fontWeight,content.paddingLeft]);addEventListener("disclosure",event=>{root.open=event.detail.open;});</script>`
+const legacyMarkup = `<div id="legacy"></div><script type="module">import{renderPreparedNodes}from"/web/ui/material-components.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderPreparedNodes(host,materialFixtureNodes(host,fixture),options);const host=document.querySelector("#legacy");mountFixture(host,'<details open class="legacy-disclosure"><summary>Rules</summary><p>Retained content</p></details>');const[root]=host.children;root.addEventListener("toggle",()=>reportEngineCall("toggle",[root.open]));const style=getComputedStyle(root),summary=getComputedStyle(host.querySelector("[data-ui-accordion-summary]")),content=getComputedStyle(host.querySelector("[data-ui-accordion-content]"));reportEngineCall("finish",[style.borderTopWidth,style.borderRadius,summary.fontWeight,content.paddingLeft]);addEventListener("disclosure",event=>{root.open=event.detail.open;});</script>`
 
 async function adaptLegacyDisclosure(context) {
   const page = await context.newPage()

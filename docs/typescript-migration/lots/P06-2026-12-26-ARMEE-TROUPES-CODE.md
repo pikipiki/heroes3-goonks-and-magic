@@ -821,3 +821,9 @@ Les 162 tests ciblés couvrent neuf modules à 100 % aux quatre mesures. Les 96 
 P06. La fiche du héros monte les inventaires, les compétences, les machines de guerre, les ensembles et le compagnon depuis des nœuds. Les 208 essais et les onze modules à 100 % passent. Rang et Accordéons reste en qualification sur `0fc38aa6f`. Les anciens tests et scripts restent en pause jusqu’à la fin de P06.
 
 Le composant de bonus a passé le contrôle de type, Vitest et Storybook dans Chromium et WebKit. Les variantes d’inventaire, d’armée, de compétences, de catapulte et de compagnon ont produit 144 captures chacune sur la référence et le candidat, sans anomalie de structure ni de géométrie. La couverture ciblée vérifie aussi les valeurs facultatives et les commandes différées quand le moteur retire une armée. Comparer les pixels du commit exact et rejouer les parcours natifs sur GitHub avant intégration. Les écritures de texte des deux fonctions de compatibilité restent à retirer.
+
+## Retrait du montage HTML en texte
+
+P06. Les deux fonctions de montage HTML en texte ont été retirées des sources applicatives sur la pile mobile. Le compteur local est à zéro. Les 289 essais ciblés passent et le code des deux modules de rendu atteint 100 % aux quatre mesures. Le retrait attend encore le précontrôle Linux, le contrôle complet, Pages et Safari.
+
+Les fixtures continuent de tester le rendu des nœuds avec les mêmes contrôles MUI et les mêmes interactions. Les essais de dialogue, sélecteur, modal, slider, commandes natives, fermeture et échange passent dans Chromium et WebKit. Les quatre variantes navigateur de l’accordéon isolé passent. Le parcours complet des accordéons s’arrête au filtre de cartes sur le parent comme sur le candidat. Le compteur doit encore être confirmé sur le parent public, après composition des autres PR de la pile.

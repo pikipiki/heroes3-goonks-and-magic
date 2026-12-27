@@ -1,6 +1,6 @@
 import {
   buttonMarkup,
-  renderMarkup,
+  renderPreparedNodes,
   screenHeaderMarkup,
   statGridMarkup,
   useRadarChart,
@@ -35,6 +35,16 @@ const tabs = [
 let disposeRadar
 let activeTab = 'stats'
 let selectedRank = currentRank
+
+function mountPrototypeFixture(host, markup, options) {
+  const range = host.ownerDocument.createRange()
+  range.selectNodeContents(host)
+  renderPreparedNodes(
+    host,
+    range.createContextualFragment(markup).childNodes,
+    options,
+  )
+}
 
 function experienceMarkup() {
   return `<section class="troop-sheet__rank" aria-labelledby="troop-rank">
@@ -219,7 +229,7 @@ function renderTab() {
   disposeRadar = undefined
   const panel = root.querySelector('#troop-tab-panel')
   panel.setAttribute('aria-labelledby', `troop-tab-${activeTab}`)
-  renderMarkup(
+  mountPrototypeFixture(
     panel,
     activeTab === 'stats' ? statsMarkup() : descriptionMarkup(),
   )
@@ -235,7 +245,7 @@ function renderTab() {
 }
 
 function renderStage() {
-  renderMarkup(
+  mountPrototypeFixture(
     root.querySelector('[data-stage]'),
     sideBySide.matches ? artworkMarkup() : '',
   )
@@ -244,7 +254,7 @@ function renderStage() {
 function showSheet() {
   activeTab = 'stats'
   selectedRank = currentRank
-  renderMarkup(root, sheetMarkup())
+  mountPrototypeFixture(root, sheetMarkup())
   renderStage()
   renderTab()
 }
@@ -252,9 +262,9 @@ function showSheet() {
 function closeSheet() {
   disposeRadar?.()
   disposeRadar = undefined
-  renderMarkup(root.querySelector('[data-stage]'), '')
-  renderMarkup(root.querySelector('#troop-tab-panel'), '')
-  renderMarkup(
+  mountPrototypeFixture(root.querySelector('[data-stage]'), '')
+  mountPrototypeFixture(root.querySelector('#troop-tab-panel'), '')
+  mountPrototypeFixture(
     root,
     `<div class="troop-sheet__closed">${buttonMarkup({
       label: copy.open,

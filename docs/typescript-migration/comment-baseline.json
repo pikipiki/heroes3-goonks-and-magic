@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "c29875621c401e54c2897751bae0bec7a2c51662",
+  "sourceCommit": "3c4e17dbb5173bd4ed356b3554d827178bf0cf97",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 3842,
-    "comments": 1007,
-    "commentLines": 1211,
-    "fullCommentOnlyLines": 1191,
+    "files": 4101,
+    "comments": 1005,
+    "commentLines": 1209,
+    "fullCommentOnlyLines": 1189,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1191
+    "narrativeCandidateLines": 1189
   },
   "areas": {
     "docs": {
@@ -29,31 +29,31 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 339,
+      "files": 341,
       "comments": 452,
       "fullCommentOnlyLines": 612,
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1033,
-      "comments": 35,
-      "fullCommentOnlyLines": 33,
-      "narrativeCandidateLines": 33
+      "files": 1611,
+      "comments": 34,
+      "fullCommentOnlyLines": 32,
+      "narrativeCandidateLines": 32
     },
     "tests": {
-      "files": 986,
+      "files": 1055,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 409,
-      "comments": 64,
-      "fullCommentOnlyLines": 63,
-      "narrativeCandidateLines": 63
+      "files": 18,
+      "comments": 63,
+      "fullCommentOnlyLines": 62,
+      "narrativeCandidateLines": 62
     },
     "work/browser-tests": {
-      "files": 857,
+      "files": 858,
       "comments": 405,
       "fullCommentOnlyLines": 435,
       "narrativeCandidateLines": 435
@@ -1057,8 +1057,7 @@
       "465c2a9dd02758dc62914dd344e0a5e6863741aa2d35c033bfd5b80e305bb9b0": 1
     },
     "src/ui/components.mjs": {
-      "7cd16bd650055000bb2548a8dff309323fc66ab036f4082a8cebcab694bb4a01": 1,
-      "27145aa2b49a219b9796ec6aedeb2f2566d5838a1d194fff598033381e6b7726": 1
+      "7cd16bd650055000bb2548a8dff309323fc66ab036f4082a8cebcab694bb4a01": 1
     },
     "src/ui/control-finish.mjs": {
       "3ec673b8901cffa3d02c7cc8bb2ecd64a28ccf02ec0a9c44950fa9845346c2a7": 1,

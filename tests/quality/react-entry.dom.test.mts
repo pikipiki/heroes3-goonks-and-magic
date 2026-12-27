@@ -1,8 +1,8 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, waitFor } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
-  renderMarkup,
   showBlacksmith,
   showCampaignCatalogue,
   showGameMenu,
@@ -85,7 +85,7 @@ it('replaces the previous screen with the campaigns', () => {
   }
 
   document.body.replaceChildren(menu)
-  renderMarkup(menu, '<button>Load game</button>')
+  mountMaterialFixture(menu, '<button>Load game</button>')
   showHeroArmyDock(menu, { state: createStateStore(dock), actions })
 
   expect(screen.queryByRole('button', { name: 'Load game' })).toBeNull()

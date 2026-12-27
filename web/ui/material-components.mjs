@@ -2,7 +2,7 @@
 // original facade intact for WoG adapters with recorded source contracts.
 export * from './components.mjs';
 export {useKingdomChrome} from './kingdom-chrome.mjs';
-export {createButtonSource,createTonalButtonSource,renderMarkup,renderPreparedNodes,restoreMovedActions} from './render.mjs';
+export {createButtonSource,createTonalButtonSource,renderPreparedNodes,restoreMovedActions} from './render.mjs';
 export {setClickHandler} from './controls.mjs';
 
 export {createMaterialElement as createUIElement,renderMaterialNodes} from './mui-runtime.mjs';

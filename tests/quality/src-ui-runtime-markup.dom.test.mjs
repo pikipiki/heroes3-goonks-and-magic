@@ -1,9 +1,9 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { screen, waitFor, within } from 'storybook/test'
 import {
   disposeMaterialRoot,
-  renderMarkup,
   syncMaterialFields,
 } from '../../src/ui/runtime.mjs'
 import { reactPlayer } from './react-player-fixtures.mjs'
@@ -44,16 +44,16 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it('renders native containers, data widgets, forms, tables and controls through renderMarkup', async () => {
+it('renders native containers, data widgets, forms, tables and controls through mountMaterialFixture', async () => {
   const template = document.createElement('template')
 
-  renderMarkup(template, '<span>raw</span>')
+  mountMaterialFixture(template, '<span>raw</span>')
 
   expect(template.innerHTML).toBe('<span>raw</span>')
 
   const select = document.createElement('select')
 
-  renderMarkup(select, '<option value="a">A</option>')
+  mountMaterialFixture(select, '<option value="a">A</option>')
 
   expect(select.options).toHaveLength(1)
 
@@ -61,7 +61,7 @@ it('renders native containers, data widgets, forms, tables and controls through 
 
   document.body.append(host)
 
-  renderMarkup(
+  mountMaterialFixture(
     host,
     `<!-- comment -->
     <header><h1>Title</h1><h2>Sub</h2><h3>Minor</h3></header>
@@ -138,7 +138,7 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
 
   document.body.append(host)
 
-  renderMarkup(
+  mountMaterialFixture(
     host,
     `<div data-ui-tabs data-ui-tabs-vertical>
       <button type="button" class="ui-button" aria-pressed="true">First</button>
@@ -206,7 +206,7 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
   const buttonHost = document.createElement('div')
 
   host.append(buttonHost)
-  renderMarkup(
+  mountMaterialFixture(
     buttonHost,
     '<button type="button" class="alpha">Click</button>',
     { stable: true },
@@ -217,7 +217,7 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
   const button = nestedButton()
 
   button.className = 'alpha extra'
-  renderMarkup(
+  mountMaterialFixture(
     buttonHost,
     '<button type="button" class="beta" disabled>Click</button>',
     { stable: true },
@@ -230,7 +230,7 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
 
   document.body.append(siblingHost)
   siblingHost.append(button)
-  renderMarkup(siblingHost, '<span>Moved</span>', { stable: true })
+  mountMaterialFixture(siblingHost, '<span>Moved</span>', { stable: true })
 
   disposeMaterialRoot(host, true)
   host.remove()
@@ -243,7 +243,7 @@ it('retains the focused tab while native state changes the selected tab or actio
   document.body.append(host)
 
   const applyNativeChoice = (choice) => {
-    renderMarkup(
+    mountMaterialFixture(
       host,
       `<div data-ui-tabs>
         <button type="button" data-action="army" aria-pressed="${choice === 'army'}">Army</button>

@@ -272,7 +272,6 @@
   "src/browser/goonk-hd-portraits.mts goonk/typesInOwnFile": 2,
   "src/browser/goonk-hd-portraits.mts no-implicit-coercion": 1,
   "src/browser/goonk-hd-portraits.mts goonk/namedConditions": 1,
-  "src/browser/henchman-sheet.mts goonk/typesInOwnFile": 5,
   "src/browser/hero-army-actions.mts goonk/typesInOwnFile": 1,
   "src/browser/hero-army-actions.mts goonk/plainReturnedObjects": 6,
   "src/browser/hero-army-actions.mts goonk/namedConditions": 4,

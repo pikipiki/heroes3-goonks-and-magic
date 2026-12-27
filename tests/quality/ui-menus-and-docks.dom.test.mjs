@@ -1,6 +1,7 @@
+import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
-import { renderMarkup, restoreMovedActions } from '../../web/ui/render.mjs'
+import { restoreMovedActions } from '../../web/ui/render.mjs'
 import {
   closeActionDockMenu,
   restoreActionDock,
@@ -20,13 +21,13 @@ const inside = (area, name) => within(area).queryByRole('button', { name })
 
 const moreIn = (area) => inside(area, /More actions|Autres actions/u)
 
-it('restores moved MUI action nodes and removes orphan docks during renderMarkup', () => {
+it('restores moved MUI action nodes and removes orphan docks during mountPreparedFixture', () => {
   const root = document.createElement('section')
   const external = document.createElement('div')
 
   document.body.append(root, external)
 
-  renderMarkup(
+  mountPreparedFixture(
     root,
     '<header><button data-ui-header-close="true">X</button></header><div class="slot"><button class="a">A</button><button class="b">B</button></div><footer></footer>',
   )
@@ -38,7 +39,7 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
   root.append(wrapper)
   wrapper.append(firstBtn)
 
-  renderMarkup(
+  mountPreparedFixture(
     root,
     '<div class="slot"><button class="a">A</button><button class="b">B</button></div>',
     { stable: true },
@@ -60,7 +61,7 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
   nonEmptyDock.innerHTML = '<span>keep</span>'
   root.append(orphanClose, orphanDock, nonEmptyDock)
 
-  renderMarkup(
+  mountPreparedFixture(
     root,
     '<div class="slot"><button class="a">A</button><button class="b">B</button></div>',
     { stable: true },
@@ -73,7 +74,7 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
   const otherRoot = document.createElement('section')
 
   document.body.append(otherRoot)
-  renderMarkup(
+  mountPreparedFixture(
     otherRoot,
     '<div class="wrap"><button class="x">X</button><button class="y">Y</button></div>',
   )

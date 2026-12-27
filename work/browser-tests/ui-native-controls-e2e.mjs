@@ -1,3 +1,4 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 // Isolated production adapters: real MUI components and actual DOM command
 // listeners, without a game save or engine mutation.
@@ -12,11 +13,11 @@ for(const [kind,engine]of Object.entries({chromium,webkit})){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/web/**',route=>{const file=findBrowserModuleFile(process.cwd(),'web/'+new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
   await page.route('**/native-controls',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/ui/material-components.css><div id=mobile-app data-ui-app=heroes><section id=controls></section><section id=dynamic></section><section id=loading></section></div><script type=module>
-   import {renderMarkup,createUIElement,createUIField,useScreenComponents} from '/web/ui/material-components.mjs';
+   import {renderPreparedNodes,createUIElement,createUIField,useScreenComponents} from '/web/ui/material-components.mjs';${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderPreparedNodes(host,materialFixtureNodes(host,fixture),options);
    import {syncMaterialFields} from '/web/ui/mui-runtime.mjs';
    import {createLoadingView} from '/web/loading.mjs';
    window.calls=[];const root=document.querySelector('#controls');
-   renderMarkup(root,'<button id=initial-disabled disabled>Devis</button><p id=copy>Texte natif</p><label>Quantité<input id=quantity type=number min=0 max=100 value=3></label><label>Case<input id=choice type=checkbox></label><input id=range type=range min=0 max=100 value=20 aria-label=Trajet><progress id=progress max=100 value=0 aria-label=Téléchargement></progress>');
+   mountFixture(root,'<button id=initial-disabled disabled>Devis</button><p id=copy>Texte natif</p><label>Quantité<input id=quantity type=number min=0 max=100 value=3></label><label>Case<input id=choice type=checkbox></label><input id=range type=range min=0 max=100 value=20 aria-label=Trajet><progress id=progress max=100 value=0 aria-label=Téléchargement></progress>');
    root.querySelector('#initial-disabled').addEventListener('click',()=>calls.push(['enabled-command']));
    root.addEventListener('input',e=>calls.push(['input',e.target.id,e.target.value]));root.addEventListener('change',e=>calls.push(['change',e.target.id,e.target.checked]));
    const button=createUIElement('button');button.id='dynamic-button';button.className='ui-button';button.textContent='Action native';button.addEventListener('click',()=>calls.push(['click']));document.querySelector('#dynamic').append(button);

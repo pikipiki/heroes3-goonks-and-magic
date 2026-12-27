@@ -1,3 +1,4 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import assert from 'node:assert/strict'
 import {
   focusedElement,
@@ -7,9 +8,9 @@ import {
 } from './engine-bridge-fixture.mjs'
 
 const markup = `<style>html,body{margin:0}canvas#canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh;container:goonk-viewport/size}.mobile-play{position:absolute;top:56px;left:0;right:0;bottom:0}.native-window{position:absolute;inset:16px;background:#291c13;color:white;padding:16px}.native-window[hidden]{display:none}</style><section id="mobile-app"></section><script type="module">
-import{renderMarkup,createMaterialDialogBoundary,requestMaterialConfirmation,requestMaterialNotice}from"/web/ui/mui-runtime.mjs";
+import{renderMaterialNodes,createMaterialDialogBoundary,requestMaterialConfirmation,requestMaterialNotice}from"/web/ui/mui-runtime.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderMaterialNodes(host,materialFixtureNodes(host,fixture),options);
 const app=document.querySelector("#mobile-app");
-renderMarkup(app,\`<button id="opener">Open dialog</button><main class="mobile-play"><section id="first" class="native-window" aria-labelledby="first-title" hidden><h2 id="first-title">Native first</h2><button id="native-action">Native command</button><button id="nested-open">Nested dialog</button><input id="native-input" aria-label="Native value" value="kept"><canvas id="native-canvas" role="img" aria-label="Native scene" width="120" height="40"></canvas></section><section id="second" class="native-window" aria-label="Native second" hidden><button id="second-action">Second command</button></section></main>\`);
+mountFixture(app,\`<button id="opener">Open dialog</button><main class="mobile-play"><section id="first" class="native-window" aria-labelledby="first-title" hidden><h2 id="first-title">Native first</h2><button id="native-action">Native command</button><button id="nested-open">Nested dialog</button><input id="native-input" aria-label="Native value" value="kept"><canvas id="native-canvas" role="img" aria-label="Native scene" width="120" height="40"></canvas></section><section id="second" class="native-window" aria-label="Native second" hidden><button id="second-action">Second command</button></section></main>\`);
 const find=id=>document.querySelector(id);
 const nodes={first:find("#first"),second:find("#second"),action:find("#native-action"),input:find("#native-input"),canvas:find("#native-canvas")};
 const originals={...nodes};

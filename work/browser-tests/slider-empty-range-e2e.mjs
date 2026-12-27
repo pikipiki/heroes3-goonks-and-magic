@@ -1,3 +1,4 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import {
@@ -6,7 +7,7 @@ import {
   openEngineBridge,
 } from './engine-bridge-fixture.mjs'
 
-const markup = `<style>main{width:240px;margin:24px}</style><main></main><script type="module">import*as ui from"/web/ui/mui-runtime.mjs";const host=document.querySelector("main");ui.renderMarkup(host,'<input id="amount" type="range" min="0" max="0" value="0" aria-label="Quantity" disabled>');for(const name of["input","change"])host.addEventListener(name,event=>reportEngineCall("field",[name,event.target.value]));window.addEventListener("stock",event=>{const field=document.getElementById("amount"),{max,value}=event.detail;field.max=String(max);field.disabled=max===0;field.value=String(value);ui.syncMaterialFields(document.body);});</script>`
+const markup = `<style>main{width:240px;margin:24px}</style><main></main><script type="module">import*as ui from"/web/ui/mui-runtime.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>ui.renderMaterialNodes(host,materialFixtureNodes(host,fixture),options);const host=document.querySelector("main");mountFixture(host,'<input id="amount" type="range" min="0" max="0" value="0" aria-label="Quantity" disabled>');for(const name of["input","change"])host.addEventListener(name,event=>reportEngineCall("field",[name,event.target.value]));window.addEventListener("stock",event=>{const field=document.getElementById("amount"),{max,value}=event.detail;field.max=String(max);field.disabled=max===0;field.value=String(value);ui.syncMaterialFields(document.body);});</script>`
 
 const rail = { x: 32, width: 240 }
 

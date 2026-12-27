@@ -1,10 +1,8 @@
+import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import {
-  installScreenComponents,
-  renderMarkup,
-} from '../../web/ui/material-components.mjs'
+import { installScreenComponents } from '../../web/ui/material-components.mjs'
 import { requestArmySheet } from './browser-signal-fixtures.mjs'
 import {
   installMobileEnv,
@@ -256,7 +254,7 @@ it('does not focus the original adventure command after its owner removes it', a
 
   expect(root.dataset.sheet).toBe('army')
 
-  renderMarkup(move.parentElement, '')
+  mountPreparedFixture(move.parentElement, '')
 
   expect(move.isConnected).toBe(false)
 

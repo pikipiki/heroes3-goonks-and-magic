@@ -97,7 +97,7 @@ it('creates accordion and action tiles with and without cells or document', asyn
   vi.doMock('../../web/ui/mui-runtime.mjs', () => ({
     createMaterialElement: vi.fn(),
   }))
-  vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
+  vi.doMock('../../web/ui/render.mjs', () => ({ renderPreparedNodes: vi.fn() }))
   vi.stubGlobal('document', undefined)
 
   const noDocTile = await import('../../web/ui/action-tile.mjs')
@@ -182,7 +182,7 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
   vi.doMock('../../web/ui/mui-runtime.mjs', () => ({
     disposeMaterialRoot: vi.fn(),
   }))
-  vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
+  vi.doMock('../../web/ui/render.mjs', () => ({ renderPreparedNodes: vi.fn() }))
   vi.stubGlobal('document', undefined)
 
   const noDocSpell = await import('../../web/ui/battle-last-spell.mjs')

@@ -1,10 +1,8 @@
+import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { screen, userEvent } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import { mountScenarioFilters } from '../../web/scenario-filters.mjs'
-import {
-  createUIElement,
-  renderMarkup,
-} from '../../web/ui/material-components.mjs'
+import { createUIElement } from '../../web/ui/material-components.mjs'
 
 afterEach(() => document.body.replaceChildren())
 
@@ -28,7 +26,7 @@ function mountRows(names) {
     const rows = labels.map((name) => {
       const row = createUIElement('button')
 
-      renderMarkup(row, `<span>${name}</span>`)
+      mountPreparedFixture(row, `<span>${name}</span>`)
 
       return { row, name }
     })

@@ -1,9 +1,9 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   createMaterialElement,
   disposeMaterialRoot,
-  renderMarkup,
   renderMaterialSelect,
 } from '../../src/ui/runtime.mjs'
 
@@ -32,7 +32,7 @@ function recordError(event) {
   errors.push(event.message)
 }
 
-const show = (markup) => renderMarkup(host, markup, { stable: true })
+const show = (markup) => mountMaterialFixture(host, markup, { stable: true })
 
 const texts = (role) =>
   screen.queryAllByRole(role).map((row) => row.textContent)

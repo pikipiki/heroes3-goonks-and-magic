@@ -6,7 +6,6 @@ export declare function renderNativeSnapshot(
   host: Element,
   screen: ReactElement,
 ): void
-export declare function renderMarkup(host: Element, markup: string): void
 export declare function disposeMaterialRoot(
   host: Element,
   restore?: boolean,
@@ -18,3 +17,9 @@ export declare function NativeButton(options: {
   readonly props: ButtonProps
   readonly children: readonly ReactNode[]
 }): ReactElement
+
+export declare function renderMaterialNodes(
+  host: Element,
+  nodes: readonly Node[],
+  options?: { readonly stable?: boolean },
+): void

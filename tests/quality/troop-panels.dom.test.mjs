@@ -281,7 +281,6 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   vi.resetModules()
   vi.doMock('../../web/ui/material-components.mjs', () => ({
     createUIElement: vi.fn(),
-    renderMarkup: vi.fn(),
   }))
   vi.doMock('../../web/progression-choices.mjs', () => ({
     paintProgressionArtifacts: vi.fn(),

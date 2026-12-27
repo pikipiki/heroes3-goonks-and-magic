@@ -1,9 +1,10 @@
+import { mountBrowserFixture } from './native-material-fixtures.mts'
 import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createCampaignCatalogue } from '../../generated/web/campaign-catalogue.mjs'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
-import { disposeMaterialRoot, renderMarkup } from '../../web/ui/mui-runtime.mjs'
+import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
 
 const CAMPAIGNS = [{ index: 2, name: 'Dungeons and Devils' }]
@@ -61,7 +62,7 @@ it('reports a malformed catalogue and keeps the last valid one', () => {
 it('removes the header that another screen moved out of its place', () => {
   const { update } = createCampaignCatalogue(menu, send)
 
-  renderMarkup(
+  mountBrowserFixture(
     menu,
     '<div class="lobby-scroll"><header><h1>Ton aventure</h1></header></div>',
   )
@@ -78,7 +79,7 @@ it('gives the menu back to the other screens and returns to the list', () => {
 
   update({ campaigns: CAMPAIGNS })
   menu.dataset['kind'] = 'menu'
-  renderMarkup(menu, '<button>Nouvelle partie</button>')
+  mountBrowserFixture(menu, '<button>Nouvelle partie</button>')
 
   expect(
     view.getAllByRole('button').map(({ textContent }) => textContent),

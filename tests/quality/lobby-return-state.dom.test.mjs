@@ -1,10 +1,10 @@
+import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createCampaignSetup } from '../../web/campaign-setup.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { renderMarkup } from '../../web/ui/material-components.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 let root
@@ -89,7 +89,7 @@ it('clears the adventure buttons at once and after a late refresh', async () => 
 
   expect(navigation.childElementCount).toBe(0)
 
-  renderMarkup(navigation, '<button>Map</button>', { stable: true })
+  mountPreparedFixture(navigation, '<button>Map</button>', { stable: true })
 
   expect(navigation.childElementCount).toBe(1)
 

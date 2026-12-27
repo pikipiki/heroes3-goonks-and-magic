@@ -1,4 +1,4 @@
-import {renderMarkup as materialMarkup, renderMaterialNodes} from './mui-runtime.mjs';
+import {renderMaterialNodes} from './mui-runtime.mjs';
 import {restoreActionDock} from './action-dock.mjs';
 // Exported rendering helpers can be called while an asynchronous module
 // barrel is still evaluating. Initialize their caches on first use, and never
@@ -22,10 +22,6 @@ function refreshMaterialRoot(root, draw) {
  const nodes=[...root.querySelectorAll('[data-mui-component]')].map(node=>({node,parent:node.parentNode,next:node.nextSibling}));for(const record of nodes)if(!origins.has(record.node))origins.set(record.node,record);records.set(root,nodes);
 }
 
-
-export function renderMarkup(root, markup, options) {
-  refreshMaterialRoot(root, () => materialMarkup(root, markup, options));
-}
 
 export function createButtonSource(disabled) {
   const button = document.createElement('button');

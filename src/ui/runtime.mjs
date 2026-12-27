@@ -190,8 +190,6 @@ export function renderMaterialNodes(root, nodes, { stable = false } = {}) {
  if (!stable) disposeMaterialRoot(root);
  render(root, h(React.Fragment, null, ...elements(nodes)));
 }
-export function renderMarkup(root,markup,options){if(root.tagName==='TEMPLATE'){root.innerHTML=markup;return;}if(['SELECT','OPTION','OPTGROUP'].includes(root.tagName)){root.innerHTML=markup;return;}
- const template=document.createElement('template');template.innerHTML=markup;renderMaterialNodes(root,template.content.childNodes,options);}
 export function renderMaterialSelect(host,{select,label,options,value,disabled,direction,onChange}){render(host,h(Select,{menuDirection:direction,value,disabled,displayEmpty:true,fullWidth:true,className:'material-select-trigger',inputProps:{'aria-label':label},onChange:event=>onChange(event.target.value)},uniqueKeys(options.map(option=>h(MenuItem,{key:option.value,value:option.value,disabled:option.disabled},option.icon?h(Box,{component:'span',className:'ui-select-option',sx:{display:'flex',alignItems:'center',gap:1,minWidth:0}},h(Box,{component:'img',src:option.icon,alt:'',width:20,height:20,sx:{objectFit:'contain',flexShrink:0}}),h('span',null,optionLabel(option))):optionLabel(option))))));}
 export function disposeMaterialRoot(host,restoreDom=true){const root=roots.get(host);if(root){for(const child of [...roots.keys()])if(child!==host&&host.contains(child))disposeMaterialRoot(child);if(restoreDom)restore(host);root.unmount();roots.delete(host);snapshots.delete(host);}}
 export {heroesTheme,detachMaterialPanel,isMaterialNodeAlive,NativeButton,render as renderNativeSnapshot};

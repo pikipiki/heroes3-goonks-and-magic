@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les deux fonctions de montage HTML en texte ont été retirées des sources applicatives sur la pile mobile. Le compteur local est à zéro. Les 289 essais ciblés passent et le code des deux modules de rendu atteint 100 % aux quatre mesures. Le retrait attend encore le précontrôle Linux, le contrôle complet, Pages et Safari.
+
 P06. La fiche du héros monte les inventaires, les compétences, les machines de guerre, les ensembles et le compagnon depuis des nœuds. Les 208 essais et les onze modules à 100 % passent. Rang et Accordéons reste en qualification sur `0fc38aa6f`. Les anciens tests et scripts restent en pause jusqu’à la fin de P06.
 
 P06. Les inventaires et commandes de la fiche d’Échange passent par des nœuds MUI. La préparation conserve six écritures HTML en texte dans trois fichiers. Les 162 tests ciblés et les 96 captures passent. Le parcours moteur d’échange reste à confirmer.

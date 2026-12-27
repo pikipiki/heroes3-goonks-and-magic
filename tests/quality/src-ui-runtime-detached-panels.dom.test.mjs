@@ -1,9 +1,9 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { afterEach, expect, it } from 'vitest'
 import {
   createMaterialElement,
   detachMaterialPanel,
   isMaterialNodeAlive,
-  renderMarkup,
 } from '../../src/ui/runtime.mjs'
 
 const observersSettled = () => new Promise((resolve) => queueMicrotask(resolve))
@@ -15,7 +15,7 @@ it('retains the rendered content of a panel until it returns', async () => {
   const panel = document.createElement('div')
   const save = createMaterialElement('button')
 
-  renderMarkup(panel, '<p>Seats</p>')
+  mountMaterialFixture(panel, '<p>Seats</p>')
   owner.append(panel, save)
   document.body.append(owner)
   await observersSettled()
@@ -40,7 +40,7 @@ it('releases a retained panel with its owner', async () => {
   const owner = document.createElement('section')
   const panel = document.createElement('div')
 
-  renderMarkup(panel, '<p>Seats</p>')
+  mountMaterialFixture(panel, '<p>Seats</p>')
   owner.append(panel)
   document.body.append(owner)
   detachMaterialPanel(panel, owner)

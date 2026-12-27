@@ -1,6 +1,7 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { disposeMaterialRoot, renderMarkup } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
 
 const sliderBridge = vi.hoisted(() => ({ change: undefined }))
 
@@ -36,7 +37,7 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   const host = document.createElement('main')
 
   document.body.append(host)
-  renderMarkup(host, '<input type="range" id="volume" value="30">')
+  mountMaterialFixture(host, '<input type="range" id="volume" value="30">')
 
   const previous = nativeField()
   const previousInput = vi.fn()
@@ -53,7 +54,7 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   expect(previousInput).toHaveBeenCalledOnce()
   expect(previousChange).toHaveBeenCalledOnce()
 
-  renderMarkup(host, '<input type="range" id="volume" value="50">')
+  mountMaterialFixture(host, '<input type="range" id="volume" value="50">')
 
   const current = nativeField()
   const currentInput = vi.fn()

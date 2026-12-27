@@ -1,10 +1,10 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { setupUser } from './mobile-user-fixtures.mjs'
 import {
   createMaterialDialogBoundary,
   disposeMaterialRoot,
-  renderMarkup,
 } from '../../src/ui/runtime.mjs'
 
 vi.mock('@mui/material/Dialog', async () => {
@@ -106,22 +106,26 @@ it('restores the disabled state once a deferred button slot mounts', () => {
   const host = document.createElement('main')
 
   document.body.append(host)
-  renderMarkup(
+  mountMaterialFixture(
     host,
     '<button disabled data-test-button-slot="pending">Apply</button>',
   )
 
   expect(screen.queryByRole('button', { name: 'Apply' })).toBeNull()
 
-  renderMarkup(host, '<button data-test-button-slot="ready">Apply</button>', {
-    stable: true,
-  })
+  mountMaterialFixture(
+    host,
+    '<button data-test-button-slot="ready">Apply</button>',
+    {
+      stable: true,
+    },
+  )
 
   const button = screen.queryByRole('button', { name: 'Apply' })
 
   expect(button.disabled).toBe(false)
 
-  renderMarkup(
+  mountMaterialFixture(
     host,
     '<button disabled data-test-button-slot="ready">Apply</button>',
     { stable: true },

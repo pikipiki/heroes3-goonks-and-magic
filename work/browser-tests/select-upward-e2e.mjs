@@ -8,7 +8,7 @@ const options = Array.from(
     `<option value="${index}" ${index === 18 ? 'selected' : ''}>Option ${index}</option>`,
 ).join('')
 const markup = (top) =>
-  `<style>#fixture{position:absolute;left:16px;top:${top}px;width:240px}</style><div id="fixture"></div><script type="module">import{renderMarkup,createMaterialSelects}from"/web/ui/material-components.mjs";const host=document.querySelector("#fixture");renderMarkup(host,'<select aria-label="Choix">${options}</select>');createMaterialSelects(host).update();host.addEventListener("change",event=>reportEngineCall("change",[event.target.value]));</script>`
+  `<style>#fixture{position:absolute;left:16px;top:${top}px;width:240px}</style><div id="fixture"></div><template id="fixture-select"><select aria-label="Choix">${options}</select></template><script type="module">import{renderPreparedNodes,createMaterialSelects}from"/web/ui/material-components.mjs";const host=document.querySelector("#fixture");const template=document.querySelector("#fixture-select");renderPreparedNodes(host,template.content.childNodes);createMaterialSelects(host).update();host.addEventListener("change",event=>reportEngineCall("change",[event.target.value]));</script>`
 
 async function chooseFirst(browser, size, top) {
   const context = await browser.newContext({ viewport: size, hasTouch: true })

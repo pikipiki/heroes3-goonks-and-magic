@@ -106,11 +106,6 @@ export declare function renderMaterialNodes(
   nodes: readonly Node[],
   options?: { readonly stable?: boolean },
 ): void
-export declare function renderMarkup(
-  target: Element,
-  markup: string,
-  options?: { readonly stable?: boolean },
-): void
 export declare function disposeMaterialRoot(
   host: Element | null,
   restoreDom?: boolean,

@@ -1,3 +1,4 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import {
@@ -13,7 +14,7 @@ const overrides = process.env.TEST_CONTROLS
   : {}
 const results = []
 const markup = (label) =>
-  `<style>html,body{margin:0;background:#241a10}#mobile-app{position:fixed;inset:0;container:goonk-viewport/size}.mobile-nav{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:8px}.ui-map-compact{left:auto;width:280px}</style><div id="mobile-app" data-mode="map"><nav class="mobile-nav"></nav></div><script type="module">import{renderMarkup}from"/web/ui/material-components.mjs";import{useNavigation}from"/web/ui/controls.mjs";const nav=document.querySelector("nav");nav.addEventListener("click",event=>{const action=event.target.closest("[data-ui]");if(action)reportEngineCall("press",[action.dataset.ui]);});addEventListener("dock",event=>{const{exchange,refreshes}=event.detail;if(exchange!==undefined)renderMarkup(nav,'<button data-ui="move" class="primary">Move</button><button data-ui="heroes">Troops</button><button data-ui="towns">Towns</button>'+(exchange?'<button data-ui="hero-exchange" class="primary">${label}</button>':'')+'<button data-ui="endturn">End turn</button>');for(let count=0;count<refreshes;count+=1)useNavigation(nav);});</script>`
+  `<style>html,body{margin:0;background:#241a10}#mobile-app{position:fixed;inset:0;container:goonk-viewport/size}.mobile-nav{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:8px}.ui-map-compact{left:auto;width:280px}</style><div id="mobile-app" data-mode="map"><nav class="mobile-nav"></nav></div><script type="module">import{renderPreparedNodes}from"/web/ui/material-components.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderPreparedNodes(host,materialFixtureNodes(host,fixture),options);import{useNavigation}from"/web/ui/controls.mjs";const nav=document.querySelector("nav");nav.addEventListener("click",event=>{const action=event.target.closest("[data-ui]");if(action)reportEngineCall("press",[action.dataset.ui]);});addEventListener("dock",event=>{const{exchange,refreshes}=event.detail;if(exchange!==undefined)mountFixture(nav,'<button data-ui="move" class="primary">Move</button><button data-ui="heroes">Troops</button><button data-ui="towns">Towns</button>'+(exchange?'<button data-ui="hero-exchange" class="primary">${label}</button>':'')+'<button data-ui="endturn">End turn</button>');for(let count=0;count<refreshes;count+=1)useNavigation(nav);});</script>`
 
 async function runCycle({ page, bridge, label, cycle }) {
   const more = page

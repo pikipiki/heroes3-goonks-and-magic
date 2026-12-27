@@ -1,3 +1,4 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, userEvent, within } from 'storybook/test'
 import { act } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -5,7 +6,6 @@ import {
   createMaterialDialogBoundary,
   createMaterialElement,
   disposeMaterialRoot,
-  renderMarkup,
   requestMaterialConfirmation,
   syncMaterialFields,
 } from '../../src/ui/runtime.mjs'
@@ -25,7 +25,7 @@ it('preserves original ownership when moving buttons across roots and observes d
 
   document.body.append(first, second)
 
-  renderMarkup(first, '<button type="button" id="moved">Move</button>')
+  mountMaterialFixture(first, '<button type="button" id="moved">Move</button>')
 
   const button = screen.getByRole('button', { name: 'Move' })
 
@@ -38,9 +38,11 @@ it('preserves original ownership when moving buttons across roots and observes d
 
   expect(button.classList.contains('Mui-disabled')).toBe(true)
 
-  renderMarkup(second, '<span class="slot"></span>')
+  mountMaterialFixture(second, '<span class="slot"></span>')
   second.append(button)
-  renderMarkup(second, '<span class="slot-updated"></span>', { stable: true })
+  mountMaterialFixture(second, '<span class="slot-updated"></span>', {
+    stable: true,
+  })
 
   first.remove()
   await Promise.resolve()
@@ -52,7 +54,7 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
   const host = document.createElement('div')
 
   document.body.append(host)
-  renderMarkup(
+  mountMaterialFixture(
     host,
     [
       '<input type="range" class="bare-range">',
