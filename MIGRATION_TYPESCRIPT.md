@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les six PR Échange sont [en ligne sur Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157790401) à `df81fecca`. Les dix tâches Pages passent. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402) vérifie la version exacte. La [qualification de la variante de réemploi](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) tourne simultanément.
+
 P06. Le [précontrôle de la variante de réemploi](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52167190073) passe en 6 min 12 s sur `cb5150a92`. Pages Échange termine les parcours moteur. La variante peut être qualifiée pendant Safari Échange et publiée seulement si ses preuves sont réunies à temps.
 
 P06. Pages Échange termine les parcours moteur. Une [variante sans répétition des mesures déjà rapprochées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52165410706) passe son précontrôle. Elle est admissible uniquement si sa qualification exacte sur Pages Échange réussit avant Safari Échange.
@@ -354,7 +356,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 27 décembre 2026. La qualification finale P06 passe. |
+| Mise à jour | 27 décembre 2026. Échange est en ligne et Safari tourne. |
 | Phase en cours | P06. Le dernier lot attend la qualification complète, Pages et Safari iPhone. |
 | Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
 | Responsable actif | Codex, avec les branches de préparation isolées. |
