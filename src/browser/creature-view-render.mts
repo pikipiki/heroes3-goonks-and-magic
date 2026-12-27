@@ -1,19 +1,23 @@
-import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
+import {
+  disposeMaterialRoot,
+  showCreatureExperience,
+  showCreatureInspectionDescription,
+} from './ui/mui-runtime.mjs'
+import { createUIElement } from './ui/material-components.mjs'
+import { inspectionDescription } from './creature-view-texts.mjs'
 import { creatureOrders } from './engine/town-orders.mjs'
 import { mountCreatureDetailTabs } from './creature-detail-tabs.mjs'
 import { mountRankPreview } from './creature-rank-preview.mjs'
 import {
   hasCreatureExperience,
-  statisticsMarkup,
+  creatureExperienceView,
 } from './creature-view-experience.mjs'
 import {
   arrangePurchase,
   createFeatured,
   createUpgrades,
-  descriptionPanel,
   createCreatureHeader,
-  inspectionDescription,
-  purchaseDetails,
+  preparePurchaseDetails,
 } from './creature-view-layout.mjs'
 import { keepPictures, restorePictures } from './creature-view-pictures.mjs'
 import { getLanguage } from './locale-state.mjs'
@@ -106,18 +110,37 @@ function renderInspection(session: ViewSession, unit: ShownUnit) {
   const { panel, selection, state } = session
   const description = inspectionDescription(unit)
   const hasTabs = hasCreatureExperience(unit)
-  const featured = createFeatured(
-    unit,
-    hasTabs ? '' : descriptionPanel(description),
-    { isInspection: true, hasTabs },
-  )
+  const { featured, details } = createFeatured(unit, {
+    isInspection: true,
+    hasTabs,
+  })
   panel.append(featured)
-  if (hasTabs)
+
+  function showDescription(host: HTMLElement): void {
+    showCreatureInspectionDescription(host, description)
+  }
+
+  if (hasTabs) {
+    const experiencedUnit = unit
+    const experience = creatureExperienceView(experiencedUnit)
+
+    function showStatistics(target: HTMLElement): () => void {
+      showCreatureExperience(target, experience)
+
+      return mountStatistics(session, experiencedUnit, target)
+    }
+
     session.disposeDetails = mountCreatureDetailTabs(featured, selection, {
-      description,
-      statistics: () => statisticsMarkup(unit),
-      mountStatistics: (target) => mountStatistics(session, unit, target),
+      mountDescription: showDescription,
+      mountStatistics: showStatistics,
     })
+  } else {
+    const descriptionPanel = createUIElement('div')
+    descriptionPanel.className = 'creature-inspection__panel'
+    descriptionPanel.dataset['creatureDetail'] = 'description'
+    details.append(descriptionPanel)
+    showDescription(descriptionPanel)
+  }
 
   const upgrades = state.creatureUpgrades || []
   if (upgrades.length) {
@@ -151,7 +174,8 @@ export function renderView(
   const header = createCreatureHeader(state, unit)
   panel.replaceChildren(header)
   if (mode === 'recruit') {
-    const featured = createFeatured(unit, purchaseDetails(unit))
+    const { featured, details } = createFeatured(unit)
+    preparePurchaseDetails(details)
     panel.append(featured)
     arrangePurchase(panel, featured, amount, state, unit)
   } else {

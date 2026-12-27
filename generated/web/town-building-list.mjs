@@ -1,50 +1,52 @@
+import { getLanguage } from './locale-state.mjs'
+import { required } from './required-value.mjs'
 import { categories, isGrail } from './town-building-model.mjs'
-import { uiText } from './ui/primitives.mjs'
-import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
-const categoryLabels = {
-  Magie: 'Magic',
-  Défenses: 'Defenses',
-  Économie: 'Economy',
-  Recrutement: 'Recruitment',
-  Spéciaux: 'Special',
+import { readMessage } from './ui/mui-runtime.mjs'
+const CATEGORY_LABELS = {
+  Magie: 'buildingList.categoryMagic',
+  Défenses: 'buildingList.categoryDefenses',
+  Économie: 'buildingList.categoryEconomy',
+  Recrutement: 'buildingList.categoryRecruitment',
+  Spéciaux: 'buildingList.categorySpecial',
 }
-const count = (label, amount) =>
-  `${label} <span class="building-count">${amount}</span>`
-function tabsMarkup(tab, builtCount, total) {
-  const item = (key, html) => ({
-    html,
-    selected: tab === key,
-    attributes: `id="building-tab-${key}" aria-controls="construction-building-list" data-building-tab="${key}"`,
+function buildingCategories() {
+  const language = getLanguage()
+  const allLabel = readMessage('buildingList.categoryAll', language)
+  const choices = categories.map((value) => {
+    const message = required(CATEGORY_LABELS[value], value)
+    const label = readMessage(message, language)
+    return { value, label }
   })
-  return verticalTabsMarkup({
-    className: 'building-tabs',
-    label: uiText('Building status', 'État des bâtiments'),
-    landscapeOnly: true,
-    indicatorSide: 'left',
-    items: [
-      item(
-        'unbuilt',
-        count(uiText('To build', 'À construire'), total - builtCount),
-      ),
-      item('built', count(uiText('Built', 'Construits'), builtCount)),
-    ],
-  })
+  return [{ value: '', label: allLabel }, ...choices]
 }
-function filterMarkup(filter) {
-  const labelOf = (value) =>
-    value ? uiText(categoryLabels[value], value) : uiText('All', 'Toutes')
-  const options = ['', ...categories].map(
-    (value) =>
-      `<option value="${value}" ${value === filter ? 'selected' : ''}>${labelOf(value)}</option>`,
-  )
-  return `<label class="building-category-filter"><select data-building-category aria-label="${uiText('Building category', 'Catégorie de bâtiment')}">${options.join('')}</select></label>`
-}
-export function buildingListMarkup(view, buildings) {
-  const { tab, filter } = view
+export function buildingListFrame(view, buildings) {
+  const language = getLanguage()
   const builtCount = buildings.filter(({ built }) => built).length
-  return `<div class="building-controls">
-      ${tabsMarkup(tab, builtCount, buildings.length)}
-      ${filterMarkup(filter)}
-      ${buildings.some(isGrail) ? '<button type="button" data-building-grail>Graal</button>' : ''}
-     </div><div class="building-list" id="construction-building-list" role="tabpanel" aria-labelledby="building-tab-${tab}" tabindex="0"></div>`
+  const toBuildLabel = readMessage('buildingList.toBuild', language)
+  const builtLabel = readMessage('buildingList.built', language)
+  const tabs = [
+    {
+      status: 'unbuilt',
+      label: toBuildLabel,
+      count: buildings.length - builtCount,
+    },
+    { status: 'built', label: builtLabel, count: builtCount },
+  ]
+  const selected = view.tab === 'built' ? 'built' : 'unbuilt'
+  const { filter: category } = view
+  const statusLabel = readMessage('buildingList.status', language)
+  const categoryLabel = readMessage('buildingList.category', language)
+  const grailLabel = buildings.some(isGrail)
+    ? readMessage('buildingList.grail', language)
+    : null
+  const categories = buildingCategories()
+  return {
+    statusLabel,
+    selected,
+    tabs,
+    categoryLabel,
+    category,
+    categories,
+    grailLabel,
+  }
 }

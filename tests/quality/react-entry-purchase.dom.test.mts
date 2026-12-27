@@ -5,8 +5,13 @@ import {
   CREATURE_PORTRAIT_EDGE,
   createCreaturePortraitNode,
 } from '../../generated/web/creature-portraits.mjs'
+import { renderOnce } from '../../generated/web/creature-view-markup.mjs'
 import {
   disposeMaterialRoot,
+  showCreatureStats,
+  showRecruitAdviceTrigger,
+  showRecruitAmountSummary,
+  showRecruitCreaturePrice,
   showPurchaseRecruitCalendar,
   showPurchaseResources,
   showRecruitEconomy,
@@ -90,4 +95,49 @@ it('mounts a variant canvas compatible with the native portrait factory', () => 
   )
   expect(variantPortrait).toHaveAttribute('data-creature-key', 'archer')
   expect(screen.getByText('I')).toBeTruthy()
+})
+
+it('mounts the recruitment stats, advice and price with the same labels', () => {
+  showCreatureStats(purchase, {
+    rows: [{ key: 'attack', name: 'Attack', short: 'Atk', value: '4' }],
+  })
+
+  expect(screen.getByText('Attack')).toBeTruthy()
+  expect(screen.getByRole('definition')).toHaveTextContent('4')
+
+  showRecruitAdviceTrigger(purchase, {
+    label: 'Pikeman : Keep current troops',
+    title: 'Keep current troops',
+    verdict: 'keep',
+  })
+
+  expect(
+    screen.getByRole('button', { name: 'Pikeman : Keep current troops' }),
+  ).toHaveAttribute('title', 'Keep current troops')
+
+  showRecruitCreaturePrice(purchase, {
+    label: 'Cost per creature',
+    prices: [{ name: 'Gold', picture: '/gold.webp', amount: '60' }],
+  })
+
+  expect(screen.getByText('Cost per creature')).toBeTruthy()
+  expect(screen.getByRole('img', { name: 'Gold' })).toBeTruthy()
+  expect(screen.getByText('60')).toBeTruthy()
+})
+
+it('mounts the total and skips a refresh without its host', () => {
+  const display = vi.fn()
+
+  renderOnce(null, { label: 'Unavailable host' }, display)
+
+  expect(display).not.toHaveBeenCalled()
+
+  showRecruitAmountSummary(purchase, {
+    totalLabel: 'Total',
+    freeLabel: 'Free',
+    prices: [],
+  })
+
+  expect(screen.getByText('Total')).toBeTruthy()
+  expect(screen.getByText('Free')).toBeTruthy()
 })

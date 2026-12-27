@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.
+
 P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 31 essais et quatre modules à 100 %. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Les 25 contrats du précontrôle passent après rattachement de l’ossature mobile au parcours de disposition. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
 
 P06. Le précontrôle Rang et Accordéons passe en 4 min 27 s. La qualification détecte que le test de suppression d’étape doit pointer sur le nouveau script commun. La correction ajoute les contrats GitHub au précontrôle.

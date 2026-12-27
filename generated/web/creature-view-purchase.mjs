@@ -1,18 +1,17 @@
 import { getLanguage } from './locale-state.mjs'
+import { creaturePurchasePrices } from './resource-prices.mjs'
+import { creatureStatDisplayRows } from './ui/data-display.mjs'
 import {
   readMessage,
   showCreatureSheetHeading,
+  showCreatureStats,
+  showRecruitCreaturePrice,
   showRecruitNarrative,
   showRecruitEconomy,
 } from './ui/mui-runtime.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
-import {
-  creaturePrices,
-  recruitNarrative,
-  speak,
-} from './creature-view-texts.mjs'
+import { recruitNarrative } from './creature-view-texts.mjs'
 import { required } from './required-value.mjs'
-import { creatureStatsMarkup } from './ui/material-components.mjs'
 const shownTitles = new WeakMap()
 const shownCounts = new WeakMap()
 const shownDescriptions = new WeakMap()
@@ -66,9 +65,11 @@ function refreshStock(panel, availableCount) {
 export function refreshPurchase(panel, canvas, state, unit) {
   refreshPicture(canvas, unit)
   refreshTitle(panel, unit)
+  const rows = creatureStatDisplayRows(unit ?? {})
   renderOnce(
     panel.querySelector('.creature-facts'),
-    creatureStatsMarkup(unit || {}),
+    { rows },
+    showCreatureStats,
   )
   refreshDescription(panel, unit)
   refreshStock(panel, unit?.count ?? 0)
@@ -76,9 +77,14 @@ export function refreshPurchase(panel, canvas, state, unit) {
 }
 export function refreshPrice(panel, state, unit) {
   const price = panel.querySelector('.featured-price')
-  if (price)
-    renderOnce(
-      price,
-      `<span>${speak('Coût par créature', 'Cost per creature')}</span>${creaturePrices(unit || {}, 1, state.resourceTypes)}`,
-    )
+  if (!price) {
+    return
+  }
+  const label = readMessage('recruitment.costPerCreature', getLanguage())
+  const prices = creaturePurchasePrices({
+    values: unit?.cost ?? [],
+    quantity: 1,
+    resourceTypes: state.resourceTypes,
+  })
+  renderOnce(price, { label, prices }, showRecruitCreaturePrice)
 }

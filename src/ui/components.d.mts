@@ -89,3 +89,4 @@ export interface VerticalTabsProps<Value extends string> {
 export declare function VerticalTabs<Value extends string>(
   props: VerticalTabsProps<Value>,
 ): ReactNode
+export { default as useMediaQuery } from '@mui/material/useMediaQuery'

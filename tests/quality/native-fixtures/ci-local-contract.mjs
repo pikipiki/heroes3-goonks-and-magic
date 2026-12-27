@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 
 const [workspace, sandbox, raw] = process.argv.slice(2)
@@ -18,6 +24,10 @@ for (const path of [
 }
 const source = join(root, 'tests/quality/ci-local.mjs')
 copyFileSync(join(workspace, 'tests/quality/ci-local.mjs'), source)
+copyFileSync(
+  join(workspace, 'tests/quality/local-check-workspace.mts'),
+  join(root, 'tests/quality/local-check-workspace.mts'),
+)
 writeFileSync(
   join(bin, 'lsof'),
   '#!/bin/sh\ncase "$2" in -iTCP:8765) exit 0;; *) exit 1;; esac\n',
@@ -125,6 +135,7 @@ function run(args, status, extraChanges = 'extra hero') {
       PATH: bin + ':' + process.env.PATH,
       TEST_TOKEN_CALLS: argsFile,
       FIXTURE_CONFIG: 'enabled',
+      GOONK_CHECK_MIN_FREE_GIB: '1',
     },
   })
   assert.ifError(result.error)
@@ -159,6 +170,9 @@ const history = readFileSync(
 )
   .trim()
   .split('\n')
+assert.deepEqual(readdirSync(join(temporary, 'goonk-ci-local')), [
+  'history.log',
+])
 assert.equal(history.length, 3)
 assert.match(history[0], /\{"alpha":\[\]\}$/)
 assert.match(history[2], /\{"beta":\["First beta failure"\]\}$/)
@@ -206,4 +220,14 @@ assert.match(
   run(['--suite', 'alpha'], 0, null).stdout,
   /Local declared visual changes: none\n/,
 )
-console.log('Ten CLI invocations verified in a disposable checkout.')
+const retained = run(['--suite', 'alpha', '--keep-scratch'], 0).stdout
+assert.match(retained, /Dossier temporaire conservé/)
+assert.equal(
+  readdirSync(join(temporary, 'goonk-ci-local')).filter((entry) =>
+    entry.startsWith('alpha-'),
+  ).length,
+  1,
+)
+console.log(
+  'Local CLI invocations and scratch retention verified in a disposable checkout.',
+)

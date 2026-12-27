@@ -1,10 +1,19 @@
-import { renderMarkup } from './ui/material-components.mjs'
-
 const rendered = new WeakMap<Element, string>()
 
-export function renderOnce(node: Element | null, markup: string): void {
-  if (!node || rendered.get(node) === markup) return
+export function renderOnce<Props>(
+  node: Element | null,
+  props: Props,
+  display: (host: Element, props: Props) => void,
+): void {
+  if (!node) {
+    return
+  }
 
-  rendered.set(node, markup)
-  renderMarkup(node, markup)
+  const signature = JSON.stringify(props)
+  if (rendered.get(node) === signature) {
+    return
+  }
+
+  display(node, props)
+  rendered.set(node, signature)
 }

@@ -184,3 +184,17 @@ Pour les évolutions C++ du moteur (`work/vcmi-wasm/`), un gate bloquant dédié
 - [Couverture Vitest](https://vitest.dev/config/coverage) : inclusion explicite des fichiers et seuils par fichier.
 - [Tests visuels Storybook](https://storybook.js.org/docs/writing-tests/visual-testing) et [comparaisons Playwright](https://playwright.dev/docs/test-snapshots).
 - Guides Google consultés : [JavaScript](https://developer.chrome.com/docs/modern-web-guidance/guides/js/js), [architecture CSS](https://developer.chrome.com/docs/modern-web-guidance/guides/css/css), [adaptation au format](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/form-factor-adaptation).
+
+## Copie temporaire pour un contrôle local
+
+Sur macOS ou Linux, le lanceur vérifie qu’il reste au moins 6 Gio sur le volume temporaire et celui du dépôt. `GOONK_CHECK_MIN_FREE_GIB` permet d’ajuster ce seuil. La copie démarre sur la révision indiquée et le processus reçoit son propre dossier temporaire.
+
+```sh
+node tests/quality/local-check-workspace.mts HEAD -- git status --short
+```
+
+Les archives ZIP et GZ et les PNG de `outputs/` restent hors de la copie par défaut. Utiliser `GOONK_CHECK_INCLUDE_OUTPUTS=1` pour un contrôle qui a besoin de ces fichiers. Conserver les rapports à garder dans un chemin explicite hors de cette copie.
+
+Le nettoyage se fait après la sortie de la commande, y compris après un échec ou une interruption gérée. Git vérifie l’état de la copie avant le retrait et le lanceur conserve les copies modifiées, les commits ajoutés et les processus encore actifs. Les répertoires d’une autre session restent hors du périmètre. Une interruption forcée du lanceur peut laisser une copie à examiner.
+
+`pnpm --dir tests/quality run ci:local` utilise désormais un dossier temporaire distinct par suite et le retire après la suite. Le résumé reste dans `goonk-ci-local/history.log` sous le dossier temporaire du système. Ajouter `--keep-scratch` pour garder les fichiers temporaires d’un diagnostic.

@@ -839,3 +839,9 @@ P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mo
 Le contrat de disposition vérifie toujours la place du panneau de combat après la scène native. La preuve lit maintenant le constructeur de la structure. Les captures ciblent l’accueil, la carte et les quatre états d’inspection. Le précontrôle couvre aussi le parcours moteur de ciblage et le cycle de vie de l’ossature. Les preuves exactes Linux et Safari restent à obtenir.
 
 La relance isolée passe les 25 contrats du précontrôle. Le registre de parcours rattache la nouvelle ossature au parcours mobile déjà vérifié dans les deux orientations.
+
+## Préparation des présentations et du nettoyage local
+
+P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.
+
+La composition garde les exports et contrôles du parent. Les tests de montage de la fiche de créature vérifient le passage de la description à l’expérience et retour au recrutement. Les écrans visés par le précontrôle sont la construction, l’équipement de troupe, le recrutement et la fiche des créatures. Le contrôle moteur rejoue la construction et le recrutement Adibou. La preuve du contrôle local est liée au fichier exact.

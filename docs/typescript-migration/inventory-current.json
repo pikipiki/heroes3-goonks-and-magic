@@ -5978,6 +5978,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureExperience/CreatureExperience.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureExperience/CreatureExperience.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureExperience/CreatureExperience.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureExperience/CreatureExperience.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6074,6 +6106,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureStats/CreatureStats.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureStats/CreatureStats.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureStats/CreatureStats.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureStats/CreatureStats.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -6103,6 +6151,54 @@
   "src/components/creature/CreatureUpgrades/CreatureUpgrades.tsx": {
     "control": "vitest",
     "evidence": "src/components/creature/CreatureUpgrades/CreatureUpgrades.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6273,6 +6369,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/CommanderFactRow/CommanderFactRow.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderFactRow/CommanderFactRow.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderFactRow/CommanderFactRow.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderFactRow/CommanderFactRow.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderFactsList/CommanderFactsList.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderFactsList/CommanderFactsList.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderFactsList/CommanderFactsList.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderFactsList/CommanderFactsList.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -6318,6 +6446,22 @@
   "src/components/hero/CommanderSkillRank/CommanderSkillRank.tsx": {
     "control": "vitest",
     "evidence": "src/components/hero/CommanderSkillRank/CommanderSkillRank.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/CommanderSummarySpeed/CommanderSummarySpeed.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderSummarySpeed/CommanderSummarySpeed.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/CommanderSummarySpeed/CommanderSummarySpeed.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/CommanderSummarySpeed/CommanderSummarySpeed.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6554,6 +6698,22 @@
   "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.tsx": {
     "control": "vitest",
     "evidence": "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8084,6 +8244,70 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingPrice/TownBuildingPrice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingProject/TownBuildingProject.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProject/TownBuildingProject.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProject/TownBuildingProject.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingProject/TownBuildingProject.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingTabs/TownBuildingTabs.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -8705,6 +8929,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/CommanderSummary/mountCommanderSummary.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-commander-summary.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/ConstructionPresentation/mountBuildingCompletion.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-building-completed.dom.test.mts",
@@ -9065,9 +9295,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/TownBuildingPresentation/mountTownBuildingPresentation.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-town-building.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/TroopActionsPresentation/mountTroopActions.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-troop-actions.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/TroopEquipmentInventory/mountTroopEquipmentOffer.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-troop-equipment-offer.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10985,6 +11227,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/local-check-workspace.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/local-check-workspace.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/local-check-workspace.test.mts": {
+    "evidence": "Contrôles du lanceur sur un dépôt temporaire",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/locale-state.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11905,6 +12158,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-commander-summary.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry-creature-detail-tabs.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
@@ -11961,6 +12219,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-troop-actions.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-troop-equipment-offer.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

@@ -16,3 +16,7 @@ export interface RecruitNarrativeProps {
   readonly emptyAbilityLabel: string
   readonly abilities: readonly AbilityLine[]
 }
+
+export interface AbilityLinesProps {
+  readonly lines: readonly AbilityLine[]
+}

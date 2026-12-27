@@ -41,8 +41,6 @@ import { TownBuildingList } from './components/town/TownBuildingList/TownBuildin
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
-import type { TownBuildingDetailProps } from './components/town/TownBuildingDetail/TownBuildingDetail.types'
-import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
@@ -295,23 +293,20 @@ export function showCreatureAdviceContent(
   renderScreen(host, <CreatureAdviceContent {...props} />)
 }
 
-export function showTownBuildingList(
-  host: Element,
-  props: TownBuildingListProps,
-): void {
-  renderScreen(host, <TownBuildingList {...props} />)
-}
-
-export function showTownBuildingDetail(
-  host: Element,
-  props: TownBuildingDetailProps,
-): void {
-  renderScreen(host, <TownBuildingDetail {...props} />)
-}
+export {
+  showTownBuildingContent,
+  showTownBuildingDetail,
+  showTownBuildingList,
+  showTownBuildingListFrame,
+} from './pages/TownBuildingPresentation/mountTownBuildingPresentation'
 
 export {
+  showCreatureStats,
+  showRecruitAdviceTrigger,
+  showRecruitCreaturePrice,
   showPurchaseRecruitCalendar,
   showPurchaseResources,
+  showRecruitAmountSummary,
   showRecruitEconomy,
   showRecruitVariants,
 } from './pages/RecruitmentPresentation/mountRecruitmentPresentation'
@@ -335,6 +330,8 @@ export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopAc
 export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
 export {
   showCreatureDetailTabs,
+  showCreatureExperience,
+  showCreatureInspectionDescription,
   showCreatureSheetHeading,
   showRecruitNarrative,
 } from './pages/CreatureDetail/mountCreatureDetailTabs'
@@ -344,3 +341,10 @@ export {
 } from './pages/ConstructionPresentation/mountBuildingCompletion'
 
 export { showBattleInspectionSheet } from './pages/BattleInspectionPresentation/mountBattleInspectionSheet'
+
+export {
+  showCommanderSummaryFacts,
+  showCommanderSummaryName,
+} from './pages/CommanderSummary/mountCommanderSummary'
+
+export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'

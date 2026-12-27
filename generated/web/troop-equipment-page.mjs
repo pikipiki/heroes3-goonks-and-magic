@@ -6,13 +6,12 @@ import {
   paintEquippedTroop,
   releaseEquippedTroop,
 } from './troop-equipment-current.mjs'
-import { readMessage } from './ui/mui-runtime.mjs'
+import { createUIElement, uiText } from './ui/material-components.mjs'
 import {
-  createUIElement,
-  escapeUI,
-  renderMarkup,
-  uiText,
-} from './ui/material-components.mjs'
+  disposeMaterialRoot,
+  readMessage,
+  showTroopEquipmentOffer,
+} from './ui/mui-runtime.mjs'
 if (typeof document !== 'undefined') {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
@@ -135,15 +134,16 @@ export function disposeEquipmentPage(panel) {
   if (current) {
     releaseEquippedTroop(current)
   }
+  for (const offer of panel.querySelectorAll('[data-troop-item]')) {
+    disposeMaterialRoot(offer, false)
+  }
 }
-function createOffer(item) {
+function createOffer(entry) {
   const offer = createUIElement('button')
   offer.className = 'progression-offer'
-  offer.dataset['troopItem'] = String(item.id)
-  renderMarkup(
-    offer,
-    `<canvas width="64" height="64" data-progression-icon="${item.icon}" aria-hidden="true"></canvas><strong>${escapeUI(item.name)}</strong><span>${escapeUI(plainGameText(item.description))}</span>`,
-  )
+  offer.dataset['troopItem'] = String(entry.id)
+  const description = plainGameText(entry.description)
+  showTroopEquipmentOffer(offer, entry.icon, { label: entry.name, description })
   return offer
 }
 function paintInventory(panel, view) {
@@ -151,7 +151,10 @@ function paintInventory(panel, view) {
   const items = view.troop.inventory || []
   const kept = new Set(items.map((item) => String(item.id)))
   for (const offer of inventory.querySelectorAll('[data-troop-item]'))
-    if (!kept.has(offer.dataset['troopItem'])) offer.remove()
+    if (!kept.has(offer.dataset['troopItem'])) {
+      disposeMaterialRoot(offer, false)
+      offer.remove()
+    }
   for (const item of items) {
     let offer = inventory.querySelector(`[data-troop-item="${item.id}"]`)
     if (!offer) {
