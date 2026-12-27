@@ -2840,11 +2840,6 @@
       "count": 24
     }
   },
-  "tests/henchman-sheet.test.mjs": {
-    "testing-library/render-result-naming-convention": {
-      "count": 3
-    }
-  },
   "tests/hero-mana.test.mjs": {
     "id-length": {
       "count": 1
@@ -3043,11 +3038,6 @@
   "tests/quality/scripts-page-and-policy.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 2
-    }
-  },
-  "tests/quality/spell-scroll-henchman.test.mjs": {
-    "testing-library/render-result-naming-convention": {
-      "count": 9
     }
   },
   "tests/quality/src-ui-controls.dom.test.mjs": {

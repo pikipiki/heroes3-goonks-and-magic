@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les suites Node du dernier lot passent 981 tests, avec les 55 cas conditionnels de l’environnement local. Douze suppressions ESLint devenues inutiles sont retirées. Types stricts, format, signaux et contrôles DOM passent sur la préparation.
+
 P06. Les neuf assertions historiques de la fiche du Compagnon et du déplacement du héros passent contre les nœuds natifs. Leur exécution fait toujours partie des suites Node.
 
 P06. Les PR 174, 214 à 217 et 219 éliminent les écritures de HTML en texte dans les sources applicatives suivies. La préparation passe 941 essais et couvre intégralement 32 modules. Les 64 comparaisons locales sont identiques. Reprendre ce lot sur la publication Écrans en ligne et Échange, puis exécuter le précontrôle et la qualification complète avant Pages et Safari iPhone.
