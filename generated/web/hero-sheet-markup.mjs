@@ -1,4 +1,5 @@
 import { artifactSetsMarkup } from './advanced-classes-details.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { renderHenchmanSheet } from './henchman-sheet.mjs'
 import {
   artifactMarkup,
@@ -16,17 +17,29 @@ import {
 } from './hero-sheet-data.mjs'
 import { heroIcon, skillsMarkup } from './hero-skills-markup.mjs'
 import { buttonMarkup, escapeUI } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 import { warMachinesMarkup } from './war-machine-stats.mjs'
 const setsLabel = () => translated('Artifact sets', 'Ensembles d’artefacts')
 const machinesLabel = () => translated('War machines', 'Machines de guerre')
-function vitalsMarkup(hero) {
+function vitalView(text, iconIndex) {
+  if (typeof iconIndex !== 'number' || !Number.isInteger(iconIndex)) {
+    return { text }
+  }
+  return { text, iconIndex }
+}
+export function heroVitalsView(hero) {
+  const language = getLanguage()
+  const manaUnit = readMessage('heroSheet.manaUnit', language)
   const { experience, experienceIcon, mana, manaIcon, manaLimit } = hero
-  const learned =
-    experience === undefined
-      ? ''
-      : `<span>${heroIcon(experienceIcon)}${experience.toLocaleString()} XP</span>`
-  return `<div class="hero-vitals"><span>${heroIcon(manaIcon)}${mana ?? 0} / ${manaLimit ?? 0} mana</span>
-     ${learned}</div>`
+  const manaText = `${mana ?? 0} / ${manaLimit ?? 0} ${manaUnit}`
+  const manaView = vitalView(manaText, manaIcon)
+  if (experience === undefined) {
+    return { mana: manaView }
+  }
+  const experienceUnit = readMessage('heroSheet.experienceUnit', language)
+  const experienceText = `${experience.toLocaleString()} ${experienceUnit}`
+  const experienceView = vitalView(experienceText, experienceIcon)
+  return { mana: manaView, experience: experienceView }
 }
 function primaryMarkup({ primaryIcons, primarySkills }) {
   const [names, shortNames] = isFrench()
@@ -134,7 +147,7 @@ export function heroSheetMarkup(session, portrait) {
   return `<header class="hero-card-head">
    <canvas class="hero-face" width="58" height="64" aria-hidden="true"></canvas>
    <div><h2>${escapeUI(hero.name)}</h2><p>${translated('Level', 'Niveau')} ${hero.level ?? 1} ${escapeUI(hero.className)}</p>
-    ${vitalsMarkup(hero)}</div>
+    <div class="hero-vitals"></div></div>
    <button data-hero-close aria-label="${isOwned(hero) ? 'Back to map' : 'Back'}">✕</button>
   </header>
   ${primaryMarkup(hero)}

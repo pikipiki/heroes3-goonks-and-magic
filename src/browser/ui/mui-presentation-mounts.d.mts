@@ -202,3 +202,13 @@ export declare function showTownBuildingListFrame(
   host: Element,
   props: TownBuildingListFrameProps,
 ): void
+
+export declare function showExchangeToolbar(
+  host: Element,
+  props: import('../../components/exchange/ExchangeToolbar/ExchangeToolbar.types.js').ExchangeToolbarProps,
+): void
+
+export declare function showHeroSheetVitals(
+  host: Element,
+  props: import('../../components/hero/HeroSheetVitals/HeroSheetVitals.types.js').HeroSheetVitalsProps,
+): void

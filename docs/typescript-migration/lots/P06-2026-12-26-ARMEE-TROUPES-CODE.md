@@ -791,3 +791,11 @@ Les deux réponses de 52107049829 sont réglées. Le contrôle strict a refusé 
 La [PR 212](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/212) est ouverte. Sa référence de lisibilité retire les deux retours et les deux conditions supprimés par la migration. Les huit écritures HTML restantes de la chaîne sont concentrées dans Échange, Équipement et trois adaptateurs historiques.
 
 Le modèle de liste du salon regroupe les libellés conditionnels avant son retour. Les tests ciblés et les règles de lisibilité repassent lorsque la PR 212 est reprise comme base.
+
+## En-tête d’Échange et valeurs de la fiche du héros
+
+La préparation après la PR 212 monte le titre et la fermeture d’Échange par React TypeScript dans le bandeau MUI existant. La fiche du héros monte les lectures de mana et d’expérience sans changer le canvas ni son dessin. Le reste des contenus d’Échange et d’Équipement garde son adaptateur pendant la migration.
+
+Les 190 tests ciblés couvrent six modules à 100 %. Les quatre essais Storybook et les 96 captures Chromium/WebKit dans les deux langues passent. Les images temporaires identiques sont remplacées par leur manifeste d’empreintes. Les contrôles de portée et de lisibilité passent.
+
+Le bandeau a été accepté au premier essai. Après la limite de sortie de la première demande des valeurs, la correction garde un canvas avec son marqueur moteur. Ses assertions sont ramenées aux requêtes accessibles après le refus du linter. Le modèle de demande retient ces deux règles. Le registre confirme 377 envois et 4,908282816 USD, sans réservation en cours ni alerte.

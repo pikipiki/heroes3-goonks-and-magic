@@ -9,7 +9,10 @@ import {
   readChoice,
   showsTroops,
 } from './exchange-data.mjs'
-import { exchangeMarkup } from './exchange-sheet-markup.mjs'
+import {
+  exchangeMarkup,
+  exchangeToolbarView,
+} from './exchange-sheet-markup.mjs'
 import { translate } from './exchange-slot-markup.mjs'
 import { mountExchangeSummary } from './exchange-summary-view.mjs'
 import { required } from './required-value.mjs'
@@ -18,6 +21,7 @@ import {
   createUIElement,
   renderMarkup,
 } from './ui/material-components.mjs'
+import { showExchangeToolbar } from './ui/mui-runtime.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
 
 import type { ExchangeSession } from './exchange-data.mjs'
@@ -282,6 +286,11 @@ export function createExchangeView({
       const focused = focusedSelector(panel)
       disposeActions()
       renderMarkup(panel, exchangeMarkup(drawn))
+      const toolbar = required(
+        panel.querySelector('.exchange-toolbar'),
+        'exchange toolbar',
+      )
+      showExchangeToolbar(toolbar, exchangeToolbarView(drawn))
       mountExchangeSummary(panel, drawn)
       actionsMenu = openActions(panel, drawn, onButton)
       restorePosition(panel, position)

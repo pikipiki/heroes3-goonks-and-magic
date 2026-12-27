@@ -6250,6 +6250,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/exchange/ExchangeToolbar/ExchangeToolbar.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "src/components/feedback/PromptDialog/PromptDialog.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -6620,6 +6636,22 @@
     "evidence": "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroSheetVitals/HeroSheetVitals.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
@@ -9090,6 +9122,12 @@
   "src/pages/GameMenuPage/GameMenuPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/GameMenuPage/GameMenuPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HeroSheet/mountHeroSheetVitals.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12293,6 +12331,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-exchange-summary.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
     "role": "active_test"

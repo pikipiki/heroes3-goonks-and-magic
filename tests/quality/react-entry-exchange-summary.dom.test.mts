@@ -5,7 +5,11 @@ import {
   readChoice,
 } from '../../generated/web/exchange-data.mjs'
 import { mountExchangeSummary } from '../../generated/web/exchange-summary-view.mjs'
-import { disposeMaterialRoot, showExchangeSummary } from '../../src/main.tsx'
+import {
+  disposeMaterialRoot,
+  showExchangeSummary,
+  showExchangeToolbar,
+} from '../../src/main.tsx'
 import {
   disposeMaterialRoot as disposeNativeMaterialRoot,
   renderMaterialNodes,
@@ -86,3 +90,17 @@ it('keeps the status when the engine no longer lists the selected destination', 
 function describePortrait(): string {
   return ''
 }
+
+it('mounts the exchange heading with its disabled close action', () => {
+  showExchangeToolbar(summary, {
+    title: 'Leave guards',
+    close: { label: 'Finish arranging army', disabled: true },
+  })
+
+  const close = screen.getByRole('button', {
+    name: 'Finish arranging army',
+  })
+
+  expect(screen.getByRole('heading', { name: 'Leave guards' })).toBeTruthy()
+  expect(close.hasAttribute('disabled')).toBe(true)
+})

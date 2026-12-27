@@ -312,7 +312,8 @@ export * from './pages/HostedPresentations/mountHostedPresentations'
 
 export * from './pages/loading-presentation.mjs'
 
-export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
+export * from './pages/ExchangePresentation/mountExchangeSummary'
+export { showHeroSheetVitals } from './pages/HeroSheet/mountHeroSheetVitals'
 
 export {
   showBattleLastSpellLabel,
