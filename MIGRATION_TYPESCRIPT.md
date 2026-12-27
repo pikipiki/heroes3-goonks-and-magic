@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 179 et 180 sont sauvegardées. Les deux groupes prêts en aval de Bâtiments conservent sa correction de couverture. Le contrôle 52042122940 continue. La vague DeepSeek 52042788366 passe ses quatre modules au premier essai.
+
 P06. Bâtiments corrigé 78d85a853 est en qualification sur 52042122940. Armée 1a2e0b1f8 reste en ligne. Les groupes suivants sont sauvegardés.
 
 P06. Les illustrations Bâtiments atteignent 100 % aux quatre mesures. Le candidat exact 78d85a853 est sauvegardé sur le parent Pages 1a2e0b1f8 et attend la fin de 52039180160 avant relance.
@@ -302,7 +304,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. Reste 85 écritures de HTML en texte dans 44 fichiers, voir le [dernier relais](docs/typescript-migration/lots/RELAIS-2026-12-25.md#suite-du-travail) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 68 écritures de HTML en texte dans 35 fichiers sur Pages. Les groupes préparés ramènent la projection à 35 écritures. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
