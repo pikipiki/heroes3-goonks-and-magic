@@ -7,6 +7,6 @@
   "src/browser/online-lobby-panel.mts": 1,
   "src/browser/town-building-panel.mts": 1,
   "src/ui/runtime.mjs": 4,
-  "web/mobile.mjs": 3,
+  "web/mobile.mjs": 2,
   "web/ui/render.mjs": 1
 }

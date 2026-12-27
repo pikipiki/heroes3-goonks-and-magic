@@ -39,3 +39,5 @@ export function showCommanderSummaryFacts(
     </CommanderFactsList>,
   )
 }
+
+export { showCommanderDockArt } from './mountCommanderDockArt'

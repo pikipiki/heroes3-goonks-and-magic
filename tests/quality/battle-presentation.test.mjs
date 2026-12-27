@@ -1,7 +1,7 @@
 import {afterEach, describe, expect, it} from 'vitest';
 import {localeSession} from '../../web/locale-state.mjs';
 import {contextualBattleAction} from '../../web/battle-action.mjs';
-import {battleInspectionMarkup, canInspectBattle, inspectionUnits} from '../../web/battle-inspection.mjs';
+import {canInspectBattle, describeBattleInspection, inspectionUnits} from '../../web/battle-inspection.mjs';
 import {fortPreviewSources} from '../../web/creature-preview-source.mjs';
 import {highScorePresentation} from '../../web/high-score-presentation.mjs';
 import {
@@ -62,32 +62,35 @@ describe('battle-action and battle-inspection', () => {
 
     localeSession.language = 'fr';
 
-    const french = battleInspectionMarkup(state, (unit) => `<img alt="${unit.stackId}">`);
+    const french = describeBattleInspection(state, (unit) => `/portrait-${unit.stackId}.png`);
+    const [allies, enemies] = french.groups;
 
-    expect(french).toContain('Choisis une créature');
-    expect(french).toContain('Pikeman &lt;A&gt;');
-    expect(french).toContain('Imp &amp; &quot;B&quot;');
-    expect(french).toContain('8/10 PV');
-    expect(french).toContain('4/4 PV');
-    expect(french).toContain('0/0 PV');
-    expect(french).toContain('Alliés');
-    expect(french).toContain('Ennemis');
+    expect(french.helpText).toContain('Choisis une créature');
+    expect(allies.title).toBe('Alliés');
+    expect(enemies.title).toBe('Ennemis');
+    expect(allies.entries[0]).toMatchObject({
+      name: 'Pikeman <A>',
+      summary: '× 10 · 8/10 PV',
+      artwork: { kind: 'image', source: '/portrait-1.png' },
+    });
+    expect(enemies.entries[0]).toMatchObject({name: 'Imp & "B"', summary: '× 5 · 4/4 PV'});
+    expect(enemies.entries[1].summary).toBe('× 1 · 0/0 PV');
 
     localeSession.language = 'en';
 
-    const englishDisabled = battleInspectionMarkup({...state, canAct: false});
+    const englishDisabled = describeBattleInspection({...state, canAct: false});
 
-    expect(englishDisabled).toContain('Details are available when you can act.');
-    expect(englishDisabled).toContain('disabled');
-    expect(englishDisabled).toContain('View details');
+    expect(englishDisabled.helpText).toBe('Details are available when you can act.');
+    expect(englishDisabled.canInspect).toBe(false);
+    expect(englishDisabled.inspectLabel).toBe('View details');
 
     localeSession.language = 'fr';
 
-    expect(battleInspectionMarkup({...state, canAct: false})).toContain('Les fiches seront disponibles');
+    expect(describeBattleInspection({...state, canAct: false}).helpText).toContain('Les fiches seront disponibles');
 
     localeSession.language = 'en';
 
-    expect(battleInspectionMarkup(state)).toContain('Choose a creature to open its details.');
+    expect(describeBattleInspection(state).helpText).toContain('Choose a creature to open its details.');
   });
 });
 

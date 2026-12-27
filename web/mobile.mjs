@@ -42,6 +42,7 @@ import {
   setClickHandler,
 } from './ui/material-components.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
+import { readMessage, showBattleInspectionSheet } from './ui/mui-runtime.mjs'
 import { createMobileShell } from './mobile-shell.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
@@ -50,7 +51,7 @@ import { warmTownActionIcons } from './town-action-icons.mjs'
 import {
   canInspectBattle,
   inspectionUnits,
-  battleInspectionMarkup,
+  describeBattleInspection,
 } from './battle-inspection.mjs'
 import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
@@ -112,6 +113,7 @@ import {
   creaturePortrait,
   createCreaturePortraitArtworkNode,
   createCreaturePortraitNode,
+  paintCreaturePortrait,
   paintCreaturePortraits,
 } from './creature-portraits.mjs'
 import { createMobileSpellbook } from './spellbook.mjs'
@@ -1173,9 +1175,7 @@ function mount() {
     if (!refresh)
       openSheet(
         'battle-inspection',
-        getLanguage() === 'fr'
-          ? 'Inspecter les créatures'
-          : 'Inspect creatures',
+        readMessage('battleInspection.title', getLanguage()),
       )
     const key = JSON.stringify([
       getLanguage(),
@@ -1184,7 +1184,8 @@ function mount() {
     ])
     if (body._inspectionKey !== key || !refresh) {
       body._inspectionKey = key
-      renderMarkup(body, battleInspectionMarkup(state, portrait))
+      const view = describeBattleInspection(state, portraitSource)
+      showBattleInspectionSheet(body, view, paintCreaturePortrait)
     }
   }
   window.addEventListener('goonk-battle-loss-preference', () => {

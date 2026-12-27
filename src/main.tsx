@@ -326,8 +326,6 @@ export {
   showHeroRosterScrollButton,
 } from './pages/SceneControls/mountSceneControls'
 
-export { showCommanderDockArt } from './pages/CommanderSummary/mountCommanderDockArt'
-
 export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
 
@@ -342,9 +340,8 @@ export {
   showTownBuildingDock,
 } from './pages/ConstructionPresentation/mountBuildingCompletion'
 
-export {
-  showCommanderSummaryFacts,
-  showCommanderSummaryName,
-} from './pages/CommanderSummary/mountCommanderSummary'
+export * from './pages/CommanderSummary/mountCommanderSummary'
 
 export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
+
+export { showBattleInspectionSheet } from './pages/BattleInspectionPresentation/mountBattleInspectionSheet'

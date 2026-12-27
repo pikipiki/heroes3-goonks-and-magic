@@ -649,3 +649,11 @@ Le montage initial, l’en-tête, les surfaces du moteur, le recrutement et le p
 Les projets stricts navigateur et qualité passent. Les 17 tests ciblés couvrent le nouveau module à 100 % aux quatre mesures. Les 32 captures avant et après du jeu et du recrutement sont identiques en français et anglais dans Chromium et WebKit. Une écriture HTML de web/mobile.mjs est retirée. Preuves dans /private/tmp/goonk-p06-mobile-shell-targeted.log et /private/tmp/goonk-p06-mobile-shell-parity. Le changement attend un lot critique et sa qualification.
 
 Le catalogue d’audit a été régénéré sur l’ossature mobile. Seule la preuve du module web/mobile.mjs change. Les 58 écrans, 185 variantes et 49 familles sont conservés.
+
+## Inspection des créatures en combat
+
+L’écran d’inspection est rendu par BattleInspectionSheet et réutilise le portrait de créature partagé. Les boutons conservent leurs identifiants de pile, leur état actif ou désactivé et les commandes natives déléguées. Les textes et les états restent identiques. Les tests existants conservent les contrôles des listes d’alliés et d’ennemis, des noms littéraux, des points de vie et de la disponibilité de l’inspection.
+
+Les projets stricts UI, navigateur et qualité passent. Les deux tests Node et les 13 tests ciblés passent. Le composant et son montage sont couverts à 100 % aux quatre mesures. Les 96 captures Chromium/WebKit sont identiques et les 10 001 vérifications historiques de données et de contrat passent. Une écriture HTML de web/mobile.mjs disparaît. Il reste à renouveler les attestations natives sur le jeu empaqueté avec cette dernière modification.
+
+DeepSeek a livré le composant en deux envois. Le premier a laissé une branche non couverte pour un libellé obligatoire. La règle des libellés obligatoires rendus sans condition a été ajoutée au modèle d’envoi. La correction passe les contrôles. Les deux envois coûtent 0,019411068 USD. Le registre est à 348 envois et 4,562376696 USD cumulés, aucune réservation ouverte et aucun seuil d’alerte atteint.
