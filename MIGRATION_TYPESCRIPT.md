@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Safari P06. Le salon s’ouvre sur la version publiée, mais le test ne le vérifie pas après les délais du débogueur. Le rejeu utilise le bouton déjà confirmé et vérifie les fichiers Pages avant et après le parcours.
+
 P06. Dernières écritures HTML de P06 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) sur `cb5150a9`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. La [variante finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe 101 tâches en 22 min 33 s sur `cb5150a92`. Deux mesures sont reprises du précontrôle. Le lot est prêt à publier après [Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402).

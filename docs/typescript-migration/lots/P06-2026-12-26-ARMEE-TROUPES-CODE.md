@@ -1066,3 +1066,7 @@ La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and
 ## Publication Dernières écritures HTML de P06
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe sur `cb5150a927a1c1466f7830d6d4eeb3e0462f5ddc`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Rejeu Safari avec le bouton confirmé
+
+La [deuxième tentative](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) charge le menu après 151 s. Deux appels du débogueur Safari dépassent 120 s pendant la recherche du salon avant son ouverture. L'appui natif de 14,4 s ouvre finalement le salon. La capture montre « Start adventure », mais la boucle a déjà dépassé son délai. Le test utilise maintenant le bouton « New adventure » déjà trouvé. Les recherches réessayées, les mêmes actions et les mêmes limites restent applicables. Le rejeu isolé vérifie avant et après l'essai les cinq fichiers du dernier manifeste Pages. Attendre la preuve du parcours entier avant de publier P04.

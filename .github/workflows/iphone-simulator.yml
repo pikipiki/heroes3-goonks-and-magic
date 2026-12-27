@@ -8,6 +8,7 @@ on:
     branches: ['iphone/**']
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: iphone-simulator-${{ github.ref }}
@@ -48,7 +49,38 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
       - name: Play the published game in Safari
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_SHA: a24e59a995390c07c5cd57e9526dd920a1dd4183
+          PAGES_RUN: '52174612610'
+          PAGES_URL: https://pikipiki.github.io/heroes3-goonks-and-magic
         run: |
+          set -euo pipefail
+          expected="$RUNNER_TEMP/p06-published-files"
+          mkdir -p "$expected" iphone-report
+          gh run download "$PAGES_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name pages-public-checksums --dir "$expected"
+          verify_published_game() {
+            local moment="$1"
+            local verified="$RUNNER_TEMP/p06-$moment"
+            local digest file
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PAGES_RUN" |
+              jq -e --arg revision "$PUBLISHED_SHA" '.head_sha == $revision and .head_branch == "main" and .path == ".github/workflows/pages.yml" and .conclusion == "success"' >/dev/null
+            mkdir -p "$verified"
+            while read -r digest file; do
+              [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+              case "$file" in
+                index.html|game.html|asset-manifest.json|engine-build.json|web/mobile.mjs) ;;
+                *) return 1 ;;
+              esac
+              mkdir -p "$verified/$(dirname "$file")"
+              curl --proto '=https' --fail --silent --show-error --retry 1 --max-time 12 \
+                --output "$verified/$file" "$PAGES_URL/$file?revision=$PUBLISHED_SHA&check=$moment"
+            done < "$expected/goonk-pages-sha256.txt"
+            test "$(wc -l < "$expected/goonk-pages-sha256.txt" | tr -d ' ')" = 5
+            (cd "$verified"; shasum -a 256 -c "$expected/goonk-pages-sha256.txt")
+          }
+          verify_published_game before
           appium_log="$RUNNER_TEMP/appium.log"
           appium --port 4723 --log-level error:debug --log "$appium_log" &
           appium_pid=$!
@@ -63,7 +95,12 @@ jobs:
             fi
             sleep 2
           done
-          node work/browser-tests/iphone-simulator.mjs
+          env -u GH_TOKEN node work/browser-tests/iphone-simulator.mjs
+          verify_published_game after
+          jq -n --arg revision "$PUBLISHED_SHA" --arg tester "$GITHUB_SHA" \
+            --argjson pages "$PAGES_RUN" --argjson iphone "$GITHUB_RUN_ID" \
+            '{published_sha:$revision,tester_sha:$tester,pages_run:$pages,iphone_run:$iphone,verified_before_and_after:true}' \
+            > iphone-report/published-target.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
