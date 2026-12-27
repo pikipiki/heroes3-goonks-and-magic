@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 179, 181 et 182 sont assemblées après les lobbies. La projection descend à 35 écritures HTML en texte dans 22 fichiers.
+
 P06. Les PR 179 et 181 sont reportées sur les lobbies préparés. Le dialogue de suppression y atteint 100 % aux quatre mesures.
 
 P06. Le choix de château est reporté sur la projection des lobbies. Le sélecteur de cartes y est déjà couvert par la PR 166.
