@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Le troisième pilote compare 202 tests témoins et son vérificateur compare également les imports dynamiques littéraux autorisés.
+
 P09. Sur la branche indépendante des anciens tests, le premier pilote a huit conversions validées. La deuxième sélection de vingt fichiers a 216 tests témoins réussis et les demandes prennent en compte les diagnostics du compilateur strict.
 
 File tests et scripts. L’essai strict commence par 20 fichiers indépendants du groupe P06. Le validateur compare le code après effacement des types et les résultats des mêmes tests.

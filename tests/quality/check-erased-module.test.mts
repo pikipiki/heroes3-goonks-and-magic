@@ -31,3 +31,14 @@ it('only normalizes the explicitly approved module specifier', () => {
 it('refuses TypeScript constructs that do more than erase types', () => {
   expect(() => sameErasedModule('', 'enum Role { Hero }')).toThrow()
 })
+
+it('normalizes an approved literal dynamic import inside a function', () => {
+  const original =
+    "export async function load() { return import('./old.mjs'); }"
+  const candidate =
+    "export async function load() { return import('./new.mjs'); }"
+  const allowed = new Map([['./new.mjs', './old.mjs']])
+
+  expect(sameErasedModule(original, candidate, allowed)).toBe(true)
+  expect(sameErasedModule(original, candidate)).toBe(false)
+})
