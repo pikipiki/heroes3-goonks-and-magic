@@ -26,6 +26,7 @@ import {
 import {
   commanderSkillArt,
   createCommanderSkillIcon,
+  createCommanderChoiceField,
   commanderChoiceMarkup,
 } from '../../web/ui/commander-skill.mjs'
 import { splitButtonMarkup } from '../../web/ui/split-button.mjs'
@@ -250,4 +251,24 @@ it('renders commander skill, split button and vertical tabs markup', () => {
       ],
     }),
   ).toContain('data-ui-tabs-landscape')
+})
+
+it('keeps the commander prompt and unavailable choices in the native field', () => {
+  localeSession.language = 'en'
+  const choices = [{ skillId: 0, label: 'Attack', selectable: true }, {}]
+  const field = createCommanderChoiceField(choices, -1, {
+    label: 'Commander skill',
+    prompt: 'Choose a skill',
+  })
+
+  const [select] = field.children
+  const [prompt, attack, unavailable] = select.options
+
+  expect(select.getAttribute('aria-label')).toBe('Commander skill')
+  expect(prompt.disabled).toBe(true)
+  expect(prompt.selected).toBe(true)
+  expect(attack.disabled).toBe(false)
+  expect(attack.dataset.icon).toContain('attack.svg')
+  expect(unavailable.disabled).toBe(true)
+  expect(unavailable.textContent).toBe('Choose a skill')
 })

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le choix de compétence du commandant est rendu depuis ses nœuds natifs. Les 118 tests ciblés et les 24 captures comparées passent.
+
 P06. Les tests de présentation des créatures conservent leurs assertions et utilisent les exports réels de portraits qui sont désormais appelés par les améliorations.
 
 P06. Les brouillons créature et héros sont assemblés, passent leurs types et 43 tests ciblés. Ils restent prêts pour leur prochain parent Pages.

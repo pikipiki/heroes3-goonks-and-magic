@@ -571,3 +571,11 @@ Le parent de préparation est b5cf676b3, après les accordéons. Avant publicati
 Le lot Rang, Amélioration, Portraits et Commandant révèle deux échecs au premier essai élargi. Les doubles de portraits remplacent volontairement leur rendu et doivent aussi laisser accessibles les autres exports. Les deux fichiers utilisent un double partiel. Les huit tests passent avec leurs assertions antérieures.
 
 Conserver cette correction dans le lot 187, 188, 190 et 191 avant les suites locales exactes. La publication attend les groupes déjà engagés.
+
+## Choix de compétence du commandant
+
+Le dialogue de progression monte le vrai sélecteur MUI depuis le champ natif. L’option d’attente, les choix désactivés, les icônes et les commandes conservent leurs données. Les libellés du champ et de son option d’attente viennent des traductions. L’ancienne fonction de sérialisation conserve son contrat public et ses tests sur cette branche.
+
+Les 118 tests ciblés passent. Le dialogue et le module de compétence atteignent 100 % aux quatre mesures. Les 24 captures de l’arbre de spécialisation, du filtre et de la sélection sont identiques dans Chromium et WebKit, en français et anglais. Le parcours de sélection obtient un seul acquittement de la commande native.
+
+Reprendre avec les autres présentations du commandant après le lot Rang et Amélioration. Les suites du groupe complet, Pages et Safari iPhone se feront sur son parent publié.
