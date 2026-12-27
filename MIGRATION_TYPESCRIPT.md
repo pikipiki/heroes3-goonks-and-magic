@@ -6,6 +6,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La comparaison Compagnon passe 80 captures sans écart avec le checkout réduit. Les 11 tests de qualification passent. Seules les comparaisons par captures excluent les archives de données. Le lot Écrans en ligne et Échange attend son précontrôle sur le prochain parent publié.
+
+P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend après P06 avec 20 anciens tests ou scripts à convertir par ajout de types stricts, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
+
 P06. Les contrats natifs source127 et Bannières passent avec l’empreinte de la feuille de composition Échange vérifiée.
 
 P06. La feuille de composition applique le trait d’échange d’un pixel dans les deux préparations successives. Les deux parcours donnent 24 captures exactes chacun. Toutes les captures du dernier lot correspondent à un rendu antérieur observé.
