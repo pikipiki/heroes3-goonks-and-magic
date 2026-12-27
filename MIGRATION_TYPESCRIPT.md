@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les illustrations Bâtiments atteignent 100 % aux quatre mesures. Le candidat exact 78d85a853 est sauvegardé sur le parent Pages 1a2e0b1f8 et attend la fin de 52039180160 avant relance.
+
 P06. Relais au seuil des 10 %. Le contrôle Bâtiments 52039180160 signale une couverture incomplète du module des illustrations. Les projections suivantes sont sauvegardées. Armée 1a2e0b1f8 reste en ligne et vérifiée sur iPhone.
 
 P06. Safari iPhone GitHub confirme Armée 1a2e0b1f8. Bâtiments 52039180160 tourne sur 65819e5d8. Les six PR Présentations et Échange sont assemblées et passent 397 essais ciblés. Dialogue et les trois brouillons de bibliothèque, lobby et équipement sont sauvegardés.
