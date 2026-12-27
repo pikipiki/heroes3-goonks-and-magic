@@ -635,3 +635,7 @@ Le calendrier lit son libellé de recrues dans les fichiers de traduction et con
 Après le déploiement du groupe précédent, réappliquer sur le parent Pages et vérifier les suites locales exactes, le contrôle complet unique, Pages et Safari iPhone avant de clore ces PR.
 
 Les références de lisibilité, de structure et d’écriture sont diminuées selon les écarts effectivement retirés dans ce lot. Le contrôle de publication local des règles, les vingt-six tests et les trois contrôles natifs passent sur le delta associé.
+
+### Liaison native du calendrier
+
+La vérification au rebasage du lot suivant a relevé un changement d’empreinte sur le chemin du calendrier. Le changement de traduction du calendrier en production a été retiré. Le test du composant utilise deux libellés traduits existants et conserve tous ses contrôles. Les sources du calendrier en production correspondent aux octets authentifiés et les trois contrôles natifs repassent sur le delta final.

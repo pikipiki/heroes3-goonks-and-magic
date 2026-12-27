@@ -1,9 +1,7 @@
-import { getLanguage } from '../locale-state.mjs'
 import { required } from '../required-value.mjs'
 import {
   createMaterialElement,
   disposeMaterialRoot,
-  readMessage,
   showPurchaseRecruitCalendar,
   showPurchaseResources,
 } from './mui-runtime.mjs'
@@ -236,7 +234,7 @@ export function renderRecruitCalendar(
 
   const calendar = host ?? createMaterialElement('div')
   calendar.classList.add('ui-header-calendar')
-  const recruitsLabel = readMessage('recruitment.recruits', getLanguage())
+  const recruitsLabel = uiText('Recruits', 'Recrues')
   const suffix = uiText('d', ' j')
   const daysLabel = `${days}${suffix}`
   const signature = JSON.stringify([recruitsLabel, daysLabel])

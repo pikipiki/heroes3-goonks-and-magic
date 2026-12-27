@@ -4,7 +4,7 @@ import { readMessage } from '../../../i18n/messages'
 import { PurchaseRecruitCalendar } from './PurchaseRecruitCalendar'
 
 it('renders the supplied recruitment labels', () => {
-  const recruitsLabel = readMessage('recruitment.recruits', 'fr')
+  const recruitsLabel = readMessage('weeklyRecruits.loading', 'fr')
   const daysLabel = '12 j'
 
   render(
@@ -19,7 +19,7 @@ it('renders the supplied recruitment labels', () => {
 })
 
 it('renders another pair of translated labels', () => {
-  const recruitsLabel = readMessage('recruitment.recruits', 'en')
+  const recruitsLabel = readMessage('weeklyRecruits.loading', 'en')
   const daysLabel = '7d'
 
   render(
