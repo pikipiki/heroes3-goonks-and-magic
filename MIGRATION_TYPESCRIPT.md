@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. L’inspection des créatures en combat passe à React. Les 13 tests ciblés, les 96 captures et les 10 001 vérifications de parité passent.
+P06. L’inspection des créatures en combat passe à React. Les 13 tests ciblés, les 96 captures et les 10 001 vérifications de parité passent. Les preuves natives sont renouvelées.
 
 P06. L’ossature de démarrage mobile existe sous forme de nœuds natifs en TypeScript strict. Les 17 tests et les 32 comparaisons locales passent. Le catalogue d’audit est actualisé.
 
