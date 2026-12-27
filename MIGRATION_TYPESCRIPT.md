@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Pages Échange termine les parcours moteur. Une [variante sans répétition des mesures déjà rapprochées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52165410706) passe son précontrôle. Elle est admissible uniquement si sa qualification exacte sur Pages Échange réussit avant Safari Échange.
+
 P06. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte à la deuxième tentative sur `e10a813c4`. Elle passe 101 tâches et reprend les deux mesures exactes du précontrôle. Les 978 modules distincts atteignent 100 % aux quatre mesures. Attendre Pages et Safari Échange avant le dernier push.
 
 P06. Les suites et le rapprochement de la qualification finale sont verts. Les deux parcours du groupe Taverne et Armée passent leur [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52161084920) après le téléchargement interrompu. La relance officielle du seul groupe attend la fin de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847).
