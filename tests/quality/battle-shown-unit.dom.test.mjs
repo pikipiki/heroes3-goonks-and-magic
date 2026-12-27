@@ -8,6 +8,12 @@ import {
   unitSubtitle,
 } from '../../web/battle-shown-unit.mjs'
 
+vi.hoisted(() => {
+  if (!HTMLImageElement.prototype.decode) {
+    HTMLImageElement.prototype.decode = () => Promise.resolve()
+  }
+})
+
 const guard = { x: 100, y: 100, id: 1, stackId: 7, name: 'Guard' }
 const orc = { ...guard, x: 200, stackId: 8, name: 'Orc', enemy: true }
 

@@ -53,6 +53,7 @@
       "src/components/online/OnlineMatchFooter/OnlineMatchFooter.test.tsx",
       "src/components/online/OnlineMatchRoster/OnlineMatchRoster.test.tsx",
       "src/components/online/OnlineRoomEntry/OnlineRoomEntry.test.tsx",
+      "src/i18n/messages.test.ts",
       "tests/quality/hero-equipment-army-owner.dom.test.mjs",
       "tests/quality/hero-equipment-army-permissions.dom.test.mjs",
       "tests/quality/hero-equipment-army-selection.dom.test.mjs",

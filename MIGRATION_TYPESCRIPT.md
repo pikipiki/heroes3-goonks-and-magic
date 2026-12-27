@@ -6,11 +6,13 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-Le précontrôle de couverture lance ses fragments même lorsque les suites complètes du workflow appelé sont ignorées. La vérification GitHub isolée doit confirmer les quatre mesures et leur rapprochement.
+P06. Écrans en ligne et Échange est recomposé sur Présentations publié avec les quatre fragments de couverture, les comparaisons Gameplay et les parcours moteur mis à jour.
 
-Le téléchargement des dépendances de navigateur est borné à deux tentatives de 75 secondes. Le scénario de relance vérifie que la copie récupérée passe encore le contrôle des paquets signés.
+P06. Présentations et garde du disque passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52147062770) sur `7a9cd362`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P06. Le précontrôle complet de couverture est prêt sur la branche Écrans en ligne et Échange. Il lance les quatre fragments et le rapprochement avant la qualification, puis réutilise les mesures du même SHA. Gameplay et les parcours moteur du plan passent dans les tâches dédiées. En parallèle, le pilote P09 de 20 tests reprend en isolation sur GitHub.
+P06. Les fragments et le rapprochement de Présentations sont verts. La dernière comparaison Chargement se poursuit après la récupération lente des dépendances de navigateur. Le précontrôle complet du prochain lot est sauvegardé à `ec3479a62`. Les quatre fragments tournent dans son propre essai GitHub.
+
+La publication de P06 reste prioritaire. DeepSeek prépare en parallèle des modules simples de P04, P05 et P07 ainsi que le pilote des 20 anciens tests sur des branches séparées. Suivre les modules acceptés et refusés. Après la dernière publication P06, comparer le circuit flash high, OpenCode flash high et OpenCode V4 Pro sur les mêmes dix modules, sous 5 USD au total, avec vingt étapes maximum par essai OpenCode et chaque appel réservé dans le registre.
 
 P04. Le premier brouillon de géométrie mobile est sauvegardé à `12780f165`. Les 18 tests DOM couvrent les deux modules à 100 % aux quatre mesures. Les 27 tests Node et les parcours Chromium et WebKit passent. Reprendre ce brouillon après la fin publiée et vérifiée de P06.
 
@@ -54,7 +56,7 @@ P06. Créatures reste en ligne et passe Safari sur `2fd50da38`. Rang et Accordé
 
 P06. Créatures est vérifié sur Pages et Safari iPhone au commit `2fd50da38`. Le précontrôle Rang et Accordéons passe sur `0fc38aa6f` après correction du contrat de suites. Le fragment de qualification en échec passe seul avec 826 essais. Attendre la fin du contrôle complet en cours avant de lancer celui du commit corrigé.
 
-P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend après la dernière publication P06 vérifiée sur Pages et Safari iPhone, avec un essai de 20 anciens fichiers, d’abord les tests puis les scripts. Ajouter uniquement les types nécessaires à TypeScript strict, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
+P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend dès maintenant dans une branche séparée, avec un essai de 20 anciens tests, puis les scripts. Les essais lourds se font sur GitHub. Ajouter uniquement les types nécessaires à TypeScript strict, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
 
 P06. Créatures est en ligne sur 2fd50da38 et attend Safari iPhone. Rang et Accordéons est en précontrôle GitHub sur b81b8187c. La navigation et l’échange sont sauvegardés dans les PR 214 et 215. Le registre DeepSeek conserve ses dépenses avec les nouveaux plafonds de 50 USD et 5 000 envois.
 
