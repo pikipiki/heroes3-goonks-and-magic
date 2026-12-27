@@ -1078,3 +1078,5 @@ La comparaison a révélé que l'entrée publique à la racine ne trouvait pas s
 ## Modules du premier lot DeepSeek dans P07
 
 Intégrer dans la branche de préparation le choix de l’écran de démarrage, la détection MIME et la vérification du marqueur de version HTML. Le compteur de reprises, les appels aux services web, le cache et le worker classique conservent leurs responsabilités. La construction inclut les deux fonctions hors ligne dans le worker sans requête supplémentaire. Les trois configurations strictes ont passé la vérification. Les sept tests des fonctions et de l’empaquetage mesurent les quatre modules à 100 % aux quatre mesures. Les 17 tests de parcours, d’empaquetage et de démarrage passent. Rejouer l’installation réelle, la reprise et le jeu sans réseau sur la composition qui suivra P05.
+
+La liste d’outils couverts conserve son ordre historique et reçoit seulement le nouveau module. Lancer l’essai moteur ciblé avant la recomposition sur la publication précédente.
