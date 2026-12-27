@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les quatre fragments et le rapprochement de la variante sont verts. La mesure supplémentaire a atteint son délai. Elle cible les onglets et le garde de réemploi. Les quatre fragments complets, le rapprochement et les parcours sont toujours exécutés.
+
 P06. Les suites du précontrôle de la variante demandent deux noms plus explicites dans le test. La règle de réemploi conserve ses mêmes assertions.
 
 P06. Cette variante teste le réemploi des preuves Pages lorsque les deux mesures répétées ont déjà été rapprochées. Il lui faut un précontrôle vert et une qualification complète avant le prochain push.
