@@ -28,7 +28,7 @@ function filterPlayers({ view, session }) {
   view.write(elementIn(body, '[data-online-players]'), content)
   view.updateNotice(
     required(search.closest('section'), 'online invitation section'),
-    'data-no-players',
+    'players',
     hasMatches
       ? ''
       : translate(
