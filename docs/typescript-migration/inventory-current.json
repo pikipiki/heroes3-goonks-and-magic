@@ -2034,6 +2034,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hosted-game-location.mjs": {
+    "evidence": "src/browser/hosted-game-location.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hosted-invitation-codes.mjs": {
     "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4509,6 +4514,12 @@
   "src/browser/hosted-deletion.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosted-game-location.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-game-location.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10981,6 +10992,11 @@
   },
   "tests/quality/hosted-castles.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-game-location.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
