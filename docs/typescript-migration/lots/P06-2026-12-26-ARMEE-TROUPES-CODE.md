@@ -1092,3 +1092,7 @@ La fixture de réemploi des preuves utilise des noms explicites après vérifica
 ## Intégration du côté de l’encoche du viewport
 
 P04. Le candidat validé dans la branche `7131c038d` remplace le calcul de l’encoche dans le point d’entrée de la vue mobile. Le geste et les lectures navigateur viennent de l’adaptateur existant. Les dix suites passent 47 tests et les six modules atteignent 318 instructions, 290 branches, 35 fonctions et 247 lignes à 100 %. Le précontrôle ciblé sélectionne maintenant ce module et son test.
+
+## Types de la preuve d’orientation de P04
+
+Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174621125) a signalé que la déclaration inférée du JavaScript émis attend `Window`. La fixture typée passe par l’argument par défaut et restaure le global après chaque mesure. Les quatre cas et la mesure du module émis sont conservés. Rejouer les types et la couverture ciblée avant le précontrôle exact.
