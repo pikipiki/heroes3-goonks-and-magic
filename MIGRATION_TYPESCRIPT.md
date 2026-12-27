@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Safari iPhone GitHub confirme Présentations et Échange. La seconde qualification de Dialogue et Lobby se poursuit et l’intégration de l’en-tête de créature est sauvegardée.
+
 P06. Dialogue et Lobby est en seconde qualification sur 52074911901. La stabilisation indépendante de la capture WebKit est vérifiée et sauvegardée dans la PR 198.
 
 P06. Dialogue et Lobby passe 103 tâches. Une capture WebKit instable bloque la première qualification. La seconde capture est identique à Pages. Les suites sont rejouées avant une reprise au même SHA.
