@@ -9,11 +9,9 @@ import {
   paintPage,
   plannedChange,
 } from './troop-equipment-page.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
+import { mountEquipmentShell } from './troop-equipment-shell.mjs'
 const answerLimit = 5000
 const untouched = { picked: null, removing: false }
-const pageMarkup =
-  '<header><h2 id="troop-equipment-title"></h2></header><div class="progression-scroll"><label class="progression-family"><span data-troop-label></span><select data-troop-select></select></label><section class="troop-current"></section><h3 data-inventory-title></h3><div class="troop-inventory"></div><p id="troop-equipment-status" class="progression-summary" aria-live="polite"></p></div><footer><button class="primary" data-troop-confirm aria-describedby="troop-equipment-status"></button><button data-troop-back></button></footer>'
 const troopAt = (data, slot) => data?.troops?.find((unit) => unit.slot === slot)
 function isAnswered(data, { slot, expected }) {
   const troop = data.troops.find((unit) => unit.slot === slot)
@@ -39,7 +37,7 @@ function createEquipmentPage(root, handlers) {
       const mounted = createPanel()
       panel = mounted
       root.append(mounted)
-      renderMarkup(mounted, pageMarkup)
+      mountEquipmentShell(mounted)
       mounted.addEventListener('change', (event) => {
         const selector = closestTarget(event, '[data-troop-select]')
         if (panel === mounted && selector)

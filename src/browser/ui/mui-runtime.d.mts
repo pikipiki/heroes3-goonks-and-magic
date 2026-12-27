@@ -1,3 +1,4 @@
+export * from './asset-loading-runtime.mjs'
 export * from './troop-presentation-runtime.mjs'
 export * from './hosted-presentation-runtime.mjs'
 

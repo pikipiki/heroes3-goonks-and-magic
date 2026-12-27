@@ -530,3 +530,12 @@ Attendre le parent réellement publié, puis refaire les suites du workflow et l
 Les PR 179, 181 et 182 sont assemblées sur cb1e540d8. Le rendu de confirmation de suppression importe directement son adaptateur, afin de conserver la façade native attestée. 268 tests ciblés passent dans 64 fichiers. Les treize modules mesurés sont à 100 % aux quatre mesures. Le parcours de suppression conserve son acquittement serveur et les tests des actions de troupe restent en vigueur.
 
 La PR 180 reste ouverte avec les changements de sélecteur qui recoupent la PR 166. Préparer les suites avant l’unique qualification du lot après la publication du parent. Aucun changement de cible de publication.
+
+
+## Téléchargements, Filtres et Équipement avant qualification
+
+Les PR 183, 184 et 185 sont assemblées après b5edb0c59. Les adaptateurs importent les services de rendu directement afin de préserver la façade native attestée. Les traductions restent triées et la coque est répertoriée dans le parcours d’équipement des troupes. Les 261 tests ciblés passent et les 5 modules mesurés sont à 100 % aux quatre mesures. Les 96 captures de l’équipement et les seize captures des filtres restent identiques sur les branches ciblées d’origine.
+
+Le banc de transfert conserve ses assertions et son mode Safari par défaut. Son horloge de test rend le débit déterministe. Chromium confirme le téléchargement, l’interruption, la reprise, l’identité des requêtes et des reçus, et donne douze captures identiques sur quatre formats. Le paquet complet passe aussi l’installation, l’ouverture du menu et le deuxième lancement sans transfert dans Chromium, puis le chargement temporaire de Safari. Le banc qui force le stockage persistant dans Safari reste bloqué lors de l’écriture de la référence. Le test et ses seuils sont conservés.
+
+Le prochain contrôle complet doit suivre la publication du parent et la répétition de ses suites exactes.

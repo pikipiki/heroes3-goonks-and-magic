@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 183 à 185 sont assemblées après Château, Suppression et Actions de troupe. Les 261 tests ciblés, le transfert avec reprise dans Chromium et le chargement temporaire de Safari passent.
+
 P06. Château, Suppression et Actions de troupe est préparé sur Dialogue et Lobby. Les 268 tests ciblés et les treize modules à 100 % passent.
 
 P06. Dialogue, Bibliothèque, Lobby et Équipement est préparé sur Présentations et Échange. Les trois attestations natives et la couverture ciblée passent. Le lot attend son parent Pages.

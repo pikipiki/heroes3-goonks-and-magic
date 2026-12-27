@@ -60,7 +60,7 @@
   "src/browser/hosted-requests.mts": 1,
   "src/browser/i18n.mts": 1,
   "src/browser/lazy-assets.mts": 6,
-  "src/browser/loading.mts": 4,
+  "src/browser/loading.mts": 1,
   "src/browser/lobby-map-request.mts": 2,
   "src/browser/map-overview.mts": 3,
   "src/browser/map-settings.mts": 2,

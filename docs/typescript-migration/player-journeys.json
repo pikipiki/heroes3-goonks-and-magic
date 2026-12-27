@@ -2078,6 +2078,7 @@
         "web/exchange-sheet-markup.mjs",
         "web/exchange-slot-markup.mjs",
         "web/exchange-state.mjs",
+        "web/exchange-summary-view.mjs",
         "web/exchange-view.mjs",
         "web/creature-exchange-advisor.mjs",
         "web/creature-exchange-report.mjs",
@@ -2193,6 +2194,7 @@
       "name": "Équiper une troupe",
       "area": "Héros et armées",
       "code": [
+        "web/troop-equipment-shell.mjs",
         "web/troop-equipment.mjs",
         "web/troop-equipment-page.mjs",
         "web/troop-equipment-current.mjs"
