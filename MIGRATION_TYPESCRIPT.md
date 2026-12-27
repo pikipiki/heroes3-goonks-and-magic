@@ -6,9 +6,13 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Sélecteur et Fiche de créature est repris sur le commit de Téléchargements 038527172. Les suites exactes précèdent le prochain contrôle complet.
+P06. Sélecteur et Fiche de créature passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) sur `26b1704a`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P06. Téléchargements, Filtres, Équipement et Recrutement passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) sur `e0ddb022`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Sélecteur et Fiche de créature passe ses [105 tâches de qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641). Safari iPhone vérifie encore Téléchargements et Recrutement sur 038527172. La navigation mobile passe les essais ciblés et poursuit les parcours natifs.
+
+P06. Téléchargements et Recrutement est en ligne sur 038527172. Safari iPhone vérifie cette version. Sélecteur et Fiche de créature est en qualification sur 26b1704aa.
+
+P06. Les 105 tâches de Téléchargements et Recrutement passent. Le commit 038527172 est sur main et attend [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52108288401).
 
 P06. Les PR 192 à 197 sont closes. [Téléchargements et Recrutement est en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) et Créatures est corrigé en préparation.
 
@@ -378,7 +382,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 47 écritures de HTML en texte dans 24 fichiers sur Pages (67ce4e2e9). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 36 écritures de HTML en texte dans 18 fichiers sur Pages (038527172). La chaîne de préparation après la PR 213 conserve huit écritures dans cinq fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |

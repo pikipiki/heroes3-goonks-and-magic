@@ -782,10 +782,30 @@ Les [PR 210](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/210) et [
 
 P09 est sauvegardé à eb33f4ee6 avec les sept règles associées aux refus du quatrième pilote. Les 14 conversions et les 50 résultats restent disponibles. Aucun nouvel envoi P09 n’a été transmis.
 
-## Publication Téléchargements, Filtres, Équipement et Recrutement
+## Téléchargements qualifié et préparations des groupes suivants
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) passe sur `e0ddb02247a6acd14d232ddc6d8a896ce52f2d8f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+La [qualification 52105804920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) passe 105 tâches sur e0ddb02247a6acd14d232ddc6d8a896ce52f2d8f. Le rapport authentifié couvre 928 modules à 100 % et est épinglé sur main à 0385271721c397b5a5c93428a97f25a38212a97b. [Pages 52108288401](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52108288401) est suivi par la commande 18065 dans /private/tmp/goonk-p06-downloads-after-hosted/pages. Le contrôle qualité reste actif. La durée du même contrôle au précédent déploiement est de 20 min 23 s pour la tâche entière. Le relevé du commit 038527172 recense 36 écritures HTML en texte dans 18 fichiers. Après la réussite de Pages, suivre iphone-simulator.yml pour ce SHA et clore les PR 166, 168 et 183 à 186 après la réussite Safari.
 
-## Candidat Créatures après Téléchargements
+Le candidat Créatures 26b1704aab3d08ea7856ff67fb82e2b22da88b78 est assemblé sur 038527172. Les suites exactes, 981 tests et 55 sauts déjà présents, passent. Les 48 captures ciblées sur le nouveau parent sont identiques et sans écart. La preuve se trouve dans /private/tmp/goonk-p06-creature-after-downloads. Confirmer Pages avant de pousser un seul contrôle complet pour ce candidat. Rang et Accordéons est préparé sur 9a31b0307. Les 124 tests couvrent six modules à 100 % et les 32 captures sur le candidat Créatures sont identiques. Réassembler sur Pages après Créatures, puis exécuter les suites exactes.
 
-La correction 2e60e15cd est reprise sur 038527172. Les 48 captures ciblées comparées à Château et Scénario et les 29 tests de la correction passent sur sa préparation. Le candidat assemblé doit refaire les suites exactes, puis la qualification GitHub contre le dernier Pages réussi. La sélection des créatures et les PR 180, 199 et 200 gardent leur périmètre et leurs seuils.
+Les [PR 212](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/212) et [213](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/213) sont ouvertes. Le salon passe 43 tests, huit mesures à 100 %, quatre essais Storybook et 72 captures identiques. Échange et Équipement passe 190 tests, six mesures à 100 %, quatre essais Storybook et 96 captures identiques. La chaîne conserve huit écritures HTML en texte dans cinq fichiers. Le registre indique 377 envois et 4,908282816 USD, sans réservation en cours ni alerte. La branche locale initiale conserve ses 86 entrées.
+
+## Pages confirmé et qualification Créatures lancée
+
+Le [déploiement 52108288401](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52108288401) passe dix tâches sur 0385271721c397b5a5c93428a97f25a38212a97b. [Safari iPhone 52110802986](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110802986) vérifie ce même commit avec la commande 57827. Après réussite, clore les PR 166, 168 et 183 à 186. En cas d’échec, consigner le journal avant une reprise de la preuve Safari.
+
+Le seul contrôle complet est [52110901641](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) de 26b1704aab3d08ea7856ff67fb82e2b22da88b78. La commande 27488 l’attend dans /private/tmp/goonk-p06-creature-after-downloads/qualify. Le script /private/tmp/goonk-p06-publish-creatures-after-downloads.zsh contrôle le parent, le SHA et le rapport de couverture. Après un résultat vert et la preuve Safari du lot précédent, publier ce lot et vérifier Pages et Safari. Rang est préparé à 9a31b0307, avec 124 tests ciblés, six mesures à 100 % et 32 captures identiques. Le reprendre sur Pages après Créatures. La préparation Échange et Équipement 4779f96c3 est sauvegardée dans la PR 213.
+
+P06 sur Pages compte 36 écritures en texte dans 18 fichiers. La branche de préparation compte huit écritures réparties entre Échange, Équipement, la navigation mobile et ses deux adaptateurs de rendu. Le reste de P06 et les phases P04, P05, P07, P08, P09, relais, commentaires et P10 restent ouverts. Le garde-fou disque c148da625 est conservé séparément. Les contrôles temporaires de ce relais ont utilisé un seuil d’espace libre, des dossiers propres à chaque essai et le nettoyage des captures égales. Au dernier audit, le registre compte 377 envois et 4,908282816 USD, sans réservation en cours ni alerte.
+
+## Créatures qualifié et navigation mobile en vérification
+
+La [qualification 52110901641](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) passe les 105 tâches sur 26b1704aab3d08ea7856ff67fb82e2b22da88b78. [Safari iPhone 52110802986](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110802986) tourne sur Téléchargements et Recrutement à 038527172. Dès son résultat, clore les PR 166, 168 et 183 à 186 si l’essai passe, puis publier Créatures avec son rapport épinglé, vérifier Pages et Safari, et reprendre Rang sur le nouveau parent.
+
+La navigation mobile retire une écriture en texte de la chaîne de préparation après la PR 213. Les 413 essais ciblés et les six mesures à 100 % passent avant le déplacement du constructeur de bouton vers la bibliothèque commune. Les 72 captures sont identiques. Le paquet local construit avec l’origine de test passe le parcours natif Chromium, dont l’acquittement du sort par le moteur. WebKit et la vérification finale du code de la bibliothèque sont suivis séparément. La branche est prepare/p06-mobile-navigation-nodes-20261227 dans le checkout indiqué par /private/tmp/goonk-p06-online-room-entry-panels.current.
+
+Le registre reste à 377 envois et 4,908282816 USD, sans réservation en cours. Les 14 anciennes conversions et 50 tests de P09 restent sauvegardés sur eb33f4ee6.
+
+## Publication Sélecteur et Fiche de créature
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) passe sur `26b1704aab3d08ea7856ff67fb82e2b22da88b78`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
