@@ -1,0 +1,60 @@
+import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
+import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.js'
+import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
+import type { HostedSavedSeatLabelProps } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.js'
+import type { TemporaryBootStageContainerProps } from '../../containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.types.js'
+import type { TemporaryBootFailureProps } from '../../components/loading/TemporaryBootFailure/TemporaryBootFailure.types.js'
+import type { PurchaseRecruitCalendarProps } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.types.js'
+import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types.js'
+import type { RecruitVariantChoice } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption.types.js'
+import type { RecruitStockSummaryProps } from '../../components/creature/RecruitStockSummary/RecruitStockSummary.types.js'
+
+export declare function showHostedMapRow(
+  host: Element,
+  props: HostedMapRowCaptionProps,
+): void
+
+export declare function showScenarioPickerEmptyNotice(
+  host: Element,
+  props: ScenarioPickerEmptyNoticeProps,
+): void
+
+export declare function showHostedMapLoadingNotice(
+  host: Element,
+  props: HostedMapLoadingNoticeProps,
+): void
+
+export declare function showHostedSavedSeatLabel(
+  host: Element,
+  props: HostedSavedSeatLabelProps,
+): void
+
+export declare function showTemporaryBootStage(
+  host: Element,
+  props: TemporaryBootStageContainerProps,
+): void
+
+export declare function showTemporaryBootFailure(
+  host: Element,
+  props: TemporaryBootFailureProps,
+): void
+
+export declare function showRecruitEconomy(
+  host: Element,
+  props: RecruitStockSummaryProps,
+): void
+
+export declare function showPurchaseResources(
+  host: Element,
+  resources: readonly PurchaseResourceItemProps[],
+): void
+
+export declare function showPurchaseRecruitCalendar(
+  host: Element,
+  props: PurchaseRecruitCalendarProps,
+): void
+
+export declare function showRecruitVariants(
+  host: Element,
+  choices: readonly RecruitVariantChoice[],
+): void

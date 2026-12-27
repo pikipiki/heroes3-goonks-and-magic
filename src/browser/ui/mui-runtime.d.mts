@@ -1,4 +1,5 @@
 export { readMessage } from '../../i18n/messages'
+export * from './mui-presentation-mounts.mjs'
 
 import type { AdventureLoadingMessageProps } from '../../components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.js'
 import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types.js'

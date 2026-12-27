@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Bâtiments 160 à 162 est préparé sur le candidat Armée 689f839f9. Les 95 tests ciblés passent et le point d'entrée est à 100 % aux quatre mesures. La qualification doit reprendre la version Pages effectivement en ligne.
+P06. Les PR 166 à 168 sont préparées sur la projection Bâtiments 7512e6ccc. Les 91 tests ciblés passent sur cinq modules à 100 %. La projection contient 58 écritures HTML héritées. La version Pages en ligne en contient 69.
 
 P06. Commandant, Équipement et Chargement est publié sur 7e829b4ba. Pages vérifie les cinq fichiers publics et Safari iPhone local passe en portrait et paysage. Les PR 163 à 165 sont closes. La prochaine qualification porte sur Armée 137, 138, 139 et 141.
 

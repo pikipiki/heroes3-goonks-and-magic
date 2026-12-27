@@ -282,7 +282,8 @@ it('renders available resource strips and recruit calendar cues idempotently', (
 
   resources.innerHTML =
     '<span data-resource="gold" aria-label="Gold 500"><img src="g.png"><span class="resource-quantity">500</span></span>' +
-    '<span data-resource="wood" aria-label="Wood 0"><img src="w.png" hidden></span>'
+    '<span data-resource="wood" aria-label="Wood 0"><img src="w.png" hidden></span>' +
+    '<span data-resource="ore"><span class="resource-quantity">25</span></span>'
 
   const host = document.createElement('div')
 
@@ -292,6 +293,9 @@ it('renders available resource strips and recruit calendar cues idempotently', (
   const view = renderRecruitCalendar(host, null, 3)
 
   expect(renderRecruitCalendar(host, view, 3)).toBe(view)
+  const ore = within(host).getByRole('listitem', { name: '' })
+
+  expect(within(ore).getByText('25')).toBeTruthy()
 
   const cue = within(view).getByText(/3\s?(d|j)/)
 

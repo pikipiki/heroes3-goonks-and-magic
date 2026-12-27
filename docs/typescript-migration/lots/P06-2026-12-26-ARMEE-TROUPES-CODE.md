@@ -399,6 +399,8 @@ Le [workflow Pages 52027424355](https://github.com/pikipiki/heroes3-goonks-and-m
 
 Les brouillons [169](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/169) et [170](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/170) conservent le filtre et les démontages. Le second sous-lot Armée est préparé sur 689f839f9, parent exact 7e829b4ba. Lancer son unique contrôle complet. Les quatre demandes DeepSeek de présentations restantes du dialogue sont scellées et peuvent partir pendant ce contrôle. Bâtiments conserve ses préparations et les preuves locales, dont le témoin Hypnose intermittent.
 
-## Bâtiments préparé après le candidat Armée
+## Présentations, démarrage et recrutement préparés après Bâtiments
 
-La projection Bâtiments 160 à 162 est reprise sur 689f839f9, candidat du second sous-lot Armée. Le contrôle de portée passe après déclaration du test de montage Bâtiments. Les 95 tests ciblés de montages et bâtiments passent et couvrent src/main.tsx à 100 % aux quatre mesures. Les 224 comparaisons locales et le témoin natif déjà exécutés concernent les projections antérieures. Le prochain contrôle complet doit les rejouer sur le parent Pages alors confirmé, en particulier Hypnose et le scénario classique.
+Les PR 166, 167 et 168 sont assemblées à partir de la préparation Bâtiments 7512e6ccc. Les montages hébergés et temporaires sont extraits de la façade. Le montage des ressources du rail conserve sa libération sur le rail Armée. Les deux tests de chargement et de réinitialisation de la PR 169 sont repris dans cette projection, où le filtre utilisait déjà le composant de la PR 166. La PR redondante 169 est close et sa branche reste sauvegardée. La projection compte 58 écritures HTML repérées dans 30 fichiers.
+
+Les 91 tests ciblés passent et cinq modules du périmètre de montage sont à 100 % aux quatre mesures. Les quatre configurations TypeScript, la portée, le lint et la comparaison des modules générés passent. Le lot complet reste à qualifier après la confirmation du déploiement Bâtiments. Les comparaisons locales déjà consignées par brouillon restent disponibles.
