@@ -293,6 +293,7 @@ it('renders available resource strips and recruit calendar cues idempotently', (
   const view = renderRecruitCalendar(host, null, 3)
 
   expect(renderRecruitCalendar(host, view, 3)).toBe(view)
+
   const ore = within(host).getByRole('listitem', { name: '' })
 
   expect(within(ore).getByText('25')).toBeTruthy()

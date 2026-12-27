@@ -433,6 +433,14 @@ La [vague Dialogue 52033912760](https://github.com/pikipiki/heroes-goonk-budget-
 
 Le brouillon [172](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/172) (5b868e4ae) complète les PR 170 et 171. Deux composants DeepSeek et leurs stories sont raccordés. Les 49 essais ciblés et les huit essais Storybook passent, cinq modules sont à 100 % aux quatre mesures. Le lint complet a mis en évidence des références à réduire et des règles d’écriture dans cette pile. Les corriger avant tout contrôle complet du groupe Échange. Le scénario historique du rappel flottant est resté inchangé, conformément au retrait consigné dans P01-09.
 
-## Présentations sur la projection Bâtiments actualisée
+## Armée qualifiée et prochains brouillons
 
-Les PR 166 à 168 sont reportées sur la projection Bâtiments 828e36cce. Le seul changement applicatif du parent par rapport à 7512e6ccc est la parité des boutons du dock Armée. Le patch des trois écrans reste celui de 7111e6dc2, avec 91 tests ciblés, cinq modules à 100 % et les types contrôlés sur cette projection. Les tests de réinitialisation et de chargement transférés de 169 restent dans le lot. Attendre la publication de Bâtiments puis qualifier le groupe sur son parent Pages exact.
+Le [contrôle Armée 52033878985](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52033878985) passe 104 tâches. Le rapport signé atteste 874 modules à 100 %. Le commit 1a2e0b1f87d075c03e59cce04b74e5896746046e est poussé sur main et [Pages 52036364400](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52036364400) tourne avec la commande 84942. Attendre la confirmation des cinq fichiers servis avant l’essai Safari. La projection de cette révision contient 68 écritures dans 35 fichiers.
+
+Bâtiments est préparé sur 828e36cce, parent applicatif exact du futur lot. Les 77 tests ciblés, le lint et la couverture de l’entrée à 100 % passent. Présentations est préparé sur 49e4a946c. La projection Échange et contrôles 1c5edf4cc, PR 170 à 172, a ses 181 tests, 11 modules à 100 % et le lint complet. Le brouillon [173](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/173) est sauvegardé sur 31491a718. Ses 29 tests, huit stories et huit captures sans écart passent. Le contrôle Axe de la ligne du commandant a requis le contexte dl dans Storybook. La règle 15 est enregistrée et le pilote ajoute l’essai navigateur des stories.
+
+La [vague Bibliothèque et avis 52036552843](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52036552843) a réglé les quatre demandes lancées pendant Pages, sans avertissement à 80 %. La validation locale est suivie par 33342. Ajouter une règle au modèle si l’un des résultats échoue.
+
+## Lint complet de Présentations
+
+La projection des PR 166 à 168 passe le lint et les signaux du navigateur après réduction des références du code retiré. Les quatre projets TypeScript et les sorties générées passent. La révision ne change que des lignes vides dans l’entrée React et un essai du contexte d’achat, ainsi que les valeurs vérifiées des références. Les 91 tests ciblés de la projection restent applicables. L’assemblage Échange réalisé sur la projection précédente est conservé dans la sauvegarde locale identifiée par /private/tmp/goonk-p06-exchange-after-presentations-stash et sera reporté sur cette révision.
