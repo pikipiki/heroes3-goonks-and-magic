@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "850975d8561347919b843972ff2f4d883705da5f",
+  "sourceCommit": "8d0ede7685eccb52fefcacd3a0a406b452f2f97a",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4111,
-    "comments": 1005,
-    "commentLines": 1209,
-    "fullCommentOnlyLines": 1189,
+    "files": 4113,
+    "comments": 1000,
+    "commentLines": 1204,
+    "fullCommentOnlyLines": 1184,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1189
+    "narrativeCandidateLines": 1184
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1616,
+      "files": 1618,
       "comments": 34,
       "fullCommentOnlyLines": 32,
       "narrativeCandidateLines": 32
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 18,
-      "comments": 63,
-      "fullCommentOnlyLines": 62,
-      "narrativeCandidateLines": 62
+      "comments": 58,
+      "fullCommentOnlyLines": 57,
+      "narrativeCandidateLines": 57
     },
     "work/browser-tests": {
       "files": 859,
@@ -1237,11 +1237,6 @@
       "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1
     },
     "web/mobile-viewport.mjs": {
-      "f8e2b82bf1a8f874955cf38515d81a8cf562c95d3e4b89d6d05761135b34f632": 1,
-      "e2ea54cbe48d5b8b80a1bf475a252a110a70988761d5459b300fb33ca0a1fb01": 1,
-      "0734dd96afe68cf2f7d94184b6d5b535503c9cc618792791b876810986c8748d": 1,
-      "d09707f37c9670eff61e044374823b3f6b92ebe38b057302ce3cc89f73321437": 1,
-      "0d996e5ccb6448e203edc8bf6a0b890466618761828ec0506c9737e5fbb0eb32": 1,
       "37aa70f348cb7554c7e45c392171f9deeadd87f98e3dc361889f8e55ca9ac436": 1,
       "601d823bac9b0120dbd362296186a6dfdf8ec48c3f0f3f718639f5860998c52d": 1,
       "8308bbf4dcabb8152b4f148081ff38545b1af5c2dd057f3412ee82b04757f64e": 1,
