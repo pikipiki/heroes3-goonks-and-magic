@@ -466,3 +466,7 @@ Les PR 176 à 178 sont reportées sur Dialogue 2682e8958. Avec 173 à 175, le gr
 ## Couverture Bâtiments conservée après le dialogue et les lobbies
 
 La projection 222c5c12c reçoit le même test et la même entrée de couverture Bâtiments que 1d8bd8350. Le delta de couverture a été vérifié avec 58 tests et les quatre seuils à 100 % sur la projection précédente. Les 894 tests et les preuves des PR 173 à 178 restent consignés. Aucune source applicative ne change. Après la publication de 166 à 168 et 170 à 172, reprendre ce groupe sur le parent Pages effectif en vérifiant son équivalence avec 1d8bd8350.
+
+## Choix de château sur la projection des lobbies
+
+La PR 179 est reportée sur b043eb749 par son delta propre. Les 13 essais ciblés et les quatre modules à 100 % passent. Le travail de la PR 180 recoupe les mêmes composants et le même contrôleur que la PR 166. Conserver cette dernière implémentation et sa preuve, puis clore le doublon une fois la PR 166 effectivement publiée. Le groupe de château, suppression et gestion des troupes prépare désormais le troisième lot en aval. La projection après le seul château passe de 39 à 37 écritures.

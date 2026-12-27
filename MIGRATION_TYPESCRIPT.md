@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le choix de château est reporté sur la projection des lobbies. Le sélecteur de cartes y est déjà couvert par la PR 166.
+
 P06. Dialogue, bibliothèque, lobby et équipement conservent aussi la preuve de couverture des illustrations Bâtiments. La projection suit le groupe Présentations et Échange.
 
 P06. Dialogue, Bibliothèque, lobby et équipement 173 à 178 sont assemblés. Les 894 essais couvrent 21 modules à 100 % et les six vérifications de l’entrée après extraction des déclarations passent.

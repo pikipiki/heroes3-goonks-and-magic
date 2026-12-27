@@ -343,8 +343,5 @@ export {
   showCommanderSummaryName,
 } from './pages/CommanderSummary/mountCommanderSummary'
 
-export * from './pages/HostedLibrary/mountHostedLibrary'
-
-export { showOnlineLobbyNotice } from './pages/OnlineLobbyPresentation/mountOnlineLobbyNotice'
-
+export * from './pages/hosted-presentation.mjs'
 export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
