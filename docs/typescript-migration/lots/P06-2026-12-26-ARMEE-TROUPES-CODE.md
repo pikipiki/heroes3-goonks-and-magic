@@ -1066,3 +1066,7 @@ La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and
 ## Publication Dernières écritures HTML de P06
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe sur `cb5150a927a1c1466f7830d6d4eeb3e0462f5ddc`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Préparation P07 du démarrage hébergé sur Pages P06
+
+Les PR 118 et 131 et les deux modules DeepSeek relus sont recomposés sur `a24e59a99`. Les traductions de démarrage, le script généré et les contrôles du paquet restent ensemble. La comparaison accepte le cas TypeScript et conserve les projections des autres cas. Les références du JavaScript historique et des commentaires diminuent. Le rapprochement du périmètre et les types passent. La construction MUI et les 26 tests ciblés passent. Le démarrage, la destination et l'état de reprise sont à 100 % aux quatre mesures. Vérifier la parité et les parcours du paquet sur GitHub après P04 et P05. Safari et le comparatif de P06 poursuivent leur exécution.

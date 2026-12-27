@@ -10,7 +10,20 @@ run="$(jq -er .databaseId "$proof/publication.json")"
 revision="$(jq -er .headSha "$proof/publication.json")"
 gh run download -R "$GITHUB_REPOSITORY" "$run" --name pages-public-checksums --dir "$entry"
 git fetch --no-tags --depth=1 origin "$revision"
-git diff --exit-code "$revision" HEAD -- web/hosting-index.html web/hosting-bootstrap.mjs web/boot-screen.css
+git diff --exit-code "$revision" HEAD -- web/hosting-index.html web/boot-screen.css
+boot_path() {
+  if git cat-file -e "$1:web/hosting-bootstrap.mjs" 2>/dev/null; then
+    printf '%s\n' web/hosting-bootstrap.mjs
+  else
+    git cat-file -e "$1:generated/web/hosting-bootstrap.mjs"
+    printf '%s\n' generated/web/hosting-bootstrap.mjs
+  fi
+}
+published_boot="$(boot_path "$revision")"
+candidate_boot="$(boot_path HEAD)"
+git show "$revision:$published_boot" > "$proof/published-bootstrap.mjs"
+git show "HEAD:$candidate_boot" > "$proof/candidate-bootstrap.mjs"
+cmp "$proof/published-bootstrap.mjs" "$proof/candidate-bootstrap.mjs"
 for file in index.html hosting-bootstrap.mjs dosvcmi.png; do
   curl --proto '=https' --fail --silent --show-error --max-time 30 --output "$entry/$file" "$base/$file?revision=$revision"
 done
@@ -18,7 +31,7 @@ record_source() {
   printf '%s  %s\n' "$(git show "$revision:$1" | sha256sum | cut -d ' ' -f 1)" "$2"
 }
 {
-  record_source web/hosting-bootstrap.mjs hosting-bootstrap.mjs
+  record_source "$published_boot" hosting-bootstrap.mjs
   record_source work/vcmi-wasm/lib/html5/dosvcmi.png dosvcmi.png
 } > "$entry/published-sources.txt"
 (

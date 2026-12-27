@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "850975d8561347919b843972ff2f4d883705da5f",
+  "sourceCommit": "a24e59a995390c07c5cd57e9526dd920a1dd4183",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4111,
-    "comments": 1005,
-    "commentLines": 1209,
-    "fullCommentOnlyLines": 1189,
+    "files": 4118,
+    "comments": 1004,
+    "commentLines": 1208,
+    "fullCommentOnlyLines": 1188,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1189
+    "narrativeCandidateLines": 1188
   },
   "areas": {
     "docs": {
-      "files": 217,
+      "files": 218,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1616,
+      "files": 1621,
       "comments": 34,
       "fullCommentOnlyLines": 32,
       "narrativeCandidateLines": 32
     },
     "tests": {
-      "files": 1059,
+      "files": 1061,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 18,
-      "comments": 63,
-      "fullCommentOnlyLines": 62,
-      "narrativeCandidateLines": 62
+      "files": 17,
+      "comments": 62,
+      "fullCommentOnlyLines": 61,
+      "narrativeCandidateLines": 61
     },
     "work/browser-tests": {
       "files": 859,
@@ -1232,9 +1232,6 @@
     },
     "web/goonk-hero-portraits-data.mjs": {
       "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
-    },
-    "web/hosting-bootstrap.mjs": {
-      "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1
     },
     "web/mobile-viewport.mjs": {
       "f8e2b82bf1a8f874955cf38515d81a8cf562c95d3e4b89d6d05761135b34f632": 1,

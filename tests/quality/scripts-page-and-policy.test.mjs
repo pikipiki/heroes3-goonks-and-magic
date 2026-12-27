@@ -1,8 +1,11 @@
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
-import { afterEach, expect, it } from 'vitest'
-import { inlineBootScreen } from '../../scripts/boot-screen.mjs'
+import { afterEach, expect, it, vi } from 'vitest'
+import {
+  inlineBootScreen,
+  inlineHostingBootScreen,
+} from '../../scripts/boot-screen.mjs'
 import { copyPublicTree } from '../../scripts/copy-public-tree.mjs'
 import { renderPage } from '../../scripts/page.mjs'
 import {
@@ -223,6 +226,22 @@ it('keeps production and non-Netlify builds limited to their configured paths', 
       GOONK_TEST_ORIGIN: 'http://127.0.0.1:8000/local',
     }),
   ).toContain('http://127.0.0.1:8000/web/')
+})
+
+it.each([
+  ['false', /Invalid hosting message catalogue/],
+  ['null', /Invalid hosting message catalogue/],
+  ['{}', /Missing hosting message hosting.startup.installExpired/],
+])('rejects unusable hosting catalogue %s', (catalogue, diagnostic) => {
+  const readCatalogue = vi
+    .spyOn(nodeFs, 'readFileSync')
+    .mockReturnValue(catalogue)
+
+  try {
+    expect(() => inlineHostingBootScreen('<head></head>')).toThrow(diagnostic)
+  } finally {
+    readCatalogue.mockRestore()
+  }
 })
 
 it('inlines boot screen, computes CSP script policies and versions runtime imports', () => {

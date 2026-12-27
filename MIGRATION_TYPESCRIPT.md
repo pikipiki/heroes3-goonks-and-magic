@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. Le démarrage hébergé est recomposé sur la dernière publication P06. Les types, 26 tests ciblés et les trois modules à 100 % passent. La branche séparée attend la qualification après P04 et P05.
+
 P06. Dernières écritures HTML de P06 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) sur `cb5150a9`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. La [variante finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe 101 tâches en 22 min 33 s sur `cb5150a92`. Deux mesures sont reprises du précontrôle. Le lot est prêt à publier après [Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402).
