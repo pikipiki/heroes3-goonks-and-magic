@@ -3019,6 +3019,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/adaptive-select-geometry.mjs": {
+    "evidence": "src/browser/ui/adaptive-select-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/battle-controls.mjs": {
     "evidence": "src/browser/ui/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3106,6 +3111,11 @@
   },
   "generated/web/ui/native-dialog.mjs": {
     "evidence": "src/browser/ui/native-dialog.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/native-option-label.mjs": {
+    "evidence": "src/browser/ui/native-option-label.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5739,6 +5749,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/ui/adaptive-select-geometry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/adaptive-select-geometry.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/ui/battle-controls.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
@@ -5844,6 +5860,12 @@
   "src/browser/ui/native-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-dialog-and-purchase.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/native-option-label.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/native-option-label.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7481,6 +7503,22 @@
   "src/components/mithril/MithrilPrices/MithrilPrices.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MithrilPage/MithrilPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/navigation/VerticalTabs/VerticalTabs.stories.tsx": {
+    "evidence": "Storybook, découverte des stories de composants",
+    "owner": "frontend",
+    "role": "design_prototype"
+  },
+  "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project react, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/navigation/VerticalTabs/VerticalTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10199,6 +10237,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/adaptive-select-geometry.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/advanced-classes-details.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12149,6 +12192,11 @@
   "tests/quality/native-material-fixtures.mts": {
     "evidence": "Fixtures MUI et parcours navigateur après retrait du montage HTML applicatif.",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/native-option-label.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/nested-function-rules.mts": {

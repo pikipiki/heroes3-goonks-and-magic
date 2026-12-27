@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Le précontrôle sélectionne les sélecteurs et les onglets sur la révision P04 `8ebedb8c5` poussée pour Pages. Les cinq modules sont à 100 % dans les 45 tests ciblés.
+
 P04. Géométrie mobile de P04 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) sur `bb0a3b50`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P06. Le [parcours Safari corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réussit sur `a24e59a99`. Les fichiers Pages correspondent avant et après le test. Le rapport montre les bâtiments, le deuxième jour et les menus en portrait et paysage. P04 qualifié peut être publié.

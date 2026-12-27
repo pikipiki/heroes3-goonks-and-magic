@@ -1138,3 +1138,7 @@ DeepSeek utilise désormais le circuit A pour le premier lot de dix modules simp
 ## Publication Géométrie mobile de P04
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) passe sur `bb0a3b507abde52344d32406ab2d079991b1cf2b`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Précontrôle P05 sur la publication P04
+
+Le candidat préparé `93a36d24f` est recomposé sur `8ebedb8c5` pendant sa publication Pages. Les 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures. Le précontrôle ajoute les stories des onglets, les interactions des sélecteurs, les comparaisons des trois écrans touchés, le lancement moteur, les quatre fragments de couverture complète et leur rapprochement. Lancer la qualification seulement après le précontrôle et Pages P04.
