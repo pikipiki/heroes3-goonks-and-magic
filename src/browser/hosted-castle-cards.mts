@@ -1,6 +1,10 @@
-import { factionArt } from './faction-art.mjs'
+import { factionArtPaths } from './faction-art.mjs'
 import { required } from './required-value.mjs'
 import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import {
+  showHostedCastleCard,
+  showHostedCastleChoice,
+} from './ui/mui-runtime.mjs'
 
 export interface Faction {
   readonly id?: number
@@ -180,12 +184,9 @@ export function createChoice(
   button.dataset.nativeClick = ''
   const selected = value === choice
   button.setAttribute('aria-pressed', String(selected))
-  renderMarkup(
-    button,
-    `${factionArt(faction)}<span class="lobby-choice-name"></span><span class="lobby-choice-check" aria-hidden="true"></span>`,
-  )
-  elementIn(button, '.lobby-choice-name').textContent = faction.name
-  if (selected) elementIn(button, '.lobby-choice-check').textContent = '✓'
+  const selectedMark = selected ? '✓' : null
+  const artwork = factionArtPaths(faction)
+  showHostedCastleChoice(button, artwork, { name: faction.name, selectedMark })
 
   return button
 }
@@ -203,18 +204,16 @@ export function renderCard(record: CastleRecord, texts: CastleTexts) {
   const { text, random } = texts
   const selected = selectedFaction(record, texts)
   const faction = selected.id === -1 ? random : selected
-  renderMarkup(
-    record.card,
-    `${factionArt(faction)}<span><small></small><strong></strong><em></em></span>`,
-  )
-  elementIn(record.card, 'small').textContent = text(
-    'Starting faction',
-    'Faction de départ',
-  )
-  elementIn(record.card, 'strong').textContent = faction.name
-  elementIn(record.card, 'em').textContent = record.choices.length
+  const caption = text('Starting faction', 'Faction de départ')
+  const actionLabel = record.choices.length
     ? text('Choose castle ›', 'Choisir le château ›')
     : text('🔒 Fixed by the map', '🔒 Imposée par la carte')
+  const artwork = factionArtPaths(faction)
+  showHostedCastleCard(record.card, artwork, {
+    caption,
+    factionName: faction.name,
+    actionLabel,
+  })
 
   return faction
 }

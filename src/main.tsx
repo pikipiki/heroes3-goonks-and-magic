@@ -307,3 +307,8 @@ export {
 export { showOnlineLobbyNotice } from './pages/OnlineLobbyPresentation/mountOnlineLobbyNotice'
 
 export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
+
+export {
+  showHostedCastleCard,
+  showHostedCastleChoice,
+} from './pages/HostedCastlePresentation/mountHostedCastle'
