@@ -4,6 +4,7 @@
   "generated/web/hosted-game-location.mjs",
   "generated/web/hosting-retry-state.mjs",
   "generated/web/native-area.mjs",
+  "generated/web/offline-shell-cache-key.mjs",
   "generated/web/resource-prices.mjs",
   "src/components/battle/LossRow/LossRow.tsx",
   "src/components/battle/ResultSide/ResultSide.tsx",

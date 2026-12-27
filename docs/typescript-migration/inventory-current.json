@@ -2299,6 +2299,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/offline-shell-cache-key.mjs": {
+    "evidence": "src/browser/offline-shell-cache-key.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/online-lobby-panel.mjs": {
     "evidence": "src/browser/online-lobby-panel.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4706,6 +4711,12 @@
   "src/browser/offline-release.mts": {
     "control": "emitted",
     "evidence": "tests/quality/offline-release-refresh.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/offline-shell-cache-key.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-shell-cache-key.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

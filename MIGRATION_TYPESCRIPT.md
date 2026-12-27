@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Préparer la clé du cache hors ligne. DeepSeek a passé les contrôles isolés au premier essai. La couverture ciblée passe aux quatre seuils. Intégrer après les lots prioritaires.
+
 P07. La composition de l’entrée hébergée relie les deux modules validés pour la destination et le compteur de nouvelle tentative. Les neuf tests ciblés passent. Le parcours hébergé et la qualification restent à vérifier après P05.
 
 | État | Sujet | Preuve ou prochaine action |

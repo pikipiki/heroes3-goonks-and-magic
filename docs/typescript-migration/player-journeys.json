@@ -34,6 +34,7 @@
       "name": "Installer le jeu et ouvrir le menu",
       "area": "Démarrage et stockage",
       "code": [
+        "web/offline-shell-cache-key.mjs",
         "web/install.mjs",
         "web/asset-cache.mjs",
         "web/asset-progress.mjs",
