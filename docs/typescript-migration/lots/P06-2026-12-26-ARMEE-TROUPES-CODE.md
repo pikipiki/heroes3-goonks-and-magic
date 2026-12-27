@@ -839,3 +839,5 @@ P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mo
 Le contrat de disposition vérifie toujours la place du panneau de combat après la scène native. La preuve lit maintenant le constructeur de la structure. Les captures ciblent l’accueil, la carte et les quatre états d’inspection. Le précontrôle couvre aussi le parcours moteur de ciblage et le cycle de vie de l’ossature. Les preuves exactes Linux et Safari restent à obtenir.
 
 La relance isolée passe les 25 contrats du précontrôle. Le registre de parcours rattache la nouvelle ossature au parcours mobile déjà vérifié dans les deux orientations.
+
+La couverture du précontrôle inclut aussi les deux entrées communes modifiées du jeu. Les 527 essais passent et les six modules atteignent 100 % aux quatre mesures. Les 329 essais du cycle de vie, l’accessibilité de l’ossature et l’adoption des dialogues passent dans Chromium et WebKit.
