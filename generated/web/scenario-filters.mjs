@@ -8,11 +8,11 @@ import {
   showCount,
 } from './scenario-filter-fields.mjs'
 import { searchKey } from './search-key.mjs'
+import { createUIElement, detachUIPanel } from './ui/material-components.mjs'
 import {
-  createUIElement,
-  detachUIPanel,
-  renderMarkup,
-} from './ui/material-components.mjs'
+  disposeMaterialRoot,
+  showScenarioPickerEmptyNotice,
+} from './ui/mui-runtime.mjs'
 const elementIn = (parent, selector) =>
   required(parent.querySelector(selector), `scenario ${selector}`)
 function mountNativeRows(list) {
@@ -38,6 +38,7 @@ function createEmptyStatus(list) {
   let status
   return {
     remove() {
+      disposeMaterialRoot(status ?? null, false)
       status?.remove()
       status = undefined
     },
@@ -46,8 +47,9 @@ function createEmptyStatus(list) {
         status = document.createElement('div')
         list.after(status)
       }
-      if (status.textContent !== text)
-        renderMarkup(status, `<p class="lobby-picker-empty">${text}</p>`)
+      if (status.textContent !== text) {
+        showScenarioPickerEmptyNotice(status, { message: text })
+      }
     },
   }
 }

@@ -1,3 +1,5 @@
+import { getLanguage } from './locale-state.mjs'
+import { readMessage, showRecruitEconomy } from './ui/mui-runtime.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
 import {
   creaturePrices,
@@ -7,6 +9,7 @@ import {
 import { required } from './required-value.mjs'
 import { creatureStatsMarkup } from './ui/material-components.mjs'
 const shownTitles = new WeakMap()
+const shownCounts = new WeakMap()
 const partOf = (panel, selector) =>
   required(panel.querySelector(selector), selector)
 function refreshPicture(canvas, unit) {
@@ -41,6 +44,15 @@ function refreshChoices(panel, { previewUnits }, unit) {
       button.setAttribute('aria-pressed', pressed)
   }
 }
+function refreshStock(panel, availableCount) {
+  const economy = partOf(panel, '.recruit-economy')
+  if (shownCounts.get(economy) === availableCount) {
+    return
+  }
+  const stockLabel = readMessage('recruitment.availableStock', getLanguage())
+  showRecruitEconomy(economy, { stockLabel, availableCount })
+  shownCounts.set(economy, availableCount)
+}
 export function refreshPurchase(panel, canvas, state, unit) {
   refreshPicture(canvas, unit)
   refreshTitle(panel, unit)
@@ -49,9 +61,7 @@ export function refreshPurchase(panel, canvas, state, unit) {
     creatureStatsMarkup(unit || {}),
   )
   refreshDescription(panel, unit)
-  const stock = partOf(panel, '.recruit-stock strong')
-  const count = String(unit?.count ?? 0)
-  if (stock.textContent !== count) stock.textContent = count
+  refreshStock(panel, unit?.count ?? 0)
   refreshChoices(panel, state, unit)
 }
 export function refreshPrice(panel, state, unit) {

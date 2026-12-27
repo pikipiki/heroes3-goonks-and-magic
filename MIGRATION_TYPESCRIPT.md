@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les six PR Présentations et Échange sont reportées sur le candidat Bâtiments avec la référence partagée. Leur précontrôle suites attend le parent Pages.
+
 P06. Les suites locales exactes sont vertes sur Bâtiments et la référence partagée. Les 1 036 tests ont livré 981 réussites, 55 cas déjà ignorés et aucun échec.
 
 P06. Référence Pages construite une seule fois par workflow et partagée avec les comparateurs. Le contrôle 52042122940 a été arrêté après 102 tâches vertes et une référence figée. Reprendre le groupe Bâtiments sur ce correctif après le contrôle suites local.

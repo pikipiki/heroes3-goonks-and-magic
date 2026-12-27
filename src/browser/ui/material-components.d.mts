@@ -78,6 +78,10 @@ export declare function renderMarkup(
   markup: string,
   options?: { readonly stable?: boolean },
 ): void
+export declare function clearRenderedNodes(
+  target: Element,
+  options?: { readonly stable?: boolean },
+): void
 export declare function restoreMovedActions(root: Element): void
 export declare function detachUIPanel(panel: ChildNode, owner: Node): void
 export declare function createMaterialSelects(root: Element): MaterialSelects

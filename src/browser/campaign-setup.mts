@@ -3,7 +3,10 @@ import { createActions } from './campaign-setup-actions.mjs'
 import { readCampaignSetup } from './engine/state-check.mjs'
 import { createStateStore } from './engine/state-store.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup, useScreenComponents } from './ui/material-components.mjs'
+import {
+  clearRenderedNodes,
+  useScreenComponents,
+} from './ui/material-components.mjs'
 import { disposeMaterialRoot, showCampaignSetup } from './ui/mui-runtime.mjs'
 import type { CampaignSource } from './campaign-pictures.types.mjs'
 import type {
@@ -98,7 +101,7 @@ export function createCampaignSetup({
     const navigation = root.querySelector(':scope>.mobile-nav')
 
     if (panel.isConnected && navigation?.childElementCount) {
-      renderMarkup(navigation, '', { stable: true })
+      clearRenderedNodes(navigation, { stable: true })
     }
   }
 
