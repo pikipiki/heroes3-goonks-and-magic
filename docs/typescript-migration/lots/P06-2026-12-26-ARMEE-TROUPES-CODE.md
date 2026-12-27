@@ -470,3 +470,5 @@ La projection 222c5c12c reçoit le même test et la même entrée de couverture 
 ## Choix de château sur la projection des lobbies
 
 La PR 179 est reportée sur b043eb749 par son delta propre. Les 13 essais ciblés et les quatre modules à 100 % passent. Le travail de la PR 180 recoupe les mêmes composants et le même contrôleur que la PR 166. Conserver cette dernière implémentation et sa preuve, puis clore le doublon une fois la PR 166 effectivement publiée. Le groupe de château, suppression et gestion des troupes prépare désormais le troisième lot en aval. La projection après le seul château passe de 39 à 37 écritures.
+
+Le delta du dialogue de suppression, PR 181, est reporté après le choix de château. Les 81 essais ciblés et les cinq modules à 100 % passent sur cette projection. Les commandes restent dans le rendu natif du dialogue. Le groupe attend le report de la gestion des troupes et le dernier déploiement Pages effectif avant qualification.

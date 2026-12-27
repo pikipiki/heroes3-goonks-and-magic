@@ -342,7 +342,6 @@
   "src/browser/hosted-claim.mts goonk/typesInOwnFile": 1,
   "src/browser/hosted-connection.mts goonk/typesInOwnFile": 4,
   "src/browser/hosted-connection.mts goonk/plainReturnedObjects": 1,
-  "src/browser/hosted-delete-dialog.mts goonk/plainReturnedObjects": 1,
   "src/browser/hosted-join-access.mts goonk/typesInOwnFile": 1,
   "src/browser/hosted-join-trial.mts goonk/typesInOwnFile": 2,
   "src/browser/hosted-join-trial.mts goonk/plainReturnedObjects": 3,
