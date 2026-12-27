@@ -61,3 +61,30 @@ La branche reste séparée de la migration du jeu. P06 reste prioritaire pour la
 Le troisième pilote valide dom-visibility et mobile-desktop-boundary. Ils conservent les mêmes onze tests après la conversion. La preuve compare le code dans une mise en forme commune après effacement des types, avec le même statut et le même nom pour chaque test. Les treize conversions groupées ici conservent quarante tests. Les vérifications TypeScript strictes, de portée, et de règles d’écriture passent.
 
 Au premier passage et après les premières corrections, les vingt entrées ont leur résultat dans /private/tmp/goonk-legacy-third-trial-20. Les reçus totalisent 0,186321624 USD à ce stade. Deux fichiers sont acceptés. Les autres exposent des types non résolus, des dépendances typées trop largement, des règles de lint historiques, des signatures d'API qui n'acceptent pas le paramètre de type proposé ou des réponses tronquées. Les fichiers qui nécessitent un changement de code restent dans leur version d'origine. Le passage aux lots de 50 attend le seuil de quinze réussites.
+
+## Résultat du troisième pilote
+
+Deux fichiers sur vingt passent et leurs onze tests sont inchangés. Le troisième pilote comptabilise 0,186321624 USD avec reçus, soit 0,093160812 USD par réussite. Les trois pilotes totalisent 0,728232708 USD avec reçus et treize conversions, soit environ 0,05602 USD par fichier accepté. Les réservations sans reçu restent comptabilisées à leur montant maximal dans le registre général. Les dépenses passées y restent incluses. Le seuil de quinze réussites n'est pas atteint et aucun lot de cinquante n'a été lancé.
+
+| Fichier laissé en JavaScript | Cause du refus |
+| --- | --- |
+| download-fetch.test.mjs | La fixture de minuteur expose une durée et un appel d'expiration sans type exploitable. |
+| mobile-battle-rotation.dom.test.mjs | Le type de l'adaptateur de démontage n'est pas résolu par ESLint. |
+| mod-assets-tool.test.mjs | La valeur de pop reste potentiellement absente pour l'appel de suppression. |
+| pre-commit-quality.test.mjs | La conversion déclenche des règles historiques du linter sur les nombres de la fixture. |
+| react-hidden-and-identifier-edges.test.mjs | Le type du champ meta.type des règles importées est élargi à string. |
+| scenario-literal-titles.dom.test.mjs | Les objets de test exposent observer et dispose sans type exploitable. |
+| scenario-names.dom.test.mjs | L'état local importé donne un accès language non typé. |
+| single-close-control.dom.test.mjs | Les appels à dispose et update restent sans type résolu. |
+| typescript-strict.test.mjs | L'accès à compilerOptions dans le résultat importé reste non typé. |
+| game-calendar-page.dom.test.mjs | L'accès à language et l'appel de démontage restent non typés. |
+| runtime-manifest.test.mjs | Le callback d'assertion renvoie une valeur non typée. |
+| no-hidden-native-markup.test.mjs | Le type de la règle importée ne satisfait pas le contrat de RuleTester. |
+| no-hidden-native-template.test.mjs | La réponse atteint la limite de sortie. |
+| no-hidden-native-ui.test.mjs | La réponse atteint la limite de sortie. |
+| dialog-refusals.dom.test.mjs | La requête Testing Library proposée n'accepte pas d'argument de type. |
+| mobile-battle-blur-move.dom.test.mjs | La requête Testing Library proposée n'accepte pas d'argument de type. |
+| hidden-rules-characterization.test.mjs | Les métadonnées des règles importées ne sont pas compatibles avec les types ESLint. |
+| scope-reconcile-browser.test.mjs | La signature importée exige report alors que les appels existants l'omettent. |
+
+Le modèle demande une route différente uniquement si elle est réellement résolue, une signature connue avant tout argument générique et une réponse complète sans texte annexe. Mettre de côté un accès non typé si la preuve exige de changer la capacité du code ou la déclaration d'un autre module. Garder les formes de fonctions, les assertions et les valeurs existantes. Reprendre cette file après typage des dépendances des tests et vérifier une nouvelle sélection avant l'envoi. Le reste de la migration garde la priorité.

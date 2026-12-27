@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Le troisième pilote se termine à 2 sur 20. Les treize conversions vérifiées des trois pilotes sont sauvegardées, avec quarante tests identiques.
+
 P09. Deux conversions supplémentaires du troisième pilote préservent leurs onze tests. La branche de préparation contient treize fichiers et quarante tests identiques.
 
 P09. Onze anciens tests vérifiés sont convertis sur leur branche séparée. Les 29 résultats restent identiques après le renommage. Six fichiers restent en JavaScript pour respecter les règles de structure sans changer leur exécution.
