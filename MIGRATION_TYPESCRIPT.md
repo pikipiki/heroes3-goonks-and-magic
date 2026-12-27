@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les 101 tâches de la [qualification Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52153491505) passent en 19 min 52 s. Les deux tâches de mesure répétées sont ignorées après réutilisation des rapports exacts du précontrôle. Attendre Safari Présentations avant le push.
+
 P06. Présentations et garde du disque est en ligne sur `66c408dec`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52151740548) passe 10 tâches. Le [test Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52154084727) vérifie ce SHA. La qualification Échange a repris et revalidé les mesures du précontrôle.
 
 P06. Les 14 tâches du [précontrôle Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52152579221) passent en 7 minutes, avec les quatre fragments et le rapprochement. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52153491505) tourne sur `01fa0ed20`, pendant Pages Présentations.
