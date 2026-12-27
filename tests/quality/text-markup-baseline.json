@@ -13,7 +13,6 @@
   "src/browser/hosted-castle-cards.mts": 1,
   "src/browser/hosted-delete-dialog.mts": 1,
   "src/browser/hosted-lobby-render.mts": 1,
-  "src/browser/hosted-map-picker.mts": 2,
   "src/browser/hosted-match-form.mts": 2,
   "src/browser/loading.mts": 2,
   "src/browser/online-lobby-panel.mts": 1,

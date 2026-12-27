@@ -312,3 +312,7 @@ export {
   showHostedCastleCard,
   showHostedCastleChoice,
 } from './pages/HostedCastlePresentation/mountHostedCastle'
+export {
+  showHostedMapNotice,
+  showHostedMapRow,
+} from './pages/HostedMapPresentation/mountHostedMap'

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les textes du sélecteur de cartes hébergées passent en React. Les 14 essais, les quatre modules à 100 % et les seize captures à zéro pixel préparent le lot qui suit le choix de château.
+
 P06. Les textes des cartes de château et des choix sont montés en React. Les 22 tests ciblés, les reçus de commande et les 48 comparaisons locales passent.
 
 P06. Safari iPhone GitHub confirme Armée 1a2e0b1f8. Bâtiments 52039180160 tourne sur 65819e5d8. Les six PR Présentations et Échange sont assemblées et passent 397 essais ciblés. Dialogue et les trois brouillons de bibliothèque, lobby et équipement sont sauvegardés.

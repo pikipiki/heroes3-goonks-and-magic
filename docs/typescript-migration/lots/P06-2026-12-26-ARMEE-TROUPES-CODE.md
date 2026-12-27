@@ -462,3 +462,7 @@ La [vague château et troupe 52039220840](https://github.com/pikipiki/heroes-goo
 ## Cartes et choix de château préparés
 
 Les textes des cartes et des choix réemploient HostedCastleCardCopy et HostedCastleChoiceCopy, acceptés au premier essai. Les images du jeu restent les mêmes. Deux montages HTML sont retirés. Les 22 essais couvrent quatre modules à 100 % aux quatre mesures. Le parcours confirme les mêmes reçus et 48 captures identiques en français et anglais sur Chromium et WebKit. Le lint, les quatre projets TypeScript et les sorties navigateur passent. Le groupe de ce brouillon reste à constituer.
+
+## Sélecteur de cartes hébergées
+
+Deux modules acceptés de DeepSeek sont montés dans le sélecteur de cartes. La sélection, le focus au retour, le chargement partiel et les requêtes restent pilotés par le contrôleur natif. Deux écritures HTML sont retirées. Les 14 tests ciblés couvrent quatre modules à 100 % aux quatre mesures. Seize captures Chromium et WebKit sont identiques en français et anglais sur quatre formats avec les mêmes requêtes et retours du sélecteur. Les preuves sont dans /private/tmp/goonk-p06-hosted-map-visual. Le relevé de lint et les projets TypeScript sont dans /private/tmp/goonk-p06-hosted-map-validation. Cette projection suit le brouillon 179 sur le choix de château. Préparer ensuite la confirmation de suppression et l’assemblage du groupe.
