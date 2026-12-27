@@ -29,6 +29,8 @@
   "src/components/creature/CreaturePortrait/CreaturePortrait.tsx",
   "src/components/creature/CreatureRankSlider/CreatureRankSlider.tsx",
   "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.tsx",
+  "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.tsx",
+  "src/components/creature/RecruitNarrative/RecruitNarrative.tsx",
   "src/components/creature/RecruitStockSummary/RecruitStockSummary.tsx",
   "src/components/creature/RecruitVariantCaption/RecruitVariantCaption.tsx",
   "src/components/feedback/PromptDialog/PromptDialog.tsx",

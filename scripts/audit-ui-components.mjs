@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {components,screenNeeds,variantLabelsEn,specificationsEn,additionalScreens} from '../docs/ui-audit/component-needs.mjs';
 import {gameComponentRegistry} from '../src/ui/game-component-registry.mjs';
+import {findBrowserModuleFile} from './browser-module-resolution.mts';
 import {muiOnlyViolations} from './check-ui-components.mjs';
 for(const [id,[name,source]]of Object.entries(gameComponentRegistry)){
  if(!components.some(component=>component[0]===id))throw Error('Unknown implementation '+id);
@@ -16,7 +17,8 @@ const screens=[...inventory.screens,...additionalScreens].map(screen=>{
  if(!mapping)throw Error('Missing composition review: '+screen.id);
  if(variantLabelsEn[screen.id]?.length!==screen.variants.length)throw Error('Missing variant translations: '+screen.id);
  for(const id of mapping[1])if(!ids.has(id))throw Error('Unknown component '+id);
- const source=fs.readFileSync(screen.source,'utf8'),lines=source.split('\n');
+ const sourceFile=findBrowserModuleFile(process.cwd(),screen.source);
+ const source=fs.readFileSync(sourceFile,'utf8'),lines=source.split('\n');
  const evidence=lines.flatMap((line,index)=>/<(?:button|input|select|table|canvas|dialog|progress|video)\b|export (?:async )?function|createElement\(/.test(line)?[{line:index+1,excerpt:line.trim().slice(0,180)}]:[]).slice(0,8);
  return {id:screen.id,source:screen.source,kind:screen.kind,variants:screen.variants,variantsEn:variantLabelsEn[screen.id],category:mapping[0],needs:mapping[1],sourceSHA256:createHash('sha256').update(source).digest('hex'),evidence,review:'source-reviewed'};
 });

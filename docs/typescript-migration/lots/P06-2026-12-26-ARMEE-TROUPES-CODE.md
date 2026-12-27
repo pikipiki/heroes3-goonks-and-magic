@@ -728,8 +728,6 @@ La [PR 205](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/205) sauve
 
 Le registre confirme 353 envois et 4,607681736 $ dépensés, sans réservation en attente et sans alerte. Les plafonds restent 1 000 envois et 10 $. Le checkout de départ est toujours sur quality/hero-artifact-card-20261225 avec les 86 entrées locales.
 
-## Château et Scénario en ligne sur Pages cdf722202
+## Sélecteur et Fiche de créature sur Château et Scénario corrigé
 
-Le lot Rang et Accordéons s’arrête sur Storybook et trois mesures sans couverture actuelle complète. Sa correction Storybook est sauvegardée. Les PR 192 à 197 sont reprises indépendamment sur cdf722202. En local, 121 tests passent, quatre fichiers atteignent 100 % et quatre contrôles des preuves natives passent. Les références et inventaires sont vérifiés sur cet arbre. Rejouer les suites exactes avant le contrôle complet.
-
-Le [contrôle 52093262193](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52093262193) a été annulé avant les tâches complètes. La vérification ciblée de Storybook a détecté un panneau de référence absent de l’exemple et un attribut interdit sur les onglets. La story inclut le panneau et les onglets utilisent aria-selected. Les six essais Storybook passent et les 32 captures sont identiques. Les suites sont rejouées sur la révision corrigée avant qualification.
+Les PR 180, 199 et 200 sont assemblées sur 8a41d7968 en préparation du prochain contrôle. Les 179 essais ciblés passent. Trois modules atteignent 100 % pour chacun des quatre seuils, huit essais Storybook passent et quatre tests des preuves natives passent. Les deux projets stricts, la génération et le contrôle de l’inventaire passent. Reprendre sur le commit Pages confirmé et lancer les suites exactes avant qualification.
