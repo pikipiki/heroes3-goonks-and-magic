@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les dix tâches Pages de Présentations et Échange passent sur e065bd8e0. Safari iPhone est en cours. Les suites locales de Dialogue et Lobby 4054e6af5 passent.
+
 P06. Les 105 tâches de Présentations et Échange passent sur d34b2427c. Le commit e065bd8e0 est sur main et attend Pages. Dialogue et Lobby est assemblé sur ce commit.
 
 P06. Les PR Bâtiments 160 à 162 sont closes après Pages et Safari iPhone. Les travaux suivants sont sauvegardés pendant la qualification unique de Présentations et Échange.
