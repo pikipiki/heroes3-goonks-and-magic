@@ -663,3 +663,11 @@ La [seconde qualification 52074911901](https://github.com/pikipiki/heroes3-goonk
 Le lot suivant Château, Suppression et Actions de troupe (179, 181 et 182) est repris sur le SHA Pages e065bd8e0 dans /private/tmp/goonk-p06-hosted-troop-independent.current. Les exports sont ajustés pour réutiliser les écrans déjà publiés dans cette branche et éviter les dépendances à Dialogue et Lobby. Les suites locales exactes, la qualification unique, Pages et Safari iPhone restent à faire pour cette version indépendante. Les PR 173 à 178 restent ouvertes. Revenir au blocage de génération après avoir avancé ce lot.
 
 Le correctif [PR 198](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/198) de la capture WebKit est sauvegardé. L’en-tête de créature corrigé passe 149 tests et 100 % aux quatre mesures des modules ciblés. Huit captures Chromium portrait ont divergé au premier essai local, et leur comparaison avec le style de capture GitHub reste à confirmer avant intégration. Le checkout initial de l’utilisateur reste à sa place. Le registre est à 344 envois et 4,519398360 USD, sous les deux plafonds confirmés.
+
+## Château indépendant en qualification
+
+Le candidat exact 5b292513f du lot Château, Suppression et Actions de troupe (179, 181 et 182) est le seul en [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737). Les 981 tests des suites locales passent, avec 55 sauts déjà présents, quatre projets stricts, la préparation du moteur et les contrôles de publication. Le parent est le SHA Pages e065bd8e0. La commande unique de suivi est 69218.
+
+Téléchargements, Filtres et Équipement (183 à 185) est repris sur ce candidat dans /private/tmp/goonk-p06-downloads-independent.current. Les 19 tests ciblés passent et trois modules atteignent 100 %. Son contrôle complet attend la publication du parent.
+
+La [PR 199](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/199) sauvegarde l’en-tête de créature corrigé. Les 149 tests passent sans erreur de démontage, les deux modules sont couverts à 100 % et les 32 comparaisons Chromium et WebKit sont identiques avec le style de capture GitHub.

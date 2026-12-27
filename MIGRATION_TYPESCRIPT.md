@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Château, Suppression et Actions de troupe est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) après les 981 tests des suites locales. L’en-tête de créature est vérifié et sauvegardé dans la PR 199.
+
 P06. Dialogue et Lobby reste bloqué par un SIGABRT du moteur pendant le test des cartes aléatoires. Le groupe Château, Suppression et Actions de troupe est préparé sur Pages e065bd8e0.
 
 P06. Dialogue et Lobby reste en seconde qualification. La correction de propriété du titre de créature est sauvegardée pendant ses tests.
