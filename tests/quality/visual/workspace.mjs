@@ -28,10 +28,15 @@ export function git(root, ...args) {
 }
 
 function gitShow(root, sha, path) {
+  const env =
+    sha === process.env.GOONK_VISUAL_REFERENCE_SHA
+      ? { ...process.env, GIT_NO_LAZY_FETCH: '1' }
+      : process.env
   const result = spawnSync('git', ['show', `${sha}:${path}`], {
     cwd: root,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
+    env,
   })
   return result.status === 0 ? result.stdout : null
 }

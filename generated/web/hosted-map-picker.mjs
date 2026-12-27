@@ -5,9 +5,12 @@ import { scenarioDetails } from './scenario-details.mjs'
 import { mountScenarioFilters } from './scenario-filters.mjs'
 import { showScenarioPreview } from './scenario-preview.mjs'
 import { scenarioTitle } from './scenario-title.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
-const rowMarkup =
-  '<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name" translate="no"></span><small class="lobby-map-meta"></small></span><span class="lobby-choice-check" aria-hidden="true"></span>'
+import { createUIElement } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showHostedMapLoadingNotice,
+  showHostedMapRow,
+} from './ui/mui-runtime.mjs'
 function createRow(item, selected) {
   const row = createUIElement('button')
   row.type = 'button'
@@ -15,12 +18,11 @@ function createRow(item, selected) {
   row.dataset.totalPlayers = String(item.players)
   row.dataset.nativeClick = ''
   row.setAttribute('aria-pressed', String(selected))
-  renderMarkup(row, rowMarkup)
+  const mapName = scenarioTitle(item.name)
+  showHostedMapRow(row, { mapName, metadataLabel: '', selected })
   showScenarioPreview(row.querySelector('img'), item.id, {
     catalogueOnly: true,
   })
-  elementIn(row, '.lobby-choice-name').textContent = scenarioTitle(item.name)
-  if (selected) elementIn(row, '.lobby-choice-check').textContent = '✓'
   return row
 }
 function createLoadingNotice(grid, translate) {
@@ -28,25 +30,22 @@ function createLoadingNotice(grid, translate) {
   return {
     show() {
       grid.before(slot)
-      renderMarkup(
-        slot,
-        '<p class="hosted-match-loading" data-picker-loading role="status"></p>',
-      )
-      const notice = required(slot.firstElementChild, 'map loading notice')
-      notice.textContent = translate(
+      const message = translate(
         'Loading more maps…',
         'Chargement des autres cartes…',
       )
+      showHostedMapLoadingNotice(slot, { message, loading: true })
       return (complete) => {
         if (complete) {
+          disposeMaterialRoot(slot, false)
           slot.remove()
           return
         }
-        notice.classList.remove('hosted-match-loading')
-        notice.textContent = translate(
+        const failure = translate(
           'Some maps could not be loaded.',
           'Certaines cartes n’ont pas pu être chargées.',
         )
+        showHostedMapLoadingNotice(slot, { message: failure, loading: false })
       }
     },
   }

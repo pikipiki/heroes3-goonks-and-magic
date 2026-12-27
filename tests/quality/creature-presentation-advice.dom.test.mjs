@@ -25,7 +25,8 @@ const doubles = vi.hoisted(() => {
 vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => doubles.hall,
 }))
-vi.mock('../../web/creature-portraits.mjs', () => ({
+vi.mock('../../web/creature-portraits.mjs', async (original) => ({
+  ...(await original()),
   creaturePortrait: (unit) => `<i data-id="${unit.id}"></i>`,
 }))
 vi.mock('../../web/creature-advice-dialog.mjs', async (original) => ({

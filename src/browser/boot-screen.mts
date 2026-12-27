@@ -1,23 +1,23 @@
-import type { EngineState } from './engine/engine-state.mjs'
 import { watchState } from './engine/engine-state.mjs'
 import { formatBytes } from './loading.mjs'
-import { required } from './required-value.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { createTimer } from './timed-wait.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 import {
-  createUIElement,
-  escapeUI,
-  renderMarkup,
-} from './ui/material-components.mjs'
+  readMessage,
+  showTemporaryBootFailure,
+  showTemporaryBootStage,
+  updateScreen,
+} from './ui/mui-runtime.mjs'
 
-interface NativeWindow {
-  readonly mode?: string
-  readonly rect?: { readonly w: number; readonly h: number }
-}
-
-interface HandoffOptions {
-  readonly finish: () => void
-  readonly schedule?: (callback: () => void) => unknown
-}
+import type { EngineState } from './engine/engine-state.mjs'
+import type {
+  BootStage,
+  HandoffOptions,
+  NativeWindow,
+} from './boot-screen.types.mjs'
+import type { TemporaryBootStageProps } from '../components/loading/TemporaryBootStage/TemporaryBootStage.types.js'
+import type { TemporaryBootStageStore } from '../containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.types.js'
 
 export const TEMPORARY_STARTUP_BYTES = 405 * 1024 * 1024
 const engineLimit = 180000
@@ -48,9 +48,6 @@ const engineProgressText = () => {
 const downloadedText = (percent: number, loaded: number) =>
   `${percent} % · ${formatBytes(loaded)} téléchargés`
 
-const stageMarkup = (step: number, label: string, determinate: boolean) =>
-  `<small class="temporary-boot-step">Étape ${step} sur 2</small><p>${escapeUI(label)}</p><progress aria-label="${escapeUI(label)}" ${determinate ? 'max="100" value="0"' : ''}></progress><p class="temporary-boot-detail" aria-live="polite"></p><small>Ce premier chargement peut prendre un moment.</small>`
-
 function announceReady() {
   const notice = createUIElement('div')
   const dismissal = createTimer(readyDuration, dismiss)
@@ -73,55 +70,90 @@ function announceReady() {
   const stopFollowing = watchState(followGame)
 }
 
-function showFailure(status: Element, error: unknown) {
-  console.error('Temporary game startup failed', error)
-  renderMarkup(
-    status,
-    '<p>The engine could not finish loading. Check your connection, then retry.</p><button type="button">Réessayer</button>',
-  )
-  required(status.querySelector('button'), 'retry button').addEventListener(
-    'click',
-    () => location.reload(),
-  )
+function retryStartup(): void {
+  location.reload()
 }
 
-function createStage(status: Element) {
-  const partOf = <Kind extends Element>(selector: string) =>
-    required(status.querySelector<Kind>(selector), `boot ${selector}`)
+function showFailure(status: Element, error: unknown): void {
+  console.error('Temporary game startup failed', error)
+  const language = getLanguage()
+  const message = readMessage('temporaryBoot.failure', language)
+  const retryLabel = readMessage('temporaryBoot.retry', language)
+  showTemporaryBootFailure(status, {
+    message,
+    retryLabel,
+    onRetry: retryStartup,
+  })
+}
 
-  let bar: HTMLProgressElement | null = null
-  let detail: Element | null = null
+function initialStage(): TemporaryBootStageProps {
+  const language = getLanguage()
+  const stepLabel = readMessage('temporaryBoot.engineStep', language)
+  const title = readMessage('temporaryBoot.engineTitle', language)
+  const note = readMessage('temporaryBoot.note', language)
 
-  return {
-    get determinate() {
-      return bar !== null
-    },
-    show(step: number, label: string, determinate: boolean) {
-      renderMarkup(status, stageMarkup(step, label, determinate))
-      bar = determinate
-        ? status.querySelector<HTMLProgressElement>('[role=progressbar]')
-        : null
-      detail = partOf('.temporary-boot-detail')
-    },
-    rename(label: string) {
-      partOf('p').textContent = label
-    },
-    describe(text: string) {
-      required(detail, 'boot detail').textContent = text
-    },
-    paint(percent: number, loaded: number) {
-      if (!bar) return
+  return { stepLabel, title, detail: '', note }
+}
 
-      bar.value = percent
-      required(detail, 'boot detail').textContent = downloadedText(
-        percent,
-        loaded,
-      )
-    },
+function createStage(status: Element): BootStage {
+  const subscribers = new Set<() => void>()
+  let snapshot = initialStage()
+
+  function getSnapshot(): TemporaryBootStageProps {
+    return snapshot
   }
+
+  function subscribe(notify: () => void): () => void {
+    subscribers.add(notify)
+
+    return () => subscribers.delete(notify)
+  }
+
+  function replace(next: TemporaryBootStageProps): void {
+    updateScreen(() => {
+      snapshot = next
+      for (const notify of subscribers) {
+        notify()
+      }
+    })
+  }
+
+  function isDeterminate(): boolean {
+    return snapshot.progressValue !== undefined
+  }
+
+  function showData(): void {
+    const language = getLanguage()
+    const stepLabel = readMessage('temporaryBoot.dataStep', language)
+    const title = readMessage('temporaryBoot.dataTitle', language)
+    replace({ ...snapshot, stepLabel, title, detail: '', progressValue: 0 })
+  }
+
+  function rename(title: string): void {
+    replace({ ...snapshot, title })
+  }
+
+  function describe(detail: string): void {
+    replace({ ...snapshot, detail })
+  }
+
+  function paint(progressValue: number, loaded: number): void {
+    if (!isDeterminate()) {
+      return
+    }
+
+    const detail = downloadedText(progressValue, loaded)
+    replace({ ...snapshot, detail, progressValue })
+  }
+
+  const store: TemporaryBootStageStore = { getSnapshot, subscribe }
+  showTemporaryBootStage(status, { store })
+
+  return { isDeterminate, showData, rename, describe, paint }
 }
 
 export function createTemporaryBoot(status: Element) {
+  status.setAttribute('data-temporary-boot', '')
   const stage = createStage(status)
   const watchdog = createTimer(engineLimit, () =>
     api.fail(Error('Engine initialization timed out.')),
@@ -146,8 +178,9 @@ export function createTemporaryBoot(status: Element) {
     start() {
       stageOne = false
       watchdog.stop()
-      if (!failed)
-        stage.show(2, 'Chargement des données du jeu en mode temporaire…', true)
+      if (!failed) {
+        stage.showData()
+      }
 
       paint()
 
@@ -159,9 +192,9 @@ export function createTemporaryBoot(status: Element) {
       paint()
     },
     launching() {
-      if (!stage.determinate) return Promise.resolve()
+      if (!stage.isDeterminate()) return Promise.resolve()
 
-      stage.rename('Démarrage du jeu…')
+      stage.rename(readMessage('temporaryBoot.starting', getLanguage()))
       paint()
 
       return twoFrames()
@@ -189,9 +222,7 @@ export function createTemporaryBoot(status: Element) {
     },
   }
 
-  status.setAttribute('data-temporary-boot', '')
   watchdog.start()
-  stage.show(1, 'Chargement du moteur en mode temporaire…', false)
   if (globalThis.goonkEngineStartupError)
     queueMicrotask(() => api.fail(globalThis.goonkEngineStartupError))
 

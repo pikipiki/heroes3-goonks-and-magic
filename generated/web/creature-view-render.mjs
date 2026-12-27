@@ -1,3 +1,4 @@
+import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
 import { creatureOrders } from './engine/town-orders.mjs'
 import {
   creatureDetailTabsMarkup,
@@ -26,7 +27,11 @@ import {
   useCreatureOverview,
 } from './ui/material-components.mjs'
 function detachAmount({ amount, root }) {
-  amount.querySelector('.recruit-economy')?.remove()
+  const economy = amount.querySelector('.recruit-economy')
+  if (economy) {
+    disposeMaterialRoot(economy, false)
+    economy.remove()
+  }
   detachUIPanel(amount, root)
 }
 export function closeView(session) {

@@ -46,27 +46,94 @@ if [ "${1:-}" = --compare ]; then
   node "$entry" "$reference" "$@"
   exit
 fi
+reference_dir="$RUNNER_TEMP/goonk-visual-reference"
+bundle="${GOONK_SHARED_VISUAL_REFERENCE_ARTIFACT:-$RUNNER_TEMP/goonk-visual-reference-artifact}"
+
+retry_bounded() {
+  if timeout --kill-after=5s 175s "$@"; then return; fi
+  printf 'Retrying %s after failure or timeout\n' "$1" >&2
+  timeout --kill-after=5s 175s "$@"
+}
+
+if [ "${1:-}" = --restore ]; then
+  read -r reference_run reference_sha < "$bundle/revision"
+  visual_changes="$(cat "$bundle/changes")"
+  local_reference=false
+  if GIT_NO_LAZY_FETCH=1 git cat-file -e "$reference_sha^{commit}" 2>/dev/null; then
+    local_reference=true
+  fi
+  git index-pack --stdin < "$bundle/reference.gitpack" >/dev/null
+  GIT_NO_LAZY_FETCH=1 git cat-file -e "$reference_sha^{commit}"
+  if [ "$local_reference" = false ]; then
+    printf '%s\n' "$reference_sha" >> "$(git rev-parse --git-path shallow)"
+  fi
+  mkdir -p "$reference_dir"
+  tar -xf "$bundle/reference.tar" -C "$reference_dir"
+  {
+    printf 'VISUAL_REFERENCE_RUN=%s\n' "$reference_run"
+    printf 'VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
+    printf 'GOONK_VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
+    printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
+    printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
+  } >> "$GITHUB_ENV"
+  exit
+fi
+
 deployed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
 read -r reference_run reference_sha <<< "$deployed"
 test -n "$reference_sha"
-echo "Reference $reference_sha from run $reference_run"
+printf 'Reference %s from run %s\n' "$reference_sha" "$reference_run"
 visual_changes="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
   { grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' || true; } |
   sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
-echo "Declared visual changes: ${visual_changes:-none}"
-if printf '%s\n' $visual_changes | grep -qx all; then exit 1; fi
-git fetch --no-tags --depth=1 origin "$reference_sha"
-reference_dir="$RUNNER_TEMP/reference"
-mkdir "$reference_dir"
-reference_sources=(src web tests/quality)
-if git cat-file -e "$reference_sha:generated/web" 2>/dev/null; then
-  reference_sources+=(generated/web)
+if printf '%s\n' $visual_changes | grep -qx all; then
+  echo 'Visual-change: all is no longer accepted.' >&2
+  exit 1
 fi
-git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs "${reference_sources[@]}" | tar -xf - -C "$reference_dir"
-(cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
-{
-  printf 'VISUAL_REFERENCE_RUN=%s\n' "$reference_run"
-  printf 'VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
-  printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
-  printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
-} >> "$GITHUB_ENV"
+
+origin="$(git remote get-url origin)"
+retry_bounded bash -euo pipefail -c '
+  origin="$1" reference_dir="$2" reference_sha="$3"
+  rm -rf -- "$reference_dir"
+  git init -q "$reference_dir"
+  cd "$reference_dir"
+  git remote add origin "$origin"
+  git config remote.origin.promisor true
+  git config remote.origin.partialclonefilter blob:none
+  git sparse-checkout set --no-cone \
+    /src/ /web/ /generated/web/ /tests/quality/ /scripts/build-ui.mjs \
+    /package.json /package-lock.json /pnpm-lock.yaml /pnpm-workspace.yaml
+  git fetch --no-tags --depth=1 --filter=blob:none origin "$reference_sha"
+  git checkout --detach "$reference_sha"
+' prepare-reference "$origin" "$reference_dir" "$reference_sha"
+
+retry_bounded bash -euo pipefail -c '
+  cd "$1"
+  if [ -f pnpm-lock.yaml ]; then
+    pnpm install --frozen-lockfile --ignore-scripts
+    pnpm run build:ui
+  else
+    npm ci --ignore-scripts
+    npm run build:ui
+  fi
+' build-reference "$reference_dir"
+
+retry_bounded bash -euo pipefail -c '
+  cd "$1"
+  export STORYBOOK_DISABLE_TELEMETRY=1
+  if [ -f tests/quality/pnpm-lock.yaml ]; then
+    pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+    pnpm --dir tests/quality run build-storybook
+  else
+    npm ci --prefix tests/quality --ignore-scripts
+    npm --prefix tests/quality run build-storybook
+  fi
+' build-reference-storybook "$reference_dir"
+test -s "$reference_dir/tests/quality/storybook-static/index.json"
+
+mkdir -p "$bundle"
+GIT_NO_LAZY_FETCH=1 git -C "$reference_dir" cat-file --batch-all-objects --batch-check='%(objectname)' |
+  GIT_NO_LAZY_FETCH=1 git -C "$reference_dir" pack-objects --stdout > "$bundle/reference.gitpack"
+tar -cf "$bundle/reference.tar" --exclude=.git --exclude=node_modules -C "$reference_dir" .
+printf '%s %s\n' "$reference_run" "$reference_sha" > "$bundle/revision"
+printf '%s\n' "$visual_changes" > "$bundle/changes"
