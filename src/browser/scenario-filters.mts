@@ -6,17 +6,20 @@ import {
   humansFor,
   inactiveFields,
   showCount,
-  type FieldValues,
-  type FilterPanel,
-  type ScenarioMap,
-  type Translate,
 } from './scenario-filter-fields.mjs'
 import { searchKey } from './search-key.mjs'
+import { createUIElement, detachUIPanel } from './ui/material-components.mjs'
 import {
-  createUIElement,
-  detachUIPanel,
-  renderMarkup,
-} from './ui/material-components.mjs'
+  disposeMaterialRoot,
+  showScenarioPickerEmptyNotice,
+} from './ui/mui-runtime.mjs'
+
+import type {
+  FieldValues,
+  FilterPanel,
+  ScenarioMap,
+  Translate,
+} from './scenario-filter-fields.mjs'
 
 export interface ScenarioEntry {
   readonly name: string
@@ -75,6 +78,7 @@ function createEmptyStatus(list: Element) {
 
   return {
     remove() {
+      disposeMaterialRoot(status ?? null, false)
       status?.remove()
       status = undefined
     },
@@ -84,8 +88,9 @@ function createEmptyStatus(list: Element) {
         list.after(status)
       }
 
-      if (status.textContent !== text)
-        renderMarkup(status, `<p class="lobby-picker-empty">${text}</p>`)
+      if (status.textContent !== text) {
+        showScenarioPickerEmptyNotice(status, { message: text })
+      }
     },
   }
 }

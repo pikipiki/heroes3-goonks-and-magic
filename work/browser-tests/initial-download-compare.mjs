@@ -4,6 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  chromium,
   expect,
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
@@ -11,6 +12,10 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs
 import { files, startFixture } from './initial-download-fixture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
+const engine = process.env.TEST_BROWSER ?? 'webkit'
+const browsers = { chromium, webkit }
+const browser = Object.hasOwn(browsers, engine) ? browsers[engine] : null
+assert(browser, 'Use Chromium or WebKit for this comparison')
 const viewports = [
   { width: 390, height: 844 },
   { width: 844, height: 390 },
@@ -128,7 +133,7 @@ async function runInstall(page, server) {
 async function sample(source, viewport) {
   const profile = await mkdtemp(join(tmpdir(), 'goonk-initial-download-'))
   const server = await startFixture(source)
-  const context = await webkit.launchPersistentContext(profile, {
+  const context = await browser.launchPersistentContext(profile, {
     viewport,
     serviceWorkers: 'block',
     reducedMotion: 'reduce',
@@ -176,7 +181,6 @@ async function record(key, before, after) {
 
 const comparisons = []
 const contracts = []
-const engine = 'webkit'
 for (const viewport of viewports) {
   const before = await sample(reference, viewport)
   const after = await sample(workspace, viewport)

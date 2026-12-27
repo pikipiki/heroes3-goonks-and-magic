@@ -5,16 +5,24 @@ import type {
   PreviewScenario,
 } from '../../components/online/OnlineScenarioRow/OnlineScenarioRow.types.js'
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
+import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.js'
 import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
 import type { HostedSavedSeatLabelProps } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types.js'
 import type { TemporaryBootStageContainerProps } from '../../containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.types.js'
 import type { TemporaryBootFailureProps } from '../../components/loading/TemporaryBootFailure/TemporaryBootFailure.types.js'
+import type { PurchaseRecruitCalendarProps } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.types.js'
+import type { PurchaseResourceItemProps } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem.types.js'
 import type { RecruitVariantChoice } from '../../components/creature/RecruitVariantCaption/RecruitVariantCaption.types.js'
 import type { RecruitStockSummaryProps } from '../../components/creature/RecruitStockSummary/RecruitStockSummary.types.js'
 
 export declare function showHostedMapRow(
   host: Element,
   props: HostedMapRowCaptionProps,
+): void
+
+export declare function showScenarioPickerEmptyNotice(
+  host: Element,
+  props: ScenarioPickerEmptyNoticeProps,
 ): void
 
 export declare function showHostedMapLoadingNotice(
@@ -40,6 +48,16 @@ export declare function showTemporaryBootFailure(
 export declare function showRecruitEconomy(
   host: Element,
   props: RecruitStockSummaryProps,
+): void
+
+export declare function showPurchaseResources(
+  host: Element,
+  resources: readonly PurchaseResourceItemProps[],
+): void
+
+export declare function showPurchaseRecruitCalendar(
+  host: Element,
+  props: PurchaseRecruitCalendarProps,
 ): void
 
 export declare function showRecruitVariants(

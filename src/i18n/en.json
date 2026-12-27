@@ -22,6 +22,7 @@
   "armyUpgrade.unavailable": "No upgrades are available here.",
   "armyUpgrade.upgrading": "Upgrading…",
   "armyUpgrade.wrongTown": "This town cannot upgrade these creatures. Visit a town of their faction with the required upgraded dwellings.",
+  "assetLoading.totalProgress": "Total progress",
   "autosave.cycle": "10-second interval",
   "autosave.deferred": "Battle in progress: autosave deferred",
   "autosave.last": "last saved at",

@@ -11,6 +11,7 @@ import {
   showHostedMapLoadingNotice,
   showHostedMapRow,
   showHostedSavedSeatLabel,
+  showScenarioPickerEmptyNotice,
   showCreatureAdviceContent,
   showCreatureRankPreview,
   showGameCalendarLabels,
@@ -300,12 +301,19 @@ it('mounts the Builder launcher and the shell through the React entry', async ()
 })
 
 it('mounts the hosted map and saved-game presentations through their entries', () => {
+  showScenarioPickerEmptyNotice(menu, {
+    message: 'No maps match your filters.',
+  })
+
+  expect(screen.getByText('No maps match your filters.')).toBeTruthy()
+
   showHostedMapLoadingNotice(menu, {
     message: 'Loading more maps…',
     loading: true,
   })
 
   expect(screen.getByRole('status').textContent).toBe('Loading more maps…')
+  expect(screen.queryByText('No maps match your filters.')).toBeNull()
 
   showHostedMapRow(menu, {
     mapName: 'Harmondale',
