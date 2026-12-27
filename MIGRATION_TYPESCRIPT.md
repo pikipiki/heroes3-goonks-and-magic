@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les noms de la fixture de réemploi Pages suivent le contrôle de structure des tests TypeScript.
+
 P04. Pages peut réemployer les contrôles authentifiés lorsque les deux mesures répétées ont été reprises du précontrôle et que le rapprochement exact a réussi. Le changement est validé sur les réponses GitHub des deux qualifications P06, et la règle couvre ses 100 branches.
 
 P04. Les neuf suites ciblées passent 44 tests et couvrent intégralement les cinq modules de géométrie. Le précontrôle associe la carte, le combat et la fiche d’armée aux parcours natifs de reprise sur Chromium et WebKit.
