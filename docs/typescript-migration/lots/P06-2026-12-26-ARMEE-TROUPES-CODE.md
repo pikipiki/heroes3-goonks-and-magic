@@ -684,6 +684,42 @@ La [qualification Château 52077768737](https://github.com/pikipiki/heroes3-goon
 
 Le contrôle ESLint du dépôt mesure 57 écritures dans 29 fichiers au SHA Pages e065bd8e0. Le lot Château 5b292513f en mesure 53 dans 27 fichiers. La chaîne autonome jusqu’au groupe Rang, Amélioration, Accordéons, Portraits et Icône commandant mesure 35 écritures dans 18 fichiers au SHA sauvegardé 4fb12ccdc. La chaîne de préparation qui inclut Dialogue et Lobby et la PR 200 en mesure 16 dans 10 fichiers au SHA 5a96d9860. Ces deux chaînes restent en préparation et leurs chiffres ne décrivent pas la version publique.
 
-## Publication Château, Suppression et Actions de troupe
+## Château, Suppression et Actions de troupe publié
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) passe sur `5b292513f652ede172dcc5aa3fe8eb4355614dad`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+Les PR 179, 181 et 182 sont intégrées sur cdf7222029a79194fa290072b0c5f2831466c953. Les 105 tâches de la qualification 52077768737 passent et le [déploiement Pages 52079999344](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52079999344) confirme ses dix tâches. L’essai Safari local sur iPhone 17 sous iOS 27.3 passe sur cette révision, contrôlée au début et à la fin.
+
+Le prochain lot critique réunit les PR 166, 168 et 183 à 186. Les 49 tests couvrent les six modules à 100 % et les preuves de reprise du téléchargement et des liaisons natives sont sauvegardées. Il sera repris sur cdf7222029a79194fa290072b0c5f2831466c953 avant de rejouer les suites exactes et le contrôle complet.
+
+La suite est sauvegardée dans prepare/p06-creature-accordions-independent-20261227 (187 à 191), prepare/p06-hosted-scenario-independent-20261227 (192 à 197), prepare/p06-creature-description-independent-20261227 (180, 199, 200) et prepare/p06-dialogue-independent-20261227 (173 à 178). Le lot de huit PR non critiques est sauvegardé séparément dans prepare/p08-noncritical-20261227. Aucun de ces lots en préparation n’est publié.
+
+## Qualification de Téléchargements, Filtres, Équipement et Recrutement
+
+Le candidat cadeef8f7 contient les six PR 166, 168 et 183 à 186 sur cdf722202 publié. Les suites locales exactes passent avec 981 tests réussis, 55 sauts déjà présents, quatre projets stricts et les contrôles de publication. Les premières exécutions s’arrêtaient dans la copie de préparation sur la réinstallation automatique de pnpm, puis sur trois planches de portraits absentes. Les dépendances du parent et les trois planches identiques ont été remises dans cette copie. La configuration d’origine et les tests restent identiques. La [qualification 52083647182](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52083647182) est la seule active, suivie par la commande 26626.
+
+Château, Suppression et Actions de troupe est sur Pages cdf722202. Les PR 179, 181 et 182 sont closes. Safari iPhone local ouvre Nouvelle aventure au premier appui et le menu au premier appui dans les deux orientations. La vérification GitHub iPhone 52082495532 se poursuit séparément.
+
+Les prochains lots autonomes sont sauvegardés. La nouvelle ossature mobile a un brouillon testé localement avec 17 tests et 32 captures identiques. Les preuves natives d’embuscade et de bannières doivent être renouvelées car elles lient l’ancien fichier web/mobile.mjs. Le jeu exact de ce brouillon est empaqueté et les parcours sont rejoués dans /private/tmp/goonk-p06-mobile-shell-native-proof. Aucun changement de preuve native par simple remplacement d’empreinte.
+
+### Confirmation iPhone GitHub
+
+Le [contrôle Safari GitHub 52082495532](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52082495532) confirme cdf722202 après la preuve locale. La qualification 52083647182 reste l’unique contrôle complet du lot suivant. Le démarrage Appium borné et le retry de checkout sont préparés dans la [PR 202](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/202), vérifiés avec trois scénarios locaux. L’ossature mobile de la [PR 201](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/201) a désormais ses deux preuves natives renouvelées sur le paquet exact.
+
+## Qualification corrigée et préparation du lot suivant
+
+Le premier contrôle de Téléchargements à Recrutement a réussi 104 tâches sur 105. Storybook a détecté trois exemples de lignes sans liste parente. Les deux fichiers de stories concernés ont été corrigés. Six essais ciblés Chromium et WebKit passent, ainsi que les suites locales exactes avec 981 tests et 55 sauts déjà présents. Le SHA 78157306277cf8780bfc1c427204db5970662832 poursuit la [qualification 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030). Un seul suivi attend son résultat. La version publique reste cdf722202.
+
+Le lot 187 à 191 et 198 est sauvegardé sur 484a6122e. Les dépendances et archives locales sont prêtes pour les suites exactes dès que le parent public est vérifié. Les autres préparations restent référencées plus haut. La chaîne mobile et inspection est sauvegardée sur 1dbe6ca19. Le total de recrutement en préparation passe huit tests Vitest, six tests Node, quatre seuils ciblés à 100 % et 3 523 vérifications de parité du modèle. La comparaison visuelle et les deux scénarios natifs sont en cours.
+
+Le registre DeepSeek confirme 349 envois et 4,572335364 $ dépensés, sans réservation en attente. L'effort est high et les plafonds communs restent 1 000 envois et 10 $, historique compris. Un envoi pour le total de recrutement a coûté 0,009958668 $. La file des anciens tests reste à 13 conversions vérifiées et 40 tests identiques. Les trois essais n'ont pas atteint 15 fichiers sur 20.
+
+## Tir perforant et reprise indépendante
+
+Le [contrôle 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030) passe 103 tâches, dont Storybook corrigé et les 4 680 captures. Le scénario classique français échoue sur WebKit dans verifyPiercingShot, qui mesure 67 points de dégâts au lieu de 64. Le contrôle final signale aussi les deux scénarios de ce groupe sans résultat certifié. Aucun changement de seuil. Le lot 166, 168 et 183 à 186 reste sur 781573062. La cause exacte des dégâts reste à reproduire.
+
+Le lot 187 à 191 et 198 est repris sur le SHA Pages cdf722202 dans qualify/p06-creature-accordions-independent-20261227, à partir de 484a6122e. Son inventaire, ses six mesures à 100 % et ses 45 tests ciblés passent. Les preuves natives sont rejouées sur le paquet compilé de cette reprise. Les suites exactes doivent passer avant le contrôle complet. La [PR 204](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/204) sauvegarde aussi le total de recrutement mobile après les 64 captures identiques et les deux scénarios natifs.
+
+## Qualification indépendante de Rang et Accordéons
+
+Les PR 187 à 191 et 198 sont assemblées sur cdf722202 publié. Les 45 tests ciblés passent et six fichiers atteignent leurs quatre seuils de 100 ur cette reprise. Les inventaires et la dette de lint sont recalculés sur cet arbre. L’embuscade et les bannières passent sur le paquet exact avec le moteur 904f99ba. Les anciens SHA des preuves natives sont conservés. Les suites exactes et le contrôle complet sont les prochaines actions.
+
+La preuve exacte couvre aussi le module Accordéon et la feuille commune. Le premier contrôle local a signalé leurs anciennes empreintes et trois planches de portraits absentes dans la copie. Le paquet exécuté a été comparé aux sources après retrait du paramètre de version. Les planches sont restaurées avec leurs octets versionnés.

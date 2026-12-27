@@ -9,13 +9,15 @@ import {
   selectedTroop,
 } from './hero-sheet-data.mjs'
 import { heroSheetMarkup } from './hero-sheet-markup.mjs'
-import { heroIcon } from './hero-skills-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
+import { showCommanderDockArt } from './ui/mui-runtime.mjs'
+import { clearRenderedNodes } from './ui/render.mjs'
 const gameWidth = 800
 const gameHeight = 600
 const faceWidth = 58
 const faceHeight = 64
+const COMMANDER_FALLBACK = './web/h3-theme/commander/defense.svg'
 const drawnIcons = new WeakMap()
 const contextOf = (canvas) =>
   required(canvas.getContext('2d'), 'hero drawing context')
@@ -77,16 +79,24 @@ function restoreFocus(panel, focus) {
   focusArmySlot(panel, focus.armySlot)
 }
 function showCommanderArt(panel, session) {
-  const art = panel.querySelector('.hero-commander-art')
-  if (!art) return
+  const artHost = panel.querySelector('.hero-commander-art')
+  if (!artHost) return
   const painted = Boolean(heroIconAtlas())
-  if (art.querySelector(painted ? 'canvas' : 'img')) return
-  renderMarkup(
-    art,
-    painted
-      ? heroIcon(heroOf(session).commanderIcon)
-      : '<img src="./web/h3-theme/commander/defense.svg" alt="" width="24" height="24">',
-  )
+  if (artHost.querySelector(painted ? 'canvas' : 'img')) return
+  if (!painted) {
+    showCommanderDockArt(artHost, {
+      kind: 'fallback',
+      source: COMMANDER_FALLBACK,
+    })
+    return
+  }
+  const index = heroOf(session).commanderIcon
+  const knownIndex = typeof index === 'number' && Number.isInteger(index)
+  if (knownIndex) {
+    showCommanderDockArt(artHost, { kind: 'atlas', index })
+    return
+  }
+  clearRenderedNodes(artHost)
 }
 function chooseTab({ dataset }, session) {
   const hero = heroOf(session)
@@ -179,7 +189,7 @@ export function createHeroView(options) {
       session.destination = null
       if (panel.firstChild) {
         saveScroll()
-        renderMarkup(panel, '')
+        clearRenderedNodes(panel)
       }
       mount.hide()
     },

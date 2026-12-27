@@ -132,6 +132,10 @@ async function waitForScreenRoot(page, screen, isolatedAdventureSetup) {
   }
 }
 
+const captureScrollTargets = {
+  'hero-troop-deploy-ready': '.troop-deployment-page > .progression-scroll',
+}
+
 export async function prepareStableMatrixCapture(
   page,
   screen,
@@ -161,7 +165,7 @@ export async function prepareStableMatrixCapture(
   if (hasActiveHeading && screen.startsWith('battle-inspection-'))
     await focusInspectionTitle(page, activeHeading)
   await page.evaluate(
-    async ({ focusedHeading, construction, confirmedMarket, hoveredControl }) => {
+    async ({ focusedHeading, instantScrollTarget, confirmedMarket, hoveredControl }) => {
       const detail = {
         phase: 'waiting',
         pending: false,
@@ -184,10 +188,8 @@ export async function prepareStableMatrixCapture(
           : 0
         viewportRoot.scrollTo(0, top)
       }
-      if (construction) {
-        for (const control of document.querySelectorAll(
-          '.building-controls,.building-tabs .MuiTabs-scroller',
-        ))
+      if (instantScrollTarget) {
+        for (const control of document.querySelectorAll(instantScrollTarget))
           control.scrollTo({ left: 0, top: 0, behavior: 'instant' })
       }
       const captureRoot = document.documentElement
@@ -205,7 +207,9 @@ export async function prepareStableMatrixCapture(
     },
     {
       focusedHeading: hasActiveHeading || troopEquipmentFocused,
-      construction,
+      instantScrollTarget: construction
+        ? '.building-controls,.building-tabs .MuiTabs-scroller'
+        : captureScrollTargets[screen],
       confirmedMarket: screen === 'market-confirmed',
       hoveredControl,
     },

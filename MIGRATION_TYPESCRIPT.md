@@ -6,7 +6,15 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Château, Suppression et Actions de troupe passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52077768737) sur `5b292513`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Téléchargements à Recrutement est bloqué sur le tir perforant du jeu classique. Rang, Amélioration et Accordéons est repris séparément sur Château publié. Ses preuves natives sont renouvelées.
+
+P06. Téléchargements à Recrutement poursuit sa [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030). Château reste la version publique vérifiée sur iPhone.
+
+P06. Safari iPhone GitHub confirme la version Pages Château. Le lot Téléchargements à Recrutement poursuit sa qualification.
+
+P06. Téléchargements, Filtres, Équipement et Recrutement est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52083647182) après réussite des suites locales sur Château publié.
+
+P06. Château, Suppression et Actions de troupe est en ligne sur cdf722202 et vérifié sur Safari iPhone. Les six PR de Téléchargements à Recrutement forment le prochain lot.
 
 P06. Les deux groupes après Château sont sauvegardés. La PR 200 couvre la description de recrutement et rétablit l’audit des composants. Château reste le seul contrôle complet actif.
 
@@ -352,7 +360,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 57 écritures de HTML en texte dans 29 fichiers sur Pages (e065bd8e0). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 53 écritures de HTML en texte dans 27 fichiers sur Pages (cdf722202). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
