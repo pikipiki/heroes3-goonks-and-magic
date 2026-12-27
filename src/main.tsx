@@ -2,7 +2,9 @@ import { AdventureLoadingMessage } from './components/loading/AdventureLoadingMe
 import { TroopEquipmentCurrent } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent'
 import { CommanderTreeToolbar } from './components/hero/CommanderTreeView/CommanderTreeToolbar'
 import { CommanderTreeView } from './components/hero/CommanderTreeView/CommanderTreeView'
-import { HeroArmySlots } from './components/hero/HeroArmySlot/HeroArmySlot'
+import { HeroArmyDockFromSource } from './components/hero/HeroArmyDock/HeroArmyDock'
+import { HeroArmyPanel } from './components/hero/HeroArmyPanel/HeroArmyPanel'
+import { ArmyUpgradePage } from './pages/ArmyUpgradePage/ArmyUpgradePage'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
 import { HostedJoinForm } from './components/online/HostedJoinForm/HostedJoinForm'
@@ -63,7 +65,9 @@ import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { StorageServices } from './browser/storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
-import type { HeroArmySlotsProps } from './components/hero/HeroArmySlot/HeroArmySlot.types'
+import type { HeroArmyDockSourceProps } from './components/hero/HeroArmyDock/HeroArmyDock.types'
+import type { HeroArmyPanelProps } from './components/hero/HeroArmyPanel/HeroArmyPanel.types'
+import type { ArmyUpgradePageProps } from './pages/ArmyUpgradePage/ArmyUpgradePage.types'
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
@@ -94,11 +98,25 @@ export function showCommanderTree(
   renderScreen(host, <CommanderTreeView {...props} />)
 }
 
-export function showHeroArmySlots(
+export function showArmyUpgradePage(
   host: Element,
-  props: HeroArmySlotsProps,
+  props: ArmyUpgradePageProps,
 ): void {
-  renderScreen(host, <HeroArmySlots {...props} />)
+  renderScreen(host, <ArmyUpgradePage {...props} />)
+}
+
+export function showHeroArmyDock(
+  host: Element,
+  props: HeroArmyDockSourceProps,
+): void {
+  renderScreen(host, <HeroArmyDockFromSource {...props} />)
+}
+
+export function showHeroArmyPanel(
+  host: Element,
+  props: HeroArmyPanelProps,
+): void {
+  renderScreen(host, <HeroArmyPanel {...props} />)
 }
 
 export function showBattleResult(

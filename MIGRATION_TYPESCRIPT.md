@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Commandant, Équipement et Chargement passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52018505420) sur `e2d60d34`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Armée du héros, second sous-lot prépare la qualification des PR 137, 138, 139 et 141 à partir de `9ab21f16f`. Le dernier déploiement Pages reste la référence du contrôle.
+
+P06. Les 104 tâches de Commandant, Équipement et Chargement passent. Le commit 7e829b4ba est sur main avec 868 modules à 100 %, en vérification sur Pages et Safari. Les quatre modules DeepSeek Échange et Filtres sont acceptés et leurs trois règles de correction sont enregistrées.
 
 P06. Les seules tâches en échec de 52018505420 sont relancées sur le même commit après deux téléchargements Git de référence interrompus. Les 101 autres tâches étaient réussies. Les nettoyages Campagne et Échange sont sauvegardés sur f2f0b9dd5.
 

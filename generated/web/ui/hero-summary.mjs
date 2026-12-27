@@ -1,4 +1,11 @@
+const REACT_HERO_SHELL = '.hero-equipment-page[data-react-hero-shell]'
+export function isReactHeroShell(root) {
+  return root?.matches(REACT_HERO_SHELL) === true
+}
 export function useHeroSummary(root, header) {
+  if (isReactHeroShell(root)) {
+    return
+  }
   const stats = root.querySelector('.hero-primary')
   if (!header || !stats) return
   const viewport = root.closest('#mobile-viewport') || root

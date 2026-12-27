@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest'
 import { screen, userEvent } from 'storybook/test'
 import { expect, it } from 'vitest'
 import {

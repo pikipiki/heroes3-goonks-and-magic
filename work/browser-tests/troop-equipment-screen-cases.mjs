@@ -60,15 +60,17 @@ export const troopEquipmentScreenCases = [
 
 export async function assertTroopEquipmentScreen(page, screen, language) {
   const open = page.locator('[data-hero-troop-equipment]')
-  await open.waitFor({ state: 'attached' })
+  const french = language === 'fr'
+  const more = page.getByRole('button', {
+    name: french ? 'Autres actions' : 'More actions',
+    exact: true,
+  })
+  await open.or(more).filter({ visible: true }).first().waitFor()
   if (!(await open.isVisible())) {
-    await page
-      .locator('.hero-army-dock-tools .ui-overflow-trigger')
-      .press('Enter')
+    await more.press('Enter')
   }
   await open.tap()
   const panel = page.locator('.troop-equipment-page')
-  const french = language === 'fr'
   await panel
     .getByRole('heading', {
       name: french ? 'Équipement des troupes' : 'Troop equipment',

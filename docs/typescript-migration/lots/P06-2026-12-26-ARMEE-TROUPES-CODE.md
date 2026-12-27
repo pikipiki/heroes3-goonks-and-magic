@@ -385,6 +385,12 @@ Les deux nettoyages Campagne et Échange sont sauvegardés sur [f2f0b9dd5](https
 
 La vague DeepSeek Échange et Filtres a été lancée durant la reprise GitHub. Les envois sont suivis par 79214 et les contrôles du laboratoire par 68931. Vérifier les reçus et ajouter une règle de prévention pour chaque refus avant toute correction. Les plafonds restent à 1000 envois et 10 USD, historique compris.
 
-## Publication Commandant, Équipement et Chargement
+## Pages et nouvelle vague P06 à 0 h 59 CET
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52018505420) passe sur `e2d60d34ed86749b9f5865432fa634d72784e7b4`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+La [seconde tentative Commandant, Équipement et Chargement](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52018505420/attempts/2) réussit 104 tâches. Le commit de publication 7e829b4ba est poussé avec la preuve de 868 modules à 100 % aux quatre mesures. Le [workflow Pages 52027424355](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52027424355) est suivi par la commande 83823. Attendre la confirmation des fichiers servis et l’essai Safari avant de clôturer les PR 163, 164 et 165. La prochaine projection Armée 9ab21f16f a une base applicative équivalente à celle de ce commit. Son contrôle reste à lancer sur le parent Pages confirmé.
+
+La vague Échange et Filtres accepte les quatre modules. Deux passent au premier essai, le résumé à la première correction et le trajet à la deuxième. Les refus étaient la limite de sortie, l'accès DOM direct dans le test du résumé et le type de propriété optionnelle dans le trajet. Le modèle archivé enregistre les trois règles supplémentaires. Cumul de 28 premiers essais réussis sur 48 et de 45 modules acceptés au terme des corrections. Audit du registre à 210 envois, dont 206 reçus et quatre montants maximum. Aucune place en attente. Dépense conservatrice 2,409278712 USD, plafond 10 USD et 1000 envois. Aucun avertissement à 80 %.
+
+L’avis vide du filtre est sauvegardé sur [d23b246ed](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/backup/p06-scenario-filter-empty-20261227). Les 41 tests ciblés passent et trois modules sont à 100 % aux quatre mesures. La présentation du résumé et du trajet d’échange est en intégration dans le checkout indiqué par /private/tmp/goonk-p06-exchange-summary.current. L’en-tête accepté reste conservé dans les résultats contrôlés du laboratoire.
+
+La qualification Armée du héros, second sous-lot prépare les PR 137, 138, 139 et 141 depuis la projection vérifiée `9ab21f16f` et Pages `7e829b4ba947d86f67b1a5f39658203dd0bea468`. Les preuves ciblées des points précédents sont conservées. Attendre la qualification complète avant de publier.

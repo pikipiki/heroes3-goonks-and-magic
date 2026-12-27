@@ -57,7 +57,7 @@ export function playerControls(area) {
   const openMore = (group) =>
     user.click(
       within(group).getByRole('button', {
-        name: /^(?:More actions|Autres actions)$/u,
+        name: /^(?:More actions|Autres actions|Plus d’actions)$/u,
       }),
     )
   const pressInMore = async (group, name) => {

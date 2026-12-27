@@ -1,4 +1,5 @@
 import { createMaterialElement } from './mui-runtime.mjs'
+import { isReactHeroShell } from './hero-summary.mjs'
 import { decorateButton, uiText } from './primitives.mjs'
 import {
   disposeRecruitCalendar,
@@ -20,6 +21,7 @@ function createRecord() {
     close: null,
     modal: null,
     watchedResources: null,
+    resourceHost: null,
     resourceObserver: null,
     calendar: null,
   }
@@ -94,6 +96,7 @@ function releaseBar(record) {
   record.resourceObserver?.disconnect()
   record.resourceObserver = null
   record.watchedResources = null
+  record.resourceHost = null
   record.calendar = disposeRecruitCalendar(record.calendar)
 }
 function useModalBar(record, chrome) {
@@ -105,10 +108,13 @@ function useModalBar(record, chrome) {
   record.modal = created
   return created
 }
-function mirrorResources(record, { resources }, source) {
-  if (record.watchedResources !== source) {
+function mirrorResources(record, resources, source) {
+  const sourceChanged = record.watchedResources !== source
+  const hostChanged = record.resourceHost !== resources
+  if (sourceChanged || hostChanged) {
     record.resourceObserver?.disconnect()
     record.watchedResources = source
+    record.resourceHost = resources
     if (source) {
       const observer = new MutationObserver(() =>
         renderAvailableResources(resources, source),
@@ -133,7 +139,11 @@ function showInDialog(record, chrome, paper, active) {
   if (bar.parentElement !== paper) paper.append(bar)
   if (record.close && record.close.parentElement !== bar)
     bar.append(record.close)
-  mirrorResources(record, modal, chrome.querySelector('.mobile-resources'))
+  mirrorResources(
+    record,
+    modal.resources,
+    chrome.querySelector('.mobile-resources'),
+  )
   const calendar = chrome.querySelector('.mobile-calendar')
   const days = active ? NaN : Number(calendar?.dataset.recruitDays)
   record.calendar = renderRecruitCalendar(bar, record.calendar, days)
@@ -142,10 +152,26 @@ function showInDialog(record, chrome, paper, active) {
 function showInKingdom(record, chrome) {
   if (record.close && record.close.parentElement !== chrome)
     chrome.append(record.close)
-  if (!record.modal) return
   releaseBar(record)
-  record.modal.bar.remove()
+  record.modal?.bar.remove()
   record.modal = null
+}
+function showReactHeroRail(record, header, chrome) {
+  followSource(record, null)
+  followHeader(record, null)
+  mountClose(record, false)
+  if (record.modal) {
+    showInKingdom(record, chrome)
+  }
+  const resources = header.querySelector(
+    ':scope > [data-react-hero-rail] > .ui-purchase-resources',
+  )
+  if (!resources) {
+    releaseBar(record)
+    return
+  }
+  const source = chrome.querySelector('.mobile-resources')
+  mirrorResources(record, resources, source)
 }
 function replaceExit({ source, header, close }) {
   if (!source || !close) return
@@ -159,16 +185,22 @@ export function useRailChrome(app) {
   const chrome = app.querySelector(':scope>.mobile-top')
   if (!chrome) {
     const known = records.get(app)
-    if (known) known.calendar = disposeRecruitCalendar(known.calendar)
+    if (known) {
+      releaseBar(known)
+    }
     return
   }
   const landscape = app.clientWidth > app.clientHeight
   const header = landscape ? findRailHeader(app, chrome) : null
-  const source = header?.querySelector(closeSelector) ?? null
   const record = recordOf(app)
+  const source = header?.querySelector(closeSelector) ?? null
+  app.dataset.uiRailChrome = String(Boolean(source))
+  if (header && isReactHeroShell(header.parentElement)) {
+    showReactHeroRail(record, header, chrome)
+    return
+  }
   followSource(record, source)
   followHeader(record, header)
-  app.dataset.uiRailChrome = String(!!source)
   mountClose(record, !!source)
   const paper = header?.closest('.MuiDialog-paper')
   if (paper) showInDialog(record, chrome, paper, !!source)
