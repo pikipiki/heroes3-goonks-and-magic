@@ -41,7 +41,6 @@
     }
   ],
   "engine": [
-    "persistent installation and session recovery on chromium",
-    "persistent installation and session recovery on webkit"
+    "classic WoG and ERA gameplay"
   ]
 }
