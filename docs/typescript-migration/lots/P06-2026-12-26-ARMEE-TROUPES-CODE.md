@@ -559,3 +559,9 @@ La file séparée des anciens tests a sa preuve dynamique sur 62d265f71. Les sei
 Les PR 167, 170 à 172 sont reportées sur 44397cb0d, le SHA de publication de Bâtiments 160 à 162. Le contrôle 52063389165 qualifie Bâtiments sur 97c0c231a et son déploiement Pages est suivi par 52065492281. Les 981 tests des suites locales, les quatre projets TypeScript stricts, la portée et les contrôles de publication passent sur le nouveau candidat exact. Aucun changement de seuil. La référence partagée réutilise la version dont le contrôle complet est réussi.
 
 Démarrer une seule qualification de Présentations et Échange dès que Pages et Safari iPhone ont confirmé le parent. Dialogue et Lobby reste disponible avec ses vérifications de portée et de types.
+
+## Dialogue, Bibliothèque, Lobby et Équipement sur d34b2427c
+
+Le groupe critique des PR 173 à 178 est assemblé sans conflit sur le code exact de Présentations et Échange en qualification. Les deux vérifications TypeScript strictes, le contrôle des commentaires, la réconciliation de la portée, le lint sur les changements indexés et le format passent. Les preuves ciblées et natives du groupe sont conservées dans le relais précédent.
+
+Reprendre le diff fonctionnel sur le SHA réellement publié par Pages, vérifier la couverture ciblée et les attestations qui dépendent du parent, puis lancer les suites locales exactes. Le contrôle GitHub complet démarrera une fois celui de Présentations et Échange terminé.

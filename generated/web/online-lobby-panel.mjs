@@ -2,16 +2,35 @@ import { translate } from './online-lobby-state.mjs'
 import { required } from './required-value.mjs'
 import {
   createUIElement,
-  escapeUI,
   renderMarkup,
   restoreMovedActions,
 } from './ui/material-components.mjs'
-const panelMarkup =
-  '<header><div><h2 id="online-lobby-title"></h2><p data-online-account></p></div></header><div class="online-lobby-body"></div><footer class="online-lobby-actions"></footer>'
+import { clearRenderedNodes, renderExistingChildren } from './ui/render.mjs'
+import {
+  disposeMaterialRoot,
+  showOnlineLobbyNotice,
+} from './ui/mui-runtime.mjs'
+const NOTICE_SELECTORS = {
+  players: '[data-no-players]',
+  scenarios: '[data-online-scenario-loading]',
+}
 export const elementIn = (parent, selector) =>
   required(parent.querySelector(selector), `online ${selector}`)
 function mountParts(panel) {
-  renderMarkup(panel, panelMarkup)
+  const headerNode = document.createElement('header')
+  const labels = document.createElement('div')
+  const heading = document.createElement('h2')
+  const accountLine = document.createElement('p')
+  const bodyNode = document.createElement('div')
+  const footerNode = document.createElement('footer')
+  heading.id = 'online-lobby-title'
+  accountLine.dataset['onlineAccount'] = ''
+  bodyNode.className = 'online-lobby-body'
+  footerNode.className = 'online-lobby-actions'
+  labels.append(heading, accountLine)
+  headerNode.append(labels)
+  panel.append(headerNode, bodyNode, footerNode)
+  renderExistingChildren(panel)
   const header = elementIn(panel, 'header')
   const body = elementIn(panel, '.online-lobby-body')
   const footer = document.createElement('div')
@@ -103,15 +122,24 @@ export function createLobbyPanel(root) {
     },
     unmount() {
       actions.removeClose()
-      renderMarkup(panel, '')
+      clearRenderedNodes(panel)
       panel.remove()
       actions.forgetClassic()
       parts = undefined
     },
-    updateNotice(parent, attribute, message) {
+    updateNotice(parent, kind, message) {
       const current = parent.querySelector(':scope > .online-lobby__notice')
       if (!message) {
-        current?.remove()
+        if (current) {
+          disposeMaterialRoot(current, false)
+          current.remove()
+        }
+        return
+      }
+      const matchesKind = current?.firstElementChild?.matches(
+        NOTICE_SELECTORS[kind],
+      )
+      if (matchesKind && current?.textContent === message) {
         return
       }
       const slot = current ?? document.createElement('div')
@@ -119,7 +147,7 @@ export function createLobbyPanel(root) {
         slot.className = 'online-lobby__notice'
         parent.append(slot)
       }
-      write(slot, `<p ${attribute}>${escapeUI(message)}</p>`)
+      showOnlineLobbyNotice(slot, { kind, message })
     },
   }
 }

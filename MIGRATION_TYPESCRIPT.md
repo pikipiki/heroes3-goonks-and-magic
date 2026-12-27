@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Dialogue, Bibliothèque, Lobby et Équipement est assemblé sur d34b2427c. Les types stricts, la portée, le lint et le format passent. Il attend la publication de son parent.
+
 P06. Les suites locales de Présentations et Échange passent sur le SHA Bâtiments 44397cb0d. La qualification attend les vérifications Pages et iPhone du parent.
 
 P06. Bâtiments 97c0c231a est en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165). Les suites locales passent après mise à jour du contrat Pages.
