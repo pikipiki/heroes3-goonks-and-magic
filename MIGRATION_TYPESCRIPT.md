@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Le premier brouillon de géométrie mobile est sauvegardé à `12780f165`. Les 18 tests DOM couvrent les deux modules à 100 % aux quatre mesures. Les 27 tests Node et les parcours Chromium et WebKit passent. Reprendre ce brouillon après la fin publiée et vérifiée de P06.
+
 P06. Les six tâches du [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52146349686) passent en 5 min 28 s. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52147062770) tourne sur `7a9cd3626`. Le lot mobile est vérifié sur Pages et Safari iPhone.
 
 P06. Ossature mobile et Combat est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52143202517) à `9ce6a7c23`. Les PR 201 à 203 sont closes. Le [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52146349686) tourne sur `7a9cd3626`, avec la mesure des illustrations et le checkout réduit.
