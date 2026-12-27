@@ -7,6 +7,8 @@ import {
 } from '../../generated/web/creature-portraits.mjs'
 import {
   disposeMaterialRoot,
+  showPurchaseRecruitCalendar,
+  showPurchaseResources,
   showRecruitEconomy,
   showRecruitVariants,
 } from '../../src/main.tsx'
@@ -32,6 +34,30 @@ it('mounts the purchase stock with its price slot', () => {
   expect(screen.getByText('Stock')).toBeTruthy()
   expect(screen.getByText('0')).toBeTruthy()
   expect(screen.getAllByRole('article')).toHaveLength(2)
+})
+
+it('mounts the resources displayed in the purchase header', () => {
+  showPurchaseResources(purchase, [
+    {
+      resourceKey: 'gold',
+      resourceLabel: 'Gold 500',
+      quantityLabel: '500',
+      iconSource: undefined,
+    },
+  ])
+
+  expect(screen.getByRole('listitem', { name: 'Gold 500' })).toBeTruthy()
+  expect(screen.getByText('500')).toBeTruthy()
+})
+
+it('mounts the countdown displayed in the purchase header', () => {
+  showPurchaseRecruitCalendar(purchase, {
+    recruitsLabel: 'Recruits',
+    daysLabel: '3d',
+  })
+
+  expect(screen.getByText('Recruits')).toBeTruthy()
+  expect(screen.getByText('3d')).toBeTruthy()
 })
 
 it('mounts a variant canvas compatible with the native portrait factory', () => {

@@ -538,7 +538,6 @@
   "src/browser/ui/panel-mount.mts goonk/namedFunctions": 2,
   "src/browser/ui/primitives.mts func-style": 5,
   "src/browser/ui/purchase-context.mts func-style": 3,
-  "src/browser/ui/purchase-context.mts id-denylist": 5,
   "src/browser/ui/radar-chart.mts func-style": 1,
   "src/browser/ui/rail-chrome.mts func-style": 1,
   "src/browser/ui/rail-chrome.mts id-length": 4,

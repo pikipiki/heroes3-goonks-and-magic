@@ -293,6 +293,8 @@ export function showCreatureAdviceContent(
 }
 
 export {
+  showPurchaseRecruitCalendar,
+  showPurchaseResources,
   showRecruitEconomy,
   showRecruitVariants,
 } from './pages/RecruitmentPresentation/mountRecruitmentPresentation'

@@ -523,3 +523,17 @@ Le plafond DeepSeek confirmé est de 1 000 envois et 10 USD, dépenses passées 
 Les PR 173 à 178 sont préparées sur 48891272c, candidat de Présentations et Échange. 734 tests ciblés passent. Vingt modules atteignent 100 % aux quatre mesures. Le module de rendu partagé atteint aussi 100 % aux quatre mesures avec ses essais de restauration et de cycle de vie, pour un contrôle de 737 tests. Les trois attestations natives passent après isolement des trois changements de nettoyage dans web/mobile.mjs. Les imports de montage ciblent le module de rendu et conservent le fichier d’adaptation attesté.
 
 Attendre le parent réellement publié, puis refaire les suites du workflow et lancer un seul contrôle complet. Les travaux mobiles isolés restent à reprendre avec les preuves natives. Conserver les PR avec changements encore en attente. Aucun déploiement du relais multijoueur.
+
+
+## Attestations natives des changements différés
+
+La copie réunit les changements restants des PR 166 et 168 et trois nettoyages du démontage mobile. Le cas réel d’embuscade confirme la graine 1, l’avertissement, les 500 pièces d’or, les trois passages pendant le délai et la conservation de la séquence. Le cas réel de bannières passe avec la version de sauvegarde 964 du moteur installé. Le réglage déjà prévu par le test fixe cette version sans en changer les assertions. Les variantes d’accès bloqué, de difficulté élevée et d’option désactivée passent également. Les trois tests des attestations et les 37 tests ciblés passent.
+
+Les liaisons de source ajoutent leurs empreintes finales aux empreintes historiques, à partir des parcours authentiques. Les rapports locaux suivants attestent la révision testée. Les sauvegardes de test restent hors du dépôt.
+
+- rogue-ambush `7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745`
+- town-banners-save964 `f541272cf0e2c7d6355cd1c4c67143106207d2b14c383755769186172057bf07`
+- town-banners-difficulty `d9e66670fee052cdd570acefc86f4bb0c393e0fafd5583e1cb0f66011b719b84`
+- town-banners-disabled `ea1abbac8a3974cd0c35cbb18688d001b9c4143da5d12ff04b0ade593d59eaca`
+
+Les deux groupes précédents doivent terminer leurs contrôles et publications avant celui-ci. Rejouer les suites GitHub après le report sur le dernier parent publié.
