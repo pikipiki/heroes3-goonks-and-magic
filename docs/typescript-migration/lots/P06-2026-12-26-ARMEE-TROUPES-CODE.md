@@ -621,3 +621,7 @@ Les PR 166, 168 et 186 sont reprises sur 9cd8d780f sans dépendance au lot Dialo
 ## Rang, Amélioration, Accordéons, Portraits et Icône commandant
 
 Les PR 187 à 191 sont reprises sur 24315ed1e dans la chaîne autonome. Le montage de l’icône du commandant est isolé dans sa propre fonction d’entrée, avec son test de montage, pour avancer avant le lot Dialogue et Lobby. Les projets stricts UI et navigateur et 44 tests ciblés passent. Six modules React atteignent 100 % aux quatre mesures. Les preuves natives de l’embuscade et des bannières passent 3 tests sur 3 avec l’archive réelle. Les comparaisons des PR d’origine sont conservées et la qualification intégrale doit être rejouée sur la future révision Pages.
+
+## Cadre Château, Scénario en ligne et Création hébergée
+
+Les PR 192 à 194 sont reprises sur le lot critique autonome 4fb12ccdc. Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur et 115 tests ciblés. Les quatre modules du groupe mesurent 100 % aux quatre mesures. Le prochain assemblage ajoute les PR 195 à 197 dans la même qualification critique de six PR, sous réserve de réussite des tests des deux ensembles. La qualification, Pages et Safari restent à faire après publication du parent.

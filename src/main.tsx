@@ -339,3 +339,5 @@ export { showCommanderDockArt } from './pages/CommanderSummary/mountCommanderDoc
 
 export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
+
+export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'

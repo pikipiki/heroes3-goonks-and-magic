@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Cadre Château, Scénario en ligne et Création hébergée passent 115 tests ciblés sur la préparation autonome.
+
 P06. Rang, Amélioration, Accordéons, Portraits et Icône commandant est repris sur le groupe indépendant de Recrutement. Les 44 tests ciblés et les trois validations natives passent.
 
 P06. Les filtres différés et le recrutement sont repris après Téléchargements. Les 38 tests ciblés et les trois validations natives passent.
