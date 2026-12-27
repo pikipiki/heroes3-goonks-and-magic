@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les suites et le rapprochement de la qualification finale sont verts. Les deux parcours du groupe Taverne et Armée passent leur [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52161084920) après le téléchargement interrompu. La relance officielle du seul groupe attend la fin de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847).
+
 P06. Les 14 tâches du [dernier précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949) passent en 7 min 28 s, avec les quatre fragments et le rapprochement. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) tourne sur `e10a813c4`. Sa référence est la qualification acceptée d’Échange.
 
 P06. Le rapprochement du premier précontrôle final signale la disposition horizontale des onglets. La mesure ciblée corrigée passe cinq tests et 100 % aux quatre mesures. Le [précontrôle exact corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949) tourne sur `e10a813c4`.

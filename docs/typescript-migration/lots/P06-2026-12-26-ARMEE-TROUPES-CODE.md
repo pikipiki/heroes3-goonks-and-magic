@@ -1028,3 +1028,9 @@ Le [précontrôle final corrigé](https://github.com/pikipiki/heroes3-goonks-and
 Le [comparatif à blanc](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52159877480) a réussi les vrais types stricts, ESLint et tests ciblés sur un module navigateur et un composant React dans le conteneur isolé. Le registre n’a reçu aucun envoi pour le comparatif. Le lancement vérifie exactement la dernière publication Pages et ce test synthétique. Budget maximal 5 USD sur les trois configurations. Les dix sujets et les 29 tests de référence sont scellés.
 
 Préparations séparées. P04 `224eba3f1`, dimensions du viewport, 16 tests et 100 % aux quatre mesures. P05 `4582c7787`, branchement du calcul typé au sélecteur commun, 14 tests. P07 `bd385240f`, assemblage des deux modules dans le démarrage hébergé, neuf tests. Les compositions restent à qualifier après P06 et selon l’ordre P04, P05, P07.
+
+## Relais P06 du 27 décembre à 20 h 51
+
+Le groupe 6 du contrôle du paquet a échoué avant les parcours. GitHub a refusé la relance de la tâche tant que la [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) n’était pas terminée. Les deux parcours passent leur [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52161084920). La relance officielle est préparée pour le seul groupe en échec. Pages Échange continue. Son essai Safari exact conditionne la dernière publication P06.
+
+P04. `a3a029175` partage l’archive moteur dans GitHub, vérifie l’objet Git et conserve deux tentatives de trois minutes en secours. Les 23 tests de contrat passent. Une petite archive confirme le transfert repris et le nettoyage du fichier partiel. Les 44 tests de géométrie couvrent cinq modules à 100 % aux quatre mesures. Le précontrôle P04 est prêt à partir pendant Pages du dernier lot P06. Le comparatif démarre après Pages P06 vérifié, en parallèle de Safari, et utilise le test à blanc déjà réussi.
