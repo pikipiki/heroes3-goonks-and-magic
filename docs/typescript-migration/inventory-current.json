@@ -2344,6 +2344,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-motion.mjs": {
+    "evidence": "src/browser/mobile-motion.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-orientation.mjs": {
+    "evidence": "src/browser/mobile-orientation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-press.mjs": {
     "evidence": "src/browser/mobile-press.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2361,6 +2371,11 @@
   },
   "generated/web/mobile-tavern.mjs": {
     "evidence": "src/browser/mobile-tavern.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-viewport-conditions.mjs": {
+    "evidence": "src/browser/mobile-viewport-conditions.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4904,6 +4919,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-motion.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-orientation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-press.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
@@ -4925,6 +4952,12 @@
   "src/browser/mobile-tavern.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-tavern.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport-conditions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11892,6 +11925,11 @@
   },
   "tests/quality/mobile-optional-art-preload.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-orientation.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
