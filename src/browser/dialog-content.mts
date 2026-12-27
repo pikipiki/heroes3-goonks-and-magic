@@ -7,6 +7,9 @@ import {
   gameText,
 } from './dialog-labels.mjs'
 import { isCommander, isSummary, localized } from './dialog-state.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { createCommanderChoiceField } from './ui/commander-skill.mjs'
+import { readMessage, renderMaterialNodes } from './ui/mui-runtime.mjs'
 import type {
   DialogChoice,
   DialogData,
@@ -14,7 +17,6 @@ import type {
   NativeDialogState,
 } from './dialog-state.mjs'
 import {
-  commanderChoiceMarkup,
   createUIElement,
   creatureStatsMarkup,
   renderMarkup,
@@ -111,7 +113,12 @@ export function createChoices(view: DialogView, icons: CampaignIcon[]) {
       state.dialogKind === 'commander'
         ? inspect
         : choices.findIndex((choice) => choice.selected)
-    renderMarkup(list, commanderChoiceMarkup(choices, selected))
+    const language = getLanguage()
+    const field = createCommanderChoiceField(choices, selected, {
+      label: readMessage('commanderChoice.label', language),
+      prompt: readMessage('commanderChoice.prompt', language),
+    })
+    renderMaterialNodes(list, [field])
 
     return list
   }

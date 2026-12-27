@@ -1,3 +1,4 @@
+import { getLanguage } from './locale-state.mjs'
 import { buildingDock } from './town-building-dock.mjs'
 import { projectMarkup, sideMarkup } from './town-building-detail.mjs'
 import { buildingDetailContent } from './town-building-detail-content.mjs'
@@ -15,9 +16,10 @@ import {
   useActionDock,
   useScreenControls,
 } from './ui/material-components.mjs'
-import { escapeUI, uiText } from './ui/primitives.mjs'
 import {
   disposeMaterialRoot,
+  readMessage,
+  showBuildingCompletion,
   showTownBuildingDetail,
   showTownBuildingDock,
   showTownBuildingList,
@@ -74,28 +76,47 @@ export const sheetOf = (body: Element) =>
 export const listOf = (body: Element) =>
   required(body.querySelector('.building-list'), 'building list')
 
-function completedMarkup(
+function completedCreature(
   { unlockRoute }: ConstructionView,
   building: BuildingCard | undefined,
-) {
-  return unlockRoute && building?.id === unlockRoute.id && building.built
-    ? `<p class="building-completed" role="status"><span>${uiText('Creature unlocked', 'Créature débloquée')}</span> · ${escapeUI(unlockRoute.name)}</p>`
-    : ''
+): string | undefined {
+  if (unlockRoute && building?.id === unlockRoute.id && building.built) {
+    return unlockRoute.name ?? ''
+  }
+
+  return undefined
+}
+
+function mountCompletion(
+  panel: Element,
+  creatureName: string | undefined,
+): void {
+  if (creatureName === undefined) {
+    return
+  }
+
+  const side = required(
+    panel.querySelector('.building-side-info'),
+    'building side',
+  )
+  const host = document.createElement('div')
+  const label = readMessage('buildingCompletion.label', getLanguage())
+  side.append(host)
+  showBuildingCompletion(host, { label, creatureName })
 }
 
 function buildingMarkup(
   { body, view, artwork }: PanelParts,
   state: ConstructionState,
   building: BuildingCard,
-  completed: string,
 ) {
   const project = projectMarkup(view, state, building, isWide(body))
-  const side = sideMarkup(artwork, state, building, completed)
+  const side = sideMarkup(artwork, state, building)
 
   return `<div class="building-content">${project}<article class="building-detail"></article></div>${side}`
 }
 
-function canGoBack(view: ConstructionView, completed: string) {
+function canGoBack(view: ConstructionView, completed: boolean) {
   const { unlockRoute, project, selected } = view
   if (completed) return false
 
@@ -170,13 +191,13 @@ function describeSheet(
   panel: Element,
   building: BuildingCard | undefined,
   view: ConstructionView,
-  completed: string,
+  completed: boolean,
 ) {
   dataset['buildingView'] = building ? 'detail' : 'list'
   dataset['buildingProject'] = String(
     !!panel.querySelector('.building-project'),
   )
-  dataset['buildingCompleted'] = String(!!completed)
+  dataset['buildingCompleted'] = String(completed)
   dataset['buildingBack'] = String(!!building && canGoBack(view, completed))
 }
 
@@ -265,14 +286,17 @@ export function createBuildingPanel(
     stop()
     events = new AbortController()
     const { signal } = events
-    const completed = completedMarkup(view, building)
+    const creatureName = completedCreature(view, building)
     const markup = building
-      ? buildingMarkup(parts, state, building, completed)
+      ? buildingMarkup(parts, state, building)
       : buildingListMarkup(view, cards)
     renderMarkup(panel, markup, { stable: !building })
+    mountCompletion(panel, creatureName)
+
     removeDock()
     const sheet = sheetOf(body)
-    if (sheet) describeSheet(sheet, panel, building, view, completed)
+    if (sheet)
+      describeSheet(sheet, panel, building, view, creatureName !== undefined)
 
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
 

@@ -625,3 +625,7 @@ Les PR 187 à 191 sont reprises sur 24315ed1e dans la chaîne autonome. Le monta
 ## Cadre Château, Scénario en ligne et Création hébergée
 
 Les PR 192 à 194 sont reprises sur le lot critique autonome 4fb12ccdc. Les projets stricts UI et navigateur passent, ainsi que l’émission navigateur et 115 tests ciblés. Les quatre modules du groupe mesurent 100 % aux quatre mesures. Le prochain assemblage ajoute les PR 195 à 197 dans la même qualification critique de six PR, sous réserve de réussite des tests des deux ensembles. La qualification, Pages et Safari restent à faire après publication du parent.
+
+### Lot critique de six PR 192 à 197
+
+Les PR 195 à 197 sont ajoutées au même groupe que les PR 192 à 194. Le dialogue de choix du commandant conserve la fiche de résumé de ce parent et monte son nouveau champ depuis des nœuds natifs. Les projets stricts UI et navigateur et les 146 tests ciblés passent. Six modules mesurent 100 % aux quatre mesures. Les quatre validations natives de l’embuscade, des bannières et du choix du commandant passent avec l’archive réelle. Les comparaisons des PR d’origine sont conservées et devront être rejouées sur le SHA Pages du parent. Preuves locales dans /private/tmp/goonk-p06-hosted-creature-commander-targeted.log et /private/tmp/goonk-p06-hosted-creature-commander-native.log.

@@ -1,3 +1,5 @@
+import type { CreatureDetailTabsProps } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs.types.js'
+import type { BuildingCompletedNoticeProps } from '../../components/town/BuildingCompletedNotice/BuildingCompletedNotice.types.js'
 import type { CreatureUpgradesProps } from '../../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
 import type { CommanderDockArtProps } from '../../components/hero/CommanderDockArt/CommanderDockArt.types.js'
 import type {
@@ -79,4 +81,14 @@ export declare function showOnlineScenarioRows(
   host: Element,
   rows: readonly OnlineScenarioRowView[],
   preview: PreviewScenario,
+): void
+
+export declare function showCreatureDetailTabs(
+  host: Element,
+  props: CreatureDetailTabsProps,
+): void
+
+export declare function showBuildingCompletion(
+  host: Element,
+  props: BuildingCompletedNoticeProps,
 ): void
