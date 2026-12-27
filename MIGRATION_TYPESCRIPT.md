@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les six tâches du précontrôle Présentations passent en 6 min 16 s. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52140823157) tourne sur `f98c3cd75` pendant la [publication Pages mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139908590). Les deux parcours moteur prévus pour Écrans en ligne et Échange passent localement.
+
 P06. Rang et Accordéons est vérifié sur Pages et Safari GitHub. Les PR 187 à 191 et 198 sont closes. Ossature mobile et Combat `9ce6a7c23` est sur main avec 106 tâches réussies et 945 modules entièrement couverts. [Pages mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139908590) et le [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139946369) se poursuivent ensemble.
 
 P06. Rang et Accordéons est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) sur `9d47e5ff8`. Ossature mobile et Combat peut être publié avec ses 106 tâches réussies et 945 modules entièrement couverts. Le précontrôle Présentations commence pendant Pages mobile.
