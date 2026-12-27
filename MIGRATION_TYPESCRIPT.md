@@ -6,15 +6,27 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les 20 essais du module Illustration des bâtiments passent avec 100 % aux quatre mesures. Le parcours moteur hébergé et Compagnon passent dans la qualification des présentations. Les deux corrections repartent en précontrôle.
+P05. La géométrie des sélecteurs est préparée sur une branche séparée. Le module DeepSeek corrigé passe trois tests et les quatre mesures à 100 %. Son intégration dans le sélecteur commun attend le lot P05.
 
-P06. Les présentations conservent la couverture du format de prix encore exporté et réduisent le checkout des comparaisons. Le fragment Compagnon et le parcours moteur hébergé passent dans le dernier contrôle GitHub. Le précontrôle de la correction devra confirmer les quatre mesures avant une nouvelle qualification.
+P06. Les fragments et le rapprochement de Présentations sont verts. La dernière comparaison Chargement se poursuit après la récupération lente des dépendances de navigateur. Le précontrôle complet du prochain lot est sauvegardé à `ec3479a62`. Les quatre fragments tournent dans son propre essai GitHub.
 
-P06. Les catalogues français et anglais des présentations sont de nouveau triés après leur recomposition. Le contrat de traduction passe et rejoint le précontrôle du lot.
+La publication de P06 reste prioritaire. DeepSeek prépare en parallèle des modules simples de P04, P05 et P07 ainsi que le pilote des 20 anciens tests sur des branches séparées. Suivre les modules acceptés et refusés. Après la dernière publication P06, comparer le circuit flash high, OpenCode flash high et OpenCode V4 Pro sur les mêmes dix modules, sous 5 USD au total, avec vingt étapes maximum par essai OpenCode et chaque appel réservé dans le registre.
 
-P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. La comparaison ciblée des 72 écrans passe après la correction du libellé de construction. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.
+P04. Le premier brouillon de géométrie mobile est sauvegardé à `12780f165`. Les 18 tests DOM couvrent les deux modules à 100 % aux quatre mesures. Les 27 tests Node et les parcours Chromium et WebKit passent. Reprendre ce brouillon après la fin publiée et vérifiée de P06.
 
-P06. Ossature mobile et Combat passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) sur `ea9c06bd`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Les six tâches du [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52146349686) passent en 5 min 28 s. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52147062770) tourne sur `7a9cd3626`. Le lot mobile est vérifié sur Pages et Safari iPhone.
+
+P06. Ossature mobile et Combat est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52143202517) à `9ce6a7c23`. Les PR 201 à 203 sont closes. Le [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52146349686) tourne sur `7a9cd3626`, avec la mesure des illustrations et le checkout réduit.
+
+P06. Les suites locales passent sur la composition Écrans en ligne et Échange avec le candidat Présentations `9de43f266` et le checkout réduit `f5639f8bf`. Elles conservent 981 réussites et 55 cas conditionnels. La qualification Présentations et Safari du lot mobile se poursuivent chez GitHub.
+
+P06. Ossature mobile et Combat est en ligne sur `9ce6a7c23` après les [dix tâches Pages réussies](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139908590). [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52143202517) est en cours. Les présentations corrigées `9de43f266` passent le précontrôle en 7 min 18 s et leur [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52143614479) tourne.
+
+P06. Les catalogues des présentations sont corrigés sur `9de43f266`. Les 836 tests du fragment local passent. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52142192935) se poursuit pendant la fin de la première qualification. Pages mobile passe les suites et vérifie Storybook.
+
+P06. Les six tâches du précontrôle Présentations passent en 6 min 16 s. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52140823157) tourne sur `f98c3cd75` pendant la [publication Pages mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139908590). Les deux parcours moteur prévus pour Écrans en ligne et Échange passent localement.
+
+P06. Rang et Accordéons est vérifié sur Pages et Safari GitHub. Les PR 187 à 191 et 198 sont closes. Ossature mobile et Combat `9ce6a7c23` est sur main avec 106 tâches réussies et 945 modules entièrement couverts. [Pages mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139908590) et le [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139946369) se poursuivent ensemble.
 
 P06. Rang et Accordéons est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) sur `9d47e5ff8`. Ossature mobile et Combat peut être publié avec ses 106 tâches réussies et 945 modules entièrement couverts. Le précontrôle Présentations commence pendant Pages mobile.
 
@@ -42,7 +54,7 @@ P06. Créatures reste en ligne et passe Safari sur `2fd50da38`. Rang et Accordé
 
 P06. Créatures est vérifié sur Pages et Safari iPhone au commit `2fd50da38`. Le précontrôle Rang et Accordéons passe sur `0fc38aa6f` après correction du contrat de suites. Le fragment de qualification en échec passe seul avec 826 essais. Attendre la fin du contrôle complet en cours avant de lancer celui du commit corrigé.
 
-P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend après P06 avec 20 anciens tests ou scripts à convertir par ajout de types stricts, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
+P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend dès maintenant dans une branche séparée, avec un essai de 20 anciens tests, puis les scripts. Les essais lourds se font sur GitHub. Ajouter uniquement les types nécessaires à TypeScript strict, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
 
 P06. Créatures est en ligne sur 2fd50da38 et attend Safari iPhone. Rang et Accordéons est en précontrôle GitHub sur b81b8187c. La navigation et l’échange sont sauvegardés dans les PR 214 et 215. Le registre DeepSeek conserve ses dépenses avec les nouveaux plafonds de 50 USD et 5 000 envois.
 

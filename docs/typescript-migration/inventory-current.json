@@ -2974,6 +2974,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/adaptive-select-geometry.mjs": {
+    "evidence": "src/browser/ui/adaptive-select-geometry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/battle-controls.mjs": {
     "evidence": "src/browser/ui/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5637,6 +5642,12 @@
   "src/browser/ui/action-tile.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-widgets.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/adaptive-select-geometry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/adaptive-select-geometry.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9880,6 +9891,11 @@
   "tests/quality/.storybook/preview.jsx": {
     "evidence": "tests/quality/vitest.storybook.config.mjs:5-7 (explicit configDir, conventional preview); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/adaptive-select-geometry.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/advanced-classes-details.test.mjs": {

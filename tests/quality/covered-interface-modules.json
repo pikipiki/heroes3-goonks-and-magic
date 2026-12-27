@@ -22,6 +22,7 @@
   "generated/web/troop-equipment-current.mjs",
   "generated/web/troop-equipment-shell.mjs",
   "generated/web/ui/accordion.mjs",
+  "generated/web/ui/adaptive-select-geometry.mjs",
   "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.tsx",
   "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx",
   "src/components/battle/LossRow/LossRow.tsx",
