@@ -418,6 +418,10 @@
       "area": "Démarrage et stockage",
       "code": [
         "web/mobile-viewport.mjs",
+        "web/mobile-viewport-conditions.mjs",
+        "web/mobile-viewport-sizing.mjs",
+        "web/mobile-orientation.mjs",
+        "web/mobile-motion.mjs",
         "web/mobile-layout.mjs",
         "web/mobile-render.mjs",
         "web/scene-region.mjs",

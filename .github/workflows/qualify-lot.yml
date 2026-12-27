@@ -156,13 +156,8 @@ jobs:
             git checkout --quiet "$previous"
           fi
           git rev-parse HEAD
-      - name: Fetch the engine archive selected by the candidate
-        run: |
-          set -euo pipefail
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-          test -n "$archive"
-          mkdir -p "$(dirname "$archive")"
-          git cat-file blob "HEAD:$archive" > "$archive"
+      - name: Fetch the engine archive selected by the measured revision
+        run: bash tests/quality/stage-package.sh --fetch-archive
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
@@ -437,13 +432,19 @@ jobs:
             !/outputs/**/*.png
             /outputs/goonk-art/portraits-hd-*-v1.png
           sparse-checkout-cone-mode: false
-      - name: Fetch the engine archive selected by the candidate
+      - name: Fetch and identify the engine archive selected by the candidate
+        id: engine_archive
         run: |
           set -euo pipefail
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-          test -n "$archive"
-          mkdir -p "$(dirname "$archive")"
-          git cat-file blob "HEAD:$archive" > "$archive"
+          bash tests/quality/stage-package.sh --fetch-archive
+          printf 'path=%s\n' "$(bash tests/quality/stage-package.sh --archive-path)" >> "$GITHUB_OUTPUT"
+      - name: Share the authenticated candidate engine archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-candidate-engine-archive
+          path: ${{ steps.engine_archive.outputs.path }}
+          if-no-files-found: error
+          compression-level: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -542,6 +543,13 @@ jobs:
           else
             echo 'Inputs or donor proof could not be verified. Running the browser checks.'
           fi
+      - name: Download the shared candidate engine archive
+        if: steps.donor.outputs.eligible == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: qualified-candidate-engine-archive
+          path: ${{ runner.temp }}/goonk-candidate-engine-archive
       - name: Build and verify the candidate package
         id: candidate
         if: steps.donor.outputs.eligible == 'true'
@@ -553,10 +561,8 @@ jobs:
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: |
           set -euo pipefail
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-          test -n "$archive"
-          mkdir -p "$(dirname "$archive")"
-          git cat-file blob "HEAD:$archive" > "$archive"
+          GOONK_ENGINE_ARCHIVE_DIR="$RUNNER_TEMP/goonk-candidate-engine-archive" \
+            bash tests/quality/stage-package.sh --fetch-archive
           npm install --global pnpm@12.3.4 --ignore-scripts
           pnpm install --frozen-lockfile --ignore-scripts
           node scripts/verify-web-inputs.mjs
@@ -865,13 +871,16 @@ jobs:
             /*
             !/outputs/
           sparse-checkout-cone-mode: false
-      - name: Fetch the engine archive selected by the candidate
-        run: |
-          set -euo pipefail
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-          test -n "$archive"
-          mkdir -p "$(dirname "$archive")"
-          git cat-file blob "HEAD:$archive" > "$archive"
+      - name: Download the shared candidate engine archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: qualified-candidate-engine-archive
+          path: ${{ runner.temp }}/goonk-candidate-engine-archive
+      - name: Verify the shared candidate engine archive or retry Git
+        env:
+          GOONK_ENGINE_ARCHIVE_DIR: ${{ runner.temp }}/goonk-candidate-engine-archive
+        run: bash tests/quality/stage-package.sh --fetch-archive
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -988,13 +997,16 @@ jobs:
             /*
             !/outputs/
           sparse-checkout-cone-mode: false
-      - name: Fetch the engine archive selected by the candidate
-        run: |
-          set -euo pipefail
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-          test -n "$archive"
-          mkdir -p "$(dirname "$archive")"
-          git cat-file blob "HEAD:$archive" > "$archive"
+      - name: Download the shared candidate engine archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: qualified-candidate-engine-archive
+          path: ${{ runner.temp }}/goonk-candidate-engine-archive
+      - name: Verify the shared candidate engine archive or retry Git
+        env:
+          GOONK_ENGINE_ARCHIVE_DIR: ${{ runner.temp }}/goonk-candidate-engine-archive
+        run: bash tests/quality/stage-package.sh --fetch-archive
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -1394,13 +1406,16 @@ jobs:
             /*
             !/outputs/
           sparse-checkout-cone-mode: false
-      - name: Fetch the engine archive selected by the candidate
-        run: |
-          set -euo pipefail
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-          test -n "$archive"
-          mkdir -p "$(dirname "$archive")"
-          git cat-file blob "HEAD:$archive" > "$archive"
+      - name: Download the shared candidate engine archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: qualified-candidate-engine-archive
+          path: ${{ runner.temp }}/goonk-candidate-engine-archive
+      - name: Verify the shared candidate engine archive or retry Git
+        env:
+          GOONK_ENGINE_ARCHIVE_DIR: ${{ runner.temp }}/goonk-candidate-engine-archive
+        run: bash tests/quality/stage-package.sh --fetch-archive
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les suites préparent une archive moteur commune pour les parcours GitHub. Les tâches vérifient son identifiant Git. Si nécessaire, elles retentent le téléchargement Git une seule fois après trois minutes maximum. Les 23 tests de contrat CI et un transfert tronqué simulé passent.
+
 P04. Le calcul des dimensions après rotation est extrait et typé. Les 16 tests des trois suites de viewport maintiennent les quatre mesures à 100 % sur le module ajouté. La qualification de la pile reste à lancer après P06.
 
 P04. Les gestes mobiles, l’orientation physique et les mesures de viewport sont regroupés sur une branche de préparation issue du dernier candidat P06. Les preuves isolées restent consignées. La prochaine étape est de valider la composition après la publication de P06.
