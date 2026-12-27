@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La feuille de composition applique le trait d’échange d’un pixel dans les deux préparations successives. Les deux parcours donnent 24 captures exactes chacun. Toutes les captures du dernier lot correspondent à un rendu antérieur observé.
+
 P06. Le lot Écrans en ligne et Échange stabilise l’indicateur horizontal WebKit. Les 159 tests ciblés passent et deux passages du parcours de fermeture et réouverture donnent chacun 24 captures identiques.
 
 P06. Préparation du groupe critique 176, 177 et 210 à 213. Les salons, les invitations, les parties enregistrées et l’échange passent 518 essais et 25 modules à 100 %. Les 32 comparaisons mobiles passent et les neuf stories ciblées passent dans Chromium et WebKit. Recomposer après la publication des présentations et du garde du disque.
