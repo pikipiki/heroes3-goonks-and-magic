@@ -1142,3 +1142,7 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 ## Précontrôle P05 sur la publication P04
 
 Le candidat préparé `93a36d24f` est recomposé sur `8ebedb8c5` pendant sa publication Pages. Les 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures. Le précontrôle ajoute les stories des onglets, les interactions des sélecteurs, les comparaisons des trois écrans touchés, le lancement moteur, les quatre fragments de couverture complète et leur rapprochement. Lancer la qualification seulement après le précontrôle et Pages P04.
+
+## Argument optionnel du libellé P05
+
+Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186828082/job/161377046750) refuse le test sans option de traduction, car le JavaScript émis rendait `literal` obligatoire à l'inférence. La valeur par défaut conserve le comportement de la source typée. Le contrôle de types et les deux tests ciblés avec couverture passent. Rejouer les suites sur ce SHA puis le précontrôle exact.
