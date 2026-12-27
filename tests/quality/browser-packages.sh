@@ -78,7 +78,11 @@ keep_signed_packages() {
 }
 
 restore() {
-  gh run download "$PACKAGES_RUN" --repo "$GITHUB_REPOSITORY" -n "$PACKAGES_NAME" -D "$packages_dir"
+  local command=(gh run download "$PACKAGES_RUN" --repo "$GITHUB_REPOSITORY" -n "$PACKAGES_NAME" -D "$packages_dir")
+  if ! timeout --kill-after=5 75 "${command[@]}"; then
+    echo 'Retrying the shared browser packages download.' >&2
+    timeout --kill-after=5 75 "${command[@]}"
+  fi
   refresh_index
   keep_signed_packages
 }

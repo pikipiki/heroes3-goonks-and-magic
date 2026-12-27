@@ -74,7 +74,7 @@ it('joins every Vitest shard before applying the coverage gate', () => {
   expect(assembled).toContain('vitest run --merge-reports=')
   expect(assembled).toContain('vitest list --filesOnly')
   expect(assembled).toContain('name: measure-${{ matrix.revision }}')
-  expect(reconcile).toContain('needs: measure-assembled')
+  expect(reconcile).toMatch(/needs: .*measure-assembled/u)
   expect(reconcile).toContain('name: measure-candidate')
   expect(reconcile).toContain('name: measure-previous')
 })
