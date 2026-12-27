@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Dialogue et Lobby reste bloqué par un SIGABRT du moteur pendant le test des cartes aléatoires. Le groupe Château, Suppression et Actions de troupe est préparé sur Pages e065bd8e0.
+
 P06. Dialogue et Lobby reste en seconde qualification. La correction de propriété du titre de créature est sauvegardée pendant ses tests.
 
 P06. Safari iPhone GitHub confirme Présentations et Échange. La seconde qualification de Dialogue et Lobby se poursuit et l’intégration de l’en-tête de créature est sauvegardée.
