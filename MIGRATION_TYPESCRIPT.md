@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. La première vague compte quatre refus au premier passage. Une réponse est tronquée et trois échouent aux types stricts. Trois réponses de la deuxième vague sont équivalentes après retrait des types et passent ensuite au contrôle GitHub. Le quatrième candidat est également tronqué.
+
 P09. Trois réponses de la première vague passent la preuve d’équivalence après retrait des types. La qualification des tests est préparée sur une branche pilote GitHub séparée. Une réponse s’est arrêtée à la limite de sortie.
 
 La publication de P06 reste prioritaire. DeepSeek prépare en parallèle des modules simples de P04, P05 et P07 ainsi que le pilote des 20 anciens tests sur des branches séparées. Suivre les modules acceptés et refusés. Après la dernière publication P06, comparer le circuit flash high, OpenCode flash high et OpenCode V4 Pro sur les mêmes dix modules, sous 5 USD au total, avec vingt étapes maximum par essai OpenCode et chaque appel réservé dans le registre.

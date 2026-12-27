@@ -974,3 +974,5 @@ Le pilote P09 conserve les 14 conversions validées. Les 20 nouveaux fichiers so
 ## Pilote des anciens tests P09
 
 Le premier lot de réponses DeepSeek contient trois fichiers équivalents après retrait des types. La quatrième réponse a atteint la limite de sortie. GitHub doit vérifier les types stricts, la dette de style transférable et le même nombre de tests pour les trois candidats. La vérification compare les sources avant toute exécution de la version typée. Le pilote reste isolé de la branche P06.
+
+P09. La première vague compte quatre refus au premier passage. Une réponse est tronquée et trois échouent aux types stricts. Trois réponses de la deuxième vague sont équivalentes après retrait des types et passent ensuite au contrôle GitHub. Le quatrième candidat est également tronqué. Le global indexé par un symbole, le faux événement incomplet et l’accès à une valeur éventuellement absente ont des règles dédiées dans les demandes de correction. Les demandes supplémentaires restent en attente du contrôle d’autorisation.
