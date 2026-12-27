@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Relais au seuil des 10 %. Le contrôle Bâtiments 52039180160 signale une couverture incomplète du module des illustrations. Les projections suivantes sont sauvegardées. Armée 1a2e0b1f8 reste en ligne et vérifiée sur iPhone.
+
 P06. Safari iPhone GitHub confirme Armée 1a2e0b1f8. Bâtiments 52039180160 tourne sur 65819e5d8. Les six PR Présentations et Échange sont assemblées et passent 397 essais ciblés. Dialogue et les trois brouillons de bibliothèque, lobby et équipement sont sauvegardés.
 
 P06. Armée 137, 138, 139 et 141 est en ligne sur 1a2e0b1f8. Les neuf tâches Pages passent et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Il reste 68 écritures HTML dans 35 fichiers sur la version publique. Le prochain contrôle porte sur Bâtiments 160 à 162.
