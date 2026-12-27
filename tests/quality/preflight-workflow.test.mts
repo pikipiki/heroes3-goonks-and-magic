@@ -57,11 +57,11 @@ it('runs all four coverage parts and checks the declared gameplay and engine jou
 
 it('reuses the two exact coverage measurements when every proof gate succeeded', () => {
   const repository = 'example/heroes'
-  const pin = { run: 52159748847, sha: 'a'.repeat(40) }
+  const proofPin = { run: 52159748847, sha: 'a'.repeat(40) }
   const owner = { full_name: repository }
-  const run = {
-    id: pin.run,
-    head_sha: pin.sha,
+  const qualificationRun = {
+    id: proofPin.run,
+    head_sha: proofPin.sha,
     head_branch: 'qualify/example',
     path: '.github/workflows/qualify-lot.yml',
     event: 'push',
@@ -86,7 +86,7 @@ it('reuses the two exact coverage measurements when every proof gate succeeded',
       conclusion: 'skipped',
     },
   ]
-  const facts = { run, pin, repository }
+  const facts = { run: qualificationRun, pin: proofPin, repository }
 
   expect(runRefusals({ ...facts, jobs: [...checks, ...skipped] })).toEqual([])
   expect(runRefusals({ ...facts, jobs: [...checks, skipped[0]] })).toHaveLength(

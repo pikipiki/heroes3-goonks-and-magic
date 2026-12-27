@@ -1032,3 +1032,5 @@ Le rejeu ciblé passe ses cinq tests. Le module atteint 6 instructions, 17 branc
 ## Variante du dernier lot P06 préparée pour le réemploi Pages
 
 La variante reprend uniquement la vérification des deux tâches redondantes de mesure et les tests associés. Les 15 contrôles ciblés passent. Le réemploi est corroboré par les réponses GitHub exactes des qualifications Échange et du dernier lot. Qualifier cette révision sur la référence du dernier Pages réussi. Choisir la variante seulement si la qualification est verte avant Safari Échange.
+
+La [première exécution de la variante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52165410706) échoue uniquement dans les suites sur les noms `pin` et `run` de la fixture. Les noms sont explicités et le contrôle ciblé est rejoué avant le nouveau précontrôle.
