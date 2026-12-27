@@ -1,0 +1,38 @@
+import { Box } from '../../ui/components.mjs'
+import { HostedMapRowCaption } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption'
+import { HostedMapLoadingNotice } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice'
+import { HostedSavedSeatLabel } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel'
+import { renderScreen } from '../../ui/runtime.mjs'
+
+import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types'
+import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types'
+import type { HostedSavedSeatLabelProps } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.types'
+
+const HOSTED_MAP_PLACEHOLDER = './web/h3-theme/adventure-map.svg'
+
+export function showHostedMapRow(
+  host: Element,
+  props: HostedMapRowCaptionProps,
+): void {
+  renderScreen(
+    host,
+    <>
+      <Box component="img" src={HOSTED_MAP_PLACEHOLDER} alt="" />
+      <HostedMapRowCaption {...props} />
+    </>,
+  )
+}
+
+export function showHostedMapLoadingNotice(
+  host: Element,
+  props: HostedMapLoadingNoticeProps,
+): void {
+  renderScreen(host, <HostedMapLoadingNotice {...props} />)
+}
+
+export function showHostedSavedSeatLabel(
+  host: Element,
+  props: HostedSavedSeatLabelProps,
+): void {
+  renderScreen(host, <HostedSavedSeatLabel {...props} />)
+}

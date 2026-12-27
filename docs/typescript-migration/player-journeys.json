@@ -2078,6 +2078,7 @@
         "web/exchange-sheet-markup.mjs",
         "web/exchange-slot-markup.mjs",
         "web/exchange-state.mjs",
+        "web/exchange-summary-view.mjs",
         "web/exchange-view.mjs",
         "web/creature-exchange-advisor.mjs",
         "web/creature-exchange-report.mjs",

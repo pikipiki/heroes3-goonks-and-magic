@@ -554,6 +554,8 @@ Présentations et Échange est sauvegardé sur backup/p06-presentations-after-of
 
 La file séparée des anciens tests a sa preuve dynamique sur 62d265f71. Les seize premiers fichiers du troisième pilote ont leurs résultats dans /private/tmp/goonk-legacy-third-trial-20. Les vérifications strictes gardent deux réussites à ce stade. Les corrections restent limitées à deux et seuls des changements effaçables sont admis. Le plafond confirmé reste 1 000 envois et 10 USD, avec réservation avant chaque envoi.
 
-## Publication Bâtiments 160 à 162
+## Présentations et Échange sur le SHA Bâtiments
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165) passe sur `97c0c231a1c8daa5344a0465fabccd627ccda32d`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+Les PR 167, 170 à 172 sont reportées sur 44397cb0d, le SHA de publication de Bâtiments 160 à 162. Le contrôle 52063389165 qualifie Bâtiments sur 97c0c231a et son déploiement Pages est suivi par 52065492281. Les 981 tests des suites locales, les quatre projets TypeScript stricts, la portée et les contrôles de publication passent sur le nouveau candidat exact. Aucun changement de seuil. La référence partagée réutilise la version dont le contrôle complet est réussi.
+
+Démarrer une seule qualification de Présentations et Échange dès que Pages et Safari iPhone ont confirmé le parent. Dialogue et Lobby reste disponible avec ses vérifications de portée et de types.

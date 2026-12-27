@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Bâtiments 160 à 162 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165) sur `97c0c231`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Les suites locales de Présentations et Échange passent sur le SHA Bâtiments 44397cb0d. La qualification attend les vérifications Pages et iPhone du parent.
 
 P06. Bâtiments 97c0c231a est en [nouvelle qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52063389165). Les suites locales passent après mise à jour du contrat Pages.
 

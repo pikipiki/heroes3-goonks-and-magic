@@ -1,4 +1,4 @@
-import {renderMarkup as materialMarkup} from './mui-runtime.mjs';
+import {renderMarkup as materialMarkup, renderMaterialNodes} from './mui-runtime.mjs';
 import {restoreActionDock} from './action-dock.mjs';
 // Exported rendering helpers can be called while an asynchronous module
 // barrel is still evaluating. Initialize their caches on first use, and never
@@ -12,12 +12,21 @@ export function restoreMovedActions(root){
  for(const dock of [root,...root.querySelectorAll('.ui-action-dock')])restoreActionDock(dock);
  for(const node of root.querySelectorAll('[data-mui-component]')){const origin=origins.get(node);if(origin?.parent.isConnected&&!root.contains(origin.parent))origin.parent.insertBefore(node,origin.next?.parentNode===origin.parent?origin.next:null);}
 }
-export function renderMarkup(root,markup,options){
+function refreshMaterialRoot(root, draw) {
  initializeCaches();
  restoreMovedActions(root);
  for(const {node,parent,next}of records.get(root)||[])if(root.contains(node)&&node.parentNode!==parent&&root.contains(parent))parent.insertBefore(node,next?.parentNode===parent?next:null);
  for(const node of root.querySelectorAll('[data-ui-header-close=true]:not([data-mui-component]),.ui-action-dock:not([data-ui-source-dock])'))if(!node.children.length||node.hasAttribute('data-ui-header-close'))node.remove();
- materialMarkup(root,markup,options);
+ draw();
  for(const dock of root.querySelectorAll('footer,.ui-action-dock'))dock.dataset.uiSourceDock='true';
  const nodes=[...root.querySelectorAll('[data-mui-component]')].map(node=>({node,parent:node.parentNode,next:node.nextSibling}));for(const record of nodes)if(!origins.has(record.node))origins.set(record.node,record);records.set(root,nodes);
+}
+
+
+export function renderMarkup(root, markup, options) {
+  refreshMaterialRoot(root, () => materialMarkup(root, markup, options));
+}
+
+export function clearRenderedNodes(root, options) {
+  refreshMaterialRoot(root, () => renderMaterialNodes(root, [], options));
 }
