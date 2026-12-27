@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les quatre fragments Échange et les parcours ciblés passent. Le contrôle des suites a relevé l’ordre des déclarations dans le nouveau test du précontrôle. Le test et ses assertions sont conservés.
+
 P06. Écrans en ligne et Échange est recomposé sur Présentations publié avec les quatre fragments de couverture, les comparaisons Gameplay et les parcours moteur mis à jour.
 
 P06. Présentations et garde du disque passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52147062770) sur `7a9cd362`. Pages et Safari doivent confirmer le nouveau commit de publication.

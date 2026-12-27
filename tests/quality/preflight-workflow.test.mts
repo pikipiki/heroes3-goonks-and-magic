@@ -31,15 +31,14 @@ it('runs all four coverage parts and checks the declared gameplay and engine jou
   const preflight = read('.github/workflows/preflight-lot.yml')
   const coverage = workflowJob(preflight, 'full-coverage')
   const runner = read('tests/quality/preflight-lot.sh')
+  const plan = workflowJob(qualification, 'coverage-plan')
+  const reconcile = workflowJob(qualification, 'reconcile')
 
   expect(coverage).toContain('uses: ./.github/workflows/qualify-lot.yml')
   expect(coverage).toContain('coverage_only: true')
   expect(workflowJob(qualification, 'coverage-plan')).toContain(
     'shards=[1,2,3,4]',
   )
-  const plan = workflowJob(qualification, 'coverage-plan')
-  const reconcile = workflowJob(qualification, 'reconcile')
-
   expect(plan).toContain('-f head_sha="$GITHUB_SHA"')
   expect(plan).toContain('candidate/measured-sha.txt')
   expect(reconcile).toContain('needs: [coverage-plan, measure-assembled]')
