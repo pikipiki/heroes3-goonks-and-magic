@@ -104,3 +104,7 @@ Les 20 fichiers sélectionnés ont passé 82 tests témoins. Le modèle a reçu 
 | retry-browser-crash.test.mjs | Le mock raccourci de spawnSync ne correspond pas au type réel et un élément est potentiellement absent. |
 
 Les huit reçus de cet essai représentent 0,087776472 USD. Les trois essais précédents plus ce début de pilote totalisent 0,816009180 USD avec reçus, soit 0,058286370 USD par conversion retenue. Aucune nouvelle vague n’a été transmise après le refus du contrôle automatique d’autorisation, qui demande la preuve de trois réussites avant davantage d’envois. Le fichier accepté et les sept diagnostics sont préservés. Les demandes de la sélection non envoyée restent locales. Aucun lot de cinquante lancé. Le seuil de quinze fichiers et les quatre seuils de couverture restent inchangés.
+
+## Demande affinée après le quatrième essai
+
+Les sept refus sont associés à leur fichier dans /private/tmp/goonk-legacy-fourth-trial-20/prompt-refusal-rules.json. Le préparateur les ajoute seulement au prochain paquet de correction concerné. Les demandes signées et leurs reçus restent inchangés. Les règles préservent les formes des mocks, les appels aux dépendances et les échecs de typage qui demanderaient un changement exécutable. Les tests dont les déclarations importées restent incompatibles sont écartés. Le préparateur a été vérifié localement sans envoyer de demande.

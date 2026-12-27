@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Les sept refus du quatrième pilote ont chacun une règle de demande. La file reste à 14 conversions vérifiées et 50 tests inchangés.
+
 P09. New Building est vérifié après effacement des types. La branche séparée conserve désormais 14 conversions et 50 tests.
 
 P09. Le troisième pilote se termine à 2 sur 20. Les treize conversions vérifiées des trois pilotes sont sauvegardées, avec quarante tests identiques.
