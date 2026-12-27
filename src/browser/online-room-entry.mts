@@ -44,7 +44,6 @@ interface RoomButton {
   readonly disabled?: boolean | undefined
   readonly pressed?: boolean | undefined
   readonly id?: string | undefined
-  readonly details?: string | undefined
 }
 
 export function onlineRoomTitle(view: string, translate: RoomTranslate) {
@@ -78,15 +77,9 @@ export function onlineUnconfirmedMessage(
 export function onlineRoomButton(
   label: string | number | undefined,
   action: string,
-  {
-    primary = false,
-    disabled = false,
-    pressed,
-    id: roomId,
-    details,
-  }: RoomButton = {},
+  { primary = false, disabled = false, pressed, id: roomId }: RoomButton = {},
 ) {
-  return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${details ? `<span class="lobby-choice-name">${escapeUI(label)}</span><small class="online-scenario-details">${escapeUI(details)}</small>` : escapeUI(label)}</button>`
+  return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
 }
 
 function roomList(

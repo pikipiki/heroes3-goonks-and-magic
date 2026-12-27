@@ -25,9 +25,9 @@ export function onlineUnconfirmedMessage(choosingScenario, translate) {
 export function onlineRoomButton(
   label,
   action,
-  { primary = false, disabled = false, pressed, id: roomId, details } = {},
+  { primary = false, disabled = false, pressed, id: roomId } = {},
 ) {
-  return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${details ? `<span class="lobby-choice-name">${escapeUI(label)}</span><small class="online-scenario-details">${escapeUI(details)}</small>` : escapeUI(label)}</button>`
+  return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
 }
 function roomList(rooms, invited, translate) {
   return rooms

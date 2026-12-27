@@ -1,14 +1,10 @@
 import { disposeMaterialRoot } from './ui/mui-runtime.mjs'
 import { creatureOrders } from './engine/town-orders.mjs'
-import {
-  creatureDetailTabsMarkup,
-  mountCreatureDetailTabs,
-} from './creature-detail-tabs.mjs'
+import { mountCreatureDetailTabs } from './creature-detail-tabs.mjs'
 import { mountRankPreview } from './creature-rank-preview.mjs'
 import {
   hasCreatureExperience,
   statisticsMarkup,
-  type ExperiencedUnit,
 } from './creature-view-experience.mjs'
 import {
   arrangePurchase,
@@ -19,23 +15,21 @@ import {
   inspectionDescription,
   purchaseDetails,
 } from './creature-view-layout.mjs'
-import type { PreviewCanvas } from './creature-view-paint.mjs'
 import { keepPictures, restorePictures } from './creature-view-pictures.mjs'
-import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { bindPress } from './mobile-press.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
 import {
   detachUIPanel,
   renderMarkup,
   useCreatureOverview,
-  type PanelMount,
 } from './ui/material-components.mjs'
 
-interface DetailSelection {
-  tab: string
-  rank?: number
-}
+import type { DetailSelection } from './creature-detail-tabs.types.mjs'
+import type { ExperiencedUnit } from './creature-view-experience.mjs'
+import type { PreviewCanvas } from './creature-view-paint.mjs'
+import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
+import type { PanelMount } from './ui/material-components.mjs'
 
 export interface ViewSession {
   readonly command: SendOrder
@@ -114,9 +108,7 @@ function renderInspection(session: ViewSession, unit: ShownUnit) {
   const hasTabs = hasCreatureExperience(unit)
   const featured = createFeatured(
     unit,
-    hasTabs
-      ? creatureDetailTabsMarkup(selection.tab, getLanguage())
-      : descriptionPanel(description),
+    hasTabs ? '' : descriptionPanel(description),
     { isInspection: true, hasTabs },
   )
   panel.append(featured)
