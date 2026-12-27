@@ -6,6 +6,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.
+
+P05. La [PR 220](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) passe son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188963228) et sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) se poursuit sur `a8a3f9d18`.
+
+DeepSeek A. Premier lot de dix accepté après relecture, dont quatre au premier envoi. Trois modules sont dans la branche P07 et sept dans la branche des décisions mobiles. Le deuxième lot est lancé.
+
 P06. Le [parcours Safari corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réussit sur `a24e59a99`. Les fichiers Pages correspondent avant et après le test. Le rapport montre les bâtiments, le deuxième jour et les menus en portrait et paysage. P04 qualifié peut être publié.
 
 DeepSeek. Le [comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) accepte les dix modules en Flash « high » par le circuit direct. Les deux variantes OpenCode reçoivent les réponses des modèles demandés et ne produisent aucun candidat qui atteint les contrôles. Le circuit direct est conservé.
