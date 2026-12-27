@@ -6,19 +6,25 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06 est publié sur `a24e59a99`. P04 inscrit le test de l’encoche dans l’inventaire après quatre mesures complètes vertes. Le rapprochement est rejoué.
+P04. Géométrie mobile de P04 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) sur `bb0a3b50`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P04. Les suites relancées valident les types et 981 tests Node. Deux erreurs de structure des tests sont corrigées localement. Le contrôle des suites sera rejoué seul avant le précontrôle exact.
+P06. Le [parcours Safari corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réussit sur `a24e59a99`. Les fichiers Pages correspondent avant et après le test. Le rapport montre les bâtiments, le deuxième jour et les menus en portrait et paysage. P04 qualifié peut être publié.
 
-P04. Les suites indiquent une référence ESLint de trop après le découpage du viewport. La liste est réduite aux occurrences recensées sur cette source.
+DeepSeek. Le [comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) accepte les dix modules en Flash « high » par le circuit direct. Les deux variantes OpenCode reçoivent les réponses des modèles demandés et ne produisent aucun candidat qui atteint les contrôles. Le circuit direct est conservé.
 
-P04. Les types et les suites Node sont verts. La référence des commentaires retire maintenant les occurrences supprimées sur la version finale P06.
+P06. Safari ouvre le salon lors du deuxième essai. La capture montre « Start adventure », mais le débogueur a consommé le délai avant la vérification. Le [pilote corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) rejoue le parcours sur les fichiers Pages exacts.
 
-P04. Les suites du précontrôle demandent de passer les doubles de navigateur par l’entrée par défaut du module émis. Le test vérifie les quatre mêmes cas et conserve son contrôle TypeScript strict.
+P04. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/attempts/2) réussit après le rejeu de la seule tâche classique et de son agrégation. Le candidat est prêt pour Pages après Safari P06.
 
-P04. La géométrie mobile est recomposée sur la version poussée pour le dernier lot P06. Les 44 tests et les cinq modules à 100 % sont vérifiés en préparation. Le précontrôle exact démarre pendant Pages P06.
+P04. L'[essai classique anglais](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/job/161352874789) rencontre une erreur de déplacement de l'IA. Le [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52180633764) tourne avec les mêmes sources et le même moteur.
 
-P06. Dernières écritures HTML de P06 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) sur `cb5150a9`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06 reste publié sur `a24e59a99`. Le premier essai Safari s'arrête pendant la préparation initiale. Le [rejeu Safari sur la même révision](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) est en cours. La [qualification complète P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) continue. Sa publication attend les deux réussites.
+
+P04. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177880900) passe en 6 min 51 s sur `bb0a3b507` après validation isolée des suites et du rapprochement. P05 et P07 ont des compositions sauvegardées sur des branches distinctes.
+
+P06. Les dix tâches [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) sont vertes sur `a24e59a99`. Il reste [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828) avant de fermer les six PR. Le [comparatif DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) est relancé après correction des droits GitHub. Le premier lancement s’est arrêté avant le premier appel.
+
+P06. Les PR 174, 214 à 217 et 219 sont fusionnées sur `a24e59a99`. [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) vérifie cette révision. Safari Échange est vert. Le précontrôle P04 tourne sur `ff2ce2d95`. Safari final et le comparatif DeepSeek sont programmés après la réussite de Pages.
 
 P06. La [variante finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe 101 tâches en 22 min 33 s sur `cb5150a92`. Deux mesures sont reprises du précontrôle. Le lot est prêt à publier après [Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402).
 
@@ -372,11 +378,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 27 décembre 2026. Échange est en ligne et Safari tourne. |
-| Phase en cours | P06. Le dernier lot attend la qualification complète, Pages et Safari iPhone. |
+| Mise à jour | 27 décembre 2026. P06 est sur Pages et Safari iPhone a terminé le parcours sur cette révision. |
+| Phase en cours | P06 est publié et vérifié dans Safari. P04 attend son push qualifié. |
 | Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
 | Responsable actif | Codex, avec les branches de préparation isolées. |
-| Prochaine action | Publier la variante qualifiée après Safari Échange. Lancer le précontrôle P04 pendant Pages et le comparatif DeepSeek dès la dernière publication Pages. |
+| Prochaine action | Suivre Safari, le comparatif et les rejeux ciblés P04. Lancer la qualification P04 après le précontrôle exact. |
 | Lot préparé | Accessibilité Storybook. Les PR [68](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/68) à [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) couvrent les 23 composants et activent les stories de pages. [Qualification en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51817038644). Trois pages supplémentaires sur `quality/accessibility-entry-pages-20261225`. |
 | Lot des stories de pages | Les 23 pages sont couvertes par les PR [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) et [75](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/75) à [83](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/83). Le lint complet passe et la [qualification des 46 stories](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51818471270) vérifie `7e2d294a`. Les règles ESLint d’accessibilité suivent par petites PR. |
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
@@ -472,7 +478,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. La référence du dernier candidat contient zéro écriture applicative de HTML en texte. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte. Pages et Safari restent à valider. |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |

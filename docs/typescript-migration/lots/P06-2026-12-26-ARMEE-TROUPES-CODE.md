@@ -1063,50 +1063,78 @@ P04. L’intégration du calcul d’encoche est sauvegardée à `e01e4dee2`. Les
 
 La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe au premier essai sur `cb5150a92`. Elle passe 101 tâches en 22 min 33 s et reprend les deux mesures du précontrôle. Le rapprochement exact conserve les 978 modules distincts à 100 % aux quatre mesures. Les 18 derniers contrôles complets comptent neuf réussites, huit échecs et une annulation. Attendre la réussite de Safari Échange, publier la variante et ouvrir le précontrôle P04. Lancer le comparatif et Safari final dès la publication Pages du lot.
 
-## Publication Dernières écritures HTML de P06
+## Reprise du 27 décembre à 22 h 49
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe sur `cb5150a927a1c1466f7830d6d4eeb3e0462f5ddc`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+[Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402) passe sur `df81fecca`. Les six PR sont closes. La variante finale qualifiée est fusionnée sur `a24e59a99`. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) reprend les preuves du paquet, du gameplay classique et des parcours moteur. La tâche qualité poursuit Storybook et les comparaisons. Safari final et le comparatif attendent le succès signé du même SHA.
 
-## Préparation de la fin de P04
+P04. L'adaptation du test navigateur passe les types et 17 tests ciblés. Le contrôle historique des commentaires valide 999 entrées et aucune addition. ESLint retire six suppressions périmées du viewport. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586) tourne sur `ff2ce2d95`. La qualification est programmée après son succès et celui de Pages P06.
 
-La pile de la géométrie mobile est projetée sur le candidat P06 `cdac03cd0`. Elle regroupe `12780f165`, `81c8ac2f8` et `3fafc4a01`. Les preuves ciblées sur leurs bases initiales sont déjà consignées. Reprendre après Pages P06, en vérifiant les gestes, l’orientation et le viewport. La frontière DOM de `mobile-viewport`, la logique de `mobile` et l’intégration du déploiement des troupes restent dans le périmètre P04.
+Le [comparatif à blanc](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52159877480) a vérifié l'isolement OpenCode et les contrôles ciblés sans dépenser de jetons fournisseur. Après Pages, le registre limite le comparatif à 5 USD sur dix modules identiques, avec vérification des modèles renvoyés. Codex garde le contrôle des publications et de la sélection finale. Le compteur Codex par variante n'est pas exposé. Le checkout initial conserve ses 86 changements.
 
-## Dimensions du viewport après rotation
+## Dernière publication P06 du 27 décembre à 22 h 52
 
-P04. Les dimensions alignées et le plafonnement de hauteur sont calculés dans `mobile-viewport-sizing`. L’adaptateur continue à lire les mêmes données et garde ses événements. Les 16 tests de rotation, de saisie et de compatibilité couvrent 23 lignes, 23 instructions, trois fonctions et 20 branches à 100 %. Les sorties sont régénérées. Vérifier la composition complète après P06.
+[Les dix tâches Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) passent sur `a24e59a99`. L'essai [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828) démarre sur ce SHA. Fermer 174, 214 à 217 et 219 lorsque l'essai réussit. La référence du HTML en texte est vide. Les 18 dernières qualifications comptent neuf réussites, huit échecs et une annulation.
 
-## Partage de l’archive moteur dans la qualification suivante
+Le [premier lancement comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52176977258) échoue sur HTTP 403 pendant la lecture des preuves. La tâche d'appel est ignorée. La [relance](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) lit la preuve Pages par l'API publique et limite la clé GitHub à la preuve privée du test à blanc. Elle garde le même identifiant de comparaison, les dix modules et le plafond de 5 USD.
 
-Le futur lot P04 traite l’échec réseau vu dans la qualification P06. Les suites envoient une seule archive moteur vers les tâches dépendantes. La restauration vérifie l’objet Git de la révision examinée. Si le transfert est absent ou invalide, Git dispose de deux tentatives de trois minutes chacune. Les commandes de parcours et tous les seuils sont conservés. Les 23 tests de contrat passent. Une petite archive de test a confirmé la restauration, le refus d’un fichier tronqué, le succès à la seconde tentative et la suppression du fichier temporaire. Les quatre modules mobiles sont rattachés au parcours de rotation. La qualification GitHub de cette composition reste à faire après P06.
+P04. Les [suites isolées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176747741) rejouent les deux corrections de structure. La [couverture isolée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177022428) vérifie que le test d'encoche est compté comme actif. Le rapprochement de périmètre passe sur le Mac. Les longs contrôles restent sur GitHub.
 
-## Précontrôle préparé pour la géométrie mobile
+## Précontrôle P04 et préparations parallèles du 27 décembre à 23 h 07
 
-Les neuf suites ciblées passent 44 tests. Les cinq modules atteignent 298 instructions, 289 branches, 34 fonctions et 227 lignes à 100 %. Le plan préliminaire sélectionne les captures de carte, combat et fiche d’armée, les deux parcours de reprise du moteur et le cycle de vie de la coque et des libellés de combat. Les quatre fragments complets et le rapprochement restent dans le précontrôle. Reprendre ce plan sur la publication exacte du dernier lot P06.
+Les [suites isolées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176747741) et la [couverture isolée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177022428) sont vertes. Le [précontrôle exact P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177880900) passe en 6 min 51 s sur `bb0a3b507`. Il vérifie les suites, le cycle de vie, les comparaisons gameplay, les parcours moteur liés, la couverture ciblée, les quatre parties complètes et le rapprochement. Lancer la qualification complète sur le même SHA.
 
-## Réemploi des mesures exactes dans la publication suivante
+P05. `60736646d` applique le libellé littéral dans le sélecteur MUI. La construction et 18 tests passent. Les deux modules sont à 100 % aux quatre mesures. La branche est `prepare/p05-select-composition-20261227`.
 
-La preuve Pages refusait tout état ignoré, y compris les deux tâches redondantes de mesure lorsque le précontrôle exact avait déjà produit ces rapports. Le garde vérifie désormais les deux seuls noms attendus, la réussite de la porte du précontrôle, de la sélection de couverture et du rapprochement. Les autres tâches ignorées restent refusées. Les 15 tests ciblés passent et la règle est couverte à 100 % aux quatre mesures. Les réponses GitHub des deux qualifications P06, y compris la relance de Taverne et Armée, passent la vérification. La qualification P04 reste à lancer sur le lot final P06.
+P07. `93ce7b1a9` rassemble le démarrage hébergé, ses traductions et les deux modules DeepSeek relus sur la dernière publication P06. Les types et 26 tests passent. Les trois modules sont à 100 % aux quatre mesures. La branche est `prepare/p07-hosting-on-final-p06-20261227`.
 
-La fixture de réemploi des preuves utilise des noms explicites après vérification des suites de la variante P06. Le comportement prouvé reste celui de la qualification exacte.
+Le comparatif paie ses premiers appels dans les trois variantes. À 23 h 07, chacun a quatre réservations dont trois réglées. La somme réglée conservatrice est de 0,064727772 USD. Les trois appels en cours restent compris dans le plafond de 5 USD. Attendre les verdicts vérifiés des 30 essais pour choisir le circuit. Safari P06 continue sur `a24e59a99`.
 
-## Intégration du côté de l’encoche du viewport
+## Qualification P04 et rejeu Safari du 27 décembre à 23 h 21
 
-P04. Le candidat validé dans la branche `7131c038d` remplace le calcul de l’encoche dans le point d’entrée de la vue mobile. Le geste et les lectures navigateur viennent de l’adaptateur existant. Les dix suites passent 47 tests et les six modules atteignent 318 instructions, 290 branches, 35 fonctions et 247 lignes à 100 %. Le précontrôle ciblé sélectionne maintenant ce module et son test.
+[La qualification P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) suit le précontrôle exact de `bb0a3b507`. À ce point, 54 tâches réussissent et les deux mesures attendues sont reprises du précontrôle. Le lot reste isolé jusqu'à la preuve complète et au Safari vert du lot précédent.
 
-## Types de la preuve d’orientation de P04
+Le [premier essai Safari P06](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/1) excède les quinze minutes d'attente de « New adventure ». La capture authentifiée montre la préparation du premier lancement et une infobulle native de Safari. Le précédent essai vert a atteint le menu après 717 s. Le service worker public répond et déclare 1 171 fichiers de cache. La cause du retard reste indéterminée. Le [rejeu ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) utilise le même SHA, les mêmes tests et les mêmes délais. Fermer les six PR P06 et publier le lot P04 qualifié seulement après le rejeu vert.
 
-Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174621125) a signalé que la déclaration inférée du JavaScript émis attend `Window`. La fixture typée passe par l’argument par défaut et restaure le global après chaque mesure. Les quatre cas et la mesure du module émis sont conservés. Rejouer les types et la couverture ciblée avant le précontrôle exact.
+P05. `91c79457a` est sauvegardé sur `prepare/p05-select-on-p04-20261227`. Les 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures. Le précontrôle démarre au push P04, avec stories, cycle de vie, trois écrans, lancement moteur et rapprochement complet. P07. `20894577c` sert les deux dépendances du démarrage dans le paquet, les ajoute au cache et passe six vérifications de parité.
 
-Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52175010176) passe les types et les 981 tests Node sur 1 036 déclarés. Le contrôle de commentaires repère une référence encore comptée après sa suppression. La commande du dépôt réduit la référence et sa vérification passe sur `a24e59a99`.
+Comparatif. À ce point, A compte six modules avec reçu, B quatre et C quatre. Les 22 appels réglés représentent 0,138840080 USD conservateurs. Une réservation reste en cours. Ces reçus ne préjugent pas de l'acceptation des modules. Le registre global est à 429 envois et 5,318407544 USD réglés conservateurs.
 
-Le [rejeu P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52175447335) passe les commentaires et signale les anciennes suppressions du viewport. Le lint ciblé retire les règles devenues inutiles et conserve la référence des occurrences encore présentes.
+## Diagnostic du jeu classique P04
 
-## Structure des tests de géométrie mobile
+Le parcours classique français passe. Le parcours anglais atteint les vérifications, mais la console contient une erreur de l'IA dans `ExecuteHeroChain.cpp` pendant le déplacement de Malcom. Le moteur, les parcours natifs et les preuves n'ont pas changé entre la version publiée et P04. GitHub refuse de relancer une tâche avant la fin du workflow. Le [rejeu ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52180633764) est lancé. Au vert de celui-ci et à la fin de la qualification, relancer uniquement la tâche officielle et son agrégation. Un échec reproduit demande de reprendre le diagnostic avant publication. Le rejeu Safari P06 et le comparatif DeepSeek continuent.
 
-Les [suites P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586/job/161342245567) passent TypeScript, les 981 tests Node et le contrôle des commentaires. Le lint signale une ligne vide dans la fixture d'orientation et un identifiant trop court dans le test de l'archive moteur. Les deux règles et les cinq tests ciblés passent après correction. Rejouer les suites seules puis relancer le précontrôle complet sur le même SHA. Pages P06 poursuit ses contrôles, puis déclenchera Safari et le comparatif.
+## Qualification P04 réussie le 27 décembre à 23 h 37
 
-## Inventaire de l'encoche P04 et publication finale P06
+La [relance officielle du parcours classique et de son agrégation](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/attempts/2) est verte sur `bb0a3b507`. Elle passe 101 tâches et reprend les deux mesures attendues du précontrôle. Les 4 680 captures sont comparées une fois chacune. Le rapprochement conserve les 989 entrées à 100 % aux quatre mesures. Le rapport de couverture authentifié est unique. Le bilan des 18 qualifications complètes compte 10 réussites, 7 échecs et 1 annulation. Le précontrôle isolé avait atteint sa limite pendant les scénarios supplémentaires. L'essai Safari P06 en deuxième tentative reste le dernier préalable à la publication P04.
 
-[Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) a publié P06 sur `a24e59a99`. Le comparatif et Safari final partent depuis cette preuve. La qualification P06 couvre 978 modules distincts à 100 %.
+Le comparatif DeepSeek a un reçu réglé pour chacun des dix modules A. À 23 h 35, B avait des reçus sur six modules et C sur cinq. Les validations des deux variantes OpenCode restent en cours. Aucun choix n'est enregistré avant comparaison complète.
 
-Les quatre fragments du [précontrôle P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586) passent et le rapprochement mesure les 989 entrées, dont 29 mesures natives authentifiées. Le seul défaut de périmètre est le classement manquant du test de l'encoche. Il rejoint l'inventaire comme test actif. Rejouer la couverture et le rapprochement, attendre le rejeu des suites et relancer le précontrôle exact.
+## Nouveau contrôle Safari P06 du 27 décembre à 23 h 45
+
+Le [deuxième essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) charge le menu en 151 s. Le débogueur répond deux fois après plus de 120 s pendant les recherches préalables au premier appui. L'appui physique prend 14,4 s. La capture montre le bouton « Start adventure ». Le test expire sans interroger le salon après l'ouverture.
+
+Le [rejeu corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réutilise le bouton déjà détecté. Le pilote simulé valide l'ordre des actions et les deux orientations. Le rejeu GitHub commence sur le commit de diagnostic `22289cd60` et compare les cinq fichiers servis avant et après le parcours au manifeste authentifié de Pages P06. Le rapport lie la révision testée `a24e59a99` au contrôle iPhone. À sa réussite, fermer les six PR puis publier P04 déjà qualifié. La branche P05 reprend le correctif du pilote, et conserve sa qualification à venir. Le comparatif DeepSeek poursuit OpenCode.
+
+## Comparatif DeepSeek terminé le 28 décembre à 00 h 02
+
+La [comparaison authentifiée](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) porte sur les mêmes dix modules et les mêmes contrôles. Les réponses fournisseur identifient les modèles demandés pour les 30 essais.
+
+| Variante | Acceptés | Durée | Jetons entrée / sortie | Coût estimé au tarif creux | Imputation conservatrice |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Flash direct | 10 | 39 min 00 s | 35 491 / 58 097 | 0,040181850 USD | 0,080363700 USD |
+| Flash OpenCode | 0 | 1 h 00 min 30 s | 179 510 / 2 342 | 0,011942964 USD | 0,023885928 USD |
+| Pro OpenCode | 0 | 1 h 05 min 51 s | 198 195 / 6 750 | 0,068961156 USD | 0,137922312 USD |
+
+Les 52 appels ont un reçu réglé. Aucun appel n'est en attente à la clôture du comparatif. Le résultat OpenCode regroupe les candidats absents, incomplets et les délais dépassés. Aucun candidat de ces deux variantes n'a atteint les contrôles types, ESLint et tests ciblés. L'instrumentation ne permet pas de trancher entre ces causes. La route gagnante est enregistrée en `5057afb6c` sur `benchmark-selection/p06-a24e59a9`. Les dix candidats validés, 17 fichiers, sont conservés dans le dossier du rapport. Le compteur Codex n'a pas de ventilation par variante.
+
+La file P09 reprend par quatre tests stricts, identiques aux sources de la publication P06 vérifiée. Le registre conserve le plafonnement de 50 USD et 5 000 envois et la réservation avant chaque appel. Le rejeu Safari P06 et la publication conditionnelle P04 continuent en parallèle.
+
+## Dernier parcours Safari P06 réussi le 28 décembre à 00 h 09
+
+La [tâche de jeu Safari corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208/job/161365174992) et l'envoi du rapport réussissent. Le rapport authentifié associe le testeur `22289cd60` et les cinq fichiers vérifiés avant et après le test à la publication Pages `a24e59a99`. Il contient les bâtiments, le deuxième jour et les menus en portrait et paysage. La fermeture du runner GitHub est encore en cours au moment de ce point. Le parcours fonctionnel est terminé et sa preuve est disponible. Fermer les six PR et publier la géométrie mobile déjà qualifiée sur `bb0a3b507`.
+
+DeepSeek utilise désormais le circuit A pour le premier lot de dix modules simples. Les demandes sont divisées en vagues de quatre envois au maximum selon la limite du registre. La validation TypeScript, ESLint, des contrats et de la couverture est prévue sur GitHub. Les tâches P09 suivantes sont remises en file pour réserver le circuit aux écrans. Les quatre réponses déjà reçues sont vérifiées à part.
+
+## Publication Géométrie mobile de P04
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) passe sur `bb0a3b507abde52344d32406ab2d079991b1cf2b`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
