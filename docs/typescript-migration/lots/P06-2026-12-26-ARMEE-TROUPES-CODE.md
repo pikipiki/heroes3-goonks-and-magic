@@ -565,3 +565,13 @@ Les parcours réels d’embuscade et de bannières ont rejoué les mêmes fichie
 Le groupe assemble le détail de rang, les choix d'amélioration, les portraits des cases d'armée et l'icône du commandant. Il reprend les brouillons 187, 188, 190 et le brouillon de l'icône. Les 43 tests ciblés d'assemblage, les projets TypeScript stricts, la portée et les règles de code passent. Les preuves individuelles restent disponibles dans les fiches de chacun des préparatifs. Les empreintes natives des portraits et des accordéons correspondent aux fichiers exacts du groupe.
 
 Le parent de préparation est b5cf676b3, après les accordéons. Avant publication, reporter sur le SHA Pages réellement déployé, répéter les preuves natives affectées, rejouer les suites GitHub et attendre la qualification unique. Sur cette projection, le seuil historique de HTML en texte contient encore 24 écritures. Les lots Bâtiments, Présentations et Échange et Dialogue et Lobby ont la priorité de publication.
+
+## Onglets du détail des créatures
+
+Les onglets React utilisent les contrôles MUI partagés, les libellés de traduction et le panneau natif existant pour le contenu. La commande de sélection conserve la mise à jour du défilement, le montage de l’expérience et la libération de ses ressources. Les lignes du panneau utilisent encore le rendu hérité de description et d’expérience, à traiter dans les prochains changements de ce périmètre.
+
+Les 147 tests ciblés et les trois modules mesurés passent à 100 % aux quatre mesures. Les 32 captures des deux sélections sont identiques dans Chromium et WebKit, en français et anglais. Le toucher et le clavier changent l’onglet sans changer la structure du panneau.
+
+Les trois appels de DeepSeek ont consommé 0,032159604 USD. Le premier a épuisé sa sortie, le deuxième a utilisé un attribut booléen absent de MUI Tabs et le dernier a interrogé le mauvais rôle accessible. Le modèle de demande impose désormais variant="fullWidth" et la requête tablist pour les tests. Codex a terminé l’intégration et ses preuves sans quatrième envoi. Les deux tests de portraits hérités sont réparés séparément sur le parent.
+
+Reprendre après le lot Rang et Amélioration sur le véritable parent Pages, avec son contrôle complet et un essai Safari iPhone avant clôture.

@@ -1,3 +1,4 @@
+import type { CreatureDetailTabsProps } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs.types.js'
 import type { CreatureUpgradesProps } from '../../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
 import type { CommanderDockArtProps } from '../../components/hero/CommanderDockArt/CommanderDockArt.types.js'
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
@@ -69,4 +70,9 @@ export declare function showCreatureUpgrades(
 export declare function showCommanderDockArt(
   host: Element,
   props: CommanderDockArtProps,
+): void
+
+export declare function showCreatureDetailTabs(
+  host: Element,
+  props: CreatureDetailTabsProps,
 ): void

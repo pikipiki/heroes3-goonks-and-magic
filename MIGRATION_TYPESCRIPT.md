@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les onglets de détail des créatures passent à React. Les 147 tests ciblés, la couverture à 100 % et les 32 comparaisons visuelles passent.
+
 P06. Les brouillons créature et héros sont assemblés, passent leurs types et 43 tests ciblés. Ils restent prêts pour leur prochain parent Pages.
 
 P06. Les empreintes natives des accordéons sont vérifiées après les parcours réels d’embuscade et de bannières.
