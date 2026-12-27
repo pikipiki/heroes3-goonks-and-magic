@@ -617,3 +617,7 @@ Château attend le résultat de 52077768737. Reprendre ce candidat Téléchargem
 ## Filtres différés et recrutement sur Téléchargements indépendant
 
 Les PR 166, 168 et 186 sont reprises sur 9cd8d780f sans dépendance au lot Dialogue et Lobby. Les vérifications strictes UI et navigateur et 38 tests ciblés passent. Les trois modules React de ce groupe atteignent 100 % aux quatre mesures. Les preuves natives de l’embuscade et des bannières passent 3 tests sur 3 avec l’archive réelle. Les changements de langage qui invalidaient une liaison historique du calendrier restent retirés. Voir /private/tmp/goonk-p06-deferred-independent-targeted.log et /private/tmp/goonk-p06-deferred-independent-native.log. Le contrôle complet attend les publications des groupes précédents.
+
+## Rang, Amélioration, Accordéons, Portraits et Icône commandant
+
+Les PR 187 à 191 sont reprises sur 24315ed1e dans la chaîne autonome. Le montage de l’icône du commandant est isolé dans sa propre fonction d’entrée, avec son test de montage, pour avancer avant le lot Dialogue et Lobby. Les projets stricts UI et navigateur et 44 tests ciblés passent. Six modules React atteignent 100 % aux quatre mesures. Les preuves natives de l’embuscade et des bannières passent 3 tests sur 3 avec l’archive réelle. Les comparaisons des PR d’origine sont conservées et la qualification intégrale doit être rejouée sur la future révision Pages.

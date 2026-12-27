@@ -2,20 +2,22 @@ import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
 import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
-import type { ArmyView } from './hero-army-view.mjs'
-import type { TroopPortraitSource } from './hero-army-view.types.mjs'
 import {
   heroArmyOf,
   heroOf,
   listedArtifacts,
   selectedTroop,
 } from './hero-sheet-data.mjs'
-import type { HeroSession, PortraitArea } from './hero-sheet-data.mjs'
 import { heroSheetMarkup } from './hero-sheet-markup.mjs'
-import type { HeroPortrait } from './hero-sheet-markup.mjs'
-import { heroIcon } from './hero-skills-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
+import { showCommanderDockArt } from './ui/mui-runtime.mjs'
+import { clearRenderedNodes } from './ui/render.mjs'
+
+import type { ArmyView } from './hero-army-view.mjs'
+import type { TroopPortraitSource } from './hero-army-view.types.mjs'
+import type { HeroSession, PortraitArea } from './hero-sheet-data.mjs'
+import type { HeroPortrait } from './hero-sheet-markup.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
 import type { HeroArmyDockActions } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
 
@@ -33,6 +35,7 @@ const gameWidth = 800
 const gameHeight = 600
 const faceWidth = 58
 const faceHeight = 64
+const COMMANDER_FALLBACK = './web/h3-theme/commander/defense.svg'
 const drawnIcons = new WeakMap<Element, HTMLCanvasElement>()
 
 const contextOf = (canvas: HTMLCanvasElement) =>
@@ -114,18 +117,30 @@ function restoreFocus(panel: Element, focus: SheetFocus) {
 }
 
 function showCommanderArt(panel: Element, session: HeroSession) {
-  const art = panel.querySelector('.hero-commander-art')
-  if (!art) return
+  const artHost = panel.querySelector('.hero-commander-art')
+  if (!artHost) return
 
   const painted = Boolean(heroIconAtlas())
-  if (art.querySelector(painted ? 'canvas' : 'img')) return
+  if (artHost.querySelector(painted ? 'canvas' : 'img')) return
 
-  renderMarkup(
-    art,
-    painted
-      ? heroIcon(heroOf(session).commanderIcon)
-      : '<img src="./web/h3-theme/commander/defense.svg" alt="" width="24" height="24">',
-  )
+  if (!painted) {
+    showCommanderDockArt(artHost, {
+      kind: 'fallback',
+      source: COMMANDER_FALLBACK,
+    })
+
+    return
+  }
+
+  const index = heroOf(session).commanderIcon
+  const knownIndex = typeof index === 'number' && Number.isInteger(index)
+  if (knownIndex) {
+    showCommanderDockArt(artHost, { kind: 'atlas', index })
+
+    return
+  }
+
+  clearRenderedNodes(artHost)
 }
 
 function chooseTab({ dataset }: HTMLElement, session: HeroSession) {
@@ -236,7 +251,7 @@ export function createHeroView(options: ViewOptions) {
       session.destination = null
       if (panel.firstChild) {
         saveScroll()
-        renderMarkup(panel, '')
+        clearRenderedNodes(panel)
       }
 
       mount.hide()

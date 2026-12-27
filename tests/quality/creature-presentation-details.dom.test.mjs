@@ -23,7 +23,8 @@ const hall = vi.hoisted(() => {
 vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => hall.current,
 }))
-vi.mock('../../web/creature-portraits.mjs', () => ({
+vi.mock('../../web/creature-portraits.mjs', async (importOriginal) => ({
+  ...(await importOriginal()),
   creaturePortrait: (unit) => `<i class="portrait" data-id="${unit.id}"></i>`,
 }))
 

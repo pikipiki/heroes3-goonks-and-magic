@@ -109,6 +109,7 @@ import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
 import {
   creaturePortrait,
+  createCreaturePortraitArtworkNode,
   createCreaturePortraitNode,
   paintCreaturePortraits,
 } from './creature-portraits.mjs'
@@ -1107,7 +1108,8 @@ function mount() {
     canInspect: () => !heroTransition.pending,
     send: command,
     notify,
-    portrait,
+    portrait: (unit) =>
+      createCreaturePortraitArtworkNode(unit, portraitSource(unit)),
     onUpgradeAll: (armyId) => armyUpgrades.show(armyId),
     onManage: (army, slot) => troopActions.show(army, slot),
   })

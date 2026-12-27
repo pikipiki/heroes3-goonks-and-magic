@@ -17,6 +17,13 @@ export function armies() {
   ]
 }
 
+function imageFor(troop) {
+  const image = document.createElement('img')
+  image.alt = troop.name
+
+  return image
+}
+
 export function mountArmy(renderArmyPanel, options = {}) {
   const body = document.createElement('div')
   document.body.append(body)
@@ -31,7 +38,7 @@ export function mountArmy(renderArmyPanel, options = {}) {
   const view = renderArmyPanel({
     body,
     armies: armies(),
-    portrait: (troop) => `<img alt="${troop.name}">`,
+    portrait: imageFor,
     ...callbacks,
     ...options,
   })
