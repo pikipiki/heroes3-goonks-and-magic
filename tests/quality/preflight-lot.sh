@@ -86,7 +86,11 @@ run_engine() {
 }
 
 case "$check" in
-  suites) engine_archive; bash tests/quality/qualification-suites.sh ;;
+  suites)
+    engine_archive
+    bash tests/quality/qualification-suites.sh
+    pnpm --dir tests/quality exec vitest run --maxWorkers=2 player-journeys.test.mjs qualification-workflow.test.mjs preflight-workflow.test.mts visual-matrix-plan-contract.test.mjs
+    ;;
   storybook)
     mapfile -t stories < <(jq -r '.storybook[]' "$plan")
     for story in "${stories[@]}"; do

@@ -110,7 +110,10 @@ it('notices a journey removed from the scripts or a removed CI step', () => {
   expect(commented.join('\n')).toContain(`${mapRail} is not called by`)
 
   const removed = alteredFile('.github/workflows/qualify-lot.yml', (text) =>
-    text.replace('      - run: pnpm test\n', ''),
+    text.replace(
+      '      - run: bash tests/quality/qualification-suites.sh\n',
+      '',
+    ),
   )
 
   expect(removed.join('\n')).toContain(
