@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les accordéons des parties enregistrées réutilisent le rendu MUI depuis des nœuds natifs. Les 90 tests ciblés et les 16 captures de la matrice passent.
+
 P06. Les changements différés des filtres, ressources et calendrier sont assemblés avec les boutons de recrutement. Les deux parcours du moteur passent sur le groupe complet.
 
 P06. Les PR 183 à 185 sont assemblées après Château, Suppression et Actions de troupe. Les 261 tests ciblés, le transfert avec reprise dans Chromium et le chargement temporaire de Safari passent.

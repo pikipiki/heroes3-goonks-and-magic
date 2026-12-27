@@ -6337,6 +6337,54 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopActionsStatus/TroopActionsStatus.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopActionsStatus/TroopActionsStatus.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopActionsStatus/TroopActionsStatus.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopActionsStatus/TroopActionsStatus.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/TroopDismissConfirmation/TroopDismissConfirmation.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopDismissConfirmation/TroopDismissConfirmation.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/TroopDismissConfirmation/TroopDismissConfirmation.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/TroopDismissConfirmation/TroopDismissConfirmation.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -6598,6 +6646,22 @@
   "src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.tsx": {
     "control": "vitest",
     "evidence": "src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/loading/AssetDownloadRow/AssetDownloadRow.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/loading/AssetDownloadRow/AssetDownloadRow.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/loading/AssetDownloadRow/AssetDownloadRow.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/loading/AssetDownloadRow/AssetDownloadRow.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6970,6 +7034,54 @@
   "src/components/mithril/MithrilPrices/MithrilPrices.tsx": {
     "control": "vitest",
     "evidence": "src/pages/MithrilPage/MithrilPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/online/HostedDeleteCopy/HostedDeleteCopy.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/HostedDeleteCopy/HostedDeleteCopy.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/HostedDeleteCopy/HostedDeleteCopy.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/HostedDeleteCopy/HostedDeleteCopy.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8243,6 +8355,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/AssetLoadingPresentation/mountAssetDownloads.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-asset-loading.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/BattleResultPage/BattleResultPage.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -8364,6 +8482,18 @@
   "src/pages/HomePage/HomePage.tsx": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HostedCastlePresentation/mountHostedCastle.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hosted-castle.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HostedDeleteConfirmation/mountHostedDelete.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hosted-delete.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8643,6 +8773,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/TroopActionsPresentation/mountTroopActions.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-troop-actions.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/TroopEquipmentInventory/mountTroopEquipmentOffer.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-troop-equipment-offer.dom.test.mts",
@@ -8662,6 +8798,18 @@
   "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/hosted-presentation.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/react-entry-hosted-castle.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/loading-presentation.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/react-entry-asset-loading.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11441,6 +11589,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-asset-loading.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry-commander-summary.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
@@ -11453,6 +11606,16 @@
   },
   "tests/quality/react-entry-exchange-summary.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-hosted-castle.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-hosted-delete.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },
@@ -11473,6 +11636,11 @@
   },
   "tests/quality/react-entry-temporary-boot.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-troop-actions.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },
@@ -12006,6 +12174,11 @@
   },
   "tests/quality/session-recovery-state.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/shared-visual-reference.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
   },

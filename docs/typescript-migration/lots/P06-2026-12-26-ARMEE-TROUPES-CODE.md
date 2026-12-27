@@ -549,3 +549,11 @@ Les PR 166, 168 et 186 sont assemblées après 31c5d0274. Les panneaux différé
 - town-banners `f541272cf0e2c7d6355cd1c4c67143106207d2b14c383755769186172057bf07`
 
 Le catalogue des parcours, les traductions, les tests ciblés et les attestations doivent être rejoués après tout changement de parent. La PR 180 recoupe les changements du sélecteur. Confirmer ses deltas réellement publiés avant toute clôture.
+
+## Accordéons des parties enregistrées
+
+Les sections alertes et gestion rendent les accordéons MUI depuis des nœuds et un texte de résumé. Le réemploi du conteneur, son ouverture initiale, son contenu et les boutons restent vérifiés sans HTML construit en texte.
+
+Les 90 tests ciblés et les deux modules mesurés passent à 100 % aux quatre mesures. Les 16 captures de la matrice des alertes et de suppression dans Chromium et WebKit sont identiques en français et anglais, en portrait et paysage. Le script historique isolé hosted-alert-ack-compare.mjs ne parvient pas à ouvrir Mes parties sur son propre parent de référence. Les parcours actuels de la matrice passent sur le même parent et sur ce lot. Les références de dette du groupe différé sont baissées aux mesures constatées et l'inventaire reprend les modules déjà trouvés dans ce checkout.
+
+Reprendre ce lot dans le groupe critique de parties hébergées au sein de P06. Le parent est 010c9917a et la publication dépend du contrôle complet et de l'essai iPhone sur une cible Pages vérifiée.

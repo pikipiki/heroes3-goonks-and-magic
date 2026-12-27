@@ -1,29 +1,31 @@
-import { renderMarkup } from './render.mjs'
-import { escapeUI } from './primitives.mjs'
+import { required } from '../required-value.mjs'
+import { renderMaterialNodes } from './mui-runtime.mjs'
 
-export interface AccordionOptions {
-  readonly parent: Element
-  readonly className?: string
-  readonly markup?: string
-  readonly open?: boolean
-  readonly existingHost?: HTMLElement | null
-}
+import type { AccordionOptions } from './accordion.types.mjs'
 
 export function createAccordion({
   parent,
+  summaryText,
+  content = [],
   className = '',
-  markup = '',
   open = false,
   existingHost,
-}: AccordionOptions): Element | null {
+}: AccordionOptions): Element {
   const host = existingHost ?? document.createElement('div')
   host.className = 'ui-accordion-host'
-  host.style.display = 'contents'
-  renderMarkup(
-    host,
-    `<details data-ui-accordion class="${escapeUI(className)}" ${open ? 'open' : ''}>${markup}</details>`,
-  )
-  if (host.parentElement !== parent) parent.append(host)
+  const details = document.createElement('details')
+  details.className = className
+  details.open = open
+  const summary = document.createElement('summary')
+  summary.textContent = summaryText
+  details.append(summary, ...content)
+  renderMaterialNodes(host, [details])
 
-  return host.firstElementChild
+  if (host.parentElement !== parent) {
+    parent.append(host)
+  }
+
+  const accordion = required(host.firstElementChild, 'material accordion')
+
+  return accordion
 }
