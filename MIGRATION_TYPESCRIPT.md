@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR Bâtiments 160 à 162 sont closes après Pages et Safari iPhone. Les travaux suivants sont sauvegardés pendant la qualification unique de Présentations et Échange.
+
 P06. Présentations et Échange d34b2427c est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur Bâtiments 44397cb0d, en ligne et essayé sur iPhone.
 
 P06. Bâtiments 160 à 162 est en ligne sur 44397cb0d et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Le candidat Présentations et Échange d34b2427c est prêt pour son contrôle complet.
