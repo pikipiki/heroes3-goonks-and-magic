@@ -11111,6 +11111,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-town-building.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry.dom.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",

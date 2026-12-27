@@ -6,7 +6,21 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les PR Bâtiments 160 à 162 sont préparées sur la projection Commandant, Équipement et Chargement. Les 32 tests de montage passent et couvrent src/main.tsx à 100 % aux quatre mesures. Vérifier la révision Pages avant la qualification Bâtiments.
+P06. Bâtiments 160 à 162 dispose d’une projection sur la version Pages 7e829b4ba. Le test du montage React est inscrit à son inventaire. La qualification attend la fin du contrôle Armée en cours.
+
+P06. Relais au seuil de contexte. Armée 52030256384 présente des écarts sur la fiche et la scission, localisés aux boutons. La version Pages 7e829b4ba reste vérifiée sur iPhone local. Les projections Bâtiments, Présentations et Échange sont sauvegardées.
+
+P06. Armée 137 à 139 et 141 est en qualification sur 52030256384. Bâtiments 7512e6ccc et Présentations 7111e6dc2 sont sauvegardés avec leurs contrôles locaux. Pages et Safari iPhone local confirment 7e829b4ba. La vague des quatre composants de dialogue passe dès le premier essai.
+
+P06. Commandant, Équipement et Chargement est publié sur 7e829b4ba. Pages vérifie les cinq fichiers publics et Safari iPhone local passe en portrait et paysage. Les PR 163 à 165 sont closes. La prochaine qualification porte sur Armée 137, 138, 139 et 141.
+
+P06. Les 104 tâches de Commandant, Équipement et Chargement passent. Le commit 7e829b4ba est sur main avec 868 modules à 100 %, en vérification sur Pages et Safari. Les quatre modules DeepSeek Échange et Filtres sont acceptés et leurs trois règles de correction sont enregistrées.
+
+P06. Les seules tâches en échec de 52018505420 sont relancées sur le même commit après deux téléchargements Git de référence interrompus. Les 101 autres tâches étaient réussies. Les nettoyages Campagne et Échange sont sauvegardés sur f2f0b9dd5.
+
+P06. Les PR 163 à 165 restent suivies sur 52018505420. Armée est sauvegardé sur 9ab21f16f. Bâtiments est préparé sur 6f4cdb048 et deux parcours moteur sont rejoués localement. Le brouillon 168 retire trois écritures HTML avec 108 tests et 16 comparaisons locales conformes.
+
+P06. Les PR 163 à 165 restent suivies sur 52018505420 avec 101 tâches réussies et deux comparaisons actives. Bâtiments est sauvegardé sur 6f4cdb048 avec 32 tests de montage et les types validés. Quatre nouveaux modules DeepSeek ont passé les contrôles dès le premier essai pour la suite Recrutement et achat. Pages reste sur Créatures et calendrier.
 
 P06. Point de relais au seuil de contexte. Les PR 163 à 165 restent suivies sur 52018505420. Les correctifs Bâtiments et Armée sont sauvegardés. La version Pages reste Créatures et calendrier.
 
