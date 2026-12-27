@@ -161,7 +161,7 @@ export async function prepareStableMatrixCapture(
   if (hasActiveHeading && screen.startsWith('battle-inspection-'))
     await focusInspectionTitle(page, activeHeading)
   await page.evaluate(
-    async ({ focusedHeading, construction, hoveredControl }) => {
+    async ({ focusedHeading, construction, confirmedMarket, hoveredControl }) => {
       const detail = {
         phase: 'waiting',
         pending: false,
@@ -175,10 +175,15 @@ export async function prepareStableMatrixCapture(
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       )
       window.scrollTo(0, 0)
-      for (const viewportRoot of document.querySelectorAll(
-        '#mobile-viewport,#mobile-app',
-      ))
-        viewportRoot.scrollTo(0, 0)
+      const captureRoots = confirmedMarket
+        ? '#mobile-viewport,#mobile-app,.market-page > .market-sides'
+        : '#mobile-viewport,#mobile-app'
+      for (const viewportRoot of document.querySelectorAll(captureRoots)) {
+        const top = viewportRoot.classList.contains('market-sides')
+          ? viewportRoot.scrollHeight
+          : 0
+        viewportRoot.scrollTo(0, top)
+      }
       if (construction) {
         for (const control of document.querySelectorAll(
           '.building-controls,.building-tabs .MuiTabs-scroller',
@@ -201,6 +206,7 @@ export async function prepareStableMatrixCapture(
     {
       focusedHeading: hasActiveHeading || troopEquipmentFocused,
       construction,
+      confirmedMarket: screen === 'market-confirmed',
       hoveredControl,
     },
   )

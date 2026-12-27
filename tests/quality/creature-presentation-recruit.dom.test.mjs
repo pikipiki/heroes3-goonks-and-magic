@@ -24,7 +24,8 @@ const doubles = vi.hoisted(() => {
 vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => doubles.hall,
 }))
-vi.mock('../../web/creature-portraits.mjs', () => ({
+vi.mock('../../web/creature-portraits.mjs', async (original) => ({
+  ...(await original()),
   creaturePortrait: (unit) => `<i data-id="${unit.id}"></i>`,
 }))
 vi.mock('../../web/creature-advice-dialog.mjs', async (original) => ({
@@ -93,7 +94,7 @@ it('builds the recruitment screen with sorted variants and updates it in place',
     '0',
   ])
 
-  const pikemanName = /^Pikeman <A>/u
+  const pikemanName = /^Pikeman A\s*Pikeman <A>/u
 
   expect(within(button(view, pikemanName)).getByText('I')).toBeTruthy()
   expect(pressed(view, pikemanName)).toBe('true')
@@ -223,9 +224,21 @@ it('keeps native option order and omits the badge when a variant has no rank', a
   expect(choices[1].textContent).toBe('Pikeman <A>')
   expect(choices[1].getAttribute('aria-pressed')).toBe('true')
 
-  await press(view, /^Pikeman <A>/u)
+  await press(view, /^Pikeman A\s*Pikeman <A>/u)
 
   expect(view.pointer).toHaveBeenCalledExactlyOnceWith({ x: 25, y: 40 }, 1)
+})
+
+it('uses the fallback portrait label when the engine omits a variant name', () => {
+  const view = mount()
+
+  view.presentation.update(
+    recruitState(pikeman, {
+      previewUnits: [{ ...halberdier, name: undefined }, pikeman],
+    }),
+  )
+
+  expect(within(view.panel).getByRole('img', { name: 'Creature' })).toBeTruthy()
 })
 
 it('hands the recruitment hall over and opens the sheet of a creature', async () => {
