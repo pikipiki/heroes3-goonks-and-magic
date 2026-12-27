@@ -212,7 +212,7 @@ function inventoryLabel(session) {
       : 'heroSheet.gridWorn',
   )
 }
-export function heroNativeSheetSource(session, portrait) {
+export function heroNativeSheetSource(session, portrait, hasCampaignEffects) {
   const hero = heroOf(session)
   const grid = document.createElement('section')
   grid.className = 'hero-equipment-grid'
@@ -237,7 +237,9 @@ export function heroNativeSheetSource(session, portrait) {
     return sections
   }
   if (session.tab === 'skills') {
-    grid.append(...heroSkillsSource(hero, session.state.turn))
+    grid.append(
+      ...heroSkillsSource(hero, session.state.turn, hasCampaignEffects),
+    )
     return sections
   }
   if (session.tab === 'war-machines') {

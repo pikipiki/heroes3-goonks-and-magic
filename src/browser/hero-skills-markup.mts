@@ -2,6 +2,7 @@ import { createTonalButtonSource } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
 import { getLanguage } from './locale-state.mjs'
 
+import type { HeroCampaignEffectsProps } from '../components/hero/HeroCampaignEffects/HeroCampaignEffects.types.js'
 import type { MessageKey } from '../i18n/messages.js'
 import type {
   CampaignEffect,
@@ -145,7 +146,25 @@ function specialtySection(title: string, detail: HTMLElement): HTMLElement {
   return section
 }
 
-function campaignSource({ campaignEffects }: HeroSheet): HTMLElement | null {
+function campaignEffectLabel(
+  effect: CampaignEffect,
+  index: number,
+): HeroCampaignEffectsProps['effects'][number] {
+  const resource = skillText(
+    effect.kind === goldEffect ? 'heroSkill.gold' : 'heroSkill.movement',
+  )
+  const amount = signedAmount(effect.delta)
+  const perDay = skillText('heroSkill.perDay')
+  const duration = durationText(effect)
+  const label = `${resource} : ${amount} ${perDay} · ${duration}`
+  const effectKey = String(index)
+
+  return { key: effectKey, label }
+}
+
+export function heroCampaignEffectsView({
+  campaignEffects,
+}: HeroSheet): HeroCampaignEffectsProps | null {
   const effects: readonly CampaignEffect[] = Array.isArray(campaignEffects)
     ? campaignEffects.filter(isCampaignEffect)
     : []
@@ -153,21 +172,18 @@ function campaignSource({ campaignEffects }: HeroSheet): HTMLElement | null {
     return null
   }
 
-  const list = document.createElement('ul')
-  list.className = 'hero-campaign-effects'
-  for (const effect of effects) {
-    const label = skillText(
-      effect.kind === goldEffect ? 'heroSkill.gold' : 'heroSkill.movement',
-    )
-    const entry = document.createElement('li')
-    const amount = signedAmount(effect.delta)
-    const perDay = skillText('heroSkill.perDay')
-    const duration = durationText(effect)
-    entry.textContent = `${label} : ${amount} ${perDay} · ${duration}`
-    list.append(entry)
-  }
+  const title = skillText('heroSkill.campaign')
+  const entries = effects.map(campaignEffectLabel)
 
-  return specialtySection(skillText('heroSkill.campaign'), list)
+  return { title, effects: entries }
+}
+
+function campaignHost(): HTMLElement {
+  const section = document.createElement('section')
+  section.className = 'hero-specialty'
+  section.toggleAttribute('data-hero-campaign-effects', true)
+
+  return section
 }
 
 function combatSource({ luck, morale }: HeroSheet): HTMLDListElement {
@@ -254,6 +270,7 @@ function secondarySource(
 export function heroSkillsSource(
   hero: HeroSheet,
   turn: boolean | undefined,
+  hasCampaignEffects: boolean,
 ): HTMLElement[] {
   const sections: HTMLElement[] = []
   const specialty = specialtySource(hero.specialty)
@@ -261,9 +278,8 @@ export function heroSkillsSource(
     sections.push(specialty)
   }
 
-  const campaign = campaignSource(hero)
-  if (campaign) {
-    sections.push(campaign)
+  if (hasCampaignEffects) {
+    sections.push(campaignHost())
   }
 
   if (hero.caveEffects) {

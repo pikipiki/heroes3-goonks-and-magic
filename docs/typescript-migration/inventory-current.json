@@ -6681,6 +6681,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.stories.tsx": {
+    "evidence": "Contrôles HeroCampaignEffects dans Storybook et Testing Library.",
+    "owner": "hero-ui",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.test.tsx": {
+    "evidence": "Contrôles HeroCampaignEffects dans Storybook et Testing Library.",
+    "owner": "hero-ui",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.tsx": {
+    "control": "vitest",
+    "evidence": "Contrôles HeroCampaignEffects et montage des effets de campagne dans la fiche du héros.",
+    "owner": "hero-ui",
+    "role": "active_source"
+  },
   "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -9189,6 +9205,12 @@
     "control": "vitest",
     "evidence": "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts",
     "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HeroSheet/mountHeroCampaignEffects.tsx": {
+    "control": "vitest",
+    "evidence": "Contrôles HeroCampaignEffects et montage des effets de campagne dans la fiche du héros.",
+    "owner": "hero-ui",
     "role": "active_source"
   },
   "src/pages/HeroSheet/mountHeroSheetVitals.tsx": {

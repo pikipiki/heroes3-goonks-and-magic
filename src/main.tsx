@@ -343,3 +343,5 @@ export * from './pages/CommanderSummary/mountCommanderSummary'
 export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
 
 export { showBattleInspectionSheet } from './pages/BattleInspectionPresentation/mountBattleInspectionSheet'
+
+export { showHeroCampaignEffects } from './pages/HeroSheet/mountHeroCampaignEffects'

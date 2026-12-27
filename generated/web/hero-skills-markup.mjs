@@ -103,27 +103,33 @@ function specialtySection(title, detail) {
   section.append(contents)
   return section
 }
-function campaignSource({ campaignEffects }) {
+function campaignEffectLabel(effect, index) {
+  const resource = skillText(
+    effect.kind === goldEffect ? 'heroSkill.gold' : 'heroSkill.movement',
+  )
+  const amount = signedAmount(effect.delta)
+  const perDay = skillText('heroSkill.perDay')
+  const duration = durationText(effect)
+  const label = `${resource} : ${amount} ${perDay} · ${duration}`
+  const effectKey = String(index)
+  return { key: effectKey, label }
+}
+export function heroCampaignEffectsView({ campaignEffects }) {
   const effects = Array.isArray(campaignEffects)
     ? campaignEffects.filter(isCampaignEffect)
     : []
   if (effects.length === 0) {
     return null
   }
-  const list = document.createElement('ul')
-  list.className = 'hero-campaign-effects'
-  for (const effect of effects) {
-    const label = skillText(
-      effect.kind === goldEffect ? 'heroSkill.gold' : 'heroSkill.movement',
-    )
-    const entry = document.createElement('li')
-    const amount = signedAmount(effect.delta)
-    const perDay = skillText('heroSkill.perDay')
-    const duration = durationText(effect)
-    entry.textContent = `${label} : ${amount} ${perDay} · ${duration}`
-    list.append(entry)
-  }
-  return specialtySection(skillText('heroSkill.campaign'), list)
+  const title = skillText('heroSkill.campaign')
+  const entries = effects.map(campaignEffectLabel)
+  return { title, effects: entries }
+}
+function campaignHost() {
+  const section = document.createElement('section')
+  section.className = 'hero-specialty'
+  section.toggleAttribute('data-hero-campaign-effects', true)
+  return section
 }
 function combatSource({ luck, morale }) {
   const grid = document.createElement('dl')
@@ -190,15 +196,14 @@ function secondarySource(hero, turn) {
   }
   return section
 }
-export function heroSkillsSource(hero, turn) {
+export function heroSkillsSource(hero, turn, hasCampaignEffects) {
   const sections = []
   const specialty = specialtySource(hero.specialty)
   if (specialty) {
     sections.push(specialty)
   }
-  const campaign = campaignSource(hero)
-  if (campaign) {
-    sections.push(campaign)
+  if (hasCampaignEffects) {
+    sections.push(campaignHost())
   }
   if (hero.caveEffects) {
     const cave = document.createElement('p')

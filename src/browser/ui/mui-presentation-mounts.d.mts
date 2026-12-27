@@ -1,3 +1,4 @@
+import type { HeroCampaignEffectsProps } from '../../components/hero/HeroCampaignEffects/HeroCampaignEffects.types.js'
 import type { HeroArtifactSetBonusesProps } from '../../components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.types.js'
 import type {
   OnlineRoomActionView,
@@ -217,4 +218,9 @@ export declare function showHeroArtifactSetBonuses(
 export declare function showHeroSheetVitals(
   host: Element,
   props: import('../../components/hero/HeroSheetVitals/HeroSheetVitals.types.js').HeroSheetVitalsProps,
+): void
+
+export declare function showHeroCampaignEffects(
+  host: Element,
+  props: HeroCampaignEffectsProps,
 ): void

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les effets de campagne de la fiche du héros sont en React, avec le même panneau natif. 81 essais et cinq modules à 100 % passent. Les 24 captures ciblées sont identiques dans Chromium et WebKit, en français et en anglais, sur six dimensions mobiles.
+
 P06. Les deux fonctions de montage HTML en texte ont été retirées des sources applicatives sur la pile mobile. Le compteur local est à zéro. Les 289 essais ciblés passent et le code des deux modules de rendu atteint 100 % aux quatre mesures. Le retrait attend encore le précontrôle Linux, le contrôle complet, Pages et Safari.
 
 P06. La fiche du héros monte les inventaires, les compétences, les machines de guerre, les ensembles et le compagnon depuis des nœuds. Les 208 essais et les onze modules à 100 % passent. Rang et Accordéons reste en qualification sur `0fc38aa6f`. Les anciens tests et scripts restent en pause jusqu’à la fin de P06.

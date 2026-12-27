@@ -264,6 +264,7 @@ function inventoryLabel(session: HeroSession): string {
 export function heroNativeSheetSource(
   session: HeroSession,
   portrait: HeroPortrait,
+  hasCampaignEffects: boolean,
 ): HTMLElement[] {
   const hero = heroOf(session)
   const grid = document.createElement('section')
@@ -292,7 +293,9 @@ export function heroNativeSheetSource(
   }
 
   if (session.tab === 'skills') {
-    grid.append(...heroSkillsSource(hero, session.state.turn))
+    grid.append(
+      ...heroSkillsSource(hero, session.state.turn, hasCampaignEffects),
+    )
 
     return sections
   }

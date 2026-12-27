@@ -11,12 +11,14 @@ import {
   selectedTroop,
 } from './hero-sheet-data.mjs'
 import { heroNativeSheetSource } from './hero-sheet-header-source.mjs'
+import { heroCampaignEffectsView } from './hero-skills-markup.mjs'
 import { heroVitalsView } from './hero-sheet-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderPreparedNodes } from './ui/material-components.mjs'
 import {
   showCommanderDockArt,
   showHeroArtifactSetBonuses,
+  showHeroCampaignEffects,
   showHeroSheetVitals,
 } from './ui/mui-runtime.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
@@ -199,6 +201,30 @@ function showArtifactBonuses(grid: HTMLElement, session: HeroSession): void {
   })
 }
 
+function showHeroInventory(
+  panel: HTMLElement,
+  session: HeroSession,
+  portrait: HeroPortrait,
+): HTMLElement {
+  const hero = heroOf(session)
+  const campaign =
+    session.tab === 'skills' ? heroCampaignEffectsView(hero) : null
+  const sources = heroNativeSheetSource(session, portrait, campaign !== null)
+  renderPreparedNodes(panel, sources)
+
+  const vitals = partOf(panel, '.hero-vitals')
+  showHeroSheetVitals(vitals, heroVitalsView(hero))
+  showCommanderArt(panel, session)
+
+  const grid = partOf(panel, '.hero-equipment-grid')
+  if (campaign) {
+    const host = partOf(grid, '[data-hero-campaign-effects]')
+    showHeroCampaignEffects(host, campaign)
+  }
+
+  return grid
+}
+
 export function createHeroView(options: ViewOptions) {
   const { mount, panel, portrait, session } = options
   const army = createArmyView(options)
@@ -234,13 +260,7 @@ export function createHeroView(options: ViewOptions) {
     }
 
     settleHenchman(session)
-    const sources = heroNativeSheetSource(session, portrait)
-    renderPreparedNodes(panel, sources)
-
-    const vitals = partOf(panel, '.hero-vitals')
-    showHeroSheetVitals(vitals, heroVitalsView(heroOf(session)))
-    showCommanderArt(panel, session)
-    const grid = partOf(panel, '.hero-equipment-grid')
+    const grid = showHeroInventory(panel, session, portrait)
     if (activeTab === 'sets') {
       showArtifactBonuses(grid, session)
     }

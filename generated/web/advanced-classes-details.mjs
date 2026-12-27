@@ -44,14 +44,14 @@ function setEffectViews(effects, language) {
     return { key: effectKey, label }
   })
 }
-export function artifactBonusView(set, french) {
+export function artifactBonusView(artifactSet, french) {
   const language = french ? 1 : 0
   const locale = french ? 'fr' : 'en'
   const currentTitle = readMessage('artifactSets.current', locale)
   const emptyLabel = readMessage('artifactSets.empty', locale)
-  const active = set.active ?? []
+  const active = artifactSet.active ?? []
   const current = setEffectViews(active, language)
-  const changed = (set.next ?? []).filter(
+  const changed = (artifactSet.next ?? []).filter(
     (effect) =>
       !active.some((prior) => {
         const sameKey = prior.key === effect.key
@@ -62,12 +62,12 @@ export function artifactBonusView(set, french) {
     return { currentTitle, emptyLabel, current }
   }
   const nextCaption = readMessage('artifactSets.next', locale)
-  const title = nextCaption.replace('{pieces}', String(set.nextCount))
+  const title = nextCaption.replace('{pieces}', String(artifactSet.nextCount))
   const effects = setEffectViews(changed, language)
   const next = { title, effects }
   return { currentTitle, emptyLabel, current, next }
 }
-function artifactSetCardSource(set, french) {
+function artifactSetCardSource(artifactSet, french) {
   const language = french ? 1 : 0
   const locale = french ? 'fr' : 'en'
   const card = document.createElement('article')
@@ -75,17 +75,20 @@ function artifactSetCardSource(set, french) {
   card.setAttribute('translate', 'no')
   const heading = document.createElement('h3')
   heading.className = 'ui-card-title'
-  const names = required(setNames[set.key], `artifact set ${set.key}`)
+  const names = required(
+    setNames[artifactSet.key],
+    `artifact set ${artifactSet.key}`,
+  )
   heading.textContent = names[language]
   const disclosure = document.createElement('details')
   const summary = document.createElement('summary')
-  const equipped = `${set.equipped}/${set.pieces.length}`
+  const equipped = `${artifactSet.equipped}/${artifactSet.pieces.length}`
   summary.textContent = readMessage('artifactSets.equipped', locale).replace(
     '{count}',
     equipped,
   )
   const list = document.createElement('ul')
-  for (const piece of set.pieces) {
+  for (const piece of artifactSet.pieces) {
     const entry = document.createElement('li')
     const status = document.createElement('span')
     status.className = 'artifact-set-card__status'
@@ -102,7 +105,9 @@ function artifactSetCardSource(set, french) {
 export function artifactSetSources(sets, french) {
   const content = document.createElement('div')
   content.className = 'artifact-set-list'
-  content.append(...sets.map((set) => artifactSetCardSource(set, french)))
+  content.append(
+    ...sets.map((artifactSet) => artifactSetCardSource(artifactSet, french)),
+  )
   return content
 }
 export function careerEffects({ role, stats = [], growth = [] }, french) {

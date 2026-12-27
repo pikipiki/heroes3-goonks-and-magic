@@ -11,12 +11,14 @@ import {
   selectedTroop,
 } from './hero-sheet-data.mjs'
 import { heroNativeSheetSource } from './hero-sheet-header-source.mjs'
+import { heroCampaignEffectsView } from './hero-skills-markup.mjs'
 import { heroVitalsView } from './hero-sheet-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderPreparedNodes } from './ui/material-components.mjs'
 import {
   showCommanderDockArt,
   showHeroArtifactSetBonuses,
+  showHeroCampaignEffects,
   showHeroSheetVitals,
 } from './ui/mui-runtime.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
@@ -139,6 +141,29 @@ function settleHenchman(session) {
   )
     session.henchmanPending = null
 }
+function showArtifactBonuses(grid, session) {
+  const bonuses = grid.querySelectorAll('[data-artifact-set-bonuses]')
+  heroOf(session).artifactSets?.forEach((artifactSet, index) => {
+    const host = required(bonuses[index], 'artifact set bonuses')
+    showHeroArtifactSetBonuses(host, artifactBonusView(artifactSet, isFrench()))
+  })
+}
+function showHeroInventory(panel, session, portrait) {
+  const hero = heroOf(session)
+  const campaign =
+    session.tab === 'skills' ? heroCampaignEffectsView(hero) : null
+  const sources = heroNativeSheetSource(session, portrait, campaign !== null)
+  renderPreparedNodes(panel, sources)
+  const vitals = partOf(panel, '.hero-vitals')
+  showHeroSheetVitals(vitals, heroVitalsView(hero))
+  showCommanderArt(panel, session)
+  const grid = partOf(panel, '.hero-equipment-grid')
+  if (campaign) {
+    const host = partOf(grid, '[data-hero-campaign-effects]')
+    showHeroCampaignEffects(host, campaign)
+  }
+  return grid
+}
 export function createHeroView(options) {
   const { mount, panel, portrait, session } = options
   const army = createArmyView(options)
@@ -168,18 +193,9 @@ export function createHeroView(options) {
       return
     }
     settleHenchman(session)
-    const sources = heroNativeSheetSource(session, portrait)
-    renderPreparedNodes(panel, sources)
-    const vitals = partOf(panel, '.hero-vitals')
-    showHeroSheetVitals(vitals, heroVitalsView(heroOf(session)))
-    showCommanderArt(panel, session)
-    const grid = partOf(panel, '.hero-equipment-grid')
+    const grid = showHeroInventory(panel, session, portrait)
     if (activeTab === 'sets') {
-      const bonuses = grid.querySelectorAll('[data-artifact-set-bonuses]')
-      heroOf(session).artifactSets?.forEach((set, index) => {
-        const host = required(bonuses[index], 'artifact set bonuses')
-        showHeroArtifactSetBonuses(host, artifactBonusView(set, isFrench()))
-      })
+      showArtifactBonuses(grid, session)
     }
     if (activeTab === 'army') {
       army.mountPanel(grid)
@@ -197,8 +213,8 @@ export function createHeroView(options) {
         army.refreshDock(selectedTroop(session, heroArmyOf(session)))
     },
     forgetScroll() {
-      for (const tab of ['worn', 'backpack', 'skills', 'army'])
-        scrollPositions.set(tab, 0)
+      for (const inventoryTab of ['worn', 'backpack', 'skills', 'army'])
+        scrollPositions.set(inventoryTab, 0)
     },
     release() {
       session.destination = null

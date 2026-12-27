@@ -827,3 +827,9 @@ Le composant de bonus a passé le contrôle de type, Vitest et Storybook dans Ch
 P06. Les deux fonctions de montage HTML en texte ont été retirées des sources applicatives sur la pile mobile. Le compteur local est à zéro. Les 289 essais ciblés passent et le code des deux modules de rendu atteint 100 % aux quatre mesures. Le retrait attend encore le précontrôle Linux, le contrôle complet, Pages et Safari.
 
 Les fixtures continuent de tester le rendu des nœuds avec les mêmes contrôles MUI et les mêmes interactions. Les essais de dialogue, sélecteur, modal, slider, commandes natives, fermeture et échange passent dans Chromium et WebKit. Les quatre variantes navigateur de l’accordéon isolé passent. Le parcours complet des accordéons s’arrête au filtre de cartes sur le parent comme sur le candidat. Le compteur doit encore être confirmé sur le parent public, après composition des autres PR de la pile.
+
+## Effets de campagne, composant préparé par DeepSeek
+
+P06. Les effets de campagne de la fiche du héros sont en React, avec le même panneau natif. 81 essais et cinq modules à 100 % passent. Les 24 captures ciblées sont identiques dans Chromium et WebKit, en français et en anglais, sur six dimensions mobiles.
+
+Le composant avait besoin d’une correction de type dans le test. La règle est ajoutée au modèle de demande. L’adaptateur conserve la section et transmet les libellés existants à React. Le témoin de sélection au clavier a retrouvé la voie des nœuds initiaux et passe dans les deux moteurs. La pile attend le contrôle sur le parent public.
