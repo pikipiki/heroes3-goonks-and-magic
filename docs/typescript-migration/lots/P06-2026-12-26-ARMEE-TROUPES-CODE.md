@@ -565,3 +565,9 @@ Les parcours réels d’embuscade et de bannières ont rejoué les mêmes fichie
 Le groupe assemble le détail de rang, les choix d'amélioration, les portraits des cases d'armée et l'icône du commandant. Il reprend les brouillons 187, 188, 190 et le brouillon de l'icône. Les 43 tests ciblés d'assemblage, les projets TypeScript stricts, la portée et les règles de code passent. Les preuves individuelles restent disponibles dans les fiches de chacun des préparatifs. Les empreintes natives des portraits et des accordéons correspondent aux fichiers exacts du groupe.
 
 Le parent de préparation est b5cf676b3, après les accordéons. Avant publication, reporter sur le SHA Pages réellement déployé, répéter les preuves natives affectées, rejouer les suites GitHub et attendre la qualification unique. Sur cette projection, le seuil historique de HTML en texte contient encore 24 écritures. Les lots Bâtiments, Présentations et Échange et Dialogue et Lobby ont la priorité de publication.
+
+## Doubles de portrait dans les tests de créatures
+
+Le lot Rang, Amélioration, Portraits et Commandant révèle deux échecs au premier essai élargi. Les doubles de portraits remplacent volontairement leur rendu et doivent aussi laisser accessibles les autres exports. Les deux fichiers utilisent un double partiel. Les huit tests passent avec leurs assertions antérieures.
+
+Conserver cette correction dans le lot 187, 188, 190 et 191 avant les suites locales exactes. La publication attend les groupes déjà engagés.
