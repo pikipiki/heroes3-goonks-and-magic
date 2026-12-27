@@ -761,5 +761,6 @@
   "temporaryBoot.engineTitle": "Chargement du moteur en mode temporaire…",
   "temporaryBoot.dataTitle": "Chargement des données du jeu en mode temporaire…",
   "temporaryBoot.starting": "Démarrage du jeu…",
-  "temporaryBoot.note": "Ce premier chargement peut prendre un moment."
+  "temporaryBoot.note": "Ce premier chargement peut prendre un moment.",
+  "assetLoading.totalProgress": "Progression totale"
 }

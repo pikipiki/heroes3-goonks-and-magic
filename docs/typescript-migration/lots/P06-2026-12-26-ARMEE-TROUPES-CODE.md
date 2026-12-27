@@ -474,3 +474,7 @@ La PR 179 est reportée sur b043eb749 par son delta propre. Les 13 essais ciblé
 Le delta du dialogue de suppression, PR 181, est reporté après le choix de château. Les 81 essais ciblés et les cinq modules à 100 % passent sur cette projection. Les commandes restent dans le rendu natif du dialogue. Le groupe attend le report de la gestion des troupes et le dernier déploiement Pages effectif avant qualification.
 
 Le groupe 179, 181 et 182 est composé sur la projection après 173 à 178. Le report de la gestion de troupe conserve les 13 essais ciblés et les cinq modules à 100 % aux quatre mesures. Le parcours visuel de la PR 182 compte 72 captures identiques. La projection cumule 35 écritures dans 22 fichiers. Le groupe attend le parent Pages effectif et ses suites complètes.
+
+## Progression du téléchargement initial
+
+La coque garde ses nœuds natifs, le vrai progressbar MUI et les mises à jour groupées par frame. Un composant AssetDownloadRow accepté de DeepSeek rend les chemins des fichiers. Les 13 essais et trois modules à 100 % passent. Huit comparaisons du panneau à états identiques donnent zéro pixel de différence, sur quatre formats dans Chromium et WebKit. Le comparateur du transfert complet local s’arrête sur la version de référence avant le premier acquittement du stockage. Le scénario et ses seuils sont conservés et la comparaison de transfert reste à conclure. Cette projection descend à 33 écritures dans 21 fichiers.

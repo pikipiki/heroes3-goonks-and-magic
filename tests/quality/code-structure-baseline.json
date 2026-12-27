@@ -303,8 +303,6 @@
   "src/browser/loading-state.mts func-style": 2,
   "src/browser/loading-state.mts goonk/namedFunctions": 3,
   "src/browser/loading.mts func-style": 4,
-  "src/browser/loading.mts id-denylist": 1,
-  "src/browser/loading.mts no-restricted-syntax": 1,
   "src/browser/lobby-map-request.mts func-style": 3,
   "src/browser/lobby-map-request.mts no-restricted-syntax": 1,
   "src/browser/lobby-map-request.mts id-length": 1,
