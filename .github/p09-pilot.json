@@ -1,0 +1,24 @@
+{
+  "legacy-test-02": {
+    "original": "tests/quality/map-click-preferences.test.mjs",
+    "imports": {
+      "../../src/browser/map-click-preferences.mts": "../../web/map-click-preferences.mjs"
+    },
+    "source": "import { afterEach, expect, it, vi } from 'vitest'\nimport {\n  mapTwoClicks,\n  setMapTwoClicks,\n} from '../../src/browser/map-click-preferences.mts'\n\nafterEach(() => vi.unstubAllGlobals())\n\nconst blocked = {\n  getItem: () => {\n    throw new Error('blocked')\n  },\n  setItem: () => {\n    throw new Error('quota')\n  },\n}\n\nit('remembers the last choice when the storage is blocked', () => {\n  expect(setMapTwoClicks(true, blocked)).toBe(true)\n  expect(mapTwoClicks(blocked)).toBe(true)\n  expect(setMapTwoClicks(0, blocked)).toBe(false)\n  expect(mapTwoClicks(blocked)).toBe(false)\n})\n\nit('stores the choice and announces it when the page can', () => {\n  const values = new Map<string, string>()\n  const storage = {\n    getItem: (key: string) => values.get(key) ?? null,\n    setItem: (key: string, value: string) => values.set(key, value),\n  }\n  const announced = vi.fn<(event: { type: string }) => void>()\n\n  vi.stubGlobal('dispatchEvent', announced)\n\n  expect(mapTwoClicks(storage)).toBe(false)\n\n  setMapTwoClicks(true, storage)\n\n  expect(mapTwoClicks(storage)).toBe(true)\n  expect(announced.mock.calls[0][0].type).toBe('goonk-map-click-preference')\n\n  vi.stubGlobal('dispatchEvent', undefined)\n  vi.stubGlobal('localStorage', undefined)\n\n  expect(setMapTwoClicks(true)).toBe(true)\n  expect(mapTwoClicks()).toBe(false)\n})\n"
+  },
+  "legacy-test-03": {
+    "original": "tests/quality/required-and-closest.dom.test.mjs",
+    "imports": {
+      "../../src/browser/required-value.mts": "../../web/required-value.mjs",
+      "../../src/browser/closest-target.mts": "../../web/closest-target.mjs"
+    },
+    "source": "import { screen, userEvent } from 'storybook/test'\nimport { afterEach, expect, it } from 'vitest'\nimport { closestTarget } from '../../src/browser/closest-target.mts'\nimport { required } from '../../src/browser/required-value.mts'\n\nafterEach(() => document.body.replaceChildren())\n\nit('returns a present value and names a missing one', () => {\n  expect(required(0, 'count')).toBe(0)\n  expect(required('', 'text')).toBe('')\n  expect(() => required(null, 'title')).toThrow(new TypeError('Missing title'))\n  expect(() => required(undefined, 'list')).toThrow('Missing list')\n})\n\nit('finds the control around a click and ignores a target outside the page', async () => {\n  const panel = document.createElement('section')\n\n  panel.innerHTML =\n    '<button data-choice><span>Attack</span></button><p>Help</p>'\n  document.body.append(panel)\n\n  const found: (Element | null)[] = []\n\n  const listen = (event: MouseEvent) => found.push(closestTarget(event, '[data-choice]'))\n\n  window.addEventListener('click', listen)\n  await userEvent.click(screen.getByText('Attack'))\n  await userEvent.click(screen.getByText('Help'))\n  window.removeEventListener('click', listen)\n\n  expect(found).toEqual([screen.getByRole('button'), null])\n  expect(closestTarget({ target: window }, 'button')).toBeNull()\n})\n"
+  },
+  "legacy-test-04": {
+    "original": "tests/quality/locale-state.test.mjs",
+    "imports": {
+      "../../src/browser/locale-state.mts": "../../web/locale-state.mjs"
+    },
+    "source": "import {afterEach, describe, expect, it, vi} from 'vitest';\n\nconst localeSymbol = Symbol.for('heroes-goonk.locale-session');\n\nafterEach(() => {\n  vi.unstubAllGlobals();\n  vi.resetModules();\n  delete globalThis[localeSymbol];\n});\n\ndescribe('locale-state', () => {\n  it('initializes from localStorage when available and defaults to en on errors or other values', async () => {\n    delete globalThis[localeSymbol];\n    vi.stubGlobal('localStorage', {getItem: () => 'fr'});\n\n    const frenchModule = await import('../../src/browser/locale-state.mts');\n\n    expect(frenchModule.getLanguage()).toBe('fr');\n    expect(frenchModule.localeSession.redraw()).toBeUndefined();\n\n    vi.resetModules();\n\n    const reusedModule = await import('../../src/browser/locale-state.mts');\n\n    expect(reusedModule.localeSession).toBe(frenchModule.localeSession);\n    expect(reusedModule.getLanguage()).toBe('fr');\n\n    delete globalThis[localeSymbol];\n    vi.resetModules();\n    vi.stubGlobal('localStorage', {getItem: () => 'de'});\n\n    const englishModule = await import('../../src/browser/locale-state.mts');\n\n    expect(englishModule.getLanguage()).toBe('en');\n\n    delete globalThis[localeSymbol];\n    vi.resetModules();\n    vi.stubGlobal('localStorage', {\n      getItem() {\n        throw new Error('blocked');\n      },\n    });\n\n    const fallbackModule = await import('../../src/browser/locale-state.mts');\n\n    expect(fallbackModule.getLanguage()).toBe('en');\n  });\n});\n"
+  }
+}
