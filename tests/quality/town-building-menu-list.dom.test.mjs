@@ -99,6 +99,18 @@ it('renders compatibility costs with loaded icons and omits empty prices', async
   expect(empty).toBe('')
 })
 
+it('warms shared icons before the town reports buildings', async () => {
+  const town = sampleTownState({ buildings: [] })
+  const artwork = createBuildingArtwork((filename) => filename)
+
+  const pending = artwork.warm(town)
+
+  expect(pending.length).toBeGreaterThan(0)
+  expect(artwork.warm(town)).toBe(pending)
+
+  await Promise.all(pending.map(({ done }) => done))
+})
+
 it('computes prerequisite ordering and warms/caches town building art', async () => {
   const state = sampleTownState()
 

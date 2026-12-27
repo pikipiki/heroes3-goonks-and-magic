@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les 20 essais du module Illustration des bâtiments passent avec 100 % aux quatre mesures. Le parcours moteur hébergé et Compagnon passent dans la qualification des présentations. Les deux corrections repartent en précontrôle.
+
 P06. Les présentations conservent la couverture du format de prix encore exporté et réduisent le checkout des comparaisons. Le fragment Compagnon et le parcours moteur hébergé passent dans le dernier contrôle GitHub. Le précontrôle de la correction devra confirmer les quatre mesures avant une nouvelle qualification.
 
 P06. Les catalogues français et anglais des présentations sont de nouveau triés après leur recomposition. Le contrat de traduction passe et rejoint le précontrôle du lot.
