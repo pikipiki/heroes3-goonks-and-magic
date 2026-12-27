@@ -9,26 +9,18 @@ import { townBuildingCardImage } from './town-portrait.mjs'
 import type { TownAsset } from './town-portrait.mjs'
 import { escapeUI } from './ui/primitives.mjs'
 
-export interface PreparedImage {
-  readonly ready: boolean
-  readonly done: Promise<void>
-}
+import type { TownBuildingCostRow } from '../components/town/TownBuildingCost/TownBuildingCost.types.js'
 
-export interface BuildingArtwork {
-  readonly warm: (state: ConstructionState) => readonly PreparedImage[]
-  readonly artURL: (
-    state: ConstructionState,
-    building: ConstructionBuilding,
-  ) => string
-  readonly picture: (
-    state: ConstructionState,
-    building: ConstructionBuilding,
-  ) => string
-  readonly cost: (
-    state: ConstructionState,
-    priced: { readonly cost?: unknown },
-  ) => string
-}
+import type {
+  BuildingArtwork,
+  PreparedImage,
+  PricedBuilding,
+} from './town-building-artwork.types.mjs'
+
+export type {
+  BuildingArtwork,
+  PreparedImage,
+} from './town-building-artwork.types.mjs'
 
 const fallback = new URL('./h3-theme/town-hall.png', import.meta.url).href
 const goldCost = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
@@ -97,8 +89,34 @@ export function createBuildingArtwork(asset: TownAsset): BuildingArtwork {
     return url
   }
 
+  function pictureURL(
+    state: ConstructionState,
+    building: ConstructionBuilding,
+  ): string | undefined {
+    return [artURL(state, building), fallback].find(images.ready)
+  }
+
+  function costRows(
+    state: ConstructionState,
+    priced: PricedBuilding,
+  ): readonly TownBuildingCostRow[] {
+    const resources = resourceDescriptors(priced.cost, state.resourceTypes)
+    const charged = resources.filter(({ value }) => value !== 0)
+
+    return charged.map((resource) => {
+      const { key: resourceKey, name: label } = resource
+      const url = iconURL(resource)
+      const iconUrl = images.ready(url) ? url : undefined
+      const amount = amountText(resource)
+
+      return { resourceKey, amount, label, iconUrl }
+    })
+  }
+
   return {
     artURL,
+    pictureURL,
+    costRows,
     warm(state) {
       if (state.mode !== 'town' && state.mode !== 'fort') return []
 
@@ -121,24 +139,20 @@ export function createBuildingArtwork(asset: TownAsset): BuildingArtwork {
       return entries
     },
     picture(state, building) {
-      const shown = [artURL(state, building), fallback].find(images.ready)
+      const shown = pictureURL(state, building)
 
       return shown
         ? `<img class="building-card-image" src="${escapeUI(shown)}" alt="">`
         : '<span class="building-card-image"></span>'
     },
     cost(state, priced) {
-      const rows = resourceDescriptors(priced.cost, state.resourceTypes)
-        .filter(({ value }) => value)
-        .map((resource) => {
-          const url = iconURL(resource)
-          const name = escapeUI(resource.name)
-          const value = amountText(resource)
+      const rows = costRows(state, priced).map(({ label, amount, iconUrl }) => {
+        const name = escapeUI(label)
 
-          return images.ready(url)
-            ? `<span role="img" aria-label="${value} ${name}" title="${name}"><img src="${escapeUI(url)}" alt="">${value}</span>`
-            : `<span>${value} ${name}</span>`
-        })
+        return iconUrl
+          ? `<span role="img" aria-label="${amount} ${name}" title="${name}"><img src="${escapeUI(iconUrl)}" alt="">${amount}</span>`
+          : `<span>${amount} ${name}</span>`
+      })
 
       return rows.length
         ? `<span class="building-cost">${rows.join('')}</span>`

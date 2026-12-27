@@ -35,9 +35,16 @@ import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { CreatureRankPreviewContainer } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer'
+import { TownBuildingDock } from './components/town/TownBuildingDock/TownBuildingDock'
+import { TownBuildingDetail } from './components/town/TownBuildingDetail/TownBuildingDetail'
+import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
+
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
+import type { TownBuildingDockProps } from './components/town/TownBuildingDock/TownBuildingDock.types'
+import type { TownBuildingDetailProps } from './components/town/TownBuildingDetail/TownBuildingDetail.types'
+import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
 import type { CreatureRankPreviewContainerProps } from './containers/creature/CreatureRankPreviewContainer/CreatureRankPreviewContainer.types'
@@ -290,4 +297,25 @@ export function showCreatureAdviceContent(
   props: CreatureAdviceContentProps,
 ): void {
   renderScreen(host, <CreatureAdviceContent {...props} />)
+}
+
+export function showTownBuildingList(
+  host: Element,
+  props: TownBuildingListProps,
+): void {
+  renderScreen(host, <TownBuildingList {...props} />)
+}
+
+export function showTownBuildingDetail(
+  host: Element,
+  props: TownBuildingDetailProps,
+): void {
+  renderScreen(host, <TownBuildingDetail {...props} />)
+}
+
+export function showTownBuildingDock(
+  host: Element,
+  props: TownBuildingDockProps,
+): void {
+  renderScreen(host, <TownBuildingDock {...props} />)
 }

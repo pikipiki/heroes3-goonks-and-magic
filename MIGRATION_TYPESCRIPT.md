@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Armée du héros, second sous-lot prépare la qualification des PR 137, 138, 139 et 141 à partir de `3d0f928a6`. Le dernier déploiement Pages reste la référence du contrôle.
+P06. Bâtiments 160 à 162 est reporté sur le candidat Armée corrigé 657ec5fe8. Les 77 tests ciblés, la couverture totale de l’entrée React et le lint complet passent. La version autonome Bâtiments reste disponible si Armée bloque.
+
+P06. Armée 657ec5fe8 est en qualification sur 52033878985. Le brouillon 172 complète le groupe Échange et contrôles. La vague Dialogue accepte ses quatre modules, dont trois au premier essai. Le registre est à 219 envois et 2,468932992 USD.
 
 P06. Les 16 comparaisons locales Armée sont à zéro sur la correction 3d0f928a6. Les cinq tests ciblés couvrent le dock à 100 %. Bâtiments dispose de la projection autonome 068216d56, avec le test de montage inscrit à l’inventaire. Pages sert toujours 7e829b4ba.
 
