@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les six tâches du [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52146349686) passent en 5 min 28 s. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52147062770) tourne sur `7a9cd3626`. Le lot mobile est vérifié sur Pages et Safari iPhone.
+
 P06. Ossature mobile et Combat est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52143202517) à `9ce6a7c23`. Les PR 201 à 203 sont closes. Le [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52146349686) tourne sur `7a9cd3626`, avec la mesure des illustrations et le checkout réduit.
 
 P06. Les suites locales passent sur la composition Écrans en ligne et Échange avec le candidat Présentations `9de43f266` et le checkout réduit `f5639f8bf`. Elles conservent 981 réussites et 55 cas conditionnels. La qualification Présentations et Safari du lot mobile se poursuivent chez GitHub.
