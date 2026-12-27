@@ -772,6 +772,16 @@ Le [contrôle 52102731875](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 La PR 209 est sauvegardée sur 2d3234a83. Ses 50 essais, ses quatre stories et ses 64 captures identiques précèdent les 28 essais, deux stories et 48 captures identiques des actions des salons sur 4911b8ffe. La préparation compte neuf écritures dans six fichiers. Le registre confirme 371 envois et 4,832245980 USD, sans réservation en cours ni alerte. La branche du garde-fou disque c148da625 est sauvegardée avec 18 essais et deux modules à 100 % en local. Utiliser son lanceur pour les prochaines copies de contrôle jetables.
 
-## Candidat Téléchargements après Château et Scénario
+## Contrôle Téléchargements et préparation du salon
 
-Le delta du lot 781573062 est repris sur le parent Pages 67ce4e2e9. Les deux inventaires de portée et d’écritures HTML combinent les réductions déjà publiées et celles du lot. Les deux réessais WebKit du tir perforant français sur 781573062 ont réussi. Les suites exactes doivent passer avant le contrôle complet.
+Les PR 192 à 197 sont closes après Pages et Safari iPhone sur 67ce4e2e9. Le seul contrôle complet est [52105804920](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) sur e0ddb0224. Les suites exactes passent avec 981 tests et 55 sauts déjà présents. Le premier essai local avait révélé l’absence des trois PNG que GitHub sélectionne. Ceux du commit ont été matérialisés avec la même empreinte avant le second essai. Après la qualification, le script /private/tmp/goonk-p06-publish-downloads-after-hosted.zsh vérifie le parent direct et la preuve de couverture avant la publication. Son dossier de travail de preuve se nettoie à la fin.
+
+La réparation Créatures est sauvegardée sur 2e60e15cd. Le rendu MUI des titres de capacités et le compte de créature retrouvent la parité sur les 48 captures locales des tailles qui avaient échoué dans la CI. Les 29 tests couvrent les quatre modules à 100 %. Après Téléchargements, reprendre ce delta sur Pages et rejouer les suites exactes.
+
+Les [PR 210](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/210) et [211](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/211) sont ouvertes. Les invitations 3f7a56746 atteignent 40 tests ciblés, deux essais Storybook et 48 captures identiques. Leur reçu de 0,008036136 USD porte le registre à 372 envois et 4,840282116 USD, sans réservation en cours à ce point. Les deux reçus du salon 52107049829 sont réglés et seront rapprochés dans le prochain point. L’assemblage du salon prépare le retrait du dernier rendu HTML générique du lobby. Les 43 tests de son intégration passent. La couverture, les captures et Storybook restent en validation.
+
+P09 est sauvegardé à eb33f4ee6 avec les sept règles associées aux refus du quatrième pilote. Les 14 conversions et les 50 résultats restent disponibles. Aucun nouvel envoi P09 n’a été transmis.
+
+## Publication Téléchargements, Filtres, Équipement et Recrutement
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) passe sur `e0ddb02247a6acd14d232ddc6d8a896ce52f2d8f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
