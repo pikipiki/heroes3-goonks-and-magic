@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Ossature mobile et Combat corrige le chargement des deux suites DOM du fragment 2 de sa qualification. Les 27 essais des suites affectées passent. Rejouer ce fragment puis le précontrôle du candidat corrigé avant la qualification complète.
+
 P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 527 essais et six modules à 100 %, y compris les deux entrées communes du jeu. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Les 25 contrats du précontrôle passent après rattachement de l’ossature mobile au parcours de disposition. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
 
 P06. Rang et Accordéons passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52124516704) sur `341adea7`. Pages et Safari doivent confirmer le nouveau commit de publication.

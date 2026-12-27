@@ -18,6 +18,7 @@
     "tests": [
       "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.test.tsx",
       "tests/quality/battle-presentation.test.mjs",
+      "tests/quality/battle-shown-unit.dom.test.mjs",
       "tests/quality/campaign-names.dom.test.mjs",
       "tests/quality/cave-builder-entrypoints.dom.test.mts",
       "tests/quality/mobile-adibou-royal-nest.dom.test.mjs",
@@ -120,6 +121,7 @@
       "tests/quality/save-names.dom.test.mjs",
       "tests/quality/scenario-literal-titles.dom.test.mjs",
       "tests/quality/scenario-names.dom.test.mjs",
+      "tests/quality/scene-actions.dom.test.mjs",
       "tests/quality/scene-labels.dom.test.mjs",
       "tests/quality/scripts-cli-and-audit-100.test.mjs",
       "tests/quality/scripts-server-100.test.mjs",

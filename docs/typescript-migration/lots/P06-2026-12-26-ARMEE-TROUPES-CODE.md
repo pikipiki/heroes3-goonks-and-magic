@@ -864,3 +864,7 @@ Le contrat de disposition vérifie toujours la place du panneau de combat après
 La relance isolée passe les 25 contrats du précontrôle. Le registre de parcours rattache la nouvelle ossature au parcours mobile déjà vérifié dans les deux orientations.
 
 La couverture du précontrôle inclut aussi les deux entrées communes modifiées du jeu. Les 527 essais passent et les six modules atteignent 100 % aux quatre mesures. Les 329 essais du cycle de vie, l’accessibilité de l’ossature et l’adoption des dialogues passent dans Chromium et WebKit.
+
+## Reprise des suites de combat et d’actions de scène
+
+P06. Ossature mobile et Combat corrige le chargement des deux suites DOM du fragment 2 de sa qualification. Les 27 essais des suites affectées passent. Rejouer ce fragment puis le précontrôle du candidat corrigé avant la qualification complète. Les deux suites installent la simulation de `Image.decode()` utilisée ailleurs avec jsdom avant le chargement des portraits. Les assertions sont conservées et les deux suites rejoignent la couverture du précontrôle. [Fragment GitHub en échec](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52128457379/job/161190978456).
