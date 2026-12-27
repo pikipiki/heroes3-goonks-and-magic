@@ -1088,3 +1088,13 @@ P05. `60736646d` applique le libellé littéral dans le sélecteur MUI. La const
 P07. `93ce7b1a9` rassemble le démarrage hébergé, ses traductions et les deux modules DeepSeek relus sur la dernière publication P06. Les types et 26 tests passent. Les trois modules sont à 100 % aux quatre mesures. La branche est `prepare/p07-hosting-on-final-p06-20261227`.
 
 Le comparatif paie ses premiers appels dans les trois variantes. À 23 h 07, chacun a quatre réservations dont trois réglées. La somme réglée conservatrice est de 0,064727772 USD. Les trois appels en cours restent compris dans le plafond de 5 USD. Attendre les verdicts vérifiés des 30 essais pour choisir le circuit. Safari P06 continue sur `a24e59a99`.
+
+## Qualification P04 et rejeu Safari du 27 décembre à 23 h 21
+
+[La qualification P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) suit le précontrôle exact de `bb0a3b507`. À ce point, 54 tâches réussissent et les deux mesures attendues sont reprises du précontrôle. Le lot reste isolé jusqu'à la preuve complète et au Safari vert du lot précédent.
+
+Le [premier essai Safari P06](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/1) excède les quinze minutes d'attente de « New adventure ». La capture authentifiée montre la préparation du premier lancement et une infobulle native de Safari. Le précédent essai vert a atteint le menu après 717 s. Le service worker public répond et déclare 1 171 fichiers de cache. La cause du retard reste indéterminée. Le [rejeu ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) utilise le même SHA, les mêmes tests et les mêmes délais. Fermer les six PR P06 et publier le lot P04 qualifié seulement après le rejeu vert.
+
+P05. `91c79457a` est sauvegardé sur `prepare/p05-select-on-p04-20261227`. Les 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures. Le précontrôle démarre au push P04, avec stories, cycle de vie, trois écrans, lancement moteur et rapprochement complet. P07. `20894577c` sert les deux dépendances du démarrage dans le paquet, les ajoute au cache et passe six vérifications de parité.
+
+Comparatif. À ce point, A compte six modules avec reçu, B quatre et C quatre. Les 22 appels réglés représentent 0,138840080 USD conservateurs. Une réservation reste en cours. Ces reçus ne préjugent pas de l'acceptation des modules. Le registre global est à 429 envois et 5,318407544 USD réglés conservateurs.
