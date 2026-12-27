@@ -1022,3 +1022,9 @@ P06. Les neuf assertions historiques de la fiche du Compagnon et du déplacement
 P06. Les suites Node du dernier lot passent 981 tests, avec les 55 cas conditionnels de l’environnement local. Douze suppressions ESLint devenues inutiles sont retirées. Types stricts, format, signaux et contrôles DOM passent sur la préparation. Les deux fichiers qui contrôlent la fiche du Compagnon passent désormais par les nœuds natifs. Rejouer le même contrôle sur la recomposition du lot publié en ligne.
 
 P06. Le dernier lot prévoit le ciblage de combat et la progression du héros sous Chromium et WebKit dans son précontrôle moteur. Les comparaisons Gameplay et Compagnon restent ciblées sur les écrans du lot. Les quatre libellés sont comparés aux parcours moteur existants. Recomposer et lancer uniquement après le commit Échange sur main. Le plan du lot et les tests existants sont conservés.
+
+## Couverture de la disposition horizontale des onglets
+
+Le [précontrôle final](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157822864) est vert sur les risques et les quatre fragments. Le rapprochement seul échoue sur `generated/web/ui/vertical-tabs.mjs`. Le test de balisage des onglets exerce explicitement la branche horizontale. La mesure inclut ce module et conserve les quatre seuils à 100 %. Relancer le précontrôle exact avant toute qualification complète.
+
+Le rejeu ciblé passe ses cinq tests. Le module atteint 6 instructions, 17 branches, deux fonctions et 6 lignes à 100  0ans le même rapport.

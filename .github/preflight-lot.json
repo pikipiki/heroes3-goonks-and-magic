@@ -33,6 +33,7 @@
       "generated/web/scene-actions.mjs",
       "generated/web/ui/data-display.mjs",
       "generated/web/ui/split-button.mjs",
+      "generated/web/ui/vertical-tabs.mjs",
       "generated/web/war-machine-stats.mjs",
       "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.tsx",
       "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.tsx",
