@@ -1,6 +1,6 @@
 # P09 Essai des tests et scripts stricts
 
-La file séparée part de la publication Pages 1a2e0b1f8. Les vingt fichiers sélectionnés ne sont pas modifiés dans les groupes de jeu actuellement prêts. Les 35 tests de référence passent. La sélection des scripts viendra après l’essai sur les tests.
+La file séparée part de la publication Pages 1a2e0b1f8. Les vingt fichiers sélectionnés ne sont pas modifiés dans les groupes de jeu actuellement prêts. Les 48 tests de référence passent après la construction du bundle UI. La sélection des scripts viendra après l’essai sur les tests.
 
 La preuve commence par l’effacement strict des types puis la comparaison des arbres JavaScript. Les réécritures d’import se limitent à une liste vérifiée, notamment l’équivalent TypeScript d’un module navigateur généré. Valider ensuite TypeScript strict, ESLint et les résultats Vitest, avec les mêmes noms et le même nombre de tests réussis. Une modification exécutable reste hors essai. Les quatre tests du vérificateur couvrent les types effaçables, les changements de comportement, les imports approuvés et les constructions TypeScript non effaçables.
 
@@ -28,3 +28,12 @@ La première vague de quatre réponses est réglée sur 52046957666. Les refus o
 - `tests/quality/visual-queue-optional-needs.test.mjs`
 - `tests/quality/faction-art.test.mjs`
 - `tests/quality/scenario-title.test.mjs`
+
+
+## Résultat avant le deuxième essai
+
+Huit conversions sont validées avec les mêmes tests et le même code après effacement des types. Douze fichiers restent à l’écart. Les refus portent sur les imports, les valeurs possiblement absentes, les changements exécutables apportés aux tests et les réponses tronquées. Les reçus observés pour le premier essai totalisent 0,415678716 USD, soit 0,020783936 USD par fichier présenté ou 0,051959840 USD par fichier accepté.
+
+La dernière vague de trois corrections s’est arrêtée avant envoi dans le [contrôle 52052146370](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52052146370). GitHub avait écrit les trois réservations mais leur lecture renvoyait encore l’ancien état. Elles restent réservées dans le registre jusqu’au classement automatique au bout d’une heure. Le correctif privé b2b7307 vérifie de nouveau le registre seulement tant qu’il observe l’ancien état exact. Il n’écrit pas une autre réservation et n’envoie rien si la preuve reste absente. Ses 26 tests passent. Les limites restent à 1 000 envois et 10 USD.
+
+La deuxième sélection porte sur vingt fichiers distincts et les 216 tests témoins passent. Chaque demande part de la source originale, liste précisément les imports équivalents autorisés et reprend les diagnostics du compilateur sur les déclarations, sans demander d’ajouter des contrôles d’exécution. La preuve reste l’effacement des types, le lint et la comparaison des résultats Vitest, avec deux corrections au plus. Les demandes et résultats sont dans /private/tmp/goonk-legacy-second-trial-20. Le premier envoi de ce nouvel essai réutilise la seule place disponible après les trois réservations encore ouvertes. Reprendre par vagues lorsque le registre libère ces places.

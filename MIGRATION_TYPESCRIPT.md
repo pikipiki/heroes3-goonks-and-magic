@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Sur la branche indépendante des anciens tests, le premier pilote a huit conversions validées. La deuxième sélection de vingt fichiers a 216 tests témoins réussis et les demandes prennent en compte les diagnostics du compilateur strict.
+
 File tests et scripts. L’essai strict commence par 20 fichiers indépendants du groupe P06. Le validateur compare le code après effacement des types et les résultats des mêmes tests.
 
 P06. Armée 137, 138, 139 et 141 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52033878985) sur `657ec5fe`. Pages et Safari doivent confirmer le nouveau commit de publication.
