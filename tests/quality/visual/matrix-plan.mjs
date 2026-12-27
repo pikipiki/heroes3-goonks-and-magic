@@ -100,7 +100,9 @@ export function preflightFormats(formats, selection) {
     throw new Error(`Invalid preflight selection: ${selection}`)
   }
 
-  return { phone: { screens, widths: [320, 716] } }
+  const phone = { screens, widths: [320, 716] }
+
+  return { phone }
 }
 
 export function screenGroups(screens, { withDiscardedSetup = false } = {}) {

@@ -825,3 +825,5 @@ Les 16 essais des contrats de qualification et de comparaison passent. La sélec
 Le précontrôle 52116270540 est actif sur 3148465ee. La mesure locale de 129 tests a isolé les branches de l’équipement du héros et les actions des parties hébergées. La liste de couverture inclut leurs tests existants. Rejouer la couverture seule avant de relancer les six tâches.
 
 Le premier cycle de vie ne trouvait pas web/ui/mui-runtime.mjs sur une copie GitHub propre. Le précontrôle construit ce module avant la suite. Relancer cette tâche seule pendant que les autres terminent.
+
+Le premier précontrôle termine en échec. Storybook, le parcours moteur et les comparaisons passent. Les suites passent 981 tests, puis refusent l’objet imbriqué renvoyé par la sélection visuelle. Un objet nommé corrige le défaut sans relever la référence. Rejouer les suites seules.

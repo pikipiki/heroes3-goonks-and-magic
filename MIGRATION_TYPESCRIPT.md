@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Rang et Accordéons prépare le premier précontrôle GitHub court. Le contrôle complet exige son succès sur le même commit. Les 16 essais des contrats passent. Le premier précontrôle est en cours et la couverture ciblée complète ses suites de témoin. Le cycle de vie construit le module MUI avant les tests. Les anciens tests sont en pause jusqu’à la fin de P06.
+P06. Rang et Accordéons prépare le premier précontrôle GitHub court. Le contrôle complet exige son succès sur le même commit. Les 16 essais des contrats passent. Le premier précontrôle est en cours et la couverture ciblée complète ses suites de témoin. Le cycle de vie construit le module MUI avant les tests. La sélection visuelle respecte la règle des objets renvoyés. Les anciens tests sont en pause jusqu’à la fin de P06.
 
 P06. Sélecteur et Fiche de créature est poussé sur main à 2fd50da38 avec 930 modules à 100 %. Rang et Accordéons reprend le delta vérifié sur ce parent. Ses suites exactes précèdent le prochain contrôle complet.
 
