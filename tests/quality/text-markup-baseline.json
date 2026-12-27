@@ -7,7 +7,7 @@
   "src/browser/creature-view-layout.mts": 3,
   "src/browser/creature-view-markup.mts": 1,
   "src/browser/creature-view-render.mts": 1,
-  "src/browser/dialog-content.mts": 2,
+  "src/browser/dialog-content.mts": 1,
   "src/browser/dialog-session.mts": 6,
   "src/browser/exchange-view.mts": 1,
   "src/browser/hero-equipment-view.mts": 3,

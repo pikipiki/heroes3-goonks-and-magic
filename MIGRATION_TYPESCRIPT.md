@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les PR 170 à 172 passent le lint complet et 181 tests ciblés. Onze modules sont à 100 % aux quatre mesures. Le groupe Échange est prêt pour son assemblage sur la future version Pages.
+P06. Les statistiques et la vitesse du commandant sont préparées avec trois composants DeepSeek. Les 29 tests et huit stories ciblés passent. Les huit captures de référence sont identiques. Armée 1a2e0b1f8 attend le résultat Pages.
 
 P06. Armée 657ec5fe8 est en qualification sur 52033878985. Le brouillon 172 complète le groupe Échange et contrôles. La vague Dialogue accepte ses quatre modules, dont trois au premier essai. Le registre est à 219 envois et 2,468932992 USD.
 

@@ -118,6 +118,7 @@
   "cheats.warning": "Utiliser un code marque cette partie comme trichée.",
   "commanderTree.abilities": "Capacités",
   "commanderTree.all": "Toutes les capacités",
+  "commanderSummary.speedText": "➟ {value}",
   "commanderTree.attack": "Attaque",
   "commanderTree.available": "Disponible",
   "commanderTree.chooseAbility": "Choisir cette capacité",

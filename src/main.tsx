@@ -293,3 +293,8 @@ export function showCreatureAdviceContent(
 }
 
 export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
+
+export {
+  showCommanderSummaryFacts,
+  showCommanderSummaryName,
+} from './pages/CommanderSummary/mountCommanderSummary'
