@@ -413,3 +413,11 @@ revision=$(git rev-parse HEAD)
 git push origin "HEAD:refs/heads/$branch"
 zsh /private/tmp/goonk-p06-watch.zsh qualify-lot.yml "$branch" "$revision" "$proof"
 ```
+
+## Reprise après Commandant, Équipement et Chargement
+
+Le dernier Pages confirmé est 7e829b4ba947d86f67b1a5f39658203dd0bea468, run 52027424355. Armée est préparé sur ce parent, SHA 689f839f903c61c447282ea77448ea3252036423, branche qualify/p06-army-second-exact-pages-20261227 et exécution 52030256384. Si la commande 77670 existe, continuer à la joindre. Si son environnement a disparu, récupérer la branche exacte et suivre cette même exécution. Ne pas pousser de nouveau sur la branche active.
+
+Pour une relance ciblée, vérifier que la tentative précédente est terminale, relancer ses jobs en échec et utiliser un seul suivi. Le lanceur local de suivi accepte après l’événement un sixième argument avec le numéro de tentative minimal. Pendant le court état intermédiaire où l’API conserve la tentative précédente, le lanceur n’accepte un résultat terminal que s’il atteint ce numéro.
+
+Bâtiments 7512e6ccc et Présentations 7111e6dc2 sont des projections applicatives. Les préparer avec le dernier SHA Pages quand le parent de leur arbre est identique hors des preuves Pages et du relais. Conserver ces deux catégories de fichiers depuis la version publique et depuis la fiche de session. Le lanceur local /private/tmp/goonk-p06-start-prepared-group.zsh compare d’abord les arbres et la preuve du déploiement. Il applique le diff du lot, passe le hook, pousse la branche de qualification puis lance le suivi. L’option `prepare` en dernier argument crée seulement le commit local.

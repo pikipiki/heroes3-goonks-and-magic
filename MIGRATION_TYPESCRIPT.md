@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Armée 137 à 139 et 141 est en qualification sur 52030256384. Bâtiments 7512e6ccc et Présentations 7111e6dc2 sont sauvegardés avec leurs contrôles locaux. Pages et Safari iPhone local confirment 7e829b4ba. La vague des quatre composants de dialogue passe dès le premier essai.
+
 P06. Commandant, Équipement et Chargement est publié sur 7e829b4ba. Pages vérifie les cinq fichiers publics et Safari iPhone local passe en portrait et paysage. Les PR 163 à 165 sont closes. La prochaine qualification porte sur Armée 137, 138, 139 et 141.
 
 P06. Les 104 tâches de Commandant, Équipement et Chargement passent. Le commit 7e829b4ba est sur main avec 868 modules à 100 %, en vérification sur Pages et Safari. Les quatre modules DeepSeek Échange et Filtres sont acceptés et leurs trois règles de correction sont enregistrées.
