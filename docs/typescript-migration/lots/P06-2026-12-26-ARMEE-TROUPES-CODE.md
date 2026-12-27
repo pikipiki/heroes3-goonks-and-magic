@@ -659,3 +659,9 @@ Après qualification et publication du groupe précédent, reprendre le diff sur
 Les PR 195 à 197 sont assemblées sur le groupe Château, Scénario et Création. L'avis de construction utilise les composants et les commandes du formulaire de bâtiments déjà publié. Les trois projets TypeScript stricts, la portée, les règles d’écriture, les 50 tests ciblés et les quatre contrôles natifs passent sur ce groupe. Les preuves individuelles restent sur les trois branches.
 
 Après publication des groupes précédents, transposer sur le SHA Pages effectif, vérifier les suites exactes, la qualification unique, Pages et Safari iPhone avant clôture.
+
+## En-tête de créature
+
+Le titre passe à React dans le champ natif. La commande de retour utilise le contrôle MUI partagé et conserve son point d’entrée actuel. Une sélection en recrutement actualise le titre par le même montage React. Les 149 tests ciblés passent au complet, le composant et son montage sont couverts à 100 % aux quatre mesures. Les 32 captures en inspection et recrutement sont identiques en français et anglais dans Chromium et WebKit avec la feuille de capture de la matrice.
+
+L’intégration appartient à un lot critique à venir. Vérifier son parent Pages et les suites exactes avant qualification et publication.

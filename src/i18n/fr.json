@@ -198,6 +198,8 @@
   "creatureDetail.description": "Description",
   "creatureDetail.experience": "Expérience des troupes",
   "creatureDetail.sheet": "Fiche de créature",
+  "creatureHeading.back": "← Back",
+  "creatureHeading.previousScreen": "Back to previous screen",
   "creaturePortrait.fallback": "Créature",
   "creatureRank.attributes": "5 forces",
   "creatureRank.changedAbilities": "Capacités modifiées",

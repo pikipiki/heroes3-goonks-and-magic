@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. L’en-tête de créature passe 149 tests et ses 32 captures sont identiques avec le style de la matrice.
+
 P06. Les PR 195 à 197 sont assemblées dans un seul groupe critique. Les 50 tests ciblés et les quatre contrôles natifs passent.
 
 P06. Les PR 192 à 194 sont préparées sur 62209003b après Créatures, Portraits et Accordéons. Les 138 tests ciblés et les quatre cibles à 100 % passent.

@@ -1,5 +1,9 @@
 import { getLanguage } from './locale-state.mjs'
-import { readMessage, showRecruitEconomy } from './ui/mui-runtime.mjs'
+import {
+  readMessage,
+  showCreatureSheetHeading,
+  showRecruitEconomy,
+} from './ui/mui-runtime.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
 import type { PreviewCanvas } from './creature-view-paint.mjs'
 import type { CreatureViewState, ShownUnit } from './creature-view-state.mjs'
@@ -32,7 +36,7 @@ function refreshTitle(panel: Element, unit: ShownUnit) {
   if (shownTitles.get(title) === name) return
 
   shownTitles.set(title, name)
-  title.textContent = name
+  showCreatureSheetHeading(title, { name })
 }
 
 function refreshDescription(panel: Element, unit: ShownUnit) {

@@ -338,7 +338,10 @@ export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTr
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
 
 export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
-export { showCreatureDetailTabs } from './pages/CreatureDetail/mountCreatureDetailTabs'
+export {
+  showCreatureDetailTabs,
+  showCreatureSheetHeading,
+} from './pages/CreatureDetail/mountCreatureDetailTabs'
 export {
   showBuildingCompletion,
   showTownBuildingDock,

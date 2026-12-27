@@ -1,5 +1,9 @@
 import { getLanguage } from './locale-state.mjs'
-import { readMessage, showRecruitEconomy } from './ui/mui-runtime.mjs'
+import {
+  readMessage,
+  showCreatureSheetHeading,
+  showRecruitEconomy,
+} from './ui/mui-runtime.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
 import {
   creaturePrices,
@@ -24,7 +28,7 @@ function refreshTitle(panel, unit) {
   const name = unit?.name || ''
   if (shownTitles.get(title) === name) return
   shownTitles.set(title, name)
-  title.textContent = name
+  showCreatureSheetHeading(title, { name })
 }
 function refreshDescription(panel, unit) {
   const description = partOf(panel, '.recruit-description')

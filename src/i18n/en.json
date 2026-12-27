@@ -198,6 +198,8 @@
   "creatureDetail.description": "Description",
   "creatureDetail.experience": "Troop experience",
   "creatureDetail.sheet": "Creature sheet",
+  "creatureHeading.back": "← Back",
+  "creatureHeading.previousScreen": "Back to previous screen",
   "creaturePortrait.fallback": "Creature",
   "creatureRank.attributes": "5 attributes",
   "creatureRank.changedAbilities": "Changed abilities",

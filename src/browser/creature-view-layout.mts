@@ -9,22 +9,15 @@ import {
 import { getLanguage } from './locale-state.mjs'
 import {
   readMessage,
+  renderMaterialNodes,
+  showCreatureSheetHeading,
   showCreatureUpgrades,
   showRecruitVariants,
 } from './ui/mui-runtime.mjs'
-import type { CreaturePortraitCanvas } from '../components/creature/CreaturePortrait/CreaturePortrait.types.js'
-import type { CreatureUpgradeOption } from '../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
-import type {
-  CreatureUpgrade,
-  CreatureViewState,
-  PreviewCreature,
-  ShownUnit,
-} from './creature-view-state.mjs'
 import { recruitChoices } from './creature-view-state.mjs'
 import {
   inspectionNarrative,
   recruitNarrative,
-  speak,
 } from './creature-view-texts.mjs'
 import { required } from './required-value.mjs'
 import {
@@ -34,6 +27,14 @@ import {
   renderMarkup,
 } from './ui/material-components.mjs'
 
+import type { CreaturePortraitCanvas } from '../components/creature/CreaturePortrait/CreaturePortrait.types.js'
+import type { CreatureUpgradeOption } from '../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
+import type {
+  CreatureUpgrade,
+  CreatureViewState,
+  PreviewCreature,
+  ShownUnit,
+} from './creature-view-state.mjs'
 import type { RecruitVariantChoice } from '../components/creature/RecruitVariantCaption/RecruitVariantCaption.types.js'
 
 const rankNames = ['', 'I', 'II', 'III', 'IV', 'V', 'VI']
@@ -58,29 +59,55 @@ function createBox(tag: 'div' | 'section' | 'aside', name: string) {
 const partOf = (root: Element, selector: string) =>
   required(root.querySelector(selector), selector)
 
-function stackCount({
+function creatureHeadingCount({
   mode,
   creatureUnit,
   creatureUpgrades,
-}: CreatureViewState) {
-  const count = creatureStackCount(
+}: CreatureViewState): number | undefined {
+  return creatureStackCount(
     mode,
     creatureUnit?.count,
     creatureUpgrades?.length ?? 0,
   )
-  if (count === undefined) return ''
-
-  return ` <span class="creature-stack-count">× ${count}</span>`
 }
 
-export function headerMarkup(state: CreatureViewState, unit: ShownUnit) {
-  const name = escapeUI(unit?.name || speak('Créature', 'Creature'))
-  const back =
-    state.mode === 'creature'
-      ? '<button class="primary" data-presentation-close aria-label="Back to previous screen">← Back</button>'
-      : ''
+function creatureHeadingParts({ mode }: CreatureViewState): HTMLElement[] {
+  const title = document.createElement('h2')
+  if (mode !== 'creature') {
+    return [title]
+  }
 
-  return `<header class="creature-view-head"><h2>${name}${stackCount(state)}</h2>${back}</header>`
+  const language = getLanguage()
+  const back = document.createElement('button')
+  back.type = 'button'
+  back.className = 'primary'
+  back.dataset['presentationClose'] = ''
+  back.setAttribute(
+    'aria-label',
+    readMessage('creatureHeading.previousScreen', language),
+  )
+  back.textContent = readMessage('creatureHeading.back', language)
+
+  return [title, back]
+}
+
+export function createCreatureHeader(
+  state: CreatureViewState,
+  unit: ShownUnit,
+): HTMLElement {
+  const header = document.createElement('header')
+  header.className = 'creature-view-head'
+  const contents = creatureHeadingParts(state)
+  renderMaterialNodes(header, contents)
+
+  const title = required(header.querySelector('h2'), 'creature heading')
+  const name =
+    unit?.name || readMessage('creaturePortrait.fallback', getLanguage())
+  const stackCount = creatureHeadingCount(state)
+  const heading = stackCount === undefined ? { name } : { name, stackCount }
+  showCreatureSheetHeading(title, heading)
+
+  return header
 }
 
 export const inspectionDescription = (unit: ShownUnit) =>
