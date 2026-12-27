@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les choix, l’en-tête et les actions des dialogues sont remontés à partir de leur DOM natif. Six occurrences HTML texte disparaissent. Les 291 essais ciblés et les 16 comparaisons locales passent.
+P06. Les trois démontages du menu et des panneaux mobiles passent par la bibliothèque commune. Les 382 essais ciblés couvrent web/mobile.mjs à 100 % et les 16 comparaisons locales sont identiques.
 
 P06. Armée 137, 138, 139 et 141 passe 104 tâches avec 874 modules à 100 %. Le commit 1a2e0b1f8 attend Pages et Safari. Le brouillon 173 pour la fiche Commandant réemploie trois composants DeepSeek.
 

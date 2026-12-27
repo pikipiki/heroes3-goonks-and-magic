@@ -29,6 +29,6 @@
   "src/browser/ui/action-tile.mts": 1,
   "src/browser/ui/purchase-context.mts": 2,
   "src/ui/runtime.mjs": 4,
-  "web/mobile.mjs": 7,
+  "web/mobile.mjs": 4,
   "web/ui/render.mjs": 1
 }

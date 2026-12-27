@@ -441,6 +441,6 @@ Bâtiments est préparé sur 828e36cce, parent applicatif exact du futur lot. Le
 
 La [vague Bibliothèque et avis 52036552843](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52036552843) a réglé les quatre demandes lancées pendant Pages, sans avertissement à 80 %. La validation locale est suivie par 33342. Ajouter une règle au modèle si l’un des résultats échoue.
 
-## Contrôles natifs des dialogues sans sérialisation HTML
+## Démontage du menu et des panneaux mobiles
 
-Le montage des choix, de l’en-tête et des actions reprend leur DOM natif via la bibliothèque MUI. Le mécanisme qui restaure les actions déplacées est conservé. Six occurrences de lecture ou remontage HTML disparaissent de dialog-session. Les 291 tests ciblés en 54 fichiers passent. Le contrôleur de dialogue et l’adaptateur partagé atteignent 100 % aux quatre mesures. Les 16 comparaisons de message, récompense, commandant et arbre commandant sont identiques en français portrait et anglais paysage, dans Chromium et WebKit. Le lint, les quatre projets TypeScript et les sorties navigateur passent. Le groupe Dialogue suit les PR 170 à 172.
+Le menu sortant et les deux transitions du panneau mobile réutilisent le démontage partagé. Trois occurrences HTML texte disparaissent de web/mobile.mjs. Les 382 tests ciblés en 92 fichiers passent et le module est à 100 % d’instructions, branches, fonctions et lignes. Lint et signaux navigateur passent. Les 16 comparaisons des réglages, du stockage, du stockage en combat et de la récompense sont à zéro en français portrait et anglais paysage, dans Chromium et WebKit. Cette préparation complète le groupe Dialogue avec 173 et 174, après Échange et contrôles.
