@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les validations des dépôts confirment 945 modules à 100 % pour le lot mobile. Les quatre projets Storybook ciblés du dernier lot passent. Le lot Écrans en ligne et Échange stabilise le trait horizontal à `22a689115`, avec 159 tests et deux séries de 24 captures identiques.
+
 P06. Rang et Accordéons passe Safari iPhone local sur `9d47e5ff8`, avec un appui par orientation et le passage au jour 2. Le [second essai GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) reste en cours. La publication mobile et la fermeture des six PR Rang attendent ce résultat GitHub.
 
 P06. Ossature mobile et Combat est qualifié sur `ea9c06bd2`. Les [106 tâches passent](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654/attempts/2) après relance du parcours classique et du rapprochement. Le commit de publication attend la confirmation Safari sur Rang et Accordéons.
