@@ -7,7 +7,6 @@ export function HostedDeleteCopy({
   title,
   gameName,
   explanation,
-  actions,
 }: HostedDeleteCopyProps): ReactNode {
   return (
     <>
@@ -23,7 +22,6 @@ export function HostedDeleteCopy({
         <Typography component="p" variant="body2" data-delete-help>
           {explanation}
         </Typography>
-        {actions}
       </Box>
     </>
   )

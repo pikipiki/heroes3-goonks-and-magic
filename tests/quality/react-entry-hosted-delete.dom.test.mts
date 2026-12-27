@@ -16,18 +16,14 @@ afterEach(() => {
   disposeMaterialRoot(dialogHost, false)
 })
 
-it('mounts the hosted deletion warning and both native choices', () => {
+it('mounts the hosted deletion warning through the shared entry point', () => {
   showHostedDeleteConfirmation(dialogHost, {
     title: 'Delete this game?',
     explanation: 'Everyone will lose access.',
-    cancelLabel: 'Cancel',
-    confirmLabel: 'Delete',
   })
 
   expect(
     screen.getByRole('heading', { name: 'Delete this game?' }),
   ).toBeVisible()
   expect(screen.getByText('Everyone will lose access.')).toBeVisible()
-  expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled()
-  expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled()
 })

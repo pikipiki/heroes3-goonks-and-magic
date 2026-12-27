@@ -90,7 +90,6 @@
   "src/components/mithril/MithrilPrices/MithrilPrices.tsx",
   "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.tsx",
   "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.tsx",
-  "src/components/online/HostedDeleteActions/HostedDeleteActions.tsx",
   "src/components/online/HostedDeleteCopy/HostedDeleteCopy.tsx",
   "src/components/online/HostedJoinForm/HostedJoinForm.tsx",
   "src/components/online/HostedJoinForm/useHostedJoinForm.ts",

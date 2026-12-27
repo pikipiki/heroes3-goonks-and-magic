@@ -16,10 +16,7 @@ import {
   type HostedEndpoints,
   type SavedSeat,
 } from './hosted-seats.mjs'
-import {
-  detachUIPanel,
-  useScreenComponents,
-} from './ui/material-components.mjs'
+import { detachUIPanel } from './ui/material-components.mjs'
 import type { HostedJoinCodeOptions } from './hosted-join-code.types.mjs'
 import type {
   CodeKind,
@@ -140,13 +137,12 @@ export function createLobby(options: LobbyRequest): HostedLobby {
   const library = createLibrary(translate, modes.libraryTitle)
   const join = createJoinField()
   const actions = createSavedActions(join.alerts, french, translate)
-  const deletion = createDeleteDialog(translate)
   const intro = document.createElement('p')
   intro.textContent =
     'Le serveur garde la partie disponible quand l’hôte ferme le jeu.'
-  layout.append(modes.modes, intro, join.status, deletion.dialog)
+  layout.append(modes.modes, intro, join.status)
   container.append(layout)
-  useScreenComponents(deletion.dialog)
+  const deletion = createDeleteDialog(translate, layout)
   const seats = createSeatStore(endpoints)
   const saved =
     seats.list().find(({ matchId }) => matchId === requested) ?? seats.list()[0]
