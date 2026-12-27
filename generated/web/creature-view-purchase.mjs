@@ -2,6 +2,7 @@ import { getLanguage } from './locale-state.mjs'
 import {
   readMessage,
   showCreatureSheetHeading,
+  showRecruitNarrative,
   showRecruitEconomy,
 } from './ui/mui-runtime.mjs'
 import { renderOnce } from './creature-view-markup.mjs'
@@ -14,6 +15,7 @@ import { required } from './required-value.mjs'
 import { creatureStatsMarkup } from './ui/material-components.mjs'
 const shownTitles = new WeakMap()
 const shownCounts = new WeakMap()
+const shownDescriptions = new WeakMap()
 const partOf = (panel, selector) =>
   required(panel.querySelector(selector), selector)
 function refreshPicture(canvas, unit) {
@@ -32,10 +34,14 @@ function refreshTitle(panel, unit) {
 }
 function refreshDescription(panel, unit) {
   const description = partOf(panel, '.recruit-description')
-  const markup = recruitNarrative(unit)
+  const narrative = recruitNarrative(unit)
+  const signature = JSON.stringify(narrative)
+  if (shownDescriptions.get(description) !== signature) {
+    showRecruitNarrative(description, narrative)
+    shownDescriptions.set(description, signature)
+  }
   const unitId = String(unit?.id)
   const changed = description.dataset['unit'] !== unitId
-  renderOnce(description, markup)
   if (!changed) return
   description.scrollTop = 0
   description.dataset['unit'] = unitId

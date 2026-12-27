@@ -341,6 +341,7 @@ export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScena
 export {
   showCreatureDetailTabs,
   showCreatureSheetHeading,
+  showRecruitNarrative,
 } from './pages/CreatureDetail/mountCreatureDetailTabs'
 export {
   showBuildingCompletion,

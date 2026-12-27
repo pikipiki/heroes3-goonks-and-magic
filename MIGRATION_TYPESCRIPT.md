@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La description de recrutement est passée à React dans son lot de préparation. Les 176 tests et les 32 comparaisons des états rempli et vide passent.
+
 P06. L’en-tête de créature passe 149 tests et ses 32 captures sont identiques avec le style de la matrice.
 
 P06. Les PR 195 à 197 sont assemblées dans un seul groupe critique. Les 50 tests ciblés et les quatre contrôles natifs passent.

@@ -1,3 +1,4 @@
+import type { RecruitNarrativeProps } from '../../components/creature/RecruitNarrative/RecruitNarrative.types.js'
 import type { CreatureSheetHeadingProps } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading.types.js'
 import type { CreatureDetailTabsProps } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs.types.js'
 import type { BuildingCompletedNoticeProps } from '../../components/town/BuildingCompletedNotice/BuildingCompletedNotice.types.js'
@@ -97,4 +98,9 @@ export declare function showBuildingCompletion(
 export declare function showCreatureSheetHeading(
   host: Element,
   props: CreatureSheetHeadingProps,
+): void
+
+export declare function showRecruitNarrative(
+  host: Element,
+  props: RecruitNarrativeProps,
 ): void

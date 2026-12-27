@@ -665,3 +665,11 @@ Après publication des groupes précédents, transposer sur le SHA Pages effecti
 Le titre passe à React dans le champ natif. La commande de retour utilise le contrôle MUI partagé et conserve son point d’entrée actuel. Une sélection en recrutement actualise le titre par le même montage React. Les 149 tests ciblés passent au complet, le composant et son montage sont couverts à 100 % aux quatre mesures. Les 32 captures en inspection et recrutement sont identiques en français et anglais dans Chromium et WebKit avec la feuille de capture de la matrice.
 
 L’intégration appartient à un lot critique à venir. Vérifier son parent Pages et les suites exactes avant qualification et publication.
+
+## Description de recrutement sous React
+
+La description, les traits et les capacités de recrutement passent dans RecruitNarrative. Le panneau natif conserve le déroulement du recrutement et remet le défilement en haut au changement de créature. Les libellés existants gardent leur formulation française et anglaise dans les catalogues partagés. La fiche de consultation garde sa composition de description actuelle.
+
+Les 176 tests ciblés passent dans 53 fichiers, et le composant mesure 100 % aux quatre mesures. Les 32 captures Chromium et WebKit sont identiques au parent 125401c20. Le parcours vérifie les textes contenant des chevrons, la mise en relief des capacités, puis la mise à jour après changement de créature. Preuves dans /private/tmp/goonk-p06-recruit-narrative-broad.log et /private/tmp/goonk-p06-recruit-narrative-parity. L’audit du catalogue historique reste bloqué par l’entrée recruitment-families, qui vise un fichier supprimé lors de la migration de la salle. Le blocage préexiste à ce changement et doit être corrigé avec le résolveur de modules publics avant de régénérer le catalogue.
+
+Le premier envoi DeepSeek a épuisé sa sortie à 12 288 jetons. La correction a réduit le contrat à ses éléments vérifiables et a passé les contrôles avec un plafond de 20 480 jetons. Le modèle d’envoi dans /private/tmp/goonk-p06-recruit-narrative-delegation contient la règle de sortie minimale. Les deux envois ont coûté 0,023567268 USD. Le registre conserve 346 envois et 4,542965628 USD cumulés, aucune réservation ouverte et aucun seuil d’alerte atteint. Les plafonds confirmés sont 1 000 envois et 10 USD.

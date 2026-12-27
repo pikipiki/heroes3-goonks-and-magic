@@ -15,10 +15,7 @@ import {
   showRecruitVariants,
 } from './ui/mui-runtime.mjs'
 import { recruitChoices } from './creature-view-state.mjs'
-import {
-  inspectionNarrative,
-  recruitNarrative,
-} from './creature-view-texts.mjs'
+import { inspectionNarrative } from './creature-view-texts.mjs'
 import { required } from './required-value.mjs'
 import {
   createUIElement,
@@ -117,7 +114,7 @@ export const descriptionPanel = (description: string) =>
   `<div class="creature-inspection__panel" data-creature-detail="description">${description}</div>`
 
 export const purchaseDetails = (unit: ShownUnit) =>
-  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description">${recruitNarrative(unit)}</div>`
+  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description"></div>`
 
 export function createFeatured(
   unit: ShownUnit,

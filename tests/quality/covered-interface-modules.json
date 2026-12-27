@@ -39,6 +39,7 @@
   "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.tsx",
   "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.tsx",
   "src/components/creature/CreatureUpgrades/CreatureUpgrades.tsx",
+  "src/components/creature/RecruitNarrative/RecruitNarrative.tsx",
   "src/components/creature/RecruitStockSummary/RecruitStockSummary.tsx",
   "src/components/creature/RecruitVariantCaption/RecruitVariantCaption.tsx",
   "src/components/feedback/PromptDialog/PromptDialog.tsx",
