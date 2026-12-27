@@ -1110,3 +1110,7 @@ Les [suites P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/ru
 [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) a publié P06 sur `a24e59a99`. Le comparatif et Safari final partent depuis cette preuve. La qualification P06 couvre 978 modules distincts à 100 %.
 
 Les quatre fragments du [précontrôle P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586) passent et le rapprochement mesure les 989 entrées, dont 29 mesures natives authentifiées. Le seul défaut de périmètre est le classement manquant du test de l'encoche. Il rejoint l'inventaire comme test actif. Rejouer la couverture et le rapprochement, attendre le rejeu des suites et relancer le précontrôle exact.
+
+## Préparation des sélecteurs P05 sur la géométrie P04
+
+La branche réunit le calcul du placement du menu, le libellé littéral et les onglets verticaux en TypeScript sur le candidat P04 `bb0a3b507`. La construction MUI, 21 tests ciblés et le rapprochement du périmètre passent. Les trois modules modifiés sont à 100 % aux quatre mesures. Préparer le contrôle des sélecteurs et des stories sur la révision publiée de P04. Le lot P04 est en qualification complète.

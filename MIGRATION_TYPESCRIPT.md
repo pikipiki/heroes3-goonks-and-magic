@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Les sélecteurs typés et les onglets verticaux sont recomposés sur le candidat P04. La construction MUI, les 21 tests ciblés et les trois modules à 100 % passent.
+
 P06 est publié sur `a24e59a99`. P04 inscrit le test de l’encoche dans l’inventaire après quatre mesures complètes vertes. Le rapprochement est rejoué.
 
 P04. Les suites relancées valident les types et 981 tests Node. Deux erreurs de structure des tests sont corrigées localement. Le contrôle des suites sera rejoué seul avant le précontrôle exact.
