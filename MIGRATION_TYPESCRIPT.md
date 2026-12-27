@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les options de la liste du salon sont regroupées dans son modèle typé. La vérification de lisibilité du lot passe.
+
 P06. La référence de lisibilité du salon migre avec les quatre occurrences supprimées.
 
 P06. Les écrans du salon passent sans écriture de HTML en texte. Les 72 captures de la préparation restent identiques.

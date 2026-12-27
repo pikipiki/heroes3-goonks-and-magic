@@ -26,12 +26,14 @@ function rosterView(state: OnlineLobbyState): OnlineMatchRosterProps {
   const waitingLabel = readMessage('onlineRoom.waitingForPlayer', language)
   const inviteLabel = readMessage('onlineRoom.invitePlayers', language)
 
-  return {
+  const roster: OnlineMatchRosterProps = {
     heading,
     names,
     ...(count < 2 ? { waitingLabel } : {}),
     ...(state.onlineHost ? { inviteLabel } : {}),
   }
+
+  return roster
 }
 
 function factionView(state: OnlineLobbyState): MatchFactionChoice | undefined {

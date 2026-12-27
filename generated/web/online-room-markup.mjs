@@ -12,12 +12,13 @@ function rosterView(state) {
   const names = state.onlinePlayers?.map((name) => name ?? '') ?? []
   const waitingLabel = readMessage('onlineRoom.waitingForPlayer', language)
   const inviteLabel = readMessage('onlineRoom.invitePlayers', language)
-  return {
+  const roster = {
     heading,
     names,
     ...(count < 2 ? { waitingLabel } : {}),
     ...(state.onlineHost ? { inviteLabel } : {}),
   }
+  return roster
 }
 function factionView(state) {
   const { onlineFactions, onlineRandomFaction, onlineFaction } = state

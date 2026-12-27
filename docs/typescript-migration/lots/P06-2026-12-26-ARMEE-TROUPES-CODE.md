@@ -789,3 +789,5 @@ La préparation après la PR 211 remplace le dernier rendu générique du salon.
 Les deux réponses de 52107049829 sont réglées. Le contrôle strict a refusé la propriété inviteLabel passée au bouton de la liste des joueurs. Le raccordement emploie la propriété label attendue. La règle est ajoutée au modèle de demande pour les prochaines compositions. Aucune correction payante n’a été nécessaire pour ce refus.
 
 La [PR 212](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/212) est ouverte. Sa référence de lisibilité retire les deux retours et les deux conditions supprimés par la migration. Les huit écritures HTML restantes de la chaîne sont concentrées dans Échange, Équipement et trois adaptateurs historiques.
+
+Le modèle de liste du salon regroupe les libellés conditionnels avant son retour. Les tests ciblés et les règles de lisibilité repassent lorsque la PR 212 est reprise comme base.
