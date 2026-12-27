@@ -703,3 +703,11 @@ Les prochains lots autonomes sont sauvegardés. La nouvelle ossature mobile a un
 ### Confirmation iPhone GitHub
 
 Le [contrôle Safari GitHub 52082495532](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52082495532) confirme cdf722202 après la preuve locale. La qualification 52083647182 reste l’unique contrôle complet du lot suivant. Le démarrage Appium borné et le retry de checkout sont préparés dans la [PR 202](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/202), vérifiés avec trois scénarios locaux. L’ossature mobile de la [PR 201](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/201) a désormais ses deux preuves natives renouvelées sur le paquet exact.
+
+## Qualification corrigée et préparation du lot suivant
+
+Le premier contrôle de Téléchargements à Recrutement a réussi 104 tâches sur 105. Storybook a détecté trois exemples de lignes sans liste parente. Les deux fichiers de stories concernés ont été corrigés. Six essais ciblés Chromium et WebKit passent, ainsi que les suites locales exactes avec 981 tests et 55 sauts déjà présents. Le SHA 78157306277cf8780bfc1c427204db5970662832 poursuit la [qualification 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030). Un seul suivi attend son résultat. La version publique reste cdf722202.
+
+Le lot 187 à 191 et 198 est sauvegardé sur 484a6122e. Les dépendances et archives locales sont prêtes pour les suites exactes dès que le parent public est vérifié. Les autres préparations restent référencées plus haut. La chaîne mobile et inspection est sauvegardée sur 1dbe6ca19. Le total de recrutement en préparation passe huit tests Vitest, six tests Node, quatre seuils ciblés à 100 % et 3 523 vérifications de parité du modèle. La comparaison visuelle et les deux scénarios natifs sont en cours.
+
+Le registre DeepSeek confirme 349 envois et 4,572335364 $ dépensés, sans réservation en attente. L'effort est high et les plafonds communs restent 1 000 envois et 10 $, historique compris. Un envoi pour le total de recrutement a coûté 0,009958668 $. La file des anciens tests reste à 13 conversions vérifiées et 40 tests identiques. Les trois essais n'ont pas atteint 15 fichiers sur 20.
