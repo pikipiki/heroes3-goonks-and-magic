@@ -621,3 +621,7 @@ Les PR 166, 168 et 186 sont reprises sur 9cd8d780f sans dépendance au lot Dialo
 ## Rang, Amélioration, Accordéons, Portraits et Icône commandant
 
 Les PR 187 à 191 sont reprises sur 24315ed1e dans la chaîne autonome. Le montage de l’icône du commandant est isolé dans sa propre fonction d’entrée, avec son test de montage, pour avancer avant le lot Dialogue et Lobby. Les projets stricts UI et navigateur et 44 tests ciblés passent. Six modules React atteignent 100 % aux quatre mesures. Les preuves natives de l’embuscade et des bannières passent 3 tests sur 3 avec l’archive réelle. Les comparaisons des PR d’origine sont conservées et la qualification intégrale doit être rejouée sur la future révision Pages.
+
+### Stabilisation des captures du déploiement
+
+La PR 198 rejoint les PR 187 à 191 dans le prochain lot critique de six PR. Son contrôle sur ce parent déplace volontairement la colonne de déploiement de 160 pixels avant la capture. Chromium et WebKit reviennent à zéro et produisent la même image dans les deux langues. Le comparateur, les quatre mesures de couverture et les seuils restent identiques. Voir /private/tmp/goonk-p06-creature-accordions-scroll-proof.log.

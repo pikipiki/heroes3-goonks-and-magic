@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La PR 198 complète le lot critique de Rang et Accordéons. Les quatre captures de déploiement reproduisent leur position de départ.
+
 P06. Rang, Amélioration, Accordéons, Portraits et Icône commandant est repris sur le groupe indépendant de Recrutement. Les 44 tests ciblés et les trois validations natives passent.
 
 P06. Les filtres différés et le recrutement sont repris après Téléchargements. Les 38 tests ciblés et les trois validations natives passent.
