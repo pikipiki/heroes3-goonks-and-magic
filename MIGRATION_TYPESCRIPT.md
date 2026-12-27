@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. L’adaptateur mobile appelle le calcul DeepSeek validé pour le côté de l’encoche. La pile de géométrie réunit 47 tests ciblés et six modules à 100 % aux quatre mesures.
+
 P04. Les noms de la fixture de réemploi Pages suivent le contrôle de structure des tests TypeScript.
 
 P04. Pages peut réemployer les contrôles authentifiés lorsque les deux mesures répétées ont été reprises du précontrôle et que le rapprochement exact a réussi. Le changement est validé sur les réponses GitHub des deux qualifications P06, et la règle couvre ses 100 branches.

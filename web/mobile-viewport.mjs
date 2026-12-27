@@ -3,6 +3,7 @@ export { coalesceViewportResize, createMapPan } from './mobile-motion.mjs';
 import { isLandscapeOrientation } from './mobile-orientation.mjs';
 import { editingViewport, isStaleCssViewport } from './mobile-viewport-conditions.mjs';
 import { fitViewportOrientation } from './mobile-viewport-sizing.mjs';
+import { viewportNotchSide } from './mobile-notch-side.mjs';
 export { editingViewport, isLandscapeOrientation };
 
 const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
@@ -85,8 +86,8 @@ export function anchorMobileViewport(root,win=window){
   lastLayoutWidth=layoutWidth;rotationPending=false;
   if(root.dataset){
    writeData(root,'orientation',isLandscape?'landscape':'portrait');
-   const angle=typeof win.orientation==='number'?win.orientation:(win.screen?.orientation?.angle??0);
-   writeData(root,'notchSide',!isLandscape?'top':(angle===-90||angle===270||win.screen?.orientation?.type==='landscape-secondary')?'right':'left');
+   const notchSide=viewportNotchSide(isLandscape,win.orientation,win.screen?.orientation);
+   writeData(root,'notchSide',notchSide);
   }
   // pageTop/pageLeft may lag scrollTo(0,0) after an iOS wake. Gameplay has no
   // keyboard panning; anchor its document-space box to the actual scroll origin.

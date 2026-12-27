@@ -7,6 +7,7 @@
   "coverage": {
     "modules": [
       "generated/web/mobile-motion.mjs",
+      "generated/web/mobile-notch-side.mjs",
       "generated/web/mobile-orientation.mjs",
       "generated/web/mobile-viewport-conditions.mjs",
       "generated/web/mobile-viewport-sizing.mjs",
@@ -18,6 +19,7 @@
       "tests/quality/mobile-battle-and-gestures.dom.test.mjs",
       "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
       "tests/quality/mobile-map-pinch-release.dom.test.mjs",
+      "tests/quality/mobile-notch-side.test.mts",
       "tests/quality/mobile-orientation.test.mts",
       "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
       "tests/quality/mobile-viewport-edges.dom.test.mjs",

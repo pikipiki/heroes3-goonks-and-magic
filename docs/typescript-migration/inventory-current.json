@@ -2349,6 +2349,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-notch-side.mjs": {
+    "evidence": "src/browser/mobile-notch-side.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-orientation.mjs": {
     "evidence": "src/browser/mobile-orientation.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4927,6 +4932,12 @@
   "src/browser/mobile-motion.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-notch-side.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-notch-side.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

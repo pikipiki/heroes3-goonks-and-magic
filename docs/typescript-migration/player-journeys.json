@@ -421,6 +421,7 @@
         "web/mobile-viewport-conditions.mjs",
         "web/mobile-viewport-sizing.mjs",
         "web/mobile-orientation.mjs",
+        "web/mobile-notch-side.mjs",
         "web/mobile-motion.mjs",
         "web/mobile-layout.mjs",
         "web/mobile-render.mjs",

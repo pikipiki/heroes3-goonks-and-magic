@@ -1044,3 +1044,7 @@ Les neuf suites ciblées passent 44 tests. Les cinq modules atteignent 298 instr
 La preuve Pages refusait tout état ignoré, y compris les deux tâches redondantes de mesure lorsque le précontrôle exact avait déjà produit ces rapports. Le garde vérifie désormais les deux seuls noms attendus, la réussite de la porte du précontrôle, de la sélection de couverture et du rapprochement. Les autres tâches ignorées restent refusées. Les 15 tests ciblés passent et la règle est couverte à 100 % aux quatre mesures. Les réponses GitHub des deux qualifications P06, y compris la relance de Taverne et Armée, passent la vérification. La qualification P04 reste à lancer sur le lot final P06.
 
 La fixture de réemploi des preuves utilise des noms explicites après vérification des suites de la variante P06. Le comportement prouvé reste celui de la qualification exacte.
+
+## Intégration du côté de l’encoche du viewport
+
+P04. Le candidat validé dans la branche `7131c038d` remplace le calcul de l’encoche dans le point d’entrée de la vue mobile. Le geste et les lectures navigateur viennent de l’adaptateur existant. Les dix suites passent 47 tests et les six modules atteignent 318 instructions, 290 branches, 35 fonctions et 247 lignes à 100 %. Le précontrôle ciblé sélectionne maintenant ce module et son test.

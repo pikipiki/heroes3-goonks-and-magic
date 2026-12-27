@@ -13,6 +13,7 @@
   "generated/web/hosted-castle-cards.mjs",
   "generated/web/hosted-saved-actions.mjs",
   "generated/web/mobile-motion.mjs",
+  "generated/web/mobile-notch-side.mjs",
   "generated/web/mobile-orientation.mjs",
   "generated/web/mobile-shell.mjs",
   "generated/web/mobile-viewport-conditions.mjs",
