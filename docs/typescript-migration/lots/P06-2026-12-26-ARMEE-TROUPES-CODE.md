@@ -523,3 +523,10 @@ Le plafond DeepSeek confirmé est de 1 000 envois et 10 USD, dépenses passées 
 Les PR 173 à 178 sont préparées sur 48891272c, candidat de Présentations et Échange. 734 tests ciblés passent. Vingt modules atteignent 100 % aux quatre mesures. Le module de rendu partagé atteint aussi 100 % aux quatre mesures avec ses essais de restauration et de cycle de vie, pour un contrôle de 737 tests. Les trois attestations natives passent après isolement des trois changements de nettoyage dans web/mobile.mjs. Les imports de montage ciblent le module de rendu et conservent le fichier d’adaptation attesté.
 
 Attendre le parent réellement publié, puis refaire les suites du workflow et lancer un seul contrôle complet. Les travaux mobiles isolés restent à reprendre avec les preuves natives. Conserver les PR avec changements encore en attente. Aucun déploiement du relais multijoueur.
+
+
+## Château, Suppression et Actions de troupe après Dialogue et Lobby
+
+Les PR 179, 181 et 182 sont assemblées sur cb1e540d8. Le rendu de confirmation de suppression importe directement son adaptateur, afin de conserver la façade native attestée. 268 tests ciblés passent dans 64 fichiers. Les treize modules mesurés sont à 100 % aux quatre mesures. Le parcours de suppression conserve son acquittement serveur et les tests des actions de troupe restent en vigueur.
+
+La PR 180 reste ouverte avec les changements de sélecteur qui recoupent la PR 166. Préparer les suites avant l’unique qualification du lot après la publication du parent. Aucun changement de cible de publication.

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Château, Suppression et Actions de troupe est préparé sur Dialogue et Lobby. Les 268 tests ciblés et les treize modules à 100 % passent.
+
 P06. Dialogue, Bibliothèque, Lobby et Équipement est préparé sur Présentations et Échange. Les trois attestations natives et la couverture ciblée passent. Le lot attend son parent Pages.
 
 P06. Présentations et Échange est assemblé sur Pages 1a2e0b1f8. La couverture ciblée et les attestations natives sont réparées. Lancer la qualification des PR 167, 170 à 172 après les suites locales exactes. Le plafond confirmé de DeepSeek est de 1 000 envois et 10 USD.
