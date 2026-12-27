@@ -26,7 +26,7 @@ export function CreatureRankBonuses({
   })
 
   return (
-    <Box component="p" className="creature-rank__bonuses" aria-label={label}>
+    <Box className="creature-rank__bonuses" aria-label={label}>
       {chips}
     </Box>
   )

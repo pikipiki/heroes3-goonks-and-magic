@@ -20,9 +20,11 @@ it('preserves the exposed stat, the gain and the comparison in the progress bar'
     />,
   )
 
-  expect(screen.getByRole('definition')).toHaveTextContent('8▲ 1')
-  expect(
-    screen.getByRole('progressbar', { name: 'Armor · 7 → 8' }),
-  ).toBeVisible()
+  const [value, comparison] = screen.getAllByRole('definition')
+  const progress = screen.getByRole('progressbar', { name: 'Armor · 7 → 8' })
+
+  expect(value).toHaveTextContent('8▲ 1')
+  expect(progress).toBeVisible()
+  expect(comparison).toContainElement(progress)
   expect(screen.queryByLabelText('Changed abilities')).not.toBeInTheDocument()
 })

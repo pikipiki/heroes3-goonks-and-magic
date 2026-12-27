@@ -718,8 +718,6 @@ Le [contrôle 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 Le lot 187 à 191 et 198 est repris sur le SHA Pages cdf722202 dans qualify/p06-creature-accordions-independent-20261227, à partir de 484a6122e. Son inventaire, ses six mesures à 100 % et ses 45 tests ciblés passent. Les preuves natives sont rejouées sur le paquet compilé de cette reprise. Les suites exactes doivent passer avant le contrôle complet. La [PR 204](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/204) sauvegarde aussi le total de recrutement mobile après les 64 captures identiques et les deux scénarios natifs.
 
-## Qualification indépendante de Rang et Accordéons
+## Structure accessible des caractéristiques de rang
 
-Les PR 187 à 191 et 198 sont assemblées sur cdf722202 publié. Les 45 tests ciblés passent et six fichiers atteignent leurs quatre seuils de 100 ur cette reprise. Les inventaires et la dette de lint sont recalculés sur cet arbre. L’embuscade et les bannières passent sur le paquet exact avec le moteur 904f99ba. Les anciens SHA des preuves natives sont conservés. Les suites exactes et le contrôle complet sont les prochaines actions.
-
-La preuve exacte couvre aussi le module Accordéon et la feuille commune. Le premier contrôle local a signalé leurs anciennes empreintes et trois planches de portraits absentes dans la copie. Le paquet exécuté a été comparé aux sources après retrait du paramètre de version. Les planches sont restaurées avec leurs octets versionnés.
+La [qualification Rang et Accordéons](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376) a signalé dans Storybook une jauge placée hors des définitions. La jauge est maintenant dans une définition valide et les badges utilisent un conteneur valide. Quatre essais Storybook et les quatre seuils ciblés à 100 % pour chacun des deux composants passent. Les 32 captures passent avec les seuils habituels. Trente et une sont identiques octet pour octet et les huit pixels variants de la dernière ont un écart de deux niveaux au plus. Les suites exactes doivent passer avant une nouvelle qualification.

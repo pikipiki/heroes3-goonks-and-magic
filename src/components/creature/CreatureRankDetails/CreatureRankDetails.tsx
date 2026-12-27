@@ -1,5 +1,6 @@
 import { Chip, LinearProgress } from '../../../ui/components.mjs'
 import { CreatureRankBonuses } from '../CreatureRankBonuses/CreatureRankBonuses'
+import './CreatureRankDetails.css'
 
 import type { ReactElement } from 'react'
 import type {
@@ -33,13 +34,15 @@ function renderStatRow({
           />
         )}
       </dd>
-      <LinearProgress
-        aria-label={progress.label}
-        className="ui-stat-compare__gauge"
-        value={progress.value}
-        valueBuffer={progress.buffer}
-        variant="buffer"
-      />
+      <dd className="creature-rank__stat-progress">
+        <LinearProgress
+          aria-label={progress.label}
+          className="ui-stat-compare__gauge"
+          value={progress.value}
+          valueBuffer={progress.buffer}
+          variant="buffer"
+        />
+      </dd>
     </div>
   )
 }
