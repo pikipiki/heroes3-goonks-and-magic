@@ -39,7 +39,6 @@
   "src/browser/dialog-painter.mts": 8,
   "src/browser/dialog-panel.mts": 1,
   "src/browser/dialog-presentation.mts": 1,
-  "src/browser/exchange-slot-markup.mts": 1,
   "src/browser/exchange-view.mts": 6,
   "src/browser/faction-hd-portraits-data.mts": 4,
   "src/browser/game-calendar.mts": 7,

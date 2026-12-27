@@ -21,7 +21,7 @@ interface HeroExchangeOptions {
   readonly root: HTMLElement
   readonly command: (action: number, ...values: number[]) => void
   readonly refresh: () => void
-  readonly portrait: (unit: ExchangeItem) => string
+  readonly portrait: (unit: ExchangeItem) => Node | null
 }
 
 function createPanel(label: string) {

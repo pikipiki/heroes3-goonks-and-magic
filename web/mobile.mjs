@@ -567,7 +567,8 @@ function mount() {
     root,
     command,
     refresh: controls,
-    portrait,
+    portrait: (unit) =>
+      createCreaturePortraitArtworkNode(unit, portraitSource(unit)),
   })
   root.addEventListener(
     'error',

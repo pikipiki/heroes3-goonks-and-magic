@@ -1784,6 +1784,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/exchange-control-nodes.mjs": {
+    "evidence": "src/browser/exchange-control-nodes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/exchange-data.mjs": {
     "evidence": "src/browser/exchange-data.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1806,6 +1811,11 @@
   },
   "generated/web/exchange-sheet-markup.mjs": {
     "evidence": "src/browser/exchange-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-side-source.mjs": {
+    "evidence": "src/browser/exchange-side-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1911,6 +1921,11 @@
   },
   "generated/web/hero-army-markup.mjs": {
     "evidence": "src/browser/hero-army-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-army-slot-source.mjs": {
+    "evidence": "src/browser/hero-army-slot-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4212,6 +4227,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/exchange-control-nodes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/exchange-data.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
@@ -4237,6 +4258,12 @@
     "role": "active_source"
   },
   "src/browser/exchange-sheet-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-side-source.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
     "owner": "frontend",
@@ -4365,6 +4392,12 @@
   "src/browser/hero-army-markup.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-army-slot-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

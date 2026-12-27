@@ -178,8 +178,6 @@
   "src/browser/exchange-orders.mts id-denylist": 8,
   "src/browser/exchange-receipts.mts func-style": 1,
   "src/browser/exchange-receipts.mts goonk/namedFunctions": 4,
-  "src/browser/exchange-sheet-markup.mts func-style": 2,
-  "src/browser/exchange-sheet-markup.mts id-length": 1,
   "src/browser/exchange-slot-markup.mts func-style": 2,
   "src/browser/exchange-slot-markup.mts id-denylist": 6,
   "src/browser/exchange-view.mts func-style": 3,

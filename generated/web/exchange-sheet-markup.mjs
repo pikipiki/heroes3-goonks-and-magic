@@ -1,12 +1,8 @@
-import {
-  canSplit,
-  hasWaitingTroops,
-  showsTroops,
-  splitLimit,
-} from './exchange-data.mjs'
-import { sideMarkup, translate } from './exchange-slot-markup.mjs'
+import { exchangeControlNodes } from './exchange-control-nodes.mjs'
+import { showsTroops } from './exchange-data.mjs'
+import { sideNode } from './exchange-side-source.mjs'
+import { createButtonSource } from './ui/material-components.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
-import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
 function titleText(screen) {
   const language = screen.french ? 'fr' : 'en'
   const { garrison, joining, troopsOnly } = screen.session
@@ -31,110 +27,60 @@ export function exchangeToolbarView(screen) {
   const close = { label, disabled: Boolean(pending) }
   return { title, close }
 }
-function tabsMarkup(screen, locked) {
-  if (screen.session.troopsOnly) return ''
-  const troops = showsTroops(screen.session)
-  const attributes = (tab) =>
-    `data-exchange-tab="${tab}" data-exchange-focus="${tab}" ${locked}`
-  return verticalTabsMarkup({
-    className: 'exchange-tabs',
-    label: translate(screen, 'Type d’échange', 'Exchange type'),
-    horizontal: true,
-    items: [
-      {
-        label: translate(screen, 'Équipement', 'Equipment'),
-        selected: !troops,
-        attributes: attributes('equipment'),
-      },
-      {
-        label: translate(screen, 'Troupes', 'Army'),
-        selected: troops,
-        attributes: attributes('troops'),
-      },
-    ],
-  })
+function exchangeTab(tabName, label, selected, locked) {
+  const button = createButtonSource(locked)
+  button.type = 'button'
+  button.dataset['exchangeTab'] = tabName
+  button.dataset['exchangeFocus'] = tabName
+  button.setAttribute('aria-pressed', String(selected))
+  button.textContent = label
+  return button
 }
-function quantityMarkup(screen) {
-  const { choice, session } = screen
-  const { quantity, splitMode } = session
-  if (!splitMode || !canSplit(session, choice)) return ''
-  const most = choice.target ? choice.limit : splitLimit(session)
-  return `<label class="exchange-quantity"><span>${translate(screen, 'Quantité à scinder', 'Split quantity')}</span><span class="exchange-stepper">
-     <button type="button" data-exchange-qty-delta="-1" aria-label="${translate(screen, 'Diminuer la quantité', 'Decrease quantity')}" ${quantity <= 1 ? 'disabled' : ''}>−</button>
-     <input type="number" inputmode="numeric" enterkeyhint="done" min="1" max="${most}" value="${quantity || ''}" aria-label="${translate(screen, 'Quantité', 'Quantity')}" data-exchange-quantity>
-     <button type="button" data-exchange-qty-delta="1" aria-label="${translate(screen, 'Augmenter la quantité', 'Increase quantity')}" ${quantity >= most ? 'disabled' : ''}>+</button>
-    </span></label>`
-}
-function confirmText(screen) {
-  const { choice, session } = screen
-  if (session.pending)
-    return translate(screen, 'Transfert en cours…', 'Transferring…')
-  if (session.splitMode) return translate(screen, 'Confirmer', 'Confirm')
-  return choice.swap
-    ? translate(screen, 'Confirmer l’échange', 'Confirm exchange')
-    : translate(screen, 'Confirmer le transfert', 'Confirm transfer')
-}
-function mainActionMarkup(screen, locked) {
-  const { choice, session } = screen
-  const { heroes, joining, pending, quantity, source, splitMode } = session
-  const primary = (name, state, label) =>
-    `<button type="button" class="primary" data-exchange-${name} data-exchange-focus="${name}" ${state}>${label}</button>`
-  if (splitMode || choice.target) {
-    const available = session.turn && heroes.some(({ owned }) => owned)
-    const refused =
-      !choice.target ||
-      !available ||
-      !!pending ||
-      quantity < 1 ||
-      quantity > choice.limit
-    return primary('confirm', refused ? 'disabled' : '', confirmText(screen))
+function exchangeTabs(screen) {
+  const { session } = screen
+  if (session.troopsOnly) {
+    return null
   }
-  if (joining && source?.side === 0)
-    return primary('details', locked, translate(screen, 'Fiche', 'Details'))
-  if (showsTroops(session)) {
-    const label = pending
-      ? translate(screen, 'Transfert en cours…', 'Transferring…')
-      : 'Actions'
-    return primary('actions', locked, label)
-  }
-  const label = translate(screen, 'Confirmer le transfert', 'Confirm transfer')
-  return `<button type="button" class="primary" data-exchange-confirm data-exchange-focus="confirm" disabled>${label}</button>`
-}
-function actionsMarkup(screen, locked) {
-  const { choice, session } = screen
-  if (session.confirmFinish)
-    return `<div class="exchange-actions"><button data-exchange-cancel-finish>${translate(screen, 'Retour', 'Back')}</button><button class="primary" data-exchange-commit-finish>${translate(screen, 'Confirmer et terminer', 'Confirm and finish')}</button></div>`
-  if (choice.item) {
-    const reset = session.splitMode
-      ? translate(screen, 'Sans scinder', 'No split')
-      : translate(screen, 'Désélection', 'Deselect')
-    return `
-    ${quantityMarkup(screen)}
-    <div class="exchange-actions">
-     <button type="button" data-exchange-reset data-exchange-focus="reset" ${locked}>${reset}</button>
-     ${mainActionMarkup(screen, locked)}
-    </div>`
-  }
-  if (!hasWaitingTroops(session)) return ''
-  return session.joinExchanged || session.pending?.transferredBetweenArmies
-    ? `<div class="exchange-actions"><button type="button" class="primary" data-exchange-commit-joined data-exchange-focus="commit-joined" ${locked}>${translate(screen, 'Confirmer l’échange', 'Confirm exchange')}</button></div>`
-    : `<div class="exchange-actions"><button type="button" data-exchange-skip data-exchange-focus="skip" ${locked}>${translate(screen, 'Ne rien transférer', 'Transfer nothing')}</button></div>`
-}
-export function exchangeMarkup(screen) {
-  const { choice, session } = screen
-  const locked = session.pending ? 'disabled' : ''
-  const help =
-    session.joining && !choice.target
-      ? `<p class="exchange-joining-help">${translate(screen, 'Déplace, fusionne ou échange les troupes. Seules les créatures placées dans l’armée du héros le rejoindront.', 'Move, merge or swap units. Only creatures placed in the hero’s army will join them.')}</p>`
-      : ''
-  const sides = session.heroes.map((hero, side) =>
-    sideMarkup(screen, hero, side),
+  const language = screen.french ? 'fr' : 'en'
+  const wrapper = document.createElement('nav')
+  wrapper.className = 'ui-vertical-tabs exchange-tabs'
+  wrapper.setAttribute('data-ui-tabs', '')
+  wrapper.dataset['indicatorSide'] = 'left'
+  wrapper.setAttribute('aria-label', readMessage('exchange.type', language))
+  const troops = showsTroops(session)
+  const locked = Boolean(session.pending)
+  const equipment = readMessage('exchange.equipment', language)
+  const army = readMessage('exchange.army', language)
+  wrapper.append(
+    exchangeTab('equipment', equipment, !troops, locked),
+    exchangeTab('troops', army, troops, locked),
   )
-  return `<header class="exchange-toolbar"></header>
-  ${tabsMarkup(screen, locked)}
-  ${help}
-  <div class="exchange-inventories">${sides.join('')}</div>
-  <footer class="exchange-detail">
-   ${actionsMarkup(screen, locked)}
-  </footer>`
+  return wrapper
+}
+export function exchangeSheetSource(screen) {
+  const { choice, session } = screen
+  const heading = document.createElement('header')
+  heading.className = 'exchange-toolbar'
+  const children = [heading]
+  const tabs = exchangeTabs(screen)
+  if (tabs) {
+    children.push(tabs)
+  }
+  if (session.joining && !choice.target) {
+    const help = document.createElement('p')
+    help.className = 'exchange-joining-help'
+    const language = screen.french ? 'fr' : 'en'
+    help.textContent = readMessage('exchange.helpJoining', language)
+    children.push(help)
+  }
+  const inventories = document.createElement('div')
+  inventories.className = 'exchange-inventories'
+  inventories.append(
+    ...session.heroes.map((hero, side) => sideNode(screen, hero, side)),
+  )
+  const footer = document.createElement('footer')
+  footer.className = 'exchange-detail'
+  footer.append(...exchangeControlNodes(screen))
+  children.push(inventories, footer)
+  return children
 }

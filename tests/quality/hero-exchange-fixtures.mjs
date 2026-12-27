@@ -104,7 +104,7 @@ export function heroExchangeState(options = {}) {
   }
 }
 
-export function mountExchange(state, language = 'fr') {
+export function mountExchange(state, language = 'fr', portrait = () => null) {
   localeSession.language = language
   const root = document.createElement('main')
   root.innerHTML = '<div class="mobile-play"></div>'
@@ -115,7 +115,7 @@ export function mountExchange(state, language = 'fr') {
     root,
     command,
     refresh,
-    portrait: () => '',
+    portrait,
   })
   exchange.update(state)
   const panel = root.querySelector('.hero-exchange-page')

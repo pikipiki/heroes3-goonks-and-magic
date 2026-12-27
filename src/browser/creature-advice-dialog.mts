@@ -6,6 +6,7 @@ import {
   disposeMaterialRoot,
   showCreatureAdviceContent,
 } from './ui/mui-runtime.mjs'
+import { createButtonSource } from './ui/render.mjs'
 import type { MaterialDialogBoundary } from './ui/mui-runtime.mjs'
 import type {
   AdviceDialogOptions,
@@ -23,6 +24,69 @@ export function adviceTriggerMarkup({
   extraClass = '',
 }: AdviceTrigger) {
   return `<button type="button" class="exchange-advice-trigger${extraClass ? ` ${extraClass}` : ''}" ${attrs} data-verdict="${advice.verdict}" aria-label="${escapeUI(`${unit.name} : ${advice.headline}`)}" title="${escapeUI(advice.headline)}">${infoIcon}</button>`
+}
+
+const SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
+const INFO_ICON_GEOMETRY = [
+  [
+    'circle',
+    {
+      cx: '12',
+      cy: '12',
+      r: '9.5',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+    },
+  ],
+  ['circle', { cx: '12', cy: '7.5', r: '1.4', fill: 'currentColor' }],
+  [
+    'path',
+    {
+      d: 'M12 11v6',
+      stroke: 'currentColor',
+      'stroke-width': '2.2',
+      'stroke-linecap': 'round',
+    },
+  ],
+] satisfies ReadonlyArray<
+  readonly ['circle' | 'path', Readonly<Record<string, string>>]
+>
+
+function adviceIconSource(): SVGSVGElement {
+  const icon = document.createElementNS(SVG_NAMESPACE, 'svg')
+  icon.setAttribute('class', 'exchange-advice-trigger__icon')
+  icon.setAttribute('viewBox', '0 0 24 24')
+  icon.setAttribute('width', '18')
+  icon.setAttribute('height', '18')
+  icon.setAttribute('aria-hidden', 'true')
+  icon.setAttribute('focusable', 'false')
+  for (const [shape, properties] of INFO_ICON_GEOMETRY) {
+    const part = document.createElementNS(SVG_NAMESPACE, shape)
+    for (const [name, value] of Object.entries(properties)) {
+      part.setAttribute(name, value)
+    }
+
+    icon.append(part)
+  }
+
+  return icon
+}
+
+export function adviceTriggerSource(
+  { unit, advice }: Pick<AdviceTrigger, 'unit' | 'advice'>,
+  slot: string,
+): HTMLButtonElement {
+  const button = createButtonSource(false)
+  button.type = 'button'
+  button.className = 'exchange-advice-trigger'
+  button.dataset['exchangeAdvice'] = slot
+  button.dataset['verdict'] = advice.verdict
+  button.setAttribute('aria-label', `${unit.name} : ${advice.headline}`)
+  button.title = advice.headline
+  button.append(adviceIconSource())
+
+  return button
 }
 
 function dismissOutside(dialog: HTMLDialogElement) {

@@ -2,7 +2,7 @@
 // original facade intact for WoG adapters with recorded source contracts.
 export * from './components.mjs';
 export {useKingdomChrome} from './kingdom-chrome.mjs';
-export {renderMarkup,restoreMovedActions} from './render.mjs';
+export {createButtonSource,renderMarkup,renderPreparedNodes,restoreMovedActions} from './render.mjs';
 export {setClickHandler} from './controls.mjs';
 
 export {createMaterialElement as createUIElement,renderMaterialNodes} from './mui-runtime.mjs';
@@ -23,6 +23,6 @@ export {useCreatureOverview} from './creature-overview.mjs';
 
 export {createCommanderSkillIcon,commanderSkillArt,commanderChoiceMarkup} from './commander-skill.mjs';
 
-export {ratingMarkup,chipMarkup,creatureStatsMarkup,statComparisonMarkup} from './data-display.mjs';
+export {ratingMarkup,chipMarkup,createChipSource,creatureStatsMarkup,statComparisonMarkup} from './data-display.mjs';
 
 export {createBattleLastSpell} from './battle-last-spell.mjs';
