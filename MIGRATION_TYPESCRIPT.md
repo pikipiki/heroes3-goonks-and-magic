@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les six tâches du précontrôle mobile corrigé passent en 4 min 04 s. La [qualification unique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) tourne sur `ea9c06bd2`. Le dernier lot P06 est sauvegardé à `8d0ede768` après 981 tests Node réussis et la vérification des contrats de mana et de compagnon.
+
 P06. Le lot mobile corrige deux suites DOM arrêtées au décodage des portraits. Le fragment rejoué passe 1 041 essais et le [précontrôle du candidat corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52130403877) tourne. Le dernier lot P06 est sauvegardé à `d70369aa2` avec 941 essais et 32 modules à 100 %.
 
 P06. Rang et Accordéons est en ligne sur `9d47e5ff8`. [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52127501623) a réussi les dix tâches. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446) vérifie la même révision. Ossature mobile et Combat passe son précontrôle en 6 min 16 s et tourne en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52128457379) sur `ca73f2ce9`.
