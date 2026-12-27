@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rang et Accordéons est vérifié sur Pages et Safari GitHub. Les PR 187 à 191 et 198 sont closes. Ossature mobile et Combat `9ce6a7c23` est sur main avec 106 tâches réussies et 945 modules entièrement couverts. [Pages mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139908590) et le [précontrôle Présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52139946369) se poursuivent ensemble.
+
 P06. Rang et Accordéons est vérifié sur Pages et [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) sur `9d47e5ff8`. Ossature mobile et Combat peut être publié avec ses 106 tâches réussies et 945 modules entièrement couverts. Le précontrôle Présentations commence pendant Pages mobile.
 
 P06. Les validations des dépôts confirment 945 modules à 100 % pour le lot mobile. Les quatre projets Storybook ciblés du dernier lot passent. Le lot Écrans en ligne et Échange stabilise le trait horizontal à `22a689115`, avec 159 tests et deux séries de 24 captures identiques.
