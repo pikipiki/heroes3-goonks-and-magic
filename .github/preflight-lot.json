@@ -47,6 +47,7 @@
     "tests": [
       "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx",
       "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.test.tsx",
+      "src/i18n/messages.test.ts",
       "tests/quality/advanced-classes-details.test.mjs",
       "tests/quality/advanced-classes-locales.test.mjs",
       "tests/quality/army-mount-contract.dom.test.mts",
