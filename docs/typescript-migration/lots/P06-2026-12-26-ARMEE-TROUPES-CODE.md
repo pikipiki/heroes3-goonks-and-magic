@@ -647,3 +647,9 @@ Les cinq PR critiques 187 à 191 sont assemblées sur le groupe de recrutement. 
 L’empreinte déplacée du calendrier de recrutement a été retirée sur le parent. L’assertion du parcours d’embuscade retrouve les octets attestés et passe sans mettre à jour son seuil ou sa preuve. Les autres transitions restent conservées.
 
 Après la publication des filtres différés et du recrutement, transposer sur le parent Pages exact, vérifier les suites puis qualifier les cinq PR ensemble.
+
+## Château, Scénario et Création après Créatures, Portraits et Accordéons
+
+Le groupe critique 192 à 194 est assemblé sur 62209003b. Les deux projets TypeScript stricts, la portée, les règles d’écriture, les 138 tests et les quatre modules à 100 % passent. Le passage sur ce parent conserve les précédentes suppressions de rendu en texte et la matrice visuelle propre à chaque PR.
+
+Après qualification et publication du groupe précédent, reprendre le diff sur le SHA Pages effectif et vérifier les suites exactes, la qualification unique, Pages et Safari iPhone.

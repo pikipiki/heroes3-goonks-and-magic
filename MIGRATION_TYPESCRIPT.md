@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 192 à 194 sont préparées sur 62209003b après Créatures, Portraits et Accordéons. Les 138 tests ciblés et les quatre cibles à 100 % passent.
+
 P06. Les PR 187 à 191 sont assemblées dans un groupe critique sur 2eefdc8a8. Les 38 tests de reprise et les trois contrôles natifs passent.
 
 P06. Les libellés historiques du calendrier de recrutement conservent le chemin de rendu attesté. Les contrôles natifs repassent sur ce delta.

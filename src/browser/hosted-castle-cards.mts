@@ -1,7 +1,8 @@
 import { factionArtPaths } from './faction-art.mjs'
 import { required } from './required-value.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
+import { createUIElement } from './ui/material-components.mjs'
 import {
+  renderMaterialNodes,
   showHostedCastleCard,
   showHostedCastleChoice,
 } from './ui/mui-runtime.mjs'
@@ -74,16 +75,42 @@ export function castleTexts(isFrench: unknown): CastleTexts {
   }
 }
 
-export function createPicker(text: Translator) {
+const CASTLE_TITLE_ID = 'hosted-castle-title'
+
+function pickerContent(): HTMLElement[] {
+  const title = document.createElement('h2')
+  title.id = CASTLE_TITLE_ID
+  title.tabIndex = -1
+  title.setAttribute('autofocus', '')
+
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.dataset['castleClose'] = ''
+  close.dataset['nativeClick'] = ''
+  close.textContent = '✕'
+
+  const header = document.createElement('header')
+  header.append(title, close)
+
+  const grid = document.createElement('div')
+  grid.className = 'lobby-picker-grid'
+  grid.setAttribute('role', 'group')
+  grid.setAttribute('aria-labelledby', CASTLE_TITLE_ID)
+  const content = document.createElement('div')
+  content.className = 'lobby-picker-content'
+  content.append(grid)
+
+  return [header, content]
+}
+
+export function createPicker(text: Translator): HTMLDialogElement {
   const picker = document.createElement('dialog')
   picker.id = 'hosted-castle-picker'
   picker.className = 'lobby-picker'
   picker.dataset.kind = 'castle'
-  picker.setAttribute('aria-labelledby', 'hosted-castle-title')
-  renderMarkup(
-    picker,
-    '<header><h2 id="hosted-castle-title" tabindex="-1" autofocus></h2><button type="button" data-castle-close data-native-click>✕</button></header><div class="lobby-picker-content"><div class="lobby-picker-grid" role="group" aria-labelledby="hosted-castle-title"></div></div>',
-  )
+  picker.setAttribute('aria-labelledby', CASTLE_TITLE_ID)
+  const contents = pickerContent()
+  renderMaterialNodes(picker, contents)
   elementIn(picker, 'header button').setAttribute(
     'aria-label',
     text('Close castle picker', 'Fermer le choix du château'),
