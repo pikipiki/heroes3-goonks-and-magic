@@ -651,3 +651,9 @@ Les projets stricts navigateur et qualité passent. Les 17 tests ciblés couvren
 Le catalogue d’audit a été régénéré sur l’ossature mobile. Seule la preuve du module web/mobile.mjs change. Les 58 écrans, 185 variantes et 49 familles sont conservés.
 
 Les parcours natifs d’embuscade et de bannières ont été rejoués dans le jeu exact empaqueté depuis 239f658f1 avec le moteur officiel. Le premier vérifie le passage du drapeau, la récompense de 500 pièces, le nettoyage et les trois visites pendant le délai. Le second vérifie deux bannières, leur activation et le rechargement du jour 1 sur la version de sauvegarde 964. Les fichiers de preuve sont dans /private/tmp/goonk-p06-mobile-shell-native-proof. La liaison de la source web/mobile.mjs est mise à jour après ces essais. Les quatre tests d’attestation réussissent et les anciennes empreintes restent dans l’historique.
+
+## Démarrage du contrôle iPhone GitHub
+
+Le contrôle GitHub Safari 52082495532 passe son installation, puis reste longtemps dans l’étape de jeu. Le démarrage du serveur Appium y utilisait une attente sans échéance et sans vérifier le processus. La branche de préparation conserve le parcours Safari et borne son démarrage à 120 secondes. Elle exige la disponibilité annoncée par Appium, vérifie le processus et imprime ses erreurs si le démarrage échoue. Le checkout iPhone dispose aussi d’une limite de trois minutes et d’une nouvelle tentative avec les mêmes paramètres.
+
+La vérification de syntaxe Bash et les trois scénarios locaux passent. Le parcours est lancé quand Appium répond, et les démarrages interrompu ou hors délai remontent leur cause. Les traces se trouvent dans /private/tmp/goonk-p06-iphone-readiness.1diyHm. Le changement de workflow attend sa validation GitHub et ne modifie pas les tests du jeu.
