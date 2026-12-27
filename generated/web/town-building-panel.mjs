@@ -1,10 +1,8 @@
-import {
-  actionsMarkup,
-  detailMarkup,
-  projectMarkup,
-  sideMarkup,
-} from './town-building-detail.mjs'
+import { buildingDock } from './town-building-dock.mjs'
+import { projectMarkup, sideMarkup } from './town-building-detail.mjs'
+import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
+import { buildingListContent } from './town-building-list-content.mjs'
 import {
   buildingCards,
   findBuilding,
@@ -18,6 +16,12 @@ import {
   useScreenControls,
 } from './ui/material-components.mjs'
 import { escapeUI, uiText } from './ui/primitives.mjs'
+import {
+  disposeMaterialRoot,
+  showTownBuildingDetail,
+  showTownBuildingDock,
+  showTownBuildingList,
+} from './ui/mui-runtime.mjs'
 const detailRegion = '.building-detail'
 const scrollRegions = [
   '.building-list',
@@ -34,19 +38,18 @@ function completedMarkup({ unlockRoute }, building) {
 }
 function buildingMarkup({ body, view, artwork }, state, building, completed) {
   const project = projectMarkup(view, state, building, isWide(body))
-  const detail = detailMarkup(artwork, view, state, building)
   const side = sideMarkup(artwork, state, building, completed)
-  return `<div class="building-content">${project}${detail}</div>${side}`
+  return `<div class="building-content">${project}<article class="building-detail"></article></div>${side}`
 }
 function canGoBack(view, completed) {
   const { unlockRoute, project, selected } = view
   if (completed) return false
   return !unlockRoute || (project !== null && selected !== project.id)
 }
-function createDock(sheet, markup) {
+function createDock(sheet, props) {
   const dock = document.createElement('footer')
   dock.className = 'building-actions'
-  renderMarkup(dock, markup)
+  showTownBuildingDock(dock, props)
   sheet.append(dock)
   useActionDock(dock, { surface: 'plain' })
   return dock
@@ -57,16 +60,6 @@ function watchToggles(panel, view, signal) {
     'toggle',
     () => {
       view.projectExpanded = goal.open
-    },
-    { signal },
-  )
-  const locked = panel.querySelector('.building-locked')
-  if (!locked) return
-  if (locked.open !== view.lockedOpen) locked.open = view.lockedOpen
-  locked.addEventListener(
-    'toggle',
-    () => {
-      if (locked.isConnected) view.lockedOpen = locked.open
     },
     { signal },
   )
@@ -113,10 +106,28 @@ function describeSheet({ dataset }, panel, building, view, completed) {
   dataset['buildingCompleted'] = String(!!completed)
   dataset['buildingBack'] = String(!!building && canGoBack(view, completed))
 }
+function mountBuildingList(panel, { artwork, view }, state, cards) {
+  const host = listOf(panel)
+  function lockChanged(open) {
+    if (host.isConnected) {
+      view.lockedOpen = open
+    }
+  }
+  const content = buildingListContent(artwork, view, state, cards, lockChanged)
+  showTownBuildingList(host, content)
+  return host
+}
+function mountBuildingDetail(panel, { artwork, view }, state, building) {
+  const host = required(panel.querySelector(detailRegion), 'building detail')
+  const detail = buildingDetailContent(artwork, view, state, building)
+  showTownBuildingDetail(host, detail)
+  return host
+}
 export function createBuildingPanel(parts, press) {
   const { body, view, artwork, getState } = parts
   let dock
   let events
+  let contentHost = null
   const handleClick = pressHandler(press)
   function changeCategory({ target, currentTarget }) {
     if (!(target instanceof HTMLSelectElement)) return
@@ -135,8 +146,14 @@ export function createBuildingPanel(parts, press) {
     })
   }
   function removeDock() {
+    disposeMaterialRoot(dock ?? null, false)
     dock?.remove()
     dock = undefined
+  }
+  function stop() {
+    events?.abort()
+    disposeMaterialRoot(contentHost, false)
+    contentHost = null
   }
   function render(state) {
     const cards = buildingCards(visibleBuildings(state.buildings))
@@ -144,21 +161,24 @@ export function createBuildingPanel(parts, press) {
       ? findBuilding(state, view.selected)
       : cards.find((card) => card.id === view.selected)
     const panel = panelFor(body, building)
-    events?.abort()
+    stop()
     events = new AbortController()
     const { signal } = events
     const completed = completedMarkup(view, building)
     const markup = building
       ? buildingMarkup(parts, state, building, completed)
-      : buildingListMarkup(artwork, view, state, cards)
+      : buildingListMarkup(view, cards)
     renderMarkup(panel, markup, { stable: !building })
     removeDock()
     const sheet = sheetOf(body)
     if (sheet) describeSheet(sheet, panel, building, view, completed)
     if (body.firstElementChild !== panel) body.replaceChildren(panel)
     useScreenControls(panel)
+    contentHost = building
+      ? mountBuildingDetail(panel, parts, state, building)
+      : mountBuildingList(panel, parts, state, cards)
     if (building && sheet)
-      dock = createDock(sheet, actionsMarkup(artwork, view, state, building))
+      dock = createDock(sheet, buildingDock(artwork, view, state, building))
     panel.addEventListener('change', changeCategory, { signal })
     watchToggles(panel, view, signal)
     panel.addEventListener('click', handleClick, { signal })
@@ -173,6 +193,6 @@ export function createBuildingPanel(parts, press) {
       ...body.querySelectorAll(selector),
       ...(dock?.querySelectorAll(selector) ?? []),
     ],
-    stop: () => events?.abort(),
+    stop,
   }
 }

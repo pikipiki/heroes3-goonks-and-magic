@@ -9,6 +9,7 @@ import {
   vi,
 } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { createBuildingArtwork } from '../../web/town-building-artwork.mjs'
 import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import {
@@ -55,6 +56,25 @@ afterEach(() => {
   delete window.goonkAssetURLs
   installScreenComponents().dispose()
   document.body.innerHTML = ''
+})
+
+it('uses a placeholder until the building image has loaded', async () => {
+  const town = sampleTownState()
+  const building = town.buildings[0]
+  const artwork = createBuildingArtwork((filename) => filename)
+  const pending = artwork.warm(town)
+
+  const before = artwork.picture(town, building)
+
+  expect(before).toBe('<span class="building-card-image"></span>')
+
+  await Promise.all(pending.map(({ done }) => done))
+
+  const ready = artwork.picture(town, building)
+
+  expect(ready).toMatch(
+    /^<img class="building-card-image" src="[^"]+" alt="">$/u,
+  )
 })
 
 it('computes prerequisite ordering and warms/caches town building art', async () => {
