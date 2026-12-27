@@ -12,6 +12,7 @@ it('returns the original label when translation is allowed', () => {
 
 it('preserves the bidirectional literal label and its translation constraint', () => {
   const label: unknown = optionLabel({ label: HORDE_NAME, literal: true })
+
   if (!isValidElement<unknown>(label)) {
     throw new Error('Expected the literal label element')
   }

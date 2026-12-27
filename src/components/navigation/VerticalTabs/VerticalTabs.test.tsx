@@ -65,6 +65,7 @@ it('uses the screen orientation for responsive tabs and keeps the supplied indic
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }))
+
   vi.stubGlobal('matchMedia', matchMedia)
 
   render(

@@ -1146,3 +1146,7 @@ Le candidat préparé `93a36d24f` est recomposé sur `8ebedb8c5` pendant sa publ
 ## Argument optionnel du libellé P05
 
 Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186828082/job/161377046750) refuse le test sans option de traduction, car le JavaScript émis rendait `literal` obligatoire à l'inférence. La valeur par défaut conserve le comportement de la source typée. Le contrôle de types et les deux tests ciblés avec couverture passent. Rejouer les suites sur ce SHA puis le précontrôle exact.
+
+## Structure des deux tests P05
+
+Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52187108889/job/161377953982) passe les types et 981 tests Node. Deux tests TypeScript manquent chacun une ligne de séparation après leurs déclarations. Le contrôle de structure et les cinq tests ciblés passent après correction. Rejouer les suites avant le précontrôle exact.
