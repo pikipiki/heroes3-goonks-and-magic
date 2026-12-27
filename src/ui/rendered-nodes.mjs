@@ -1,4 +1,6 @@
-import { cloneElement, createElement } from 'react'
+import { cloneElement } from 'react'
+
+export { optionLabel } from '../browser/ui/native-option-label.mts'
 
 export function uniqueKeys(children) {
   const seen = new Map()
@@ -21,10 +23,6 @@ export function restoreReplacedText(snapshot) {
     if (children.some((child) => child.parentNode)) continue
     parent.replaceChildren(...children)
   }
-}
-
-export function optionLabel({ label, literal }) {
-  return literal ? createElement('bdi', { translate: 'no' }, label) : label
 }
 
 export function propsFor(node) {

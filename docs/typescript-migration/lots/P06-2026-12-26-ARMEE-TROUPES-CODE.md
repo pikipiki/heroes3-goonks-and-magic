@@ -988,3 +988,7 @@ P05. Les onglets verticaux sont préparés en React TypeScript sur la branche de
 ## Intégration du sélecteur adaptatif de P05
 
 Le sélecteur MUI commun appelle `selectMenuGeometry` pour choisir l’ouverture et la hauteur disponible. La construction du runtime passe. Les 14 tests de géométrie, du sélecteur natif et des composants communs réussissent. Intégrer après P04 et vérifier les variantes visuelles et l’exécution moteur dans la composition P05.
+
+## Préparation P05 des sélecteurs natifs
+
+Le libellé littéral typé est utilisé depuis `src/ui/rendered-nodes.mjs`, qui garde son export consommé par le sélecteur MUI. Le cas littéral conserve `bdi` et la directive qui empêche la traduction du contenu fourni par le joueur. Le test figure dans l'inventaire. La construction MUI passe. Les 18 tests ciblés couvrent le sélecteur natif et ses interactions. Le calcul de placement et le libellé atteignent 100 % aux quatre mesures. Reprendre cette branche séparée sur P04 publié avant sa qualification visuelle. Safari P06 et le comparatif DeepSeek sont en cours.
