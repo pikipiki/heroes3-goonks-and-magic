@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les 106 tâches Présentations passent. Le lot est sur main à `66c408dec` et [Pages est en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52151740548). Le précontrôle complet Échange corrigé tourne en parallèle sur `01fa0ed20`.
+
 P06. Les fragments et le rapprochement de Présentations sont verts. La dernière comparaison Chargement se poursuit après la récupération lente des dépendances de navigateur. Le précontrôle complet du prochain lot est sauvegardé à `ec3479a62`. Les quatre fragments tournent dans son propre essai GitHub.
 
 La publication de P06 reste prioritaire. DeepSeek prépare en parallèle des modules simples de P04, P05 et P07 ainsi que le pilote des 20 anciens tests sur des branches séparées. Suivre les modules acceptés et refusés. Après la dernière publication P06, comparer le circuit flash high, OpenCode flash high et OpenCode V4 Pro sur les mêmes dix modules, sous 5 USD au total, avec vingt étapes maximum par essai OpenCode et chaque appel réservé dans le registre.
