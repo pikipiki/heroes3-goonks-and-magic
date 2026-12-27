@@ -1028,3 +1028,7 @@ P06. Le dernier lot prévoit le ciblage de combat et la progression du héros so
 Le [précontrôle final](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157822864) est vert sur les risques et les quatre fragments. Le rapprochement seul échoue sur `generated/web/ui/vertical-tabs.mjs`. Le test de balisage des onglets exerce explicitement la branche horizontale. La mesure inclut ce module et conserve les quatre seuils à 100 %. Relancer le précontrôle exact avant toute qualification complète.
 
 Le rejeu ciblé passe ses cinq tests. Le module atteint 6 instructions, 17 branches, deux fonctions et 6 lignes à 100  0ans le même rapport.
+
+## Variante du dernier lot P06 préparée pour le réemploi Pages
+
+La variante reprend uniquement la vérification des deux tâches redondantes de mesure et les tests associés. Les 15 contrôles ciblés passent. Le réemploi est corroboré par les réponses GitHub exactes des qualifications Échange et du dernier lot. Qualifier cette révision sur la référence du dernier Pages réussi. Choisir la variante seulement si la qualification est verte avant Safari Échange.

@@ -42,6 +42,7 @@
       "src/pages/HeroSheet/mountHeroCampaignEffects.tsx",
       "src/ui/runtime.mjs",
       "tests/quality/covered-modules.mjs",
+      "tests/quality/qualification/reuse-rules.mjs",
       "web/mobile.mjs",
       "web/ui/render.mjs"
     ],
@@ -202,7 +203,10 @@
       "tests/quality/mobile-viewport.dom.test.mjs",
       "tests/quality/mobile-visibility-recovery.dom.test.mjs",
       "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+      "tests/quality/preflight-workflow.test.mts",
       "tests/quality/progression-and-portraits.dom.test.mjs",
+      "tests/quality/qualification-browser-proof.test.mts",
+      "tests/quality/qualification-rules.test.mjs",
       "tests/quality/react-entry-adventure-battle-controls.dom.test.mts",
       "tests/quality/react-entry-adventure.dom.test.mts",
       "tests/quality/react-entry-asset-loading.dom.test.mts",

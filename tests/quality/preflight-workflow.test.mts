@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
 import { workflowJob } from './player-journeys-fixtures.mjs'
+import { runRefusals } from './qualification/reuse-rules.mjs'
 
 function read(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
@@ -52,4 +53,62 @@ it('runs all four coverage parts and checks the declared gameplay and engine jou
   expect(runner).toContain('gameplay|visual) run_visual')
   expect(runner).toContain('engine-journeys.sh --parts')
   expect(runner).toContain('export PACKAGED_CHECKS=')
+})
+
+it('reuses the two exact coverage measurements when every proof gate succeeded', () => {
+  const repository = 'example/heroes'
+  const pin = { run: 52159748847, sha: 'a'.repeat(40) }
+  const owner = { full_name: repository }
+  const run = {
+    id: pin.run,
+    head_sha: pin.sha,
+    head_branch: 'qualify/example',
+    path: '.github/workflows/qualify-lot.yml',
+    event: 'push',
+    status: 'completed',
+    conclusion: 'success',
+    repository: owner,
+    head_repository: owner,
+  }
+  const checks = [
+    {
+      name: 'Require successful preflight on this commit',
+      conclusion: 'success',
+    },
+    { name: 'Select revisions for coverage', conclusion: 'success' },
+    { name: 'reconcile', conclusion: 'success' },
+    { name: 'Every screen was compared once', conclusion: 'success' },
+  ]
+  const skipped = [
+    { name: 'Assemble ${{ matrix.revision }} coverage', conclusion: 'skipped' },
+    {
+      name: 'Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}',
+      conclusion: 'skipped',
+    },
+  ]
+  const facts = { run, pin, repository }
+
+  expect(runRefusals({ ...facts, jobs: [...checks, ...skipped] })).toEqual([])
+  expect(runRefusals({ ...facts, jobs: [...checks, skipped[0]] })).toHaveLength(
+    1,
+  )
+  expect(
+    runRefusals({ ...facts, jobs: [...checks, ...skipped, skipped[0]] }),
+  ).toHaveLength(3)
+
+  const missing = checks.filter(({ name }) => name !== 'reconcile')
+
+  expect(
+    runRefusals({ ...facts, jobs: [...missing, ...skipped] }),
+  ).toHaveLength(2)
+  expect(
+    runRefusals({
+      ...facts,
+      jobs: [
+        ...checks,
+        ...skipped,
+        { name: 'Play the real engine', conclusion: 'skipped' },
+      ],
+    }),
+  ).toEqual(['Play the real engine: skipped'])
 })
