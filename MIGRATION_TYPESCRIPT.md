@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/attempts/2) réussit après le rejeu de la seule tâche classique et de son agrégation. Le candidat est prêt pour Pages après Safari P06.
+
 P04. L'[essai classique anglais](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/job/161352874789) rencontre une erreur de déplacement de l'IA. Le [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52180633764) tourne avec les mêmes sources et le même moteur.
 
 P06 reste publié sur `a24e59a99`. Le premier essai Safari s'arrête pendant la préparation initiale. Le [rejeu Safari sur la même révision](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828/attempts/2) est en cours. La [qualification complète P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) continue. Sa publication attend les deux réussites.

@@ -1102,3 +1102,9 @@ Comparatif. À ce point, A compte six modules avec reçu, B quatre et C quatre. 
 ## Diagnostic du jeu classique P04
 
 Le parcours classique français passe. Le parcours anglais atteint les vérifications, mais la console contient une erreur de l'IA dans `ExecuteHeroChain.cpp` pendant le déplacement de Malcom. Le moteur, les parcours natifs et les preuves n'ont pas changé entre la version publiée et P04. GitHub refuse de relancer une tâche avant la fin du workflow. Le [rejeu ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52180633764) est lancé. Au vert de celui-ci et à la fin de la qualification, relancer uniquement la tâche officielle et son agrégation. Un échec reproduit demande de reprendre le diagnostic avant publication. Le rejeu Safari P06 et le comparatif DeepSeek continuent.
+
+## Qualification P04 réussie le 27 décembre à 23 h 37
+
+La [relance officielle du parcours classique et de son agrégation](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743/attempts/2) est verte sur `bb0a3b507`. Elle passe 101 tâches et reprend les deux mesures attendues du précontrôle. Les 4 680 captures sont comparées une fois chacune. Le rapprochement conserve les 989 entrées à 100 % aux quatre mesures. Le rapport de couverture authentifié est unique. Le bilan des 18 qualifications complètes compte 10 réussites, 7 échecs et 1 annulation. Le précontrôle isolé avait atteint sa limite pendant les scénarios supplémentaires. L'essai Safari P06 en deuxième tentative reste le dernier préalable à la publication P04.
+
+Le comparatif DeepSeek a un reçu réglé pour chacun des dix modules A. À 23 h 35, B avait des reçus sur six modules et C sur cinq. Les validations des deux variantes OpenCode restent en cours. Aucun choix n'est enregistré avant comparaison complète.
