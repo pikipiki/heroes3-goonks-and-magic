@@ -765,3 +765,5 @@ La demande du propriétaire ajoute un contrôle avant la création des copies lo
 Les 18 essais du lanceur couvrent 100 % des lignes, branches, fonctions et instructions. Le contrat du contrôle local Pages vérifie la suppression après succès ou échec, le résumé et la conservation explicite. Les mesures Node de ce contrat couvrent aussi 100 % du lanceur Pages local. Le projet TypeScript strict de qualité et la réconciliation de portée passent. La qualification complète du garde-fou reste à faire lors de son intégration.
 
 Pages 52098914460 sert 67ce4e2e9. Le contrôle iPhone GitHub 52101405882 reste suivi. Le contrôle 52102731875 de b7246bb62 s’est arrêté sur sept comparaisons de jeu et le rapprochement de couverture. Le lot reste à diagnostiquer. Le garde-fou est préparé sur une branche séparée.
+
+Outillage local. La [preuve du contrôle de copies](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52125501330) atteint 100 % aux quatre mesures. Les 18 essais du garde local passent à 100 % après correction de la présentation des nouveaux fichiers. La PR 218 attend le contrôle de son lot.

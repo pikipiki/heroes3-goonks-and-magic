@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Outillage local. La [preuve du contrôle de copies](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52125501330) atteint 100 % aux quatre mesures. Les 18 essais du garde local passent à 100 % après correction de la présentation des nouveaux fichiers. La PR 218 attend le contrôle de son lot.
+
 Outillage local. Les copies de contrôle vérifient l’espace et libèrent leur dossier à la fin. Voir le [guide des contrôles](docs/typescript-migration/quality-gates.md#copie-temporaire-pour-un-contrôle-local).
 
 P06. Château, Scénario en ligne et Créatures passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837) sur `efb2d619`. Pages et Safari doivent confirmer le nouveau commit de publication.

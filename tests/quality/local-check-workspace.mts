@@ -34,8 +34,16 @@ export function assertLocalCheckSpace(directory: string): void {
   }
 }
 
-function git(cwd: string, args: readonly string[], input?: string): string {
-  return execFileSync('git', args, { cwd, encoding: 'utf8', input }).trim()
+function runGit(
+  directory: string,
+  args: readonly string[],
+  input?: string,
+): string {
+  return execFileSync('git', args, {
+    cwd: directory,
+    encoding: 'utf8',
+    input,
+  }).trim()
 }
 
 function prepareCheckout(
@@ -43,7 +51,7 @@ function prepareCheckout(
   commit: string,
   checkout: string,
 ): void {
-  git(repository, [
+  runGit(repository, [
     'worktree',
     'add',
     '--detach',
@@ -53,16 +61,16 @@ function prepareCheckout(
   ])
 
   if (process.env['GOONK_CHECK_INCLUDE_OUTPUTS'] === '1') {
-    git(checkout, ['sparse-checkout', 'disable'])
+    runGit(checkout, ['sparse-checkout', 'disable'])
   } else {
-    git(
+    runGit(
       checkout,
       ['sparse-checkout', 'set', '--no-cone', '--stdin'],
       SPARSE_CHECKOUT,
     )
   }
 
-  git(checkout, ['reset', '--hard', commit])
+  runGit(checkout, ['reset', '--hard', commit])
 }
 
 function removeCheckout(
@@ -74,7 +82,7 @@ function removeCheckout(
     return true
   }
 
-  const status = git(checkout, [
+  const status = runGit(checkout, [
     'status',
     '--porcelain=v2',
     '--branch',
@@ -85,7 +93,7 @@ function removeCheckout(
     return false
   }
 
-  git(repository, ['worktree', 'remove', checkout])
+  runGit(repository, ['worktree', 'remove', checkout])
 
   return true
 }
@@ -94,7 +102,8 @@ function processGroupExists(childPid: number): boolean {
   try {
     process.kill(-childPid, 0)
   } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ESRCH') {
+    const hasErrorCode = error instanceof Error && 'code' in error
+    if (hasErrorCode && error.code === 'ESRCH') {
       return false
     }
   }
@@ -167,7 +176,8 @@ export async function runLocalCheck(
   temporary = tmpdir(),
 ): Promise<number> {
   const [revision, separator, command, ...commandArgs] = args
-  if (!revision || separator !== '--' || !command) {
+  const missingCommand = !revision || !command
+  if (missingCommand || separator !== '--') {
     throw new Error(
       'Utilisation : node tests/quality/local-check-workspace.mts <révision> -- <commande> [arguments]',
     )
@@ -175,7 +185,7 @@ export async function runLocalCheck(
 
   assertLocalCheckSpace(temporary)
   assertLocalCheckSpace(repository)
-  const commit = git(repository, [
+  const commit = runGit(repository, [
     'rev-parse',
     '--verify',
     '--end-of-options',

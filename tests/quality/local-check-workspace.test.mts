@@ -31,7 +31,7 @@ let fixture = ''
 let repository = ''
 let scratchRoot = ''
 
-function git(args: readonly string[]): string {
+function runGit(args: readonly string[]): string {
   return execFileSync('git', args, { cwd: repository, encoding: 'utf8' }).trim()
 }
 
@@ -48,12 +48,12 @@ beforeEach(() => {
   mkdirSync(repository)
   mkdirSync(scratchRoot)
   vi.stubEnv('GOONK_CHECK_MIN_FREE_GIB', '1')
-  git(['init', '--quiet'])
-  git(['config', 'user.name', 'Local Check Fixture'])
-  git(['config', 'user.email', 'local-check@example.invalid'])
+  runGit(['init', '--quiet'])
+  runGit(['config', 'user.name', 'Local Check Fixture'])
+  runGit(['config', 'user.email', 'local-check@example.invalid'])
   writeFileSync(join(repository, FILE_NAME), 'original\n')
-  git(['add', FILE_NAME])
-  git(['commit', '--quiet', '-m', 'Create local check fixture'])
+  runGit(['add', FILE_NAME])
+  runGit(['commit', '--quiet', '-m', 'Create local check fixture'])
 })
 
 afterEach(() => {
@@ -78,7 +78,7 @@ it('removes its own checkout after a successful or failed check', async () => {
 
   expect(heldCopies()).toEqual([])
   expect(
-    git(['worktree', 'list', '--porcelain']).match(/^worktree /gmu),
+    runGit(['worktree', 'list', '--porcelain']).match(/^worktree /gmu),
   ).toHaveLength(1)
 })
 
@@ -92,6 +92,7 @@ it('keeps new files and leaves the original checkout untouched', async () => {
   ]
 
   await expect(runLocalCheck(args, repository, scratchRoot)).resolves.toBe(0)
+
   const [retained] = heldCopies()
 
   expect(existsSync(join(repository, 'new-file.txt'))).toBe(false)
@@ -114,15 +115,19 @@ it('keeps a new local commit even when the checkout is clean', async () => {
 
   await expect(runLocalCheck(args, repository, scratchRoot)).resolves.toBe(0)
   expect(heldCopies()).toHaveLength(1)
-  expect(git(['log', '-1', '--format=%s'])).toBe('Create local check fixture')
+  expect(runGit(['log', '-1', '--format=%s'])).toBe(
+    'Create local check fixture',
+  )
 })
 
 it('uses a sparse copy by default and includes large outputs on request', async () => {
   const output = 'outputs/sample.zip'
+
   mkdirSync(join(repository, 'outputs'))
   writeFileSync(join(repository, output), 'fixture')
-  git(['add', output])
-  git(['commit', '--quiet', '-m', 'Add an output'])
+  runGit(['add', output])
+  runGit(['commit', '--quiet', '-m', 'Add an output'])
+
   const args = [
     'HEAD',
     '--',
@@ -132,13 +137,16 @@ it('uses a sparse copy by default and includes large outputs on request', async 
   ]
 
   await expect(runLocalCheck(args, repository, scratchRoot)).resolves.toBe(0)
+
   vi.stubEnv('GOONK_CHECK_INCLUDE_OUTPUTS', '1')
+
   await expect(runLocalCheck(args, repository, scratchRoot)).resolves.toBe(1)
   expect(heldCopies()).toEqual([])
 })
 
 it('rejects invalid limits before creating a worktree', async () => {
   vi.stubEnv('GOONK_CHECK_MIN_FREE_GIB', 'invalid')
+
   const args = ['HEAD', '--', process.execPath]
 
   await expect(runLocalCheck(args, repository, scratchRoot)).rejects.toThrow(
@@ -175,19 +183,28 @@ it('preserves a checkout locked by a check', async () => {
 
 it('uses the default space floor and rejects an impossible floor', () => {
   vi.stubEnv('GOONK_CHECK_MIN_FREE_GIB', undefined)
+
   const { bavail, bsize } = statfsSync(scratchRoot)
   const defaultMinimumBytes = 6 * 1024 ** 3
-  const verifySpace = () => assertLocalCheckSpace(scratchRoot)
+
+  function verifySpace(): void {
+    assertLocalCheckSpace(scratchRoot)
+  }
+
   if (bavail * bsize >= defaultMinimumBytes) {
     expect(verifySpace).not.toThrow()
   } else {
     expect(verifySpace).toThrow('minimum 6 Gio')
   }
+
   vi.stubEnv('GOONK_CHECK_MIN_FREE_GIB', IMPOSSIBLE_FLOOR)
+
   expect(() => assertLocalCheckSpace(scratchRoot)).toThrow(
     'Espace libre insuffisant',
   )
+
   vi.stubEnv('GOONK_CHECK_MIN_FREE_GIB', '0')
+
   expect(() => assertLocalCheckSpace(scratchRoot)).toThrow(
     'doit être un nombre positif',
   )
@@ -207,14 +224,18 @@ it('preserves a checkout with active descendants', async () => {
   )
 
   await expect(running).resolves.toBe(0)
+
   const [retained] = heldCopies()
+
   expect(retained).toBeDefined()
+
   const childPid = Number(
     readFileSync(
       join(scratchRoot, retained ?? '', 'scratch', 'child-pid'),
       'utf8',
     ),
   )
+
   process.kill(childPid, 'SIGTERM')
 })
 
@@ -239,6 +260,7 @@ it.each<{ signal: NodeJS.Signals; status: number }>([
 
 it('cleans the temporary directory if Git cannot register the checkout', async () => {
   writeFileSync(join(repository, '.git', 'worktrees'), 'blocked by fixture')
+
   const args = ['HEAD', '--', 'git', 'status']
 
   await expect(runLocalCheck(args, repository, scratchRoot)).rejects.toThrow()
@@ -290,6 +312,7 @@ it.each([
   const savedArguments = process.argv
   const savedStatus = process.exitCode
   const workingDirectory = vi.spyOn(process, 'cwd')
+
   vi.stubEnv('TMPDIR', scratchRoot)
   vi.resetModules()
 
