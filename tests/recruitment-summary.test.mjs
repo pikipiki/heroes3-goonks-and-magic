@@ -13,12 +13,20 @@ test('Compact recruitment keeps only the total and groups gold without shortenin
  assert.match(recruitmentSummary({...base,recruitAmount:0},'en',{compact:true}),/Missing 20 gold/);
 });
 
-test('Icon total shares unit-price artwork, groups gold and tracks selected quantity',()=>{
- const state={recruitUnit:{count:4,cost:[0,0,0,0,0,2,3333333]},recruitAmount:3,recruitMaximum:4};
- const summary=describeRecruitAmountSummary(state,'en');
- const [gems,gold]=summary.prices;
- assert.match(gems.iconSource,/resource-gems\.png/);assert.match(gold.iconSource,/resource-gold\.png/);
- assert.equal(gems.quantityLabel,'6');assert.equal(gold.quantityLabel,'9 999 999');
- assert(!JSON.stringify(summary).includes('Can recruit'));assert(!JSON.stringify(summary).includes('k<'));
- assert.equal(describeRecruitAmountSummary({...state,recruitAmount:0},'fr').prices[0].quantityLabel,'0');
+test('Icon total shares unit-price artwork, groups gold and tracks selected quantity', () => {
+  const state = {
+    recruitUnit: { count: 4, cost: [0, 0, 0, 0, 0, 2, 3333333] },
+    recruitAmount: 3,
+    recruitMaximum: 4,
+  };
+  const summary = describeRecruitAmountSummary(state, 'en');
+  const [gems, gold] = summary.prices;
+
+  assert.match(gems.iconSource, /resource-gems\.png/);
+  assert.match(gold.iconSource, /resource-gold\.png/);
+  assert.equal(gems.quantityLabel, '6');
+  assert.equal(gold.quantityLabel, '9 999 999');
+  assert(!JSON.stringify(summary).includes('Can recruit'));
+  assert(!JSON.stringify(summary).includes('k<'));
+  assert.equal(describeRecruitAmountSummary({...state,recruitAmount:0},'fr').prices[0].quantityLabel,'0');
 });

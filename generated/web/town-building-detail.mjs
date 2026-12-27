@@ -1,3 +1,5 @@
+import { getLanguage } from './locale-state.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 import {
   displayName,
   findBuilding,
@@ -8,27 +10,34 @@ import {
 } from './town-building-model.mjs'
 import { escapeUI, uiText } from './ui/primitives.mjs'
 const costLabel = () => uiText('Construction cost', 'Coût de construction')
-export function projectMarkup(
-  { project, projectExpanded },
-  state,
-  building,
-  wide,
-) {
+export function buildingProject(view, state, building, wide) {
   const current =
-    project ||
+    view.project ??
     (prerequisites(state, building).length ? projectFor(state, building) : null)
   const goal = current && findBuilding(state, current.id)
-  if (!goal) return ''
-  const steps = current.steps.flatMap((step) => {
-    const item = findBuilding(state, step)
-    if (!item) return []
-    const shown = item.id === building.id ? 'aria-current="step"' : ''
-    return `<li ${shown} ${item.built ? 'data-built' : ''}><button type="button" data-building-project-step="${item.id}" ${shown}>${escapeUI(displayName(item))}</button></li>`
+  if (!goal) {
+    return null
+  }
+  const language = getLanguage()
+  const expanded = view.projectExpanded ?? wide
+  const label = readMessage('buildingProject.dependencies', language)
+  const goalLabel = readMessage('buildingProject.goal', language)
+  const goalName = displayName(goal)
+  const stepsLabel = readMessage('buildingProject.steps', language)
+  const steps = current.steps.flatMap((stepId) => {
+    const step = findBuilding(state, stepId)
+    if (!step) {
+      return []
+    }
+    const label = displayName(step)
+    const completed = Boolean(step.built)
+    return [{ id: step.id, label, completed }]
   })
-  return `<details ${(projectExpanded ?? wide) ? 'open' : ''} class="building-project" aria-label="${uiText('Construction dependencies', 'Dépendances de construction')}">
-      <summary><span class="building-project-head"><small>${uiText('Goal', 'Objectif')}</small><span>${escapeUI(displayName(goal))}</span></span></summary>
-      <ol data-ui-stepper aria-label="${uiText('Construction steps', 'Étapes de construction')}">${steps.join('')}</ol>
-    </details>`
+  const stepper = { label: stepsLabel, activeId: building.id, steps }
+  function onExpanded(nextExpanded) {
+    view.projectExpanded = nextExpanded
+  }
+  return { expanded, label, goalLabel, goalName, steps: stepper, onExpanded }
 }
 function improvementMarkup(artwork, state, { improvement }) {
   if (!improvement) return ''

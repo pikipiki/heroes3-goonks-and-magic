@@ -7,6 +7,7 @@ import { disposeMaterialRoot } from '../../src/main.tsx'
 
 afterEach(() => {
   const shell = screen.queryByRole('region', { name: /Heroes Goonk/u })
+
   if (shell) {
     disposeMaterialRoot(shell, false)
     shell.remove()

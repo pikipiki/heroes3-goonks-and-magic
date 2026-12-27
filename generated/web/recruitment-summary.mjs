@@ -98,7 +98,8 @@ export function describeRecruitAmountSummary(
   const cost = completeCost(state.recruitUnit)
   if (!cost) {
     const loadingLabel = recruitmentSummary(state, language, { compact: true })
-    return { loadingLabel, prices: [] }
+    const prices = []
+    return { loadingLabel, prices }
   }
   const amount = Math.max(0, state.recruitAmount || 0)
   const prices = payable(cost, state.resourceTypes, language).map((resource) =>

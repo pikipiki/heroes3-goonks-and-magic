@@ -34,14 +34,10 @@ import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPag
 import { renderScreen } from './ui/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
-import { TownBuildingDetail } from './components/town/TownBuildingDetail/TownBuildingDetail'
-import { TownBuildingList } from './components/town/TownBuildingList/TownBuildingList'
 
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
-import type { TownBuildingDetailProps } from './components/town/TownBuildingDetail/TownBuildingDetail.types'
-import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
@@ -294,19 +290,11 @@ export function showCreatureAdviceContent(
   renderScreen(host, <CreatureAdviceContent {...props} />)
 }
 
-export function showTownBuildingList(
-  host: Element,
-  props: TownBuildingListProps,
-): void {
-  renderScreen(host, <TownBuildingList {...props} />)
-}
-
-export function showTownBuildingDetail(
-  host: Element,
-  props: TownBuildingDetailProps,
-): void {
-  renderScreen(host, <TownBuildingDetail {...props} />)
-}
+export {
+  showTownBuildingContent,
+  showTownBuildingDetail,
+  showTownBuildingList,
+} from './pages/TownBuildingPresentation/mountTownBuildingPresentation'
 
 export {
   showPurchaseRecruitCalendar,

@@ -1,6 +1,6 @@
 import { getLanguage } from './locale-state.mjs'
 import { buildingDock } from './town-building-dock.mjs'
-import { projectMarkup, sideMarkup } from './town-building-detail.mjs'
+import { buildingProject, sideMarkup } from './town-building-detail.mjs'
 import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
 import { buildingListContent } from './town-building-list-content.mjs'
@@ -20,6 +20,7 @@ import {
   disposeMaterialRoot,
   readMessage,
   showBuildingCompletion,
+  showTownBuildingContent,
   showTownBuildingDetail,
   showTownBuildingDock,
   showTownBuildingList,
@@ -52,10 +53,18 @@ function mountCompletion(panel, creatureName) {
   side.append(host)
   showBuildingCompletion(host, { label, creatureName })
 }
-function buildingMarkup({ body, view, artwork }, state, building) {
-  const project = projectMarkup(view, state, building, isWide(body))
+function buildingMarkup(artwork, state, building) {
   const side = sideMarkup(artwork, state, building)
-  return `<div class="building-content">${project}<article class="building-detail"></article></div>${side}`
+  return `<div class="building-content"></div>${side}`
+}
+function mountProject(panel, { body, view }, state, building) {
+  const host = required(
+    panel.querySelector('.building-content'),
+    'building content',
+  )
+  const project = buildingProject(view, state, building, isWide(body))
+  showTownBuildingContent(host, project)
+  return host
 }
 function canGoBack(view, completed) {
   const { unlockRoute, project, selected } = view
@@ -69,16 +78,6 @@ function createDock(sheet, props) {
   sheet.append(dock)
   useActionDock(dock, { surface: 'plain' })
   return dock
-}
-function watchToggles(panel, view, signal) {
-  const goal = panel.querySelector('.building-project')
-  goal?.addEventListener(
-    'toggle',
-    () => {
-      view.projectExpanded = goal.open
-    },
-    { signal },
-  )
 }
 function pressHandler(press) {
   return ({ target }) => {
@@ -139,13 +138,8 @@ function mountBuildingDetail(panel, { artwork, view }, state, building) {
   showTownBuildingDetail(host, detail)
   return host
 }
-export function createBuildingPanel(parts, press) {
-  const { body, view, artwork, getState } = parts
-  let dock
-  let events
-  let contentHost = null
-  const handleClick = pressHandler(press)
-  function changeCategory({ target, currentTarget }) {
+function categoryHandler({ body, getState, view }, render) {
+  return function changeCategory({ target, currentTarget }) {
     if (!(target instanceof HTMLSelectElement)) return
     view.filter = target.value
     view.lockedOpen = false
@@ -161,6 +155,15 @@ export function createBuildingPanel(parts, press) {
       )
     })
   }
+}
+export function createBuildingPanel(parts, press) {
+  const { body, view, artwork } = parts
+  let dock
+  let events
+  let contentHost = null
+  let projectHost = null
+  const handleClick = pressHandler(press)
+  const changeCategory = categoryHandler(parts, render)
   function removeDock() {
     disposeMaterialRoot(dock ?? null, false)
     dock?.remove()
@@ -170,6 +173,8 @@ export function createBuildingPanel(parts, press) {
     events?.abort()
     disposeMaterialRoot(contentHost, false)
     contentHost = null
+    disposeMaterialRoot(projectHost, false)
+    projectHost = null
   }
   function render(state) {
     const cards = buildingCards(visibleBuildings(state.buildings))
@@ -182,9 +187,12 @@ export function createBuildingPanel(parts, press) {
     const { signal } = events
     const creatureName = completedCreature(view, building)
     const markup = building
-      ? buildingMarkup(parts, state, building)
+      ? buildingMarkup(artwork, state, building)
       : buildingListMarkup(view, cards)
     renderMarkup(panel, markup, { stable: !building })
+    if (building) {
+      projectHost = mountProject(panel, parts, state, building)
+    }
     mountCompletion(panel, creatureName)
     removeDock()
     const sheet = sheetOf(body)
@@ -198,7 +206,6 @@ export function createBuildingPanel(parts, press) {
     if (building && sheet)
       dock = createDock(sheet, buildingDock(artwork, view, state, building))
     panel.addEventListener('change', changeCategory, { signal })
-    watchToggles(panel, view, signal)
     panel.addEventListener('click', handleClick, { signal })
     dock?.addEventListener('click', handleClick)
   }

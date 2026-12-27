@@ -1,3 +1,4 @@
+import type { TownBuildingProjectProps } from '../../components/town/TownBuildingProject/TownBuildingProject.types.js'
 import type { RecruitAmountSummaryProps } from '../../components/creature/RecruitAmountSummary/RecruitAmountSummary.types.js'
 import type { BattleInspectionView } from '../battle-inspection.types.mjs'
 import type { RecruitNarrativeProps } from '../../components/creature/RecruitNarrative/RecruitNarrative.types.js'
@@ -116,4 +117,9 @@ export declare function showBattleInspectionSheet(
   host: Element,
   view: BattleInspectionView,
   paintCanvas: (canvas: HTMLCanvasElement) => void,
+): void
+
+export declare function showTownBuildingContent(
+  host: Element,
+  project: TownBuildingProjectProps | null,
 ): void

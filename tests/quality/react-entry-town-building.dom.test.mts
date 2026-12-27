@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
+  showTownBuildingContent,
   showTownBuildingDetail,
   showTownBuildingDock,
   showTownBuildingList,
@@ -56,4 +57,32 @@ it('mounts the construction and back buttons through the shared entry point', ()
 
   expect(screen.getByRole('button', { name: 'Build' })).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Back to buildings' })).toBeTruthy()
+})
+
+it('mounts construction details with and without a project', () => {
+  showTownBuildingContent(buildings, null)
+
+  expect(screen.getByRole('article')).toBeTruthy()
+  expect(screen.queryByRole('tablist')).toBeNull()
+
+  showTownBuildingContent(buildings, {
+    label: 'Construction dependencies',
+    goalLabel: 'Goal',
+    goalName: 'Fort',
+    expanded: true,
+    steps: {
+      label: 'Construction steps',
+      activeId: 1,
+      steps: [{ id: 1, label: 'Town Hall', completed: true }],
+    },
+    onExpanded: vi.fn(),
+  })
+
+  expect(
+    screen.getByRole('tablist', { name: 'Construction steps' }),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('tab', { name: 'Town Hall', selected: true }),
+  ).toBeTruthy()
+  expect(screen.getByRole('article')).toBeTruthy()
 })

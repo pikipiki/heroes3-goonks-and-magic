@@ -124,6 +124,7 @@ describe('describeRecruitAmountSummary', () => {
     }, 'en', [{path: 'sprites/aether.png', url: 'blob:aether'}]);
 
     const [wood, , gold, mithril, aether] = withIcons.prices;
+
     expect(wood.resourceKey).toBe('wood');
     expect(wood.iconSource).toContain('resource-wood.png');
     expect(mithril.resourceKey).toBe('mithril');

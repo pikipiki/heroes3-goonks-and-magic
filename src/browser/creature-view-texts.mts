@@ -1,4 +1,3 @@
-import type { ShownUnit, ViewUnit } from './creature-view-state.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { creaturePurchasePrices } from './resource-prices.mjs'
 import { escapeUI } from './ui/material-components.mjs'
@@ -9,6 +8,7 @@ import type {
   AbilityLine,
   RecruitNarrativeProps,
 } from '../components/creature/RecruitNarrative/RecruitNarrative.types.js'
+import type { ShownUnit, ViewUnit } from './creature-view-state.mjs'
 
 export const speak = (french: string, english: string) =>
   getLanguage() === 'fr' ? french : english
@@ -109,7 +109,7 @@ export function recruitNarrative(unit: ShownUnit): RecruitNarrativeProps {
   const emptyAbilityLabel = readMessage('recruitment.noAbilities', language)
   const abilities = unit?.abilities?.map(recruitAbilityLine) ?? []
 
-  return {
+  const narrative = {
     ...(movementLabel === undefined ? {} : { movementLabel }),
     ...(rangedLabel === undefined ? {} : { rangedLabel }),
     ...(description === undefined ? {} : { description }),
@@ -117,6 +117,8 @@ export function recruitNarrative(unit: ShownUnit): RecruitNarrativeProps {
     emptyAbilityLabel,
     abilities,
   }
+
+  return narrative
 }
 
 export function creaturePrices(

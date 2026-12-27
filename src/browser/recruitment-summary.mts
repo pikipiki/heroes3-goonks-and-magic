@@ -166,8 +166,9 @@ export function describeRecruitAmountSummary(
   const cost = completeCost(state.recruitUnit)
   if (!cost) {
     const loadingLabel = recruitmentSummary(state, language, { compact: true })
+    const prices: RecruitAmountPrice[] = []
 
-    return { loadingLabel, prices: [] }
+    return { loadingLabel, prices }
   }
 
   const amount = Math.max(0, state.recruitAmount || 0)

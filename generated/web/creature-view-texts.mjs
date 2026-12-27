@@ -78,7 +78,7 @@ export function recruitNarrative(unit) {
   const abilityHeading = readMessage('recruitment.abilities', language)
   const emptyAbilityLabel = readMessage('recruitment.noAbilities', language)
   const abilities = unit?.abilities?.map(recruitAbilityLine) ?? []
-  return {
+  const narrative = {
     ...(movementLabel === undefined ? {} : { movementLabel }),
     ...(rangedLabel === undefined ? {} : { rangedLabel }),
     ...(description === undefined ? {} : { description }),
@@ -86,6 +86,7 @@ export function recruitNarrative(unit) {
     emptyAbilityLabel,
     abilities,
   }
+  return narrative
 }
 export function creaturePrices(
   { cost = [] },

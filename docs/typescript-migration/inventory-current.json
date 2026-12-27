@@ -6106,6 +6106,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/RecruitNarrative/RecruitNarrative.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -8196,6 +8212,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/TownBuildingProject/TownBuildingProject.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProject/TownBuildingProject.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProject/TownBuildingProject.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingProject/TownBuildingProject.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -9192,6 +9240,12 @@
   "src/pages/ThievesGuildPage/ThievesGuildPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/TownBuildingPresentation/mountTownBuildingPresentation.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-town-building.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },

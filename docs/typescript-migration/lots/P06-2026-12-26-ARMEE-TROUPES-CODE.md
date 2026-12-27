@@ -712,12 +712,14 @@ Le lot 187 à 191 et 198 est sauvegardé sur 484a6122e. Les dépendances et arch
 
 Le registre DeepSeek confirme 349 envois et 4,572335364 $ dépensés, sans réservation en attente. L'effort est high et les plafonds communs restent 1 000 envois et 10 $, historique compris. Un envoi pour le total de recrutement a coûté 0,009958668 $. La file des anciens tests reste à 13 conversions vérifiées et 40 tests identiques. Les trois essais n'ont pas atteint 15 fichiers sur 20.
 
-## Total de recrutement mobile préparé
+## Tir perforant et reprise indépendante
 
-La branche prepare/p06-recruit-amount-20261227 monte RecruitAmountSummary. Les prix, l'attente, le coût gratuit, le refus et aria-live conservent leur rendu. L'inventaire ESLint mesure 13 écritures dans 10 fichiers pour cette chaîne.
+Le [contrôle 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030) passe 103 tâches, dont Storybook corrigé et les 4 680 captures. Le scénario classique français échoue sur WebKit dans verifyPiercingShot, qui mesure 67 points de dégâts au lieu de 64. Le contrôle final signale aussi les deux scénarios de ce groupe sans résultat certifié. Aucun changement de seuil. Le lot 166, 168 et 183 à 186 reste sur 781573062. La cause exacte des dégâts reste à reproduire.
 
-Quatre seuils à 100 %, huit tests Vitest, six tests Node, deux projets stricts et 3 523 vérifications de parité du modèle passent. Les 64 captures Chromium et WebKit en français et anglais sont identiques. Le jeu empaqueté a rejoué l'embuscade et les bannières avec le moteur 904f99ba. Les quatre contrôles des preuves natives passent. Les anciennes empreintes sont conservées. Les preuves locales sont dans /private/tmp/goonk-p06-recruit-amount-visual et /private/tmp/goonk-p06-recruit-amount-native-proof.
+Le lot 187 à 191 et 198 est repris sur le SHA Pages cdf722202 dans qualify/p06-creature-accordions-independent-20261227, à partir de 484a6122e. Son inventaire, ses six mesures à 100 % et ses 45 tests ciblés passent. Les preuves natives sont rejouées sur le paquet compilé de cette reprise. Les suites exactes doivent passer avant le contrôle complet. La [PR 204](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/204) sauvegarde aussi le total de recrutement mobile après les 64 captures identiques et les deux scénarios natifs.
 
-DeepSeek a fourni le composant au premier envoi pour 0,009958668 $. Attendre la publication des groupes déjà assemblés avant de qualifier ce candidat avec le reste du lot critique.
+## Étapes des projets de construction préparées
 
-Le relevé des composants a été régénéré après la migration. Les 58 modules et 185 variantes restent répertoriés.
+La branche prepare/p06-town-project-steps-20261227 monte les étapes et la surface du panneau avec MUI. Les boutons conservent les attributs natifs. L'essai Chromium et WebKit valide les 26 étapes, les dix factions, le défilement, la sélection et les commandes. Les 32 captures en français et anglais sont identiques après restauration de la surface Paper du panneau. Quatre sources de présentation atteignent 100 % avec 17 tests ciblés. Les six tests Node du total mobile, les types, les modules générés, l'inventaire et les références de lint passent.
+
+La première réponse DeepSeek pour les étapes a importé jest-dom par un chemin indisponible et a cherché des rôles navigation et button. Le second envoi passe. Le modèle de demande rappelle que le démarrage des tests React installe déjà jest-dom et que MUI expose Stepper et StepButton en tablist et tab. L'inventaire de cette branche inclut aussi le composant de la PR 204.

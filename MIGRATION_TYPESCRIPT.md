@@ -6,7 +6,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Le total de recrutement mobile est préparé. Sa chaîne mesure 13 écritures HTML restantes dans 10 fichiers. L’audit des composants est à jour.
+P06. Les étapes de construction et leur panneau sont préparés. Leurs comparaisons et les essais de navigation passent sur Chromium et WebKit.
+
+P06. Téléchargements à Recrutement est bloqué sur le tir perforant du jeu classique. Rang, Amélioration et Accordéons est repris séparément sur Château publié.
 
 P06. Téléchargements à Recrutement poursuit sa [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52086431030). Château reste la version publique vérifiée sur iPhone.
 
