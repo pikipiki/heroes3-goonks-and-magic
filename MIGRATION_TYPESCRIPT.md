@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les libellés, les restrictions et le statut des actions de troupe passent en React avec les commandes du moteur préservées. Les 13 essais et les 72 comparaisons ciblées passent.
+
 P06. Les textes du sélecteur de cartes hébergées passent en React. Les 14 essais, les quatre modules à 100 % et les seize captures à zéro pixel préparent le lot qui suit le choix de château.
 
 P06. Les textes des cartes de château et des choix sont montés en React. Les 22 tests ciblés, les reçus de commande et les 48 comparaisons locales passent.

@@ -493,7 +493,7 @@
   "src/browser/town-recruitment.mts goonk/namedFunctions": 1,
   "src/browser/town-scene-actions.mts func-style": 2,
   "src/browser/town-scene-actions.mts no-restricted-syntax": 1,
-  "src/browser/troop-actions.mts func-style": 4,
+  "src/browser/troop-actions.mts func-style": 2,
   "src/browser/troop-actions.mts goonk/namedFunctions": 6,
   "src/browser/troop-actions.mts id-length": 1,
   "src/browser/troop-equipment-page.mts id-denylist": 25,

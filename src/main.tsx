@@ -316,3 +316,5 @@ export {
   showHostedMapNotice,
   showHostedMapRow,
 } from './pages/HostedMapPresentation/mountHostedMap'
+
+export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'

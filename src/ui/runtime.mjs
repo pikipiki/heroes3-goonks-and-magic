@@ -105,6 +105,7 @@ function NativeButton({component:Component,props:{disabled,...attributes},childr
  return tooltip?h(Tooltip,{title:tooltip,describeChild:true},button):button;
 }
 // Shared navigation primitives retain native game click commands.
+
 function NativeTabs({props,items}){
  const landscape=useMediaQuery('(orientation: landscape)'),vertical=props['data-ui-tabs-vertical']!==undefined||(props['data-ui-tabs-landscape']!==undefined&&landscape);
  const selected=Math.max(0,items.findIndex(item=>item.getAttribute('aria-pressed')==='true'));
@@ -193,7 +194,7 @@ export function renderMarkup(root,markup,options){if(root.tagName==='TEMPLATE'){
  const template=document.createElement('template');template.innerHTML=markup;renderMaterialNodes(root,template.content.childNodes,options);}
 export function renderMaterialSelect(host,{select,label,options,value,disabled,direction,onChange}){render(host,h(Select,{menuDirection:direction,value,disabled,displayEmpty:true,fullWidth:true,className:'material-select-trigger',inputProps:{'aria-label':label},onChange:event=>onChange(event.target.value)},uniqueKeys(options.map(option=>h(MenuItem,{key:option.value,value:option.value,disabled:option.disabled},option.icon?h(Box,{component:'span',className:'ui-select-option',sx:{display:'flex',alignItems:'center',gap:1,minWidth:0}},h(Box,{component:'img',src:option.icon,alt:'',width:20,height:20,sx:{objectFit:'contain',flexShrink:0}}),h('span',null,optionLabel(option))):optionLabel(option))))));}
 export function disposeMaterialRoot(host,restoreDom=true){const root=roots.get(host);if(root){for(const child of [...roots.keys()])if(child!==host&&host.contains(child))disposeMaterialRoot(child);if(restoreDom)restore(host);root.unmount();roots.delete(host);snapshots.delete(host);}}
-export {heroesTheme,detachMaterialPanel,isMaterialNodeAlive};
+export {heroesTheme,detachMaterialPanel,isMaterialNodeAlive,NativeButton,render as renderNativeSnapshot};
 
 export function createMaterialMenu(host,{anchor,container,role,label,className,onClose,placement}){
  let list=null,open=false;const ref=node=>{if(node)list=node;};
