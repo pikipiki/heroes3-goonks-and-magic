@@ -823,3 +823,5 @@ La couverture locale initiale a révélé des suites manquantes dans la sélecti
 Les 16 essais des contrats de qualification et de comparaison passent. La sélection visuelle limite les captures aux écrans déclarés, en portrait et paysage dans les deux langues. Les seuils de comparaison et de couverture sont ceux des contrôles complets.
 
 Le précontrôle 52116270540 est actif sur 3148465ee. La mesure locale de 129 tests a isolé les branches de l’équipement du héros et les actions des parties hébergées. La liste de couverture inclut leurs tests existants. Rejouer la couverture seule avant de relancer les six tâches.
+
+Le premier cycle de vie ne trouvait pas web/ui/mui-runtime.mjs sur une copie GitHub propre. Le précontrôle construit ce module avant la suite. Relancer cette tâche seule pendant que les autres terminent.

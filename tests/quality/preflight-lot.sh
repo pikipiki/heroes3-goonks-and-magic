@@ -96,7 +96,10 @@ case "$check" in
     done
     pnpm --dir tests/quality run test:storybook "${stories[@]}"
     ;;
-  lifecycle) pnpm --dir tests/quality run test:lifecycle ;;
+  lifecycle)
+    pnpm run build:ui
+    pnpm --dir tests/quality run test:lifecycle
+    ;;
   coverage) run_coverage ;;
   visual) run_visual ;;
   engine) run_engine ;;
