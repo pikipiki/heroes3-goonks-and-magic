@@ -982,3 +982,5 @@ Après la dernière publication P06, comparer A, B et C sur les mêmes dix modul
 ## Préparation de la destination de démarrage hébergé P07
 
 Le module DeepSeek calcule la destination `game.html` à partir de l’URL d’entrée, sans modifier cette dernière. Il conserve le répertoire de publication, la requête et le fragment. Les 2 tests ciblés passent et le module émis atteint 100 % aux quatre mesures. Le lanceur conserve son chemin actuel tant que le lot P07 ne reprend pas la PR 118. Rejouer alors le contrat de chargement hébergé et les deux navigateurs.
+
+P07. Le compteur de relance hébergée est préparé en TypeScript strict. Les trois tests ciblés passent et le code émis est couvert à 100 % aux quatre mesures. Le lanceur pourra reprendre ce module avec le lot P07. La première correction a ramené les exports aux deux opérations utilisées, avec la même valeur de session, la même limite et la même conversion des anciens compteurs. Prêt pour les parcours réels après intégration du lanceur.

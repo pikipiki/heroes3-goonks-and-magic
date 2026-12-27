@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. Le compteur de relance hébergée est préparé en TypeScript strict. Les trois tests ciblés passent et le code émis est couvert à 100 % aux quatre mesures. Le lanceur pourra reprendre ce module avec le lot P07.
+
 P07. La destination du démarrage hébergé est préparée sur une branche séparée. Le module DeepSeek passe les deux tests d’URL et les quatre mesures à 100 %. Son intégration dans le lanceur attend le lot P07.
 
 P06. Les fragments et le rapprochement de Présentations sont verts. La dernière comparaison Chargement se poursuit après la récupération lente des dépendances de navigateur. Le précontrôle complet du prochain lot est sauvegardé à `ec3479a62`. Les quatre fragments tournent dans son propre essai GitHub.

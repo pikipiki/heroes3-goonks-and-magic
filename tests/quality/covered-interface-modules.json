@@ -12,6 +12,7 @@
   "generated/web/hosted-castle-cards.mjs",
   "generated/web/hosted-game-location.mjs",
   "generated/web/hosted-saved-actions.mjs",
+  "generated/web/hosting-retry-state.mjs",
   "generated/web/mobile-shell.mjs",
   "generated/web/native-area.mjs",
   "generated/web/resource-prices.mjs",
