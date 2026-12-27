@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le troisième contrôle Bâtiments a produit ses références Pages et Storybook. Trois tâches empêchent sa publication. Présentations et Échange est préparé sur la version réellement en ligne et doit actualiser les preuves natives affectées.
+
 P06. Bâtiments est en qualification sur 52046736931 après réussite des suites locales. Le job de référence Pages partagée est vert. La file TypeScript des anciens tests a sa preuve et sa propre branche.
 
 P06. Les PR 179 et 180 sont sauvegardées. Les deux groupes prêts en aval de Bâtiments conservent sa correction de couverture. Le contrôle 52042122940 continue. La vague DeepSeek 52042788366 passe ses quatre modules au premier essai.
