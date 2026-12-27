@@ -860,3 +860,5 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 P06. Les PR 173, 178, 204 à 209 et 218 sont aussi préparées directement sur Rang et Accordéons publié. Cette composition permet de poursuivre si le contrôle du parcours classique bloque l’ossature mobile et Combat. Elle doit passer ses contrôles exacts avant fusion. La préparation reprend les neuf changements, le garde du disque et sa preuve native exacte. Le raccord des offres de recrutement conserve l’ossature publiée. Le groupe mobile garde son propre candidat et ses preuves.
 
 La composition sur Rang passe 743 essais ciblés et couvre 36 modules à 100 % aux quatre mesures. Le parcours classique anglais a reproduit la même erreur de déplacement sur le paquet mobile local. Celui-ci attend son contrôle GitHub ciblé.
+
+P06. Les 106 tâches du lot mobile corrigé passent après la relance du parcours classique. La préparation indépendante des présentations rétablit les deux empreintes déjà vérifiées des composants du commandant. Le contrat source127 passe seul. La préparation principale `10cdfd89a` avait conservé ces empreintes. La fusion reste subordonnée à Safari Rang.
