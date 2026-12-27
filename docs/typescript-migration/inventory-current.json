@@ -5924,6 +5924,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7102,6 +7118,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/OnlineScenarioRow/OnlineScenarioRow.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineScenarioRow/OnlineScenarioRow.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineScenarioRow/OnlineScenarioRow.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineScenarioRow/OnlineScenarioRow.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -7556,6 +7588,22 @@
   "src/components/storage/StorageIdentity/StorageIdentity.tsx": {
     "control": "vitest",
     "evidence": "src/pages/StoragePage/StoragePage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8425,6 +8473,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/ConstructionPresentation/mountBuildingCompletion.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-building-completed.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/CreatureDetail/mountCreatureDetailTabs.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-creature-detail-tabs.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/ExchangePresentation/mountExchangeSummary.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-exchange-summary.dom.test.mts",
@@ -8590,6 +8650,12 @@
   "src/pages/OnlineLoginPage/OnlineLoginPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/OnlineScenarios/mountOnlineScenarios.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-online-scenario.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11559,6 +11625,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/react-entry-building-completed.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-creature-detail-tabs.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/react-entry-equipment-loading.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
@@ -11575,6 +11651,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-hosted-delete.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-online-scenario.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

@@ -42,7 +42,6 @@ import { TownBuildingList } from './components/town/TownBuildingList/TownBuildin
 import type { AdventureLoadingMessageProps } from './components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types'
 import type { TroopEquipmentCurrentProps } from './components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types'
 import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView/CommanderTreeView.types'
-import type { TownBuildingDockProps } from './components/town/TownBuildingDock/TownBuildingDock.types'
 import type { TownBuildingDetailProps } from './components/town/TownBuildingDetail/TownBuildingDetail.types'
 import type { TownBuildingListProps } from './components/town/TownBuildingList/TownBuildingList.types'
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
@@ -313,13 +312,6 @@ export function showTownBuildingDetail(
   renderScreen(host, <TownBuildingDetail {...props} />)
 }
 
-export function showTownBuildingDock(
-  host: Element,
-  props: TownBuildingDockProps,
-): void {
-  renderScreen(host, <TownBuildingDock {...props} />)
-}
-
 export {
   showRecruitEconomy,
   showRecruitVariants,
@@ -338,3 +330,10 @@ export {
 
 export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
+
+export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
+export { showCreatureDetailTabs } from './pages/CreatureDetail/mountCreatureDetailTabs'
+export {
+  showBuildingCompletion,
+  showTownBuildingDock,
+} from './pages/ConstructionPresentation/mountBuildingCompletion'
