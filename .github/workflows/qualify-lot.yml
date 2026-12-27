@@ -9,6 +9,22 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  preflight:
+    name: Require successful preflight on this commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          set -o pipefail
+          count="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/preflight-lot.yml/runs" \
+            -f head_sha="$GITHUB_SHA" -f event=push -f status=success \
+            --jq '[.workflow_runs[] | select(.head_branch | startswith("preflight/"))] | length')"
+          if ! [[ "$count" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::This exact commit needs a successful preflight run."
+            exit 1
+          fi
   coverage-plan:
     name: Select revisions for coverage
     needs: suites
@@ -355,6 +371,7 @@ jobs:
           path: ${{ runner.temp }}/final-partition-coverage
           if-no-files-found: error
   suites:
+    needs: preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -396,20 +413,7 @@ jobs:
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - name: Check strict types and the served modules
-        run: pnpm --dir tests/quality run check:types
-      - run: pnpm test
-      - name: Run the publication ratchets against the published branch
-        run: |
-          set -euo pipefail
-          git fetch --no-tags --depth=1 origin refs/heads/main
-          QUALITY_BASE="$(git rev-parse FETCH_HEAD)"
-          export QUALITY_BASE
-          git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
-          node scripts/check-comments.mjs check --base "$QUALITY_BASE"
-          pnpm --dir tests/quality run lint
-          pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
-          pnpm --dir tests/quality run check:dom
+      - run: bash tests/quality/qualification-suites.sh
   browser-plan:
     name: Decide whether browser evidence can be reused
     needs: suites

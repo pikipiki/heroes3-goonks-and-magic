@@ -247,7 +247,7 @@ it('plays each journey of the publication during the qualification', () => {
 
   expect(qualification).toContain('quality-journeys.sh --select')
 
-  for (const command of ['check:types', 'test:storybook', 'test:lifecycle'])
+  for (const command of ['test:storybook', 'test:lifecycle'])
     expect(qualification).toContain(`tests/quality run ${command}\n`)
 
   expect(qualification).toContain('compare-storybook-reference.sh\n')

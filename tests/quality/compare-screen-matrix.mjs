@@ -10,7 +10,7 @@ import { runScreenCapture } from '../../work/browser-tests/screen-capture-proces
 import { isDeclaredVisualChange } from './visual-changes.mjs'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'
-import { captureUnits } from './visual/matrix-plan.mjs'
+import { captureUnits, preflightFormats } from './visual/matrix-plan.mjs'
 import { reportMatrixComparison } from './visual/matrix-report.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -96,10 +96,14 @@ if (suite === 'gameplay')
     widths: matrixViewports.desktop.map(({ width }) => width),
     screens: ['hosted-home'],
   }
+const captureFormats = preflightFormats(
+  formats,
+  process.env.GOONK_PREFLIGHT_SCREENS,
+)
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 
-const units = captureUnits(formats, process.env.GOONK_VISUAL_SHARD)
+const units = captureUnits(captureFormats, process.env.GOONK_VISUAL_SHARD)
 const unitLabel = ({ format, width, language }) =>
   `${format}-${width}-${language}`
 const unitLabels = new Set(units.map(unitLabel))
@@ -157,7 +161,7 @@ async function captureScreens(source, destination, captureSource, only) {
 
 function expectedImages() {
   return engines.flatMap((engine) =>
-    Object.entries(formats).flatMap(([format, { screens, widths }]) =>
+    Object.entries(captureFormats).flatMap(([format, { screens, widths }]) =>
       screens.flatMap((screen) =>
         languages.flatMap((language) =>
           widths

@@ -813,3 +813,11 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 ## Rang et Accordéons sur le parent de publication Créatures
 
 Le lot des PR 187 à 191 et 198 reprend le delta exact de 9a31b0307 sur 2fd50da3878f85361013eeb05979ef1a91d42b54, poussé sur main après les 105 tâches et 930 modules à 100 % de Créatures. Le lot Rang et Accordéons avait passé 124 tests ciblés, six modules à 100 % et 32 captures identiques. Rejouer les suites GitHub avant de lancer sa qualification unique, après confirmation du déploiement Pages de ce parent. Les PR 166, 168 et 183 à 186 sont closes après la preuve Safari iPhone 52110802986.
+
+## Précontrôle GitHub de Rang et Accordéons
+
+Le précontrôle sélectionne les suites, les stories, le cycle de vie, la couverture ciblée, quatre écrans comparés au dernier Pages réussi et un parcours moteur. Les six tâches sélectionnées tournent en parallèle avec une limite de sept minutes par tâche. Le contrôle complet exige le succès du précontrôle pour son SHA exact. Une branche preflight-retry/<tâche>/<lot> ne rejoue que la tâche nommée et ne suffit pas à autoriser la qualification complète.
+
+La couverture locale initiale a révélé des suites manquantes dans la sélection des tests. La liste a été complétée avec les tests du rang, du portrait, de l’équipement et des parties sauvegardées. Mesurer la durée du premier essai distant et corriger une tâche dès son échec. Pages Créatures reste suivi dans /private/tmp/goonk-p06-creature-after-downloads/pages. La pause P09 conserve les 14 conversions et les 50 résultats. Reprendre par 20 fichiers après P06, en ajoutant seulement les types stricts, sans any ni cast. Reporter les défauts de style préexistants au nouveau nom à total constant. Les corrections automatiques attendent leurs propres lots.
+
+Les 16 essais des contrats de qualification et de comparaison passent. La sélection visuelle limite les captures aux écrans déclarés, en portrait et paysage dans les deux langues. Les seuils de comparaison et de couverture sont ceux des contrôles complets.

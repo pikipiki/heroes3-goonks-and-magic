@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rang et Accordéons prépare le premier précontrôle GitHub court. Le contrôle complet exige son succès sur le même commit. Les 16 essais des contrats passent. Les anciens tests sont en pause jusqu’à la fin de P06.
+
 P06. Sélecteur et Fiche de créature est poussé sur main à 2fd50da38 avec 930 modules à 100 %. Rang et Accordéons reprend le delta vérifié sur ce parent. Ses suites exactes précèdent le prochain contrôle complet.
 
 P06. Sélecteur et Fiche de créature passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52110901641) sur `26b1704a`. Pages et Safari doivent confirmer le nouveau commit de publication.

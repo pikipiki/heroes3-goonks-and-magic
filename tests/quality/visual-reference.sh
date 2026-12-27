@@ -118,6 +118,17 @@ retry_bounded bash -euo pipefail -c '
   fi
 ' build-reference "$reference_dir"
 
+if [ "${1:-}" = --prepare-web-only ]; then
+  {
+    printf 'VISUAL_REFERENCE_RUN=%s\n' "$reference_run"
+    printf 'VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
+    printf 'GOONK_VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
+    printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
+    printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
+  } > "${GOONK_VISUAL_ENV_FILE:?Set GOONK_VISUAL_ENV_FILE}"
+  exit
+fi
+
 retry_bounded bash -euo pipefail -c '
   cd "$1"
   export STORYBOOK_DISABLE_TELEMETRY=1

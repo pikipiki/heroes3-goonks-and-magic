@@ -1,0 +1,77 @@
+name: Preflight migration lot
+on:
+  push:
+    branches: ['preflight/**', 'preflight-retry/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  risk:
+    name: Preflight ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [suites, storybook, lifecycle, coverage, visual, engine]
+    steps:
+      - id: select
+        env:
+          CHECK: ${{ matrix.check }}
+        run: |
+          selected=true
+          if [[ "$GITHUB_REF_NAME" == preflight-retry/* && "$GITHUB_REF_NAME" != "preflight-retry/$CHECK/"* ]]; then
+            selected=false
+          fi
+          echo "selected=$selected" >> "$GITHUB_OUTPUT"
+      - id: checkout_first
+        if: steps.select.outputs.selected == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+            /outputs/goonk-art/portraits-hd-*-v1.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_first.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+            /outputs/goonk-art/portraits-hd-*-v1.png
+          sparse-checkout-cone-mode: false
+      - id: plan
+        if: steps.select.outputs.selected == 'true'
+        env:
+          CHECK: ${{ matrix.check }}
+        run: bash tests/quality/preflight-lot.sh plan "$CHECK"
+      - if: steps.plan.outputs.enabled == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - if: steps.plan.outputs.enabled == 'true'
+        run: |
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - if: steps.plan.outputs.enabled == 'true' && contains(fromJSON('["storybook","lifecycle","visual","engine"]'), matrix.check)
+        run: pnpm --dir tests/quality exec playwright install --with-deps chromium webkit
+      - if: steps.plan.outputs.enabled == 'true'
+        env:
+          CHECK: ${{ matrix.check }}
+          GH_TOKEN: ${{ github.token }}
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: bash tests/quality/preflight-lot.sh run "$CHECK"

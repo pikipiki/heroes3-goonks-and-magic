@@ -39,6 +39,7 @@ import {
   isMatrixSuite,
   languages,
   matrixSuites,
+  preflightFormats,
   screenGroups,
   screenInventory,
   suiteFormats,
@@ -74,6 +75,21 @@ it('plans the declared matrix and adds the special desktop slot only to the base
   expect(new Set(files).size).toBe(20)
   expect(files).toContain(imageFile('webkit', 'hosted-home', 'en', 1200))
   expect(expectedImages('extras')).toHaveLength(16)
+})
+
+it('samples the affected preflight screens without changing the full comparison', () => {
+  const full = suiteFormats('gameplay')
+
+  expect(preflightFormats(full)).toBe(full)
+  expect(preflightFormats(full, 'setup,alpha,setup')).toEqual({
+    phone: { screens: ['setup', 'alpha'], widths: [320, 716] },
+  })
+  expect(() => preflightFormats(full, 'hosted-home')).toThrow(
+    'Invalid preflight selection',
+  )
+  expect(() => preflightFormats(full, '')).toThrow(
+    'Invalid preflight selection',
+  )
 })
 
 it('separates special labels and suppresses duplicate setup capture by default', () => {

@@ -91,6 +91,18 @@ export function suiteFormats(suite) {
   return formats
 }
 
+export function preflightFormats(formats, selection) {
+  if (selection === undefined) return formats
+
+  const screens = [...new Set(selection.split(','))]
+  const available = new Set(formats.phone.screens)
+  if (screens.some((screen) => !available.has(screen))) {
+    throw new Error(`Invalid preflight selection: ${selection}`)
+  }
+
+  return { phone: { screens, widths: [320, 716] } }
+}
+
 export function screenGroups(screens, { withDiscardedSetup = false } = {}) {
   const recoveryScreens = screens.filter((screen) =>
     screen.startsWith('hosted-recovery-'),

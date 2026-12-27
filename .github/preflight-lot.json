@@ -1,0 +1,80 @@
+{
+  "storybook": [
+    "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.stories.tsx",
+    "src/components/creature/CreatureRankDetails/CreatureRankDetails.stories.tsx",
+    "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.stories.tsx",
+    "src/components/creature/CreatureUpgrades/CreatureUpgrades.stories.tsx",
+    "src/components/hero/CommanderDockArt/CommanderDockArt.stories.tsx"
+  ],
+  "lifecycle": true,
+  "coverage": {
+    "modules": [
+      "generated/web/army-panel.mjs",
+      "generated/web/army-slot.mjs",
+      "generated/web/creature-portraits.mjs",
+      "generated/web/creature-rank-model.mjs",
+      "generated/web/creature-rank-preview.mjs",
+      "generated/web/creature-view-layout.mjs",
+      "generated/web/creature-view-render.mjs",
+      "generated/web/hero-equipment-view.mjs",
+      "generated/web/hosted-saved-actions.mjs",
+      "generated/web/ui/accordion.mjs",
+      "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.tsx",
+      "src/components/creature/CreatureRankDetails/CreatureRankDetails.tsx",
+      "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.tsx",
+      "src/components/creature/CreatureUpgrades/CreatureUpgrades.tsx",
+      "src/components/hero/CommanderDockArt/CommanderDockArt.tsx",
+      "src/pages/CommanderSummary/mountCommanderDockArt.tsx",
+      "src/pages/CreatureRankPreview/mountCreatureRankPreview.tsx",
+      "src/pages/CreatureUpgrades/mountCreatureUpgrades.tsx"
+    ],
+    "tests": [
+      "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.test.tsx",
+      "src/components/creature/CreatureRankDetails/CreatureRankDetails.test.tsx",
+      "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.test.tsx",
+      "src/components/creature/CreatureUpgrades/CreatureUpgrades.test.tsx",
+      "src/components/hero/CommanderDockArt/CommanderDockArt.test.tsx",
+      "tests/quality/army-mount-contract.dom.test.mts",
+      "tests/quality/army-panel-moves.dom.test.mjs",
+      "tests/quality/army-panel-refresh.dom.test.mjs",
+      "tests/quality/army-sheet.dom.test.mjs",
+      "tests/quality/battle-result.dom.test.mjs",
+      "tests/quality/creature-detail-active-tab.dom.test.mjs",
+      "tests/quality/creature-portrait-events.dom.test.mjs",
+      "tests/quality/creature-presentation-advice.dom.test.mjs",
+      "tests/quality/creature-presentation-count.dom.test.mjs",
+      "tests/quality/creature-presentation-details.dom.test.mjs",
+      "tests/quality/creature-presentation-paint.dom.test.mjs",
+      "tests/quality/creature-presentation-recruit.dom.test.mjs",
+      "tests/quality/creature-rank-preview-controls.dom.test.mjs",
+      "tests/quality/creature-rank-preview.dom.test.mjs",
+      "tests/quality/creature-rank-tab-selection.test.mts",
+      "tests/quality/hero-equipment-edges.dom.test.mjs",
+      "tests/quality/hero-equipment-tabs.dom.test.mjs",
+      "tests/quality/hero-war-machines.dom.test.mts",
+      "tests/quality/progression-and-portraits.dom.test.mjs",
+      "tests/quality/react-entry-adventure.dom.test.mts",
+      "tests/quality/react-entry-commander-dock.dom.test.mts",
+      "tests/quality/react-entry-creature-upgrades.dom.test.mts",
+      "tests/quality/react-entry-purchase.dom.test.mts",
+      "tests/quality/saved-games.dom.test.mts",
+      "tests/quality/transitions-and-recruits.test.mjs",
+      "tests/quality/ui-markup-primitives.dom.test.mjs",
+      "tests/quality/ui-widgets.dom.test.mjs"
+    ]
+  },
+  "visual": [
+    {
+      "suite": "gameplay",
+      "screens": [
+        "commander",
+        "creature",
+        "creature-upgrades",
+        "hero-army"
+      ]
+    }
+  ],
+  "engine": [
+    "army upgrades on chromium"
+  ]
+}
