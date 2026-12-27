@@ -1,5 +1,12 @@
 import { creatureStackCount } from './creature-stack-count.mjs'
-import { creaturePortrait } from './creature-portraits.mjs'
+import {
+  CREATURE_PORTRAIT_EDGE,
+  creaturePortrait,
+  creaturePortraitKey,
+  creaturePortraitLabel,
+} from './creature-portraits.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage, showRecruitVariants } from './ui/mui-runtime.mjs'
 import type {
   CreatureUpgrade,
   CreatureViewState,
@@ -20,6 +27,8 @@ import {
   escapeUI,
   renderMarkup,
 } from './ui/material-components.mjs'
+
+import type { RecruitVariantChoice } from '../components/creature/RecruitVariantCaption/RecruitVariantCaption.types.js'
 
 const rankNames = ['', 'I', 'II', 'III', 'IV', 'V', 'VI']
 const inspectionFields = [
@@ -75,7 +84,7 @@ export const descriptionPanel = (description: string) =>
   `<div class="creature-inspection__panel" data-creature-detail="description">${description}</div>`
 
 export const purchaseDetails = (unit: ShownUnit) =>
-  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description">${recruitNarrative(unit)}</div><div class="recruit-economy"><article class="recruit-stock"><span>${speak('Stock', 'Available')}</span><strong>${unit?.count ?? 0}</strong></article><article class="featured-price"></article></div>`
+  `<div class="creature-facts">${creatureStatsMarkup(unit || {})}</div><div class="recruit-description">${recruitNarrative(unit)}</div>`
 
 export function createFeatured(
   unit: ShownUnit,
@@ -117,13 +126,31 @@ function orderedChoices(state: CreatureViewState, unit: ShownUnit) {
   return choices
 }
 
-function choiceMarkup({ creature, index }: Choice, unit: ShownUnit) {
+function readVariantChoice(
+  { creature, index }: Choice,
+  unit: ShownUnit,
+): RecruitVariantChoice {
   const { upgradeRank } = creature
-  const rank = upgradeRank
-    ? `<small class="variant-rank">${rankNames[upgradeRank] || upgradeRank}</small>`
-    : ''
+  const rankLabel = upgradeRank
+    ? rankNames[upgradeRank] || String(upgradeRank)
+    : undefined
+  const creatureName = creature.name ?? ''
+  const selected = creature.id === unit?.id
+  const portraitId = String(Number(creature.id))
+  const portraitKey = creaturePortraitKey(creature)
+  const portraitLabel = creaturePortraitLabel(creature)
+  const portraitEdge = CREATURE_PORTRAIT_EDGE
 
-  return `<button data-variant="${index}" aria-pressed="${creature.id === unit?.id}">${creaturePortrait(creature)}<span class="variant-name">${escapeUI(creature.name)}</span>${rank}</button>`
+  return {
+    index,
+    selected,
+    portraitId,
+    portraitKey,
+    portraitLabel,
+    portraitEdge,
+    creatureName,
+    rankLabel,
+  }
 }
 
 function createVariants(choices: readonly Choice[], unit: ShownUnit) {
@@ -132,14 +159,12 @@ function createVariants(choices: readonly Choice[], unit: ShownUnit) {
   variants.style.setProperty('--variant-count', String(length))
   variants.style.setProperty('--variant-rows', String(Math.ceil(length / 2)))
   variants.setAttribute('role', 'group')
-  variants.setAttribute(
-    'aria-label',
-    speak('Créatures et évolutions', 'Creatures and evolutions'),
+  const choicesLabel = readMessage('recruitment.variantChoices', getLanguage())
+  variants.setAttribute('aria-label', choicesLabel)
+  const variantChoices = choices.map((choice) =>
+    readVariantChoice(choice, unit),
   )
-  renderMarkup(
-    variants,
-    choices.map((choice) => choiceMarkup(choice, unit)).join(''),
-  )
+  showRecruitVariants(variants, variantChoices)
 
   return variants
 }
@@ -158,7 +183,7 @@ export function arrangePurchase(
   if (choices.length > 1) visual.append(createVariants(choices, unit))
 
   const controls = createBox('section', 'recruit-controls')
-  amount.prepend(partOf(panel, '.recruit-economy'))
+  amount.prepend(createBox('div', 'recruit-economy'))
   controls.append(amount)
   const transaction = createBox('div', 'recruit-transaction')
   transaction.append(controls)
