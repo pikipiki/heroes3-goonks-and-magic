@@ -6,9 +6,13 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Château et Scénario en ligne retire une option de rendu devenue inutilisée. Les 25 essais ciblés et les quatre seuils repassent avant les suites exactes.
+P06. Château, Scénario en ligne et Créatures passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837) sur `efb2d619`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P06. Château et Scénario en ligne est repris sur cdf722202. Les six essais Storybook et les captures des onglets passent. Rang et Accordéons reste à compléter sur trois mesures de couverture.
+P06. Château et Scénario en ligne est de nouveau en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837). La mesure de couverture manquante est corrigée et les suites exactes passent.
+
+P06. Point de reprise avant publication de Château et Scénario. Le contrôle unique se poursuit et les deux prochains lots sont sauvegardés.
+
+P06. Château et Scénario en ligne poursuit sa [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52093875538). Les mesures de Rang sont complétées et le lot qui suit est préparé.
 
 P06. Rang et Accordéons est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). La correction de la liste de caractéristiques est vérifiée et sauvegardée. Château reste la version publique.
 
